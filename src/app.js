@@ -5,6 +5,7 @@ import { fetchJsonWithRetry } from './education/resource-loader.js';
 import { MissionUI } from './education/mission-ui.js';
 import { MIN_STARS, UNIT_COUNT, AREAS, systemForPlanet, indicesForSystem, areaOf, unitPlace, highlightSystemStars, HoverTarget } from './scene/systems.js';
 import { NavigationMemory } from './scene/navigation.js';
+import { parentOf, zoomStep, pullShown, pinchFactor } from './scene/levels.js';
 import { sceneMetadata, planetProfile, PlanetTextures } from './scene/assets.js';
 import { resolveRoute } from './routing.js';
 import { CRAFT, CRAFT_BY_ID, GROUPS, craftList, craftStep, craftCard, craftText } from './craft/registry.js';
@@ -45,7 +46,7 @@ import { openStore, grade } from './store.js';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.79.0-meteo';
+const VERSION = '1.80.0-livelli';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -69,6 +70,9 @@ const navigation = new NavigationMemory(), hover = new HoverTarget();
 /** Keys held down and the joystick of phones (1.68.0), for the explorer on the ground. */
 const held = new Set();
 let stick = null;
+/** Two fingers on the views with a zoom (1.80.0): the fingers and their distance in pixels. */
+let pinch = null;
+const pinchable = () => ['galaxy', 'system', 'orbit'].includes(S.scene) || (S.scene === 'surface' && !S.explore);
 let hoverPointer = null, touchTarget = null, book = null, passages = [], instrumentSections = {}, expeditionLists = {}, chapterSections = {};
 /** Index of the models of the living worlds (content/worlds/modelli.json) and their entries, built on the first
  * visit to the catalogue (1.69.0). */
@@ -82,7 +86,6 @@ const CRAFT_STYLE = { matematica: [DISCIPLINE[0], 'Matematica', '#f2b766'], fisi
 const nav = [['galaxy', 'MAPPA'], ['catalogue', 'ARGOMENTI'], ['paths', 'PERCORSI'], ['lab', 'LABORATORI'], ['journal', 'DIARIO']];
 const navGroups = { galaxy: ['galaxy', 'system', 'orbit', 'surface', 'outpost', 'region', 'craft'], catalogue: ['catalogue', 'mission', 'briefing', 'theory', 'pdf', 'quiz', 'sources', 'research', 'pilot', 'libro'], paths: ['paths'], lab: ['lab'], journal: ['journal', 'ship', 'gaia'] };
 const sceneNames = { ship: 'NAVE', gaia: 'NUCLEO DI GAIA', craft: 'CATALOGO DEI MODELLI', outpost: 'MAPPA', region: 'MAPPA', system: 'MAPPA', orbit: 'MAPPA', surface: 'MAPPA', mission: 'UNITÀ', briefing: 'UNITÀ', theory: 'TEORIA', pdf: 'DISPENSA', quiz: 'VERIFICA', sources: 'FONTI', research: 'RICERCA', pilot: 'MISSIONE' };
-const areaTrail = (m, extra = []) => { const a = areaOf(m.planetIndex); return ['GALASSIA', sectors[a.sector].toUpperCase(), a.name.toUpperCase(), ...extra].join(' ▸ '); };
 const labNames = { daisyworld: 'Daisyworld', transform: 'Trasformazioni', rectangle: 'Area a perimetro fissato', radical: 'Dominio dei radicali', linear: 'Due vincoli lineari', reserve: 'Riserve e decadimento', rational: 'Zeri, segni e punti esclusi' };
 const labIds = Object.keys(labNames);
 const sourceLabs = { 'function-transform': 'transform', 'rectangle-area': 'rectangle', 'radical-domain': 'radical', 'linear-system': 'linear', 'exponential-reserve': 'reserve', 'rational-signs': 'rational' };
@@ -100,12 +103,7 @@ function route(scene, extra = {}) {
         return;
     }
     const moved = navigation.move(S, scene, extra);
-    // Exploration belongs to one surface: leaving it starts the next visit from the stations.
-    if (moved.from !== moved.to && !extra.explore) { saveExplorer(); Object.assign(S, { explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreBlend: 0, avatar: null, scanTarget: null, scanInfo: null }); held.clear(); stick = null; }
-    // The physical card belongs to one orbit view: any other view closes it.
-    if (moved.from !== moved.to) Object.assign(S, { physicsFor: null, physicsPage: 0, follow: null, followZoom: null, zoneMap: null, landerView: null });
-    // The ship comes down again each time the surface is reached from space (1.75.0).
-    if (moved.from !== moved.to && /^(orbit|system|galaxy)/.test(moved.to)) S.lander = null;
+    leaveView(moved, extra);
     if(scene==='orbit')S.reader=selected().id;
     Object.assign(S, { scroll: 0, menu: false, settings: false, editing: null, hoveredTarget: null, observedBody:null });
     hover.clear(); touchTarget=null; if(U)U.focus=null;
@@ -116,13 +114,36 @@ function route(scene, extra = {}) {
     atlas?.onRoute(S.scene);
     semanticSignature = '';
 }
+/** What a change of view closes (also for the back of the browser, 1.80.0): exploration belongs to one surface, the
+ * physical card and the followed object to one view, and the ship comes down again each time the surface is
+ * reached from space (1.75.0). */
+function leaveView(moved, extra = {}) {
+    if (moved.from !== moved.to && !extra.explore) { saveExplorer(); Object.assign(S, { explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreBlend: 0, avatar: null, scanTarget: null, scanInfo: null }); held.clear(); stick = null; }
+    if (moved.from !== moved.to) Object.assign(S, { physicsFor: null, physicsPage: 0, follow: null, followZoom: null, zoneMap: null, landerView: null, pull: 0, pullAt: null, groundFollow: null });
+    if (moved.from !== moved.to && /^(orbit|system|galaxy)/.test(moved.to)) S.lander = null;
+}
 function enterSystem(id=S.system) { route('system',{system:id}); }
 /** Follows an object of the open system with the camera and opens «Che cosa succede» (1.58.0). */
 function startFollow(f) { S.follow = f; S.followZoom = null; S.followPage = 'numeri'; S.followTab = null; S.observedBody = null; hover.clear(); touchTarget = null; S.hoveredTarget = null; }
 function stopFollow() { S.follow = null; S.followZoom = null; hover.clear(); }
 function enterPlanet(index=S.selected) { route('orbit',{selected:index}); }
-function backToParent() { if(S.scene==='region')route('galaxy');else if(S.scene==='outpost'||S.scene==='craft')route('system');else if(S.scene==='gaia')route('ship');else if(S.scene==='libro'||S.scene==='ship')route('orbit');else if(['mission','pilot'].includes(S.scene))route('briefing');else if(S.scene==='surface')route('orbit');else if(S.scene==='orbit')route('system',{system:S.system});else if(S.scene==='system')route('galaxy'); }
-function changeZoom(factor) { if(S.scene==='system'&&S.follow&&W.followed){S.followZoom=clamp((S.followZoom||FOLLOW_ZOOM[W.followed.kind])*factor,...FOLLOW_LIMITS);hover.clear();return;} const limits=S.scene==='system'?[17,70]:S.scene==='orbit'?[14,38]:S.scene==='craft'?[7,20]:[23,100]; S.distance=clamp(S.distance*factor,...limits); hover.clear(); }
+/** The view one level up (1.80.0, src/scene/levels.js) with its name, for the button ←, Esc, Backspace and the zoom
+ * out: the galaxy, the system of the area, the planet, the stations of the surface, the ship or the card. */
+function parentView() {
+    const p = parentOf(S); if (!p) return null;
+    const name = { galaxy: 'Galassia', system: AREAS[S.system].name, orbit: selected().title, stations: 'Stazioni', ship: 'Nave', briefing: 'Scheda dell’unità' }[p.kind];
+    return { ...p, name };
+}
+function backToParent() { const p = parentOf(S); if (!p) return; if (p.kind === 'stations') stopExplore(); else if (p.scene === 'system') route('system', { system: S.system }); else route(p.scene); }
+/** Zoom of the camera; zooming out at the farthest distance pulls towards the view one level up and, past
+ * PULL_FULL, goes there (1.80.0); the first pull of a visit explains how. */
+function changeZoom(factor) {
+    if(S.scene==='system'&&S.follow&&W.followed){S.followZoom=clamp((S.followZoom||FOLLOW_ZOOM[W.followed.kind])*factor,...FOLLOW_LIMITS);hover.clear();return;}
+    const z = zoomStep(S, factor, performance.now()); S.distance = z.distance; S.pull = z.pull; S.pullAt = z.pullAt; S.pullHold = z.hold; hover.clear();
+    if (z.pull > 0 && !S.pullHinted) { S.pullHinted = true; say(`Continua ad allontanarti per tornare a «${parentView().name}»; oppure usa ← in alto, Esc o il tasto indietro.`); }
+    // One gesture climbs one level: the pull starts again only after a pause.
+    if (z.go) { backToParent(); Object.assign(S, { pull: 0, pullAt: performance.now(), pullHold: true }); }
+}
 function updateHash(mode = 'replace') {
     const q = new URLSearchParams();
     q.set('unit', selected().id);
@@ -147,7 +168,7 @@ function updateHash(mode = 'replace') {
     if (location.hash !== hash)
         history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', hash);
 }
-function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)); navigation.move(S,p.scene,p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} }
+function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} }
 function openTheory(id = 'math-c08', section = 0) {
     const m = moduleById(id);
     if (m)
@@ -219,12 +240,46 @@ function exportLab(csv = false) {
         download('GAIA_' + S.lab + '.json', { lab: S.lab, parameters: S.labValues, scenarioA: S.labCompare });
 }
 function title(kicker, heading, sub) {
-    let trail = String(kicker);
-    while (trail.includes(' ▸ ') && R.textWidth(trail.toUpperCase(), 'mini', 1.4) > R.w - 72) trail = trail.slice(trail.indexOf(' ▸ ') + 3);
-    U.tag(trail, 36, 110, C.lime);
+    if (Array.isArray(kicker)) levelRow(kicker);
+    else {
+        let trail = String(kicker);
+        while (trail.includes(' ▸ ') && R.textWidth(trail.toUpperCase(), 'mini', 1.4) > R.w - 72) trail = trail.slice(trail.indexOf(' ▸ ') + 3);
+        U.tag(trail, 36, 110, C.lime);
+    }
     U.wrap(caseLabel(heading), 34, 140, R.w - 68, C.pale, R.w < 700 ? 25 : 39, 2, R.w < 700 ? 'sub' : 'head');
     if (sub)
         U.wrap(sub, 35, 190, Math.min(R.w - 70, 680), C.muted, 24, 2);
+}
+/** The row of levels above the title of a view (1.80.0): the button ← with the name of the view one level up, which
+ * fills while zooming out pulls towards it, and on large screens the trail of the levels, each a link to its view.
+ * `trail` is a list of [label, action or null]. */
+function levelRow(trail) {
+    const mobile = R.w < 850, up = parentView(), y = 98;
+    let x = 34;
+    if (up) {
+        const label = '← ' + up.name, bw = Math.min(mobile ? R.w - 68 : 280, R.textWidth(caseLabel(label), 'mini') + 30), f = pullShown(S, performance.now());
+        U.button('level-up', label, x, y, bw, 30, backToParent, { small: true }); U.buttons.at(-1).label = 'Torna a ' + up.name + ' (Esc)';
+        if (f > 0) R.roundRect(x + 4, y + 25, (bw - 8) * f, 3, 1.5, C.cyan);
+        x += bw + 14;
+    }
+    if (mobile) return;
+    // The trail drops its first levels when it does not fit.
+    const width = s => R.textWidth(s.toUpperCase(), 'micro', .7), sep = width(' ▸ ');
+    let list = trail.slice();
+    while (list.length > 1 && list.reduce((a, [s]) => a + width(s), 0) + sep * (list.length - 1) > R.w - 36 - x) list = list.slice(1);
+    list.forEach(([s, go], i) => {
+        const tw = width(s), id = 'level-' + i + '-' + s.toLowerCase().replace(/[^a-z]+/g, '-'), hot = go && U.hover === id;
+        U.tag(s, x, y + 12, go ? (hot ? C.pale : C.lime) : C.muted);
+        if (go) { if (hot) R.roundRect(x, y + 26, tw, 1.5, .75, C.pale); U.buttons.push({ id, label: 'Vai a ' + s.toLowerCase(), x: x - 4, y, w: tw + 8, h: 30, action: go }); }
+        x += tw;
+        if (i < list.length - 1) { U.tag(' ▸ ', x, y + 12, C.muted); x += sep; }
+    });
+}
+/** The trail of the levels of unit m (1.80.0): the galaxy, its discipline (the galaxy with that arm in view), its
+ * area (the system), then `extra` levels as [label, action or null]. The level shown by the view has no action. */
+function levelTrail(m, extra = [], system = true) {
+    const a = areaOf(m.planetIndex);
+    return [['GALASSIA', () => route('galaxy')], [sectors[a.sector].toUpperCase(), () => { route('galaxy'); S.sector = a.sector; }], [a.name.toUpperCase(), system ? () => enterSystem(systemForPlanet(m.planetIndex)) : null], ...extra];
 }
 function wrapClipText(s, x, y, w, style = 'body', c = C.muted, max = 3) { return U.wrap(s, x, y, w, c, style === 'body' ? 25 : 19, max, style); }
 function coverage(m) { if(m.curriculum)return m.source?'PERCORSO GUIDATO + FONTE PDF':'PERCORSO GUIDATO 3D';return m.status === 'planned' ? 'IN PREPARAZIONE' : m.lesson ? (['theory-complete', 'full-theory'].includes(m.coverage) ? 'TEORIA WEB' : 'LEZIONE WEB + FONTE') : 'DISPENSA COMPLETA'; }
@@ -659,7 +714,7 @@ function systemUI() {
     if(W.cameraProgress===1){planetBadges(system);craftMarkers();}if(!(mobile&&h<700&&S.follow))titleFade();
     // Short phones drop the subtitle and the description, and the unit panel stays above the bottom buttons.
     const short=mobile&&h<700;
-    if(!(short&&S.follow))title(areaTrail(m),system.name,short||(mobile&&S.follow)?'':mobile?system.planets.length+(w<360?' unità.':' unità · orbite alle distanze fisiche.'):system.planets.length+' unità di '+system.discipline.toLowerCase()+', numerate in ordine di studio. Le orbite seguono la distanza fisica dalla stella; gli altri pianeti sono di contorno.');
+    if(!(short&&S.follow))title(levelTrail(m,[],false),system.name,short||(mobile&&S.follow)?'':mobile?system.planets.length+(w<360?' unità.':' unità · orbite alle distanze fisiche.'):system.planets.length+' unità di '+system.discipline.toLowerCase()+', numerate in ordine di studio. Le orbite seguono la distanza fisica dalla stella; gli altri pianeti sono di contorno.');
     // «Che cosa succede» (1.58.0) takes the place of the unit card while the camera follows an object.
     const F=S.follow?W.followed:null;
     if(S.follow&&!F){stopFollow();say('L’oggetto seguito ha lasciato la scena.');}
@@ -897,7 +952,7 @@ function orbitUI() {
     const w = R.w, h = R.h, m = selected(), mobile = w < 850;
     // On phones the open card takes the place of the title.
     // On short phones the subtitle gives its room to the unit panel.
-    if (!(mobile && (physicsOpen() || expeditionsOpen()))) { titleFade(); title(areaTrail(m), m.title, mobile && h < 700 ? '' : 'Unità '+unitPlace(S.selected).position+' di '+unitPlace(S.selected).count+' dell’area '+areaOf(S.selected).name+'.'); }
+    if (!(mobile && (physicsOpen() || expeditionsOpen()))) { titleFade(); title(levelTrail(m), m.title, mobile && h < 700 ? '' : 'Unità '+unitPlace(S.selected).position+' di '+unitPlace(S.selected).count+' dell’area '+areaOf(S.selected).name+'.'); }
     const toggle = () => Object.assign(S, physicsOpen() ? { physicsFor: null } : { physicsFor: S.selected, physicsPage: 0, expeditionsFor: null });
     if (physicsOpen()) physicsPanel(m, mobile);
     else if (expeditionsOpen()) expeditionsPanel(m, mobile);
@@ -935,7 +990,7 @@ function surfaceUI() {
     titleShade();
     if (S.explore && exploreReady()) { exploreUI(m, mobile); return; }
     worldPanel(m, mobile);
-    title(areaTrail(m, ['SUPERFICIE']), m.title, mobile && pilotWorld(m.id) ? '' : 'Quattro stazioni, una per ogni attività dell’unità.');
+    title(levelTrail(m, [['SUPERFICIE', null]]), m.title, mobile && pilotWorld(m.id) ? '' : 'Quattro stazioni, una per ogni attività dell’unità.');
     const names = ['Stazione della lezione', 'Laboratorio', 'Stazione di verifica', 'Stazione dei collegamenti'], short = ['Lezione', 'Laboratorio', 'Verifica', 'Collegamenti'];
     const desc = ['La spiegazione su tre livelli: Base, Applica, Approfondisci.', 'Prevedi, cambia i parametri e confronta due esperimenti.', 'Quattro domande con la spiegazione di ogni risposta.', 'Le unità collegate e le fonti per approfondire.'];
     const stages = [0, 2, 4, 5];
@@ -1320,7 +1375,7 @@ function exploreUI(m, mobile) {
     const w = R.w, h = R.h, tint = sectorColors[m.sector], list = exploreEntries(), rec = exploreRecord(S.selected);
     // On phones the card of the entry and the controls of the explorer take turns (1.68.0).
     const card = !mobile || S.exploreCard || !!S.groundFollow;
-    title(areaTrail(m, ['SUPERFICIE', 'ESPLORAZIONE']), m.title, mobile ? (card ? 'Tocca il terreno per andarci, trascina per ruotare.' : '') : 'W A S D per camminare, Maiuscolo per correre, spazio per saltare e, tenuto, per lo zaino; R rover, F scanner, Q impulso, B base, N nave, M mappa.');
+    title(levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]]), m.title, mobile ? (card ? 'Tocca il terreno per andarci, trascina per ruotare.' : '') : 'W A S D per camminare, Maiuscolo per correre, spazio per saltare e, tenuto, per lo zaino; R rover, F scanner, Q impulso, B base, N nave, M mappa.');
     const px = mobile ? 18 : w - 353, pw = mobile ? w - 36 : 320, ph = mobile ? 300 : Math.min(520, h - 368), py = mobile ? h - 384 : 258;
     // On board the ship (1.75.0) its numbers take the place of those of the explorer.
     const aboard = !!S.avatar?.aboard;
@@ -1921,7 +1976,7 @@ function outpostBlocks(r, tab, x, ww, mobile) {
 }
 function outpostUI() {
     const w = R.w, h = R.h, mobile = w < 850, short = h < 700, r = outpostOf(S.system), m = selected(), tint = sectorColors[r.sector];
-    title(areaTrail(m, ['AVAMPOSTO']), r.built ? 'Avamposto di ricerca' : 'Cantiere dell’avamposto', short ? '' : mobile ? r.name + '.' : `«${r.name}»: capitoli, laboratori, spedizioni e rotte dell’area.`);
+    title(levelTrail(m, [['AVAMPOSTO', null]]), r.built ? 'Avamposto di ricerca' : 'Cantiere dell’avamposto', short ? '' : mobile ? r.name + '.' : `«${r.name}»: capitoli, laboratori, spedizioni e rotte dell’area.`);
     pagedTabs('outpost', 'dell’avamposto', [['unita', 'UNITÀ DELL’AREA', 'UNITÀ'], ['spedizioni', 'SPEDIZIONI'], ['rotte', 'ESPLORAZIONE', 'ROTTE']], 'outpostTab', 'outpostPage', (tab, x, ww, mob) => outpostBlocks(r, tab, x, ww, mob), tint);
     const bw = mobile ? (w - 60) / 3 : 220;
     U.button('outpost-system', mobile ? 'SISTEMA' : 'TORNA AL SISTEMA', mobile ? 18 : 35, h - 88, bw, 39, () => enterSystem(S.system), { small: mobile });
@@ -2110,7 +2165,7 @@ function craftUI() {
 }
 function regionUI() {
     const w = R.w, h = R.h, mobile = w < 850, short = h < 700, sector = AREAS[S.system].sector, r = regionOf(sector), tint = sectorColors[sector];
-    title('GALASSIA ▸ ' + r.name.toUpperCase() + ' ▸ REGIONE', 'Braccio della ' + r.name, short ? '' : mobile ? r.cloud.family + '.' : `${r.cloud.family}: ${r.totals.areas} aree, ${r.totals.built} avamposti costruiti.`);
+    title([['GALASSIA', () => route('galaxy')], [r.name.toUpperCase(), null], ['REGIONE', null]], 'Braccio della ' + r.name, short ? '' : mobile ? r.cloud.family + '.' : `${r.cloud.family}: ${r.totals.areas} aree, ${r.totals.built} avamposti costruiti.`);
     pagedTabs('region', 'della regione', [['aree', 'AREE DEL BRACCIO', 'AREE'], ['rotte', 'ROTTE'], ['cielo', 'CIELO DEL BRACCIO', 'CIELO']], 'regionTab', 'regionPage', (tab, x, ww, mob) => regionBlocks(r, tab, x, ww, mob), tint);
     const bw = mobile ? (w - 48) / 2 : 220;
     U.button('region-map', mobile ? 'MAPPA' : 'TORNA ALLA MAPPA', mobile ? 18 : 35, h - 88, bw, 39, () => { route('galaxy'); S.sector = sector; }, { small: mobile }); U.buttons.at(-1).label = 'Torna alla mappa con il braccio della ' + r.name + ' evidenziato';
@@ -2530,6 +2585,11 @@ function events() {
         // The joystick of the explorer (1.68.0) has its own finger, so another one can turn the view.
         const z = stickZone();
         if (z && !b && !stick && Math.hypot(x - z.x, y - z.y) < z.r * 1.35) { stick = { id: e.pointerId, v: [0, 0], push: 0, view: S.avatar.cam + (S.chaseOrbit || 0) }; moveStick(x, y); canvas.setPointerCapture(e.pointerId); return; }
+        // A second finger on a view with a zoom starts the pinch (1.80.0): spreading brings the camera closer,
+        // closing takes it away and, at the farthest distance, climbs one level.
+        if (pointer && pointer.id !== e.pointerId && pointer.pointerType === 'touch' && e.pointerType === 'touch' && !pinch && !pointer.blocked && !b && pinchable() && !S.menu && !S.settings) {
+            pinch = { a: pointer.id, b: e.pointerId, at: { [pointer.id]: [pointer.x, pointer.y], [e.pointerId]: [x, y] } }; pinch.d = Math.hypot(pointer.x - x, pointer.y - y); pointer.moved = true; try { canvas.setPointerCapture(e.pointerId); } catch { /* a pointer the browser no longer tracks */ } return;
+        }
         if (pointer && pointer.id !== e.pointerId && pointer.pointerType === 'touch') return;
         // SALTA jumps as soon as it is pressed and, held, fires the jetpack (1.76.0); it has its own finger too.
         if (b?.id === 'explore-jump' && !b.disabled) { S.jumpAsk = true; S.jumpHeld = e.pointerId; canvas.setPointerCapture(e.pointerId); return; }
@@ -2543,6 +2603,7 @@ function events() {
     canvas.addEventListener('pointermove', e => {
         const [x, y] = pointerXY(e);
         if (stick && e.pointerId === stick.id) { moveStick(x, y); return; }
+        if (pinch && (e.pointerId === pinch.a || e.pointerId === pinch.b)) { pinch.at[e.pointerId] = [x, y]; const [p, q] = [pinch.at[pinch.a], pinch.at[pinch.b]], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d > 0) { changeZoom(pinchFactor(pinch.d, d)); pinch.d = d; } return; }
         if (pointer && e.pointerId !== pointer.id) return;
         hoverPointer={x,y};
         if(e.pointerType!=='touch')touchTarget=null;
@@ -2572,6 +2633,8 @@ function events() {
         const [x, y] = pointerXY(e);
         if (S.jumpHeld === e.pointerId) { S.jumpHeld = null; return; }
         if (stick && e.pointerId === stick.id) { stick = null; return; }
+        // Lifting either finger ends the pinch; the other finger no longer taps.
+        if (pinch && (e.pointerId === pinch.a || e.pointerId === pinch.b)) { pinch = null; if (pointer) pointer.moved = true; if (pointer?.id === e.pointerId) pointer = null; return; }
         if (pointer && e.pointerId !== pointer.id) return;
         if (pointer && !pointer.moved && !activeSlider) {
             const b = U.hit(x, y);
@@ -2598,13 +2661,14 @@ function events() {
         pointer = null;
         activeSlider = null;
     });
-    canvas.addEventListener('pointercancel',e=>{if(S.jumpHeld===e.pointerId){S.jumpHeld=null;return;}if(stick&&e.pointerId===stick.id){stick=null;return;}pointer=null;activeSlider=null;hover.clear();S.hoveredTarget=null;});
+    canvas.addEventListener('pointercancel',e=>{if(pinch&&(e.pointerId===pinch.a||e.pointerId===pinch.b))pinch=null;if(S.jumpHeld===e.pointerId){S.jumpHeld=null;return;}if(stick&&e.pointerId===stick.id){stick=null;return;}pointer=null;activeSlider=null;hover.clear();S.hoveredTarget=null;});
     window.addEventListener('keyup', e => { held.delete(e.key.toLowerCase()); if (e.key === 'Shift') held.delete('shift'); });
     window.addEventListener('blur', () => { held.clear(); stick = null; S.jumpHeld = null; });
     canvas.addEventListener('pointerleave',()=>{hoverPointer=null;hover.clear();S.hoveredTarget=null;U.hover=null;});
     canvas.addEventListener('wheel', e => {
         e.preventDefault();
-        if (['galaxy','system','orbit'].includes(S.scene)) {
+        // The surface has no zoom: there zooming out only pulls towards the orbit (1.80.0).
+        if (['galaxy','system','orbit'].includes(S.scene) || (S.scene === 'surface' && !S.explore && e.deltaY > 0)) {
             if(!S.menu&&!S.settings)changeZoom(Math.exp(e.deltaY*.001));
         }
         else if (['theory', 'pdf', 'quiz', 'sources', 'journal'].includes(S.scene))
@@ -2627,6 +2691,8 @@ function events() {
             return;
         if (e.target?.tagName === 'BUTTON' && ['Enter', ' '].includes(e.key))
             return;
+        // Backspace climbs one level, like Esc and the button ← (1.80.0).
+        if (e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && parentOf(S)) { e.preventDefault(); if (S.zoneMap) S.zoneMap = null; else backToParent(); return; }
         if (e.key === 'Escape') {
             if(S.zoneMap){S.zoneMap=null;return;}
             if(S.scene==='system'&&S.follow&&!S.menu&&!S.settings&&!S.editing){stopFollow();return;}
