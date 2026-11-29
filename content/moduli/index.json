@@ -3082,6 +3082,641 @@
     }
    ]
   },
+  "physics-03": {
+   "indice": 27,
+   "titolo": "Moto rettilineo uniforme",
+   "area": "Misura e moto",
+   "pianeta": "F-03",
+   "colonia": "Borgo Isri",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo, dove il ghiaccio scorre di qualche metro al giorno e meduse leggere galleggiano nel vento, tutto si muove a una propria velocità: la colonia impara a descrivere il moto con una posizione, un orologio e un grafico, prima ancora di chiederne le cause.",
+    "filo": [
+     "La colonia Borgo Isri sorge ai margini di un grande ghiacciaio, su un pianeta freddo con una temperatura media di −42 gradi e un'atmosfera sottile, fatta per lo più di anidride carbonica. La gravità vale 8,71 metri al secondo quadrato, il giorno dura circa 21,1 ore, e l'asse inclinato del pianeta porta stagioni vere, con inverni lunghi e scuri. Fra i seracchi e le guglie di ghiaccio dette penitenti vivono piante a cuscino, croste biologiche e animali leggeri come meduse che galleggiano nell'aria fredda, trasportati dal vento.",
+     "I moduli di questo pianeta partono dalla descrizione più semplice del moto: un punto su una retta, un'origine, un orologio. Introducono la velocità media e quella istantanea, il moto rettilineo uniforme e i suoi grafici, e mostrano come si passa da una serie di misure, prese a intervalli regolari da un filmato o da un quaderno, a una legge oraria, con le differenze finite, il rumore e la retta dei minimi quadrati. La derivata compare come limite di un rapporto di differenze.",
+     "Alcuni moduli raccontano come si è imparato a disegnare il moto, da Oresme a Galileo fino alle fotografie in sequenza di Marey; altri seguono la colonia mentre misura quanto corre il ghiacciaio, ascolta il ritardo del boato di un geyser, compila gli orari del trenino della miniera e discute come controllare la velocità sulle piste. Una banca di problemi su tre livelli chiude il percorso."
+    ]
+   },
+   "parole": 22044,
+   "autovalutazione": 2910,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-03/01-dove-e-quando.md",
+     "titolo": "Dove e quando",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1658,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "strada",
+      "posizione",
+      "punto",
+      "tabella",
+      "velocita",
+      "uniforme",
+      "grafico",
+      "pianeta",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Isri"
+     },
+     "concetti": [
+      "posizione e origine sulla retta",
+      "legge oraria e traiettoria",
+      "spostamento e distanza percorsa sulla retta",
+      "velocità media",
+      "moto rettilineo uniforme",
+      "grafico posizione-tempo e pendenza",
+      "unità di velocità e conversioni",
+      "moti uniformi del suono e della luce"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-03/02-grafici-incontri-orari.md",
+     "titolo": "Grafici, incontri e orari",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1569,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "binario",
+      "due-grafici",
+      "incontro",
+      "ibry",
+      "sosta",
+      "sorpasso",
+      "altezza",
+      "leggere",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Miniera Neis"
+     },
+     "concetti": [
+      "grafico posizione-tempo e pendenza",
+      "grafico velocità-tempo e area",
+      "incontro e sorpasso di due corpi",
+      "diagrammi spazio-tempo e orari",
+      "moto relativo sulla retta",
+      "moto rettilineo uniforme",
+      "velocità media"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-03/03-dal-filmato-alla-velocita.md",
+     "titolo": "Dal filmato alla velocità",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1518,
+     "autovalutazione": 89,
+     "esercizi": 2,
+     "sezioni": [
+      "medusa",
+      "campionare",
+      "differenze",
+      "rumore",
+      "minimi-quadrati",
+      "istantanea",
+      "limite-filmato",
+      "imparato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Solten"
+     },
+     "concetti": [
+      "campionamento e differenze finite",
+      "rumore e derivata numerica",
+      "retta dei minimi quadrati per la legge oraria",
+      "velocità istantanea",
+      "limite e derivata",
+      "velocità media",
+      "grafico posizione-tempo e pendenza"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-03/04-quanto-corre-il-ghiacciaio.md",
+     "titolo": "Quanto corre il ghiacciaio",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1228,
+     "autovalutazione": 136,
+     "esercizi": 2,
+     "sezioni": [
+      "paline",
+      "misura",
+      "analisi",
+      "incertezza",
+      "profilo",
+      "terra",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Seracchi di Sasa"
+     },
+     "concetti": [
+      "moto rettilineo uniforme",
+      "velocità media",
+      "retta dei minimi quadrati per la legge oraria",
+      "grafico posizione-tempo e pendenza",
+      "unità di velocità e conversioni",
+      "modelli e dominio di validità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-03/05-il-ritardo-del-geyser.md",
+     "titolo": "Il ritardo del geyser",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1186,
+     "autovalutazione": 102,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "principio",
+      "procedura",
+      "risultati",
+      "vento",
+      "eco",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Faro Vadu"
+     },
+     "concetti": [
+      "moti uniformi del suono e della luce",
+      "moto rettilineo uniforme",
+      "velocità media",
+      "unità di velocità e conversioni",
+      "moto relativo sulla retta"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-03/06-la-scala-delle-velocita.md",
+     "titolo": "La scala delle velocità",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1134,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "sasso",
+      "lenti",
+      "quotidiane",
+      "pianeta",
+      "luce",
+      "disegnare",
+      "incertezza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 29,
+      "name": "Meteorite di Tonda"
+     },
+     "concetti": [
+      "unità di velocità e conversioni",
+      "velocità media",
+      "moti uniformi del suono e della luce",
+      "moto rettilineo uniforme",
+      "modelli e dominio di validità"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-03/07-area-e-spostamento.md",
+     "titolo": "L'area sotto la velocità",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1313,
+     "autovalutazione": 149,
+     "esercizi": 2,
+     "sezioni": [
+      "enunciato",
+      "costante",
+      "gradini",
+      "generale",
+      "rampa",
+      "dualita",
+      "oresme",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Monolite Silvel"
+     },
+     "concetti": [
+      "grafico velocità-tempo e area",
+      "spostamento e distanza percorsa sulla retta",
+      "limite e derivata",
+      "velocità istantanea",
+      "moto rettilineo uniforme"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-03/08-la-media-delle-velocita.md",
+     "titolo": "La media delle velocità",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1063,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "rover",
+      "calcolo",
+      "perche",
+      "armonica",
+      "pesata",
+      "indovinello",
+      "regole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Relitto Oraten"
+     },
+     "concetti": [
+      "velocità media",
+      "spostamento e distanza percorsa sulla retta",
+      "moto rettilineo uniforme",
+      "unità di velocità e conversioni",
+      "grafico posizione-tempo e pendenza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-03/09-fotografare-il-moto.md",
+     "titolo": "Fotografare il moto",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1119,
+     "autovalutazione": 152,
+     "esercizi": 2,
+     "sezioni": [
+      "cupola",
+      "galileo",
+      "muybridge",
+      "marey",
+      "noah",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Osservatorio Moora"
+     },
+     "concetti": [
+      "moto rettilineo uniforme",
+      "campionamento e differenze finite",
+      "legge oraria e traiettoria",
+      "grafico posizione-tempo e pendenza",
+      "velocità media"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-03/10-biografia-del-contachilometri.md",
+     "titolo": "Biografia del contachilometri",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1245,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "cassa",
+      "vitruvio",
+      "tachimetro",
+      "sensori",
+      "errori",
+      "senza-ruote",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Trivella di Ulpe"
+     },
+     "concetti": [
+      "spostamento e distanza percorsa sulla retta",
+      "velocità media",
+      "velocità istantanea",
+      "unità di velocità e conversioni",
+      "campionamento e differenze finite",
+      "modelli e dominio di validità"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-03/11-chi-arriva-prima.md",
+     "titolo": "Chi arriva prima",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1249,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "grafico",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Serre di Mora"
+     },
+     "concetti": [
+      "moto relativo sulla retta",
+      "incontro e sorpasso di due corpi",
+      "moto rettilineo uniforme",
+      "velocità media",
+      "grafico posizione-tempo e pendenza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-03/12-la-migrazione-dei-saltatori.md",
+     "titolo": "La migrazione dei saltatori",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1190,
+     "autovalutazione": 121,
+     "esercizi": 2,
+     "sezioni": [
+      "penitenti",
+      "dati",
+      "rette",
+      "a",
+      "b",
+      "c",
+      "campionamento",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Penitenti di Mipe"
+     },
+     "concetti": [
+      "retta dei minimi quadrati per la legge oraria",
+      "moto rettilineo uniforme",
+      "velocità media",
+      "grafico posizione-tempo e pendenza",
+      "modelli e dominio di validità",
+      "campionamento e differenze finite"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-03/13-il-soccorso-al-vecchio-avamposto.md",
+     "titolo": "Il soccorso al vecchio avamposto",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1095,
+     "autovalutazione": 93,
+     "esercizi": 2,
+     "sezioni": [
+      "bollettino",
+      "ore-1350",
+      "ore-1410",
+      "ore-1430",
+      "ore-1440",
+      "ore-1455",
+      "ore-1501",
+      "ore-1556",
+      "ore-1740",
+      "commento",
+      "diagramma",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Avamposto Duver"
+     },
+     "concetti": [
+      "incontro e sorpasso di due corpi",
+      "moto relativo sulla retta",
+      "moto rettilineo uniforme",
+      "legge oraria e traiettoria",
+      "diagrammi spazio-tempo e orari",
+      "unità di velocità e conversioni"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-03/14-parole-del-moto.md",
+     "titolo": "Parole del moto",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1014,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "uso",
+      "descrivere",
+      "cambiamento",
+      "grafici",
+      "dati",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "posizione e origine sulla retta",
+      "legge oraria e traiettoria",
+      "spostamento e distanza percorsa sulla retta",
+      "velocità media",
+      "velocità istantanea",
+      "moto rettilineo uniforme",
+      "grafico posizione-tempo e pendenza",
+      "grafico velocità-tempo e area",
+      "campionamento e differenze finite",
+      "limite e derivata",
+      "modelli e dominio di validità"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-03/15-un-moto-ideale.md",
+     "titolo": "Un moto ideale",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1125,
+     "autovalutazione": 115,
+     "esercizi": 2,
+     "sezioni": [
+      "domande",
+      "forze",
+      "mezzo",
+      "luce",
+      "precisione",
+      "risposta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Cristalli di Osal"
+     },
+     "concetti": [
+      "modelli e dominio di validità",
+      "moto rettilineo uniforme",
+      "moto relativo sulla retta",
+      "moti uniformi del suono e della luce",
+      "velocità istantanea"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-03/16-orologi-che-scorrono.md",
+     "titolo": "Orologi che scorrono",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1209,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "strisce",
+      "varve",
+      "fondali",
+      "proteine",
+      "ghiaccio",
+      "comune",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 20,
+      "name": "Vena di Terza"
+     },
+     "concetti": [
+      "moto rettilineo uniforme",
+      "velocità media",
+      "unità di velocità e conversioni",
+      "modelli e dominio di validità",
+      "legge oraria e traiettoria"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-03/17-multati-dalla-media.md",
+     "titolo": "Multati dalla velocità media",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1311,
+     "autovalutazione": 199,
+     "esercizi": 2,
+     "sezioni": [
+      "pista",
+      "terra",
+      "fisica",
+      "metrologia",
+      "convivenza",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Stazione meteorologica Rato"
+     },
+     "concetti": [
+      "velocità media",
+      "velocità istantanea",
+      "unità di velocità e conversioni",
+      "moto rettilineo uniforme",
+      "modelli e dominio di validità",
+      "limite e derivata"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-03/18-problemi.md",
+     "titolo": "Problemi di moto su F-03",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 818,
+     "autovalutazione": 721,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "unità di velocità e conversioni",
+      "posizione e origine sulla retta",
+      "spostamento e distanza percorsa sulla retta",
+      "velocità media",
+      "moto rettilineo uniforme",
+      "grafico posizione-tempo e pendenza",
+      "grafico velocità-tempo e area",
+      "incontro e sorpasso di due corpi",
+      "moto relativo sulla retta",
+      "campionamento e differenze finite",
+      "rumore e derivata numerica",
+      "retta dei minimi quadrati per la legge oraria",
+      "limite e derivata",
+      "moti uniformi del suono e della luce"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",

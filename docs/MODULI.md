@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 6 pianeti hanno i loro moduli: 108 moduli di 24 tipi, 137.052 parole, di cui 20.751 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 7 pianeti hanno i loro moduli: 126 moduli di 24 tipi, 159.096 parole, di cui 23.661 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11,6 +11,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
+| 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -147,6 +148,33 @@ Concetti: grandezze scalari e grandezze vettoriali; modulo, direzione e verso; c
 | 16 | Vettori fuori dalla fisica | Ponte fra discipline | Applica | 35 | 1200 | 126 | Scheletro di Dagi |
 | 17 | Il campo magnetico in una notte d'aurora | Relazione di campo | Approfondisci | 60 | 1093 | 118 | Masso di Misil |
 | 18 | Problemi di vettori su F-02 | Banca di problemi | Applica | 90 | 917 | 809 | base delle stazioni |
+
+## 28. Moto rettilineo uniforme
+
+*Su un pianeta freddo, dove il ghiaccio scorre di qualche metro al giorno e meduse leggere galleggiano nel vento, tutto si muove a una propria velocità: la colonia impara a descrivere il moto con una posizione, un orologio e un grafico, prima ancora di chiederne le cause.* Pianeta F-03, area «Misura e moto». Voci: Mirela Popescu, glaciologa, che pianta paline nel ghiaccio e le misura con pazienza ogni mattina; Tariq Haddad, macchinista del trenino della miniera, che pensa per orari e incroci; Noah Brandt, ragazzo della colonia che filma ogni cosa in movimento e poi la mette in tabella; il quaderno delle paline, dove la glaciologa annota posizioni e date.
+
+Concetti: posizione e origine sulla retta; legge oraria e traiettoria; spostamento e distanza percorsa sulla retta; velocità media; velocità istantanea; moto rettilineo uniforme; grafico posizione-tempo e pendenza; grafico velocità-tempo e area; incontro e sorpasso di due corpi; diagrammi spazio-tempo e orari; campionamento e differenze finite; rumore e derivata numerica; retta dei minimi quadrati per la legge oraria; unità di velocità e conversioni; moti uniformi del suono e della luce; moto relativo sulla retta; limite e derivata; modelli e dominio di validità.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Dove e quando | Capitolo di campo | Base | 45 | 1658 | 100 | Borgo Isri |
+| 02 | Grafici, incontri e orari | Capitolo di campo | Applica | 50 | 1569 | 128 | Miniera Neis |
+| 03 | Dal filmato alla velocità | Capitolo di campo | Approfondisci | 55 | 1518 | 89 | Avamposto Solten |
+| 04 | Quanto corre il ghiacciaio | Esperimento sul campo | Applica | 40 | 1228 | 136 | Seracchi di Sasa |
+| 05 | Il ritardo del geyser | Laboratorio rapido | Base | 30 | 1186 | 102 | Faro Vadu |
+| 06 | La scala delle velocità | Stima di Fermi | Applica | 30 | 1134 | 163 | Meteorite di Tonda |
+| 07 | L'area sotto la velocità | Dimostrazione | Approfondisci | 40 | 1313 | 149 | Monolite Silvel |
+| 08 | La media delle velocità | Errore del colono | Base | 25 | 1063 | 114 | Relitto Oraten |
+| 09 | Fotografare il moto | Storia di una scoperta | Base | 30 | 1119 | 152 | Osservatorio Moora |
+| 10 | Biografia del contachilometri | Biografia di uno strumento | Applica | 35 | 1245 | 114 | Trivella di Ulpe |
+| 11 | Chi arriva prima | Dialogo | Applica | 30 | 1249 | 105 | Serre di Mora |
+| 12 | La migrazione dei saltatori | Lettura di dati | Applica | 35 | 1190 | 121 | Penitenti di Mipe |
+| 13 | Il soccorso al vecchio avamposto | Cronaca della colonia | Applica | 30 | 1095 | 93 | Avamposto Duver |
+| 14 | Parole del moto | Glossario ragionato | Base | 25 | 1014 | 126 | base delle stazioni |
+| 15 | Un moto ideale | Modello e limiti | Approfondisci | 40 | 1125 | 115 | Cristalli di Osal |
+| 16 | Orologi che scorrono | Ponte fra discipline | Applica | 35 | 1209 | 183 | Vena di Terza |
+| 17 | Multati dalla velocità media | Scienza e società | Approfondisci | 40 | 1311 | 199 | Stazione meteorologica Rato |
+| 18 | Problemi di moto su F-03 | Banca di problemi | Applica | 90 | 818 | 721 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 
