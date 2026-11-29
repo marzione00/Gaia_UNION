@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 25 pianeti hanno i loro moduli: 450 moduli di 24 tipi, 559.312 parole, di cui 79.297 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 26 pianeti hanno i loro moduli: 468 moduli di 24 tipi, 581.553 parole, di cui 82.523 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -31,6 +31,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.208 | 13% | 69 | 750 |
 | 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.125 | 14% | 68 | 745 |
 | 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.302 | 14% | 73 | 740 |
+| 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.241 | 15% | 81 | 740 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -706,3 +707,30 @@ Concetti: lavoro del campo e forza conservativa; energia potenziale elettrica; p
 | 16 | La tensione delle case | Scienza e società | Applica | 35 | 1156 | 116 | Lago di lava Besil |
 | 17 | Le parole del potenziale | Glossario ragionato | Base | 25 | 968 | 73 | base delle stazioni |
 | 18 | Problemi di potenziale ed energia elettrica su F-22 | Banca di problemi | Applica | 90 | 762 | 624 | base delle stazioni |
+
+## 48. Circuiti e legge di Ohm
+
+*Su un pianeta freddo e quasi senz'aria, lontano da una stella bianco-gialla, una colonia sepolta sotto la regolite vive dell'energia di un piccolo reattore e di distese di pannelli solari, e impara che cosa sia una corrente, perché la resistenza scalda, come si risolve un circuito con le leggi di Kirchhoff e che cosa facciano gli elettroni dentro un filo di rame.* Pianeta F-23, area «Elettromagnetismo e quanti». Voci: Ignacio Valdivia, ingegnere dei campi solari, che collega i pannelli in file e ne controlla le prestazioni; Aigerim Nurlanova, operatrice del reattore e della rete del borgo, che decide come distribuire l'energia nelle notti d'inverno e durante le eclissi; Ingvild Haugen, tecnica delle tute pressurizzate e dei loro impianti di riscaldamento; Pietro Sartori, studente che costruisce circuiti con pile, lampadine e resistori recuperati nei magazzini.
+
+Concetti: corrente elettrica e densità di corrente; velocità di deriva; equazione di continuità; legge di Ohm e resistenza; resistività e sua dipendenza dalla temperatura; resistori in serie e in parallelo; partitore di tensione; leggi di Kirchhoff; forza elettromotrice e resistenza interna; potenza ed effetto Joule; transitori RC; transitori RL; circuito RLC, impedenza e risonanza; modello di Drude; gas di Fermi di Sommerfeld; frequenza di plasma e profondità di pelle.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La corrente del borgo | Capitolo di campo | Base | 55 | 1596 | 185 | Borgo Marar |
+| 02 | Le file dei pannelli | Capitolo di campo | Applica | 55 | 1508 | 187 | Avamposto Tendu |
+| 03 | Il lampo del faro | Capitolo di campo | Approfondisci | 60 | 1524 | 175 | Faro Topa |
+| 04 | Il circuito delle piste | Analogia guidata | Base | 25 | 1295 | 187 | Cippo di Rinqua |
+| 05 | Tre curve nella serra | Esperimento sul campo | Applica | 40 | 1252 | 148 | Serre di Paora |
+| 06 | La lentezza degli elettroni | Stima di Fermi | Applica | 35 | 1185 | 172 | Miniera Moora |
+| 07 | Dagli urti alla legge di Ohm | Dimostrazione | Approfondisci | 45 | 1379 | 121 | Monolite Ulfen |
+| 08 | La corrente che si consuma | Errore del colono | Base | 25 | 1124 | 179 | Relitto Marra |
+| 09 | Il libro di Ohm | Storia di una scoperta | Base | 30 | 1286 | 158 | Osservatorio Seora |
+| 10 | Il ponte del termometro | Biografia di uno strumento | Applica | 35 | 1238 | 101 | Stazione meteorologica Orael |
+| 11 | I guanti riscaldati | Dialogo | Applica | 30 | 1149 | 129 | Serre di Marva |
+| 12 | La linea nelle stagioni | Lettura di dati | Applica | 35 | 1189 | 151 | Campo della prima spedizione |
+| 13 | La batteria che sembrava carica | Caso della colonia | Applica | 40 | 1191 | 154 | Avamposto Riar |
+| 14 | Quando Ohm si piega | Modello e limiti | Approfondisci | 40 | 1201 | 143 | Miniera Oraver |
+| 15 | La corrente che cerca il ghiaccio | Ponte fra discipline | Approfondisci | 40 | 1321 | 232 | Vena di Terpe |
+| 16 | Chi resta al buio | Scienza e società | Applica | 35 | 1193 | 183 | Camini di Rinsil |
+| 17 | Le parole dei circuiti | Glossario ragionato | Base | 25 | 873 | 47 | base delle stazioni |
+| 18 | Problemi di circuiti su F-23 | Banca di problemi | Applica | 90 | 737 | 574 | base delle stazioni |

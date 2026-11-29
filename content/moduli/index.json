@@ -15751,6 +15751,649 @@
      ]
     }
    ]
+  },
+  "physics-23": {
+   "indice": 47,
+   "titolo": "Circuiti e legge di Ohm",
+   "area": "Elettromagnetismo e quanti",
+   "pianeta": "F-23",
+   "colonia": "Borgo Marar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo e quasi senz'aria, lontano da una stella bianco-gialla, una colonia sepolta sotto la regolite vive dell'energia di un piccolo reattore e di distese di pannelli solari, e impara che cosa sia una corrente, perché la resistenza scalda, come si risolve un circuito con le leggi di Kirchhoff e che cosa facciano gli elettroni dentro un filo di rame.",
+    "filo": [
+     "La colonia Borgo Marar è un avamposto sigillato costruito in una pianura di regolite rossiccia, fra creste di dune, massi isolati e un monolite di granito che si alza solitario all'orizzonte. Gran parte del borgo sta sotto terra: i moduli abitativi sono sepolti sotto qualche metro di regolite, che li protegge dalle radiazioni e dal freddo, e in superficie restano le cupole geodetiche delle serre, alcune torri di moduli, i radiatori del reattore, le distese dei campi solari, l'impianto che estrae ossigeno e metalli dalla regolite, le piattaforme d'atterraggio e le antenne. Il pianeta è un poco più piccolo della Terra, con una gravità di 9,06 metri al secondo quadrato; il giorno dura 29,1 ore, l'anno circa 3,2 anni terrestri, e due lune passano di tanto in tanto davanti alla stella, oscurando i pannelli. La stella è più luminosa del Sole, ma il pianeta le gira così lontano che ne riceve appena il 64% della luce che la Terra riceve dal Sole. L'aria è sottilissima, circa 21 ettopascal, fatta per il 70% d'anidride carbonica e per il resto soprattutto d'azoto, e la temperatura media è di −33 gradi. A quella pressione i liquidi del corpo bollirebbero, e chi esce indossa una tuta pressurizzata e riscaldata.",
+     "I moduli di questo pianeta studiano le correnti e i circuiti. Partono dalla corrente e dalla densità di corrente, dalla velocità di deriva degli elettroni e dall'equazione di continuità che esprime la conservazione della carica in ogni punto. Introducono la legge di Ohm, la resistenza e la resistività con la sua dipendenza dalla temperatura, i resistori in serie e in parallelo, il partitore di tensione e le leggi di Kirchhoff, la forza elettromotrice e la resistenza interna dei generatori, la potenza e l'effetto Joule. Passano ai transitori dei circuiti con condensatori e induttori, al circuito RLC con la sua impedenza e la sua risonanza. Si chiudono con i modelli microscopici della conduzione: il modello di Drude, il gas di Fermi di Sommerfeld, la frequenza di plasma che spiega perché i metalli riflettono la luce e la profondità di pelle che confina le correnti rapide alla superficie dei conduttori.",
+     "Alcuni moduli raccontano come Georg Ohm trovò la sua legge contro il parere dei contemporanei e come un ponte di resistenze misura la temperatura della stazione meteorologica; altri seguono la colonia mentre stima la lentezza degli elettroni nel cavo del reattore, misura la resistenza della linea nelle stagioni del pianeta, indaga sulla batteria che sembrava carica e lasciò al buio un avamposto, cerca il ghiaccio sotto la regolite con la corrente e discute in consiglio chi debba restare senza energia quando la luce manca. Il percorso si conclude con un glossario commentato e con quindici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22241,
+   "autovalutazione": 3226,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-23/01-la-corrente-del-borgo.md",
+     "titolo": "La corrente del borgo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1596,
+     "autovalutazione": 185,
+     "esercizi": 5,
+     "sezioni": [
+      "nodo",
+      "corrente",
+      "densita",
+      "deriva",
+      "ohm",
+      "resistivita",
+      "strumenti",
+      "joule",
+      "tute",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Marar"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "velocità di deriva",
+      "legge di Ohm e resistenza",
+      "resistività e sua dipendenza dalla temperatura",
+      "potenza ed effetto Joule"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-23/02-le-file-dei-pannelli.md",
+     "titolo": "Le file dei pannelli",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1508,
+     "autovalutazione": 187,
+     "esercizi": 5,
+     "sezioni": [
+      "campi",
+      "serie",
+      "parallelo",
+      "partitore",
+      "interna",
+      "massima",
+      "kirchhoff",
+      "esempio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Avamposto Tendu"
+     },
+     "concetti": [
+      "resistori in serie e in parallelo",
+      "partitore di tensione",
+      "leggi di Kirchhoff",
+      "forza elettromotrice e resistenza interna",
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-23/03-il-lampo-del-faro.md",
+     "titolo": "Il lampo del faro",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1524,
+     "autovalutazione": 175,
+     "esercizi": 5,
+     "sezioni": [
+      "lanterna",
+      "carica",
+      "ritmo",
+      "meta",
+      "continuita",
+      "bobina",
+      "rlc",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Faro Topa"
+     },
+     "concetti": [
+      "transitori RC",
+      "transitori RL",
+      "circuito RLC, impedenza e risonanza",
+      "equazione di continuità",
+      "corrente elettrica e densità di corrente",
+      "leggi di Kirchhoff"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-23/04-il-circuito-delle-piste.md",
+     "titolo": "Il circuito delle piste",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1295,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "traffico",
+      "generatore",
+      "strade",
+      "serie",
+      "maglia",
+      "potenza",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Cippo di Rinqua"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "legge di Ohm e resistenza",
+      "resistori in serie e in parallelo",
+      "leggi di Kirchhoff",
+      "forza elettromotrice e resistenza interna",
+      "potenza ed effetto Joule"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-23/05-tre-curve-nella-serra.md",
+     "titolo": "Tre curve nella serra",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1252,
+     "autovalutazione": 148,
+     "esercizi": 4,
+     "sezioni": [
+      "bancone",
+      "resistore",
+      "lampadina",
+      "diodo",
+      "protezione",
+      "efficienza",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Serre di Paora"
+     },
+     "concetti": [
+      "legge di Ohm e resistenza",
+      "resistività e sua dipendenza dalla temperatura",
+      "potenza ed effetto Joule",
+      "corrente elettrica e densità di corrente"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-23/06-la-lentezza-degli-elettroni.md",
+     "titolo": "La lentezza degli elettroni",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1185,
+     "autovalutazione": 172,
+     "esercizi": 4,
+     "sezioni": [
+      "linea",
+      "densita",
+      "deriva",
+      "viaggio",
+      "segnale",
+      "carica",
+      "perdite",
+      "acqua",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Miniera Moora"
+     },
+     "concetti": [
+      "velocità di deriva",
+      "corrente elettrica e densità di corrente",
+      "resistività e sua dipendenza dalla temperatura",
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-23/07-dagli-urti-alla-legge-di-ohm.md",
+     "titolo": "Dagli urti alla legge di Ohm",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1379,
+     "autovalutazione": 121,
+     "esercizi": 4,
+     "sezioni": [
+      "monolite",
+      "drude",
+      "ohm",
+      "rame",
+      "sommerfeld",
+      "wiedemann",
+      "plasma",
+      "pelle",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Monolite Ulfen"
+     },
+     "concetti": [
+      "modello di Drude",
+      "gas di Fermi di Sommerfeld",
+      "frequenza di plasma e profondità di pelle",
+      "legge di Ohm e resistenza",
+      "velocità di deriva",
+      "potenza ed effetto Joule"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-23/08-la-corrente-che-si-consuma.md",
+     "titolo": "La corrente che si consuma",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1124,
+     "autovalutazione": 179,
+     "esercizi": 4,
+     "sezioni": [
+      "lampade",
+      "misura",
+      "perche",
+      "batteria",
+      "istante",
+      "origine",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Relitto Marra"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "leggi di Kirchhoff",
+      "resistori in serie e in parallelo",
+      "potenza ed effetto Joule",
+      "forza elettromotrice e resistenza interna"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-23/09-il-libro-di-ohm.md",
+     "titolo": "Il libro di Ohm",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1286,
+     "autovalutazione": 158,
+     "esercizi": 4,
+     "sezioni": [
+      "bilancia",
+      "pile",
+      "coppia",
+      "libro",
+      "riconoscimento",
+      "unita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Osservatorio Seora"
+     },
+     "concetti": [
+      "legge di Ohm e resistenza",
+      "forza elettromotrice e resistenza interna",
+      "leggi di Kirchhoff",
+      "resistività e sua dipendenza dalla temperatura",
+      "potenza ed effetto Joule"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-23/10-il-ponte-del-termometro.md",
+     "titolo": "Il ponte del termometro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1238,
+     "autovalutazione": 101,
+     "esercizi": 4,
+     "sezioni": [
+      "palo",
+      "platino",
+      "ponte",
+      "squilibrio",
+      "autoriscaldamento",
+      "fili",
+      "taratura",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Stazione meteorologica Orael"
+     },
+     "concetti": [
+      "resistività e sua dipendenza dalla temperatura",
+      "leggi di Kirchhoff",
+      "partitore di tensione",
+      "resistori in serie e in parallelo",
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-23/11-i-guanti-riscaldati.md",
+     "titolo": "I guanti riscaldati",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1149,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Serre di Marva"
+     },
+     "concetti": [
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza",
+      "resistori in serie e in parallelo",
+      "resistività e sua dipendenza dalla temperatura",
+      "forza elettromotrice e resistenza interna"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-23/12-la-linea-nelle-stagioni.md",
+     "titolo": "La linea nelle stagioni",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1189,
+     "autovalutazione": 151,
+     "esercizi": 4,
+     "sezioni": [
+      "registro",
+      "dati",
+      "stagione",
+      "coefficiente",
+      "scarto",
+      "riparazione",
+      "materiale",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "resistività e sua dipendenza dalla temperatura",
+      "legge di Ohm e resistenza",
+      "potenza ed effetto Joule",
+      "resistori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-23/13-la-batteria-che-sembrava-carica.md",
+     "titolo": "La batteria che sembrava carica",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1191,
+     "autovalutazione": 154,
+     "esercizi": 4,
+     "sezioni": [
+      "notte",
+      "morsetti",
+      "conto",
+      "potenza",
+      "circolo",
+      "preriscaldo",
+      "conclusioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Riar"
+     },
+     "concetti": [
+      "forza elettromotrice e resistenza interna",
+      "leggi di Kirchhoff",
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza",
+      "resistori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-23/14-quando-ohm-si-piega.md",
+     "titolo": "Quando Ohm si piega",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1201,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "quadro",
+      "termistori",
+      "superconduttori",
+      "nanofili",
+      "quanto",
+      "concentrato",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Oraver"
+     },
+     "concetti": [
+      "legge di Ohm e resistenza",
+      "modello di Drude",
+      "gas di Fermi di Sommerfeld",
+      "resistività e sua dipendenza dalla temperatura",
+      "frequenza di plasma e profondità di pelle",
+      "circuito RLC, impedenza e risonanza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-23/15-la-corrente-che-cerca-il-ghiaccio.md",
+     "titolo": "La corrente che cerca il ghiaccio",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1321,
+     "autovalutazione": 232,
+     "esercizi": 4,
+     "sezioni": [
+      "affioramento",
+      "firma",
+      "semisfera",
+      "wenner",
+      "rilievo",
+      "alternata",
+      "planetologia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 31,
+      "name": "Vena di Terpe"
+     },
+     "concetti": [
+      "resistività e sua dipendenza dalla temperatura",
+      "legge di Ohm e resistenza",
+      "corrente elettrica e densità di corrente",
+      "leggi di Kirchhoff",
+      "resistori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-23/16-chi-resta-al-buio.md",
+     "titolo": "Chi resta al buio",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1193,
+     "autovalutazione": 183,
+     "esercizi": 4,
+     "sezioni": [
+      "riunione",
+      "bilancio-potenze",
+      "posizioni",
+      "piano",
+      "automatico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Camini di Rinsil"
+     },
+     "concetti": [
+      "potenza ed effetto Joule",
+      "leggi di Kirchhoff",
+      "resistori in serie e in parallelo",
+      "forza elettromotrice e resistenza interna"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-23/17-le-parole-dei-circuiti.md",
+     "titolo": "Le parole dei circuiti",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 873,
+     "autovalutazione": 47,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "corrente",
+      "resistenza",
+      "circuiti",
+      "transitori",
+      "modelli",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "velocità di deriva",
+      "equazione di continuità",
+      "legge di Ohm e resistenza",
+      "resistività e sua dipendenza dalla temperatura",
+      "resistori in serie e in parallelo",
+      "partitore di tensione",
+      "leggi di Kirchhoff",
+      "forza elettromotrice e resistenza interna",
+      "potenza ed effetto Joule",
+      "transitori RC",
+      "transitori RL",
+      "circuito RLC, impedenza e risonanza",
+      "modello di Drude",
+      "gas di Fermi di Sommerfeld",
+      "frequenza di plasma e profondità di pelle"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-23/18-problemi.md",
+     "titolo": "Problemi di circuiti su F-23",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 737,
+     "autovalutazione": 574,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "velocità di deriva",
+      "legge di Ohm e resistenza",
+      "resistività e sua dipendenza dalla temperatura",
+      "resistori in serie e in parallelo",
+      "partitore di tensione",
+      "leggi di Kirchhoff",
+      "forza elettromotrice e resistenza interna",
+      "potenza ed effetto Joule",
+      "transitori RC",
+      "circuito RLC, impedenza e risonanza",
+      "modello di Drude",
+      "frequenza di plasma e profondità di pelle"
+     ]
+    }
+   ]
   }
  }
 }
