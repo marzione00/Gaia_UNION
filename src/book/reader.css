@@ -101,6 +101,21 @@
  .libro-chiudi-mobile,.libro-indice-mobile{display:inline-block}
  .libro-strumenti-mobile{display:flex;gap:8px;margin-bottom:16px}
 }
+/* Teaching modules of the planets (1.82.0): the list of a planet, one column, cards grouped by family. */
+.libro.moduli{grid-template-columns:minmax(0,1fr)}
+.moduli-intro{font:17px/1.62 Georgia,'Iowan Old Style',serif;color:#d6deea;margin:0 0 22px}
+.moduli-filtri{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.libro .moduli-filtri button{padding:6px 11px;font-size:13px}
+.libro .moduli-filtri button[aria-pressed="true"]{background:#24406a;border-color:#8ab8ff}
+.moduli-famiglia[hidden],.moduli-voce[hidden]{display:none}
+.moduli-elenco{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.moduli-voce{display:flex;gap:8px;align-items:stretch}
+.libro .moduli-apri{flex:1;display:grid;gap:4px;text-align:left;padding:12px 14px;background:#111b2d}
+.moduli-tipo{font:600 11.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#9fe0bf}
+.moduli-titolo{font:600 17px/1.35 Inter,system-ui,sans-serif;color:#f4f7fc}
+.moduli-luogo,.moduli-stato{font:400 13px/1.4 Inter,system-ui,sans-serif;color:#9aa6ba}
+.libro .moduli-vai{flex:0 0 auto;align-self:center;font-size:13px}
+@media (max-width:849px){.moduli-voce{flex-direction:column}.libro .moduli-vai{align-self:flex-start}.moduli-intro{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.libro-pagina{scroll-behavior:auto}.libro-indice{transition:none}}
 @media print{
  body>*:not(.libro){display:none!important}

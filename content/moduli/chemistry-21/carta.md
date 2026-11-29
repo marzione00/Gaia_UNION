@@ -1,0 +1,13 @@
+---
+angolo: Su un pianeta caldo e vulcanico, dove l'acqua sta a {{Tc|0}} gradi e l'aria contiene il {{co2p|1}}% di anidride carbonica, il pH di ogni acqua racconta da dove viene e che cosa ha incontrato.
+voci: Hana Rautio, chimica delle acque della colonia, che non si fida di un pH misurato senza la temperatura; Davide Orsini, tecnico degli impianti, che ragiona in tubi, pompe e chili di calce; Selin Arıkan, geologa delle sorgenti, che legge il travertino come un archivio; il bollettino della colonia, che registra i fatti della settimana
+concetti: acidi e basi secondo Arrhenius; acidi e basi secondo Brønsted e Lowry; coppie coniugate; acidi e basi di Lewis; autoionizzazione e prodotto ionico dell'acqua; dipendenza del prodotto ionico dalla temperatura; neutralità; pH e pOH; acidi e basi forti; acidi deboli e costante di acidità; basi deboli e costante di basicità; relazione fra Ka e Kb; acidi poliprotici e acido carbonico; legge di Henry; equilibri dei carbonati e precipitazione del calcare; sali che cambiano il pH; indicatori e intervallo di viraggio; misura del pH con l'elettrodo a vetro; neutralizzazione e stechiometria; diluizione e pH
+c-co2p: 100*co2
+c-pkw: 12.598+(Tc-80)*(12.417-12.598)/10
+c-pn: pkw/2
+---
+La colonia {{colonia}} sorge su un altopiano vulcanico. La superficie arriva in media a {{Tc|0}} gradi, la pressione è di circa {{pBar|2}} bar e l'atmosfera contiene il {{co2p|1}}% di anidride carbonica, più di cento volte la frazione terrestre. Intorno all'approdo affiorano sorgenti calde di due tipi molto diversi: acque limpide che depositano terrazze di travertino, e pozze fangose, acide, che sanno di zolfo. Poco lontano un lago di lava libera nell'aria anidride solforosa e acido cloridrico.
+
+In queste condizioni la chimica degli acidi e delle basi smette di essere una tabella da imparare a memoria. L'acqua pura a {{Tc|0}} gradi è neutra con un pH di circa {{pn|2}}; l'acqua che condensa dall'aria è acida per l'anidride carbonica disciolta; il calcare si deposita dove il gas sfugge dall'acqua. Ogni misura di pH, sul pianeta, richiede di dire a quale temperatura è stata fatta.
+
+I moduli partono dalle definizioni di acido e base e dal prodotto ionico dell'acqua, seguono l'anidride carbonica dall'aria alle sorgenti e alle terrazze, e arrivano ai problemi pratici della colonia: neutralizzare l'acqua di una miniera, scegliere un indicatore, tarare uno strumento. Alcuni raccontano la storia delle idee, da Arrhenius all'elettrodo a vetro; altri discutono errori, analogie e organismi che vivono a pH 2. Il percorso si chiude con una banca di dodici problemi divisi per livello.

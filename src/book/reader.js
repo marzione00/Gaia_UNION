@@ -26,13 +26,15 @@ function loadMathJax(base = 'vendor/mathjax/') {
 }
 
 export class BookReader {
-    constructor({ index, fetchText, onClose, onUnit, onRead, isRead = () => false, onSolved = null, isSolved = () => false, expeditionNote = () => '', unitInfo = () => null, top = () => 82 }) {
+    constructor({ index, fetchText, onClose, onUnit, onRead, isRead = () => false, onSolved = null, isSolved = () => false, expeditionNote = () => '', unitInfo = () => null, top = () => 82, labels = {} }) {
         Object.assign(this, { index, fetchText, onClose, onUnit, onRead, isRead, onSolved, isSolved, expeditionNote, unitInfo, top });
+        // Words of the buttons and of the region; the teaching modules of the planets (1.82.0) use their own.
+        this.labels = { close: 'Torna al pianeta', closeShort: 'Pianeta', region: 'Libro della galassia', ...labels };
         this.cache = new Map(); this.unit = null; this.visible = false;
         // Minimal DOMs (the Node application checks) may lack head, body or window events: the reader then stays inert.
         const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'src/book/reader.css'; (document.head || document.body)?.append?.(css);
         this.root = Object.assign(document.createElement('div'), { className: 'libro', hidden: true });
-        this.root.setAttribute?.('role', 'region'); this.root.setAttribute?.('aria-label', 'Libro della galassia');
+        this.root.setAttribute?.('role', 'region'); this.root.setAttribute?.('aria-label', this.labels.region);
         document.body?.append?.(this.root);
         this.root.addEventListener?.('click', e => this.click(e));
         this.root.addEventListener?.('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.onClose?.(); } });
@@ -60,7 +62,7 @@ export class BookReader {
             // first, then the page scrolls there again and the rest is typeset in the background.
             await this.typeset(section);
             if (section && this.unit === unit && this.section === section) this.scrollTo(section);
-        } catch (e) { this.root.innerHTML = `<div class="libro-pagina"><div class="libro-colonna"><h1>Capitolo non disponibile</h1><p>${escapeHtml(e.message)}</p><button data-azione="chiudi">Torna al pianeta</button></div></div>`; }
+        } catch (e) { this.root.innerHTML = `<div class="libro-pagina"><div class="libro-colonna"><h1>Capitolo non disponibile</h1><p>${escapeHtml(e.message)}</p><button data-azione="chiudi">${escapeHtml(this.labels.close)}</button></div></div>`; }
     }
     hide() { if (!this.visible) return; this.visible = false; this.unit = null; this.root.hidden = true; this.root.innerHTML = ''; this.observer?.disconnect(); this.figureObserver?.disconnect(); }
     missing(unit) {
@@ -74,9 +76,9 @@ export class BookReader {
         this.root.innerHTML = `
 <nav class="libro-indice" aria-label="Indice del capitolo"><h2>Indice del capitolo</h2><ol>${toc}</ol>
  <div class="libro-avanzamento"><span data-avanzamento></span><div class="libro-barra-progresso"><span data-barra></span></div></div>
- <div class="libro-azioni"><button data-azione="chiudi">Torna al pianeta</button><button data-azione="stampa">Stampa</button></div></nav>
+ <div class="libro-azioni"><button data-azione="chiudi">${escapeHtml(this.labels.close)}</button><button data-azione="stampa">Stampa</button></div></nav>
 <main class="libro-pagina" tabindex="-1"><div class="libro-colonna">
- <div class="libro-strumenti-mobile"><button class="libro-indice-mobile" data-azione="indice">Indice</button><button class="libro-chiudi-mobile" data-azione="chiudi">Pianeta</button></div>
+ <div class="libro-strumenti-mobile"><button class="libro-indice-mobile" data-azione="indice">Indice</button><button class="libro-chiudi-mobile" data-azione="chiudi">${escapeHtml(this.labels.closeShort)}</button></div>
  <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml(ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo">${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}
  <p class="libro-dati">${sections.length} sezioni · ${ch.figures.length} figure · ${ch.exercises.length} esercizi · circa ${ch.words.toLocaleString('it-IT')} parole, ${minutes} minuti di lettura${ch.meta.fonte ? ' · ' + escapeHtml(ch.meta.fonte) : ''}</p></header>
  <article class="libro-capitolo">${ch.html}</article>

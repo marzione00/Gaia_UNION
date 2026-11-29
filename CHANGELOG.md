@@ -1,3 +1,11 @@
+# 1.82.0: moduli didattici nei pianeti, struttura e pilota
+
+- Prima versione del programma dei moduli didattici. Quattro pianeti pilota, uno per disciplina, hanno 18 moduli ciascuno: «Esponenziali e logaritmi» (pianeta 6), «Oscillazioni armoniche» (41), «Acidi, basi e pH» (71) e «Marte: acqua e abitabilità passata» (101). In tutto 72 moduli e 91 882 parole, di cui 14 040 negli esercizi e nelle domande di autovalutazione (15%), con 223 esercizi risolti.
+- Ogni pianeta ha tre capitoli di campo, una banca di problemi su tre livelli e moduli di 16 tipi diversi; nei quattro pianeti compaiono tutti i 24 tipi delle sei famiglie: spiegare, calcolare, osservare e misurare, ragionare, raccontare, applicare e collegare. Ogni pianeta ha voci, luoghi e problemi propri, e nessuna frase si ripete fra due pianeti.
+- I numeri dei moduli vengono dalla carta del pianeta: nell'intestazione di ogni modulo i calcoli usano gravità, pressione, temperatura, flusso, giorno e anno del pianeta, e il testo li scrive con i segnaposto. Fra gli esempi, il pH neutro a 87 °C su C-21, l'acqua che bolle e congela nel vuoto su B-26, l'altezza di scala dell'atmosfera su ECHO-06.
+- Ogni modulo sta in un luogo della zona: la colonia, un sito, un luogo raro, un luogo minore o la base delle stazioni. Sulla superficie il pulsante MODULI DEL PIANETA apre l'elenco, con filtri per famiglia e per livello e segno dei moduli letti; durante l'esplorazione lo apre il pulsante MODULI, e «Vai al luogo» seleziona il luogo di un modulo; la scheda di un luogo con un modulo ha il pulsante MODULO. Il modulo si legge nel lettore del libro, con formule, esercizi da segnare come risolti e rimandi ai paragrafi del libro.
+- Nuovi `src/moduli/moduli.js`, `src/moduli/vista.js`, `content/moduli/`, `scripts/moduli.mjs`, `docs/GUIDA_MODULI.md`, `docs/MODULI.md` e `tests/moduli.test.mjs`. Descrizione in `docs/GRAPHICS.md`, sezione «Moduli didattici nei pianeti».
+
 # 1.81.0: niente scatti all'arrivo
 
 - La superficie di un pianeta si prepara in un worker del browser mentre sullo schermo c'è la sua orbita: all'atterraggio il thread principale si ferma in mediana 52 ms invece di 574, nella misura su 13 pianeti.

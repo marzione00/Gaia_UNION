@@ -1,6 +1,6 @@
 {
-  "version": "1.81.0",
-  "passed": 317,
+  "version": "1.82.0",
+  "passed": 322,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1637,14 +1637,44 @@
     {
       "path": "src/book/reader.js",
       "status": 200,
-      "bytes": 15380,
+      "bytes": 15681,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/reader.css",
       "status": 200,
-      "bytes": 9976,
+      "bytes": 11220,
       "type": "text/css; charset=utf-8"
+    },
+    {
+      "path": "src/moduli/moduli.js",
+      "status": 200,
+      "bytes": 17172,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/moduli/vista.js",
+      "status": 200,
+      "bytes": 8762,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "content/moduli/index.json",
+      "status": 200,
+      "bytes": 63053,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "content/moduli/chemistry-21/01-neutro-a-caldo.md",
+      "status": 200,
+      "bytes": 14483,
+      "type": "text/markdown; charset=utf-8"
+    },
+    {
+      "path": "content/moduli/biology-26/18-problemi.md",
+      "status": 200,
+      "bytes": 7066,
+      "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "vendor/mathjax/tex-svg.js",
@@ -1721,7 +1751,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 275695,
+      "bytes": 279669,
       "type": "text/javascript; charset=utf-8"
     },
     {

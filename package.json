@@ -1,6 +1,6 @@
 {
   "name": "gaia-beyond-knowledge",
-  "version": "1.81.0",
+  "version": "1.82.0",
   "private": true,
   "type": "module",
   "description": "Atlante scientifico WebGL 2 con matematica, ricerca planetaria e Daisyworld",
@@ -14,7 +14,9 @@
     "test:curriculum": "node --test tests/curriculum*.test.mjs",
     "test:integration": "node tools/qa_application_curriculum.mjs",
     "qa:curriculum": "node tools/capture_curriculum.mjs",
-    "test:atlas": "node --test tests/atlas.test.mjs"
+    "test:atlas": "node --test tests/atlas.test.mjs",
+    "moduli": "node scripts/moduli.mjs",
+    "test:moduli": "node --test tests/moduli.test.mjs"
   },
   "engines": {
     "node": ">=22"
