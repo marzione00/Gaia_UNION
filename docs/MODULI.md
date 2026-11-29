@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 12 pianeti hanno i loro moduli: 216 moduli di 24 tipi, 269.652 parole, di cui 38.957 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 13 pianeti hanno i loro moduli: 234 moduli di 24 tipi, 291.837 parole, di cui 42.122 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -17,6 +17,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.143 | 15% | 55 | 700 |
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
+| 34. Quantità di moto e urti | 18 | 16 | 6 | 22.185 | 14% | 56 | 740 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -315,6 +316,33 @@ Concetti: lavoro di una forza costante; lavoro come prodotto scalare; lavoro di 
 | 16 | I consumi nascosti | Scienza e società | Approfondisci | 40 | 1225 | 193 | Avamposto Verne |
 | 17 | L'energia come un conto | Analogia guidata | Base | 25 | 1035 | 151 | base delle stazioni |
 | 18 | Problemi di lavoro ed energia su F-08 | Banca di problemi | Applica | 90 | 761 | 684 | base delle stazioni |
+
+## 34. Quantità di moto e urti
+
+*Su un pianeta pesante, con una gravità di un quinto maggiore di quella terrestre, un arcipelago di isole basse è collegato da chiatte, canoe e razzi meteorologici: la colonia impara a seguire la quantità di moto negli urti degli attracchi, nei rimbalzi sulla roccia, nelle spinte delle pagaie e nei getti dei razzi, e a distinguere ciò che un urto conserva da ciò che trasforma.* Pianeta F-09, area «Forze ed energia». Voci: Teodora Lungu, ingegnera dei moli del porto, che progetta paraurti, agganci e reti di sicurezza; Pavel Novák, responsabile dei razzi sonda della stazione meteorologica; Saluu, navigatrice del villaggio sull'isola vicina, che guida le canoe nello stretto fra le isole; Yara Costa, studentessa della colonia, che fa urtare carrelli su una rotaia e misura rimbalzi; il registro del porto, dove ogni attracco è annotato con la sua velocità.
+
+Concetti: quantità di moto; impulso di una forza; teorema dell'impulso; forza media in un urto; conservazione della quantità di moto; sistemi isolati e forze esterne; centro di massa; moto del centro di massa; urti elastici; urti anelastici; urti completamente anelastici; coefficiente di restituzione; energia cinetica negli urti; urti in due dimensioni; pendolo balistico; rinculo e propulsione; equazione del razzo; sistemi a massa variabile.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Quanto spinge un urto | Capitolo di campo | Base | 50 | 1730 | 193 | Porto Marra |
+| 02 | La quantità di moto che resta | Capitolo di campo | Applica | 55 | 1613 | 224 | Avamposto Calo |
+| 03 | Urti, energia e razzi | Capitolo di campo | Approfondisci | 55 | 1925 | 152 | Stazione meteorologica Orara |
+| 04 | Carrelli sulla rotaia | Laboratorio rapido | Base | 40 | 1096 | 90 | Trivella di Giqua |
+| 05 | Rimbalzi sul travertino | Esperimento sul campo | Applica | 40 | 1130 | 80 | Terrazze di Giza |
+| 06 | Quanto spinge la pioggia | Stima di Fermi | Applica | 30 | 1098 | 132 | Serre di Arli |
+| 07 | Le formule dell'urto elastico | Dimostrazione | Approfondisci | 40 | 1097 | 157 | Sorgente Minor |
+| 08 | L'energia che doveva conservarsi | Errore del colono | Base | 25 | 1016 | 99 | Relitto Pato |
+| 09 | Le leggi degli urti | Storia di una scoperta | Base | 30 | 1202 | 144 | Cippo di Saal |
+| 10 | Il pendolo balistico | Biografia di uno strumento | Applica | 35 | 1102 | 72 | Arco di Osgi |
+| 11 | La canoa nello stretto | Dialogo | Applica | 30 | 1191 | 135 | Villaggio di Hatalok |
+| 12 | Gli agganci dei vagoni | Lettura di dati | Applica | 35 | 1117 | 94 | Miniera Lose |
+| 13 | Le reti del cantiere | Caso della colonia | Applica | 45 | 1178 | 91 | Avamposto Marra |
+| 14 | Fin dove vale mv | Modello e limiti | Approfondisci | 40 | 1143 | 94 | Sonda Riora |
+| 15 | Urti e corpo umano | Ponte fra discipline | Approfondisci | 40 | 1259 | 135 | Campo della prima spedizione |
+| 16 | Detriti in orbita | Scienza e società | Approfondisci | 40 | 1417 | 280 | Osservatorio Lodu |
+| 17 | La quantità di moto in una pagina | Sintesi | Base | 20 | 1050 | 232 | base delle stazioni |
+| 18 | Problemi di urti su F-09 | Banca di problemi | Applica | 90 | 821 | 761 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 
