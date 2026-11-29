@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 15 pianeti hanno i loro moduli: 270 moduli di 24 tipi, 336.459 parole, di cui 48.110 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 16 pianeti hanno i loro moduli: 288 moduli di 24 tipi, 358.798 parole, di cui 51.130 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -18,8 +18,9 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
 | 34. Quantità di moto e urti | 18 | 16 | 6 | 22.185 | 14% | 56 | 740 |
-| 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.301 | 14% | 65 | 785 |
+| 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.304 | 14% | 65 | 785 |
 | 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
+| 37. Gravitazione | 18 | 16 | 6 | 22.336 | 14% | 67 | 785 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -369,7 +370,7 @@ Concetti: posizione e velocità angolare; accelerazione angolare; relazione fra 
 | 13 | Un volano per l'avamposto | Caso della colonia | Applica | 45 | 1288 | 129 | Avamposto Duca |
 | 14 | Fin dove vale il corpo rigido | Modello e limiti | Approfondisci | 45 | 1141 | 143 | Sonda Nedu |
 | 15 | Girare da vivi | Ponte fra discipline | Approfondisci | 40 | 1076 | 157 | Arco di Tonfen |
-| 16 | Il tempo della colonia | Scienza e società | Approfondisci | 45 | 1273 | 167 | Campo della prima spedizione |
+| 16 | Il tempo della colonia | Scienza e società | Approfondisci | 45 | 1276 | 167 | Campo della prima spedizione |
 | 17 | Le parole della rotazione | Glossario ragionato | Base | 25 | 1004 | 81 | base delle stazioni |
 | 18 | Problemi di rotazione su F-10 | Banca di problemi | Applica | 90 | 824 | 753 | base delle stazioni |
 
@@ -399,6 +400,33 @@ Concetti: momento di una forza; braccio e retta d'azione; momento come prodotto 
 | 16 | Leve di carne e di legno | Ponte fra discipline | Approfondisci | 40 | 1309 | 77 | Foresta pietrificata di Leros |
 | 17 | L'equilibrio in una pagina | Sintesi | Base | 20 | 974 | 103 | base delle stazioni |
 | 18 | Problemi di equilibrio su F-11 | Banca di problemi | Applica | 90 | 1013 | 941 | base delle stazioni |
+
+## 37. Gravitazione
+
+*Su un arcipelago battuto da maree regolari, sotto una luna che ogni tanto oscura la stella, la colonia misura la gravità delle sue isole, pesa il proprio pianeta e la propria stella e impara dal villaggio vicino a leggere il ritmo delle acque: scopre che la forza che fa cadere un sasso è la stessa che tiene la luna in cielo e solleva il mare.* Pianeta F-12, area «Rotazioni e gravità». Voci: Lucía Ferreyra, geofisica della colonia, che percorre le isole con un gravimetro e cerca sotto terra le masse nascoste; Bao Tran, astronomo dell'osservatorio delle eclissi, che calcola orbite, maree e date; Ilunei, che al villaggio dell'isola maggiore custodisce il calendario delle maree e delle eclissi; Mateus Ribeiro, studente che costruisce una bilancia di torsione per misurare l'attrazione fra due sfere.
+
+Concetti: legge di gravitazione universale; costante di gravitazione; sovrapposizione dei campi; campo gravitazionale; massa e peso; massa inerziale e massa gravitazionale; teorema dei gusci; gravità superficiale; variazione del campo con la quota; campo all'interno di un pianeta; potenziale gravitazionale; energia potenziale gravitazionale; velocità di fuga; maree; principio di equivalenza; limiti della gravitazione newtoniana.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La legge di gravitazione | Capitolo di campo | Base | 50 | 1787 | 108 | Nuova Marorari |
+| 02 | Il campo nel pozzo della miniera | Capitolo di campo | Applica | 55 | 1559 | 123 | Miniera Caar |
+| 03 | L'energia della gravità | Capitolo di campo | Approfondisci | 60 | 1558 | 121 | Avamposto Valo |
+| 04 | La lampada e il pianeta | Analogia guidata | Base | 30 | 1214 | 145 | Faro Nesol |
+| 05 | Il pendolo del campo | Laboratorio rapido | Base | 40 | 1097 | 151 | Trivella di Lerter |
+| 06 | Pesare la stella | Stima di Fermi | Applica | 40 | 1130 | 83 | Stazione meteorologica Rara |
+| 07 | Dal campo all'energia | Dimostrazione | Approfondisci | 45 | 1143 | 144 | Arco di Corton |
+| 08 | La gravità che sembrava sparita | Errore del colono | Base | 30 | 1053 | 172 | Relitto Sedu |
+| 09 | La bilancia nella grotta | Storia di una scoperta | Base | 35 | 1312 | 146 | Grotta di Giton |
+| 10 | Il gravimetro | Biografia di uno strumento | Applica | 40 | 1185 | 149 | Osservatorio Vato |
+| 11 | Il calendario delle maree | Dialogo | Applica | 30 | 1219 | 168 | Villaggio di Yarulu |
+| 12 | I cippi della montagna | Lettura di dati | Applica | 40 | 1117 | 133 | Cippo di Fenmi |
+| 13 | Da dove lanciare | Caso della colonia | Applica | 45 | 1256 | 121 | Avamposto Isis |
+| 14 | Fin dove arriva Newton | Modello e limiti | Approfondisci | 45 | 1283 | 115 | Sonda Pava |
+| 15 | Orologi di pietra | Ponte fra discipline | Approfondisci | 40 | 1303 | 126 | Stromatoliti di Osqua |
+| 16 | Chi sorveglia il cielo | Scienza e società | Approfondisci | 45 | 1185 | 145 | Campo della prima spedizione |
+| 17 | Le parole della gravità | Glossario ragionato | Base | 25 | 1052 | 154 | base delle stazioni |
+| 18 | Problemi di gravitazione su F-12 | Banca di problemi | Applica | 90 | 883 | 716 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 

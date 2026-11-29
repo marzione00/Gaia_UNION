@@ -53,7 +53,7 @@ Sulla Terra il problema si è presentato davvero con Marte, il cui giorno dura 2
 
 ## Una questione di fisica {#fisica}
 
-Ravi aggiunge al dossier un paragrafo sulla fisica. Il giorno del pianeta dipende dal suo momento angolare, che soltanto le maree della stella intaccano, e lentissimamente, e dal suo momento d'inerzia, che cambia di pochissimo: la rotazione è stabile per secoli. Se gli orologi seguissero il pianeta, prima o poi anche la colonia dovrebbe misurare con precisione le piccole irregolarità della rotazione, dovute ai venti, alle maree e ai movimenti dell'interno, e decidere se correggerle con secondi intercalari, come la Terra ha fatto per cinquant'anni prima di rinunciarvi.
+Ravi aggiunge al dossier un paragrafo sulla fisica. Il giorno del pianeta dipende dal suo momento angolare, che soltanto le maree delle lune e della stella intaccano, e lentissimamente, e dal suo momento d'inerzia, che cambia di pochissimo: la rotazione è stabile per secoli. Se gli orologi seguissero il pianeta, prima o poi anche la colonia dovrebbe misurare con precisione le piccole irregolarità della rotazione, dovute ai venti, alle maree e ai movimenti dell'interno, e decidere se correggerle con secondi intercalari, come la Terra ha fatto per cinquant'anni prima di rinunciarvi.
 
 ## La discussione {#discussione}
 
