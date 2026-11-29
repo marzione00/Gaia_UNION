@@ -10115,6 +10115,635 @@
     }
    ]
   },
+  "physics-14": {
+   "indice": 38,
+   "titolo": "Fluidi e pressione",
+   "area": "Fluidi, oscillazioni e onde",
+   "pianeta": "F-14",
+   "colonia": "Porto Arlone",
+   "villaggio": "Villaggio di Noqeti",
+   "carta": {
+    "angolo": "Su un pianeta un poco più piccolo della Terra, con un mare tiepido e un'aria densa fatta per due terzi di anidride carbonica, la colonia costruita attorno a un porto impara a misurare la pressione dell'aria e dell'acqua, a sollevare carichi con l'olio e a far scorrere i fluidi nei tubi, nei canali e nei vasi sanguigni.",
+    "filo": [
+     "La colonia Porto Arlone sorge alla foce di un fiume, attorno a un porto riparato da una lunga barra di sabbia, su un pianeta un poco più piccolo della Terra: il raggio è di circa 5664 chilometri e la gravità vale 8,72 metri al secondo quadrato. Il giorno dura 16,6 ore, l'anno circa 1,72 anni terrestri, e nessuna luna attraversa il cielo. L'aria preme sul suolo con circa 1,10 bar, a una temperatura media di 24 gradi, ma contiene il 67% di anidride carbonica: è più densa di quella terrestre, circa 1,73 chilogrammi per metro cubo, ed è irrespirabile, e i coloni la attraversano con un respiratore. Gli edifici della colonia sono cresciuti da biomassa locale, e un villaggio vicino vive di pesca nella laguna.",
+     "I moduli di questo pianeta studiano i fluidi. Partono dalla pressione come forza distribuita su una superficie, ricavano la legge di Stevino e la differenza fra pressione assoluta e relativa, e spiegano i vasi comunicanti, i manometri e i barometri; su questo pianeta un barometro ad acqua è alto circa 12,6 metri. Passano al principio di Pascal e alle macchine idrauliche, poi ai fluidi in moto: la portata e l'equazione di continuità, l'equazione di Bernoulli, l'effetto Venturi e la velocità di efflusso da un serbatoio. Si chiudono con la viscosità, il numero di Reynolds e la distinzione fra moto laminare e turbolento, che segnano i limiti del fluido ideale.",
+     "Alcuni moduli raccontano come Torricelli, Pascal e il cognato di Pascal pesarono l'aria salendo su una montagna e come un tubo inventato per misurare la corrente della Senna sia diventato lo strumento che dà la velocità agli aerei; altri seguono la colonia mentre misura la pressione sotto la barra del porto, svuota con le pompe una miniera allagata, indaga sulla cisterna di un avamposto abbandonato e discute con il villaggio la costruzione di una diga sul fiume. Concludono il percorso un glossario ragionato e quindici problemi divisi in tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22327,
+   "autovalutazione": 3000,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-14/01-il-peso-di-un-fluido.md",
+     "titolo": "Il peso di un fluido",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 2148,
+     "autovalutazione": 191,
+     "esercizi": 4,
+     "sezioni": [
+      "barra",
+      "pressione",
+      "fluido",
+      "stevino",
+      "relativa",
+      "vasi",
+      "aria",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Arlone"
+     },
+     "concetti": [
+      "pressione",
+      "legge di Stevino",
+      "pressione assoluta e relativa",
+      "vasi comunicanti",
+      "pressione atmosferica",
+      "manometri e barometri"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-14/02-un-oceano-d-aria.md",
+     "titolo": "Un oceano d'aria",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 2114,
+     "autovalutazione": 241,
+     "esercizi": 4,
+     "sezioni": [
+      "stazione",
+      "peso",
+      "quanto",
+      "quota",
+      "tempo",
+      "manometri",
+      "pascal",
+      "macchine",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Stazione meteorologica Sera"
+     },
+     "concetti": [
+      "pressione atmosferica",
+      "manometri e barometri",
+      "legge di Stevino",
+      "pressione assoluta e relativa",
+      "principio di Pascal",
+      "macchine idrauliche"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-14/03-fluidi-in-moto.md",
+     "titolo": "Fluidi in moto",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 2266,
+     "autovalutazione": 230,
+     "esercizi": 4,
+     "sezioni": [
+      "condotta",
+      "portata",
+      "continuita",
+      "bernoulli",
+      "venturi",
+      "efflusso",
+      "viscosita",
+      "reynolds",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Avamposto Arra"
+     },
+     "concetti": [
+      "portata ed equazione di continuità",
+      "equazione di Bernoulli",
+      "effetto Venturi",
+      "velocità di efflusso",
+      "viscosità",
+      "numero di Reynolds",
+      "moto laminare e turbolento",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-14/04-la-grandine-sul-faro.md",
+     "titolo": "La grandine sul faro",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1044,
+     "autovalutazione": 133,
+     "esercizi": 2,
+     "sezioni": [
+      "faro",
+      "chicchi",
+      "bernoulli",
+      "spiega",
+      "limiti",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 20,
+      "name": "Faro di Daler"
+     },
+     "concetti": [
+      "pressione",
+      "pressione atmosferica",
+      "pressione assoluta e relativa",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-14/05-il-bidone-alla-sorgente.md",
+     "titolo": "Il bidone alla sorgente",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1127,
+     "autovalutazione": 124,
+     "esercizi": 3,
+     "sezioni": [
+      "sorgente",
+      "dispositivo",
+      "previsione",
+      "misure",
+      "analisi",
+      "terra",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Sorgente Rinsil"
+     },
+     "concetti": [
+      "velocità di efflusso",
+      "equazione di Bernoulli",
+      "portata ed equazione di continuità",
+      "legge di Stevino",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-14/06-la-miniera-allagata.md",
+     "titolo": "La miniera allagata",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1024,
+     "autovalutazione": 92,
+     "esercizi": 2,
+     "sezioni": [
+      "piena",
+      "quanta",
+      "aspirazione",
+      "pressione",
+      "energia",
+      "porta",
+      "incertezze",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Miniera Caar"
+     },
+     "concetti": [
+      "legge di Stevino",
+      "pressione assoluta e relativa",
+      "manometri e barometri",
+      "pressione atmosferica",
+      "viscosità",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-14/07-bernoulli-dal-lavoro.md",
+     "titolo": "Bernoulli dal lavoro",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1085,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "vento",
+      "ipotesi",
+      "tratto",
+      "lavoro",
+      "casi",
+      "esclude",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Camini di Silpe"
+     },
+     "concetti": [
+      "equazione di Bernoulli",
+      "portata ed equazione di continuità",
+      "legge di Stevino",
+      "velocità di efflusso",
+      "effetto Venturi",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-14/08-il-tubo-che-affondo-la-chiatta.md",
+     "titolo": "Il tubo che affondò la chiatta",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1034,
+     "autovalutazione": 146,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "accadde",
+      "ragionamento",
+      "errore",
+      "paradosso",
+      "famiglia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Relitto Mova"
+     },
+     "concetti": [
+      "legge di Stevino",
+      "pressione",
+      "principio di Pascal",
+      "vasi comunicanti",
+      "pressione assoluta e relativa"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-14/09-l-aria-sulla-montagna.md",
+     "titolo": "L'aria sulla montagna",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1001,
+     "autovalutazione": 108,
+     "esercizi": 2,
+     "sezioni": [
+      "monolite",
+      "vuoto",
+      "esperienza",
+      "bottiglia",
+      "pesante",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Monolite Norton"
+     },
+     "concetti": [
+      "pressione atmosferica",
+      "manometri e barometri",
+      "legge di Stevino",
+      "pressione assoluta e relativa"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-14/10-il-tubo-di-pitot.md",
+     "titolo": "Il tubo di Pitot",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1058,
+     "autovalutazione": 83,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "pitot",
+      "aria",
+      "densita",
+      "registro",
+      "misura",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Sonda Liar"
+     },
+     "concetti": [
+      "equazione di Bernoulli",
+      "effetto Venturi",
+      "manometri e barometri",
+      "pressione assoluta e relativa",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-14/11-l-ultima-fila-delle-serre.md",
+     "titolo": "L'ultima fila delle serre",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1024,
+     "autovalutazione": 64,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Nene"
+     },
+     "concetti": [
+      "portata ed equazione di continuità",
+      "viscosità",
+      "numero di Reynolds",
+      "moto laminare e turbolento",
+      "equazione di Bernoulli",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-14/12-la-strada-dell-osservatorio.md",
+     "titolo": "La strada dell'osservatorio",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 838,
+     "autovalutazione": 77,
+     "esercizi": 2,
+     "sezioni": [
+      "strada",
+      "tabella",
+      "prima",
+      "logaritmo",
+      "composizione",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Osservatorio Lira"
+     },
+     "concetti": [
+      "pressione atmosferica",
+      "manometri e barometri",
+      "legge di Stevino",
+      "pressione assoluta e relativa"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-14/13-la-cisterna-di-moar.md",
+     "titolo": "La cisterna di Moar",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1111,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "caso",
+      "sintomi",
+      "basso",
+      "alto",
+      "ariete",
+      "soluzioni",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Avamposto Moar"
+     },
+     "concetti": [
+      "legge di Stevino",
+      "vasi comunicanti",
+      "pressione assoluta e relativa",
+      "equazione di Bernoulli",
+      "viscosità",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-14/14-fin-dove-vale-il-fluido-ideale.md",
+     "titolo": "Fin dove vale il fluido ideale",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1193,
+     "autovalutazione": 142,
+     "esercizi": 2,
+     "sezioni": [
+      "registro",
+      "attrito",
+      "compressione",
+      "cavitazione",
+      "superfici",
+      "strani",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "limiti del fluido ideale",
+      "equazione di Bernoulli",
+      "viscosità",
+      "numero di Reynolds",
+      "moto laminare e turbolento",
+      "pressione assoluta e relativa"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-14/15-il-cuore-e-la-gravita.md",
+     "titolo": "Il cuore e la gravità",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1105,
+     "autovalutazione": 111,
+     "esercizi": 2,
+     "sezioni": [
+      "scheletro",
+      "hales",
+      "corpo",
+      "pompa",
+      "collo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 5,
+      "name": "Scheletro di Daler"
+     },
+     "concetti": [
+      "legge di Stevino",
+      "manometri e barometri",
+      "pressione assoluta e relativa",
+      "viscosità",
+      "portata ed equazione di continuità",
+      "vasi comunicanti"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-14/16-la-diga-sul-fiume.md",
+     "titolo": "La diga sul fiume",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1105,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "proposta",
+      "spinta",
+      "energia",
+      "sedimenti",
+      "rischio",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Noqeti"
+     },
+     "concetti": [
+      "legge di Stevino",
+      "pressione",
+      "portata ed equazione di continuità",
+      "equazione di Bernoulli",
+      "vasi comunicanti",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-14/17-le-parole-dei-fluidi.md",
+     "titolo": "Le parole dei fluidi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1202,
+     "autovalutazione": 135,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "pressione",
+      "quiete",
+      "strumenti",
+      "moto",
+      "limiti",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "pressione",
+      "legge di Stevino",
+      "pressione assoluta e relativa",
+      "vasi comunicanti",
+      "manometri e barometri",
+      "pressione atmosferica",
+      "principio di Pascal",
+      "macchine idrauliche",
+      "viscosità",
+      "numero di Reynolds",
+      "moto laminare e turbolento",
+      "portata ed equazione di continuità",
+      "equazione di Bernoulli",
+      "effetto Venturi",
+      "velocità di efflusso",
+      "limiti del fluido ideale"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-14/18-problemi.md",
+     "titolo": "Problemi di fluidi su F-14",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 848,
+     "autovalutazione": 665,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "pressione",
+      "legge di Stevino",
+      "pressione assoluta e relativa",
+      "manometri e barometri",
+      "pressione atmosferica",
+      "principio di Pascal",
+      "macchine idrauliche",
+      "portata ed equazione di continuità",
+      "equazione di Bernoulli",
+      "effetto Venturi",
+      "velocità di efflusso",
+      "numero di Reynolds",
+      "viscosità"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",

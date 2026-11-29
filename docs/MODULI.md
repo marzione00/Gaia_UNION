@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 17 pianeti hanno i loro moduli: 306 moduli di 24 tipi, 381.158 parole, di cui 54.426 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 18 pianeti hanno i loro moduli: 324 moduli di 24 tipi, 403.485 parole, di cui 57.426 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -22,6 +22,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
 | 37. Gravitazione | 18 | 16 | 6 | 22.336 | 14% | 67 | 785 |
 | 38. Orbite circolari | 18 | 16 | 6 | 22.360 | 15% | 65 | 765 |
+| 39. Fluidi e pressione | 18 | 16 | 6 | 22.327 | 13% | 58 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -455,6 +456,33 @@ Concetti: orbita come caduta continua; velocità orbitale circolare; periodo orb
 | 16 | Di chi è il cielo | Scienza e società | Approfondisci | 35 | 1320 | 170 | Miniera Oraca |
 | 17 | Le parole delle orbite | Glossario ragionato | Base | 25 | 1333 | 129 | base delle stazioni |
 | 18 | Problemi di orbite su F-13 | Banca di problemi | Applica | 90 | 926 | 781 | base delle stazioni |
+
+## 39. Fluidi e pressione
+
+*Su un pianeta un poco più piccolo della Terra, con un mare tiepido e un'aria densa fatta per due terzi di anidride carbonica, la colonia costruita attorno a un porto impara a misurare la pressione dell'aria e dell'acqua, a sollevare carichi con l'olio e a far scorrere i fluidi nei tubi, nei canali e nei vasi sanguigni.* Pianeta F-14, area «Fluidi, oscillazioni e onde». Voci: Lieke Vermeulen, ingegnera idraulica del porto, che progetta condotte, pompe e chiuse e non si fida di un tubo finché non l'ha messo in pressione; Haruto Mori, palombaro del porto, che sente la pressione dell'acqua nelle orecchie prima di leggerla sul manometro; Nadia Bensaïd, medica della colonia, che misura la pressione del sangue e segue i polmoni dei coloni che lavorano all'aperto con i respiratori; Senu, pescatrice del villaggio vicino, che conosce le correnti della laguna e le piene del fiume; Jonah Petrakis, studente che costruisce barometri ad acqua e tubi di Venturi con bottiglie e cannucce.
+
+Concetti: pressione; legge di Stevino; pressione assoluta e relativa; vasi comunicanti; manometri e barometri; pressione atmosferica; principio di Pascal; macchine idrauliche; viscosità; numero di Reynolds; moto laminare e turbolento; portata ed equazione di continuità; equazione di Bernoulli; effetto Venturi; velocità di efflusso; limiti del fluido ideale.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il peso di un fluido | Capitolo di campo | Base | 55 | 2148 | 191 | Porto Arlone |
+| 02 | Un oceano d'aria | Capitolo di campo | Applica | 55 | 2114 | 241 | Stazione meteorologica Sera |
+| 03 | Fluidi in moto | Capitolo di campo | Approfondisci | 60 | 2266 | 230 | Avamposto Arra |
+| 04 | La grandine sul faro | Analogia guidata | Base | 30 | 1044 | 133 | Faro di Daler |
+| 05 | Il bidone alla sorgente | Esperimento sul campo | Applica | 45 | 1127 | 124 | Sorgente Rinsil |
+| 06 | La miniera allagata | Stima di Fermi | Applica | 40 | 1024 | 92 | Miniera Caar |
+| 07 | Bernoulli dal lavoro | Dimostrazione | Approfondisci | 40 | 1085 | 177 | Camini di Silpe |
+| 08 | Il tubo che affondò la chiatta | Errore del colono | Base | 30 | 1034 | 146 | Relitto Mova |
+| 09 | L'aria sulla montagna | Storia di una scoperta | Base | 35 | 1001 | 108 | Monolite Norton |
+| 10 | Il tubo di Pitot | Biografia di uno strumento | Applica | 35 | 1058 | 83 | Sonda Liar |
+| 11 | L'ultima fila delle serre | Dialogo | Applica | 30 | 1024 | 64 | Serre di Nene |
+| 12 | La strada dell'osservatorio | Lettura di dati | Applica | 40 | 838 | 77 | Osservatorio Lira |
+| 13 | La cisterna di Moar | Caso della colonia | Applica | 40 | 1111 | 128 | Avamposto Moar |
+| 14 | Fin dove vale il fluido ideale | Modello e limiti | Approfondisci | 40 | 1193 | 142 | Campo della prima spedizione |
+| 15 | Il cuore e la gravità | Ponte fra discipline | Approfondisci | 35 | 1105 | 111 | Scheletro di Daler |
+| 16 | La diga sul fiume | Scienza e società | Approfondisci | 40 | 1105 | 153 | Villaggio di Noqeti |
+| 17 | Le parole dei fluidi | Glossario ragionato | Base | 25 | 1202 | 135 | base delle stazioni |
+| 18 | Problemi di fluidi su F-14 | Banca di problemi | Applica | 90 | 848 | 665 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 
