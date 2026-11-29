@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 16 pianeti hanno i loro moduli: 288 moduli di 24 tipi, 358.798 parole, di cui 51.130 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 17 pianeti hanno i loro moduli: 306 moduli di 24 tipi, 381.158 parole, di cui 54.426 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -21,6 +21,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.304 | 14% | 65 | 785 |
 | 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
 | 37. Gravitazione | 18 | 16 | 6 | 22.336 | 14% | 67 | 785 |
+| 38. Orbite circolari | 18 | 16 | 6 | 22.360 | 15% | 65 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -427,6 +428,33 @@ Concetti: legge di gravitazione universale; costante di gravitazione; sovrapposi
 | 16 | Chi sorveglia il cielo | Scienza e società | Approfondisci | 45 | 1185 | 145 | Campo della prima spedizione |
 | 17 | Le parole della gravità | Glossario ragionato | Base | 25 | 1052 | 154 | base delle stazioni |
 | 18 | Problemi di gravitazione su F-12 | Banca di problemi | Applica | 90 | 883 | 716 | base delle stazioni |
+
+## 38. Orbite circolari
+
+*Su un pianeta senz'aria, grande quasi come la Terra e sorvegliato da due lune, la colonia vive sotto cupole sigillate e dipende dai satelliti che le girano attorno: impara che un'orbita è una caduta che non finisce mai, perché per raggiungere un'astronave bisogna a volte frenare e come si sceglie il cammino più economico da un'orbita all'altra.* Pianeta F-13, area «Rotazioni e gravità». Voci: Sigrid Holm, controllora di volo della base, che pianifica orbite, lanci e incontri in orbita; Rui Carvalho, pilota della navetta che collega la base con la stazione orbitale; Adaeze Okafor, astronoma dell'osservatorio delle eclissi, che segue le due lune e gli sciami di meteoriti; Dmitri Volkov, studente che cronometra i passaggi dei satelliti e ne ricava le orbite.
+
+Concetti: orbita come caduta continua; velocità orbitale circolare; periodo orbitale; leggi di Keplero; terza legge di Keplero; energia di un'orbita circolare; energia di legame; velocità di fuga; orbite ellittiche, paraboliche e iperboliche; potenziale efficace; orbite basse; orbita sincrona; trasferimento di Hohmann; incontro in orbita; perturbazioni e problema dei tre corpi; punti di Lagrange.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una caduta senza fine | Capitolo di campo | Base | 50 | 1614 | 110 | Base Oraliten |
+| 02 | Le leggi di Keplero | Capitolo di campo | Applica | 55 | 1579 | 95 | Osservatorio Vapa |
+| 03 | L'energia delle orbite | Capitolo di campo | Approfondisci | 60 | 1550 | 136 | Avamposto Caten |
+| 04 | La moneta nell'imbuto | Analogia guidata | Base | 30 | 988 | 152 | Faro Lili |
+| 05 | I satelliti dal cratere | Esperimento sul campo | Applica | 45 | 1191 | 235 | Cratere Ulrin |
+| 06 | Il bilancio delle velocità | Stima di Fermi | Applica | 40 | 1209 | 120 | Stazione meteorologica Elmar |
+| 07 | Il trasferimento di Hohmann | Dimostrazione | Approfondisci | 45 | 1091 | 191 | Monolite Gimi |
+| 08 | Accelerare per restare indietro | Errore del colono | Base | 30 | 1142 | 186 | Relitto Verli |
+| 09 | La cometa che tornò | Storia di una scoperta | Base | 35 | 1114 | 103 | Grotta di Sanor |
+| 10 | Ascoltare un satellite | Biografia di uno strumento | Applica | 40 | 1113 | 121 | Sonda Vapa |
+| 11 | Uno specchio per le serre | Dialogo | Applica | 30 | 1181 | 177 | Serre di Dumar |
+| 12 | Il registro del cielo | Lettura di dati | Applica | 40 | 1153 | 178 | Cippo di Pequa |
+| 13 | Il silenzio dell'avamposto | Caso della colonia | Applica | 40 | 1238 | 168 | Avamposto Valo |
+| 14 | Dove finisce Keplero | Modello e limiti | Approfondisci | 40 | 1448 | 113 | Campo della prima spedizione |
+| 15 | Pianeti dentro l'atomo | Ponte fra discipline | Approfondisci | 35 | 1170 | 131 | Cristalli di Terfen |
+| 16 | Di chi è il cielo | Scienza e società | Approfondisci | 35 | 1320 | 170 | Miniera Oraca |
+| 17 | Le parole delle orbite | Glossario ragionato | Base | 25 | 1333 | 129 | base delle stazioni |
+| 18 | Problemi di orbite su F-13 | Banca di problemi | Applica | 90 | 926 | 781 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 

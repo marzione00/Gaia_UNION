@@ -9468,6 +9468,653 @@
     }
    ]
   },
+  "physics-13": {
+   "indice": 37,
+   "titolo": "Orbite circolari",
+   "area": "Rotazioni e gravità",
+   "pianeta": "F-13",
+   "colonia": "Base Oraliten",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta senz'aria, grande quasi come la Terra e sorvegliato da due lune, la colonia vive sotto cupole sigillate e dipende dai satelliti che le girano attorno: impara che un'orbita è una caduta che non finisce mai, perché per raggiungere un'astronave bisogna a volte frenare e come si sceglie il cammino più economico da un'orbita all'altra.",
+    "filo": [
+     "La colonia Base Oraliten è una base sigillata, una serie di cupole collegate da gallerie e scavate in parte nella roccia, su un pianeta privo di atmosfera. Il pianeta ha quasi le dimensioni della Terra, con un raggio di circa 6428 chilometri, e una gravità quasi identica, 9,89 metri al secondo quadrato; ma senza aria la superficie è esposta al vuoto, al freddo, a circa −49 gradi di media, e alla pioggia di piccoli meteoriti che nessuna atmosfera frena. Il giorno dura 29,5 ore, l'anno circa 4,9 anni terrestri, e due lune attraversano un cielo nero anche di giorno. Senza aria, un satellite può girare attorno al pianeta poche decine di chilometri sopra le montagne, a circa 8,0 chilometri al secondo, compiendo un giro in circa 84 minuti.",
+     "I moduli di questo pianeta studiano le orbite. Mostrano che un'orbita è una caduta continua, ricavano la velocità e il periodo delle orbite circolari e le tre leggi di Keplero, e calcolano l'energia di un satellite e quella che serve per sfuggire al pianeta. Classificano le orbite secondo l'energia, introducono il potenziale efficace e studiano le orbite basse, l'orbita sincrona, il trasferimento di Hohmann fra due orbite e l'incontro fra due veicoli in orbita. Si chiudono con le perturbazioni prodotte dalle lune, con il problema dei tre corpi e con i punti di Lagrange.",
+     "Alcuni moduli raccontano come una cometa tornò nel 1758 all'appuntamento previsto da Halley e come l'ascolto del primo satellite artificiale diede origine alla navigazione satellitare; altri seguono la colonia mentre cronometra i passaggi dei suoi satelliti dal bordo di un cratere, stima quanta velocità costa ogni viaggio, studia l'incidente di una navetta che accelerò verso una stazione e la mancò, e discute a chi appartengano le orbite migliori attorno al pianeta. In chiusura, un glossario ragionato e una banca di problemi su tre livelli."
+    ]
+   },
+   "parole": 22360,
+   "autovalutazione": 3296,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-13/01-una-caduta-senza-fine.md",
+     "titolo": "Una caduta senza fine",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1614,
+     "autovalutazione": 110,
+     "esercizi": 3,
+     "sezioni": [
+      "cannone",
+      "curvatura",
+      "velocita",
+      "velocita-diverse",
+      "periodo",
+      "sincrona",
+      "lune",
+      "vista",
+      "cade",
+      "vuoto",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Base Oraliten"
+     },
+     "concetti": [
+      "orbita come caduta continua",
+      "velocità orbitale circolare",
+      "periodo orbitale",
+      "orbite basse",
+      "orbita sincrona"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-13/02-le-leggi-di-keplero.md",
+     "titolo": "Le leggi di Keplero",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1579,
+     "autovalutazione": 95,
+     "esercizi": 3,
+     "sezioni": [
+      "archivi",
+      "storia",
+      "prima",
+      "seconda",
+      "misurare",
+      "filo",
+      "stagioni",
+      "terza",
+      "satellite",
+      "newton",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Vapa"
+     },
+     "concetti": [
+      "leggi di Keplero",
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "orbite ellittiche, paraboliche e iperboliche",
+      "velocità orbitale circolare",
+      "orbita come caduta continua"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-13/03-l-energia-delle-orbite.md",
+     "titolo": "L'energia delle orbite",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1550,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "circolare",
+      "paradosso",
+      "conto",
+      "fuga",
+      "forma",
+      "efficace",
+      "chiuse",
+      "lancio",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Avamposto Caten"
+     },
+     "concetti": [
+      "energia di un'orbita circolare",
+      "energia di legame",
+      "velocità di fuga",
+      "orbite ellittiche, paraboliche e iperboliche",
+      "potenziale efficace",
+      "velocità orbitale circolare",
+      "orbite basse"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-13/04-la-moneta-nell-imbuto.md",
+     "titolo": "La moneta nell'imbuto",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 988,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "vede",
+      "spiega",
+      "limiti",
+      "einstein",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Faro Lili"
+     },
+     "concetti": [
+      "orbita come caduta continua",
+      "velocità orbitale circolare",
+      "periodo orbitale",
+      "potenziale efficace",
+      "orbite ellittiche, paraboliche e iperboliche",
+      "leggi di Keplero"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-13/05-i-satelliti-dal-cratere.md",
+     "titolo": "I satelliti dal cratere",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1191,
+     "autovalutazione": 235,
+     "esercizi": 4,
+     "sezioni": [
+      "cratere",
+      "metodo",
+      "dati",
+      "calcolo",
+      "confronto",
+      "verifica",
+      "errori",
+      "ombra",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Cratere Ulrin"
+     },
+     "concetti": [
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "velocità orbitale circolare",
+      "orbite basse",
+      "orbita come caduta continua"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-13/06-il-bilancio-delle-velocita.md",
+     "titolo": "Il bilancio delle velocità",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1209,
+     "autovalutazione": 120,
+     "esercizi": 3,
+     "sezioni": [
+      "lavagna",
+      "salita",
+      "hohmann",
+      "fuga",
+      "propellente",
+      "lanciatore",
+      "discesa",
+      "incertezze",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Stazione meteorologica Elmar"
+     },
+     "concetti": [
+      "velocità orbitale circolare",
+      "trasferimento di Hohmann",
+      "orbita sincrona",
+      "velocità di fuga",
+      "energia di un'orbita circolare",
+      "orbite basse"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-13/07-il-trasferimento-di-hohmann.md",
+     "titolo": "Il trasferimento di Hohmann",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1091,
+     "autovalutazione": 191,
+     "esercizi": 4,
+     "sezioni": [
+      "monolite",
+      "enunciato",
+      "dimostrazione",
+      "esempio",
+      "perche",
+      "pianeti",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Gimi"
+     },
+     "concetti": [
+      "trasferimento di Hohmann",
+      "energia di un'orbita circolare",
+      "leggi di Keplero",
+      "orbite ellittiche, paraboliche e iperboliche",
+      "velocità orbitale circolare",
+      "periodo orbitale"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-13/08-accelerare-per-restare-indietro.md",
+     "titolo": "Accelerare per restare indietro",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1142,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "navetta",
+      "ragionamento",
+      "errore",
+      "giusta",
+      "intuizione",
+      "famiglia",
+      "gemini",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Relitto Verli"
+     },
+     "concetti": [
+      "incontro in orbita",
+      "velocità orbitale circolare",
+      "periodo orbitale",
+      "energia di un'orbita circolare",
+      "terza legge di Keplero",
+      "orbite ellittiche, paraboliche e iperboliche"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-13/09-la-cometa-che-torno.md",
+     "titolo": "La cometa che tornò",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1114,
+     "autovalutazione": 103,
+     "esercizi": 3,
+     "sezioni": [
+      "grotta",
+      "halley",
+      "orbita",
+      "calcolo",
+      "natale",
+      "cambio",
+      "oggi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 31,
+      "name": "Grotta di Sanor"
+     },
+     "concetti": [
+      "leggi di Keplero",
+      "terza legge di Keplero",
+      "orbite ellittiche, paraboliche e iperboliche",
+      "perturbazioni e problema dei tre corpi",
+      "periodo orbitale"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-13/10-ascoltare-un-satellite.md",
+     "titolo": "Ascoltare un satellite",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1113,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "radiofaro",
+      "sputnik",
+      "doppler",
+      "orbita",
+      "rovesciato",
+      "colonia",
+      "misura",
+      "pioneer",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Sonda Vapa"
+     },
+     "concetti": [
+      "velocità orbitale circolare",
+      "periodo orbitale",
+      "orbite basse",
+      "terza legge di Keplero",
+      "orbita come caduta continua"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-13/11-uno-specchio-per-le-serre.md",
+     "titolo": "Uno specchio per le serre",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1181,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "navetta",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Serre di Dumar"
+     },
+     "concetti": [
+      "orbita sincrona",
+      "orbite basse",
+      "periodo orbitale",
+      "velocità orbitale circolare",
+      "terza legge di Keplero",
+      "perturbazioni e problema dei tre corpi"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-13/12-il-registro-del-cielo.md",
+     "titolo": "Il registro del cielo",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1153,
+     "autovalutazione": 178,
+     "esercizi": 4,
+     "sezioni": [
+      "cippo",
+      "tabella",
+      "metodo",
+      "riga",
+      "pendolo",
+      "pesare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 39,
+      "name": "Cippo di Pequa"
+     },
+     "concetti": [
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "orbite ellittiche, paraboliche e iperboliche",
+      "orbita sincrona",
+      "orbite basse",
+      "velocità orbitale circolare"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-13/13-il-silenzio-dell-avamposto.md",
+     "titolo": "Il silenzio dell'avamposto",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1238,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "silenzio",
+      "soluzioni",
+      "conti",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Avamposto Valo"
+     },
+     "concetti": [
+      "orbita sincrona",
+      "orbite basse",
+      "orbite ellittiche, paraboliche e iperboliche",
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "perturbazioni e problema dei tre corpi"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-13/14-dove-finisce-keplero.md",
+     "titolo": "Dove finisce Keplero",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1448,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "diario",
+      "sfera",
+      "due",
+      "hill",
+      "lagrange",
+      "relativita",
+      "luce",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "perturbazioni e problema dei tre corpi",
+      "punti di Lagrange",
+      "orbite basse",
+      "orbita sincrona",
+      "terza legge di Keplero",
+      "leggi di Keplero"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-13/15-pianeti-dentro-l-atomo.md",
+     "titolo": "Pianeti dentro l'atomo",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1170,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "cristalli",
+      "miniatura",
+      "difetto",
+      "bohr",
+      "rottura",
+      "fuori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Cristalli di Terfen"
+     },
+     "concetti": [
+      "leggi di Keplero",
+      "velocità orbitale circolare",
+      "energia di un'orbita circolare",
+      "energia di legame",
+      "periodo orbitale",
+      "orbite ellittiche, paraboliche e iperboliche"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-13/16-di-chi-e-il-cielo.md",
+     "titolo": "Di chi è il cielo",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1320,
+     "autovalutazione": 170,
+     "esercizi": 2,
+     "sezioni": [
+      "proposta",
+      "terra",
+      "posti",
+      "detriti",
+      "regole",
+      "assemblea",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Miniera Oraca"
+     },
+     "concetti": [
+      "orbita sincrona",
+      "orbite basse",
+      "periodo orbitale",
+      "perturbazioni e problema dei tre corpi",
+      "velocità orbitale circolare",
+      "energia di un'orbita circolare"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-13/17-le-parole-delle-orbite.md",
+     "titolo": "Le parole delle orbite",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1333,
+     "autovalutazione": 129,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "caduta",
+      "keplero",
+      "energia",
+      "colonia",
+      "manovre",
+      "perturbazioni",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "orbita come caduta continua",
+      "velocità orbitale circolare",
+      "periodo orbitale",
+      "leggi di Keplero",
+      "terza legge di Keplero",
+      "energia di un'orbita circolare",
+      "energia di legame",
+      "velocità di fuga",
+      "orbite ellittiche, paraboliche e iperboliche",
+      "potenziale efficace",
+      "orbite basse",
+      "orbita sincrona",
+      "trasferimento di Hohmann",
+      "incontro in orbita",
+      "perturbazioni e problema dei tre corpi",
+      "punti di Lagrange"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-13/18-problemi.md",
+     "titolo": "Problemi di orbite su F-13",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 926,
+     "autovalutazione": 781,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "velocità orbitale circolare",
+      "periodo orbitale",
+      "terza legge di Keplero",
+      "energia di un'orbita circolare",
+      "energia di legame",
+      "velocità di fuga",
+      "orbite ellittiche, paraboliche e iperboliche",
+      "orbite basse",
+      "orbita sincrona",
+      "trasferimento di Hohmann",
+      "incontro in orbita"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",
