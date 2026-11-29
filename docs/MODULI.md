@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 19 pianeti hanno i loro moduli: 342 moduli di 24 tipi, 425.590 parole, di cui 60.496 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 20 pianeti hanno i loro moduli: 360 moduli di 24 tipi, 447.695 parole, di cui 63.623 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -25,6 +25,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 39. Fluidi e pressione | 18 | 16 | 6 | 22.327 | 13% | 58 | 765 |
 | 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.105 | 14% | 55 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
+| 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.105 | 14% | 66 | 765 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -538,3 +539,30 @@ Concetti: forza di richiamo e posizione di equilibrio; legge di Hooke e costante
 | 16 | Sintesi dell'oscillatore armonico | Sintesi | Base | 15 | 552 | 61 | base delle stazioni |
 | 17 | Ridefinire il secondo | Questione aperta | Approfondisci | 20 | 928 | 155 | Osservatorio Liis |
 | 18 | Banca di problemi sulle oscillazioni | Banca di problemi | Applica | 90 | 1102 | 1026 | base delle stazioni |
+
+## 42. Onde e sovrapposizione
+
+*Su un pianeta gelido e massiccio, con un mare coperto di banchisa e un'aria così sottile che all'aperto quasi nessun suono arriva lontano, la colonia impara come viaggiano le onde nelle corde, nell'aria, nel ghiaccio e nella roccia, come si sommano, si riflettono e si scompongono, e perché un altimetro a ultrasuoni tarato sulla Terra qui mente.* Pianeta F-17, area «Fluidi, oscillazioni e onde». Voci: Freya Halvorsen, acustica della colonia, che progetta gli allarmi e studia come il suono attraversa l'aria sottile; Kwabena Ofori, sismologo della stazione, che ascolta con i geofoni i crepitii della banchisa e i tremori della roccia; Mira Sandoval, tecnica delle serre e liutaia, che costruisce strumenti a corda per la scuola e li accorda sotto le cupole; Davi Brandão, studente che registra suoni, li scompone al calcolatore e conta le armoniche.
+
+Concetti: onda meccanica; onde trasversali e longitudinali; lunghezza d'onda, frequenza e velocità; velocità su una corda; energia e potenza di un'onda; sovrapposizione e interferenza; riflessione; onde stazionarie e modi normali; velocità del suono; intensità e livello sonoro; colonne d'aria e armoniche; effetto Doppler; onde d'urto e numero di Mach; dispersione, velocità di fase e di gruppo; impedenza; analisi di Fourier e campionamento.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cos'è un'onda | Capitolo di campo | Base | 55 | 1755 | 251 | Rada Rielmo |
+| 02 | Il suono nell'aria sottile | Capitolo di campo | Applica | 55 | 1597 | 194 | Stazione meteorologica Arra |
+| 03 | Sommare e scomporre le onde | Capitolo di campo | Approfondisci | 60 | 1646 | 135 | Avamposto Solra |
+| 04 | La duna che cammina | Analogia guidata | Base | 30 | 1309 | 187 | Barcane di Rinnor |
+| 05 | La corda di Melde | Esperimento sul campo | Applica | 45 | 1124 | 164 | Serre di Oraar |
+| 06 | Fin dove si sente il faro | Stima di Fermi | Applica | 40 | 1234 | 125 | Faro di Mimi |
+| 07 | L'equazione della corda | Dimostrazione | Approfondisci | 40 | 1074 | 142 | Monolite Rinfen |
+| 08 | L'altimetro che mentiva | Errore del colono | Base | 30 | 1202 | 188 | Relitto Duse |
+| 09 | I cannoni e Laplace | Storia di una scoperta | Base | 35 | 1232 | 144 | Osservatorio Limo |
+| 10 | Il microfono | Biografia di uno strumento | Applica | 35 | 1231 | 136 | Sonda Lica |
+| 11 | Gli echi della roccia | Dialogo | Applica | 30 | 1197 | 148 | Miniera Verca |
+| 12 | Gli echi del cratere | Lettura di dati | Applica | 40 | 1047 | 114 | Cratere Fenos |
+| 13 | La passerella che ballava | Caso della colonia | Applica | 40 | 1335 | 147 | Avamposto Isten |
+| 14 | Quando le onde si ribellano | Modello e limiti | Approfondisci | 40 | 1119 | 124 | Campo della prima spedizione |
+| 15 | L'orecchio e l'impedenza | Ponte fra discipline | Approfondisci | 35 | 1191 | 106 | Scheletro di Terqua |
+| 16 | Avvisare tutti | Scienza e società | Approfondisci | 40 | 1024 | 102 | Faro Elli |
+| 17 | Le parole delle onde | Glossario ragionato | Base | 25 | 1054 | 137 | base delle stazioni |
+| 18 | Problemi di onde su F-17 | Banca di problemi | Applica | 90 | 734 | 583 | base delle stazioni |

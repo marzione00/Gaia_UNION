@@ -11972,6 +11972,635 @@
      ]
     }
    ]
+  },
+  "physics-17": {
+   "indice": 41,
+   "titolo": "Onde e sovrapposizione",
+   "area": "Fluidi, oscillazioni e onde",
+   "pianeta": "F-17",
+   "colonia": "Rada Rielmo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta gelido e massiccio, con un mare coperto di banchisa e un'aria così sottile che all'aperto quasi nessun suono arriva lontano, la colonia impara come viaggiano le onde nelle corde, nell'aria, nel ghiaccio e nella roccia, come si sommano, si riflettono e si scompongono, e perché un altimetro a ultrasuoni tarato sulla Terra qui mente.",
+    "filo": [
+     "La colonia Rada Rielmo sorge sulla costa di un pianeta più grande e più massiccio della Terra, dove la gravità vale 12,48 metri al secondo quadrato. Il mare davanti alla colonia è coperto da una banchisa spessa, che si incrina con rumori secchi, e il clima è gelido: la temperatura media è di −42 gradi. Il giorno dura 34,2 ore, l'anno circa 1,4 anni terrestri, e una luna, passando davanti alla stella, provoca di tanto in tanto un'eclissi. L'aria, fatta per il 65% di anidride carbonica, è sottilissima: preme sul suolo con 0,071 bar e ha una densità di appena 0,141 chilogrammi per metro cubo. I coloni vivono in blocchi pressurizzati su piloni ed escono con tute a pressione; all'aperto il suono viaggia a circa 260 metri al secondo e si spegne in pochi metri.",
+     "I moduli di questo pianeta studiano le onde. Partono dalle onde meccaniche, trasversali e longitudinali, dalla relazione fra lunghezza d'onda, frequenza e velocità e dalla velocità delle onde su una corda tesa, e misurano l'energia e la potenza che un'onda trasporta. Studiano la sovrapposizione e l'interferenza, la riflessione, le onde stazionarie e i modi normali. Passano al suono: la sua velocità nei gas, l'intensità e il livello sonoro, le colonne d'aria e le armoniche, l'effetto Doppler, le onde d'urto e il numero di Mach. Si chiudono con la dispersione, la differenza fra velocità di fase e di gruppo, l'impedenza che decide quanta energia passa da un mezzo all'altro, e l'analisi di Fourier con il campionamento dei segnali.",
+     "Alcuni moduli raccontano come gli accademici di Parigi misurarono la velocità del suono con i colpi di cannone e come Laplace corresse l'errore di Newton, e come un microfono sia diventato uno strumento per esplorare altri mondi; altri seguono la colonia mentre fa vibrare una corda nelle serre, ascolta gli echi di un cratere, indaga sul drone precipitato per colpa del suo altimetro e sulla passerella di un avamposto che oscillava sotto i passi, e discute come avvertire tutti di un pericolo su un pianeta dove le sirene tacciono. In fondo al percorso stanno un glossario ragionato e una serie di problemi in tre livelli."
+    ]
+   },
+   "parole": 22105,
+   "autovalutazione": 3127,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-17/01-che-cos-e-un-onda.md",
+     "titolo": "Che cos'è un'onda",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1755,
+     "autovalutazione": 251,
+     "esercizi": 5,
+     "sezioni": [
+      "fune",
+      "definizione",
+      "tipi",
+      "periodiche",
+      "corda",
+      "energia",
+      "aria",
+      "solidi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Rielmo"
+     },
+     "concetti": [
+      "onda meccanica",
+      "onde trasversali e longitudinali",
+      "lunghezza d'onda, frequenza e velocità",
+      "velocità su una corda",
+      "energia e potenza di un'onda",
+      "velocità del suono"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-17/02-il-suono-nell-aria-sottile.md",
+     "titolo": "Il suono nell'aria sottile",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1597,
+     "autovalutazione": 194,
+     "esercizi": 4,
+     "sezioni": [
+      "silenzio",
+      "velocita",
+      "intensita",
+      "impedenza",
+      "doppler",
+      "mach",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Stazione meteorologica Arra"
+     },
+     "concetti": [
+      "velocità del suono",
+      "intensità e livello sonoro",
+      "impedenza",
+      "effetto Doppler",
+      "onde d'urto e numero di Mach",
+      "onde trasversali e longitudinali"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-17/03-sommare-e-scomporre-le-onde.md",
+     "titolo": "Sommare e scomporre le onde",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1646,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "bottega",
+      "sovrapposizione",
+      "riflessione",
+      "stazionarie",
+      "colonne",
+      "battimenti",
+      "fourier",
+      "dispersione",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Avamposto Solra"
+     },
+     "concetti": [
+      "sovrapposizione e interferenza",
+      "riflessione",
+      "onde stazionarie e modi normali",
+      "colonne d'aria e armoniche",
+      "analisi di Fourier e campionamento",
+      "dispersione, velocità di fase e di gruppo"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-17/04-la-duna-che-cammina.md",
+     "titolo": "La duna che cammina",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1309,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "dune",
+      "forma",
+      "spiega",
+      "limiti",
+      "canto",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Barcane di Rinnor"
+     },
+     "concetti": [
+      "onda meccanica",
+      "lunghezza d'onda, frequenza e velocità",
+      "sovrapposizione e interferenza",
+      "energia e potenza di un'onda",
+      "dispersione, velocità di fase e di gruppo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-17/05-la-corda-di-melde.md",
+     "titolo": "La corda di Melde",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1124,
+     "autovalutazione": 164,
+     "esercizi": 4,
+     "sezioni": [
+      "banco",
+      "idea",
+      "misure",
+      "analisi",
+      "longitudinale",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Serre di Oraar"
+     },
+     "concetti": [
+      "onde stazionarie e modi normali",
+      "velocità su una corda",
+      "lunghezza d'onda, frequenza e velocità",
+      "riflessione",
+      "sovrapposizione e interferenza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-17/06-fin-dove-si-sente-il-faro.md",
+     "titolo": "Fin dove si sente il faro",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1234,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "potenza",
+      "distanza",
+      "casco",
+      "luce",
+      "tempo",
+      "tromba",
+      "incertezze",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 31,
+      "name": "Faro di Mimi"
+     },
+     "concetti": [
+      "intensità e livello sonoro",
+      "impedenza",
+      "velocità del suono",
+      "energia e potenza di un'onda",
+      "riflessione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-17/07-l-equazione-della-corda.md",
+     "titolo": "L'equazione della corda",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1074,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "tiranti",
+      "ipotesi",
+      "tratto",
+      "equazione",
+      "soluzioni",
+      "stazionarie",
+      "tensione",
+      "esclude",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Monolite Rinfen"
+     },
+     "concetti": [
+      "velocità su una corda",
+      "onde stazionarie e modi normali",
+      "sovrapposizione e interferenza",
+      "onda meccanica",
+      "lunghezza d'onda, frequenza e velocità"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-17/08-l-altimetro-che-mentiva.md",
+     "titolo": "L'altimetro che mentiva",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1202,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "accadde",
+      "ragionamento",
+      "errore",
+      "correzione",
+      "eco",
+      "famiglia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Relitto Duse"
+     },
+     "concetti": [
+      "velocità del suono",
+      "lunghezza d'onda, frequenza e velocità",
+      "riflessione",
+      "onda meccanica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-17/09-i-cannoni-e-laplace.md",
+     "titolo": "I cannoni e Laplace",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1232,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "rovine",
+      "newton",
+      "cannoni",
+      "laplace",
+      "pianeta",
+      "altri",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Osservatorio Limo"
+     },
+     "concetti": [
+      "velocità del suono",
+      "onda meccanica",
+      "onde trasversali e longitudinali",
+      "lunghezza d'onda, frequenza e velocità"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-17/10-il-microfono.md",
+     "titolo": "Il microfono",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1231,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "principio",
+      "carbone",
+      "condensatore",
+      "mondi",
+      "registrazione",
+      "direzione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Sonda Lica"
+     },
+     "concetti": [
+      "intensità e livello sonoro",
+      "impedenza",
+      "analisi di Fourier e campionamento",
+      "velocità del suono",
+      "onde trasversali e longitudinali"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-17/11-gli-echi-della-roccia.md",
+     "titolo": "Gli echi della roccia",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1197,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "colpo",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Miniera Verca"
+     },
+     "concetti": [
+      "onde trasversali e longitudinali",
+      "riflessione",
+      "impedenza",
+      "lunghezza d'onda, frequenza e velocità",
+      "onda meccanica"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-17/12-gli-echi-del-cratere.md",
+     "titolo": "Gli echi del cratere",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1047,
+     "autovalutazione": 114,
+     "esercizi": 3,
+     "sezioni": [
+      "cratere",
+      "tabelle",
+      "prima",
+      "velocita",
+      "temperatura",
+      "aria",
+      "lontana",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Cratere Fenos"
+     },
+     "concetti": [
+      "velocità del suono",
+      "riflessione",
+      "lunghezza d'onda, frequenza e velocità",
+      "onda meccanica"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-17/13-la-passerella-che-ballava.md",
+     "titolo": "La passerella che ballava",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1335,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "accadde",
+      "modi",
+      "passi",
+      "londra",
+      "misura",
+      "soluzioni",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Isten"
+     },
+     "concetti": [
+      "onde stazionarie e modi normali",
+      "energia e potenza di un'onda",
+      "sovrapposizione e interferenza",
+      "onda meccanica"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-17/14-quando-le-onde-si-ribellano.md",
+     "titolo": "Quando le onde si ribellano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1119,
+     "autovalutazione": 124,
+     "esercizi": 2,
+     "sezioni": [
+      "registro",
+      "ampiezze",
+      "solitarie",
+      "assorbimento",
+      "rifrazione",
+      "molecole",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "onde d'urto e numero di Mach",
+      "dispersione, velocità di fase e di gruppo",
+      "sovrapposizione e interferenza",
+      "velocità del suono",
+      "riflessione",
+      "intensità e livello sonoro"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-17/15-l-orecchio-e-l-impedenza.md",
+     "titolo": "L'orecchio e l'impedenza",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1191,
+     "autovalutazione": 106,
+     "esercizi": 2,
+     "sezioni": [
+      "scheletro",
+      "problema",
+      "medio",
+      "evoluzione",
+      "terreno",
+      "echi",
+      "senza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Scheletro di Terqua"
+     },
+     "concetti": [
+      "impedenza",
+      "intensità e livello sonoro",
+      "riflessione",
+      "velocità del suono",
+      "onde trasversali e longitudinali"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-17/16-avvisare-tutti.md",
+     "titolo": "Avvisare tutti",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1024,
+     "autovalutazione": 102,
+     "esercizi": 2,
+     "sezioni": [
+      "pericolo",
+      "tempo",
+      "sirene",
+      "altre",
+      "terra",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Faro Elli"
+     },
+     "concetti": [
+      "velocità del suono",
+      "intensità e livello sonoro",
+      "impedenza",
+      "dispersione, velocità di fase e di gruppo",
+      "onda meccanica",
+      "energia e potenza di un'onda"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-17/17-le-parole-delle-onde.md",
+     "titolo": "Le parole delle onde",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1054,
+     "autovalutazione": 137,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "onde",
+      "sommare",
+      "suono",
+      "reali",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "onda meccanica",
+      "onde trasversali e longitudinali",
+      "lunghezza d'onda, frequenza e velocità",
+      "velocità su una corda",
+      "energia e potenza di un'onda",
+      "sovrapposizione e interferenza",
+      "riflessione",
+      "onde stazionarie e modi normali",
+      "velocità del suono",
+      "intensità e livello sonoro",
+      "colonne d'aria e armoniche",
+      "effetto Doppler",
+      "onde d'urto e numero di Mach",
+      "dispersione, velocità di fase e di gruppo",
+      "impedenza",
+      "analisi di Fourier e campionamento"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-17/18-problemi.md",
+     "titolo": "Problemi di onde su F-17",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 734,
+     "autovalutazione": 583,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lunghezza d'onda, frequenza e velocità",
+      "velocità su una corda",
+      "energia e potenza di un'onda",
+      "onde stazionarie e modi normali",
+      "velocità del suono",
+      "intensità e livello sonoro",
+      "colonne d'aria e armoniche",
+      "effetto Doppler",
+      "onde d'urto e numero di Mach",
+      "impedenza",
+      "sovrapposizione e interferenza",
+      "dispersione, velocità di fase e di gruppo",
+      "analisi di Fourier e campionamento"
+     ]
+    }
+   ]
   }
  }
 }
