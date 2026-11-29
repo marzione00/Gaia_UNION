@@ -6240,6 +6240,640 @@
     }
    ]
   },
+  "physics-08": {
+   "indice": 32,
+   "titolo": "Lavoro ed energia",
+   "area": "Forze ed energia",
+   "pianeta": "F-08",
+   "colonia": "Approdo Necato",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta gelido, con un'aria sottile di anidride carbonica e una luce rossa troppo debole per scaldarlo, ogni chilowattora è prezioso: la colonia impara a contare il lavoro delle forze, a seguire l'energia da una forma all'altra, a misurare la potenza dei suoi impianti e a scegliere il sistema giusto prima di scrivere un bilancio.",
+    "filo": [
+     "La colonia Approdo Necato è un insediamento sigillato, costruito ai piedi di un ghiacciaio, fra campi di penitenti, seracchi e pianure di brina. Il pianeta orbita attorno a una nana rossa a una distanza che lo lascia freddo: la temperatura media della superficie è di circa −48 gradi, e l'atmosfera, quasi tutta di anidride carbonica, ha una pressione di pochi centesimi di bar. La gravità vale 8,27 metri al secondo quadrato, il giorno dura circa 25,5 ore, e in alcune stagioni le eclissi tolgono la luce della stella per ore. D'inverno, dalle fessure dei ghiacci, getti freddi di gas sollevano colonne di polvere scura.",
+     "I moduli di questo pianeta introducono il linguaggio dell'energia. Definiscono il lavoro di una forza, costante o variabile, come prodotto scalare fra forza e spostamento e come area sotto un grafico; ricavano il teorema che lega il lavoro alla variazione dell'energia cinetica; distinguono le forze conservative, che ammettono un'energia potenziale, da quelle dissipative, che sottraggono energia meccanica. Studiano la conservazione dell'energia meccanica, la potenza, il rendimento delle macchine e il costo di un chilowattora, i diagrammi di energia potenziale con i loro punti di inversione, e l'energia potenziale gravitazionale lontano dalla superficie, fino alla velocità di fuga.",
+     "Alcuni moduli raccontano come è nato il concetto di energia e come si è arrivati a misurarla al contatore; altri seguono la colonia mentre stima i consumi di una giornata, legge il registro delle serre, osserva un geyser freddo e sceglie come accumulare energia per la lunga notte di un'eclissi. Il percorso finisce con una banca di problemi organizzata su tre livelli."
+    ]
+   },
+   "parole": 22127,
+   "autovalutazione": 3058,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-08/01-il-lavoro-di-una-forza.md",
+     "titolo": "Il lavoro di una forza",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1807,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "ghiaccio",
+      "costante",
+      "scalare",
+      "slitta",
+      "sollevare",
+      "sistema",
+      "variabile",
+      "corda",
+      "riferimento",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Necato"
+     },
+     "concetti": [
+      "lavoro di una forza costante",
+      "lavoro come prodotto scalare",
+      "lavoro di una forza variabile",
+      "energia potenziale elastica",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-08/02-energia-in-moto-ed-energia-in-attesa.md",
+     "titolo": "Energia in moto ed energia in attesa",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1720,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "rotaia",
+      "cinetica",
+      "teorema",
+      "conservative",
+      "potenziale",
+      "conservazione",
+      "respingente",
+      "attrito",
+      "pista",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Marto"
+     },
+     "concetti": [
+      "energia cinetica",
+      "teorema dell'energia cinetica",
+      "forze conservative",
+      "energia potenziale gravitazionale",
+      "energia potenziale elastica",
+      "conservazione dell'energia meccanica",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-08/03-potenza-perdite-e-paesaggi-di-energia.md",
+     "titolo": "Potenza, perdite e paesaggi di energia",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1727,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "rovine",
+      "dissipazione",
+      "potenza",
+      "argano",
+      "rendimento",
+      "costo",
+      "diagrammi",
+      "gravitazione",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Osservatorio Pamar"
+     },
+     "concetti": [
+      "lavoro delle forze dissipative",
+      "potenza",
+      "rendimento",
+      "costo energetico",
+      "diagrammi di energia potenziale",
+      "punti di inversione",
+      "energia potenziale gravitazionale e velocità di fuga",
+      "conservazione dell'energia meccanica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-08/04-i-chilowattora-di-una-giornata.md",
+     "titolo": "I chilowattora di una giornata",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1032,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "voci",
+      "totale",
+      "meccanico",
+      "pannelli",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Oraca"
+     },
+     "concetti": [
+      "costo energetico",
+      "potenza",
+      "rendimento",
+      "lavoro di una forza costante"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-08/05-il-lavoro-del-peso-e-il-percorso.md",
+     "titolo": "Il lavoro del peso e il percorso",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1325,
+     "autovalutazione": 222,
+     "esercizi": 3,
+     "sezioni": [
+      "vie",
+      "enunciato",
+      "dimostrazione",
+      "conseguenze",
+      "molla",
+      "attrito",
+      "vortice",
+      "perche",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Seracchi di Miza"
+     },
+     "concetti": [
+      "forze conservative",
+      "energia potenziale gravitazionale",
+      "energia potenziale elastica",
+      "lavoro di una forza variabile",
+      "lavoro delle forze dissipative",
+      "lavoro come prodotto scalare"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-08/06-la-rampa-del-magazzino.md",
+     "titolo": "La rampa del magazzino",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1138,
+     "autovalutazione": 120,
+     "esercizi": 2,
+     "sezioni": [
+      "magazzino",
+      "previsione",
+      "misura",
+      "perduta",
+      "coefficiente",
+      "incertezze",
+      "conclusione",
+      "terra",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Lomar"
+     },
+     "concetti": [
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative",
+      "energia cinetica",
+      "energia potenziale gravitazionale",
+      "teorema dell'energia cinetica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-08/07-il-registro-delle-serre.md",
+     "titolo": "Il registro delle serre",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1055,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "energia",
+      "picco",
+      "eclissi",
+      "rendimento",
+      "cautele",
+      "terra",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Serre di Nese"
+     },
+     "concetti": [
+      "potenza",
+      "costo energetico",
+      "rendimento",
+      "lavoro di una forza variabile"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-08/08-il-doppio-della-velocita.md",
+     "titolo": "Il doppio della velocità",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1042,
+     "autovalutazione": 90,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "ragionamento",
+      "errore",
+      "energia",
+      "terra",
+      "reazione",
+      "regola",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Relitto Elora"
+     },
+     "concetti": [
+      "energia cinetica",
+      "teorema dell'energia cinetica",
+      "lavoro delle forze dissipative",
+      "costo energetico"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-08/09-chi-fa-piu-lavoro.md",
+     "titolo": "Chi fa più lavoro?",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1121,
+     "autovalutazione": 129,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "dopo",
+      "tute",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Faro Seto"
+     },
+     "concetti": [
+      "lavoro di una forza costante",
+      "lavoro come prodotto scalare",
+      "potenza",
+      "rendimento",
+      "energia potenziale gravitazionale",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-08/10-fin-dove-valgono-le-formule.md",
+     "titolo": "Fin dove valgono le formule dell'energia",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1143,
+     "autovalutazione": 78,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "mgh",
+      "aria",
+      "molla",
+      "relativita",
+      "rotazione",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Sonda Vari"
+     },
+     "concetti": [
+      "energia potenziale gravitazionale e velocità di fuga",
+      "energia potenziale gravitazionale",
+      "energia potenziale elastica",
+      "energia cinetica",
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-08/11-come-nacque-l-energia.md",
+     "titolo": "Come nacque l'energia",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1201,
+     "autovalutazione": 151,
+     "esercizi": 2,
+     "sezioni": [
+      "cippo",
+      "descartes",
+      "leibniz",
+      "argilla",
+      "parole",
+      "calore",
+      "disputa",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Cippo di Silrin"
+     },
+     "concetti": [
+      "energia cinetica",
+      "lavoro di una forza costante",
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative",
+      "energia potenziale gravitazionale"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-08/12-il-contatore-di-energia.md",
+     "titolo": "Il contatore di energia",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1150,
+     "autovalutazione": 104,
+     "esercizi": 2,
+     "sezioni": [
+      "cassa",
+      "misura",
+      "edison",
+      "disco",
+      "elettronico",
+      "colonia",
+      "piano",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Trivella di Velfen"
+     },
+     "concetti": [
+      "potenza",
+      "costo energetico",
+      "rendimento",
+      "lavoro di una forza variabile"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-08/13-il-geyser-freddo.md",
+     "titolo": "Il geyser freddo",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1217,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "eruzione",
+      "meccanismo",
+      "altezza",
+      "polvere",
+      "gas",
+      "sistema",
+      "incertezze",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Ragni di Daqua"
+     },
+     "concetti": [
+      "energia potenziale gravitazionale",
+      "energia cinetica",
+      "conservazione dell'energia meccanica",
+      "potenza",
+      "rendimento",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-08/14-un-accumulo-per-l-eclissi.md",
+     "titolo": "Un accumulo per l'eclissi",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1227,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "chimici",
+      "volano",
+      "pozzo",
+      "confronto",
+      "sistema",
+      "scelta",
+      "domande"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Miniera Lone"
+     },
+     "concetti": [
+      "energia potenziale gravitazionale",
+      "energia cinetica",
+      "rendimento",
+      "potenza",
+      "costo energetico",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-08/15-il-corpo-come-macchina.md",
+     "titolo": "Il corpo come macchina",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1201,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "masso",
+      "lavoro",
+      "rendimento",
+      "potenza",
+      "cibo",
+      "scala",
+      "macchine",
+      "discipline",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Masso di Fenos"
+     },
+     "concetti": [
+      "rendimento",
+      "potenza",
+      "costo energetico",
+      "energia potenziale gravitazionale",
+      "lavoro di una forza costante",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-08/16-i-consumi-nascosti.md",
+     "titolo": "I consumi nascosti",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1225,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "nascosto",
+      "etichette",
+      "attesa",
+      "rimbalzo",
+      "misurare",
+      "scelta",
+      "discussione"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Avamposto Verne"
+     },
+     "concetti": [
+      "potenza",
+      "costo energetico",
+      "rendimento",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-08/17-l-energia-come-un-conto.md",
+     "titolo": "L'energia come un conto",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1035,
+     "autovalutazione": 151,
+     "esercizi": 2,
+     "sezioni": [
+      "quaderno",
+      "regge",
+      "cede",
+      "feynman",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative",
+      "energia potenziale gravitazionale",
+      "energia cinetica",
+      "rendimento",
+      "potenza",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-08/18-problemi.md",
+     "titolo": "Problemi di lavoro ed energia su F-08",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 761,
+     "autovalutazione": 684,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lavoro di una forza costante",
+      "lavoro come prodotto scalare",
+      "lavoro di una forza variabile",
+      "energia cinetica",
+      "teorema dell'energia cinetica",
+      "energia potenziale gravitazionale",
+      "energia potenziale elastica",
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative",
+      "potenza",
+      "rendimento",
+      "punti di inversione",
+      "energia potenziale gravitazionale e velocità di fuga",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",

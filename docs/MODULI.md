@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 11 pianeti hanno i loro moduli: 198 moduli di 24 tipi, 247.350 parole, di cui 35.899 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 12 pianeti hanno i loro moduli: 216 moduli di 24 tipi, 269.477 parole, di cui 38.957 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -16,6 +16,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.003 | 13% | 56 | 705 |
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.143 | 15% | 55 | 700 |
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.107 | 14% | 53 | 745 |
+| 33. Lavoro ed energia | 18 | 16 | 6 | 22.127 | 14% | 56 | 745 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -287,6 +288,33 @@ Concetti: misura delle forze; forze di contatto e forze di campo; reazioni vinco
 | 16 | Relazione sui coni di carta | Relazione di campo | Base | 60 | 1085 | 127 | Cippo di Rinnor |
 | 17 | Le parole dell'attrito e dei vincoli | Glossario ragionato | Base | 25 | 1027 | 148 | base delle stazioni |
 | 18 | Problemi di attrito e vincoli su F-07 | Banca di problemi | Applica | 90 | 806 | 715 | base delle stazioni |
+
+## 33. Lavoro ed energia
+
+*Su un pianeta gelido, con un'aria sottile di anidride carbonica e una luce rossa troppo debole per scaldarlo, ogni chilowattora è prezioso: la colonia impara a contare il lavoro delle forze, a seguire l'energia da una forma all'altra, a misurare la potenza dei suoi impianti e a scegliere il sistema giusto prima di scrivere un bilancio.* Pianeta F-08, area «Forze ed energia». Voci: Oksana Hrytsenko, responsabile della centrale e degli accumulatori della colonia, che tiene il conto di ogni chilowattora; Rafael Mendes, geologo e guida delle spedizioni sui ghiacciai, che misura i dislivelli e la fatica delle salite; Ananya Rao, studentessa della scuola della colonia, che costruisce piste per biglie, molle e piccoli argani; il registro dei consumi della centrale, dove ogni ora è annotata la potenza richiesta.
+
+Concetti: lavoro di una forza costante; lavoro come prodotto scalare; lavoro di una forza variabile; energia cinetica; teorema dell'energia cinetica; forze conservative; energia potenziale gravitazionale; energia potenziale elastica; conservazione dell'energia meccanica; lavoro delle forze dissipative; potenza; rendimento; costo energetico; diagrammi di energia potenziale; punti di inversione; energia potenziale gravitazionale e velocità di fuga; scelta del sistema nei bilanci energetici.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il lavoro di una forza | Capitolo di campo | Base | 50 | 1807 | 153 | Approdo Necato |
+| 02 | Energia in moto ed energia in attesa | Capitolo di campo | Applica | 55 | 1720 | 165 | Miniera Marto |
+| 03 | Potenza, perdite e paesaggi di energia | Capitolo di campo | Approfondisci | 55 | 1727 | 183 | Osservatorio Pamar |
+| 04 | I chilowattora di una giornata | Stima di Fermi | Applica | 35 | 1032 | 105 | Stazione meteorologica Oraca |
+| 05 | Il lavoro del peso e il percorso | Dimostrazione | Approfondisci | 40 | 1325 | 222 | Seracchi di Miza |
+| 06 | La rampa del magazzino | Esperimento sul campo | Applica | 45 | 1138 | 120 | Avamposto Lomar |
+| 07 | Il registro delle serre | Lettura di dati | Applica | 35 | 1055 | 122 | Serre di Nese |
+| 08 | Il doppio della velocità | Errore del colono | Base | 25 | 1042 | 90 | Relitto Elora |
+| 09 | Chi fa più lavoro? | Dialogo | Applica | 30 | 1121 | 129 | Faro Seto |
+| 10 | Fin dove valgono le formule dell'energia | Modello e limiti | Approfondisci | 40 | 1143 | 78 | Sonda Vari |
+| 11 | Come nacque l'energia | Storia di una scoperta | Base | 30 | 1201 | 151 | Cippo di Silrin |
+| 12 | Il contatore di energia | Biografia di uno strumento | Applica | 30 | 1150 | 104 | Trivella di Velfen |
+| 13 | Il geyser freddo | Cronaca della colonia | Applica | 35 | 1217 | 131 | Ragni di Daqua |
+| 14 | Un accumulo per l'eclissi | Caso della colonia | Applica | 45 | 1227 | 155 | Miniera Lone |
+| 15 | Il corpo come macchina | Ponte fra discipline | Approfondisci | 40 | 1201 | 122 | Masso di Fenos |
+| 16 | I consumi nascosti | Scienza e società | Approfondisci | 40 | 1225 | 193 | Avamposto Verne |
+| 17 | L'energia come un conto | Analogia guidata | Base | 25 | 1035 | 151 | base delle stazioni |
+| 18 | Problemi di lavoro ed energia su F-08 | Banca di problemi | Applica | 90 | 761 | 684 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 
