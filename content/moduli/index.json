@@ -2451,6 +2451,637 @@
     }
    ]
   },
+  "physics-02": {
+   "indice": 26,
+   "titolo": "Vettori e sistemi di riferimento",
+   "area": "Misura e moto",
+   "pianeta": "F-02",
+   "colonia": "Porto Raar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo e ventoso, dove la sabbia cammina in dune a mezzaluna e il cielo si accende di aurore, ogni viaggio è una somma di frecce: la colonia impara a orientarsi scegliendo un riferimento e a cambiare punto di vista senza perdere la strada.",
+    "filo": [
+     "La colonia Porto Raar sorge al margine di un mare di dune, su un pianeta più grande e più pesante della Terra: la gravità vale 11,26 metri al secondo quadrato, la temperatura media del suolo supera i 51 gradi e l'atmosfera, sottile e ricca di anidride carbonica, ha una pressione di meno di un decimo di quella terrestre. Il vento soffia quasi sempre dallo stesso quadrante, e modella la sabbia in dune a forma di mezzaluna che avanzano di qualche metro ogni anno. Il giorno dura poco più di 15,6 ore, l'anno appena 35 giorni terrestri, e nelle notti di attività della stella il cielo si accende di aurore.",
+     "Su un terreno così ogni spostamento è una freccia con una lunghezza e una direzione, e la sopravvivenza delle carovane dipende dal saperle sommare. I moduli di questo pianeta partono dalla differenza fra grandezze scalari e vettoriali, passano alla somma di spostamenti e velocità, alla scomposizione lungo direzioni oblique, ai prodotti scalare e vettoriale, e arrivano ai sistemi di riferimento: come si sceglie un'origine e un orientamento degli assi, che cosa cambia quando gli assi ruotano o si muovono, e che cosa invece resta uguale per tutti gli osservatori.",
+     "Alcuni moduli raccontano come è nato il linguaggio dei vettori e come si misura un angolo sul terreno, altri seguono la colonia mentre guida i droni nel vento, misura la pendenza di una duna e tende un cavo sopra un cratere. Una questione aperta porta fino ai confini della cosmologia, dove ci si chiede se esista un riferimento privilegiato per tutto l'universo. Una raccolta di problemi su tre livelli chiude il percorso."
+    ]
+   },
+   "parole": 22726,
+   "autovalutazione": 3083,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-02/01-frecce-sulla-sabbia.md",
+     "titolo": "Frecce sulla sabbia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1988,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "disegno",
+      "spostamento",
+      "componenti",
+      "rotta",
+      "versori",
+      "eccezioni",
+      "sintesi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Raar"
+     },
+     "concetti": [
+      "grandezze scalari e grandezze vettoriali",
+      "modulo, direzione e verso",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "spostamento e distanza percorsa",
+      "versori e prodotto per uno scalare",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-02/02-comporre-spostamenti.md",
+     "titolo": "Comporre spostamenti e velocità",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1617,
+     "autovalutazione": 123,
+     "esercizi": 2,
+     "sezioni": [
+      "diario",
+      "punta-coda",
+      "componenti",
+      "differenza",
+      "vento",
+      "stimata",
+      "ricordare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Stazione meteorologica Line"
+     },
+     "concetti": [
+      "somma e differenza di vettori",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "velocità relativa",
+      "navigazione stimata",
+      "incertezza delle misure vettoriali",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-02/03-riferimenti-che-si-muovono.md",
+     "titolo": "Riferimenti che si muovono e assi che ruotano",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1775,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "definizione",
+      "galileo",
+      "rotazione",
+      "invarianti",
+      "rotazione-pianeta",
+      "stelle",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Osservatorio Verver"
+     },
+     "concetti": [
+      "sistemi di riferimento",
+      "cambio di assi e rotazioni",
+      "invarianza del modulo e del prodotto scalare",
+      "velocità relativa",
+      "prodotto scalare",
+      "componenti cartesiane",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-02/04-pendenza-della-duna.md",
+     "titolo": "La pendenza della duna",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1354,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "banderuola",
+      "metodo",
+      "misure",
+      "scomposizione",
+      "confronto",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Barcane di Sacor"
+     },
+     "concetti": [
+      "scomposizione lungo direzioni oblique",
+      "cambio di assi e rotazioni",
+      "equilibrio di forze",
+      "incertezza delle misure vettoriali",
+      "modulo, direzione e verso",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-02/05-due-funi-e-una-slitta.md",
+     "titolo": "Due funi e una slitta",
+     "tipo": "esempio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1105,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "figura",
+      "componenti",
+      "modulo",
+      "moto",
+      "correzione",
+      "salita",
+      "controllo-risultato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Neri"
+     },
+     "concetti": [
+      "somma e differenza di vettori",
+      "componenti cartesiane",
+      "equilibrio di forze",
+      "modulo, direzione e verso",
+      "scomposizione lungo direzioni oblique"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-02/06-prua-e-rotta.md",
+     "titolo": "Prua e rotta",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1199,
+     "autovalutazione": 120,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Faro Dune"
+     },
+     "concetti": [
+      "velocità relativa",
+      "somma e differenza di vettori",
+      "sistemi di riferimento",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-02/07-prodotto-scalare-invariante.md",
+     "titolo": "Perché il prodotto scalare ignora gli assi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1121,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "enunciato",
+      "coseno",
+      "modulo",
+      "dimostrazione",
+      "verifica",
+      "conseguenze",
+      "proiezione",
+      "lagrange",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Ulvel"
+     },
+     "concetti": [
+      "prodotto scalare",
+      "invarianza del modulo e del prodotto scalare",
+      "cambio di assi e rotazioni",
+      "componenti cartesiane",
+      "prodotto vettoriale",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-02/08-il-ritorno-sbagliato.md",
+     "titolo": "Il ritorno sbagliato",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1007,
+     "autovalutazione": 110,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "convenzioni",
+      "media",
+      "lunghezze",
+      "comune",
+      "regole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Relitto Solel"
+     },
+     "concetti": [
+      "coordinate polari e angoli di rotta",
+      "somma e differenza di vettori",
+      "componenti cartesiane",
+      "modulo, direzione e verso",
+      "navigazione stimata"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-02/09-la-prima-mappa.md",
+     "titolo": "La prima mappa",
+     "tipo": "diario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1139,
+     "autovalutazione": 141,
+     "esercizi": 2,
+     "sezioni": [
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g7",
+      "g8",
+      "g10",
+      "g12",
+      "nota",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "sistemi di riferimento",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "scomposizione lungo direzioni oblique",
+      "incertezza delle misure vettoriali",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-02/10-biografia-del-teodolite.md",
+     "titolo": "Biografia del teodolite",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1252,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "due-angoli",
+      "origini",
+      "ramsden",
+      "everest",
+      "moderno",
+      "monolite",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Monolite Silter"
+     },
+     "concetti": [
+      "coordinate polari e angoli di rotta",
+      "componenti cartesiane",
+      "incertezza delle misure vettoriali",
+      "sistemi di riferimento",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-02/11-come-nacquero-i-vettori.md",
+     "titolo": "Come nacquero i vettori",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1331,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "prima",
+      "hamilton",
+      "grassmann",
+      "gibbs",
+      "ritorno",
+      "insegna",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Sonda Tolo"
+     },
+     "concetti": [
+      "grandezze scalari e grandezze vettoriali",
+      "somma e differenza di vettori",
+      "prodotto scalare",
+      "prodotto vettoriale",
+      "cambio di assi e rotazioni",
+      "equilibrio di forze"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-02/12-i-venti-dei-camini.md",
+     "titolo": "I venti dei camini",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1177,
+     "autovalutazione": 145,
+     "esercizi": 2,
+     "sezioni": [
+      "camini",
+      "convenzione",
+      "dati",
+      "medie",
+      "pesi",
+      "costanza",
+      "interpretazione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Camini di Tonter"
+     },
+     "concetti": [
+      "componenti cartesiane",
+      "somma e differenza di vettori",
+      "coordinate polari e angoli di rotta",
+      "versori e prodotto per uno scalare",
+      "incertezza delle misure vettoriali",
+      "modulo, direzione e verso"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-02/13-il-cavo-sul-cratere.md",
+     "titolo": "Il cavo sopra il cratere",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1160,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "modello",
+      "numeri",
+      "fuori-centro",
+      "decisione",
+      "generalizza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Cratere Mios"
+     },
+     "concetti": [
+      "equilibrio di forze",
+      "scomposizione lungo direzioni oblique",
+      "somma e differenza di vettori",
+      "componenti cartesiane",
+      "modulo, direzione e verso",
+      "momento di una forza"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-02/14-un-riferimento-per-l-universo.md",
+     "titolo": "Un riferimento per l'universo",
+     "tipo": "aperta",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1452,
+     "autovalutazione": 180,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "relativita",
+      "dipolo",
+      "prova",
+      "anomalia",
+      "obiezioni",
+      "vettori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Cristalli di Zasil"
+     },
+     "concetti": [
+      "sistemi di riferimento",
+      "velocità relativa",
+      "somma e differenza di vettori",
+      "incertezza delle misure vettoriali",
+      "modulo, direzione e verso"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-02/15-sintesi-dei-vettori.md",
+     "titolo": "I vettori in una pagina",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 839,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "cippo",
+      "definizioni",
+      "operazioni",
+      "angoli",
+      "riferimenti",
+      "equilibrio",
+      "precauzioni",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Cippo di Silgi"
+     },
+     "concetti": [
+      "grandezze scalari e grandezze vettoriali",
+      "componenti cartesiane",
+      "somma e differenza di vettori",
+      "prodotto scalare",
+      "prodotto vettoriale",
+      "sistemi di riferimento",
+      "cambio di assi e rotazioni",
+      "coordinate polari e angoli di rotta"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-02/16-vettori-fuori-dalla-fisica.md",
+     "titolo": "Vettori fuori dalla fisica",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1200,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "ossa",
+      "piste",
+      "acqua",
+      "paleomagnetismo",
+      "filo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Scheletro di Dagi"
+     },
+     "concetti": [
+      "somma e differenza di vettori",
+      "spostamento e distanza percorsa",
+      "modulo, direzione e verso",
+      "componenti cartesiane",
+      "campo magnetico e forza di Lorentz",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-02/17-relazione-aurora.md",
+     "titolo": "Il campo magnetico in una notte d'aurora",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1093,
+     "autovalutazione": 118,
+     "esercizi": 2,
+     "sezioni": [
+      "consegna",
+      "dati",
+      "struttura",
+      "scrittura",
+      "griglia",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Masso di Misil"
+     },
+     "concetti": [
+      "campo magnetico e forza di Lorentz",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "somma e differenza di vettori",
+      "prodotto vettoriale",
+      "incertezza delle misure vettoriali",
+      "sistemi di riferimento"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-02/18-problemi.md",
+     "titolo": "Problemi di vettori su F-02",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 917,
+     "autovalutazione": 809,
+     "esercizi": 18,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "somma e differenza di vettori",
+      "prodotto scalare",
+      "prodotto vettoriale",
+      "momento di una forza",
+      "equilibrio di forze",
+      "scomposizione lungo direzioni oblique",
+      "velocità relativa",
+      "cambio di assi e rotazioni",
+      "navigazione stimata",
+      "incertezza delle misure vettoriali"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",

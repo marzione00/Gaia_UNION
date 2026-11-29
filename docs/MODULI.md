@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 5 pianeti hanno i loro moduli: 90 moduli di 24 tipi, 114.326 parole, di cui 17.668 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 6 pianeti hanno i loro moduli: 108 moduli di 24 tipi, 137.052 parole, di cui 20.751 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -10,6 +10,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.702 | 17% | 61 | 700 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
+| 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -119,6 +120,33 @@ Concetti: grandezze fisiche e unità di misura; Sistema internazionale e costant
 | 16 | Le unità delle serre | Ponte fra discipline | Applica | 30 | 1679 | 140 | Serre di Riar |
 | 17 | Chi decide quanto pesa un chilogrammo | Scienza e società | Approfondisci | 35 | 1788 | 211 | Miniera Tomar |
 | 18 | Problemi di misura su F-01 | Banca di problemi | Applica | 80 | 866 | 766 | base delle stazioni |
+
+## 27. Vettori e sistemi di riferimento
+
+*Su un pianeta caldo e ventoso, dove la sabbia cammina in dune a mezzaluna e il cielo si accende di aurore, ogni viaggio è una somma di frecce: la colonia impara a orientarsi scegliendo un riferimento e a cambiare punto di vista senza perdere la strada.* Pianeta F-02, area «Misura e moto». Voci: Selin Aydın, navigatrice delle carovane, che ragiona per rotte e rilevamenti e diffida di ogni angolo scritto senza il suo riferimento; Kwame Mensah, pilota dei droni da carico, che combatte ogni giorno con il vento laterale; Ada Ferri, maestra della scuola della colonia, che usa il piazzale come un piano cartesiano; il diario di bordo delle carovane, dove ogni tappa è annotata con la sua direzione e la sua lunghezza.
+
+Concetti: grandezze scalari e grandezze vettoriali; modulo, direzione e verso; componenti cartesiane; coordinate polari e angoli di rotta; somma e differenza di vettori; versori e prodotto per uno scalare; scomposizione lungo direzioni oblique; prodotto scalare; prodotto vettoriale; momento di una forza; equilibrio di forze; spostamento e distanza percorsa; velocità relativa; sistemi di riferimento; cambio di assi e rotazioni; invarianza del modulo e del prodotto scalare; incertezza delle misure vettoriali; navigazione stimata; campo magnetico e forza di Lorentz; trigonometria e radianti.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Frecce sulla sabbia | Capitolo di campo | Base | 45 | 1988 | 131 | Porto Raar |
+| 02 | Comporre spostamenti e velocità | Capitolo di campo | Applica | 50 | 1617 | 123 | Stazione meteorologica Line |
+| 03 | Riferimenti che si muovono e assi che ruotano | Capitolo di campo | Approfondisci | 55 | 1775 | 184 | Osservatorio Verver |
+| 04 | La pendenza della duna | Esperimento sul campo | Applica | 40 | 1354 | 127 | Barcane di Sacor |
+| 05 | Due funi e una slitta | Esempio svolto | Base | 30 | 1105 | 113 | Avamposto Neri |
+| 06 | Prua e rotta | Dialogo | Applica | 30 | 1199 | 120 | Faro Dune |
+| 07 | Perché il prodotto scalare ignora gli assi | Dimostrazione | Approfondisci | 40 | 1121 | 105 | Arco di Ulvel |
+| 08 | Il ritorno sbagliato | Errore del colono | Base | 25 | 1007 | 110 | Relitto Solel |
+| 09 | La prima mappa | Diario del primo equipaggio | Base | 30 | 1139 | 141 | Campo della prima spedizione |
+| 10 | Biografia del teodolite | Biografia di uno strumento | Applica | 35 | 1252 | 157 | Monolite Silter |
+| 11 | Come nacquero i vettori | Storia di una scoperta | Approfondisci | 40 | 1331 | 127 | Sonda Tolo |
+| 12 | I venti dei camini | Lettura di dati | Applica | 35 | 1177 | 145 | Camini di Tonter |
+| 13 | Il cavo sopra il cratere | Caso della colonia | Applica | 35 | 1160 | 142 | Cratere Mios |
+| 14 | Un riferimento per l'universo | Questione aperta | Approfondisci | 40 | 1452 | 180 | Cristalli di Zasil |
+| 15 | I vettori in una pagina | Sintesi | Base | 20 | 839 | 125 | Cippo di Silgi |
+| 16 | Vettori fuori dalla fisica | Ponte fra discipline | Applica | 35 | 1200 | 126 | Scheletro di Dagi |
+| 17 | Il campo magnetico in una notte d'aurora | Relazione di campo | Approfondisci | 60 | 1093 | 118 | Masso di Misil |
+| 18 | Problemi di vettori su F-02 | Banca di problemi | Applica | 90 | 917 | 809 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 
