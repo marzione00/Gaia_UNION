@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 20 pianeti hanno i loro moduli: 360 moduli di 24 tipi, 447.695 parole, di cui 63.623 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 21 pianeti hanno i loro moduli: 378 moduli di 24 tipi, 470.450 parole, di cui 67.088 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -26,6 +26,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.105 | 14% | 55 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 | 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.105 | 14% | 66 | 765 |
+| 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -566,3 +567,30 @@ Concetti: onda meccanica; onde trasversali e longitudinali; lunghezza d'onda, fr
 | 16 | Avvisare tutti | Scienza e società | Approfondisci | 40 | 1024 | 102 | Faro Elli |
 | 17 | Le parole delle onde | Glossario ragionato | Base | 25 | 1054 | 137 | base delle stazioni |
 | 18 | Problemi di onde su F-17 | Banca di problemi | Applica | 90 | 734 | 583 | base delle stazioni |
+
+## 43. Gas ideali
+
+*Su un pianeta freddo che gira attorno a una nana rossa, con un'aria sottilissima di anidride carbonica e geyser gelidi che squarciano il ghiaccio, la colonia sigillata vive di gas contati mole per mole, e impara che cosa sono la temperatura e la pressione, perché un sacchetto chiuso esplode fuori dalla camera stagna e che cosa fanno le molecole che nessuno vede.* Pianeta F-18, area «Calore e termodinamica». Voci: Defne Kaya, ingegnera del supporto vitale, che conta le moli d'aria di ogni locale della base prima di aprire una porta; Mateo Iturriaga, meteorologo della stazione, che registra pressione e temperatura da tre anni del pianeta e conosce il respiro stagionale dell'atmosfera; Solveig Brekke, medica della colonia, che segue il respiro dei coloni e le camere di decompressione; Oluwaseun Adeyemi, studente che costruisce termometri a gas con bottiglie, tubicini e un manometro di recupero.
+
+Concetti: temperatura e principio zero; scale termometriche; dilatazione termica; equazione del gas ideale; leggi dei gas; mole e numero di Avogadro; pressioni parziali; teoria cinetica della pressione; equipartizione dell'energia; velocità quadratica media; distribuzione di Maxwell-Boltzmann; cammino libero medio; diffusione; distribuzione barometrica; gas reali; limite classico.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa misura un termometro | Capitolo di campo | Base | 55 | 1904 | 223 | Approdo Carise |
+| 02 | L'equazione dei gas | Capitolo di campo | Applica | 55 | 1716 | 194 | Stazione meteorologica Raca |
+| 03 | Le molecole che nessuno vede | Capitolo di campo | Approfondisci | 60 | 1901 | 166 | Avamposto Marca |
+| 04 | Due sale da ballo | Analogia guidata | Base | 25 | 1171 | 163 | Cippo di Ossa |
+| 05 | Il termometro dei seracchi | Esperimento sul campo | Applica | 40 | 1209 | 219 | Seracchi di Osrin |
+| 06 | L'aria della miniera | Stima di Fermi | Applica | 35 | 1255 | 211 | Miniera Neten |
+| 07 | La pressione dagli urti | Dimostrazione | Approfondisci | 40 | 1288 | 216 | Ragni di Fenter |
+| 08 | Le moli negative | Errore del colono | Base | 25 | 977 | 162 | Relitto Cari |
+| 09 | La molla dell'aria | Storia di una scoperta | Base | 30 | 1179 | 154 | Osservatorio Aris |
+| 10 | Il sensore della sonda | Biografia di uno strumento | Applica | 35 | 1321 | 148 | Sonda Toto |
+| 11 | L'aria delle piante | Dialogo | Applica | 30 | 1042 | 116 | Serre di Vara |
+| 12 | Il respiro del pianeta | Lettura di dati | Applica | 35 | 1112 | 182 | Faro Neel |
+| 13 | L'avamposto che si svuotò | Caso della colonia | Applica | 40 | 1058 | 114 | Avamposto Nemo |
+| 14 | Quando il gas smette di essere ideale | Modello e limiti | Approfondisci | 40 | 1338 | 165 | Campo della prima spedizione |
+| 15 | Gas nel sangue | Ponte fra discipline | Approfondisci | 40 | 1314 | 205 | Scheletro di Norler |
+| 16 | Chi decide l'aria | Scienza e società | Approfondisci | 35 | 1246 | 175 | Serre di Verdu |
+| 17 | Le parole dei gas | Glossario ragionato | Base | 25 | 1017 | 96 | base delle stazioni |
+| 18 | Problemi di gas su F-18 | Banca di problemi | Applica | 90 | 707 | 556 | base delle stazioni |

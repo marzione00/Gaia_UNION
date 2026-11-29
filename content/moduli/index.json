@@ -12601,6 +12601,620 @@
      ]
     }
    ]
+  },
+  "physics-18": {
+   "indice": 42,
+   "titolo": "Gas ideali",
+   "area": "Calore e termodinamica",
+   "pianeta": "F-18",
+   "colonia": "Approdo Carise",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo che gira attorno a una nana rossa, con un'aria sottilissima di anidride carbonica e geyser gelidi che squarciano il ghiaccio, la colonia sigillata vive di gas contati mole per mole, e impara che cosa sono la temperatura e la pressione, perché un sacchetto chiuso esplode fuori dalla camera stagna e che cosa fanno le molecole che nessuno vede.",
+    "filo": [
+     "La colonia Approdo Carise è un insieme di moduli sigillati sulla costa ghiacciata di un pianeta più piccolo della Terra, con una gravità di 7,11 metri al secondo quadrato. Il pianeta gira molto vicino a una stella nana rossa, fredda e debole, e compie un'orbita in appena 48 giorni terrestri; il suo giorno dura 26,0 ore, e nessuna luna lo accompagna. La temperatura media del suolo è di −48 gradi. L'aria è fatta per il 98,7% di anidride carbonica ed è sottilissima: preme sul suolo con appena 36 ettopascal e ha una densità di circa 0,084 chilogrammi per metro cubo, con un'altezza di scala di circa 6,0 chilometri. Nei moduli i coloni respirano un'aria simile a quella della Terra, a una pressione quasi trenta volte maggiore di quella esterna; fuori indossano tute pressurizzate. Sulla banchisa, in primavera, getti di gas e di polvere squarciano il ghiaccio, e le aurore accendono le notti.",
+     "I moduli di questo pianeta studiano i gas. Partono dalla temperatura, dal principio zero e dalle scale termometriche, e dalla dilatazione termica dei solidi e dei liquidi. Passano alle leggi dei gas, alla mole e al numero di Avogadro, all'equazione del gas ideale e alle pressioni parziali delle miscele. Entrano poi nella teoria cinetica: la pressione come effetto degli urti molecolari, l'equipartizione dell'energia, la velocità quadratica media e la distribuzione di Maxwell e Boltzmann, il cammino libero medio e la diffusione. Si chiudono con la distribuzione barometrica dell'atmosfera, i gas reali che si discostano dal modello e il limite oltre il quale le molecole smettono di comportarsi come palline classiche.",
+     "Alcuni moduli raccontano come Robert Boyle misurò la molla dell'aria con un tubo a forma di J e come il termometro nacque da un giocattolo di vetro; altri seguono la colonia mentre costruisce un termometro a gas vicino ai seracchi, conta l'aria di una miniera sigillata, legge nel registro di un faro abbandonato il respiro stagionale dell'atmosfera, indaga sulla perdita d'aria di un avamposto e discute come dividere l'aria respirabile fra tutti. Chiudono la carta un glossario commentato e una serie di problemi in tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22755,
+   "autovalutazione": 3465,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-18/01-che-cosa-misura-un-termometro.md",
+     "titolo": "Che cosa misura un termometro",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1904,
+     "autovalutazione": 223,
+     "esercizi": 4,
+     "sezioni": [
+      "camera",
+      "principio",
+      "tempi",
+      "scale",
+      "zero",
+      "strumenti",
+      "dilatazione",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Carise"
+     },
+     "concetti": [
+      "temperatura e principio zero",
+      "scale termometriche",
+      "dilatazione termica",
+      "equazione del gas ideale",
+      "leggi dei gas"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-18/02-l-equazione-dei-gas.md",
+     "titolo": "L'equazione dei gas",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1716,
+     "autovalutazione": 194,
+     "esercizi": 4,
+     "sezioni": [
+      "sacchetto",
+      "leggi",
+      "conto",
+      "mole",
+      "equazione",
+      "parziali",
+      "pallone",
+      "gaylussac",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Stazione meteorologica Raca"
+     },
+     "concetti": [
+      "leggi dei gas",
+      "equazione del gas ideale",
+      "mole e numero di Avogadro",
+      "pressioni parziali",
+      "distribuzione barometrica",
+      "scale termometriche"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-18/03-le-molecole-che-nessuno-vede.md",
+     "titolo": "Le molecole che nessuno vede",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1901,
+     "autovalutazione": 166,
+     "esercizi": 4,
+     "sezioni": [
+      "membrana",
+      "modello",
+      "temperatura",
+      "equipartizione",
+      "maxwell",
+      "cammino",
+      "diffusione",
+      "fuga",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Marca"
+     },
+     "concetti": [
+      "teoria cinetica della pressione",
+      "equipartizione dell'energia",
+      "velocità quadratica media",
+      "distribuzione di Maxwell-Boltzmann",
+      "cammino libero medio",
+      "diffusione",
+      "equazione del gas ideale"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-18/04-due-sale-da-ballo.md",
+     "titolo": "Due sale da ballo",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1171,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "sale",
+      "taglie",
+      "piroette",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 33,
+      "name": "Cippo di Ossa"
+     },
+     "concetti": [
+      "temperatura e principio zero",
+      "equipartizione dell'energia",
+      "teoria cinetica della pressione",
+      "velocità quadratica media"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-18/05-il-termometro-dei-seracchi.md",
+     "titolo": "Il termometro dei seracchi",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1209,
+     "autovalutazione": 219,
+     "esercizi": 4,
+     "sezioni": [
+      "strumento",
+      "misure",
+      "estrapolazione",
+      "storia",
+      "errori",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Seracchi di Osrin"
+     },
+     "concetti": [
+      "scale termometriche",
+      "leggi dei gas",
+      "temperatura e principio zero",
+      "equazione del gas ideale"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-18/06-l-aria-della-miniera.md",
+     "titolo": "L'aria della miniera",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1255,
+     "autovalutazione": 211,
+     "esercizi": 4,
+     "sezioni": [
+      "galleria",
+      "aria",
+      "ossigeno",
+      "co2",
+      "perdite",
+      "porta",
+      "ridotta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Miniera Neten"
+     },
+     "concetti": [
+      "equazione del gas ideale",
+      "mole e numero di Avogadro",
+      "pressioni parziali",
+      "leggi dei gas"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-18/07-la-pressione-dagli-urti.md",
+     "titolo": "La pressione dagli urti",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1288,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "ragni",
+      "ipotesi",
+      "una",
+      "tutte",
+      "urti",
+      "temperatura",
+      "numeri",
+      "lastra",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Ragni di Fenter"
+     },
+     "concetti": [
+      "teoria cinetica della pressione",
+      "velocità quadratica media",
+      "equazione del gas ideale",
+      "distribuzione di Maxwell-Boltzmann"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-18/08-le-moli-negative.md",
+     "titolo": "Le moli negative",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 977,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "celsius",
+      "relativa",
+      "unita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Relitto Cari"
+     },
+     "concetti": [
+      "equazione del gas ideale",
+      "scale termometriche",
+      "leggi dei gas",
+      "mole e numero di Avogadro"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-18/09-la-molla-dell-aria.md",
+     "titolo": "La molla dell'aria",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1179,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "barometro",
+      "peso",
+      "linus",
+      "tabella",
+      "priorita",
+      "oggi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Osservatorio Aris"
+     },
+     "concetti": [
+      "leggi dei gas",
+      "equazione del gas ideale",
+      "distribuzione barometrica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-18/10-il-sensore-della-sonda.md",
+     "titolo": "Il sensore della sonda",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1321,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "storia",
+      "scale",
+      "platino",
+      "luce",
+      "confronto",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Sonda Toto"
+     },
+     "concetti": [
+      "scale termometriche",
+      "temperatura e principio zero",
+      "dilatazione termica",
+      "cammino libero medio",
+      "teoria cinetica della pressione"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-18/11-l-aria-delle-piante.md",
+     "titolo": "L'aria delle piante",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1042,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Serre di Vara"
+     },
+     "concetti": [
+      "pressioni parziali",
+      "equazione del gas ideale",
+      "diffusione",
+      "mole e numero di Avogadro"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-18/12-il-respiro-del-pianeta.md",
+     "titolo": "Il respiro del pianeta",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1112,
+     "autovalutazione": 182,
+     "esercizi": 4,
+     "sezioni": [
+      "faro",
+      "esclusioni",
+      "calotta",
+      "massa",
+      "marte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Faro Neel"
+     },
+     "concetti": [
+      "distribuzione barometrica",
+      "equazione del gas ideale",
+      "pressioni parziali",
+      "gas reali"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-18/13-l-avamposto-che-si-svuoto.md",
+     "titolo": "L'avamposto che si svuotò",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1058,
+     "autovalutazione": 114,
+     "esercizi": 3,
+     "sezioni": [
+      "nemo",
+      "falla",
+      "ricerca",
+      "soyuz",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Avamposto Nemo"
+     },
+     "concetti": [
+      "equazione del gas ideale",
+      "teoria cinetica della pressione",
+      "velocità quadratica media",
+      "pressioni parziali",
+      "leggi dei gas"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-18/14-quando-il-gas-smette-di-essere-ideale.md",
+     "titolo": "Quando il gas smette di essere ideale",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1338,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "bombola",
+      "andrews",
+      "vdw",
+      "brina",
+      "classico",
+      "modi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "gas reali",
+      "limite classico",
+      "equazione del gas ideale",
+      "equipartizione dell'energia",
+      "distribuzione di Maxwell-Boltzmann"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-18/15-gas-nel-sangue.md",
+     "titolo": "Gas nel sangue",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1314,
+     "autovalutazione": 205,
+     "esercizi": 3,
+     "sezioni": [
+      "ossa",
+      "respiro",
+      "tute",
+      "henry",
+      "armstrong",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Scheletro di Norler"
+     },
+     "concetti": [
+      "pressioni parziali",
+      "equazione del gas ideale",
+      "diffusione",
+      "gas reali",
+      "teoria cinetica della pressione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-18/16-chi-decide-l-aria.md",
+     "titolo": "Chi decide l'aria",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1246,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "verdu",
+      "bilancio",
+      "biosphere",
+      "polmoni",
+      "domande",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Verdu"
+     },
+     "concetti": [
+      "pressioni parziali",
+      "equazione del gas ideale",
+      "leggi dei gas",
+      "diffusione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-18/17-le-parole-dei-gas.md",
+     "titolo": "Le parole dei gas",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1017,
+     "autovalutazione": 96,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "temperatura",
+      "leggi",
+      "molecole",
+      "limiti",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "temperatura e principio zero",
+      "scale termometriche",
+      "dilatazione termica",
+      "equazione del gas ideale",
+      "leggi dei gas",
+      "mole e numero di Avogadro",
+      "pressioni parziali",
+      "teoria cinetica della pressione",
+      "equipartizione dell'energia",
+      "velocità quadratica media",
+      "distribuzione di Maxwell-Boltzmann",
+      "cammino libero medio",
+      "diffusione",
+      "distribuzione barometrica",
+      "gas reali",
+      "limite classico"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-18/18-problemi.md",
+     "titolo": "Problemi di gas su F-18",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 707,
+     "autovalutazione": 556,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "scale termometriche",
+      "equazione del gas ideale",
+      "leggi dei gas",
+      "mole e numero di Avogadro",
+      "pressioni parziali",
+      "velocità quadratica media",
+      "equipartizione dell'energia",
+      "distribuzione barometrica",
+      "diffusione",
+      "gas reali",
+      "teoria cinetica della pressione"
+     ]
+    }
+   ]
   }
  }
 }
