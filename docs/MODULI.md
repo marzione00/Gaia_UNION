@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 8 pianeti hanno i loro moduli: 144 moduli di 24 tipi, 181.097 parole, di cui 26.650 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 9 pianeti hanno i loro moduli: 162 moduli di 24 tipi, 203.100 parole, di cui 29.558 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -13,6 +13,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
 | 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
+| 30. Traiettorie e lanci | 18 | 16 | 6 | 22.003 | 13% | 56 | 705 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -203,6 +204,33 @@ Concetti: accelerazione media; accelerazione istantanea; moto uniformemente acce
 | 16 | Accelerazioni nel corpo | Ponte fra discipline | Applica | 35 | 1290 | 138 | Arco di Osnor |
 | 17 | Una strada vicino al campo | Scienza e società | Approfondisci | 40 | 1352 | 171 | Campo Lulu dei Malu |
 | 18 | Problemi di moto accelerato su F-04 | Banca di problemi | Applica | 90 | 806 | 716 | base delle stazioni |
+
+## 30. Traiettorie e lanci
+
+*Su un pianeta dai giorni lunghissimi, con una costa battuta dal vento e sorgenti che zampillano fra le rocce, ogni getto d'acqua e ogni sagola lanciata disegna una curva: la colonia impara a scomporre un moto nel piano in due moti più semplici, e a seguire chi gira in tondo.* Pianeta F-05, area «Misura e moto». Voci: Ines Calderón, responsabile dei soccorsi costieri, che lancia sagole dal vecchio faro alle barche in difficoltà; Matteo Rinaldi, agronomo delle serre, che regola getti e irrigatori; Tavi, studentessa del villaggio vicino che frequenta la scuola della colonia e lavora come apprendista alla stazione meteorologica; il quaderno dei lanci, dove ogni prova è annotata con l'angolo, la velocità e il punto di arrivo.
+
+Concetti: composizione di moti; indipendenza dei moti orizzontale e verticale; lancio orizzontale; moto parabolico; equazione della traiettoria; tempo di volo; altezza massima; gittata; angolo di lancio e gittata massima; velocità lungo la traiettoria; moto circolare uniforme; periodo, frequenza e velocità angolare; accelerazione centripeta; componenti tangenziale e normale dell'accelerazione; moto relativo nei lanci; resistenza dell'aria nelle traiettorie; incertezza e sensibilità della gittata; limiti delle idealizzazioni cinematiche.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Due moti insieme | Capitolo di campo | Base | 45 | 1520 | 114 | Base Casene |
+| 02 | Lanciare una sagola | Capitolo di campo | Applica | 50 | 1514 | 90 | Faro Toora |
+| 03 | Girare in tondo | Capitolo di campo | Approfondisci | 55 | 1631 | 166 | Osservatorio Tenmo |
+| 04 | Il getto della sorgente | Esperimento sul campo | Applica | 40 | 1145 | 95 | Sorgente Corter |
+| 05 | Due monete dal tavolo | Laboratorio rapido | Base | 25 | 1060 | 154 | Cippo di Zaler |
+| 06 | Lanciare su altri mondi | Stima di Fermi | Applica | 30 | 1128 | 93 | Camini di Saler |
+| 07 | La parabola di sicurezza | Dimostrazione | Approfondisci | 40 | 1155 | 191 | Arco di Corda |
+| 08 | Il pacco che cadde lontano | Errore del colono | Base | 25 | 1191 | 122 | Relitto Elel |
+| 09 | Da Tartaglia a Galileo | Storia di una scoperta | Base | 30 | 1185 | 164 | Campo della prima spedizione |
+| 10 | Biografia della centrifuga | Biografia di uno strumento | Applica | 35 | 1272 | 121 | Trivella di Pevel |
+| 11 | La pioggia vista dal rover | Dialogo | Applica | 30 | 1223 | 117 | Avamposto Loora |
+| 12 | Gli irrigatori delle serre | Lettura di dati | Applica | 35 | 1178 | 155 | Serre di Ismo |
+| 13 | La curva del masso | Caso della colonia | Applica | 35 | 1293 | 174 | Masso di Corter |
+| 14 | Le traiettorie vere | Modello e limiti | Approfondisci | 40 | 1441 | 211 | Cristalli di Silcor |
+| 15 | Parole delle traiettorie | Glossario ragionato | Base | 25 | 891 | 162 | base delle stazioni |
+| 16 | Lanci nel mondo vivente | Ponte fra discipline | Applica | 35 | 1277 | 98 | Foresta pietrificata di Noral |
+| 17 | Record su un altro mondo | Scienza e società | Approfondisci | 40 | 1276 | 126 | Campo Tisha dei Notal |
+| 18 | Problemi di traiettorie su F-05 | Banca di problemi | Applica | 90 | 623 | 555 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 

@@ -21,9 +21,9 @@ Nella stessa lettera, però, Galileo cerca di dedurre la legge da un principio, 
 
 La storia mostra una cosa che i manuali tendono a nascondere. Una legge può essere trovata prima che si capisca il principio da cui discende. La relazione fra spazi e tempi viene dalle misure; il principio che la spiega richiede un'idea, quella di accelerazione costante nel tempo, che all'inizio del Seicento non era affatto ovvia.
 
-## Il foglio 116 {#foglio}
+## Il foglio 107 {#foglio}
 
-Fra i manoscritti di Galileo conservati a Firenze c'è un foglio, catalogato come 116 verso, che contiene colonne di numeri senza spiegazione. Negli anni Settanta del Novecento lo storico Stillman Drake lo interpretò come il registro di un esperimento con il piano inclinato, probabilmente del 1604: le distanze percorse da una palla in otto intervalli uguali di tempo, misurate in unità di lunghezza dell'epoca. Le distanze crescono quasi esattamente come i quadrati dei numeri da uno a otto, con scarti di pochi punti percentuali. Se l'interpretazione di Drake è giusta, Galileo aveva visto la legge nei dati prima di saperla spiegare. L'interpretazione è ancora discussa fra gli storici, ma mostra quanto il lavoro di Galileo fosse fatto di misure, oltre che di ragionamenti.
+Fra i manoscritti di Galileo conservati a Firenze c'è un foglio, catalogato come 107 verso, che contiene colonne di numeri senza spiegazione. Negli anni Settanta del Novecento lo storico Stillman Drake lo interpretò come il registro di un esperimento con il piano inclinato, probabilmente del 1604: le distanze percorse da una palla in otto intervalli uguali di tempo, misurate in unità di lunghezza dell'epoca. Le distanze crescono quasi esattamente come i quadrati dei numeri da uno a otto, con scarti di pochi punti percentuali. Se l'interpretazione di Drake è giusta, Galileo aveva visto la legge nei dati prima di saperla spiegare. L'interpretazione è ancora discussa fra gli storici, ma mostra quanto il lavoro di Galileo fosse fatto di misure, oltre che di ragionamenti.
 
 ## La torre e le leggende {#torre}
 

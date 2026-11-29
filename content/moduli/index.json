@@ -4350,6 +4350,646 @@
     }
    ]
   },
+  "physics-05": {
+   "indice": 29,
+   "titolo": "Traiettorie e lanci",
+   "area": "Misura e moto",
+   "pianeta": "F-05",
+   "colonia": "Base Casene",
+   "villaggio": "Villaggio di Okyaok",
+   "carta": {
+    "angolo": "Su un pianeta dai giorni lunghissimi, con una costa battuta dal vento e sorgenti che zampillano fra le rocce, ogni getto d'acqua e ogni sagola lanciata disegna una curva: la colonia impara a scomporre un moto nel piano in due moti più semplici, e a seguire chi gira in tondo.",
+    "filo": [
+     "La colonia Base Casene sorge su una costa rocciosa, con il mare da una parte e una pianura alluvionale dall'altra, su un pianeta un poco più piccolo della Terra. La gravità vale 8,38 metri al secondo quadrato, l'aria ha una pressione di poco più di mezza atmosfera e la temperatura media è di pochi gradi sopra lo zero. Il pianeta ruota lentamente: il giorno dura circa 45 ore, quasi due giorni terrestri, e le notti lunghe si passano in gran parte al chiuso. A qualche chilometro dalla costa sorge il villaggio di Villaggio di Okyaok, i cui abitanti conoscono da sempre le sorgenti calde e i sentieri delle scogliere.",
+     "I moduli di questo pianeta studiano i moti nel piano. Partono dall'idea, già chiara a Galileo, che un oggetto lanciato si muove contemporaneamente in orizzontale e in verticale, e che i due moti si possono studiare separatamente. Ne ricavano la traiettoria parabolica, il tempo di volo, l'altezza massima e la gittata. Passano poi al moto circolare, con il suo periodo, la sua velocità angolare e l'accelerazione centripeta, e alla scomposizione dell'accelerazione in una parte lungo la traiettoria e una perpendicolare.",
+     "Alcuni moduli raccontano come si è passati dalle traiettorie spezzate dei trattati del Cinquecento alla parabola di Galileo, e come è nata la centrifuga; altri seguono la colonia mentre fotografa il getto di una sorgente, regola gli irrigatori delle serre, lancia sagole dal faro e discute se un salto fatto qui valga quanto uno fatto sulla Terra. Chiude il percorso una banca di problemi organizzata su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22003,
+   "autovalutazione": 2908,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-05/01-due-moti-insieme.md",
+     "titolo": "Due moti insieme",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1520,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "colpo",
+      "indipendenza",
+      "formule",
+      "traiettoria",
+      "velocita",
+      "bersaglio",
+      "portata",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Base Casene"
+     },
+     "concetti": [
+      "composizione di moti",
+      "indipendenza dei moti orizzontale e verticale",
+      "lancio orizzontale",
+      "moto parabolico",
+      "equazione della traiettoria",
+      "tempo di volo",
+      "velocità lungo la traiettoria"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-05/02-lanciare-una-sagola.md",
+     "titolo": "Lanciare una sagola",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1514,
+     "autovalutazione": 90,
+     "esercizi": 2,
+     "sezioni": [
+      "lanciasagole",
+      "componenti",
+      "formule",
+      "angolo",
+      "scogliera",
+      "mirare",
+      "tempo-vento",
+      "velocita",
+      "aria",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Faro Toora"
+     },
+     "concetti": [
+      "moto parabolico",
+      "tempo di volo",
+      "altezza massima",
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "equazione della traiettoria",
+      "velocità lungo la traiettoria",
+      "indipendenza dei moti orizzontale e verticale"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-05/03-girare-in-tondo.md",
+     "titolo": "Girare in tondo",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1631,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "piattaforma",
+      "grandezze",
+      "direzione",
+      "pianeta",
+      "orbita",
+      "componenti",
+      "non-uniforme",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Osservatorio Tenmo"
+     },
+     "concetti": [
+      "moto circolare uniforme",
+      "periodo, frequenza e velocità angolare",
+      "accelerazione centripeta",
+      "componenti tangenziale e normale dell'accelerazione",
+      "velocità lungo la traiettoria",
+      "moto parabolico",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-05/04-il-getto-della-sorgente.md",
+     "titolo": "Il getto della sorgente",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1145,
+     "autovalutazione": 95,
+     "esercizi": 2,
+     "sezioni": [
+      "fessura",
+      "metodo",
+      "misure",
+      "analisi",
+      "incertezze",
+      "controllo-portata",
+      "matteo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Sorgente Corter"
+     },
+     "concetti": [
+      "moto parabolico",
+      "equazione della traiettoria",
+      "angolo di lancio e gittata massima",
+      "altezza massima",
+      "gittata",
+      "incertezza e sensibilità della gittata",
+      "indipendenza dei moti orizzontale e verticale"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-05/05-due-monete-dal-tavolo.md",
+     "titolo": "Due monete dal tavolo",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1060,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "materiale",
+      "procedura",
+      "osservazioni",
+      "numeri",
+      "orecchio",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 3,
+      "name": "Cippo di Zaler"
+     },
+     "concetti": [
+      "indipendenza dei moti orizzontale e verticale",
+      "lancio orizzontale",
+      "tempo di volo",
+      "composizione di moti",
+      "gittata"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-05/06-lanciare-su-altri-mondi.md",
+     "titolo": "Lanciare su altri mondi",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1128,
+     "autovalutazione": 93,
+     "esercizi": 2,
+     "sezioni": [
+      "camini",
+      "ipotesi",
+      "gittate",
+      "aria",
+      "golf",
+      "saltare",
+      "asteroide",
+      "conclusione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Camini di Saler"
+     },
+     "concetti": [
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "altezza massima",
+      "tempo di volo",
+      "resistenza dell'aria nelle traiettorie",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-05/07-la-parabola-di-sicurezza.md",
+     "titolo": "La parabola di sicurezza",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1155,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "equazione",
+      "discriminante",
+      "lettura",
+      "altura",
+      "sensibilita",
+      "fontane",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arco di Corda"
+     },
+     "concetti": [
+      "equazione della traiettoria",
+      "angolo di lancio e gittata massima",
+      "gittata",
+      "altezza massima",
+      "moto parabolico",
+      "incertezza e sensibilità della gittata"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-05/08-il-pacco-che-cadde-lontano.md",
+     "titolo": "Il pacco che cadde lontano",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1191,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "scogli",
+      "pilota",
+      "perche",
+      "drone",
+      "giusto",
+      "vento",
+      "paracadute",
+      "regole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Relitto Elel"
+     },
+     "concetti": [
+      "lancio orizzontale",
+      "indipendenza dei moti orizzontale e verticale",
+      "moto relativo nei lanci",
+      "tempo di volo",
+      "gittata",
+      "composizione di moti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-05/09-da-tartaglia-a-galileo.md",
+     "titolo": "Da Tartaglia a Galileo",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1185,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "disegno",
+      "tartaglia",
+      "padova",
+      "discorsi",
+      "tavole",
+      "harriot",
+      "cambio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "moto parabolico",
+      "composizione di moti",
+      "lancio orizzontale",
+      "angolo di lancio e gittata massima",
+      "indipendenza dei moti orizzontale e verticale"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-05/10-biografia-della-centrifuga.md",
+     "titolo": "Biografia della centrifuga",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1272,
+     "autovalutazione": 121,
+     "esercizi": 2,
+     "sezioni": [
+      "cassa",
+      "principio",
+      "panna",
+      "svedberg",
+      "piloti",
+      "gravita-artificiale",
+      "pianeta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 19,
+      "name": "Trivella di Pevel"
+     },
+     "concetti": [
+      "moto circolare uniforme",
+      "periodo, frequenza e velocità angolare",
+      "accelerazione centripeta",
+      "componenti tangenziale e normale dell'accelerazione",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-05/11-la-pioggia-vista-dal-rover.md",
+     "titolo": "La pioggia vista dal rover",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1223,
+     "autovalutazione": 117,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "oggi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Loora"
+     },
+     "concetti": [
+      "moto relativo nei lanci",
+      "composizione di moti",
+      "indipendenza dei moti orizzontale e verticale",
+      "lancio orizzontale",
+      "velocità lungo la traiettoria"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-05/12-gli-irrigatori-delle-serre.md",
+     "titolo": "Gli irrigatori delle serre",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1178,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "ugello",
+      "dati",
+      "lettura",
+      "causa",
+      "scelta",
+      "aiuola",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Ismo"
+     },
+     "concetti": [
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "resistenza dell'aria nelle traiettorie",
+      "tempo di volo",
+      "incertezza e sensibilità della gittata",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-05/13-la-curva-del-masso.md",
+     "titolo": "La curva del masso",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1293,
+     "autovalutazione": 174,
+     "esercizi": 3,
+     "sezioni": [
+      "curva",
+      "centripeta",
+      "numeri",
+      "comfort",
+      "proposta",
+      "sopraelevazione",
+      "raccordo",
+      "insegna",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Masso di Corter"
+     },
+     "concetti": [
+      "accelerazione centripeta",
+      "moto circolare uniforme",
+      "componenti tangenziale e normale dell'accelerazione",
+      "velocità lungo la traiettoria",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-05/14-le-traiettorie-vere.md",
+     "titolo": "Le traiettorie vere",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1441,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "volano",
+      "aria",
+      "magnus",
+      "curvatura",
+      "rotazione",
+      "misurare",
+      "gerarchia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Cristalli di Silcor"
+     },
+     "concetti": [
+      "limiti delle idealizzazioni cinematiche",
+      "resistenza dell'aria nelle traiettorie",
+      "moto parabolico",
+      "accelerazione centripeta",
+      "moto relativo nei lanci",
+      "indipendenza dei moti orizzontale e verticale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-05/15-parole-delle-traiettorie.md",
+     "titolo": "Parole delle traiettorie",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 891,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "uso",
+      "lanci",
+      "circolare",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "composizione di moti",
+      "moto parabolico",
+      "tempo di volo",
+      "altezza massima",
+      "gittata",
+      "moto circolare uniforme",
+      "periodo, frequenza e velocità angolare",
+      "accelerazione centripeta",
+      "componenti tangenziale e normale dell'accelerazione",
+      "moto relativo nei lanci",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-05/16-lanci-nel-mondo-vivente.md",
+     "titolo": "Lanci nel mondo vivente",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1277,
+     "autovalutazione": 98,
+     "esercizi": 2,
+     "sezioni": [
+      "foresta",
+      "impronte",
+      "arciere",
+      "hura",
+      "sputacchina",
+      "saltatori",
+      "planare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Foresta pietrificata di Noral"
+     },
+     "concetti": [
+      "moto parabolico",
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "tempo di volo",
+      "resistenza dell'aria nelle traiettorie",
+      "lancio orizzontale"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-05/17-record-su-un-altro-mondo.md",
+     "titolo": "Record su un altro mondo",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1276,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "giochi",
+      "fisica",
+      "regole",
+      "villaggio",
+      "decisione",
+      "confronto",
+      "insegna",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo Tisha dei Notal"
+     },
+     "concetti": [
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "resistenza dell'aria nelle traiettorie",
+      "incertezza e sensibilità della gittata",
+      "limiti delle idealizzazioni cinematiche",
+      "tempo di volo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-05/18-problemi.md",
+     "titolo": "Problemi di traiettorie su F-05",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 623,
+     "autovalutazione": 555,
+     "esercizi": 14,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lancio orizzontale",
+      "moto parabolico",
+      "tempo di volo",
+      "altezza massima",
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "equazione della traiettoria",
+      "velocità lungo la traiettoria",
+      "moto circolare uniforme",
+      "periodo, frequenza e velocità angolare",
+      "accelerazione centripeta",
+      "componenti tangenziale e normale dell'accelerazione",
+      "moto relativo nei lanci"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",
