@@ -1,3 +1,12 @@
+# 1.83.0: moduli didattici, fisica, primo lotto
+
+- Primo lotto del programma dei moduli di fisica: otto pianeti, da «Misure, unità e incertezza» (pianeta 26) a «Lavoro ed energia» (pianeta 33), hanno ciascuno una carta e 18 moduli. In tutto 144 moduli e 177 770 parole, di cui 24 917 negli esercizi e nelle domande di autovalutazione (14%), con 435 esercizi risolti; con i quattro pianeti pilota della 1.82.0 i pianeti con moduli sono dodici, con 216 moduli e 269 652 parole.
+- Gli argomenti seguono le unità del libro: misure e incertezza, vettori, moto rettilineo uniforme, moto uniformemente accelerato, traiettorie e lanci, forze e leggi di Newton, attrito e vincoli, lavoro ed energia. Ogni pianeta ha tre capitoli di campo, una banca di problemi su tre livelli e altri dodici moduli di tipi diversi, con almeno 16 tipi e tutte le sei famiglie; nel lotto compaiono tutti i 24 tipi.
+- Ogni pianeta ha voci e luoghi propri e scrive i numeri della sua carta: l'aria densa quasi cinquanta volte quella terrestre di F-07, dove una persona cade a circa 8 m/s e una brezza spinge come una burrasca, il ghiaccio e le eclissi di F-08, dove la colonia stima i chilowattora di una giornata e progetta un accumulo nel pozzo di una miniera, la cupola sigillata di F-06, dove si ricostruisce un cavo spezzato in salita. I fatti storici e i dati delle fonti sono verificati: fra gli altri il diario di Bohlin sulle cinture a tre punti, la legge italiana del 1988, Stokes e la goccia di Millikan, le leggi di Byerlee e di Dieterich, il contatore di Bláthy e i contatori elettronici di Enel dal 2001.
+- Corretto un errore nel modulo «Quanto spinge» del pianeta 31: la massa del pianeta, già in chilogrammi, veniva moltiplicata di nuovo per la massa della Terra.
+- Il test dei moduli controlla anche l'assenza di caratteri di controllo nei file, che una scrittura del TeX attraverso un livello di escape può introdurre.
+- Le zone di confronto previste per questa versione dal programma sono rinviate; il lotto successivo prosegue con la fisica.
+
 # 1.82.0: moduli didattici nei pianeti, struttura e pilota
 
 - Prima versione del programma dei moduli didattici. Quattro pianeti pilota, uno per disciplina, hanno 18 moduli ciascuno: «Esponenziali e logaritmi» (pianeta 6), «Oscillazioni armoniche» (41), «Acidi, basi e pH» (71) e «Marte: acqua e abitabilità passata» (101). In tutto 72 moduli e 91 882 parole, di cui 14 040 negli esercizi e nelle domande di autovalutazione (15%), con 223 esercizi risolti.

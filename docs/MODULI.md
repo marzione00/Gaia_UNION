@@ -2,13 +2,21 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 4 pianeti hanno i loro moduli: 72 moduli di 24 tipi, 91.882 parole, di cui 14.040 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 12 pianeti hanno i loro moduli: 216 moduli di 24 tipi, 269.652 parole, di cui 38.957 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.488 | 16% | 53 | 675 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.702 | 17% | 61 | 700 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
+| 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
+| 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
+| 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
+| 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
+| 30. Traiettorie e lanci | 18 | 16 | 6 | 22.003 | 13% | 56 | 705 |
+| 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.143 | 15% | 55 | 700 |
+| 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
+| 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -91,6 +99,222 @@ Concetti: potenze con esponente intero, negativo e frazionario; proprietà delle
 | 16 | Sintesi di esponenziali e logaritmi | Sintesi | Base | 15 | 759 | 145 | base delle stazioni |
 | 17 | Le scorte di ghiaccio e la colonia che cresce | Scienza e società | Applica | 30 | 931 | 125 | Miniera Seora |
 | 18 | Banca di problemi su esponenziali e logaritmi | Banca di problemi | Applica | 90 | 868 | 806 | base delle stazioni |
+
+## 26. Misure, unità e incertezza
+
+*Su un pianeta senz'aria, freddo e quasi nero, la colonia ha dovuto ricostruire i propri campioni di misura: ogni numero porta con sé un'unità, un'incertezza e una storia.* Pianeta F-01, area «Misura e moto». Voci: Nora Lindqvist, metrologa della colonia, che custodisce i campioni e non accetta un numero senza la sua incertezza; Emeka Obi, tecnico degli strumenti, che ripara calibri, cronometri e bilance; Ivo Marchetti, capo cantiere, che misura in fretta e ogni tanto sbaglia; il registro del laboratorio, che conserva le misure di tutti.
+
+Concetti: grandezze fisiche e unità di misura; Sistema internazionale e costanti di definizione; notazione scientifica e ordini di grandezza; cifre significative; analisi dimensionale; conversione di unità; risoluzione, sensibilità e taratura; errori casuali ed errori sistematici; media, deviazione standard e incertezza della media; compatibilità fra misure; propagazione delle incertezze; incertezza relativa; linearizzazione e retta dei minimi quadrati; leggi di potenza e grafici logaritmici; stime di Fermi; riferibilità delle misure; dilatazione termica degli strumenti; tempo e frequenza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa significa misurare | Capitolo di campo | Base | 40 | 1696 | 179 | Approdo Arse |
+| 02 | Quanto ci si può fidare di un numero | Capitolo di campo | Applica | 45 | 1555 | 200 | Stazione meteorologica Marra |
+| 03 | Dalle misure al modello | Capitolo di campo | Approfondisci | 50 | 1578 | 189 | Monolite Beul |
+| 04 | Misurare il giorno con un'ombra | Progetto di misura | Approfondisci | 45 | 1130 | 198 | Osservatorio Pali |
+| 05 | Venti misure di un perno | Lettura di dati | Applica | 35 | 1112 | 243 | Avamposto Liri |
+| 06 | Il righello che cade | Laboratorio rapido | Base | 30 | 1170 | 99 | Cippo di Lersa |
+| 07 | Quanta polvere cade dal cielo | Stima di Fermi | Applica | 25 | 1102 | 114 | Meteorite di Tonul |
+| 08 | Perché le incertezze si sommano in quadratura | Dimostrazione | Approfondisci | 40 | 986 | 167 | Masso di Quasil |
+| 09 | Libbre o newton | Errore del colono | Base | 30 | 1000 | 176 | Relitto Arel |
+| 10 | Il nonio e il freddo | Biografia di uno strumento | Applica | 35 | 1091 | 131 | Trivella di Silal |
+| 11 | Un metro tagliato sul meridiano | Storia di una scoperta | Base | 30 | 1201 | 198 | Campo della prima spedizione |
+| 12 | Quando la media inganna | Modello e limiti | Approfondisci | 40 | 1206 | 203 | Sonda Marora |
+| 13 | Il vocabolario della misura | Glossario ragionato | Base | 25 | 1005 | 106 | base delle stazioni |
+| 14 | Il bersaglio e le frecce | Analogia guidata | Base | 25 | 1223 | 137 | Arco di Almi |
+| 15 | La notte dell'eclissi | Cronaca della colonia | Applica | 30 | 1056 | 171 | Faro Tenmar |
+| 16 | Le unità delle serre | Ponte fra discipline | Applica | 30 | 1679 | 140 | Serre di Riar |
+| 17 | Chi decide quanto pesa un chilogrammo | Scienza e società | Approfondisci | 35 | 1788 | 211 | Miniera Tomar |
+| 18 | Problemi di misura su F-01 | Banca di problemi | Applica | 80 | 866 | 766 | base delle stazioni |
+
+## 27. Vettori e sistemi di riferimento
+
+*Su un pianeta caldo e ventoso, dove la sabbia cammina in dune a mezzaluna e il cielo si accende di aurore, ogni viaggio è una somma di frecce: la colonia impara a orientarsi scegliendo un riferimento e a cambiare punto di vista senza perdere la strada.* Pianeta F-02, area «Misura e moto». Voci: Selin Aydın, navigatrice delle carovane, che ragiona per rotte e rilevamenti e diffida di ogni angolo scritto senza il suo riferimento; Kwame Mensah, pilota dei droni da carico, che combatte ogni giorno con il vento laterale; Ada Ferri, maestra della scuola della colonia, che usa il piazzale come un piano cartesiano; il diario di bordo delle carovane, dove ogni tappa è annotata con la sua direzione e la sua lunghezza.
+
+Concetti: grandezze scalari e grandezze vettoriali; modulo, direzione e verso; componenti cartesiane; coordinate polari e angoli di rotta; somma e differenza di vettori; versori e prodotto per uno scalare; scomposizione lungo direzioni oblique; prodotto scalare; prodotto vettoriale; momento di una forza; equilibrio di forze; spostamento e distanza percorsa; velocità relativa; sistemi di riferimento; cambio di assi e rotazioni; invarianza del modulo e del prodotto scalare; incertezza delle misure vettoriali; navigazione stimata; campo magnetico e forza di Lorentz; trigonometria e radianti.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Frecce sulla sabbia | Capitolo di campo | Base | 45 | 1988 | 131 | Porto Raar |
+| 02 | Comporre spostamenti e velocità | Capitolo di campo | Applica | 50 | 1617 | 123 | Stazione meteorologica Line |
+| 03 | Riferimenti che si muovono e assi che ruotano | Capitolo di campo | Approfondisci | 55 | 1775 | 184 | Osservatorio Verver |
+| 04 | La pendenza della duna | Esperimento sul campo | Applica | 40 | 1354 | 127 | Barcane di Sacor |
+| 05 | Due funi e una slitta | Esempio svolto | Base | 30 | 1105 | 113 | Avamposto Neri |
+| 06 | Prua e rotta | Dialogo | Applica | 30 | 1199 | 120 | Faro Dune |
+| 07 | Perché il prodotto scalare ignora gli assi | Dimostrazione | Approfondisci | 40 | 1121 | 105 | Arco di Ulvel |
+| 08 | Il ritorno sbagliato | Errore del colono | Base | 25 | 1007 | 110 | Relitto Solel |
+| 09 | La prima mappa | Diario del primo equipaggio | Base | 30 | 1139 | 141 | Campo della prima spedizione |
+| 10 | Biografia del teodolite | Biografia di uno strumento | Applica | 35 | 1252 | 157 | Monolite Silter |
+| 11 | Come nacquero i vettori | Storia di una scoperta | Approfondisci | 40 | 1331 | 127 | Sonda Tolo |
+| 12 | I venti dei camini | Lettura di dati | Applica | 35 | 1177 | 145 | Camini di Tonter |
+| 13 | Il cavo sopra il cratere | Caso della colonia | Applica | 35 | 1160 | 142 | Cratere Mios |
+| 14 | Un riferimento per l'universo | Questione aperta | Approfondisci | 40 | 1452 | 180 | Cristalli di Zasil |
+| 15 | I vettori in una pagina | Sintesi | Base | 20 | 839 | 125 | Cippo di Silgi |
+| 16 | Vettori fuori dalla fisica | Ponte fra discipline | Applica | 35 | 1200 | 126 | Scheletro di Dagi |
+| 17 | Il campo magnetico in una notte d'aurora | Relazione di campo | Approfondisci | 60 | 1093 | 118 | Masso di Misil |
+| 18 | Problemi di vettori su F-02 | Banca di problemi | Applica | 90 | 917 | 809 | base delle stazioni |
+
+## 28. Moto rettilineo uniforme
+
+*Su un pianeta freddo, dove il ghiaccio scorre di qualche metro al giorno e meduse leggere galleggiano nel vento, tutto si muove a una propria velocità: la colonia impara a descrivere il moto con una posizione, un orologio e un grafico, prima ancora di chiederne le cause.* Pianeta F-03, area «Misura e moto». Voci: Mirela Popescu, glaciologa, che pianta paline nel ghiaccio e le misura con pazienza ogni mattina; Tariq Haddad, macchinista del trenino della miniera, che pensa per orari e incroci; Noah Brandt, ragazzo della colonia che filma ogni cosa in movimento e poi la mette in tabella; il quaderno delle paline, dove la glaciologa annota posizioni e date.
+
+Concetti: posizione e origine sulla retta; legge oraria e traiettoria; spostamento e distanza percorsa sulla retta; velocità media; velocità istantanea; moto rettilineo uniforme; grafico posizione-tempo e pendenza; grafico velocità-tempo e area; incontro e sorpasso di due corpi; diagrammi spazio-tempo e orari; campionamento e differenze finite; rumore e derivata numerica; retta dei minimi quadrati per la legge oraria; unità di velocità e conversioni; moti uniformi del suono e della luce; moto relativo sulla retta; limite e derivata; modelli e dominio di validità.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Dove e quando | Capitolo di campo | Base | 45 | 1658 | 100 | Borgo Isri |
+| 02 | Grafici, incontri e orari | Capitolo di campo | Applica | 50 | 1569 | 128 | Miniera Neis |
+| 03 | Dal filmato alla velocità | Capitolo di campo | Approfondisci | 55 | 1518 | 89 | Avamposto Solten |
+| 04 | Quanto corre il ghiacciaio | Esperimento sul campo | Applica | 40 | 1228 | 136 | Seracchi di Sasa |
+| 05 | Il ritardo del geyser | Laboratorio rapido | Base | 30 | 1186 | 102 | Faro Vadu |
+| 06 | La scala delle velocità | Stima di Fermi | Applica | 30 | 1134 | 163 | Meteorite di Tonda |
+| 07 | L'area sotto la velocità | Dimostrazione | Approfondisci | 40 | 1313 | 149 | Monolite Silvel |
+| 08 | La media delle velocità | Errore del colono | Base | 25 | 1063 | 114 | Relitto Oraten |
+| 09 | Fotografare il moto | Storia di una scoperta | Base | 30 | 1119 | 152 | Osservatorio Moora |
+| 10 | Biografia del contachilometri | Biografia di uno strumento | Applica | 35 | 1245 | 114 | Trivella di Ulpe |
+| 11 | Chi arriva prima | Dialogo | Applica | 30 | 1249 | 105 | Serre di Mora |
+| 12 | La migrazione dei saltatori | Lettura di dati | Applica | 35 | 1190 | 121 | Penitenti di Mipe |
+| 13 | Il soccorso al vecchio avamposto | Cronaca della colonia | Applica | 30 | 1095 | 93 | Avamposto Duver |
+| 14 | Parole del moto | Glossario ragionato | Base | 25 | 1014 | 126 | base delle stazioni |
+| 15 | Un moto ideale | Modello e limiti | Approfondisci | 40 | 1125 | 115 | Cristalli di Osal |
+| 16 | Orologi che scorrono | Ponte fra discipline | Applica | 35 | 1209 | 183 | Vena di Terza |
+| 17 | Multati dalla velocità media | Scienza e società | Approfondisci | 40 | 1311 | 199 | Stazione meteorologica Rato |
+| 18 | Problemi di moto su F-03 | Banca di problemi | Applica | 90 | 818 | 721 | base delle stazioni |
+
+## 29. Moto uniformemente accelerato
+
+*Su un pianeta mite, con un'aria densa come quella terrestre e una gravità un poco più debole, la colonia vive accanto al popolo che lo abitava già: le cose cadono, frenano e ripartono, e capire come cambia la velocità diventa una questione di sicurezza per tutti.* Pianeta F-04, area «Misura e moto». Voci: Ilse Varga, ingegnera della gabbia di risalita della miniera, che ragiona per accelerazioni e margini; Bruno Ferraz, responsabile della sicurezza delle piste, che misura le frenate con pazienza e sospetto; Nari, giovane del popolo che abita il pianeta, interprete e guida dei sentieri delle terrazze, che lavora con la colonia; il registro della sicurezza, dove ogni prova e ogni incidente sono annotati con i loro numeri.
+
+Concetti: accelerazione media; accelerazione istantanea; moto uniformemente accelerato; legge della velocità; legge oraria del moto accelerato; relazione fra velocità e spostamento; grafico velocità-tempo e area del trapezio; grafico posizione-tempo parabolico; caduta libera e accelerazione di gravità; lancio verso l'alto; tempo di reazione e distanza di arresto; moti a tratti; decelerazione e segno dell'accelerazione; resistenza dell'aria e velocità limite; piano inclinato e regola dei numeri dispari; integrazione passo per passo; accelerometri e misura dell'accelerazione; accelerazioni sopportabili dal corpo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Quando la velocità cambia | Capitolo di campo | Base | 45 | 1518 | 97 | Porto Neora |
+| 02 | Le leggi del moto accelerato | Capitolo di campo | Applica | 50 | 1563 | 94 | Miniera Vaca |
+| 03 | Passo dopo passo | Capitolo di campo | Approfondisci | 55 | 1508 | 119 | Stazione meteorologica Isri |
+| 04 | Le sfere sulle terrazze | Esperimento sul campo | Applica | 40 | 1158 | 88 | Terrazze di Norcor |
+| 05 | Frenare in tempo | Errore del colono | Base | 25 | 1131 | 94 | Relitto Valo |
+| 06 | Quanto si accelera | Stima di Fermi | Applica | 30 | 1077 | 151 | Grotta di Alal |
+| 07 | Tre leggi da una definizione | Dimostrazione | Approfondisci | 40 | 1089 | 112 | Vena di Pepe |
+| 08 | Galileo e i numeri dispari | Storia di una scoperta | Base | 30 | 1146 | 108 | Campo della prima spedizione |
+| 09 | Le gocce della grotta | Laboratorio rapido | Base | 30 | 1155 | 186 | Grotta di Corton |
+| 10 | Biografia dell'accelerometro | Biografia di uno strumento | Applica | 35 | 1250 | 108 | Trivella di Rinter |
+| 11 | La pietra lanciata in alto | Dialogo | Applica | 30 | 1155 | 134 | Avamposto Lira |
+| 12 | La frenata registrata | Lettura di dati | Applica | 35 | 1212 | 172 | Avamposto Capa |
+| 13 | Calare la lente del faro | Caso della colonia | Applica | 35 | 1178 | 160 | Faro Nedu |
+| 14 | Quando l'accelerazione cambia | Modello e limiti | Approfondisci | 40 | 1257 | 121 | Sonda Solva |
+| 15 | Il moto accelerato in una pagina | Sintesi | Base | 20 | 1156 | 220 | Cippo di Norsa |
+| 16 | Accelerazioni nel corpo | Ponte fra discipline | Applica | 35 | 1290 | 138 | Arco di Osnor |
+| 17 | Una strada vicino al campo | Scienza e società | Approfondisci | 40 | 1352 | 171 | Campo Lulu dei Malu |
+| 18 | Problemi di moto accelerato su F-04 | Banca di problemi | Applica | 90 | 806 | 716 | base delle stazioni |
+
+## 30. Traiettorie e lanci
+
+*Su un pianeta dai giorni lunghissimi, con una costa battuta dal vento e sorgenti che zampillano fra le rocce, ogni getto d'acqua e ogni sagola lanciata disegna una curva: la colonia impara a scomporre un moto nel piano in due moti più semplici, e a seguire chi gira in tondo.* Pianeta F-05, area «Misura e moto». Voci: Ines Calderón, responsabile dei soccorsi costieri, che lancia sagole dal vecchio faro alle barche in difficoltà; Matteo Rinaldi, agronomo delle serre, che regola getti e irrigatori; Tavi, studentessa del villaggio vicino che frequenta la scuola della colonia e lavora come apprendista alla stazione meteorologica; il quaderno dei lanci, dove ogni prova è annotata con l'angolo, la velocità e il punto di arrivo.
+
+Concetti: composizione di moti; indipendenza dei moti orizzontale e verticale; lancio orizzontale; moto parabolico; equazione della traiettoria; tempo di volo; altezza massima; gittata; angolo di lancio e gittata massima; velocità lungo la traiettoria; moto circolare uniforme; periodo, frequenza e velocità angolare; accelerazione centripeta; componenti tangenziale e normale dell'accelerazione; moto relativo nei lanci; resistenza dell'aria nelle traiettorie; incertezza e sensibilità della gittata; limiti delle idealizzazioni cinematiche.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Due moti insieme | Capitolo di campo | Base | 45 | 1520 | 114 | Base Casene |
+| 02 | Lanciare una sagola | Capitolo di campo | Applica | 50 | 1514 | 90 | Faro Toora |
+| 03 | Girare in tondo | Capitolo di campo | Approfondisci | 55 | 1631 | 166 | Osservatorio Tenmo |
+| 04 | Il getto della sorgente | Esperimento sul campo | Applica | 40 | 1145 | 95 | Sorgente Corter |
+| 05 | Due monete dal tavolo | Laboratorio rapido | Base | 25 | 1060 | 154 | Cippo di Zaler |
+| 06 | Lanciare su altri mondi | Stima di Fermi | Applica | 30 | 1128 | 93 | Camini di Saler |
+| 07 | La parabola di sicurezza | Dimostrazione | Approfondisci | 40 | 1155 | 191 | Arco di Corda |
+| 08 | Il pacco che cadde lontano | Errore del colono | Base | 25 | 1191 | 122 | Relitto Elel |
+| 09 | Da Tartaglia a Galileo | Storia di una scoperta | Base | 30 | 1185 | 164 | Campo della prima spedizione |
+| 10 | Biografia della centrifuga | Biografia di uno strumento | Applica | 35 | 1272 | 121 | Trivella di Pevel |
+| 11 | La pioggia vista dal rover | Dialogo | Applica | 30 | 1223 | 117 | Avamposto Loora |
+| 12 | Gli irrigatori delle serre | Lettura di dati | Applica | 35 | 1178 | 155 | Serre di Ismo |
+| 13 | La curva del masso | Caso della colonia | Applica | 35 | 1293 | 174 | Masso di Corter |
+| 14 | Le traiettorie vere | Modello e limiti | Approfondisci | 40 | 1441 | 211 | Cristalli di Silcor |
+| 15 | Parole delle traiettorie | Glossario ragionato | Base | 25 | 891 | 162 | base delle stazioni |
+| 16 | Lanci nel mondo vivente | Ponte fra discipline | Applica | 35 | 1277 | 98 | Foresta pietrificata di Noral |
+| 17 | Record su un altro mondo | Scienza e società | Approfondisci | 40 | 1276 | 126 | Campo Tisha dei Notal |
+| 18 | Problemi di traiettorie su F-05 | Banca di problemi | Applica | 90 | 623 | 555 | base delle stazioni |
+
+## 31. Forze e leggi di Newton
+
+*Su un pianeta torrido e quasi senz'aria, dove la colonia vive sotto cupole sigillate e ogni rover è una piccola astronave, spingere, tirare, frenare e sollevare sono gesti da calcolare: la colonia impara a riconoscere le forze, a disegnarle su un corpo isolato e a prevedere come cambierà il suo moto.* Pianeta F-06, area «Forze ed energia». Voci: Yusuf Demir, capo dell'officina dei rover, che prima di ogni riparazione disegna su una lavagna le forze in gioco; Hanna Kowalczyk, fisioterapista della colonia, che studia le forze che il corpo umano sopporta e produce; Léo Marchand, ragazzo della scuola che costruisce carrelli, molle e lanciatori ad aria compressa; il registro dell'officina, dove ogni prova di carico è annotata con le sue forze.
+
+Concetti: forza come interazione; forza come vettore e risultante; primo principio e inerzia; sistemi di riferimento inerziali; secondo principio della dinamica; massa inerziale; peso e massa; terzo principio e coppie di interazione; diagramma di corpo libero; forza normale; attrito statico e dinamico; tensione di fili e funi; forza elastica e legge di Hooke; resistenza del mezzo; piano inclinato con attrito; sistemi di corpi collegati; peso apparente; strategia per risolvere un problema di dinamica; limiti del modello newtoniano.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cos'è una forza | Capitolo di campo | Base | 45 | 1891 | 135 | Rada Liriva |
+| 02 | La seconda legge in officina | Capitolo di campo | Applica | 50 | 1801 | 141 | Avamposto Moel |
+| 03 | Azione e reazione | Capitolo di campo | Approfondisci | 55 | 1624 | 102 | Osservatorio Isora |
+| 04 | L'attrito della sabbia | Esperimento sul campo | Applica | 40 | 1284 | 61 | Barcane di Velter |
+| 05 | Una molla e qualche massa | Laboratorio rapido | Base | 30 | 1087 | 116 | Cippo di Fengi |
+| 06 | Quanto spinge | Stima di Fermi | Applica | 30 | 1087 | 88 | Meteorite di Zaler |
+| 07 | Le forze interne si cancellano | Dimostrazione | Approfondisci | 40 | 1057 | 110 | Arco di Zacor |
+| 08 | Il cavo spezzato | Errore del colono | Base | 25 | 1022 | 148 | Relitto Arca |
+| 09 | Da Aristotele a Newton | Storia di una scoperta | Base | 25 | 1267 | 173 | Campo della prima spedizione |
+| 10 | Il dinamometro e la cella di carico | Biografia di uno strumento | Applica | 30 | 1123 | 170 | Trivella di Beal |
+| 11 | Il carretto che tira indietro | Dialogo | Applica | 30 | 1053 | 186 | Faro Marora |
+| 12 | La bilancia nella gabbia | Lettura di dati | Applica | 35 | 1207 | 199 | Miniera Raora |
+| 13 | Calare un rover nel cratere | Caso della colonia | Applica | 40 | 1030 | 138 | Cratere Norrin |
+| 14 | Dove Newton smette di bastare | Modello e limiti | Approfondisci | 40 | 1250 | 113 | Sonda Vapa |
+| 15 | La dinamica su un foglio | Sintesi | Base | 20 | 967 | 242 | base delle stazioni |
+| 16 | Le forze dentro il corpo | Ponte fra discipline | Applica | 35 | 1247 | 144 | Serre di Neca |
+| 17 | La cintura di sicurezza | Scienza e società | Approfondisci | 40 | 1147 | 167 | Avamposto Tenpa |
+| 18 | Problemi di dinamica su F-06 | Banca di problemi | Applica | 90 | 999 | 903 | base delle stazioni |
+
+## 32. Attrito e vincoli
+
+*Su un pianeta caldo, avvolto da un'atmosfera densa quasi cinquanta volte quella terrestre, l'aria frena ogni oggetto come un mare sottile e le strade costiere scivolano sotto la pioggia: la colonia impara a misurare l'attrito, a prevedere la velocità limite di ciò che cade e a riconoscere quando un equilibrio regge e quando cede.* Pianeta F-07, area «Forze ed energia». Voci: Farida Nazari, ingegnera dei mezzi del porto, responsabile di freni, pneumatici e verricelli; Tomás Ortega, meteorologo della stazione, che studia come cadono gocce, chicchi di grandine e cenere nell'aria densa; Mei Zhou, studentessa del liceo della colonia, che costruisce piani inclinati, molle e piccole gallerie del vento; il quaderno della stazione meteorologica, dove ogni misura è annotata con la sua incertezza.
+
+Concetti: misura delle forze; forze di contatto e forze di campo; reazioni vincolari; attrito statico e soglia di scorrimento; attrito dinamico; attrito volvente; lubrificazione e limiti del modello di Coulomb; resistenza viscosa; resistenza quadratica; velocità limite; calcolo per passi; condizione di equilibrio; stabilità dell'equilibrio; oscillazioni di una massa su una molla; piano inclinato e scomposizione delle forze; corpi collegati da fili e carrucole; forza centripeta; curve sopraelevate; riferimenti accelerati e forze apparenti.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La soglia dello scorrimento | Capitolo di campo | Base | 50 | 2076 | 177 | Porto Vanedu |
+| 02 | Cadere in un'aria densa | Capitolo di campo | Applica | 55 | 1772 | 183 | Stazione meteorologica Verra |
+| 03 | Equilibri che reggono, equilibri che cedono | Capitolo di campo | Approfondisci | 55 | 2078 | 197 | Osservatorio Elri |
+| 04 | L'aria come un mare sottile | Analogia guidata | Base | 25 | 1070 | 156 | Faro Isora |
+| 05 | La pioggia al rallentatore | Esempio svolto | Applica | 30 | 1176 | 99 | Serre di Elca |
+| 06 | Progettare una misura di attrito volvente | Progetto di misura | Applica | 40 | 1219 | 114 | Terrazze di Corza |
+| 07 | Da dove viene l'attrito | Questione aperta | Approfondisci | 35 | 1110 | 181 | Vena di Ossil |
+| 08 | Il diario della prima spedizione | Diario del primo equipaggio | Base | 30 | 1049 | 95 | Campo della prima spedizione |
+| 09 | La notte della tempesta | Cronaca della colonia | Applica | 30 | 1167 | 106 | Avamposto Elar |
+| 10 | Frenare bloccando le ruote | Errore del colono | Base | 25 | 947 | 112 | Relitto Elmo |
+| 11 | La molla che oscilla | Laboratorio rapido | Base | 35 | 1015 | 113 | Trivella di Danor |
+| 12 | Tre sfere dai camini | Lettura di dati | Applica | 40 | 1016 | 123 | Camini di Besil |
+| 13 | La legge di Stokes e la goccia di Millikan | Storia di una scoperta | Approfondisci | 35 | 1247 | 103 | Sorgente Gimi |
+| 14 | La curva della strada della miniera | Caso della colonia | Applica | 45 | 1135 | 90 | Miniera Orapa |
+| 15 | Volare in un'aria densa | Ponte fra discipline | Approfondisci | 40 | 1201 | 166 | Arco di Tonter |
+| 16 | Relazione sui coni di carta | Relazione di campo | Base | 60 | 1085 | 127 | Cippo di Rinnor |
+| 17 | Le parole dell'attrito e dei vincoli | Glossario ragionato | Base | 25 | 1027 | 148 | base delle stazioni |
+| 18 | Problemi di attrito e vincoli su F-07 | Banca di problemi | Applica | 90 | 806 | 715 | base delle stazioni |
+
+## 33. Lavoro ed energia
+
+*Su un pianeta gelido, con un'aria sottile di anidride carbonica e una luce rossa troppo debole per scaldarlo, ogni chilowattora è prezioso: la colonia impara a contare il lavoro delle forze, a seguire l'energia da una forma all'altra, a misurare la potenza dei suoi impianti e a scegliere il sistema giusto prima di scrivere un bilancio.* Pianeta F-08, area «Forze ed energia». Voci: Oksana Hrytsenko, responsabile della centrale e degli accumulatori della colonia, che tiene il conto di ogni chilowattora; Rafael Mendes, geologo e guida delle spedizioni sui ghiacciai, che misura i dislivelli e la fatica delle salite; Ananya Rao, studentessa della scuola della colonia, che costruisce piste per biglie, molle e piccoli argani; il registro dei consumi della centrale, dove ogni ora è annotata la potenza richiesta.
+
+Concetti: lavoro di una forza costante; lavoro come prodotto scalare; lavoro di una forza variabile; energia cinetica; teorema dell'energia cinetica; forze conservative; energia potenziale gravitazionale; energia potenziale elastica; conservazione dell'energia meccanica; lavoro delle forze dissipative; potenza; rendimento; costo energetico; diagrammi di energia potenziale; punti di inversione; energia potenziale gravitazionale e velocità di fuga; scelta del sistema nei bilanci energetici.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il lavoro di una forza | Capitolo di campo | Base | 50 | 1840 | 153 | Approdo Necato |
+| 02 | Energia in moto ed energia in attesa | Capitolo di campo | Applica | 55 | 1748 | 165 | Miniera Marto |
+| 03 | Potenza, perdite e paesaggi di energia | Capitolo di campo | Approfondisci | 55 | 1752 | 183 | Osservatorio Pamar |
+| 04 | I chilowattora di una giornata | Stima di Fermi | Applica | 35 | 1032 | 105 | Stazione meteorologica Oraca |
+| 05 | Il lavoro del peso e il percorso | Dimostrazione | Approfondisci | 40 | 1325 | 222 | Seracchi di Miza |
+| 06 | La rampa del magazzino | Esperimento sul campo | Applica | 45 | 1138 | 120 | Avamposto Lomar |
+| 07 | Il registro delle serre | Lettura di dati | Applica | 35 | 1055 | 122 | Serre di Nese |
+| 08 | Il doppio della velocità | Errore del colono | Base | 25 | 1042 | 90 | Relitto Elora |
+| 09 | Chi fa più lavoro? | Dialogo | Applica | 30 | 1121 | 129 | Faro Seto |
+| 10 | Fin dove valgono le formule dell'energia | Modello e limiti | Approfondisci | 40 | 1143 | 78 | Sonda Vari |
+| 11 | Come nacque l'energia | Storia di una scoperta | Base | 30 | 1201 | 151 | Cippo di Silrin |
+| 12 | Il contatore di energia | Biografia di uno strumento | Applica | 30 | 1150 | 104 | Trivella di Velfen |
+| 13 | Il geyser freddo | Cronaca della colonia | Applica | 35 | 1217 | 131 | Ragni di Daqua |
+| 14 | Un accumulo per l'eclissi | Caso della colonia | Applica | 45 | 1227 | 155 | Miniera Lone |
+| 15 | Il corpo come macchina | Ponte fra discipline | Approfondisci | 40 | 1201 | 122 | Masso di Fenos |
+| 16 | I consumi nascosti | Scienza e società | Approfondisci | 40 | 1225 | 193 | Avamposto Verne |
+| 17 | L'energia come un conto | Analogia guidata | Base | 25 | 1035 | 151 | base delle stazioni |
+| 18 | Problemi di lavoro ed energia su F-08 | Banca di problemi | Applica | 90 | 761 | 684 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 

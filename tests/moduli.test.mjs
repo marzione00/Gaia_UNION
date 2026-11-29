@@ -9,8 +9,10 @@ import { moduleKey, splitKey } from '../src/moduli/vista.js';
 import { allModules, moduleIndex, modulesDoc } from '../scripts/moduli.mjs';
 
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
+// The four pilot planets of 1.82.0 and the planets added after them: every folder of content/moduli.
 const PILOTS = ['biology-26', 'chemistry-21', 'math-c06', 'physics-16'];
 const planets = allModules();
+const UNITS = planets.map(P => P.unit);
 const units = new Set(JSON.parse(read('content/catalogue.json')).modules.map(m => m.id));
 const STYLE = [/—/, /\bnon (solo|soltanto)\b/i, /\bnon\b[^.;:\n]{0,80}\bma\b/i, /\bnon\b[^.;\n]{0,70}:/i, /, e non /i, /, non /i];
 
@@ -23,8 +25,9 @@ test('moduli: 24 tipi in 6 famiglie, quattro per famiglia, e tre livelli', () =>
     assert.deepEqual(PLACE_PREFIXES, ['sito', 'raro', 'minore']);
 });
 
-test('moduli: i quattro pianeti pilota rispettano il programma', () => {
-    assert.deepEqual(planets.map(P => P.unit), PILOTS);
+test('moduli: ogni pianeta con moduli rispetta il programma', () => {
+    for (const u of PILOTS) assert.ok(UNITS.includes(u), u);
+    assert.deepEqual(UNITS, [...UNITS].sort());
     for (const P of planets) {
         const M = P.modules, words = M.reduce((a, m) => a + m.words, 0), ex = M.reduce((a, m) => a + m.exercise, 0);
         assert.ok(M.length >= 17, P.unit);
@@ -107,9 +110,12 @@ test('moduli: i collegamenti portano a unità e paragrafi del libro', () => {
 });
 
 test('moduli: prosa senza le costruzioni vietate', () => {
-    for (const u of PILOTS) for (const f of readdirSync(new URL('../content/moduli/' + u, import.meta.url))) {
+    for (const u of UNITS) for (const f of readdirSync(new URL('../content/moduli/' + u, import.meta.url))) {
         const t = read('content/moduli/' + u + '/' + f);
         for (const r of STYLE) assert.ok(!r.test(t), `${u}/${f}: ${r} «${(t.match(r) || [''])[0]}»`);
+        // TeX written through an escaping layer can turn \f, \t, \b into control characters (tabs too).
+        const bad = t.match(/[\x00-\x09\x0b-\x1f\x7f]/);
+        assert.ok(!bad, `${u}/${f}: carattere di controllo U+${bad ? bad[0].charCodeAt(0).toString(16).padStart(4, '0') : ''}`);
     }
 });
 
@@ -132,7 +138,7 @@ test('moduli: indice e documento corrispondono ai file dei moduli', () => {
     assert.equal(read('content/moduli/index.json'), moduleIndex(planets));
     assert.equal(read('docs/MODULI.md'), modulesDoc(planets));
     const j = JSON.parse(read('content/moduli/index.json'));
-    assert.deepEqual(Object.keys(j.pianeti), PILOTS);
+    assert.deepEqual(Object.keys(j.pianeti), UNITS);
     for (const [u, p] of Object.entries(j.pianeti)) {
         assert.equal(p.moduli.length, planets.find(P => P.unit === u).modules.length);
         for (const m of p.moduli) { assert.ok(m.file.startsWith('content/moduli/' + u + '/')); assert.ok(m.luogo && m.luogo.name); assert.ok(m.sezioni.length >= 3); }

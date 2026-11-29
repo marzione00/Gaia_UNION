@@ -1850,6 +1850,5030 @@
     }
    ]
   },
+  "physics-01": {
+   "indice": 25,
+   "titolo": "Misure, unità e incertezza",
+   "area": "Misura e moto",
+   "pianeta": "F-01",
+   "colonia": "Approdo Arse",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta senz'aria, freddo e quasi nero, la colonia ha dovuto ricostruire i propri campioni di misura: ogni numero porta con sé un'unità, un'incertezza e una storia.",
+    "filo": [
+     "La colonia Approdo Arse vive in un habitat sigillato su un pianeta privo di atmosfera, con una superficie che arriva in media a −63 gradi e un suolo così scuro da riflettere meno di un decimo della luce della sua stella, una nana rossa. Il giorno dura circa 25,2 ore, cioè circa 90 640 secondi, e la gravità è di 8,22 metri al secondo quadrato. Nessuno di questi numeri era noto con precisione quando arrivò il primo equipaggio: ciascuno è stato misurato, con strumenti portati dalla Terra e poi con strumenti costruiti sul posto.",
+     "I moduli di questo pianeta insegnano che cosa significa misurare. Partono dalle unità del Sistema internazionale e dalle costanti che oggi le definiscono, passano alle cifre significative, all'analisi dimensionale e alla stima degli ordini di grandezza, e arrivano al cuore della metrologia: l'incertezza, il modo in cui si stima, si combina e si comunica, e il modo in cui un insieme di misure diventa un modello.",
+     "Alcuni moduli raccontano la storia del metro e del calibro, altri gli errori di unità che hanno fatto cadere sonde e fermato aerei. Altri ancora seguono la colonia mentre misura la gravità facendo cadere sassi da un monolite, sincronizza gli orologi durante un'eclissi e discute chi debba decidere quanto vale un chilogrammo. Una raccolta di problemi su tre livelli permette di verificare il percorso."
+    ]
+   },
+   "parole": 22444,
+   "autovalutazione": 3628,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-01/01-che-cosa-significa-misurare.md",
+     "titolo": "Che cosa significa misurare",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1696,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "laboratorio",
+      "grandezze",
+      "si",
+      "notazione",
+      "cifre",
+      "dimensioni",
+      "prefissi",
+      "pianeta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Arse"
+     },
+     "concetti": [
+      "grandezze fisiche e unità di misura",
+      "Sistema internazionale e costanti di definizione",
+      "notazione scientifica e ordini di grandezza",
+      "cifre significative",
+      "analisi dimensionale",
+      "tempo e frequenza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-01/02-quanto-fidarsi.md",
+     "titolo": "Quanto ci si può fidare di un numero",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1555,
+     "autovalutazione": 200,
+     "esercizi": 3,
+     "sezioni": [
+      "cadute",
+      "errori",
+      "media",
+      "scrivere",
+      "risoluzione",
+      "compatibilita",
+      "riprodurre",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Stazione meteorologica Marra"
+     },
+     "concetti": [
+      "errori casuali ed errori sistematici",
+      "risoluzione, sensibilità e taratura",
+      "media, deviazione standard e incertezza della media",
+      "compatibilità fra misure",
+      "cifre significative"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-01/03-dalle-misure-al-modello.md",
+     "titolo": "Dalle misure al modello",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1578,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "punto",
+      "sistematico",
+      "linearizzare",
+      "minimi",
+      "scarti",
+      "pesi",
+      "logaritmi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Beul"
+     },
+     "concetti": [
+      "propagazione delle incertezze",
+      "incertezza relativa",
+      "linearizzazione e retta dei minimi quadrati",
+      "leggi di potenza e grafici logaritmici",
+      "errori casuali ed errori sistematici",
+      "compatibilità fra misure"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-01/04-progetto-giorno.md",
+     "titolo": "Misurare il giorno con un'ombra",
+     "tipo": "progetto",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1130,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "quale",
+      "metodo",
+      "bilancio",
+      "verifiche",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Osservatorio Pali"
+     },
+     "concetti": [
+      "tempo e frequenza",
+      "errori casuali ed errori sistematici",
+      "propagazione delle incertezze",
+      "incertezza relativa",
+      "risoluzione, sensibilità e taratura"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-01/05-venti-misure.md",
+     "titolo": "Venti misure di un perno",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1112,
+     "autovalutazione": 243,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "anomalo",
+      "operatore",
+      "risultato",
+      "decisione",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Liri"
+     },
+     "concetti": [
+      "errori casuali ed errori sistematici",
+      "media, deviazione standard e incertezza della media",
+      "compatibilità fra misure",
+      "risoluzione, sensibilità e taratura",
+      "cifre significative"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-01/06-righello-che-cade.md",
+     "titolo": "Il righello che cade",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1170,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "principio",
+      "procedura",
+      "risultati",
+      "terra",
+      "fisiologia",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Cippo di Lersa"
+     },
+     "concetti": [
+      "media, deviazione standard e incertezza della media",
+      "errori casuali ed errori sistematici",
+      "risoluzione, sensibilità e taratura",
+      "conversione di unità"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-01/07-stima-polvere.md",
+     "titolo": "Quanta polvere cade dal cielo",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 25,
+     "parole": 1102,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "calcolo",
+      "incertezza",
+      "conclusione",
+      "perche",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Meteorite di Tonul"
+     },
+     "concetti": [
+      "stime di Fermi",
+      "notazione scientifica e ordini di grandezza",
+      "incertezza relativa",
+      "propagazione delle incertezze"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-01/08-perche-in-quadratura.md",
+     "titolo": "Perché le incertezze si sommano in quadratura",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 986,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "somma",
+      "generale",
+      "prodotti",
+      "correlate",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Masso di Quasil"
+     },
+     "concetti": [
+      "propagazione delle incertezze",
+      "incertezza relativa",
+      "media, deviazione standard e incertezza della media",
+      "errori casuali ed errori sistematici"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-01/09-libbre-o-newton.md",
+     "titolo": "Libbre o newton",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1000,
+     "autovalutazione": 176,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "cosa",
+      "plausibile",
+      "terra",
+      "correzione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Relitto Arel"
+     },
+     "concetti": [
+      "conversione di unità",
+      "grandezze fisiche e unità di misura",
+      "analisi dimensionale",
+      "riferibilità delle misure"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-01/10-nonio-e-freddo.md",
+     "titolo": "Il nonio e il freddo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1091,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "attrezzo",
+      "principio",
+      "storia",
+      "riferimento",
+      "freddo",
+      "oggi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 1,
+      "name": "Trivella di Silal"
+     },
+     "concetti": [
+      "risoluzione, sensibilità e taratura",
+      "dilatazione termica degli strumenti",
+      "errori casuali ed errori sistematici",
+      "riferibilità delle misure"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-01/11-metro-dal-meridiano.md",
+     "titolo": "Un metro tagliato sul meridiano",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1201,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "rivoluzione",
+      "triangoli",
+      "segreto",
+      "corto",
+      "luce",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "grandezze fisiche e unità di misura",
+      "Sistema internazionale e costanti di definizione",
+      "errori casuali ed errori sistematici",
+      "riferibilità delle misure"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-01/12-quando-la-media-inganna.md",
+     "titolo": "Quando la media inganna",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1206,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "modello",
+      "cambia",
+      "correlati",
+      "sistematico",
+      "poche",
+      "risoluzione",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Sonda Marora"
+     },
+     "concetti": [
+      "media, deviazione standard e incertezza della media",
+      "errori casuali ed errori sistematici",
+      "risoluzione, sensibilità e taratura",
+      "compatibilità fra misure",
+      "tempo e frequenza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-01/13-glossario.md",
+     "titolo": "Il vocabolario della misura",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1005,
+     "autovalutazione": 106,
+     "esercizi": 1,
+     "sezioni": [
+      "perche",
+      "cosa",
+      "strumento",
+      "risultato",
+      "fiducia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "grandezze fisiche e unità di misura",
+      "Sistema internazionale e costanti di definizione",
+      "risoluzione, sensibilità e taratura",
+      "errori casuali ed errori sistematici",
+      "media, deviazione standard e incertezza della media",
+      "riferibilità delle misure",
+      "cifre significative",
+      "analisi dimensionale"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-01/14-bersaglio-e-frecce.md",
+     "titolo": "Il bersaglio e le frecce",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1223,
+     "autovalutazione": 137,
+     "esercizi": 2,
+     "sezioni": [
+      "bersagli",
+      "funziona",
+      "smette",
+      "mucchio",
+      "tenere",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Almi"
+     },
+     "concetti": [
+      "errori casuali ed errori sistematici",
+      "media, deviazione standard e incertezza della media",
+      "risoluzione, sensibilità e taratura",
+      "compatibilità fra misure"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-01/15-notte-eclissi.md",
+     "titolo": "La notte dell'eclissi",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1056,
+     "autovalutazione": 171,
+     "esercizi": 2,
+     "sezioni": [
+      "prima",
+      "notte",
+      "domenica",
+      "lunedi",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Faro Tenmar"
+     },
+     "concetti": [
+      "tempo e frequenza",
+      "errori casuali ed errori sistematici",
+      "compatibilità fra misure",
+      "linearizzazione e retta dei minimi quadrati",
+      "riferibilità delle misure"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-01/16-unita-delle-serre.md",
+     "titolo": "Le unità delle serre",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1679,
+     "autovalutazione": 140,
+     "esercizi": 2,
+     "sezioni": [
+      "foglio",
+      "luce",
+      "azoto",
+      "ph",
+      "kleiber",
+      "ui",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Serre di Riar"
+     },
+     "concetti": [
+      "grandezze fisiche e unità di misura",
+      "Sistema internazionale e costanti di definizione",
+      "analisi dimensionale",
+      "conversione di unità",
+      "leggi di potenza e grafici logaritmici"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-01/17-chi-decide-il-chilogrammo.md",
+     "titolo": "Chi decide quanto pesa un chilogrammo",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1788,
+     "autovalutazione": 211,
+     "esercizi": 2,
+     "sezioni": [
+      "lite",
+      "convenzione",
+      "prototipo",
+      "costante",
+      "gravita",
+      "regola",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Miniera Tomar"
+     },
+     "concetti": [
+      "Sistema internazionale e costanti di definizione",
+      "riferibilità delle misure",
+      "errori casuali ed errori sistematici",
+      "compatibilità fra misure",
+      "grandezze fisiche e unità di misura"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-01/18-problemi.md",
+     "titolo": "Problemi di misura su F-01",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 80,
+     "parole": 866,
+     "autovalutazione": 766,
+     "esercizi": 13,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "conversione di unità",
+      "cifre significative",
+      "notazione scientifica e ordini di grandezza",
+      "analisi dimensionale",
+      "media, deviazione standard e incertezza della media",
+      "compatibilità fra misure",
+      "propagazione delle incertezze",
+      "incertezza relativa",
+      "dilatazione termica degli strumenti",
+      "stime di Fermi",
+      "linearizzazione e retta dei minimi quadrati",
+      "tempo e frequenza",
+      "leggi di potenza e grafici logaritmici"
+     ]
+    }
+   ]
+  },
+  "physics-02": {
+   "indice": 26,
+   "titolo": "Vettori e sistemi di riferimento",
+   "area": "Misura e moto",
+   "pianeta": "F-02",
+   "colonia": "Porto Raar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo e ventoso, dove la sabbia cammina in dune a mezzaluna e il cielo si accende di aurore, ogni viaggio è una somma di frecce: la colonia impara a orientarsi scegliendo un riferimento e a cambiare punto di vista senza perdere la strada.",
+    "filo": [
+     "La colonia Porto Raar sorge al margine di un mare di dune, su un pianeta più grande e più pesante della Terra: la gravità vale 11,26 metri al secondo quadrato, la temperatura media del suolo supera i 51 gradi e l'atmosfera, sottile e ricca di anidride carbonica, ha una pressione di meno di un decimo di quella terrestre. Il vento soffia quasi sempre dallo stesso quadrante, e modella la sabbia in dune a forma di mezzaluna che avanzano di qualche metro ogni anno. Il giorno dura poco più di 15,6 ore, l'anno appena 35 giorni terrestri, e nelle notti di attività della stella il cielo si accende di aurore.",
+     "Su un terreno così ogni spostamento è una freccia con una lunghezza e una direzione, e la sopravvivenza delle carovane dipende dal saperle sommare. I moduli di questo pianeta partono dalla differenza fra grandezze scalari e vettoriali, passano alla somma di spostamenti e velocità, alla scomposizione lungo direzioni oblique, ai prodotti scalare e vettoriale, e arrivano ai sistemi di riferimento: come si sceglie un'origine e un orientamento degli assi, che cosa cambia quando gli assi ruotano o si muovono, e che cosa invece resta uguale per tutti gli osservatori.",
+     "Alcuni moduli raccontano come è nato il linguaggio dei vettori e come si misura un angolo sul terreno, altri seguono la colonia mentre guida i droni nel vento, misura la pendenza di una duna e tende un cavo sopra un cratere. Una questione aperta porta fino ai confini della cosmologia, dove ci si chiede se esista un riferimento privilegiato per tutto l'universo. Una raccolta di problemi su tre livelli chiude il percorso."
+    ]
+   },
+   "parole": 22726,
+   "autovalutazione": 3083,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-02/01-frecce-sulla-sabbia.md",
+     "titolo": "Frecce sulla sabbia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1988,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "disegno",
+      "spostamento",
+      "componenti",
+      "rotta",
+      "versori",
+      "eccezioni",
+      "sintesi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Raar"
+     },
+     "concetti": [
+      "grandezze scalari e grandezze vettoriali",
+      "modulo, direzione e verso",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "spostamento e distanza percorsa",
+      "versori e prodotto per uno scalare",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-02/02-comporre-spostamenti.md",
+     "titolo": "Comporre spostamenti e velocità",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1617,
+     "autovalutazione": 123,
+     "esercizi": 2,
+     "sezioni": [
+      "diario",
+      "punta-coda",
+      "componenti",
+      "differenza",
+      "vento",
+      "stimata",
+      "ricordare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Stazione meteorologica Line"
+     },
+     "concetti": [
+      "somma e differenza di vettori",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "velocità relativa",
+      "navigazione stimata",
+      "incertezza delle misure vettoriali",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-02/03-riferimenti-che-si-muovono.md",
+     "titolo": "Riferimenti che si muovono e assi che ruotano",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1775,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "definizione",
+      "galileo",
+      "rotazione",
+      "invarianti",
+      "rotazione-pianeta",
+      "stelle",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Osservatorio Verver"
+     },
+     "concetti": [
+      "sistemi di riferimento",
+      "cambio di assi e rotazioni",
+      "invarianza del modulo e del prodotto scalare",
+      "velocità relativa",
+      "prodotto scalare",
+      "componenti cartesiane",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-02/04-pendenza-della-duna.md",
+     "titolo": "La pendenza della duna",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1354,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "banderuola",
+      "metodo",
+      "misure",
+      "scomposizione",
+      "confronto",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Barcane di Sacor"
+     },
+     "concetti": [
+      "scomposizione lungo direzioni oblique",
+      "cambio di assi e rotazioni",
+      "equilibrio di forze",
+      "incertezza delle misure vettoriali",
+      "modulo, direzione e verso",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-02/05-due-funi-e-una-slitta.md",
+     "titolo": "Due funi e una slitta",
+     "tipo": "esempio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1105,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "figura",
+      "componenti",
+      "modulo",
+      "moto",
+      "correzione",
+      "salita",
+      "controllo-risultato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Neri"
+     },
+     "concetti": [
+      "somma e differenza di vettori",
+      "componenti cartesiane",
+      "equilibrio di forze",
+      "modulo, direzione e verso",
+      "scomposizione lungo direzioni oblique"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-02/06-prua-e-rotta.md",
+     "titolo": "Prua e rotta",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1199,
+     "autovalutazione": 120,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Faro Dune"
+     },
+     "concetti": [
+      "velocità relativa",
+      "somma e differenza di vettori",
+      "sistemi di riferimento",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-02/07-prodotto-scalare-invariante.md",
+     "titolo": "Perché il prodotto scalare ignora gli assi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1121,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "enunciato",
+      "coseno",
+      "modulo",
+      "dimostrazione",
+      "verifica",
+      "conseguenze",
+      "proiezione",
+      "lagrange",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Ulvel"
+     },
+     "concetti": [
+      "prodotto scalare",
+      "invarianza del modulo e del prodotto scalare",
+      "cambio di assi e rotazioni",
+      "componenti cartesiane",
+      "prodotto vettoriale",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-02/08-il-ritorno-sbagliato.md",
+     "titolo": "Il ritorno sbagliato",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1007,
+     "autovalutazione": 110,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "convenzioni",
+      "media",
+      "lunghezze",
+      "comune",
+      "regole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Relitto Solel"
+     },
+     "concetti": [
+      "coordinate polari e angoli di rotta",
+      "somma e differenza di vettori",
+      "componenti cartesiane",
+      "modulo, direzione e verso",
+      "navigazione stimata"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-02/09-la-prima-mappa.md",
+     "titolo": "La prima mappa",
+     "tipo": "diario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1139,
+     "autovalutazione": 141,
+     "esercizi": 2,
+     "sezioni": [
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "g7",
+      "g8",
+      "g10",
+      "g12",
+      "nota",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "sistemi di riferimento",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "scomposizione lungo direzioni oblique",
+      "incertezza delle misure vettoriali",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-02/10-biografia-del-teodolite.md",
+     "titolo": "Biografia del teodolite",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1252,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "due-angoli",
+      "origini",
+      "ramsden",
+      "everest",
+      "moderno",
+      "monolite",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Monolite Silter"
+     },
+     "concetti": [
+      "coordinate polari e angoli di rotta",
+      "componenti cartesiane",
+      "incertezza delle misure vettoriali",
+      "sistemi di riferimento",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-02/11-come-nacquero-i-vettori.md",
+     "titolo": "Come nacquero i vettori",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1331,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "prima",
+      "hamilton",
+      "grassmann",
+      "gibbs",
+      "ritorno",
+      "insegna",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Sonda Tolo"
+     },
+     "concetti": [
+      "grandezze scalari e grandezze vettoriali",
+      "somma e differenza di vettori",
+      "prodotto scalare",
+      "prodotto vettoriale",
+      "cambio di assi e rotazioni",
+      "equilibrio di forze"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-02/12-i-venti-dei-camini.md",
+     "titolo": "I venti dei camini",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1177,
+     "autovalutazione": 145,
+     "esercizi": 2,
+     "sezioni": [
+      "camini",
+      "convenzione",
+      "dati",
+      "medie",
+      "pesi",
+      "costanza",
+      "interpretazione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Camini di Tonter"
+     },
+     "concetti": [
+      "componenti cartesiane",
+      "somma e differenza di vettori",
+      "coordinate polari e angoli di rotta",
+      "versori e prodotto per uno scalare",
+      "incertezza delle misure vettoriali",
+      "modulo, direzione e verso"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-02/13-il-cavo-sul-cratere.md",
+     "titolo": "Il cavo sopra il cratere",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1160,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "modello",
+      "numeri",
+      "fuori-centro",
+      "decisione",
+      "generalizza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Cratere Mios"
+     },
+     "concetti": [
+      "equilibrio di forze",
+      "scomposizione lungo direzioni oblique",
+      "somma e differenza di vettori",
+      "componenti cartesiane",
+      "modulo, direzione e verso",
+      "momento di una forza"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-02/14-un-riferimento-per-l-universo.md",
+     "titolo": "Un riferimento per l'universo",
+     "tipo": "aperta",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1452,
+     "autovalutazione": 180,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "relativita",
+      "dipolo",
+      "prova",
+      "anomalia",
+      "obiezioni",
+      "vettori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Cristalli di Zasil"
+     },
+     "concetti": [
+      "sistemi di riferimento",
+      "velocità relativa",
+      "somma e differenza di vettori",
+      "incertezza delle misure vettoriali",
+      "modulo, direzione e verso"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-02/15-sintesi-dei-vettori.md",
+     "titolo": "I vettori in una pagina",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 839,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "cippo",
+      "definizioni",
+      "operazioni",
+      "angoli",
+      "riferimenti",
+      "equilibrio",
+      "precauzioni",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Cippo di Silgi"
+     },
+     "concetti": [
+      "grandezze scalari e grandezze vettoriali",
+      "componenti cartesiane",
+      "somma e differenza di vettori",
+      "prodotto scalare",
+      "prodotto vettoriale",
+      "sistemi di riferimento",
+      "cambio di assi e rotazioni",
+      "coordinate polari e angoli di rotta"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-02/16-vettori-fuori-dalla-fisica.md",
+     "titolo": "Vettori fuori dalla fisica",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1200,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "ossa",
+      "piste",
+      "acqua",
+      "paleomagnetismo",
+      "filo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Scheletro di Dagi"
+     },
+     "concetti": [
+      "somma e differenza di vettori",
+      "spostamento e distanza percorsa",
+      "modulo, direzione e verso",
+      "componenti cartesiane",
+      "campo magnetico e forza di Lorentz",
+      "trigonometria e radianti"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-02/17-relazione-aurora.md",
+     "titolo": "Il campo magnetico in una notte d'aurora",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1093,
+     "autovalutazione": 118,
+     "esercizi": 2,
+     "sezioni": [
+      "consegna",
+      "dati",
+      "struttura",
+      "scrittura",
+      "griglia",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Masso di Misil"
+     },
+     "concetti": [
+      "campo magnetico e forza di Lorentz",
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "somma e differenza di vettori",
+      "prodotto vettoriale",
+      "incertezza delle misure vettoriali",
+      "sistemi di riferimento"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-02/18-problemi.md",
+     "titolo": "Problemi di vettori su F-02",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 917,
+     "autovalutazione": 809,
+     "esercizi": 18,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "componenti cartesiane",
+      "coordinate polari e angoli di rotta",
+      "somma e differenza di vettori",
+      "prodotto scalare",
+      "prodotto vettoriale",
+      "momento di una forza",
+      "equilibrio di forze",
+      "scomposizione lungo direzioni oblique",
+      "velocità relativa",
+      "cambio di assi e rotazioni",
+      "navigazione stimata",
+      "incertezza delle misure vettoriali"
+     ]
+    }
+   ]
+  },
+  "physics-03": {
+   "indice": 27,
+   "titolo": "Moto rettilineo uniforme",
+   "area": "Misura e moto",
+   "pianeta": "F-03",
+   "colonia": "Borgo Isri",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo, dove il ghiaccio scorre di qualche metro al giorno e meduse leggere galleggiano nel vento, tutto si muove a una propria velocità: la colonia impara a descrivere il moto con una posizione, un orologio e un grafico, prima ancora di chiederne le cause.",
+    "filo": [
+     "La colonia Borgo Isri sorge ai margini di un grande ghiacciaio, su un pianeta freddo con una temperatura media di −42 gradi e un'atmosfera sottile, fatta per lo più di anidride carbonica. La gravità vale 8,71 metri al secondo quadrato, il giorno dura circa 21,1 ore, e l'asse inclinato del pianeta porta stagioni vere, con inverni lunghi e scuri. Fra i seracchi e le guglie di ghiaccio dette penitenti vivono piante a cuscino, croste biologiche e animali leggeri come meduse che galleggiano nell'aria fredda, trasportati dal vento.",
+     "I moduli di questo pianeta partono dalla descrizione più semplice del moto: un punto su una retta, un'origine, un orologio. Introducono la velocità media e quella istantanea, il moto rettilineo uniforme e i suoi grafici, e mostrano come si passa da una serie di misure, prese a intervalli regolari da un filmato o da un quaderno, a una legge oraria, con le differenze finite, il rumore e la retta dei minimi quadrati. La derivata compare come limite di un rapporto di differenze.",
+     "Alcuni moduli raccontano come si è imparato a disegnare il moto, da Oresme a Galileo fino alle fotografie in sequenza di Marey; altri seguono la colonia mentre misura quanto corre il ghiacciaio, ascolta il ritardo del boato di un geyser, compila gli orari del trenino della miniera e discute come controllare la velocità sulle piste. Una banca di problemi su tre livelli chiude il percorso."
+    ]
+   },
+   "parole": 22044,
+   "autovalutazione": 2910,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-03/01-dove-e-quando.md",
+     "titolo": "Dove e quando",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1658,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "strada",
+      "posizione",
+      "punto",
+      "tabella",
+      "velocita",
+      "uniforme",
+      "grafico",
+      "pianeta",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Isri"
+     },
+     "concetti": [
+      "posizione e origine sulla retta",
+      "legge oraria e traiettoria",
+      "spostamento e distanza percorsa sulla retta",
+      "velocità media",
+      "moto rettilineo uniforme",
+      "grafico posizione-tempo e pendenza",
+      "unità di velocità e conversioni",
+      "moti uniformi del suono e della luce"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-03/02-grafici-incontri-orari.md",
+     "titolo": "Grafici, incontri e orari",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1569,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "binario",
+      "due-grafici",
+      "incontro",
+      "ibry",
+      "sosta",
+      "sorpasso",
+      "altezza",
+      "leggere",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Miniera Neis"
+     },
+     "concetti": [
+      "grafico posizione-tempo e pendenza",
+      "grafico velocità-tempo e area",
+      "incontro e sorpasso di due corpi",
+      "diagrammi spazio-tempo e orari",
+      "moto relativo sulla retta",
+      "moto rettilineo uniforme",
+      "velocità media"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-03/03-dal-filmato-alla-velocita.md",
+     "titolo": "Dal filmato alla velocità",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1518,
+     "autovalutazione": 89,
+     "esercizi": 2,
+     "sezioni": [
+      "medusa",
+      "campionare",
+      "differenze",
+      "rumore",
+      "minimi-quadrati",
+      "istantanea",
+      "limite-filmato",
+      "imparato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Solten"
+     },
+     "concetti": [
+      "campionamento e differenze finite",
+      "rumore e derivata numerica",
+      "retta dei minimi quadrati per la legge oraria",
+      "velocità istantanea",
+      "limite e derivata",
+      "velocità media",
+      "grafico posizione-tempo e pendenza"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-03/04-quanto-corre-il-ghiacciaio.md",
+     "titolo": "Quanto corre il ghiacciaio",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1228,
+     "autovalutazione": 136,
+     "esercizi": 2,
+     "sezioni": [
+      "paline",
+      "misura",
+      "analisi",
+      "incertezza",
+      "profilo",
+      "terra",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Seracchi di Sasa"
+     },
+     "concetti": [
+      "moto rettilineo uniforme",
+      "velocità media",
+      "retta dei minimi quadrati per la legge oraria",
+      "grafico posizione-tempo e pendenza",
+      "unità di velocità e conversioni",
+      "modelli e dominio di validità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-03/05-il-ritardo-del-geyser.md",
+     "titolo": "Il ritardo del geyser",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1186,
+     "autovalutazione": 102,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "principio",
+      "procedura",
+      "risultati",
+      "vento",
+      "eco",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Faro Vadu"
+     },
+     "concetti": [
+      "moti uniformi del suono e della luce",
+      "moto rettilineo uniforme",
+      "velocità media",
+      "unità di velocità e conversioni",
+      "moto relativo sulla retta"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-03/06-la-scala-delle-velocita.md",
+     "titolo": "La scala delle velocità",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1134,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "sasso",
+      "lenti",
+      "quotidiane",
+      "pianeta",
+      "luce",
+      "disegnare",
+      "incertezza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 29,
+      "name": "Meteorite di Tonda"
+     },
+     "concetti": [
+      "unità di velocità e conversioni",
+      "velocità media",
+      "moti uniformi del suono e della luce",
+      "moto rettilineo uniforme",
+      "modelli e dominio di validità"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-03/07-area-e-spostamento.md",
+     "titolo": "L'area sotto la velocità",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1313,
+     "autovalutazione": 149,
+     "esercizi": 2,
+     "sezioni": [
+      "enunciato",
+      "costante",
+      "gradini",
+      "generale",
+      "rampa",
+      "dualita",
+      "oresme",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Monolite Silvel"
+     },
+     "concetti": [
+      "grafico velocità-tempo e area",
+      "spostamento e distanza percorsa sulla retta",
+      "limite e derivata",
+      "velocità istantanea",
+      "moto rettilineo uniforme"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-03/08-la-media-delle-velocita.md",
+     "titolo": "La media delle velocità",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1063,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "rover",
+      "calcolo",
+      "perche",
+      "armonica",
+      "pesata",
+      "indovinello",
+      "regole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Relitto Oraten"
+     },
+     "concetti": [
+      "velocità media",
+      "spostamento e distanza percorsa sulla retta",
+      "moto rettilineo uniforme",
+      "unità di velocità e conversioni",
+      "grafico posizione-tempo e pendenza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-03/09-fotografare-il-moto.md",
+     "titolo": "Fotografare il moto",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1119,
+     "autovalutazione": 152,
+     "esercizi": 2,
+     "sezioni": [
+      "cupola",
+      "galileo",
+      "muybridge",
+      "marey",
+      "noah",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Osservatorio Moora"
+     },
+     "concetti": [
+      "moto rettilineo uniforme",
+      "campionamento e differenze finite",
+      "legge oraria e traiettoria",
+      "grafico posizione-tempo e pendenza",
+      "velocità media"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-03/10-biografia-del-contachilometri.md",
+     "titolo": "Biografia del contachilometri",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1245,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "cassa",
+      "vitruvio",
+      "tachimetro",
+      "sensori",
+      "errori",
+      "senza-ruote",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Trivella di Ulpe"
+     },
+     "concetti": [
+      "spostamento e distanza percorsa sulla retta",
+      "velocità media",
+      "velocità istantanea",
+      "unità di velocità e conversioni",
+      "campionamento e differenze finite",
+      "modelli e dominio di validità"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-03/11-chi-arriva-prima.md",
+     "titolo": "Chi arriva prima",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1249,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "grafico",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Serre di Mora"
+     },
+     "concetti": [
+      "moto relativo sulla retta",
+      "incontro e sorpasso di due corpi",
+      "moto rettilineo uniforme",
+      "velocità media",
+      "grafico posizione-tempo e pendenza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-03/12-la-migrazione-dei-saltatori.md",
+     "titolo": "La migrazione dei saltatori",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1190,
+     "autovalutazione": 121,
+     "esercizi": 2,
+     "sezioni": [
+      "penitenti",
+      "dati",
+      "rette",
+      "a",
+      "b",
+      "c",
+      "campionamento",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Penitenti di Mipe"
+     },
+     "concetti": [
+      "retta dei minimi quadrati per la legge oraria",
+      "moto rettilineo uniforme",
+      "velocità media",
+      "grafico posizione-tempo e pendenza",
+      "modelli e dominio di validità",
+      "campionamento e differenze finite"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-03/13-il-soccorso-al-vecchio-avamposto.md",
+     "titolo": "Il soccorso al vecchio avamposto",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1095,
+     "autovalutazione": 93,
+     "esercizi": 2,
+     "sezioni": [
+      "bollettino",
+      "ore-1350",
+      "ore-1410",
+      "ore-1430",
+      "ore-1440",
+      "ore-1455",
+      "ore-1501",
+      "ore-1556",
+      "ore-1740",
+      "commento",
+      "diagramma",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Avamposto Duver"
+     },
+     "concetti": [
+      "incontro e sorpasso di due corpi",
+      "moto relativo sulla retta",
+      "moto rettilineo uniforme",
+      "legge oraria e traiettoria",
+      "diagrammi spazio-tempo e orari",
+      "unità di velocità e conversioni"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-03/14-parole-del-moto.md",
+     "titolo": "Parole del moto",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1014,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "uso",
+      "descrivere",
+      "cambiamento",
+      "grafici",
+      "dati",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "posizione e origine sulla retta",
+      "legge oraria e traiettoria",
+      "spostamento e distanza percorsa sulla retta",
+      "velocità media",
+      "velocità istantanea",
+      "moto rettilineo uniforme",
+      "grafico posizione-tempo e pendenza",
+      "grafico velocità-tempo e area",
+      "campionamento e differenze finite",
+      "limite e derivata",
+      "modelli e dominio di validità"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-03/15-un-moto-ideale.md",
+     "titolo": "Un moto ideale",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1125,
+     "autovalutazione": 115,
+     "esercizi": 2,
+     "sezioni": [
+      "domande",
+      "forze",
+      "mezzo",
+      "luce",
+      "precisione",
+      "risposta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Cristalli di Osal"
+     },
+     "concetti": [
+      "modelli e dominio di validità",
+      "moto rettilineo uniforme",
+      "moto relativo sulla retta",
+      "moti uniformi del suono e della luce",
+      "velocità istantanea"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-03/16-orologi-che-scorrono.md",
+     "titolo": "Orologi che scorrono",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1209,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "strisce",
+      "varve",
+      "fondali",
+      "proteine",
+      "ghiaccio",
+      "comune",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 20,
+      "name": "Vena di Terza"
+     },
+     "concetti": [
+      "moto rettilineo uniforme",
+      "velocità media",
+      "unità di velocità e conversioni",
+      "modelli e dominio di validità",
+      "legge oraria e traiettoria"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-03/17-multati-dalla-media.md",
+     "titolo": "Multati dalla velocità media",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1311,
+     "autovalutazione": 199,
+     "esercizi": 2,
+     "sezioni": [
+      "pista",
+      "terra",
+      "fisica",
+      "metrologia",
+      "convivenza",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Stazione meteorologica Rato"
+     },
+     "concetti": [
+      "velocità media",
+      "velocità istantanea",
+      "unità di velocità e conversioni",
+      "moto rettilineo uniforme",
+      "modelli e dominio di validità",
+      "limite e derivata"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-03/18-problemi.md",
+     "titolo": "Problemi di moto su F-03",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 818,
+     "autovalutazione": 721,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "unità di velocità e conversioni",
+      "posizione e origine sulla retta",
+      "spostamento e distanza percorsa sulla retta",
+      "velocità media",
+      "moto rettilineo uniforme",
+      "grafico posizione-tempo e pendenza",
+      "grafico velocità-tempo e area",
+      "incontro e sorpasso di due corpi",
+      "moto relativo sulla retta",
+      "campionamento e differenze finite",
+      "rumore e derivata numerica",
+      "retta dei minimi quadrati per la legge oraria",
+      "limite e derivata",
+      "moti uniformi del suono e della luce"
+     ]
+    }
+   ]
+  },
+  "physics-04": {
+   "indice": 28,
+   "titolo": "Moto uniformemente accelerato",
+   "area": "Misura e moto",
+   "pianeta": "F-04",
+   "colonia": "Porto Neora",
+   "villaggio": "Villaggio di Nokaru",
+   "carta": {
+    "angolo": "Su un pianeta mite, con un'aria densa come quella terrestre e una gravità un poco più debole, la colonia vive accanto al popolo che lo abitava già: le cose cadono, frenano e ripartono, e capire come cambia la velocità diventa una questione di sicurezza per tutti.",
+    "filo": [
+     "La colonia Porto Neora è un insediamento simbiotico, costruito con materiali vivi e coltivati, sulle rive di una laguna chiusa da un atollo. Il pianeta ha un'aria densa quanto quella della Terra, una temperatura media di circa 21 gradi e una gravità di 8,02 metri al secondo quadrato, circa quattro quinti di quella terrestre. Il giorno dura poco più di 27 ore, e l'asse inclinato porta stagioni marcate. A qualche chilometro dalla colonia sorge il villaggio di Villaggio di Nokaru, del popolo che abitava il pianeta molto prima dell'arrivo degli umani, e con cui la colonia condivide sentieri, acqua e conoscenze.",
+     "I moduli di questo pianeta studiano i moti in cui la velocità cambia. Partono dalla definizione di accelerazione e dalle leggi del moto uniformemente accelerato, con i loro grafici; passano alla caduta libera e ai lanci verso l'alto, alle frenate e alle distanze di arresto, ai moti fatti di tratti diversi; arrivano ai casi in cui l'accelerazione cambia, come una goccia frenata dall'aria, che si studiano passo dopo passo con il calcolo numerico.",
+     "Alcuni moduli raccontano come Galileo scoprì la regola dei numeri dispari con un piano inclinato e come è nato l'accelerometro che oggi sta in ogni telefono; altri seguono la colonia mentre fa rotolare sfere sulle terrazze di travertino, registra la frenata di un rover, conta le gocce in una grotta e concorda con il villaggio un limite di velocità sulla strada che passa vicino a un campo stagionale. Il percorso si chiude con una raccolta di problemi graduati in tre livelli."
+    ]
+   },
+   "parole": 22001,
+   "autovalutazione": 2989,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-04/01-quando-la-velocita-cambia.md",
+     "titolo": "Quando la velocità cambia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1518,
+     "autovalutazione": 97,
+     "esercizi": 2,
+     "sezioni": [
+      "molo",
+      "media",
+      "segno",
+      "istantanea",
+      "uniformemente",
+      "area",
+      "diverse",
+      "quanto",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Neora"
+     },
+     "concetti": [
+      "accelerazione media",
+      "accelerazione istantanea",
+      "moto uniformemente accelerato",
+      "legge della velocità",
+      "decelerazione e segno dell'accelerazione",
+      "grafico velocità-tempo e area del trapezio",
+      "caduta libera e accelerazione di gravità"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-04/02-le-leggi-del-moto-accelerato.md",
+     "titolo": "Le leggi del moto accelerato",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1563,
+     "autovalutazione": 94,
+     "esercizi": 2,
+     "sezioni": [
+      "pozzo",
+      "legge-oraria",
+      "parabola",
+      "programma",
+      "senza-tempo",
+      "sensibilita",
+      "emergenza",
+      "fune",
+      "insieme",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Vaca"
+     },
+     "concetti": [
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "grafico velocità-tempo e area del trapezio",
+      "grafico posizione-tempo parabolico",
+      "moti a tratti",
+      "moto uniformemente accelerato",
+      "legge della velocità"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-04/03-passo-dopo-passo.md",
+     "titolo": "Passo dopo passo",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1508,
+     "autovalutazione": 119,
+     "esercizi": 2,
+     "sezioni": [
+      "pacco",
+      "modello",
+      "euler",
+      "precisione",
+      "quota",
+      "rover",
+      "quando",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Stazione meteorologica Isri"
+     },
+     "concetti": [
+      "integrazione passo per passo",
+      "resistenza dell'aria e velocità limite",
+      "accelerazione istantanea",
+      "caduta libera e accelerazione di gravità",
+      "moto uniformemente accelerato",
+      "grafico velocità-tempo e area del trapezio"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-04/04-le-sfere-sulle-terrazze.md",
+     "titolo": "Le sfere sulle terrazze",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1158,
+     "autovalutazione": 88,
+     "esercizi": 2,
+     "sezioni": [
+      "terrazze",
+      "regola",
+      "metodo",
+      "misure",
+      "sorpresa",
+      "galileo-misure",
+      "dimostra",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Terrazze di Norcor"
+     },
+     "concetti": [
+      "piano inclinato e regola dei numeri dispari",
+      "legge oraria del moto accelerato",
+      "grafico posizione-tempo parabolico",
+      "moto uniformemente accelerato",
+      "caduta libera e accelerazione di gravità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-04/05-frenare-in-tempo.md",
+     "titolo": "Frenare in tempo",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1131,
+     "autovalutazione": 94,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "ragionamento",
+      "due-parti",
+      "numeri",
+      "gravita",
+      "radice",
+      "case",
+      "regole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Relitto Valo"
+     },
+     "concetti": [
+      "tempo di reazione e distanza di arresto",
+      "relazione fra velocità e spostamento",
+      "decelerazione e segno dell'accelerazione",
+      "moti a tratti",
+      "legge della velocità"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-04/06-quanto-si-accelera.md",
+     "titolo": "Quanto si accelera",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1077,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "goccia",
+      "stima",
+      "altre",
+      "orbita",
+      "minuscole",
+      "scala",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Grotta di Alal"
+     },
+     "concetti": [
+      "relazione fra velocità e spostamento",
+      "accelerazione media",
+      "caduta libera e accelerazione di gravità",
+      "accelerazioni sopportabili dal corpo",
+      "decelerazione e segno dell'accelerazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-04/07-tre-leggi-da-una-definizione.md",
+     "titolo": "Tre leggi da una definizione",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1089,
+     "autovalutazione": 112,
+     "esercizi": 2,
+     "sezioni": [
+      "ipotesi",
+      "velocita",
+      "posizione",
+      "senza-tempo",
+      "dispari",
+      "calcolo",
+      "viceversa",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 5,
+      "name": "Vena di Pepe"
+     },
+     "concetti": [
+      "moto uniformemente accelerato",
+      "legge della velocità",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "piano inclinato e regola dei numeri dispari",
+      "grafico velocità-tempo e area del trapezio"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-04/08-galileo-e-i-numeri-dispari.md",
+     "titolo": "Galileo e i numeri dispari",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1146,
+     "autovalutazione": 108,
+     "esercizi": 2,
+     "sezioni": [
+      "libro",
+      "sarpi",
+      "foglio",
+      "torre",
+      "dopo",
+      "pianeta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "piano inclinato e regola dei numeri dispari",
+      "caduta libera e accelerazione di gravità",
+      "moto uniformemente accelerato",
+      "legge della velocità",
+      "legge oraria del moto accelerato"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-04/09-le-gocce-della-grotta.md",
+     "titolo": "Le gocce della grotta",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1155,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "principio",
+      "procedura",
+      "risultati",
+      "incertezze",
+      "seconda",
+      "variante",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 4,
+      "name": "Grotta di Corton"
+     },
+     "concetti": [
+      "caduta libera e accelerazione di gravità",
+      "legge oraria del moto accelerato",
+      "moto uniformemente accelerato",
+      "piano inclinato e regola dei numeri dispari",
+      "grafico posizione-tempo parabolico"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-04/10-biografia-dell-accelerometro.md",
+     "titolo": "Biografia dell'accelerometro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1250,
+     "autovalutazione": 108,
+     "esercizi": 2,
+     "sezioni": [
+      "cassetta",
+      "atwood",
+      "principio",
+      "tecnologie",
+      "navigazione",
+      "urti",
+      "telefono",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Trivella di Rinter"
+     },
+     "concetti": [
+      "accelerometri e misura dell'accelerazione",
+      "accelerazione istantanea",
+      "caduta libera e accelerazione di gravità",
+      "integrazione passo per passo",
+      "legge oraria del moto accelerato"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-04/11-la-pietra-lanciata-in-alto.md",
+     "titolo": "La pietra lanciata in alto",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1155,
+     "autovalutazione": 134,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Avamposto Lira"
+     },
+     "concetti": [
+      "lancio verso l'alto",
+      "caduta libera e accelerazione di gravità",
+      "decelerazione e segno dell'accelerazione",
+      "legge della velocità",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "resistenza dell'aria e velocità limite"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-04/12-la-frenata-registrata.md",
+     "titolo": "La frenata registrata",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1212,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "pista",
+      "dati",
+      "tratti",
+      "decelerazione",
+      "spazio",
+      "conclusioni",
+      "tabella",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Capa"
+     },
+     "concetti": [
+      "tempo di reazione e distanza di arresto",
+      "decelerazione e segno dell'accelerazione",
+      "grafico velocità-tempo e area del trapezio",
+      "moti a tratti",
+      "accelerazione media",
+      "relazione fra velocità e spostamento"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-04/13-calare-la-lente-del-faro.md",
+     "titolo": "Calare la lente del faro",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1178,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "lente",
+      "vincoli",
+      "programma",
+      "dolce",
+      "fune",
+      "sicurezza",
+      "recupero",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Faro Nedu"
+     },
+     "concetti": [
+      "moti a tratti",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "caduta libera e accelerazione di gravità",
+      "grafico velocità-tempo e area del trapezio",
+      "tempo di reazione e distanza di arresto"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-04/14-quando-l-accelerazione-cambia.md",
+     "titolo": "Quando l'accelerazione cambia",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1257,
+     "autovalutazione": 121,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "quota",
+      "aria",
+      "razzi",
+      "luogo",
+      "luce",
+      "cautele",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Sonda Solva"
+     },
+     "concetti": [
+      "resistenza dell'aria e velocità limite",
+      "caduta libera e accelerazione di gravità",
+      "moti a tratti",
+      "integrazione passo per passo",
+      "accelerazione istantanea",
+      "moto uniformemente accelerato"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-04/15-il-moto-accelerato-in-una-pagina.md",
+     "titolo": "Il moto accelerato in una pagina",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 1156,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "definizioni",
+      "leggi",
+      "grafici",
+      "caduta",
+      "frenata",
+      "cedono",
+      "esempio",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Cippo di Norsa"
+     },
+     "concetti": [
+      "accelerazione media",
+      "moto uniformemente accelerato",
+      "legge della velocità",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "grafico velocità-tempo e area del trapezio",
+      "caduta libera e accelerazione di gravità",
+      "tempo di reazione e distanza di arresto",
+      "resistenza dell'aria e velocità limite"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-04/16-accelerazioni-nel-corpo.md",
+     "titolo": "Accelerazioni nel corpo",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1290,
+     "autovalutazione": 138,
+     "esercizi": 2,
+     "sezioni": [
+      "vertigine",
+      "orecchio",
+      "sopporta",
+      "quotidiane",
+      "gravita",
+      "popolo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arco di Osnor"
+     },
+     "concetti": [
+      "accelerazioni sopportabili dal corpo",
+      "accelerometri e misura dell'accelerazione",
+      "caduta libera e accelerazione di gravità",
+      "accelerazione media",
+      "decelerazione e segno dell'accelerazione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-04/17-una-strada-vicino-al-campo.md",
+     "titolo": "Una strada vicino al campo",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1352,
+     "autovalutazione": 171,
+     "esercizi": 2,
+     "sezioni": [
+      "richiesta",
+      "in-tempo",
+      "cinquanta",
+      "discussione",
+      "accordo",
+      "anno-dopo",
+      "insegna",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Campo Lulu dei Malu"
+     },
+     "concetti": [
+      "tempo di reazione e distanza di arresto",
+      "relazione fra velocità e spostamento",
+      "decelerazione e segno dell'accelerazione",
+      "moti a tratti",
+      "accelerazioni sopportabili dal corpo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-04/18-problemi.md",
+     "titolo": "Problemi di moto accelerato su F-04",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 806,
+     "autovalutazione": 716,
+     "esercizi": 14,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "accelerazione media",
+      "legge della velocità",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "grafico velocità-tempo e area del trapezio",
+      "caduta libera e accelerazione di gravità",
+      "lancio verso l'alto",
+      "tempo di reazione e distanza di arresto",
+      "moti a tratti",
+      "piano inclinato e regola dei numeri dispari",
+      "integrazione passo per passo",
+      "accelerometri e misura dell'accelerazione"
+     ]
+    }
+   ]
+  },
+  "physics-05": {
+   "indice": 29,
+   "titolo": "Traiettorie e lanci",
+   "area": "Misura e moto",
+   "pianeta": "F-05",
+   "colonia": "Base Casene",
+   "villaggio": "Villaggio di Okyaok",
+   "carta": {
+    "angolo": "Su un pianeta dai giorni lunghissimi, con una costa battuta dal vento e sorgenti che zampillano fra le rocce, ogni getto d'acqua e ogni sagola lanciata disegna una curva: la colonia impara a scomporre un moto nel piano in due moti più semplici, e a seguire chi gira in tondo.",
+    "filo": [
+     "La colonia Base Casene sorge su una costa rocciosa, con il mare da una parte e una pianura alluvionale dall'altra, su un pianeta un poco più piccolo della Terra. La gravità vale 8,38 metri al secondo quadrato, l'aria ha una pressione di poco più di mezza atmosfera e la temperatura media è di pochi gradi sopra lo zero. Il pianeta ruota lentamente: il giorno dura circa 45 ore, quasi due giorni terrestri, e le notti lunghe si passano in gran parte al chiuso. A qualche chilometro dalla costa sorge il villaggio di Villaggio di Okyaok, i cui abitanti conoscono da sempre le sorgenti calde e i sentieri delle scogliere.",
+     "I moduli di questo pianeta studiano i moti nel piano. Partono dall'idea, già chiara a Galileo, che un oggetto lanciato si muove contemporaneamente in orizzontale e in verticale, e che i due moti si possono studiare separatamente. Ne ricavano la traiettoria parabolica, il tempo di volo, l'altezza massima e la gittata. Passano poi al moto circolare, con il suo periodo, la sua velocità angolare e l'accelerazione centripeta, e alla scomposizione dell'accelerazione in una parte lungo la traiettoria e una perpendicolare.",
+     "Alcuni moduli raccontano come si è passati dalle traiettorie spezzate dei trattati del Cinquecento alla parabola di Galileo, e come è nata la centrifuga; altri seguono la colonia mentre fotografa il getto di una sorgente, regola gli irrigatori delle serre, lancia sagole dal faro e discute se un salto fatto qui valga quanto uno fatto sulla Terra. Chiude il percorso una banca di problemi organizzata su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22003,
+   "autovalutazione": 2908,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-05/01-due-moti-insieme.md",
+     "titolo": "Due moti insieme",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1520,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "colpo",
+      "indipendenza",
+      "formule",
+      "traiettoria",
+      "velocita",
+      "bersaglio",
+      "portata",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Base Casene"
+     },
+     "concetti": [
+      "composizione di moti",
+      "indipendenza dei moti orizzontale e verticale",
+      "lancio orizzontale",
+      "moto parabolico",
+      "equazione della traiettoria",
+      "tempo di volo",
+      "velocità lungo la traiettoria"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-05/02-lanciare-una-sagola.md",
+     "titolo": "Lanciare una sagola",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1514,
+     "autovalutazione": 90,
+     "esercizi": 2,
+     "sezioni": [
+      "lanciasagole",
+      "componenti",
+      "formule",
+      "angolo",
+      "scogliera",
+      "mirare",
+      "tempo-vento",
+      "velocita",
+      "aria",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Faro Toora"
+     },
+     "concetti": [
+      "moto parabolico",
+      "tempo di volo",
+      "altezza massima",
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "equazione della traiettoria",
+      "velocità lungo la traiettoria",
+      "indipendenza dei moti orizzontale e verticale"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-05/03-girare-in-tondo.md",
+     "titolo": "Girare in tondo",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1631,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "piattaforma",
+      "grandezze",
+      "direzione",
+      "pianeta",
+      "orbita",
+      "componenti",
+      "non-uniforme",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Osservatorio Tenmo"
+     },
+     "concetti": [
+      "moto circolare uniforme",
+      "periodo, frequenza e velocità angolare",
+      "accelerazione centripeta",
+      "componenti tangenziale e normale dell'accelerazione",
+      "velocità lungo la traiettoria",
+      "moto parabolico",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-05/04-il-getto-della-sorgente.md",
+     "titolo": "Il getto della sorgente",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1145,
+     "autovalutazione": 95,
+     "esercizi": 2,
+     "sezioni": [
+      "fessura",
+      "metodo",
+      "misure",
+      "analisi",
+      "incertezze",
+      "controllo-portata",
+      "matteo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Sorgente Corter"
+     },
+     "concetti": [
+      "moto parabolico",
+      "equazione della traiettoria",
+      "angolo di lancio e gittata massima",
+      "altezza massima",
+      "gittata",
+      "incertezza e sensibilità della gittata",
+      "indipendenza dei moti orizzontale e verticale"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-05/05-due-monete-dal-tavolo.md",
+     "titolo": "Due monete dal tavolo",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1060,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "materiale",
+      "procedura",
+      "osservazioni",
+      "numeri",
+      "orecchio",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 3,
+      "name": "Cippo di Zaler"
+     },
+     "concetti": [
+      "indipendenza dei moti orizzontale e verticale",
+      "lancio orizzontale",
+      "tempo di volo",
+      "composizione di moti",
+      "gittata"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-05/06-lanciare-su-altri-mondi.md",
+     "titolo": "Lanciare su altri mondi",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1128,
+     "autovalutazione": 93,
+     "esercizi": 2,
+     "sezioni": [
+      "camini",
+      "ipotesi",
+      "gittate",
+      "aria",
+      "golf",
+      "saltare",
+      "asteroide",
+      "conclusione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Camini di Saler"
+     },
+     "concetti": [
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "altezza massima",
+      "tempo di volo",
+      "resistenza dell'aria nelle traiettorie",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-05/07-la-parabola-di-sicurezza.md",
+     "titolo": "La parabola di sicurezza",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1155,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "equazione",
+      "discriminante",
+      "lettura",
+      "altura",
+      "sensibilita",
+      "fontane",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arco di Corda"
+     },
+     "concetti": [
+      "equazione della traiettoria",
+      "angolo di lancio e gittata massima",
+      "gittata",
+      "altezza massima",
+      "moto parabolico",
+      "incertezza e sensibilità della gittata"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-05/08-il-pacco-che-cadde-lontano.md",
+     "titolo": "Il pacco che cadde lontano",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1191,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "scogli",
+      "pilota",
+      "perche",
+      "drone",
+      "giusto",
+      "vento",
+      "paracadute",
+      "regole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Relitto Elel"
+     },
+     "concetti": [
+      "lancio orizzontale",
+      "indipendenza dei moti orizzontale e verticale",
+      "moto relativo nei lanci",
+      "tempo di volo",
+      "gittata",
+      "composizione di moti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-05/09-da-tartaglia-a-galileo.md",
+     "titolo": "Da Tartaglia a Galileo",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1185,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "disegno",
+      "tartaglia",
+      "padova",
+      "discorsi",
+      "tavole",
+      "harriot",
+      "cambio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "moto parabolico",
+      "composizione di moti",
+      "lancio orizzontale",
+      "angolo di lancio e gittata massima",
+      "indipendenza dei moti orizzontale e verticale"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-05/10-biografia-della-centrifuga.md",
+     "titolo": "Biografia della centrifuga",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1272,
+     "autovalutazione": 121,
+     "esercizi": 2,
+     "sezioni": [
+      "cassa",
+      "principio",
+      "panna",
+      "svedberg",
+      "piloti",
+      "gravita-artificiale",
+      "pianeta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 19,
+      "name": "Trivella di Pevel"
+     },
+     "concetti": [
+      "moto circolare uniforme",
+      "periodo, frequenza e velocità angolare",
+      "accelerazione centripeta",
+      "componenti tangenziale e normale dell'accelerazione",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-05/11-la-pioggia-vista-dal-rover.md",
+     "titolo": "La pioggia vista dal rover",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1223,
+     "autovalutazione": 117,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "oggi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Loora"
+     },
+     "concetti": [
+      "moto relativo nei lanci",
+      "composizione di moti",
+      "indipendenza dei moti orizzontale e verticale",
+      "lancio orizzontale",
+      "velocità lungo la traiettoria"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-05/12-gli-irrigatori-delle-serre.md",
+     "titolo": "Gli irrigatori delle serre",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1178,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "ugello",
+      "dati",
+      "lettura",
+      "causa",
+      "scelta",
+      "aiuola",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Ismo"
+     },
+     "concetti": [
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "resistenza dell'aria nelle traiettorie",
+      "tempo di volo",
+      "incertezza e sensibilità della gittata",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-05/13-la-curva-del-masso.md",
+     "titolo": "La curva del masso",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1293,
+     "autovalutazione": 174,
+     "esercizi": 3,
+     "sezioni": [
+      "curva",
+      "centripeta",
+      "numeri",
+      "comfort",
+      "proposta",
+      "sopraelevazione",
+      "raccordo",
+      "insegna",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Masso di Corter"
+     },
+     "concetti": [
+      "accelerazione centripeta",
+      "moto circolare uniforme",
+      "componenti tangenziale e normale dell'accelerazione",
+      "velocità lungo la traiettoria",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-05/14-le-traiettorie-vere.md",
+     "titolo": "Le traiettorie vere",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1441,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "volano",
+      "aria",
+      "magnus",
+      "curvatura",
+      "rotazione",
+      "misurare",
+      "gerarchia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Cristalli di Silcor"
+     },
+     "concetti": [
+      "limiti delle idealizzazioni cinematiche",
+      "resistenza dell'aria nelle traiettorie",
+      "moto parabolico",
+      "accelerazione centripeta",
+      "moto relativo nei lanci",
+      "indipendenza dei moti orizzontale e verticale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-05/15-parole-delle-traiettorie.md",
+     "titolo": "Parole delle traiettorie",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 891,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "uso",
+      "lanci",
+      "circolare",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "composizione di moti",
+      "moto parabolico",
+      "tempo di volo",
+      "altezza massima",
+      "gittata",
+      "moto circolare uniforme",
+      "periodo, frequenza e velocità angolare",
+      "accelerazione centripeta",
+      "componenti tangenziale e normale dell'accelerazione",
+      "moto relativo nei lanci",
+      "limiti delle idealizzazioni cinematiche"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-05/16-lanci-nel-mondo-vivente.md",
+     "titolo": "Lanci nel mondo vivente",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1277,
+     "autovalutazione": 98,
+     "esercizi": 2,
+     "sezioni": [
+      "foresta",
+      "impronte",
+      "arciere",
+      "hura",
+      "sputacchina",
+      "saltatori",
+      "planare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Foresta pietrificata di Noral"
+     },
+     "concetti": [
+      "moto parabolico",
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "tempo di volo",
+      "resistenza dell'aria nelle traiettorie",
+      "lancio orizzontale"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-05/17-record-su-un-altro-mondo.md",
+     "titolo": "Record su un altro mondo",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1276,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "giochi",
+      "fisica",
+      "regole",
+      "villaggio",
+      "decisione",
+      "confronto",
+      "insegna",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo Tisha dei Notal"
+     },
+     "concetti": [
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "resistenza dell'aria nelle traiettorie",
+      "incertezza e sensibilità della gittata",
+      "limiti delle idealizzazioni cinematiche",
+      "tempo di volo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-05/18-problemi.md",
+     "titolo": "Problemi di traiettorie su F-05",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 623,
+     "autovalutazione": 555,
+     "esercizi": 14,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lancio orizzontale",
+      "moto parabolico",
+      "tempo di volo",
+      "altezza massima",
+      "gittata",
+      "angolo di lancio e gittata massima",
+      "equazione della traiettoria",
+      "velocità lungo la traiettoria",
+      "moto circolare uniforme",
+      "periodo, frequenza e velocità angolare",
+      "accelerazione centripeta",
+      "componenti tangenziale e normale dell'accelerazione",
+      "moto relativo nei lanci"
+     ]
+    }
+   ]
+  },
+  "physics-06": {
+   "indice": 30,
+   "titolo": "Forze e leggi di Newton",
+   "area": "Forze ed energia",
+   "pianeta": "F-06",
+   "colonia": "Rada Liriva",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta torrido e quasi senz'aria, dove la colonia vive sotto cupole sigillate e ogni rover è una piccola astronave, spingere, tirare, frenare e sollevare sono gesti da calcolare: la colonia impara a riconoscere le forze, a disegnarle su un corpo isolato e a prevedere come cambierà il suo moto.",
+    "filo": [
+     "La colonia Rada Liriva è un avamposto sigillato, costruito su un altopiano di roccia ai margini di un deserto di dune. Il pianeta orbita vicinissimo alla sua stella, una nana rossa, e la superficie arriva in media a 52 gradi; l'atmosfera è sottile, con una pressione di pochi centesimi di quella terrestre, e nessuno esce senza tuta. La gravità vale 9,16 metri al secondo quadrato, poco meno di quella della Terra, e il giorno dura circa 24,5 ore. Nelle notti di attività della stella, il cielo si accende di aurore.",
+     "I moduli di questo pianeta passano dalla descrizione del moto alle sue cause. Introducono la forza come interazione fra corpi e come vettore, il principio d'inerzia e i riferimenti inerziali, il secondo principio, che lega la forza risultante all'accelerazione attraverso la massa, e il terzo, secondo cui le forze nascono sempre a coppie. Insegnano a disegnare il diagramma delle forze su un corpo isolato e a riconoscere le forze più comuni: il peso, la reazione dei vincoli, l'attrito, la tensione delle funi, la forza delle molle, la resistenza dell'aria.",
+     "Alcuni moduli raccontano come si è passati dall'idea antica che ogni moto richieda un motore all'inerzia di Galileo e di Newton, e come è nato lo strumento che misura le forze; altri seguono la colonia mentre misura l'attrito della sabbia, tara un dinamometro, rimorchia un rover in salita e discute se rendere obbligatorie le cinture di sicurezza. Il percorso termina con una banca di problemi divisa in tre livelli."
+    ]
+   },
+   "parole": 22143,
+   "autovalutazione": 3336,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-06/01-che-cos-e-una-forza.md",
+     "titolo": "Che cos'è una forza",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1891,
+     "autovalutazione": 135,
+     "esercizi": 2,
+     "sezioni": [
+      "carrello",
+      "interazione",
+      "effetti",
+      "vettore",
+      "inerzia",
+      "inerziali",
+      "peso",
+      "fondamentali",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Liriva"
+     },
+     "concetti": [
+      "forza come interazione",
+      "forza come vettore e risultante",
+      "primo principio e inerzia",
+      "sistemi di riferimento inerziali",
+      "peso e massa",
+      "massa inerziale"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-06/02-la-seconda-legge-in-officina.md",
+     "titolo": "La seconda legge in officina",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1801,
+     "autovalutazione": 141,
+     "esercizi": 2,
+     "sezioni": [
+      "prova",
+      "secondo",
+      "massa",
+      "diagramma",
+      "numeri",
+      "normale",
+      "attrito",
+      "bilance",
+      "cassone",
+      "strategia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Avamposto Moel"
+     },
+     "concetti": [
+      "secondo principio della dinamica",
+      "massa inerziale",
+      "forza come vettore e risultante",
+      "diagramma di corpo libero",
+      "forza normale",
+      "attrito statico e dinamico",
+      "tensione di fili e funi",
+      "peso e massa",
+      "strategia per risolvere un problema di dinamica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-06/03-azione-e-reazione.md",
+     "titolo": "Azione e reazione",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1624,
+     "autovalutazione": 102,
+     "esercizi": 2,
+     "sezioni": [
+      "pattini",
+      "principio",
+      "masse",
+      "false-coppie",
+      "camminare",
+      "rimorchio",
+      "quantita",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Osservatorio Isora"
+     },
+     "concetti": [
+      "terzo principio e coppie di interazione",
+      "sistemi di corpi collegati",
+      "tensione di fili e funi",
+      "diagramma di corpo libero",
+      "secondo principio della dinamica",
+      "forza come interazione",
+      "attrito statico e dinamico"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-06/04-l-attrito-della-sabbia.md",
+     "titolo": "L'attrito della sabbia",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1284,
+     "autovalutazione": 61,
+     "esercizi": 2,
+     "sezioni": [
+      "perche",
+      "materiale",
+      "tirare",
+      "peso",
+      "inclinare",
+      "roccia",
+      "storia",
+      "yusuf",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Barcane di Velter"
+     },
+     "concetti": [
+      "attrito statico e dinamico",
+      "forza normale",
+      "diagramma di corpo libero",
+      "piano inclinato con attrito",
+      "secondo principio della dinamica",
+      "peso e massa"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-06/05-una-molla-e-qualche-massa.md",
+     "titolo": "Una molla e qualche massa",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1087,
+     "autovalutazione": 116,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "hooke",
+      "procedura",
+      "risultati",
+      "dinamometro",
+      "combinazioni",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Cippo di Fengi"
+     },
+     "concetti": [
+      "forza elastica e legge di Hooke",
+      "peso e massa",
+      "forza come interazione",
+      "diagramma di corpo libero",
+      "secondo principio della dinamica"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-06/06-quanto-spinge.md",
+     "titolo": "Quanto spinge",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1087,
+     "autovalutazione": 88,
+     "esercizi": 2,
+     "sezioni": [
+      "meteorite",
+      "urto",
+      "vento",
+      "quotidiane",
+      "navetta",
+      "minuscole",
+      "gigantesche",
+      "scala",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 30,
+      "name": "Meteorite di Zaler"
+     },
+     "concetti": [
+      "secondo principio della dinamica",
+      "forza come interazione",
+      "resistenza del mezzo",
+      "peso e massa",
+      "forza come vettore e risultante"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-06/07-le-forze-interne-si-cancellano.md",
+     "titolo": "Le forze interne si cancellano",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1057,
+     "autovalutazione": 110,
+     "esercizi": 2,
+     "sezioni": [
+      "carrucola",
+      "enunciato",
+      "dimostrazione",
+      "atwood",
+      "limiti",
+      "inclinato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Zacor"
+     },
+     "concetti": [
+      "sistemi di corpi collegati",
+      "terzo principio e coppie di interazione",
+      "secondo principio della dinamica",
+      "tensione di fili e funi",
+      "diagramma di corpo libero",
+      "piano inclinato con attrito"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-06/08-il-cavo-spezzato.md",
+     "titolo": "Il cavo spezzato",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1022,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "fatto",
+      "errore",
+      "perche",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Relitto Arca"
+     },
+     "concetti": [
+      "piano inclinato con attrito",
+      "diagramma di corpo libero",
+      "peso e massa",
+      "tensione di fili e funi",
+      "strategia per risolvere un problema di dinamica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-06/09-da-aristotele-a-newton.md",
+     "titolo": "Da Aristotele a Newton",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1267,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "rotaia",
+      "aristotele",
+      "impeto",
+      "galileo",
+      "newton",
+      "perche",
+      "prova",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "primo principio e inerzia",
+      "forza come interazione",
+      "attrito statico e dinamico",
+      "sistemi di riferimento inerziali"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-06/10-il-dinamometro-e-la-cella-di-carico.md",
+     "titolo": "Il dinamometro e la cella di carico",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1123,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "cassa",
+      "hooke",
+      "pianeta",
+      "estensimetro",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Trivella di Beal"
+     },
+     "concetti": [
+      "forza elastica e legge di Hooke",
+      "peso e massa",
+      "forza come vettore e risultante",
+      "massa inerziale"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-06/11-il-carretto-che-tira-indietro.md",
+     "titolo": "Il carretto che tira indietro",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1053,
+     "autovalutazione": 186,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "dopo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Faro Marora"
+     },
+     "concetti": [
+      "terzo principio e coppie di interazione",
+      "diagramma di corpo libero",
+      "attrito statico e dinamico",
+      "secondo principio della dinamica",
+      "tensione di fili e funi"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-06/12-la-bilancia-nella-gabbia.md",
+     "titolo": "La bilancia nella gabbia",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1207,
+     "autovalutazione": 199,
+     "esercizi": 3,
+     "sezioni": [
+      "collaudo",
+      "dati",
+      "accelerazione",
+      "profondita",
+      "minatore",
+      "accelerometro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Miniera Raora"
+     },
+     "concetti": [
+      "peso apparente",
+      "secondo principio della dinamica",
+      "forza normale",
+      "peso e massa",
+      "sistemi di riferimento inerziali"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-06/13-calare-un-rover-nel-cratere.md",
+     "titolo": "Calare un rover nel cratere",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1030,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "modello",
+      "libere",
+      "bloccate",
+      "decisione",
+      "cedimento",
+      "domande"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Cratere Norrin"
+     },
+     "concetti": [
+      "piano inclinato con attrito",
+      "tensione di fili e funi",
+      "attrito statico e dinamico",
+      "diagramma di corpo libero",
+      "strategia per risolvere un problema di dinamica",
+      "secondo principio della dinamica"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-06/14-dove-newton-smette-di-bastare.md",
+     "titolo": "Dove Newton smette di bastare",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1250,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "velocita",
+      "piccolo",
+      "riferimenti",
+      "gravita",
+      "terzo",
+      "resta"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Sonda Vapa"
+     },
+     "concetti": [
+      "limiti del modello newtoniano",
+      "sistemi di riferimento inerziali",
+      "terzo principio e coppie di interazione",
+      "secondo principio della dinamica",
+      "massa inerziale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-06/15-la-dinamica-su-un-foglio.md",
+     "titolo": "La dinamica su un foglio",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 967,
+     "autovalutazione": 242,
+     "esercizi": 3,
+     "sezioni": [
+      "foglio",
+      "leggi",
+      "forze",
+      "metodo",
+      "errori",
+      "numeri",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "forza come interazione",
+      "forza come vettore e risultante",
+      "primo principio e inerzia",
+      "secondo principio della dinamica",
+      "terzo principio e coppie di interazione",
+      "peso e massa",
+      "forza normale",
+      "attrito statico e dinamico",
+      "tensione di fili e funi",
+      "forza elastica e legge di Hooke",
+      "diagramma di corpo libero",
+      "strategia per risolvere un problema di dinamica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-06/16-le-forze-dentro-il-corpo.md",
+     "titolo": "Le forze dentro il corpo",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1247,
+     "autovalutazione": 144,
+     "esercizi": 2,
+     "sezioni": [
+      "serre",
+      "reazione",
+      "corsa",
+      "anca",
+      "salto",
+      "consiglio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Serre di Neca"
+     },
+     "concetti": [
+      "secondo principio della dinamica",
+      "terzo principio e coppie di interazione",
+      "forza normale",
+      "peso e massa",
+      "peso apparente",
+      "diagramma di corpo libero"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-06/17-la-cintura-di-sicurezza.md",
+     "titolo": "La cintura di sicurezza",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1147,
+     "autovalutazione": 167,
+     "esercizi": 2,
+     "sezioni": [
+      "autorimessa",
+      "urto",
+      "bohlin",
+      "leggi",
+      "dibattito",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Tenpa"
+     },
+     "concetti": [
+      "primo principio e inerzia",
+      "secondo principio della dinamica",
+      "forza come interazione",
+      "peso apparente",
+      "tensione di fili e funi"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-06/18-problemi.md",
+     "titolo": "Problemi di dinamica su F-06",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 999,
+     "autovalutazione": 903,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "peso e massa",
+      "forza come vettore e risultante",
+      "secondo principio della dinamica",
+      "forza elastica e legge di Hooke",
+      "attrito statico e dinamico",
+      "peso apparente",
+      "piano inclinato con attrito",
+      "tensione di fili e funi",
+      "sistemi di corpi collegati",
+      "resistenza del mezzo",
+      "diagramma di corpo libero",
+      "strategia per risolvere un problema di dinamica"
+     ]
+    }
+   ]
+  },
+  "physics-07": {
+   "indice": 31,
+   "titolo": "Attrito e vincoli",
+   "area": "Forze ed energia",
+   "pianeta": "F-07",
+   "colonia": "Porto Vanedu",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo, avvolto da un'atmosfera densa quasi cinquanta volte quella terrestre, l'aria frena ogni oggetto come un mare sottile e le strade costiere scivolano sotto la pioggia: la colonia impara a misurare l'attrito, a prevedere la velocità limite di ciò che cade e a riconoscere quando un equilibrio regge e quando cede.",
+    "filo": [
+     "La colonia Porto Vanedu sorge su una costa di basalto, fra colate di lava raffreddata e terrazze di travertino. Il pianeta orbita molto vicino a una nana rossa, e sotto una coltre di nubi chiare la superficie resta intorno a 87 gradi. L'atmosfera ha una pressione di circa 45 bar, e la sua densità, circa 44 chilogrammi al metro cubo, la rende un fluido pesante, a metà strada fra l'aria terrestre e l'acqua. Gli abitanti vivono a pressione ambiente, come i sommozzatori in saturazione, respirando una miscela di elio e ossigeno, ed escono con tute refrigerate. La gravità vale 9,03 metri al secondo quadrato, il giorno dura circa 22,1 ore, e le tempeste arrivano dal mare con venti lenti e potentissimi.",
+     "I moduli di questo pianeta applicano le leggi di Newton alle forze di contatto. Spiegano come si misura una forza, come l'attrito statico cresce fino a una soglia e poi cede il passo a quello dinamico, perché una ruota rotola con poca fatica e che cosa cambia con un lubrificante. Studiano la resistenza di un fluido, lineare a basse velocità e quadratica ad alte, la velocità limite e il modo di calcolare un moto a piccoli passi quando le formule non bastano. Trattano l'equilibrio e la sua stabilità, le oscillazioni di una massa appesa a una molla, i piani inclinati, i corpi collegati da fili e carrucole, le curve percorse con una forza centripeta e i riferimenti accelerati in cui compaiono forze apparenti.",
+     "Alcuni moduli raccontano la prima spedizione sul pianeta, la notte di una tempesta e la storia della legge di Stokes; altri seguono la colonia mentre progetta una misura di attrito volvente sul travertino, studia la caduta di sfere dai camini di roccia e discute la sopraelevazione di una curva costiera. Il percorso si chiude con un glossario ragionato e una banca di problemi distribuita su tre livelli."
+    ]
+   },
+   "parole": 22196,
+   "autovalutazione": 3005,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-07/01-la-soglia-dello-scorrimento.md",
+     "titolo": "La soglia dello scorrimento",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 2076,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "cassa",
+      "misura",
+      "contatto",
+      "vincoli",
+      "statico",
+      "dinamico",
+      "obliquo",
+      "bagnato",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Vanedu"
+     },
+     "concetti": [
+      "misura delle forze",
+      "forze di contatto e forze di campo",
+      "reazioni vincolari",
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-07/02-cadere-in-un-aria-densa.md",
+     "titolo": "Cadere in un'aria densa",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1772,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "traliccio",
+      "fluido",
+      "viscosa",
+      "quadratica",
+      "limite",
+      "tempo",
+      "passi",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Stazione meteorologica Verra"
+     },
+     "concetti": [
+      "resistenza viscosa",
+      "resistenza quadratica",
+      "velocità limite",
+      "calcolo per passi",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-07/03-equilibri-che-reggono.md",
+     "titolo": "Equilibri che reggono, equilibri che cedono",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 2078,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "rovine",
+      "condizione",
+      "stabilita",
+      "richiamo",
+      "molla",
+      "smorzamento",
+      "piombo",
+      "piattaforma",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Osservatorio Elri"
+     },
+     "concetti": [
+      "condizione di equilibrio",
+      "stabilità dell'equilibrio",
+      "oscillazioni di una massa su una molla",
+      "riferimenti accelerati e forze apparenti",
+      "forza centripeta",
+      "reazioni vincolari"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-07/04-l-aria-come-un-mare-sottile.md",
+     "titolo": "L'aria come un mare sottile",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1070,
+     "autovalutazione": 156,
+     "esercizi": 2,
+     "sezioni": [
+      "faro",
+      "regge",
+      "cede",
+      "prova",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Faro Isora"
+     },
+     "concetti": [
+      "resistenza quadratica",
+      "resistenza viscosa",
+      "velocità limite",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-07/05-la-pioggia-al-rallentatore.md",
+     "titolo": "La pioggia al rallentatore",
+     "tipo": "esempio",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1176,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "dati",
+      "massa",
+      "ipotesi",
+      "limite",
+      "controllo-regime",
+      "correzione",
+      "confronto",
+      "risposte",
+      "cenere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Serre di Elca"
+     },
+     "concetti": [
+      "resistenza quadratica",
+      "resistenza viscosa",
+      "velocità limite",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-07/06-progettare-una-misura-di-attrito-volvente.md",
+     "titolo": "Progettare una misura di attrito volvente",
+     "tipo": "progetto",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1219,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "grandezza",
+      "primo",
+      "secondo",
+      "disturbo",
+      "finale",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Terrazze di Corza"
+     },
+     "concetti": [
+      "attrito volvente",
+      "misura delle forze",
+      "piano inclinato e scomposizione delle forze",
+      "resistenza quadratica",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-07/07-da-dove-viene-l-attrito.md",
+     "titolo": "Da dove viene l'attrito",
+     "tipo": "aperta",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1110,
+     "autovalutazione": 181,
+     "esercizi": 2,
+     "sezioni": [
+      "specchio",
+      "noto",
+      "energia",
+      "superlubricita",
+      "terremoti",
+      "aperto",
+      "discussione"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Vena di Ossil"
+     },
+     "concetti": [
+      "lubrificazione e limiti del modello di Coulomb",
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-07/08-il-diario-della-prima-spedizione.md",
+     "titolo": "Il diario della prima spedizione",
+     "tipo": "diario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1049,
+     "autovalutazione": 95,
+     "esercizi": 2,
+     "sezioni": [
+      "nota",
+      "g1",
+      "g2",
+      "g4",
+      "g6",
+      "g7",
+      "g9",
+      "g12",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "resistenza quadratica",
+      "velocità limite",
+      "attrito statico e soglia di scorrimento",
+      "condizione di equilibrio",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-07/09-la-notte-della-tempesta.md",
+     "titolo": "La notte della tempesta",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1167,
+     "autovalutazione": 106,
+     "esercizi": 2,
+     "sezioni": [
+      "fatti",
+      "rover",
+      "container",
+      "corsa",
+      "registrazioni",
+      "decisioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Avamposto Elar"
+     },
+     "concetti": [
+      "attrito statico e soglia di scorrimento",
+      "resistenza quadratica",
+      "condizione di equilibrio",
+      "reazioni vincolari",
+      "attrito dinamico"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-07/10-frenare-bloccando-le-ruote.md",
+     "titolo": "Frenare bloccando le ruote",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 947,
+     "autovalutazione": 112,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "spiegazione",
+      "errore",
+      "sterzo",
+      "aria",
+      "eccezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Relitto Elmo"
+     },
+     "concetti": [
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "attrito volvente",
+      "resistenza quadratica",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-07/11-la-molla-che-oscilla.md",
+     "titolo": "La molla che oscilla",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1015,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "cassa",
+      "statica",
+      "dinamica",
+      "nascosta",
+      "smorzamento",
+      "contare",
+      "conclusione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Trivella di Danor"
+     },
+     "concetti": [
+      "oscillazioni di una massa su una molla",
+      "misura delle forze",
+      "condizione di equilibrio",
+      "resistenza quadratica"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-07/12-tre-sfere-dai-camini.md",
+     "titolo": "Tre sfere dai camini",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1016,
+     "autovalutazione": 123,
+     "esercizi": 2,
+     "sezioni": [
+      "camini",
+      "dati",
+      "velocita",
+      "legge",
+      "coefficiente",
+      "cautele",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Camini di Besil"
+     },
+     "concetti": [
+      "velocità limite",
+      "resistenza quadratica",
+      "calcolo per passi",
+      "misura delle forze"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-07/13-la-legge-di-stokes.md",
+     "titolo": "La legge di Stokes e la goccia di Millikan",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1247,
+     "autovalutazione": 103,
+     "esercizi": 2,
+     "sezioni": [
+      "nebbia",
+      "stokes",
+      "reynolds",
+      "millikan",
+      "valore",
+      "maxwell",
+      "ritorno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Sorgente Gimi"
+     },
+     "concetti": [
+      "resistenza viscosa",
+      "velocità limite",
+      "resistenza quadratica",
+      "misura delle forze",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-07/14-la-curva-della-miniera.md",
+     "titolo": "La curva della strada della miniera",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1135,
+     "autovalutazione": 90,
+     "esercizi": 2,
+     "sezioni": [
+      "curva",
+      "centripeta",
+      "sopraelevazione",
+      "vento",
+      "frangivento",
+      "regola",
+      "proposta",
+      "domande"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Miniera Orapa"
+     },
+     "concetti": [
+      "forza centripeta",
+      "curve sopraelevate",
+      "attrito statico e soglia di scorrimento",
+      "piano inclinato e scomposizione delle forze",
+      "reazioni vincolari",
+      "resistenza quadratica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-07/15-volare-nell-aria-densa.md",
+     "titolo": "Volare in un'aria densa",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1201,
+     "autovalutazione": 166,
+     "esercizi": 2,
+     "sezioni": [
+      "arco",
+      "reynolds",
+      "batteri",
+      "volo",
+      "costi",
+      "discipline",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arco di Tonter"
+     },
+     "concetti": [
+      "resistenza viscosa",
+      "resistenza quadratica",
+      "velocità limite",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-07/16-relazione-sui-coni-di-carta.md",
+     "titolo": "Relazione sui coni di carta",
+     "tipo": "relazione",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1085,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "consegna",
+      "dati",
+      "struttura",
+      "griglia",
+      "suggerimenti",
+      "errori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 25,
+      "name": "Cippo di Rinnor"
+     },
+     "concetti": [
+      "velocità limite",
+      "resistenza quadratica",
+      "misura delle forze",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-07/17-le-parole-dell-attrito.md",
+     "titolo": "Le parole dell'attrito e dei vincoli",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1027,
+     "autovalutazione": 148,
+     "esercizi": 2,
+     "sezioni": [
+      "uso",
+      "contatti",
+      "attrito",
+      "fluidi",
+      "equilibrio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "forze di contatto e forze di campo",
+      "reazioni vincolari",
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "attrito volvente",
+      "lubrificazione e limiti del modello di Coulomb",
+      "resistenza viscosa",
+      "resistenza quadratica",
+      "velocità limite",
+      "calcolo per passi",
+      "condizione di equilibrio",
+      "stabilità dell'equilibrio",
+      "oscillazioni di una massa su una molla",
+      "corpi collegati da fili e carrucole",
+      "forza centripeta",
+      "curve sopraelevate",
+      "riferimenti accelerati e forze apparenti"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-07/18-problemi.md",
+     "titolo": "Problemi di attrito e vincoli su F-07",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 806,
+     "autovalutazione": 715,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "oscillazioni di una massa su una molla",
+      "velocità limite",
+      "resistenza quadratica",
+      "resistenza viscosa",
+      "calcolo per passi",
+      "riferimenti accelerati e forze apparenti",
+      "forza centripeta",
+      "curve sopraelevate",
+      "piano inclinato e scomposizione delle forze",
+      "corpi collegati da fili e carrucole",
+      "condizione di equilibrio",
+      "reazioni vincolari"
+     ]
+    }
+   ]
+  },
+  "physics-08": {
+   "indice": 32,
+   "titolo": "Lavoro ed energia",
+   "area": "Forze ed energia",
+   "pianeta": "F-08",
+   "colonia": "Approdo Necato",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta gelido, con un'aria sottile di anidride carbonica e una luce rossa troppo debole per scaldarlo, ogni chilowattora è prezioso: la colonia impara a contare il lavoro delle forze, a seguire l'energia da una forma all'altra, a misurare la potenza dei suoi impianti e a scegliere il sistema giusto prima di scrivere un bilancio.",
+    "filo": [
+     "La colonia Approdo Necato è un insediamento sigillato, costruito ai piedi di un ghiacciaio, fra campi di penitenti, seracchi e pianure di brina. Il pianeta orbita attorno a una nana rossa a una distanza che lo lascia freddo: la temperatura media della superficie è di circa −48 gradi, e l'atmosfera, quasi tutta di anidride carbonica, ha una pressione di pochi centesimi di bar. La gravità vale 8,27 metri al secondo quadrato, il giorno dura circa 25,5 ore, e in alcune stagioni le eclissi tolgono la luce della stella per ore. D'inverno, dalle fessure dei ghiacci, getti freddi di gas sollevano colonne di polvere scura.",
+     "I moduli di questo pianeta introducono il linguaggio dell'energia. Definiscono il lavoro di una forza, costante o variabile, come prodotto scalare fra forza e spostamento e come area sotto un grafico; ricavano il teorema che lega il lavoro alla variazione dell'energia cinetica; distinguono le forze conservative, che ammettono un'energia potenziale, da quelle dissipative, che sottraggono energia meccanica. Studiano la conservazione dell'energia meccanica, la potenza, il rendimento delle macchine e il costo di un chilowattora, i diagrammi di energia potenziale con i loro punti di inversione, e l'energia potenziale gravitazionale lontano dalla superficie, fino alla velocità di fuga.",
+     "Alcuni moduli raccontano come è nato il concetto di energia e come si è arrivati a misurarla al contatore; altri seguono la colonia mentre stima i consumi di una giornata, legge il registro delle serre, osserva un geyser freddo e sceglie come accumulare energia per la lunga notte di un'eclissi. Il percorso finisce con una banca di problemi organizzata su tre livelli."
+    ]
+   },
+   "parole": 22213,
+   "autovalutazione": 3058,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-08/01-il-lavoro-di-una-forza.md",
+     "titolo": "Il lavoro di una forza",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1840,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "ghiaccio",
+      "costante",
+      "scalare",
+      "slitta",
+      "sollevare",
+      "sistema",
+      "variabile",
+      "corda",
+      "riferimento",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Necato"
+     },
+     "concetti": [
+      "lavoro di una forza costante",
+      "lavoro come prodotto scalare",
+      "lavoro di una forza variabile",
+      "energia potenziale elastica",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-08/02-energia-in-moto-ed-energia-in-attesa.md",
+     "titolo": "Energia in moto ed energia in attesa",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1748,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "rotaia",
+      "cinetica",
+      "teorema",
+      "conservative",
+      "potenziale",
+      "conservazione",
+      "respingente",
+      "attrito",
+      "pista",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Marto"
+     },
+     "concetti": [
+      "energia cinetica",
+      "teorema dell'energia cinetica",
+      "forze conservative",
+      "energia potenziale gravitazionale",
+      "energia potenziale elastica",
+      "conservazione dell'energia meccanica",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-08/03-potenza-perdite-e-paesaggi-di-energia.md",
+     "titolo": "Potenza, perdite e paesaggi di energia",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1752,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "rovine",
+      "dissipazione",
+      "potenza",
+      "argano",
+      "rendimento",
+      "costo",
+      "diagrammi",
+      "gravitazione",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Osservatorio Pamar"
+     },
+     "concetti": [
+      "lavoro delle forze dissipative",
+      "potenza",
+      "rendimento",
+      "costo energetico",
+      "diagrammi di energia potenziale",
+      "punti di inversione",
+      "energia potenziale gravitazionale e velocità di fuga",
+      "conservazione dell'energia meccanica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-08/04-i-chilowattora-di-una-giornata.md",
+     "titolo": "I chilowattora di una giornata",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1032,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "voci",
+      "totale",
+      "meccanico",
+      "pannelli",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Oraca"
+     },
+     "concetti": [
+      "costo energetico",
+      "potenza",
+      "rendimento",
+      "lavoro di una forza costante"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-08/05-il-lavoro-del-peso-e-il-percorso.md",
+     "titolo": "Il lavoro del peso e il percorso",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1325,
+     "autovalutazione": 222,
+     "esercizi": 3,
+     "sezioni": [
+      "vie",
+      "enunciato",
+      "dimostrazione",
+      "conseguenze",
+      "molla",
+      "attrito",
+      "vortice",
+      "perche",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Seracchi di Miza"
+     },
+     "concetti": [
+      "forze conservative",
+      "energia potenziale gravitazionale",
+      "energia potenziale elastica",
+      "lavoro di una forza variabile",
+      "lavoro delle forze dissipative",
+      "lavoro come prodotto scalare"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-08/06-la-rampa-del-magazzino.md",
+     "titolo": "La rampa del magazzino",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1138,
+     "autovalutazione": 120,
+     "esercizi": 2,
+     "sezioni": [
+      "magazzino",
+      "previsione",
+      "misura",
+      "perduta",
+      "coefficiente",
+      "incertezze",
+      "conclusione",
+      "terra",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Lomar"
+     },
+     "concetti": [
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative",
+      "energia cinetica",
+      "energia potenziale gravitazionale",
+      "teorema dell'energia cinetica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-08/07-il-registro-delle-serre.md",
+     "titolo": "Il registro delle serre",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1055,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "energia",
+      "picco",
+      "eclissi",
+      "rendimento",
+      "cautele",
+      "terra",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Serre di Nese"
+     },
+     "concetti": [
+      "potenza",
+      "costo energetico",
+      "rendimento",
+      "lavoro di una forza variabile"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-08/08-il-doppio-della-velocita.md",
+     "titolo": "Il doppio della velocità",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1042,
+     "autovalutazione": 90,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "ragionamento",
+      "errore",
+      "energia",
+      "terra",
+      "reazione",
+      "regola",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Relitto Elora"
+     },
+     "concetti": [
+      "energia cinetica",
+      "teorema dell'energia cinetica",
+      "lavoro delle forze dissipative",
+      "costo energetico"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-08/09-chi-fa-piu-lavoro.md",
+     "titolo": "Chi fa più lavoro?",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1121,
+     "autovalutazione": 129,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "dopo",
+      "tute",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Faro Seto"
+     },
+     "concetti": [
+      "lavoro di una forza costante",
+      "lavoro come prodotto scalare",
+      "potenza",
+      "rendimento",
+      "energia potenziale gravitazionale",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-08/10-fin-dove-valgono-le-formule.md",
+     "titolo": "Fin dove valgono le formule dell'energia",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1143,
+     "autovalutazione": 78,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "mgh",
+      "aria",
+      "molla",
+      "relativita",
+      "rotazione",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Sonda Vari"
+     },
+     "concetti": [
+      "energia potenziale gravitazionale e velocità di fuga",
+      "energia potenziale gravitazionale",
+      "energia potenziale elastica",
+      "energia cinetica",
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-08/11-come-nacque-l-energia.md",
+     "titolo": "Come nacque l'energia",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1201,
+     "autovalutazione": 151,
+     "esercizi": 2,
+     "sezioni": [
+      "cippo",
+      "descartes",
+      "leibniz",
+      "argilla",
+      "parole",
+      "calore",
+      "disputa",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Cippo di Silrin"
+     },
+     "concetti": [
+      "energia cinetica",
+      "lavoro di una forza costante",
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative",
+      "energia potenziale gravitazionale"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-08/12-il-contatore-di-energia.md",
+     "titolo": "Il contatore di energia",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1150,
+     "autovalutazione": 104,
+     "esercizi": 2,
+     "sezioni": [
+      "cassa",
+      "misura",
+      "edison",
+      "disco",
+      "elettronico",
+      "colonia",
+      "piano",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Trivella di Velfen"
+     },
+     "concetti": [
+      "potenza",
+      "costo energetico",
+      "rendimento",
+      "lavoro di una forza variabile"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-08/13-il-geyser-freddo.md",
+     "titolo": "Il geyser freddo",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1217,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "eruzione",
+      "meccanismo",
+      "altezza",
+      "polvere",
+      "gas",
+      "sistema",
+      "incertezze",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Ragni di Daqua"
+     },
+     "concetti": [
+      "energia potenziale gravitazionale",
+      "energia cinetica",
+      "conservazione dell'energia meccanica",
+      "potenza",
+      "rendimento",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-08/14-un-accumulo-per-l-eclissi.md",
+     "titolo": "Un accumulo per l'eclissi",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1227,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "chimici",
+      "volano",
+      "pozzo",
+      "confronto",
+      "sistema",
+      "scelta",
+      "domande"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Miniera Lone"
+     },
+     "concetti": [
+      "energia potenziale gravitazionale",
+      "energia cinetica",
+      "rendimento",
+      "potenza",
+      "costo energetico",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-08/15-il-corpo-come-macchina.md",
+     "titolo": "Il corpo come macchina",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1201,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "masso",
+      "lavoro",
+      "rendimento",
+      "potenza",
+      "cibo",
+      "scala",
+      "macchine",
+      "discipline",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Masso di Fenos"
+     },
+     "concetti": [
+      "rendimento",
+      "potenza",
+      "costo energetico",
+      "energia potenziale gravitazionale",
+      "lavoro di una forza costante",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-08/16-i-consumi-nascosti.md",
+     "titolo": "I consumi nascosti",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1225,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "nascosto",
+      "etichette",
+      "attesa",
+      "rimbalzo",
+      "misurare",
+      "scelta",
+      "discussione"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Avamposto Verne"
+     },
+     "concetti": [
+      "potenza",
+      "costo energetico",
+      "rendimento",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-08/17-l-energia-come-un-conto.md",
+     "titolo": "L'energia come un conto",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1035,
+     "autovalutazione": 151,
+     "esercizi": 2,
+     "sezioni": [
+      "quaderno",
+      "regge",
+      "cede",
+      "feynman",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative",
+      "energia potenziale gravitazionale",
+      "energia cinetica",
+      "rendimento",
+      "potenza",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-08/18-problemi.md",
+     "titolo": "Problemi di lavoro ed energia su F-08",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 761,
+     "autovalutazione": 684,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lavoro di una forza costante",
+      "lavoro come prodotto scalare",
+      "lavoro di una forza variabile",
+      "energia cinetica",
+      "teorema dell'energia cinetica",
+      "energia potenziale gravitazionale",
+      "energia potenziale elastica",
+      "conservazione dell'energia meccanica",
+      "lavoro delle forze dissipative",
+      "potenza",
+      "rendimento",
+      "punti di inversione",
+      "energia potenziale gravitazionale e velocità di fuga",
+      "scelta del sistema nei bilanci energetici"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",
