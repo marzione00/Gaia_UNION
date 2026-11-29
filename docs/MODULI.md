@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 21 pianeti hanno i loro moduli: 378 moduli di 24 tipi, 470.450 parole, di cui 67.088 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 22 pianeti hanno i loro moduli: 396 moduli di 24 tipi, 492.677 parole, di cui 70.251 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -27,6 +27,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 | 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.105 | 14% | 66 | 765 |
 | 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
+| 44. Calore e capacità termica | 18 | 16 | 6 | 22.227 | 14% | 69 | 735 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -594,3 +595,30 @@ Concetti: temperatura e principio zero; scale termometriche; dilatazione termica
 | 16 | Chi decide l'aria | Scienza e società | Approfondisci | 35 | 1246 | 175 | Serre di Verdu |
 | 17 | Le parole dei gas | Glossario ragionato | Base | 25 | 1017 | 96 | base delle stazioni |
 | 18 | Problemi di gas su F-18 | Banca di problemi | Applica | 90 | 707 | 556 | base delle stazioni |
+
+## 44. Calore e capacità termica
+
+*Su un pianeta rovente avvolto da un'atmosfera d'azoto venti volte più densa di quella terrestre, dove l'acqua bolle soltanto sopra i duecento gradi e ogni ora d'eclissi lascia l'aria quasi tiepida come prima, la colonia vive a pressione ambiente in case coltivate e raffreddate, e impara che cosa sono il calore e la capacità termica, perché per cambiare stato serve tanta energia e come il calore passa per conduzione, per convezione e per irraggiamento.* Pianeta F-19, area «Calore e termodinamica». Voci: Wanjiru Kamau, ingegnera del raffreddamento, che tiene i moduli a trenta gradi quando fuori ce ne sono più di ottanta; Itzel Ramírez, geochimica delle sorgenti e dei geyser, che misura il calore che sale dalla roccia; Arjun Pillai, cuoco della colonia, che cucina in un'aria dove l'acqua non bolle mai a cento gradi; Lukas Steiner, studente che costruisce calorimetri con thermos, termometri e campioni di roccia.
+
+Concetti: calore e temperatura; calore specifico e capacità termica; capacità molari a volume e a pressione costanti; calorimetria e bilancio energetico; calore latente e cambiamenti di fase; curve di riscaldamento; inerzia termica; microstati e molteplicità; fattore di Boltzmann; legge di Dulong-Petit; modello di Einstein; modello di Debye e fononi; conduzione termica; convezione; irraggiamento termico; raffreddamento di Newton.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La cucina a venti bar | Capitolo di campo | Base | 50 | 1563 | 188 | Approdo Liduar |
+| 02 | L'energia che cambia stato | Capitolo di campo | Applica | 55 | 1530 | 143 | Stazione meteorologica Pamar |
+| 03 | Le tre vie del calore | Capitolo di campo | Approfondisci | 60 | 1599 | 187 | Miniera Lito |
+| 04 | Sassolini nelle buche | Analogia guidata | Base | 25 | 1434 | 157 | Cippo di Terfen |
+| 05 | Il calore del travertino | Esperimento sul campo | Applica | 40 | 1189 | 207 | Terrazze di Davel |
+| 06 | Quanto scalda il lago di lava | Stima di Fermi | Applica | 35 | 1207 | 117 | Lago di lava Silza |
+| 07 | Dall'equipartizione a Einstein | Dimostrazione | Approfondisci | 45 | 1238 | 101 | Cristalli di Alza |
+| 08 | Il metallo che scotta | Errore del colono | Base | 25 | 1200 | 167 | Relitto Orane |
+| 09 | Il calore nascosto | Storia di una scoperta | Base | 30 | 1149 | 160 | Campo della prima spedizione |
+| 10 | Il termometro che guarda | Biografia di uno strumento | Applica | 35 | 1120 | 143 | Sonda Lira |
+| 11 | Le foglie al sole | Dialogo | Applica | 30 | 1082 | 122 | Serre di Ismar |
+| 12 | La roccia durante l'eclissi | Lettura di dati | Applica | 35 | 1283 | 109 | Faro Oramar |
+| 13 | La notte in cui l'avamposto si scaldò | Caso della colonia | Applica | 40 | 1149 | 123 | Avamposto Orari |
+| 14 | Quando il calore specifico sparisce | Modello e limiti | Approfondisci | 40 | 1187 | 167 | Osservatorio Isel |
+| 15 | Il corpo che suda | Ponte fra discipline | Approfondisci | 40 | 1344 | 170 | Sorgente Osvel |
+| 16 | Il fresco di tutti | Scienza e società | Approfondisci | 35 | 1264 | 181 | Serre di Lolo |
+| 17 | Le parole del calore | Glossario ragionato | Base | 25 | 939 | 105 | base delle stazioni |
+| 18 | Problemi di calore su F-19 | Banca di problemi | Applica | 90 | 750 | 616 | base delle stazioni |

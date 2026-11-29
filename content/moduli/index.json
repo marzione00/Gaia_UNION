@@ -13215,6 +13215,628 @@
      ]
     }
    ]
+  },
+  "physics-19": {
+   "indice": 43,
+   "titolo": "Calore e capacità termica",
+   "area": "Calore e termodinamica",
+   "pianeta": "F-19",
+   "colonia": "Approdo Liduar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta rovente avvolto da un'atmosfera d'azoto venti volte più densa di quella terrestre, dove l'acqua bolle soltanto sopra i duecento gradi e ogni ora d'eclissi lascia l'aria quasi tiepida come prima, la colonia vive a pressione ambiente in case coltivate e raffreddate, e impara che cosa sono il calore e la capacità termica, perché per cambiare stato serve tanta energia e come il calore passa per conduzione, per convezione e per irraggiamento.",
+    "filo": [
+     "La colonia Approdo Liduar è un insediamento simbiotico, costruito con legno coltivato e con pannelli di micelio, su un altopiano di basalto fra sorgenti calde, terrazze di travertino e un lago di lava. Il pianeta è un poco più piccolo della Terra, con una gravità di 8,61 metri al secondo quadrato, e gira così vicino alla sua nana rossa che l'anno dura appena 8,1 giorni terrestri; il giorno dura 28,7 ore, e due lune producono eclissi frequenti. Una coltre di nubi chiare riflette gran parte della luce della stella, eppure la superficie resta intorno a 86 gradi. L'atmosfera, fatta per il 99,3% d'azoto, ha una pressione di circa 19,5 bar e una densità di circa 18 chilogrammi per metro cubo; a quella pressione l'acqua bolle a circa 210 gradi. Gli abitanti vivono a pressione ambiente, come i sommozzatori in saturazione, in una miscela di elio e ossigeno tenuta intorno ai trenta gradi, ed escono con tute refrigerate e respiratori.",
+     "I moduli di questo pianeta studiano il calore. Distinguono il calore dalla temperatura, definiscono il calore specifico, la capacità termica e le capacità molari a volume e a pressione costanti, e mostrano come si fa un bilancio di calorimetria. Passano ai cambiamenti di fase, al calore latente, alle curve di riscaldamento e all'inerzia termica dei corpi e delle atmosfere. Scendono poi nel microscopico, con i microstati, il fattore di Boltzmann e i modelli dei solidi di Dulong e Petit, di Einstein e di Debye. Si chiudono con le tre vie del trasferimento di energia: la conduzione, la convezione e l'irraggiamento, insieme alla legge del raffreddamento di Newton.",
+     "Alcuni moduli raccontano come Joseph Black scoprì il calore latente e come Einstein spiegò il freddo dei diamanti; altri seguono la colonia mentre misura il calore specifico di una roccia alle terrazze, stima quanto calore irraggia il lago di lava, registra la temperatura durante un'eclissi, indaga sul guasto che svuotò di fresco un avamposto e discute come dividere il raffreddamento quando non basta per tutti. Il percorso termina con un glossario commentato e quindici problemi in tre livelli."
+    ]
+   },
+   "parole": 22227,
+   "autovalutazione": 3163,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-19/01-la-cucina-a-venti-bar.md",
+     "titolo": "La cucina a venti bar",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1563,
+     "autovalutazione": 188,
+     "esercizi": 4,
+     "sezioni": [
+      "pentola",
+      "distinzione",
+      "specifico",
+      "capacita",
+      "gas",
+      "bilancio",
+      "caloria",
+      "carico",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Liduar"
+     },
+     "concetti": [
+      "calore e temperatura",
+      "calore specifico e capacità termica",
+      "capacità molari a volume e a pressione costanti",
+      "calorimetria e bilancio energetico"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-19/02-l-energia-che-cambia-stato.md",
+     "titolo": "L'energia che cambia stato",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1530,
+     "autovalutazione": 143,
+     "esercizi": 4,
+     "sezioni": [
+      "geyser",
+      "latente",
+      "curva",
+      "caldaia",
+      "cubetti",
+      "inerzia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Stazione meteorologica Pamar"
+     },
+     "concetti": [
+      "calore latente e cambiamenti di fase",
+      "curve di riscaldamento",
+      "inerzia termica",
+      "calore specifico e capacità termica",
+      "calorimetria e bilancio energetico"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-19/03-le-tre-vie-del-calore.md",
+     "titolo": "Le tre vie del calore",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1599,
+     "autovalutazione": 187,
+     "esercizi": 4,
+     "sezioni": [
+      "galleria",
+      "conduzione",
+      "resistenze",
+      "convezione",
+      "irraggiamento",
+      "tuta",
+      "elio",
+      "newton",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Miniera Lito"
+     },
+     "concetti": [
+      "conduzione termica",
+      "convezione",
+      "irraggiamento termico",
+      "raffreddamento di Newton",
+      "inerzia termica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-19/04-sassolini-nelle-buche.md",
+     "titolo": "Sassolini nelle buche",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1434,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "regole",
+      "contatto",
+      "caldo",
+      "grandi",
+      "boltzmann",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Cippo di Terfen"
+     },
+     "concetti": [
+      "microstati e molteplicità",
+      "fattore di Boltzmann",
+      "calore e temperatura",
+      "modello di Einstein"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-19/05-il-calore-del-travertino.md",
+     "titolo": "Il calore del travertino",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1189,
+     "autovalutazione": 207,
+     "esercizi": 4,
+     "sezioni": [
+      "terrazze",
+      "taratura",
+      "misura",
+      "correzioni",
+      "dulong",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Terrazze di Davel"
+     },
+     "concetti": [
+      "calorimetria e bilancio energetico",
+      "calore specifico e capacità termica",
+      "legge di Dulong-Petit",
+      "raffreddamento di Newton"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-19/06-quanto-scalda-il-lago-di-lava.md",
+     "titolo": "Quanto scalda il lago di lava",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1207,
+     "autovalutazione": 117,
+     "esercizi": 3,
+     "sezioni": [
+      "bagliore",
+      "superficie",
+      "lago",
+      "distanza",
+      "crosta",
+      "convezione",
+      "bilancio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Lago di lava Silza"
+     },
+     "concetti": [
+      "irraggiamento termico",
+      "calore latente e cambiamenti di fase",
+      "convezione",
+      "conduzione termica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-19/07-dall-equipartizione-a-einstein.md",
+     "titolo": "Dall'equipartizione a Einstein",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1238,
+     "autovalutazione": 101,
+     "esercizi": 3,
+     "sezioni": [
+      "grotta",
+      "molle",
+      "classico",
+      "diamante",
+      "quantistico",
+      "limiti",
+      "numeri",
+      "storia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Cristalli di Alza"
+     },
+     "concetti": [
+      "legge di Dulong-Petit",
+      "modello di Einstein",
+      "fattore di Boltzmann",
+      "microstati e molteplicità",
+      "capacità molari a volume e a pressione costanti"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-19/08-il-metallo-che-scotta.md",
+     "titolo": "Il metallo che scotta",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1200,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "errore",
+      "contatto",
+      "contrario",
+      "maniglie",
+      "segni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Relitto Orane"
+     },
+     "concetti": [
+      "calore e temperatura",
+      "conduzione termica",
+      "calorimetria e bilancio energetico",
+      "calore specifico e capacità termica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-19/09-il-calore-nascosto.md",
+     "titolo": "Il calore nascosto",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1149,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "ghiacciaia",
+      "neve",
+      "fiasche",
+      "vapore",
+      "capacita",
+      "lavoisier",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "calore latente e cambiamenti di fase",
+      "calore e temperatura",
+      "calorimetria e bilancio energetico",
+      "calore specifico e capacità termica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-19/10-il-termometro-che-guarda.md",
+     "titolo": "Il termometro che guarda",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1120,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "herschel",
+      "wien",
+      "emissivita",
+      "errore",
+      "perdite",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Sonda Lira"
+     },
+     "concetti": [
+      "irraggiamento termico",
+      "calore e temperatura",
+      "conduzione termica",
+      "convezione"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-19/11-le-foglie-al-sole.md",
+     "titolo": "Le foglie al sole",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1082,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Serre di Ismar"
+     },
+     "concetti": [
+      "convezione",
+      "calore latente e cambiamenti di fase",
+      "irraggiamento termico",
+      "inerzia termica"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-19/12-la-roccia-durante-l-eclissi.md",
+     "titolo": "La roccia durante l'eclissi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1283,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "aria",
+      "roccia",
+      "scambio",
+      "spessore",
+      "cicli",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Faro Oramar"
+     },
+     "concetti": [
+      "raffreddamento di Newton",
+      "inerzia termica",
+      "conduzione termica",
+      "convezione",
+      "calore specifico e capacità termica"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-19/13-la-notte-che-l-avamposto-si-scaldo.md",
+     "titolo": "La notte in cui l'avamposto si scaldò",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1149,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "guasto",
+      "entrate",
+      "capacita",
+      "andamento",
+      "lezioni",
+      "skylab",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Orari"
+     },
+     "concetti": [
+      "inerzia termica",
+      "conduzione termica",
+      "calore specifico e capacità termica",
+      "raffreddamento di Newton",
+      "irraggiamento termico"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-19/14-quando-il-calore-specifico-sparisce.md",
+     "titolo": "Quando il calore specifico sparisce",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1187,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "criostato",
+      "crollo",
+      "debye",
+      "elettroni",
+      "sensore",
+      "trasporto",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Osservatorio Isel"
+     },
+     "concetti": [
+      "modello di Debye e fononi",
+      "modello di Einstein",
+      "legge di Dulong-Petit",
+      "conduzione termica",
+      "raffreddamento di Newton",
+      "calore specifico e capacità termica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-19/15-il-corpo-che-suda.md",
+     "titolo": "Il corpo che suda",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1344,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "sorgente",
+      "bilancio",
+      "sudore",
+      "bulbo",
+      "pianeta",
+      "termofili",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Sorgente Osvel"
+     },
+     "concetti": [
+      "calore latente e cambiamenti di fase",
+      "calore specifico e capacità termica",
+      "convezione",
+      "inerzia termica",
+      "calore e temperatura"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-19/16-il-fresco-di-tutti.md",
+     "titolo": "Il fresco di tutti",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1264,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "tempesta",
+      "scelte",
+      "fisica",
+      "terra",
+      "scarico",
+      "domande",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Lolo"
+     },
+     "concetti": [
+      "inerzia termica",
+      "conduzione termica",
+      "convezione",
+      "calore e temperatura"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-19/17-le-parole-del-calore.md",
+     "titolo": "Le parole del calore",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 939,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "misura",
+      "fasi",
+      "microscopico",
+      "trasporto",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "calore e temperatura",
+      "calore specifico e capacità termica",
+      "capacità molari a volume e a pressione costanti",
+      "calorimetria e bilancio energetico",
+      "calore latente e cambiamenti di fase",
+      "curve di riscaldamento",
+      "inerzia termica",
+      "microstati e molteplicità",
+      "fattore di Boltzmann",
+      "legge di Dulong-Petit",
+      "modello di Einstein",
+      "modello di Debye e fononi",
+      "conduzione termica",
+      "convezione",
+      "irraggiamento termico",
+      "raffreddamento di Newton"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-19/18-problemi.md",
+     "titolo": "Problemi di calore su F-19",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 750,
+     "autovalutazione": 616,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "calore specifico e capacità termica",
+      "capacità molari a volume e a pressione costanti",
+      "calorimetria e bilancio energetico",
+      "calore latente e cambiamenti di fase",
+      "inerzia termica",
+      "legge di Dulong-Petit",
+      "modello di Einstein",
+      "modello di Debye e fononi",
+      "conduzione termica",
+      "irraggiamento termico",
+      "raffreddamento di Newton"
+     ]
+    }
+   ]
   }
  }
 }
