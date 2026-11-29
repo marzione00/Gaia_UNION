@@ -1,3 +1,10 @@
+# 1.81.0: niente scatti all'arrivo
+
+- La superficie di un pianeta si prepara in un worker del browser mentre sullo schermo c'è la sua orbita: all'atterraggio il thread principale si ferma in mediana 52 ms invece di 574, nella misura su 13 pianeti.
+- Arrivano già fatte anche le prime griglie del terreno e le maglie delle specie, degli edifici, degli abitanti e del rover, con i lampioni e le condotte della colonia; i modelli dei siti, dei luoghi rari e dei luoghi minori si costruiscono nel worker via via che la camera si avvicina. Nei 240 fotogrammi dopo l'atterraggio nessun fotogramma supera 33 ms, contro 12 su 3120 senza il worker.
+- La scena resta la stessa: senza worker, come nei test in Node o in un browser che li rifiuta, tutto si costruisce sul thread principale come prima.
+- Nuovi `src/worlds/zone-jobs.js`, `src/worlds/zone-worker.js`, `src/worlds/zone-factory.js`, `scripts/arrivo.mjs`, `docs/ARRIVO.md` e `tests/arrivo.test.mjs`. Descrizione in `docs/GRAPHICS.md`, sezione «Niente scatti all'arrivo».
+
 # 1.80.0: navigazione fra i livelli
 
 - Pulsante ← in alto a sinistra in ogni vista spaziale, con il nome del livello superiore: «← Galassia» nel sistema, il nome dell'area nell'orbita, il nome del pianeta sulla superficie, «← Stazioni» nell'esplorazione. Sugli schermi larghi il percorso GALASSIA ▸ disciplina ▸ area ▸ SUPERFICIE ha ogni voce cliccabile.
