@@ -16394,6 +16394,649 @@
      ]
     }
    ]
+  },
+  "physics-24": {
+   "indice": 48,
+   "titolo": "Induzione elettromagnetica",
+   "area": "Elettromagnetismo e quanti",
+   "pianeta": "F-24",
+   "colonia": "Porto Vertopa",
+   "villaggio": "Villaggio di Luyamo",
+   "carta": {
+    "angolo": "Su un pianeta quasi gemello della Terra per gravità e temperatura, sotto un'aria densa e ricca d'anidride carbonica illuminata dalle aurore, una colonia cresciuta alla foce di un fiume impara come una corrente produce un campo magnetico, come un campo che cambia produce una corrente, e come dai due nasca la luce che attraversa le lenti del suo faro.",
+    "filo": [
+     "La colonia Porto Vertopa è un insediamento simbiotico cresciuto alla foce di un fiume, dove la valle si apre su un golfo riparato: una sala centrale, baccelli abitativi di fibre vive, torri coltivate, bioreattori e antenne ramificate come alberi. Il pianeta somiglia alla Terra più di quasi ogni altro mondo della galassia: la gravità vale 9,78 metri al secondo quadrato, la temperatura media è di 14 gradi, piove spesso e le tempeste salgono dal mare. Il giorno dura 17,5 ore e l'anno circa 2,7 anni terrestri, e nessuna luna attraversa il cielo. L'aria, però, è diversa: preme con circa 2208 ettopascal, più del doppio della pressione terrestre, ed è fatta per il 17% d'anidride carbonica, una quantità che rende irrespirabile l'aria, e i coloni escono con maschere e bombole d'ossigeno. Il pianeta ha un campo magnetico proprio, e le aurore che si accendono nelle notti limpide ne sono la traccia. Lungo la costa, a qualche ora di barca, sorge il villaggio di Villaggio di Luyamo, i cui abitanti costruiscono barche di legno e conoscono da generazioni i venti, le correnti e la luce del golfo.",
+     "I moduli di questo pianeta studiano il magnetismo, l'induzione e la luce. Partono dal campo magnetico e dalla forza di Lorentz, dal moto delle cariche nel campo, dalle forze sulle correnti e dalle sorgenti del campo descritte dalla legge di Ampère, con i materiali magnetici che il campo magnetizza. Passano al flusso magnetico, alla legge di Faraday e alla legge di Lenz, alle correnti parassite, all'autoinduzione e ai trasformatori, ai generatori e alla corrente alternata. Introducono la corrente di spostamento e le equazioni di Maxwell, da cui nascono le onde elettromagnetiche che trasportano energia secondo il vettore di Poynting. Si chiudono con la luce come onda: la riflessione e la rifrazione con il principio di Fermat, l'interferenza e la diffrazione, la polarizzazione.",
+     "Alcuni moduli raccontano come Faraday trovò l'induzione avvolgendo due bobine su un anello di ferro e perché la lente del faro è fatta di anelli di vetro; altri seguono la colonia mentre stima quanta energia porta la luce della stella, fa cadere un magnete dentro una bobina, misura la luce delle sue lampade con un reticolo, indaga sulla tempesta magnetica che mise fuori uso un avamposto, guarda con gli abitanti del villaggio il riflesso del sole sull'acqua e discute in consiglio i campi della nuova cabina elettrica. Il percorso termina con un glossario delle parole del campo e con quindici problemi su tre livelli."
+    ]
+   },
+   "parole": 22144,
+   "autovalutazione": 2906,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-24/01-la-bussola-del-porto.md",
+     "titolo": "La bussola del porto",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1664,
+     "autovalutazione": 178,
+     "esercizi": 6,
+     "sezioni": [
+      "bussola",
+      "campo",
+      "lorentz",
+      "spirali",
+      "fili",
+      "sorgenti",
+      "paralleli",
+      "ampere",
+      "materiali",
+      "scudo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Vertopa"
+     },
+     "concetti": [
+      "campo magnetico e forza di Lorentz",
+      "moto di cariche nel campo magnetico",
+      "forze magnetiche sulle correnti",
+      "sorgenti del campo e legge di Ampère",
+      "materiali magnetici e magnetizzazione"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-24/02-la-turbina-del-fiume.md",
+     "titolo": "La turbina del fiume",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1579,
+     "autovalutazione": 141,
+     "esercizi": 5,
+     "sezioni": [
+      "centrale",
+      "flusso",
+      "faraday",
+      "lenz",
+      "sbarra",
+      "generatore",
+      "poli",
+      "parassite",
+      "autoinduzione",
+      "trasformatore",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Dusol"
+     },
+     "concetti": [
+      "flusso magnetico e legge di Faraday",
+      "legge di Lenz e correnti parassite",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "forze magnetiche sulle correnti"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-24/03-le-onde-delle-antenne.md",
+     "titolo": "Le onde delle antenne",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1718,
+     "autovalutazione": 172,
+     "esercizi": 5,
+     "sezioni": [
+      "antenna",
+      "problema",
+      "spostamento",
+      "maxwell",
+      "onde",
+      "irraggiamento",
+      "poynting",
+      "polarizzazione",
+      "colonia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Tensol"
+     },
+     "concetti": [
+      "corrente di spostamento",
+      "equazioni di Maxwell",
+      "onde elettromagnetiche",
+      "energia e vettore di Poynting",
+      "polarizzazione",
+      "sorgenti del campo e legge di Ampère"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-24/04-l-inerzia-dell-acqua.md",
+     "titolo": "L'inerzia dell'acqua",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1218,
+     "autovalutazione": 149,
+     "esercizi": 4,
+     "sezioni": [
+      "colpo",
+      "inerzia",
+      "scintilla",
+      "energia",
+      "lenz",
+      "turbina",
+      "leva",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Sorgente Peos"
+     },
+     "concetti": [
+      "autoinduzione e trasformatori",
+      "legge di Lenz e correnti parassite",
+      "flusso magnetico e legge di Faraday",
+      "generatori e corrente alternata"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-24/05-il-magnete-che-cade.md",
+     "titolo": "Il magnete che cade",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1176,
+     "autovalutazione": 153,
+     "esercizi": 4,
+     "sezioni": [
+      "bancone",
+      "impulsi",
+      "area",
+      "rame",
+      "confronto",
+      "gru",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Rine"
+     },
+     "concetti": [
+      "flusso magnetico e legge di Faraday",
+      "legge di Lenz e correnti parassite",
+      "forze magnetiche sulle correnti",
+      "materiali magnetici e magnetizzazione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-24/06-la-luce-in-un-metro-quadrato.md",
+     "titolo": "La luce in un metro quadrato",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1139,
+     "autovalutazione": 132,
+     "esercizi": 4,
+     "sezioni": [
+      "cratere",
+      "intensita",
+      "campi",
+      "pressione",
+      "pianeta",
+      "fotoni",
+      "nuvole",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Cratere Sami"
+     },
+     "concetti": [
+      "energia e vettore di Poynting",
+      "onde elettromagnetiche",
+      "equazioni di Maxwell",
+      "polarizzazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-24/07-dalle-equazioni-alla-luce.md",
+     "titolo": "Dalle equazioni alla luce",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1279,
+     "autovalutazione": 120,
+     "esercizi": 4,
+     "sezioni": [
+      "arco",
+      "ipotesi",
+      "faraday",
+      "ampere",
+      "onde",
+      "rapporto",
+      "trasversale",
+      "materia",
+      "poynting",
+      "hertz",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arco di Zaul"
+     },
+     "concetti": [
+      "equazioni di Maxwell",
+      "onde elettromagnetiche",
+      "corrente di spostamento",
+      "energia e vettore di Poynting",
+      "flusso magnetico e legge di Faraday"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-24/08-la-corrente-che-si-oppone.md",
+     "titolo": "La corrente che si oppone",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1101,
+     "autovalutazione": 198,
+     "esercizi": 4,
+     "sezioni": [
+      "gancio",
+      "esperimento",
+      "errore",
+      "secondo",
+      "taglio",
+      "motore",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Relitto Toten"
+     },
+     "concetti": [
+      "legge di Lenz e correnti parassite",
+      "flusso magnetico e legge di Faraday",
+      "autoinduzione e trasformatori",
+      "forze magnetiche sulle correnti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-24/09-l-anello-di-faraday.md",
+     "titolo": "L'anello di Faraday",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1170,
+     "autovalutazione": 180,
+     "esercizi": 4,
+     "sezioni": [
+      "anello",
+      "orsted",
+      "rotazione",
+      "agosto",
+      "disco",
+      "linee",
+      "faraday-luce",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Osservatorio Sera"
+     },
+     "concetti": [
+      "flusso magnetico e legge di Faraday",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "sorgenti del campo e legge di Ampère",
+      "legge di Lenz e correnti parassite"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-24/10-la-lente-del-faro.md",
+     "titolo": "La lente del faro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1348,
+     "autovalutazione": 184,
+     "esercizi": 4,
+     "sezioni": [
+      "lanterna",
+      "rifrazione",
+      "fermat",
+      "fresnel",
+      "totale",
+      "lampo",
+      "miraggio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Faro di Lerza"
+     },
+     "concetti": [
+      "riflessione, rifrazione e principio di Fermat",
+      "onde elettromagnetiche",
+      "interferenza e diffrazione",
+      "energia e vettore di Poynting"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-24/11-il-riflesso-sul-golfo.md",
+     "titolo": "Il riflesso sul golfo",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1129,
+     "autovalutazione": 92,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Luyamo"
+     },
+     "concetti": [
+      "polarizzazione",
+      "riflessione, rifrazione e principio di Fermat",
+      "onde elettromagnetiche",
+      "interferenza e diffrazione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-24/12-le-righe-della-lampada.md",
+     "titolo": "Le righe della lampada",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1124,
+     "autovalutazione": 109,
+     "esercizi": 4,
+     "sezioni": [
+      "quaderno",
+      "reticolo",
+      "dati",
+      "lunghezze",
+      "doppietto",
+      "coltivazione",
+      "spedizione",
+      "onde",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "interferenza e diffrazione",
+      "onde elettromagnetiche",
+      "riflessione, rifrazione e principio di Fermat"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-24/13-la-tempesta-magnetica.md",
+     "titolo": "La tempesta magnetica",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1327,
+     "autovalutazione": 182,
+     "esercizi": 4,
+     "sezioni": [
+      "notte",
+      "campo",
+      "linea",
+      "saturazione",
+      "quebec",
+      "messaggero",
+      "conclusioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Tomar"
+     },
+     "concetti": [
+      "flusso magnetico e legge di Faraday",
+      "autoinduzione e trasformatori",
+      "materiali magnetici e magnetizzazione",
+      "moto di cariche nel campo magnetico",
+      "generatori e corrente alternata"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-24/14-il-confine-dei-raggi.md",
+     "titolo": "Il confine dei raggi",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1315,
+     "autovalutazione": 122,
+     "esercizi": 4,
+     "sezioni": [
+      "galleria",
+      "diffrazione",
+      "risoluzione",
+      "pellicole",
+      "nonlineare",
+      "magnetismo",
+      "einstein",
+      "fotoni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Tento"
+     },
+     "concetti": [
+      "interferenza e diffrazione",
+      "riflessione, rifrazione e principio di Fermat",
+      "onde elettromagnetiche",
+      "materiali magnetici e magnetizzazione",
+      "equazioni di Maxwell"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-24/15-la-bussola-dei-batteri.md",
+     "titolo": "La bussola dei batteri",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1150,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "laguna",
+      "batteri",
+      "termica",
+      "perche",
+      "animali",
+      "rocce",
+      "risonanza",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Stromatoliti di Rinfen"
+     },
+     "concetti": [
+      "materiali magnetici e magnetizzazione",
+      "campo magnetico e forza di Lorentz",
+      "flusso magnetico e legge di Faraday",
+      "moto di cariche nel campo magnetico"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-24/16-i-campi-della-cabina.md",
+     "titolo": "I campi della cabina",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1168,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "cabina",
+      "misure",
+      "distanza",
+      "norme",
+      "prove",
+      "decisione",
+      "elettrico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Terrazze di Migi"
+     },
+     "concetti": [
+      "sorgenti del campo e legge di Ampère",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "campo magnetico e forza di Lorentz"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-24/17-le-parole-del-campo-magnetico.md",
+     "titolo": "Le parole del campo magnetico",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 880,
+     "autovalutazione": 46,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "campo",
+      "induzione",
+      "maxwell",
+      "luce",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "campo magnetico e forza di Lorentz",
+      "moto di cariche nel campo magnetico",
+      "forze magnetiche sulle correnti",
+      "sorgenti del campo e legge di Ampère",
+      "materiali magnetici e magnetizzazione",
+      "flusso magnetico e legge di Faraday",
+      "legge di Lenz e correnti parassite",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "corrente di spostamento",
+      "equazioni di Maxwell",
+      "onde elettromagnetiche",
+      "energia e vettore di Poynting",
+      "riflessione, rifrazione e principio di Fermat",
+      "interferenza e diffrazione",
+      "polarizzazione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-24/18-problemi.md",
+     "titolo": "Problemi di magnetismo, induzione e luce su F-24",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 659,
+     "autovalutazione": 510,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "campo magnetico e forza di Lorentz",
+      "moto di cariche nel campo magnetico",
+      "forze magnetiche sulle correnti",
+      "sorgenti del campo e legge di Ampère",
+      "flusso magnetico e legge di Faraday",
+      "legge di Lenz e correnti parassite",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "corrente di spostamento",
+      "onde elettromagnetiche",
+      "energia e vettore di Poynting",
+      "riflessione, rifrazione e principio di Fermat",
+      "interferenza e diffrazione",
+      "polarizzazione"
+     ]
+    }
+   ]
   }
  }
 }

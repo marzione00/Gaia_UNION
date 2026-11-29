@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 26 pianeti hanno i loro moduli: 468 moduli di 24 tipi, 581.553 parole, di cui 82.523 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 27 pianeti hanno i loro moduli: 486 moduli di 24 tipi, 603.697 parole, di cui 85.429 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -32,6 +32,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.125 | 14% | 68 | 745 |
 | 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.302 | 14% | 73 | 740 |
 | 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.241 | 15% | 81 | 740 |
+| 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.144 | 13% | 82 | 740 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -734,3 +735,30 @@ Concetti: corrente elettrica e densità di corrente; velocità di deriva; equazi
 | 16 | Chi resta al buio | Scienza e società | Applica | 35 | 1193 | 183 | Camini di Rinsil |
 | 17 | Le parole dei circuiti | Glossario ragionato | Base | 25 | 873 | 47 | base delle stazioni |
 | 18 | Problemi di circuiti su F-23 | Banca di problemi | Applica | 90 | 737 | 574 | base delle stazioni |
+
+## 49. Induzione elettromagnetica
+
+*Su un pianeta quasi gemello della Terra per gravità e temperatura, sotto un'aria densa e ricca d'anidride carbonica illuminata dalle aurore, una colonia cresciuta alla foce di un fiume impara come una corrente produce un campo magnetico, come un campo che cambia produce una corrente, e come dai due nasca la luce che attraversa le lenti del suo faro.* Pianeta F-24, area «Elettromagnetismo e quanti». Voci: Thandiwe Mokoena, ingegnera della centrale sul fiume, che cura i generatori, i trasformatori e le antenne della colonia; Sindre Aune, guardiano del faro del porto, che pulisce e regola le lenti della lanterna; Imara, costruttrice di barche del villaggio sulla costa, che conosce i riflessi del golfo e la luce del cielo a ogni ora; Tommaso Rizzi, studente che costruisce bobine, bussole e reticoli con il materiale dei magazzini.
+
+Concetti: campo magnetico e forza di Lorentz; moto di cariche nel campo magnetico; forze magnetiche sulle correnti; sorgenti del campo e legge di Ampère; materiali magnetici e magnetizzazione; flusso magnetico e legge di Faraday; legge di Lenz e correnti parassite; autoinduzione e trasformatori; generatori e corrente alternata; corrente di spostamento; equazioni di Maxwell; onde elettromagnetiche; energia e vettore di Poynting; riflessione, rifrazione e principio di Fermat; interferenza e diffrazione; polarizzazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La bussola del porto | Capitolo di campo | Base | 55 | 1664 | 178 | Porto Vertopa |
+| 02 | La turbina del fiume | Capitolo di campo | Applica | 55 | 1579 | 141 | Avamposto Dusol |
+| 03 | Le onde delle antenne | Capitolo di campo | Approfondisci | 60 | 1718 | 172 | Stazione meteorologica Tensol |
+| 04 | L'inerzia dell'acqua | Analogia guidata | Base | 25 | 1218 | 149 | Sorgente Peos |
+| 05 | Il magnete che cade | Esperimento sul campo | Applica | 40 | 1176 | 153 | Serre di Rine |
+| 06 | La luce in un metro quadrato | Stima di Fermi | Applica | 35 | 1139 | 132 | Cratere Sami |
+| 07 | Dalle equazioni alla luce | Dimostrazione | Approfondisci | 45 | 1279 | 120 | Arco di Zaul |
+| 08 | La corrente che si oppone | Errore del colono | Base | 25 | 1101 | 198 | Relitto Toten |
+| 09 | L'anello di Faraday | Storia di una scoperta | Base | 30 | 1170 | 180 | Osservatorio Sera |
+| 10 | La lente del faro | Biografia di uno strumento | Applica | 35 | 1348 | 184 | Faro di Lerza |
+| 11 | Il riflesso sul golfo | Dialogo | Applica | 30 | 1129 | 92 | Villaggio di Luyamo |
+| 12 | Le righe della lampada | Lettura di dati | Applica | 35 | 1124 | 109 | Campo della prima spedizione |
+| 13 | La tempesta magnetica | Caso della colonia | Applica | 40 | 1327 | 182 | Avamposto Tomar |
+| 14 | Il confine dei raggi | Modello e limiti | Approfondisci | 40 | 1315 | 122 | Miniera Tento |
+| 15 | La bussola dei batteri | Ponte fra discipline | Approfondisci | 40 | 1150 | 116 | Stromatoliti di Rinfen |
+| 16 | I campi della cabina | Scienza e società | Applica | 35 | 1168 | 122 | Terrazze di Migi |
+| 17 | Le parole del campo magnetico | Glossario ragionato | Base | 25 | 880 | 46 | base delle stazioni |
+| 18 | Problemi di magnetismo, induzione e luce su F-24 | Banca di problemi | Applica | 90 | 659 | 510 | base delle stazioni |
