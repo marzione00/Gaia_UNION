@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 27 pianeti hanno i loro moduli: 486 moduli di 24 tipi, 603.697 parole, di cui 85.429 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 28 pianeti hanno i loro moduli: 504 moduli di 24 tipi, 625.824 parole, di cui 88.574 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -33,6 +33,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.302 | 14% | 73 | 740 |
 | 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.241 | 15% | 81 | 740 |
 | 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.144 | 13% | 82 | 740 |
+| 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -762,3 +763,30 @@ Concetti: campo magnetico e forza di Lorentz; moto di cariche nel campo magnetic
 | 16 | I campi della cabina | Scienza e società | Applica | 35 | 1168 | 122 | Terrazze di Migi |
 | 17 | Le parole del campo magnetico | Glossario ragionato | Base | 25 | 880 | 46 | base delle stazioni |
 | 18 | Problemi di magnetismo, induzione e luce su F-24 | Banca di problemi | Applica | 90 | 659 | 510 | base delle stazioni |
+
+## 50. Fotoni ed energia quantizzata
+
+*Su un pianeta gelido e luminoso di ghiacci, sotto un'aria sottile d'anidride carbonica che lascia passare l'ultravioletto della stella, una città costruita su piloni sopra il permafrost impara che la luce arriva in pacchetti d'energia, che gli atomi hanno livelli permessi, che gli elettroni si comportano come onde e che su questi fatti poggiano i suoi laser, le sue lampade e i suoi sensori.* Pianeta F-25, area «Elettromagnetismo e quanti». Voci: Mireille Fontaine, astronoma dell'osservatorio delle eclissi, che studia lo spettro della stella e delle due lune; Hye-jin Yoon, ingegnera dei laser e dei sensori della base, che cura gli strumenti di misura e di comunicazione; Chukwudi Nwosu, medico della base e responsabile della protezione dalle radiazioni; Ottavia Carrara, studentessa che misura la costante di Planck con i diodi luminosi e conta i fotoni con un rivelatore recuperato.
+
+Concetti: radiazione di corpo nero e ipotesi di Planck; effetto fotoelettrico; energia e quantità di moto del fotone; effetto Compton; spettri atomici e livelli d'energia; modello di Bohr; onde di materia di de Broglie; principio di indeterminazione; funzione d'onda e probabilità; equazione di Schrödinger e stati stazionari; buca di potenziale e quantizzazione; effetto tunnel; oscillatore armonico quantistico; atomo di idrogeno e numeri quantici; spin e principio di esclusione; bande nei solidi e tecnologie quantistiche.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il calore che brilla | Capitolo di campo | Base | 55 | 1514 | 171 | Base Nera |
+| 02 | Le righe della stella | Capitolo di campo | Applica | 55 | 1506 | 101 | Osservatorio Elra |
+| 03 | Le onde degli elettroni | Capitolo di campo | Approfondisci | 60 | 1548 | 137 | Avamposto Solca |
+| 04 | Le canne dei penitenti | Analogia guidata | Base | 25 | 1083 | 92 | Penitenti di Corbe |
+| 05 | I diodi delle serre di Seis | Esperimento sul campo | Applica | 40 | 1165 | 193 | Serre di Seis |
+| 06 | I fotoni oltre il cratere | Stima di Fermi | Applica | 30 | 1197 | 187 | Cratere Terqua |
+| 07 | Il conto dietro il masso | Dimostrazione | Approfondisci | 40 | 1208 | 153 | Masso di Gios |
+| 08 | Il rivelatore che ignorava la lampada | Errore del colono | Base | 25 | 1130 | 133 | Relitto Elmar |
+| 09 | Il quanto controvoglia | Storia di una scoperta | Base | 30 | 1303 | 174 | Faro Verli |
+| 10 | Lo scanner delle gallerie | Biografia di uno strumento | Applica | 35 | 1236 | 156 | Miniera Sepa |
+| 11 | Perché i cristalli sono trasparenti | Dialogo | Applica | 30 | 1211 | 183 | Cristalli di Osmi |
+| 12 | Il fototubo della prima spedizione | Lettura di dati | Applica | 35 | 1198 | 162 | Campo della prima spedizione |
+| 13 | La cupola di quarzo | Caso della colonia | Applica | 35 | 1340 | 170 | Avamposto Elmar |
+| 14 | Dove le orbite si fermano | Modello e limiti | Approfondisci | 35 | 1239 | 164 | Miniera Camar |
+| 15 | Otto fotoni per l'ossigeno | Ponte fra discipline | Approfondisci | 35 | 1185 | 191 | Serre di Armar |
+| 16 | La luce fra i seracchi | Scienza e società | Applica | 35 | 1269 | 180 | Seracchi di Terter |
+| 17 | Le parole dei quanti | Glossario ragionato | Base | 25 | 1041 | 35 | base delle stazioni |
+| 18 | Problemi di fotoni e quanti su F-25 | Banca di problemi | Applica | 90 | 754 | 563 | base delle stazioni |
