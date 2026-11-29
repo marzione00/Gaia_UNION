@@ -15100,6 +15100,657 @@
      ]
     }
    ]
+  },
+  "physics-22": {
+   "indice": 46,
+   "titolo": "Potenziale ed energia elettrica",
+   "area": "Elettromagnetismo e quanti",
+   "pianeta": "F-22",
+   "colonia": "Rada Arcael",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo e massiccio, sotto un'aria d'azoto undici volte più pesante di quella terrestre attraversata da tempeste e aurore, una città d'acciaio che vive dentro scafi a tenuta impara che cosa sia il potenziale elettrico, come si accumula energia in un condensatore e perché l'aria densa isola meglio di quella sottile.",
+    "filo": [
+     "La colonia Rada Arcael è una città adattata, costruita su un altopiano di basalto fra camini di roccia e una vecchia colata lavica: blocchi d'acciaio sollevati su piloni o disposti a gradoni, serbatoi sferici, serre industriali, depositi di container e piattaforme d'atterraggio. Il pianeta è più grande e più massiccio della Terra, con una gravità di 11,02 metri al secondo quadrato, e gira attorno a una stella bianco-gialla più calda del Sole; l'anno dura 171 giorni terrestri, il giorno 21,6 ore, e due lune producono di tanto in tanto un'eclissi. L'aria preme sul suolo con 11,2 bar ed è fatta quasi tutta d'azoto, con appena l'1% d'anidride carbonica; alla temperatura media di 86 gradi ha una densità di circa 10,6 chilogrammi per metro cubo, quasi 9 volte quella dell'aria terrestre. Senza ossigeno e a quella pressione è irrespirabile, e i blocchi della città sono scafi a tenuta mantenuti alla pressione di un bar, come sottomarini posati sulla roccia; per uscire i coloni indossano scafandri rigidi e refrigerati, oppure viaggiano in rover pressurizzati.",
+     "I moduli di questo pianeta studiano il potenziale elettrico e l'energia elettrostatica. Partono dal lavoro che il campo compie su una carica, dal fatto che quel lavoro dipende soltanto dagli estremi del percorso e dall'energia potenziale che ne discende. Introducono il potenziale e la differenza di potenziale, il potenziale delle cariche puntiformi, le superfici equipotenziali e il legame fra campo e potenziale espresso dal gradiente, con l'elettronvolt come unità d'energia della fisica atomica. Passano ai conduttori in equilibrio e al potere delle punte, alla capacità, al condensatore piano e ai condensatori in serie e in parallelo, all'energia che un condensatore immagazzina e alla densità d'energia del campo. Si chiudono con i dielettrici, la polarizzazione e il campo di spostamento, e con la rigidità dielettrica che fissa il campo massimo sopportato da un isolante prima della scarica.",
+     "Alcuni moduli raccontano come si arrivò dalla bottiglia di Leida al condensatore e perché il generatore di Van de Graaff fu chiuso in una cisterna piena di gas compresso; altri seguono la colonia mentre stima l'energia di un fulmine caduto sul faro in rovina, misura con due fogli d'alluminio la costante dielettrica di una plastica, analizza le scintille registrate dalla prima spedizione nell'aria densa, indaga sui condensatori che fecero chiudere un avamposto e discute in consiglio quale tensione portare dentro le case. In fondo al percorso stanno un glossario commentato delle parole del potenziale e quindici problemi su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22302,
+   "autovalutazione": 3095,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-22/01-il-cannone-della-saldatrice.md",
+     "titolo": "Il cannone della saldatrice",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1676,
+     "autovalutazione": 151,
+     "esercizi": 4,
+     "sezioni": [
+      "officina",
+      "lavoro",
+      "conservativa",
+      "potenziale",
+      "elettrone",
+      "ev",
+      "puntiforme",
+      "riferimento",
+      "lamiera",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Arcael"
+     },
+     "concetti": [
+      "lavoro del campo e forza conservativa",
+      "energia potenziale elettrica",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi",
+      "elettronvolt"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-22/02-le-superfici-di-uguale-potenziale.md",
+     "titolo": "Le superfici di uguale potenziale",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1649,
+     "autovalutazione": 201,
+     "esercizi": 4,
+     "sezioni": [
+      "stazione",
+      "equipotenziali",
+      "gradiente",
+      "atmosfera",
+      "conduttori",
+      "punte",
+      "parafulmine",
+      "aria-densa",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Stazione meteorologica Paca"
+     },
+     "concetti": [
+      "superfici equipotenziali",
+      "campo come gradiente del potenziale",
+      "conduttori in equilibrio e potere delle punte",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-22/03-il-banco-dei-condensatori.md",
+     "titolo": "Il banco dei condensatori",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1699,
+     "autovalutazione": 189,
+     "esercizi": 4,
+     "sezioni": [
+      "montacarichi",
+      "capacita",
+      "piano",
+      "serie",
+      "energia",
+      "densita",
+      "dielettrici",
+      "spostamento",
+      "doppio-strato",
+      "rigidita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Solten"
+     },
+     "concetti": [
+      "capacità",
+      "condensatore piano",
+      "condensatori in serie e in parallelo",
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "dielettrici e costante dielettrica",
+      "polarizzazione e campo di spostamento",
+      "rigidità dielettrica e scarica nei gas"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-22/04-le-terrazze-di-osul.md",
+     "titolo": "Le terrazze di Osul",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1288,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "scala",
+      "quota",
+      "pelo",
+      "pendenza",
+      "strade",
+      "capacita",
+      "colline",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Terrazze di Osul"
+     },
+     "concetti": [
+      "potenziale e differenza di potenziale",
+      "superfici equipotenziali",
+      "campo come gradiente del potenziale",
+      "lavoro del campo e forza conservativa",
+      "capacità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-22/05-due-fogli-d-alluminio.md",
+     "titolo": "Due fogli d'alluminio",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1123,
+     "autovalutazione": 180,
+     "esercizi": 4,
+     "sezioni": [
+      "bancone",
+      "montaggio",
+      "misure",
+      "costante",
+      "area",
+      "plastica",
+      "barattolo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Isse"
+     },
+     "concetti": [
+      "condensatore piano",
+      "capacità",
+      "dielettrici e costante dielettrica",
+      "polarizzazione e campo di spostamento",
+      "condensatori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-22/06-l-energia-di-un-fulmine.md",
+     "titolo": "L'energia di un fulmine",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1308,
+     "autovalutazione": 168,
+     "esercizi": 4,
+     "sezioni": [
+      "treccia",
+      "condensatore",
+      "campo",
+      "dove",
+      "colpo",
+      "scelta",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Faro Dupa"
+     },
+     "concetti": [
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "capacità",
+      "potenziale di cariche puntiformi",
+      "rigidità dielettrica e scarica nei gas"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-22/07-l-energia-sta-nel-campo.md",
+     "titolo": "L'energia sta nel campo",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1176,
+     "autovalutazione": 142,
+     "esercizi": 4,
+     "sezioni": [
+      "camini",
+      "lavoro",
+      "potenziale",
+      "gradiente",
+      "poisson",
+      "sfera",
+      "coassiale",
+      "divergenza",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Camini di Sanor"
+     },
+     "concetti": [
+      "lavoro del campo e forza conservativa",
+      "potenziale di cariche puntiformi",
+      "campo come gradiente del potenziale",
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "superfici equipotenziali"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-22/08-il-relitto-spento.md",
+     "titolo": "Il relitto spento",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1129,
+     "autovalutazione": 95,
+     "esercizi": 4,
+     "sezioni": [
+      "lander",
+      "errore",
+      "durata",
+      "energia",
+      "procedura",
+      "ritorno",
+      "secondo",
+      "flash",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Relitto Loten"
+     },
+     "concetti": [
+      "energia del condensatore",
+      "capacità",
+      "potenziale e differenza di potenziale",
+      "dielettrici e costante dielettrica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-22/09-la-bottiglia-di-leida.md",
+     "titolo": "La bottiglia di Leida",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1246,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "vetro",
+      "macchine",
+      "scossa",
+      "catene",
+      "franklin",
+      "volta",
+      "faraday",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Osservatorio Lito"
+     },
+     "concetti": [
+      "capacità",
+      "condensatore piano",
+      "condensatori in serie e in parallelo",
+      "dielettrici e costante dielettrica",
+      "energia del condensatore"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-22/10-il-generatore-a-nastro.md",
+     "titolo": "Il generatore a nastro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1157,
+     "autovalutazione": 104,
+     "esercizi": 3,
+     "sezioni": [
+      "cassa",
+      "funzionamento",
+      "limite",
+      "carica",
+      "storia",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 3,
+      "name": "Trivella di Lervel"
+     },
+     "concetti": [
+      "conduttori in equilibrio e potere delle punte",
+      "capacità",
+      "rigidità dielettrica e scarica nei gas",
+      "potenziale di cariche puntiformi",
+      "elettronvolt",
+      "energia del condensatore"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-22/11-il-passo-durante-la-tempesta.md",
+     "titolo": "Il passo durante la tempesta",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1131,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Nera"
+     },
+     "concetti": [
+      "superfici equipotenziali",
+      "campo come gradiente del potenziale",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi",
+      "conduttori in equilibrio e potere delle punte"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-22/12-le-scintille-della-prima-spedizione.md",
+     "titolo": "Le scintille della prima spedizione",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1136,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "quaderno",
+      "dati",
+      "campo",
+      "pianeta",
+      "differenza",
+      "colonia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "rigidità dielettrica e scarica nei gas",
+      "condensatore piano",
+      "campo come gradiente del potenziale",
+      "potenziale e differenza di potenziale",
+      "conduttori in equilibrio e potere delle punte"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-22/13-i-condensatori-che-si-gonfiarono.md",
+     "titolo": "I condensatori che si gonfiarono",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1153,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "elettrolitico",
+      "calore",
+      "energia",
+      "conclusioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Avamposto Mone"
+     },
+     "concetti": [
+      "dielettrici e costante dielettrica",
+      "rigidità dielettrica e scarica nei gas",
+      "capacità",
+      "condensatore piano",
+      "energia del condensatore",
+      "condensatori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-22/14-dove-il-condensatore-ideale-si-ferma.md",
+     "titolo": "Dove il condensatore ideale si ferma",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1271,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "quadro",
+      "bordi",
+      "linearita",
+      "frequenza",
+      "caso",
+      "induzione",
+      "elettrone",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Arar"
+     },
+     "concetti": [
+      "condensatore piano",
+      "dielettrici e costante dielettrica",
+      "polarizzazione e campo di spostamento",
+      "rigidità dielettrica e scarica nei gas",
+      "lavoro del campo e forza conservativa",
+      "capacità"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-22/15-il-condensatore-della-cellula.md",
+     "titolo": "Il condensatore della cellula",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1274,
+     "autovalutazione": 149,
+     "esercizi": 4,
+     "sezioni": [
+      "botanico",
+      "membrana",
+      "riposo",
+      "ioni",
+      "energia",
+      "defibrillatore",
+      "misura",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Serre di Lopa"
+     },
+     "concetti": [
+      "capacità",
+      "condensatore piano",
+      "potenziale e differenza di potenziale",
+      "dielettrici e costante dielettrica",
+      "energia del condensatore",
+      "campo come gradiente del potenziale"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-22/16-la-tensione-delle-case.md",
+     "titolo": "La tensione delle case",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1156,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "riunione",
+      "fisica",
+      "medica",
+      "ingegnera",
+      "tecnico",
+      "abitanti",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Lago di lava Besil"
+     },
+     "concetti": [
+      "potenziale e differenza di potenziale",
+      "energia potenziale elettrica",
+      "rigidità dielettrica e scarica nei gas",
+      "conduttori in equilibrio e potere delle punte"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-22/17-le-parole-del-potenziale.md",
+     "titolo": "Le parole del potenziale",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 968,
+     "autovalutazione": 73,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "potenziale",
+      "superfici",
+      "scariche",
+      "condensatori",
+      "dielettrici",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lavoro del campo e forza conservativa",
+      "energia potenziale elettrica",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi",
+      "superfici equipotenziali",
+      "campo come gradiente del potenziale",
+      "elettronvolt",
+      "conduttori in equilibrio e potere delle punte",
+      "capacità",
+      "condensatore piano",
+      "condensatori in serie e in parallelo",
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "dielettrici e costante dielettrica",
+      "polarizzazione e campo di spostamento",
+      "rigidità dielettrica e scarica nei gas"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-22/18-problemi.md",
+     "titolo": "Problemi di potenziale ed energia elettrica su F-22",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 762,
+     "autovalutazione": 624,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lavoro del campo e forza conservativa",
+      "energia potenziale elettrica",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi",
+      "campo come gradiente del potenziale",
+      "elettronvolt",
+      "capacità",
+      "condensatore piano",
+      "condensatori in serie e in parallelo",
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "dielettrici e costante dielettrica",
+      "rigidità dielettrica e scarica nei gas"
+     ]
+    }
+   ]
   }
  }
 }

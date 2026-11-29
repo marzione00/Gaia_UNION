@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 24 pianeti hanno i loro moduli: 432 moduli di 24 tipi, 537.010 parole, di cui 76.202 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 25 pianeti hanno i loro moduli: 450 moduli di 24 tipi, 559.312 parole, di cui 79.297 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -30,6 +30,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 44. Calore e capacità termica | 18 | 16 | 6 | 22.227 | 14% | 69 | 735 |
 | 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.208 | 13% | 69 | 750 |
 | 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.125 | 14% | 68 | 745 |
+| 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.302 | 14% | 73 | 740 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -678,3 +679,30 @@ Concetti: carica elettrica e sua conservazione; quantizzazione della carica; con
 | 16 | La linea sul fiordo | Scienza e società | Approfondisci | 40 | 1403 | 211 | Villaggio di Noyaen |
 | 17 | Le parole del campo elettrico | Glossario ragionato | Base | 25 | 854 | 98 | base delle stazioni |
 | 18 | Problemi di elettrostatica su F-21 | Banca di problemi | Applica | 90 | 608 | 488 | base delle stazioni |
+
+## 47. Potenziale ed energia elettrica
+
+*Su un pianeta caldo e massiccio, sotto un'aria d'azoto undici volte più pesante di quella terrestre attraversata da tempeste e aurore, una città d'acciaio che vive dentro scafi a tenuta impara che cosa sia il potenziale elettrico, come si accumula energia in un condensatore e perché l'aria densa isola meglio di quella sottile.* Pianeta F-22, area «Elettromagnetismo e quanti». Voci: Nkechi Eze, ingegnera dell'energia della colonia, che gestisce i banchi di condensatori e di batterie degli impianti; Rodrigo Albornoz, tecnico della protezione dalle scariche, che installa parafulmini e studia i fulmini delle tempeste; Leena Virtanen, medica della colonia, che cura il defibrillatore dell'infermeria e insegna come funzionano le membrane delle cellule; Elisa Lombardi, studentessa che costruisce condensatori con barattoli, fogli d'alluminio e lastre di plastica.
+
+Concetti: lavoro del campo e forza conservativa; energia potenziale elettrica; potenziale e differenza di potenziale; potenziale di cariche puntiformi; superfici equipotenziali; campo come gradiente del potenziale; elettronvolt; conduttori in equilibrio e potere delle punte; capacità; condensatore piano; condensatori in serie e in parallelo; energia del condensatore; densità di energia del campo elettrico; dielettrici e costante dielettrica; polarizzazione e campo di spostamento; rigidità dielettrica e scarica nei gas.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il cannone della saldatrice | Capitolo di campo | Base | 55 | 1676 | 151 | Rada Arcael |
+| 02 | Le superfici di uguale potenziale | Capitolo di campo | Applica | 55 | 1649 | 201 | Stazione meteorologica Paca |
+| 03 | Il banco dei condensatori | Capitolo di campo | Approfondisci | 60 | 1699 | 189 | Avamposto Solten |
+| 04 | Le terrazze di Osul | Analogia guidata | Base | 25 | 1288 | 156 | Terrazze di Osul |
+| 05 | Due fogli d'alluminio | Esperimento sul campo | Applica | 40 | 1123 | 180 | Serre di Isse |
+| 06 | L'energia di un fulmine | Stima di Fermi | Applica | 35 | 1308 | 168 | Faro Dupa |
+| 07 | L'energia sta nel campo | Dimostrazione | Approfondisci | 45 | 1176 | 142 | Camini di Sanor |
+| 08 | Il relitto spento | Errore del colono | Base | 25 | 1129 | 95 | Relitto Loten |
+| 09 | La bottiglia di Leida | Storia di una scoperta | Base | 30 | 1246 | 139 | Osservatorio Lito |
+| 10 | Il generatore a nastro | Biografia di uno strumento | Applica | 35 | 1157 | 104 | Trivella di Lervel |
+| 11 | Il passo durante la tempesta | Dialogo | Applica | 30 | 1131 | 152 | Miniera Nera |
+| 12 | Le scintille della prima spedizione | Lettura di dati | Applica | 35 | 1136 | 136 | Campo della prima spedizione |
+| 13 | I condensatori che si gonfiarono | Caso della colonia | Applica | 40 | 1153 | 139 | Avamposto Mone |
+| 14 | Dove il condensatore ideale si ferma | Modello e limiti | Approfondisci | 40 | 1271 | 181 | Miniera Arar |
+| 15 | Il condensatore della cellula | Ponte fra discipline | Approfondisci | 40 | 1274 | 149 | Serre di Lopa |
+| 16 | La tensione delle case | Scienza e società | Applica | 35 | 1156 | 116 | Lago di lava Besil |
+| 17 | Le parole del potenziale | Glossario ragionato | Base | 25 | 968 | 73 | base delle stazioni |
+| 18 | Problemi di potenziale ed energia elettrica su F-22 | Banca di problemi | Applica | 90 | 762 | 624 | base delle stazioni |
