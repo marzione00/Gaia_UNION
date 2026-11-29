@@ -7513,6 +7513,651 @@
     }
    ]
   },
+  "physics-10": {
+   "indice": 34,
+   "titolo": "Rotazione e momento d’inerzia",
+   "area": "Rotazioni e gravità",
+   "pianeta": "F-10",
+   "colonia": "Porto Marnene",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo e ventoso, attorno a una stella bianca e lontana, la colonia vive di turbine eoliche e di volani, pattina sui laghi gelati e conta i giorni brevi di una rotazione veloce: impara a descrivere ciò che gira, a capire perché la forma di un corpo conta quanto la sua massa e perché il momento angolare, come la quantità di moto, si conserva.",
+    "filo": [
+     "La colonia Porto Marnene sorge su una costa di dune e di rocce levigate dal vento, sotto il cielo di una stella bianca e calda, molto più luminosa del Sole ma così lontana che il pianeta resta freddo: la temperatura media è di circa −23 gradi, e i laghi dell'entroterra gelano per gran parte dell'anno. L'aria, sottile e ricca di anidride carbonica, ha una pressione di poco più di un decimo di quella terrestre, e soffia quasi sempre. La gravità vale 9,55 metri al secondo quadrato, il giorno dura soltanto 18,2 ore, e un anno, lungo circa 4,1 anni terrestri, porta inverni interminabili, illuminati dalle aurore e interrotti dalle eclissi.",
+     "I moduli di questo pianeta studiano i corpi che ruotano. Descrivono la rotazione con l'angolo, la velocità angolare e l'accelerazione angolare, e la collegano alle grandezze del moto in linea retta. Introducono il momento d'inerzia, che dice quanto un corpo resiste a cambiare la sua rotazione e dipende da come la massa è distribuita attorno all'asse, i momenti d'inerzia dei corpi più comuni e il teorema degli assi paralleli. Legano il momento di una forza all'accelerazione angolare, studiano l'energia della rotazione e il rotolamento, il momento angolare e la sua conservazione, i volani, i giroscopi e la rotazione del pianeta stesso.",
+     "Alcuni moduli raccontano come un pendolo appeso sotto la cupola del Panthéon di Parigi dimostrò la rotazione della Terra e come il giroscopio è diventato una bussola; altri seguono la colonia mentre fa rotolare ruote lungo la parete di un cratere, legge il registro di una turbina, progetta un volano per un avamposto e discute se il tempo civile debba seguire la rotazione del pianeta. Il percorso si conclude con un glossario ragionato e con una banca di problemi su tre livelli."
+    ]
+   },
+   "parole": 22301,
+   "autovalutazione": 3078,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-10/01-girare.md",
+     "titolo": "Girare",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1609,
+     "autovalutazione": 134,
+     "esercizi": 3,
+     "sezioni": [
+      "pale",
+      "radianti",
+      "velocita",
+      "punti",
+      "rigido",
+      "accelerazione",
+      "misurare",
+      "verso",
+      "pianeta",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Marnene"
+     },
+     "concetti": [
+      "posizione e velocità angolare",
+      "accelerazione angolare",
+      "relazione fra grandezze angolari e lineari",
+      "corpo rigido",
+      "rotazione del pianeta"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-10/02-il-momento-d-inerzia.md",
+     "titolo": "Il momento d'inerzia",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1804,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "tamburo",
+      "energia",
+      "distanza",
+      "assi",
+      "momento",
+      "seconda",
+      "freno",
+      "misurare",
+      "ordini",
+      "dove",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Miniera Verca"
+     },
+     "concetti": [
+      "energia cinetica di rotazione",
+      "momento d'inerzia",
+      "momenti d'inerzia notevoli",
+      "teorema degli assi paralleli",
+      "momento di una forza e accelerazione angolare",
+      "corpo rigido"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-10/03-il-momento-angolare.md",
+     "titolo": "Il momento angolare",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 2015,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "cupola",
+      "momento",
+      "cambia",
+      "sgabello",
+      "punto",
+      "rotolare",
+      "discesa",
+      "precessione",
+      "pianeta",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Osservatorio Oramo"
+     },
+     "concetti": [
+      "momento angolare",
+      "conservazione del momento angolare",
+      "rotolamento senza strisciamento",
+      "energia nel rotolamento",
+      "giroscopi e precessione",
+      "rotazione del pianeta",
+      "momento di una forza e accelerazione angolare"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-10/04-un-dizionario-per-la-rotazione.md",
+     "titolo": "Un dizionario per la rotazione",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1208,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "lanterna",
+      "parole",
+      "leggi",
+      "energia",
+      "urto",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Faro Aris"
+     },
+     "concetti": [
+      "posizione e velocità angolare",
+      "accelerazione angolare",
+      "momento d'inerzia",
+      "momento di una forza e accelerazione angolare",
+      "momento angolare",
+      "energia cinetica di rotazione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-10/05-la-gara-nel-cratere.md",
+     "titolo": "La gara nel cratere",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1197,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "pista",
+      "previsione",
+      "corpi",
+      "metodo",
+      "dati",
+      "confronto",
+      "energia",
+      "sorpresa",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Cratere Corter"
+     },
+     "concetti": [
+      "rotolamento senza strisciamento",
+      "energia nel rotolamento",
+      "momenti d'inerzia notevoli",
+      "momento d'inerzia",
+      "energia cinetica di rotazione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-10/06-l-energia-di-un-pianeta-che-gira.md",
+     "titolo": "L'energia di un pianeta che gira",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1088,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "dati",
+      "inerzia",
+      "conto",
+      "confronti",
+      "giorno",
+      "vento",
+      "incertezze",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Vaar"
+     },
+     "concetti": [
+      "energia cinetica di rotazione",
+      "momento d'inerzia",
+      "momenti d'inerzia notevoli",
+      "momento angolare",
+      "rotazione del pianeta",
+      "volani e accumulo di energia"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-10/07-il-teorema-degli-assi-paralleli.md",
+     "titolo": "Il teorema degli assi paralleli",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1125,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "enunciato",
+      "dimostrazione",
+      "applicazioni",
+      "pendolo",
+      "misure",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Monolite Fengi"
+     },
+     "concetti": [
+      "teorema degli assi paralleli",
+      "momento d'inerzia",
+      "momenti d'inerzia notevoli",
+      "corpo rigido",
+      "momento di una forza e accelerazione angolare"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-10/08-il-volano-che-scoppio.md",
+     "titolo": "Il volano che scoppiò",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1056,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "cassa",
+      "conto",
+      "unita",
+      "proporzione",
+      "sforzo",
+      "correzione",
+      "protezione",
+      "famiglia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Relitto Para"
+     },
+     "concetti": [
+      "energia cinetica di rotazione",
+      "volani e accumulo di energia",
+      "momento d'inerzia",
+      "momenti d'inerzia notevoli",
+      "posizione e velocità angolare",
+      "relazione fra grandezze angolari e lineari"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-10/09-il-pendolo-nella-grotta.md",
+     "titolo": "Il pendolo nella grotta",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1246,
+     "autovalutazione": 100,
+     "esercizi": 3,
+     "sezioni": [
+      "grotta",
+      "prova",
+      "perche",
+      "colonia",
+      "guardare",
+      "difficolta",
+      "latitudine",
+      "cambio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 30,
+      "name": "Grotta di Quaal"
+     },
+     "concetti": [
+      "rotazione del pianeta",
+      "posizione e velocità angolare",
+      "momento angolare",
+      "conservazione del momento angolare",
+      "giroscopi e precessione"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-10/10-il-giroscopio.md",
+     "titolo": "Il giroscopio",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1153,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "cassa",
+      "funziona",
+      "pianeta",
+      "trottola",
+      "bussola",
+      "vibranti",
+      "usare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 38,
+      "name": "Trivella di Alfen"
+     },
+     "concetti": [
+      "giroscopi e precessione",
+      "momento angolare",
+      "conservazione del momento angolare",
+      "momento di una forza e accelerazione angolare",
+      "rotazione del pianeta",
+      "momento d'inerzia"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-10/11-trottole-sul-ghiaccio.md",
+     "titolo": "Trottole sul ghiaccio",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1047,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Avamposto Cadu"
+     },
+     "concetti": [
+      "conservazione del momento angolare",
+      "momento angolare",
+      "momento d'inerzia",
+      "energia cinetica di rotazione",
+      "momento di una forza e accelerazione angolare",
+      "posizione e velocità angolare"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-10/12-il-registro-della-turbina.md",
+     "titolo": "Il registro della turbina",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1147,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "turbina",
+      "righe",
+      "punta",
+      "oltre",
+      "sottile",
+      "cade",
+      "attrito",
+      "volano",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Serre di Moto"
+     },
+     "concetti": [
+      "posizione e velocità angolare",
+      "relazione fra grandezze angolari e lineari",
+      "accelerazione angolare",
+      "momento di una forza e accelerazione angolare",
+      "momento d'inerzia",
+      "energia cinetica di rotazione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-10/13-un-volano-per-l-avamposto.md",
+     "titolo": "Un volano per l'avamposto",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1288,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "richieste",
+      "limite",
+      "acciaio",
+      "composito",
+      "perdite",
+      "pianeta",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Avamposto Duca"
+     },
+     "concetti": [
+      "volani e accumulo di energia",
+      "energia cinetica di rotazione",
+      "momento d'inerzia",
+      "momenti d'inerzia notevoli",
+      "relazione fra grandezze angolari e lineari",
+      "posizione e velocità angolare"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-10/14-fin-dove-vale-il-corpo-rigido.md",
+     "titolo": "Fin dove vale il corpo rigido",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1141,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "ipotesi",
+      "deformano",
+      "assi",
+      "maree",
+      "spin",
+      "valido",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Sonda Nedu"
+     },
+     "concetti": [
+      "corpo rigido",
+      "momento angolare",
+      "conservazione del momento angolare",
+      "momento d'inerzia",
+      "energia cinetica di rotazione",
+      "rotazione del pianeta",
+      "giroscopi e precessione"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-10/15-girare-da-vivi.md",
+     "titolo": "Girare da vivi",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1076,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "gatto",
+      "tuffatore",
+      "batteri",
+      "ponte",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arco di Tonfen"
+     },
+     "concetti": [
+      "conservazione del momento angolare",
+      "momento angolare",
+      "momento d'inerzia",
+      "corpo rigido",
+      "posizione e velocità angolare",
+      "momento di una forza e accelerazione angolare"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-10/16-il-tempo-della-colonia.md",
+     "titolo": "Il tempo della colonia",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1273,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "giorno",
+      "terra",
+      "proposte",
+      "corpo",
+      "marte",
+      "fisica",
+      "discussione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "rotazione del pianeta",
+      "posizione e velocità angolare",
+      "momento angolare",
+      "conservazione del momento angolare"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-10/17-le-parole-della-rotazione.md",
+     "titolo": "Le parole della rotazione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1004,
+     "autovalutazione": 81,
+     "esercizi": 2,
+     "sezioni": [
+      "uso",
+      "descrivere",
+      "cambia",
+      "conserva",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "posizione e velocità angolare",
+      "accelerazione angolare",
+      "relazione fra grandezze angolari e lineari",
+      "corpo rigido",
+      "momento d'inerzia",
+      "momento di una forza e accelerazione angolare",
+      "momento angolare",
+      "conservazione del momento angolare",
+      "rotolamento senza strisciamento",
+      "giroscopi e precessione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-10/18-problemi.md",
+     "titolo": "Problemi di rotazione su F-10",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 824,
+     "autovalutazione": 753,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "posizione e velocità angolare",
+      "accelerazione angolare",
+      "relazione fra grandezze angolari e lineari",
+      "energia cinetica di rotazione",
+      "momento d'inerzia",
+      "momenti d'inerzia notevoli",
+      "teorema degli assi paralleli",
+      "momento di una forza e accelerazione angolare",
+      "momento angolare",
+      "conservazione del momento angolare",
+      "rotolamento senza strisciamento",
+      "energia nel rotolamento",
+      "volani e accumulo di energia",
+      "giroscopi e precessione",
+      "rotazione del pianeta"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 13 pianeti hanno i loro moduli: 234 moduli di 24 tipi, 291.837 parole, di cui 42.122 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 14 pianeti hanno i loro moduli: 252 moduli di 24 tipi, 314.138 parole, di cui 45.200 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -18,6 +18,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
 | 34. Quantità di moto e urti | 18 | 16 | 6 | 22.185 | 14% | 56 | 740 |
+| 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.301 | 14% | 65 | 785 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -343,6 +344,33 @@ Concetti: quantità di moto; impulso di una forza; teorema dell'impulso; forza m
 | 16 | Detriti in orbita | Scienza e società | Approfondisci | 40 | 1417 | 280 | Osservatorio Lodu |
 | 17 | La quantità di moto in una pagina | Sintesi | Base | 20 | 1050 | 232 | base delle stazioni |
 | 18 | Problemi di urti su F-09 | Banca di problemi | Applica | 90 | 821 | 761 | base delle stazioni |
+
+## 35. Rotazione e momento d’inerzia
+
+*Su un pianeta freddo e ventoso, attorno a una stella bianca e lontana, la colonia vive di turbine eoliche e di volani, pattina sui laghi gelati e conta i giorni brevi di una rotazione veloce: impara a descrivere ciò che gira, a capire perché la forma di un corpo conta quanto la sua massa e perché il momento angolare, come la quantità di moto, si conserva.* Pianeta F-10, area «Rotazioni e gravità». Voci: Henrik Aalto, ingegnere della centrale eolica e dei volani della colonia; Amani Njoroge, allenatrice della palestra, che insegna il pattinaggio sui laghi gelati; Ravi Menon, studente che costruisce trottole, giroscopi e piste per ruote; il registro della centrale eolica, dove ogni ora sono annotati vento, giri delle pale e potenza.
+
+Concetti: posizione e velocità angolare; accelerazione angolare; relazione fra grandezze angolari e lineari; corpo rigido; energia cinetica di rotazione; momento d'inerzia; momenti d'inerzia notevoli; teorema degli assi paralleli; momento di una forza e accelerazione angolare; momento angolare; conservazione del momento angolare; rotolamento senza strisciamento; energia nel rotolamento; volani e accumulo di energia; giroscopi e precessione; rotazione del pianeta.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Girare | Capitolo di campo | Base | 50 | 1609 | 134 | Porto Marnene |
+| 02 | Il momento d'inerzia | Capitolo di campo | Applica | 55 | 1804 | 160 | Miniera Verca |
+| 03 | Il momento angolare | Capitolo di campo | Approfondisci | 60 | 2015 | 143 | Osservatorio Oramo |
+| 04 | Un dizionario per la rotazione | Analogia guidata | Base | 35 | 1208 | 162 | Faro Aris |
+| 05 | La gara nel cratere | Esperimento sul campo | Applica | 45 | 1197 | 138 | Cratere Corter |
+| 06 | L'energia di un pianeta che gira | Stima di Fermi | Applica | 35 | 1088 | 156 | Stazione meteorologica Vaar |
+| 07 | Il teorema degli assi paralleli | Dimostrazione | Approfondisci | 40 | 1125 | 132 | Monolite Fengi |
+| 08 | Il volano che scoppiò | Errore del colono | Base | 30 | 1056 | 107 | Relitto Para |
+| 09 | Il pendolo nella grotta | Storia di una scoperta | Base | 35 | 1246 | 100 | Grotta di Quaal |
+| 10 | Il giroscopio | Biografia di uno strumento | Applica | 40 | 1153 | 153 | Trivella di Alfen |
+| 11 | Trottole sul ghiaccio | Dialogo | Applica | 30 | 1047 | 107 | Avamposto Cadu |
+| 12 | Il registro della turbina | Lettura di dati | Applica | 40 | 1147 | 156 | Serre di Moto |
+| 13 | Un volano per l'avamposto | Caso della colonia | Applica | 45 | 1288 | 129 | Avamposto Duca |
+| 14 | Fin dove vale il corpo rigido | Modello e limiti | Approfondisci | 45 | 1141 | 143 | Sonda Nedu |
+| 15 | Girare da vivi | Ponte fra discipline | Approfondisci | 40 | 1076 | 157 | Arco di Tonfen |
+| 16 | Il tempo della colonia | Scienza e società | Approfondisci | 45 | 1273 | 167 | Campo della prima spedizione |
+| 17 | Le parole della rotazione | Glossario ragionato | Base | 25 | 1004 | 81 | base delle stazioni |
+| 18 | Problemi di rotazione su F-10 | Banca di problemi | Applica | 90 | 824 | 753 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 
