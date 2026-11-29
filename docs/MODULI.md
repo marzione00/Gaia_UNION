@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 9 pianeti hanno i loro moduli: 162 moduli di 24 tipi, 203.100 parole, di cui 29.558 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 10 pianeti hanno i loro moduli: 180 moduli di 24 tipi, 225.243 parole, di cui 32.894 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -14,6 +14,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
 | 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.003 | 13% | 56 | 705 |
+| 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.143 | 15% | 55 | 700 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -231,6 +232,33 @@ Concetti: composizione di moti; indipendenza dei moti orizzontale e verticale; l
 | 16 | Lanci nel mondo vivente | Ponte fra discipline | Applica | 35 | 1277 | 98 | Foresta pietrificata di Noral |
 | 17 | Record su un altro mondo | Scienza e società | Approfondisci | 40 | 1276 | 126 | Campo Tisha dei Notal |
 | 18 | Problemi di traiettorie su F-05 | Banca di problemi | Applica | 90 | 623 | 555 | base delle stazioni |
+
+## 31. Forze e leggi di Newton
+
+*Su un pianeta torrido e quasi senz'aria, dove la colonia vive sotto cupole sigillate e ogni rover è una piccola astronave, spingere, tirare, frenare e sollevare sono gesti da calcolare: la colonia impara a riconoscere le forze, a disegnarle su un corpo isolato e a prevedere come cambierà il suo moto.* Pianeta F-06, area «Forze ed energia». Voci: Yusuf Demir, capo dell'officina dei rover, che prima di ogni riparazione disegna su una lavagna le forze in gioco; Hanna Kowalczyk, fisioterapista della colonia, che studia le forze che il corpo umano sopporta e produce; Léo Marchand, ragazzo della scuola che costruisce carrelli, molle e lanciatori ad aria compressa; il registro dell'officina, dove ogni prova di carico è annotata con le sue forze.
+
+Concetti: forza come interazione; forza come vettore e risultante; primo principio e inerzia; sistemi di riferimento inerziali; secondo principio della dinamica; massa inerziale; peso e massa; terzo principio e coppie di interazione; diagramma di corpo libero; forza normale; attrito statico e dinamico; tensione di fili e funi; forza elastica e legge di Hooke; resistenza del mezzo; piano inclinato con attrito; sistemi di corpi collegati; peso apparente; strategia per risolvere un problema di dinamica; limiti del modello newtoniano.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cos'è una forza | Capitolo di campo | Base | 45 | 1891 | 135 | Rada Liriva |
+| 02 | La seconda legge in officina | Capitolo di campo | Applica | 50 | 1801 | 141 | Avamposto Moel |
+| 03 | Azione e reazione | Capitolo di campo | Approfondisci | 55 | 1624 | 102 | Osservatorio Isora |
+| 04 | L'attrito della sabbia | Esperimento sul campo | Applica | 40 | 1284 | 61 | Barcane di Velter |
+| 05 | Una molla e qualche massa | Laboratorio rapido | Base | 30 | 1087 | 116 | Cippo di Fengi |
+| 06 | Quanto spinge | Stima di Fermi | Applica | 30 | 1087 | 88 | Meteorite di Zaler |
+| 07 | Le forze interne si cancellano | Dimostrazione | Approfondisci | 40 | 1057 | 110 | Arco di Zacor |
+| 08 | Il cavo spezzato | Errore del colono | Base | 25 | 1022 | 148 | Relitto Arca |
+| 09 | Da Aristotele a Newton | Storia di una scoperta | Base | 25 | 1267 | 173 | Campo della prima spedizione |
+| 10 | Il dinamometro e la cella di carico | Biografia di uno strumento | Applica | 30 | 1123 | 170 | Trivella di Beal |
+| 11 | Il carretto che tira indietro | Dialogo | Applica | 30 | 1053 | 186 | Faro Marora |
+| 12 | La bilancia nella gabbia | Lettura di dati | Applica | 35 | 1207 | 199 | Miniera Raora |
+| 13 | Calare un rover nel cratere | Caso della colonia | Applica | 40 | 1030 | 138 | Cratere Norrin |
+| 14 | Dove Newton smette di bastare | Modello e limiti | Approfondisci | 40 | 1250 | 113 | Sonda Vapa |
+| 15 | La dinamica su un foglio | Sintesi | Base | 20 | 967 | 242 | base delle stazioni |
+| 16 | Le forze dentro il corpo | Ponte fra discipline | Applica | 35 | 1247 | 144 | Serre di Neca |
+| 17 | La cintura di sicurezza | Scienza e società | Approfondisci | 40 | 1147 | 167 | Avamposto Tenpa |
+| 18 | Problemi di dinamica su F-06 | Banca di problemi | Applica | 90 | 999 | 903 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 

@@ -4990,6 +4990,630 @@
     }
    ]
   },
+  "physics-06": {
+   "indice": 30,
+   "titolo": "Forze e leggi di Newton",
+   "area": "Forze ed energia",
+   "pianeta": "F-06",
+   "colonia": "Rada Liriva",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta torrido e quasi senz'aria, dove la colonia vive sotto cupole sigillate e ogni rover è una piccola astronave, spingere, tirare, frenare e sollevare sono gesti da calcolare: la colonia impara a riconoscere le forze, a disegnarle su un corpo isolato e a prevedere come cambierà il suo moto.",
+    "filo": [
+     "La colonia Rada Liriva è un avamposto sigillato, costruito su un altopiano di roccia ai margini di un deserto di dune. Il pianeta orbita vicinissimo alla sua stella, una nana rossa, e la superficie arriva in media a 52 gradi; l'atmosfera è sottile, con una pressione di pochi centesimi di quella terrestre, e nessuno esce senza tuta. La gravità vale 9,16 metri al secondo quadrato, poco meno di quella della Terra, e il giorno dura circa 24,5 ore. Nelle notti di attività della stella, il cielo si accende di aurore.",
+     "I moduli di questo pianeta passano dalla descrizione del moto alle sue cause. Introducono la forza come interazione fra corpi e come vettore, il principio d'inerzia e i riferimenti inerziali, il secondo principio, che lega la forza risultante all'accelerazione attraverso la massa, e il terzo, secondo cui le forze nascono sempre a coppie. Insegnano a disegnare il diagramma delle forze su un corpo isolato e a riconoscere le forze più comuni: il peso, la reazione dei vincoli, l'attrito, la tensione delle funi, la forza delle molle, la resistenza dell'aria.",
+     "Alcuni moduli raccontano come si è passati dall'idea antica che ogni moto richieda un motore all'inerzia di Galileo e di Newton, e come è nato lo strumento che misura le forze; altri seguono la colonia mentre misura l'attrito della sabbia, tara un dinamometro, rimorchia un rover in salita e discute se rendere obbligatorie le cinture di sicurezza. Il percorso termina con una banca di problemi divisa in tre livelli."
+    ]
+   },
+   "parole": 22143,
+   "autovalutazione": 3336,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-06/01-che-cos-e-una-forza.md",
+     "titolo": "Che cos'è una forza",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1891,
+     "autovalutazione": 135,
+     "esercizi": 2,
+     "sezioni": [
+      "carrello",
+      "interazione",
+      "effetti",
+      "vettore",
+      "inerzia",
+      "inerziali",
+      "peso",
+      "fondamentali",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Liriva"
+     },
+     "concetti": [
+      "forza come interazione",
+      "forza come vettore e risultante",
+      "primo principio e inerzia",
+      "sistemi di riferimento inerziali",
+      "peso e massa",
+      "massa inerziale"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-06/02-la-seconda-legge-in-officina.md",
+     "titolo": "La seconda legge in officina",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1801,
+     "autovalutazione": 141,
+     "esercizi": 2,
+     "sezioni": [
+      "prova",
+      "secondo",
+      "massa",
+      "diagramma",
+      "numeri",
+      "normale",
+      "attrito",
+      "bilance",
+      "cassone",
+      "strategia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Avamposto Moel"
+     },
+     "concetti": [
+      "secondo principio della dinamica",
+      "massa inerziale",
+      "forza come vettore e risultante",
+      "diagramma di corpo libero",
+      "forza normale",
+      "attrito statico e dinamico",
+      "tensione di fili e funi",
+      "peso e massa",
+      "strategia per risolvere un problema di dinamica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-06/03-azione-e-reazione.md",
+     "titolo": "Azione e reazione",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1624,
+     "autovalutazione": 102,
+     "esercizi": 2,
+     "sezioni": [
+      "pattini",
+      "principio",
+      "masse",
+      "false-coppie",
+      "camminare",
+      "rimorchio",
+      "quantita",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Osservatorio Isora"
+     },
+     "concetti": [
+      "terzo principio e coppie di interazione",
+      "sistemi di corpi collegati",
+      "tensione di fili e funi",
+      "diagramma di corpo libero",
+      "secondo principio della dinamica",
+      "forza come interazione",
+      "attrito statico e dinamico"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-06/04-l-attrito-della-sabbia.md",
+     "titolo": "L'attrito della sabbia",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1284,
+     "autovalutazione": 61,
+     "esercizi": 2,
+     "sezioni": [
+      "perche",
+      "materiale",
+      "tirare",
+      "peso",
+      "inclinare",
+      "roccia",
+      "storia",
+      "yusuf",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Barcane di Velter"
+     },
+     "concetti": [
+      "attrito statico e dinamico",
+      "forza normale",
+      "diagramma di corpo libero",
+      "piano inclinato con attrito",
+      "secondo principio della dinamica",
+      "peso e massa"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-06/05-una-molla-e-qualche-massa.md",
+     "titolo": "Una molla e qualche massa",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1087,
+     "autovalutazione": 116,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "hooke",
+      "procedura",
+      "risultati",
+      "dinamometro",
+      "combinazioni",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Cippo di Fengi"
+     },
+     "concetti": [
+      "forza elastica e legge di Hooke",
+      "peso e massa",
+      "forza come interazione",
+      "diagramma di corpo libero",
+      "secondo principio della dinamica"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-06/06-quanto-spinge.md",
+     "titolo": "Quanto spinge",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1087,
+     "autovalutazione": 88,
+     "esercizi": 2,
+     "sezioni": [
+      "meteorite",
+      "urto",
+      "vento",
+      "quotidiane",
+      "navetta",
+      "minuscole",
+      "gigantesche",
+      "scala",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 30,
+      "name": "Meteorite di Zaler"
+     },
+     "concetti": [
+      "secondo principio della dinamica",
+      "forza come interazione",
+      "resistenza del mezzo",
+      "peso e massa",
+      "forza come vettore e risultante"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-06/07-le-forze-interne-si-cancellano.md",
+     "titolo": "Le forze interne si cancellano",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1057,
+     "autovalutazione": 110,
+     "esercizi": 2,
+     "sezioni": [
+      "carrucola",
+      "enunciato",
+      "dimostrazione",
+      "atwood",
+      "limiti",
+      "inclinato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Zacor"
+     },
+     "concetti": [
+      "sistemi di corpi collegati",
+      "terzo principio e coppie di interazione",
+      "secondo principio della dinamica",
+      "tensione di fili e funi",
+      "diagramma di corpo libero",
+      "piano inclinato con attrito"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-06/08-il-cavo-spezzato.md",
+     "titolo": "Il cavo spezzato",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1022,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "fatto",
+      "errore",
+      "perche",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Relitto Arca"
+     },
+     "concetti": [
+      "piano inclinato con attrito",
+      "diagramma di corpo libero",
+      "peso e massa",
+      "tensione di fili e funi",
+      "strategia per risolvere un problema di dinamica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-06/09-da-aristotele-a-newton.md",
+     "titolo": "Da Aristotele a Newton",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1267,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "rotaia",
+      "aristotele",
+      "impeto",
+      "galileo",
+      "newton",
+      "perche",
+      "prova",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "primo principio e inerzia",
+      "forza come interazione",
+      "attrito statico e dinamico",
+      "sistemi di riferimento inerziali"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-06/10-il-dinamometro-e-la-cella-di-carico.md",
+     "titolo": "Il dinamometro e la cella di carico",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1123,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "cassa",
+      "hooke",
+      "pianeta",
+      "estensimetro",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Trivella di Beal"
+     },
+     "concetti": [
+      "forza elastica e legge di Hooke",
+      "peso e massa",
+      "forza come vettore e risultante",
+      "massa inerziale"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-06/11-il-carretto-che-tira-indietro.md",
+     "titolo": "Il carretto che tira indietro",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1053,
+     "autovalutazione": 186,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "dopo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Faro Marora"
+     },
+     "concetti": [
+      "terzo principio e coppie di interazione",
+      "diagramma di corpo libero",
+      "attrito statico e dinamico",
+      "secondo principio della dinamica",
+      "tensione di fili e funi"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-06/12-la-bilancia-nella-gabbia.md",
+     "titolo": "La bilancia nella gabbia",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1207,
+     "autovalutazione": 199,
+     "esercizi": 3,
+     "sezioni": [
+      "collaudo",
+      "dati",
+      "accelerazione",
+      "profondita",
+      "minatore",
+      "accelerometro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Miniera Raora"
+     },
+     "concetti": [
+      "peso apparente",
+      "secondo principio della dinamica",
+      "forza normale",
+      "peso e massa",
+      "sistemi di riferimento inerziali"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-06/13-calare-un-rover-nel-cratere.md",
+     "titolo": "Calare un rover nel cratere",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1030,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "modello",
+      "libere",
+      "bloccate",
+      "decisione",
+      "cedimento",
+      "domande"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Cratere Norrin"
+     },
+     "concetti": [
+      "piano inclinato con attrito",
+      "tensione di fili e funi",
+      "attrito statico e dinamico",
+      "diagramma di corpo libero",
+      "strategia per risolvere un problema di dinamica",
+      "secondo principio della dinamica"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-06/14-dove-newton-smette-di-bastare.md",
+     "titolo": "Dove Newton smette di bastare",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1250,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "velocita",
+      "piccolo",
+      "riferimenti",
+      "gravita",
+      "terzo",
+      "resta"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Sonda Vapa"
+     },
+     "concetti": [
+      "limiti del modello newtoniano",
+      "sistemi di riferimento inerziali",
+      "terzo principio e coppie di interazione",
+      "secondo principio della dinamica",
+      "massa inerziale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-06/15-la-dinamica-su-un-foglio.md",
+     "titolo": "La dinamica su un foglio",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 967,
+     "autovalutazione": 242,
+     "esercizi": 3,
+     "sezioni": [
+      "foglio",
+      "leggi",
+      "forze",
+      "metodo",
+      "errori",
+      "numeri",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "forza come interazione",
+      "forza come vettore e risultante",
+      "primo principio e inerzia",
+      "secondo principio della dinamica",
+      "terzo principio e coppie di interazione",
+      "peso e massa",
+      "forza normale",
+      "attrito statico e dinamico",
+      "tensione di fili e funi",
+      "forza elastica e legge di Hooke",
+      "diagramma di corpo libero",
+      "strategia per risolvere un problema di dinamica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-06/16-le-forze-dentro-il-corpo.md",
+     "titolo": "Le forze dentro il corpo",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1247,
+     "autovalutazione": 144,
+     "esercizi": 2,
+     "sezioni": [
+      "serre",
+      "reazione",
+      "corsa",
+      "anca",
+      "salto",
+      "consiglio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Serre di Neca"
+     },
+     "concetti": [
+      "secondo principio della dinamica",
+      "terzo principio e coppie di interazione",
+      "forza normale",
+      "peso e massa",
+      "peso apparente",
+      "diagramma di corpo libero"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-06/17-la-cintura-di-sicurezza.md",
+     "titolo": "La cintura di sicurezza",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1147,
+     "autovalutazione": 167,
+     "esercizi": 2,
+     "sezioni": [
+      "autorimessa",
+      "urto",
+      "bohlin",
+      "leggi",
+      "dibattito",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Tenpa"
+     },
+     "concetti": [
+      "primo principio e inerzia",
+      "secondo principio della dinamica",
+      "forza come interazione",
+      "peso apparente",
+      "tensione di fili e funi"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-06/18-problemi.md",
+     "titolo": "Problemi di dinamica su F-06",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 999,
+     "autovalutazione": 903,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "peso e massa",
+      "forza come vettore e risultante",
+      "secondo principio della dinamica",
+      "forza elastica e legge di Hooke",
+      "attrito statico e dinamico",
+      "peso apparente",
+      "piano inclinato con attrito",
+      "tensione di fili e funi",
+      "sistemi di corpi collegati",
+      "resistenza del mezzo",
+      "diagramma di corpo libero",
+      "strategia per risolvere un problema di dinamica"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",
