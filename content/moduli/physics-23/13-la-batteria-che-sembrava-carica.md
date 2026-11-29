@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Circuiti e legge di Ohm», paragrafi «L
 ---
 ## La notte lunga {#notte}
 
-L'avamposto Nemo era un rifugio per i convogli diretti alle miniere del nord, a un giorno di rover dal borgo. Viveva di un piccolo campo solare e di un gruppo di batterie agli ioni di litio con una forza elettromotrice di 48 V, sistemato in un vano esterno, addossato al modulo abitativo. Una notte d'inverno, mentre due tecnici vi dormivano in attesa del convoglio, il buio durò quasi quindici ore, e all'alba una delle lune passò davanti alla stella proprio mentre il campo solare cominciava a produrre, lasciandolo quasi al buio per alcuni minuti.
+L'avamposto Riar era un rifugio per i convogli diretti alle miniere del nord, a un giorno di rover dal borgo. Viveva di un piccolo campo solare e di un gruppo di batterie agli ioni di litio con una forza elettromotrice di 48 V, sistemato in un vano esterno, addossato al modulo abitativo. Una notte d'inverno, mentre due tecnici vi dormivano in attesa del convoglio, il buio durò quasi quindici ore, e all'alba una delle lune passò davanti alla stella proprio mentre il campo solare cominciava a produrre, lasciandolo quasi al buio per alcuni minuti.
 
 Per risparmiare energia, il sistema di controllo aveva spento durante la notte il piccolo riscaldatore del vano batterie. Al mattino il pannello del modulo segnava una carica del settanta per cento. Quando il termostato del modulo chiese il riscaldamento e il ventilatore dell'aria si avviò insieme al compressore, l'intero impianto si spense. Il sistema di controllo aveva staccato le batterie: la loro tensione ai morsetti era scesa sotto la soglia di sicurezza di 42 V. I due tecnici si chiusero nelle tute, salirono sul rover e raggiunsero il borgo. L'avamposto non fu più riaperto.
 
@@ -41,15 +41,15 @@ Quattro volt sotto la soglia: il sistema di controllo, che interpreta una tensio
 
 ## La potenza che manca {#potenza}
 
-Il caso si legge anche in termini di potenza. Un generatore con forza elettromotrice $\mathcal{E}$ e resistenza interna $r$ può dare al più $\mathcal{E}^2/4r$, quando il carico ha la stessa resistenza del generatore. A temperatura ambiente il gruppo di Nemo poteva quindi dare in teoria più di undici kilowatt; a −30 gradi soltanto 2,3 kW. Nei 40 A dell'avvio, inoltre, la batteria fredda dissipava dentro di sé $rI^2 = 400$ W, una perdita che di giorno l'avrebbe scaldata e aiutata, ma che non ebbe il tempo di farlo prima del distacco.
+Il caso si legge anche in termini di potenza. Un generatore con forza elettromotrice $\mathcal{E}$ e resistenza interna $r$ può dare al più $\mathcal{E}^2/4r$, quando il carico ha la stessa resistenza del generatore. A temperatura ambiente il gruppo di Riar poteva quindi dare in teoria più di undici kilowatt; a −30 gradi soltanto 2,3 kW. Nei 40 A dell'avvio, inoltre, la batteria fredda dissipava dentro di sé $rI^2 = 400$ W, una perdita che di giorno l'avrebbe scaldata e aiutata, ma che non ebbe il tempo di farlo prima del distacco.
 
 ## Il circolo vizioso {#circolo}
 
-Aigerim ricostruisce anche la sequenza che portò al freddo. La decisione di spegnere il riscaldatore del vano, presa da un programma di risparmio energetico, aveva una logica: il riscaldatore consumava 150 W, e nella lunga notte invernale ogni wattora contava. Ma una batteria fredda può dare meno potenza, e quindi diventa meno capace di alimentare proprio il riscaldamento che la terrebbe calda. Il programma valutava l'energia residua, e trascurava la potenza disponibile. A Nemo mancava il secondo numero.
+Aigerim ricostruisce anche la sequenza che portò al freddo. La decisione di spegnere il riscaldatore del vano, presa da un programma di risparmio energetico, aveva una logica: il riscaldatore consumava 150 W, e nella lunga notte invernale ogni wattora contava. Ma una batteria fredda può dare meno potenza, e quindi diventa meno capace di alimentare proprio il riscaldamento che la terrebbe calda. Il programma valutava l'energia residua, e trascurava la potenza disponibile. A Riar mancava il secondo numero.
 
 ## Scaldare la batteria con la sua corrente {#preriscaldo}
 
-Nella ricostruzione di Aigerim c'è anche una soluzione che a Nemo nessuno aveva provato. Una batteria fredda ha una resistenza interna alta, e ogni corrente che la attraversa vi dissipa la potenza $rI^2$. Quella perdita, che di solito si cerca di ridurre, al freddo diventa utile: una corrente moderata, prelevata per qualche decina di minuti da un carico che la batteria sostiene senza scendere sotto la soglia, la scalda dall'interno in modo uniforme. Con 20 A e 0,25 Ω la batteria di Nemo avrebbe dissipato al suo interno 100 W, restando a 43 V ai morsetti, sopra la soglia; man mano che si scaldava, la sua resistenza interna sarebbe calata, e la corrente disponibile sarebbe cresciuta. Molti veicoli elettrici terrestri usano strategie simili prima di una ricarica rapida nelle giornate d'inverno. Su {{pianeta}}, dove le notti d'inverno sono lunghe e gelide, il sistema di controllo degli avamposti esegue oggi questo preriscaldo ogni mattina, prima di avviare i carichi grandi.
+Nella ricostruzione di Aigerim c'è anche una soluzione che a Riar nessuno aveva provato. Una batteria fredda ha una resistenza interna alta, e ogni corrente che la attraversa vi dissipa la potenza $rI^2$. Quella perdita, che di solito si cerca di ridurre, al freddo diventa utile: una corrente moderata, prelevata per qualche decina di minuti da un carico che la batteria sostiene senza scendere sotto la soglia, la scalda dall'interno in modo uniforme. Con 20 A e 0,25 Ω la batteria di Riar avrebbe dissipato al suo interno 100 W, restando a 43 V ai morsetti, sopra la soglia; man mano che si scaldava, la sua resistenza interna sarebbe calata, e la corrente disponibile sarebbe cresciuta. Molti veicoli elettrici terrestri usano strategie simili prima di una ricarica rapida nelle giornate d'inverno. Su {{pianeta}}, dove le notti d'inverno sono lunghe e gelide, il sistema di controllo degli avamposti esegue oggi questo preriscaldo ogni mattina, prima di avviare i carichi grandi.
 
 ::: esercizio Il preriscaldo [medio]
 Una batteria con $\mathcal{E} = 48$ V e $r = 0{,}25$ Ω deve restare sopra 42 V. Quale corrente massima può erogare, e quale potenza dissipa al suo interno con quella corrente?
@@ -63,12 +63,12 @@ Il rapporto di Aigerim portò a tre cambiamenti nelle regole della rete, ancora 
 
 ## Riassunto {#riassunto}
 
-La tensione ai morsetti di una batteria è la forza elettromotrice meno la caduta sulla resistenza interna, $\mathcal{E} - rI$. Lo stato di carica fissa la forza elettromotrice e l'energia disponibile; la resistenza interna, che nelle celle agli ioni di litio cresce di diverse volte al freddo, limita la corrente e la potenza. All'avamposto Nemo una batteria fredda con il settanta per cento di carica, chiamata a dare 40 A, scese sotto la soglia di distacco. La potenza massima di un generatore vale $\mathcal{E}^2/4r$, e cala quando la resistenza interna cresce.
+La tensione ai morsetti di una batteria è la forza elettromotrice meno la caduta sulla resistenza interna, $\mathcal{E} - rI$. Lo stato di carica fissa la forza elettromotrice e l'energia disponibile; la resistenza interna, che nelle celle agli ioni di litio cresce di diverse volte al freddo, limita la corrente e la potenza. All'avamposto Riar una batteria fredda con il settanta per cento di carica, chiamata a dare 40 A, scese sotto la soglia di distacco. La potenza massima di un generatore vale $\mathcal{E}^2/4r$, e cala quando la resistenza interna cresce.
 
 ## Domande di controllo {#controllo}
 
 ::: esercizio La soglia [base]
-Con quale resistenza interna la batteria di Nemo avrebbe dato 40 A restando esattamente a 42 V?
+Con quale resistenza interna la batteria di Riar avrebbe dato 40 A restando esattamente a 42 V?
 >>> soluzione
 $r = (48 - 42)/40 = 0{,}15$ Ω.
 :::

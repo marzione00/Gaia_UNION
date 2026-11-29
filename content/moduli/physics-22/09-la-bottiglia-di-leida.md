@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Potenziale ed energia elettrica», parag
 ---
 ## Il vetro dell'osservatorio {#vetro}
 
-L'osservatorio Tolo è una cupola sfondata in cima a una collina di cenere, abbandonata quando la colonia ne costruì uno nuovo più vicino alla città. Fra gli strumenti rimasti, Elisa Lombardi trova un oggetto estraneo all'astronomia, un barattolo di vetro spesso, foderato dentro e fuori da un foglio di stagno fino a due terzi dell'altezza, con un'asta di ottone che esce dal tappo e termina con una pallina. Qualcuno della prima spedizione l'aveva costruito per le lezioni. È una bottiglia di Leida, il primo condensatore della storia, e la sua storia comincia con una scossa.
+L'osservatorio Lito è una cupola sfondata in cima a una collina di cenere, abbandonata quando la colonia ne costruì uno nuovo più vicino alla città. Fra gli strumenti rimasti, Elisa Lombardi trova un oggetto estraneo all'astronomia, un barattolo di vetro spesso, foderato dentro e fuori da un foglio di stagno fino a due terzi dell'altezza, con un'asta di ottone che esce dal tappo e termina con una pallina. Qualcuno della prima spedizione l'aveva costruito per le lezioni. È una bottiglia di Leida, il primo condensatore della storia, e la sua storia comincia con una scossa.
 
 ## Le macchine a strofinio {#macchine}
 

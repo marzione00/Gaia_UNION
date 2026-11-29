@@ -15,7 +15,7 @@ c-kb: 1.381e-23*T*ln(2)*1e15*1e6
 ---
 ## Il compressore fermo {#compressore}
 
-La Miniera Loca fu la prima miniera di {{colonia}}, chiusa quando la vena di sale si esaurì. Nella sua galleria principale, depressurizzata da anni, resta un vecchio compressore a pistoni, coperto di polvere fine. Fatou Ndiaye vi entra in tuta con Paloma Reyes, che deve recuperarne le valvole, e davanti alla macchina ferma le pone una domanda che la incuriosisce da quando ha studiato Carnot: se il ciclo di Carnot è il migliore possibile, perché nessuno lo costruisce?
+La Miniera Mora fu la prima miniera di {{colonia}}, chiusa quando la vena di sale si esaurì. Nella sua galleria principale, depressurizzata da anni, resta un vecchio compressore a pistoni, coperto di polvere fine. Fatou Ndiaye vi entra in tuta con Paloma Reyes, che deve recuperarne le valvole, e davanti alla macchina ferma le pone una domanda che la incuriosisce da quando ha studiato Carnot: se il ciclo di Carnot è il migliore possibile, perché nessuno lo costruisce?
 
 Paloma risponde che i principi della termodinamica sono esatti, ma alcune delle idealizzazioni che li accompagnano hanno confini precisi. Ne elenca alcuni, dal più pratico al più profondo.
 

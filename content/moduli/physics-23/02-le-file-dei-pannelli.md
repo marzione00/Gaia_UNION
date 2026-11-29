@@ -9,9 +9,9 @@ luogo: sito:avamposto
 concetti: resistori in serie e in parallelo; partitore di tensione; leggi di Kirchhoff; forza elettromotrice e resistenza interna; potenza ed effetto Joule; legge di Ohm e resistenza
 fonti: Libro della galassia, capitolo «Circuiti e legge di Ohm», paragrafi «Resistori in serie e in parallelo» e «Le leggi di Kirchhoff»
 ---
-## I campi di Duri {#campi}
+## I campi di Tendu {#campi}
 
-L'avamposto Duri sorge al centro dei campi solari della colonia, file e file di pannelli scuri inclinati verso la stella, che dalla pianura sembrano un lago immobile. Ignacio Valdivia, l'ingegnere che li ha progettati, accompagna Pietro Sartori lungo una delle file. Ogni pannello, alla luce piena, dà fra i suoi morsetti una quarantina di volt e può erogare circa otto ampere. La rete di {{colonia}}, però, lavora a tensioni più alte, e le batterie dell'avamposto chiedono correnti di centinaia di ampere. Il problema di Ignacio è combinare tanti generatori piccoli in uno grande, e la risposta sta nei due modi elementari di collegare i componenti di un circuito.
+L'avamposto Tendu sorge al centro dei campi solari della colonia, file e file di pannelli scuri inclinati verso la stella, che dalla pianura sembrano un lago immobile. Ignacio Valdivia, l'ingegnere che li ha progettati, accompagna Pietro Sartori lungo una delle file. Ogni pannello, alla luce piena, dà fra i suoi morsetti una quarantina di volt e può erogare circa otto ampere. La rete di {{colonia}}, però, lavora a tensioni più alte, e le batterie dell'avamposto chiedono correnti di centinaia di ampere. Il problema di Ignacio è combinare tanti generatori piccoli in uno grande, e la risposta sta nei due modi elementari di collegare i componenti di un circuito.
 
 ## In serie {#serie}
 
@@ -49,7 +49,7 @@ Una batteria reale ha anche una resistenza interna $r$, dovuta agli elettrodi e 
 
 $$V = \mathcal{E} - rI.$$
 
-Il gruppo di batterie di Duri ha una forza elettromotrice di 48 V e una resistenza interna di 0,05 Ω. A vuoto i morsetti segnano 48 V; quando il compressore dell'impianto della regolite assorbe 100 A, scendono a 43 V, e dentro le batterie si dissipano $rI^2 = 500$ W, che le scaldano. Ignacio sottolinea che in un ambiente a {{Tc|0}} gradi quel calore è benvenuto, ma la resistenza interna di molte batterie cresce al freddo, e con essa la caduta di tensione.
+Il gruppo di batterie di Tendu ha una forza elettromotrice di 48 V e una resistenza interna di 0,05 Ω. A vuoto i morsetti segnano 48 V; quando il compressore dell'impianto della regolite assorbe 100 A, scendono a 43 V, e dentro le batterie si dissipano $rI^2 = 500$ W, che le scaldano. Ignacio sottolinea che in un ambiente a {{Tc|0}} gradi quel calore è benvenuto, ma la resistenza interna di molte batterie cresce al freddo, e con essa la caduta di tensione.
 
 ## Il carico che prende di più {#massima}
 

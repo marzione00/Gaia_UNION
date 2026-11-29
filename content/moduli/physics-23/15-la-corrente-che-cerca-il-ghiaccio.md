@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Circuiti e legge di Ohm», paragrafi «C
 ---
 ## L'affioramento {#affioramento}
 
-La vena di Siller è una striscia di roccia chiara che taglia un affioramento di basalto scuro, a qualche chilometro dal borgo. I geologi della colonia sospettano che sotto la regolite circostante ci sia ghiaccio, e il ghiaccio, per un borgo che oggi estrae l'acqua dai minerali idrati della regolite con molta energia, varrebbe più di qualunque metallo. Scavare pozzi di prova costa giorni di lavoro; Ignacio Valdivia propone invece di interrogare il sottosuolo con la corrente. Con Pietro Sartori stende sulla regolite un cavo lungo cento metri, con elettrodi d'acciaio piantati a intervalli regolari.
+La vena di Terpe è una striscia di roccia chiara che taglia un affioramento di basalto scuro, a qualche chilometro dal borgo. I geologi della colonia sospettano che sotto la regolite circostante ci sia ghiaccio, e il ghiaccio, per un borgo che oggi estrae l'acqua dai minerali idrati della regolite con molta energia, varrebbe più di qualunque metallo. Scavare pozzi di prova costa giorni di lavoro; Ignacio Valdivia propone invece di interrogare il sottosuolo con la corrente. Con Pietro Sartori stende sulla regolite un cavo lungo cento metri, con elettrodi d'acciaio piantati a intervalli regolari.
 
 ## La resistività come firma {#firma}
 

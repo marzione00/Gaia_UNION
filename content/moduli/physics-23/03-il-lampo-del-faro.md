@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Circuiti e legge di Ohm», paragrafo «C
 ---
 ## La lanterna sulle dune {#lanterna}
 
-Il faro Pari fu costruito dalla prima spedizione su una cresta di dune, per guidare i rover che tornavano al campo nelle notti senza lune. Da anni è spento. Aigerim Nurlanova vuole rimetterlo in funzione come segnale per le navette di {{colonia}} che scendono sulle piattaforme d'atterraggio, e porta con sé Pietro Sartori per studiare il circuito della lanterna. È un circuito semplice, e per questo istruttivo: un alimentatore a 400 V, un resistore da 100 kΩ, un condensatore da 22 µF e una lampada a scarica nel gas, che resta spenta finché la tensione ai suoi capi non arriva a 300 V, poi si accende di colpo, scarica il condensatore in un lampo e si spegne di nuovo.
+Il faro Topa fu costruito dalla prima spedizione su una cresta di dune, per guidare i rover che tornavano al campo nelle notti senza lune. Da anni è spento. Aigerim Nurlanova vuole rimetterlo in funzione come segnale per le navette di {{colonia}} che scendono sulle piattaforme d'atterraggio, e porta con sé Pietro Sartori per studiare il circuito della lanterna. È un circuito semplice, e per questo istruttivo: un alimentatore a 400 V, un resistore da 100 kΩ, un condensatore da 22 µF e una lampada a scarica nel gas, che resta spenta finché la tensione ai suoi capi non arriva a 300 V, poi si accende di colpo, scarica il condensatore in un lampo e si spegne di nuovo.
 
 ## Il condensatore che si carica {#carica}
 

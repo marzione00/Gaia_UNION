@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Circuiti e legge di Ohm», paragrafi «P
 ---
 ## La scena {#scena}
 
-Le serre di Marva furono chiuse anni fa, quando il borgo costruì le cupole più grandi di Armo, e da allora sono depressurizzate e gelide come la pianura. Sotto i bancali vuoti restano però i tappeti riscaldanti che tenevano tiepido il terreno delle colture, lunghi fili isolati disposti a serpentina. Ingvild Haugen è venuta a recuperarli per costruire nuovi riscaldatori per le tute, e Pietro Sartori, che ha passato la notte precedente a lavorare all'aperto con le dita intorpidite, ha una richiesta precisa.
+Le serre di Marva furono chiuse anni fa, quando il borgo costruì le cupole più grandi di Paora, e da allora sono depressurizzate e gelide come la pianura. Sotto i bancali vuoti restano però i tappeti riscaldanti che tenevano tiepido il terreno delle colture, lunghi fili isolati disposti a serpentina. Ingvild Haugen è venuta a recuperarli per costruire nuovi riscaldatori per le tute, e Pietro Sartori, che ha passato la notte precedente a lavorare all'aperto con le dita intorpidite, ha una richiesta precisa.
 
 ## Il dialogo {#dialogo}
 

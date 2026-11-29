@@ -33,7 +33,7 @@ c-co2p: 100*co2
 ---
 ## Il registratore del faro {#faro}
 
-Il Faro Duar è una torre di metallo sulla punta di un promontorio, costruita dalla prima spedizione per guidare le navette verso la costa e abbandonata quando la colonia installò i radiofari. Alla base della torre la spedizione aveva lasciato un piccolo registratore meteorologico, alimentato da un pannello solare, che ha continuato a misurare la pressione dell'aria ogni ora per anni. Mateo Iturriaga ne ha recuperato la memoria e ne ha estratto le medie giornaliere di tre anni del pianeta.
+Il Faro Neel è una torre di metallo sulla punta di un promontorio, costruita dalla prima spedizione per guidare le navette verso la costa e abbandonata quando la colonia installò i radiofari. Alla base della torre la spedizione aveva lasciato un piccolo registratore meteorologico, alimentato da un pannello solare, che ha continuato a misurare la pressione dell'aria ogni ora per anni. Mateo Iturriaga ne ha recuperato la memoria e ne ha estratto le medie giornaliere di tre anni del pianeta.
 
 Un anno del pianeta dura {{year|0}} giorni terrestri, circa {{sol|0}} giorni locali. Mateo ha mediato i tre anni, giorno per giorno, e ha ottenuto la curva tipica di un anno. La tabella ne riporta un valore ogni quattro giorni terrestri.
 

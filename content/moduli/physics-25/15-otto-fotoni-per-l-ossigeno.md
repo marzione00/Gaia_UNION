@@ -1,7 +1,7 @@
 ---
 id: m15
 titolo: Otto fotoni per l'ossigeno
-sottotitolo: Ponte fra fisica e biologia nelle serre di Tenne, dove le lampade di coltivazione si misurano in fotoni invece che in watt, per seguire i fotoni assorbiti dalla clorofilla fino alla molecola d'ossigeno che ne richiede almeno otto, calcolare il rendimento della fotosintesi e scoprire che anche l'occhio adattato al buio è un contatore di fotoni, capace di rispondere a un singolo quanto
+sottotitolo: Ponte fra fisica e biologia nelle serre di Armar, dove le lampade di coltivazione si misurano in fotoni invece che in watt, per seguire i fotoni assorbiti dalla clorofilla fino alla molecola d'ossigeno che ne richiede almeno otto, calcolare il rendimento della fotosintesi e scoprire che anche l'occhio adattato al buio è un contatore di fotoni, capace di rispondere a un singolo quanto
 tipo: ponte
 livello: approfondisci
 minuti: 35
@@ -12,7 +12,7 @@ c-pf: round(flux*20)*100
 ---
 ## Le lampade misurate in fotoni {#lampade}
 
-Nelle serre di Tenne le insalate, i fagioli e le patate di {{colonia}} crescono sotto pannelli di diodi rossi e blu. Sul quadro di controllo, accanto alla potenza elettrica, ogni pannello ha un secondo numero: le micromoli di fotoni che arrivano ogni secondo su un metro quadrato di foglie. Ottavia Carrara chiede al tecnico delle serre perché si contino i fotoni invece dei watt. La risposta la porta nel cuore della fotosintesi.
+Nelle serre di Armar le insalate, i fagioli e le patate di {{colonia}} crescono sotto pannelli di diodi rossi e blu. Sul quadro di controllo, accanto alla potenza elettrica, ogni pannello ha un secondo numero: le micromoli di fotoni che arrivano ogni secondo su un metro quadrato di foglie. Ottavia Carrara chiede al tecnico delle serre perché si contino i fotoni invece dei watt. La risposta la porta nel cuore della fotosintesi.
 
 ## Un fotone, un elettrone {#elettrone}
 

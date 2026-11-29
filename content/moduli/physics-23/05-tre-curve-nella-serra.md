@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Circuiti e legge di Ohm», paragrafi «R
 ---
 ## Il bancone delle lampade {#bancone}
 
-Nelle serre di Armo, sotto le cupole geodetiche coperte di brina all'esterno, le piante crescono alla luce di lunghe barre di diodi luminosi rossi e blu. Pietro Sartori ha avuto il permesso di usare il bancone delle riparazioni per un esperimento: un alimentatore con la tensione regolabile da zero a dodici volt, un amperometro in serie, un voltmetro in parallelo al componente da studiare. Vuole tracciare la curva caratteristica di tre componenti, la relazione fra la tensione ai loro capi e la corrente che li attraversa: un resistore da 47 Ω, la lampadina da 12 V e 5 W di una vecchia torcia e un diodo luminoso rosso smontato da una barra guasta, protetto da un resistore in serie.
+Nelle serre di Paora, sotto le cupole geodetiche coperte di brina all'esterno, le piante crescono alla luce di lunghe barre di diodi luminosi rossi e blu. Pietro Sartori ha avuto il permesso di usare il bancone delle riparazioni per un esperimento: un alimentatore con la tensione regolabile da zero a dodici volt, un amperometro in serie, un voltmetro in parallelo al componente da studiare. Vuole tracciare la curva caratteristica di tre componenti, la relazione fra la tensione ai loro capi e la corrente che li attraversa: un resistore da 47 Ω, la lampadina da 12 V e 5 W di una vecchia torcia e un diodo luminoso rosso smontato da una barra guasta, protetto da un resistore in serie.
 
 ## Il resistore {#resistore}
 
@@ -53,7 +53,7 @@ La curva del diodo spiega perché la barra delle lampade ha un resistore in seri
 
 ## Perché le serre usano i diodi {#efficienza}
 
-Le curve spiegano anche una scelta della colonia. Le prime serre di {{colonia}} erano illuminate con lampade a incandescenza, e le cupole di Armo sono passate ai diodi luminosi. Un filamento a 2500 gradi emette la maggior parte della sua energia come radiazione infrarossa, che le piante non usano per la fotosintesi, e soltanto pochi percento come luce visibile; il resto riscalda la lampada e l'aria intorno. Un diodo, invece, trasforma direttamente in fotoni l'energia che ogni elettrone cede attraversandolo, e un diodo rosso emette quasi soltanto luce rossa, proprio nella banda che la clorofilla assorbe meglio.
+Le curve spiegano anche una scelta della colonia. Le prime serre di {{colonia}} erano illuminate con lampade a incandescenza, e le cupole di Paora sono passate ai diodi luminosi. Un filamento a 2500 gradi emette la maggior parte della sua energia come radiazione infrarossa, che le piante non usano per la fotosintesi, e soltanto pochi percento come luce visibile; il resto riscalda la lampada e l'aria intorno. Un diodo, invece, trasforma direttamente in fotoni l'energia che ogni elettrone cede attraversandolo, e un diodo rosso emette quasi soltanto luce rossa, proprio nella banda che la clorofilla assorbe meglio.
 
 Pietro confronta le due sorgenti con le sue misure. La lampadina, a 12 V, assorbe 5 W e ne trasforma in luce visibile una frazione piccola. Il diodo, a 2,1 V e 26 mA, assorbe circa 55 mW, e i diodi moderni di questo tipo restituiscono come luce una parte rilevante di quella potenza. A parità di luce utile per le piante, le barre di diodi consumano una frazione dell'energia delle vecchie lampade, e scaldano molto meno le cupole: una differenza che conta, in un borgo dove ogni watt va prodotto dal reattore o dai pannelli.
 

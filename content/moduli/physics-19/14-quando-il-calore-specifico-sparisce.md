@@ -18,7 +18,7 @@ c-dtr: 1e-9/(3*8.314*0.010/72.6)*1e6
 ---
 ## Il criostato {#criostato}
 
-L'Osservatorio Oradu è una cupola sventrata su una cresta, dove la prima spedizione montò un piccolo telescopio per osservare le lune e le stelle vicine. Il telescopio era dotato di una camera per l'infrarosso, e i suoi sensori erano chiusi in un criostato, un thermos metallico raffreddato con elio liquido a circa 4 K, poco sopra lo zero assoluto. Lukas Steiner lo trova fra i detriti con Wanjiru Kamau, che vuole recuperarne la pompa a vuoto.
+L'Osservatorio Isel è una cupola sventrata su una cresta, dove la prima spedizione montò un piccolo telescopio per osservare le lune e le stelle vicine. Il telescopio era dotato di una camera per l'infrarosso, e i suoi sensori erano chiusi in un criostato, un thermos metallico raffreddato con elio liquido a circa 4 K, poco sopra lo zero assoluto. Lukas Steiner lo trova fra i detriti con Wanjiru Kamau, che vuole recuperarne la pompa a vuoto.
 
 Lukas si chiede perché tanta fatica per raffreddare un sensore. Wanjiru gli risponde che a quelle temperature i solidi diventano strani, e che proprio quella stranezza rende i sensori sensibili. Per capirla bisogna vedere dove si fermano i modelli usati fin qui.
 

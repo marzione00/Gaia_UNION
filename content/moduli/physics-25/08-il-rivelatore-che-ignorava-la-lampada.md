@@ -1,7 +1,7 @@
 ---
 id: m08
 titolo: Il rivelatore che ignorava la lampada
-sottotitolo: Errore discusso nel relitto di Orava, davanti al rivelatore di fiamma del suo vano motori, sull'idea che una luce più intensa debba strappare a un metallo elettroni più energetici, sulla lampada rossa potentissima che il rivelatore ignora e sulla piccola lampada ultravioletta che lo fa scattare, sull'energia che secondo la fisica classica dovrebbe accumularsi con il tempo e sul ritardo che nessuno ha mai misurato
+sottotitolo: Errore discusso nel relitto di Elmar, davanti al rivelatore di fiamma del suo vano motori, sull'idea che una luce più intensa debba strappare a un metallo elettroni più energetici, sulla lampada rossa potentissima che il rivelatore ignora e sulla piccola lampada ultravioletta che lo fa scattare, sull'energia che secondo la fisica classica dovrebbe accumularsi con il tempo e sul ritardo che nessuno ha mai misurato
 tipo: errore
 livello: base
 minuti: 25
@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Fotoni ed energia quantizzata», paragra
 ---
 ## Il vano motori {#vano}
 
-Il relitto di Orava è un vecchio veicolo da carico che i coloni di {{colonia}} smontano pezzo per pezzo per recuperarne i ricambi. Nel vano motori c'è ancora il rivelatore di fiamma, un piccolo tubo di vetro speciale con dentro un catodo metallico e un anodo, collegato a un circuito che fa scattare l'allarme quando nel tubo passa corrente. Hye-jin Yoon vuole sapere se funziona ancora, e Ottavia Carrara propone di provarlo con la lampada da lavoro più potente del relitto, un faro rosso da cento watt. Lo puntano sul tubo da pochi centimetri. Il rivelatore resta muto.
+Il relitto di Elmar è un vecchio veicolo da carico che i coloni di {{colonia}} smontano pezzo per pezzo per recuperarne i ricambi. Nel vano motori c'è ancora il rivelatore di fiamma, un piccolo tubo di vetro speciale con dentro un catodo metallico e un anodo, collegato a un circuito che fa scattare l'allarme quando nel tubo passa corrente. Hye-jin Yoon vuole sapere se funziona ancora, e Ottavia Carrara propone di provarlo con la lampada da lavoro più potente del relitto, un faro rosso da cento watt. Lo puntano sul tubo da pochi centimetri. Il rivelatore resta muto.
 
 Hye-jin prende allora dalla cassetta degli attrezzi una piccola lampada ultravioletta per controllare le guarnizioni, da pochi watt, e la accende a un metro di distanza. L'allarme scatta subito.
 

@@ -12,7 +12,7 @@ c-cp: 4*pi*8.854e-12*R*1000*1e3
 ---
 ## La treccia fusa {#treccia}
 
-Il faro Pali è una torre di basalto abbandonata da anni sulla costa di un lago salato, a due ore di rover dalla colonia. Dopo l'ultima tempesta Rodrigo Albornoz ci è tornato con Elisa Lombardi: la vecchia treccia di rame che scendeva dalla punta del parafulmine fino al suolo è spezzata a metà altezza, con le estremità annerite e gocce di metallo rappreso sulle pietre. Il registratore della stazione meteorologica ha segnato, alla stessa ora, una scarica con una corrente di picco di circa novantamila ampere.
+Il faro Dupa è una torre di basalto abbandonata da anni sulla costa di un lago salato, a due ore di rover dalla colonia. Dopo l'ultima tempesta Rodrigo Albornoz ci è tornato con Elisa Lombardi: la vecchia treccia di rame che scendeva dalla punta del parafulmine fino al suolo è spezzata a metà altezza, con le estremità annerite e gocce di metallo rappreso sulle pietre. Il registratore della stazione meteorologica ha segnato, alla stessa ora, una scarica con una corrente di picco di circa novantamila ampere.
 
 Elisa vuole sapere quanta energia ci fosse in quel fulmine. Una misura diretta è impossibile, ma una stima dell'ordine di grandezza si può fare con quello che si sa dell'elettrostatica, e conviene farla in due modi indipendenti.
 
@@ -76,7 +76,7 @@ $2 \times 10^6$ V/m: due terzi dei 3 MV/m dell'aria terrestre. Con l'avvicinarsi
 
 ## Il pianeta come conduttore {#pianeta}
 
-Lo stesso modello del condensatore sferico si può applicare al pianeta intero, conduttore di raggio {{R|0}} km. La sua capacità, $4\pi\varepsilon_0 R$, vale circa {{cp|2}} millifarad, poco più di quella della Terra. Un millifarad è una capacità modesta, molto inferiore a quella di un singolo cilindro dell'avamposto Mori: per un corpo isolato la capacità cresce soltanto in proporzione al raggio.
+Lo stesso modello del condensatore sferico si può applicare al pianeta intero, conduttore di raggio {{R|0}} km. La sua capacità, $4\pi\varepsilon_0 R$, vale circa {{cp|2}} millifarad, poco più di quella della Terra. Un millifarad è una capacità modesta, molto inferiore a quella di un singolo cilindro dell'avamposto Solten: per un corpo isolato la capacità cresce soltanto in proporzione al raggio.
 
 ## Riassunto {#riassunto}
 

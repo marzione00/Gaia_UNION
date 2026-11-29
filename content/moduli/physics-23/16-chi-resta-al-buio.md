@@ -54,7 +54,7 @@ Il piano viene pubblicato per esteso sugli schermi di tutti i moduli, con lo sta
 
 Il piano deve funzionare anche quando nessuno è al nodo di comando. Ogni gruppo di carichi è collegato alla rete attraverso un interruttore comandato a distanza, e il sistema di controllo sorveglia due numeri: la potenza che il borgo sta assorbendo e la tensione della rete principale. Se la potenza richiesta supera quella disponibile, le batterie devono fornire la differenza con una corrente maggiore, e per la loro resistenza interna la tensione della rete cala. Quando la tensione scende sotto una prima soglia, il sistema stacca la terza fascia; se continua a scendere, la seconda. Il distacco della prima fascia resta riservato a un operatore, che deve deciderlo di persona.
 
-Aigerim ricorda al consiglio la lezione dell'avamposto Nemo. Una tensione bassa può voler dire che l'energia sta finendo, oppure soltanto che le batterie sono fredde e la loro resistenza interna è cresciuta. Il sistema di controllo del borgo distingue i due casi confrontando la tensione con la corrente erogata, e prima di staccare un carico prova a riscaldare le batterie.
+Aigerim ricorda al consiglio la lezione dell'avamposto Riar. Una tensione bassa può voler dire che l'energia sta finendo, oppure soltanto che le batterie sono fredde e la loro resistenza interna è cresciuta. Il sistema di controllo del borgo distingue i due casi confrontando la tensione con la corrente erogata, e prima di staccare un carico prova a riscaldare le batterie.
 
 ::: esercizio La caduta di tensione [medio]
 Il gruppo di batterie del borgo ha una resistenza interna complessiva di 0,02 Ω e lavora intorno ai 400 V. Di quanto cala la tensione della rete quando le batterie passano da 50 A a 150 A?

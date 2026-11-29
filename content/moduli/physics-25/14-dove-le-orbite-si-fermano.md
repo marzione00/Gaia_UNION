@@ -1,7 +1,7 @@
 ---
 id: m14
 titolo: Dove le orbite si fermano
-sottotitolo: Limiti discussi nelle gallerie abbandonate di Arpa, davanti a un filo a piombo che oscilla nel pozzo principale, sul punto in cui l'idea di traiettoria smette di avere senso, sull'oscillatore armonico quantistico con i suoi livelli equidistanti e la sua energia di punto zero, sui difetti del modello di Bohr e sulla decoerenza che rende classici gli oggetti grandi
+sottotitolo: Limiti discussi nelle gallerie abbandonate di Camar, davanti a un filo a piombo che oscilla nel pozzo principale, sul punto in cui l'idea di traiettoria smette di avere senso, sull'oscillatore armonico quantistico con i suoi livelli equidistanti e la sua energia di punto zero, sui difetti del modello di Bohr e sulla decoerenza che rende classici gli oggetti grandi
 tipo: limiti
 livello: approfondisci
 minuti: 35
@@ -12,7 +12,7 @@ c-pb: 100*2*exp(-0.0827/(8.617e-5*T))
 ---
 ## Il filo a piombo {#filo}
 
-La miniera di Arpa fu chiusa quando {{colonia}} aprì gallerie più vicine e più ricche. Nel pozzo principale pende ancora il filo a piombo dei topografi, un peso d'acciaio di un chilogrammo appeso a un cavo lungo un metro, che le correnti d'aria del pozzo fanno oscillare lentamente. Mireille Fontaine e Ottavia Carrara ci sono scese per recuperare un sismometro. Ottavia osserva il peso e chiede se anche il suo moto, a rigore, sia quantizzato come quello di un elettrone. Mireille risponde di sì, e che proprio quel peso mostra perché la fisica quantistica resta invisibile nella vita quotidiana.
+La miniera di Camar fu chiusa quando {{colonia}} aprì gallerie più vicine e più ricche. Nel pozzo principale pende ancora il filo a piombo dei topografi, un peso d'acciaio di un chilogrammo appeso a un cavo lungo un metro, che le correnti d'aria del pozzo fanno oscillare lentamente. Mireille Fontaine e Ottavia Carrara ci sono scese per recuperare un sismometro. Ottavia osserva il peso e chiede se anche il suo moto, a rigore, sia quantizzato come quello di un elettrone. Mireille risponde di sì, e che proprio quel peso mostra perché la fisica quantistica resta invisibile nella vita quotidiana.
 
 ## Quando una traiettoria ha senso {#traiettoria}
 

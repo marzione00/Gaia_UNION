@@ -20,7 +20,7 @@ c-pa: (2.0e6+pPa)/1e6
 ---
 ## La bombola nel relitto {#relitto}
 
-Il Relitto Neten è ciò che resta di una navetta da carico che, anni fa, mancò la pista d'atterraggio di {{colonia}} e si adagiò su un fianco a qualche chilometro dalla costa. Nessuno si fece male, e il carico fu recuperato in gran parte; nella stiva restano alcune bombole che nessuno ha mai svuotato. Defne Kaya vuole sapere se valga la pena recuperarle, e manda Oluwaseun Adeyemi a leggere i manometri.
+Il Relitto Cari è ciò che resta di una navetta da carico che, anni fa, mancò la pista d'atterraggio di {{colonia}} e si adagiò su un fianco a qualche chilometro dalla costa. Nessuno si fece male, e il carico fu recuperato in gran parte; nella stiva restano alcune bombole che nessuno ha mai svuotato. Defne Kaya vuole sapere se valga la pena recuperarle, e manda Oluwaseun Adeyemi a leggere i manometri.
 
 La prima bombola contiene ossigeno. Ha un volume di 50 litri, e il manometro segna 2,0 MPa. L'aria della stiva, aperta sul pianeta, è a {{Tc|0}} °C. Oluwaseun fa il conto sul posto, con la calcolatrice della tuta:
 

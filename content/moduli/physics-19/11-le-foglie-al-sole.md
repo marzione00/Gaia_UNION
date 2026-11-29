@@ -16,7 +16,7 @@ c-ev: 300*3600/2.29e6
 ---
 ## La scena {#scena}
 
-Le Serre di Loto sono due lunghe gallerie dal tetto trasparente, a mezz'ora a piedi da {{colonia}}, dove i botanici della colonia coltivano le piante del pianeta per studiarle: erbe a ciuffi, felci a rosetta, arbusti bassi dalle foglie violacee. Le serre contengono l'aria esterna, alla sua pressione e alla sua temperatura; il tetto serve a ripararle dalle tempeste e dalla polvere. Lukas Steiner vi accompagna Wanjiru Kamau, che controlla i ventilatori e gli schermi del tetto, e davanti a una fila di felci fa la domanda che lo tormenta da quando è arrivato.
+Le Serre di Ismar sono due lunghe gallerie dal tetto trasparente, a mezz'ora a piedi da {{colonia}}, dove i botanici della colonia coltivano le piante del pianeta per studiarle: erbe a ciuffi, felci a rosetta, arbusti bassi dalle foglie violacee. Le serre contengono l'aria esterna, alla sua pressione e alla sua temperatura; il tetto serve a ripararle dalle tempeste e dalla polvere. Lukas Steiner vi accompagna Wanjiru Kamau, che controlla i ventilatori e gli schermi del tetto, e davanti a una fila di felci fa la domanda che lo tormenta da quando è arrivato.
 
 ## Il dialogo {#dialogo}
 

@@ -68,7 +68,7 @@ Tendai, leggendo la stima, osserva che l'aria compressa ha anche un uso diverso:
 
 Il problema termodinamico è quello della miniera. L'aria compressa si scalda, e se il calore va perso il rendimento del ciclo completo, dall'elettricità all'elettricità, resta modesto; nelle due centrali l'aria va riscaldata bruciando gas prima della turbina. I progetti più recenti cercano di conservare il calore della compressione in serbatoi di materiale refrigerato, per restituirlo all'aria durante l'espansione: un rigeneratore su scala industriale, con la stessa idea del pastore Stirling.
 
-Nella colonia l'idea è allettante, perché le miniere esaurite offrono gallerie già scavate. Tendai sta valutando di usare la Miniera Loca, chiusa da anni, come serbatoio d'aria per le notti senza stella.
+Nella colonia l'idea è allettante, perché le miniere esaurite offrono gallerie già scavate. Tendai sta valutando di usare la Miniera Mora, chiusa da anni, come serbatoio d'aria per le notti senza stella.
 
 ## Riassunto {#riassunto}
 

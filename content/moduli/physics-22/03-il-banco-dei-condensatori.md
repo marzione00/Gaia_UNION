@@ -10,9 +10,9 @@ concetti: capacità; condensatore piano; condensatori in serie e in parallelo; e
 fonti: Libro della galassia, capitolo «Potenziale ed energia elettrica», paragrafi «Potenziale, conduttori, capacità e dielettrici» ed «Energia immagazzinata in un condensatore»; per le celle a doppio strato, le schede tecniche dei costruttori di supercondensatori da 3000 farad
 c-mgh: 1e4*g*80/1e6
 ---
-## Il montacarichi di Mori {#montacarichi}
+## Il montacarichi di Solten {#montacarichi}
 
-L'avamposto Mori sta ai piedi della scarpata che separa l'altopiano della colonia dalla pianura delle miniere. Un montacarichi su rotaie inclinate porta su per ottanta metri di dislivello i container pieni di minerale, e riporta giù quelli vuoti. Ogni salita di un container da dieci tonnellate richiede, contro la gravità del pianeta, un'energia di circa {{mgh|1}} megajoule; ogni discesa ne restituisce quasi altrettanta, perché il motore del montacarichi, frenando il carico, funziona da generatore.
+L'avamposto Solten sta ai piedi della scarpata che separa l'altopiano della colonia dalla pianura delle miniere. Un montacarichi su rotaie inclinate porta su per ottanta metri di dislivello i container pieni di minerale, e riporta giù quelli vuoti. Ogni salita di un container da dieci tonnellate richiede, contro la gravità del pianeta, un'energia di circa {{mgh|1}} megajoule; ogni discesa ne restituisce quasi altrettanta, perché il motore del montacarichi, frenando il carico, funziona da generatore.
 
 Nkechi Eze mostra a Elisa Lombardi dove finisce quell'energia: in un armadio refrigerato, dentro lo scafo dell'avamposto, ottocento cilindri d'alluminio grandi come una bottiglia sono collegati fra loro da sbarre di rame. Sono supercondensatori, e accumulano in pochi secondi l'energia della discesa per restituirla alla salita successiva. Le batterie della colonia immagazzinano molta più energia per chilogrammo, ma si caricano più lentamente e si consumano dopo qualche migliaio di cicli; i condensatori reggono centinaia di migliaia di cicli rapidi.
 

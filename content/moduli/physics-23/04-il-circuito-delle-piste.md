@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Circuiti e legge di Ohm», paragrafi «R
 ---
 ## Il cippo dell'incrocio {#cippo}
 
-Il cippo di Osgi è una colonnetta di pietra piantata dalla prima spedizione nel punto in cui tre piste di rover si incontrano, ai piedi della scarpata che separa l'altopiano dalla pianura. Pietro Sartori ci si ferma con Ingvild Haugen durante un giro di controllo delle tute, e osservando i rover che arrivano e ripartono ha un'idea per spiegare i circuiti ai ragazzi del borgo. Immagina un anello di piste: dalla pianura un montacarichi porta i rover in cima all'altopiano, e da lassù i rover ridiscendono verso la pianura lungo strade diverse, a motori spenti, frenando, per poi tornare al montacarichi e risalire.
+Il cippo di Rinqua è una colonnetta di pietra piantata dalla prima spedizione nel punto in cui tre piste di rover si incontrano, ai piedi della scarpata che separa l'altopiano dalla pianura. Pietro Sartori ci si ferma con Ingvild Haugen durante un giro di controllo delle tute, e osservando i rover che arrivano e ripartono ha un'idea per spiegare i circuiti ai ragazzi del borgo. Immagina un anello di piste: dalla pianura un montacarichi porta i rover in cima all'altopiano, e da lassù i rover ridiscendono verso la pianura lungo strade diverse, a motori spenti, frenando, per poi tornare al montacarichi e risalire.
 
 ## La corrente è il traffico {#traffico}
 

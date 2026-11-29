@@ -9,9 +9,9 @@ luogo: minore:faro
 concetti: riflessione, rifrazione e principio di Fermat; onde elettromagnetiche; interferenza e diffrazione; energia e vettore di Poynting
 fonti: Libro della galassia, capitolo «Induzione elettromagnetica», paragrafo «Ottica geometrica: fase, eiconale e principio di Fermat», con la sezione «Principio stazionario e legge di Snell»
 ---
-## La lanterna di Ulter {#lanterna}
+## La lanterna di Lerza {#lanterna}
 
-Il faro di Ulter è una piccola torre bianca su uno scoglio all'imboccatura del golfo, che segnala alle barche del porto e del villaggio l'ingresso fra le secche. Sindre Aune ne è il guardiano, e una volta al mese sale nella lanterna a pulire la lente dal sale che il vento deposita sul vetro. Tommaso Rizzi lo accompagna, e resta sorpreso dalla lente: un cilindro di vetro alto quanto lui, fatto di anelli concentrici e di prismi sovrapposti, con al centro una lampada da pochi watt. Di notte quel fascio si vede da venti chilometri di distanza.
+Il faro di Lerza è una piccola torre bianca su uno scoglio all'imboccatura del golfo, che segnala alle barche del porto e del villaggio l'ingresso fra le secche. Sindre Aune ne è il guardiano, e una volta al mese sale nella lanterna a pulire la lente dal sale che il vento deposita sul vetro. Tommaso Rizzi lo accompagna, e resta sorpreso dalla lente: un cilindro di vetro alto quanto lui, fatto di anelli concentrici e di prismi sovrapposti, con al centro una lampada da pochi watt. Di notte quel fascio si vede da venti chilometri di distanza.
 
 ## La rifrazione {#rifrazione}
 
@@ -41,7 +41,7 @@ La riflessione totale non perde quasi nulla della luce, a differenza di uno spec
 
 ## Il lampo del faro {#lampo}
 
-Una lente che rimanda tutta la luce in un fascio orizzontale stretto concentra l'energia della lampada in un angolo piccolo, e l'intensità del fascio è molto maggiore di quella che la lampada da sola darebbe nella stessa direzione. La lente del faro di Ulter è divisa in quattro pannelli, e un motore la fa ruotare lentamente intorno alla lampada: il fascio spazza l'orizzonte come il raggio di un orologio, e chi lo guarda dal mare vede un lampo ogni volta che un pannello gli passa davanti. Il numero e il ritmo dei lampi sono la firma del faro, scritta sulle carte nautiche del golfo.
+Una lente che rimanda tutta la luce in un fascio orizzontale stretto concentra l'energia della lampada in un angolo piccolo, e l'intensità del fascio è molto maggiore di quella che la lampada da sola darebbe nella stessa direzione. La lente del faro di Lerza è divisa in quattro pannelli, e un motore la fa ruotare lentamente intorno alla lampada: il fascio spazza l'orizzonte come il raggio di un orologio, e chi lo guarda dal mare vede un lampo ogni volta che un pannello gli passa davanti. Il numero e il ritmo dei lampi sono la firma del faro, scritta sulle carte nautiche del golfo.
 
 ## Il faro che si alza sull'orizzonte {#miraggio}
 
