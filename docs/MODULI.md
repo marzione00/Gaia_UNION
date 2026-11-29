@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 22 pianeti hanno i loro moduli: 396 moduli di 24 tipi, 492.677 parole, di cui 70.251 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 23 pianeti hanno i loro moduli: 414 moduli di 24 tipi, 514.885 parole, di cui 73.212 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -28,6 +28,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.105 | 14% | 66 | 765 |
 | 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
 | 44. Calore e capacità termica | 18 | 16 | 6 | 22.227 | 14% | 69 | 735 |
+| 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.208 | 13% | 69 | 750 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -622,3 +623,30 @@ Concetti: calore e temperatura; calore specifico e capacità termica; capacità 
 | 16 | Il fresco di tutti | Scienza e società | Approfondisci | 35 | 1264 | 181 | Serre di Lolo |
 | 17 | Le parole del calore | Glossario ragionato | Base | 25 | 939 | 105 | base delle stazioni |
 | 18 | Problemi di calore su F-19 | Banca di problemi | Applica | 90 | 750 | 616 | base delle stazioni |
+
+## 45. Termodinamica e rendimento
+
+*Su un pianeta pesante e assolato, con un'aria così sottile che l'acqua bolle a trenta gradi, la colonia sigillata vive dell'energia di specchi che concentrano la luce della stella su motori a ciclo chiuso, e impara il primo e il secondo principio della termodinamica, perché nessun motore può trasformare in lavoro tutto il calore che riceve e quanto costa portare il calore dove non vorrebbe andare.* Pianeta F-20, area «Calore e termodinamica». Voci: Tendai Moyo, ingegnere della centrale solare, che fa girare i motori Stirling al fuoco degli specchi; Paloma Reyes, chimica della colonia, che estrae ossigeno e metano dall'anidride carbonica dell'aria; Hamid Rahimi, tecnico delle pompe di calore, che tiene i moduli a ventidue gradi sotto un sole che scalda la sabbia oltre i settanta; Fatou Ndiaye, studentessa, che costruisce un motore Stirling da tavolo con una lattina, una candela e un palloncino.
+
+Concetti: primo principio della termodinamica; lavoro termodinamico; trasformazioni isobare e isocore; trasformazioni isoterme; trasformazioni adiabatiche; cicli termodinamici; motori termici e rendimento; ciclo di Carnot; frigoriferi e pompe di calore; secondo principio; entropia di Clausius; entropia statistica di Boltzmann; entropia di mescolamento; produzione di entropia e qualità dell'energia; energia libera di Helmholtz; entalpia ed energia libera di Gibbs.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La pompa che scalda | Capitolo di campo | Base | 55 | 1578 | 200 | Porto Lova |
+| 02 | Gli specchi e il motore | Capitolo di campo | Applica | 60 | 1530 | 167 | Avamposto Else |
+| 03 | La freccia del calore | Capitolo di campo | Approfondisci | 60 | 1550 | 169 | Stazione meteorologica Tomar |
+| 04 | La cascata del calore | Analogia guidata | Base | 25 | 1190 | 128 | Faro di Coros |
+| 05 | Gamma in bottiglia | Esperimento sul campo | Applica | 40 | 1304 | 127 | Osservatorio Tomar |
+| 06 | Il prezzo dell'aria compressa | Stima di Fermi | Applica | 35 | 1270 | 182 | Miniera Moli |
+| 07 | Il rendimento dimostrato | Dimostrazione | Approfondisci | 45 | 1259 | 123 | Arco di Bemi |
+| 08 | Il frigorifero aperto | Errore del colono | Base | 25 | 1068 | 112 | Relitto Verca |
+| 09 | Il libro di Carnot | Storia di una scoperta | Base | 30 | 1289 | 178 | Campo della prima spedizione |
+| 10 | Il generatore senza parti mobili | Biografia di uno strumento | Applica | 35 | 1173 | 107 | Sonda Rase |
+| 11 | L'ossigeno costa | Dialogo | Applica | 30 | 1187 | 137 | Serre di Raver |
+| 12 | Una giornata di specchi | Lettura di dati | Applica | 40 | 1183 | 112 | Cratere Mida |
+| 13 | I radiatori sotto la sabbia | Caso della colonia | Applica | 40 | 1264 | 122 | Avamposto Tomar |
+| 14 | Dove finiscono i principi | Modello e limiti | Approfondisci | 40 | 1241 | 133 | Miniera Mora |
+| 15 | L'ordine dei viventi | Ponte fra discipline | Approfondisci | 40 | 1313 | 188 | Foresta pietrificata di Ringi |
+| 16 | Il fluido dei frigoriferi | Scienza e società | Approfondisci | 35 | 1327 | 164 | Serre di Vadu |
+| 17 | Le parole della termodinamica | Glossario ragionato | Base | 25 | 823 | 73 | base delle stazioni |
+| 18 | Problemi di termodinamica su F-20 | Banca di problemi | Applica | 90 | 659 | 539 | base delle stazioni |

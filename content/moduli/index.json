@@ -13837,6 +13837,636 @@
      ]
     }
    ]
+  },
+  "physics-20": {
+   "indice": 44,
+   "titolo": "Termodinamica e rendimento",
+   "area": "Calore e termodinamica",
+   "pianeta": "F-20",
+   "colonia": "Porto Lova",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta pesante e assolato, con un'aria così sottile che l'acqua bolle a trenta gradi, la colonia sigillata vive dell'energia di specchi che concentrano la luce della stella su motori a ciclo chiuso, e impara il primo e il secondo principio della termodinamica, perché nessun motore può trasformare in lavoro tutto il calore che riceve e quanto costa portare il calore dove non vorrebbe andare.",
+    "filo": [
+     "La colonia Porto Lova è un gruppo di moduli sigillati su un altopiano di sabbia e di sale, fra dune a mezzaluna e poligoni di crosta salina. Il pianeta è più grande e più massiccio della Terra, e la gravità vale 11,93 metri al secondo quadrato: chi arriva dalla Terra si sente un quinto più pesante. Gira vicino a una nana rossa, con un anno di appena 20,9 giorni terrestri e un giorno di 24,9 ore, e una sola luna che di tanto in tanto eclissa la stella. In cima all'atmosfera la stella porta circa 3076 watt per metro quadrato, più del doppio della luce del Sole sulla Terra. L'aria, fatta per il 19% d'anidride carbonica e per il resto d'azoto, è sottilissima: preme con appena 49 ettopascal, e a quella pressione l'acqua bolle già a circa 33 gradi. La temperatura media del suolo è di circa 47 gradi.",
+     "I moduli di questo pianeta studiano la termodinamica. Partono dal primo principio, che lega l'energia interna al calore e al lavoro, e dal lavoro di un gas che si espande o si comprime. Leggono sul piano della pressione e del volume le trasformazioni isobare, isocore, isoterme e adiabatiche, e le combinano in cicli. Studiano i motori termici e il loro rendimento, il ciclo di Carnot, i frigoriferi e le pompe di calore. Passano al secondo principio e all'entropia, nella forma di Clausius e in quella statistica di Boltzmann, all'entropia di mescolamento e alla produzione di entropia, che misura quanto un'energia perde di qualità. Si chiudono con le energie libere di Helmholtz e di Gibbs e con l'entalpia.",
+     "Alcuni moduli raccontano come Sadi Carnot pensò il motore ideale ragionando su una cascata d'acqua e come Clausius diede un nome all'entropia; altri seguono la colonia mentre misura il rapporto dei calori specifici dell'aria con una bottiglia, scopre quanto lavoro si perde nell'aria compressa della miniera, legge i registri degli specchi sul bordo di un cratere, indaga sui radiatori ricoperti di polvere che lasciarono un avamposto senza fresco e discute quali fluidi usare nei frigoriferi senza ripetere gli errori della Terra. Completano il percorso un glossario ragionato e una raccolta di quindici problemi graduati."
+    ]
+   },
+   "parole": 22208,
+   "autovalutazione": 2961,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-20/01-la-pompa-che-scalda.md",
+     "titolo": "La pompa che scalda",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1578,
+     "autovalutazione": 200,
+     "esercizi": 4,
+     "sezioni": [
+      "pallone",
+      "energia",
+      "modi",
+      "perpetuo",
+      "lavoro",
+      "trasformazioni",
+      "conto",
+      "camera",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Lova"
+     },
+     "concetti": [
+      "primo principio della termodinamica",
+      "lavoro termodinamico",
+      "trasformazioni isobare e isocore",
+      "trasformazioni isoterme",
+      "trasformazioni adiabatiche"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-20/02-gli-specchi-e-il-motore.md",
+     "titolo": "Gli specchi e il motore",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1530,
+     "autovalutazione": 167,
+     "esercizi": 4,
+     "sezioni": [
+      "centrale",
+      "cicli",
+      "rendimento",
+      "carnot",
+      "piano",
+      "scarto",
+      "frigoriferi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Else"
+     },
+     "concetti": [
+      "cicli termodinamici",
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "frigoriferi e pompe di calore",
+      "trasformazioni isoterme",
+      "trasformazioni isobare e isocore"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-20/03-la-freccia-del-calore.md",
+     "titolo": "La freccia del calore",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1550,
+     "autovalutazione": 169,
+     "esercizi": 4,
+     "sezioni": [
+      "stazione",
+      "principio",
+      "clausius",
+      "scende",
+      "qualita",
+      "boltzmann",
+      "mescolamento",
+      "libere",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Stazione meteorologica Tomar"
+     },
+     "concetti": [
+      "secondo principio",
+      "entropia di Clausius",
+      "entropia statistica di Boltzmann",
+      "entropia di mescolamento",
+      "produzione di entropia e qualità dell'energia",
+      "energia libera di Helmholtz",
+      "entalpia ed energia libera di Gibbs"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-20/04-la-cascata-del-calore.md",
+     "titolo": "La cascata del calore",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1190,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "mulino",
+      "salto",
+      "entropia",
+      "pompa",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Faro di Coros"
+     },
+     "concetti": [
+      "ciclo di Carnot",
+      "motori termici e rendimento",
+      "entropia di Clausius",
+      "secondo principio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-20/05-gamma-in-bottiglia.md",
+     "titolo": "Gamma in bottiglia",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1304,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "damigiana",
+      "procedimento",
+      "formula",
+      "misure",
+      "errori",
+      "perche",
+      "suono",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Tomar"
+     },
+     "concetti": [
+      "trasformazioni adiabatiche",
+      "trasformazioni isobare e isocore",
+      "primo principio della termodinamica",
+      "trasformazioni isoterme"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-20/06-il-prezzo-dell-aria-compressa.md",
+     "titolo": "Il prezzo dell'aria compressa",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1270,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "martelli",
+      "compressione",
+      "serbatoio",
+      "attrezzo",
+      "bilancio",
+      "gelo",
+      "accumulo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Miniera Moli"
+     },
+     "concetti": [
+      "trasformazioni adiabatiche",
+      "trasformazioni isoterme",
+      "lavoro termodinamico",
+      "produzione di entropia e qualità dell'energia",
+      "primo principio della termodinamica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-20/07-il-rendimento-dimostrato.md",
+     "titolo": "Il rendimento dimostrato",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1259,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "adiabatica",
+      "ciclo",
+      "numero",
+      "universale",
+      "stirling",
+      "disuguaglianza",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Bemi"
+     },
+     "concetti": [
+      "trasformazioni adiabatiche",
+      "ciclo di Carnot",
+      "motori termici e rendimento",
+      "secondo principio",
+      "entropia di Clausius",
+      "trasformazioni isoterme"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-20/08-il-frigorifero-aperto.md",
+     "titolo": "Il frigorifero aperto",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1068,
+     "autovalutazione": 112,
+     "esercizi": 3,
+     "sezioni": [
+      "cabina",
+      "errore",
+      "bilancio",
+      "condizionatore",
+      "cop",
+      "celsius",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Relitto Verca"
+     },
+     "concetti": [
+      "frigoriferi e pompe di calore",
+      "primo principio della termodinamica",
+      "ciclo di Carnot",
+      "secondo principio"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-20/09-il-libro-di-carnot.md",
+     "titolo": "Il libro di Carnot",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1289,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "generatore",
+      "carnot",
+      "clapeyron",
+      "kelvin",
+      "stirling",
+      "eredita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "ciclo di Carnot",
+      "secondo principio",
+      "entropia di Clausius",
+      "motori termici e rendimento",
+      "primo principio della termodinamica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-20/10-il-generatore-senza-parti-mobili.md",
+     "titolo": "Il generatore senza parti mobili",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1173,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "plutonio",
+      "seebeck",
+      "rendimento",
+      "alette",
+      "asrg",
+      "declino",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Sonda Rase"
+     },
+     "concetti": [
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "produzione di entropia e qualità dell'energia",
+      "secondo principio"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-20/11-l-ossigeno-costa.md",
+     "titolo": "L'ossigeno costa",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1187,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Serre di Raver"
+     },
+     "concetti": [
+      "entalpia ed energia libera di Gibbs",
+      "energia libera di Helmholtz",
+      "secondo principio",
+      "produzione di entropia e qualità dell'energia"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-20/12-una-giornata-di-specchi.md",
+     "titolo": "Una giornata di specchi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1183,
+     "autovalutazione": 112,
+     "esercizi": 4,
+     "sezioni": [
+      "cratere",
+      "rendimento",
+      "carnot",
+      "radiatore",
+      "energia",
+      "pannelli",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Cratere Mida"
+     },
+     "concetti": [
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "cicli termodinamici",
+      "produzione di entropia e qualità dell'energia"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-20/13-i-radiatori-sotto-la-sabbia.md",
+     "titolo": "I radiatori sotto la sabbia",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1264,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "tempesta",
+      "bilancio",
+      "dopo",
+      "sabbia",
+      "lezioni",
+      "iss",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Tomar"
+     },
+     "concetti": [
+      "frigoriferi e pompe di calore",
+      "ciclo di Carnot",
+      "secondo principio",
+      "primo principio della termodinamica",
+      "produzione di entropia e qualità dell'energia"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-20/14-dove-finiscono-i-principi.md",
+     "titolo": "Dove finiscono i principi",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1241,
+     "autovalutazione": 133,
+     "esercizi": 3,
+     "sezioni": [
+      "compressore",
+      "lentezza",
+      "fluttuazioni",
+      "diavoletto",
+      "locale",
+      "terzo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Miniera Mora"
+     },
+     "concetti": [
+      "ciclo di Carnot",
+      "secondo principio",
+      "entropia statistica di Boltzmann",
+      "produzione di entropia e qualità dell'energia",
+      "motori termici e rendimento"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-20/15-l-ordine-dei-viventi.md",
+     "titolo": "L'ordine dei viventi",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1313,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "foresta",
+      "aperti",
+      "schrodinger",
+      "atp",
+      "muscoli",
+      "calore",
+      "fossile",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Foresta pietrificata di Ringi"
+     },
+     "concetti": [
+      "secondo principio",
+      "produzione di entropia e qualità dell'energia",
+      "entalpia ed energia libera di Gibbs",
+      "motori termici e rendimento",
+      "entropia statistica di Boltzmann"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-20/16-il-fluido-dei-frigoriferi.md",
+     "titolo": "Il fluido dei frigoriferi",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1327,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "perdita",
+      "fluido",
+      "terra",
+      "kigali",
+      "mondo",
+      "scelte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Serre di Vadu"
+     },
+     "concetti": [
+      "frigoriferi e pompe di calore",
+      "ciclo di Carnot",
+      "secondo principio",
+      "produzione di entropia e qualità dell'energia"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-20/17-le-parole-della-termodinamica.md",
+     "titolo": "Le parole della termodinamica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 823,
+     "autovalutazione": 73,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "primo",
+      "macchine",
+      "entropia",
+      "libere",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "primo principio della termodinamica",
+      "lavoro termodinamico",
+      "trasformazioni isobare e isocore",
+      "trasformazioni isoterme",
+      "trasformazioni adiabatiche",
+      "cicli termodinamici",
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "frigoriferi e pompe di calore",
+      "secondo principio",
+      "entropia di Clausius",
+      "entropia statistica di Boltzmann",
+      "entropia di mescolamento",
+      "produzione di entropia e qualità dell'energia",
+      "energia libera di Helmholtz",
+      "entalpia ed energia libera di Gibbs"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-20/18-problemi.md",
+     "titolo": "Problemi di termodinamica su F-20",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 659,
+     "autovalutazione": 539,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "primo principio della termodinamica",
+      "lavoro termodinamico",
+      "trasformazioni isoterme",
+      "trasformazioni adiabatiche",
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "frigoriferi e pompe di calore",
+      "entropia di Clausius",
+      "entropia di mescolamento",
+      "produzione di entropia e qualità dell'energia",
+      "entalpia ed energia libera di Gibbs"
+     ]
+    }
+   ]
   }
  }
 }
