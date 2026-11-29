@@ -5614,6 +5614,632 @@
     }
    ]
   },
+  "physics-07": {
+   "indice": 31,
+   "titolo": "Attrito e vincoli",
+   "area": "Forze ed energia",
+   "pianeta": "F-07",
+   "colonia": "Porto Vanedu",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo, avvolto da un'atmosfera densa quasi cinquanta volte quella terrestre, l'aria frena ogni oggetto come un mare sottile e le strade costiere scivolano sotto la pioggia: la colonia impara a misurare l'attrito, a prevedere la velocità limite di ciò che cade e a riconoscere quando un equilibrio regge e quando cede.",
+    "filo": [
+     "La colonia Porto Vanedu sorge su una costa di basalto, fra colate di lava raffreddata e terrazze di travertino. Il pianeta orbita molto vicino a una nana rossa, e sotto una coltre di nubi chiare la superficie resta intorno a 87 gradi. L'atmosfera ha una pressione di circa 45 bar, e la sua densità, circa 44 chilogrammi al metro cubo, la rende un fluido pesante, a metà strada fra l'aria terrestre e l'acqua. Gli abitanti vivono a pressione ambiente, come i sommozzatori in saturazione, respirando una miscela di elio e ossigeno, ed escono con tute refrigerate. La gravità vale 9,03 metri al secondo quadrato, il giorno dura circa 22,1 ore, e le tempeste arrivano dal mare con venti lenti e potentissimi.",
+     "I moduli di questo pianeta applicano le leggi di Newton alle forze di contatto. Spiegano come si misura una forza, come l'attrito statico cresce fino a una soglia e poi cede il passo a quello dinamico, perché una ruota rotola con poca fatica e che cosa cambia con un lubrificante. Studiano la resistenza di un fluido, lineare a basse velocità e quadratica ad alte, la velocità limite e il modo di calcolare un moto a piccoli passi quando le formule non bastano. Trattano l'equilibrio e la sua stabilità, le oscillazioni di una massa appesa a una molla, i piani inclinati, i corpi collegati da fili e carrucole, le curve percorse con una forza centripeta e i riferimenti accelerati in cui compaiono forze apparenti.",
+     "Alcuni moduli raccontano la prima spedizione sul pianeta, la notte di una tempesta e la storia della legge di Stokes; altri seguono la colonia mentre progetta una misura di attrito volvente sul travertino, studia la caduta di sfere dai camini di roccia e discute la sopraelevazione di una curva costiera. Il percorso si chiude con un glossario ragionato e una banca di problemi distribuita su tre livelli."
+    ]
+   },
+   "parole": 22107,
+   "autovalutazione": 3005,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-07/01-la-soglia-dello-scorrimento.md",
+     "titolo": "La soglia dello scorrimento",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 2046,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "cassa",
+      "misura",
+      "contatto",
+      "vincoli",
+      "statico",
+      "dinamico",
+      "obliquo",
+      "bagnato",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Vanedu"
+     },
+     "concetti": [
+      "misura delle forze",
+      "forze di contatto e forze di campo",
+      "reazioni vincolari",
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-07/02-cadere-in-un-aria-densa.md",
+     "titolo": "Cadere in un'aria densa",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1746,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "traliccio",
+      "fluido",
+      "viscosa",
+      "quadratica",
+      "limite",
+      "tempo",
+      "passi",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Stazione meteorologica Verra"
+     },
+     "concetti": [
+      "resistenza viscosa",
+      "resistenza quadratica",
+      "velocità limite",
+      "calcolo per passi",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-07/03-equilibri-che-reggono.md",
+     "titolo": "Equilibri che reggono, equilibri che cedono",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 2045,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "rovine",
+      "condizione",
+      "stabilita",
+      "richiamo",
+      "molla",
+      "smorzamento",
+      "piombo",
+      "piattaforma",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Osservatorio Elri"
+     },
+     "concetti": [
+      "condizione di equilibrio",
+      "stabilità dell'equilibrio",
+      "oscillazioni di una massa su una molla",
+      "riferimenti accelerati e forze apparenti",
+      "forza centripeta",
+      "reazioni vincolari"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-07/04-l-aria-come-un-mare-sottile.md",
+     "titolo": "L'aria come un mare sottile",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1070,
+     "autovalutazione": 156,
+     "esercizi": 2,
+     "sezioni": [
+      "faro",
+      "regge",
+      "cede",
+      "prova",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Faro Isora"
+     },
+     "concetti": [
+      "resistenza quadratica",
+      "resistenza viscosa",
+      "velocità limite",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-07/05-la-pioggia-al-rallentatore.md",
+     "titolo": "La pioggia al rallentatore",
+     "tipo": "esempio",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1176,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "dati",
+      "massa",
+      "ipotesi",
+      "limite",
+      "controllo-regime",
+      "correzione",
+      "confronto",
+      "risposte",
+      "cenere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Serre di Elca"
+     },
+     "concetti": [
+      "resistenza quadratica",
+      "resistenza viscosa",
+      "velocità limite",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-07/06-progettare-una-misura-di-attrito-volvente.md",
+     "titolo": "Progettare una misura di attrito volvente",
+     "tipo": "progetto",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1219,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "grandezza",
+      "primo",
+      "secondo",
+      "disturbo",
+      "finale",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Terrazze di Corza"
+     },
+     "concetti": [
+      "attrito volvente",
+      "misura delle forze",
+      "piano inclinato e scomposizione delle forze",
+      "resistenza quadratica",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-07/07-da-dove-viene-l-attrito.md",
+     "titolo": "Da dove viene l'attrito",
+     "tipo": "aperta",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1110,
+     "autovalutazione": 181,
+     "esercizi": 2,
+     "sezioni": [
+      "specchio",
+      "noto",
+      "energia",
+      "superlubricita",
+      "terremoti",
+      "aperto",
+      "discussione"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Vena di Ossil"
+     },
+     "concetti": [
+      "lubrificazione e limiti del modello di Coulomb",
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-07/08-il-diario-della-prima-spedizione.md",
+     "titolo": "Il diario della prima spedizione",
+     "tipo": "diario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1049,
+     "autovalutazione": 95,
+     "esercizi": 2,
+     "sezioni": [
+      "nota",
+      "g1",
+      "g2",
+      "g4",
+      "g6",
+      "g7",
+      "g9",
+      "g12",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "resistenza quadratica",
+      "velocità limite",
+      "attrito statico e soglia di scorrimento",
+      "condizione di equilibrio",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-07/09-la-notte-della-tempesta.md",
+     "titolo": "La notte della tempesta",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1167,
+     "autovalutazione": 106,
+     "esercizi": 2,
+     "sezioni": [
+      "fatti",
+      "rover",
+      "container",
+      "corsa",
+      "registrazioni",
+      "decisioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Avamposto Elar"
+     },
+     "concetti": [
+      "attrito statico e soglia di scorrimento",
+      "resistenza quadratica",
+      "condizione di equilibrio",
+      "reazioni vincolari",
+      "attrito dinamico"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-07/10-frenare-bloccando-le-ruote.md",
+     "titolo": "Frenare bloccando le ruote",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 947,
+     "autovalutazione": 112,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "spiegazione",
+      "errore",
+      "sterzo",
+      "aria",
+      "eccezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Relitto Elmo"
+     },
+     "concetti": [
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "attrito volvente",
+      "resistenza quadratica",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-07/11-la-molla-che-oscilla.md",
+     "titolo": "La molla che oscilla",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1015,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "cassa",
+      "statica",
+      "dinamica",
+      "nascosta",
+      "smorzamento",
+      "contare",
+      "conclusione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Trivella di Danor"
+     },
+     "concetti": [
+      "oscillazioni di una massa su una molla",
+      "misura delle forze",
+      "condizione di equilibrio",
+      "resistenza quadratica"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-07/12-tre-sfere-dai-camini.md",
+     "titolo": "Tre sfere dai camini",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1016,
+     "autovalutazione": 123,
+     "esercizi": 2,
+     "sezioni": [
+      "camini",
+      "dati",
+      "velocita",
+      "legge",
+      "coefficiente",
+      "cautele",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Camini di Besil"
+     },
+     "concetti": [
+      "velocità limite",
+      "resistenza quadratica",
+      "calcolo per passi",
+      "misura delle forze"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-07/13-la-legge-di-stokes.md",
+     "titolo": "La legge di Stokes e la goccia di Millikan",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1247,
+     "autovalutazione": 103,
+     "esercizi": 2,
+     "sezioni": [
+      "nebbia",
+      "stokes",
+      "reynolds",
+      "millikan",
+      "valore",
+      "maxwell",
+      "ritorno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Sorgente Gimi"
+     },
+     "concetti": [
+      "resistenza viscosa",
+      "velocità limite",
+      "resistenza quadratica",
+      "misura delle forze",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-07/14-la-curva-della-miniera.md",
+     "titolo": "La curva della strada della miniera",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1135,
+     "autovalutazione": 90,
+     "esercizi": 2,
+     "sezioni": [
+      "curva",
+      "centripeta",
+      "sopraelevazione",
+      "vento",
+      "frangivento",
+      "regola",
+      "proposta",
+      "domande"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Miniera Orapa"
+     },
+     "concetti": [
+      "forza centripeta",
+      "curve sopraelevate",
+      "attrito statico e soglia di scorrimento",
+      "piano inclinato e scomposizione delle forze",
+      "reazioni vincolari",
+      "resistenza quadratica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-07/15-volare-nell-aria-densa.md",
+     "titolo": "Volare in un'aria densa",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1201,
+     "autovalutazione": 166,
+     "esercizi": 2,
+     "sezioni": [
+      "arco",
+      "reynolds",
+      "batteri",
+      "volo",
+      "costi",
+      "discipline",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arco di Tonter"
+     },
+     "concetti": [
+      "resistenza viscosa",
+      "resistenza quadratica",
+      "velocità limite",
+      "forze di contatto e forze di campo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-07/16-relazione-sui-coni-di-carta.md",
+     "titolo": "Relazione sui coni di carta",
+     "tipo": "relazione",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1085,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "consegna",
+      "dati",
+      "struttura",
+      "griglia",
+      "suggerimenti",
+      "errori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 25,
+      "name": "Cippo di Rinnor"
+     },
+     "concetti": [
+      "velocità limite",
+      "resistenza quadratica",
+      "misura delle forze",
+      "condizione di equilibrio"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-07/17-le-parole-dell-attrito.md",
+     "titolo": "Le parole dell'attrito e dei vincoli",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1027,
+     "autovalutazione": 148,
+     "esercizi": 2,
+     "sezioni": [
+      "uso",
+      "contatti",
+      "attrito",
+      "fluidi",
+      "equilibrio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "forze di contatto e forze di campo",
+      "reazioni vincolari",
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "attrito volvente",
+      "lubrificazione e limiti del modello di Coulomb",
+      "resistenza viscosa",
+      "resistenza quadratica",
+      "velocità limite",
+      "calcolo per passi",
+      "condizione di equilibrio",
+      "stabilità dell'equilibrio",
+      "oscillazioni di una massa su una molla",
+      "corpi collegati da fili e carrucole",
+      "forza centripeta",
+      "curve sopraelevate",
+      "riferimenti accelerati e forze apparenti"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-07/18-problemi.md",
+     "titolo": "Problemi di attrito e vincoli su F-07",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 806,
+     "autovalutazione": 715,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "attrito statico e soglia di scorrimento",
+      "attrito dinamico",
+      "oscillazioni di una massa su una molla",
+      "velocità limite",
+      "resistenza quadratica",
+      "resistenza viscosa",
+      "calcolo per passi",
+      "riferimenti accelerati e forze apparenti",
+      "forza centripeta",
+      "curve sopraelevate",
+      "piano inclinato e scomposizione delle forze",
+      "corpi collegati da fili e carrucole",
+      "condizione di equilibrio",
+      "reazioni vincolari"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",

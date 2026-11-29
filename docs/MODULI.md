@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 10 pianeti hanno i loro moduli: 180 moduli di 24 tipi, 225.243 parole, di cui 32.894 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 11 pianeti hanno i loro moduli: 198 moduli di 24 tipi, 247.350 parole, di cui 35.899 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -15,6 +15,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.003 | 13% | 56 | 705 |
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.143 | 15% | 55 | 700 |
+| 32. Attrito e vincoli | 18 | 16 | 6 | 22.107 | 14% | 53 | 745 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -259,6 +260,33 @@ Concetti: forza come interazione; forza come vettore e risultante; primo princip
 | 16 | Le forze dentro il corpo | Ponte fra discipline | Applica | 35 | 1247 | 144 | Serre di Neca |
 | 17 | La cintura di sicurezza | Scienza e società | Approfondisci | 40 | 1147 | 167 | Avamposto Tenpa |
 | 18 | Problemi di dinamica su F-06 | Banca di problemi | Applica | 90 | 999 | 903 | base delle stazioni |
+
+## 32. Attrito e vincoli
+
+*Su un pianeta caldo, avvolto da un'atmosfera densa quasi cinquanta volte quella terrestre, l'aria frena ogni oggetto come un mare sottile e le strade costiere scivolano sotto la pioggia: la colonia impara a misurare l'attrito, a prevedere la velocità limite di ciò che cade e a riconoscere quando un equilibrio regge e quando cede.* Pianeta F-07, area «Forze ed energia». Voci: Farida Nazari, ingegnera dei mezzi del porto, responsabile di freni, pneumatici e verricelli; Tomás Ortega, meteorologo della stazione, che studia come cadono gocce, chicchi di grandine e cenere nell'aria densa; Mei Zhou, studentessa del liceo della colonia, che costruisce piani inclinati, molle e piccole gallerie del vento; il quaderno della stazione meteorologica, dove ogni misura è annotata con la sua incertezza.
+
+Concetti: misura delle forze; forze di contatto e forze di campo; reazioni vincolari; attrito statico e soglia di scorrimento; attrito dinamico; attrito volvente; lubrificazione e limiti del modello di Coulomb; resistenza viscosa; resistenza quadratica; velocità limite; calcolo per passi; condizione di equilibrio; stabilità dell'equilibrio; oscillazioni di una massa su una molla; piano inclinato e scomposizione delle forze; corpi collegati da fili e carrucole; forza centripeta; curve sopraelevate; riferimenti accelerati e forze apparenti.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La soglia dello scorrimento | Capitolo di campo | Base | 50 | 2046 | 177 | Porto Vanedu |
+| 02 | Cadere in un'aria densa | Capitolo di campo | Applica | 55 | 1746 | 183 | Stazione meteorologica Verra |
+| 03 | Equilibri che reggono, equilibri che cedono | Capitolo di campo | Approfondisci | 55 | 2045 | 197 | Osservatorio Elri |
+| 04 | L'aria come un mare sottile | Analogia guidata | Base | 25 | 1070 | 156 | Faro Isora |
+| 05 | La pioggia al rallentatore | Esempio svolto | Applica | 30 | 1176 | 99 | Serre di Elca |
+| 06 | Progettare una misura di attrito volvente | Progetto di misura | Applica | 40 | 1219 | 114 | Terrazze di Corza |
+| 07 | Da dove viene l'attrito | Questione aperta | Approfondisci | 35 | 1110 | 181 | Vena di Ossil |
+| 08 | Il diario della prima spedizione | Diario del primo equipaggio | Base | 30 | 1049 | 95 | Campo della prima spedizione |
+| 09 | La notte della tempesta | Cronaca della colonia | Applica | 30 | 1167 | 106 | Avamposto Elar |
+| 10 | Frenare bloccando le ruote | Errore del colono | Base | 25 | 947 | 112 | Relitto Elmo |
+| 11 | La molla che oscilla | Laboratorio rapido | Base | 35 | 1015 | 113 | Trivella di Danor |
+| 12 | Tre sfere dai camini | Lettura di dati | Applica | 40 | 1016 | 123 | Camini di Besil |
+| 13 | La legge di Stokes e la goccia di Millikan | Storia di una scoperta | Approfondisci | 35 | 1247 | 103 | Sorgente Gimi |
+| 14 | La curva della strada della miniera | Caso della colonia | Applica | 45 | 1135 | 90 | Miniera Orapa |
+| 15 | Volare in un'aria densa | Ponte fra discipline | Approfondisci | 40 | 1201 | 166 | Arco di Tonter |
+| 16 | Relazione sui coni di carta | Relazione di campo | Base | 60 | 1085 | 127 | Cippo di Rinnor |
+| 17 | Le parole dell'attrito e dei vincoli | Glossario ragionato | Base | 25 | 1027 | 148 | base delle stazioni |
+| 18 | Problemi di attrito e vincoli su F-07 | Banca di problemi | Applica | 90 | 806 | 715 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 
