@@ -206,6 +206,15 @@ export function padRelief(pad) {
 /** Sum of two reliefs, the second applied to the ground already changed by the first. */
 export const joinRelief = (a, b) => !a ? b : !b ? a : (x, z, y) => { const d = a(x, z, y); return d + b(x, z, y + d); };
 
+/** The zone of surface `s` already prepared elsewhere (1.81.0, src/worlds/zone-jobs.js): sites, rare places, pad
+ * and minor places as data, with the relief they give the ground made again here, in the same order. */
+export function adoptZone(s, z) {
+    if (s.siteClear || !z) return s;
+    s.sites = z.sites; s.rares = z.rares; s.setRelief?.(reliefOf(s.rares));
+    s.pad = z.pad; if (s.pad) s.setRelief(joinRelief(s.reliefAt, padRelief(s.pad)));
+    s.finds = z.finds;
+    return prepareZone(s);
+}
 /** Sites, rare places, the pad of the base and the ground they shape (1.73.0 to 1.75.0), then the minor places
  * (1.78.0), in this order, once for each surface: the sites and rare places come before the pad, so they stay
  * where they were, and the minor places come last, in the gaps the others leave. */

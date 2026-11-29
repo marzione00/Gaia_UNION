@@ -1,6 +1,6 @@
 {
-  "version": "1.80.0",
-  "passed": 314,
+  "version": "1.81.0",
+  "passed": 317,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -983,7 +983,7 @@
     {
       "path": "src/worlds/surface.js",
       "status": 200,
-      "bytes": 8992,
+      "bytes": 9523,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1721,13 +1721,31 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 275696,
+      "bytes": 275695,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/scene/worker.js",
       "status": 200,
       "bytes": 265,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/worlds/zone-worker.js",
+      "status": 200,
+      "bytes": 628,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/worlds/zone-factory.js",
+      "status": 200,
+      "bytes": 4969,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/worlds/zone-jobs.js",
+      "status": 200,
+      "bytes": 4908,
       "type": "text/javascript; charset=utf-8"
     },
     {

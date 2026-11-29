@@ -9,7 +9,7 @@ import { random, raySphere, backgroundStars } from './data.js';
 import { planetProfile } from './assets.js';
 import { DISCIPLINE } from '../ui/toolkit.js';
 import { pilotWorld } from '../worlds/pilots.js';
-import { planetSurface, surfaceScatter, systemStarLight, planetGenomes } from '../worlds/surface.js';
+import { planetSurface, surfaceScatter, systemStarLight, planetGenomes, GRID } from '../worlds/surface.js';
 import { orbitMap } from '../worlds/orbit-texture.js';
 import { systemCraft, systemExtras, systemShipExtras, systemDefence, systemDefenceShips, LOW_DETAIL } from '../craft/catalog.js';
 import { CraftFactory } from '../craft/factory.js';
@@ -35,7 +35,8 @@ import { assemblages, chunkLife, wander } from '../worlds/zone-life.js';
 import { siteModel } from '../worlds/sites.js';
 import { rareModel } from '../worlds/wonders.js';
 import { findModel } from '../worlds/finds.js';
-import { prepareZone, landerMeshes, landerLegs, landerMatrix, landerBlocks, padMesh, LEG, LENGTH, RAMP, LANDER } from '../worlds/lander.js';
+import { ZoneFactory } from '../worlds/zone-factory.js';
+import { prepareZone, adoptZone, landerMeshes, landerLegs, landerMatrix, landerBlocks, padMesh, LEG, LENGTH, RAMP, LANDER } from '../worlds/lander.js';
 import { SCAN_RANGE, axesOf, pointOf } from '../worlds/compass.js';
 import { climateOf, weatherAt, WEATHER_KINDS, EARTH as EARTH_AIR } from '../worlds/weather.js';
 import { bodyMesh } from '../worlds/bodyplan.js';
@@ -80,6 +81,9 @@ export const GROUND_EAGER = 3, GROUND_MS = 10;
  * returns to the light one beyond ZONE_NEAR + 12), and the light models of each quarter of the zone are merged
  * in one mesh, so they cost one draw call a quarter. A marker floats over those within SITE_MARK. */
 export const SITE_REACH = 1050, SITE_DETAIL = 200, SITE_MARK = 450, ZONE_NEAR = 70;
+/** Jobs of the zone at most at the worker or waiting for it (1.81.0): a new model is asked only below this, so the
+ * nearest places are asked again as the camera moves instead of waiting behind a long queue. */
+export const ZONE_ASK = 4;
 /** Instance data of a list of items (x, y, z, size, r, g, b, heading), eight numbers each. */
 const packItems = l => { const a = new Float32Array(Math.max(1, l.length) * 8); l.forEach((o, i) => a.set([o.x, o.y, o.z, o.s, o.r, o.g, o.b, o.h], i * 8)); return a; };
 export const walkHeading = (h, slope) => (((h % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) + 7 * (Math.round(Math.max(-.5, Math.min(.5, slope)) * 100) + 50);
@@ -300,14 +304,24 @@ export class World {
         this.towers=this.surface.stations.map(s=>s.position);
         this.trees=Array.from({length:this.surface.vegetationCount});
     }
-    /** Landing surface generated from the planet's identity card; meshes are uploaded once per planet. */
+    /** Asks the worker of the zone (1.81.0, src/worlds/zone-factory.js) for the surface of planet `index` while its
+     * orbit is on screen, unless it is the surface already uploaded. */
+    prefetchPlanet(index) {
+        if (Number.isInteger(index) && planetGenomes()[index] && this.uploadedPlanet !== 'planet-' + index) this.zones?.wantSurface(index, GROUND_EAGER);
+    }
+    /** Landing surface generated from the planet's identity card; meshes are uploaded once per planet. Since 1.81.0
+     * the surface, the first grids of the ground and the meshes of the landing may come made by the worker of the
+     * zone (prefetchPlanet): the same data, without the wait of the main thread. */
     activatePlanet(index) {
         this.planetCache ||= new Map();
         let s = this.planetCache.get(index);
-        if (!s) { s = planetSurface(index); this.planetCache.set(index, s); if (this.planetCache.size > 3) this.planetCache.delete(this.planetCache.keys().next().value); }
+        const ready = this.uploadedPlanet !== 'planet-' + index ? this.zones?.takeSurface(index) : null;
+        if (!s) { s = ready ? adoptZone(planetSurface(index, GRID, ready.pre), ready.zone) : planetSurface(index); this.planetCache.set(index, s); if (this.planetCache.size > 3) this.planetCache.delete(this.planetCache.keys().next().value); }
         this.surface = s; this.biome = s.key;
         if (this.uploadedPlanet !== s.key) {
-            const R = this.R;
+            const R = this.R; this.zones?.forget(index); this.featureAsked = new Set();
+            // Whether this landing found its surface made by the worker (read by the screenshots of the collaudo).
+            this.madeAhead = !!ready;
             // Structures, wrecks and ruins (1.73.0) and rare places (1.74.0) of the zone, before the ground: the rare
             // places may shape it (craters, lava pits, hot springs, salt flats, dunes). Their models are built when
             // the camera comes near (zoneModels).
@@ -322,7 +336,7 @@ export class World {
             // horizon, centred here on the view of the stations and moved with the camera at every frame.
             // Since 1.77.0 the three outer grids, beyond 256 units, are built in the next frames (GROUND_EAGER, GROUND_MS).
             for (let k = 0; k < GROUND_LEVELS; k++) R.deleteMesh?.('planet-ground-' + k);
-            this.ground = new GroundClipmap(s); for (const k of this.ground.update(2, 2, GROUND_EAGER)) R.makeMesh('planet-ground-' + k, this.ground.levels[k].mesh);
+            this.ground = new GroundClipmap(s); for (const k of ready?.ground ? this.ground.adopt(ready.ground) : this.ground.update(2, 2, GROUND_EAGER)) R.makeMesh('planet-ground-' + k, this.ground.levels[k].mesh);
             // Rocks (1.71.0), plants and animals (1.72.0) of the biomes around the camera, in chunks of 64 units, made
             // again when it changes chunk.
             this.rockChunks = new Map(); this.rockKey = null; for (const k of [0, 1, 2]) R.deleteInstances?.('biome-rocks-' + k);
@@ -339,9 +353,10 @@ export class World {
                 R.makeInstances('planet-rocks', 'world-rock', packItems(sc.rocks));
                 // Groups drawn with instances in two levels of detail, each with two meshes and two instance sets
                 // with room for all its items: the species, the buildings of each type, the inhabitants of each figure.
-                const groups = this.groups = [], group = (name, mesh, items, o) => {
+                // The meshes made by the worker of the zone (1.81.0, src/worlds/zone-jobs.js, landingMeshes) have the same names.
+                const made = new Map(ready?.meshes || []), groups = this.groups = [], group = (name, mesh, items, o) => {
                     const G = { meshes: [0, 1].map(l => o.meshIds ? o.meshIds[l] : `${name}-mesh-${l}`), sets: [0, 1].map(l => `${name}-${l}`), all: packItems(items), items, n: items.length, drawn: [0, 0], ...o };
-                    for (const l of [0, 1]) { R.makeMesh(G.meshes[l], mesh(l)); if (items.length) R.makeInstances(G.sets[l], G.meshes[l], G.all); }
+                    for (const l of [0, 1]) { R.makeMesh(G.meshes[l], made.get(G.meshes[l]) || mesh(l)); if (items.length) R.makeInstances(G.sets[l], G.meshes[l], G.all); }
                     groups.push(G); return G;
                 };
                 this.population.forEach((p, k) => {
@@ -360,13 +375,13 @@ export class World {
                 const rock = s.genome.palette.rock, pig = s.genome.palette.pigment, colony = (s.settlements || []).find(t => t.kind === 'colonia'), typ = colony?.typology;
                 const road = typ === 'sigillato' ? rock.map(v => .35 + v * .25) : typ === 'simbiotico' ? rock.map((v, q) => (v * .7 + pig[q] * .3) * .5 + .08) : rock.map(v => v * .45 + .12);
                 R.makeMesh('planet-streets', streetMesh(s.settlements || [], { road: [...road, 1], path: [...rock.map(v => v * .55 + .18), 1] }));
-                if (colony) R.makeMesh('planet-works', worksMesh(colony));
+                if (colony) R.makeMesh('planet-works', made.get('planet-works') || worksMesh(colony));
                 // The explorer and its rover (1.68.0), in the style of the colony or of the colony the planet would have.
                 const typ0 = typ || typologyOf(s.genome, s.species.length); this.explorerFigure = colonistSpec('zaino', GEAR[typ0], s.index % 4); this.explorerData = new Float32Array(8);
                 const em = colonistMesh(this.explorerFigure, 0); R.makeMesh('explorer-mesh', em); R.makeInstances('explorer', 'explorer-mesh', this.explorerData);
                 // The two nozzles of the jetpack (1.76.0) under the back of the pack, the rearmost part of the figure.
                 const J = jetMeshes(em); R.makeMesh('jet-flame', J.flame); R.makeMesh('jet-plume', J.plume); this.jetAt = J.at;
-                R.makeMesh('planet-rover', roverMesh(archPalette(s.genome, typ0), typ0, 0));
+                R.makeMesh('planet-rover', made.get('planet-rover') || roverMesh(archPalette(s.genome, typ0), typ0, 0));
                 // The ship of the explorer and the pad of the base (1.75.0); the legs follow the ground of each landing.
                 if (!this.landerReady) { const L = landerMeshes(); L.hulls.forEach((m, l) => R.makeMesh('lander-hull-' + l, m)); R.makeMesh('lander-ramp', L.ramp); R.makeMesh('lander-plume', L.plume); R.makeMesh('lander-flame', L.flame); R.makeMesh('lander-pad', padMesh()); this.landerReady = true; }
                 this.legKey = null; this.dustKey = null; R.deleteInstances?.('lander-dust');
@@ -1002,14 +1017,27 @@ export class World {
      * and merged by quarter of the zone (farTile); the circles of their buildings, stones and rocks stop the
      * explorer. */
     zoneModels(f){
-        const R=this.R,S0=this.surface;let best=-1,d0=Infinity;
+        const S0=this.surface,Z=this.zones,asked=this.featureAsked??=new Set(),model=(F,lv)=>F.type==='site'?siteModel(S0,F.o,lv):F.type==='rare'?rareModel(S0,F.o,lv):findModel(S0,F.o,lv);
+        // Since 1.81.0 the models are made by the worker of the zone when there is one (src/worlds/zone-factory.js):
+        // those arrived are placed here, a model the worker could not make is made on the main thread, and if the
+        // worker stops the models asked are made again here.
+        if(Z?.worker)for(const r of Z.takeModels(S0.index)){const j=r.job.slot;if(!asked.delete(j))continue;this.placeFeature(j,r.job.level?1:2,r.error?model(this.features[j],r.job.level):r.result);}
+        else asked.clear();
+        let best=-1,d0=Infinity;
         // The minor places (1.78.0) wait for the sites and rare places in reach: small and many, they come last.
-        this.features.forEach((F,j)=>{const d=Math.hypot(F.o.x-f[0],F.o.z-f[2]),want=d<SITE_DETAIL?2:d<SITE_REACH?1:0,rank=F.type==='find'?d+SITE_REACH:d;if(want>this.featureBuilt[j]&&rank<d0){d0=rank;best=j;}});
+        this.features.forEach((F,j)=>{const d=Math.hypot(F.o.x-f[0],F.o.z-f[2]),want=d<SITE_DETAIL?2:d<SITE_REACH?1:0,rank=F.type==='find'?d+SITE_REACH:d;if(want>this.featureBuilt[j]&&!asked.has(j)&&rank<d0){d0=rank;best=j;}});
         if(best<0)return;
-        const F=this.features[best],step=this.featureBuilt[best]+1,model=lv=>F.type==='site'?siteModel(S0,F.o,lv):F.type==='rare'?rareModel(S0,F.o,lv):findModel(S0,F.o,lv);
-        if(step===1){const far=model(1);this.featureFar[best]=far.mesh;this.siteBlocks.push(...far.blocks);if(far.mesh)this.farDirty.add(farTile(F.o));}
-        else{const near=model(0);if(near.mesh){R.makeMesh('zone-near-'+best,near.mesh);this.featureNear[best]=true;}}
-        this.featureBuilt[best]=step;
+        const F=this.features[best],step=this.featureBuilt[best]+1;
+        if(Z?.worker){if(Z.pending()>=ZONE_ASK)return;if(Z.wantModel(S0.index,F.type,F.index,step===1?1:0,best)){asked.add(best);return;}}
+        this.placeFeature(best,step,model(F,step===1?1:0));
+    }
+    /** Places the model of feature j: the light one (step 1) joins the merged mesh of its quarter and stops the
+     * explorer with its circles, the detailed one (step 2) gets its own mesh. */
+    placeFeature(j,step,m){
+        const F=this.features[j];
+        if(step===1){this.featureFar[j]=m.mesh;this.siteBlocks.push(...m.blocks);if(m.mesh)this.farDirty.add(farTile(F.o));}
+        else if(m.mesh){this.R.makeMesh('zone-near-'+j,m.mesh);this.featureNear[j]=true;}
+        this.featureBuilt[j]=step;
     }
     /** The detailed models within ZONE_NEAR of the camera, and the merged light models of the other ones, made
      * again for a quarter when one of its models is built or changes level. */
@@ -1174,6 +1202,8 @@ export class World {
         // The front of the Sciame della Frontiera runs in every scene; the open system fights its incursions.
         this.frontier??=new Frontier(SESSION,s.time);this.frontier.update(s.time,(scene==='system'||scene==='orbit')&&!this.travelling?this.craft?.system??null:null);
         const surface=scene==='surface';
+        // The worker of the zone (1.81.0) gets its next jobs; in the orbit of a planet it prepares the surface.
+        this.zones??=new ZoneFactory();if(scene==='orbit')this.prefetchPlanet(s.selected);this.zones.pump();
         if(scene==='system'||scene==='orbit')this.orbitTick(6,scene==='orbit'?s.selected:-1);
         if(surface)this.activatePlanet(s.selected);else this.activateBiome(s.selected);
         this.camera(scene, s); R.time=s.time;

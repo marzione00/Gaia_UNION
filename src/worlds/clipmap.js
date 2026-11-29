@@ -120,6 +120,23 @@ export class GroundClipmap {
         }
         return out;
     }
+    /** The levels as data, to be moved from the worker of the zone to the main thread (1.81.0): the centres, and the
+     * caches and meshes of the levels already built, whose buffers can be transferred. */
+    state() {
+        const levels = this.levels.map(L => L.mesh ? { k: L.k, centre: L.centre, hole: L.hole, heights: L.heights, hTag: L.hTag, rec: L.rec, rTag: L.rTag, v: L.v, idx: L.idx, count: L.mesh.i.length } : { k: L.k, centre: L.centre });
+        return { samples: this.samples, built: this.built, pending: [...this.pending], levels };
+    }
+    /** Takes the levels made elsewhere (state): the ground is the one update would have built here. */
+    adopt(st) {
+        for (const d of st.levels) {
+            const L = this.levels[d.k]; L.centre = d.centre; L.row = 0;
+            if (d.v) { Object.assign(L, { hole: d.hole, heights: d.heights, hTag: d.hTag, rec: d.rec, rTag: d.rTag, v: d.v, idx: d.idx }); L.mesh = { v: d.v, i: d.idx.subarray(0, d.count), stride: FLOATS }; }
+        }
+        this.samples = st.samples; this.built = st.built; this.pending = new Set(st.pending);
+        return this.levels.filter(L => L.mesh).map(L => L.k);
+    }
+    /** The buffers of a state, to be transferred instead of copied. */
+    static buffers(st) { return st.levels.filter(d => d.v).flatMap(d => [d.heights.buffer, d.hTag.buffer, d.rec.buffer, d.rTag.buffer, d.v.buffer, d.idx.buffer]); }
     /** Builds the pending levels, from the inside out, until `ms` milliseconds have passed. Returns those done. */
     fill(ms) {
         const out = [], deadline = performance.now() + ms;

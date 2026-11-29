@@ -23,11 +23,13 @@ export const EXTENT = CORE, GRID = 225;
 const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
 const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
 
-/** Surface data of planet `index` (mesh arrays included; the GPU upload is done by the caller). */
-export function planetSurface(index, n = GRID) {
+/** Surface data of planet `index` (mesh arrays included; the GPU upload is done by the caller). Since 1.81.0 the
+ * heavy part, the grids, the stations, the places, the settlements, the mesh and the cells, may come already made
+ * by the worker of the zone (`pre`, src/worlds/zone-jobs.js): the result is the same, without the wait. */
+export function planetSurface(index, n = GRID, pre = null) {
     const g = planetGenomes()[index], F = surfaceField(g, LANDING_SITES[index]), r = seededRandom(g.terrain.seed ^ 0x5EA);
-    const cell = EXTENT / (n - 1), X = i => -EXTENT / 2 + i * cell, Y = new Float32Array(n * n), E = new Float32Array(n * n), lavaGrid = g.terrain.style === 'colate' ? new Float32Array(n * n) : null;
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i, e = F.E(X(i), X(j)); E[k] = e; Y[k] = (e - F.sea) * F.S; if (lavaGrid) lavaGrid[k] = F.lava(X(i), X(j)); }
+    const cell = EXTENT / (n - 1), X = i => -EXTENT / 2 + i * cell, Y = pre?.Y || new Float32Array(n * n), E = pre?.E || new Float32Array(n * n), lavaGrid = g.terrain.style === 'colate' ? pre?.lava || new Float32Array(n * n) : null;
+    if (!pre) for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i, e = F.E(X(i), X(j)); E[k] = e; Y[k] = (e - F.sea) * F.S; if (lavaGrid) lavaGrid[k] = F.lava(X(i), X(j)); }
     const seaY = F.sea >= 0 ? 0 : null;
     const sample = (A, x, z) => { const fx = Math.max(0, Math.min(n - 1.001, (x + EXTENT / 2) / cell)), fz = Math.max(0, Math.min(n - 1.001, (z + EXTENT / 2) / cell)), i = Math.floor(fx), j = Math.floor(fz), a = fx - i, b = fz - j; return A[j * n + i] * (1 - a) * (1 - b) + A[j * n + i + 1] * a * (1 - b) + A[(j + 1) * n + i] * (1 - a) * b + A[(j + 1) * n + i + 1] * a * b; };
     // Beyond the detailed square the ground is the field itself, as in the rings of the horizon.
@@ -38,20 +40,20 @@ export function planetSurface(index, n = GRID) {
     const lavaAt = lavaGrid ? (x, z) => inside(x, z) ? sample(lavaGrid, x, z) : F.lava(x, z) : null;
     // Four stations on flattened pads, or on platforms where the ground is under water.
     // In a row across the lower left of the default view, below the panels and clear of the centre.
-    const centre = [14, 28], across = [.825, -.565], stations = [];
-    for (let k = 0; k < 4; k++) {
+    const centre = [14, 28], across = [.825, -.565], stations = pre?.stations || [];
+    if (!pre) for (let k = 0; k < 4; k++) {
         const x = centre[0] + (k - 1.5) * 6 * across[0], z = centre[1] + (k - 1.5) * 6 * across[1];
         let y = 0, c = 0; for (let dz = -2; dz <= 2; dz += 1) for (let dx = -2; dx <= 2; dx += 1) { y += heightAt(x + dx, z + dz); c++; } y /= c;
         const pad = seaY !== null ? Math.max(y, seaY + .45) : y;
         stations.push({ index: k, position: [x, pad, z], labelPosition: [x, pad + 3.6, z], radius: 2.2, platform: seaY !== null && y < seaY + .45 });
     }
-    for (const s of stations) for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const d = Math.hypot(X(i) - s.position[0], X(j) - s.position[2]); if (d < 3.4 && !s.platform) { const w = d < 2.2 ? 1 : 1 - (d - 2.2) / 1.2; Y[j * n + i] += (s.position[1] - .3 - Y[j * n + i]) * w; } }
+    if (!pre) for (const s of stations) for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const d = Math.hypot(X(i) - s.position[0], X(j) - s.position[2]); if (d < 3.4 && !s.platform) { const w = d < 2.2 ? 1 : 1 - (d - 2.2) / 1.2; Y[j * n + i] += (s.position[1] - .3 - Y[j * n + i]) * w; } }
     // The edges meet the first ring of the horizon (src/worlds/field.js) on its grid lines.
-    for (const edge of [k => k, k => (n - 1) * n + k, k => k * n, k => k * n + n - 1]) stitch(Y, n, cell, RINGS[0], edge);
+    if (!pre) for (const edge of [k => k, k => (n - 1) * n + k, k => k * n, k => k * n + n - 1]) stitch(Y, n, cell, RINGS[0], edge);
     const sunAz = r() * Math.PI * 2, sunEl = .45 + r() * .45, light = norm([Math.cos(sunAz) * Math.cos(sunEl), Math.sin(sunEl), Math.sin(sunAz) * Math.cos(sunEl)]);
     const density = g.atmosphere.density, horizon = density > .04 ? g.atmosphere.sky : [.035, .035, .04], top = density > .04 ? mix([.004, .006, .012], g.atmosphere.sky.map(c => c * .45), Math.min(1, density * 1.4)) : [.002, .002, .004];
     const out = {
-        key: 'planet-' + index, index, genome: g, n, cell, heights: Y, fieldGrid: E, heightAt, lavaAt, seaY, stations, mesh: null, field: F, site: F.site,
+        key: 'planet-' + index, index, genome: g, n, cell, heights: Y, fieldGrid: E, lavaGrid, heightAt, lavaAt, seaY, stations, mesh: null, field: F, site: F.site,
         grid: { radius: 2, cells: [] }, water: g.palette.water, light: { direction: light, color: g.star.light },
         fog: { color: horizon, density: .0004 + .0016 * density }, sky: { top, horizon, sun: g.star.light, stars: Math.max(0, 1 - density * 3) },
         // Moons sit right of the screen title, from the centre of the view to its right edge.
@@ -60,6 +62,7 @@ export function planetSurface(index, n = GRID) {
         species: planetSpecies()[index], endemics: planetEndemics()[index],
         reliefAt: null, setRelief(f) { relief.at = f; this.reliefAt = f; }
     };
+    if (pre) { Object.assign(out, { places: pre.places, settlements: pre.settlements, clear: clearance(pre.settlements), mesh: pre.mesh }); out.grid.cells = pre.cells; return out; }
     // Points of interest, placed on the final heights (after the station pads).
     out.places = locatePlaces(out, placeList(g));
     // The colony and, on the planets with a rich biosphere, the village of a native people (1.64.0); their
