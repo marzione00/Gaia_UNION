@@ -1850,6 +1850,607 @@
     }
    ]
   },
+  "physics-01": {
+   "indice": 25,
+   "titolo": "Misure, unità e incertezza",
+   "area": "Misura e moto",
+   "pianeta": "F-01",
+   "colonia": "Approdo Arse",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta senz'aria, freddo e quasi nero, la colonia ha dovuto ricostruire i propri campioni di misura: ogni numero porta con sé un'unità, un'incertezza e una storia.",
+    "filo": [
+     "La colonia Approdo Arse vive in un habitat sigillato su un pianeta privo di atmosfera, con una superficie che arriva in media a −63 gradi e un suolo così scuro da riflettere meno di un decimo della luce della sua stella, una nana rossa. Il giorno dura circa 25,2 ore, cioè circa 90 640 secondi, e la gravità è di 8,22 metri al secondo quadrato. Nessuno di questi numeri era noto con precisione quando arrivò il primo equipaggio: ciascuno è stato misurato, con strumenti portati dalla Terra e poi con strumenti costruiti sul posto.",
+     "I moduli di questo pianeta insegnano che cosa significa misurare. Partono dalle unità del Sistema internazionale e dalle costanti che oggi le definiscono, passano alle cifre significative, all'analisi dimensionale e alla stima degli ordini di grandezza, e arrivano al cuore della metrologia: l'incertezza, il modo in cui si stima, si combina e si comunica, e il modo in cui un insieme di misure diventa un modello.",
+     "Alcuni moduli raccontano la storia del metro e del calibro, altri gli errori di unità che hanno fatto cadere sonde e fermato aerei. Altri ancora seguono la colonia mentre misura la gravità facendo cadere sassi da un monolite, sincronizza gli orologi durante un'eclissi e discute chi debba decidere quanto vale un chilogrammo. Una raccolta di problemi su tre livelli permette di verificare il percorso."
+    ]
+   },
+   "parole": 22444,
+   "autovalutazione": 3628,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-01/01-che-cosa-significa-misurare.md",
+     "titolo": "Che cosa significa misurare",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1696,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "laboratorio",
+      "grandezze",
+      "si",
+      "notazione",
+      "cifre",
+      "dimensioni",
+      "prefissi",
+      "pianeta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Arse"
+     },
+     "concetti": [
+      "grandezze fisiche e unità di misura",
+      "Sistema internazionale e costanti di definizione",
+      "notazione scientifica e ordini di grandezza",
+      "cifre significative",
+      "analisi dimensionale",
+      "tempo e frequenza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-01/02-quanto-fidarsi.md",
+     "titolo": "Quanto ci si può fidare di un numero",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1555,
+     "autovalutazione": 200,
+     "esercizi": 3,
+     "sezioni": [
+      "cadute",
+      "errori",
+      "media",
+      "scrivere",
+      "risoluzione",
+      "compatibilita",
+      "riprodurre",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Stazione meteorologica Marra"
+     },
+     "concetti": [
+      "errori casuali ed errori sistematici",
+      "risoluzione, sensibilità e taratura",
+      "media, deviazione standard e incertezza della media",
+      "compatibilità fra misure",
+      "cifre significative"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-01/03-dalle-misure-al-modello.md",
+     "titolo": "Dalle misure al modello",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1578,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "punto",
+      "sistematico",
+      "linearizzare",
+      "minimi",
+      "scarti",
+      "pesi",
+      "logaritmi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Beul"
+     },
+     "concetti": [
+      "propagazione delle incertezze",
+      "incertezza relativa",
+      "linearizzazione e retta dei minimi quadrati",
+      "leggi di potenza e grafici logaritmici",
+      "errori casuali ed errori sistematici",
+      "compatibilità fra misure"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-01/04-progetto-giorno.md",
+     "titolo": "Misurare il giorno con un'ombra",
+     "tipo": "progetto",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1130,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "quale",
+      "metodo",
+      "bilancio",
+      "verifiche",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Osservatorio Pali"
+     },
+     "concetti": [
+      "tempo e frequenza",
+      "errori casuali ed errori sistematici",
+      "propagazione delle incertezze",
+      "incertezza relativa",
+      "risoluzione, sensibilità e taratura"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-01/05-venti-misure.md",
+     "titolo": "Venti misure di un perno",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1112,
+     "autovalutazione": 243,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "anomalo",
+      "operatore",
+      "risultato",
+      "decisione",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Liri"
+     },
+     "concetti": [
+      "errori casuali ed errori sistematici",
+      "media, deviazione standard e incertezza della media",
+      "compatibilità fra misure",
+      "risoluzione, sensibilità e taratura",
+      "cifre significative"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-01/06-righello-che-cade.md",
+     "titolo": "Il righello che cade",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1170,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "principio",
+      "procedura",
+      "risultati",
+      "terra",
+      "fisiologia",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Cippo di Lersa"
+     },
+     "concetti": [
+      "media, deviazione standard e incertezza della media",
+      "errori casuali ed errori sistematici",
+      "risoluzione, sensibilità e taratura",
+      "conversione di unità"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-01/07-stima-polvere.md",
+     "titolo": "Quanta polvere cade dal cielo",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 25,
+     "parole": 1102,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "calcolo",
+      "incertezza",
+      "conclusione",
+      "perche",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Meteorite di Tonul"
+     },
+     "concetti": [
+      "stime di Fermi",
+      "notazione scientifica e ordini di grandezza",
+      "incertezza relativa",
+      "propagazione delle incertezze"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-01/08-perche-in-quadratura.md",
+     "titolo": "Perché le incertezze si sommano in quadratura",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 986,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "somma",
+      "generale",
+      "prodotti",
+      "correlate",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Masso di Quasil"
+     },
+     "concetti": [
+      "propagazione delle incertezze",
+      "incertezza relativa",
+      "media, deviazione standard e incertezza della media",
+      "errori casuali ed errori sistematici"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-01/09-libbre-o-newton.md",
+     "titolo": "Libbre o newton",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1000,
+     "autovalutazione": 176,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "cosa",
+      "plausibile",
+      "terra",
+      "correzione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Relitto Arel"
+     },
+     "concetti": [
+      "conversione di unità",
+      "grandezze fisiche e unità di misura",
+      "analisi dimensionale",
+      "riferibilità delle misure"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-01/10-nonio-e-freddo.md",
+     "titolo": "Il nonio e il freddo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1091,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "attrezzo",
+      "principio",
+      "storia",
+      "riferimento",
+      "freddo",
+      "oggi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 1,
+      "name": "Trivella di Silal"
+     },
+     "concetti": [
+      "risoluzione, sensibilità e taratura",
+      "dilatazione termica degli strumenti",
+      "errori casuali ed errori sistematici",
+      "riferibilità delle misure"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-01/11-metro-dal-meridiano.md",
+     "titolo": "Un metro tagliato sul meridiano",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1201,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "rivoluzione",
+      "triangoli",
+      "segreto",
+      "corto",
+      "luce",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "grandezze fisiche e unità di misura",
+      "Sistema internazionale e costanti di definizione",
+      "errori casuali ed errori sistematici",
+      "riferibilità delle misure"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-01/12-quando-la-media-inganna.md",
+     "titolo": "Quando la media inganna",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1206,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "modello",
+      "cambia",
+      "correlati",
+      "sistematico",
+      "poche",
+      "risoluzione",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Sonda Marora"
+     },
+     "concetti": [
+      "media, deviazione standard e incertezza della media",
+      "errori casuali ed errori sistematici",
+      "risoluzione, sensibilità e taratura",
+      "compatibilità fra misure",
+      "tempo e frequenza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-01/13-glossario.md",
+     "titolo": "Il vocabolario della misura",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1005,
+     "autovalutazione": 106,
+     "esercizi": 1,
+     "sezioni": [
+      "perche",
+      "cosa",
+      "strumento",
+      "risultato",
+      "fiducia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "grandezze fisiche e unità di misura",
+      "Sistema internazionale e costanti di definizione",
+      "risoluzione, sensibilità e taratura",
+      "errori casuali ed errori sistematici",
+      "media, deviazione standard e incertezza della media",
+      "riferibilità delle misure",
+      "cifre significative",
+      "analisi dimensionale"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-01/14-bersaglio-e-frecce.md",
+     "titolo": "Il bersaglio e le frecce",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1223,
+     "autovalutazione": 137,
+     "esercizi": 2,
+     "sezioni": [
+      "bersagli",
+      "funziona",
+      "smette",
+      "mucchio",
+      "tenere",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Almi"
+     },
+     "concetti": [
+      "errori casuali ed errori sistematici",
+      "media, deviazione standard e incertezza della media",
+      "risoluzione, sensibilità e taratura",
+      "compatibilità fra misure"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-01/15-notte-eclissi.md",
+     "titolo": "La notte dell'eclissi",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1056,
+     "autovalutazione": 171,
+     "esercizi": 2,
+     "sezioni": [
+      "prima",
+      "notte",
+      "domenica",
+      "lunedi",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Faro Tenmar"
+     },
+     "concetti": [
+      "tempo e frequenza",
+      "errori casuali ed errori sistematici",
+      "compatibilità fra misure",
+      "linearizzazione e retta dei minimi quadrati",
+      "riferibilità delle misure"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-01/16-unita-delle-serre.md",
+     "titolo": "Le unità delle serre",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1679,
+     "autovalutazione": 140,
+     "esercizi": 2,
+     "sezioni": [
+      "foglio",
+      "luce",
+      "azoto",
+      "ph",
+      "kleiber",
+      "ui",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Serre di Riar"
+     },
+     "concetti": [
+      "grandezze fisiche e unità di misura",
+      "Sistema internazionale e costanti di definizione",
+      "analisi dimensionale",
+      "conversione di unità",
+      "leggi di potenza e grafici logaritmici"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-01/17-chi-decide-il-chilogrammo.md",
+     "titolo": "Chi decide quanto pesa un chilogrammo",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1788,
+     "autovalutazione": 211,
+     "esercizi": 2,
+     "sezioni": [
+      "lite",
+      "convenzione",
+      "prototipo",
+      "costante",
+      "gravita",
+      "regola",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Miniera Tomar"
+     },
+     "concetti": [
+      "Sistema internazionale e costanti di definizione",
+      "riferibilità delle misure",
+      "errori casuali ed errori sistematici",
+      "compatibilità fra misure",
+      "grandezze fisiche e unità di misura"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-01/18-problemi.md",
+     "titolo": "Problemi di misura su F-01",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 80,
+     "parole": 866,
+     "autovalutazione": 766,
+     "esercizi": 13,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "conversione di unità",
+      "cifre significative",
+      "notazione scientifica e ordini di grandezza",
+      "analisi dimensionale",
+      "media, deviazione standard e incertezza della media",
+      "compatibilità fra misure",
+      "propagazione delle incertezze",
+      "incertezza relativa",
+      "dilatazione termica degli strumenti",
+      "stime di Fermi",
+      "linearizzazione e retta dei minimi quadrati",
+      "tempo e frequenza",
+      "leggi di potenza e grafici logaritmici"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",

@@ -2,13 +2,14 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 4 pianeti hanno i loro moduli: 72 moduli di 24 tipi, 91.882 parole, di cui 14.040 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 5 pianeti hanno i loro moduli: 90 moduli di 24 tipi, 114.326 parole, di cui 17.668 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.488 | 16% | 53 | 675 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.702 | 17% | 61 | 700 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
+| 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -91,6 +92,33 @@ Concetti: potenze con esponente intero, negativo e frazionario; proprietà delle
 | 16 | Sintesi di esponenziali e logaritmi | Sintesi | Base | 15 | 759 | 145 | base delle stazioni |
 | 17 | Le scorte di ghiaccio e la colonia che cresce | Scienza e società | Applica | 30 | 931 | 125 | Miniera Seora |
 | 18 | Banca di problemi su esponenziali e logaritmi | Banca di problemi | Applica | 90 | 868 | 806 | base delle stazioni |
+
+## 26. Misure, unità e incertezza
+
+*Su un pianeta senz'aria, freddo e quasi nero, la colonia ha dovuto ricostruire i propri campioni di misura: ogni numero porta con sé un'unità, un'incertezza e una storia.* Pianeta F-01, area «Misura e moto». Voci: Nora Lindqvist, metrologa della colonia, che custodisce i campioni e non accetta un numero senza la sua incertezza; Emeka Obi, tecnico degli strumenti, che ripara calibri, cronometri e bilance; Ivo Marchetti, capo cantiere, che misura in fretta e ogni tanto sbaglia; il registro del laboratorio, che conserva le misure di tutti.
+
+Concetti: grandezze fisiche e unità di misura; Sistema internazionale e costanti di definizione; notazione scientifica e ordini di grandezza; cifre significative; analisi dimensionale; conversione di unità; risoluzione, sensibilità e taratura; errori casuali ed errori sistematici; media, deviazione standard e incertezza della media; compatibilità fra misure; propagazione delle incertezze; incertezza relativa; linearizzazione e retta dei minimi quadrati; leggi di potenza e grafici logaritmici; stime di Fermi; riferibilità delle misure; dilatazione termica degli strumenti; tempo e frequenza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa significa misurare | Capitolo di campo | Base | 40 | 1696 | 179 | Approdo Arse |
+| 02 | Quanto ci si può fidare di un numero | Capitolo di campo | Applica | 45 | 1555 | 200 | Stazione meteorologica Marra |
+| 03 | Dalle misure al modello | Capitolo di campo | Approfondisci | 50 | 1578 | 189 | Monolite Beul |
+| 04 | Misurare il giorno con un'ombra | Progetto di misura | Approfondisci | 45 | 1130 | 198 | Osservatorio Pali |
+| 05 | Venti misure di un perno | Lettura di dati | Applica | 35 | 1112 | 243 | Avamposto Liri |
+| 06 | Il righello che cade | Laboratorio rapido | Base | 30 | 1170 | 99 | Cippo di Lersa |
+| 07 | Quanta polvere cade dal cielo | Stima di Fermi | Applica | 25 | 1102 | 114 | Meteorite di Tonul |
+| 08 | Perché le incertezze si sommano in quadratura | Dimostrazione | Approfondisci | 40 | 986 | 167 | Masso di Quasil |
+| 09 | Libbre o newton | Errore del colono | Base | 30 | 1000 | 176 | Relitto Arel |
+| 10 | Il nonio e il freddo | Biografia di uno strumento | Applica | 35 | 1091 | 131 | Trivella di Silal |
+| 11 | Un metro tagliato sul meridiano | Storia di una scoperta | Base | 30 | 1201 | 198 | Campo della prima spedizione |
+| 12 | Quando la media inganna | Modello e limiti | Approfondisci | 40 | 1206 | 203 | Sonda Marora |
+| 13 | Il vocabolario della misura | Glossario ragionato | Base | 25 | 1005 | 106 | base delle stazioni |
+| 14 | Il bersaglio e le frecce | Analogia guidata | Base | 25 | 1223 | 137 | Arco di Almi |
+| 15 | La notte dell'eclissi | Cronaca della colonia | Applica | 30 | 1056 | 171 | Faro Tenmar |
+| 16 | Le unità delle serre | Ponte fra discipline | Applica | 30 | 1679 | 140 | Serre di Riar |
+| 17 | Chi decide quanto pesa un chilogrammo | Scienza e società | Approfondisci | 35 | 1788 | 211 | Miniera Tomar |
+| 18 | Problemi di misura su F-01 | Banca di problemi | Applica | 80 | 866 | 766 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 
