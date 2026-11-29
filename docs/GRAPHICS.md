@@ -316,6 +316,12 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - I calcoli delle intestazioni usano le variabili del pianeta descritte in `src/moduli/moduli.js`: `M` è la massa in chilogrammi, `R` il raggio in chilometri, `pPa` la pressione in pascal, `T` la temperatura in kelvin. La densità dell'aria si scrive nei moduli come `pPa*Mmol/(8.314*T)`, con la massa molare dichiarata nel testo.
 - `tests/moduli.test.mjs` controlla i dodici pianeti con le stesse soglie dei pianeti pilota e, in più, l'assenza di caratteri di controllo nei file dei moduli.
 
+## Moduli di fisica, secondo lotto (1.84.0)
+
+- Otto unità di fisica, da `physics-09` a `physics-15` e `physics-17`, hanno la loro cartella in `content/moduli/` con `carta.md` e 18 moduli ciascuna; `physics-16`, pianeta pilota della 1.82.0, resta com'era. Il codice dei moduli e della vista è quello della 1.83.0, e l'indice `content/moduli/index.json` e `docs/MODULI.md` sono rigenerati da `node scripts/moduli.mjs`.
+- I calcoli delle intestazioni usano, oltre alle variabili del primo lotto, `flux` (il flusso della stella in unità terrestri), `Lstar`, `a` (il semiasse in unità astronomiche) e `year` (l'anno in giorni), per esempio per la massa della stella dalla terza legge di Keplero, `a^3/(year/365.25)^2`, e per la pressione della luce. Un calcolo può usare il risultato di un altro calcolo dello stesso modulo, scritto con il suo nome senza il prefisso `c-`. La velocità del suono nei gas dei pianeti si scrive come `sqrt(1.35*8.314*T/Mmol)`, con il rapporto dei calori specifici dichiarato nel testo.
+- `tests/moduli.test.mjs` controlla i venti pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 12 pianeti hanno i loro moduli: 216 moduli di 24 tipi, 269.652 parole, di cui 38.957 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 20 pianeti hanno i loro moduli: 360 moduli di 24 tipi, 447.695 parole, di cui 63.623 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -17,7 +17,15 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.143 | 15% | 55 | 700 |
 | 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
+| 34. Quantità di moto e urti | 18 | 16 | 6 | 22.185 | 14% | 56 | 740 |
+| 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.304 | 14% | 65 | 785 |
+| 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
+| 37. Gravitazione | 18 | 16 | 6 | 22.336 | 14% | 67 | 785 |
+| 38. Orbite circolari | 18 | 16 | 6 | 22.360 | 15% | 65 | 765 |
+| 39. Fluidi e pressione | 18 | 16 | 6 | 22.327 | 13% | 58 | 765 |
+| 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.105 | 14% | 55 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
+| 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.105 | 14% | 66 | 765 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -316,6 +324,195 @@ Concetti: lavoro di una forza costante; lavoro come prodotto scalare; lavoro di 
 | 17 | L'energia come un conto | Analogia guidata | Base | 25 | 1035 | 151 | base delle stazioni |
 | 18 | Problemi di lavoro ed energia su F-08 | Banca di problemi | Applica | 90 | 761 | 684 | base delle stazioni |
 
+## 34. Quantità di moto e urti
+
+*Su un pianeta pesante, con una gravità di un quinto maggiore di quella terrestre, un arcipelago di isole basse è collegato da chiatte, canoe e razzi meteorologici: la colonia impara a seguire la quantità di moto negli urti degli attracchi, nei rimbalzi sulla roccia, nelle spinte delle pagaie e nei getti dei razzi, e a distinguere ciò che un urto conserva da ciò che trasforma.* Pianeta F-09, area «Forze ed energia». Voci: Teodora Lungu, ingegnera dei moli del porto, che progetta paraurti, agganci e reti di sicurezza; Pavel Novák, responsabile dei razzi sonda della stazione meteorologica; Saluu, navigatrice del villaggio sull'isola vicina, che guida le canoe nello stretto fra le isole; Yara Costa, studentessa della colonia, che fa urtare carrelli su una rotaia e misura rimbalzi; il registro del porto, dove ogni attracco è annotato con la sua velocità.
+
+Concetti: quantità di moto; impulso di una forza; teorema dell'impulso; forza media in un urto; conservazione della quantità di moto; sistemi isolati e forze esterne; centro di massa; moto del centro di massa; urti elastici; urti anelastici; urti completamente anelastici; coefficiente di restituzione; energia cinetica negli urti; urti in due dimensioni; pendolo balistico; rinculo e propulsione; equazione del razzo; sistemi a massa variabile.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Quanto spinge un urto | Capitolo di campo | Base | 50 | 1730 | 193 | Porto Marra |
+| 02 | La quantità di moto che resta | Capitolo di campo | Applica | 55 | 1613 | 224 | Avamposto Calo |
+| 03 | Urti, energia e razzi | Capitolo di campo | Approfondisci | 55 | 1925 | 152 | Stazione meteorologica Orara |
+| 04 | Carrelli sulla rotaia | Laboratorio rapido | Base | 40 | 1096 | 90 | Trivella di Giqua |
+| 05 | Rimbalzi sul travertino | Esperimento sul campo | Applica | 40 | 1130 | 80 | Terrazze di Giza |
+| 06 | Quanto spinge la pioggia | Stima di Fermi | Applica | 30 | 1098 | 132 | Serre di Arli |
+| 07 | Le formule dell'urto elastico | Dimostrazione | Approfondisci | 40 | 1097 | 157 | Sorgente Minor |
+| 08 | L'energia che doveva conservarsi | Errore del colono | Base | 25 | 1016 | 99 | Relitto Pato |
+| 09 | Le leggi degli urti | Storia di una scoperta | Base | 30 | 1202 | 144 | Cippo di Saal |
+| 10 | Il pendolo balistico | Biografia di uno strumento | Applica | 35 | 1102 | 72 | Arco di Osgi |
+| 11 | La canoa nello stretto | Dialogo | Applica | 30 | 1191 | 135 | Villaggio di Hatalok |
+| 12 | Gli agganci dei vagoni | Lettura di dati | Applica | 35 | 1117 | 94 | Miniera Lose |
+| 13 | Le reti del cantiere | Caso della colonia | Applica | 45 | 1178 | 91 | Avamposto Marra |
+| 14 | Fin dove vale mv | Modello e limiti | Approfondisci | 40 | 1143 | 94 | Sonda Riora |
+| 15 | Urti e corpo umano | Ponte fra discipline | Approfondisci | 40 | 1259 | 135 | Campo della prima spedizione |
+| 16 | Detriti in orbita | Scienza e società | Approfondisci | 40 | 1417 | 280 | Osservatorio Lodu |
+| 17 | La quantità di moto in una pagina | Sintesi | Base | 20 | 1050 | 232 | base delle stazioni |
+| 18 | Problemi di urti su F-09 | Banca di problemi | Applica | 90 | 821 | 761 | base delle stazioni |
+
+## 35. Rotazione e momento d’inerzia
+
+*Su un pianeta freddo e ventoso, attorno a una stella bianca e lontana, la colonia vive di turbine eoliche e di volani, pattina sui laghi gelati e conta i giorni brevi di una rotazione veloce: impara a descrivere ciò che gira, a capire perché la forma di un corpo conta quanto la sua massa e perché il momento angolare, come la quantità di moto, si conserva.* Pianeta F-10, area «Rotazioni e gravità». Voci: Henrik Aalto, ingegnere della centrale eolica e dei volani della colonia; Amani Njoroge, allenatrice della palestra, che insegna il pattinaggio sui laghi gelati; Ravi Menon, studente che costruisce trottole, giroscopi e piste per ruote; il registro della centrale eolica, dove ogni ora sono annotati vento, giri delle pale e potenza.
+
+Concetti: posizione e velocità angolare; accelerazione angolare; relazione fra grandezze angolari e lineari; corpo rigido; energia cinetica di rotazione; momento d'inerzia; momenti d'inerzia notevoli; teorema degli assi paralleli; momento di una forza e accelerazione angolare; momento angolare; conservazione del momento angolare; rotolamento senza strisciamento; energia nel rotolamento; volani e accumulo di energia; giroscopi e precessione; rotazione del pianeta.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Girare | Capitolo di campo | Base | 50 | 1609 | 134 | Porto Marnene |
+| 02 | Il momento d'inerzia | Capitolo di campo | Applica | 55 | 1804 | 160 | Miniera Verca |
+| 03 | Il momento angolare | Capitolo di campo | Approfondisci | 60 | 2015 | 143 | Osservatorio Oramo |
+| 04 | Un dizionario per la rotazione | Analogia guidata | Base | 35 | 1208 | 162 | Faro Aris |
+| 05 | La gara nel cratere | Esperimento sul campo | Applica | 45 | 1197 | 138 | Cratere Corter |
+| 06 | L'energia di un pianeta che gira | Stima di Fermi | Applica | 35 | 1088 | 156 | Stazione meteorologica Vaar |
+| 07 | Il teorema degli assi paralleli | Dimostrazione | Approfondisci | 40 | 1125 | 132 | Monolite Fengi |
+| 08 | Il volano che scoppiò | Errore del colono | Base | 30 | 1056 | 107 | Relitto Para |
+| 09 | Il pendolo nella grotta | Storia di una scoperta | Base | 35 | 1246 | 100 | Grotta di Quaal |
+| 10 | Il giroscopio | Biografia di uno strumento | Applica | 40 | 1153 | 153 | Trivella di Alfen |
+| 11 | Trottole sul ghiaccio | Dialogo | Applica | 30 | 1047 | 107 | Avamposto Cadu |
+| 12 | Il registro della turbina | Lettura di dati | Applica | 40 | 1147 | 156 | Serre di Moto |
+| 13 | Un volano per l'avamposto | Caso della colonia | Applica | 45 | 1288 | 129 | Avamposto Duca |
+| 14 | Fin dove vale il corpo rigido | Modello e limiti | Approfondisci | 45 | 1141 | 143 | Sonda Nedu |
+| 15 | Girare da vivi | Ponte fra discipline | Approfondisci | 40 | 1076 | 157 | Arco di Tonfen |
+| 16 | Il tempo della colonia | Scienza e società | Approfondisci | 45 | 1276 | 167 | Campo della prima spedizione |
+| 17 | Le parole della rotazione | Glossario ragionato | Base | 25 | 1004 | 81 | base delle stazioni |
+| 18 | Problemi di rotazione su F-10 | Banca di problemi | Applica | 90 | 824 | 753 | base delle stazioni |
+
+## 36. Momenti, leve ed equilibrio
+
+*Su un pianeta caldo e leggero, avvolto da un'aria densa e scosso da tempeste, la colonia costruisce passerelle sulle terrazze di travertino, solleva carichi con gru e argani e ancora ogni struttura contro il vento: impara a misurare l'effetto di rotazione di una forza, a scrivere le condizioni di equilibrio di un corpo esteso e a capire perché qualcosa resta in piedi o si ribalta.* Pianeta F-11, area «Rotazioni e gravità». Voci: Marta Kovač, ingegnera strutturale della colonia, che progetta passerelle e tralicci e controlla ogni calcolo con un secondo polo; Diego Salvatierra, capo cantiere, che solleva carichi con gru, argani e contrappesi e ragiona per leve; Aiko Tanabe, medica della colonia, che studia articolazioni e posture sotto una gravità minore di quella terrestre; Kofi Asante, studente che costruisce bilance, stadere e sculture sospese in equilibrio.
+
+Concetti: momento di una forza; braccio e retta d'azione; momento come prodotto vettoriale; coppia di forze; momento angolare di un punto; condizioni di equilibrio del corpo rigido; scelta del polo; reazioni vincolari; travi e mensole; leve e vantaggio meccanico; generi di leva; baricentro; stabilità e ribaltamento; equilibrio stabile, instabile e indifferente; attrito nell'equilibrio; muscoli e articolazioni.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il momento di una forza | Capitolo di campo | Base | 50 | 1794 | 129 | Nuova Sollo |
+| 02 | L'equilibrio di un corpo esteso | Capitolo di campo | Applica | 55 | 1795 | 162 | Miniera Vasol |
+| 03 | Stare in piedi | Capitolo di campo | Approfondisci | 60 | 1651 | 126 | Avamposto Solne |
+| 04 | Il piede di porco | Esempio svolto | Base | 30 | 1069 | 82 | Trivella di Tonsil |
+| 05 | Il metro in bilico | Laboratorio rapido | Base | 35 | 1022 | 96 | Cippo di Rinsa |
+| 06 | Il baricentro della lastra | Esperimento sul campo | Applica | 45 | 1178 | 138 | Terrazze di Lermi |
+| 07 | Il traliccio nella tempesta | Stima di Fermi | Applica | 40 | 1176 | 105 | Stazione meteorologica Orane |
+| 08 | Il teorema delle tre forze | Dimostrazione | Approfondisci | 40 | 1203 | 159 | Arco di Tonfen |
+| 09 | La gru che si ribaltò | Errore del colono | Base | 30 | 1121 | 134 | Relitto Mosol |
+| 10 | La leva e la collana | Storia di una scoperta | Base | 35 | 1270 | 109 | Osservatorio Dusol |
+| 11 | La stadera | Biografia di uno strumento | Applica | 40 | 1071 | 99 | Serre di Seten |
+| 12 | Perché il faro sta in piedi | Dialogo | Applica | 30 | 1153 | 123 | Faro Isel |
+| 13 | Le celle di carico del ponte | Lettura di dati | Applica | 40 | 1135 | 119 | Miniera Vais |
+| 14 | Un braccio per l'avamposto | Caso della colonia | Applica | 45 | 1187 | 66 | Avamposto Duto |
+| 15 | Quando il corpo rigido cede | Modello e limiti | Approfondisci | 45 | 1200 | 142 | Sonda Marri |
+| 16 | Leve di carne e di legno | Ponte fra discipline | Approfondisci | 40 | 1309 | 77 | Foresta pietrificata di Leros |
+| 17 | L'equilibrio in una pagina | Sintesi | Base | 20 | 974 | 103 | base delle stazioni |
+| 18 | Problemi di equilibrio su F-11 | Banca di problemi | Applica | 90 | 1013 | 941 | base delle stazioni |
+
+## 37. Gravitazione
+
+*Su un arcipelago battuto da maree regolari, sotto una luna che ogni tanto oscura la stella, la colonia misura la gravità delle sue isole, pesa il proprio pianeta e la propria stella e impara dal villaggio vicino a leggere il ritmo delle acque: scopre che la forza che fa cadere un sasso è la stessa che tiene la luna in cielo e solleva il mare.* Pianeta F-12, area «Rotazioni e gravità». Voci: Lucía Ferreyra, geofisica della colonia, che percorre le isole con un gravimetro e cerca sotto terra le masse nascoste; Bao Tran, astronomo dell'osservatorio delle eclissi, che calcola orbite, maree e date; Ilunei, che al villaggio dell'isola maggiore custodisce il calendario delle maree e delle eclissi; Mateus Ribeiro, studente che costruisce una bilancia di torsione per misurare l'attrazione fra due sfere.
+
+Concetti: legge di gravitazione universale; costante di gravitazione; sovrapposizione dei campi; campo gravitazionale; massa e peso; massa inerziale e massa gravitazionale; teorema dei gusci; gravità superficiale; variazione del campo con la quota; campo all'interno di un pianeta; potenziale gravitazionale; energia potenziale gravitazionale; velocità di fuga; maree; principio di equivalenza; limiti della gravitazione newtoniana.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La legge di gravitazione | Capitolo di campo | Base | 50 | 1787 | 108 | Nuova Marorari |
+| 02 | Il campo nel pozzo della miniera | Capitolo di campo | Applica | 55 | 1559 | 123 | Miniera Caar |
+| 03 | L'energia della gravità | Capitolo di campo | Approfondisci | 60 | 1558 | 121 | Avamposto Valo |
+| 04 | La lampada e il pianeta | Analogia guidata | Base | 30 | 1214 | 145 | Faro Nesol |
+| 05 | Il pendolo del campo | Laboratorio rapido | Base | 40 | 1097 | 151 | Trivella di Lerter |
+| 06 | Pesare la stella | Stima di Fermi | Applica | 40 | 1130 | 83 | Stazione meteorologica Rara |
+| 07 | Dal campo all'energia | Dimostrazione | Approfondisci | 45 | 1143 | 144 | Arco di Corton |
+| 08 | La gravità che sembrava sparita | Errore del colono | Base | 30 | 1053 | 172 | Relitto Sedu |
+| 09 | La bilancia nella grotta | Storia di una scoperta | Base | 35 | 1312 | 146 | Grotta di Giton |
+| 10 | Il gravimetro | Biografia di uno strumento | Applica | 40 | 1185 | 149 | Osservatorio Vato |
+| 11 | Il calendario delle maree | Dialogo | Applica | 30 | 1219 | 168 | Villaggio di Yarulu |
+| 12 | I cippi della montagna | Lettura di dati | Applica | 40 | 1117 | 133 | Cippo di Fenmi |
+| 13 | Da dove lanciare | Caso della colonia | Applica | 45 | 1256 | 121 | Avamposto Isis |
+| 14 | Fin dove arriva Newton | Modello e limiti | Approfondisci | 45 | 1283 | 115 | Sonda Pava |
+| 15 | Orologi di pietra | Ponte fra discipline | Approfondisci | 40 | 1303 | 126 | Stromatoliti di Osqua |
+| 16 | Chi sorveglia il cielo | Scienza e società | Approfondisci | 45 | 1185 | 145 | Campo della prima spedizione |
+| 17 | Le parole della gravità | Glossario ragionato | Base | 25 | 1052 | 154 | base delle stazioni |
+| 18 | Problemi di gravitazione su F-12 | Banca di problemi | Applica | 90 | 883 | 716 | base delle stazioni |
+
+## 38. Orbite circolari
+
+*Su un pianeta senz'aria, grande quasi come la Terra e sorvegliato da due lune, la colonia vive sotto cupole sigillate e dipende dai satelliti che le girano attorno: impara che un'orbita è una caduta che non finisce mai, perché per raggiungere un'astronave bisogna a volte frenare e come si sceglie il cammino più economico da un'orbita all'altra.* Pianeta F-13, area «Rotazioni e gravità». Voci: Sigrid Holm, controllora di volo della base, che pianifica orbite, lanci e incontri in orbita; Rui Carvalho, pilota della navetta che collega la base con la stazione orbitale; Adaeze Okafor, astronoma dell'osservatorio delle eclissi, che segue le due lune e gli sciami di meteoriti; Dmitri Volkov, studente che cronometra i passaggi dei satelliti e ne ricava le orbite.
+
+Concetti: orbita come caduta continua; velocità orbitale circolare; periodo orbitale; leggi di Keplero; terza legge di Keplero; energia di un'orbita circolare; energia di legame; velocità di fuga; orbite ellittiche, paraboliche e iperboliche; potenziale efficace; orbite basse; orbita sincrona; trasferimento di Hohmann; incontro in orbita; perturbazioni e problema dei tre corpi; punti di Lagrange.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una caduta senza fine | Capitolo di campo | Base | 50 | 1614 | 110 | Base Oraliten |
+| 02 | Le leggi di Keplero | Capitolo di campo | Applica | 55 | 1579 | 95 | Osservatorio Vapa |
+| 03 | L'energia delle orbite | Capitolo di campo | Approfondisci | 60 | 1550 | 136 | Avamposto Caten |
+| 04 | La moneta nell'imbuto | Analogia guidata | Base | 30 | 988 | 152 | Faro Lili |
+| 05 | I satelliti dal cratere | Esperimento sul campo | Applica | 45 | 1191 | 235 | Cratere Ulrin |
+| 06 | Il bilancio delle velocità | Stima di Fermi | Applica | 40 | 1209 | 120 | Stazione meteorologica Elmar |
+| 07 | Il trasferimento di Hohmann | Dimostrazione | Approfondisci | 45 | 1091 | 191 | Monolite Gimi |
+| 08 | Accelerare per restare indietro | Errore del colono | Base | 30 | 1142 | 186 | Relitto Verli |
+| 09 | La cometa che tornò | Storia di una scoperta | Base | 35 | 1114 | 103 | Grotta di Sanor |
+| 10 | Ascoltare un satellite | Biografia di uno strumento | Applica | 40 | 1113 | 121 | Sonda Vapa |
+| 11 | Uno specchio per le serre | Dialogo | Applica | 30 | 1181 | 177 | Serre di Dumar |
+| 12 | Il registro del cielo | Lettura di dati | Applica | 40 | 1153 | 178 | Cippo di Pequa |
+| 13 | Il silenzio dell'avamposto | Caso della colonia | Applica | 40 | 1238 | 168 | Avamposto Valo |
+| 14 | Dove finisce Keplero | Modello e limiti | Approfondisci | 40 | 1448 | 113 | Campo della prima spedizione |
+| 15 | Pianeti dentro l'atomo | Ponte fra discipline | Approfondisci | 35 | 1170 | 131 | Cristalli di Terfen |
+| 16 | Di chi è il cielo | Scienza e società | Approfondisci | 35 | 1320 | 170 | Miniera Oraca |
+| 17 | Le parole delle orbite | Glossario ragionato | Base | 25 | 1333 | 129 | base delle stazioni |
+| 18 | Problemi di orbite su F-13 | Banca di problemi | Applica | 90 | 926 | 781 | base delle stazioni |
+
+## 39. Fluidi e pressione
+
+*Su un pianeta un poco più piccolo della Terra, con un mare tiepido e un'aria densa fatta per due terzi di anidride carbonica, la colonia costruita attorno a un porto impara a misurare la pressione dell'aria e dell'acqua, a sollevare carichi con l'olio e a far scorrere i fluidi nei tubi, nei canali e nei vasi sanguigni.* Pianeta F-14, area «Fluidi, oscillazioni e onde». Voci: Lieke Vermeulen, ingegnera idraulica del porto, che progetta condotte, pompe e chiuse e non si fida di un tubo finché non l'ha messo in pressione; Haruto Mori, palombaro del porto, che sente la pressione dell'acqua nelle orecchie prima di leggerla sul manometro; Nadia Bensaïd, medica della colonia, che misura la pressione del sangue e segue i polmoni dei coloni che lavorano all'aperto con i respiratori; Senu, pescatrice del villaggio vicino, che conosce le correnti della laguna e le piene del fiume; Jonah Petrakis, studente che costruisce barometri ad acqua e tubi di Venturi con bottiglie e cannucce.
+
+Concetti: pressione; legge di Stevino; pressione assoluta e relativa; vasi comunicanti; manometri e barometri; pressione atmosferica; principio di Pascal; macchine idrauliche; viscosità; numero di Reynolds; moto laminare e turbolento; portata ed equazione di continuità; equazione di Bernoulli; effetto Venturi; velocità di efflusso; limiti del fluido ideale.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il peso di un fluido | Capitolo di campo | Base | 55 | 2148 | 191 | Porto Arlone |
+| 02 | Un oceano d'aria | Capitolo di campo | Applica | 55 | 2114 | 241 | Stazione meteorologica Sera |
+| 03 | Fluidi in moto | Capitolo di campo | Approfondisci | 60 | 2266 | 230 | Avamposto Arra |
+| 04 | La grandine sul faro | Analogia guidata | Base | 30 | 1044 | 133 | Faro di Daler |
+| 05 | Il bidone alla sorgente | Esperimento sul campo | Applica | 45 | 1127 | 124 | Sorgente Rinsil |
+| 06 | La miniera allagata | Stima di Fermi | Applica | 40 | 1024 | 92 | Miniera Caar |
+| 07 | Bernoulli dal lavoro | Dimostrazione | Approfondisci | 40 | 1085 | 177 | Camini di Silpe |
+| 08 | Il tubo che affondò la chiatta | Errore del colono | Base | 30 | 1034 | 146 | Relitto Mova |
+| 09 | L'aria sulla montagna | Storia di una scoperta | Base | 35 | 1001 | 108 | Monolite Norton |
+| 10 | Il tubo di Pitot | Biografia di uno strumento | Applica | 35 | 1058 | 83 | Sonda Liar |
+| 11 | L'ultima fila delle serre | Dialogo | Applica | 30 | 1024 | 64 | Serre di Nene |
+| 12 | La strada dell'osservatorio | Lettura di dati | Applica | 40 | 838 | 77 | Osservatorio Lira |
+| 13 | La cisterna di Moar | Caso della colonia | Applica | 40 | 1111 | 128 | Avamposto Moar |
+| 14 | Fin dove vale il fluido ideale | Modello e limiti | Approfondisci | 40 | 1193 | 142 | Campo della prima spedizione |
+| 15 | Il cuore e la gravità | Ponte fra discipline | Approfondisci | 35 | 1105 | 111 | Scheletro di Daler |
+| 16 | La diga sul fiume | Scienza e società | Approfondisci | 40 | 1105 | 153 | Villaggio di Noqeti |
+| 17 | Le parole dei fluidi | Glossario ragionato | Base | 25 | 1202 | 135 | base delle stazioni |
+| 18 | Problemi di fluidi su F-14 | Banca di problemi | Applica | 90 | 848 | 665 | base delle stazioni |
+
+## 40. Galleggiamento e Archimede
+
+*Su un pianeta vulcanico più massiccio della Terra, vicinissimo alla sua stella, dove l'aria è calda e leggera, l'acqua dei laghi termali sfiora l'ebollizione e l'anidride carbonica dei vulcani ristagna nelle conche, la colonia impara che cosa decide se un corpo galleggia, affonda o vola.* Pianeta F-15, area «Fluidi, oscillazioni e onde». Voci: Amara Diallo, responsabile dei dirigibili da carico della colonia, che rifà il conto della spinta prima di ogni volo; Leilani Kahale, vulcanologa della stazione, che pesa ogni roccia due volte, in aria e in acqua; Esteban Quiroga, chimico della miniera, che separa i minerali con le bolle e con i liquidi pesanti; Tamar Ben-David, studentessa che costruisce barchette, densimetri e palloncini con quello che trova in officina.
+
+Concetti: spinta di Archimede; volume spostato; origine della spinta dalla pressione; peso apparente; peso efficace; galleggiamento; frazione immersa; densità relativa; misure di densità; densimetro; galleggiamento nei gas; aerostati; baricentro e centro di spinta; stabilità del galleggiamento; metacentro; velocità limite di un corpo immerso.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La spinta dei fluidi | Capitolo di campo | Base | 55 | 1787 | 210 | Rada Arseri |
+| 02 | Quanto si affonda | Capitolo di campo | Applica | 55 | 1649 | 158 | Stazione meteorologica Momo |
+| 03 | Palloni, chiatte e pesi che cadono | Capitolo di campo | Approfondisci | 60 | 1662 | 129 | Avamposto Losol |
+| 04 | Il gemello d'acqua | Analogia guidata | Base | 30 | 1207 | 156 | Cippo di Miton |
+| 05 | Il peso dei cristalli | Esperimento sul campo | Applica | 45 | 1146 | 180 | Cristalli di Ulal |
+| 06 | Che cosa galleggia sulla lava | Stima di Fermi | Applica | 40 | 1254 | 120 | Lago di lava Fenvel |
+| 07 | La spinta per ogni forma | Dimostrazione | Approfondisci | 40 | 1036 | 244 | Arco di Tercor |
+| 08 | La chiatta tarata sull'acqua fredda | Errore del colono | Base | 30 | 1179 | 128 | Relitto Mois |
+| 09 | La corona di Gerone | Storia di una scoperta | Base | 35 | 1101 | 131 | Vena di Mial |
+| 10 | Il densimetro | Biografia di uno strumento | Applica | 35 | 1239 | 144 | Serre di Lone |
+| 11 | Bolle e liquidi pesanti | Dialogo | Applica | 30 | 1207 | 128 | Miniera Verli |
+| 12 | Le vasche delle terrazze | Lettura di dati | Applica | 40 | 1075 | 124 | Terrazze di Oscor |
+| 13 | La conca del gas | Caso della colonia | Applica | 40 | 1270 | 153 | Avamposto Rimo |
+| 14 | Quando la spinta cambia | Modello e limiti | Approfondisci | 40 | 1233 | 114 | Campo della prima spedizione |
+| 15 | Ossa, vesciche e zavorre | Ponte fra discipline | Approfondisci | 35 | 1113 | 109 | Scheletro di Besil |
+| 16 | Idrogeno o elio | Scienza e società | Approfondisci | 40 | 1222 | 141 | Faro Loca |
+| 17 | Le parole del galleggiamento | Glossario ragionato | Base | 25 | 998 | 117 | base delle stazioni |
+| 18 | Problemi di galleggiamento su F-15 | Banca di problemi | Applica | 90 | 727 | 584 | base delle stazioni |
+
 ## 41. Oscillazioni armoniche
 
 *Su un pianeta oceanico, con una gravità pari a 0,78 di quella terrestre, ogni orologio della colonia deve essere ripensato.* Pianeta F-16, area «Fluidi, oscillazioni e onde». Voci: Ines Maralda, geofisica della stazione meteorologica, che misura tutto due volte; Teo Brannick, ingegnere delle passerelle dell'Approdo, pratico e frettoloso; Sabri Oduya, insegnante della scuola della colonia, che chiede sempre perché; la prima spedizione, attraverso il suo diario di bordo.
@@ -342,3 +539,30 @@ Concetti: forza di richiamo e posizione di equilibrio; legge di Hooke e costante
 | 16 | Sintesi dell'oscillatore armonico | Sintesi | Base | 15 | 552 | 61 | base delle stazioni |
 | 17 | Ridefinire il secondo | Questione aperta | Approfondisci | 20 | 928 | 155 | Osservatorio Liis |
 | 18 | Banca di problemi sulle oscillazioni | Banca di problemi | Applica | 90 | 1102 | 1026 | base delle stazioni |
+
+## 42. Onde e sovrapposizione
+
+*Su un pianeta gelido e massiccio, con un mare coperto di banchisa e un'aria così sottile che all'aperto quasi nessun suono arriva lontano, la colonia impara come viaggiano le onde nelle corde, nell'aria, nel ghiaccio e nella roccia, come si sommano, si riflettono e si scompongono, e perché un altimetro a ultrasuoni tarato sulla Terra qui mente.* Pianeta F-17, area «Fluidi, oscillazioni e onde». Voci: Freya Halvorsen, acustica della colonia, che progetta gli allarmi e studia come il suono attraversa l'aria sottile; Kwabena Ofori, sismologo della stazione, che ascolta con i geofoni i crepitii della banchisa e i tremori della roccia; Mira Sandoval, tecnica delle serre e liutaia, che costruisce strumenti a corda per la scuola e li accorda sotto le cupole; Davi Brandão, studente che registra suoni, li scompone al calcolatore e conta le armoniche.
+
+Concetti: onda meccanica; onde trasversali e longitudinali; lunghezza d'onda, frequenza e velocità; velocità su una corda; energia e potenza di un'onda; sovrapposizione e interferenza; riflessione; onde stazionarie e modi normali; velocità del suono; intensità e livello sonoro; colonne d'aria e armoniche; effetto Doppler; onde d'urto e numero di Mach; dispersione, velocità di fase e di gruppo; impedenza; analisi di Fourier e campionamento.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cos'è un'onda | Capitolo di campo | Base | 55 | 1755 | 251 | Rada Rielmo |
+| 02 | Il suono nell'aria sottile | Capitolo di campo | Applica | 55 | 1597 | 194 | Stazione meteorologica Arra |
+| 03 | Sommare e scomporre le onde | Capitolo di campo | Approfondisci | 60 | 1646 | 135 | Avamposto Solra |
+| 04 | La duna che cammina | Analogia guidata | Base | 30 | 1309 | 187 | Barcane di Rinnor |
+| 05 | La corda di Melde | Esperimento sul campo | Applica | 45 | 1124 | 164 | Serre di Oraar |
+| 06 | Fin dove si sente il faro | Stima di Fermi | Applica | 40 | 1234 | 125 | Faro di Mimi |
+| 07 | L'equazione della corda | Dimostrazione | Approfondisci | 40 | 1074 | 142 | Monolite Rinfen |
+| 08 | L'altimetro che mentiva | Errore del colono | Base | 30 | 1202 | 188 | Relitto Duse |
+| 09 | I cannoni e Laplace | Storia di una scoperta | Base | 35 | 1232 | 144 | Osservatorio Limo |
+| 10 | Il microfono | Biografia di uno strumento | Applica | 35 | 1231 | 136 | Sonda Lica |
+| 11 | Gli echi della roccia | Dialogo | Applica | 30 | 1197 | 148 | Miniera Verca |
+| 12 | Gli echi del cratere | Lettura di dati | Applica | 40 | 1047 | 114 | Cratere Fenos |
+| 13 | La passerella che ballava | Caso della colonia | Applica | 40 | 1335 | 147 | Avamposto Isten |
+| 14 | Quando le onde si ribellano | Modello e limiti | Approfondisci | 40 | 1119 | 124 | Campo della prima spedizione |
+| 15 | L'orecchio e l'impedenza | Ponte fra discipline | Approfondisci | 35 | 1191 | 106 | Scheletro di Terqua |
+| 16 | Avvisare tutti | Scienza e società | Approfondisci | 40 | 1024 | 102 | Faro Elli |
+| 17 | Le parole delle onde | Glossario ragionato | Base | 25 | 1054 | 137 | base delle stazioni |
+| 18 | Problemi di onde su F-17 | Banca di problemi | Applica | 90 | 734 | 583 | base delle stazioni |
