@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 14 pianeti hanno i loro moduli: 252 moduli di 24 tipi, 314.138 parole, di cui 45.200 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 15 pianeti hanno i loro moduli: 270 moduli di 24 tipi, 336.459 parole, di cui 48.110 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -19,6 +19,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
 | 34. Quantità di moto e urti | 18 | 16 | 6 | 22.185 | 14% | 56 | 740 |
 | 35. Rotazione e momento d’inerzia | 18 | 16 | 6 | 22.301 | 14% | 65 | 785 |
+| 36. Momenti, leve ed equilibrio | 18 | 16 | 6 | 22.321 | 13% | 57 | 770 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -371,6 +372,33 @@ Concetti: posizione e velocità angolare; accelerazione angolare; relazione fra 
 | 16 | Il tempo della colonia | Scienza e società | Approfondisci | 45 | 1273 | 167 | Campo della prima spedizione |
 | 17 | Le parole della rotazione | Glossario ragionato | Base | 25 | 1004 | 81 | base delle stazioni |
 | 18 | Problemi di rotazione su F-10 | Banca di problemi | Applica | 90 | 824 | 753 | base delle stazioni |
+
+## 36. Momenti, leve ed equilibrio
+
+*Su un pianeta caldo e leggero, avvolto da un'aria densa e scosso da tempeste, la colonia costruisce passerelle sulle terrazze di travertino, solleva carichi con gru e argani e ancora ogni struttura contro il vento: impara a misurare l'effetto di rotazione di una forza, a scrivere le condizioni di equilibrio di un corpo esteso e a capire perché qualcosa resta in piedi o si ribalta.* Pianeta F-11, area «Rotazioni e gravità». Voci: Marta Kovač, ingegnera strutturale della colonia, che progetta passerelle e tralicci e controlla ogni calcolo con un secondo polo; Diego Salvatierra, capo cantiere, che solleva carichi con gru, argani e contrappesi e ragiona per leve; Aiko Tanabe, medica della colonia, che studia articolazioni e posture sotto una gravità minore di quella terrestre; Kofi Asante, studente che costruisce bilance, stadere e sculture sospese in equilibrio.
+
+Concetti: momento di una forza; braccio e retta d'azione; momento come prodotto vettoriale; coppia di forze; momento angolare di un punto; condizioni di equilibrio del corpo rigido; scelta del polo; reazioni vincolari; travi e mensole; leve e vantaggio meccanico; generi di leva; baricentro; stabilità e ribaltamento; equilibrio stabile, instabile e indifferente; attrito nell'equilibrio; muscoli e articolazioni.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il momento di una forza | Capitolo di campo | Base | 50 | 1794 | 129 | Nuova Sollo |
+| 02 | L'equilibrio di un corpo esteso | Capitolo di campo | Applica | 55 | 1795 | 162 | Miniera Vasol |
+| 03 | Stare in piedi | Capitolo di campo | Approfondisci | 60 | 1651 | 126 | Avamposto Solne |
+| 04 | Il piede di porco | Esempio svolto | Base | 30 | 1069 | 82 | Trivella di Tonsil |
+| 05 | Il metro in bilico | Laboratorio rapido | Base | 35 | 1022 | 96 | Cippo di Rinsa |
+| 06 | Il baricentro della lastra | Esperimento sul campo | Applica | 45 | 1178 | 138 | Terrazze di Lermi |
+| 07 | Il traliccio nella tempesta | Stima di Fermi | Applica | 40 | 1176 | 105 | Stazione meteorologica Orane |
+| 08 | Il teorema delle tre forze | Dimostrazione | Approfondisci | 40 | 1203 | 159 | Arco di Tonfen |
+| 09 | La gru che si ribaltò | Errore del colono | Base | 30 | 1121 | 134 | Relitto Mosol |
+| 10 | La leva e la collana | Storia di una scoperta | Base | 35 | 1270 | 109 | Osservatorio Dusol |
+| 11 | La stadera | Biografia di uno strumento | Applica | 40 | 1071 | 99 | Serre di Seten |
+| 12 | Perché il faro sta in piedi | Dialogo | Applica | 30 | 1153 | 123 | Faro Isel |
+| 13 | Le celle di carico del ponte | Lettura di dati | Applica | 40 | 1135 | 119 | Miniera Vais |
+| 14 | Un braccio per l'avamposto | Caso della colonia | Applica | 45 | 1187 | 66 | Avamposto Duto |
+| 15 | Quando il corpo rigido cede | Modello e limiti | Approfondisci | 45 | 1200 | 142 | Sonda Marri |
+| 16 | Leve di carne e di legno | Ponte fra discipline | Approfondisci | 40 | 1309 | 77 | Foresta pietrificata di Leros |
+| 17 | L'equilibrio in una pagina | Sintesi | Base | 20 | 974 | 103 | base delle stazioni |
+| 18 | Problemi di equilibrio su F-11 | Banca di problemi | Applica | 90 | 1013 | 941 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 

@@ -8158,6 +8158,661 @@
     }
    ]
   },
+  "physics-11": {
+   "indice": 35,
+   "titolo": "Momenti, leve ed equilibrio",
+   "area": "Rotazioni e gravità",
+   "pianeta": "F-11",
+   "colonia": "Nuova Sollo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo e leggero, avvolto da un'aria densa e scosso da tempeste, la colonia costruisce passerelle sulle terrazze di travertino, solleva carichi con gru e argani e ancora ogni struttura contro il vento: impara a misurare l'effetto di rotazione di una forza, a scrivere le condizioni di equilibrio di un corpo esteso e a capire perché qualcosa resta in piedi o si ribalta.",
+    "filo": [
+     "La colonia Nuova Sollo sorge in una valle di rocce vulcaniche, dove le sorgenti calde hanno costruito terrazze di travertino bianco e un lago di lava rosseggia nelle notti senza nubi. Il pianeta è più piccolo della Terra, e la gravità vale soltanto 7,64 metri al secondo quadrato; l'aria, invece, è più densa di quella terrestre, con una pressione di circa 2,2 bar, e la temperatura media, di circa 87 gradi, obbliga a lavorare all'aperto con tute refrigerate. Il giorno dura 22,6 ore, i geyser eruttano a intervalli regolari, e le tempeste spingono l'aria densa contro ogni struttura con una forza che i costruttori della colonia hanno imparato a temere.",
+     "I moduli di questo pianeta studiano l'equilibrio dei corpi estesi. Definiscono il momento di una forza, il suo braccio e la sua forma vettoriale, e le coppie di forze. Scrivono le due condizioni di equilibrio di un corpo rigido, mostrano come la scelta del polo semplifichi i conti e come si ricavano le reazioni di appoggi e cerniere su travi e mensole. Studiano le leve e il loro vantaggio meccanico, il baricentro, la stabilità e il ribaltamento, i tipi di equilibrio, il ruolo dell'attrito e le leve del corpo umano.",
+     "Alcuni moduli raccontano come Archimede formulò la legge della leva e come Simon Stevin spiegò il piano inclinato con una collana di sfere; altri seguono la colonia mentre pesa il raccolto con una stadera, cerca il baricentro di una lastra sulle terrazze, stima la spinta del vento su un traliccio e progetta una gru per riaprire un avamposto. Il percorso si conclude con una sintesi delle formule e con una banca di problemi su tre livelli."
+    ]
+   },
+   "parole": 22321,
+   "autovalutazione": 2910,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-11/01-il-momento-di-una-forza.md",
+     "titolo": "Il momento di una forza",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1794,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "porta",
+      "braccio",
+      "letture",
+      "verso",
+      "peso",
+      "vettore",
+      "bullone",
+      "coppia",
+      "dinamica",
+      "misurare",
+      "pianeta",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Sollo"
+     },
+     "concetti": [
+      "momento di una forza",
+      "braccio e retta d'azione",
+      "momento come prodotto vettoriale",
+      "coppia di forze",
+      "momento angolare di un punto"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-11/02-l-equilibrio-di-un-corpo-esteso.md",
+     "titolo": "L'equilibrio di un corpo esteso",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1795,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "trave",
+      "condizioni",
+      "polo",
+      "metodo",
+      "reazioni",
+      "distribuiti",
+      "incognite",
+      "mensola",
+      "incastro",
+      "controllo2",
+      "leggero",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Miniera Vasol"
+     },
+     "concetti": [
+      "condizioni di equilibrio del corpo rigido",
+      "scelta del polo",
+      "reazioni vincolari",
+      "travi e mensole",
+      "momento di una forza",
+      "coppia di forze",
+      "baricentro"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-11/03-stare-in-piedi.md",
+     "titolo": "Stare in piedi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1651,
+     "autovalutazione": 126,
+     "esercizi": 3,
+     "sezioni": [
+      "cresta",
+      "baricentro",
+      "ribalta",
+      "tipi",
+      "tempo",
+      "vento",
+      "scala",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Avamposto Solne"
+     },
+     "concetti": [
+      "baricentro",
+      "stabilità e ribaltamento",
+      "equilibrio stabile, instabile e indifferente",
+      "attrito nell'equilibrio",
+      "condizioni di equilibrio del corpo rigido",
+      "momento di una forza",
+      "reazioni vincolari"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-11/04-il-piede-di-porco.md",
+     "titolo": "Il piede di porco",
+     "tipo": "esempio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1069,
+     "autovalutazione": 82,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "cassa",
+      "leva",
+      "spostamento",
+      "lavoro",
+      "terra",
+      "genere",
+      "storto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 4,
+      "name": "Trivella di Tonsil"
+     },
+     "concetti": [
+      "leve e vantaggio meccanico",
+      "generi di leva",
+      "momento di una forza",
+      "braccio e retta d'azione",
+      "condizioni di equilibrio del corpo rigido",
+      "baricentro"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-11/05-il-metro-in-bilico.md",
+     "titolo": "Il metro in bilico",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1022,
+     "autovalutazione": 96,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "baricentro",
+      "massa",
+      "roccia",
+      "dati",
+      "incertezza",
+      "gravita",
+      "stadera",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 5,
+      "name": "Cippo di Rinsa"
+     },
+     "concetti": [
+      "leve e vantaggio meccanico",
+      "momento di una forza",
+      "baricentro",
+      "condizioni di equilibrio del corpo rigido",
+      "braccio e retta d'azione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-11/06-il-baricentro-della-lastra.md",
+     "titolo": "Il baricentro della lastra",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1178,
+     "autovalutazione": 138,
+     "esercizi": 2,
+     "sezioni": [
+      "terrazze",
+      "lastra",
+      "previsione",
+      "metodo",
+      "dati",
+      "ribaltamento",
+      "vero",
+      "gradino",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Terrazze di Lermi"
+     },
+     "concetti": [
+      "baricentro",
+      "stabilità e ribaltamento",
+      "equilibrio stabile, instabile e indifferente",
+      "momento di una forza",
+      "condizioni di equilibrio del corpo rigido"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-11/07-il-traliccio-nella-tempesta.md",
+     "titolo": "Il traliccio nella tempesta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1176,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "traliccio",
+      "ipotesi",
+      "spinta",
+      "momento",
+      "soluzioni",
+      "terra",
+      "raffiche",
+      "scelta",
+      "incertezze",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Stazione meteorologica Orane"
+     },
+     "concetti": [
+      "stabilità e ribaltamento",
+      "momento di una forza",
+      "condizioni di equilibrio del corpo rigido",
+      "reazioni vincolari",
+      "baricentro",
+      "braccio e retta d'azione"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-11/08-il-teorema-delle-tre-forze.md",
+     "titolo": "Il teorema delle tre forze",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1203,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "lastra",
+      "enunciato",
+      "dimostrazione",
+      "due",
+      "coppia",
+      "applicazione",
+      "grafica",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Arco di Tonfen"
+     },
+     "concetti": [
+      "condizioni di equilibrio del corpo rigido",
+      "scelta del polo",
+      "momento di una forza",
+      "coppia di forze",
+      "reazioni vincolari",
+      "attrito nell'equilibrio",
+      "braccio e retta d'azione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-11/09-la-gru-che-si-ribalto.md",
+     "titolo": "La gru che si ribaltò",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1121,
+     "autovalutazione": 134,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "portata",
+      "numeri",
+      "gravita",
+      "correzione",
+      "limitatore",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Relitto Mosol"
+     },
+     "concetti": [
+      "stabilità e ribaltamento",
+      "momento di una forza",
+      "braccio e retta d'azione",
+      "baricentro",
+      "leve e vantaggio meccanico",
+      "condizioni di equilibrio del corpo rigido"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-11/10-la-leva-e-la-collana.md",
+     "titolo": "La leva e la collana",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1270,
+     "autovalutazione": 109,
+     "esercizi": 2,
+     "sezioni": [
+      "biblioteca",
+      "archimede",
+      "momenti",
+      "stevin",
+      "collana",
+      "colonia",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Osservatorio Dusol"
+     },
+     "concetti": [
+      "leve e vantaggio meccanico",
+      "momento di una forza",
+      "baricentro",
+      "condizioni di equilibrio del corpo rigido",
+      "generi di leva"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-11/11-la-stadera.md",
+     "titolo": "La stadera",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1071,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "serre",
+      "fatta",
+      "asta",
+      "scale",
+      "storia",
+      "gravita",
+      "usare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Serre di Seten"
+     },
+     "concetti": [
+      "leve e vantaggio meccanico",
+      "generi di leva",
+      "momento di una forza",
+      "baricentro",
+      "condizioni di equilibrio del corpo rigido"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-11/12-perche-il-faro-sta-in-piedi.md",
+     "titolo": "Perché il faro sta in piedi",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1153,
+     "autovalutazione": 123,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "muratori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Faro Isel"
+     },
+     "concetti": [
+      "stabilità e ribaltamento",
+      "baricentro",
+      "condizioni di equilibrio del corpo rigido",
+      "reazioni vincolari",
+      "momento di una forza",
+      "braccio e retta d'azione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-11/13-le-celle-di-carico.md",
+     "titolo": "Le celle di carico del ponte",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1135,
+     "autovalutazione": 119,
+     "esercizi": 3,
+     "sezioni": [
+      "ponte",
+      "tabella",
+      "cella",
+      "somma",
+      "rette",
+      "stato",
+      "correzione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Vais"
+     },
+     "concetti": [
+      "reazioni vincolari",
+      "travi e mensole",
+      "condizioni di equilibrio del corpo rigido",
+      "scelta del polo",
+      "baricentro",
+      "momento di una forza"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-11/14-un-braccio-per-l-avamposto.md",
+     "titolo": "Un braccio per l'avamposto",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1187,
+     "autovalutazione": 66,
+     "esercizi": 2,
+     "sezioni": [
+      "avamposto",
+      "vincoli",
+      "bandiera",
+      "leva",
+      "paranco",
+      "confronto",
+      "decisione",
+      "tempesta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Avamposto Duto"
+     },
+     "concetti": [
+      "leve e vantaggio meccanico",
+      "travi e mensole",
+      "reazioni vincolari",
+      "condizioni di equilibrio del corpo rigido",
+      "momento di una forza",
+      "stabilità e ribaltamento",
+      "generi di leva"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-11/15-quando-il-corpo-rigido-cede.md",
+     "titolo": "Quando il corpo rigido cede",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1200,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "ipotesi",
+      "gambe",
+      "eulero",
+      "improvviso",
+      "attrito",
+      "valido",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Sonda Marri"
+     },
+     "concetti": [
+      "condizioni di equilibrio del corpo rigido",
+      "reazioni vincolari",
+      "travi e mensole",
+      "attrito nell'equilibrio",
+      "stabilità e ribaltamento",
+      "equilibrio stabile, instabile e indifferente"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-11/16-leve-di-carne-e-di-legno.md",
+     "titolo": "Leve di carne e di legno",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1309,
+     "autovalutazione": 77,
+     "esercizi": 2,
+     "sezioni": [
+      "foresta",
+      "braccio",
+      "anca",
+      "pianeta",
+      "zaino",
+      "galileo",
+      "tronco",
+      "ponte",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Foresta pietrificata di Leros"
+     },
+     "concetti": [
+      "muscoli e articolazioni",
+      "leve e vantaggio meccanico",
+      "generi di leva",
+      "reazioni vincolari",
+      "travi e mensole",
+      "momento di una forza",
+      "baricentro"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-11/17-l-equilibrio-in-una-pagina.md",
+     "titolo": "L'equilibrio in una pagina",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 974,
+     "autovalutazione": 103,
+     "esercizi": 2,
+     "sezioni": [
+      "lavagna",
+      "grandezze",
+      "condizioni",
+      "metodo",
+      "ordini",
+      "trappole",
+      "numeri",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "momento di una forza",
+      "braccio e retta d'azione",
+      "momento come prodotto vettoriale",
+      "coppia di forze",
+      "condizioni di equilibrio del corpo rigido",
+      "scelta del polo",
+      "reazioni vincolari",
+      "leve e vantaggio meccanico",
+      "baricentro",
+      "stabilità e ribaltamento",
+      "attrito nell'equilibrio"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-11/18-problemi.md",
+     "titolo": "Problemi di equilibrio su F-11",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1013,
+     "autovalutazione": 941,
+     "esercizi": 15,
+     "sezioni": [
+      "uso",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "momento di una forza",
+      "braccio e retta d'azione",
+      "coppia di forze",
+      "condizioni di equilibrio del corpo rigido",
+      "scelta del polo",
+      "reazioni vincolari",
+      "travi e mensole",
+      "leve e vantaggio meccanico",
+      "generi di leva",
+      "baricentro",
+      "stabilità e ribaltamento",
+      "attrito nell'equilibrio",
+      "muscoli e articolazioni"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",
