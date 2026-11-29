@@ -7,7 +7,7 @@ livello: base
 minuti: 25
 luogo: sito:faro
 concetti: resistenza quadratica; resistenza viscosa; velocità limite; forze di contatto e forze di campo
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo [«Resistenza del mezzo e velocità limite»](unit:physics-07#s-2-6-6); quaderno della stazione meteorologica di {{colonia}}; F. M. White, Fluid Mechanics (McGraw-Hill, ottava edizione 2016), capitoli 1 e 7
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo «Resistenza del mezzo e velocità limite»; quaderno della stazione meteorologica di {{colonia}}; F. M. White, Fluid Mechanics (McGraw-Hill, ottava edizione 2016), capitoli 1 e 7
 c-rho: pPa*0.029/(8.314*T)
 c-q5: 0.5*pPa*0.029/(8.314*T)*25
 c-ve: sqrt(2*0.5*pPa*0.029/(8.314*T)*25/1.2)

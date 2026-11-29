@@ -7,7 +7,7 @@ livello: base
 minuti: 50
 luogo: colonia
 concetti: misura delle forze; forze di contatto e forze di campo; reazioni vincolari; attrito statico e soglia di scorrimento; attrito dinamico; condizione di equilibrio
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Che cosa significa misurare una forza»](unit:physics-07#s-2-8), [«Forze di contatto e forze di campo»](unit:physics-07#s-2-9) e [«Attrito statico e dinamico»](unit:physics-07#s-2-6-5); B. N. J. Persson, Sliding Friction: Physical Principles and Applications (Springer, 2000)
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Che cosa significa misurare una forza», «Forze di contatto e forze di campo» e «Attrito statico e dinamico»; B. N. J. Persson, Sliding Friction: Physical Principles and Applications (Springer, 2000)
 c-pc: 150*g
 c-th: 0.55*150*g
 c-dy: 0.45*150*g
@@ -91,6 +91,8 @@ Nella stagione delle tempeste, l'acqua salata portata dal vento entra nel magazz
 ## Che cosa portare con sé {#portare}
 
 Una forza si misura per confronto con una forza nota, in equilibrio, oppure attraverso l'accelerazione che produce. Le forze si dividono in forze di campo, come il peso, e forze di contatto, come la normale, l'attrito e la tensione. I vincoli esercitano reazioni che si adattano a ciò che serve per rispettarli, e il loro valore si ricava dalle equazioni del moto. L'attrito statico è una di queste reazioni, e cresce fino a una soglia, $\mu_s N$; oltre la soglia il corpo scivola e l'attrito diventa dinamico, con un valore fisso, $\mu_d N$, di solito minore.
+
+Per approfondire la soglia e il cigolio dello scorrimento a scatti si può leggere il paragrafo del libro [«Attrito reale: modello, soglia e limiti»](unit:physics-07#s-2-10).
 
 ## Domande di controllo {#controllo}
 

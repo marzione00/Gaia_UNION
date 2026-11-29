@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:serre
 concetti: secondo principio della dinamica; terzo principio e coppie di interazione; forza normale; peso e massa; peso apparente; diagramma di corpo libero
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi [«Terzo principio»](unit:physics-06#terzo-principio) e «Le forze di tutti i giorni»; C. Nilsson, A. Thorstensson, Ground reaction forces at different speeds of human walking and running, Acta Physiologica Scandinavica 136 (1989); G. Bergmann e altri, Hip contact forces and gait patterns from routine activities, Journal of Biomechanics 34 (2001); F. Pauwels, Der Schenkelhalsbruch, ein mechanisches Problem (1935)
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Terzo principio» e «Le forze di tutti i giorni»; C. Nilsson, A. Thorstensson, Ground reaction forces at different speeds of human walking and running, Acta Physiologica Scandinavica 136 (1989); G. Bergmann e altri, Hip contact forces and gait patterns from routine activities, Journal of Biomechanics 34 (2001); F. Pauwels, Der Schenkelhalsbruch, ein mechanisches Problem (1935)
 c-pw70: 70*g
 c-pt70: 70*9.80665
 c-run: 2.5*70*g

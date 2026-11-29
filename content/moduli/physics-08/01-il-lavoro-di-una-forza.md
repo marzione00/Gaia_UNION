@@ -7,7 +7,7 @@ livello: base
 minuti: 50
 luogo: colonia
 concetti: lavoro di una forza costante; lavoro come prodotto scalare; lavoro di una forza variabile; energia potenziale elastica; scelta del sistema nei bilanci energetici
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Perché introdurre l'energia»](unit:physics-08#s-3-1) e [«Il lavoro di una forza»](unit:physics-08#s-3-2); G.-G. Coriolis, Du calcul de l'effet des machines (Parigi, 1829); R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume I, capitoli 4 e 13
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Perché introdurre l'energia» e «Il lavoro di una forza»; G.-G. Coriolis, Du calcul de l'effet des machines (Parigi, 1829); R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume I, capitoli 4 e 13
 c-wt: 150*40*cos(pi/6)
 c-nn: 120*g-150*sin(pi/6)
 c-wf: 0.1*(120*g-150*sin(pi/6))*40
@@ -94,6 +94,8 @@ Ananya trova l'idea strana: una grandezza che dipende da chi guarda sembra poco 
 ## Che cosa portare con sé {#portare}
 
 Il lavoro di una forza costante su uno spostamento rettilineo è il prodotto scalare $\vec F \cdot \vec s$, positivo, negativo o nullo secondo l'angolo fra forza e spostamento. Si misura in joule, ed è una grandezza scalare. Il lavoro totale su un corpo è la somma dei lavori di tutte le forze. Il lavoro di una forza variabile è l'area sotto il grafico della forza in funzione della posizione; per una molla ideale vale $\tfrac12 k x^2$. Prima di ogni calcolo bisogna dire quale forza agisce su quale corpo, e quale sistema si sta studiando.
+
+Il calcolo del lavoro con i grafici e con le somme è sviluppato nel paragrafo [«Il lavoro di una forza»](unit:physics-08#s-3-2), con esempi che usano anche gli integrali.
 
 ## Domande di controllo {#controllo}
 

@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: raro:arco
 concetti: resistenza viscosa; resistenza quadratica; velocità limite; forze di contatto e forze di campo
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Resistenza del mezzo e velocità limite»](unit:physics-07#s-2-6-6) e [«Casi di studio e attività sperimentali»](unit:physics-07#casi); E. M. Purcell, Life at Low Reynolds Number, American Journal of Physics 45 (1977); S. Vogel, Life in Moving Fluids (Princeton University Press, seconda edizione 1994); quaderno della stazione meteorologica di {{colonia}}, osservazioni dei volatori
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Resistenza del mezzo e velocità limite» e «Casi di studio e attività sperimentali»; E. M. Purcell, Life at Low Reynolds Number, American Journal of Physics 45 (1977); S. Vogel, Life in Moving Fluids (Princeton University Press, seconda edizione 1994); quaderno della stazione meteorologica di {{colonia}}, osservazioni dei volatori
 c-rho: pPa*0.029/(8.314*T)
 c-nu: 2.05e-5/(pPa*0.029/(8.314*T))
 c-ra: 1.5e-5/(2.05e-5/(pPa*0.029/(8.314*T)))

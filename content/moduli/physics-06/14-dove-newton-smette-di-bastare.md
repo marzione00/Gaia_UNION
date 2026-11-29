@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:sonda
 concetti: limiti del modello newtoniano; sistemi di riferimento inerziali; terzo principio e coppie di interazione; secondo principio della dinamica; massa inerziale
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo [«Fin dove valgono le leggi di Newton»](unit:physics-06#limiti); U. Le Verrier, Théorie du mouvement de Mercure, Annales de l'Observatoire de Paris (1859); A. Einstein, Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie, Sitzungsberichte der Preußischen Akademie der Wissenschaften (1915); N. Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity (2003); R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume II, capitolo 27
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo «Fin dove valgono le leggi di Newton»; U. Le Verrier, Théorie du mouvement de Mercure, Annales de l'Observatoire de Paris (1859); A. Einstein, Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätstheorie, Sitzungsberichte der Preußischen Akademie der Wissenschaften (1915); N. Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity (2003); R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume II, capitolo 27
 c-gam1: 1/sqrt(1-0.1^2)
 c-gam5: 1/sqrt(1-0.5^2)
 c-gam9: 1/sqrt(1-0.9^2)

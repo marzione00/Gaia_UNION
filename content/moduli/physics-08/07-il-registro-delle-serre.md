@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:serre
 concetti: potenza; costo energetico; rendimento; lavoro di una forza variabile
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo [«Potenza, rendimento e costo energetico»](unit:physics-08#s-3-6); registro dei consumi della centrale di {{colonia}}, serre nord, dati di fantasia costruiti per l'esercizio
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo «Potenza, rendimento e costo energetico»; registro dei consumi della centrale di {{colonia}}, serre nord, dati di fantasia costruiti per l'esercizio
 ---
 ## Il registro {#registro}
 

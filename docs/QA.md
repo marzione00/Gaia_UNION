@@ -1,23 +1,23 @@
-# Collaudo GAIA 1.82.0
+# Collaudo GAIA 1.83.0
 
-Eseguito il 29 novembre 2026 sul ramo `feat/moduli-pilota-20261129`, costruito sopra `main` alla versione 1.81.0 (pull request #87), con Node.js 22.
+Eseguito il 29 novembre 2026 sul ramo `feat/moduli-fisica-1-20261129`, costruito sopra `main` alla versione 1.82.0 (pull request #88), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 796 / 796 |
-| Moduli: tipi e famiglie, soglie dei quattro pianeti pilota, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, frasi ripetute fra pianeti, indice e documento, calcoli, vista nell'app | `node --test tests/moduli.test.mjs` | 11 / 11 |
+| Moduli: tipi e famiglie, soglie dei dodici pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento, calcoli, vista nell'app | `node --test tests/moduli.test.mjs` | 11 / 11 |
 | Indice dei moduli aggiornato | `node scripts/moduli.mjs --check` | `content/moduli/index.json` e `docs/MODULI.md` corrispondono ai file |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4242 / 4242 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 322 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Moduli in Chromium | a 1280 × 800 e a 390 × 844, superficie dei quattro pianeti pilota (6, 41, 71, 101): pulsante MODULI DEL PIANETA, elenco, apertura di un capitolo di campo, Esc dal modulo all'elenco e dall'elenco alla scena; esplorazione di «Acidi, basi e pH» a 1280 × 800 e di «Marte: acqua e abitabilità passata» a 390 × 844 con il pulsante MODULI, «Vai al luogo» e il pulsante MODULO della scheda | 18 moduli per pianeta, numeri e nomi del pianeta nel testo e nei titoli, formule composte, nessun segnaposto rimasto, nessun errore di pagina |
+| Moduli in Chromium | superficie di «Attrito e vincoli» (pianeta 32) a 1280 × 800 e di «Lavoro ed energia» (pianeta 33) a 390 × 844: pulsante MODULI DEL PIANETA, elenco, apertura di un capitolo di campo, lettura a metà pagina, Esc dal modulo all'elenco e dall'elenco alla scena | 18 moduli per pianeta, numeri e nomi del pianeta nel testo, formule composte, fonti senza sintassi di collegamento, nessun errore di pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione aggiunge i moduli didattici dei pianeti, con quattro pianeti pilota; è descritta nella sezione «Moduli didattici nei pianeti (1.82.0)» di `docs/GRAPHICS.md`. Il codice del mondo e della scena resta quello della 1.81.0: cambiano soltanto l'interfaccia della superficie e dell'esplorazione (`src/app.js`), il lettore del libro (`src/book/reader.js`, etichette configurabili) e il limite delle voci lette del diario (`src/store.js`), quindi `PRESTAZIONI_MONDI.md` e `ARRIVO.md` non sono stati misurati di nuovo. I fatti storici e scientifici citati nei moduli sono stati verificati sulle fonti indicate nelle loro intestazioni.
+La versione aggiunge i moduli di otto pianeti di fisica, da «Misure, unità e incertezza» a «Lavoro ed energia»; è descritta nella sezione «Moduli di fisica, primo lotto (1.83.0)» di `docs/GRAPHICS.md`. Il codice dell'app, del mondo e della scena resta quello della 1.82.0, a parte il numero di versione; cambiano i contenuti in `content/moduli/`, l'indice generato, il test dei moduli e la documentazione. I fatti storici e scientifici citati nei moduli sono stati verificati sulle fonti indicate nelle loro intestazioni.
 
-Collaudo precedente, 1.81.0 (29 novembre 2026, ramo `feat/costruzione-fette-20261129`): 785 test Node, 4232 controlli di riferimenti e risorse, 317 controlli HTTP, 283 flussi applicativi, 23 controlli dell’atlante; arrivo in Chromium con il worker della zona senza errori.
+Collaudo precedente, 1.82.0 (29 novembre 2026, ramo `feat/moduli-pilota-20261129`): 796 test Node, 4242 controlli di riferimenti e risorse, 322 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; moduli dei quattro pianeti pilota in Chromium senza errori.
 
 ## Integrazione continua
 
@@ -25,7 +25,7 @@ Il workflow `.github/workflows/pages.yml` esegue su `main` test, controllo delle
 
 ## Controllo del repository
 
-- `main` ha un solo commit radice. Dei 91 rami presenti su GitHub con quello di questo collaudo, 90 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
+- `main` ha un solo commit radice. Dei 92 rami presenti su GitHub con quello di questo collaudo, 91 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
 - Nessuna pull request o segnalazione aperta.
 - Gli autori dei commit usano indirizzi noreply, di GitHub e di Anthropic.
 - Due esecuzioni fallite nella storia di `main`, entrambe superate dai commit successivi: il primo tentativo di pubblicazione (`bacea5c`, errore in `configure-pages`) e l’unione della pull request #5 (`1d6c911`, verifica del sito pubblicato con un numero di versione fisso, corretta in `b7dc1e8`).

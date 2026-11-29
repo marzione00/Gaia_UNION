@@ -7,7 +7,7 @@ livello: base
 minuti: 60
 luogo: minore:cippo
 concetti: velocità limite; resistenza quadratica; misura delle forze; condizione di equilibrio
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Resistenza del mezzo e velocità limite»](unit:physics-07#s-2-6-6) e [«Casi di studio e attività sperimentali»](unit:physics-07#casi); J. R. Taylor, An Introduction to Error Analysis (University Science Books, seconda edizione 1997); misure della classe di Mei Zhou, dati di fantasia costruiti per la consegna
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Resistenza del mezzo e velocità limite» e «Casi di studio e attività sperimentali»; J. R. Taylor, An Introduction to Error Analysis (University Science Books, seconda edizione 1997); misure della classe di Mei Zhou, dati di fantasia costruiti per la consegna
 c-v1: sqrt(2*0.001*g/(pPa*0.029/(8.314*T)*1*0.0095))
 c-ve: sqrt(2*0.001*9.80665/(1.2*1*0.0095))
 c-tau: sqrt(2*0.001*g/(pPa*0.029/(8.314*T)*1*0.0095))/g

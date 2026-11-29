@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: sito:osservatorio
 concetti: condizione di equilibrio; stabilità dell'equilibrio; oscillazioni di una massa su una molla; riferimenti accelerati e forze apparenti; forza centripeta; reazioni vincolari
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Molle, equilibrio e piccole oscillazioni»](unit:physics-07#s-2-12), [«Equilibrio e stabilità»](unit:physics-07#s-2-13), [«Dinamica del moto circolare»](unit:physics-07#s-2-16) e [«Riferimenti accelerati e peso apparente»](unit:physics-07#s-2-17); A. P. French, Vibrations and Waves (Norton, 1971); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitoli 3 e 9
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Molle, equilibrio e piccole oscillazioni», «Equilibrio e stabilità», «Dinamica del moto circolare» e «Riferimenti accelerati e peso apparente»; A. P. French, Vibrations and Waves (Norton, 1971); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitoli 3 e 9
 c-pb: 2*pi*sqrt(0.5/g)
 c-sx: 0.4*g/40*100
 c-ps: 2*pi*sqrt(0.4/40)
@@ -96,6 +96,8 @@ Per Mei, seduta sulla piattaforma, il riferimento ruota, e lei è ferma. Per spi
 ## Che cosa portare con sé {#portare}
 
 Un corpo è in equilibrio quando la risultante delle forze è nulla, e l'equilibrio è stabile se un piccolo spostamento produce una forza che riporta indietro. Vicino a un equilibrio stabile la forza di richiamo è proporzionale allo spostamento, e il corpo oscilla con un periodo $2\pi\sqrt{m/k}$, indipendente dall'ampiezza e dalla gravità. In un riferimento accelerato compaiono forze apparenti, $-m\,\vec a$ per un'accelerazione rettilinea e la forza centrifuga per una rotazione: permettono di trattare il corpo in equilibrio nel riferimento che accelera, e scompaiono nel riferimento inerziale, dove la forza centripeta è la risultante delle forze vere.
+
+Le curve, i piani inclinati e i corpi collegati da fili tornano nei paragrafi [«Piano inclinato»](unit:physics-07#s-2-14) e [«Corpi collegati e vincoli»](unit:physics-07#s-2-15).
 
 ## Domande di controllo {#controllo}
 

@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: sito:faro
 concetti: terzo principio e coppie di interazione; diagramma di corpo libero; attrito statico e dinamico; secondo principio della dinamica; tensione di fili e funi
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi [«Terzo principio»](unit:physics-06#terzo-principio) e «Il diagramma di corpo libero»; I. Newton, Philosophiae Naturalis Principia Mathematica (1687), esempio del cavallo che tira una pietra nel commento alla terza legge; il dialogo è di fantasia
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Terzo principio» e «Il diagramma di corpo libero»; I. Newton, Philosophiae Naturalis Principia Mathematica (1687), esempio del cavallo che tira una pietra nel commento alla terza legge; il dialogo è di fantasia
 c-rr: 0.05*30*g
 c-ac: (60-0.05*30*g)/30
 c-fs: 50*(60-0.05*30*g)/30+60

@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: raro:ragni
 concetti: energia potenziale gravitazionale; energia cinetica; conservazione dell'energia meccanica; potenza; rendimento; scelta del sistema nei bilanci energetici
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Conservazione dell'energia meccanica e dissipazione»](unit:physics-08#s-3-5) e [«Bilanci energetici: scegliere il sistema prima della formula»](unit:physics-08#s-3-9); H. H. Kieffer, P. R. Christensen, T. N. Titus, CO2 Jets Formed by Sublimation beneath Translucent Slab Ice in Mars' Seasonal South Polar Ice Cap, Nature 442 (2006); registro della stazione meteorologica di {{colonia}}; la cronaca è di fantasia
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Conservazione dell'energia meccanica e dissipazione» e «Bilanci energetici: scegliere il sistema prima della formula»; H. H. Kieffer, P. R. Christensen, T. N. Titus, CO2 Jets Formed by Sublimation beneath Translucent Slab Ice in Mars' Seasonal South Polar Ice Cap, Nature 442 (2006); registro della stazione meteorologica di {{colonia}}; la cronaca è di fantasia
 c-v60: sqrt(2*g*60)
 c-up: 3000*g*30/1e6
 c-rho: pPa*0.044/(8.314*T)

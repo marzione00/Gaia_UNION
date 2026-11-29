@@ -7,7 +7,7 @@ livello: base
 minuti: 25
 luogo: sito:relitto
 concetti: attrito statico e soglia di scorrimento; attrito dinamico; attrito volvente; resistenza quadratica; condizione di equilibrio
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Attrito statico e dinamico»](unit:physics-07#s-2-6-5) e [«Attrito reale: modello, soglia e limiti»](unit:physics-07#s-2-10); rapporto del porto di {{colonia}} sull'incidente della strada costiera; H. B. Pacejka, Tyre and Vehicle Dynamics (Butterworth-Heinemann, terza edizione 2012), capitolo 1
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Attrito statico e dinamico» e «Attrito reale: modello, soglia e limiti»; rapporto del porto di {{colonia}} sull'incidente della strada costiera; H. B. Pacejka, Tyre and Vehicle Dynamics (Butterworth-Heinemann, terza edizione 2012), capitolo 1
 c-v0: 30/3.6
 c-dl: (30/3.6)^2/(2*0.45*g)
 c-da: (30/3.6)^2/(2*0.6*g)

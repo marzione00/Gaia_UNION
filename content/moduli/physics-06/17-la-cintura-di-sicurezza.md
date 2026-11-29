@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:abbandonato
 concetti: primo principio e inerzia; secondo principio della dinamica; forza come interazione; peso apparente; tensione di fili e funi
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo [«Primo principio»](unit:physics-06#primo-principio); N. I. Bohlin, A Statistical Analysis of 28,000 Accident Cases with Emphasis on Occupant Restraint Value, 11th Stapp Car Crash Conference (1967); brevetto statunitense 3,043,625 (1962); legge 18 marzo 1988, n. 111, e articolo 172 del Codice della strada; Centers for Disease Control and Prevention, schede sulla sicurezza stradale; S. Peltzman, The Effects of Automobile Safety Regulation, Journal of Political Economy 83 (1975)
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo «Primo principio»; N. I. Bohlin, A Statistical Analysis of 28,000 Accident Cases with Emphasis on Occupant Restraint Value, 11th Stapp Car Crash Conference (1967); brevetto statunitense 3,043,625 (1962); legge 18 marzo 1988, n. 111, e articolo 172 del Codice della strada; Centers for Disease Control and Prevention, schede sulla sicurezza stradale; S. Peltzman, The Effects of Automobile Safety Regulation, Journal of Political Economy 83 (1975)
 c-v50: 50/3.6
 c-ab: (50/3.6)^2/(2*0.9)
 c-abg: (50/3.6)^2/(2*0.9)/9.80665

@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:miniera
 concetti: forza centripeta; curve sopraelevate; attrito statico e soglia di scorrimento; piano inclinato e scomposizione delle forze; reazioni vincolari; resistenza quadratica
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Dinamica del moto circolare»](unit:physics-07#s-2-16) e [«Piano inclinato»](unit:physics-07#s-2-14); progetto della strada della miniera, archivio del porto di {{colonia}}; dati del caso di fantasia, con coefficienti di attrito tipici di pneumatici su roccia bagnata e su fango
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Dinamica del moto circolare» e «Piano inclinato»; progetto della strada della miniera, archivio del porto di {{colonia}}; dati del caso di fantasia, con coefficienti di attrito tipici di pneumatici su roccia bagnata e su fango
 c-v: 25/3.6
 c-fc: 12000*(25/3.6)^2/40
 c-vfl: sqrt(0.3*g*40)

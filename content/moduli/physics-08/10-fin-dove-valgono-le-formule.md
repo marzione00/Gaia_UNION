@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:sonda
 concetti: energia potenziale gravitazionale e velocità di fuga; energia potenziale gravitazionale; energia potenziale elastica; energia cinetica; conservazione dell'energia meccanica; lavoro delle forze dissipative
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Gravitazione come applicazione energetica»](unit:physics-08#s-3-8) e [«Forze conservative ed energia potenziale»](unit:physics-08#s-3-4); A. Einstein, Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?, Annalen der Physik 18 (1905); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitoli 5 e 13
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Gravitazione come applicazione energetica» e «Forze conservative ed energia potenziale»; A. Einstein, Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?, Annalen der Physik 18 (1905); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitoli 5 e 13
 c-va: sqrt(2*g*5e5)
 c-vb: sqrt(2*6.674e-11*M*(1/(R*1000)-1/(R*1000+5e5)))
 c-rr: sqrt((R*1000+5e5)/(R*1000))

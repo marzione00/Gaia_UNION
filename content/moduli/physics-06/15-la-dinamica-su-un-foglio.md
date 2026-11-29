@@ -7,7 +7,7 @@ livello: base
 minuti: 20
 luogo: base
 concetti: forza come interazione; forza come vettore e risultante; primo principio e inerzia; secondo principio della dinamica; terzo principio e coppie di interazione; peso e massa; forza normale; attrito statico e dinamico; tensione di fili e funi; forza elastica e legge di Hooke; diagramma di corpo libero; strategia per risolvere un problema di dinamica
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi [«Sintesi»](unit:physics-06#sintesi) e «Errori frequenti»; foglio di lavoro dell'officina di {{colonia}}
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Sintesi» e «Errori frequenti»; foglio di lavoro dell'officina di {{colonia}}
 c-p70: 70*g
 c-p1: g
 c-gp: gRel*100

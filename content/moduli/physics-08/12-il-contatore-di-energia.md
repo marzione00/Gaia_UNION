@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: minore:attrezzatura
 concetti: potenza; costo energetico; rendimento; lavoro di una forza variabile
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo [«Potenza, rendimento e costo energetico»](unit:physics-08#s-3-6); storia dei contatori elettrici della Ganz, della Westinghouse e della Thomson-Houston; G. Ferraris, Rotazioni elettrodinamiche prodotte per mezzo di correnti alternate, Atti della Reale Accademia delle Scienze di Torino (1888); comunicati di Enel e di e-distribuzione sul sistema Telegestore (2001-2017)
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo «Potenza, rendimento e costo energetico»; storia dei contatori elettrici della Ganz, della Westinghouse e della Thomson-Houston; G. Ferraris, Rotazioni elettrodinamiche prodotte per mezzo di correnti alternate, Atti della Reale Accademia delle Scienze di Torino (1888); comunicati di Enel e di e-distribuzione sul sistema Telegestore (2001-2017)
 c-ee: 10/600
 c-pp: 10/600*3600/60
 ---

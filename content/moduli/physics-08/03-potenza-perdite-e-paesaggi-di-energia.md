@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 55
 luogo: sito:osservatorio
 concetti: lavoro delle forze dissipative; potenza; rendimento; costo energetico; diagrammi di energia potenziale; punti di inversione; energia potenziale gravitazionale e velocità di fuga; conservazione dell'energia meccanica
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Potenza, rendimento e costo energetico»](unit:physics-08#s-3-6), [«Diagrammi di energia ed equilibrio»](unit:physics-08#s-3-7) e [«Gravitazione come applicazione energetica»](unit:physics-08#s-3-8); J. Watt e la definizione del cavallo vapore, in R. L. Hills, Power from Steam (Cambridge University Press, 1989); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitolo 5
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Potenza, rendimento e costo energetico», «Diagrammi di energia ed equilibrio» e «Gravitazione come applicazione energetica»; J. Watt e la definizione del cavallo vapore, in R. L. Hills, Power from Steam (Cambridge University Press, 1989); D. Kleppner, R. Kolenkow, An Introduction to Mechanics (Cambridge University Press, 2014), capitolo 5
 c-pg: 2400*g*12/60
 c-pf: 0.01*2400*g*180/60
 c-pt: 2400*g*12/60+0.01*2400*g*180/60
@@ -93,6 +93,8 @@ circa {{ve|2}} km/s su {{pianeta}}, contro i circa {{vee|1}} km/s della Terra. L
 ## Che cosa portare con sé {#portare}
 
 Le forze dissipative trasformano energia meccanica in energia interna; l'energia totale si conserva sempre, quella meccanica soltanto in assenza di dissipazione. La potenza è il lavoro nell'unità di tempo, e vale $F v$ per una forza parallela alla velocità. Il rendimento è il rapporto fra potenza utile e potenza assorbita, e in una catena di macchine si moltiplica. Il diagramma di energia potenziale mostra le regioni permesse, i punti di inversione e gli equilibri. Lontano da un pianeta l'energia potenziale vale $-G M m/r$, e la velocità di fuga è quella che porta l'energia meccanica a zero.
+
+I diagrammi di energia e l'equilibrio sono trattati più a fondo nel paragrafo [«Diagrammi di energia ed equilibrio»](unit:physics-08#s-3-7).
 
 ## Domande di controllo {#controllo}
 

@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: raro:masso
 concetti: rendimento; potenza; costo energetico; energia potenziale gravitazionale; lavoro di una forza costante; scelta del sistema nei bilanci energetici
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Potenza, rendimento e costo energetico»](unit:physics-08#s-3-6) e [«Casi di studio e attività sperimentali»](unit:physics-08#casi); M. Kleiber, Body Size and Metabolism, Hilgardia 6 (1932); K. Schmidt-Nielsen, Scaling: Why Is Animal Size So Important? (Cambridge University Press, 1984); W. D. McArdle, F. I. Katch, V. L. Katch, Exercise Physiology (Lippincott Williams & Wilkins, ottava edizione 2015)
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Potenza, rendimento e costo energetico» e «Casi di studio e attività sperimentali»; M. Kleiber, Body Size and Metabolism, Hilgardia 6 (1932); K. Schmidt-Nielsen, Scaling: Why Is Animal Size So Important? (Cambridge University Press, 1984); W. D. McArdle, F. I. Katch, V. L. Katch, Exercise Physiology (Lippincott Williams & Wilkins, ottava edizione 2015)
 c-wm: 100*g*15
 c-em: 100*g*15/0.25/1000
 c-kc: 100*g*15/0.25/4184

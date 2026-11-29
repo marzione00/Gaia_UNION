@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: minore:attrezzatura
 concetti: forza elastica e legge di Hooke; peso e massa; forza come vettore e risultante; massa inerziale
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo [«Le forze di tutti i giorni»](unit:physics-06#forze-comuni); R. Hooke, Lectures de Potentia Restitutiva, or of Spring (1678); storia dell'azienda Salter di Bilston e West Bromwich; E. E. Simmons e A. C. Ruge, brevetti sull'estensimetro a filo incollato (1938-1940); K. Hoffmann, An Introduction to Stress Analysis and Transducer Design using Strain Gauges, HBM
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo «Le forze di tutti i giorni»; R. Hooke, Lectures de Potentia Restitutiva, or of Spring (1678); storia dell'azienda Salter di Bilston e West Bromwich; E. E. Simmons e A. C. Ruge, brevetti sull'estensimetro a filo incollato (1938-1940); K. Hoffmann, An Introduction to Stress Analysis and Transducer Design using Strain Gauges, HBM
 c-kd: 50/0.10
 c-f2: 2*g
 c-x2: 2*g/500*100

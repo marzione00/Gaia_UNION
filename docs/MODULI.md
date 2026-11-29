@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 12 pianeti hanno i loro moduli: 216 moduli di 24 tipi, 269.477 parole, di cui 38.957 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 12 pianeti hanno i loro moduli: 216 moduli di 24 tipi, 269.652 parole, di cui 38.957 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -15,8 +15,8 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
 | 30. Traiettorie e lanci | 18 | 16 | 6 | 22.003 | 13% | 56 | 705 |
 | 31. Forze e leggi di Newton | 18 | 16 | 6 | 22.143 | 15% | 55 | 700 |
-| 32. Attrito e vincoli | 18 | 16 | 6 | 22.107 | 14% | 53 | 745 |
-| 33. Lavoro ed energia | 18 | 16 | 6 | 22.127 | 14% | 56 | 745 |
+| 32. Attrito e vincoli | 18 | 16 | 6 | 22.196 | 14% | 53 | 745 |
+| 33. Lavoro ed energia | 18 | 16 | 6 | 22.213 | 14% | 56 | 745 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -270,9 +270,9 @@ Concetti: misura delle forze; forze di contatto e forze di campo; reazioni vinco
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | La soglia dello scorrimento | Capitolo di campo | Base | 50 | 2046 | 177 | Porto Vanedu |
-| 02 | Cadere in un'aria densa | Capitolo di campo | Applica | 55 | 1746 | 183 | Stazione meteorologica Verra |
-| 03 | Equilibri che reggono, equilibri che cedono | Capitolo di campo | Approfondisci | 55 | 2045 | 197 | Osservatorio Elri |
+| 01 | La soglia dello scorrimento | Capitolo di campo | Base | 50 | 2076 | 177 | Porto Vanedu |
+| 02 | Cadere in un'aria densa | Capitolo di campo | Applica | 55 | 1772 | 183 | Stazione meteorologica Verra |
+| 03 | Equilibri che reggono, equilibri che cedono | Capitolo di campo | Approfondisci | 55 | 2078 | 197 | Osservatorio Elri |
 | 04 | L'aria come un mare sottile | Analogia guidata | Base | 25 | 1070 | 156 | Faro Isora |
 | 05 | La pioggia al rallentatore | Esempio svolto | Applica | 30 | 1176 | 99 | Serre di Elca |
 | 06 | Progettare una misura di attrito volvente | Progetto di misura | Applica | 40 | 1219 | 114 | Terrazze di Corza |
@@ -297,9 +297,9 @@ Concetti: lavoro di una forza costante; lavoro come prodotto scalare; lavoro di 
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Il lavoro di una forza | Capitolo di campo | Base | 50 | 1807 | 153 | Approdo Necato |
-| 02 | Energia in moto ed energia in attesa | Capitolo di campo | Applica | 55 | 1720 | 165 | Miniera Marto |
-| 03 | Potenza, perdite e paesaggi di energia | Capitolo di campo | Approfondisci | 55 | 1727 | 183 | Osservatorio Pamar |
+| 01 | Il lavoro di una forza | Capitolo di campo | Base | 50 | 1840 | 153 | Approdo Necato |
+| 02 | Energia in moto ed energia in attesa | Capitolo di campo | Applica | 55 | 1748 | 165 | Miniera Marto |
+| 03 | Potenza, perdite e paesaggi di energia | Capitolo di campo | Approfondisci | 55 | 1752 | 183 | Osservatorio Pamar |
 | 04 | I chilowattora di una giornata | Stima di Fermi | Applica | 35 | 1032 | 105 | Stazione meteorologica Oraca |
 | 05 | Il lavoro del peso e il percorso | Dimostrazione | Approfondisci | 40 | 1325 | 222 | Seracchi di Miza |
 | 06 | La rampa del magazzino | Esperimento sul campo | Applica | 45 | 1138 | 120 | Avamposto Lomar |

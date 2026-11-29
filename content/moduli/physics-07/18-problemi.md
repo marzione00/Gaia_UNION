@@ -7,7 +7,7 @@ livello: applica
 minuti: 90
 luogo: base
 concetti: attrito statico e soglia di scorrimento; attrito dinamico; oscillazioni di una massa su una molla; velocità limite; resistenza quadratica; resistenza viscosa; calcolo per passi; riferimenti accelerati e forze apparenti; forza centripeta; curve sopraelevate; piano inclinato e scomposizione delle forze; corpi collegati da fili e carrucole; condizione di equilibrio; reazioni vincolari
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Esempi svolti»](unit:physics-07#esempi) ed [«Esercizi»](unit:physics-07#esercizi); problemi originali scritti per questo pianeta
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Esempi svolti» ed «Esercizi»; problemi originali scritti per questo pianeta
 c-rho: pPa*0.029/(8.314*T)
 c-p1s: 0.5*60*g
 c-p1d: 0.4*60*g

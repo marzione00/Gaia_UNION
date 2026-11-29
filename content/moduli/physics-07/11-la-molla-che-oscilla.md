@@ -7,7 +7,7 @@ livello: base
 minuti: 35
 luogo: minore:attrezzatura
 concetti: oscillazioni di una massa su una molla; misura delle forze; condizione di equilibrio; resistenza quadratica
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo [«Molle, equilibrio e piccole oscillazioni»](unit:physics-07#s-2-12); A. P. French, Vibrations and Waves (Norton, 1971), capitolo 3
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo «Molle, equilibrio e piccole oscillazioni»; A. P. French, Vibrations and Waves (Norton, 1971), capitolo 3
 c-x1: 0.1*g/40*100
 c-x2: 0.2*g/40*100
 c-x4: 0.4*g/40*100

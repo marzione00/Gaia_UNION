@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 35
 luogo: raro:sorgente
 concetti: resistenza viscosa; velocità limite; resistenza quadratica; misura delle forze; condizione di equilibrio
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo [«Resistenza del mezzo e velocità limite»](unit:physics-07#s-2-6-6); G. G. Stokes, On the Effect of the Internal Friction of Fluids on the Motion of Pendulums, Transactions of the Cambridge Philosophical Society 9 (1851); O. Reynolds, Philosophical Transactions of the Royal Society 174 (1883); R. A. Millikan, On the Elementary Electrical Charge and the Avogadro Constant, Physical Review 2 (1913); R. P. Feynman, Cargo Cult Science, discorso al California Institute of Technology (1974); J. C. Maxwell, On the Viscosity or Internal Friction of Air and Other Gases, Philosophical Transactions of the Royal Society 156 (1866)
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo «Resistenza del mezzo e velocità limite»; G. G. Stokes, On the Effect of the Internal Friction of Fluids on the Motion of Pendulums, Transactions of the Cambridge Philosophical Society 9 (1851); O. Reynolds, Philosophical Transactions of the Royal Society 174 (1883); R. A. Millikan, On the Elementary Electrical Charge and the Avogadro Constant, Physical Review 2 (1913); R. P. Feynman, Cargo Cult Science, discorso al California Institute of Technology (1974); J. C. Maxwell, On the Viscosity or Internal Friction of Air and Other Gases, Philosophical Transactions of the Royal Society 156 (1866)
 c-rho: pPa*0.029/(8.314*T)
 c-vs: 2*(5e-6)^2*1000*g/(9*2.05e-5)*1000
 c-rr: sqrt(9*2.05e-5*0.003/(2*1000*g))*1e6

@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: raro:seracchi
 concetti: forze conservative; energia potenziale gravitazionale; energia potenziale elastica; lavoro di una forza variabile; lavoro delle forze dissipative; lavoro come prodotto scalare
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Il lavoro di una forza»](unit:physics-08#s-3-2) e [«Forze conservative ed energia potenziale»](unit:physics-08#s-3-4); R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume I, capitolo 14
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Il lavoro di una forza» e «Forze conservative ed energia potenziale»; R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume I, capitolo 14
 c-wg: 90*g*35
 c-wr: 0.15*120*g*120
 c-ws: 0.15*120*g*40

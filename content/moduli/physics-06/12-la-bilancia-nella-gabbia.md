@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:miniera
 concetti: peso apparente; secondo principio della dinamica; forza normale; peso e massa; sistemi di riferimento inerziali
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi [«Il secondo principio»](unit:physics-06#secondo-principio) e «Le forze di tutti i giorni»; registro di collaudo dell'impianto di estrazione, dati di fantasia costruiti per l'esercizio
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Il secondo principio» e «Le forze di tutti i giorni»; registro di collaudo dell'impianto di estrazione, dati di fantasia costruiti per l'esercizio
 c-pw: 10*g
 c-a1: g-76.6/10
 c-a3: 106.6/10-g

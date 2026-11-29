@@ -7,7 +7,7 @@ livello: applica
 minuti: 55
 luogo: sito:stazione
 concetti: resistenza viscosa; resistenza quadratica; velocità limite; calcolo per passi; forze di contatto e forze di campo
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Resistenza del mezzo e velocità limite»](unit:physics-07#s-2-6-6) e [«Resistenza del mezzo: ripresa e calcolo per passi»](unit:physics-07#s-2-11); G. G. Stokes, On the Effect of the Internal Friction of Fluids on the Motion of Pendulums, Transactions of the Cambridge Philosophical Society 9 (1851); O. Reynolds, An Experimental Investigation of the Circumstances which Determine whether the Motion of Water shall be Direct or Sinuous, Philosophical Transactions of the Royal Society 174 (1883); R. Gunn, G. D. Kinzer, The Terminal Velocity of Fall for Water Droplets in Stagnant Air, Journal of Meteorology 6 (1949)
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Resistenza del mezzo e velocità limite» e «Resistenza del mezzo: ripresa e calcolo per passi»; G. G. Stokes, On the Effect of the Internal Friction of Fluids on the Motion of Pendulums, Transactions of the Cambridge Philosophical Society 9 (1851); O. Reynolds, An Experimental Investigation of the Circumstances which Determine whether the Motion of Water shall be Direct or Sinuous, Philosophical Transactions of the Royal Society 174 (1883); R. Gunn, G. D. Kinzer, The Terminal Velocity of Fall for Water Droplets in Stagnant Air, Journal of Meteorology 6 (1949)
 c-rho: pPa*0.029/(8.314*T)
 c-kp: 0.5*pPa*0.029/(8.314*T)*0.5
 c-vt: sqrt(80*g/(0.5*pPa*0.029/(8.314*T)*0.5))
@@ -102,6 +102,8 @@ Il metodo ha un pregio che manca alle formule esatte: si adatta a qualunque forz
 ## Che cosa portare con sé {#portare}
 
 La resistenza di un fluido è una forza di contatto opposta alla velocità del corpo rispetto al fluido. Per numeri di Reynolds piccoli è viscosa, proporzionale alla velocità, e dipende dalla viscosità e dalle dimensioni del corpo; per numeri di Reynolds grandi è quadratica, e dipende dalla densità del fluido, dalla sezione e dalla forma. Un corpo che cade raggiunge la velocità limite quando la resistenza eguaglia il peso. Quando le formule non bastano, il moto si calcola per passi, aggiornando accelerazione e velocità a intervalli brevi.
+
+Il metodo per passi è ripreso, con altri esempi numerici, nel paragrafo [«Resistenza del mezzo: ripresa e calcolo per passi»](unit:physics-07#s-2-11).
 
 ## Domande di controllo {#controllo}
 

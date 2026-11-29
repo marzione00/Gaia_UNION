@@ -7,7 +7,7 @@ livello: applica
 minuti: 90
 luogo: base
 concetti: lavoro di una forza costante; lavoro come prodotto scalare; lavoro di una forza variabile; energia cinetica; teorema dell'energia cinetica; energia potenziale gravitazionale; energia potenziale elastica; conservazione dell'energia meccanica; lavoro delle forze dissipative; potenza; rendimento; punti di inversione; energia potenziale gravitazionale e velocità di fuga; scelta del sistema nei bilanci energetici
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo [«Esercizi»](unit:physics-08#esercizi) e [«Formulario ragionato»](unit:physics-08#formulario); problemi originali scritti per questo pianeta
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo «Esercizi» e «Formulario ragionato»; problemi originali scritti per questo pianeta
 c-q2: 60*15*cos(25*pi/180)
 c-q4: 40*g*8
 c-q5: 500*g*10/20

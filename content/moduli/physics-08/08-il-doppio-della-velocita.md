@@ -7,7 +7,7 @@ livello: base
 minuti: 25
 luogo: sito:relitto
 concetti: energia cinetica; teorema dell'energia cinetica; lavoro delle forze dissipative; costo energetico
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Prima di cominciare»](unit:physics-08#apertura) e [«Energia cinetica e teorema lavoro–energia»](unit:physics-08#s-3-3); rapporto della colonia {{colonia}} sull'incidente della pista del ghiacciaio
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Prima di cominciare» e «Energia cinetica e teorema lavoro–energia»; rapporto della colonia {{colonia}} sull'incidente della pista del ghiacciaio
 c-d5: 5^2/(2*0.15*g)
 c-d10: 10^2/(2*0.15*g)
 c-k5: 0.5*3000*5^2/1000

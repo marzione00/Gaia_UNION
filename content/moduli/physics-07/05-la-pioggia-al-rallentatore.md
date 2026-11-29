@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: sito:serre
 concetti: resistenza quadratica; resistenza viscosa; velocità limite; forze di contatto e forze di campo
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo [«Resistenza del mezzo e velocità limite»](unit:physics-07#s-2-6-6); R. Gunn, G. D. Kinzer, The Terminal Velocity of Fall for Water Droplets in Stagnant Air, Journal of Meteorology 6 (1949); H. R. Pruppacher, J. D. Klett, Microphysics of Clouds and Precipitation (Kluwer, 1997), capitolo 10
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo «Resistenza del mezzo e velocità limite»; R. Gunn, G. D. Kinzer, The Terminal Velocity of Fall for Water Droplets in Stagnant Air, Journal of Meteorology 6 (1949); H. R. Pruppacher, J. D. Klett, Microphysics of Clouds and Precipitation (Kluwer, 1997), capitolo 10
 c-rho: pPa*0.029/(8.314*T)
 c-md: 1000*pi/6*0.002^3*1e6
 c-ad: pi*0.001^2*1e6

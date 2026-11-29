@@ -7,7 +7,7 @@ livello: applica
 minuti: 90
 luogo: base
 concetti: peso e massa; forza come vettore e risultante; secondo principio della dinamica; forza elastica e legge di Hooke; attrito statico e dinamico; peso apparente; piano inclinato con attrito; tensione di fili e funi; sistemi di corpi collegati; resistenza del mezzo; diagramma di corpo libero; strategia per risolvere un problema di dinamica
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo [«Esercizi»](unit:physics-06#esercizi); problemi originali scritti per questo pianeta
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo «Esercizi»; problemi originali scritti per questo pianeta
 c-q1: 25*g
 c-q3: 800*0.045
 c-q3m: 800*0.045/g

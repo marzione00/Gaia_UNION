@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:miniera-abbandonata
 concetti: energia potenziale gravitazionale; energia cinetica; rendimento; potenza; costo energetico; scelta del sistema nei bilanci energetici
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Potenza, rendimento e costo energetico»](unit:physics-08#s-3-6) e [«Bilanci energetici: scegliere il sistema prima della formula»](unit:physics-08#s-3-9); archivio della centrale di {{colonia}}; dati del caso di fantasia, con densità di energia e rendimenti tipici delle tecnologie terrestri
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Potenza, rendimento e costo energetico» e «Bilanci energetici: scegliere il sistema prima della formula»; archivio della centrale di {{colonia}}; dati del caso di fantasia, con densità di energia e rendimenti tipici delle tecnologie terrestri
 c-ec: 260*3
 c-eb: 1000/0.9
 c-mb: 1000/0.9/0.15/1000

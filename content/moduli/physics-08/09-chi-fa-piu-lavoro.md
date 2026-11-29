@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: sito:faro
 concetti: lavoro di una forza costante; lavoro come prodotto scalare; potenza; rendimento; energia potenziale gravitazionale; scelta del sistema nei bilanci energetici
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Il lavoro di una forza»](unit:physics-08#s-3-2) e [«Potenza, rendimento e costo energetico»](unit:physics-08#s-3-6); il dialogo è di fantasia
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Il lavoro di una forza» e «Potenza, rendimento e costo energetico»; il dialogo è di fantasia
 c-wl: 15*g*18
 c-wr: 80*g*18
 c-wt: 95*g*18

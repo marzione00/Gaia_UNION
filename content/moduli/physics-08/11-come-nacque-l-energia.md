@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: minore:cippo
 concetti: energia cinetica; lavoro di una forza costante; conservazione dell'energia meccanica; lavoro delle forze dissipative; energia potenziale gravitazionale
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo [«Perché introdurre l'energia»](unit:physics-08#s-3-1); G. W. Leibniz, Brevis demonstratio erroris memorabilis Cartesii, Acta Eruditorum (1686); É. du Châtelet, Institutions de physique (1740); T. Young, A Course of Lectures on Natural Philosophy and the Mechanical Arts (1807); G.-G. Coriolis, Du calcul de l'effet des machines (1829); J. P. Joule, On the Mechanical Equivalent of Heat, Philosophical Transactions of the Royal Society 140 (1850); H. von Helmholtz, Über die Erhaltung der Kraft (1847)
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo «Perché introdurre l'energia»; G. W. Leibniz, Brevis demonstratio erroris memorabilis Cartesii, Acta Eruditorum (1686); É. du Châtelet, Institutions de physique (1740); T. Young, A Course of Lectures on Natural Philosophy and the Mechanical Arts (1807); G.-G. Coriolis, Du calcul de l'effet des machines (1829); J. P. Joule, On the Mechanical Equivalent of Heat, Philosophical Transactions of the Royal Society 140 (1850); H. von Helmholtz, Über die Erhaltung der Kraft (1847)
 c-hh: 0.5*4^2/g
 c-dd: 2^2
 ---

@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 40
 luogo: sito:abbandonato
 concetti: potenza; costo energetico; rendimento; scelta del sistema nei bilanci energetici
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo [«Potenza, rendimento e costo energetico»](unit:physics-08#s-3-6); direttiva 92/75/CEE (1992), direttiva 2010/30/UE e regolamento (UE) 2017/1369 sull'etichettatura energetica; regolamento (CE) n. 1275/2008 sui consumi in modo attesa e spento; W. S. Jevons, The Coal Question (1865); S. Sorrell, The Rebound Effect, UK Energy Research Centre (2007)
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo «Potenza, rendimento e costo energetico»; direttiva 92/75/CEE (1992), direttiva 2010/30/UE e regolamento (UE) 2017/1369 sull'etichettatura energetica; regolamento (CE) n. 1275/2008 sui consumi in modo attesa e spento; W. S. Jevons, The Coal Question (1865); S. Sorrell, The Rebound Effect, UK Energy Research Centre (2007)
 c-ea: 240*24*365.25/1000
 c-ed: 240*24/1000
 c-sb: 30*5*24*365.25/1000

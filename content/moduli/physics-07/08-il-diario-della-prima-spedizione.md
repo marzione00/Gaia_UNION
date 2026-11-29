@@ -7,7 +7,7 @@ livello: base
 minuti: 30
 luogo: sito:spedizione
 concetti: resistenza quadratica; velocità limite; attrito statico e soglia di scorrimento; condizione di equilibrio; forze di contatto e forze di campo
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Resistenza del mezzo e velocità limite»](unit:physics-07#s-2-6-6) e [«Equilibrio e stabilità»](unit:physics-07#s-2-13); diario della prima spedizione, conservato nell'archivio di {{colonia}}; il testo del diario è di fantasia
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Resistenza del mezzo e velocità limite» e «Equilibrio e stabilità»; diario della prima spedizione, conservato nell'archivio di {{colonia}}; il testo del diario è di fantasia
 c-rho: pPa*0.029/(8.314*T)
 c-ap: 2*2000*g/(pPa*0.029/(8.314*T)*1.4*16)
 c-dp: sqrt(2*2000*g/(pPa*0.029/(8.314*T)*1.4*16)/pi)*2

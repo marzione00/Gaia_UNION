@@ -7,7 +7,7 @@ livello: base
 minuti: 25
 luogo: base
 concetti: conservazione dell'energia meccanica; lavoro delle forze dissipative; energia potenziale gravitazionale; energia cinetica; rendimento; potenza; scelta del sistema nei bilanci energetici
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Sintesi e autoverifica»](unit:physics-08#sintesi) e [«Bilanci energetici: scegliere il sistema prima della formula»](unit:physics-08#s-3-9); R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume I, capitolo 4
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Sintesi e autoverifica» e «Bilanci energetici: scegliere il sistema prima della formula»; R. P. Feynman, R. B. Leighton, M. Sands, The Feynman Lectures on Physics, volume I, capitolo 4
 c-kr: 0.5*1000*3^2
 c-kt: 0.5*1000*13^2
 ---

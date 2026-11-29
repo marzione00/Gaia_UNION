@@ -7,7 +7,7 @@ livello: applica
 minuti: 30
 luogo: sito:avamposto
 concetti: attrito statico e soglia di scorrimento; resistenza quadratica; condizione di equilibrio; reazioni vincolari; attrito dinamico
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Attrito statico e dinamico»](unit:physics-07#s-2-6-5) e [«Resistenza del mezzo e velocità limite»](unit:physics-07#s-2-6-6); rapporto dell'avamposto sulla tempesta e quaderno della stazione meteorologica di {{colonia}}; la cronaca è di fantasia
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Attrito statico e dinamico» e «Resistenza del mezzo e velocità limite»; rapporto dell'avamposto sulla tempesta e quaderno della stazione meteorologica di {{colonia}}; la cronaca è di fantasia
 c-rho: pPa*0.029/(8.314*T)
 c-fr: 0.5*pPa*0.029/(8.314*T)*1*6*64
 c-fa: 0.6*1500*g

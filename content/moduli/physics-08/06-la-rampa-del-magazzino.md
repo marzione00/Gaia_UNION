@@ -7,7 +7,7 @@ livello: applica
 minuti: 45
 luogo: sito:avamposto
 concetti: conservazione dell'energia meccanica; lavoro delle forze dissipative; energia cinetica; energia potenziale gravitazionale; teorema dell'energia cinetica
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Conservazione dell'energia meccanica e dissipazione»](unit:physics-08#s-3-5) e [«Casi di studio e attività sperimentali»](unit:physics-08#casi); misure della classe di Ananya Rao, dati di fantasia costruiti per l'esercizio
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Conservazione dell'energia meccanica e dissipazione» e «Casi di studio e attività sperimentali»; misure della classe di Ananya Rao, dati di fantasia costruiti per l'esercizio
 c-vi: sqrt(2*g*0.6)
 c-ep: 2*g*0.6
 c-ek: 0.5*2*(0.05/0.017)^2

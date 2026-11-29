@@ -7,7 +7,7 @@ livello: applica
 minuti: 55
 luogo: sito:miniera
 concetti: energia cinetica; teorema dell'energia cinetica; forze conservative; energia potenziale gravitazionale; energia potenziale elastica; conservazione dell'energia meccanica; scelta del sistema nei bilanci energetici
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi [«Energia cinetica e teorema lavoro–energia»](unit:physics-08#s-3-3), [«Forze conservative ed energia potenziale»](unit:physics-08#s-3-4) e [«Conservazione dell'energia meccanica e dissipazione»](unit:physics-08#s-3-5); D. Halliday, R. Resnick, J. Walker, Fondamenti di fisica, capitoli 7 e 8
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafi «Energia cinetica e teorema lavoro–energia», «Forze conservative ed energia potenziale» e «Conservazione dell'energia meccanica e dissipazione»; D. Halliday, R. Resnick, J. Walker, Fondamenti di fisica, capitoli 7 e 8
 c-k3: 0.5*800*9
 c-af: (150*cos(pi/6)-0.1*(120*g-150*sin(pi/6)))/120
 c-vf: sqrt(1+2*(150*cos(pi/6)-0.1*(120*g-150*sin(pi/6)))/120*40)
@@ -103,6 +103,8 @@ Le prove di Ananya richiedono un'altezza un po' maggiore, circa 28 centimetri. L
 ## Che cosa portare con sé {#portare}
 
 L'energia cinetica di un corpo vale $\tfrac12 m v^2$, e la sua variazione è uguale al lavoro totale delle forze sul corpo. Le forze conservative, come il peso e la forza elastica, compiono un lavoro che dipende soltanto dalle posizioni iniziale e finale, e ammettono un'energia potenziale: $m g h$ per il peso, $\tfrac12 k x^2$ per una molla. Quando soltanto forze conservative compiono lavoro, l'energia meccanica si conserva. Le forze dissipative, come l'attrito, la diminuiscono. Prima del bilancio si sceglie il sistema, e si decide se un'interazione entra come lavoro di una forza esterna o come energia potenziale.
+
+La scelta del sistema, decisiva in ogni bilancio, ha un paragrafo dedicato nel libro: [«Bilanci energetici: scegliere il sistema prima della formula»](unit:physics-08#s-3-9).
 
 ## Domande di controllo {#controllo}
 

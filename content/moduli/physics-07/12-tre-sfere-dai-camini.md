@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: raro:camini
 concetti: velocità limite; resistenza quadratica; calcolo per passi; misura delle forze
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Resistenza del mezzo e velocità limite»](unit:physics-07#s-2-6-6) e [«Resistenza del mezzo: ripresa e calcolo per passi»](unit:physics-07#s-2-11); quaderno della stazione meteorologica di {{colonia}}, misure di caduta ai camini, dati di fantasia costruiti per l'esercizio
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Resistenza del mezzo e velocità limite» e «Resistenza del mezzo: ripresa e calcolo per passi»; quaderno della stazione meteorologica di {{colonia}}, misure di caduta ai camini, dati di fantasia costruiti per l'esercizio
 c-rho: pPa*0.029/(8.314*T)
 c-k: 8*g/(3*pPa*0.029/(8.314*T)*0.5)
 c-v25: sqrt(2*25*g)

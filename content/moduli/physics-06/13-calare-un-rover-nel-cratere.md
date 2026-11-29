@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: raro:cratere
 concetti: piano inclinato con attrito; tensione di fili e funi; attrito statico e dinamico; diagramma di corpo libero; strategia per risolvere un problema di dinamica; secondo principio della dinamica
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi [«Una strategia per i problemi»](unit:physics-06#strategia) e «Le forze di tutti i giorni»; registro dell'officina di {{colonia}}, scheda della discesa nel cratere; dati del caso di fantasia, con coefficienti di attrito in un intervallo realistico per ruote e regolite
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafi «Una strategia per i problemi» e «Le forze di tutti i giorni»; registro dell'officina di {{colonia}}, scheda della discesa nel cratere; dati del caso di fantasia, con coefficienti di attrito in un intervallo realistico per ruote e regolite
 c-pr: 900*g
 c-t20: 900*g*(sin(20*pi/180)-0.05*cos(20*pi/180))
 c-t30: 900*g*(sin(30*pi/180)-0.05*cos(30*pi/180))

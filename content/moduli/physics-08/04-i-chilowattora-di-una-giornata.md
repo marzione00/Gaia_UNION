@@ -7,7 +7,7 @@ livello: applica
 minuti: 35
 luogo: sito:stazione
 concetti: costo energetico; potenza; rendimento; lavoro di una forza costante
-fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo [«Potenza, rendimento e costo energetico»](unit:physics-08#s-3-6); registro dei consumi della centrale di {{colonia}}; D. J. C. MacKay, Sustainable Energy, Without the Hot Air (UIT Cambridge, 2009)
+fonti: Libro della galassia, capitolo «Lavoro ed energia», paragrafo «Potenza, rendimento e costo energetico»; registro dei consumi della centrale di {{colonia}}; D. J. C. MacKay, Sustainable Energy, Without the Hot Air (UIT Cambridge, 2009)
 c-hh: 40*2*24
 c-gg: 1000*0.15*14
 c-rr: 10*20*0.3

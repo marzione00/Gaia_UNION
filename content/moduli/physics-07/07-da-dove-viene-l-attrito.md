@@ -7,7 +7,7 @@ livello: approfondisci
 minuti: 35
 luogo: minore:affioramento
 concetti: lubrificazione e limiti del modello di Coulomb; attrito statico e soglia di scorrimento; attrito dinamico; forze di contatto e forze di campo
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo [«Attrito reale: modello, soglia e limiti»](unit:physics-07#s-2-10); F. P. Bowden, D. Tabor, The Friction and Lubrication of Solids (Clarendon Press, 1950); W. F. Brace, J. D. Byerlee, Stick-Slip as a Mechanism for Earthquakes, Science 153 (1966); J. Byerlee, Friction of Rocks, Pure and Applied Geophysics 116 (1978); J. H. Dieterich, Modeling of Rock Friction, Journal of Geophysical Research 84 (1979); M. Dienwiebel e altri, Superlubricity of Graphite, Physical Review Letters 92 (2004); K. Holmberg, A. Erdemir, Influence of Tribology on Global Energy Consumption, Costs and Emissions, Friction 5 (2017)
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafo «Attrito reale: modello, soglia e limiti»; F. P. Bowden, D. Tabor, The Friction and Lubrication of Solids (Clarendon Press, 1950); W. F. Brace, J. D. Byerlee, Stick-Slip as a Mechanism for Earthquakes, Science 153 (1966); J. Byerlee, Friction of Rocks, Pure and Applied Geophysics 116 (1978); J. H. Dieterich, Modeling of Rock Friction, Journal of Geophysical Research 84 (1979); M. Dienwiebel e altri, Superlubricity of Graphite, Physical Review Letters 92 (2004); K. Holmberg, A. Erdemir, Influence of Tribology on Global Energy Consumption, Costs and Emissions, Friction 5 (2017)
 ---
 ## Lo specchio di faglia {#specchio}
 

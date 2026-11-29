@@ -7,7 +7,7 @@ livello: base
 minuti: 25
 luogo: sito:spedizione
 concetti: primo principio e inerzia; forza come interazione; attrito statico e dinamico; sistemi di riferimento inerziali
-fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo [«Una lunga storia»](unit:physics-06#storia); Aristotele, Fisica, libri IV e VIII; G. Buridano, Quaestiones super octo libros Physicorum Aristotelis (XIV secolo); G. Galilei, Dialogo sopra i due massimi sistemi del mondo (1632) e Discorsi e dimostrazioni matematiche intorno a due nuove scienze (1638); R. Descartes, Principia philosophiae (1644); I. Newton, Philosophiae Naturalis Principia Mathematica (1687); A. Koyré, Études galiléennes (1939)
+fonti: Libro della galassia, capitolo «Forze e leggi di Newton», paragrafo «Una lunga storia»; Aristotele, Fisica, libri IV e VIII; G. Buridano, Quaestiones super octo libros Physicorum Aristotelis (XIV secolo); G. Galilei, Dialogo sopra i due massimi sistemi del mondo (1632) e Discorsi e dimostrazioni matematiche intorno a due nuove scienze (1638); R. Descartes, Principia philosophiae (1644); I. Newton, Philosophiae Naturalis Principia Mathematica (1687); A. Koyré, Études galiléennes (1939)
 c-dst: 2^2/(2*0.002*g)
 c-dst2: 2^2/(2*0.02*g)
 ---

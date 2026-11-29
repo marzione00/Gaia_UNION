@@ -7,7 +7,7 @@ livello: base
 minuti: 25
 luogo: base
 concetti: forze di contatto e forze di campo; reazioni vincolari; attrito statico e soglia di scorrimento; attrito dinamico; attrito volvente; lubrificazione e limiti del modello di Coulomb; resistenza viscosa; resistenza quadratica; velocità limite; calcolo per passi; condizione di equilibrio; stabilità dell'equilibrio; oscillazioni di una massa su una molla; corpi collegati da fili e carrucole; forza centripeta; curve sopraelevate; riferimenti accelerati e forze apparenti
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Glossario»](unit:physics-07#glossario) e [«Formulario ragionato»](unit:physics-07#formulario)
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Glossario» e «Formulario ragionato»
 ---
 ## Come usare il glossario {#uso}
 

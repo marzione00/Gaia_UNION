@@ -310,6 +310,12 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - Il testo di un modulo si scarica soltanto quando lo si apre. Mentre il livello dei moduli è aperto il ciclo di disegno ridisegna un fotogramma su dodici, come per il libro. Le sezioni lette si salvano nel diario con le chiavi `modulo:<unità>/<modulo>#<sezione>`, gli esercizi risolti con le chiavi del libro; il limite delle voci lette sale a 20 000.
 - `tests/moduli.test.mjs` controlla il formato, le soglie dei pianeti pilota, i calcoli e i segnaposto, i luoghi, gli esercizi, i rimandi al libro, lo stile, le frasi ripetute fra pianeti e i file generati.
 
+## Moduli di fisica, primo lotto (1.83.0)
+
+- Otto unità di fisica, da `physics-01` a `physics-08`, hanno la loro cartella in `content/moduli/` con `carta.md` e 18 moduli ciascuna; il codice dei moduli e della vista è quello della 1.82.0. L'indice `content/moduli/index.json` e `docs/MODULI.md` sono rigenerati da `node scripts/moduli.mjs`.
+- I calcoli delle intestazioni usano le variabili del pianeta descritte in `src/moduli/moduli.js`: `M` è la massa in chilogrammi, `R` il raggio in chilometri, `pPa` la pressione in pascal, `T` la temperatura in kelvin. La densità dell'aria si scrive nei moduli come `pPa*Mmol/(8.314*T)`, con la massa molare dichiarata nel testo.
+- `tests/moduli.test.mjs` controlla i dodici pianeti con le stesse soglie dei pianeti pilota e, in più, l'assenza di caratteri di controllo nei file dei moduli.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:

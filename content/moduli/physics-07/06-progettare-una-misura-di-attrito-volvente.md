@@ -7,7 +7,7 @@ livello: applica
 minuti: 40
 luogo: raro:travertino
 concetti: attrito volvente; misura delle forze; piano inclinato e scomposizione delle forze; resistenza quadratica; condizione di equilibrio
-fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi [«Attrito reale: modello, soglia e limiti»](unit:physics-07#s-2-10) e [«Piano inclinato»](unit:physics-07#s-2-14); JCGM 100:2008, Evaluation of Measurement Data, Guide to the Expression of Uncertainty in Measurement; J. R. Taylor, An Introduction to Error Analysis (University Science Books, seconda edizione 1997)
+fonti: Libro della galassia, capitolo «Attrito e vincoli», paragrafi «Attrito reale: modello, soglia e limiti» e «Piano inclinato»; JCGM 100:2008, Evaluation of Measurement Data, Guide to the Expression of Uncertainty in Measurement; J. R. Taylor, An Introduction to Error Analysis (University Science Books, seconda edizione 1997)
 c-nn: 50*g
 c-fr: 0.01*50*g
 c-ef: 0.5/(0.01*50*g)*100
