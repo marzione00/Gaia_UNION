@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 18 pianeti hanno i loro moduli: 324 moduli di 24 tipi, 403.485 parole, di cui 57.426 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 19 pianeti hanno i loro moduli: 342 moduli di 24 tipi, 425.590 parole, di cui 60.496 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -23,6 +23,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 37. Gravitazione | 18 | 16 | 6 | 22.336 | 14% | 67 | 785 |
 | 38. Orbite circolari | 18 | 16 | 6 | 22.360 | 15% | 65 | 765 |
 | 39. Fluidi e pressione | 18 | 16 | 6 | 22.327 | 13% | 58 | 765 |
+| 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.105 | 14% | 55 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -483,6 +484,33 @@ Concetti: pressione; legge di Stevino; pressione assoluta e relativa; vasi comun
 | 16 | La diga sul fiume | Scienza e società | Approfondisci | 40 | 1105 | 153 | Villaggio di Noqeti |
 | 17 | Le parole dei fluidi | Glossario ragionato | Base | 25 | 1202 | 135 | base delle stazioni |
 | 18 | Problemi di fluidi su F-14 | Banca di problemi | Applica | 90 | 848 | 665 | base delle stazioni |
+
+## 40. Galleggiamento e Archimede
+
+*Su un pianeta vulcanico più massiccio della Terra, vicinissimo alla sua stella, dove l'aria è calda e leggera, l'acqua dei laghi termali sfiora l'ebollizione e l'anidride carbonica dei vulcani ristagna nelle conche, la colonia impara che cosa decide se un corpo galleggia, affonda o vola.* Pianeta F-15, area «Fluidi, oscillazioni e onde». Voci: Amara Diallo, responsabile dei dirigibili da carico della colonia, che rifà il conto della spinta prima di ogni volo; Leilani Kahale, vulcanologa della stazione, che pesa ogni roccia due volte, in aria e in acqua; Esteban Quiroga, chimico della miniera, che separa i minerali con le bolle e con i liquidi pesanti; Tamar Ben-David, studentessa che costruisce barchette, densimetri e palloncini con quello che trova in officina.
+
+Concetti: spinta di Archimede; volume spostato; origine della spinta dalla pressione; peso apparente; peso efficace; galleggiamento; frazione immersa; densità relativa; misure di densità; densimetro; galleggiamento nei gas; aerostati; baricentro e centro di spinta; stabilità del galleggiamento; metacentro; velocità limite di un corpo immerso.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La spinta dei fluidi | Capitolo di campo | Base | 55 | 1787 | 210 | Rada Arseri |
+| 02 | Quanto si affonda | Capitolo di campo | Applica | 55 | 1649 | 158 | Stazione meteorologica Momo |
+| 03 | Palloni, chiatte e pesi che cadono | Capitolo di campo | Approfondisci | 60 | 1662 | 129 | Avamposto Losol |
+| 04 | Il gemello d'acqua | Analogia guidata | Base | 30 | 1207 | 156 | Cippo di Miton |
+| 05 | Il peso dei cristalli | Esperimento sul campo | Applica | 45 | 1146 | 180 | Cristalli di Ulal |
+| 06 | Che cosa galleggia sulla lava | Stima di Fermi | Applica | 40 | 1254 | 120 | Lago di lava Fenvel |
+| 07 | La spinta per ogni forma | Dimostrazione | Approfondisci | 40 | 1036 | 244 | Arco di Tercor |
+| 08 | La chiatta tarata sull'acqua fredda | Errore del colono | Base | 30 | 1179 | 128 | Relitto Mois |
+| 09 | La corona di Gerone | Storia di una scoperta | Base | 35 | 1101 | 131 | Vena di Mial |
+| 10 | Il densimetro | Biografia di uno strumento | Applica | 35 | 1239 | 144 | Serre di Lone |
+| 11 | Bolle e liquidi pesanti | Dialogo | Applica | 30 | 1207 | 128 | Miniera Verli |
+| 12 | Le vasche delle terrazze | Lettura di dati | Applica | 40 | 1075 | 124 | Terrazze di Oscor |
+| 13 | La conca del gas | Caso della colonia | Applica | 40 | 1270 | 153 | Avamposto Rimo |
+| 14 | Quando la spinta cambia | Modello e limiti | Approfondisci | 40 | 1233 | 114 | Campo della prima spedizione |
+| 15 | Ossa, vesciche e zavorre | Ponte fra discipline | Approfondisci | 35 | 1113 | 109 | Scheletro di Besil |
+| 16 | Idrogeno o elio | Scienza e società | Approfondisci | 40 | 1222 | 141 | Faro Loca |
+| 17 | Le parole del galleggiamento | Glossario ragionato | Base | 25 | 998 | 117 | base delle stazioni |
+| 18 | Problemi di galleggiamento su F-15 | Banca di problemi | Applica | 90 | 727 | 584 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 

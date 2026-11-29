@@ -10744,6 +10744,640 @@
     }
    ]
   },
+  "physics-15": {
+   "indice": 39,
+   "titolo": "Galleggiamento e Archimede",
+   "area": "Fluidi, oscillazioni e onde",
+   "pianeta": "F-15",
+   "colonia": "Rada Arseri",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta vulcanico più massiccio della Terra, vicinissimo alla sua stella, dove l'aria è calda e leggera, l'acqua dei laghi termali sfiora l'ebollizione e l'anidride carbonica dei vulcani ristagna nelle conche, la colonia impara che cosa decide se un corpo galleggia, affonda o vola.",
+    "filo": [
+     "La colonia Rada Arseri sorge su un altopiano vulcanico di un pianeta più grande e più massiccio della Terra, dove la gravità vale 11,71 metri al secondo quadrato, circa 1,19 volte quella terrestre. Il pianeta gira vicinissimo alla sua stella, e l'anno dura soltanto 80 giorni terrestri; il giorno, invece, dura 29,4 ore. La temperatura media del suolo è di 86 gradi, e l'aria, alla pressione di 0,78 bar, è calda e leggera, con una densità di appena 0,76 chilogrammi per metro cubo; contiene il 7,8% di anidride carbonica, troppa per essere respirata. I coloni escono con tute refrigerate e respiratori, e le case stanno sollevate su piloni, perché l'anidride carbonica dei vulcani, più densa dell'aria, ristagna nelle zone basse.",
+     "I moduli di questo pianeta studiano il galleggiamento. Partono dalla spinta di Archimede e la ricavano dalla differenza di pressione fra le facce di un corpo immerso, poi distinguono il peso dal peso apparente e dal peso efficace. Studiano la frazione immersa di un corpo che galleggia, le misure di densità con la bilancia idrostatica e con il densimetro, e il galleggiamento nei gas, dai palloni ai dirigibili alle nubi di anidride carbonica. Si chiudono con la stabilità di un corpo che galleggia, il baricentro, il centro di spinta e il metacentro, e con la velocità limite di un corpo che cade in un fluido.",
+     "Alcuni moduli raccontano come Archimede avrebbe smascherato l'orafo che aveva falsificato la corona di Gerone e come un piccolo strumento galleggiante, già noto nella tarda antichità, sia diventato il densimetro dei laboratori; altri seguono la colonia mentre pesa i cristalli giganti di una caverna, stima che cosa galleggerebbe sul lago di lava, separa i minerali della miniera con le bolle, indaga sull'avamposto abbandonato in una conca piena di gas e discute se gonfiare i dirigibili con l'idrogeno o con l'elio. Chiudono il lavoro un glossario ragionato e una raccolta di problemi graduati su tre livelli."
+    ]
+   },
+   "parole": 22105,
+   "autovalutazione": 3070,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-15/01-la-spinta-dei-fluidi.md",
+     "titolo": "La spinta dei fluidi",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1787,
+     "autovalutazione": 210,
+     "esercizi": 4,
+     "sezioni": [
+      "vasca",
+      "origine",
+      "fantasma",
+      "apparente",
+      "sorti",
+      "aria",
+      "gas",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Arseri"
+     },
+     "concetti": [
+      "spinta di Archimede",
+      "volume spostato",
+      "origine della spinta dalla pressione",
+      "peso apparente",
+      "galleggiamento",
+      "galleggiamento nei gas"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-15/02-quanto-si-affonda.md",
+     "titolo": "Quanto si affonda",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1649,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "pomice",
+      "frazione",
+      "zattera",
+      "linea",
+      "bilancia",
+      "densimetro",
+      "sonda",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Stazione meteorologica Momo"
+     },
+     "concetti": [
+      "galleggiamento",
+      "frazione immersa",
+      "densità relativa",
+      "misure di densità",
+      "peso apparente",
+      "densimetro"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-15/03-palloni-chiatte-e-pesi-che-cadono.md",
+     "titolo": "Palloni, chiatte e pesi che cadono",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1662,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "dirigibile",
+      "volare",
+      "quota",
+      "chiatta",
+      "affonda",
+      "zavorra",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Losol"
+     },
+     "concetti": [
+      "aerostati",
+      "galleggiamento nei gas",
+      "peso efficace",
+      "velocità limite di un corpo immerso",
+      "baricentro e centro di spinta",
+      "stabilità del galleggiamento",
+      "metacentro"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-15/04-il-gemello-d-acqua.md",
+     "titolo": "Il gemello d'acqua",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1207,
+     "autovalutazione": 156,
+     "esercizi": 2,
+     "sezioni": [
+      "piena",
+      "bilancia",
+      "pietre",
+      "bicchiere",
+      "stevin",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 9,
+      "name": "Cippo di Miton"
+     },
+     "concetti": [
+      "spinta di Archimede",
+      "volume spostato",
+      "galleggiamento",
+      "densità relativa",
+      "peso apparente",
+      "peso efficace"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-15/05-il-peso-dei-cristalli.md",
+     "titolo": "Il peso dei cristalli",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1146,
+     "autovalutazione": 180,
+     "esercizi": 3,
+     "sezioni": [
+      "caverna",
+      "liquido",
+      "misure",
+      "analisi",
+      "calibro",
+      "cristallo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Cristalli di Ulal"
+     },
+     "concetti": [
+      "misure di densità",
+      "peso apparente",
+      "spinta di Archimede",
+      "volume spostato",
+      "densità relativa"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-15/06-che-cosa-galleggia-sulla-lava.md",
+     "titolo": "Che cosa galleggia sulla lava",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1254,
+     "autovalutazione": 120,
+     "esercizi": 2,
+     "sezioni": [
+      "lago",
+      "densita",
+      "galleggia",
+      "affonda",
+      "crosta",
+      "boa",
+      "incertezze",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Lago di lava Fenvel"
+     },
+     "concetti": [
+      "galleggiamento",
+      "frazione immersa",
+      "densità relativa",
+      "peso efficace",
+      "velocità limite di un corpo immerso",
+      "stabilità del galleggiamento"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-15/07-la-spinta-per-ogni-forma.md",
+     "titolo": "La spinta per ogni forma",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1036,
+     "autovalutazione": 244,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "ipotesi",
+      "verticali",
+      "orizzontali",
+      "retta",
+      "strati",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Tercor"
+     },
+     "concetti": [
+      "origine della spinta dalla pressione",
+      "spinta di Archimede",
+      "volume spostato",
+      "baricentro e centro di spinta",
+      "galleggiamento nei gas"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-15/08-la-chiatta-tarata-sull-acqua-fredda.md",
+     "titolo": "La chiatta tarata sull'acqua fredda",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1179,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "accadde",
+      "ragionamento",
+      "errore",
+      "recupero",
+      "linee",
+      "famiglia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Relitto Mois"
+     },
+     "concetti": [
+      "galleggiamento",
+      "frazione immersa",
+      "densità relativa",
+      "spinta di Archimede",
+      "volume spostato"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-15/09-la-corona-di-gerone.md",
+     "titolo": "La corona di Gerone",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1101,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "vitruvio",
+      "ragionamento",
+      "galileo",
+      "limite",
+      "vena",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Vena di Mial"
+     },
+     "concetti": [
+      "misure di densità",
+      "peso apparente",
+      "volume spostato",
+      "spinta di Archimede",
+      "densità relativa"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-15/10-il-densimetro.md",
+     "titolo": "Il densimetro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1239,
+     "autovalutazione": 144,
+     "esercizi": 2,
+     "sezioni": [
+      "ipazia",
+      "principio",
+      "scala",
+      "scale",
+      "serre",
+      "latte",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Lone"
+     },
+     "concetti": [
+      "densimetro",
+      "misure di densità",
+      "frazione immersa",
+      "galleggiamento",
+      "stabilità del galleggiamento",
+      "densità relativa"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-15/11-bolle-e-liquidi-pesanti.md",
+     "titolo": "Bolle e liquidi pesanti",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1207,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "laboratorio",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Miniera Verli"
+     },
+     "concetti": [
+      "spinta di Archimede",
+      "galleggiamento",
+      "densità relativa",
+      "peso efficace",
+      "galleggiamento nei gas",
+      "misure di densità"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-15/12-le-vasche-delle-terrazze.md",
+     "titolo": "Le vasche delle terrazze",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1075,
+     "autovalutazione": 124,
+     "esercizi": 2,
+     "sezioni": [
+      "terrazze",
+      "misure",
+      "prima",
+      "eccesso",
+      "spiegazione",
+      "controllo-portata",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Terrazze di Oscor"
+     },
+     "concetti": [
+      "densimetro",
+      "misure di densità",
+      "densità relativa",
+      "frazione immersa",
+      "galleggiamento"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-15/13-la-conca-del-gas.md",
+     "titolo": "La conca del gas",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1270,
+     "autovalutazione": 153,
+     "esercizi": 2,
+     "sezioni": [
+      "caso",
+      "accadde",
+      "scorre",
+      "nyos",
+      "strato",
+      "regole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Rimo"
+     },
+     "concetti": [
+      "galleggiamento nei gas",
+      "spinta di Archimede",
+      "densità relativa",
+      "peso efficace",
+      "galleggiamento"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-15/14-quando-la-spinta-cambia.md",
+     "titolo": "Quando la spinta cambia",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1233,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "quaderno",
+      "caduta",
+      "inclina",
+      "tensione",
+      "comprimono",
+      "strati",
+      "particelle",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "spinta di Archimede",
+      "origine della spinta dalla pressione",
+      "peso efficace",
+      "galleggiamento",
+      "galleggiamento nei gas",
+      "densità relativa"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-15/15-ossa-vesciche-e-zavorre.md",
+     "titolo": "Ossa, vesciche e zavorre",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1113,
+     "autovalutazione": 109,
+     "esercizi": 2,
+     "sezioni": [
+      "scheletro",
+      "problema",
+      "vescica",
+      "altre",
+      "grasso",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 3,
+      "name": "Scheletro di Besil"
+     },
+     "concetti": [
+      "galleggiamento",
+      "densità relativa",
+      "peso apparente",
+      "misure di densità",
+      "spinta di Archimede",
+      "stabilità del galleggiamento"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-15/16-idrogeno-o-elio.md",
+     "titolo": "Idrogeno o elio",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1222,
+     "autovalutazione": 141,
+     "esercizi": 2,
+     "sezioni": [
+      "faro",
+      "portata",
+      "brucia",
+      "esaurisce",
+      "meteo",
+      "voci",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Faro Loca"
+     },
+     "concetti": [
+      "aerostati",
+      "galleggiamento nei gas",
+      "spinta di Archimede",
+      "densità relativa",
+      "stabilità del galleggiamento"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-15/17-le-parole-del-galleggiamento.md",
+     "titolo": "Le parole del galleggiamento",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 998,
+     "autovalutazione": 117,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "spinta",
+      "misure",
+      "gas",
+      "stabilita",
+      "moto",
+      "applicazioni",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "spinta di Archimede",
+      "volume spostato",
+      "origine della spinta dalla pressione",
+      "peso apparente",
+      "peso efficace",
+      "galleggiamento",
+      "frazione immersa",
+      "densità relativa",
+      "misure di densità",
+      "densimetro",
+      "galleggiamento nei gas",
+      "aerostati",
+      "baricentro e centro di spinta",
+      "stabilità del galleggiamento",
+      "metacentro",
+      "velocità limite di un corpo immerso"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-15/18-problemi.md",
+     "titolo": "Problemi di galleggiamento su F-15",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 727,
+     "autovalutazione": 584,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "spinta di Archimede",
+      "volume spostato",
+      "peso apparente",
+      "peso efficace",
+      "galleggiamento",
+      "frazione immersa",
+      "densità relativa",
+      "misure di densità",
+      "densimetro",
+      "galleggiamento nei gas",
+      "aerostati",
+      "baricentro e centro di spinta",
+      "stabilità del galleggiamento",
+      "metacentro",
+      "velocità limite di un corpo immerso"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",
