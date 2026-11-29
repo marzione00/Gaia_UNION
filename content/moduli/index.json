@@ -1,0 +1,2449 @@
+{
+ "schemaVersion": 1,
+ "nota": "Generato da node scripts/moduli.mjs a partire da content/moduli/: non modificare a mano.",
+ "pianeti": {
+  "biology-26": {
+   "indice": 100,
+   "titolo": "Marte: acqua e abitabilità passata",
+   "area": "Mondi del sistema solare",
+   "pianeta": "B-26",
+   "colonia": "Nuova Ridu",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta senz'aria, dove l'acqua liquida non può esistere alla superficie, una foresta pietrificata dice che un tempo c'erano acqua, aria e vita; Marte è il termine di confronto.",
+    "filo": [
+     "La colonia Nuova Ridu vive in un habitat sigillato su un pianeta che ha perso quasi tutta la sua atmosfera. Alla superficie la temperatura media è di circa 43 gradi e la pressione è praticamente nulla. In queste condizioni l'acqua liquida è impossibile: un bicchiere d'acqua lasciato all'aperto bollirebbe e congelerebbe nello stesso momento, perché la sua pressione di vapore, circa 8600 pascal a quella temperatura, supera di molto la pressione esterna.",
+     "Eppure il pianeta conserva i segni di un passato diverso. Un cratere ospita sedimenti stratificati, un campo di cristalli racconta l'evaporazione di un lago, e in una valle a qualche ora dalla colonia giacciono tronchi di alberi diventati pietra. Qualcosa, un tempo, è cresciuto qui. Le domande dei moduli sono quelle che gli scienziati pongono a Marte: quando e per quanto tempo c'è stata acqua liquida, se quell'acqua rendeva l'ambiente abitabile, dove sono finite l'acqua e l'aria, dove cercare il ghiaccio che resta.",
+     "I moduli partono dalla fisica dell'acqua e dal diagramma di fase, passano alle rocce e ai minerali che l'acqua lascia, ai criteri dell'abitabilità e ai metodi per datare una superficie. Seguono la perdita dell'atmosfera, i limiti del concetto di zona abitabile, la storia delle idee su Marte e i problemi pratici della colonia, dall'approvvigionamento d'acqua alla protezione dei fossili. Tredici problemi su tre livelli, in fondo al percorso, permettono di verificare che cosa si è capito."
+    ]
+   },
+   "parole": 22488,
+   "autovalutazione": 3640,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-26/01-acqua-che-non-resta.md",
+     "titolo": "L'acqua che non può restare",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 2004,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "bicchiere",
+      "vapore",
+      "congelamento",
+      "diagramma",
+      "cella",
+      "superficie",
+      "salamoie",
+      "vita",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Ridu"
+     },
+     "concetti": [
+      "diagramma di fase dell'acqua",
+      "punto triplo",
+      "pressione di vapore ed ebollizione",
+      "sublimazione",
+      "acqua liquida e abitabilità"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-26/02-pagine-acqua.md",
+     "titolo": "Le pagine che l'acqua ha scritto",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1772,
+     "autovalutazione": 199,
+     "esercizi": 3,
+     "sezioni": [
+      "cristalli",
+      "ciottoli",
+      "strati",
+      "argille",
+      "sali",
+      "concrezioni",
+      "valli",
+      "insieme",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cristalli di Ulcor"
+     },
+     "concetti": [
+      "rocce sedimentarie e minerali dell'acqua",
+      "argille, solfati e carbonati",
+      "acqua liquida e abitabilità",
+      "principio di sovrapposizione"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-26/03-abitabile.md",
+     "titolo": "Che cosa rende abitabile un ambiente",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1987,
+     "autovalutazione": 232,
+     "esercizi": 3,
+     "sezioni": [
+      "tronchi",
+      "acqua",
+      "energia",
+      "elementi",
+      "condizioni",
+      "tempo",
+      "foresta",
+      "biofirme",
+      "oggi",
+      "tabella",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Foresta pietrificata di Tonsil"
+     },
+     "concetti": [
+      "acqua liquida e abitabilità",
+      "attività dell'acqua",
+      "fonti di energia per la vita",
+      "elementi essenziali per la vita",
+      "ambiente abitabile e ambiente abitato",
+      "fossilizzazione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-26/04-quando-bolle.md",
+     "titolo": "A quale pressione bolle l'acqua del corpo",
+     "tipo": "esempio",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1110,
+     "autovalutazione": 209,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "equazione",
+      "armstrong",
+      "habitat",
+      "marte",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Stazione meteorologica Pane"
+     },
+     "concetti": [
+      "pressione di vapore ed ebollizione",
+      "diagramma di fase dell'acqua",
+      "punto triplo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-26/05-contare-crateri.md",
+     "titolo": "Contare i crateri per leggere il tempo",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1418,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "orologio",
+      "dati",
+      "ordine",
+      "incertezza",
+      "eta",
+      "cautele",
+      "campioni",
+      "foresta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Cratere Givel"
+     },
+     "concetti": [
+      "datazione con il conteggio dei crateri",
+      "principio di sovrapposizione",
+      "rocce sedimentarie e minerali dell'acqua",
+      "ambiente abitabile e ambiente abitato"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-26/06-progetto-ghiaccio.md",
+     "titolo": "Il ghiaccio nei crateri che non vedono la stella",
+     "tipo": "progetto",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1301,
+     "autovalutazione": 237,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "stabilita",
+      "dove",
+      "strumenti",
+      "incertezze",
+      "piano",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Osservatorio Dura"
+     },
+     "concetti": [
+      "ghiaccio nelle trappole fredde",
+      "sublimazione",
+      "pressione di vapore ed ebollizione",
+      "diagramma di fase dell'acqua"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-26/07-argille-dunque-vita.md",
+     "titolo": "Argille, dunque vita",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1068,
+     "autovalutazione": 167,
+     "esercizi": 2,
+     "sezioni": [
+      "scoperta",
+      "plausibile",
+      "salto1",
+      "salto2",
+      "salto3",
+      "correzione",
+      "misure",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Miniera Lipa"
+     },
+     "concetti": [
+      "ambiente abitabile e ambiente abitato",
+      "argille, solfati e carbonati",
+      "rocce sedimentarie e minerali dell'acqua",
+      "acqua liquida e abitabilità"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-26/08-zona-abitabile.md",
+     "titolo": "La zona abitabile e i suoi confini",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1288,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "modello",
+      "pianeta",
+      "acquatico",
+      "stella",
+      "garanzia",
+      "tenere",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Faro Cari"
+     },
+     "concetti": [
+      "zona abitabile",
+      "acqua liquida e abitabilità",
+      "perdita dell'atmosfera",
+      "ambiente abitabile e ambiente abitato"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-26/09-dove-aria.md",
+     "titolo": "Dove è finita l'aria",
+     "tipo": "aperta",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1369,
+     "autovalutazione": 175,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "fatti",
+      "termica",
+      "vento",
+      "idrodinamica",
+      "impatti",
+      "rocce",
+      "misure",
+      "stato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Sonda Solpa"
+     },
+     "concetti": [
+      "perdita dell'atmosfera",
+      "rapporto fra deuterio e idrogeno",
+      "zona abitabile",
+      "acqua liquida e abitabilità"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-26/10-canali.md",
+     "titolo": "I canali che non c'erano",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1045,
+     "autovalutazione": 118,
+     "esercizi": 2,
+     "sezioni": [
+      "libro",
+      "schiaparelli",
+      "lowell",
+      "critici",
+      "sonde",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "acqua liquida e abitabilità",
+      "rocce sedimentarie e minerali dell'acqua",
+      "ambiente abitabile e ambiente abitato"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-26/11-diario-pozzo.md",
+     "titolo": "Diario del pozzo nel cratere freddo",
+     "tipo": "diario",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1004,
+     "autovalutazione": 133,
+     "esercizi": 2,
+     "sezioni": [
+      "g1",
+      "g2",
+      "g3",
+      "g4",
+      "g5",
+      "commento",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 30,
+      "name": "Trivella di Corqua"
+     },
+     "concetti": [
+      "ghiaccio nelle trappole fredde",
+      "sublimazione",
+      "rapporto fra deuterio e idrogeno",
+      "pressione di vapore ed ebollizione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-26/12-diffrattometro.md",
+     "titolo": "Il diffrattometro che riconobbe le argille",
+     "tipo": "strumento",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1038,
+     "autovalutazione": 110,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "laue",
+      "bragg",
+      "polveri",
+      "chemin",
+      "uso",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Relitto Solten"
+     },
+     "concetti": [
+      "argille, solfati e carbonati",
+      "rocce sedimentarie e minerali dell'acqua",
+      "acqua liquida e abitabilità"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-26/13-acqua-colonia.md",
+     "titolo": "L'acqua di Nuova Ridu",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 974,
+     "autovalutazione": 118,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "bilancio",
+      "fonti",
+      "criteri",
+      "proposta",
+      "discussione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Avamposto Loca"
+     },
+     "concetti": [
+      "ghiaccio nelle trappole fredde",
+      "sublimazione",
+      "pressione di vapore ed ebollizione",
+      "argille, solfati e carbonati"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-26/14-albero-pietra.md",
+     "titolo": "Come un albero diventa pietra",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1068,
+     "autovalutazione": 140,
+     "esercizi": 2,
+     "sezioni": [
+      "frammento",
+      "biologia",
+      "chimica",
+      "geologia",
+      "astronomia",
+      "filo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Vena di Quacor"
+     },
+     "concetti": [
+      "fossilizzazione",
+      "acqua liquida e abitabilità",
+      "rocce sedimentarie e minerali dell'acqua",
+      "ambiente abitabile e ambiente abitato"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-26/15-proteggere-pianeta.md",
+     "titolo": "Proteggere un pianeta da chi lo studia",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1299,
+     "autovalutazione": 158,
+     "esercizi": 2,
+     "sezioni": [
+      "serre",
+      "diritto",
+      "spore",
+      "falda",
+      "fossili",
+      "antartide",
+      "argomenti",
+      "discussione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Serre di Elpa"
+     },
+     "concetti": [
+      "protezione planetaria",
+      "ambiente abitabile e ambiente abitato",
+      "attività dell'acqua",
+      "fossilizzazione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-26/16-sintesi.md",
+     "titolo": "Sintesi di acqua e abitabilità",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 817,
+     "autovalutazione": 60,
+     "esercizi": 1,
+     "sezioni": [
+      "formule",
+      "idee",
+      "numeri",
+      "marte",
+      "mappa",
+      "trappole",
+      "aperte",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "diagramma di fase dell'acqua",
+      "punto triplo",
+      "pressione di vapore ed ebollizione",
+      "sublimazione",
+      "attività dell'acqua",
+      "ambiente abitabile e ambiente abitato",
+      "datazione con il conteggio dei crateri",
+      "ghiaccio nelle trappole fredde",
+      "perdita dell'atmosfera",
+      "zona abitabile",
+      "protezione planetaria",
+      "fossilizzazione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-26/17-pagine-roccia.md",
+     "titolo": "Le rocce come pagine di un libro",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1053,
+     "autovalutazione": 162,
+     "esercizi": 2,
+     "sezioni": [
+      "monolite",
+      "funziona",
+      "smette",
+      "tenere",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Rinsa"
+     },
+     "concetti": [
+      "principio di sovrapposizione",
+      "rocce sedimentarie e minerali dell'acqua",
+      "datazione con il conteggio dei crateri",
+      "fossilizzazione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-26/18-problemi.md",
+     "titolo": "Banca di problemi su acqua e abitabilità",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 873,
+     "autovalutazione": 814,
+     "esercizi": 13,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "pressione di vapore ed ebollizione",
+      "punto triplo",
+      "sublimazione",
+      "attività dell'acqua",
+      "ambiente abitabile e ambiente abitato",
+      "datazione con il conteggio dei crateri",
+      "ghiaccio nelle trappole fredde",
+      "perdita dell'atmosfera",
+      "zona abitabile",
+      "rocce sedimentarie e minerali dell'acqua"
+     ]
+    }
+   ]
+  },
+  "chemistry-21": {
+   "indice": 70,
+   "titolo": "Acidi, basi e pH",
+   "area": "Acidi, redox e carbonio",
+   "pianeta": "C-21",
+   "colonia": "Approdo Riverar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo e vulcanico, dove l'acqua sta a 87 gradi e l'aria contiene il 5,2% di anidride carbonica, il pH di ogni acqua racconta da dove viene e che cosa ha incontrato.",
+    "filo": [
+     "La colonia Approdo Riverar sorge su un altopiano vulcanico. La superficie arriva in media a 87 gradi, la pressione è di circa 1,26 bar e l'atmosfera contiene il 5,2% di anidride carbonica, più di cento volte la frazione terrestre. Intorno all'approdo affiorano sorgenti calde di due tipi molto diversi: acque limpide che depositano terrazze di travertino, e pozze fangose, acide, che sanno di zolfo. Poco lontano un lago di lava libera nell'aria anidride solforosa e acido cloridrico.",
+     "In queste condizioni la chimica degli acidi e delle basi smette di essere una tabella da imparare a memoria. L'acqua pura a 87 gradi è neutra con un pH di circa 6,24; l'acqua che condensa dall'aria è acida per l'anidride carbonica disciolta; il calcare si deposita dove il gas sfugge dall'acqua. Ogni misura di pH, sul pianeta, richiede di dire a quale temperatura è stata fatta.",
+     "I moduli partono dalle definizioni di acido e base e dal prodotto ionico dell'acqua, seguono l'anidride carbonica dall'aria alle sorgenti e alle terrazze, e arrivano ai problemi pratici della colonia: neutralizzare l'acqua di una miniera, scegliere un indicatore, tarare uno strumento. Alcuni raccontano la storia delle idee, da Arrhenius all'elettrodo a vetro; altri discutono errori, analogie e organismi che vivono a pH 2. Il percorso si chiude con una banca di dodici problemi divisi per livello."
+    ]
+   },
+   "parole": 22702,
+   "autovalutazione": 3830,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-21/01-neutro-a-caldo.md",
+     "titolo": "Neutro a 87 gradi",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1969,
+     "autovalutazione": 279,
+     "esercizi": 4,
+     "sezioni": [
+      "domanda",
+      "definizioni",
+      "autoionizzazione",
+      "neutralita",
+      "poh",
+      "conducibilita",
+      "strumento",
+      "biologia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Riverar"
+     },
+     "concetti": [
+      "acidi e basi secondo Arrhenius",
+      "acidi e basi secondo Brønsted e Lowry",
+      "autoionizzazione e prodotto ionico dell'acqua",
+      "dipendenza del prodotto ionico dalla temperatura",
+      "neutralità",
+      "pH e pOH",
+      "acidi e basi forti",
+      "misura del pH con l'elettrodo a vetro"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-21/02-anidride-carbonica.md",
+     "titolo": "L'aria che acidifica l'acqua",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 2125,
+     "autovalutazione": 302,
+     "esercizi": 4,
+     "sezioni": [
+      "condensatore",
+      "henry",
+      "carbonico",
+      "calcolo",
+      "idratazione",
+      "carica",
+      "confronto",
+      "rimedi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Stazione meteorologica Nemo"
+     },
+     "concetti": [
+      "legge di Henry",
+      "acidi deboli e costante di acidità",
+      "acidi poliprotici e acido carbonico",
+      "autoionizzazione e prodotto ionico dell'acqua",
+      "pH e pOH",
+      "neutralità"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-21/03-terrazze-travertino.md",
+     "titolo": "Le terrazze che crescono di un millimetro al giorno",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 2169,
+     "autovalutazione": 288,
+     "esercizi": 4,
+     "sezioni": [
+      "archivio",
+      "forme",
+      "degassamento",
+      "saturazione",
+      "aragonite",
+      "bordi",
+      "oceani",
+      "leggere",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Terrazze di Qualer"
+     },
+     "concetti": [
+      "acidi poliprotici e acido carbonico",
+      "equilibri dei carbonati e precipitazione del calcare",
+      "legge di Henry",
+      "coppie coniugate",
+      "sali che cambiano il pH",
+      "neutralità"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-21/04-cavolo-rosso.md",
+     "titolo": "Il cavolo rosso delle serre",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1275,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "procedura",
+      "risultati",
+      "viraggio",
+      "scala",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Serre di Cava"
+     },
+     "concetti": [
+      "indicatori e intervallo di viraggio",
+      "acidi deboli e costante di acidità",
+      "pH e pOH",
+      "neutralità",
+      "dipendenza del prodotto ionico dalla temperatura"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-21/05-registro-sorgenti.md",
+     "titolo": "Il registro delle sorgenti",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1216,
+     "autovalutazione": 226,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "famiglie",
+      "solfato",
+      "cautele",
+      "media",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Nemo"
+     },
+     "concetti": [
+      "pH e pOH",
+      "acidi e basi forti",
+      "acidi poliprotici e acido carbonico",
+      "neutralità",
+      "diluizione e pH",
+      "neutralizzazione e stechiometria"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-21/06-analogia-testimone.md",
+     "titolo": "Il protone come un testimone di staffetta",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1195,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "staffetta",
+      "funziona",
+      "smette",
+      "tenere",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 9,
+      "name": "Cippo di Saler"
+     },
+     "concetti": [
+      "acidi e basi secondo Brønsted e Lowry",
+      "coppie coniugate",
+      "acidi deboli e costante di acidità",
+      "acidi e basi di Lewis",
+      "autoionizzazione e prodotto ionico dell'acqua"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-21/07-diluire-miniera.md",
+     "titolo": "Basta aggiungere acqua",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1073,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "piano",
+      "plausibile",
+      "neutralita",
+      "deboli",
+      "quantita",
+      "correzione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Miniera Riri"
+     },
+     "concetti": [
+      "diluizione e pH",
+      "acidi e basi forti",
+      "acidi deboli e costante di acidità",
+      "autoionizzazione e prodotto ionico dell'acqua",
+      "neutralità",
+      "neutralizzazione e stechiometria"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-21/08-dialogo-lava.md",
+     "titolo": "Forte o concentrato?",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1119,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "giudizio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Lago di lava Velfen"
+     },
+     "concetti": [
+      "acidi e basi forti",
+      "acidi deboli e costante di acidità",
+      "acidi e basi di Lewis",
+      "acidi poliprotici e acido carbonico",
+      "pH e pOH",
+      "diluizione e pH"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-21/09-tre-formule.md",
+     "titolo": "Tre formule e da dove vengono",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1217,
+     "autovalutazione": 185,
+     "esercizi": 4,
+     "sezioni": [
+      "scopo",
+      "kakb",
+      "radice",
+      "anfotera",
+      "controllo-sorgenti",
+      "conclusione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Osservatorio Seel"
+     },
+     "concetti": [
+      "relazione fra Ka e Kb",
+      "acidi deboli e costante di acidità",
+      "basi deboli e costante di basicità",
+      "autoionizzazione e prodotto ionico dell'acqua",
+      "acidi poliprotici e acido carbonico",
+      "coppie coniugate"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-21/10-caso-neutralizzare.md",
+     "titolo": "Calcare, calce o soda",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1153,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "quantita",
+      "soluzioni",
+      "scelta",
+      "discussione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Tenlo"
+     },
+     "concetti": [
+      "neutralizzazione e stechiometria",
+      "acidi e basi forti",
+      "basi deboli e costante di basicità",
+      "equilibri dei carbonati e precipitazione del calcare",
+      "sali che cambiano il pH",
+      "neutralità"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-21/11-elettrodo-vetro.md",
+     "titolo": "Una membrana di vetro che sente i protoni",
+     "tipo": "strumento",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1136,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "cremer",
+      "1909",
+      "beckman",
+      "funziona",
+      "taratura",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Sonda Mopa"
+     },
+     "concetti": [
+      "misura del pH con l'elettrodo a vetro",
+      "pH e pOH",
+      "dipendenza del prodotto ionico dalla temperatura",
+      "acidi e basi forti"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-21/12-stima-stagno.md",
+     "titolo": "Un masso per uno stagno",
+     "tipo": "stima",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 891,
+     "autovalutazione": 119,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "calcolo",
+      "conclusione",
+      "superficie",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 5,
+      "name": "Vena di Dasil"
+     },
+     "concetti": [
+      "neutralizzazione e stechiometria",
+      "pH e pOH",
+      "acidi e basi forti",
+      "equilibri dei carbonati e precipitazione del calcare"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-21/13-arrhenius.md",
+     "titolo": "La tesi approvata con il voto più basso",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1131,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "uppsala",
+      "alleati",
+      "definizione",
+      "nobel",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "acidi e basi secondo Arrhenius",
+      "acidi e basi secondo Brønsted e Lowry",
+      "acidi e basi di Lewis",
+      "acidi e basi forti",
+      "acidi deboli e costante di acidità"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-21/14-ponte-acidofili.md",
+     "titolo": "Vivere a pH 2",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1156,
+     "autovalutazione": 140,
+     "esercizi": 2,
+     "sezioni": [
+      "grotta",
+      "microbiologia",
+      "geologia",
+      "stomaco",
+      "suolo",
+      "filo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 1,
+      "name": "Grotta di Daul"
+     },
+     "concetti": [
+      "pH e pOH",
+      "acidi e basi forti",
+      "autoionizzazione e prodotto ionico dell'acqua",
+      "acidi poliprotici e acido carbonico",
+      "neutralizzazione e stechiometria",
+      "equilibri dei carbonati e precipitazione del calcare"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-21/15-cronaca-geyser.md",
+     "titolo": "La settimana della vasca lattiginosa",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1172,
+     "autovalutazione": 160,
+     "esercizi": 2,
+     "sezioni": [
+      "giorno1",
+      "giorno2",
+      "giorno3",
+      "giorno4",
+      "giorno5",
+      "giorno8",
+      "misura",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Faro Ismo"
+     },
+     "concetti": [
+      "neutralizzazione e stechiometria",
+      "acidi e basi forti",
+      "equilibri dei carbonati e precipitazione del calcare",
+      "pH e pOH",
+      "sali che cambiano il pH"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-21/16-glossario.md",
+     "titolo": "Le parole di acidi e basi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1031,
+     "autovalutazione": 75,
+     "esercizi": 1,
+     "sezioni": [
+      "uso",
+      "definizioni",
+      "acqua",
+      "forza",
+      "acque",
+      "misura",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "acidi e basi secondo Arrhenius",
+      "acidi e basi secondo Brønsted e Lowry",
+      "coppie coniugate",
+      "acidi e basi di Lewis",
+      "autoionizzazione e prodotto ionico dell'acqua",
+      "neutralità",
+      "pH e pOH",
+      "acidi e basi forti",
+      "acidi deboli e costante di acidità",
+      "basi deboli e costante di basicità",
+      "acidi poliprotici e acido carbonico",
+      "legge di Henry",
+      "indicatori e intervallo di viraggio",
+      "neutralizzazione e stechiometria"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-21/17-relazione-sorgente.md",
+     "titolo": "Relazione di campo sulla Polla azzurra",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1069,
+     "autovalutazione": 184,
+     "esercizi": 2,
+     "sezioni": [
+      "consegna",
+      "dati",
+      "struttura",
+      "scrittura",
+      "griglia",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Elmo"
+     },
+     "concetti": [
+      "neutralità",
+      "dipendenza del prodotto ionico dalla temperatura",
+      "pH e pOH",
+      "equilibri dei carbonati e precipitazione del calcare",
+      "misura del pH con l'elettrodo a vetro",
+      "legge di Henry"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-21/18-problemi.md",
+     "titolo": "Banca di problemi su acidi, basi e pH",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 75,
+     "parole": 605,
+     "autovalutazione": 542,
+     "esercizi": 12,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "pH e pOH",
+      "neutralità",
+      "dipendenza del prodotto ionico dalla temperatura",
+      "acidi e basi forti",
+      "acidi deboli e costante di acidità",
+      "basi deboli e costante di basicità",
+      "relazione fra Ka e Kb",
+      "legge di Henry",
+      "equilibri dei carbonati e precipitazione del calcare",
+      "neutralizzazione e stechiometria",
+      "diluizione e pH",
+      "indicatori e intervallo di viraggio"
+     ]
+    }
+   ]
+  },
+  "math-c06": {
+   "indice": 5,
+   "titolo": "Esponenziali e logaritmi",
+   "area": "Funzioni e variazione",
+   "pianeta": "ECHO-06",
+   "colonia": "Rada Verra",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta desertico dall'aria sottilissima, la pressione, la luce, le colture e le rocce cambiano tutte per moltiplicazione.",
+    "filo": [
+     "La colonia Rada Verra vive in un habitat sigillato su un pianeta dove la pressione dell'aria è di circa 1041 pascal, un centesimo di quella terrestre, e la superficie arriva in media a 34 gradi. Fuori dalle cupole quasi tutto ciò che si misura cambia in modo moltiplicativo: la pressione si riduce di una frazione fissa a ogni salita di qualche chilometro, con un'altezza di scala di circa 7666 metri; la luce della stella si attenua nella polvere secondo una legge esponenziale; le alghe delle serre si moltiplicano; gli isotopi delle rocce decadono.",
+     "I moduli di questo pianeta insegnano a riconoscere e a trattare i fenomeni moltiplicativi. Le potenze e la funzione esponenziale descrivono la crescita e il decadimento; il logaritmo risponde alla domanda inversa, cioè quante volte occorre moltiplicare per arrivare a un certo valore. Il numero e e il logaritmo naturale compaiono quando la crescita è continua, come nell'atmosfera e nelle colture.",
+     "Alcuni moduli raccontano la storia dei logaritmi, da Napier al regolo calcolatore; altri discutono errori, casi e scelte della colonia, dalla perdita d'aria di una cupola al consumo delle scorte. La banca di problemi chiude il percorso con esercizi su tre livelli."
+    ]
+   },
+   "parole": 22166,
+   "autovalutazione": 3180,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c06/01-crescere-per-moltiplicazione.md",
+     "titolo": "Crescere per moltiplicazione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1955,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "vasche",
+      "potenze",
+      "negativi",
+      "frazionari",
+      "funzione",
+      "tasso",
+      "raddoppio",
+      "potenza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Ismo"
+     },
+     "concetti": [
+      "potenze con esponente intero, negativo e frazionario",
+      "proprietà delle potenze",
+      "crescita additiva e crescita moltiplicativa",
+      "fattore di crescita e tasso percentuale",
+      "funzione esponenziale e suo grafico",
+      "tempo di raddoppio"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c06/02-logaritmo.md",
+     "titolo": "Il logaritmo, l'esponente che si cerca",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1639,
+     "autovalutazione": 90,
+     "esercizi": 3,
+     "sezioni": [
+      "inversa",
+      "definizione",
+      "proprieta",
+      "base",
+      "equazioni",
+      "grafico",
+      "informazione",
+      "tempi",
+      "ordini",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Osservatorio Vais"
+     },
+     "concetti": [
+      "definizione di logaritmo",
+      "proprietà dei logaritmi",
+      "cambiamento di base",
+      "equazioni esponenziali",
+      "tempo di raddoppio",
+      "tempo di dimezzamento",
+      "regola del 70",
+      "scale logaritmiche (decibel, magnitudini, pH)"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c06/03-numero-e.md",
+     "titolo": "Il numero e e la crescita continua",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1955,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "interessi",
+      "continua",
+      "pendenza",
+      "ln",
+      "atmosfera",
+      "polvere",
+      "raffreddamento",
+      "cifre",
+      "filo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolite Corbe"
+     },
+     "concetti": [
+      "numero e e crescita continua",
+      "logaritmo naturale",
+      "funzione esponenziale e suo grafico",
+      "atmosfera esponenziale e altezza di scala",
+      "legge di Beer e Lambert",
+      "tempo di dimezzamento"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c06/04-dadi-radioattivi.md",
+     "titolo": "Centoventi dadi radioattivi",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1095,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "trivella",
+      "esperimento",
+      "risultati",
+      "grafico",
+      "dimezzamento",
+      "rocce",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Trivella di Corter"
+     },
+     "concetti": [
+      "tempo di dimezzamento",
+      "funzione esponenziale e suo grafico",
+      "decadimento radioattivo e datazione",
+      "grafici semilogaritmici",
+      "logaritmo naturale"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c06/05-registro-serra.md",
+     "titolo": "Il registro della serra abbandonata",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1368,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "serra",
+      "rapporti",
+      "semilog",
+      "logistica",
+      "rumore",
+      "previsione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Marmar"
+     },
+     "concetti": [
+      "crescita additiva e crescita moltiplicativa",
+      "fattore di crescita e tasso percentuale",
+      "tempo di raddoppio",
+      "grafici semilogaritmici",
+      "limiti della crescita esponenziale e modello logistico",
+      "logaritmo naturale"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c06/06-tavole-di-napier.md",
+     "titolo": "Le tavole che accorciarono i calcoli",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1289,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "fastidio",
+      "progressioni",
+      "napier",
+      "briggs",
+      "burgi",
+      "uso",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Osservatorio Marne"
+     },
+     "concetti": [
+      "definizione di logaritmo",
+      "proprietà dei logaritmi",
+      "cambiamento di base",
+      "crescita additiva e crescita moltiplicativa"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c06/07-percentuali-della-miniera.md",
+     "titolo": "Le percentuali della miniera abbandonata",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1034,
+     "autovalutazione": 83,
+     "esercizi": 2,
+     "sezioni": [
+      "rapporto",
+      "esaurimento",
+      "domanda",
+      "premio",
+      "risalita",
+      "regola",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Miniera Duora"
+     },
+     "concetti": [
+      "fattore di crescita e tasso percentuale",
+      "crescita additiva e crescita moltiplicativa",
+      "tempo di dimezzamento",
+      "equazioni esponenziali",
+      "definizione di logaritmo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c06/08-dialogo-scale.md",
+     "titolo": "Una scala che inganna?",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 25,
+     "parole": 1120,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "giudizio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Stazione meteorologica Liva"
+     },
+     "concetti": [
+      "scale logaritmiche (decibel, magnitudini, pH)",
+      "grafici semilogaritmici",
+      "definizione di logaritmo",
+      "proprietà dei logaritmi"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c06/09-dimostrazioni.md",
+     "titolo": "Dimostrare le regole dei logaritmi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1277,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "scopo",
+      "iniettiva",
+      "prodotto",
+      "quoziente",
+      "base",
+      "irrazionale",
+      "musica",
+      "disuguaglianza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arco di Osfen"
+     },
+     "concetti": [
+      "definizione di logaritmo",
+      "proprietà dei logaritmi",
+      "cambiamento di base",
+      "proprietà delle potenze",
+      "equazioni esponenziali",
+      "numero e e crescita continua",
+      "tempo di raddoppio"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c06/10-perdita-della-cupola.md",
+     "titolo": "La perdita della cupola",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1146,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "allarme",
+      "modello",
+      "tau",
+      "tempo",
+      "presto",
+      "strategie",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Verra"
+     },
+     "concetti": [
+      "equazioni esponenziali",
+      "tempo di dimezzamento",
+      "numero e e crescita continua",
+      "logaritmo naturale",
+      "grafici semilogaritmici",
+      "fattore di crescita e tasso percentuale"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c06/11-regolo-calcolatore.md",
+     "titolo": "Il regolo della prima spedizione",
+     "tipo": "strumento",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1154,
+     "autovalutazione": 85,
+     "esercizi": 2,
+     "sezioni": [
+      "cassetta",
+      "idea",
+      "nascita",
+      "maturita",
+      "uso",
+      "precisione",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "proprietà dei logaritmi",
+      "definizione di logaritmo",
+      "scale logaritmiche (decibel, magnitudini, pH)",
+      "crescita additiva e crescita moltiplicativa"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c06/12-alghe-per-respirare.md",
+     "titolo": "Quanti giorni per riempire le vasche",
+     "tipo": "stima",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 938,
+     "autovalutazione": 137,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "calcolo",
+      "errori",
+      "conclusione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Barcane di Algi"
+     },
+     "concetti": [
+      "tempo di raddoppio",
+      "definizione di logaritmo",
+      "cambiamento di base",
+      "crescita additiva e crescita moltiplicativa",
+      "limiti della crescita esponenziale e modello logistico"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c06/13-limiti-esponenziale.md",
+     "titolo": "Nessuna crescita è esponenziale per sempre",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1262,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "poligoni",
+      "popolazioni",
+      "piccoli",
+      "atmosfera",
+      "beer",
+      "moore",
+      "potenza",
+      "prudenza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Poligoni di Saul"
+     },
+     "concetti": [
+      "limiti della crescita esponenziale e modello logistico",
+      "grafici semilogaritmici",
+      "decadimento radioattivo e datazione",
+      "atmosfera esponenziale e altezza di scala",
+      "legge di Beer e Lambert",
+      "crescita additiva e crescita moltiplicativa"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c06/14-ponte-scienze.md",
+     "titolo": "Il meteorite e le altre esponenziali",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1096,
+     "autovalutazione": 77,
+     "esercizi": 2,
+     "sezioni": [
+      "sasso",
+      "eta",
+      "reazioni",
+      "farmaco",
+      "batteri",
+      "ph",
+      "filo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 38,
+      "name": "Meteorite di Corqua"
+     },
+     "concetti": [
+      "decadimento radioattivo e datazione",
+      "numero e e crescita continua",
+      "logaritmo naturale",
+      "scale logaritmiche (decibel, magnitudini, pH)",
+      "tempo di dimezzamento",
+      "equazioni esponenziali"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c06/15-diario-alghe.md",
+     "titolo": "La settimana delle alghe",
+     "tipo": "diario",
+     "livello": "applica",
+     "minuti": 20,
+     "parole": 1280,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "g12",
+      "g14",
+      "g16",
+      "g17",
+      "g18",
+      "g22",
+      "g25",
+      "g28",
+      "commento",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Avamposto Caver"
+     },
+     "concetti": [
+      "tempo di raddoppio",
+      "equazioni esponenziali",
+      "grafici semilogaritmici",
+      "fattore di crescita e tasso percentuale",
+      "logaritmo naturale"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c06/16-sintesi.md",
+     "titolo": "Sintesi di esponenziali e logaritmi",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 15,
+     "parole": 759,
+     "autovalutazione": 145,
+     "esercizi": 2,
+     "sezioni": [
+      "formule",
+      "idee",
+      "numeri",
+      "domande",
+      "mappa",
+      "trappole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "proprietà delle potenze",
+      "funzione esponenziale e suo grafico",
+      "definizione di logaritmo",
+      "proprietà dei logaritmi",
+      "cambiamento di base",
+      "tempo di raddoppio",
+      "numero e e crescita continua",
+      "scale logaritmiche (decibel, magnitudini, pH)"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c06/17-scorte-e-crescita.md",
+     "titolo": "Le scorte di ghiaccio e la colonia che cresce",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 931,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "riserva",
+      "calcolo",
+      "doppia",
+      "limiti",
+      "domanda",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Miniera Seora"
+     },
+     "concetti": [
+      "equazioni esponenziali",
+      "fattore di crescita e tasso percentuale",
+      "tempo di raddoppio",
+      "regola del 70",
+      "limiti della crescita esponenziale e modello logistico",
+      "logaritmo naturale"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c06/18-problemi.md",
+     "titolo": "Banca di problemi su esponenziali e logaritmi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 868,
+     "autovalutazione": 806,
+     "esercizi": 18,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "proprietà delle potenze",
+      "fattore di crescita e tasso percentuale",
+      "tempo di raddoppio",
+      "definizione di logaritmo",
+      "proprietà dei logaritmi",
+      "equazioni esponenziali",
+      "numero e e crescita continua",
+      "decadimento radioattivo e datazione",
+      "atmosfera esponenziale e altezza di scala",
+      "scale logaritmiche (decibel, magnitudini, pH)"
+     ]
+    }
+   ]
+  },
+  "physics-16": {
+   "indice": 40,
+   "titolo": "Oscillazioni armoniche",
+   "area": "Fluidi, oscillazioni e onde",
+   "pianeta": "F-16",
+   "colonia": "Approdo Eldu",
+   "villaggio": "Villaggio di Maruya",
+   "carta": {
+    "angolo": "Su un pianeta oceanico, con una gravità pari a 0,78 di quella terrestre, ogni orologio della colonia deve essere ripensato.",
+    "filo": [
+     "Sul pianeta F-16 un pendolo lungo un metro impiega circa 2,27 secondi per un'oscillazione completa, un decimo abbondante più che sulla Terra. Per i coloni dell'insediamento Approdo Eldu questa differenza ha conseguenze pratiche: gli orologi portati dalla Terra vanno corretti, le passerelle sopra la laguna oscillano con ritmi propri, gli strumenti della stazione meteorologica vibrano al vento.",
+     "I moduli di questo pianeta seguono una domanda sola, che cosa fa oscillare una cosa e che cosa ne fissa il ritmo, e la percorrono da più lati: la legge del moto armonico e la sua soluzione, l'energia che passa fra moto e deformazione, il pendolo come strumento per misurare la gravità, la storia degli orologi da Galileo agli orologi atomici, i limiti del modello ideale e le sue applicazioni nella colonia.",
+     "Molti moduli stanno nei luoghi della zona: un cippo della prima spedizione con il suo pendolo, l'osservatorio, la stazione meteorologica, le passerelle della colonia. Si possono leggere anche dalla base, nell'ordine che si preferisce; la banca di problemi chiude il percorso."
+    ]
+   },
+   "parole": 24526,
+   "autovalutazione": 3390,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-16/01-forza-di-richiamo.md",
+     "titolo": "La forza che riporta indietro",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 3013,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "boa",
+      "equilibrio",
+      "hooke",
+      "moto",
+      "soluzione",
+      "periodo",
+      "isocronismo",
+      "ritmo",
+      "numeri",
+      "grafico",
+      "sistemi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Avamposto Pamo"
+     },
+     "concetti": [
+      "forza di richiamo e posizione di equilibrio",
+      "legge di Hooke e costante elastica",
+      "equazione del moto armonico",
+      "ampiezza, pulsazione, fase",
+      "periodo e frequenza",
+      "isocronismo"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-16/02-energia-che-passa.md",
+     "titolo": "Energia che passa di mano",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 2627,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "gabbia",
+      "velocita",
+      "potenziale",
+      "totale",
+      "scambio",
+      "fase",
+      "sasso",
+      "pendolo",
+      "bilancio",
+      "smorzamento",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Lolo"
+     },
+     "concetti": [
+      "velocità e accelerazione nel moto armonico",
+      "energia cinetica e potenziale elastica",
+      "conservazione dell'energia e ritratto di fase",
+      "moto armonico e moto circolare uniforme",
+      "limiti del modello ideale (grandi ampiezze, attrito)"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-16/03-pendolo-e-gravita.md",
+     "titolo": "Il pendolo e la gravità del pianeta",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 2407,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "ritardo",
+      "modello",
+      "piccoli",
+      "periodo",
+      "fisico",
+      "misura",
+      "rotazione",
+      "precisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "pendolo semplice",
+      "approssimazione dei piccoli angoli",
+      "dipendenza del periodo da g e dalla lunghezza",
+      "misura di g con un pendolo",
+      "isocronismo",
+      "moto armonico e moto circolare uniforme"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-16/04-gravita-al-cippo.md",
+     "titolo": "Misurare la gravità al cippo",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1466,
+     "autovalutazione": 144,
+     "esercizi": 2,
+     "sezioni": [
+      "cippo",
+      "montaggio",
+      "procedura",
+      "dati",
+      "incertezza",
+      "errori",
+      "variante",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Cippo di Osgi"
+     },
+     "concetti": [
+      "misura di g con un pendolo",
+      "incertezza di una misura di tempo",
+      "pendolo semplice",
+      "approssimazione dei piccoli angoli"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-16/05-registro-anemometro.md",
+     "titolo": "Il registro dell'albero dell'anemometro",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1270,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "richiesta",
+      "periodo",
+      "rigidezza",
+      "smorzamento",
+      "brezza",
+      "cautele",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Stazione meteorologica Tense"
+     },
+     "concetti": [
+      "periodo e frequenza",
+      "isocronismo",
+      "limiti del modello ideale (grandi ampiezze, attrito)",
+      "frequenza propria e risonanza",
+      "incertezza di una misura di tempo"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-16/06-lampada-e-orologio.md",
+     "titolo": "Dalla lampada di Pisa all'orologio dell'Aia",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1459,
+     "autovalutazione": 194,
+     "esercizi": 2,
+     "sezioni": [
+      "racconto",
+      "lettera",
+      "polso",
+      "orologio",
+      "cicloide",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Rovine di Zinolu"
+     },
+     "concetti": [
+      "isocronismo",
+      "pendolo semplice",
+      "dipendenza del periodo da g e dalla lunghezza",
+      "orologi, dal pendolo al quarzo e all'atomo",
+      "limiti del modello ideale (grandi ampiezze, attrito)"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-16/07-cassa-sul-relitto.md",
+     "titolo": "La cassa caduta sul relitto",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1065,
+     "autovalutazione": 147,
+     "esercizi": 2,
+     "sezioni": [
+      "verbale",
+      "massa",
+      "tempo",
+      "rimedio",
+      "pianeta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Relitto Moel"
+     },
+     "concetti": [
+      "pendolo semplice",
+      "dipendenza del periodo da g e dalla lunghezza",
+      "periodo e frequenza",
+      "isocronismo",
+      "limiti del modello ideale (grandi ampiezze, attrito)"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-16/08-altalene-del-villaggio.md",
+     "titolo": "Due altalene al villaggio",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 25,
+     "parole": 1235,
+     "autovalutazione": 150,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "giudizio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Maruya"
+     },
+     "concetti": [
+      "pendolo semplice",
+      "isocronismo",
+      "energia cinetica e potenziale elastica",
+      "dipendenza del periodo da g e dalla lunghezza",
+      "frequenza propria e risonanza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-16/09-perche-il-coseno.md",
+     "titolo": "Perché proprio il coseno",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1074,
+     "autovalutazione": 124,
+     "esercizi": 2,
+     "sezioni": [
+      "obiettivo",
+      "energia",
+      "unicita",
+      "complessi",
+      "pendolo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Arco di Zabe"
+     },
+     "concetti": [
+      "equazione del moto armonico",
+      "soluzione x(t) = A cos(ωt + φ)",
+      "conservazione dell'energia e ritratto di fase",
+      "moto armonico e moto circolare uniforme",
+      "approssimazione dei piccoli angoli"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-16/10-passerelle-e-passo.md",
+     "titolo": "Le passerelle e il passo dei coloni",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1254,
+     "autovalutazione": 159,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "precedente",
+      "dati",
+      "meccanismo",
+      "soluzioni",
+      "confronto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Eldu"
+     },
+     "concetti": [
+      "frequenza propria e risonanza",
+      "periodo e frequenza",
+      "legge di Hooke e costante elastica",
+      "dipendenza del periodo da g e dalla lunghezza",
+      "limiti del modello ideale (grandi ampiezze, attrito)"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-16/11-biografia-orologio.md",
+     "titolo": "Biografia di un orologio",
+     "tipo": "strumento",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1321,
+     "autovalutazione": 129,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "pendolo",
+      "quarzo",
+      "atomo",
+      "continuita",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Sonda Molo"
+     },
+     "concetti": [
+      "orologi, dal pendolo al quarzo e all'atomo",
+      "frequenza propria e risonanza",
+      "periodo e frequenza",
+      "isocronismo",
+      "dipendenza del periodo da g e dalla lunghezza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-16/12-energia-delle-boe.md",
+     "titolo": "Quanta energia disperdono le boe della laguna",
+     "tipo": "stima",
+     "livello": "base",
+     "minuti": 15,
+     "parole": 507,
+     "autovalutazione": 55,
+     "esercizi": 1,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "calcolo",
+      "conclusione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Masso di Daler"
+     },
+     "concetti": [
+      "energia cinetica e potenziale elastica",
+      "legge di Hooke e costante elastica",
+      "limiti del modello ideale (grandi ampiezze, attrito)",
+      "periodo e frequenza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-16/13-quando-cede-il-modello.md",
+     "titolo": "Quando il pendolo smette di essere armonico",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1223,
+     "autovalutazione": 139,
+     "esercizi": 2,
+     "sezioni": [
+      "lanterna",
+      "perche",
+      "tabella",
+      "giro",
+      "altri",
+      "criterio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 30,
+      "name": "Faro di Veller"
+     },
+     "concetti": [
+      "approssimazione dei piccoli angoli",
+      "limiti del modello ideale (grandi ampiezze, attrito)",
+      "isocronismo",
+      "conservazione dell'energia e ritratto di fase",
+      "incertezza di una misura di tempo"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-16/14-molecole-meduse-clima.md",
+     "titolo": "Molle invisibili, meduse e clima",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1319,
+     "autovalutazione": 172,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "legame",
+      "clima",
+      "medusa",
+      "unita",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Stromatoliti di Sabe"
+     },
+     "concetti": [
+      "oscillazioni molecolari",
+      "frequenza propria e risonanza",
+      "legge di Hooke e costante elastica",
+      "periodo e frequenza",
+      "energia cinetica e potenziale elastica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-16/15-diario-del-cippo.md",
+     "titolo": "Tre giorni al cippo",
+     "tipo": "diario",
+     "livello": "applica",
+     "minuti": 15,
+     "parole": 704,
+     "autovalutazione": 57,
+     "esercizi": 1,
+     "sezioni": [
+      "giorno36",
+      "giorno37",
+      "giorno38",
+      "commento",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 28,
+      "name": "Cippo di Beal"
+     },
+     "concetti": [
+      "misura di g con un pendolo",
+      "incertezza di una misura di tempo",
+      "dipendenza del periodo da g e dalla lunghezza",
+      "pendolo semplice"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-16/16-sintesi.md",
+     "titolo": "Sintesi dell'oscillatore armonico",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 15,
+     "parole": 552,
+     "autovalutazione": 61,
+     "esercizi": 1,
+     "sezioni": [
+      "formule",
+      "dipendenze",
+      "numeri",
+      "mappa",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "forza di richiamo e posizione di equilibrio",
+      "legge di Hooke e costante elastica",
+      "equazione del moto armonico",
+      "ampiezza, pulsazione, fase",
+      "periodo e frequenza",
+      "energia cinetica e potenziale elastica",
+      "pendolo semplice",
+      "frequenza propria e risonanza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-16/17-ridefinire-il-secondo.md",
+     "titolo": "Ridefinire il secondo",
+     "tipo": "aperta",
+     "livello": "approfondisci",
+     "minuti": 20,
+     "parole": 928,
+     "autovalutazione": 155,
+     "esercizi": 2,
+     "sezioni": [
+      "stato",
+      "opzioni",
+      "gravita",
+      "aperta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Liis"
+     },
+     "concetti": [
+      "orologi, dal pendolo al quarzo e all'atomo",
+      "frequenza propria e risonanza",
+      "periodo e frequenza",
+      "dipendenza del periodo da g e dalla lunghezza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-16/18-problemi.md",
+     "titolo": "Banca di problemi sulle oscillazioni",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1102,
+     "autovalutazione": 1026,
+     "esercizi": 17,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "legge di Hooke e costante elastica",
+      "equazione del moto armonico",
+      "periodo e frequenza",
+      "energia cinetica e potenziale elastica",
+      "pendolo semplice",
+      "misura di g con un pendolo",
+      "limiti del modello ideale (grandi ampiezze, attrito)",
+      "frequenza propria e risonanza"
+     ]
+    }
+   ]
+  }
+ }
+}

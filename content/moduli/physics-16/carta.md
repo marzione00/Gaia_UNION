@@ -1,0 +1,11 @@
+---
+angolo: Su un pianeta oceanico, con una gravità pari a {{gRel|2}} di quella terrestre, ogni orologio della colonia deve essere ripensato.
+voci: Ines Maralda, geofisica della stazione meteorologica, che misura tutto due volte; Teo Brannick, ingegnere delle passerelle dell'Approdo, pratico e frettoloso; Sabri Oduya, insegnante della scuola della colonia, che chiede sempre perché; la prima spedizione, attraverso il suo diario di bordo
+c-T1: 2*pi*sqrt(1/g)
+concetti: forza di richiamo e posizione di equilibrio; legge di Hooke e costante elastica; equazione del moto armonico; ampiezza, pulsazione, fase; periodo e frequenza; isocronismo; soluzione x(t) = A cos(ωt + φ); velocità e accelerazione nel moto armonico; energia cinetica e potenziale elastica; conservazione dell'energia e ritratto di fase; pendolo semplice; approssimazione dei piccoli angoli; dipendenza del periodo da g e dalla lunghezza; misura di g con un pendolo; incertezza di una misura di tempo; moto armonico e moto circolare uniforme; limiti del modello ideale (grandi ampiezze, attrito); frequenza propria e risonanza; oscillazioni molecolari; orologi, dal pendolo al quarzo e all'atomo
+---
+Sul pianeta {{pianeta}} un pendolo lungo un metro impiega circa {{T1|2}} secondi per un'oscillazione completa, un decimo abbondante più che sulla Terra. Per i coloni dell'insediamento {{colonia}} questa differenza ha conseguenze pratiche: gli orologi portati dalla Terra vanno corretti, le passerelle sopra la laguna oscillano con ritmi propri, gli strumenti della stazione meteorologica vibrano al vento.
+
+I moduli di questo pianeta seguono una domanda sola, che cosa fa oscillare una cosa e che cosa ne fissa il ritmo, e la percorrono da più lati: la legge del moto armonico e la sua soluzione, l'energia che passa fra moto e deformazione, il pendolo come strumento per misurare la gravità, la storia degli orologi da Galileo agli orologi atomici, i limiti del modello ideale e le sue applicazioni nella colonia.
+
+Molti moduli stanno nei luoghi della zona: un cippo della prima spedizione con il suo pendolo, l'osservatorio, la stazione meteorologica, le passerelle della colonia. Si possono leggere anche dalla base, nell'ordine che si preferisce; la banca di problemi chiude il percorso.

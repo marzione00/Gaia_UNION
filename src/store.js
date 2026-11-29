@@ -55,7 +55,8 @@ export function cleanState(value) {
         for (const [k, v] of Object.entries(value.notes).slice(0, 300))
             if (typeof v === 'string' && k.length < 120 && !['__proto__', 'constructor', 'prototype'].includes(k))
                 o.notes[k] = v.slice(0, 30000);
-    o.read = Array.isArray(value.read) ? [...new Set(value.read.filter(x => typeof x === 'string' && x.length < 120))].slice(0, 2000) : [];
+    // Since 1.82.0 the sections read of the teaching modules of the planets too, «modulo:unit/mNN#section».
+    o.read = Array.isArray(value.read) ? [...new Set(value.read.filter(x => typeof x === 'string' && x.length < 120))].slice(0, 20000) : [];
     o.bookmarks = Array.isArray(value.bookmarks) ? value.bookmarks.filter(x => typeof x === 'string').slice(0, 200) : [];
     if (value.quiz && typeof value.quiz === 'object')
         for (const [k, v] of Object.entries(value.quiz))

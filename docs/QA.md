@@ -1,22 +1,23 @@
-# Collaudo GAIA 1.81.0
+# Collaudo GAIA 1.82.0
 
-Eseguito il 29 novembre 2026 sul ramo `feat/costruzione-fette-20261129`, costruito sopra `main` alla versione 1.80.0 (pull request #86), con Node.js 22.
+Eseguito il 29 novembre 2026 sul ramo `feat/moduli-pilota-20261129`, costruito sopra `main` alla versione 1.81.0 (pull request #87), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 785 / 785 |
-| Arrivo: superficie, terreno, maglie e modelli del worker uguali a quelli del thread principale, coda dei lavori, mondo con il worker, misure | `node --test tests/arrivo.test.mjs` | 4 / 4 |
-| Riferimenti e risorse | `node scripts/check.mjs` | 4232 / 4232 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 317 controlli |
+| Test Node | `node --test tests/*.test.mjs` | 796 / 796 |
+| Moduli: tipi e famiglie, soglie dei quattro pianeti pilota, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, frasi ripetute fra pianeti, indice e documento, calcoli, vista nell'app | `node --test tests/moduli.test.mjs` | 11 / 11 |
+| Indice dei moduli aggiornato | `node scripts/moduli.mjs --check` | `content/moduli/index.json` e `docs/MODULI.md` corrispondono ai file |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4242 / 4242 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 322 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Arrivo in Chromium | a 1280 × 800, orbita di «Oscillazioni armoniche» (pianeta 41) e atterraggio, una volta con il worker della zona e una volta con il worker rifiutato | con il worker la superficie arriva già fatta e 27 lavori tornano dal worker; l'attività più lunga del thread principale dopo l'atterraggio scende da 1872 ms a 1107 ms, con il rendering software SwiftShader che da solo richiede circa 0,6 s per fotogramma; le due immagini della superficie sono uguali pixel per pixel; nessun errore WebGL e nessun errore di pagina |
+| Moduli in Chromium | a 1280 × 800 e a 390 × 844, superficie dei quattro pianeti pilota (6, 41, 71, 101): pulsante MODULI DEL PIANETA, elenco, apertura di un capitolo di campo, Esc dal modulo all'elenco e dall'elenco alla scena; esplorazione di «Acidi, basi e pH» a 1280 × 800 e di «Marte: acqua e abitabilità passata» a 390 × 844 con il pulsante MODULI, «Vai al luogo» e il pulsante MODULO della scheda | 18 moduli per pianeta, numeri e nomi del pianeta nel testo e nei titoli, formule composte, nessun segnaposto rimasto, nessun errore di pagina |
 
-Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
+Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione prepara la superficie di un pianeta in un worker del browser mentre si guarda la sua orbita, e i modelli dei luoghi della zona via via che la camera si avvicina; è descritta nella sezione «Niente scatti all'arrivo (1.81.0)» di `docs/GRAPHICS.md`. Il codice della scena cambia (`src/scene/world.js`), quindi `PRESTAZIONI_MONDI.md` è stato misurato di nuovo: in Node le maglie si costruiscono sul thread principale come nella 1.80.0, e chiamate di disegno, triangoli e istanze restano gli stessi. L'atterraggio con il worker è misurato in `ARRIVO.md`. Nel browser i messaggi del driver sullo stallo di `ReadPixels` sono avvisi di SwiftShader, presenti in entrambe le prove.
+La versione aggiunge i moduli didattici dei pianeti, con quattro pianeti pilota; è descritta nella sezione «Moduli didattici nei pianeti (1.82.0)» di `docs/GRAPHICS.md`. Il codice del mondo e della scena resta quello della 1.81.0: cambiano soltanto l'interfaccia della superficie e dell'esplorazione (`src/app.js`), il lettore del libro (`src/book/reader.js`, etichette configurabili) e il limite delle voci lette del diario (`src/store.js`), quindi `PRESTAZIONI_MONDI.md` e `ARRIVO.md` non sono stati misurati di nuovo. I fatti storici e scientifici citati nei moduli sono stati verificati sulle fonti indicate nelle loro intestazioni.
 
-Collaudo precedente, 1.80.0 (28 novembre 2026, ramo `feat/navigazione-20261128`): 781 test Node, 4214 controlli di riferimenti e risorse, 314 controlli HTTP, 283 flussi applicativi, 23 controlli dell’atlante; navigazione in Chromium senza errori.
+Collaudo precedente, 1.81.0 (29 novembre 2026, ramo `feat/costruzione-fette-20261129`): 785 test Node, 4232 controlli di riferimenti e risorse, 317 controlli HTTP, 283 flussi applicativi, 23 controlli dell’atlante; arrivo in Chromium con il worker della zona senza errori.
 
 ## Integrazione continua
 
@@ -24,7 +25,7 @@ Il workflow `.github/workflows/pages.yml` esegue su `main` test, controllo delle
 
 ## Controllo del repository
 
-- `main` ha un solo commit radice. Dei 90 rami presenti su GitHub con quello di questo collaudo, 89 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
+- `main` ha un solo commit radice. Dei 91 rami presenti su GitHub con quello di questo collaudo, 90 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
 - Nessuna pull request o segnalazione aperta.
 - Gli autori dei commit usano indirizzi noreply, di GitHub e di Anthropic.
 - Due esecuzioni fallite nella storia di `main`, entrambe superate dai commit successivi: il primo tentativo di pubblicazione (`bacea5c`, errore in `configure-pages`) e l’unione della pull request #5 (`1d6c911`, verifica del sito pubblicato con un numero di versione fisso, corretta in `b7dc1e8`).
