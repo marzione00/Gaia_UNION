@@ -280,6 +280,15 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - Prestazioni (`docs/PRESTAZIONI_MONDI.md`, misurate con il cielo sereno dell'arrivo): le maglie dei modelli di una superficie richiedono in mediana 317 ms, contro i 570 ms della 1.76.0, al più 621 ms contro 993; il terreno lontano arriva in 16-45 fotogrammi, in mediana 21, e la superficie più lunga da costruire richiede 1000 ms. Con il meteo più pesante, `tests/meteo.test.mjs` misura sul pianeta più ricco una chiamata di disegno e 1500 istanze in più, entro i limiti di 120 chiamate, 1,3 milioni di triangoli e 6000 istanze.
 - `tests/meteo.test.mjs` controlla `docs/METEO.md`, i tipi di meteo di ogni pianeta, gli episodi e la continuità dell'intensità, i numeri della Terra e del pannello, la luce, la nebbia e le particelle nel mondo entro i limiti di un fotogramma, e il diario.
 
+## Navigazione fra i livelli (1.80.0)
+
+- Le viste spaziali sono livelli annidati: galassia, sistema di un'area, orbita di un pianeta, superficie con le stazioni ed esplorazione; l'avamposto, il catalogo e la regione di un braccio stanno sotto il sistema o la galassia, la nave, il Nucleo di Gaia e il libro sotto il pianeta. `src/scene/levels.js` dà a ogni vista il suo livello superiore, e quattro gesti portano lì.
+- Il pulsante ← in alto a sinistra, sopra il titolo, porta il nome del livello superiore: «← Galassia» nel sistema, «← Funzioni e variazione» nell'orbita di Funzioni, «← Funzioni» sulla superficie, «← Stazioni» nell'esplorazione. Sugli schermi larghi lo segue il percorso «GALASSIA ▸ MATEMATICA ▸ FUNZIONI E VARIAZIONE ▸ SUPERFICIE», e ogni voce porta alla sua vista; la disciplina apre la mappa con quella disciplina evidenziata nella legenda.
+- Allontanarsi oltre la distanza massima della camera, con la rotella o chiudendo due dita, porta al livello superiore: dall'orbita al sistema, dal sistema alla galassia, dalla superficie, che non ha zoom, all'orbita. Il pulsante ← si riempie mentre ci si allontana; servono circa quattro scatti della rotella oltre il limite, il riempimento si svuota dopo 0,7 s senza zoom, e un solo gesto sale di un solo livello. La prima volta un messaggio spiega gli altri modi.
+- Due dita allargate o chiuse avvicinano e allontanano la camera nella galassia, nel sistema e nell'orbita; prima della 1.80.0 sui telefoni lo zoom c'era soltanto con i pulsanti + e −, dove presenti.
+- Esc e Backspace salgono di un livello; nell'esplorazione tornano alle stazioni. Il tasto indietro del browser e del telefono ripercorre le viste visitate, e da questa versione chiude ciò che la vista lasciata aveva aperto (esplorazione, scheda fisica, oggetto seguito) come i pulsanti.
+- `tests/livelli.test.mjs` controlla il livello superiore di ogni vista, lo zoom e il riempimento, le dita e i collegamenti nell'app.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:

@@ -1,3 +1,11 @@
+# 1.80.0: navigazione fra i livelli
+
+- Pulsante ← in alto a sinistra in ogni vista spaziale, con il nome del livello superiore: «← Galassia» nel sistema, il nome dell'area nell'orbita, il nome del pianeta sulla superficie, «← Stazioni» nell'esplorazione. Sugli schermi larghi il percorso GALASSIA ▸ disciplina ▸ area ▸ SUPERFICIE ha ogni voce cliccabile.
+- Allontanarsi oltre la distanza massima, con la rotella o con due dita, porta al livello superiore: dall'orbita al sistema, dal sistema alla galassia, dalla superficie all'orbita. Il pulsante ← si riempie mentre ci si allontana, e un solo gesto sale di un solo livello.
+- Zoom con due dita sui telefoni nella galassia, nel sistema e nell'orbita.
+- Esc e Backspace salgono di un livello; il tasto indietro del browser e del telefono chiude come i pulsanti ciò che la vista lasciata aveva aperto.
+- Nuovi `src/scene/levels.js` e `tests/livelli.test.mjs`. Descrizione in `docs/GRAPHICS.md`, sezione «Navigazione fra i livelli».
+
 # 1.79.0: Mondi aperti, meteo della zona
 
 - Decima versione della serie «Mondi aperti». Ogni zona ha il proprio meteo, ricavato dalla carta d'identità del pianeta: cielo coperto, pioggia dove l'acqua è liquida, neve sui pianeti freddi, nebbia, tempeste di polvere sui pianeti desertici e pioggia di cenere sui vulcanici. I 22 pianeti senza atmosfera restano sereni e senza vento.

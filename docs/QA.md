@@ -1,24 +1,22 @@
-# Collaudo GAIA 1.79.0
+# Collaudo GAIA 1.80.0
 
-Eseguito il 28 novembre 2026 sul ramo `feat/meteo-20261128`, costruito sopra `main` alla versione 1.78.0 (pull request #84), con Node.js 22.
+Eseguito il 28 novembre 2026 sul ramo `feat/navigazione-20261128`, costruito sopra `main` alla versione 1.79.0 (pull request #85), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 777 / 777 |
-| Meteo: documento, tipi per pianeta, episodi, fisica, mondo e diario | `node --test tests/meteo.test.mjs` | 5 / 5 |
-| Riferimenti e risorse | `node scripts/check.mjs` | 4211 / 4211 |
+| Test Node | `node --test tests/*.test.mjs` | 781 / 781 |
+| Livelli: livello superiore, zoom e riempimento, dita, collegamenti nell'app | `node --test tests/livelli.test.mjs` | 4 / 4 |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4214 / 4214 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 314 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Meteo in Chromium | sei tipi di meteo forzati e un episodio naturale dalla distribuzione a 1280 × 800; neve e pannello METEO a 390 × 844 come telefono | pioggia, neve, polvere e cenere disegnate attorno alla camera, nebbia e cielo coperto, messaggi e pannello; nessun errore di pagina né WebGL |
-| Meteo | `node scripts/meteo.mjs` | 7 tipi; 103 pianeti con atmosfera, da 2 a 5 tipi ciascuno; 22 pianeti senza atmosfera sempre sereni; gocce da 1,0 a 10,1 m/s (6,5 sulla Terra) |
-| Prestazioni | `node scripts/prestazioni-mondi.mjs` | 1125 misure su 125 pianeti con il cielo sereno dell'arrivo; al più 113 chiamate di disegno, 1,20 milioni di triangoli e 4287 istanze per fotogramma; maglie dei modelli in mediana 317 ms, al più 621 ms; terreno lontano in 16-45 fotogrammi; la superficie più lunga in 1000 ms in tutto |
+| Navigazione in Chromium | a 1280 × 800: orbita, sistema, superficie ed esplorazione con il pulsante ← e il percorso; rotella oltre il limite dall'orbita al sistema e dalla superficie all'orbita; Esc, Backspace e indietro del browser. A 390 × 844 come telefono: due dita chiuse dalla superficie all'orbita e dall'orbita al sistema, due dita allargate fino alla distanza minima | ogni passo nella vista attesa, un solo livello per gesto; nessun errore WebGL, e nessun errore di pagina oltre all'avviso dei tocchi simulati |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; misure in `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione aggiunge alla serie «Mondi aperti» il meteo della zona; è descritta nella sezione «Meteo della zona (1.79.0)» di `docs/GRAPHICS.md` e, per la classe, in `docs/MONDI_APERTI.md`. Con il meteo più pesante sul pianeta più ricco un fotogramma ha una chiamata di disegno e 1500 istanze in più, entro i limiti (`tests/meteo.test.mjs`). Nelle misure delle prestazioni la camera delle stazioni con il dettaglio alto registra un fotogramma isolato di 110,3 ms: in una misura ripetuta con `node --trace-gc` il fotogramma più lungo della stessa vista, 45 ms, coincide con una raccolta completa della memoria di Node (Mark-Compact) di 42 ms, quindi il picco viene dal processo di misura più che dal disegno.
+La versione aggiunge la navigazione fra i livelli delle viste; è descritta nella sezione «Navigazione fra i livelli (1.80.0)» di `docs/GRAPHICS.md`. Cambia soltanto l'interfaccia (`src/app.js`, `src/scene/levels.js`): il codice della scena 3D misurato da `node scripts/prestazioni-mondi.mjs` è lo stesso della 1.79.0, quindi `PRESTAZIONI_MONDI.md` resta quello del collaudo precedente. Nella prova con le dita i tocchi sono simulati con eventi di puntatore: Chromium rifiuta di agganciare quei puntatori finti al canvas, e quell'avviso compare nel registro della pagina soltanto nella prova.
 
-Collaudo precedente, 1.78.0 (28 novembre 2026, ramo `feat/luoghi-minori-20261128`): 772 test Node, 4203 controlli di riferimenti e risorse, 314 controlli HTTP, 283 flussi applicativi, 23 controlli dell’atlante; luoghi minori in Chromium senza errori.
+Collaudo precedente, 1.79.0 (28 novembre 2026, ramo `feat/meteo-20261128`): 777 test Node, 4211 controlli di riferimenti e risorse, 314 controlli HTTP, 283 flussi applicativi, 23 controlli dell’atlante; meteo in Chromium senza errori.
 
 ## Integrazione continua
 
@@ -26,7 +24,7 @@ Il workflow `.github/workflows/pages.yml` esegue su `main` test, controllo delle
 
 ## Controllo del repository
 
-- `main` ha un solo commit radice. Degli 88 rami presenti su GitHub con quello di questo collaudo, 87 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
+- `main` ha un solo commit radice. Degli 89 rami presenti su GitHub con quello di questo collaudo, 88 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
 - Nessuna pull request o segnalazione aperta.
 - Gli autori dei commit usano indirizzi noreply, di GitHub e di Anthropic.
 - Due esecuzioni fallite nella storia di `main`, entrambe superate dai commit successivi: il primo tentativo di pubblicazione (`bacea5c`, errore in `configure-pages`) e l’unione della pull request #5 (`1d6c911`, verifica del sito pubblicato con un numero di versione fisso, corretta in `b7dc1e8`).

@@ -1,5 +1,5 @@
 {
-  "version": "1.79.0",
+  "version": "1.80.0",
   "passed": 314,
   "checks": [
     {
@@ -1721,7 +1721,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 270376,
+      "bytes": 275696,
       "type": "text/javascript; charset=utf-8"
     },
     {
