@@ -3717,6 +3717,639 @@
     }
    ]
   },
+  "physics-04": {
+   "indice": 28,
+   "titolo": "Moto uniformemente accelerato",
+   "area": "Misura e moto",
+   "pianeta": "F-04",
+   "colonia": "Porto Neora",
+   "villaggio": "Villaggio di Nokaru",
+   "carta": {
+    "angolo": "Su un pianeta mite, con un'aria densa come quella terrestre e una gravità un poco più debole, la colonia vive accanto al popolo che lo abitava già: le cose cadono, frenano e ripartono, e capire come cambia la velocità diventa una questione di sicurezza per tutti.",
+    "filo": [
+     "La colonia Porto Neora è un insediamento simbiotico, costruito con materiali vivi e coltivati, sulle rive di una laguna chiusa da un atollo. Il pianeta ha un'aria densa quanto quella della Terra, una temperatura media di circa 21 gradi e una gravità di 8,02 metri al secondo quadrato, circa quattro quinti di quella terrestre. Il giorno dura poco più di 27 ore, e l'asse inclinato porta stagioni marcate. A qualche chilometro dalla colonia sorge il villaggio di Villaggio di Nokaru, del popolo che abitava il pianeta molto prima dell'arrivo degli umani, e con cui la colonia condivide sentieri, acqua e conoscenze.",
+     "I moduli di questo pianeta studiano i moti in cui la velocità cambia. Partono dalla definizione di accelerazione e dalle leggi del moto uniformemente accelerato, con i loro grafici; passano alla caduta libera e ai lanci verso l'alto, alle frenate e alle distanze di arresto, ai moti fatti di tratti diversi; arrivano ai casi in cui l'accelerazione cambia, come una goccia frenata dall'aria, che si studiano passo dopo passo con il calcolo numerico.",
+     "Alcuni moduli raccontano come Galileo scoprì la regola dei numeri dispari con un piano inclinato e come è nato l'accelerometro che oggi sta in ogni telefono; altri seguono la colonia mentre fa rotolare sfere sulle terrazze di travertino, registra la frenata di un rover, conta le gocce in una grotta e concorda con il villaggio un limite di velocità sulla strada che passa vicino a un campo stagionale. Il percorso si chiude con una raccolta di problemi graduati in tre livelli."
+    ]
+   },
+   "parole": 22001,
+   "autovalutazione": 2989,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-04/01-quando-la-velocita-cambia.md",
+     "titolo": "Quando la velocità cambia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1518,
+     "autovalutazione": 97,
+     "esercizi": 2,
+     "sezioni": [
+      "molo",
+      "media",
+      "segno",
+      "istantanea",
+      "uniformemente",
+      "area",
+      "diverse",
+      "quanto",
+      "portare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Neora"
+     },
+     "concetti": [
+      "accelerazione media",
+      "accelerazione istantanea",
+      "moto uniformemente accelerato",
+      "legge della velocità",
+      "decelerazione e segno dell'accelerazione",
+      "grafico velocità-tempo e area del trapezio",
+      "caduta libera e accelerazione di gravità"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-04/02-le-leggi-del-moto-accelerato.md",
+     "titolo": "Le leggi del moto accelerato",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1563,
+     "autovalutazione": 94,
+     "esercizi": 2,
+     "sezioni": [
+      "pozzo",
+      "legge-oraria",
+      "parabola",
+      "programma",
+      "senza-tempo",
+      "sensibilita",
+      "emergenza",
+      "fune",
+      "insieme",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Vaca"
+     },
+     "concetti": [
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "grafico velocità-tempo e area del trapezio",
+      "grafico posizione-tempo parabolico",
+      "moti a tratti",
+      "moto uniformemente accelerato",
+      "legge della velocità"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-04/03-passo-dopo-passo.md",
+     "titolo": "Passo dopo passo",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1508,
+     "autovalutazione": 119,
+     "esercizi": 2,
+     "sezioni": [
+      "pacco",
+      "modello",
+      "euler",
+      "precisione",
+      "quota",
+      "rover",
+      "quando",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Stazione meteorologica Isri"
+     },
+     "concetti": [
+      "integrazione passo per passo",
+      "resistenza dell'aria e velocità limite",
+      "accelerazione istantanea",
+      "caduta libera e accelerazione di gravità",
+      "moto uniformemente accelerato",
+      "grafico velocità-tempo e area del trapezio"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-04/04-le-sfere-sulle-terrazze.md",
+     "titolo": "Le sfere sulle terrazze",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1158,
+     "autovalutazione": 88,
+     "esercizi": 2,
+     "sezioni": [
+      "terrazze",
+      "regola",
+      "metodo",
+      "misure",
+      "sorpresa",
+      "galileo-misure",
+      "dimostra",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Terrazze di Norcor"
+     },
+     "concetti": [
+      "piano inclinato e regola dei numeri dispari",
+      "legge oraria del moto accelerato",
+      "grafico posizione-tempo parabolico",
+      "moto uniformemente accelerato",
+      "caduta libera e accelerazione di gravità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-04/05-frenare-in-tempo.md",
+     "titolo": "Frenare in tempo",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1131,
+     "autovalutazione": 94,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "ragionamento",
+      "due-parti",
+      "numeri",
+      "gravita",
+      "radice",
+      "case",
+      "regole",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Relitto Valo"
+     },
+     "concetti": [
+      "tempo di reazione e distanza di arresto",
+      "relazione fra velocità e spostamento",
+      "decelerazione e segno dell'accelerazione",
+      "moti a tratti",
+      "legge della velocità"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-04/06-quanto-si-accelera.md",
+     "titolo": "Quanto si accelera",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1077,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "goccia",
+      "stima",
+      "altre",
+      "orbita",
+      "minuscole",
+      "scala",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Grotta di Alal"
+     },
+     "concetti": [
+      "relazione fra velocità e spostamento",
+      "accelerazione media",
+      "caduta libera e accelerazione di gravità",
+      "accelerazioni sopportabili dal corpo",
+      "decelerazione e segno dell'accelerazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-04/07-tre-leggi-da-una-definizione.md",
+     "titolo": "Tre leggi da una definizione",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1089,
+     "autovalutazione": 112,
+     "esercizi": 2,
+     "sezioni": [
+      "ipotesi",
+      "velocita",
+      "posizione",
+      "senza-tempo",
+      "dispari",
+      "calcolo",
+      "viceversa",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 5,
+      "name": "Vena di Pepe"
+     },
+     "concetti": [
+      "moto uniformemente accelerato",
+      "legge della velocità",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "piano inclinato e regola dei numeri dispari",
+      "grafico velocità-tempo e area del trapezio"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-04/08-galileo-e-i-numeri-dispari.md",
+     "titolo": "Galileo e i numeri dispari",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1146,
+     "autovalutazione": 108,
+     "esercizi": 2,
+     "sezioni": [
+      "libro",
+      "sarpi",
+      "foglio",
+      "torre",
+      "dopo",
+      "pianeta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "piano inclinato e regola dei numeri dispari",
+      "caduta libera e accelerazione di gravità",
+      "moto uniformemente accelerato",
+      "legge della velocità",
+      "legge oraria del moto accelerato"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-04/09-le-gocce-della-grotta.md",
+     "titolo": "Le gocce della grotta",
+     "tipo": "laboratorio",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1155,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "principio",
+      "procedura",
+      "risultati",
+      "incertezze",
+      "seconda",
+      "variante",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 4,
+      "name": "Grotta di Corton"
+     },
+     "concetti": [
+      "caduta libera e accelerazione di gravità",
+      "legge oraria del moto accelerato",
+      "moto uniformemente accelerato",
+      "piano inclinato e regola dei numeri dispari",
+      "grafico posizione-tempo parabolico"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-04/10-biografia-dell-accelerometro.md",
+     "titolo": "Biografia dell'accelerometro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1250,
+     "autovalutazione": 108,
+     "esercizi": 2,
+     "sezioni": [
+      "cassetta",
+      "atwood",
+      "principio",
+      "tecnologie",
+      "navigazione",
+      "urti",
+      "telefono",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Trivella di Rinter"
+     },
+     "concetti": [
+      "accelerometri e misura dell'accelerazione",
+      "accelerazione istantanea",
+      "caduta libera e accelerazione di gravità",
+      "integrazione passo per passo",
+      "legge oraria del moto accelerato"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-04/11-la-pietra-lanciata-in-alto.md",
+     "titolo": "La pietra lanciata in alto",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1155,
+     "autovalutazione": 134,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Avamposto Lira"
+     },
+     "concetti": [
+      "lancio verso l'alto",
+      "caduta libera e accelerazione di gravità",
+      "decelerazione e segno dell'accelerazione",
+      "legge della velocità",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "resistenza dell'aria e velocità limite"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-04/12-la-frenata-registrata.md",
+     "titolo": "La frenata registrata",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1212,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "pista",
+      "dati",
+      "tratti",
+      "decelerazione",
+      "spazio",
+      "conclusioni",
+      "tabella",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Capa"
+     },
+     "concetti": [
+      "tempo di reazione e distanza di arresto",
+      "decelerazione e segno dell'accelerazione",
+      "grafico velocità-tempo e area del trapezio",
+      "moti a tratti",
+      "accelerazione media",
+      "relazione fra velocità e spostamento"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-04/13-calare-la-lente-del-faro.md",
+     "titolo": "Calare la lente del faro",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1178,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "lente",
+      "vincoli",
+      "programma",
+      "dolce",
+      "fune",
+      "sicurezza",
+      "recupero",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Faro Nedu"
+     },
+     "concetti": [
+      "moti a tratti",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "caduta libera e accelerazione di gravità",
+      "grafico velocità-tempo e area del trapezio",
+      "tempo di reazione e distanza di arresto"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-04/14-quando-l-accelerazione-cambia.md",
+     "titolo": "Quando l'accelerazione cambia",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1257,
+     "autovalutazione": 121,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "quota",
+      "aria",
+      "razzi",
+      "luogo",
+      "luce",
+      "cautele",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Sonda Solva"
+     },
+     "concetti": [
+      "resistenza dell'aria e velocità limite",
+      "caduta libera e accelerazione di gravità",
+      "moti a tratti",
+      "integrazione passo per passo",
+      "accelerazione istantanea",
+      "moto uniformemente accelerato"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-04/15-il-moto-accelerato-in-una-pagina.md",
+     "titolo": "Il moto accelerato in una pagina",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 20,
+     "parole": 1156,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "definizioni",
+      "leggi",
+      "grafici",
+      "caduta",
+      "frenata",
+      "cedono",
+      "esempio",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Cippo di Norsa"
+     },
+     "concetti": [
+      "accelerazione media",
+      "moto uniformemente accelerato",
+      "legge della velocità",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "grafico velocità-tempo e area del trapezio",
+      "caduta libera e accelerazione di gravità",
+      "tempo di reazione e distanza di arresto",
+      "resistenza dell'aria e velocità limite"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-04/16-accelerazioni-nel-corpo.md",
+     "titolo": "Accelerazioni nel corpo",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1290,
+     "autovalutazione": 138,
+     "esercizi": 2,
+     "sezioni": [
+      "vertigine",
+      "orecchio",
+      "sopporta",
+      "quotidiane",
+      "gravita",
+      "popolo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arco di Osnor"
+     },
+     "concetti": [
+      "accelerazioni sopportabili dal corpo",
+      "accelerometri e misura dell'accelerazione",
+      "caduta libera e accelerazione di gravità",
+      "accelerazione media",
+      "decelerazione e segno dell'accelerazione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-04/17-una-strada-vicino-al-campo.md",
+     "titolo": "Una strada vicino al campo",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1352,
+     "autovalutazione": 171,
+     "esercizi": 2,
+     "sezioni": [
+      "richiesta",
+      "in-tempo",
+      "cinquanta",
+      "discussione",
+      "accordo",
+      "anno-dopo",
+      "insegna",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Campo Lulu dei Malu"
+     },
+     "concetti": [
+      "tempo di reazione e distanza di arresto",
+      "relazione fra velocità e spostamento",
+      "decelerazione e segno dell'accelerazione",
+      "moti a tratti",
+      "accelerazioni sopportabili dal corpo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-04/18-problemi.md",
+     "titolo": "Problemi di moto accelerato su F-04",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 806,
+     "autovalutazione": 716,
+     "esercizi": 14,
+     "sezioni": [
+      "uso",
+      "base",
+      "intermedio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "accelerazione media",
+      "legge della velocità",
+      "legge oraria del moto accelerato",
+      "relazione fra velocità e spostamento",
+      "grafico velocità-tempo e area del trapezio",
+      "caduta libera e accelerazione di gravità",
+      "lancio verso l'alto",
+      "tempo di reazione e distanza di arresto",
+      "moti a tratti",
+      "piano inclinato e regola dei numeri dispari",
+      "integrazione passo per passo",
+      "accelerometri e misura dell'accelerazione"
+     ]
+    }
+   ]
+  },
   "physics-16": {
    "indice": 40,
    "titolo": "Oscillazioni armoniche",

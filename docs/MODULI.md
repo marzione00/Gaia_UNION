@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 7 pianeti hanno i loro moduli: 126 moduli di 24 tipi, 159.096 parole, di cui 23.661 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 8 pianeti hanno i loro moduli: 144 moduli di 24 tipi, 181.097 parole, di cui 26.650 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -12,6 +12,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
+| 29. Moto uniformemente accelerato | 18 | 16 | 6 | 22.001 | 14% | 53 | 705 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 
 ## 101. Marte: acqua e abitabilità passata
@@ -175,6 +176,33 @@ Concetti: posizione e origine sulla retta; legge oraria e traiettoria; spostamen
 | 16 | Orologi che scorrono | Ponte fra discipline | Applica | 35 | 1209 | 183 | Vena di Terza |
 | 17 | Multati dalla velocità media | Scienza e società | Approfondisci | 40 | 1311 | 199 | Stazione meteorologica Rato |
 | 18 | Problemi di moto su F-03 | Banca di problemi | Applica | 90 | 818 | 721 | base delle stazioni |
+
+## 29. Moto uniformemente accelerato
+
+*Su un pianeta mite, con un'aria densa come quella terrestre e una gravità un poco più debole, la colonia vive accanto al popolo che lo abitava già: le cose cadono, frenano e ripartono, e capire come cambia la velocità diventa una questione di sicurezza per tutti.* Pianeta F-04, area «Misura e moto». Voci: Ilse Varga, ingegnera della gabbia di risalita della miniera, che ragiona per accelerazioni e margini; Bruno Ferraz, responsabile della sicurezza delle piste, che misura le frenate con pazienza e sospetto; Nari, giovane del popolo che abita il pianeta, interprete e guida dei sentieri delle terrazze, che lavora con la colonia; il registro della sicurezza, dove ogni prova e ogni incidente sono annotati con i loro numeri.
+
+Concetti: accelerazione media; accelerazione istantanea; moto uniformemente accelerato; legge della velocità; legge oraria del moto accelerato; relazione fra velocità e spostamento; grafico velocità-tempo e area del trapezio; grafico posizione-tempo parabolico; caduta libera e accelerazione di gravità; lancio verso l'alto; tempo di reazione e distanza di arresto; moti a tratti; decelerazione e segno dell'accelerazione; resistenza dell'aria e velocità limite; piano inclinato e regola dei numeri dispari; integrazione passo per passo; accelerometri e misura dell'accelerazione; accelerazioni sopportabili dal corpo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Quando la velocità cambia | Capitolo di campo | Base | 45 | 1518 | 97 | Porto Neora |
+| 02 | Le leggi del moto accelerato | Capitolo di campo | Applica | 50 | 1563 | 94 | Miniera Vaca |
+| 03 | Passo dopo passo | Capitolo di campo | Approfondisci | 55 | 1508 | 119 | Stazione meteorologica Isri |
+| 04 | Le sfere sulle terrazze | Esperimento sul campo | Applica | 40 | 1158 | 88 | Terrazze di Norcor |
+| 05 | Frenare in tempo | Errore del colono | Base | 25 | 1131 | 94 | Relitto Valo |
+| 06 | Quanto si accelera | Stima di Fermi | Applica | 30 | 1077 | 151 | Grotta di Alal |
+| 07 | Tre leggi da una definizione | Dimostrazione | Approfondisci | 40 | 1089 | 112 | Vena di Pepe |
+| 08 | Galileo e i numeri dispari | Storia di una scoperta | Base | 30 | 1146 | 108 | Campo della prima spedizione |
+| 09 | Le gocce della grotta | Laboratorio rapido | Base | 30 | 1155 | 186 | Grotta di Corton |
+| 10 | Biografia dell'accelerometro | Biografia di uno strumento | Applica | 35 | 1250 | 108 | Trivella di Rinter |
+| 11 | La pietra lanciata in alto | Dialogo | Applica | 30 | 1155 | 134 | Avamposto Lira |
+| 12 | La frenata registrata | Lettura di dati | Applica | 35 | 1212 | 172 | Avamposto Capa |
+| 13 | Calare la lente del faro | Caso della colonia | Applica | 35 | 1178 | 160 | Faro Nedu |
+| 14 | Quando l'accelerazione cambia | Modello e limiti | Approfondisci | 40 | 1257 | 121 | Sonda Solva |
+| 15 | Il moto accelerato in una pagina | Sintesi | Base | 20 | 1156 | 220 | Cippo di Norsa |
+| 16 | Accelerazioni nel corpo | Ponte fra discipline | Applica | 35 | 1290 | 138 | Arco di Osnor |
+| 17 | Una strada vicino al campo | Scienza e società | Approfondisci | 40 | 1352 | 171 | Campo Lulu dei Malu |
+| 18 | Problemi di moto accelerato su F-04 | Banca di problemi | Applica | 90 | 806 | 716 | base delle stazioni |
 
 ## 41. Oscillazioni armoniche
 
