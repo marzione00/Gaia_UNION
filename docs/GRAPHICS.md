@@ -322,6 +322,12 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - I calcoli delle intestazioni usano, oltre alle variabili del primo lotto, `flux` (il flusso della stella in unità terrestri), `Lstar`, `a` (il semiasse in unità astronomiche) e `year` (l'anno in giorni), per esempio per la massa della stella dalla terza legge di Keplero, `a^3/(year/365.25)^2`, e per la pressione della luce. Un calcolo può usare il risultato di un altro calcolo dello stesso modulo, scritto con il suo nome senza il prefisso `c-`. La velocità del suono nei gas dei pianeti si scrive come `sqrt(1.35*8.314*T/Mmol)`, con il rapporto dei calori specifici dichiarato nel testo.
 - `tests/moduli.test.mjs` controlla i venti pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi.
 
+## Moduli di fisica, terzo lotto (1.85.0)
+
+- Otto unità di fisica, da `physics-18` a `physics-25`, hanno la loro cartella in `content/moduli/` con `carta.md` e 18 moduli ciascuna. Il codice dei moduli e della vista è quello della 1.83.0, e l'indice `content/moduli/index.json` e `docs/MODULI.md` sono rigenerati da `node scripts/moduli.mjs`.
+- I calcoli delle intestazioni usano le stesse variabili dei lotti precedenti, con `albedo` per il bilancio radiativo del pianeta e con la funzione `exp` per i fattori di Boltzmann, per esempio la frazione di molecole in uno stato di vibrazione eccitato, `2*exp(-0.0827/(8.617e-5*T))`. Le costanti fisiche compaiono nei calcoli con il loro valore numerico, dichiarato nel testo del modulo.
+- `tests/moduli.test.mjs` controlla i ventotto pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:
