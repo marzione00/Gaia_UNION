@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 23 pianeti hanno i loro moduli: 414 moduli di 24 tipi, 514.885 parole, di cui 73.212 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 24 pianeti hanno i loro moduli: 432 moduli di 24 tipi, 537.010 parole, di cui 76.202 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -29,6 +29,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
 | 44. Calore e capacità termica | 18 | 16 | 6 | 22.227 | 14% | 69 | 735 |
 | 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.208 | 13% | 69 | 750 |
+| 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.125 | 14% | 68 | 745 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -650,3 +651,30 @@ Concetti: primo principio della termodinamica; lavoro termodinamico; trasformazi
 | 16 | Il fluido dei frigoriferi | Scienza e società | Approfondisci | 35 | 1327 | 164 | Serre di Vadu |
 | 17 | Le parole della termodinamica | Glossario ragionato | Base | 25 | 823 | 73 | base delle stazioni |
 | 18 | Problemi di termodinamica su F-20 | Banca di problemi | Applica | 90 | 659 | 539 | base delle stazioni |
+
+## 46. Cariche e campo elettrico
+
+*Su un pianeta caldo e luminoso, attorno a una stella più brillante del Sole, dove un'aria secca e pesante d'anidride carbonica fa scoccare una scintilla a ogni tuta che si sfila, la colonia coltivata sulle rive di un fiordo impara che cos'è la carica elettrica, come le cariche si attraggono e si respingono, che cosa sia un campo e come la legge di Gauss ne riassuma la geometria.* Pianeta F-21, area «Elettromagnetismo e quanti». Voci: Akosua Boateng, ingegnera della rete elettrica della colonia, che progetta linee, messe a terra e gabbie di protezione; Dariusz Wrona, meteorologo della stazione, che misura il campo elettrico dell'aria e conta le aurore; Oruma, artigiana del villaggio vicino, che lavora le resine degli alberi del fiordo e ne conosce le scintille; Nicola Barbieri, studente che costruisce elettroscopi con barattoli, carta stagnola e palloncini.
+
+Concetti: carica elettrica e sua conservazione; quantizzazione della carica; conduttori e isolanti; elettrizzazione per strofinio e per induzione; legge di Coulomb; principio di sovrapposizione; campo elettrico; linee di campo; dipolo elettrico; flusso del campo elettrico; legge di Gauss; campo di distribuzioni simmetriche; conduttori in equilibrio e schermatura; derivate parziali e gradiente; divergenza e rotore; integrali di linea e teoremi integrali.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La scintilla della tuta | Capitolo di campo | Base | 55 | 1533 | 156 | Rada Vaver |
+| 02 | Il campo dell'aria | Capitolo di campo | Applica | 55 | 1509 | 161 | Stazione meteorologica Oralo |
+| 03 | La gabbia dell'avamposto | Capitolo di campo | Approfondisci | 60 | 1508 | 154 | Avamposto Pamo |
+| 04 | La lanterna e il paralume | Analogia guidata | Base | 25 | 1257 | 155 | Cippo di Terpe |
+| 05 | Due palline nel faro | Esperimento sul campo | Applica | 40 | 1250 | 124 | Faro Orato |
+| 06 | Quanti elettroni in una scossa | Stima di Fermi | Applica | 35 | 1210 | 85 | Miniera Solsol |
+| 07 | Da Coulomb a Gauss | Dimostrazione | Approfondisci | 45 | 1164 | 151 | Arco di Dada |
+| 08 | Le gomme del rover | Errore del colono | Base | 25 | 1223 | 165 | Relitto Neca |
+| 09 | Dall'ambra alla bilancia | Storia di una scoperta | Base | 30 | 1242 | 121 | Osservatorio Marca |
+| 10 | Il mulino del campo | Biografia di uno strumento | Applica | 35 | 1148 | 146 | Sonda Tova |
+| 11 | Le gocce che girano intorno | Dialogo | Applica | 30 | 1214 | 187 | Serre di Pasol |
+| 12 | Un giorno di campo | Lettura di dati | Applica | 35 | 1195 | 122 | Campo della prima spedizione |
+| 13 | La scintilla nell'hangar | Caso della colonia | Applica | 40 | 1372 | 181 | Avamposto Loar |
+| 14 | Fin dove vale Coulomb | Modello e limiti | Approfondisci | 40 | 1223 | 175 | Miniera Semo |
+| 15 | Campi nei viventi | Ponte fra discipline | Approfondisci | 40 | 1212 | 110 | Stromatoliti di Tonsa |
+| 16 | La linea sul fiordo | Scienza e società | Approfondisci | 40 | 1403 | 211 | Villaggio di Noyaen |
+| 17 | Le parole del campo elettrico | Glossario ragionato | Base | 25 | 854 | 98 | base delle stazioni |
+| 18 | Problemi di elettrostatica su F-21 | Banca di problemi | Applica | 90 | 608 | 488 | base delle stazioni |

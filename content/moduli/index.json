@@ -14467,6 +14467,639 @@
      ]
     }
    ]
+  },
+  "physics-21": {
+   "indice": 45,
+   "titolo": "Cariche e campo elettrico",
+   "area": "Elettromagnetismo e quanti",
+   "pianeta": "F-21",
+   "colonia": "Rada Vaver",
+   "villaggio": "Villaggio di Noyaen",
+   "carta": {
+    "angolo": "Su un pianeta caldo e luminoso, attorno a una stella più brillante del Sole, dove un'aria secca e pesante d'anidride carbonica fa scoccare una scintilla a ogni tuta che si sfila, la colonia coltivata sulle rive di un fiordo impara che cos'è la carica elettrica, come le cariche si attraggono e si respingono, che cosa sia un campo e come la legge di Gauss ne riassuma la geometria.",
+    "filo": [
+     "La colonia Rada Vaver è un insediamento simbiotico, costruito con legno coltivato e fibre vegetali sulle rive di un fiordo profondo, fra foreste di alberi a chioma divisa e scogliere di travertino. Il pianeta ha quasi la stessa gravità della Terra, 10,03 metri al secondo quadrato, e gira attorno a una stella bianco-gialla più calda e più luminosa del Sole, così lontana che l'anno dura quasi 2,3 anni terrestri; il giorno dura appena 15,5 ore, e nessuna luna attraversa il cielo. L'aria preme con circa 562 ettopascal ed è fatta per il 37% d'anidride carbonica e per il resto d'azoto: è irrespirabile, e i coloni escono con maschere e bombole d'ossigeno. La temperatura media è di circa 31 gradi, e l'aria, quasi sempre secca, carica di elettricità ogni tessuto che sfrega. Sull'altra riva del fiordo sorge il villaggio di Villaggio di Noyaen, il cui popolo lavora da generazioni le resine degli alberi.",
+     "I moduli di questo pianeta studiano l'elettricità statica e il campo elettrico. Partono dalla carica, dalla sua conservazione e dalla sua natura discreta, dai conduttori e dagli isolanti e dai modi di elettrizzare un corpo, per strofinio e per induzione. Studiano la legge di Coulomb e il principio di sovrapposizione, e introducono il campo elettrico come proprietà dello spazio intorno alle cariche, con le sue linee e il dipolo. Passano al flusso, alla legge di Gauss e ai campi delle distribuzioni simmetriche, e spiegano perché dentro un conduttore in equilibrio il campo è nullo. Si chiudono con gli strumenti matematici che servono a scrivere le leggi del campo in forma locale: le derivate parziali, il gradiente, la divergenza e il rotore, gli integrali di linea e i teoremi integrali.",
+     "Alcuni moduli raccontano come si passò dall'ambra strofinata alla bilancia di torsione di Coulomb e perché un'automobile protegge dal fulmine; altri seguono la colonia mentre misura la forza fra due palline cariche nel faro in rovina, stima quanti elettroni perde un colono che prende la scossa, legge per un giorno intero il campo elettrico dell'aria, indaga sull'incendio che fece chiudere un avamposto e discute con il villaggio il tracciato di una linea elettrica. Chiudono il percorso un glossario commentato e quindici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22125,
+   "autovalutazione": 2990,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-21/01-la-scintilla-della-tuta.md",
+     "titolo": "La scintilla della tuta",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1533,
+     "autovalutazione": 156,
+     "esercizi": 4,
+     "sezioni": [
+      "spogliatoio",
+      "segni",
+      "conservazione",
+      "serie",
+      "conduttori",
+      "aria",
+      "induzione",
+      "coulomb",
+      "gravita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Vaver"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "quantizzazione della carica",
+      "conduttori e isolanti",
+      "elettrizzazione per strofinio e per induzione",
+      "legge di Coulomb"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-21/02-il-campo-dell-aria.md",
+     "titolo": "Il campo dell'aria",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1509,
+     "autovalutazione": 161,
+     "esercizi": 4,
+     "sezioni": [
+      "sensore",
+      "forza",
+      "puntiforme",
+      "sovrapposizione",
+      "linee",
+      "semi",
+      "dipolo",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Stazione meteorologica Oralo"
+     },
+     "concetti": [
+      "campo elettrico",
+      "principio di sovrapposizione",
+      "linee di campo",
+      "dipolo elettrico",
+      "legge di Coulomb"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-21/03-la-gabbia-dell-avamposto.md",
+     "titolo": "La gabbia dell'avamposto",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1508,
+     "autovalutazione": 154,
+     "esercizi": 4,
+     "sezioni": [
+      "gabbia",
+      "flusso",
+      "gauss",
+      "simmetrie",
+      "conduttori",
+      "schermatura",
+      "punte",
+      "locale",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Pamo"
+     },
+     "concetti": [
+      "flusso del campo elettrico",
+      "legge di Gauss",
+      "campo di distribuzioni simmetriche",
+      "conduttori in equilibrio e schermatura",
+      "divergenza e rotore",
+      "integrali di linea e teoremi integrali"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-21/04-la-lanterna-e-il-paralume.md",
+     "titolo": "La lanterna e il paralume",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1257,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "luce",
+      "fuori",
+      "quadrato",
+      "negative",
+      "fuoricentro",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 1,
+      "name": "Cippo di Terpe"
+     },
+     "concetti": [
+      "flusso del campo elettrico",
+      "legge di Gauss",
+      "legge di Coulomb",
+      "linee di campo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-21/05-due-palline-nel-faro.md",
+     "titolo": "Due palline nel faro",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1250,
+     "autovalutazione": 124,
+     "esercizi": 3,
+     "sezioni": [
+      "stanza",
+      "principio",
+      "misura",
+      "dimezzare",
+      "errori",
+      "pendenza",
+      "storia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Faro Orato"
+     },
+     "concetti": [
+      "legge di Coulomb",
+      "conduttori e isolanti",
+      "carica elettrica e sua conservazione",
+      "elettrizzazione per strofinio e per induzione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-21/06-quanti-elettroni-in-una-scossa.md",
+     "titolo": "Quanti elettroni in una scossa",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1210,
+     "autovalutazione": 85,
+     "esercizi": 3,
+     "sezioni": [
+      "nastro",
+      "massima",
+      "scossa",
+      "feynman",
+      "vandegraaff",
+      "rimedio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Solsol"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "quantizzazione della carica",
+      "legge di Coulomb",
+      "conduttori in equilibrio e schermatura",
+      "elettrizzazione per strofinio e per induzione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-21/07-da-coulomb-a-gauss.md",
+     "titolo": "Da Coulomb a Gauss",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1164,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "angolo",
+      "flusso",
+      "molte",
+      "guscio",
+      "prova",
+      "piano",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arco di Dada"
+     },
+     "concetti": [
+      "legge di Gauss",
+      "legge di Coulomb",
+      "flusso del campo elettrico",
+      "campo di distribuzioni simmetriche",
+      "principio di sovrapposizione",
+      "integrali di linea e teoremi integrali"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-21/08-le-gomme-del-rover.md",
+     "titolo": "Le gomme del rover",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1223,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "gomme",
+      "conseguenze",
+      "parafulmine",
+      "cavita",
+      "traiettorie",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Relitto Neca"
+     },
+     "concetti": [
+      "conduttori in equilibrio e schermatura",
+      "legge di Gauss",
+      "linee di campo",
+      "conduttori e isolanti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-21/09-dall-ambra-alla-bilancia.md",
+     "titolo": "Dall'ambra alla bilancia",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1242,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "resina",
+      "gilbert",
+      "gray",
+      "dufay",
+      "leida",
+      "franklin",
+      "coulomb",
+      "millikan",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Osservatorio Marca"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "conduttori e isolanti",
+      "elettrizzazione per strofinio e per induzione",
+      "legge di Coulomb"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-21/10-il-mulino-del-campo.md",
+     "titolo": "Il mulino del campo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1148,
+     "autovalutazione": 146,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "elettroscopio",
+      "elettrometro",
+      "mulino",
+      "perche",
+      "marte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Sonda Tova"
+     },
+     "concetti": [
+      "elettrizzazione per strofinio e per induzione",
+      "conduttori in equilibrio e schermatura",
+      "campo elettrico",
+      "legge di Gauss"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-21/11-le-gocce-che-girano-intorno.md",
+     "titolo": "Le gocce che girano intorno",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1214,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Serre di Pasol"
+     },
+     "concetti": [
+      "elettrizzazione per strofinio e per induzione",
+      "legge di Coulomb",
+      "campo elettrico",
+      "linee di campo",
+      "conduttori e isolanti"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-21/12-un-giorno-di-campo.md",
+     "titolo": "Un giorno di campo",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1195,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "registratore",
+      "andamento",
+      "carica",
+      "corrente",
+      "scarica",
+      "aurore",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "campo elettrico",
+      "conduttori in equilibrio e schermatura",
+      "legge di Gauss",
+      "flusso del campo elettrico",
+      "conduttori e isolanti"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-21/13-la-scintilla-nell-hangar.md",
+     "titolo": "La scintilla nell'hangar",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1372,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "incendio",
+      "origine",
+      "flusso",
+      "energia",
+      "regole",
+      "apollo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Avamposto Loar"
+     },
+     "concetti": [
+      "elettrizzazione per strofinio e per induzione",
+      "conduttori e isolanti",
+      "conduttori in equilibrio e schermatura",
+      "carica elettrica e sua conservazione",
+      "campo elettrico"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-21/14-fin-dove-vale-coulomb.md",
+     "titolo": "Fin dove vale Coulomb",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1223,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "isolatore",
+      "quadrato",
+      "materia",
+      "rottura",
+      "moto",
+      "minuscole",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Miniera Semo"
+     },
+     "concetti": [
+      "legge di Coulomb",
+      "campo elettrico",
+      "conduttori e isolanti",
+      "conduttori in equilibrio e schermatura",
+      "dipolo elettrico",
+      "quantizzazione della carica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-21/15-campi-nei-viventi.md",
+     "titolo": "Campi nei viventi",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1212,
+     "autovalutazione": 110,
+     "esercizi": 3,
+     "sezioni": [
+      "stromatoliti",
+      "membrana",
+      "pesci",
+      "squali",
+      "batteri",
+      "anguilla",
+      "legame",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Stromatoliti di Tonsa"
+     },
+     "concetti": [
+      "campo elettrico",
+      "dipolo elettrico",
+      "conduttori e isolanti",
+      "carica elettrica e sua conservazione",
+      "linee di campo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-21/16-la-linea-sul-fiordo.md",
+     "titolo": "La linea sul fiordo",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1403,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "proposta",
+      "campo",
+      "indotte",
+      "salute",
+      "foresta",
+      "scelte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Noyaen"
+     },
+     "concetti": [
+      "campo elettrico",
+      "conduttori in equilibrio e schermatura",
+      "elettrizzazione per strofinio e per induzione",
+      "linee di campo",
+      "campo di distribuzioni simmetriche"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-21/17-le-parole-del-campo-elettrico.md",
+     "titolo": "Le parole del campo elettrico",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 854,
+     "autovalutazione": 98,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "cariche",
+      "campo",
+      "gauss",
+      "matematica",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "quantizzazione della carica",
+      "conduttori e isolanti",
+      "elettrizzazione per strofinio e per induzione",
+      "legge di Coulomb",
+      "principio di sovrapposizione",
+      "campo elettrico",
+      "linee di campo",
+      "dipolo elettrico",
+      "flusso del campo elettrico",
+      "legge di Gauss",
+      "campo di distribuzioni simmetriche",
+      "conduttori in equilibrio e schermatura",
+      "derivate parziali e gradiente",
+      "divergenza e rotore",
+      "integrali di linea e teoremi integrali"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-21/18-problemi.md",
+     "titolo": "Problemi di elettrostatica su F-21",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 608,
+     "autovalutazione": 488,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "quantizzazione della carica",
+      "legge di Coulomb",
+      "principio di sovrapposizione",
+      "campo elettrico",
+      "dipolo elettrico",
+      "flusso del campo elettrico",
+      "legge di Gauss",
+      "campo di distribuzioni simmetriche",
+      "conduttori in equilibrio e schermatura",
+      "divergenza e rotore"
+     ]
+    }
+   ]
   }
  }
 }
