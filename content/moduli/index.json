@@ -20169,6 +20169,619 @@
      ]
     }
    ]
+  },
+  "physics-30": {
+   "indice": 114,
+   "titolo": "Radiazione termica e luce delle stelle",
+   "area": "Luce e telescopi",
+   "pianeta": "F-30",
+   "colonia": "Borgo Isne",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta gelato, con un'atmosfera sottile di anidride carbonica, distese di ghiaccio, geyser freddi e piante basse che resistono al gelo, un borgo sigillato impara che ogni corpo irraggia secondo la propria temperatura e usa le leggi della radiazione termica per leggere la temperatura e le dimensioni della sua stella, per capire il clima del pianeta e per non perdere il proprio calore verso il cielo.",
+    "filo": [
+     "Il borgo Borgo Isne è un insediamento sigillato, fatto di cupole pressurizzate e isolate, costruite su una riva rocciosa al margine di una vasta distesa di ghiaccio. Intorno alle cupole stanno le serre, una miniera, una stazione che sorveglia il clima, e campi di piante native basse, a cuscino e ad arbusto, che resistono al gelo. Il pianeta è più piccolo della Terra, con una gravità di 7,13 metri al secondo quadrato; il giorno dura 33,2 ore e l'anno circa 4,8 anni terrestri, e un'unica luna produce eclissi. L'atmosfera è sottile, con una pressione al suolo di circa 22 ettopascal, ed è fatta quasi tutta di anidride carbonica; nelle stagioni fredde il gas gela ai poli e in primavera torna nell'aria, a volte con getti improvvisi. La stella è una stella bianco-azzurra di tipo A, circa 10 volte più luminosa del Sole, e il pianeta ne riceve circa 0,84 volte la luce che la Terra riceve dal Sole, circa 1142 watt per metro quadrato. Il ghiaccio riflette buona parte di quella luce, e la temperatura media è di circa −47 gradi.",
+     "I moduli di questo pianeta studiano la radiazione termica e la luce delle stelle. Partono dall'irraggiamento, il modo in cui il calore attraversa il vuoto, dall'emissività e dal corpo nero. Seguono la legge di Planck e i quanti, la legge di Wien, che trasforma un colore in una temperatura, la legge di Stefan-Boltzmann e il numero dei fotoni emessi da una sorgente. Passano alle stelle, con la relazione fra temperatura, raggio e luminosità, gli indici di colore, le classi spettrali e il diagramma di Hertzsprung-Russell, e ai pianeti, con la temperatura di equilibrio e l'effetto serra. Si chiudono con il fondo cosmico di microonde, il corpo nero più perfetto della natura.",
+     "Alcuni moduli raccontano come le astronome di Harvard ordinarono gli spettri di centinaia di migliaia di stelle e come Hertzsprung e Russell scoprirono la sequenza principale, e come una termocamera legge la temperatura del ghiaccio a distanza; altri seguono il borgo mentre misura la luce della stella con una piastra annerita, ricostruisce dai registri della prima spedizione la temperatura e il raggio della stella dai suoi colori, indaga sulle piante gelate in una serra in cui l'aria restava tiepida e discute in consiglio la polvere della miniera che scurisce il ghiaccio. Un glossario delle parole della radiazione e quindici problemi su tre livelli completano il percorso."
+    ]
+   },
+   "parole": 22080,
+   "autovalutazione": 3015,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-30/01-il-calore-che-se-ne-va.md",
+     "titolo": "Il calore che se ne va",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1565,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "mappa",
+      "strade",
+      "potenza",
+      "scambio",
+      "corponero",
+      "cupola",
+      "conto",
+      "cielo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Isne"
+     },
+     "concetti": [
+      "irraggiamento ed emissività",
+      "corpo nero",
+      "legge di Stefan-Boltzmann"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-30/02-i-colori-delle-stelle.md",
+     "titolo": "I colori delle stelle",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1532,
+     "autovalutazione": 114,
+     "esercizi": 3,
+     "sezioni": [
+      "filtri",
+      "spettro",
+      "wien",
+      "indice",
+      "satura",
+      "classi",
+      "orione",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Osservatorio Oradu"
+     },
+     "concetti": [
+      "corpo nero",
+      "legge di Planck e quanti",
+      "legge di Wien",
+      "indice di colore e classi spettrali"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-30/03-il-bilancio-del-pianeta.md",
+     "titolo": "Il bilancio del pianeta",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1582,
+     "autovalutazione": 189,
+     "esercizi": 4,
+     "sezioni": [
+      "radiometri",
+      "potenza",
+      "flusso",
+      "equilibrio",
+      "ghiaccio",
+      "serra",
+      "conto",
+      "giorno",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Stazione meteorologica Rari"
+     },
+     "concetti": [
+      "legge di Stefan-Boltzmann",
+      "temperatura, raggio e luminosità delle stelle",
+      "temperatura di equilibrio dei pianeti",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-30/04-le-trappole-di-luce.md",
+     "titolo": "Le trappole di luce",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1324,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "foresta",
+      "lame",
+      "cavita",
+      "irraggiano",
+      "mondi",
+      "nanotubi",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Penitenti di Corbe"
+     },
+     "concetti": [
+      "corpo nero",
+      "irraggiamento ed emissività"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-30/05-la-piastra-nera.md",
+     "titolo": "La piastra nera",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1113,
+     "autovalutazione": 158,
+     "esercizi": 4,
+     "sezioni": [
+      "capannone",
+      "procedimento",
+      "mezzogiorno",
+      "pomeriggio",
+      "aria",
+      "potenza",
+      "errore",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Serre di Arca"
+     },
+     "concetti": [
+      "irraggiamento ed emissività",
+      "legge di Stefan-Boltzmann",
+      "temperatura, raggio e luminosità delle stelle"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-30/06-quanti-fotoni.md",
+     "titolo": "Quanti fotoni",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1133,
+     "autovalutazione": 163,
+     "esercizi": 4,
+     "sezioni": [
+      "giardino",
+      "medio",
+      "stella",
+      "arrivano",
+      "piante",
+      "uv",
+      "cella",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Cratere Fennor"
+     },
+     "concetti": [
+      "fotoni di una sorgente",
+      "legge di Planck e quanti",
+      "legge di Wien"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-30/07-tre-leggi-da-una-formula.md",
+     "titolo": "Tre leggi da una formula",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1110,
+     "autovalutazione": 104,
+     "esercizi": 4,
+     "sezioni": [
+      "quaderno",
+      "partenza",
+      "classica",
+      "wien",
+      "frequenza",
+      "stefan",
+      "fotoni",
+      "prova",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolite Fenos"
+     },
+     "concetti": [
+      "legge di Planck e quanti",
+      "legge di Wien",
+      "legge di Stefan-Boltzmann",
+      "fotoni di una sorgente"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-30/08-il-freddo-che-arriva.md",
+     "titolo": "Il freddo che arriva",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1181,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "biglietto",
+      "errore",
+      "perche",
+      "pictet",
+      "gradi",
+      "borgo",
+      "sensazione",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Relitto Solva"
+     },
+     "concetti": [
+      "irraggiamento ed emissività",
+      "legge di Stefan-Boltzmann",
+      "corpo nero"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-30/09-la-sequenza-delle-stelle.md",
+     "titolo": "La sequenza delle stelle",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1282,
+     "autovalutazione": 124,
+     "esercizi": 4,
+     "sezioni": [
+      "atlante",
+      "harvard",
+      "payne",
+      "hr",
+      "raggi",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Faro Oraora"
+     },
+     "concetti": [
+      "indice di colore e classi spettrali",
+      "diagramma di Hertzsprung-Russell",
+      "temperatura, raggio e luminosità delle stelle"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-30/10-la-termocamera-di-mova.md",
+     "titolo": "La termocamera di Mova",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1218,
+     "autovalutazione": 179,
+     "esercizi": 4,
+     "sezioni": [
+      "occhio",
+      "luce",
+      "germanio",
+      "sensore",
+      "temperatura",
+      "aria",
+      "getti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Avamposto Mova"
+     },
+     "concetti": [
+      "irraggiamento ed emissività",
+      "legge di Wien",
+      "legge di Stefan-Boltzmann",
+      "corpo nero"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-30/11-i-ragni-di-ulda.md",
+     "titolo": "I ragni di Ulda",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1068,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Ragni di Ulda"
+     },
+     "concetti": [
+      "effetto serra",
+      "irraggiamento ed emissività",
+      "corpo nero",
+      "legge di Wien"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-30/12-i-colori-della-stella.md",
+     "titolo": "I colori della stella",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1168,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "dati",
+      "forma",
+      "temperatura",
+      "potenza",
+      "raggio",
+      "diametro",
+      "eclissi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "legge di Planck e quanti",
+      "temperatura, raggio e luminosità delle stelle",
+      "legge di Stefan-Boltzmann",
+      "indice di colore e classi spettrali"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-30/13-le-foglie-gelate.md",
+     "titolo": "Le foglie gelate",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1192,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "notti",
+      "indizi",
+      "termocamera",
+      "causa",
+      "terra",
+      "rimedio",
+      "cuscini",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Serre di Mover"
+     },
+     "concetti": [
+      "irraggiamento ed emissività",
+      "effetto serra",
+      "legge di Wien",
+      "corpo nero"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-30/14-dove-il-corpo-nero-non-basta.md",
+     "titolo": "Dove il corpo nero non basta",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1347,
+     "autovalutazione": 185,
+     "esercizi": 4,
+     "sezioni": [
+      "deposito",
+      "righe",
+      "emissivita",
+      "pianeta",
+      "luci",
+      "piccoli",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Miniera Duver"
+     },
+     "concetti": [
+      "corpo nero",
+      "irraggiamento ed emissività",
+      "temperatura, raggio e luminosità delle stelle",
+      "temperatura di equilibrio dei pianeti"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-30/15-il-cielo-a-tre-kelvin.md",
+     "titolo": "Il cielo a tre kelvin",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1302,
+     "autovalutazione": 164,
+     "esercizi": 4,
+     "sezioni": [
+      "radiometro",
+      "brillanza",
+      "penzias",
+      "antica",
+      "cobe",
+      "numeri",
+      "sonda",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Sonda Neca"
+     },
+     "concetti": [
+      "fondo cosmico di microonde",
+      "corpo nero",
+      "legge di Wien",
+      "legge di Planck e quanti"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-30/16-la-polvere-sul-ghiaccio.md",
+     "titolo": "La polvere sul ghiaccio",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1146,
+     "autovalutazione": 221,
+     "esercizi": 4,
+     "sezioni": [
+      "macchia",
+      "conto",
+      "retroazione",
+      "proposta",
+      "contrari",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Miniera Solto"
+     },
+     "concetti": [
+      "temperatura di equilibrio dei pianeti",
+      "irraggiamento ed emissività",
+      "effetto serra",
+      "legge di Stefan-Boltzmann"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-30/17-le-parole-della-radiazione.md",
+     "titolo": "Le parole della radiazione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1039,
+     "autovalutazione": 40,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "viaggia",
+      "corponero",
+      "leggi",
+      "stelle",
+      "pianeti",
+      "strumenti",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "irraggiamento ed emissività",
+      "corpo nero",
+      "legge di Planck e quanti",
+      "legge di Wien",
+      "legge di Stefan-Boltzmann",
+      "fotoni di una sorgente",
+      "temperatura, raggio e luminosità delle stelle",
+      "indice di colore e classi spettrali",
+      "diagramma di Hertzsprung-Russell",
+      "temperatura di equilibrio dei pianeti",
+      "effetto serra",
+      "fondo cosmico di microonde"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-30/18-problemi.md",
+     "titolo": "Problemi di radiazione termica e luce delle stelle su F-30",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 778,
+     "autovalutazione": 548,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "irraggiamento ed emissività",
+      "corpo nero",
+      "legge di Planck e quanti",
+      "legge di Wien",
+      "legge di Stefan-Boltzmann",
+      "fotoni di una sorgente",
+      "temperatura, raggio e luminosità delle stelle",
+      "indice di colore e classi spettrali",
+      "temperatura di equilibrio dei pianeti",
+      "effetto serra",
+      "fondo cosmico di microonde"
+     ]
+    }
+   ]
   }
  }
 }

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 32 pianeti hanno i loro moduli: 576 moduli di 24 tipi, 714.442 parole, di cui 100.794 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 33 pianeti hanno i loro moduli: 594 moduli di 24 tipi, 736.522 parole, di cui 103.809 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -38,6 +38,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.122 | 14% | 89 | 685 |
 | 113. Interferenza e interferometri | 18 | 16 | 6 | 22.151 | 13% | 72 | 695 |
 | 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.163 | 13% | 73 | 720 |
+| 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.080 | 14% | 74 | 725 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -902,3 +903,30 @@ Concetti: diffrazione da una fenditura; principio di Babinet; disco di Airy; cri
 | 16 | Il cratere conteso | Scienza e società | Applica | 35 | 1118 | 121 | Miniera Vaver |
 | 17 | Le parole della diffrazione | Glossario ragionato | Base | 25 | 1052 | 46 | base delle stazioni |
 | 18 | Problemi di diffrazione e potere risolutivo su F-29 | Banca di problemi | Applica | 90 | 944 | 730 | base delle stazioni |
+
+## 115. Radiazione termica e luce delle stelle
+
+*Su un pianeta gelato, con un'atmosfera sottile di anidride carbonica, distese di ghiaccio, geyser freddi e piante basse che resistono al gelo, un borgo sigillato impara che ogni corpo irraggia secondo la propria temperatura e usa le leggi della radiazione termica per leggere la temperatura e le dimensioni della sua stella, per capire il clima del pianeta e per non perdere il proprio calore verso il cielo.* Pianeta F-30, area «Luce e telescopi». Voci: Maddalena Ruspoli, astrofisica che studia le stelle dall'osservatorio del borgo; Elin Gustafsson, ingegnera che cura il bilancio termico delle cupole e dei radiatori; Tancredi Orsenigo, botanico che studia le piante native e coltiva le serre; Samuele Vianello, studente che misura la luce della stella con una piastra annerita e un termometro.
+
+Concetti: irraggiamento ed emissività; corpo nero; legge di Planck e quanti; legge di Wien; legge di Stefan-Boltzmann; fotoni di una sorgente; temperatura, raggio e luminosità delle stelle; indice di colore e classi spettrali; diagramma di Hertzsprung-Russell; temperatura di equilibrio dei pianeti; effetto serra; fondo cosmico di microonde.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il calore che se ne va | Capitolo di campo | Base | 50 | 1565 | 132 | Borgo Isne |
+| 02 | I colori delle stelle | Capitolo di campo | Applica | 50 | 1532 | 114 | Osservatorio Oradu |
+| 03 | Il bilancio del pianeta | Capitolo di campo | Approfondisci | 55 | 1582 | 189 | Stazione meteorologica Rari |
+| 04 | Le trappole di luce | Analogia guidata | Base | 25 | 1324 | 154 | Penitenti di Corbe |
+| 05 | La piastra nera | Esperimento sul campo | Applica | 45 | 1113 | 158 | Serre di Arca |
+| 06 | Quanti fotoni | Stima di Fermi | Applica | 35 | 1133 | 163 | Cratere Fennor |
+| 07 | Tre leggi da una formula | Dimostrazione | Approfondisci | 45 | 1110 | 104 | Monolite Fenos |
+| 08 | Il freddo che arriva | Errore del colono | Base | 25 | 1181 | 113 | Relitto Solva |
+| 09 | La sequenza delle stelle | Storia di una scoperta | Base | 30 | 1282 | 124 | Faro Oraora |
+| 10 | La termocamera di Mova | Biografia di uno strumento | Applica | 35 | 1218 | 179 | Avamposto Mova |
+| 11 | I ragni di Ulda | Dialogo | Applica | 30 | 1068 | 125 | Ragni di Ulda |
+| 12 | I colori della stella | Lettura di dati | Applica | 35 | 1168 | 138 | Campo della prima spedizione |
+| 13 | Le foglie gelate | Caso della colonia | Applica | 35 | 1192 | 164 | Serre di Mover |
+| 14 | Dove il corpo nero non basta | Modello e limiti | Approfondisci | 40 | 1347 | 185 | Miniera Duver |
+| 15 | Il cielo a tre kelvin | Ponte fra discipline | Approfondisci | 40 | 1302 | 164 | Sonda Neca |
+| 16 | La polvere sul ghiaccio | Scienza e società | Applica | 35 | 1146 | 221 | Miniera Solto |
+| 17 | Le parole della radiazione | Glossario ragionato | Base | 25 | 1039 | 40 | base delle stazioni |
+| 18 | Problemi di radiazione termica e luce delle stelle su F-30 | Banca di problemi | Applica | 90 | 778 | 548 | base delle stazioni |
