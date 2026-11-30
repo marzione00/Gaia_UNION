@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 34 pianeti hanno i loro moduli: 612 moduli di 24 tipi, 758.564 parole, di cui 106.786 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 35 pianeti hanno i loro moduli: 630 moduli di 24 tipi, 780.739 parole, di cui 109.935 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -40,6 +40,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.128 | 13% | 73 | 720 |
 | 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.041 | 14% | 74 | 725 |
 | 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.152 | 13% | 68 | 720 |
+| 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.175 | 14% | 66 | 720 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -958,3 +959,30 @@ Concetti: flusso di un campo; legge di Gauss; conduttori e gabbia di Faraday; po
 | 16 | L'energia della sorgente | Scienza e società | Applica | 35 | 1236 | 127 | Sorgente Rinter |
 | 17 | Le parole del campo | Glossario ragionato | Base | 25 | 983 | 47 | base delle stazioni |
 | 18 | Problemi di legge di Gauss su F-31 | Banca di problemi | Applica | 90 | 772 | 553 | base delle stazioni |
+
+## 117. Particelle cariche nei campi magnetici
+
+*Su un pianeta tiepido e lagunare, con un'aria densa e un campo magnetico che piega il vento di una stella arancione, una base costruita con materiali vivi impara come un campo magnetico curva le cariche in moto, e usa la forza di Lorentz per misurare il rapporto fra carica e massa dell'elettrone, per pesare gli isotopi del carbonio e dell'acqua, per produrre farmaci con un ciclotrone e per capire le aurore e i raggi cosmici.* Pianeta F-32, area «Campi e plasmi nello spazio». Voci: Ginevra Montaldi, fisica dello spazio che sorveglia con i magnetometri il vento della stella e le aurore; Ascanio Ferrucci, ingegnere che cura i propulsori delle navette e il piccolo acceleratore dell'infermeria; Aino Lehtinen, chimica che misura gli isotopi con lo spettrometro di massa della base; Leandro Bassetti, studente che piega un fascio di elettroni con due bobine e ne misura il raggio.
+
+Concetti: forza di Lorentz; selettore di velocità; effetto Hall; frequenza di ciclotrone; raggio di Larmor; moto elicoidale; rigidità magnetica; spettrometri di massa; acceleratori circolari; vento stellare e magnetosfera; specchi magnetici e fasce di radiazione; aurore e raggi cosmici.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La forza che curva | Capitolo di campo | Base | 50 | 1533 | 126 | Base Loto |
+| 02 | Il cerchio e la spirale | Capitolo di campo | Applica | 50 | 1512 | 147 | Stazione meteorologica Vasol |
+| 03 | Le fasce e le luci | Capitolo di campo | Approfondisci | 55 | 1657 | 164 | Avamposto Isli |
+| 04 | La corda sotto l'arco | Analogia guidata | Base | 25 | 1076 | 171 | Arco di Silvel |
+| 05 | Il cerchio azzurro | Esperimento sul campo | Applica | 40 | 1111 | 125 | Campo della prima spedizione |
+| 06 | La sabbia che non curva | Stima di Fermi | Applica | 35 | 1078 | 156 | Barcane di Dacor |
+| 07 | La deriva dei campi incrociati | Dimostrazione | Approfondisci | 45 | 1186 | 169 | Terrazze di Norqua |
+| 08 | Lo scudo che doveva frenare | Errore del colono | Base | 25 | 1110 | 136 | Relitto Lone |
+| 09 | Il contatore che taceva | Storia di una scoperta | Base | 30 | 1216 | 151 | Faro Elora |
+| 10 | La sonda nella galleria | Biografia di uno strumento | Applica | 35 | 1112 | 131 | Miniera Dudu |
+| 11 | Il rosso sopra la laguna | Dialogo | Applica | 30 | 1104 | 140 | Villaggio di Maurlu |
+| 12 | I registri della sonda Rasol | Lettura di dati | Applica | 35 | 1181 | 143 | Sonda Rasol |
+| 13 | I litri che mancavano | Caso della colonia | Applica | 35 | 1160 | 110 | Serre di Moora |
+| 14 | Dove il cerchio si rompe | Modello e limiti | Approfondisci | 40 | 1210 | 153 | Osservatorio Mois |
+| 15 | La firma nel carbonio | Ponte fra discipline | Approfondisci | 40 | 1406 | 144 | Stromatoliti di Quape |
+| 16 | Il ciclotrone dell'infermeria | Scienza e società | Applica | 35 | 1208 | 103 | Avamposto Pato |
+| 17 | Le parole delle cariche in moto | Glossario ragionato | Base | 25 | 1201 | 71 | base delle stazioni |
+| 18 | Problemi di cariche in moto su F-32 | Banca di problemi | Applica | 90 | 1114 | 809 | base delle stazioni |
