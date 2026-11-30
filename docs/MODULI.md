@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 29 pianeti hanno i loro moduli: 522 moduli di 24 tipi, 648.006 parole, di cui 91.697 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 30 pianeti hanno i loro moduli: 540 moduli di 24 tipi, 670.128 parole, di cui 94.844 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -35,6 +35,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.144 | 13% | 82 | 740 |
 | 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
 | 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.182 | 14% | 91 | 685 |
+| 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.122 | 14% | 89 | 685 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -818,3 +819,30 @@ Concetti: campi che si propagano; velocità della luce e costanti del vuoto; spe
 | 16 | L'antenna fra i camini | Scienza e società | Applica | 35 | 1223 | 153 | Camini di Peda |
 | 17 | Le parole della luce | Glossario ragionato | Base | 25 | 899 | 35 | base delle stazioni |
 | 18 | Problemi di onde e luce su F-26 | Banca di problemi | Applica | 90 | 689 | 478 | base delle stazioni |
+
+## 112. Specchi, lenti e telescopi
+
+*Su un pianeta caldo e luminoso di lagune e atolli, che riceve dalla sua stella bianco-azzurra quasi esattamente la luce che la Terra riceve dal Sole, una colonia costruita a contatto con l'acqua impara come la luce si riflette e si piega, come specchi e lenti formano immagini e come un telescopio raccoglie la luce delle stelle e delle aurore.* Pianeta F-27, area «Luce e telescopi». Voci: Sakura Hayashi, ottica della colonia, che costruisce telescopi e lenti nel laboratorio dell'avamposto; Lorenzo Gatti, ingegnere dell'energia, responsabile del faro e degli impianti solari; Ifeoma Anozie, medica della colonia, che si occupa degli occhi e delle lenti correttive; Eitan Mizrahi, studente che misura distanze focali e costruisce il suo primo cannocchiale; Lieva, pescatrice del villaggio, che conosce i riflessi e i miraggi della laguna.
+
+Concetti: riflessione e specchi piani; rifrazione e legge di Snell; indice di rifrazione e dispersione; riflessione totale; specchi sferici; lenti sottili e punti coniugati; ingrandimento; telescopio rifrattore; telescopio riflettore; raccolta della luce e magnitudine limite; aberrazioni; occhio come strumento ottico.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Lo specchio della laguna | Capitolo di campo | Base | 45 | 1621 | 164 | Rada Solsol |
+| 02 | Le immagini della lanterna | Capitolo di campo | Applica | 45 | 1680 | 179 | Faro Momar |
+| 03 | Il telescopio di Raca | Capitolo di campo | Approfondisci | 50 | 1704 | 200 | Avamposto Raca |
+| 04 | Il carretto sotto l'arco | Analogia guidata | Base | 25 | 1174 | 114 | Arco di Rinpe |
+| 05 | La lente delle serre di Vaora | Esperimento sul campo | Applica | 40 | 1090 | 166 | Serre di Vaora |
+| 06 | Il punto di fuoco | Stima di Fermi | Applica | 30 | 1248 | 164 | Masso di Quasil |
+| 07 | Il cammino più breve | Dimostrazione | Approfondisci | 40 | 1132 | 156 | Terrazze di Tonza |
+| 08 | Mezza lente, mezza immagine | Errore del colono | Base | 25 | 1179 | 233 | Relitto Isis |
+| 09 | Dalle botteghe al cielo | Storia di una scoperta | Base | 30 | 1134 | 147 | Sonda Lilo |
+| 10 | La sfera che conta le ore | Biografia di uno strumento | Applica | 35 | 1240 | 159 | Stazione meteorologica Ralo |
+| 11 | L'acqua che non c'è | Dialogo | Applica | 30 | 1148 | 164 | Villaggio di Maokok |
+| 12 | I prismi della prima spedizione | Lettura di dati | Applica | 35 | 1170 | 135 | Campo della prima spedizione |
+| 13 | La facciata che bruciava | Caso della colonia | Applica | 35 | 1227 | 137 | Avamposto Elel |
+| 14 | Dove i raggi si arrendono | Modello e limiti | Approfondisci | 35 | 1246 | 183 | Miniera Ralo |
+| 15 | L'occhio nelle serre | Ponte fra discipline | Approfondisci | 35 | 1404 | 204 | Serre di Nepa |
+| 16 | Gli specchi della miniera | Scienza e società | Applica | 35 | 1240 | 166 | Miniera Arse |
+| 17 | Le parole dell'ottica | Glossario ragionato | Base | 25 | 852 | 39 | base delle stazioni |
+| 18 | Problemi di specchi, lenti e telescopi su F-27 | Banca di problemi | Applica | 90 | 633 | 437 | base delle stazioni |
