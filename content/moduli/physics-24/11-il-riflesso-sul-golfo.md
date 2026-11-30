@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Induzione elettromagnetica», paragrafo 
 ---
 ## La scena {#scena}
 
-Sulla spiaggia del villaggio di {{villaggio}}, al riparo di una lunga duna, si costruiscono le barche con cui gli abitanti pescano nel golfo. Tommaso Rizzi ci è arrivato con la barca del faro, per portare a Imara, una delle costruttrici, un carico di corde fabbricate nella colonia. Imara sta controllando il fasciame di uno scafo appena finito e, mentre aspetta che la marea salga, guarda il mare riparandosi gli occhi con la mano. Il sole del pomeriggio è basso, e la superficie del golfo è un'unica lastra abbagliante.
+Sulla spiaggia del {{villaggio}}, al riparo di una lunga duna, si costruiscono le barche con cui gli abitanti pescano nel golfo. Tommaso Rizzi ci è arrivato con la barca del faro, per portare a Imara, una delle costruttrici, un carico di corde fabbricate nella colonia. Imara sta controllando il fasciame di uno scafo appena finito e, mentre aspetta che la marea salga, guarda il mare riparandosi gli occhi con la mano. Il sole del pomeriggio è basso, e la superficie del golfo è un'unica lastra abbagliante.
 
 ## Il dialogo {#dialogo}
 

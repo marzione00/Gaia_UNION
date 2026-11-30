@@ -12,7 +12,7 @@ c-fr: 10/2
 ---
 ## La sonda di Para {#sonda}
 
-La sonda di Para fu messa in orbita dalla prima spedizione per cartografare il pianeta prima dell'arrivo dei coloni. Per tre anni lo sorvolò con un radar ad apertura sintetica, che illumina il suolo con impulsi di microonde da dieci centimetri di lunghezza d'onda e ne registra gli echi; poi, esaurito il propellente, cadde sulla piana dove oggi si vedono i suoi resti. La colonia di {{colonia}} ne ha recuperato la memoria, e Galina Petrova, la geofisica della stazione, ci ha trovato un tesoro: centinaia di immagini radar della stessa regione, prese dalla stessa orbita a mesi di distanza.
+La sonda di Para fu messa in orbita dalla prima spedizione per cartografare il pianeta prima dell'arrivo dei coloni. Per tre anni lo sorvolò con un radar ad apertura sintetica, che illumina il suolo con impulsi di microonde da dieci centimetri di lunghezza d'onda e ne registra gli echi; poi, esaurito il propellente, cadde sulla piana dove oggi si vedono i suoi resti. La colonia {{colonia}} ne ha recuperato la memoria, e Galina Petrova, la geofisica della stazione, ci ha trovato un tesoro: centinaia di immagini radar della stessa regione, prese dalla stessa orbita a mesi di distanza.
 
 ## Un'immagine che contiene la fase {#fase}
 

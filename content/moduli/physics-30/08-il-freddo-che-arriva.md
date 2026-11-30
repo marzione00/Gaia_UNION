@@ -12,7 +12,7 @@ c-pi: 5.67e-8*(273.15-60)^4
 ---
 ## Il biglietto dell'oblò {#biglietto}
 
-Il relitto di Solva è un modulo da trasporto della prima spedizione, rimasto incastrato in una lingua di ghiaccio a qualche chilometro dal borgo di {{colonia}}. La sua cabina è ancora pressurizzata, e il ghiaccio, cresciuto contro un lato, copre metà dell'oblò. Sotto l'oblò qualcuno dell'equipaggio ha incollato un biglietto: «Non sedetevi qui, il ghiaccio manda freddo anche attraverso il vetro». Elin Gustafsson e Samuele Vianello lo leggono ridendo, poi si siedono proprio lì. Dopo pochi minuti Samuele sente il viso e le mani raffreddarsi, anche se l'aria della cabina, secondo il termometro, è a diciotto gradi. Il biglietto, a quanto pare, aveva ragione. Elin gli dice che aveva ragione sull'effetto e torto sulla causa.
+Il relitto di Solva è un modulo da trasporto della prima spedizione, rimasto incastrato in una lingua di ghiaccio a qualche chilometro da {{colonia}}. La sua cabina è ancora pressurizzata, e il ghiaccio, cresciuto contro un lato, copre metà dell'oblò. Sotto l'oblò qualcuno dell'equipaggio ha incollato un biglietto: «Non sedetevi qui, il ghiaccio manda freddo anche attraverso il vetro». Elin Gustafsson e Samuele Vianello lo leggono ridendo, poi si siedono proprio lì. Dopo pochi minuti Samuele sente il viso e le mani raffreddarsi, anche se l'aria della cabina, secondo il termometro, è a diciotto gradi. Il biglietto, a quanto pare, aveva ragione. Elin gli dice che aveva ragione sull'effetto e torto sulla causa.
 
 ## L'errore {#errore}
 

@@ -14,7 +14,7 @@ c-gt: sqrt(g*3000)
 ---
 ## La lamentela {#lamentela}
 
-La miniera di Duora fornisce al borgo di {{colonia}} il titanio per le travi e i sigilli delle nuove cupole, e per staccarlo dalla roccia usa cariche esplosive, quattro volte al giorno. A tre chilometri di distanza, sulla piana, stanno i telescopi dell'interferometro della colonia. Aurelio Brambilla, che lo dirige, ha portato in consiglio un registro di tre mesi: ogni esplosione interrompe le osservazioni, e alcune delle misure più lunghe, che richiedono ore di frange stabili su una stella debole, sono rimaste incompiute. Teodoro Brandani, il direttore della miniera, risponde che senza le esplosioni il cantiere delle cupole si ferma. Il consiglio si riunisce nella sala della miniera e chiede a Galina Petrova, la geofisica della stazione, di misurare il problema.
+La miniera di Duora fornisce a {{colonia}} il titanio per le travi e i sigilli delle nuove cupole, e per staccarlo dalla roccia usa cariche esplosive, quattro volte al giorno. A tre chilometri di distanza, sulla piana, stanno i telescopi dell'interferometro della colonia. Aurelio Brambilla, che lo dirige, ha portato in consiglio un registro di tre mesi: ogni esplosione interrompe le osservazioni, e alcune delle misure più lunghe, che richiedono ore di frange stabili su una stella debole, sono rimaste incompiute. Teodoro Brandani, il direttore della miniera, risponde che senza le esplosioni il cantiere delle cupole si ferma. Il consiglio si riunisce nella sala della miniera e chiede a Galina Petrova, la geofisica della stazione, di misurare il problema.
 
 ## Che cosa arriva ai telescopi {#misura}
 

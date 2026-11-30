@@ -12,7 +12,7 @@ c-t2: (flux*1361*(1-albedo)/(2*5.67e-8))^0.25
 ---
 ## Il deposito di Duver {#deposito}
 
-Quando la miniera di Duver fu chiusa, le sue gallerie diventarono il deposito delle attrezzature della prima spedizione che il borgo di {{colonia}} non usa più. Maddalena Ruspoli vi accompagna Samuele Vianello per recuperare un vecchio spettrometro, e lungo la galleria si fermano davanti a due oggetti: un collettore solare annerito, con una superficie di un blu quasi nero, e una lampada a diodi luminosi con un'etichetta che dice «4000 K». Maddalena li usa per una lezione sui limiti del modello che hanno usato per settimane. Il corpo nero è un'idealizzazione utilissima, e sapere dove smette di funzionare fa parte del saperlo usare.
+Quando la miniera di Duver fu chiusa, le sue gallerie diventarono il deposito delle attrezzature della prima spedizione che {{colonia}} non usa più. Maddalena Ruspoli vi accompagna Samuele Vianello per recuperare un vecchio spettrometro, e lungo la galleria si fermano davanti a due oggetti: un collettore solare annerito, con una superficie di un blu quasi nero, e una lampada a diodi luminosi con un'etichetta che dice «4000 K». Maddalena li usa per una lezione sui limiti del modello che hanno usato per settimane. Il corpo nero è un'idealizzazione utilissima, e sapere dove smette di funzionare fa parte del saperlo usare.
 
 ## Le stelle hanno righe {#righe}
 

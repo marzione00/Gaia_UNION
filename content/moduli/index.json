@@ -3727,12 +3727,12 @@
    "carta": {
     "angolo": "Su un pianeta mite, con un'aria densa come quella terrestre e una gravità un poco più debole, la colonia vive accanto al popolo che lo abitava già: le cose cadono, frenano e ripartono, e capire come cambia la velocità diventa una questione di sicurezza per tutti.",
     "filo": [
-     "La colonia Porto Neora è un insediamento simbiotico, costruito con materiali vivi e coltivati, sulle rive di una laguna chiusa da un atollo. Il pianeta ha un'aria densa quanto quella della Terra, una temperatura media di circa 21 gradi e una gravità di 8,02 metri al secondo quadrato, circa quattro quinti di quella terrestre. Il giorno dura poco più di 27 ore, e l'asse inclinato porta stagioni marcate. A qualche chilometro dalla colonia sorge il villaggio di Villaggio di Nokaru, del popolo che abitava il pianeta molto prima dell'arrivo degli umani, e con cui la colonia condivide sentieri, acqua e conoscenze.",
+     "La colonia Porto Neora è un insediamento simbiotico, costruito con materiali vivi e coltivati, sulle rive di una laguna chiusa da un atollo. Il pianeta ha un'aria densa quanto quella della Terra, una temperatura media di circa 21 gradi e una gravità di 8,02 metri al secondo quadrato, circa quattro quinti di quella terrestre. Il giorno dura poco più di 27 ore, e l'asse inclinato porta stagioni marcate. A qualche chilometro dalla colonia sorge il Villaggio di Nokaru, del popolo che abitava il pianeta molto prima dell'arrivo degli umani, e con cui la colonia condivide sentieri, acqua e conoscenze.",
      "I moduli di questo pianeta studiano i moti in cui la velocità cambia. Partono dalla definizione di accelerazione e dalle leggi del moto uniformemente accelerato, con i loro grafici; passano alla caduta libera e ai lanci verso l'alto, alle frenate e alle distanze di arresto, ai moti fatti di tratti diversi; arrivano ai casi in cui l'accelerazione cambia, come una goccia frenata dall'aria, che si studiano passo dopo passo con il calcolo numerico.",
      "Alcuni moduli raccontano come Galileo scoprì la regola dei numeri dispari con un piano inclinato e come è nato l'accelerometro che oggi sta in ogni telefono; altri seguono la colonia mentre fa rotolare sfere sulle terrazze di travertino, registra la frenata di un rover, conta le gocce in una grotta e concorda con il villaggio un limite di velocità sulla strada che passa vicino a un campo stagionale. Il percorso si chiude con una raccolta di problemi graduati in tre livelli."
     ]
    },
-   "parole": 22001,
+   "parole": 22003,
    "autovalutazione": 2989,
    "moduli": [
     {
@@ -4215,7 +4215,7 @@
      "tipo": "sintesi",
      "livello": "base",
      "minuti": 20,
-     "parole": 1156,
+     "parole": 1160,
      "autovalutazione": 220,
      "esercizi": 3,
      "sezioni": [
@@ -4286,7 +4286,7 @@
      "tipo": "societa",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1352,
+     "parole": 1350,
      "autovalutazione": 171,
      "esercizi": 2,
      "sezioni": [
@@ -4360,12 +4360,12 @@
    "carta": {
     "angolo": "Su un pianeta dai giorni lunghissimi, con una costa battuta dal vento e sorgenti che zampillano fra le rocce, ogni getto d'acqua e ogni sagola lanciata disegna una curva: la colonia impara a scomporre un moto nel piano in due moti più semplici, e a seguire chi gira in tondo.",
     "filo": [
-     "La colonia Base Casene sorge su una costa rocciosa, con il mare da una parte e una pianura alluvionale dall'altra, su un pianeta un poco più piccolo della Terra. La gravità vale 8,38 metri al secondo quadrato, l'aria ha una pressione di poco più di mezza atmosfera e la temperatura media è di pochi gradi sopra lo zero. Il pianeta ruota lentamente: il giorno dura circa 45 ore, quasi due giorni terrestri, e le notti lunghe si passano in gran parte al chiuso. A qualche chilometro dalla costa sorge il villaggio di Villaggio di Okyaok, i cui abitanti conoscono da sempre le sorgenti calde e i sentieri delle scogliere.",
+     "La colonia Base Casene sorge su una costa rocciosa, con il mare da una parte e una pianura alluvionale dall'altra, su un pianeta un poco più piccolo della Terra. La gravità vale 8,38 metri al secondo quadrato, l'aria ha una pressione di poco più di mezza atmosfera e la temperatura media è di pochi gradi sopra lo zero. Il pianeta ruota lentamente: il giorno dura circa 45 ore, quasi due giorni terrestri, e le notti lunghe si passano in gran parte al chiuso. A qualche chilometro dalla costa sorge il Villaggio di Okyaok, i cui abitanti conoscono da sempre le sorgenti calde e i sentieri delle scogliere.",
      "I moduli di questo pianeta studiano i moti nel piano. Partono dall'idea, già chiara a Galileo, che un oggetto lanciato si muove contemporaneamente in orizzontale e in verticale, e che i due moti si possono studiare separatamente. Ne ricavano la traiettoria parabolica, il tempo di volo, l'altezza massima e la gittata. Passano poi al moto circolare, con il suo periodo, la sua velocità angolare e l'accelerazione centripeta, e alla scomposizione dell'accelerazione in una parte lungo la traiettoria e una perpendicolare.",
      "Alcuni moduli raccontano come si è passati dalle traiettorie spezzate dei trattati del Cinquecento alla parabola di Galileo, e come è nata la centrifuga; altri seguono la colonia mentre fotografa il getto di una sorgente, regola gli irrigatori delle serre, lancia sagole dal faro e discute se un salto fatto qui valga quanto uno fatto sulla Terra. Chiude il percorso una banca di problemi organizzata su tre livelli di difficoltà."
     ]
    },
-   "parole": 22003,
+   "parole": 22001,
    "autovalutazione": 2908,
    "moduli": [
     {
@@ -4924,7 +4924,7 @@
      "tipo": "societa",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1276,
+     "parole": 1274,
      "autovalutazione": 126,
      "esercizi": 2,
      "sezioni": [
@@ -6884,12 +6884,12 @@
    "carta": {
     "angolo": "Su un pianeta pesante, con una gravità di un quinto maggiore di quella terrestre, un arcipelago di isole basse è collegato da chiatte, canoe e razzi meteorologici: la colonia impara a seguire la quantità di moto negli urti degli attracchi, nei rimbalzi sulla roccia, nelle spinte delle pagaie e nei getti dei razzi, e a distinguere ciò che un urto conserva da ciò che trasforma.",
     "filo": [
-     "La colonia Porto Marra è un insediamento simbiotico, costruito con legno coltivato e pietra sulle rive di un arcipelago di isole basse, dove uno stretto canale separa la costa dalle isole maggiori. Il pianeta è più grande e più massiccio della Terra: la gravità vale 11,72 metri al secondo quadrato, e chi arriva dalla Terra si sente un quinto più pesante. L'aria, un poco più densa di quella terrestre e ricca di anidride carbonica, ha una pressione di circa 1,9 bar, la temperatura media è di circa 31 gradi e il giorno dura circa 21,2 ore. Dal mare arrivano tempeste violente, e nelle notti limpide il cielo si accende di aurore. Sull'isola più vicina sorge il villaggio di Villaggio di Hatalok, il cui popolo naviga lo stretto da molte generazioni con canoe leggere.",
+     "La colonia Porto Marra è un insediamento simbiotico, costruito con legno coltivato e pietra sulle rive di un arcipelago di isole basse, dove uno stretto canale separa la costa dalle isole maggiori. Il pianeta è più grande e più massiccio della Terra: la gravità vale 11,72 metri al secondo quadrato, e chi arriva dalla Terra si sente un quinto più pesante. L'aria, un poco più densa di quella terrestre e ricca di anidride carbonica, ha una pressione di circa 1,9 bar, la temperatura media è di circa 31 gradi e il giorno dura circa 21,2 ore. Dal mare arrivano tempeste violente, e nelle notti limpide il cielo si accende di aurore. Sull'isola più vicina sorge il Villaggio di Hatalok, il cui popolo naviga lo stretto da molte generazioni con canoe leggere.",
      "I moduli di questo pianeta introducono la quantità di moto, il prodotto della massa per la velocità, e l'impulso, che lega la forza alla durata della sua azione. Mostrano come la quantità di moto di un sistema isolato si conserva, che cosa significa il centro di massa e perché si muove come se tutta la massa vi fosse concentrata. Studiano gli urti elastici, anelastici e completamente anelastici, il coefficiente di restituzione, gli urti nel piano, il pendolo balistico, il rinculo e la propulsione, fino all'equazione del razzo e ai sistemi che perdono o guadagnano massa.",
      "Alcuni moduli raccontano come nel Seicento si scoprirono le leggi degli urti e come un pendolo misurò per la prima volta la velocità dei proiettili; altri seguono la colonia mentre progetta i paraurti dei moli, misura i rimbalzi sulle terrazze di travertino, discute con una navigatrice del villaggio il moto di una canoa e osserva da un vecchio osservatorio i detriti che affollano l'orbita della Terra. Alla fine del percorso c'è una banca di problemi disposta su tre livelli."
     ]
    },
-   "parole": 22185,
+   "parole": 22183,
    "autovalutazione": 3165,
    "moduli": [
     {
@@ -7243,7 +7243,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1191,
+     "parole": 1189,
      "autovalutazione": 135,
      "esercizi": 2,
      "sezioni": [
@@ -8823,12 +8823,12 @@
    "carta": {
     "angolo": "Su un arcipelago battuto da maree regolari, sotto una luna che ogni tanto oscura la stella, la colonia misura la gravità delle sue isole, pesa il proprio pianeta e la propria stella e impara dal villaggio vicino a leggere il ritmo delle acque: scopre che la forza che fa cadere un sasso è la stessa che tiene la luna in cielo e solleva il mare.",
     "filo": [
-     "La colonia Nuova Marorari sorge su un arcipelago di isole rocciose, separate da stretti in cui le maree corrono veloci. Il pianeta è più piccolo della Terra, con un raggio di circa 4848 chilometri e una massa di circa 2,63 × 10²⁴ chilogrammi, e la gravità alla superficie vale 7,46 metri al secondo quadrato. L'aria è sottile, con meno di mezza atmosfera di pressione e molta anidride carbonica, e la temperatura media è di circa 12 gradi. Il giorno dura 18,0 ore; l'anno, circa 3,6 anni terrestri. Una sola luna attraversa il cielo, e qualche volta passa davanti alla stella. Sull'isola maggiore, accanto alla colonia, sorge il villaggio di Villaggio di Yarulu, la cui comunità segue da generazioni il ritmo delle maree e delle eclissi.",
+     "La colonia Nuova Marorari sorge su un arcipelago di isole rocciose, separate da stretti in cui le maree corrono veloci. Il pianeta è più piccolo della Terra, con un raggio di circa 4848 chilometri e una massa di circa 2,63 × 10²⁴ chilogrammi, e la gravità alla superficie vale 7,46 metri al secondo quadrato. L'aria è sottile, con meno di mezza atmosfera di pressione e molta anidride carbonica, e la temperatura media è di circa 12 gradi. Il giorno dura 18,0 ore; l'anno, circa 3,6 anni terrestri. Una sola luna attraversa il cielo, e qualche volta passa davanti alla stella. Sull'isola maggiore, accanto alla colonia, sorge il Villaggio di Yarulu, la cui comunità segue da generazioni il ritmo delle maree e delle eclissi.",
      "I moduli di questo pianeta studiano la gravitazione. Partono dalla legge di Newton, con la sua costante e la somma dei contributi di più masse, e passano al campo gravitazionale, alla differenza fra massa e peso e all'uguaglianza fra massa inerziale e massa gravitazionale. Mostrano come un pianeta sferico attragga come un punto, come la gravità cambi salendo in quota e scendendo in una miniera, e introducono il potenziale, l'energia gravitazionale e la velocità di fuga. Spiegano le maree come differenze di attrazione, e si chiudono con il principio di equivalenza e con i punti in cui la teoria di Newton cede il passo alla relatività generale.",
      "Alcuni moduli raccontano come Henry Cavendish pesò la Terra con una bilancia di torsione e come il gravimetro sia diventato lo strumento con cui si cercano minerali e si misura lo scioglimento dei ghiacci; altri seguono la colonia mentre misura la gravità sulle cime delle isole, pesa la stella con la durata dell'anno, sceglie da dove lanciare i campioni verso la nave in orbita e discute come difendersi dai meteoriti. Chiudono il percorso un glossario ragionato e una banca di problemi su tre livelli."
     ]
    },
-   "parole": 22336,
+   "parole": 22330,
    "autovalutazione": 3020,
    "moduli": [
     {
@@ -9190,7 +9190,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1219,
+     "parole": 1217,
      "autovalutazione": 168,
      "esercizi": 3,
      "sezioni": [
@@ -9255,7 +9255,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1256,
+     "parole": 1254,
      "autovalutazione": 121,
      "esercizi": 3,
      "sezioni": [
@@ -9362,7 +9362,7 @@
      "tipo": "societa",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1185,
+     "parole": 1183,
      "autovalutazione": 145,
      "esercizi": 3,
      "sezioni": [
@@ -11393,7 +11393,7 @@
      "Molti moduli stanno nei luoghi della zona: un cippo della prima spedizione con il suo pendolo, l'osservatorio, la stazione meteorologica, le passerelle della colonia. Si possono leggere anche dalla base, nell'ordine che si preferisce; la banca di problemi chiude il percorso."
     ]
    },
-   "parole": 24526,
+   "parole": 24524,
    "autovalutazione": 3390,
    "moduli": [
     {
@@ -11639,7 +11639,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 25,
-     "parole": 1235,
+     "parole": 1233,
      "autovalutazione": 150,
      "esercizi": 2,
      "sezioni": [
@@ -14478,12 +14478,12 @@
    "carta": {
     "angolo": "Su un pianeta caldo e luminoso, attorno a una stella più brillante del Sole, dove un'aria secca e pesante d'anidride carbonica fa scoccare una scintilla a ogni tuta che si sfila, la colonia coltivata sulle rive di un fiordo impara che cos'è la carica elettrica, come le cariche si attraggono e si respingono, che cosa sia un campo e come la legge di Gauss ne riassuma la geometria.",
     "filo": [
-     "La colonia Rada Vaver è un insediamento simbiotico, costruito con legno coltivato e fibre vegetali sulle rive di un fiordo profondo, fra foreste di alberi a chioma divisa e scogliere di travertino. Il pianeta ha quasi la stessa gravità della Terra, 10,03 metri al secondo quadrato, e gira attorno a una stella bianco-gialla più calda e più luminosa del Sole, così lontana che l'anno dura quasi 2,3 anni terrestri; il giorno dura appena 15,5 ore, e nessuna luna attraversa il cielo. L'aria preme con circa 562 ettopascal ed è fatta per il 37% d'anidride carbonica e per il resto d'azoto: è irrespirabile, e i coloni escono con maschere e bombole d'ossigeno. La temperatura media è di circa 31 gradi, e l'aria, quasi sempre secca, carica di elettricità ogni tessuto che sfrega. Sull'altra riva del fiordo sorge il villaggio di Villaggio di Noyaen, il cui popolo lavora da generazioni le resine degli alberi.",
+     "La colonia Rada Vaver è un insediamento simbiotico, costruito con legno coltivato e fibre vegetali sulle rive di un fiordo profondo, fra foreste di alberi a chioma divisa e scogliere di travertino. Il pianeta ha quasi la stessa gravità della Terra, 10,03 metri al secondo quadrato, e gira attorno a una stella bianco-gialla più calda e più luminosa del Sole, così lontana che l'anno dura quasi 2,3 anni terrestri; il giorno dura appena 15,5 ore, e nessuna luna attraversa il cielo. L'aria preme con circa 562 ettopascal ed è fatta per il 37% d'anidride carbonica e per il resto d'azoto: è irrespirabile, e i coloni escono con maschere e bombole d'ossigeno. La temperatura media è di circa 31 gradi, e l'aria, quasi sempre secca, carica di elettricità ogni tessuto che sfrega. Sull'altra riva del fiordo sorge il Villaggio di Noyaen, il cui popolo lavora da generazioni le resine degli alberi.",
      "I moduli di questo pianeta studiano l'elettricità statica e il campo elettrico. Partono dalla carica, dalla sua conservazione e dalla sua natura discreta, dai conduttori e dagli isolanti e dai modi di elettrizzare un corpo, per strofinio e per induzione. Studiano la legge di Coulomb e il principio di sovrapposizione, e introducono il campo elettrico come proprietà dello spazio intorno alle cariche, con le sue linee e il dipolo. Passano al flusso, alla legge di Gauss e ai campi delle distribuzioni simmetriche, e spiegano perché dentro un conduttore in equilibrio il campo è nullo. Si chiudono con gli strumenti matematici che servono a scrivere le leggi del campo in forma locale: le derivate parziali, il gradiente, la divergenza e il rotore, gli integrali di linea e i teoremi integrali.",
      "Alcuni moduli raccontano come si passò dall'ambra strofinata alla bilancia di torsione di Coulomb e perché un'automobile protegge dal fulmine; altri seguono la colonia mentre misura la forza fra due palline cariche nel faro in rovina, stima quanti elettroni perde un colono che prende la scossa, legge per un giorno intero il campo elettrico dell'aria, indaga sull'incendio che fece chiudere un avamposto e discute con il villaggio il tracciato di una linea elettrica. Chiudono il percorso un glossario commentato e quindici problemi distribuiti su tre livelli."
     ]
    },
-   "parole": 22125,
+   "parole": 22123,
    "autovalutazione": 2990,
    "moduli": [
     {
@@ -14995,7 +14995,7 @@
      "tipo": "societa",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1403,
+     "parole": 1401,
      "autovalutazione": 211,
      "esercizi": 3,
      "sezioni": [
@@ -16405,12 +16405,12 @@
    "carta": {
     "angolo": "Su un pianeta quasi gemello della Terra per gravità e temperatura, sotto un'aria densa e ricca d'anidride carbonica illuminata dalle aurore, una colonia cresciuta alla foce di un fiume impara come una corrente produce un campo magnetico, come un campo che cambia produce una corrente, e come dai due nasca la luce che attraversa le lenti del suo faro.",
     "filo": [
-     "La colonia Porto Vertopa è un insediamento simbiotico cresciuto alla foce di un fiume, dove la valle si apre su un golfo riparato: una sala centrale, baccelli abitativi di fibre vive, torri coltivate, bioreattori e antenne ramificate come alberi. Il pianeta somiglia alla Terra più di quasi ogni altro mondo della galassia: la gravità vale 9,78 metri al secondo quadrato, la temperatura media è di 14 gradi, piove spesso e le tempeste salgono dal mare. Il giorno dura 17,5 ore e l'anno circa 2,7 anni terrestri, e nessuna luna attraversa il cielo. L'aria, però, è diversa: preme con circa 2208 ettopascal, più del doppio della pressione terrestre, ed è fatta per il 17% d'anidride carbonica, una quantità che rende irrespirabile l'aria, e i coloni escono con maschere e bombole d'ossigeno. Il pianeta ha un campo magnetico proprio, e le aurore che si accendono nelle notti limpide ne sono la traccia. Lungo la costa, a qualche ora di barca, sorge il villaggio di Villaggio di Luyamo, i cui abitanti costruiscono barche di legno e conoscono da generazioni i venti, le correnti e la luce del golfo.",
+     "La colonia Porto Vertopa è un insediamento simbiotico cresciuto alla foce di un fiume, dove la valle si apre su un golfo riparato: una sala centrale, baccelli abitativi di fibre vive, torri coltivate, bioreattori e antenne ramificate come alberi. Il pianeta somiglia alla Terra più di quasi ogni altro mondo della galassia: la gravità vale 9,78 metri al secondo quadrato, la temperatura media è di 14 gradi, piove spesso e le tempeste salgono dal mare. Il giorno dura 17,5 ore e l'anno circa 2,7 anni terrestri, e nessuna luna attraversa il cielo. L'aria, però, è diversa: preme con circa 2208 ettopascal, più del doppio della pressione terrestre, ed è fatta per il 17% d'anidride carbonica, una quantità che rende irrespirabile l'aria, e i coloni escono con maschere e bombole d'ossigeno. Il pianeta ha un campo magnetico proprio, e le aurore che si accendono nelle notti limpide ne sono la traccia. Lungo la costa, a qualche ora di barca, sorge il Villaggio di Luyamo, i cui abitanti costruiscono barche di legno e conoscono da generazioni i venti, le correnti e la luce del golfo.",
      "I moduli di questo pianeta studiano il magnetismo, l'induzione e la luce. Partono dal campo magnetico e dalla forza di Lorentz, dal moto delle cariche nel campo, dalle forze sulle correnti e dalle sorgenti del campo descritte dalla legge di Ampère, con i materiali magnetici che il campo magnetizza. Passano al flusso magnetico, alla legge di Faraday e alla legge di Lenz, alle correnti parassite, all'autoinduzione e ai trasformatori, ai generatori e alla corrente alternata. Introducono la corrente di spostamento e le equazioni di Maxwell, da cui nascono le onde elettromagnetiche che trasportano energia secondo il vettore di Poynting. Si chiudono con la luce come onda: la riflessione e la rifrazione con il principio di Fermat, l'interferenza e la diffrazione, la polarizzazione.",
      "Alcuni moduli raccontano come Faraday trovò l'induzione avvolgendo due bobine su un anello di ferro e perché la lente del faro è fatta di anelli di vetro; altri seguono la colonia mentre stima quanta energia porta la luce della stella, fa cadere un magnete dentro una bobina, misura la luce delle sue lampade con un reticolo, indaga sulla tempesta magnetica che mise fuori uso un avamposto, guarda con gli abitanti del villaggio il riflesso del sole sull'acqua e discute in consiglio i campi della nuova cabina elettrica. Il percorso termina con un glossario delle parole del campo e con quindici problemi su tre livelli."
     ]
    },
-   "parole": 22144,
+   "parole": 22142,
    "autovalutazione": 2906,
    "moduli": [
     {
@@ -16766,7 +16766,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1129,
+     "parole": 1127,
      "autovalutazione": 92,
      "esercizi": 3,
      "sezioni": [
@@ -18313,12 +18313,12 @@
    "carta": {
     "angolo": "Su un pianeta caldo e luminoso di lagune e atolli, che riceve dalla sua stella bianco-azzurra quasi esattamente la luce che la Terra riceve dal Sole, una colonia costruita a contatto con l'acqua impara come la luce si riflette e si piega, come specchi e lenti formano immagini e come un telescopio raccoglie la luce delle stelle e delle aurore.",
     "filo": [
-     "La colonia Rada Solsol è un insediamento simbiotico costruito sulle rive di una laguna chiusa da un atollo, con case su palafitte e giardini galleggianti, un porto per le barche, serre, una miniera nell'entroterra roccioso e un piccolo laboratorio d'ottica in un avamposto sulle colline. Poco lontano sorge il villaggio di Villaggio di Maokok, i cui abitanti pescano nella laguna e commerciano con la colonia. Il pianeta è un poco più piccolo della Terra, con una gravità di 9,01 metri al secondo quadrato; il giorno dura 30,7 ore e l'anno circa 4,2 anni terrestri, e un'unica luna produce eclissi, mentre le aurore accendono spesso il cielo notturno. La stella è una stella bianco-azzurra di tipo A, circa 10 volte più luminosa del Sole, e il pianeta le gira a una distanza tale da riceverne circa il 100% della luce che la Terra riceve dal Sole. L'aria preme con circa 545 ettopascal ed è fatta per circa un terzo d'anidride carbonica, il 35%, e per il resto soprattutto d'azoto; la temperatura media è di 30 gradi, e i coloni escono con maschere per respirare.",
+     "La colonia Rada Solsol è un insediamento simbiotico costruito sulle rive di una laguna chiusa da un atollo, con case su palafitte e giardini galleggianti, un porto per le barche, serre, una miniera nell'entroterra roccioso e un piccolo laboratorio d'ottica in un avamposto sulle colline. Poco lontano sorge il Villaggio di Maokok, i cui abitanti pescano nella laguna e commerciano con la colonia. Il pianeta è un poco più piccolo della Terra, con una gravità di 9,01 metri al secondo quadrato; il giorno dura 30,7 ore e l'anno circa 4,2 anni terrestri, e un'unica luna produce eclissi, mentre le aurore accendono spesso il cielo notturno. La stella è una stella bianco-azzurra di tipo A, circa 10 volte più luminosa del Sole, e il pianeta le gira a una distanza tale da riceverne circa il 100% della luce che la Terra riceve dal Sole. L'aria preme con circa 545 ettopascal ed è fatta per circa un terzo d'anidride carbonica, il 35%, e per il resto soprattutto d'azoto; la temperatura media è di 30 gradi, e i coloni escono con maschere per respirare.",
      "I moduli di questo pianeta studiano l'ottica geometrica e i telescopi. Partono dalla riflessione e dalla rifrazione, con la legge di Snell, l'indice di rifrazione e la dispersione dei colori, e dalla riflessione totale. Passano agli specchi piani e sferici e alle lenti sottili, con l'equazione dei punti coniugati e l'ingrandimento. Arrivano ai telescopi, rifrattori e riflettori, alla luce che raccolgono e alla magnitudine delle stelle più deboli che permettono di vedere, e alle aberrazioni che ne limitano le immagini. Si chiudono con l'occhio, il primo strumento ottico.",
      "Alcuni moduli raccontano come il cannocchiale passò dalle botteghe olandesi al cielo di Galileo e come un registratore a sfera di vetro misura le ore di sole; altri seguono la colonia mentre misura la distanza focale di una lente, ricostruisce gli indici di rifrazione dei cristalli misurati dalla prima spedizione, indaga sull'incendio appiccato da una cupola di vetro e discute in consiglio un campo di specchi per produrre energia. Un glossario delle parole dell'ottica e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22122,
+   "parole": 22118,
    "autovalutazione": 3147,
    "moduli": [
     {
@@ -18667,7 +18667,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1148,
+     "parole": 1146,
      "autovalutazione": 164,
      "esercizi": 3,
      "sezioni": [
@@ -18827,7 +18827,7 @@
      "tipo": "societa",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1240,
+     "parole": 1238,
      "autovalutazione": 166,
      "esercizi": 4,
      "sezioni": [
@@ -18942,7 +18942,7 @@
      "Alcuni moduli raccontano come Thomas Young mostrò che la luce si comporta come un'onda e come un giroscopio a fibra ottica guida i rover senza bussola; altri seguono la colonia mentre misura la lunghezza d'onda di un laser con due fenditure, ricostruisce dai registri della prima spedizione la dilatazione di una sbarra contando le frange, indaga sulle finestre che lasciavano entrare il calore all'alba e al tramonto e discute in consiglio le esplosioni della miniera che disturbano l'interferometro. Un glossario delle parole dell'interferenza e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22151,
+   "parole": 22133,
    "autovalutazione": 2969,
    "moduli": [
     {
@@ -19123,7 +19123,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1044,
+     "parole": 1042,
      "autovalutazione": 102,
      "esercizi": 3,
      "sezioni": [
@@ -19189,7 +19189,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 25,
-     "parole": 1021,
+     "parole": 1019,
      "autovalutazione": 107,
      "esercizi": 3,
      "sezioni": [
@@ -19221,7 +19221,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 30,
-     "parole": 1187,
+     "parole": 1185,
      "autovalutazione": 111,
      "esercizi": 3,
      "sezioni": [
@@ -19255,7 +19255,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1278,
+     "parole": 1276,
      "autovalutazione": 105,
      "esercizi": 3,
      "sezioni": [
@@ -19290,7 +19290,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1200,
+     "parole": 1198,
      "autovalutazione": 172,
      "esercizi": 3,
      "sezioni": [
@@ -19318,7 +19318,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1153,
+     "parole": 1152,
      "autovalutazione": 153,
      "esercizi": 3,
      "sezioni": [
@@ -19352,7 +19352,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1291,
+     "parole": 1289,
      "autovalutazione": 134,
      "esercizi": 3,
      "sezioni": [
@@ -19387,7 +19387,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1294,
+     "parole": 1292,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -19421,7 +19421,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1196,
+     "parole": 1195,
      "autovalutazione": 138,
      "esercizi": 3,
      "sezioni": [
@@ -19455,7 +19455,7 @@
      "tipo": "societa",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1321,
+     "parole": 1319,
      "autovalutazione": 153,
      "esercizi": 3,
      "sezioni": [
@@ -19569,12 +19569,12 @@
    "carta": {
     "angolo": "Su un pianeta freddo e senza aria, lontano da una stella bianco-azzurra e accompagnato da due lune, una base sigillata scopre che le stelle non tremolano e che i suoi telescopi vedono fin dove lo permette la sola diffrazione, e impara a usare la diffrazione per separare i colori della luce, per cercare pianeti attorno ad altre stelle e per riconoscere i minerali del suolo.",
     "filo": [
-     "La base Base Valois è un insediamento sigillato, fatto di moduli pressurizzati sepolti sotto qualche metro di regolite per proteggersi dagli impatti dei meteoriti e dalle radiazioni, che sul pianeta arrivano al suolo senza un'atmosfera a fermarli. Intorno alla base stanno le serre, una miniera, una stazione che sorveglia gli impatti e il calore, e, sulle alture vicine, i telescopi della base. Il pianeta è più piccolo della Terra, con una gravità di 7,01 metri al secondo quadrato; il giorno dura 17,7 ore e l'anno circa 6,1 anni terrestri, e due lune producono eclissi frequenti. La stella è una stella bianco-azzurra di tipo A, circa 10 volte più luminosa del Sole, ma il pianeta le gira lontano e ne riceve circa 0,62 volte la luce che la Terra riceve dal Sole, circa 840 watt per metro quadrato. Senza atmosfera il cielo è nero anche di giorno, le stelle restano ferme come punti fissi, e la temperatura media è di circa −32 gradi.",
+     "Base Valois è un insediamento sigillato, fatto di moduli pressurizzati sepolti sotto qualche metro di regolite per proteggersi dagli impatti dei meteoriti e dalle radiazioni, che sul pianeta arrivano al suolo senza un'atmosfera a fermarli. Intorno alla base stanno le serre, una miniera, una stazione che sorveglia gli impatti e il calore, e, sulle alture vicine, i telescopi della base. Il pianeta è più piccolo della Terra, con una gravità di 7,01 metri al secondo quadrato; il giorno dura 17,7 ore e l'anno circa 6,1 anni terrestri, e due lune producono eclissi frequenti. La stella è una stella bianco-azzurra di tipo A, circa 10 volte più luminosa del Sole, ma il pianeta le gira lontano e ne riceve circa 0,62 volte la luce che la Terra riceve dal Sole, circa 840 watt per metro quadrato. Senza atmosfera il cielo è nero anche di giorno, le stelle restano ferme come punti fissi, e la temperatura media è di circa −32 gradi.",
      "I moduli di questo pianeta studiano la diffrazione della luce. Partono dall'onda che si apre attraversando una fenditura, dai minimi della sua figura e dal principio di Babinet, che lega un foro all'ostacolo della stessa forma. Seguono il disco di Airy, il criterio di Rayleigh e la risoluzione dell'occhio e dei telescopi, la turbolenza che sulla Terra la peggiora e l'ottica adattiva che la corregge, il campionamento dei pixel e i coronografi che spengono una stella per vederne i pianeti. Si chiudono con i reticoli, il loro potere risolutivo, gli spettrografi che misurano le velocità delle stelle e la legge di Bragg, con cui i raggi X riconoscono i cristalli.",
      "Alcuni moduli raccontano come in due secoli si passò dalle frange ai bordi delle ombre di Grimaldi ai reticoli di Fraunhofer, e come il diffrattometro della stazione riconosce i minerali della polvere; altri seguono la base mentre misura con un laser il passo di un disco e lo spessore di un capello, ricostruisce dai registri della prima spedizione la velocità del pianeta lungo la sua orbita, indaga su una stella doppia scoperta per errore dietro una rete di protezione e discute in consiglio se riservare un cratere a un radiotelescopio o ai detriti della miniera. Un glossario delle parole della diffrazione e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22163,
+   "parole": 22128,
    "autovalutazione": 2981,
    "moduli": [
     {
@@ -19584,7 +19584,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1541,
+     "parole": 1539,
      "autovalutazione": 157,
      "esercizi": 3,
      "sezioni": [
@@ -19617,7 +19617,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1538,
+     "parole": 1536,
      "autovalutazione": 124,
      "esercizi": 3,
      "sezioni": [
@@ -19651,7 +19651,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1533,
+     "parole": 1531,
      "autovalutazione": 114,
      "esercizi": 3,
      "sezioni": [
@@ -19685,7 +19685,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 25,
-     "parole": 1186,
+     "parole": 1184,
      "autovalutazione": 185,
      "esercizi": 4,
      "sezioni": [
@@ -19714,7 +19714,7 @@
      "tipo": "esperimento",
      "livello": "applica",
      "minuti": 40,
-     "parole": 1071,
+     "parole": 1068,
      "autovalutazione": 141,
      "esercizi": 4,
      "sezioni": [
@@ -19744,7 +19744,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1253,
+     "parole": 1251,
      "autovalutazione": 185,
      "esercizi": 4,
      "sezioni": [
@@ -19776,7 +19776,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1208,
+     "parole": 1206,
      "autovalutazione": 150,
      "esercizi": 4,
      "sezioni": [
@@ -19808,7 +19808,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 25,
-     "parole": 1145,
+     "parole": 1143,
      "autovalutazione": 156,
      "esercizi": 4,
      "sezioni": [
@@ -19840,7 +19840,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 30,
-     "parole": 1315,
+     "parole": 1312,
      "autovalutazione": 135,
      "esercizi": 4,
      "sezioni": [
@@ -19873,7 +19873,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1279,
+     "parole": 1277,
      "autovalutazione": 152,
      "esercizi": 4,
      "sezioni": [
@@ -19905,7 +19905,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1172,
+     "parole": 1170,
      "autovalutazione": 100,
      "esercizi": 3,
      "sezioni": [
@@ -19932,7 +19932,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1179,
+     "parole": 1176,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -19965,7 +19965,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1177,
+     "parole": 1175,
      "autovalutazione": 162,
      "esercizi": 4,
      "sezioni": [
@@ -19999,7 +19999,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1243,
+     "parole": 1241,
      "autovalutazione": 83,
      "esercizi": 3,
      "sezioni": [
@@ -20033,7 +20033,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1209,
+     "parole": 1207,
      "autovalutazione": 108,
      "esercizi": 3,
      "sezioni": [
@@ -20065,7 +20065,7 @@
      "tipo": "societa",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1118,
+     "parole": 1116,
      "autovalutazione": 121,
      "esercizi": 3,
      "sezioni": [
@@ -20180,12 +20180,12 @@
    "carta": {
     "angolo": "Su un pianeta gelato, con un'atmosfera sottile di anidride carbonica, distese di ghiaccio, geyser freddi e piante basse che resistono al gelo, un borgo sigillato impara che ogni corpo irraggia secondo la propria temperatura e usa le leggi della radiazione termica per leggere la temperatura e le dimensioni della sua stella, per capire il clima del pianeta e per non perdere il proprio calore verso il cielo.",
     "filo": [
-     "Il borgo Borgo Isne è un insediamento sigillato, fatto di cupole pressurizzate e isolate, costruite su una riva rocciosa al margine di una vasta distesa di ghiaccio. Intorno alle cupole stanno le serre, una miniera, una stazione che sorveglia il clima, e campi di piante native basse, a cuscino e ad arbusto, che resistono al gelo. Il pianeta è più piccolo della Terra, con una gravità di 7,13 metri al secondo quadrato; il giorno dura 33,2 ore e l'anno circa 4,8 anni terrestri, e un'unica luna produce eclissi. L'atmosfera è sottile, con una pressione al suolo di circa 22 ettopascal, ed è fatta quasi tutta di anidride carbonica; nelle stagioni fredde il gas gela ai poli e in primavera torna nell'aria, a volte con getti improvvisi. La stella è una stella bianco-azzurra di tipo A, circa 10 volte più luminosa del Sole, e il pianeta ne riceve circa 0,84 volte la luce che la Terra riceve dal Sole, circa 1142 watt per metro quadrato. Il ghiaccio riflette buona parte di quella luce, e la temperatura media è di circa −47 gradi.",
+     "Borgo Isne è un insediamento sigillato, fatto di cupole pressurizzate e isolate, costruite su una riva rocciosa al margine di una vasta distesa di ghiaccio. Intorno alle cupole stanno le serre, una miniera, una stazione che sorveglia il clima, e campi di piante native basse, a cuscino e ad arbusto, che resistono al gelo. Il pianeta è più piccolo della Terra, con una gravità di 7,13 metri al secondo quadrato; il giorno dura 33,2 ore e l'anno circa 4,8 anni terrestri, e un'unica luna produce eclissi. L'atmosfera è sottile, con una pressione al suolo di circa 22 ettopascal, ed è fatta quasi tutta di anidride carbonica; nelle stagioni fredde il gas gela ai poli e in primavera torna nell'aria, a volte con getti improvvisi. La stella è una stella bianco-azzurra di tipo A, circa 10 volte più luminosa del Sole, e il pianeta ne riceve circa 0,84 volte la luce che la Terra riceve dal Sole, circa 1142 watt per metro quadrato. Il ghiaccio riflette buona parte di quella luce, e la temperatura media è di circa −47 gradi.",
      "I moduli di questo pianeta studiano la radiazione termica e la luce delle stelle. Partono dall'irraggiamento, il modo in cui il calore attraversa il vuoto, dall'emissività e dal corpo nero. Seguono la legge di Planck e i quanti, la legge di Wien, che trasforma un colore in una temperatura, la legge di Stefan-Boltzmann e il numero dei fotoni emessi da una sorgente. Passano alle stelle, con la relazione fra temperatura, raggio e luminosità, gli indici di colore, le classi spettrali e il diagramma di Hertzsprung-Russell, e ai pianeti, con la temperatura di equilibrio e l'effetto serra. Si chiudono con il fondo cosmico di microonde, il corpo nero più perfetto della natura.",
      "Alcuni moduli raccontano come le astronome di Harvard ordinarono gli spettri di centinaia di migliaia di stelle e come Hertzsprung e Russell scoprirono la sequenza principale, e come una termocamera legge la temperatura del ghiaccio a distanza; altri seguono il borgo mentre misura la luce della stella con una piastra annerita, ricostruisce dai registri della prima spedizione la temperatura e il raggio della stella dai suoi colori, indaga sulle piante gelate in una serra in cui l'aria restava tiepida e discute in consiglio la polvere della miniera che scurisce il ghiaccio. Un glossario delle parole della radiazione e quindici problemi su tre livelli completano il percorso."
     ]
    },
-   "parole": 22080,
+   "parole": 22041,
    "autovalutazione": 3015,
    "moduli": [
     {
@@ -20195,7 +20195,7 @@
      "tipo": "capitolo",
      "livello": "base",
      "minuti": 50,
-     "parole": 1565,
+     "parole": 1563,
      "autovalutazione": 132,
      "esercizi": 3,
      "sezioni": [
@@ -20228,7 +20228,7 @@
      "tipo": "capitolo",
      "livello": "applica",
      "minuti": 50,
-     "parole": 1532,
+     "parole": 1530,
      "autovalutazione": 114,
      "esercizi": 3,
      "sezioni": [
@@ -20261,7 +20261,7 @@
      "tipo": "capitolo",
      "livello": "approfondisci",
      "minuti": 55,
-     "parole": 1582,
+     "parole": 1579,
      "autovalutazione": 189,
      "esercizi": 4,
      "sezioni": [
@@ -20295,7 +20295,7 @@
      "tipo": "analogia",
      "livello": "base",
      "minuti": 25,
-     "parole": 1324,
+     "parole": 1322,
      "autovalutazione": 154,
      "esercizi": 3,
      "sezioni": [
@@ -20326,7 +20326,7 @@
      "tipo": "esperimento",
      "livello": "applica",
      "minuti": 45,
-     "parole": 1113,
+     "parole": 1110,
      "autovalutazione": 158,
      "esercizi": 4,
      "sezioni": [
@@ -20358,7 +20358,7 @@
      "tipo": "stima",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1133,
+     "parole": 1131,
      "autovalutazione": 163,
      "esercizi": 4,
      "sezioni": [
@@ -20390,7 +20390,7 @@
      "tipo": "dimostrazione",
      "livello": "approfondisci",
      "minuti": 45,
-     "parole": 1110,
+     "parole": 1108,
      "autovalutazione": 104,
      "esercizi": 4,
      "sezioni": [
@@ -20424,7 +20424,7 @@
      "tipo": "errore",
      "livello": "base",
      "minuti": 25,
-     "parole": 1181,
+     "parole": 1179,
      "autovalutazione": 113,
      "esercizi": 3,
      "sezioni": [
@@ -20456,7 +20456,7 @@
      "tipo": "scoperta",
      "livello": "base",
      "minuti": 30,
-     "parole": 1282,
+     "parole": 1279,
      "autovalutazione": 124,
      "esercizi": 4,
      "sezioni": [
@@ -20487,7 +20487,7 @@
      "tipo": "strumento",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1218,
+     "parole": 1216,
      "autovalutazione": 179,
      "esercizi": 4,
      "sezioni": [
@@ -20520,7 +20520,7 @@
      "tipo": "dialogo",
      "livello": "applica",
      "minuti": 30,
-     "parole": 1068,
+     "parole": 1066,
      "autovalutazione": 125,
      "esercizi": 3,
      "sezioni": [
@@ -20548,7 +20548,7 @@
      "tipo": "dati",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1168,
+     "parole": 1166,
      "autovalutazione": 138,
      "esercizi": 3,
      "sezioni": [
@@ -20582,7 +20582,7 @@
      "tipo": "caso",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1192,
+     "parole": 1190,
      "autovalutazione": 164,
      "esercizi": 3,
      "sezioni": [
@@ -20615,7 +20615,7 @@
      "tipo": "limiti",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1347,
+     "parole": 1344,
      "autovalutazione": 185,
      "esercizi": 4,
      "sezioni": [
@@ -20647,7 +20647,7 @@
      "tipo": "ponte",
      "livello": "approfondisci",
      "minuti": 40,
-     "parole": 1302,
+     "parole": 1300,
      "autovalutazione": 164,
      "esercizi": 4,
      "sezioni": [
@@ -20680,7 +20680,7 @@
      "tipo": "societa",
      "livello": "applica",
      "minuti": 35,
-     "parole": 1146,
+     "parole": 1143,
      "autovalutazione": 221,
      "esercizi": 4,
      "sezioni": [
@@ -20712,7 +20712,7 @@
      "tipo": "glossario",
      "livello": "base",
      "minuti": 25,
-     "parole": 1039,
+     "parole": 1037,
      "autovalutazione": 40,
      "esercizi": 2,
      "sezioni": [
@@ -20779,6 +20779,627 @@
       "temperatura di equilibrio dei pianeti",
       "effetto serra",
       "fondo cosmico di microonde"
+     ]
+    }
+   ]
+  },
+  "physics-31": {
+   "indice": 115,
+   "titolo": "Legge di Gauss: gusci, pianeti e condensatori",
+   "area": "Campi e plasmi nello spazio",
+   "pianeta": "F-31",
+   "colonia": "Borgo Semo",
+   "villaggio": "Villaggio di Enziok",
+   "carta": {
+    "angolo": "Su un pianeta tiepido, con un'aria densa di anidride carbonica, temporali frequenti, aurore e una vita ricca, un borgo che vive accanto a un villaggio impara a contare le linee di un campo che attraversano una superficie chiusa, e usa la legge di Gauss per capire i fulmini e il campo elettrico dell'aria serena, per misurare l'interno del pianeta con la gravità e per immagazzinare l'energia nei condensatori.",
+    "filo": [
+     "Borgo Semo sorge su una costa bassa, fra terrazze di roccia e una pianura erbosa, a qualche chilometro dal Villaggio di Enziok, con cui i coloni scambiano lavoro, conoscenze e raccolti. Intorno al borgo stanno le serre, due miniere, una stazione che sorveglia il clima e i temporali, e una sorgente calda che alimenta una piccola centrale. Il pianeta è un poco più piccolo della Terra, con una gravità di 8,82 metri al secondo quadrato; il giorno dura 17,9 ore e l'anno appena 140 giorni terrestri, e nessuna luna accompagna il pianeta. L'aria ha una pressione al suolo di circa 630 ettopascal ed è fatta soprattutto di anidride carbonica, che i coloni non possono respirare senza maschera. La stella è una nana arancione di tipo K, circa dieci volte meno luminosa del Sole, attorno a cui il pianeta gira molto vicino, e la temperatura media è di circa 13 gradi. Nelle stagioni calde i temporali si susseguono quasi ogni pomeriggio, e nelle notti limpide le aurore colorano il cielo.",
+     "I moduli di questo pianeta studiano la legge di Gauss. Partono dal flusso di un campo attraverso una superficie e dalla legge che lega il flusso attraverso una superficie chiusa alla carica che essa racchiude. Seguono i conduttori, con il campo nullo al loro interno, la gabbia di Faraday e il potere delle punte, e i campi di fili, piani e sfere ricavati dalla simmetria. Applicano poi la stessa legge alla gravità, per calcolare la gravità all'interno di un pianeta e per ricavarne la massa e la struttura. Si chiudono con la capacità dei condensatori, l'energia immagazzinata nel campo, i dielettrici e il circuito elettrico che avvolge il pianeta fra il suolo e l'alta atmosfera.",
+     "Alcuni moduli raccontano come Cavendish e Faraday mostrarono che un guscio conduttore resta vuoto di campo e come un gravimetro calato in una miniera misura la densità del pianeta; altri seguono il borgo mentre costruisce un condensatore con la pellicola per alimenti, ricostruisce dai registri della prima spedizione il campo elettrico dell'aria salendo con un pallone, indaga sui sensori delle serre che leggevano un'umidità sbagliata e discute in consiglio come accumulare l'energia della sorgente calda. Un glossario delle parole del campo e quindici problemi su tre livelli completano il percorso."
+    ]
+   },
+   "parole": 22152,
+   "autovalutazione": 2977,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-31/01-le-linee-che-escono.md",
+     "titolo": "Le linee che escono",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1654,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "sfera",
+      "linee",
+      "flusso",
+      "chiuse",
+      "gauss",
+      "forma",
+      "coulomb",
+      "nascono",
+      "dentro",
+      "aria",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Semo"
+     },
+     "concetti": [
+      "flusso di un campo",
+      "legge di Gauss",
+      "circuito elettrico globale"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-31/02-il-condensatore-del-pianeta.md",
+     "titolo": "Il condensatore del pianeta",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1647,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "mulino",
+      "suolo",
+      "capacita",
+      "energia",
+      "perde",
+      "conducibilita",
+      "temporali",
+      "pianeta",
+      "aurore",
+      "quota",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Stazione meteorologica Elva"
+     },
+     "concetti": [
+      "circuito elettrico globale",
+      "capacità e condensatori",
+      "legge di Gauss",
+      "energia nel campo elettrico"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-31/03-la-gravita-sotto-i-piedi.md",
+     "titolo": "La gravità sotto i piedi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1686,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "gauss",
+      "newton",
+      "massa",
+      "scende",
+      "massimo",
+      "onde",
+      "inerzia",
+      "pressione",
+      "tunnel",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Avamposto Isver"
+     },
+     "concetti": [
+      "legge di Gauss per la gravità",
+      "gravità all'interno dei pianeti",
+      "massa e struttura dei pianeti",
+      "flusso di un campo"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-31/04-la-pioggia-sotto-l-arco.md",
+     "titolo": "La pioggia sotto l'arco",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1119,
+     "autovalutazione": 119,
+     "esercizi": 3,
+     "sezioni": [
+      "acquazzone",
+      "cornice",
+      "tenda",
+      "sorgente",
+      "distanza",
+      "vento",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Besil"
+     },
+     "concetti": [
+      "flusso di un campo",
+      "legge di Gauss"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-31/05-il-condensatore-di-cucina.md",
+     "titolo": "Il condensatore di cucina",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1123,
+     "autovalutazione": 115,
+     "esercizi": 4,
+     "sezioni": [
+      "capannone",
+      "piano",
+      "montaggio",
+      "misure",
+      "grafico",
+      "spessore",
+      "previsione",
+      "multimetro",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Serre di Nemar"
+     },
+     "concetti": [
+      "capacità e condensatori",
+      "dielettrici",
+      "campo di filo, piano e sfera"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-31/06-il-vuoto-sotto-il-cratere.md",
+     "titolo": "Il vuoto sotto il cratere",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1032,
+     "autovalutazione": 152,
+     "esercizi": 4,
+     "sezioni": [
+      "cratere",
+      "strato",
+      "anomalia",
+      "misura",
+      "breccia",
+      "massa",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Cratere Osler"
+     },
+     "concetti": [
+      "legge di Gauss per la gravità",
+      "campo di filo, piano e sfera",
+      "massa e struttura dei pianeti"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-31/07-tre-simmetrie.md",
+     "titolo": "Tre simmetrie",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1179,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "quaderno",
+      "ricetta",
+      "filo",
+      "piano",
+      "sfera",
+      "conduttore",
+      "coassiale",
+      "dimensioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Monolite Ulrin"
+     },
+     "concetti": [
+      "campo di filo, piano e sfera",
+      "legge di Gauss",
+      "conduttori e gabbia di Faraday",
+      "potere delle punte"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-31/08-le-gomme-e-il-fulmine.md",
+     "titolo": "Le gomme e il fulmine",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1176,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "navetta",
+      "errore",
+      "perche",
+      "faraday",
+      "aerei",
+      "gomma",
+      "laterale",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Relitto Lora"
+     },
+     "concetti": [
+      "conduttori e gabbia di Faraday",
+      "legge di Gauss",
+      "potere delle punte"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-31/09-il-guscio-vuoto.md",
+     "titolo": "Il guscio vuoto",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1335,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "barattolo",
+      "franklin",
+      "cavendish",
+      "coulomb",
+      "faraday",
+      "gauss",
+      "precisione",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Faro Solra"
+     },
+     "concetti": [
+      "conduttori e gabbia di Faraday",
+      "legge di Gauss",
+      "flusso di un campo"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-31/10-il-gravimetro-nel-pozzo.md",
+     "titolo": "Il gravimetro nel pozzo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1153,
+     "autovalutazione": 110,
+     "esercizi": 3,
+     "sezioni": [
+      "pozzo",
+      "cresce",
+      "densita",
+      "airy",
+      "molla",
+      "altri",
+      "maree",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Verel"
+     },
+     "concetti": [
+      "gravità all'interno dei pianeti",
+      "legge di Gauss per la gravità",
+      "massa e struttura dei pianeti"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-31/11-le-punte-che-brillano.md",
+     "titolo": "Le punte che brillano",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1159,
+     "autovalutazione": 233,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Enziok"
+     },
+     "concetti": [
+      "potere delle punte",
+      "conduttori e gabbia di Faraday",
+      "campo di filo, piano e sfera",
+      "circuito elettrico globale"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-31/12-il-pallone-di-galimberti.md",
+     "titolo": "Il pallone di Galimberti",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1259,
+     "autovalutazione": 154,
+     "esercizi": 4,
+     "sezioni": [
+      "registro",
+      "dati",
+      "tensione",
+      "cala",
+      "carica",
+      "modello",
+      "temporale",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "circuito elettrico globale",
+      "capacità e condensatori",
+      "legge di Gauss"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-31/13-l-umidita-che-non-c-era.md",
+     "titolo": "L'umidità che non c'era",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1110,
+     "autovalutazione": 208,
+     "esercizi": 3,
+     "sezioni": [
+      "piante",
+      "condensatore",
+      "indizio",
+      "causa",
+      "frequenza",
+      "rimedi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Lira"
+     },
+     "concetti": [
+      "dielettrici",
+      "capacità e condensatori",
+      "conduttori e gabbia di Faraday"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-31/14-quando-la-simmetria-manca.md",
+     "titolo": "Quando la simmetria manca",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1197,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "gallerie",
+      "inutile",
+      "schiacciato",
+      "gabbia",
+      "cede",
+      "prova",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Miniera Rael"
+     },
+     "concetti": [
+      "legge di Gauss",
+      "legge di Gauss per la gravità",
+      "conduttori e gabbia di Faraday",
+      "massa e struttura dei pianeti",
+      "dielettrici"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-31/15-l-eco-sotto-la-pianura.md",
+     "titolo": "L'eco sotto la pianura",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1332,
+     "autovalutazione": 112,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "riflessione",
+      "acqua",
+      "tempo",
+      "marte",
+      "antartide",
+      "europa",
+      "strade",
+      "ponte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Sonda Lomo"
+     },
+     "concetti": [
+      "dielettrici",
+      "capacità e condensatori",
+      "flusso di un campo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-31/16-l-energia-della-sorgente.md",
+     "titolo": "L'energia della sorgente",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1236,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "sorgente",
+      "conto",
+      "batteria",
+      "super",
+      "serbatoio",
+      "celle",
+      "villaggio",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Sorgente Rinter"
+     },
+     "concetti": [
+      "energia nel campo elettrico",
+      "capacità e condensatori",
+      "dielettrici"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-31/17-le-parole-del-campo.md",
+     "titolo": "Le parole del campo",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 983,
+     "autovalutazione": 47,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "gauss",
+      "conduttori",
+      "simmetrie",
+      "gravita",
+      "condensatori",
+      "aria",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "flusso di un campo",
+      "legge di Gauss",
+      "conduttori e gabbia di Faraday",
+      "potere delle punte",
+      "campo di filo, piano e sfera",
+      "legge di Gauss per la gravità",
+      "gravità all'interno dei pianeti",
+      "massa e struttura dei pianeti",
+      "capacità e condensatori",
+      "energia nel campo elettrico",
+      "dielettrici",
+      "circuito elettrico globale"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-31/18-problemi.md",
+     "titolo": "Problemi di legge di Gauss su F-31",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 772,
+     "autovalutazione": 553,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "flusso di un campo",
+      "legge di Gauss",
+      "conduttori e gabbia di Faraday",
+      "potere delle punte",
+      "campo di filo, piano e sfera",
+      "legge di Gauss per la gravità",
+      "gravità all'interno dei pianeti",
+      "massa e struttura dei pianeti",
+      "capacità e condensatori",
+      "energia nel campo elettrico",
+      "dielettrici",
+      "circuito elettrico globale"
      ]
     }
    ]

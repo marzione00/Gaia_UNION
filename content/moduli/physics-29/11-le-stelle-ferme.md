@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## La scena {#scena}
 
-Il masso di Terza è un blocco di roccia grande come una casa, posato da un antico impatto sulla piana a nord della base di {{colonia}}. La sua cima piatta è un punto d'osservazione amato da chi lavora alla base. Ludovica Ferrandi vi accompagna Ettore Valsecchi in una notte senza lune, con le tute e i caschi, per la sua prima osservazione a occhio nudo lontano dalle luci dei moduli. Si sdraiano sulla roccia fredda e guardano il cielo nero, pieno di stelle.
+Il masso di Terza è un blocco di roccia grande come una casa, posato da un antico impatto sulla piana a nord di {{colonia}}. La sua cima piatta è un punto d'osservazione amato da chi lavora alla base. Ludovica Ferrandi vi accompagna Ettore Valsecchi in una notte senza lune, con le tute e i caschi, per la sua prima osservazione a occhio nudo lontano dalle luci dei moduli. Si sdraiano sulla roccia fredda e guardano il cielo nero, pieno di stelle.
 
 ## Il dialogo {#dialogo}
 

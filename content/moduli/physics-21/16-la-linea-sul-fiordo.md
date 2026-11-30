@@ -12,7 +12,7 @@ c-el: 2*38000/(15*ln(2*15/0.01))
 ---
 ## La proposta {#proposta}
 
-La colonia {{colonia}} vuole portare l'elettricità della sua nuova centrale idroelettrica, costruita su un torrente dell'altra riva, fino ai moduli. Il tracciato più breve attraversa il fiordo con una campata lunga, appoggiata a due tralicci sulle scogliere, e poi corre per tre chilometri lungo il margine della foresta in cui gli artigiani del villaggio di {{villaggio}} raccolgono le resine. Akosua Boateng ha preparato il progetto, e la colonia ha deciso di presentarlo nella casa comune del villaggio prima di qualunque decisione. La riva e la foresta sono del villaggio prima che di chiunque altro, e chi vive lì ha diritto di parola su ciò che vi si costruisce.
+La colonia {{colonia}} vuole portare l'elettricità della sua nuova centrale idroelettrica, costruita su un torrente dell'altra riva, fino ai moduli. Il tracciato più breve attraversa il fiordo con una campata lunga, appoggiata a due tralicci sulle scogliere, e poi corre per tre chilometri lungo il margine della foresta in cui gli artigiani del {{villaggio}} raccolgono le resine. Akosua Boateng ha preparato il progetto, e la colonia ha deciso di presentarlo nella casa comune del villaggio prima di qualunque decisione. La riva e la foresta sono del villaggio prima che di chiunque altro, e chi vive lì ha diritto di parola su ciò che vi si costruisce.
 
 Nella sala ci sono una ventina di persone. Oruma, l'artigiana che lavora le resine e che più di tutti conosce la foresta, siede accanto ad Akosua e le chiede di spiegare con semplicità che cosa farà quella linea, e che cosa potrebbe fare di male.
 

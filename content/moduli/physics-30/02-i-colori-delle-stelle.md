@@ -13,7 +13,7 @@ c-pp: 2.898e-3/T*1e6
 ---
 ## Due stelle e due filtri {#filtri}
 
-L'osservatorio di Oradu fu costruito dalla prima spedizione su un'altura a nord del borgo di {{colonia}}, e la sua cupola è crollata in parte sotto il peso del ghiaccio. Il piccolo telescopio, protetto da un telo, funziona ancora, e Maddalena Ruspoli vi porta Samuele Vianello in una notte limpida. Puntano una stella arancione, brillante, e la osservano con un fotometro attraverso due filtri, uno blu e uno giallo-verde. La stella è più luminosa nel giallo-verde. Poi puntano la stella del pianeta riflessa su uno schermo, con un filtro molto scuro: è più luminosa nel blu. Maddalena dice a Samuele che quel rapporto fra due colori è un termometro, e che con esso si misura la temperatura di stelle che nessuno potrà mai toccare.
+L'osservatorio di Oradu fu costruito dalla prima spedizione su un'altura a nord di {{colonia}}, e la sua cupola è crollata in parte sotto il peso del ghiaccio. Il piccolo telescopio, protetto da un telo, funziona ancora, e Maddalena Ruspoli vi porta Samuele Vianello in una notte limpida. Puntano una stella arancione, brillante, e la osservano con un fotometro attraverso due filtri, uno blu e uno giallo-verde. La stella è più luminosa nel giallo-verde. Poi puntano la stella del pianeta riflessa su uno schermo, con un filtro molto scuro: è più luminosa nel blu. Maddalena dice a Samuele che quel rapporto fra due colori è un termometro, e che con esso si misura la temperatura di stelle che nessuno potrà mai toccare.
 
 ## Lo spettro di un corpo nero {#spettro}
 

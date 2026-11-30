@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragra
 ---
 ## La scena {#scena}
 
-A mezza giornata di rover dal borgo di {{colonia}} si apre una spaccatura nella roccia scura, foderata di cristalli grandi come una mano: sono i cristalli di Corgi. Le loro facce sono velate da uno strato trasparente sottilissimo, di origine ancora discussa, e alla luce delle lampade dei caschi si accendono di blu, di verde e di viola. Marisol Quintero, che progetta i rivestimenti delle visiere e delle finestre della colonia, ci accompagna Nicolò Arena durante la notte, quando la luce della stella non abbaglia e si vede solo il fascio delle lampade.
+A mezza giornata di rover da {{colonia}} si apre una spaccatura nella roccia scura, foderata di cristalli grandi come una mano: sono i cristalli di Corgi. Le loro facce sono velate da uno strato trasparente sottilissimo, di origine ancora discussa, e alla luce delle lampade dei caschi si accendono di blu, di verde e di viola. Marisol Quintero, che progetta i rivestimenti delle visiere e delle finestre della colonia, ci accompagna Nicolò Arena durante la notte, quando la luce della stella non abbaglia e si vede solo il fascio delle lampade.
 
 ## Il dialogo {#dialogo}
 

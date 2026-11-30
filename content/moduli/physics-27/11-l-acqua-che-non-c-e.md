@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Specchi, lenti e telescopi», paragrafi 
 ---
 ## La scena {#scena}
 
-La spiaggia del villaggio di {{villaggio}} è una lunga striscia di sabbia chiara fra la laguna e il mare aperto. Eitan Mizrahi ci arriva nel primo pomeriggio con la barca della colonia, per consegnare a Lieva, una pescatrice del villaggio, le reti riparate nel laboratorio del porto. La stella è alta, la sabbia scotta, e mentre aspettano che la marea salga Lieva indica a Eitan un punto lontano della spiaggia, dove la sabbia sembra coperta da una pozza d'acqua azzurra che tremola.
+La spiaggia del {{villaggio}} è una lunga striscia di sabbia chiara fra la laguna e il mare aperto. Eitan Mizrahi ci arriva nel primo pomeriggio con la barca della colonia, per consegnare a Lieva, una pescatrice del villaggio, le reti riparate nel laboratorio del porto. La stella è alta, la sabbia scotta, e mentre aspettano che la marea salga Lieva indica a Eitan un punto lontano della spiaggia, dove la sabbia sembra coperta da una pozza d'acqua azzurra che tremola.
 
 ## Il dialogo {#dialogo}
 

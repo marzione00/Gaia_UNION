@@ -13,7 +13,7 @@ c-dd: a*1.496e11/1e11
 ---
 ## Il registro del fotometro {#registro}
 
-Al campo della prima spedizione, accanto ai moduli abitativi ormai coperti di brina, la squadra del borgo di {{colonia}} ha recuperato il registro di Ottavio Brambati, il fisico della spedizione. Brambati aveva montato un fotometro su piccoli razzi sonda che salivano fino a trenta chilometri di quota, sopra quasi tutta l'atmosfera del pianeta, e aveva misurato la luce della stella attraverso sei filtri stretti, scelti lontano dalle righe più intense dell'idrogeno. Le sue misure danno, per ogni filtro, la potenza che arriva su un metro quadrato per ogni nanometro di lunghezza d'onda. Maddalena Ruspoli le consegna a Samuele Vianello con una domanda: quanto è calda la stella, e quanto è grande?
+Al campo della prima spedizione, accanto ai moduli abitativi ormai coperti di brina, la squadra di {{colonia}} ha recuperato il registro di Ottavio Brambati, il fisico della spedizione. Brambati aveva montato un fotometro su piccoli razzi sonda che salivano fino a trenta chilometri di quota, sopra quasi tutta l'atmosfera del pianeta, e aveva misurato la luce della stella attraverso sei filtri stretti, scelti lontano dalle righe più intense dell'idrogeno. Le sue misure danno, per ogni filtro, la potenza che arriva su un metro quadrato per ogni nanometro di lunghezza d'onda. Maddalena Ruspoli le consegna a Samuele Vianello con una domanda: quanto è calda la stella, e quanto è grande?
 
 ## I dati {#dati}
 

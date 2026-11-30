@@ -14,7 +14,7 @@ c-ab: 100*(1-albedo)
 ---
 ## Il cratere di Alton {#cratere}
 
-Il cratere di Alton è una conca larga un chilometro e profonda un centinaio di metri, a mezz'ora di rover dal borgo di {{colonia}}, aperta da un meteorite molto tempo fa. Aurelio Brambilla vi porta Nicolò Arena con un termometro a infrarossi e un taccuino. La colonia vuole costruire un nuovo laboratorio centrale per l'interferometro, quello in cui la luce dei telescopi viene ricombinata, e uno dei siti proposti è il fondo del cratere. Aurelio chiede a Nicolò di stimare quanto debba stare fermo il laboratorio perché le frange restino stabili.
+Il cratere di Alton è una conca larga un chilometro e profonda un centinaio di metri, a mezz'ora di rover da {{colonia}}, aperta da un meteorite molto tempo fa. Aurelio Brambilla vi porta Nicolò Arena con un termometro a infrarossi e un taccuino. La colonia vuole costruire un nuovo laboratorio centrale per l'interferometro, quello in cui la luce dei telescopi viene ricombinata, e uno dei siti proposti è il fondo del cratere. Aurelio chiede a Nicolò di stimare quanto debba stare fermo il laboratorio perché le frange restino stabili.
 
 ## Il suolo senza aria {#suolo}
 

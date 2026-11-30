@@ -14,7 +14,7 @@ c-dx: 1/sqrt(nph*1e15)*1.064e-6/(4*pi)*1e15
 ---
 ## Le gallerie di Marsol {#gallerie}
 
-La miniera di Marsol fu chiusa quando il filone si esaurì, e le sue gallerie profonde, scavate nella roccia compatta, sono il luogo più silenzioso intorno al borgo di {{colonia}}. I primi coloni vi installarono un interferometro con un braccio di cento metri, per misurare le deformazioni della roccia prodotte dalle maree della stella e della luna. Lo strumento funzionò, ma i suoi registri sono anche un catalogo dei modi in cui un interferometro smette di funzionare. Questo modulo li ripercorre, perché i limiti delle frange spiegano molto delle scelte fatte negli strumenti più grandi.
+La miniera di Marsol fu chiusa quando il filone si esaurì, e le sue gallerie profonde, scavate nella roccia compatta, sono il luogo più silenzioso intorno a {{colonia}}. I primi coloni vi installarono un interferometro con un braccio di cento metri, per misurare le deformazioni della roccia prodotte dalle maree della stella e della luna. Lo strumento funzionò, ma i suoi registri sono anche un catalogo dei modi in cui un interferometro smette di funzionare. Questo modulo li ripercorre, perché i limiti delle frange spiegano molto delle scelte fatte negli strumenti più grandi.
 
 ## Il primo limite: la coerenza {#coerenza}
 

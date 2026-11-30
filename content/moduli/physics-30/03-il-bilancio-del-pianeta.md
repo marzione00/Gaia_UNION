@@ -21,7 +21,7 @@ c-qs: 5.67e-8*T^4
 ---
 ## I due radiometri {#radiometri}
 
-La stazione di Rari sorge su un dosso di roccia fra il borgo di {{colonia}} e la distesa di ghiaccio, ed è il punto in cui il pianeta tiene la contabilità della sua energia. Sul tetto due radiometri lavorano giorno e notte: uno guarda verso l'alto e misura la radiazione che arriva dalla stella e dal cielo, l'altro guarda verso il basso e misura quella che il ghiaccio riflette ed emette. Elin Gustafsson vi porta Samuele Vianello per mostrargli i registri di un anno intero. Prima di guardarli, gli propone di prevedere i numeri con tre leggi.
+La stazione di Rari sorge su un dosso di roccia fra {{colonia}} e la distesa di ghiaccio, ed è il punto in cui il pianeta tiene la contabilità della sua energia. Sul tetto due radiometri lavorano giorno e notte: uno guarda verso l'alto e misura la radiazione che arriva dalla stella e dal cielo, l'altro guarda verso il basso e misura quella che il ghiaccio riflette ed emette. Elin Gustafsson vi porta Samuele Vianello per mostrargli i registri di un anno intero. Prima di guardarli, gli propone di prevedere i numeri con tre leggi.
 
 ## La potenza di una stella {#potenza}
 

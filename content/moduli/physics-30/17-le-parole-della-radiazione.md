@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Radiazione termica e luce delle stelle»
 ---
 ## Come sono ordinate le voci {#ordine}
 
-Le voci seguono il percorso dei moduli del pianeta: il calore che viaggia come radiazione, il corpo nero e le sue leggi, le stelle, i pianeti e gli strumenti che misurano la radiazione. Elin Gustafsson le ha raccolte per i nuovi tecnici del borgo di {{colonia}}, che prima di lavorare sulle cupole devono saper spiegare perché una parete lucida resta calda e una parete nera si raffredda.
+Le voci seguono il percorso dei moduli del pianeta: il calore che viaggia come radiazione, il corpo nero e le sue leggi, le stelle, i pianeti e gli strumenti che misurano la radiazione. Elin Gustafsson le ha raccolte per i nuovi tecnici di {{colonia}}, che prima di lavorare sulle cupole devono saper spiegare perché una parete lucida resta calda e una parete nera si raffredda.
 
 ## Il calore che viaggia {#viaggia}
 

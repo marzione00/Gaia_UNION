@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## La rete della lanterna {#rete}
 
-Il faro di Vara fu costruito dalla prima spedizione per guidare le navette verso la pista d'atterraggio, e abbandonato quando la base di {{colonia}} costruì un sistema di radiofari. La lanterna in cima alla torre è ancora protetta da una rete metallica a maglie fitte, contro le schegge dei meteoriti. Ettore Valsecchi accende dietro la rete una piccola lampada bianca e si allontana di qualche metro. Attraverso la rete la lampada appare circondata da una croce di macchie colorate, con il viola verso il centro e il rosso verso l'esterno, che si ripetono sempre più deboli lungo le due direzioni dei fili. Ludovica Ferrandi gli dice che sta guardando un reticolo, e che la storia di quella croce comincia nel Seicento, in una stanza buia di Bologna.
+Il faro di Vara fu costruito dalla prima spedizione per guidare le navette verso la pista d'atterraggio, e abbandonato quando {{colonia}} costruì un sistema di radiofari. La lanterna in cima alla torre è ancora protetta da una rete metallica a maglie fitte, contro le schegge dei meteoriti. Ettore Valsecchi accende dietro la rete una piccola lampada bianca e si allontana di qualche metro. Attraverso la rete la lampada appare circondata da una croce di macchie colorate, con il viola verso il centro e il rosso verso l'esterno, che si ripetono sempre più deboli lungo le due direzioni dei fili. Ludovica Ferrandi gli dice che sta guardando un reticolo, e che la storia di quella croce comincia nel Seicento, in una stanza buia di Bologna.
 
 ## Grimaldi e la luce che si spezza {#grimaldi}
 

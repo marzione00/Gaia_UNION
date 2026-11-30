@@ -13,7 +13,7 @@ c-pg: 5.67e-8*T^4
 ---
 ## La mappa del calore {#mappa}
 
-Nella sala tecnica del borgo di {{colonia}}, Elin Gustafsson mostra a Samuele Vianello lo schermo collegato alle termocamere montate sulle torri. È notte, e fuori la temperatura del ghiaccio è scesa sotto i sessanta gradi sotto zero. Sullo schermo le cupole appaiono come macchie colorate: le pareti spesse e isolate sono quasi del colore del ghiaccio, mentre le finestre, i portelli e le giunture brillano di un giallo vivo. Samuele chiede che cosa vedano le termocamere, visto che fuori è buio. Elin risponde che vedono il calore che se ne va, sotto forma di luce invisibile, e che il suo lavoro consiste nel fare in modo che ne vada via il meno possibile.
+Nella sala tecnica di {{colonia}}, Elin Gustafsson mostra a Samuele Vianello lo schermo collegato alle termocamere montate sulle torri. È notte, e fuori la temperatura del ghiaccio è scesa sotto i sessanta gradi sotto zero. Sullo schermo le cupole appaiono come macchie colorate: le pareti spesse e isolate sono quasi del colore del ghiaccio, mentre le finestre, i portelli e le giunture brillano di un giallo vivo. Samuele chiede che cosa vedano le termocamere, visto che fuori è buio. Elin risponde che vedono il calore che se ne va, sotto forma di luce invisibile, e che il suo lavoro consiste nel fare in modo che ne vada via il meno possibile.
 
 ## Tre strade per il calore {#strade}
 

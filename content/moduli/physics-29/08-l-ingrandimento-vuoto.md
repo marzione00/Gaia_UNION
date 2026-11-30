@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## Il cannocchiale del relitto {#cannocchiale}
 
-Il relitto di Risol è una navetta da trasporto della prima spedizione, atterrata male e abbandonata su un pendio a qualche ora dalla base di {{colonia}}. Nella cabina di pilotaggio è rimasto un cannocchiale di bordo, con un obiettivo di sessanta millimetri e un oculare a zoom che va da venti a trecento ingrandimenti. Ettore Valsecchi lo punta sulla più grande delle due lune, bassa sull'orizzonte, e gira lo zoom fino al massimo, convinto di scoprire crateri che a venti ingrandimenti non si vedono. A trecento ingrandimenti la luna riempie il campo, ma l'immagine è pallida e impastata, e i crateri che vedeva a cento ingrandimenti sono diventati macchie dai contorni molli. Ludovica Ferrandi, che lo accompagna, gli dice che ha appena incontrato l'ingrandimento vuoto.
+Il relitto di Risol è una navetta da trasporto della prima spedizione, atterrata male e abbandonata su un pendio a qualche ora da {{colonia}}. Nella cabina di pilotaggio è rimasto un cannocchiale di bordo, con un obiettivo di sessanta millimetri e un oculare a zoom che va da venti a trecento ingrandimenti. Ettore Valsecchi lo punta sulla più grande delle due lune, bassa sull'orizzonte, e gira lo zoom fino al massimo, convinto di scoprire crateri che a venti ingrandimenti non si vedono. A trecento ingrandimenti la luna riempie il campo, ma l'immagine è pallida e impastata, e i crateri che vedeva a cento ingrandimenti sono diventati macchie dai contorni molli. Ludovica Ferrandi, che lo accompagna, gli dice che ha appena incontrato l'ingrandimento vuoto.
 
 ## L'errore {#errore}
 

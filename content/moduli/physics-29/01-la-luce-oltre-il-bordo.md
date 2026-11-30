@@ -12,7 +12,7 @@ c-fe: 2*2*633e-9/1e-4*100
 ---
 ## La macchia sulla parete {#macchia}
 
-Nell'aula della base di {{colonia}}, un modulo sepolto sotto la regolite e senza finestre, Ludovica Ferrandi spegne le luci e consegna a Ettore Valsecchi un puntatore laser rosso, due lamette da barba e un portaoggetti di vetro. Ettore incolla le lamette sul vetro con i filetti affacciati, lasciando fra loro una fessura sottile, e punta il laser attraverso la fessura verso la parete, a due metri. Si aspetta di vedere sulla parete una riga rossa, sottile come la fessura. Vede invece una macchia allungata, larga due o tre centimetri, perpendicolare alla fessura e affiancata da macchie più deboli, separate da bande scure. Quando stringe le lamette, la macchia si allarga. Ludovica gli dice che sta guardando la diffrazione, il fenomeno che fissa il limite di nitidezza di ogni telescopio della base.
+Nell'aula di {{colonia}}, un modulo sepolto sotto la regolite e senza finestre, Ludovica Ferrandi spegne le luci e consegna a Ettore Valsecchi un puntatore laser rosso, due lamette da barba e un portaoggetti di vetro. Ettore incolla le lamette sul vetro con i filetti affacciati, lasciando fra loro una fessura sottile, e punta il laser attraverso la fessura verso la parete, a due metri. Si aspetta di vedere sulla parete una riga rossa, sottile come la fessura. Vede invece una macchia allungata, larga due o tre centimetri, perpendicolare alla fessura e affiancata da macchie più deboli, separate da bande scure. Quando stringe le lamette, la macchia si allarga. Ludovica gli dice che sta guardando la diffrazione, il fenomeno che fissa il limite di nitidezza di ogni telescopio della base.
 
 ## Un'onda che si apre {#onda}
 

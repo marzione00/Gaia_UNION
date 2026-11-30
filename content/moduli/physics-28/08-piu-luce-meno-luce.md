@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragra
 ---
 ## Il telemetro del relitto {#telemetro}
 
-Il relitto di Marten è una navetta da trasporto che, anni fa, atterrò male in una piana di sassi a poche ore dal borgo di {{colonia}}. Marisol Quintero ci porta Nicolò Arena per smontare il telemetro laser del muso, che contiene un piccolo interferometro e alcuni specchi utili al laboratorio. Mentre lavorano, Marisol propone a Nicolò una domanda. Su uno schermo, un punto è illuminato da una fenditura con una certa intensità. Si apre una seconda fenditura accanto alla prima, illuminata dallo stesso laser. Quel punto diventa più luminoso o meno luminoso? Nicolò risponde senza esitare: più luminoso, perché arriva più luce.
+Il relitto di Marten è una navetta da trasporto che, anni fa, atterrò male in una piana di sassi a poche ore da {{colonia}}. Marisol Quintero ci porta Nicolò Arena per smontare il telemetro laser del muso, che contiene un piccolo interferometro e alcuni specchi utili al laboratorio. Mentre lavorano, Marisol propone a Nicolò una domanda. Su uno schermo, un punto è illuminato da una fenditura con una certa intensità. Si apre una seconda fenditura accanto alla prima, illuminata dallo stesso laser. Quel punto diventa più luminoso o meno luminoso? Nicolò risponde senza esitare: più luminoso, perché arriva più luce.
 
 ## L'errore {#errore}
 

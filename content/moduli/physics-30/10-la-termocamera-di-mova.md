@@ -12,7 +12,7 @@ c-tc: Tc
 ---
 ## L'occhio sul campo dei geyser {#occhio}
 
-L'avamposto di Mova sorge su uno sperone di roccia sopra un campo di ghiaccio punteggiato di bocche scure, a mezza giornata di rover dal borgo di {{colonia}}. In primavera, da quelle bocche escono getti improvvisi di gas e di polvere, alti decine di metri, e l'avamposto li sorveglia per proteggere le squadre che lavorano sul ghiaccio. Lo strumento principale è una termocamera, una scatola poco più grande di una mano montata su un treppiede orientabile. Elin Gustafsson mostra a Samuele Vianello lo schermo: il ghiaccio, a una ventina di gradi sotto la temperatura media del pianeta, che è di circa {{tc|0}} gradi, è blu scuro; le bocche dei geyser, dove la polvere scura si scalda alla luce della stella, sono macchie arancioni.
+L'avamposto di Mova sorge su uno sperone di roccia sopra un campo di ghiaccio punteggiato di bocche scure, a mezza giornata di rover da {{colonia}}. In primavera, da quelle bocche escono getti improvvisi di gas e di polvere, alti decine di metri, e l'avamposto li sorveglia per proteggere le squadre che lavorano sul ghiaccio. Lo strumento principale è una termocamera, una scatola poco più grande di una mano montata su un treppiede orientabile. Elin Gustafsson mostra a Samuele Vianello lo schermo: il ghiaccio, a una ventina di gradi sotto la temperatura media del pianeta, che è di circa {{tc|0}} gradi, è blu scuro; le bocche dei geyser, dove la polvere scura si scalda alla luce della stella, sono macchie arancioni.
 
 ## Una luce invisibile {#luce}
 

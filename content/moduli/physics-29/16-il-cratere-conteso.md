@@ -12,7 +12,7 @@ c-gr: gRel
 ---
 ## Le due proposte {#proposte}
 
-La miniera di Vaver estrae dal suolo i metalli per i moduli della base di {{colonia}}, e produce ogni anno migliaia di tonnellate di roccia frantumata da sistemare da qualche parte. Severino Calzavara, che la dirige, propone di riversarla nel cratere di Gisil, una conca larga tre chilometri e poco profonda, a qualche chilometro dalla miniera. Ludovica Ferrandi e Iñaki Echeverría hanno presentato una proposta opposta: riservare il cratere a un radiotelescopio, con un'antenna di un chilometro posata sul suo fondo, come quelle che sulla Terra sono state costruite dentro conche naturali. Il consiglio si riunisce nella sala della miniera e chiede a ciascuna parte di portare numeri.
+La miniera di Vaver estrae dal suolo i metalli per i moduli di {{colonia}}, e produce ogni anno migliaia di tonnellate di roccia frantumata da sistemare da qualche parte. Severino Calzavara, che la dirige, propone di riversarla nel cratere di Gisil, una conca larga tre chilometri e poco profonda, a qualche chilometro dalla miniera. Ludovica Ferrandi e Iñaki Echeverría hanno presentato una proposta opposta: riservare il cratere a un radiotelescopio, con un'antenna di un chilometro posata sul suo fondo, come quelle che sulla Terra sono state costruite dentro conche naturali. Il consiglio si riunisce nella sala della miniera e chiede a ciascuna parte di portare numeri.
 
 ## Perché un'antenna così grande {#grande}
 

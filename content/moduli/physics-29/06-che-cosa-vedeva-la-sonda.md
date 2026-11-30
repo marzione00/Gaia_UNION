@@ -16,7 +16,7 @@ c-tx: 0.67/(sqrt(gm/((R+250)*1000))*R/(R+250))*1e6
 ---
 ## Il cratere di Gisil {#cratere}
 
-Il cratere di Gisil è una conca larga tre chilometri, con un fondo piatto coperto di polvere scura, a qualche ora di rover dalla base di {{colonia}}. I registri della prima spedizione dicono che i suoi rover lo attraversarono più volte, e che le loro ruote lasciarono sul fondo due solchi chiari, distanti un metro e ottanta. Ludovica Ferrandi ed Ettore Valsecchi si fermano sul bordo con una domanda: le immagini della sonda che la spedizione mise in orbita, conservate nell'archivio, sono abbastanza nitide da mostrare quelle tracce? Prima di cercarle fra migliaia di fotografie, conviene stimare se possono esserci.
+Il cratere di Gisil è una conca larga tre chilometri, con un fondo piatto coperto di polvere scura, a qualche ora di rover da {{colonia}}. I registri della prima spedizione dicono che i suoi rover lo attraversarono più volte, e che le loro ruote lasciarono sul fondo due solchi chiari, distanti un metro e ottanta. Ludovica Ferrandi ed Ettore Valsecchi si fermano sul bordo con una domanda: le immagini della sonda che la spedizione mise in orbita, conservate nell'archivio, sono abbastanza nitide da mostrare quelle tracce? Prima di cercarle fra migliaia di fotografie, conviene stimare se possono esserci.
 
 ## Il dettaglio più piccolo {#dettaglio}
 

@@ -15,7 +15,7 @@ c-rl: 4*1*(2*pi/(dayH*3600))/633e-9
 ---
 ## Senza bussola {#bussola}
 
-Sulla piana intorno al borgo di {{colonia}} i rover viaggiano per decine di chilometri fra i telescopi dell'interferometro, la miniera e i campi di pannelli, spesso di notte. Il pianeta non ha un campo magnetico utile per una bussola, e la colonia non ha ancora una rete di satelliti di navigazione. I rover si orientano con un giroscopio a fibra ottica, una scatola grande come un libro che misura le rotazioni del veicolo e, ferma, anche la rotazione del pianeta. Nella stazione di Mois, Galina Petrova li tara prima di ogni stagione, e mostra a Nicolò Arena com'è fatto l'interno.
+Sulla piana intorno a {{colonia}} i rover viaggiano per decine di chilometri fra i telescopi dell'interferometro, la miniera e i campi di pannelli, spesso di notte. Il pianeta non ha un campo magnetico utile per una bussola, e la colonia non ha ancora una rete di satelliti di navigazione. I rover si orientano con un giroscopio a fibra ottica, una scatola grande come un libro che misura le rotazioni del veicolo e, ferma, anche la rotazione del pianeta. Nella stazione di Mois, Galina Petrova li tara prima di ogni stagione, e mostra a Nicolò Arena com'è fatto l'interno.
 
 ## Due fasci nella stessa bobina {#bobina}
 

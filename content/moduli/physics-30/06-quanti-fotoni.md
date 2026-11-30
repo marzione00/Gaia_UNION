@@ -16,7 +16,7 @@ c-uv: flux*1361/(2.70*1.381e-23*7760)*0.045/1e20
 ---
 ## Il giardino del cratere {#giardino}
 
-Il cratere di Fennor è una conca larga mezzo chilometro, a un'ora di rover dal borgo di {{colonia}}, con il fondo coperto da una sabbia scura che di giorno si scalda più del ghiaccio intorno. Lì crescono le piante native più rigogliose che i coloni conoscano: cuscini verdi grandi come un tavolo, fitti e bassi, e arbusti con foglie piccole e coriacee. Tancredi Orsenigo, il botanico del borgo, li studia da anni, e porta Samuele Vianello sul fondo del cratere con una domanda: quanta luce ricevono queste piante, contata in fotoni invece che in watt, cioè nei pacchetti che una molecola di clorofilla assorbe uno per uno?
+Il cratere di Fennor è una conca larga mezzo chilometro, a un'ora di rover da {{colonia}}, con il fondo coperto da una sabbia scura che di giorno si scalda più del ghiaccio intorno. Lì crescono le piante native più rigogliose che i coloni conoscano: cuscini verdi grandi come un tavolo, fitti e bassi, e arbusti con foglie piccole e coriacee. Tancredi Orsenigo, il botanico del borgo, li studia da anni, e porta Samuele Vianello sul fondo del cratere con una domanda: quanta luce ricevono queste piante, contata in fotoni invece che in watt, cioè nei pacchetti che una molecola di clorofilla assorbe uno per uno?
 
 ## L'energia di un fotone medio {#medio}
 

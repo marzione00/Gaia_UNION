@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Radiazione termica e luce delle stelle»
 ---
 ## La foresta di ghiaccio {#foresta}
 
-A qualche ora di rover dal borgo di {{colonia}}, sul bordo della distesa di ghiaccio, si apre un campo di penitenti: migliaia di lame di ghiaccio alte come una persona, strette e appuntite, inclinate tutte nella stessa direzione, separate da solchi profondi. Maddalena Ruspoli vi accompagna Samuele Vianello in una mattina limpida. Da lontano il campo appare più grigio della neve piana che lo circonda, come se fosse coperto di polvere. Da vicino, Samuele vede che le lame sono di ghiaccio pulito, bianchissimo. Maddalena gli spiega che il grigio viene dai solchi, mentre il ghiaccio è pulito: la foresta di lame è una trappola per la luce.
+A qualche ora di rover da {{colonia}}, sul bordo della distesa di ghiaccio, si apre un campo di penitenti: migliaia di lame di ghiaccio alte come una persona, strette e appuntite, inclinate tutte nella stessa direzione, separate da solchi profondi. Maddalena Ruspoli vi accompagna Samuele Vianello in una mattina limpida. Da lontano il campo appare più grigio della neve piana che lo circonda, come se fosse coperto di polvere. Da vicino, Samuele vede che le lame sono di ghiaccio pulito, bianchissimo. Maddalena gli spiega che il grigio viene dai solchi, mentre il ghiaccio è pulito: la foresta di lame è una trappola per la luce.
 
 ## La luce fra le lame {#lame}
 

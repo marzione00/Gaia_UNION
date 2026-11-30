@@ -12,7 +12,7 @@ c-sk: 5.67e-8*150^4
 ---
 ## Le tre notti {#notti}
 
-Le serre di Mover sono lunghe navate pressurizzate, a qualche chilometro dal borgo di {{colonia}}, in cui si coltivano ortaggi terrestri accanto a qualche pianta nativa. Durante una manutenzione, il tetto di una navata fu rifatto con una pellicola plastica nuova, più leggera e più trasparente del vetro, che lasciava passare quasi tutta la luce della stella. Per tre notti limpide di seguito, al mattino, Tancredi Orsenigo trovò le foglie più alte delle piante coperte di brina, alcune annerite dal gelo. I termometri dell'aria, appesi fra le file a un metro e mezzo d'altezza, erano rimasti tutte le notti sopra i quattro gradi. Nelle navate con il vecchio tetto di vetro, alla stessa temperatura dell'aria, nessuna foglia aveva sofferto.
+Le serre di Mover sono lunghe navate pressurizzate, a qualche chilometro da {{colonia}}, in cui si coltivano ortaggi terrestri accanto a qualche pianta nativa. Durante una manutenzione, il tetto di una navata fu rifatto con una pellicola plastica nuova, più leggera e più trasparente del vetro, che lasciava passare quasi tutta la luce della stella. Per tre notti limpide di seguito, al mattino, Tancredi Orsenigo trovò le foglie più alte delle piante coperte di brina, alcune annerite dal gelo. I termometri dell'aria, appesi fra le file a un metro e mezzo d'altezza, erano rimasti tutte le notti sopra i quattro gradi. Nelle navate con il vecchio tetto di vetro, alla stessa temperatura dell'aria, nessuna foglia aveva sofferto.
 
 ## Gli indizi {#indizi}
 

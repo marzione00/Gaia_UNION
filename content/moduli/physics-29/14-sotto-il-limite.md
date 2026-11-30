@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## Il microscopio nelle gallerie {#gallerie}
 
-Quando la miniera di Tova fu chiusa, le sue gallerie più profonde, buie, fredde e lontane dalle vibrazioni, diventarono il deposito dei campioni della base di {{colonia}}. Hedda Nyström vi ha sistemato anche un microscopio ottico, con cui osserva i granelli di minerale prima di analizzarli con i raggi X. Ettore Valsecchi la trova chinata sull'oculare, davanti a un granello di polvere che contiene inclusioni sottilissime. Hedda gli chiede quanto piccolo sia il dettaglio più fine che un microscopio può mostrare, e se esista un modo per vedere oltre.
+Quando la miniera di Tova fu chiusa, le sue gallerie più profonde, buie, fredde e lontane dalle vibrazioni, diventarono il deposito dei campioni di {{colonia}}. Hedda Nyström vi ha sistemato anche un microscopio ottico, con cui osserva i granelli di minerale prima di analizzarli con i raggi X. Ettore Valsecchi la trova chinata sull'oculare, davanti a un granello di polvere che contiene inclusioni sottilissime. Hedda gli chiede quanto piccolo sia il dettaglio più fine che un microscopio può mostrare, e se esista un modo per vedere oltre.
 
 ## Il limite di Abbe {#abbe}
 

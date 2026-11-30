@@ -15,7 +15,7 @@ c-yy: year/365.25
 ---
 ## Il registro della stella {#registro}
 
-Al campo della prima spedizione, in un modulo che fungeva da osservatorio, la base di {{colonia}} ha ritrovato il registro di Corinna Rinaldini, l'astronoma della spedizione. Per più di tre anni terrestri, una notte ogni cinque mesi circa, Rinaldini aveva puntato il piccolo spettrografo della spedizione su una stella lontana, scelta perché si trova quasi esattamente nel piano dell'orbita del pianeta, e ne aveva misurato la velocità radiale confrontando le sue righe con quelle di una lampada di riferimento. Lo scopo era misurare il moto del pianeta stesso. La stella lontana ha una velocità propria costante; il pianeta, girando attorno alla sua stella, ora le corre incontro, ora se ne allontana, e la velocità misurata oscilla con il ritmo dell'anno del pianeta, che dura circa {{yy|2}} anni terrestri.
+Al campo della prima spedizione, in un modulo che fungeva da osservatorio, {{colonia}} ha ritrovato il registro di Corinna Rinaldini, l'astronoma della spedizione. Per più di tre anni terrestri, una notte ogni cinque mesi circa, Rinaldini aveva puntato il piccolo spettrografo della spedizione su una stella lontana, scelta perché si trova quasi esattamente nel piano dell'orbita del pianeta, e ne aveva misurato la velocità radiale confrontando le sue righe con quelle di una lampada di riferimento. Lo scopo era misurare il moto del pianeta stesso. La stella lontana ha una velocità propria costante; il pianeta, girando attorno alla sua stella, ora le corre incontro, ora se ne allontana, e la velocità misurata oscilla con il ritmo dell'anno del pianeta, che dura circa {{yy|2}} anni terrestri.
 
 ## I dati {#dati}
 

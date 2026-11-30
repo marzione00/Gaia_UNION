@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## L'arco di Teros {#arco}
 
-L'arco di Teros è un ponte di roccia alto una ventina di metri, scolpito in milioni di anni dagli sbalzi di temperatura e dagli impatti, a un'ora di rover dalla base di {{colonia}}. Al tramonto la luce della stella passa sotto l'arco e disegna sul suolo una lama luminosa con i bordi netti. Ettore Valsecchi, che ha appena visto la luce del laser allargarsi dopo una fessura, chiede a Ludovica Ferrandi perché la luce che passa sotto l'arco non faccia lo stesso. Ludovica, che è cresciuta su una costa della Terra, risponde con un ricordo: gli archi che il mare scava nelle scogliere, e le onde che entrano nei porti.
+L'arco di Teros è un ponte di roccia alto una ventina di metri, scolpito in milioni di anni dagli sbalzi di temperatura e dagli impatti, a un'ora di rover da {{colonia}}. Al tramonto la luce della stella passa sotto l'arco e disegna sul suolo una lama luminosa con i bordi netti. Ettore Valsecchi, che ha appena visto la luce del laser allargarsi dopo una fessura, chiede a Ludovica Ferrandi perché la luce che passa sotto l'arco non faccia lo stesso. Ludovica, che è cresciuta su una costa della Terra, risponde con un ricordo: gli archi che il mare scava nelle scogliere, e le onde che entrano nei porti.
 
 ## Le onde del porto {#porto}
 

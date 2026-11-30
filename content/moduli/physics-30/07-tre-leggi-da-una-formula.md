@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Radiazione termica e luce delle stelle»
 ---
 ## Il quaderno sul monolite {#quaderno}
 
-Il monolite di Fenos è una torre di roccia nera che spunta dalla distesa di ghiaccio a qualche ora dal borgo di {{colonia}}, e i coloni lo usano come riparo durante le traversate. Maddalena Ruspoli e Samuele Vianello vi aspettano che passi una raffica di vento carica di brina, e Maddalena apre il quaderno. Gli propone un esercizio che lei considera il più bello della fisica del Novecento: ricavare da una formula sola le tre leggi della radiazione termica che si usano ogni giorno.
+Il monolite di Fenos è una torre di roccia nera che spunta dalla distesa di ghiaccio a qualche ora da {{colonia}}, e i coloni lo usano come riparo durante le traversate. Maddalena Ruspoli e Samuele Vianello vi aspettano che passi una raffica di vento carica di brina, e Maddalena apre il quaderno. Gli propone un esercizio che lei considera il più bello della fisica del Novecento: ricavare da una formula sola le tre leggi della radiazione termica che si usano ogni giorno.
 
 ## La formula di partenza {#partenza}
 

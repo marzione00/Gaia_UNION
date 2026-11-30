@@ -12,7 +12,7 @@ c-hpa: pPa/100
 ---
 ## La scena {#scena}
 
-Il campo dei ragni di Ulda è una pianura di terreno scuro, a un giorno di rover dal borgo di {{colonia}}, che d'inverno scompare sotto uno strato di ghiaccio di anidride carbonica spesso quasi un metro. In primavera il ghiaccio si assottiglia, e sul suolo compaiono disegni strani: canali sottili che partono da un punto e si ramificano come le zampe di un ragno, larghi decine di metri. Sopra il ghiaccio rimasto, ventagli di polvere scura indicano la direzione del vento. Tancredi Orsenigo vi accompagna Samuele Vianello per raccogliere campioni di polvere, e mentre aspettano che il rover si raffreddi, Samuele gli chiede chi abbia disegnato i ragni.
+Il campo dei ragni di Ulda è una pianura di terreno scuro, a un giorno di rover da {{colonia}}, che d'inverno scompare sotto uno strato di ghiaccio di anidride carbonica spesso quasi un metro. In primavera il ghiaccio si assottiglia, e sul suolo compaiono disegni strani: canali sottili che partono da un punto e si ramificano come le zampe di un ragno, larghi decine di metri. Sopra il ghiaccio rimasto, ventagli di polvere scura indicano la direzione del vento. Tancredi Orsenigo vi accompagna Samuele Vianello per raccogliere campioni di polvere, e mentre aspettano che il rover si raffreddi, Samuele gli chiede chi abbia disegnato i ragni.
 
 ## Il dialogo {#dialogo}
 

@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## Le rovine di Mardu {#rovine}
 
-L'osservatorio di Mardu fu costruito dalla prima spedizione su un'altura a qualche ora di rover dalla base di {{colonia}}, e abbandonato quando la base costruì telescopi più grandi. La cupola è sfondata da un vecchio impatto, ma il telescopio, un riflettore di quaranta centimetri, funziona ancora. Ludovica Ferrandi vi porta Ettore Valsecchi in una notte senza lune, per osservare una coppia di stelle che a occhio nudo sembra una stella sola. Al telescopio, con un filtro rosso, Ettore vede una macchia allungata, come un'arachide. Con un filtro blu vede due puntini distinti, ciascuno circondato da un anello sottile. Ludovica gli chiede di spiegare perché il colore del filtro cambia ciò che il telescopio riesce a separare.
+L'osservatorio di Mardu fu costruito dalla prima spedizione su un'altura a qualche ora di rover da {{colonia}}, e abbandonato quando la base costruì telescopi più grandi. La cupola è sfondata da un vecchio impatto, ma il telescopio, un riflettore di quaranta centimetri, funziona ancora. Ludovica Ferrandi vi porta Ettore Valsecchi in una notte senza lune, per osservare una coppia di stelle che a occhio nudo sembra una stella sola. Al telescopio, con un filtro rosso, Ettore vede una macchia allungata, come un'arachide. Con un filtro blu vede due puntini distinti, ciascuno circondato da un anello sottile. Ludovica gli chiede di spiegare perché il colore del filtro cambia ciò che il telescopio riesce a separare.
 
 ## L'immagine di una stella {#airy}
 

@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## I resti di Caver {#resti}
 
-La sonda di Caver è la stessa che la prima spedizione mise in orbita per fotografare il pianeta, e che anni dopo, esaurito il propellente, cadde su una piana a qualche ora dalla base di {{colonia}}. I suoi resti sono sparsi su qualche centinaio di metri; la fotocamera, protetta da un involucro robusto, è quasi intatta. Ettore Valsecchi, che con Ludovica Ferrandi ha già stimato che cosa la sonda poteva vedere del cratere di Gisil, ne studia ora il cuore: il sensore, una griglia di milioni di pixel, ciascuno dei quali registrava sul suolo un quadrato di quaranta centimetri di lato. Il telescopio della sonda distingueva dettagli più fini. Che cosa si perdeva fra un pixel e l'altro?
+La sonda di Caver è la stessa che la prima spedizione mise in orbita per fotografare il pianeta, e che anni dopo, esaurito il propellente, cadde su una piana a qualche ora da {{colonia}}. I suoi resti sono sparsi su qualche centinaio di metri; la fotocamera, protetta da un involucro robusto, è quasi intatta. Ettore Valsecchi, che con Ludovica Ferrandi ha già stimato che cosa la sonda poteva vedere del cratere di Gisil, ne studia ora il cuore: il sensore, una griglia di milioni di pixel, ciascuno dei quali registrava sul suolo un quadrato di quaranta centimetri di lato. Il telescopio della sonda distingueva dettagli più fini. Che cosa si perdeva fra un pixel e l'altro?
 
 ## Il teorema del campionamento {#teorema}
 

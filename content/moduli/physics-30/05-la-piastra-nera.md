@@ -12,7 +12,7 @@ c-ss: flux*1361
 ---
 ## Il capannone di Arca {#capannone}
 
-Le serre di Arca furono abbandonate quando il borgo di {{colonia}} costruì serre nuove più vicine alle cupole. Il loro capannone ha ancora un tetto apribile, e Maddalena Ruspoli lo ha scelto per un esperimento semplice con Samuele Vianello: misurare con una piastra, un termometro e un cronometro quanta energia la stella manda su un metro quadrato di suolo, e da questo risalire alla potenza della stella intera. La piastra è un quadrato di alluminio di dieci centimetri di lato e tre millimetri di spessore, con una massa di 0,10 chilogrammi, verniciato di nero opaco su una faccia. Sul retro è incollato un sensore di temperatura, e il retro e i bordi sono coperti da uno strato di schiuma isolante.
+Le serre di Arca furono abbandonate quando {{colonia}} costruì serre nuove più vicine alle cupole. Il loro capannone ha ancora un tetto apribile, e Maddalena Ruspoli lo ha scelto per un esperimento semplice con Samuele Vianello: misurare con una piastra, un termometro e un cronometro quanta energia la stella manda su un metro quadrato di suolo, e da questo risalire alla potenza della stella intera. La piastra è un quadrato di alluminio di dieci centimetri di lato e tre millimetri di spessore, con una massa di 0,10 chilogrammi, verniciato di nero opaco su una faccia. Sul retro è incollato un sensore di temperatura, e il retro e i bordi sono coperti da uno strato di schiuma isolante.
 
 ## Il procedimento {#procedimento}
 

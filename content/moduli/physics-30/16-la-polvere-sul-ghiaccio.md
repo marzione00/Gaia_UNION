@@ -15,7 +15,7 @@ c-suby: flux*1361/4*0.25*0.1*dayH*3600/2.83e6*year*24/dayH/900*100
 ---
 ## La macchia scura {#macchia}
 
-La miniera di Solto estrae dal fondo di una valle i minerali da cui il borgo di {{colonia}} ricava metalli e fertilizzanti per le serre. Il materiale estratto viene frantumato all'aperto, e il vento porta la polvere più fine verso la distesa di ghiaccio a valle. In tre anni, sulla distesa si è allargata una macchia grigia lunga qualche chilometro, che arriva fino alla strada di ghiaccio che collega la miniera al borgo e lambisce le fondazioni di due cupole. Elin Gustafsson ha portato al consiglio le misure della stazione di Rari: nella macchia il ghiaccio si è abbassato di qualche decina di centimetri più che altrove, e una delle cupole ha cominciato a inclinarsi. Il consiglio si riunisce nella sala della miniera.
+La miniera di Solto estrae dal fondo di una valle i minerali da cui {{colonia}} ricava metalli e fertilizzanti per le serre. Il materiale estratto viene frantumato all'aperto, e il vento porta la polvere più fine verso la distesa di ghiaccio a valle. In tre anni, sulla distesa si è allargata una macchia grigia lunga qualche chilometro, che arriva fino alla strada di ghiaccio che collega la miniera al borgo e lambisce le fondazioni di due cupole. Elin Gustafsson ha portato al consiglio le misure della stazione di Rari: nella macchia il ghiaccio si è abbassato di qualche decina di centimetri più che altrove, e una delle cupole ha cominciato a inclinarsi. Il consiglio si riunisce nella sala della miniera.
 
 ## Il conto della luce {#conto}
 

@@ -29,7 +29,7 @@ Rispetto ai pannelli solari, la centrale a torre ha un rendimento simile ma un v
 
 ## I riflessi {#riflessi}
 
-Lieva, la pescatrice che rappresenta il villaggio di {{villaggio}} in queste riunioni, pone la prima obiezione. Dalla laguna si vede già la torre di raffreddamento della miniera; una torre con un ricevitore che brilla come una seconda stella, visibile da chilometri, cambierebbe il paesaggio che il villaggio guarda ogni giorno, e i riflessi degli specchi potrebbero abbagliare chi pesca. Sakura conferma che il ricevitore, guardato da lontano, è abbagliante, e che gli specchi in movimento, nelle fasi in cui vengono girati, possono mandare lampi di luce in direzioni impreviste.
+Lieva, la pescatrice che rappresenta il {{villaggio}} in queste riunioni, pone la prima obiezione. Dalla laguna si vede già la torre di raffreddamento della miniera; una torre con un ricevitore che brilla come una seconda stella, visibile da chilometri, cambierebbe il paesaggio che il villaggio guarda ogni giorno, e i riflessi degli specchi potrebbero abbagliare chi pesca. Sakura conferma che il ricevitore, guardato da lontano, è abbagliante, e che gli specchi in movimento, nelle fasi in cui vengono girati, possono mandare lampi di luce in direzioni impreviste.
 
 Il pilota del velivolo della colonia aggiunge che le centrali a torre terrestri hanno avuto segnalazioni di questo tipo da parte dei piloti, e che la pista d'atterraggio della colonia si trova a una decina di chilometri, nella direzione del tramonto.
 

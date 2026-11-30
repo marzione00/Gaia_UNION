@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## La valigia della stazione {#valigia}
 
-La stazione di Arel sorveglia gli impatti dei meteoriti e le temperature del suolo, e in una stanza interna ospita il laboratorio di Hedda Nyström, la mineralogista della base di {{colonia}}. Lo strumento di cui va più fiera è grande come una valigia: un diffrattometro a raggi X, gemello di quelli che i rover portano sui pianeti. Ettore Valsecchi le porta un sacchetto di polvere raccolta sul fondo di un cratere, e Hedda gli mostra come lo strumento riconoscerà i minerali che contiene senza scioglierli né bruciarli.
+La stazione di Arel sorveglia gli impatti dei meteoriti e le temperature del suolo, e in una stanza interna ospita il laboratorio di Hedda Nyström, la mineralogista di {{colonia}}. Lo strumento di cui va più fiera è grande come una valigia: un diffrattometro a raggi X, gemello di quelli che i rover portano sui pianeti. Ettore Valsecchi le porta un sacchetto di polvere raccolta sul fondo di un cratere, e Hedda gli mostra come lo strumento riconoscerà i minerali che contiene senza scioglierli né bruciarli.
 
 ## Perché i raggi X {#raggix}
 

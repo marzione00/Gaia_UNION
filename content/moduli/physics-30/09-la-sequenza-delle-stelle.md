@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Radiazione termica e luce delle stelle»
 ---
 ## L'atlante della lanterna {#atlante}
 
-Il faro di Oraora guidava le navette della prima spedizione verso la riva su cui oggi sorge il borgo di {{colonia}}. È in rovina da anni, ma nella stanza della lanterna, chiuso in una cassa, Samuele Vianello ha trovato un atlante stampato: centinaia di strisce di spettri stellari, ciascuna con una lettera e un numero, dalla O5 alla M8. Maddalena Ruspoli lo sfoglia con lui. Le strisce delle stelle O hanno poche righe deboli; quelle delle A, come la stella del pianeta, righe dell'idrogeno nere e larghe; quelle delle M sono attraversate da bande come i denti di un pettine. Maddalena gli racconta come quell'ordine fu trovato.
+Il faro di Oraora guidava le navette della prima spedizione verso la riva su cui oggi sorge {{colonia}}. È in rovina da anni, ma nella stanza della lanterna, chiuso in una cassa, Samuele Vianello ha trovato un atlante stampato: centinaia di strisce di spettri stellari, ciascuna con una lettera e un numero, dalla O5 alla M8. Maddalena Ruspoli lo sfoglia con lui. Le strisce delle stelle O hanno poche righe deboli; quelle delle A, come la stella del pianeta, righe dell'idrogeno nere e larghe; quelle delle M sono attraversate da bande come i denti di un pettine. Maddalena gli racconta come quell'ordine fu trovato.
 
 ## Le calcolatrici di Harvard {#harvard}
 

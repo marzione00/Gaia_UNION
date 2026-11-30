@@ -12,7 +12,7 @@ c-tm: Tc
 ---
 ## Il registro della sbarra {#registro}
 
-Al campo della prima spedizione, in una cassa sigillata accanto ai moduli abitativi abbandonati, la colonia di {{colonia}} ha ritrovato il registro di laboratorio di Brenno Lunardi, il fisico della spedizione. Una delle sue prime misure riguardava il materiale delle travi dei moduli: Lunardi voleva sapere di quanto si allungassero fra la notte e il giorno, dato che senza atmosfera il suolo del pianeta passa in poche ore da un freddo intenso a un caldo da forno, intorno a una media di circa {{tm|0}} gradi. Tagliò dalla trave una sbarra lunga 200,0 millimetri, la chiuse in una scatola isolata con una resistenza elettrica e un termometro, e la usò come braccio mobile di un interferometro di Michelson.
+Al campo della prima spedizione, in una cassa sigillata accanto ai moduli abitativi abbandonati, la colonia {{colonia}} ha ritrovato il registro di laboratorio di Brenno Lunardi, il fisico della spedizione. Una delle sue prime misure riguardava il materiale delle travi dei moduli: Lunardi voleva sapere di quanto si allungassero fra la notte e il giorno, dato che senza atmosfera il suolo del pianeta passa in poche ore da un freddo intenso a un caldo da forno, intorno a una media di circa {{tm|0}} gradi. Tagliò dalla trave una sbarra lunga 200,0 millimetri, la chiuse in una scatola isolata con una resistenza elettrica e un termometro, e la usò come braccio mobile di un interferometro di Michelson.
 
 ## Il metodo {#metodo}
 

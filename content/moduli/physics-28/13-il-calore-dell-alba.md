@@ -13,7 +13,7 @@ c-wn: flux*1361*0.05
 ---
 ## Le settimane calde {#settimane}
 
-Le serre di Moar sono lunghi tunnel pressurizzati, a qualche chilometro dal borgo di {{colonia}}, con il tetto quasi piano fatto di pannelli di vetro. Il vetro porta un rivestimento a strati che respinge una parte del vicino infrarosso della stella, la parte del suo calore che le piante non usano per crescere. Dopo la sostituzione dei pannelli di un'intera serra, Iselda Corradini, che dirige le coltivazioni, notò un'anomalia ripetuta ogni giorno: nelle due ore dopo l'alba e nelle due ore prima del tramonto la temperatura interna saliva più del previsto, e l'impianto di raffreddamento lavorava al massimo. A metà giornata, con la stella alta e la luce più intensa, tutto tornava nei limiti.
+Le serre di Moar sono lunghi tunnel pressurizzati, a qualche chilometro da {{colonia}}, con il tetto quasi piano fatto di pannelli di vetro. Il vetro porta un rivestimento a strati che respinge una parte del vicino infrarosso della stella, la parte del suo calore che le piante non usano per crescere. Dopo la sostituzione dei pannelli di un'intera serra, Iselda Corradini, che dirige le coltivazioni, notò un'anomalia ripetuta ogni giorno: nelle due ore dopo l'alba e nelle due ore prima del tramonto la temperatura interna saliva più del previsto, e l'impianto di raffreddamento lavorava al massimo. A metà giornata, con la stella alta e la luce più intensa, tutto tornava nei limiti.
 
 ## Le prime ipotesi {#ipotesi}
 

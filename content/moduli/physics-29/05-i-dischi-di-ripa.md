@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## I dischi dell'archivio {#archivio}
 
-Quando la base di {{colonia}} trasferì le coltivazioni in moduli nuovi, le serre di Ripa furono svuotate, e il loro capannone degli attrezzi è diventato un deposito. Fra le casse c'è l'archivio della prima spedizione: centinaia di dischi ottici, CD e DVD su cui erano stati copiati i dati delle prime misure. Molti sono ormai illeggibili, e Ludovica Ferrandi propone a Ettore Valsecchi di usarli in un altro modo. La traccia a spirale su cui sono registrati i dati di un disco ha un passo costante: le spire vicine formano, in ogni piccolo tratto, una serie di solchi paralleli ed equidistanti. Un disco ottico è un reticolo di riflessione.
+Quando {{colonia}} trasferì le coltivazioni in moduli nuovi, le serre di Ripa furono svuotate, e il loro capannone degli attrezzi è diventato un deposito. Fra le casse c'è l'archivio della prima spedizione: centinaia di dischi ottici, CD e DVD su cui erano stati copiati i dati delle prime misure. Molti sono ormai illeggibili, e Ludovica Ferrandi propone a Ettore Valsecchi di usarli in un altro modo. La traccia a spirale su cui sono registrati i dati di un disco ha un passo costante: le spire vicine formano, in ogni piccolo tratto, una serie di solchi paralleli ed equidistanti. Un disco ottico è un reticolo di riflessione.
 
 ## Il montaggio {#montaggio}
 

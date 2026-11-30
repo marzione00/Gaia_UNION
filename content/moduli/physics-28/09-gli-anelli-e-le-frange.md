@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Interferenza e interferometri», paragra
 ---
 ## La lente sul vetro {#lente}
 
-Il faro di Duva sorge in rovina su un'altura a nord del borgo di {{colonia}}, costruito dalla prima spedizione per guidare le navette verso la piana d'atterraggio. Nella lanterna, fra i pezzi di vetro, Aurelio Brambilla trova una lente piano-convessa del vecchio proiettore e la appoggia, dalla parte curva, su una lastra di vetro piana. Illuminata dalla luce della stella, la zona di contatto mostra una serie di anelli concentrici colorati intorno a un punto centrale nero. Aurelio dice a Nicolò Arena che quegli anelli hanno messo in imbarazzo il più grande fisico del Seicento.
+Il faro di Duva sorge in rovina su un'altura a nord di {{colonia}}, costruito dalla prima spedizione per guidare le navette verso la piana d'atterraggio. Nella lanterna, fra i pezzi di vetro, Aurelio Brambilla trova una lente piano-convessa del vecchio proiettore e la appoggia, dalla parte curva, su una lastra di vetro piana. Illuminata dalla luce della stella, la zona di contatto mostra una serie di anelli concentrici colorati intorno a un punto centrale nero. Aurelio dice a Nicolò Arena che quegli anelli hanno messo in imbarazzo il più grande fisico del Seicento.
 
 ## Gli anelli di Newton {#newton}
 

@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Diffrazione e potere risolutivo», parag
 ---
 ## Il quaderno sul monolite {#quaderno}
 
-Il monolite di Gibe è una colonna di roccia nera che si alza isolata sulla piana, a mezza giornata di rover dalla base di {{colonia}}. Iñaki Echeverría vi si ferma con Ettore Valsecchi durante una sosta, e sul quaderno appoggiato alla roccia gli propone di ricavare da sé le due formule che usa ogni giorno: la figura di una fenditura e le righe di un reticolo. Lo strumento è uno solo, la somma di onde rappresentate come frecce.
+Il monolite di Gibe è una colonna di roccia nera che si alza isolata sulla piana, a mezza giornata di rover da {{colonia}}. Iñaki Echeverría vi si ferma con Ettore Valsecchi durante una sosta, e sul quaderno appoggiato alla roccia gli propone di ricavare da sé le due formule che usa ogni giorno: la figura di una fenditura e le righe di un reticolo. Lo strumento è uno solo, la somma di onde rappresentate come frecce.
 
 ## Le frecce di una fenditura {#frecce}
 

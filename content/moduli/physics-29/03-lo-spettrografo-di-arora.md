@@ -13,7 +13,7 @@ c-vorb: 2*pi*a*1.496e11/(year*86400)/1000
 ---
 ## Il laboratorio di Arora {#laboratorio}
 
-L'avamposto di Arora sta su una cresta rocciosa, lontano dalle vibrazioni della miniera e dagli impianti della base di {{colonia}}. Nel suo laboratorio sotterraneo Iñaki Echeverría ha montato uno spettrografo dentro una camera a vuoto termostatata, collegato con una fibra ottica al telescopio della cresta. Lo scopo è ambizioso: misurare le piccole oscillazioni delle stelle vicine prodotte dai pianeti che girano loro intorno. Ettore Valsecchi, che lo aiuta da qualche settimana, vede per la prima volta il cuore dello strumento: una lastra di vetro lunga una trentina di centimetri, rivestita d'alluminio e incisa con decine di migliaia di solchi paralleli, che riflette la luce in strisce di colori. È un reticolo di diffrazione.
+L'avamposto di Arora sta su una cresta rocciosa, lontano dalle vibrazioni della miniera e dagli impianti di {{colonia}}. Nel suo laboratorio sotterraneo Iñaki Echeverría ha montato uno spettrografo dentro una camera a vuoto termostatata, collegato con una fibra ottica al telescopio della cresta. Lo scopo è ambizioso: misurare le piccole oscillazioni delle stelle vicine prodotte dai pianeti che girano loro intorno. Ettore Valsecchi, che lo aiuta da qualche settimana, vede per la prima volta il cuore dello strumento: una lastra di vetro lunga una trentina di centimetri, rivestita d'alluminio e incisa con decine di migliaia di solchi paralleli, che riflette la luce in strisce di colori. È un reticolo di diffrazione.
 
 ## Da due fenditure a molte {#reticolo}
 
