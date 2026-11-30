@@ -23849,6 +23849,595 @@
      ]
     }
    ]
+  },
+  "physics-36": {
+   "indice": 120,
+   "titolo": "Relatività ristretta",
+   "area": "Dalla relatività al Big Bang",
+   "pianeta": "F-36",
+   "colonia": "Nuova Ravadu",
+   "villaggio": "Villaggio di Matilu",
+   "carta": {
+    "angolo": "Sotto un'aria sette volte più densa di quella terrestre, su un pianeta di foreste e tempeste che gira attorno a una stella bianco-gialla, una colonia simbiotica e il villaggio vicino scoprono che il tempo scorre in modo diverso per chi si muove, contano i pochi muoni che superano l'atmosfera, regolano gli orologi dei loro satelliti e discutono su quale debba essere l'ora del pianeta.",
+    "filo": [
+     "La colonia Nuova Ravadu è un insediamento simbiotico costruito fra gli alberi a palma di una piana alluvionale: case basse con i tetti coperti di felci vive, passerelle sospese fra i tronchi, un orto comune, una scuola, un laboratorio e un piccolo campo d'atterraggio. A poca distanza sorge il Villaggio di Matilu, con cui la colonia divide l'acqua del fiume e i sentieri della foresta e si scambia gli avvisi di tempesta. Intorno ci sono serre, miniere, due stazioni meteorologiche, alcuni avamposti e le rovine di un osservatorio e di un faro. Il pianeta è un poco più piccolo della Terra, con una gravità di 8,56 metri al secondo quadrato; il giorno dura 18,4 ore e l'anno circa 1,9 anni terrestri, e due lune producono eclissi che la colonia segue con attenzione. La stella è una stella bianco-gialla di tipo F, circa due volte più luminosa del Sole, e il pianeta ne riceve circa il 74% della luce che la Terra riceve dal Sole. L'aria preme con circa 7,3 bar, più di sette volte la pressione terrestre, e contiene circa il 8,7% di anidride carbonica, troppa per essere respirata senza maschera; la temperatura media è di circa 18 gradi. Foreste di alberi a palma, felci, erbe a ciuffi e arbusti coprono le pianure, abitate da animali che volano, corrono e saltano, e d'estate fronti di tempesta attraversano la piana con venti violenti.",
+     "I moduli di questo pianeta studiano la relatività ristretta. Partono dai due postulati di Einstein e dalla relatività della simultaneità, ricavano la dilatazione dei tempi e la contrazione delle lunghezze, scrivono le trasformazioni di Lorentz e la nuova regola di composizione delle velocità, e rappresentano gli eventi nel diagramma di Minkowski, dove l'intervallo fra due eventi resta lo stesso per tutti. Passano poi all'effetto Doppler relativistico, ai getti delle galassie lontane che sembrano più veloci della luce, alla quantità di moto e all'energia relativistiche e all'equivalenza fra massa ed energia. Si chiudono con il paradosso dei gemelli e con gli orologi dei satelliti, che senza le correzioni della relatività porterebbero la navigazione fuori strada di chilometri al giorno.",
+     "Alcuni moduli raccontano come Joseph Hafele e Richard Keating portarono nel 1971 quattro orologi atomici attorno al mondo su voli di linea, comprando un posto a sedere per ciascuno, e come la relatività spieghi il colore dell'oro e il mercurio liquido; altri seguono la colonia mentre conta i muoni che arrivano sotto la sua aria densissima, regola gli orologi dei satelliti prima del lancio, misura il getto di un quasar, scopre perché i rilievi di una miniera si spostavano di qualche metro al giorno e discute con il villaggio quale debba essere l'ora ufficiale del pianeta. Un glossario delle parole della relatività e quindici problemi su tre livelli completano il percorso."
+    ]
+   },
+   "parole": 22129,
+   "autovalutazione": 2892,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-36/01-l-orologio-di-luce.md",
+     "titolo": "L'orologio di luce",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1534,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "vento",
+      "postulati",
+      "simultaneita",
+      "orologio",
+      "gamma",
+      "muoni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Ravadu"
+     },
+     "concetti": [
+      "postulati della relatività",
+      "relatività della simultaneità",
+      "dilatazione dei tempi"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-36/02-gli-orologi-che-corrono-in-orbita.md",
+     "titolo": "Gli orologi che corrono in orbita",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1559,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "rete",
+      "posizione",
+      "velocita",
+      "quota",
+      "bilancio",
+      "dopo",
+      "terra",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Stazione meteorologica Rais"
+     },
+     "concetti": [
+      "dilatazione dei tempi",
+      "relatività e navigazione satellitare",
+      "postulati della relatività"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-36/03-i-muoni-sotto-sette-atmosfere.md",
+     "titolo": "I muoni sotto sette atmosfere",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1535,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "contatore",
+      "colonna",
+      "vita",
+      "energia",
+      "contrazione",
+      "foresta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Avamposto Vapa"
+     },
+     "concetti": [
+      "dilatazione dei tempi",
+      "contrazione delle lunghezze",
+      "quantità di moto ed energia relativistiche"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-36/04-i-due-topografi-dell-arco.md",
+     "titolo": "I due topografi dell'arco",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1241,
+     "autovalutazione": 188,
+     "esercizi": 4,
+     "sezioni": [
+      "carte",
+      "spaziotempo",
+      "intervallo",
+      "simultaneita",
+      "cono",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Arco di Termi"
+     },
+     "concetti": [
+      "intervallo e diagramma di Minkowski",
+      "relatività della simultaneità",
+      "trasformazioni di Lorentz"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-36/05-le-tracce-nella-nebbia.md",
+     "titolo": "Le tracce nella nebbia",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1338,
+     "autovalutazione": 139,
+     "esercizi": 4,
+     "sezioni": [
+      "costruttori",
+      "costruzione",
+      "osservazioni",
+      "poche",
+      "spesse",
+      "tempesta",
+      "significato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Serre di Isra"
+     },
+     "concetti": [
+      "dilatazione dei tempi",
+      "contrazione delle lunghezze",
+      "quantità di moto ed energia relativistiche"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-36/06-il-peso-del-calore.md",
+     "titolo": "Il peso del calore",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1257,
+     "autovalutazione": 153,
+     "esercizi": 4,
+     "sezioni": [
+      "sorgente",
+      "formula",
+      "acqua",
+      "batteria",
+      "nuclei",
+      "prove",
+      "cinetica",
+      "pesa",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Sorgente Zavel"
+     },
+     "concetti": [
+      "equivalenza fra massa ed energia",
+      "quantità di moto ed energia relativistiche"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-36/07-dai-postulati-alle-trasformazioni.md",
+     "titolo": "Dai postulati alle trasformazioni",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1233,
+     "autovalutazione": 134,
+     "esercizi": 4,
+     "sezioni": [
+      "monolite",
+      "ipotesi",
+      "gamma",
+      "tempo",
+      "ritrovate",
+      "assi",
+      "velocita",
+      "intervallo",
+      "storia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Lerbe"
+     },
+     "concetti": [
+      "trasformazioni di Lorentz",
+      "composizione delle velocità",
+      "intervallo e diagramma di Minkowski"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-36/08-cinque-errori-nella-navetta.md",
+     "titolo": "Cinque errori nella navetta",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1139,
+     "autovalutazione": 154,
+     "esercizi": 4,
+     "sezioni": [
+      "navetta",
+      "orologi",
+      "scafo",
+      "somma",
+      "getti",
+      "batteria",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Relitto Tenlo"
+     },
+     "concetti": [
+      "dilatazione dei tempi",
+      "contrazione delle lunghezze",
+      "composizione delle velocità",
+      "effetto Doppler relativistico",
+      "equivalenza fra massa ed energia"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-36/09-il-signor-orologio.md",
+     "titolo": "Il signor Orologio",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1192,
+     "autovalutazione": 176,
+     "esercizi": 4,
+     "sezioni": [
+      "registro",
+      "idea",
+      "viaggi",
+      "risultati",
+      "difficolta",
+      "satelliti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "dilatazione dei tempi",
+      "paradosso dei gemelli",
+      "relatività e navigazione satellitare"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-36/10-l-orologio-del-faro.md",
+     "titolo": "L'orologio del faro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1159,
+     "autovalutazione": 138,
+     "esercizi": 4,
+     "sezioni": [
+      "faro",
+      "secondo",
+      "dentro",
+      "relativita",
+      "altezza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Faro Marver"
+     },
+     "concetti": [
+      "dilatazione dei tempi",
+      "relatività e navigazione satellitare",
+      "postulati della relatività"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-36/11-la-gemella-che-torna-giovane.md",
+     "titolo": "La gemella che torna giovane",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1142,
+     "autovalutazione": 145,
+     "esercizi": 4,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Sonda Moora"
+     },
+     "concetti": [
+      "paradosso dei gemelli",
+      "effetto Doppler relativistico",
+      "dilatazione dei tempi",
+      "intervallo e diagramma di Minkowski"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-36/12-il-getto-piu-veloce-della-luce.md",
+     "titolo": "Il getto più veloce della luce",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1209,
+     "autovalutazione": 148,
+     "esercizi": 4,
+     "sezioni": [
+      "archivio",
+      "posizioni",
+      "apparente",
+      "riga",
+      "geometria",
+      "ricava",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Osservatorio Isri"
+     },
+     "concetti": [
+      "effetto Doppler relativistico",
+      "postulati della relatività",
+      "quantità di moto ed energia relativistiche"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-36/13-i-rilievi-che-scivolavano.md",
+     "titolo": "I rilievi che scivolavano",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1111,
+     "autovalutazione": 138,
+     "esercizi": 4,
+     "sezioni": [
+      "caso",
+      "indizio",
+      "spiegazione",
+      "prova",
+      "correzione",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Miniera Cato"
+     },
+     "concetti": [
+      "relatività e navigazione satellitare",
+      "dilatazione dei tempi"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-36/14-dove-la-teoria-si-ferma.md",
+     "titolo": "Dove la teoria si ferma",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1184,
+     "autovalutazione": 166,
+     "esercizi": 4,
+     "sezioni": [
+      "nelo",
+      "gravita",
+      "accelerazione",
+      "rigidi",
+      "quanti",
+      "prove",
+      "opera",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Avamposto Nelo"
+     },
+     "concetti": [
+      "postulati della relatività",
+      "dilatazione dei tempi",
+      "trasformazioni di Lorentz",
+      "paradosso dei gemelli"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-36/15-l-oro-il-mercurio-e-la-batteria.md",
+     "titolo": "L'oro, il mercurio e la batteria",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1205,
+     "autovalutazione": 159,
+     "esercizi": 4,
+     "sezioni": [
+      "vene",
+      "veloci",
+      "colore",
+      "mercurio",
+      "batteria",
+      "ponte",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cristalli di Terqua"
+     },
+     "concetti": [
+      "quantità di moto ed energia relativistiche",
+      "postulati della relatività",
+      "dilatazione dei tempi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-36/16-l-ora-del-pianeta.md",
+     "titolo": "L'ora del pianeta",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1264,
+     "autovalutazione": 132,
+     "esercizi": 4,
+     "sezioni": [
+      "domanda",
+      "stessa",
+      "lontana",
+      "giorno",
+      "villaggio",
+      "segnale",
+      "luna",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Stazione meteorologica Marra"
+     },
+     "concetti": [
+      "relatività e navigazione satellitare",
+      "relatività della simultaneità",
+      "dilatazione dei tempi"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-36/17-le-parole-della-relativita.md",
+     "titolo": "Le parole della relatività",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 974,
+     "autovalutazione": 43,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "partenza",
+      "tempo",
+      "luce",
+      "energia",
+      "applicazioni",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "postulati della relatività",
+      "relatività della simultaneità",
+      "dilatazione dei tempi",
+      "contrazione delle lunghezze",
+      "trasformazioni di Lorentz",
+      "intervallo e diagramma di Minkowski",
+      "composizione delle velocità",
+      "effetto Doppler relativistico",
+      "quantità di moto ed energia relativistiche",
+      "equivalenza fra massa ed energia",
+      "paradosso dei gemelli",
+      "relatività e navigazione satellitare"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-36/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 853,
+     "autovalutazione": 514,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "postulati della relatività",
+      "relatività della simultaneità",
+      "dilatazione dei tempi",
+      "contrazione delle lunghezze",
+      "trasformazioni di Lorentz",
+      "intervallo e diagramma di Minkowski",
+      "composizione delle velocità",
+      "effetto Doppler relativistico",
+      "quantità di moto ed energia relativistiche",
+      "equivalenza fra massa ed energia",
+      "paradosso dei gemelli",
+      "relatività e navigazione satellitare"
+     ]
+    }
+   ]
   }
  }
 }
