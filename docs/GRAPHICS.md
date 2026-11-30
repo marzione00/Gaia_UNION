@@ -335,6 +335,12 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - Il segnaposto `{{villaggio}}` rende il nome completo, «Villaggio di …», come `{{colonia}}` rende «Borgo …» o «Base …»: i testi lo usano con l'articolo, «il {{villaggio}}», senza ripetere la parola. Ventidue moduli già pubblicati sono stati corretti di conseguenza.
 - `tests/moduli.test.mjs` controlla i trentasei pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi.
 
+## Moduli di fisica, quinto lotto (1.87.0)
+
+- Sette unità di fisica, da `physics-34` a `physics-40`, hanno la loro cartella in `content/moduli/` con `carta.md` e 18 moduli ciascuna; con esse tutte le quaranta unità di fisica hanno i loro moduli. Il codice dei moduli e della vista è quello della 1.83.0, e l'indice `content/moduli/index.json` e `docs/MODULI.md` sono rigenerati da `node scripts/moduli.mjs`.
+- I calcoli delle intestazioni usano le stesse variabili dei lotti precedenti. Le unità da `physics-36` a `physics-40` condividono la stessa stella, e i moduli ne ricavano la massa con la terza legge di Keplero, `a^3/(year/365.25)^2`, e confrontano le velocità orbitali dei cinque pianeti, `2*pi*a*1.496e11/(year*86400)/1000`. Per la colonna d'aria e l'energia persa dai muoni i moduli usano `pPa/g/10` in grammi per centimetro quadrato, e per la densità dell'aria al suolo `pPa*0.029/(8.314*T)`.
+- `tests/moduli.test.mjs` controlla i quarantatré pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:
