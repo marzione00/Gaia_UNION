@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 20 pianeti hanno i loro moduli: 360 moduli di 24 tipi, 447.695 parole, di cui 63.623 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 28 pianeti hanno i loro moduli: 504 moduli di 24 tipi, 625.824 parole, di cui 88.574 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -26,6 +26,14 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 40. Galleggiamento e Archimede | 18 | 16 | 6 | 22.105 | 14% | 55 | 765 |
 | 41. Oscillazioni armoniche | 18 | 16 | 6 | 24.526 | 14% | 51 | 590 |
 | 42. Onde e sovrapposizione | 18 | 16 | 6 | 22.105 | 14% | 66 | 765 |
+| 43. Gas ideali | 18 | 16 | 6 | 22.755 | 15% | 71 | 735 |
+| 44. Calore e capacità termica | 18 | 16 | 6 | 22.227 | 14% | 69 | 735 |
+| 45. Termodinamica e rendimento | 18 | 16 | 6 | 22.208 | 13% | 69 | 750 |
+| 46. Cariche e campo elettrico | 18 | 16 | 6 | 22.125 | 14% | 68 | 745 |
+| 47. Potenziale ed energia elettrica | 18 | 16 | 6 | 22.302 | 14% | 73 | 740 |
+| 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.241 | 15% | 81 | 740 |
+| 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.144 | 13% | 82 | 740 |
+| 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -566,3 +574,219 @@ Concetti: onda meccanica; onde trasversali e longitudinali; lunghezza d'onda, fr
 | 16 | Avvisare tutti | Scienza e società | Approfondisci | 40 | 1024 | 102 | Faro Elli |
 | 17 | Le parole delle onde | Glossario ragionato | Base | 25 | 1054 | 137 | base delle stazioni |
 | 18 | Problemi di onde su F-17 | Banca di problemi | Applica | 90 | 734 | 583 | base delle stazioni |
+
+## 43. Gas ideali
+
+*Su un pianeta freddo che gira attorno a una nana rossa, con un'aria sottilissima di anidride carbonica e geyser gelidi che squarciano il ghiaccio, la colonia sigillata vive di gas contati mole per mole, e impara che cosa sono la temperatura e la pressione, perché un sacchetto chiuso esplode fuori dalla camera stagna e che cosa fanno le molecole che nessuno vede.* Pianeta F-18, area «Calore e termodinamica». Voci: Defne Kaya, ingegnera del supporto vitale, che conta le moli d'aria di ogni locale della base prima di aprire una porta; Mateo Iturriaga, meteorologo della stazione, che registra pressione e temperatura da tre anni del pianeta e conosce il respiro stagionale dell'atmosfera; Solveig Brekke, medica della colonia, che segue il respiro dei coloni e le camere di decompressione; Oluwaseun Adeyemi, studente che costruisce termometri a gas con bottiglie, tubicini e un manometro di recupero.
+
+Concetti: temperatura e principio zero; scale termometriche; dilatazione termica; equazione del gas ideale; leggi dei gas; mole e numero di Avogadro; pressioni parziali; teoria cinetica della pressione; equipartizione dell'energia; velocità quadratica media; distribuzione di Maxwell-Boltzmann; cammino libero medio; diffusione; distribuzione barometrica; gas reali; limite classico.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa misura un termometro | Capitolo di campo | Base | 55 | 1904 | 223 | Approdo Carise |
+| 02 | L'equazione dei gas | Capitolo di campo | Applica | 55 | 1716 | 194 | Stazione meteorologica Raca |
+| 03 | Le molecole che nessuno vede | Capitolo di campo | Approfondisci | 60 | 1901 | 166 | Avamposto Marca |
+| 04 | Due sale da ballo | Analogia guidata | Base | 25 | 1171 | 163 | Cippo di Ossa |
+| 05 | Il termometro dei seracchi | Esperimento sul campo | Applica | 40 | 1209 | 219 | Seracchi di Osrin |
+| 06 | L'aria della miniera | Stima di Fermi | Applica | 35 | 1255 | 211 | Miniera Neten |
+| 07 | La pressione dagli urti | Dimostrazione | Approfondisci | 40 | 1288 | 216 | Ragni di Fenter |
+| 08 | Le moli negative | Errore del colono | Base | 25 | 977 | 162 | Relitto Cari |
+| 09 | La molla dell'aria | Storia di una scoperta | Base | 30 | 1179 | 154 | Osservatorio Aris |
+| 10 | Il sensore della sonda | Biografia di uno strumento | Applica | 35 | 1321 | 148 | Sonda Toto |
+| 11 | L'aria delle piante | Dialogo | Applica | 30 | 1042 | 116 | Serre di Vara |
+| 12 | Il respiro del pianeta | Lettura di dati | Applica | 35 | 1112 | 182 | Faro Neel |
+| 13 | L'avamposto che si svuotò | Caso della colonia | Applica | 40 | 1058 | 114 | Avamposto Nemo |
+| 14 | Quando il gas smette di essere ideale | Modello e limiti | Approfondisci | 40 | 1338 | 165 | Campo della prima spedizione |
+| 15 | Gas nel sangue | Ponte fra discipline | Approfondisci | 40 | 1314 | 205 | Scheletro di Norler |
+| 16 | Chi decide l'aria | Scienza e società | Approfondisci | 35 | 1246 | 175 | Serre di Verdu |
+| 17 | Le parole dei gas | Glossario ragionato | Base | 25 | 1017 | 96 | base delle stazioni |
+| 18 | Problemi di gas su F-18 | Banca di problemi | Applica | 90 | 707 | 556 | base delle stazioni |
+
+## 44. Calore e capacità termica
+
+*Su un pianeta rovente avvolto da un'atmosfera d'azoto venti volte più densa di quella terrestre, dove l'acqua bolle soltanto sopra i duecento gradi e ogni ora d'eclissi lascia l'aria quasi tiepida come prima, la colonia vive a pressione ambiente in case coltivate e raffreddate, e impara che cosa sono il calore e la capacità termica, perché per cambiare stato serve tanta energia e come il calore passa per conduzione, per convezione e per irraggiamento.* Pianeta F-19, area «Calore e termodinamica». Voci: Wanjiru Kamau, ingegnera del raffreddamento, che tiene i moduli a trenta gradi quando fuori ce ne sono più di ottanta; Itzel Ramírez, geochimica delle sorgenti e dei geyser, che misura il calore che sale dalla roccia; Arjun Pillai, cuoco della colonia, che cucina in un'aria dove l'acqua non bolle mai a cento gradi; Lukas Steiner, studente che costruisce calorimetri con thermos, termometri e campioni di roccia.
+
+Concetti: calore e temperatura; calore specifico e capacità termica; capacità molari a volume e a pressione costanti; calorimetria e bilancio energetico; calore latente e cambiamenti di fase; curve di riscaldamento; inerzia termica; microstati e molteplicità; fattore di Boltzmann; legge di Dulong-Petit; modello di Einstein; modello di Debye e fononi; conduzione termica; convezione; irraggiamento termico; raffreddamento di Newton.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La cucina a venti bar | Capitolo di campo | Base | 50 | 1563 | 188 | Approdo Liduar |
+| 02 | L'energia che cambia stato | Capitolo di campo | Applica | 55 | 1530 | 143 | Stazione meteorologica Pamar |
+| 03 | Le tre vie del calore | Capitolo di campo | Approfondisci | 60 | 1599 | 187 | Miniera Lito |
+| 04 | Sassolini nelle buche | Analogia guidata | Base | 25 | 1434 | 157 | Cippo di Terfen |
+| 05 | Il calore del travertino | Esperimento sul campo | Applica | 40 | 1189 | 207 | Terrazze di Davel |
+| 06 | Quanto scalda il lago di lava | Stima di Fermi | Applica | 35 | 1207 | 117 | Lago di lava Silza |
+| 07 | Dall'equipartizione a Einstein | Dimostrazione | Approfondisci | 45 | 1238 | 101 | Cristalli di Alza |
+| 08 | Il metallo che scotta | Errore del colono | Base | 25 | 1200 | 167 | Relitto Orane |
+| 09 | Il calore nascosto | Storia di una scoperta | Base | 30 | 1149 | 160 | Campo della prima spedizione |
+| 10 | Il termometro che guarda | Biografia di uno strumento | Applica | 35 | 1120 | 143 | Sonda Lira |
+| 11 | Le foglie al sole | Dialogo | Applica | 30 | 1082 | 122 | Serre di Ismar |
+| 12 | La roccia durante l'eclissi | Lettura di dati | Applica | 35 | 1283 | 109 | Faro Oramar |
+| 13 | La notte in cui l'avamposto si scaldò | Caso della colonia | Applica | 40 | 1149 | 123 | Avamposto Orari |
+| 14 | Quando il calore specifico sparisce | Modello e limiti | Approfondisci | 40 | 1187 | 167 | Osservatorio Isel |
+| 15 | Il corpo che suda | Ponte fra discipline | Approfondisci | 40 | 1344 | 170 | Sorgente Osvel |
+| 16 | Il fresco di tutti | Scienza e società | Approfondisci | 35 | 1264 | 181 | Serre di Lolo |
+| 17 | Le parole del calore | Glossario ragionato | Base | 25 | 939 | 105 | base delle stazioni |
+| 18 | Problemi di calore su F-19 | Banca di problemi | Applica | 90 | 750 | 616 | base delle stazioni |
+
+## 45. Termodinamica e rendimento
+
+*Su un pianeta pesante e assolato, con un'aria così sottile che l'acqua bolle a trenta gradi, la colonia sigillata vive dell'energia di specchi che concentrano la luce della stella su motori a ciclo chiuso, e impara il primo e il secondo principio della termodinamica, perché nessun motore può trasformare in lavoro tutto il calore che riceve e quanto costa portare il calore dove non vorrebbe andare.* Pianeta F-20, area «Calore e termodinamica». Voci: Tendai Moyo, ingegnere della centrale solare, che fa girare i motori Stirling al fuoco degli specchi; Paloma Reyes, chimica della colonia, che estrae ossigeno e metano dall'anidride carbonica dell'aria; Hamid Rahimi, tecnico delle pompe di calore, che tiene i moduli a ventidue gradi sotto un sole che scalda la sabbia oltre i settanta; Fatou Ndiaye, studentessa, che costruisce un motore Stirling da tavolo con una lattina, una candela e un palloncino.
+
+Concetti: primo principio della termodinamica; lavoro termodinamico; trasformazioni isobare e isocore; trasformazioni isoterme; trasformazioni adiabatiche; cicli termodinamici; motori termici e rendimento; ciclo di Carnot; frigoriferi e pompe di calore; secondo principio; entropia di Clausius; entropia statistica di Boltzmann; entropia di mescolamento; produzione di entropia e qualità dell'energia; energia libera di Helmholtz; entalpia ed energia libera di Gibbs.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La pompa che scalda | Capitolo di campo | Base | 55 | 1578 | 200 | Porto Lova |
+| 02 | Gli specchi e il motore | Capitolo di campo | Applica | 60 | 1530 | 167 | Avamposto Else |
+| 03 | La freccia del calore | Capitolo di campo | Approfondisci | 60 | 1550 | 169 | Stazione meteorologica Tomar |
+| 04 | La cascata del calore | Analogia guidata | Base | 25 | 1190 | 128 | Faro di Coros |
+| 05 | Gamma in bottiglia | Esperimento sul campo | Applica | 40 | 1304 | 127 | Osservatorio Tomar |
+| 06 | Il prezzo dell'aria compressa | Stima di Fermi | Applica | 35 | 1270 | 182 | Miniera Moli |
+| 07 | Il rendimento dimostrato | Dimostrazione | Approfondisci | 45 | 1259 | 123 | Arco di Bemi |
+| 08 | Il frigorifero aperto | Errore del colono | Base | 25 | 1068 | 112 | Relitto Verca |
+| 09 | Il libro di Carnot | Storia di una scoperta | Base | 30 | 1289 | 178 | Campo della prima spedizione |
+| 10 | Il generatore senza parti mobili | Biografia di uno strumento | Applica | 35 | 1173 | 107 | Sonda Rase |
+| 11 | L'ossigeno costa | Dialogo | Applica | 30 | 1187 | 137 | Serre di Raver |
+| 12 | Una giornata di specchi | Lettura di dati | Applica | 40 | 1183 | 112 | Cratere Mida |
+| 13 | I radiatori sotto la sabbia | Caso della colonia | Applica | 40 | 1264 | 122 | Avamposto Tomar |
+| 14 | Dove finiscono i principi | Modello e limiti | Approfondisci | 40 | 1241 | 133 | Miniera Mora |
+| 15 | L'ordine dei viventi | Ponte fra discipline | Approfondisci | 40 | 1313 | 188 | Foresta pietrificata di Ringi |
+| 16 | Il fluido dei frigoriferi | Scienza e società | Approfondisci | 35 | 1327 | 164 | Serre di Vadu |
+| 17 | Le parole della termodinamica | Glossario ragionato | Base | 25 | 823 | 73 | base delle stazioni |
+| 18 | Problemi di termodinamica su F-20 | Banca di problemi | Applica | 90 | 659 | 539 | base delle stazioni |
+
+## 46. Cariche e campo elettrico
+
+*Su un pianeta caldo e luminoso, attorno a una stella più brillante del Sole, dove un'aria secca e pesante d'anidride carbonica fa scoccare una scintilla a ogni tuta che si sfila, la colonia coltivata sulle rive di un fiordo impara che cos'è la carica elettrica, come le cariche si attraggono e si respingono, che cosa sia un campo e come la legge di Gauss ne riassuma la geometria.* Pianeta F-21, area «Elettromagnetismo e quanti». Voci: Akosua Boateng, ingegnera della rete elettrica della colonia, che progetta linee, messe a terra e gabbie di protezione; Dariusz Wrona, meteorologo della stazione, che misura il campo elettrico dell'aria e conta le aurore; Oruma, artigiana del villaggio vicino, che lavora le resine degli alberi del fiordo e ne conosce le scintille; Nicola Barbieri, studente che costruisce elettroscopi con barattoli, carta stagnola e palloncini.
+
+Concetti: carica elettrica e sua conservazione; quantizzazione della carica; conduttori e isolanti; elettrizzazione per strofinio e per induzione; legge di Coulomb; principio di sovrapposizione; campo elettrico; linee di campo; dipolo elettrico; flusso del campo elettrico; legge di Gauss; campo di distribuzioni simmetriche; conduttori in equilibrio e schermatura; derivate parziali e gradiente; divergenza e rotore; integrali di linea e teoremi integrali.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La scintilla della tuta | Capitolo di campo | Base | 55 | 1533 | 156 | Rada Vaver |
+| 02 | Il campo dell'aria | Capitolo di campo | Applica | 55 | 1509 | 161 | Stazione meteorologica Oralo |
+| 03 | La gabbia dell'avamposto | Capitolo di campo | Approfondisci | 60 | 1508 | 154 | Avamposto Pamo |
+| 04 | La lanterna e il paralume | Analogia guidata | Base | 25 | 1257 | 155 | Cippo di Terpe |
+| 05 | Due palline nel faro | Esperimento sul campo | Applica | 40 | 1250 | 124 | Faro Orato |
+| 06 | Quanti elettroni in una scossa | Stima di Fermi | Applica | 35 | 1210 | 85 | Miniera Solsol |
+| 07 | Da Coulomb a Gauss | Dimostrazione | Approfondisci | 45 | 1164 | 151 | Arco di Dada |
+| 08 | Le gomme del rover | Errore del colono | Base | 25 | 1223 | 165 | Relitto Neca |
+| 09 | Dall'ambra alla bilancia | Storia di una scoperta | Base | 30 | 1242 | 121 | Osservatorio Marca |
+| 10 | Il mulino del campo | Biografia di uno strumento | Applica | 35 | 1148 | 146 | Sonda Tova |
+| 11 | Le gocce che girano intorno | Dialogo | Applica | 30 | 1214 | 187 | Serre di Pasol |
+| 12 | Un giorno di campo | Lettura di dati | Applica | 35 | 1195 | 122 | Campo della prima spedizione |
+| 13 | La scintilla nell'hangar | Caso della colonia | Applica | 40 | 1372 | 181 | Avamposto Loar |
+| 14 | Fin dove vale Coulomb | Modello e limiti | Approfondisci | 40 | 1223 | 175 | Miniera Semo |
+| 15 | Campi nei viventi | Ponte fra discipline | Approfondisci | 40 | 1212 | 110 | Stromatoliti di Tonsa |
+| 16 | La linea sul fiordo | Scienza e società | Approfondisci | 40 | 1403 | 211 | Villaggio di Noyaen |
+| 17 | Le parole del campo elettrico | Glossario ragionato | Base | 25 | 854 | 98 | base delle stazioni |
+| 18 | Problemi di elettrostatica su F-21 | Banca di problemi | Applica | 90 | 608 | 488 | base delle stazioni |
+
+## 47. Potenziale ed energia elettrica
+
+*Su un pianeta caldo e massiccio, sotto un'aria d'azoto undici volte più pesante di quella terrestre attraversata da tempeste e aurore, una città d'acciaio che vive dentro scafi a tenuta impara che cosa sia il potenziale elettrico, come si accumula energia in un condensatore e perché l'aria densa isola meglio di quella sottile.* Pianeta F-22, area «Elettromagnetismo e quanti». Voci: Nkechi Eze, ingegnera dell'energia della colonia, che gestisce i banchi di condensatori e di batterie degli impianti; Rodrigo Albornoz, tecnico della protezione dalle scariche, che installa parafulmini e studia i fulmini delle tempeste; Leena Virtanen, medica della colonia, che cura il defibrillatore dell'infermeria e insegna come funzionano le membrane delle cellule; Elisa Lombardi, studentessa che costruisce condensatori con barattoli, fogli d'alluminio e lastre di plastica.
+
+Concetti: lavoro del campo e forza conservativa; energia potenziale elettrica; potenziale e differenza di potenziale; potenziale di cariche puntiformi; superfici equipotenziali; campo come gradiente del potenziale; elettronvolt; conduttori in equilibrio e potere delle punte; capacità; condensatore piano; condensatori in serie e in parallelo; energia del condensatore; densità di energia del campo elettrico; dielettrici e costante dielettrica; polarizzazione e campo di spostamento; rigidità dielettrica e scarica nei gas.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il cannone della saldatrice | Capitolo di campo | Base | 55 | 1676 | 151 | Rada Arcael |
+| 02 | Le superfici di uguale potenziale | Capitolo di campo | Applica | 55 | 1649 | 201 | Stazione meteorologica Paca |
+| 03 | Il banco dei condensatori | Capitolo di campo | Approfondisci | 60 | 1699 | 189 | Avamposto Solten |
+| 04 | Le terrazze di Osul | Analogia guidata | Base | 25 | 1288 | 156 | Terrazze di Osul |
+| 05 | Due fogli d'alluminio | Esperimento sul campo | Applica | 40 | 1123 | 180 | Serre di Isse |
+| 06 | L'energia di un fulmine | Stima di Fermi | Applica | 35 | 1308 | 168 | Faro Dupa |
+| 07 | L'energia sta nel campo | Dimostrazione | Approfondisci | 45 | 1176 | 142 | Camini di Sanor |
+| 08 | Il relitto spento | Errore del colono | Base | 25 | 1129 | 95 | Relitto Loten |
+| 09 | La bottiglia di Leida | Storia di una scoperta | Base | 30 | 1246 | 139 | Osservatorio Lito |
+| 10 | Il generatore a nastro | Biografia di uno strumento | Applica | 35 | 1157 | 104 | Trivella di Lervel |
+| 11 | Il passo durante la tempesta | Dialogo | Applica | 30 | 1131 | 152 | Miniera Nera |
+| 12 | Le scintille della prima spedizione | Lettura di dati | Applica | 35 | 1136 | 136 | Campo della prima spedizione |
+| 13 | I condensatori che si gonfiarono | Caso della colonia | Applica | 40 | 1153 | 139 | Avamposto Mone |
+| 14 | Dove il condensatore ideale si ferma | Modello e limiti | Approfondisci | 40 | 1271 | 181 | Miniera Arar |
+| 15 | Il condensatore della cellula | Ponte fra discipline | Approfondisci | 40 | 1274 | 149 | Serre di Lopa |
+| 16 | La tensione delle case | Scienza e società | Applica | 35 | 1156 | 116 | Lago di lava Besil |
+| 17 | Le parole del potenziale | Glossario ragionato | Base | 25 | 968 | 73 | base delle stazioni |
+| 18 | Problemi di potenziale ed energia elettrica su F-22 | Banca di problemi | Applica | 90 | 762 | 624 | base delle stazioni |
+
+## 48. Circuiti e legge di Ohm
+
+*Su un pianeta freddo e quasi senz'aria, lontano da una stella bianco-gialla, una colonia sepolta sotto la regolite vive dell'energia di un piccolo reattore e di distese di pannelli solari, e impara che cosa sia una corrente, perché la resistenza scalda, come si risolve un circuito con le leggi di Kirchhoff e che cosa facciano gli elettroni dentro un filo di rame.* Pianeta F-23, area «Elettromagnetismo e quanti». Voci: Ignacio Valdivia, ingegnere dei campi solari, che collega i pannelli in file e ne controlla le prestazioni; Aigerim Nurlanova, operatrice del reattore e della rete del borgo, che decide come distribuire l'energia nelle notti d'inverno e durante le eclissi; Ingvild Haugen, tecnica delle tute pressurizzate e dei loro impianti di riscaldamento; Pietro Sartori, studente che costruisce circuiti con pile, lampadine e resistori recuperati nei magazzini.
+
+Concetti: corrente elettrica e densità di corrente; velocità di deriva; equazione di continuità; legge di Ohm e resistenza; resistività e sua dipendenza dalla temperatura; resistori in serie e in parallelo; partitore di tensione; leggi di Kirchhoff; forza elettromotrice e resistenza interna; potenza ed effetto Joule; transitori RC; transitori RL; circuito RLC, impedenza e risonanza; modello di Drude; gas di Fermi di Sommerfeld; frequenza di plasma e profondità di pelle.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La corrente del borgo | Capitolo di campo | Base | 55 | 1596 | 185 | Borgo Marar |
+| 02 | Le file dei pannelli | Capitolo di campo | Applica | 55 | 1508 | 187 | Avamposto Tendu |
+| 03 | Il lampo del faro | Capitolo di campo | Approfondisci | 60 | 1524 | 175 | Faro Topa |
+| 04 | Il circuito delle piste | Analogia guidata | Base | 25 | 1295 | 187 | Cippo di Rinqua |
+| 05 | Tre curve nella serra | Esperimento sul campo | Applica | 40 | 1252 | 148 | Serre di Paora |
+| 06 | La lentezza degli elettroni | Stima di Fermi | Applica | 35 | 1185 | 172 | Miniera Moora |
+| 07 | Dagli urti alla legge di Ohm | Dimostrazione | Approfondisci | 45 | 1379 | 121 | Monolite Ulfen |
+| 08 | La corrente che si consuma | Errore del colono | Base | 25 | 1124 | 179 | Relitto Marra |
+| 09 | Il libro di Ohm | Storia di una scoperta | Base | 30 | 1286 | 158 | Osservatorio Seora |
+| 10 | Il ponte del termometro | Biografia di uno strumento | Applica | 35 | 1238 | 101 | Stazione meteorologica Orael |
+| 11 | I guanti riscaldati | Dialogo | Applica | 30 | 1149 | 129 | Serre di Marva |
+| 12 | La linea nelle stagioni | Lettura di dati | Applica | 35 | 1189 | 151 | Campo della prima spedizione |
+| 13 | La batteria che sembrava carica | Caso della colonia | Applica | 40 | 1191 | 154 | Avamposto Riar |
+| 14 | Quando Ohm si piega | Modello e limiti | Approfondisci | 40 | 1201 | 143 | Miniera Oraver |
+| 15 | La corrente che cerca il ghiaccio | Ponte fra discipline | Approfondisci | 40 | 1321 | 232 | Vena di Terpe |
+| 16 | Chi resta al buio | Scienza e società | Applica | 35 | 1193 | 183 | Camini di Rinsil |
+| 17 | Le parole dei circuiti | Glossario ragionato | Base | 25 | 873 | 47 | base delle stazioni |
+| 18 | Problemi di circuiti su F-23 | Banca di problemi | Applica | 90 | 737 | 574 | base delle stazioni |
+
+## 49. Induzione elettromagnetica
+
+*Su un pianeta quasi gemello della Terra per gravità e temperatura, sotto un'aria densa e ricca d'anidride carbonica illuminata dalle aurore, una colonia cresciuta alla foce di un fiume impara come una corrente produce un campo magnetico, come un campo che cambia produce una corrente, e come dai due nasca la luce che attraversa le lenti del suo faro.* Pianeta F-24, area «Elettromagnetismo e quanti». Voci: Thandiwe Mokoena, ingegnera della centrale sul fiume, che cura i generatori, i trasformatori e le antenne della colonia; Sindre Aune, guardiano del faro del porto, che pulisce e regola le lenti della lanterna; Imara, costruttrice di barche del villaggio sulla costa, che conosce i riflessi del golfo e la luce del cielo a ogni ora; Tommaso Rizzi, studente che costruisce bobine, bussole e reticoli con il materiale dei magazzini.
+
+Concetti: campo magnetico e forza di Lorentz; moto di cariche nel campo magnetico; forze magnetiche sulle correnti; sorgenti del campo e legge di Ampère; materiali magnetici e magnetizzazione; flusso magnetico e legge di Faraday; legge di Lenz e correnti parassite; autoinduzione e trasformatori; generatori e corrente alternata; corrente di spostamento; equazioni di Maxwell; onde elettromagnetiche; energia e vettore di Poynting; riflessione, rifrazione e principio di Fermat; interferenza e diffrazione; polarizzazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La bussola del porto | Capitolo di campo | Base | 55 | 1664 | 178 | Porto Vertopa |
+| 02 | La turbina del fiume | Capitolo di campo | Applica | 55 | 1579 | 141 | Avamposto Dusol |
+| 03 | Le onde delle antenne | Capitolo di campo | Approfondisci | 60 | 1718 | 172 | Stazione meteorologica Tensol |
+| 04 | L'inerzia dell'acqua | Analogia guidata | Base | 25 | 1218 | 149 | Sorgente Peos |
+| 05 | Il magnete che cade | Esperimento sul campo | Applica | 40 | 1176 | 153 | Serre di Rine |
+| 06 | La luce in un metro quadrato | Stima di Fermi | Applica | 35 | 1139 | 132 | Cratere Sami |
+| 07 | Dalle equazioni alla luce | Dimostrazione | Approfondisci | 45 | 1279 | 120 | Arco di Zaul |
+| 08 | La corrente che si oppone | Errore del colono | Base | 25 | 1101 | 198 | Relitto Toten |
+| 09 | L'anello di Faraday | Storia di una scoperta | Base | 30 | 1170 | 180 | Osservatorio Sera |
+| 10 | La lente del faro | Biografia di uno strumento | Applica | 35 | 1348 | 184 | Faro di Lerza |
+| 11 | Il riflesso sul golfo | Dialogo | Applica | 30 | 1129 | 92 | Villaggio di Luyamo |
+| 12 | Le righe della lampada | Lettura di dati | Applica | 35 | 1124 | 109 | Campo della prima spedizione |
+| 13 | La tempesta magnetica | Caso della colonia | Applica | 40 | 1327 | 182 | Avamposto Tomar |
+| 14 | Il confine dei raggi | Modello e limiti | Approfondisci | 40 | 1315 | 122 | Miniera Tento |
+| 15 | La bussola dei batteri | Ponte fra discipline | Approfondisci | 40 | 1150 | 116 | Stromatoliti di Rinfen |
+| 16 | I campi della cabina | Scienza e società | Applica | 35 | 1168 | 122 | Terrazze di Migi |
+| 17 | Le parole del campo magnetico | Glossario ragionato | Base | 25 | 880 | 46 | base delle stazioni |
+| 18 | Problemi di magnetismo, induzione e luce su F-24 | Banca di problemi | Applica | 90 | 659 | 510 | base delle stazioni |
+
+## 50. Fotoni ed energia quantizzata
+
+*Su un pianeta gelido e luminoso di ghiacci, sotto un'aria sottile d'anidride carbonica che lascia passare l'ultravioletto della stella, una città costruita su piloni sopra il permafrost impara che la luce arriva in pacchetti d'energia, che gli atomi hanno livelli permessi, che gli elettroni si comportano come onde e che su questi fatti poggiano i suoi laser, le sue lampade e i suoi sensori.* Pianeta F-25, area «Elettromagnetismo e quanti». Voci: Mireille Fontaine, astronoma dell'osservatorio delle eclissi, che studia lo spettro della stella e delle due lune; Hye-jin Yoon, ingegnera dei laser e dei sensori della base, che cura gli strumenti di misura e di comunicazione; Chukwudi Nwosu, medico della base e responsabile della protezione dalle radiazioni; Ottavia Carrara, studentessa che misura la costante di Planck con i diodi luminosi e conta i fotoni con un rivelatore recuperato.
+
+Concetti: radiazione di corpo nero e ipotesi di Planck; effetto fotoelettrico; energia e quantità di moto del fotone; effetto Compton; spettri atomici e livelli d'energia; modello di Bohr; onde di materia di de Broglie; principio di indeterminazione; funzione d'onda e probabilità; equazione di Schrödinger e stati stazionari; buca di potenziale e quantizzazione; effetto tunnel; oscillatore armonico quantistico; atomo di idrogeno e numeri quantici; spin e principio di esclusione; bande nei solidi e tecnologie quantistiche.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il calore che brilla | Capitolo di campo | Base | 55 | 1514 | 171 | Base Nera |
+| 02 | Le righe della stella | Capitolo di campo | Applica | 55 | 1506 | 101 | Osservatorio Elra |
+| 03 | Le onde degli elettroni | Capitolo di campo | Approfondisci | 60 | 1548 | 137 | Avamposto Solca |
+| 04 | Le canne dei penitenti | Analogia guidata | Base | 25 | 1083 | 92 | Penitenti di Corbe |
+| 05 | I diodi delle serre di Seis | Esperimento sul campo | Applica | 40 | 1165 | 193 | Serre di Seis |
+| 06 | I fotoni oltre il cratere | Stima di Fermi | Applica | 30 | 1197 | 187 | Cratere Terqua |
+| 07 | Il conto dietro il masso | Dimostrazione | Approfondisci | 40 | 1208 | 153 | Masso di Gios |
+| 08 | Il rivelatore che ignorava la lampada | Errore del colono | Base | 25 | 1130 | 133 | Relitto Elmar |
+| 09 | Il quanto controvoglia | Storia di una scoperta | Base | 30 | 1303 | 174 | Faro Verli |
+| 10 | Lo scanner delle gallerie | Biografia di uno strumento | Applica | 35 | 1236 | 156 | Miniera Sepa |
+| 11 | Perché i cristalli sono trasparenti | Dialogo | Applica | 30 | 1211 | 183 | Cristalli di Osmi |
+| 12 | Il fototubo della prima spedizione | Lettura di dati | Applica | 35 | 1198 | 162 | Campo della prima spedizione |
+| 13 | La cupola di quarzo | Caso della colonia | Applica | 35 | 1340 | 170 | Avamposto Elmar |
+| 14 | Dove le orbite si fermano | Modello e limiti | Approfondisci | 35 | 1239 | 164 | Miniera Camar |
+| 15 | Otto fotoni per l'ossigeno | Ponte fra discipline | Approfondisci | 35 | 1185 | 191 | Serre di Armar |
+| 16 | La luce fra i seracchi | Scienza e società | Applica | 35 | 1269 | 180 | Seracchi di Terter |
+| 17 | Le parole dei quanti | Glossario ragionato | Base | 25 | 1041 | 35 | base delle stazioni |
+| 18 | Problemi di fotoni e quanti su F-25 | Banca di problemi | Applica | 90 | 754 | 563 | base delle stazioni |

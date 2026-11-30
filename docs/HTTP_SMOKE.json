@@ -1,5 +1,5 @@
 {
-  "version": "1.84.0",
+  "version": "1.85.0",
   "passed": 322,
   "checks": [
     {
@@ -1661,7 +1661,7 @@
     {
       "path": "content/moduli/index.json",
       "status": 200,
-      "bytes": 328589,
+      "bytes": 468188,
       "type": "application/json; charset=utf-8"
     },
     {

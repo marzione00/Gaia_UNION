@@ -12601,6 +12601,5073 @@
      ]
     }
    ]
+  },
+  "physics-18": {
+   "indice": 42,
+   "titolo": "Gas ideali",
+   "area": "Calore e termodinamica",
+   "pianeta": "F-18",
+   "colonia": "Approdo Carise",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo che gira attorno a una nana rossa, con un'aria sottilissima di anidride carbonica e geyser gelidi che squarciano il ghiaccio, la colonia sigillata vive di gas contati mole per mole, e impara che cosa sono la temperatura e la pressione, perché un sacchetto chiuso esplode fuori dalla camera stagna e che cosa fanno le molecole che nessuno vede.",
+    "filo": [
+     "La colonia Approdo Carise è un insieme di moduli sigillati sulla costa ghiacciata di un pianeta più piccolo della Terra, con una gravità di 7,11 metri al secondo quadrato. Il pianeta gira molto vicino a una stella nana rossa, fredda e debole, e compie un'orbita in appena 48 giorni terrestri; il suo giorno dura 26,0 ore, e nessuna luna lo accompagna. La temperatura media del suolo è di −48 gradi. L'aria è fatta per il 98,7% di anidride carbonica ed è sottilissima: preme sul suolo con appena 36 ettopascal e ha una densità di circa 0,084 chilogrammi per metro cubo, con un'altezza di scala di circa 6,0 chilometri. Nei moduli i coloni respirano un'aria simile a quella della Terra, a una pressione quasi trenta volte maggiore di quella esterna; fuori indossano tute pressurizzate. Sulla banchisa, in primavera, getti di gas e di polvere squarciano il ghiaccio, e le aurore accendono le notti.",
+     "I moduli di questo pianeta studiano i gas. Partono dalla temperatura, dal principio zero e dalle scale termometriche, e dalla dilatazione termica dei solidi e dei liquidi. Passano alle leggi dei gas, alla mole e al numero di Avogadro, all'equazione del gas ideale e alle pressioni parziali delle miscele. Entrano poi nella teoria cinetica: la pressione come effetto degli urti molecolari, l'equipartizione dell'energia, la velocità quadratica media e la distribuzione di Maxwell e Boltzmann, il cammino libero medio e la diffusione. Si chiudono con la distribuzione barometrica dell'atmosfera, i gas reali che si discostano dal modello e il limite oltre il quale le molecole smettono di comportarsi come palline classiche.",
+     "Alcuni moduli raccontano come Robert Boyle misurò la molla dell'aria con un tubo a forma di J e come il termometro nacque da un giocattolo di vetro; altri seguono la colonia mentre costruisce un termometro a gas vicino ai seracchi, conta l'aria di una miniera sigillata, legge nel registro di un faro abbandonato il respiro stagionale dell'atmosfera, indaga sulla perdita d'aria di un avamposto e discute come dividere l'aria respirabile fra tutti. Chiudono la carta un glossario commentato e una serie di problemi in tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22755,
+   "autovalutazione": 3465,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-18/01-che-cosa-misura-un-termometro.md",
+     "titolo": "Che cosa misura un termometro",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1904,
+     "autovalutazione": 223,
+     "esercizi": 4,
+     "sezioni": [
+      "camera",
+      "principio",
+      "tempi",
+      "scale",
+      "zero",
+      "strumenti",
+      "dilatazione",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Carise"
+     },
+     "concetti": [
+      "temperatura e principio zero",
+      "scale termometriche",
+      "dilatazione termica",
+      "equazione del gas ideale",
+      "leggi dei gas"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-18/02-l-equazione-dei-gas.md",
+     "titolo": "L'equazione dei gas",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1716,
+     "autovalutazione": 194,
+     "esercizi": 4,
+     "sezioni": [
+      "sacchetto",
+      "leggi",
+      "conto",
+      "mole",
+      "equazione",
+      "parziali",
+      "pallone",
+      "gaylussac",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Stazione meteorologica Raca"
+     },
+     "concetti": [
+      "leggi dei gas",
+      "equazione del gas ideale",
+      "mole e numero di Avogadro",
+      "pressioni parziali",
+      "distribuzione barometrica",
+      "scale termometriche"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-18/03-le-molecole-che-nessuno-vede.md",
+     "titolo": "Le molecole che nessuno vede",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1901,
+     "autovalutazione": 166,
+     "esercizi": 4,
+     "sezioni": [
+      "membrana",
+      "modello",
+      "temperatura",
+      "equipartizione",
+      "maxwell",
+      "cammino",
+      "diffusione",
+      "fuga",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Marca"
+     },
+     "concetti": [
+      "teoria cinetica della pressione",
+      "equipartizione dell'energia",
+      "velocità quadratica media",
+      "distribuzione di Maxwell-Boltzmann",
+      "cammino libero medio",
+      "diffusione",
+      "equazione del gas ideale"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-18/04-due-sale-da-ballo.md",
+     "titolo": "Due sale da ballo",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1171,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "sale",
+      "taglie",
+      "piroette",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 33,
+      "name": "Cippo di Ossa"
+     },
+     "concetti": [
+      "temperatura e principio zero",
+      "equipartizione dell'energia",
+      "teoria cinetica della pressione",
+      "velocità quadratica media"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-18/05-il-termometro-dei-seracchi.md",
+     "titolo": "Il termometro dei seracchi",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1209,
+     "autovalutazione": 219,
+     "esercizi": 4,
+     "sezioni": [
+      "strumento",
+      "misure",
+      "estrapolazione",
+      "storia",
+      "errori",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Seracchi di Osrin"
+     },
+     "concetti": [
+      "scale termometriche",
+      "leggi dei gas",
+      "temperatura e principio zero",
+      "equazione del gas ideale"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-18/06-l-aria-della-miniera.md",
+     "titolo": "L'aria della miniera",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1255,
+     "autovalutazione": 211,
+     "esercizi": 4,
+     "sezioni": [
+      "galleria",
+      "aria",
+      "ossigeno",
+      "co2",
+      "perdite",
+      "porta",
+      "ridotta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Miniera Neten"
+     },
+     "concetti": [
+      "equazione del gas ideale",
+      "mole e numero di Avogadro",
+      "pressioni parziali",
+      "leggi dei gas"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-18/07-la-pressione-dagli-urti.md",
+     "titolo": "La pressione dagli urti",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1288,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "ragni",
+      "ipotesi",
+      "una",
+      "tutte",
+      "urti",
+      "temperatura",
+      "numeri",
+      "lastra",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Ragni di Fenter"
+     },
+     "concetti": [
+      "teoria cinetica della pressione",
+      "velocità quadratica media",
+      "equazione del gas ideale",
+      "distribuzione di Maxwell-Boltzmann"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-18/08-le-moli-negative.md",
+     "titolo": "Le moli negative",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 977,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "celsius",
+      "relativa",
+      "unita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Relitto Cari"
+     },
+     "concetti": [
+      "equazione del gas ideale",
+      "scale termometriche",
+      "leggi dei gas",
+      "mole e numero di Avogadro"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-18/09-la-molla-dell-aria.md",
+     "titolo": "La molla dell'aria",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1179,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "barometro",
+      "peso",
+      "linus",
+      "tabella",
+      "priorita",
+      "oggi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Osservatorio Aris"
+     },
+     "concetti": [
+      "leggi dei gas",
+      "equazione del gas ideale",
+      "distribuzione barometrica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-18/10-il-sensore-della-sonda.md",
+     "titolo": "Il sensore della sonda",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1321,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "storia",
+      "scale",
+      "platino",
+      "luce",
+      "confronto",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Sonda Toto"
+     },
+     "concetti": [
+      "scale termometriche",
+      "temperatura e principio zero",
+      "dilatazione termica",
+      "cammino libero medio",
+      "teoria cinetica della pressione"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-18/11-l-aria-delle-piante.md",
+     "titolo": "L'aria delle piante",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1042,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Serre di Vara"
+     },
+     "concetti": [
+      "pressioni parziali",
+      "equazione del gas ideale",
+      "diffusione",
+      "mole e numero di Avogadro"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-18/12-il-respiro-del-pianeta.md",
+     "titolo": "Il respiro del pianeta",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1112,
+     "autovalutazione": 182,
+     "esercizi": 4,
+     "sezioni": [
+      "faro",
+      "esclusioni",
+      "calotta",
+      "massa",
+      "marte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Faro Neel"
+     },
+     "concetti": [
+      "distribuzione barometrica",
+      "equazione del gas ideale",
+      "pressioni parziali",
+      "gas reali"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-18/13-l-avamposto-che-si-svuoto.md",
+     "titolo": "L'avamposto che si svuotò",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1058,
+     "autovalutazione": 114,
+     "esercizi": 3,
+     "sezioni": [
+      "nemo",
+      "falla",
+      "ricerca",
+      "soyuz",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Avamposto Nemo"
+     },
+     "concetti": [
+      "equazione del gas ideale",
+      "teoria cinetica della pressione",
+      "velocità quadratica media",
+      "pressioni parziali",
+      "leggi dei gas"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-18/14-quando-il-gas-smette-di-essere-ideale.md",
+     "titolo": "Quando il gas smette di essere ideale",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1338,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "bombola",
+      "andrews",
+      "vdw",
+      "brina",
+      "classico",
+      "modi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "gas reali",
+      "limite classico",
+      "equazione del gas ideale",
+      "equipartizione dell'energia",
+      "distribuzione di Maxwell-Boltzmann"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-18/15-gas-nel-sangue.md",
+     "titolo": "Gas nel sangue",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1314,
+     "autovalutazione": 205,
+     "esercizi": 3,
+     "sezioni": [
+      "ossa",
+      "respiro",
+      "tute",
+      "henry",
+      "armstrong",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Scheletro di Norler"
+     },
+     "concetti": [
+      "pressioni parziali",
+      "equazione del gas ideale",
+      "diffusione",
+      "gas reali",
+      "teoria cinetica della pressione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-18/16-chi-decide-l-aria.md",
+     "titolo": "Chi decide l'aria",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1246,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "verdu",
+      "bilancio",
+      "biosphere",
+      "polmoni",
+      "domande",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Verdu"
+     },
+     "concetti": [
+      "pressioni parziali",
+      "equazione del gas ideale",
+      "leggi dei gas",
+      "diffusione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-18/17-le-parole-dei-gas.md",
+     "titolo": "Le parole dei gas",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1017,
+     "autovalutazione": 96,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "temperatura",
+      "leggi",
+      "molecole",
+      "limiti",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "temperatura e principio zero",
+      "scale termometriche",
+      "dilatazione termica",
+      "equazione del gas ideale",
+      "leggi dei gas",
+      "mole e numero di Avogadro",
+      "pressioni parziali",
+      "teoria cinetica della pressione",
+      "equipartizione dell'energia",
+      "velocità quadratica media",
+      "distribuzione di Maxwell-Boltzmann",
+      "cammino libero medio",
+      "diffusione",
+      "distribuzione barometrica",
+      "gas reali",
+      "limite classico"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-18/18-problemi.md",
+     "titolo": "Problemi di gas su F-18",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 707,
+     "autovalutazione": 556,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "scale termometriche",
+      "equazione del gas ideale",
+      "leggi dei gas",
+      "mole e numero di Avogadro",
+      "pressioni parziali",
+      "velocità quadratica media",
+      "equipartizione dell'energia",
+      "distribuzione barometrica",
+      "diffusione",
+      "gas reali",
+      "teoria cinetica della pressione"
+     ]
+    }
+   ]
+  },
+  "physics-19": {
+   "indice": 43,
+   "titolo": "Calore e capacità termica",
+   "area": "Calore e termodinamica",
+   "pianeta": "F-19",
+   "colonia": "Approdo Liduar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta rovente avvolto da un'atmosfera d'azoto venti volte più densa di quella terrestre, dove l'acqua bolle soltanto sopra i duecento gradi e ogni ora d'eclissi lascia l'aria quasi tiepida come prima, la colonia vive a pressione ambiente in case coltivate e raffreddate, e impara che cosa sono il calore e la capacità termica, perché per cambiare stato serve tanta energia e come il calore passa per conduzione, per convezione e per irraggiamento.",
+    "filo": [
+     "La colonia Approdo Liduar è un insediamento simbiotico, costruito con legno coltivato e con pannelli di micelio, su un altopiano di basalto fra sorgenti calde, terrazze di travertino e un lago di lava. Il pianeta è un poco più piccolo della Terra, con una gravità di 8,61 metri al secondo quadrato, e gira così vicino alla sua nana rossa che l'anno dura appena 8,1 giorni terrestri; il giorno dura 28,7 ore, e due lune producono eclissi frequenti. Una coltre di nubi chiare riflette gran parte della luce della stella, eppure la superficie resta intorno a 86 gradi. L'atmosfera, fatta per il 99,3% d'azoto, ha una pressione di circa 19,5 bar e una densità di circa 18 chilogrammi per metro cubo; a quella pressione l'acqua bolle a circa 210 gradi. Gli abitanti vivono a pressione ambiente, come i sommozzatori in saturazione, in una miscela di elio e ossigeno tenuta intorno ai trenta gradi, ed escono con tute refrigerate e respiratori.",
+     "I moduli di questo pianeta studiano il calore. Distinguono il calore dalla temperatura, definiscono il calore specifico, la capacità termica e le capacità molari a volume e a pressione costanti, e mostrano come si fa un bilancio di calorimetria. Passano ai cambiamenti di fase, al calore latente, alle curve di riscaldamento e all'inerzia termica dei corpi e delle atmosfere. Scendono poi nel microscopico, con i microstati, il fattore di Boltzmann e i modelli dei solidi di Dulong e Petit, di Einstein e di Debye. Si chiudono con le tre vie del trasferimento di energia: la conduzione, la convezione e l'irraggiamento, insieme alla legge del raffreddamento di Newton.",
+     "Alcuni moduli raccontano come Joseph Black scoprì il calore latente e come Einstein spiegò il freddo dei diamanti; altri seguono la colonia mentre misura il calore specifico di una roccia alle terrazze, stima quanto calore irraggia il lago di lava, registra la temperatura durante un'eclissi, indaga sul guasto che svuotò di fresco un avamposto e discute come dividere il raffreddamento quando non basta per tutti. Il percorso termina con un glossario commentato e quindici problemi in tre livelli."
+    ]
+   },
+   "parole": 22227,
+   "autovalutazione": 3163,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-19/01-la-cucina-a-venti-bar.md",
+     "titolo": "La cucina a venti bar",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1563,
+     "autovalutazione": 188,
+     "esercizi": 4,
+     "sezioni": [
+      "pentola",
+      "distinzione",
+      "specifico",
+      "capacita",
+      "gas",
+      "bilancio",
+      "caloria",
+      "carico",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Liduar"
+     },
+     "concetti": [
+      "calore e temperatura",
+      "calore specifico e capacità termica",
+      "capacità molari a volume e a pressione costanti",
+      "calorimetria e bilancio energetico"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-19/02-l-energia-che-cambia-stato.md",
+     "titolo": "L'energia che cambia stato",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1530,
+     "autovalutazione": 143,
+     "esercizi": 4,
+     "sezioni": [
+      "geyser",
+      "latente",
+      "curva",
+      "caldaia",
+      "cubetti",
+      "inerzia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Stazione meteorologica Pamar"
+     },
+     "concetti": [
+      "calore latente e cambiamenti di fase",
+      "curve di riscaldamento",
+      "inerzia termica",
+      "calore specifico e capacità termica",
+      "calorimetria e bilancio energetico"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-19/03-le-tre-vie-del-calore.md",
+     "titolo": "Le tre vie del calore",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1599,
+     "autovalutazione": 187,
+     "esercizi": 4,
+     "sezioni": [
+      "galleria",
+      "conduzione",
+      "resistenze",
+      "convezione",
+      "irraggiamento",
+      "tuta",
+      "elio",
+      "newton",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Miniera Lito"
+     },
+     "concetti": [
+      "conduzione termica",
+      "convezione",
+      "irraggiamento termico",
+      "raffreddamento di Newton",
+      "inerzia termica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-19/04-sassolini-nelle-buche.md",
+     "titolo": "Sassolini nelle buche",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1434,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "regole",
+      "contatto",
+      "caldo",
+      "grandi",
+      "boltzmann",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Cippo di Terfen"
+     },
+     "concetti": [
+      "microstati e molteplicità",
+      "fattore di Boltzmann",
+      "calore e temperatura",
+      "modello di Einstein"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-19/05-il-calore-del-travertino.md",
+     "titolo": "Il calore del travertino",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1189,
+     "autovalutazione": 207,
+     "esercizi": 4,
+     "sezioni": [
+      "terrazze",
+      "taratura",
+      "misura",
+      "correzioni",
+      "dulong",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Terrazze di Davel"
+     },
+     "concetti": [
+      "calorimetria e bilancio energetico",
+      "calore specifico e capacità termica",
+      "legge di Dulong-Petit",
+      "raffreddamento di Newton"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-19/06-quanto-scalda-il-lago-di-lava.md",
+     "titolo": "Quanto scalda il lago di lava",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1207,
+     "autovalutazione": 117,
+     "esercizi": 3,
+     "sezioni": [
+      "bagliore",
+      "superficie",
+      "lago",
+      "distanza",
+      "crosta",
+      "convezione",
+      "bilancio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Lago di lava Silza"
+     },
+     "concetti": [
+      "irraggiamento termico",
+      "calore latente e cambiamenti di fase",
+      "convezione",
+      "conduzione termica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-19/07-dall-equipartizione-a-einstein.md",
+     "titolo": "Dall'equipartizione a Einstein",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1238,
+     "autovalutazione": 101,
+     "esercizi": 3,
+     "sezioni": [
+      "grotta",
+      "molle",
+      "classico",
+      "diamante",
+      "quantistico",
+      "limiti",
+      "numeri",
+      "storia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Cristalli di Alza"
+     },
+     "concetti": [
+      "legge di Dulong-Petit",
+      "modello di Einstein",
+      "fattore di Boltzmann",
+      "microstati e molteplicità",
+      "capacità molari a volume e a pressione costanti"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-19/08-il-metallo-che-scotta.md",
+     "titolo": "Il metallo che scotta",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1200,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "errore",
+      "contatto",
+      "contrario",
+      "maniglie",
+      "segni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Relitto Orane"
+     },
+     "concetti": [
+      "calore e temperatura",
+      "conduzione termica",
+      "calorimetria e bilancio energetico",
+      "calore specifico e capacità termica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-19/09-il-calore-nascosto.md",
+     "titolo": "Il calore nascosto",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1149,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "ghiacciaia",
+      "neve",
+      "fiasche",
+      "vapore",
+      "capacita",
+      "lavoisier",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "calore latente e cambiamenti di fase",
+      "calore e temperatura",
+      "calorimetria e bilancio energetico",
+      "calore specifico e capacità termica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-19/10-il-termometro-che-guarda.md",
+     "titolo": "Il termometro che guarda",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1120,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "herschel",
+      "wien",
+      "emissivita",
+      "errore",
+      "perdite",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Sonda Lira"
+     },
+     "concetti": [
+      "irraggiamento termico",
+      "calore e temperatura",
+      "conduzione termica",
+      "convezione"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-19/11-le-foglie-al-sole.md",
+     "titolo": "Le foglie al sole",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1082,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Serre di Ismar"
+     },
+     "concetti": [
+      "convezione",
+      "calore latente e cambiamenti di fase",
+      "irraggiamento termico",
+      "inerzia termica"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-19/12-la-roccia-durante-l-eclissi.md",
+     "titolo": "La roccia durante l'eclissi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1283,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "aria",
+      "roccia",
+      "scambio",
+      "spessore",
+      "cicli",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Faro Oramar"
+     },
+     "concetti": [
+      "raffreddamento di Newton",
+      "inerzia termica",
+      "conduzione termica",
+      "convezione",
+      "calore specifico e capacità termica"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-19/13-la-notte-che-l-avamposto-si-scaldo.md",
+     "titolo": "La notte in cui l'avamposto si scaldò",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1149,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "guasto",
+      "entrate",
+      "capacita",
+      "andamento",
+      "lezioni",
+      "skylab",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Orari"
+     },
+     "concetti": [
+      "inerzia termica",
+      "conduzione termica",
+      "calore specifico e capacità termica",
+      "raffreddamento di Newton",
+      "irraggiamento termico"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-19/14-quando-il-calore-specifico-sparisce.md",
+     "titolo": "Quando il calore specifico sparisce",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1187,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "criostato",
+      "crollo",
+      "debye",
+      "elettroni",
+      "sensore",
+      "trasporto",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Osservatorio Isel"
+     },
+     "concetti": [
+      "modello di Debye e fononi",
+      "modello di Einstein",
+      "legge di Dulong-Petit",
+      "conduzione termica",
+      "raffreddamento di Newton",
+      "calore specifico e capacità termica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-19/15-il-corpo-che-suda.md",
+     "titolo": "Il corpo che suda",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1344,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "sorgente",
+      "bilancio",
+      "sudore",
+      "bulbo",
+      "pianeta",
+      "termofili",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Sorgente Osvel"
+     },
+     "concetti": [
+      "calore latente e cambiamenti di fase",
+      "calore specifico e capacità termica",
+      "convezione",
+      "inerzia termica",
+      "calore e temperatura"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-19/16-il-fresco-di-tutti.md",
+     "titolo": "Il fresco di tutti",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1264,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "tempesta",
+      "scelte",
+      "fisica",
+      "terra",
+      "scarico",
+      "domande",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Lolo"
+     },
+     "concetti": [
+      "inerzia termica",
+      "conduzione termica",
+      "convezione",
+      "calore e temperatura"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-19/17-le-parole-del-calore.md",
+     "titolo": "Le parole del calore",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 939,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "misura",
+      "fasi",
+      "microscopico",
+      "trasporto",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "calore e temperatura",
+      "calore specifico e capacità termica",
+      "capacità molari a volume e a pressione costanti",
+      "calorimetria e bilancio energetico",
+      "calore latente e cambiamenti di fase",
+      "curve di riscaldamento",
+      "inerzia termica",
+      "microstati e molteplicità",
+      "fattore di Boltzmann",
+      "legge di Dulong-Petit",
+      "modello di Einstein",
+      "modello di Debye e fononi",
+      "conduzione termica",
+      "convezione",
+      "irraggiamento termico",
+      "raffreddamento di Newton"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-19/18-problemi.md",
+     "titolo": "Problemi di calore su F-19",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 750,
+     "autovalutazione": 616,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "calore specifico e capacità termica",
+      "capacità molari a volume e a pressione costanti",
+      "calorimetria e bilancio energetico",
+      "calore latente e cambiamenti di fase",
+      "inerzia termica",
+      "legge di Dulong-Petit",
+      "modello di Einstein",
+      "modello di Debye e fononi",
+      "conduzione termica",
+      "irraggiamento termico",
+      "raffreddamento di Newton"
+     ]
+    }
+   ]
+  },
+  "physics-20": {
+   "indice": 44,
+   "titolo": "Termodinamica e rendimento",
+   "area": "Calore e termodinamica",
+   "pianeta": "F-20",
+   "colonia": "Porto Lova",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta pesante e assolato, con un'aria così sottile che l'acqua bolle a trenta gradi, la colonia sigillata vive dell'energia di specchi che concentrano la luce della stella su motori a ciclo chiuso, e impara il primo e il secondo principio della termodinamica, perché nessun motore può trasformare in lavoro tutto il calore che riceve e quanto costa portare il calore dove non vorrebbe andare.",
+    "filo": [
+     "La colonia Porto Lova è un gruppo di moduli sigillati su un altopiano di sabbia e di sale, fra dune a mezzaluna e poligoni di crosta salina. Il pianeta è più grande e più massiccio della Terra, e la gravità vale 11,93 metri al secondo quadrato: chi arriva dalla Terra si sente un quinto più pesante. Gira vicino a una nana rossa, con un anno di appena 20,9 giorni terrestri e un giorno di 24,9 ore, e una sola luna che di tanto in tanto eclissa la stella. In cima all'atmosfera la stella porta circa 3076 watt per metro quadrato, più del doppio della luce del Sole sulla Terra. L'aria, fatta per il 19% d'anidride carbonica e per il resto d'azoto, è sottilissima: preme con appena 49 ettopascal, e a quella pressione l'acqua bolle già a circa 33 gradi. La temperatura media del suolo è di circa 47 gradi.",
+     "I moduli di questo pianeta studiano la termodinamica. Partono dal primo principio, che lega l'energia interna al calore e al lavoro, e dal lavoro di un gas che si espande o si comprime. Leggono sul piano della pressione e del volume le trasformazioni isobare, isocore, isoterme e adiabatiche, e le combinano in cicli. Studiano i motori termici e il loro rendimento, il ciclo di Carnot, i frigoriferi e le pompe di calore. Passano al secondo principio e all'entropia, nella forma di Clausius e in quella statistica di Boltzmann, all'entropia di mescolamento e alla produzione di entropia, che misura quanto un'energia perde di qualità. Si chiudono con le energie libere di Helmholtz e di Gibbs e con l'entalpia.",
+     "Alcuni moduli raccontano come Sadi Carnot pensò il motore ideale ragionando su una cascata d'acqua e come Clausius diede un nome all'entropia; altri seguono la colonia mentre misura il rapporto dei calori specifici dell'aria con una bottiglia, scopre quanto lavoro si perde nell'aria compressa della miniera, legge i registri degli specchi sul bordo di un cratere, indaga sui radiatori ricoperti di polvere che lasciarono un avamposto senza fresco e discute quali fluidi usare nei frigoriferi senza ripetere gli errori della Terra. Completano il percorso un glossario ragionato e una raccolta di quindici problemi graduati."
+    ]
+   },
+   "parole": 22208,
+   "autovalutazione": 2961,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-20/01-la-pompa-che-scalda.md",
+     "titolo": "La pompa che scalda",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1578,
+     "autovalutazione": 200,
+     "esercizi": 4,
+     "sezioni": [
+      "pallone",
+      "energia",
+      "modi",
+      "perpetuo",
+      "lavoro",
+      "trasformazioni",
+      "conto",
+      "camera",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Lova"
+     },
+     "concetti": [
+      "primo principio della termodinamica",
+      "lavoro termodinamico",
+      "trasformazioni isobare e isocore",
+      "trasformazioni isoterme",
+      "trasformazioni adiabatiche"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-20/02-gli-specchi-e-il-motore.md",
+     "titolo": "Gli specchi e il motore",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1530,
+     "autovalutazione": 167,
+     "esercizi": 4,
+     "sezioni": [
+      "centrale",
+      "cicli",
+      "rendimento",
+      "carnot",
+      "piano",
+      "scarto",
+      "frigoriferi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Else"
+     },
+     "concetti": [
+      "cicli termodinamici",
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "frigoriferi e pompe di calore",
+      "trasformazioni isoterme",
+      "trasformazioni isobare e isocore"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-20/03-la-freccia-del-calore.md",
+     "titolo": "La freccia del calore",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1550,
+     "autovalutazione": 169,
+     "esercizi": 4,
+     "sezioni": [
+      "stazione",
+      "principio",
+      "clausius",
+      "scende",
+      "qualita",
+      "boltzmann",
+      "mescolamento",
+      "libere",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Stazione meteorologica Tomar"
+     },
+     "concetti": [
+      "secondo principio",
+      "entropia di Clausius",
+      "entropia statistica di Boltzmann",
+      "entropia di mescolamento",
+      "produzione di entropia e qualità dell'energia",
+      "energia libera di Helmholtz",
+      "entalpia ed energia libera di Gibbs"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-20/04-la-cascata-del-calore.md",
+     "titolo": "La cascata del calore",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1190,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "mulino",
+      "salto",
+      "entropia",
+      "pompa",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Faro di Coros"
+     },
+     "concetti": [
+      "ciclo di Carnot",
+      "motori termici e rendimento",
+      "entropia di Clausius",
+      "secondo principio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-20/05-gamma-in-bottiglia.md",
+     "titolo": "Gamma in bottiglia",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1304,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "damigiana",
+      "procedimento",
+      "formula",
+      "misure",
+      "errori",
+      "perche",
+      "suono",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Tomar"
+     },
+     "concetti": [
+      "trasformazioni adiabatiche",
+      "trasformazioni isobare e isocore",
+      "primo principio della termodinamica",
+      "trasformazioni isoterme"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-20/06-il-prezzo-dell-aria-compressa.md",
+     "titolo": "Il prezzo dell'aria compressa",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1270,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "martelli",
+      "compressione",
+      "serbatoio",
+      "attrezzo",
+      "bilancio",
+      "gelo",
+      "accumulo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Miniera Moli"
+     },
+     "concetti": [
+      "trasformazioni adiabatiche",
+      "trasformazioni isoterme",
+      "lavoro termodinamico",
+      "produzione di entropia e qualità dell'energia",
+      "primo principio della termodinamica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-20/07-il-rendimento-dimostrato.md",
+     "titolo": "Il rendimento dimostrato",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1259,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "adiabatica",
+      "ciclo",
+      "numero",
+      "universale",
+      "stirling",
+      "disuguaglianza",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Bemi"
+     },
+     "concetti": [
+      "trasformazioni adiabatiche",
+      "ciclo di Carnot",
+      "motori termici e rendimento",
+      "secondo principio",
+      "entropia di Clausius",
+      "trasformazioni isoterme"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-20/08-il-frigorifero-aperto.md",
+     "titolo": "Il frigorifero aperto",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1068,
+     "autovalutazione": 112,
+     "esercizi": 3,
+     "sezioni": [
+      "cabina",
+      "errore",
+      "bilancio",
+      "condizionatore",
+      "cop",
+      "celsius",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Relitto Verca"
+     },
+     "concetti": [
+      "frigoriferi e pompe di calore",
+      "primo principio della termodinamica",
+      "ciclo di Carnot",
+      "secondo principio"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-20/09-il-libro-di-carnot.md",
+     "titolo": "Il libro di Carnot",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1289,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "generatore",
+      "carnot",
+      "clapeyron",
+      "kelvin",
+      "stirling",
+      "eredita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "ciclo di Carnot",
+      "secondo principio",
+      "entropia di Clausius",
+      "motori termici e rendimento",
+      "primo principio della termodinamica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-20/10-il-generatore-senza-parti-mobili.md",
+     "titolo": "Il generatore senza parti mobili",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1173,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "plutonio",
+      "seebeck",
+      "rendimento",
+      "alette",
+      "asrg",
+      "declino",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Sonda Rase"
+     },
+     "concetti": [
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "produzione di entropia e qualità dell'energia",
+      "secondo principio"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-20/11-l-ossigeno-costa.md",
+     "titolo": "L'ossigeno costa",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1187,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Serre di Raver"
+     },
+     "concetti": [
+      "entalpia ed energia libera di Gibbs",
+      "energia libera di Helmholtz",
+      "secondo principio",
+      "produzione di entropia e qualità dell'energia"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-20/12-una-giornata-di-specchi.md",
+     "titolo": "Una giornata di specchi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1183,
+     "autovalutazione": 112,
+     "esercizi": 4,
+     "sezioni": [
+      "cratere",
+      "rendimento",
+      "carnot",
+      "radiatore",
+      "energia",
+      "pannelli",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Cratere Mida"
+     },
+     "concetti": [
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "cicli termodinamici",
+      "produzione di entropia e qualità dell'energia"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-20/13-i-radiatori-sotto-la-sabbia.md",
+     "titolo": "I radiatori sotto la sabbia",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1264,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "tempesta",
+      "bilancio",
+      "dopo",
+      "sabbia",
+      "lezioni",
+      "iss",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Tomar"
+     },
+     "concetti": [
+      "frigoriferi e pompe di calore",
+      "ciclo di Carnot",
+      "secondo principio",
+      "primo principio della termodinamica",
+      "produzione di entropia e qualità dell'energia"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-20/14-dove-finiscono-i-principi.md",
+     "titolo": "Dove finiscono i principi",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1241,
+     "autovalutazione": 133,
+     "esercizi": 3,
+     "sezioni": [
+      "compressore",
+      "lentezza",
+      "fluttuazioni",
+      "diavoletto",
+      "locale",
+      "terzo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Miniera Mora"
+     },
+     "concetti": [
+      "ciclo di Carnot",
+      "secondo principio",
+      "entropia statistica di Boltzmann",
+      "produzione di entropia e qualità dell'energia",
+      "motori termici e rendimento"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-20/15-l-ordine-dei-viventi.md",
+     "titolo": "L'ordine dei viventi",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1313,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "foresta",
+      "aperti",
+      "schrodinger",
+      "atp",
+      "muscoli",
+      "calore",
+      "fossile",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Foresta pietrificata di Ringi"
+     },
+     "concetti": [
+      "secondo principio",
+      "produzione di entropia e qualità dell'energia",
+      "entalpia ed energia libera di Gibbs",
+      "motori termici e rendimento",
+      "entropia statistica di Boltzmann"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-20/16-il-fluido-dei-frigoriferi.md",
+     "titolo": "Il fluido dei frigoriferi",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1327,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "perdita",
+      "fluido",
+      "terra",
+      "kigali",
+      "mondo",
+      "scelte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Serre di Vadu"
+     },
+     "concetti": [
+      "frigoriferi e pompe di calore",
+      "ciclo di Carnot",
+      "secondo principio",
+      "produzione di entropia e qualità dell'energia"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-20/17-le-parole-della-termodinamica.md",
+     "titolo": "Le parole della termodinamica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 823,
+     "autovalutazione": 73,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "primo",
+      "macchine",
+      "entropia",
+      "libere",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "primo principio della termodinamica",
+      "lavoro termodinamico",
+      "trasformazioni isobare e isocore",
+      "trasformazioni isoterme",
+      "trasformazioni adiabatiche",
+      "cicli termodinamici",
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "frigoriferi e pompe di calore",
+      "secondo principio",
+      "entropia di Clausius",
+      "entropia statistica di Boltzmann",
+      "entropia di mescolamento",
+      "produzione di entropia e qualità dell'energia",
+      "energia libera di Helmholtz",
+      "entalpia ed energia libera di Gibbs"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-20/18-problemi.md",
+     "titolo": "Problemi di termodinamica su F-20",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 659,
+     "autovalutazione": 539,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "primo principio della termodinamica",
+      "lavoro termodinamico",
+      "trasformazioni isoterme",
+      "trasformazioni adiabatiche",
+      "motori termici e rendimento",
+      "ciclo di Carnot",
+      "frigoriferi e pompe di calore",
+      "entropia di Clausius",
+      "entropia di mescolamento",
+      "produzione di entropia e qualità dell'energia",
+      "entalpia ed energia libera di Gibbs"
+     ]
+    }
+   ]
+  },
+  "physics-21": {
+   "indice": 45,
+   "titolo": "Cariche e campo elettrico",
+   "area": "Elettromagnetismo e quanti",
+   "pianeta": "F-21",
+   "colonia": "Rada Vaver",
+   "villaggio": "Villaggio di Noyaen",
+   "carta": {
+    "angolo": "Su un pianeta caldo e luminoso, attorno a una stella più brillante del Sole, dove un'aria secca e pesante d'anidride carbonica fa scoccare una scintilla a ogni tuta che si sfila, la colonia coltivata sulle rive di un fiordo impara che cos'è la carica elettrica, come le cariche si attraggono e si respingono, che cosa sia un campo e come la legge di Gauss ne riassuma la geometria.",
+    "filo": [
+     "La colonia Rada Vaver è un insediamento simbiotico, costruito con legno coltivato e fibre vegetali sulle rive di un fiordo profondo, fra foreste di alberi a chioma divisa e scogliere di travertino. Il pianeta ha quasi la stessa gravità della Terra, 10,03 metri al secondo quadrato, e gira attorno a una stella bianco-gialla più calda e più luminosa del Sole, così lontana che l'anno dura quasi 2,3 anni terrestri; il giorno dura appena 15,5 ore, e nessuna luna attraversa il cielo. L'aria preme con circa 562 ettopascal ed è fatta per il 37% d'anidride carbonica e per il resto d'azoto: è irrespirabile, e i coloni escono con maschere e bombole d'ossigeno. La temperatura media è di circa 31 gradi, e l'aria, quasi sempre secca, carica di elettricità ogni tessuto che sfrega. Sull'altra riva del fiordo sorge il villaggio di Villaggio di Noyaen, il cui popolo lavora da generazioni le resine degli alberi.",
+     "I moduli di questo pianeta studiano l'elettricità statica e il campo elettrico. Partono dalla carica, dalla sua conservazione e dalla sua natura discreta, dai conduttori e dagli isolanti e dai modi di elettrizzare un corpo, per strofinio e per induzione. Studiano la legge di Coulomb e il principio di sovrapposizione, e introducono il campo elettrico come proprietà dello spazio intorno alle cariche, con le sue linee e il dipolo. Passano al flusso, alla legge di Gauss e ai campi delle distribuzioni simmetriche, e spiegano perché dentro un conduttore in equilibrio il campo è nullo. Si chiudono con gli strumenti matematici che servono a scrivere le leggi del campo in forma locale: le derivate parziali, il gradiente, la divergenza e il rotore, gli integrali di linea e i teoremi integrali.",
+     "Alcuni moduli raccontano come si passò dall'ambra strofinata alla bilancia di torsione di Coulomb e perché un'automobile protegge dal fulmine; altri seguono la colonia mentre misura la forza fra due palline cariche nel faro in rovina, stima quanti elettroni perde un colono che prende la scossa, legge per un giorno intero il campo elettrico dell'aria, indaga sull'incendio che fece chiudere un avamposto e discute con il villaggio il tracciato di una linea elettrica. Chiudono il percorso un glossario commentato e quindici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22125,
+   "autovalutazione": 2990,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-21/01-la-scintilla-della-tuta.md",
+     "titolo": "La scintilla della tuta",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1533,
+     "autovalutazione": 156,
+     "esercizi": 4,
+     "sezioni": [
+      "spogliatoio",
+      "segni",
+      "conservazione",
+      "serie",
+      "conduttori",
+      "aria",
+      "induzione",
+      "coulomb",
+      "gravita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Vaver"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "quantizzazione della carica",
+      "conduttori e isolanti",
+      "elettrizzazione per strofinio e per induzione",
+      "legge di Coulomb"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-21/02-il-campo-dell-aria.md",
+     "titolo": "Il campo dell'aria",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1509,
+     "autovalutazione": 161,
+     "esercizi": 4,
+     "sezioni": [
+      "sensore",
+      "forza",
+      "puntiforme",
+      "sovrapposizione",
+      "linee",
+      "semi",
+      "dipolo",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Stazione meteorologica Oralo"
+     },
+     "concetti": [
+      "campo elettrico",
+      "principio di sovrapposizione",
+      "linee di campo",
+      "dipolo elettrico",
+      "legge di Coulomb"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-21/03-la-gabbia-dell-avamposto.md",
+     "titolo": "La gabbia dell'avamposto",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1508,
+     "autovalutazione": 154,
+     "esercizi": 4,
+     "sezioni": [
+      "gabbia",
+      "flusso",
+      "gauss",
+      "simmetrie",
+      "conduttori",
+      "schermatura",
+      "punte",
+      "locale",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Pamo"
+     },
+     "concetti": [
+      "flusso del campo elettrico",
+      "legge di Gauss",
+      "campo di distribuzioni simmetriche",
+      "conduttori in equilibrio e schermatura",
+      "divergenza e rotore",
+      "integrali di linea e teoremi integrali"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-21/04-la-lanterna-e-il-paralume.md",
+     "titolo": "La lanterna e il paralume",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1257,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "luce",
+      "fuori",
+      "quadrato",
+      "negative",
+      "fuoricentro",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 1,
+      "name": "Cippo di Terpe"
+     },
+     "concetti": [
+      "flusso del campo elettrico",
+      "legge di Gauss",
+      "legge di Coulomb",
+      "linee di campo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-21/05-due-palline-nel-faro.md",
+     "titolo": "Due palline nel faro",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1250,
+     "autovalutazione": 124,
+     "esercizi": 3,
+     "sezioni": [
+      "stanza",
+      "principio",
+      "misura",
+      "dimezzare",
+      "errori",
+      "pendenza",
+      "storia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Faro Orato"
+     },
+     "concetti": [
+      "legge di Coulomb",
+      "conduttori e isolanti",
+      "carica elettrica e sua conservazione",
+      "elettrizzazione per strofinio e per induzione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-21/06-quanti-elettroni-in-una-scossa.md",
+     "titolo": "Quanti elettroni in una scossa",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1210,
+     "autovalutazione": 85,
+     "esercizi": 3,
+     "sezioni": [
+      "nastro",
+      "massima",
+      "scossa",
+      "feynman",
+      "vandegraaff",
+      "rimedio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Solsol"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "quantizzazione della carica",
+      "legge di Coulomb",
+      "conduttori in equilibrio e schermatura",
+      "elettrizzazione per strofinio e per induzione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-21/07-da-coulomb-a-gauss.md",
+     "titolo": "Da Coulomb a Gauss",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1164,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "angolo",
+      "flusso",
+      "molte",
+      "guscio",
+      "prova",
+      "piano",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arco di Dada"
+     },
+     "concetti": [
+      "legge di Gauss",
+      "legge di Coulomb",
+      "flusso del campo elettrico",
+      "campo di distribuzioni simmetriche",
+      "principio di sovrapposizione",
+      "integrali di linea e teoremi integrali"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-21/08-le-gomme-del-rover.md",
+     "titolo": "Le gomme del rover",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1223,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "gomme",
+      "conseguenze",
+      "parafulmine",
+      "cavita",
+      "traiettorie",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Relitto Neca"
+     },
+     "concetti": [
+      "conduttori in equilibrio e schermatura",
+      "legge di Gauss",
+      "linee di campo",
+      "conduttori e isolanti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-21/09-dall-ambra-alla-bilancia.md",
+     "titolo": "Dall'ambra alla bilancia",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1242,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "resina",
+      "gilbert",
+      "gray",
+      "dufay",
+      "leida",
+      "franklin",
+      "coulomb",
+      "millikan",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Osservatorio Marca"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "conduttori e isolanti",
+      "elettrizzazione per strofinio e per induzione",
+      "legge di Coulomb"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-21/10-il-mulino-del-campo.md",
+     "titolo": "Il mulino del campo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1148,
+     "autovalutazione": 146,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "elettroscopio",
+      "elettrometro",
+      "mulino",
+      "perche",
+      "marte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Sonda Tova"
+     },
+     "concetti": [
+      "elettrizzazione per strofinio e per induzione",
+      "conduttori in equilibrio e schermatura",
+      "campo elettrico",
+      "legge di Gauss"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-21/11-le-gocce-che-girano-intorno.md",
+     "titolo": "Le gocce che girano intorno",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1214,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Serre di Pasol"
+     },
+     "concetti": [
+      "elettrizzazione per strofinio e per induzione",
+      "legge di Coulomb",
+      "campo elettrico",
+      "linee di campo",
+      "conduttori e isolanti"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-21/12-un-giorno-di-campo.md",
+     "titolo": "Un giorno di campo",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1195,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "registratore",
+      "andamento",
+      "carica",
+      "corrente",
+      "scarica",
+      "aurore",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "campo elettrico",
+      "conduttori in equilibrio e schermatura",
+      "legge di Gauss",
+      "flusso del campo elettrico",
+      "conduttori e isolanti"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-21/13-la-scintilla-nell-hangar.md",
+     "titolo": "La scintilla nell'hangar",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1372,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "incendio",
+      "origine",
+      "flusso",
+      "energia",
+      "regole",
+      "apollo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Avamposto Loar"
+     },
+     "concetti": [
+      "elettrizzazione per strofinio e per induzione",
+      "conduttori e isolanti",
+      "conduttori in equilibrio e schermatura",
+      "carica elettrica e sua conservazione",
+      "campo elettrico"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-21/14-fin-dove-vale-coulomb.md",
+     "titolo": "Fin dove vale Coulomb",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1223,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "isolatore",
+      "quadrato",
+      "materia",
+      "rottura",
+      "moto",
+      "minuscole",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Miniera Semo"
+     },
+     "concetti": [
+      "legge di Coulomb",
+      "campo elettrico",
+      "conduttori e isolanti",
+      "conduttori in equilibrio e schermatura",
+      "dipolo elettrico",
+      "quantizzazione della carica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-21/15-campi-nei-viventi.md",
+     "titolo": "Campi nei viventi",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1212,
+     "autovalutazione": 110,
+     "esercizi": 3,
+     "sezioni": [
+      "stromatoliti",
+      "membrana",
+      "pesci",
+      "squali",
+      "batteri",
+      "anguilla",
+      "legame",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Stromatoliti di Tonsa"
+     },
+     "concetti": [
+      "campo elettrico",
+      "dipolo elettrico",
+      "conduttori e isolanti",
+      "carica elettrica e sua conservazione",
+      "linee di campo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-21/16-la-linea-sul-fiordo.md",
+     "titolo": "La linea sul fiordo",
+     "tipo": "societa",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1403,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "proposta",
+      "campo",
+      "indotte",
+      "salute",
+      "foresta",
+      "scelte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Noyaen"
+     },
+     "concetti": [
+      "campo elettrico",
+      "conduttori in equilibrio e schermatura",
+      "elettrizzazione per strofinio e per induzione",
+      "linee di campo",
+      "campo di distribuzioni simmetriche"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-21/17-le-parole-del-campo-elettrico.md",
+     "titolo": "Le parole del campo elettrico",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 854,
+     "autovalutazione": 98,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "cariche",
+      "campo",
+      "gauss",
+      "matematica",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "quantizzazione della carica",
+      "conduttori e isolanti",
+      "elettrizzazione per strofinio e per induzione",
+      "legge di Coulomb",
+      "principio di sovrapposizione",
+      "campo elettrico",
+      "linee di campo",
+      "dipolo elettrico",
+      "flusso del campo elettrico",
+      "legge di Gauss",
+      "campo di distribuzioni simmetriche",
+      "conduttori in equilibrio e schermatura",
+      "derivate parziali e gradiente",
+      "divergenza e rotore",
+      "integrali di linea e teoremi integrali"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-21/18-problemi.md",
+     "titolo": "Problemi di elettrostatica su F-21",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 608,
+     "autovalutazione": 488,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "carica elettrica e sua conservazione",
+      "quantizzazione della carica",
+      "legge di Coulomb",
+      "principio di sovrapposizione",
+      "campo elettrico",
+      "dipolo elettrico",
+      "flusso del campo elettrico",
+      "legge di Gauss",
+      "campo di distribuzioni simmetriche",
+      "conduttori in equilibrio e schermatura",
+      "divergenza e rotore"
+     ]
+    }
+   ]
+  },
+  "physics-22": {
+   "indice": 46,
+   "titolo": "Potenziale ed energia elettrica",
+   "area": "Elettromagnetismo e quanti",
+   "pianeta": "F-22",
+   "colonia": "Rada Arcael",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo e massiccio, sotto un'aria d'azoto undici volte più pesante di quella terrestre attraversata da tempeste e aurore, una città d'acciaio che vive dentro scafi a tenuta impara che cosa sia il potenziale elettrico, come si accumula energia in un condensatore e perché l'aria densa isola meglio di quella sottile.",
+    "filo": [
+     "La colonia Rada Arcael è una città adattata, costruita su un altopiano di basalto fra camini di roccia e una vecchia colata lavica: blocchi d'acciaio sollevati su piloni o disposti a gradoni, serbatoi sferici, serre industriali, depositi di container e piattaforme d'atterraggio. Il pianeta è più grande e più massiccio della Terra, con una gravità di 11,02 metri al secondo quadrato, e gira attorno a una stella bianco-gialla più calda del Sole; l'anno dura 171 giorni terrestri, il giorno 21,6 ore, e due lune producono di tanto in tanto un'eclissi. L'aria preme sul suolo con 11,2 bar ed è fatta quasi tutta d'azoto, con appena l'1% d'anidride carbonica; alla temperatura media di 86 gradi ha una densità di circa 10,6 chilogrammi per metro cubo, quasi 9 volte quella dell'aria terrestre. Senza ossigeno e a quella pressione è irrespirabile, e i blocchi della città sono scafi a tenuta mantenuti alla pressione di un bar, come sottomarini posati sulla roccia; per uscire i coloni indossano scafandri rigidi e refrigerati, oppure viaggiano in rover pressurizzati.",
+     "I moduli di questo pianeta studiano il potenziale elettrico e l'energia elettrostatica. Partono dal lavoro che il campo compie su una carica, dal fatto che quel lavoro dipende soltanto dagli estremi del percorso e dall'energia potenziale che ne discende. Introducono il potenziale e la differenza di potenziale, il potenziale delle cariche puntiformi, le superfici equipotenziali e il legame fra campo e potenziale espresso dal gradiente, con l'elettronvolt come unità d'energia della fisica atomica. Passano ai conduttori in equilibrio e al potere delle punte, alla capacità, al condensatore piano e ai condensatori in serie e in parallelo, all'energia che un condensatore immagazzina e alla densità d'energia del campo. Si chiudono con i dielettrici, la polarizzazione e il campo di spostamento, e con la rigidità dielettrica che fissa il campo massimo sopportato da un isolante prima della scarica.",
+     "Alcuni moduli raccontano come si arrivò dalla bottiglia di Leida al condensatore e perché il generatore di Van de Graaff fu chiuso in una cisterna piena di gas compresso; altri seguono la colonia mentre stima l'energia di un fulmine caduto sul faro in rovina, misura con due fogli d'alluminio la costante dielettrica di una plastica, analizza le scintille registrate dalla prima spedizione nell'aria densa, indaga sui condensatori che fecero chiudere un avamposto e discute in consiglio quale tensione portare dentro le case. In fondo al percorso stanno un glossario commentato delle parole del potenziale e quindici problemi su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22302,
+   "autovalutazione": 3095,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-22/01-il-cannone-della-saldatrice.md",
+     "titolo": "Il cannone della saldatrice",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1676,
+     "autovalutazione": 151,
+     "esercizi": 4,
+     "sezioni": [
+      "officina",
+      "lavoro",
+      "conservativa",
+      "potenziale",
+      "elettrone",
+      "ev",
+      "puntiforme",
+      "riferimento",
+      "lamiera",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Arcael"
+     },
+     "concetti": [
+      "lavoro del campo e forza conservativa",
+      "energia potenziale elettrica",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi",
+      "elettronvolt"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-22/02-le-superfici-di-uguale-potenziale.md",
+     "titolo": "Le superfici di uguale potenziale",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1649,
+     "autovalutazione": 201,
+     "esercizi": 4,
+     "sezioni": [
+      "stazione",
+      "equipotenziali",
+      "gradiente",
+      "atmosfera",
+      "conduttori",
+      "punte",
+      "parafulmine",
+      "aria-densa",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Stazione meteorologica Paca"
+     },
+     "concetti": [
+      "superfici equipotenziali",
+      "campo come gradiente del potenziale",
+      "conduttori in equilibrio e potere delle punte",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-22/03-il-banco-dei-condensatori.md",
+     "titolo": "Il banco dei condensatori",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1699,
+     "autovalutazione": 189,
+     "esercizi": 4,
+     "sezioni": [
+      "montacarichi",
+      "capacita",
+      "piano",
+      "serie",
+      "energia",
+      "densita",
+      "dielettrici",
+      "spostamento",
+      "doppio-strato",
+      "rigidita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Solten"
+     },
+     "concetti": [
+      "capacità",
+      "condensatore piano",
+      "condensatori in serie e in parallelo",
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "dielettrici e costante dielettrica",
+      "polarizzazione e campo di spostamento",
+      "rigidità dielettrica e scarica nei gas"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-22/04-le-terrazze-di-osul.md",
+     "titolo": "Le terrazze di Osul",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1288,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "scala",
+      "quota",
+      "pelo",
+      "pendenza",
+      "strade",
+      "capacita",
+      "colline",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Terrazze di Osul"
+     },
+     "concetti": [
+      "potenziale e differenza di potenziale",
+      "superfici equipotenziali",
+      "campo come gradiente del potenziale",
+      "lavoro del campo e forza conservativa",
+      "capacità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-22/05-due-fogli-d-alluminio.md",
+     "titolo": "Due fogli d'alluminio",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1123,
+     "autovalutazione": 180,
+     "esercizi": 4,
+     "sezioni": [
+      "bancone",
+      "montaggio",
+      "misure",
+      "costante",
+      "area",
+      "plastica",
+      "barattolo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Isse"
+     },
+     "concetti": [
+      "condensatore piano",
+      "capacità",
+      "dielettrici e costante dielettrica",
+      "polarizzazione e campo di spostamento",
+      "condensatori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-22/06-l-energia-di-un-fulmine.md",
+     "titolo": "L'energia di un fulmine",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1308,
+     "autovalutazione": 168,
+     "esercizi": 4,
+     "sezioni": [
+      "treccia",
+      "condensatore",
+      "campo",
+      "dove",
+      "colpo",
+      "scelta",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Faro Dupa"
+     },
+     "concetti": [
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "capacità",
+      "potenziale di cariche puntiformi",
+      "rigidità dielettrica e scarica nei gas"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-22/07-l-energia-sta-nel-campo.md",
+     "titolo": "L'energia sta nel campo",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1176,
+     "autovalutazione": 142,
+     "esercizi": 4,
+     "sezioni": [
+      "camini",
+      "lavoro",
+      "potenziale",
+      "gradiente",
+      "poisson",
+      "sfera",
+      "coassiale",
+      "divergenza",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Camini di Sanor"
+     },
+     "concetti": [
+      "lavoro del campo e forza conservativa",
+      "potenziale di cariche puntiformi",
+      "campo come gradiente del potenziale",
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "superfici equipotenziali"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-22/08-il-relitto-spento.md",
+     "titolo": "Il relitto spento",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1129,
+     "autovalutazione": 95,
+     "esercizi": 4,
+     "sezioni": [
+      "lander",
+      "errore",
+      "durata",
+      "energia",
+      "procedura",
+      "ritorno",
+      "secondo",
+      "flash",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Relitto Loten"
+     },
+     "concetti": [
+      "energia del condensatore",
+      "capacità",
+      "potenziale e differenza di potenziale",
+      "dielettrici e costante dielettrica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-22/09-la-bottiglia-di-leida.md",
+     "titolo": "La bottiglia di Leida",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1246,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "vetro",
+      "macchine",
+      "scossa",
+      "catene",
+      "franklin",
+      "volta",
+      "faraday",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Osservatorio Lito"
+     },
+     "concetti": [
+      "capacità",
+      "condensatore piano",
+      "condensatori in serie e in parallelo",
+      "dielettrici e costante dielettrica",
+      "energia del condensatore"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-22/10-il-generatore-a-nastro.md",
+     "titolo": "Il generatore a nastro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1157,
+     "autovalutazione": 104,
+     "esercizi": 3,
+     "sezioni": [
+      "cassa",
+      "funzionamento",
+      "limite",
+      "carica",
+      "storia",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 3,
+      "name": "Trivella di Lervel"
+     },
+     "concetti": [
+      "conduttori in equilibrio e potere delle punte",
+      "capacità",
+      "rigidità dielettrica e scarica nei gas",
+      "potenziale di cariche puntiformi",
+      "elettronvolt",
+      "energia del condensatore"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-22/11-il-passo-durante-la-tempesta.md",
+     "titolo": "Il passo durante la tempesta",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1131,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Nera"
+     },
+     "concetti": [
+      "superfici equipotenziali",
+      "campo come gradiente del potenziale",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi",
+      "conduttori in equilibrio e potere delle punte"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-22/12-le-scintille-della-prima-spedizione.md",
+     "titolo": "Le scintille della prima spedizione",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1136,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "quaderno",
+      "dati",
+      "campo",
+      "pianeta",
+      "differenza",
+      "colonia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "rigidità dielettrica e scarica nei gas",
+      "condensatore piano",
+      "campo come gradiente del potenziale",
+      "potenziale e differenza di potenziale",
+      "conduttori in equilibrio e potere delle punte"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-22/13-i-condensatori-che-si-gonfiarono.md",
+     "titolo": "I condensatori che si gonfiarono",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1153,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "elettrolitico",
+      "calore",
+      "energia",
+      "conclusioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Avamposto Mone"
+     },
+     "concetti": [
+      "dielettrici e costante dielettrica",
+      "rigidità dielettrica e scarica nei gas",
+      "capacità",
+      "condensatore piano",
+      "energia del condensatore",
+      "condensatori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-22/14-dove-il-condensatore-ideale-si-ferma.md",
+     "titolo": "Dove il condensatore ideale si ferma",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1271,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "quadro",
+      "bordi",
+      "linearita",
+      "frequenza",
+      "caso",
+      "induzione",
+      "elettrone",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Arar"
+     },
+     "concetti": [
+      "condensatore piano",
+      "dielettrici e costante dielettrica",
+      "polarizzazione e campo di spostamento",
+      "rigidità dielettrica e scarica nei gas",
+      "lavoro del campo e forza conservativa",
+      "capacità"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-22/15-il-condensatore-della-cellula.md",
+     "titolo": "Il condensatore della cellula",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1274,
+     "autovalutazione": 149,
+     "esercizi": 4,
+     "sezioni": [
+      "botanico",
+      "membrana",
+      "riposo",
+      "ioni",
+      "energia",
+      "defibrillatore",
+      "misura",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Serre di Lopa"
+     },
+     "concetti": [
+      "capacità",
+      "condensatore piano",
+      "potenziale e differenza di potenziale",
+      "dielettrici e costante dielettrica",
+      "energia del condensatore",
+      "campo come gradiente del potenziale"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-22/16-la-tensione-delle-case.md",
+     "titolo": "La tensione delle case",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1156,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "riunione",
+      "fisica",
+      "medica",
+      "ingegnera",
+      "tecnico",
+      "abitanti",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Lago di lava Besil"
+     },
+     "concetti": [
+      "potenziale e differenza di potenziale",
+      "energia potenziale elettrica",
+      "rigidità dielettrica e scarica nei gas",
+      "conduttori in equilibrio e potere delle punte"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-22/17-le-parole-del-potenziale.md",
+     "titolo": "Le parole del potenziale",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 968,
+     "autovalutazione": 73,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "potenziale",
+      "superfici",
+      "scariche",
+      "condensatori",
+      "dielettrici",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lavoro del campo e forza conservativa",
+      "energia potenziale elettrica",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi",
+      "superfici equipotenziali",
+      "campo come gradiente del potenziale",
+      "elettronvolt",
+      "conduttori in equilibrio e potere delle punte",
+      "capacità",
+      "condensatore piano",
+      "condensatori in serie e in parallelo",
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "dielettrici e costante dielettrica",
+      "polarizzazione e campo di spostamento",
+      "rigidità dielettrica e scarica nei gas"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-22/18-problemi.md",
+     "titolo": "Problemi di potenziale ed energia elettrica su F-22",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 762,
+     "autovalutazione": 624,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lavoro del campo e forza conservativa",
+      "energia potenziale elettrica",
+      "potenziale e differenza di potenziale",
+      "potenziale di cariche puntiformi",
+      "campo come gradiente del potenziale",
+      "elettronvolt",
+      "capacità",
+      "condensatore piano",
+      "condensatori in serie e in parallelo",
+      "energia del condensatore",
+      "densità di energia del campo elettrico",
+      "dielettrici e costante dielettrica",
+      "rigidità dielettrica e scarica nei gas"
+     ]
+    }
+   ]
+  },
+  "physics-23": {
+   "indice": 47,
+   "titolo": "Circuiti e legge di Ohm",
+   "area": "Elettromagnetismo e quanti",
+   "pianeta": "F-23",
+   "colonia": "Borgo Marar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo e quasi senz'aria, lontano da una stella bianco-gialla, una colonia sepolta sotto la regolite vive dell'energia di un piccolo reattore e di distese di pannelli solari, e impara che cosa sia una corrente, perché la resistenza scalda, come si risolve un circuito con le leggi di Kirchhoff e che cosa facciano gli elettroni dentro un filo di rame.",
+    "filo": [
+     "La colonia Borgo Marar è un avamposto sigillato costruito in una pianura di regolite rossiccia, fra creste di dune, massi isolati e un monolite di granito che si alza solitario all'orizzonte. Gran parte del borgo sta sotto terra: i moduli abitativi sono sepolti sotto qualche metro di regolite, che li protegge dalle radiazioni e dal freddo, e in superficie restano le cupole geodetiche delle serre, alcune torri di moduli, i radiatori del reattore, le distese dei campi solari, l'impianto che estrae ossigeno e metalli dalla regolite, le piattaforme d'atterraggio e le antenne. Il pianeta è un poco più piccolo della Terra, con una gravità di 9,06 metri al secondo quadrato; il giorno dura 29,1 ore, l'anno circa 3,2 anni terrestri, e due lune passano di tanto in tanto davanti alla stella, oscurando i pannelli. La stella è più luminosa del Sole, ma il pianeta le gira così lontano che ne riceve appena il 64% della luce che la Terra riceve dal Sole. L'aria è sottilissima, circa 21 ettopascal, fatta per il 70% d'anidride carbonica e per il resto soprattutto d'azoto, e la temperatura media è di −33 gradi. A quella pressione i liquidi del corpo bollirebbero, e chi esce indossa una tuta pressurizzata e riscaldata.",
+     "I moduli di questo pianeta studiano le correnti e i circuiti. Partono dalla corrente e dalla densità di corrente, dalla velocità di deriva degli elettroni e dall'equazione di continuità che esprime la conservazione della carica in ogni punto. Introducono la legge di Ohm, la resistenza e la resistività con la sua dipendenza dalla temperatura, i resistori in serie e in parallelo, il partitore di tensione e le leggi di Kirchhoff, la forza elettromotrice e la resistenza interna dei generatori, la potenza e l'effetto Joule. Passano ai transitori dei circuiti con condensatori e induttori, al circuito RLC con la sua impedenza e la sua risonanza. Si chiudono con i modelli microscopici della conduzione: il modello di Drude, il gas di Fermi di Sommerfeld, la frequenza di plasma che spiega perché i metalli riflettono la luce e la profondità di pelle che confina le correnti rapide alla superficie dei conduttori.",
+     "Alcuni moduli raccontano come Georg Ohm trovò la sua legge contro il parere dei contemporanei e come un ponte di resistenze misura la temperatura della stazione meteorologica; altri seguono la colonia mentre stima la lentezza degli elettroni nel cavo del reattore, misura la resistenza della linea nelle stagioni del pianeta, indaga sulla batteria che sembrava carica e lasciò al buio un avamposto, cerca il ghiaccio sotto la regolite con la corrente e discute in consiglio chi debba restare senza energia quando la luce manca. Il percorso si conclude con un glossario commentato e con quindici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22241,
+   "autovalutazione": 3226,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-23/01-la-corrente-del-borgo.md",
+     "titolo": "La corrente del borgo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1596,
+     "autovalutazione": 185,
+     "esercizi": 5,
+     "sezioni": [
+      "nodo",
+      "corrente",
+      "densita",
+      "deriva",
+      "ohm",
+      "resistivita",
+      "strumenti",
+      "joule",
+      "tute",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Marar"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "velocità di deriva",
+      "legge di Ohm e resistenza",
+      "resistività e sua dipendenza dalla temperatura",
+      "potenza ed effetto Joule"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-23/02-le-file-dei-pannelli.md",
+     "titolo": "Le file dei pannelli",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1508,
+     "autovalutazione": 187,
+     "esercizi": 5,
+     "sezioni": [
+      "campi",
+      "serie",
+      "parallelo",
+      "partitore",
+      "interna",
+      "massima",
+      "kirchhoff",
+      "esempio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Avamposto Tendu"
+     },
+     "concetti": [
+      "resistori in serie e in parallelo",
+      "partitore di tensione",
+      "leggi di Kirchhoff",
+      "forza elettromotrice e resistenza interna",
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-23/03-il-lampo-del-faro.md",
+     "titolo": "Il lampo del faro",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1524,
+     "autovalutazione": 175,
+     "esercizi": 5,
+     "sezioni": [
+      "lanterna",
+      "carica",
+      "ritmo",
+      "meta",
+      "continuita",
+      "bobina",
+      "rlc",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Faro Topa"
+     },
+     "concetti": [
+      "transitori RC",
+      "transitori RL",
+      "circuito RLC, impedenza e risonanza",
+      "equazione di continuità",
+      "corrente elettrica e densità di corrente",
+      "leggi di Kirchhoff"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-23/04-il-circuito-delle-piste.md",
+     "titolo": "Il circuito delle piste",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1295,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "cippo",
+      "traffico",
+      "generatore",
+      "strade",
+      "serie",
+      "maglia",
+      "potenza",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Cippo di Rinqua"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "legge di Ohm e resistenza",
+      "resistori in serie e in parallelo",
+      "leggi di Kirchhoff",
+      "forza elettromotrice e resistenza interna",
+      "potenza ed effetto Joule"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-23/05-tre-curve-nella-serra.md",
+     "titolo": "Tre curve nella serra",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1252,
+     "autovalutazione": 148,
+     "esercizi": 4,
+     "sezioni": [
+      "bancone",
+      "resistore",
+      "lampadina",
+      "diodo",
+      "protezione",
+      "efficienza",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Serre di Paora"
+     },
+     "concetti": [
+      "legge di Ohm e resistenza",
+      "resistività e sua dipendenza dalla temperatura",
+      "potenza ed effetto Joule",
+      "corrente elettrica e densità di corrente"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-23/06-la-lentezza-degli-elettroni.md",
+     "titolo": "La lentezza degli elettroni",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1185,
+     "autovalutazione": 172,
+     "esercizi": 4,
+     "sezioni": [
+      "linea",
+      "densita",
+      "deriva",
+      "viaggio",
+      "segnale",
+      "carica",
+      "perdite",
+      "acqua",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Miniera Moora"
+     },
+     "concetti": [
+      "velocità di deriva",
+      "corrente elettrica e densità di corrente",
+      "resistività e sua dipendenza dalla temperatura",
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-23/07-dagli-urti-alla-legge-di-ohm.md",
+     "titolo": "Dagli urti alla legge di Ohm",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1379,
+     "autovalutazione": 121,
+     "esercizi": 4,
+     "sezioni": [
+      "monolite",
+      "drude",
+      "ohm",
+      "rame",
+      "sommerfeld",
+      "wiedemann",
+      "plasma",
+      "pelle",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Monolite Ulfen"
+     },
+     "concetti": [
+      "modello di Drude",
+      "gas di Fermi di Sommerfeld",
+      "frequenza di plasma e profondità di pelle",
+      "legge di Ohm e resistenza",
+      "velocità di deriva",
+      "potenza ed effetto Joule"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-23/08-la-corrente-che-si-consuma.md",
+     "titolo": "La corrente che si consuma",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1124,
+     "autovalutazione": 179,
+     "esercizi": 4,
+     "sezioni": [
+      "lampade",
+      "misura",
+      "perche",
+      "batteria",
+      "istante",
+      "origine",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Relitto Marra"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "leggi di Kirchhoff",
+      "resistori in serie e in parallelo",
+      "potenza ed effetto Joule",
+      "forza elettromotrice e resistenza interna"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-23/09-il-libro-di-ohm.md",
+     "titolo": "Il libro di Ohm",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1286,
+     "autovalutazione": 158,
+     "esercizi": 4,
+     "sezioni": [
+      "bilancia",
+      "pile",
+      "coppia",
+      "libro",
+      "riconoscimento",
+      "unita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Osservatorio Seora"
+     },
+     "concetti": [
+      "legge di Ohm e resistenza",
+      "forza elettromotrice e resistenza interna",
+      "leggi di Kirchhoff",
+      "resistività e sua dipendenza dalla temperatura",
+      "potenza ed effetto Joule"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-23/10-il-ponte-del-termometro.md",
+     "titolo": "Il ponte del termometro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1238,
+     "autovalutazione": 101,
+     "esercizi": 4,
+     "sezioni": [
+      "palo",
+      "platino",
+      "ponte",
+      "squilibrio",
+      "autoriscaldamento",
+      "fili",
+      "taratura",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Stazione meteorologica Orael"
+     },
+     "concetti": [
+      "resistività e sua dipendenza dalla temperatura",
+      "leggi di Kirchhoff",
+      "partitore di tensione",
+      "resistori in serie e in parallelo",
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-23/11-i-guanti-riscaldati.md",
+     "titolo": "I guanti riscaldati",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1149,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Serre di Marva"
+     },
+     "concetti": [
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza",
+      "resistori in serie e in parallelo",
+      "resistività e sua dipendenza dalla temperatura",
+      "forza elettromotrice e resistenza interna"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-23/12-la-linea-nelle-stagioni.md",
+     "titolo": "La linea nelle stagioni",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1189,
+     "autovalutazione": 151,
+     "esercizi": 4,
+     "sezioni": [
+      "registro",
+      "dati",
+      "stagione",
+      "coefficiente",
+      "scarto",
+      "riparazione",
+      "materiale",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "resistività e sua dipendenza dalla temperatura",
+      "legge di Ohm e resistenza",
+      "potenza ed effetto Joule",
+      "resistori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-23/13-la-batteria-che-sembrava-carica.md",
+     "titolo": "La batteria che sembrava carica",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1191,
+     "autovalutazione": 154,
+     "esercizi": 4,
+     "sezioni": [
+      "notte",
+      "morsetti",
+      "conto",
+      "potenza",
+      "circolo",
+      "preriscaldo",
+      "conclusioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Riar"
+     },
+     "concetti": [
+      "forza elettromotrice e resistenza interna",
+      "leggi di Kirchhoff",
+      "potenza ed effetto Joule",
+      "legge di Ohm e resistenza",
+      "resistori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-23/14-quando-ohm-si-piega.md",
+     "titolo": "Quando Ohm si piega",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1201,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "quadro",
+      "termistori",
+      "superconduttori",
+      "nanofili",
+      "quanto",
+      "concentrato",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Oraver"
+     },
+     "concetti": [
+      "legge di Ohm e resistenza",
+      "modello di Drude",
+      "gas di Fermi di Sommerfeld",
+      "resistività e sua dipendenza dalla temperatura",
+      "frequenza di plasma e profondità di pelle",
+      "circuito RLC, impedenza e risonanza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-23/15-la-corrente-che-cerca-il-ghiaccio.md",
+     "titolo": "La corrente che cerca il ghiaccio",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1321,
+     "autovalutazione": 232,
+     "esercizi": 4,
+     "sezioni": [
+      "affioramento",
+      "firma",
+      "semisfera",
+      "wenner",
+      "rilievo",
+      "alternata",
+      "planetologia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 31,
+      "name": "Vena di Terpe"
+     },
+     "concetti": [
+      "resistività e sua dipendenza dalla temperatura",
+      "legge di Ohm e resistenza",
+      "corrente elettrica e densità di corrente",
+      "leggi di Kirchhoff",
+      "resistori in serie e in parallelo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-23/16-chi-resta-al-buio.md",
+     "titolo": "Chi resta al buio",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1193,
+     "autovalutazione": 183,
+     "esercizi": 4,
+     "sezioni": [
+      "riunione",
+      "bilancio-potenze",
+      "posizioni",
+      "piano",
+      "automatico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Camini di Rinsil"
+     },
+     "concetti": [
+      "potenza ed effetto Joule",
+      "leggi di Kirchhoff",
+      "resistori in serie e in parallelo",
+      "forza elettromotrice e resistenza interna"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-23/17-le-parole-dei-circuiti.md",
+     "titolo": "Le parole dei circuiti",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 873,
+     "autovalutazione": 47,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "corrente",
+      "resistenza",
+      "circuiti",
+      "transitori",
+      "modelli",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "velocità di deriva",
+      "equazione di continuità",
+      "legge di Ohm e resistenza",
+      "resistività e sua dipendenza dalla temperatura",
+      "resistori in serie e in parallelo",
+      "partitore di tensione",
+      "leggi di Kirchhoff",
+      "forza elettromotrice e resistenza interna",
+      "potenza ed effetto Joule",
+      "transitori RC",
+      "transitori RL",
+      "circuito RLC, impedenza e risonanza",
+      "modello di Drude",
+      "gas di Fermi di Sommerfeld",
+      "frequenza di plasma e profondità di pelle"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-23/18-problemi.md",
+     "titolo": "Problemi di circuiti su F-23",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 737,
+     "autovalutazione": 574,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "corrente elettrica e densità di corrente",
+      "velocità di deriva",
+      "legge di Ohm e resistenza",
+      "resistività e sua dipendenza dalla temperatura",
+      "resistori in serie e in parallelo",
+      "partitore di tensione",
+      "leggi di Kirchhoff",
+      "forza elettromotrice e resistenza interna",
+      "potenza ed effetto Joule",
+      "transitori RC",
+      "circuito RLC, impedenza e risonanza",
+      "modello di Drude",
+      "frequenza di plasma e profondità di pelle"
+     ]
+    }
+   ]
+  },
+  "physics-24": {
+   "indice": 48,
+   "titolo": "Induzione elettromagnetica",
+   "area": "Elettromagnetismo e quanti",
+   "pianeta": "F-24",
+   "colonia": "Porto Vertopa",
+   "villaggio": "Villaggio di Luyamo",
+   "carta": {
+    "angolo": "Su un pianeta quasi gemello della Terra per gravità e temperatura, sotto un'aria densa e ricca d'anidride carbonica illuminata dalle aurore, una colonia cresciuta alla foce di un fiume impara come una corrente produce un campo magnetico, come un campo che cambia produce una corrente, e come dai due nasca la luce che attraversa le lenti del suo faro.",
+    "filo": [
+     "La colonia Porto Vertopa è un insediamento simbiotico cresciuto alla foce di un fiume, dove la valle si apre su un golfo riparato: una sala centrale, baccelli abitativi di fibre vive, torri coltivate, bioreattori e antenne ramificate come alberi. Il pianeta somiglia alla Terra più di quasi ogni altro mondo della galassia: la gravità vale 9,78 metri al secondo quadrato, la temperatura media è di 14 gradi, piove spesso e le tempeste salgono dal mare. Il giorno dura 17,5 ore e l'anno circa 2,7 anni terrestri, e nessuna luna attraversa il cielo. L'aria, però, è diversa: preme con circa 2208 ettopascal, più del doppio della pressione terrestre, ed è fatta per il 17% d'anidride carbonica, una quantità che rende irrespirabile l'aria, e i coloni escono con maschere e bombole d'ossigeno. Il pianeta ha un campo magnetico proprio, e le aurore che si accendono nelle notti limpide ne sono la traccia. Lungo la costa, a qualche ora di barca, sorge il villaggio di Villaggio di Luyamo, i cui abitanti costruiscono barche di legno e conoscono da generazioni i venti, le correnti e la luce del golfo.",
+     "I moduli di questo pianeta studiano il magnetismo, l'induzione e la luce. Partono dal campo magnetico e dalla forza di Lorentz, dal moto delle cariche nel campo, dalle forze sulle correnti e dalle sorgenti del campo descritte dalla legge di Ampère, con i materiali magnetici che il campo magnetizza. Passano al flusso magnetico, alla legge di Faraday e alla legge di Lenz, alle correnti parassite, all'autoinduzione e ai trasformatori, ai generatori e alla corrente alternata. Introducono la corrente di spostamento e le equazioni di Maxwell, da cui nascono le onde elettromagnetiche che trasportano energia secondo il vettore di Poynting. Si chiudono con la luce come onda: la riflessione e la rifrazione con il principio di Fermat, l'interferenza e la diffrazione, la polarizzazione.",
+     "Alcuni moduli raccontano come Faraday trovò l'induzione avvolgendo due bobine su un anello di ferro e perché la lente del faro è fatta di anelli di vetro; altri seguono la colonia mentre stima quanta energia porta la luce della stella, fa cadere un magnete dentro una bobina, misura la luce delle sue lampade con un reticolo, indaga sulla tempesta magnetica che mise fuori uso un avamposto, guarda con gli abitanti del villaggio il riflesso del sole sull'acqua e discute in consiglio i campi della nuova cabina elettrica. Il percorso termina con un glossario delle parole del campo e con quindici problemi su tre livelli."
+    ]
+   },
+   "parole": 22144,
+   "autovalutazione": 2906,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-24/01-la-bussola-del-porto.md",
+     "titolo": "La bussola del porto",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1664,
+     "autovalutazione": 178,
+     "esercizi": 6,
+     "sezioni": [
+      "bussola",
+      "campo",
+      "lorentz",
+      "spirali",
+      "fili",
+      "sorgenti",
+      "paralleli",
+      "ampere",
+      "materiali",
+      "scudo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Vertopa"
+     },
+     "concetti": [
+      "campo magnetico e forza di Lorentz",
+      "moto di cariche nel campo magnetico",
+      "forze magnetiche sulle correnti",
+      "sorgenti del campo e legge di Ampère",
+      "materiali magnetici e magnetizzazione"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-24/02-la-turbina-del-fiume.md",
+     "titolo": "La turbina del fiume",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1579,
+     "autovalutazione": 141,
+     "esercizi": 5,
+     "sezioni": [
+      "centrale",
+      "flusso",
+      "faraday",
+      "lenz",
+      "sbarra",
+      "generatore",
+      "poli",
+      "parassite",
+      "autoinduzione",
+      "trasformatore",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Dusol"
+     },
+     "concetti": [
+      "flusso magnetico e legge di Faraday",
+      "legge di Lenz e correnti parassite",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "forze magnetiche sulle correnti"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-24/03-le-onde-delle-antenne.md",
+     "titolo": "Le onde delle antenne",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1718,
+     "autovalutazione": 172,
+     "esercizi": 5,
+     "sezioni": [
+      "antenna",
+      "problema",
+      "spostamento",
+      "maxwell",
+      "onde",
+      "irraggiamento",
+      "poynting",
+      "polarizzazione",
+      "colonia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Tensol"
+     },
+     "concetti": [
+      "corrente di spostamento",
+      "equazioni di Maxwell",
+      "onde elettromagnetiche",
+      "energia e vettore di Poynting",
+      "polarizzazione",
+      "sorgenti del campo e legge di Ampère"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-24/04-l-inerzia-dell-acqua.md",
+     "titolo": "L'inerzia dell'acqua",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1218,
+     "autovalutazione": 149,
+     "esercizi": 4,
+     "sezioni": [
+      "colpo",
+      "inerzia",
+      "scintilla",
+      "energia",
+      "lenz",
+      "turbina",
+      "leva",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Sorgente Peos"
+     },
+     "concetti": [
+      "autoinduzione e trasformatori",
+      "legge di Lenz e correnti parassite",
+      "flusso magnetico e legge di Faraday",
+      "generatori e corrente alternata"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-24/05-il-magnete-che-cade.md",
+     "titolo": "Il magnete che cade",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1176,
+     "autovalutazione": 153,
+     "esercizi": 4,
+     "sezioni": [
+      "bancone",
+      "impulsi",
+      "area",
+      "rame",
+      "confronto",
+      "gru",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Rine"
+     },
+     "concetti": [
+      "flusso magnetico e legge di Faraday",
+      "legge di Lenz e correnti parassite",
+      "forze magnetiche sulle correnti",
+      "materiali magnetici e magnetizzazione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-24/06-la-luce-in-un-metro-quadrato.md",
+     "titolo": "La luce in un metro quadrato",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1139,
+     "autovalutazione": 132,
+     "esercizi": 4,
+     "sezioni": [
+      "cratere",
+      "intensita",
+      "campi",
+      "pressione",
+      "pianeta",
+      "fotoni",
+      "nuvole",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Cratere Sami"
+     },
+     "concetti": [
+      "energia e vettore di Poynting",
+      "onde elettromagnetiche",
+      "equazioni di Maxwell",
+      "polarizzazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-24/07-dalle-equazioni-alla-luce.md",
+     "titolo": "Dalle equazioni alla luce",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1279,
+     "autovalutazione": 120,
+     "esercizi": 4,
+     "sezioni": [
+      "arco",
+      "ipotesi",
+      "faraday",
+      "ampere",
+      "onde",
+      "rapporto",
+      "trasversale",
+      "materia",
+      "poynting",
+      "hertz",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arco di Zaul"
+     },
+     "concetti": [
+      "equazioni di Maxwell",
+      "onde elettromagnetiche",
+      "corrente di spostamento",
+      "energia e vettore di Poynting",
+      "flusso magnetico e legge di Faraday"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-24/08-la-corrente-che-si-oppone.md",
+     "titolo": "La corrente che si oppone",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1101,
+     "autovalutazione": 198,
+     "esercizi": 4,
+     "sezioni": [
+      "gancio",
+      "esperimento",
+      "errore",
+      "secondo",
+      "taglio",
+      "motore",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Relitto Toten"
+     },
+     "concetti": [
+      "legge di Lenz e correnti parassite",
+      "flusso magnetico e legge di Faraday",
+      "autoinduzione e trasformatori",
+      "forze magnetiche sulle correnti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-24/09-l-anello-di-faraday.md",
+     "titolo": "L'anello di Faraday",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1170,
+     "autovalutazione": 180,
+     "esercizi": 4,
+     "sezioni": [
+      "anello",
+      "orsted",
+      "rotazione",
+      "agosto",
+      "disco",
+      "linee",
+      "faraday-luce",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Osservatorio Sera"
+     },
+     "concetti": [
+      "flusso magnetico e legge di Faraday",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "sorgenti del campo e legge di Ampère",
+      "legge di Lenz e correnti parassite"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-24/10-la-lente-del-faro.md",
+     "titolo": "La lente del faro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1348,
+     "autovalutazione": 184,
+     "esercizi": 4,
+     "sezioni": [
+      "lanterna",
+      "rifrazione",
+      "fermat",
+      "fresnel",
+      "totale",
+      "lampo",
+      "miraggio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Faro di Lerza"
+     },
+     "concetti": [
+      "riflessione, rifrazione e principio di Fermat",
+      "onde elettromagnetiche",
+      "interferenza e diffrazione",
+      "energia e vettore di Poynting"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-24/11-il-riflesso-sul-golfo.md",
+     "titolo": "Il riflesso sul golfo",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1129,
+     "autovalutazione": 92,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Luyamo"
+     },
+     "concetti": [
+      "polarizzazione",
+      "riflessione, rifrazione e principio di Fermat",
+      "onde elettromagnetiche",
+      "interferenza e diffrazione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-24/12-le-righe-della-lampada.md",
+     "titolo": "Le righe della lampada",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1124,
+     "autovalutazione": 109,
+     "esercizi": 4,
+     "sezioni": [
+      "quaderno",
+      "reticolo",
+      "dati",
+      "lunghezze",
+      "doppietto",
+      "coltivazione",
+      "spedizione",
+      "onde",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "interferenza e diffrazione",
+      "onde elettromagnetiche",
+      "riflessione, rifrazione e principio di Fermat"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-24/13-la-tempesta-magnetica.md",
+     "titolo": "La tempesta magnetica",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1327,
+     "autovalutazione": 182,
+     "esercizi": 4,
+     "sezioni": [
+      "notte",
+      "campo",
+      "linea",
+      "saturazione",
+      "quebec",
+      "messaggero",
+      "conclusioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Tomar"
+     },
+     "concetti": [
+      "flusso magnetico e legge di Faraday",
+      "autoinduzione e trasformatori",
+      "materiali magnetici e magnetizzazione",
+      "moto di cariche nel campo magnetico",
+      "generatori e corrente alternata"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-24/14-il-confine-dei-raggi.md",
+     "titolo": "Il confine dei raggi",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1315,
+     "autovalutazione": 122,
+     "esercizi": 4,
+     "sezioni": [
+      "galleria",
+      "diffrazione",
+      "risoluzione",
+      "pellicole",
+      "nonlineare",
+      "magnetismo",
+      "einstein",
+      "fotoni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Tento"
+     },
+     "concetti": [
+      "interferenza e diffrazione",
+      "riflessione, rifrazione e principio di Fermat",
+      "onde elettromagnetiche",
+      "materiali magnetici e magnetizzazione",
+      "equazioni di Maxwell"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-24/15-la-bussola-dei-batteri.md",
+     "titolo": "La bussola dei batteri",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1150,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "laguna",
+      "batteri",
+      "termica",
+      "perche",
+      "animali",
+      "rocce",
+      "risonanza",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Stromatoliti di Rinfen"
+     },
+     "concetti": [
+      "materiali magnetici e magnetizzazione",
+      "campo magnetico e forza di Lorentz",
+      "flusso magnetico e legge di Faraday",
+      "moto di cariche nel campo magnetico"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-24/16-i-campi-della-cabina.md",
+     "titolo": "I campi della cabina",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1168,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "cabina",
+      "misure",
+      "distanza",
+      "norme",
+      "prove",
+      "decisione",
+      "elettrico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Terrazze di Migi"
+     },
+     "concetti": [
+      "sorgenti del campo e legge di Ampère",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "campo magnetico e forza di Lorentz"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-24/17-le-parole-del-campo-magnetico.md",
+     "titolo": "Le parole del campo magnetico",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 880,
+     "autovalutazione": 46,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "campo",
+      "induzione",
+      "maxwell",
+      "luce",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "campo magnetico e forza di Lorentz",
+      "moto di cariche nel campo magnetico",
+      "forze magnetiche sulle correnti",
+      "sorgenti del campo e legge di Ampère",
+      "materiali magnetici e magnetizzazione",
+      "flusso magnetico e legge di Faraday",
+      "legge di Lenz e correnti parassite",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "corrente di spostamento",
+      "equazioni di Maxwell",
+      "onde elettromagnetiche",
+      "energia e vettore di Poynting",
+      "riflessione, rifrazione e principio di Fermat",
+      "interferenza e diffrazione",
+      "polarizzazione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-24/18-problemi.md",
+     "titolo": "Problemi di magnetismo, induzione e luce su F-24",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 659,
+     "autovalutazione": 510,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "campo magnetico e forza di Lorentz",
+      "moto di cariche nel campo magnetico",
+      "forze magnetiche sulle correnti",
+      "sorgenti del campo e legge di Ampère",
+      "flusso magnetico e legge di Faraday",
+      "legge di Lenz e correnti parassite",
+      "autoinduzione e trasformatori",
+      "generatori e corrente alternata",
+      "corrente di spostamento",
+      "onde elettromagnetiche",
+      "energia e vettore di Poynting",
+      "riflessione, rifrazione e principio di Fermat",
+      "interferenza e diffrazione",
+      "polarizzazione"
+     ]
+    }
+   ]
+  },
+  "physics-25": {
+   "indice": 49,
+   "titolo": "Fotoni ed energia quantizzata",
+   "area": "Elettromagnetismo e quanti",
+   "pianeta": "F-25",
+   "colonia": "Base Nera",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta gelido e luminoso di ghiacci, sotto un'aria sottile d'anidride carbonica che lascia passare l'ultravioletto della stella, una città costruita su piloni sopra il permafrost impara che la luce arriva in pacchetti d'energia, che gli atomi hanno livelli permessi, che gli elettroni si comportano come onde e che su questi fatti poggiano i suoi laser, le sue lampade e i suoi sensori.",
+    "filo": [
+     "La colonia Base Nera è una città adattata, costruita su una piana di permafrost fra seracchi, campi di penitenti di ghiaccio e un criovulcano che di tanto in tanto lancia getti d'acqua salata che gelano in aria. I suoi blocchi d'acciaio stanno su piloni e su gradoni, per non sciogliere il suolo gelato con il loro calore, e intorno a essi si allineano i processori che estraggono ossigeno dall'aria, gli impianti di energia, i depositi di container, le piattaforme d'atterraggio e le antenne per lo spazio profondo. Il pianeta è un poco più piccolo della Terra, con una gravità di 8,92 metri al secondo quadrato; il giorno dura 29,5 ore e l'anno circa 3,7 anni terrestri, e due lune producono eclissi che l'osservatorio della base segue con cura. La stella, bianco-gialla e più calda del Sole, è lontana, e il pianeta ne riceve circa il 52% della luce che la Terra riceve dal Sole; i ghiacci ne riflettono più di metà. L'aria preme con circa 128 ettopascal ed è fatta quasi soltanto d'anidride carbonica, il 99,8%; senza ossigeno e senza ozono, lascia arrivare al suolo una parte dell'ultravioletto della stella. La temperatura media è di −48 gradi, e i coloni escono con tute pressurizzate e riscaldate e con visiere che filtrano l'ultravioletto.",
+     "I moduli di questo pianeta studiano la nascita della fisica quantistica. Partono dalla radiazione del corpo nero e dall'ipotesi di Planck, dall'effetto fotoelettrico e dall'energia e dalla quantità di moto dei fotoni, con l'effetto Compton. Passano agli spettri atomici e ai livelli d'energia, al modello di Bohr e all'atomo d'idrogeno con i suoi numeri quantici, allo spin e al principio di esclusione che ordinano la tavola periodica. Introducono le onde di materia di de Broglie, il principio di indeterminazione, la funzione d'onda con il suo significato di probabilità e l'equazione di Schrödinger con i suoi stati stazionari. Si chiudono con le particelle chiuse in una buca, l'effetto tunnel, l'oscillatore armonico quantistico e le bande d'energia dei solidi, su cui si fondano i diodi luminosi, i laser e i sensori della base.",
+     "Alcuni moduli raccontano come Planck introdusse il quanto quasi controvoglia e come un laser misura le gallerie di una miniera; altri seguono la colonia mentre misura la costante di Planck con diodi di colori diversi, conta i fotoni che arrivano da una lampada lontana, ricostruisce i dati fotoelettrici della prima spedizione, indaga sul vetro che lasciò passare l'ultravioletto in un avamposto e discute in consiglio come illuminare la base senza accecare l'osservatorio. Un glossario delle parole dei quanti e quindici problemi su tre livelli completano il percorso."
+    ]
+   },
+   "parole": 22127,
+   "autovalutazione": 3145,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-25/01-il-calore-che-brilla.md",
+     "titolo": "Il calore che brilla",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1514,
+     "autovalutazione": 171,
+     "esercizi": 5,
+     "sezioni": [
+      "telecamera",
+      "emissione",
+      "leggi",
+      "bilancio-pianeta",
+      "catastrofe",
+      "planck",
+      "fotoni",
+      "fotoelettrico",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Base Nera"
+     },
+     "concetti": [
+      "radiazione di corpo nero e ipotesi di Planck",
+      "energia e quantità di moto del fotone",
+      "effetto fotoelettrico"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-25/02-le-righe-della-stella.md",
+     "titolo": "Le righe della stella",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1506,
+     "autovalutazione": 101,
+     "esercizi": 5,
+     "sezioni": [
+      "spettrografo",
+      "righe",
+      "balmer",
+      "bohr",
+      "livelli",
+      "lampada",
+      "classi",
+      "numeri",
+      "pauli",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Osservatorio Elra"
+     },
+     "concetti": [
+      "spettri atomici e livelli d'energia",
+      "modello di Bohr",
+      "atomo di idrogeno e numeri quantici",
+      "spin e principio di esclusione",
+      "energia e quantità di moto del fotone"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-25/03-le-onde-degli-elettroni.md",
+     "titolo": "Le onde degli elettroni",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1548,
+     "autovalutazione": 137,
+     "esercizi": 4,
+     "sezioni": [
+      "microscopio",
+      "debroglie",
+      "fenditure",
+      "funzione",
+      "indeterminazione",
+      "schrodinger",
+      "libero",
+      "scatola",
+      "tunnel",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Avamposto Solca"
+     },
+     "concetti": [
+      "onde di materia di de Broglie",
+      "principio di indeterminazione",
+      "funzione d'onda e probabilità",
+      "equazione di Schrödinger e stati stazionari",
+      "buca di potenziale e quantizzazione",
+      "effetto tunnel"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-25/04-le-canne-dei-penitenti.md",
+     "titolo": "Le canne dei penitenti",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1083,
+     "autovalutazione": 92,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "note",
+      "elettrone",
+      "nodi",
+      "corti",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Penitenti di Corbe"
+     },
+     "concetti": [
+      "buca di potenziale e quantizzazione",
+      "onde di materia di de Broglie",
+      "spettri atomici e livelli d'energia",
+      "funzione d'onda e probabilità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-25/05-i-diodi-delle-serre-di-seis.md",
+     "titolo": "I diodi delle serre di Seis",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1165,
+     "autovalutazione": 193,
+     "esercizi": 4,
+     "sezioni": [
+      "lampade",
+      "idea",
+      "procedimento",
+      "dati",
+      "approssimazioni",
+      "freddo",
+      "sicurezza",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Serre di Seis"
+     },
+     "concetti": [
+      "radiazione di corpo nero e ipotesi di Planck",
+      "energia e quantità di moto del fotone",
+      "bande nei solidi e tecnologie quantistiche"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-25/06-i-fotoni-oltre-il-cratere.md",
+     "titolo": "I fotoni oltre il cratere",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1197,
+     "autovalutazione": 187,
+     "esercizi": 4,
+     "sezioni": [
+      "lampada",
+      "emessi",
+      "arrivati",
+      "sbriciola",
+      "rumore",
+      "occhio",
+      "laser",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Cratere Terqua"
+     },
+     "concetti": [
+      "energia e quantità di moto del fotone",
+      "radiazione di corpo nero e ipotesi di Planck",
+      "funzione d'onda e probabilità"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-25/07-il-conto-dietro-il-masso.md",
+     "titolo": "Il conto dietro il masso",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1208,
+     "autovalutazione": 153,
+     "esercizi": 5,
+     "sezioni": [
+      "attesa",
+      "ipotesi",
+      "raggio",
+      "energia",
+      "velocita",
+      "righe",
+      "serie",
+      "deuterio",
+      "corrispondenza",
+      "ioni",
+      "resta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Masso di Gios"
+     },
+     "concetti": [
+      "modello di Bohr",
+      "spettri atomici e livelli d'energia",
+      "onde di materia di de Broglie",
+      "atomo di idrogeno e numeri quantici"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-25/08-il-rivelatore-che-ignorava-la-lampada.md",
+     "titolo": "Il rivelatore che ignorava la lampada",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1130,
+     "autovalutazione": 133,
+     "esercizi": 4,
+     "sezioni": [
+      "vano",
+      "errore",
+      "spiegazione",
+      "secondo",
+      "laser",
+      "curva",
+      "scollegato",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Relitto Elmar"
+     },
+     "concetti": [
+      "effetto fotoelettrico",
+      "energia e quantità di moto del fotone",
+      "radiazione di corpo nero e ipotesi di Planck"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-25/09-il-quanto-controvoglia.md",
+     "titolo": "Il quanto controvoglia",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1303,
+     "autovalutazione": 174,
+     "esercizi": 4,
+     "sezioni": [
+      "lanterna",
+      "berlino",
+      "filamento",
+      "planck",
+      "einstein",
+      "millikan",
+      "compton",
+      "debroglie",
+      "premi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Faro Verli"
+     },
+     "concetti": [
+      "radiazione di corpo nero e ipotesi di Planck",
+      "effetto fotoelettrico",
+      "effetto Compton",
+      "onde di materia di de Broglie"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-25/10-lo-scanner-delle-gallerie.md",
+     "titolo": "Lo scanner delle gallerie",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1236,
+     "autovalutazione": 156,
+     "esercizi": 5,
+     "sezioni": [
+      "scanner",
+      "volo",
+      "interazioni",
+      "inversione",
+      "livelli",
+      "cavita",
+      "fascio",
+      "occhi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Miniera Sepa"
+     },
+     "concetti": [
+      "spettri atomici e livelli d'energia",
+      "energia e quantità di moto del fotone",
+      "bande nei solidi e tecnologie quantistiche"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-25/11-perche-i-cristalli-sono-trasparenti.md",
+     "titolo": "Perché i cristalli sono trasparenti",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1211,
+     "autovalutazione": 183,
+     "esercizi": 4,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cristalli di Osmi"
+     },
+     "concetti": [
+      "bande nei solidi e tecnologie quantistiche",
+      "energia e quantità di moto del fotone",
+      "spettri atomici e livelli d'energia",
+      "spin e principio di esclusione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-25/12-il-fototubo-della-prima-spedizione.md",
+     "titolo": "Il fototubo della prima spedizione",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1198,
+     "autovalutazione": 162,
+     "esercizi": 4,
+     "sezioni": [
+      "quaderno",
+      "metodo",
+      "dati",
+      "retta",
+      "soglia",
+      "intensita",
+      "correzioni",
+      "sorgente",
+      "spedizione",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "effetto fotoelettrico",
+      "energia e quantità di moto del fotone",
+      "radiazione di corpo nero e ipotesi di Planck"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-25/13-la-cupola-di-quarzo.md",
+     "titolo": "La cupola di quarzo",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1340,
+     "autovalutazione": 170,
+     "esercizi": 4,
+     "sezioni": [
+      "notte",
+      "indizi",
+      "vetro",
+      "ozono",
+      "dose",
+      "fotone",
+      "germicide",
+      "conclusioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Avamposto Elmar"
+     },
+     "concetti": [
+      "energia e quantità di moto del fotone",
+      "effetto fotoelettrico",
+      "bande nei solidi e tecnologie quantistiche",
+      "spettri atomici e livelli d'energia"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-25/14-dove-le-orbite-si-fermano.md",
+     "titolo": "Dove le orbite si fermano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1239,
+     "autovalutazione": 164,
+     "esercizi": 5,
+     "sezioni": [
+      "filo",
+      "traiettoria",
+      "oscillatore",
+      "puntozero",
+      "bohr",
+      "decoerenza",
+      "ehrenfest",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Miniera Camar"
+     },
+     "concetti": [
+      "principio di indeterminazione",
+      "oscillatore armonico quantistico",
+      "modello di Bohr",
+      "funzione d'onda e probabilità",
+      "equazione di Schrödinger e stati stazionari"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-25/15-otto-fotoni-per-l-ossigeno.md",
+     "titolo": "Otto fotoni per l'ossigeno",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1185,
+     "autovalutazione": 191,
+     "esercizi": 5,
+     "sezioni": [
+      "lampade",
+      "elettrone",
+      "otto",
+      "micromoli",
+      "occhio",
+      "rumore",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Serre di Armar"
+     },
+     "concetti": [
+      "energia e quantità di moto del fotone",
+      "spettri atomici e livelli d'energia",
+      "bande nei solidi e tecnologie quantistiche",
+      "funzione d'onda e probabilità"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-25/16-la-luce-fra-i-seracchi.md",
+     "titolo": "La luce fra i seracchi",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1269,
+     "autovalutazione": 180,
+     "esercizi": 4,
+     "sezioni": [
+      "pista",
+      "dove",
+      "posizioni",
+      "rendimento",
+      "piano",
+      "precedente",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Seracchi di Terter"
+     },
+     "concetti": [
+      "energia e quantità di moto del fotone",
+      "spettri atomici e livelli d'energia",
+      "bande nei solidi e tecnologie quantistiche"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-25/17-le-parole-dei-quanti.md",
+     "titolo": "Le parole dei quanti",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1041,
+     "autovalutazione": 35,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "pacchetti",
+      "atomi",
+      "onde",
+      "solidi",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "radiazione di corpo nero e ipotesi di Planck",
+      "effetto fotoelettrico",
+      "energia e quantità di moto del fotone",
+      "effetto Compton",
+      "spettri atomici e livelli d'energia",
+      "modello di Bohr",
+      "onde di materia di de Broglie",
+      "principio di indeterminazione",
+      "funzione d'onda e probabilità",
+      "equazione di Schrödinger e stati stazionari",
+      "buca di potenziale e quantizzazione",
+      "effetto tunnel",
+      "oscillatore armonico quantistico",
+      "atomo di idrogeno e numeri quantici",
+      "spin e principio di esclusione",
+      "bande nei solidi e tecnologie quantistiche"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-25/18-problemi.md",
+     "titolo": "Problemi di fotoni e quanti su F-25",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 754,
+     "autovalutazione": 563,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "radiazione di corpo nero e ipotesi di Planck",
+      "effetto fotoelettrico",
+      "energia e quantità di moto del fotone",
+      "effetto Compton",
+      "spettri atomici e livelli d'energia",
+      "modello di Bohr",
+      "onde di materia di de Broglie",
+      "principio di indeterminazione",
+      "buca di potenziale e quantizzazione",
+      "effetto tunnel",
+      "oscillatore armonico quantistico",
+      "atomo di idrogeno e numeri quantici"
+     ]
+    }
+   ]
   }
  }
 }
