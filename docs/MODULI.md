@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 37 pianeti hanno i loro moduli: 666 moduli di 24 tipi, 825.058 parole, di cui 115.922 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 43 pianeti hanno i loro moduli: 774 moduli di 24 tipi, 957.903 parole, di cui 134.576 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -43,6 +43,12 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.175 | 14% | 66 | 720 |
 | 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.148 | 14% | 65 | 720 |
 | 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.171 | 13% | 65 | 720 |
+| 120. Equazioni di Maxwell e magnetismo della materia | 18 | 16 | 6 | 22.155 | 13% | 66 | 720 |
+| 121. Relatività ristretta | 18 | 16 | 6 | 22.129 | 13% | 78 | 720 |
+| 122. Onde di materia, atomi e righe spettrali | 18 | 16 | 6 | 22.169 | 14% | 69 | 720 |
+| 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.115 | 15% | 68 | 745 |
+| 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.125 | 13% | 72 | 745 |
+| 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.152 | 15% | 68 | 710 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -1042,3 +1048,165 @@ Concetti: legge di Faraday; legge di Lenz; campi elettrici indotti; forza elettr
 | 16 | La zona del silenzio | Scienza e società | Applica | 35 | 1198 | 135 | Avamposto Raar |
 | 17 | Le parole dell'induzione | Glossario ragionato | Base | 25 | 1101 | 47 | base delle stazioni |
 | 18 | Problemi di induzione e circuiti su F-34 | Banca di problemi | Applica | 90 | 979 | 703 | base delle stazioni |
+
+## 120. Equazioni di Maxwell e magnetismo della materia
+
+*Su un pianeta freddo, sotto un'aria sottile d'anidride carbonica e due lune che oscurano a turno una stella arancione, una città adattata vive sopra rocce che ricordano un campo magnetico scomparso da miliardi di anni, e impara dalle equazioni di Maxwell e dagli elettroni della materia perché una bussola qui gira a caso, perché l'uva sfugge a una calamita e come la crosta conserva la storia della dinamo del pianeta.* Pianeta F-35, area «Campi e plasmi nello spazio». Voci: Costanza Scalzi, geofisica che mappa con un magnetometro su un drone la crosta magnetizzata e campiona le rocce per il paleomagnetismo; Rinaldo Sfondrini, ingegnere dei materiali che cura i motori, i magneti permanenti e i separatori delle miniere; Amparo Carrasco, fisica che insegna elettromagnetismo nella scuola della colonia e rimette in funzione un vecchio rivelatore raffreddato con un sale paramagnetico; Gioele Albertini, studente che ripete con una calamita al neodimio le esperienze sul diamagnetismo e sul ferromagnetismo.
+
+Concetti: legge di Gauss per il magnetismo; monopoli magnetici; corrente di spostamento; equazioni di Maxwell; velocità della luce dalle costanti; momento magnetico dell'elettrone; diamagnetismo; paramagnetismo e legge di Curie; ferromagnetismo e domini; isteresi e temperatura di Curie; paleomagnetismo; magnetismo fossile dei pianeti.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La bussola che segue le rocce | Capitolo di campo | Base | 50 | 1686 | 163 | Approdo Toarlo |
+| 02 | Il campo fra le armature | Capitolo di campo | Applica | 50 | 1626 | 119 | Stazione meteorologica Rapa |
+| 03 | La crosta che ricorda | Capitolo di campo | Approfondisci | 55 | 1639 | 137 | Avamposto Isri |
+| 04 | Le banderuole e le lame di ghiaccio | Analogia guidata | Base | 25 | 1234 | 178 | Penitenti di Corsil |
+| 05 | L'acino che si allontana | Esperimento sul campo | Applica | 40 | 1227 | 85 | Serre di Neca |
+| 06 | La lana d'acciaio e la rana sospesa | Stima di Fermi | Applica | 35 | 1244 | 112 | Miniera Seel |
+| 07 | Dalla tangente iperbolica al freddo | Dimostrazione | Approfondisci | 45 | 1270 | 136 | Osservatorio Solmar |
+| 08 | Cinque equivoci nelle serre di Ispa | Errore del colono | Base | 25 | 1105 | 173 | Serre di Ispa |
+| 09 | Il sigaro e il fascio d'argento | Storia di una scoperta | Base | 30 | 1125 | 132 | Campo della prima spedizione |
+| 10 | Il magnetometro sul braccio | Biografia di uno strumento | Applica | 35 | 1206 | 143 | Sonda Arsol |
+| 11 | I magneti del relitto bruciato | Dialogo | Applica | 30 | 1172 | 123 | Relitto Verora |
+| 12 | Il cratere che ha dimenticato | Lettura di dati | Applica | 35 | 1081 | 196 | Cratere Terbe |
+| 13 | La miniera aperta dalla bussola | Caso della colonia | Applica | 35 | 1047 | 154 | Miniera Isva |
+| 14 | Le molle che nessuno vedeva | Modello e limiti | Approfondisci | 40 | 1197 | 102 | Avamposto Orava |
+| 15 | Dalle rocce ai dischi | Ponte fra discipline | Approfondisci | 40 | 1217 | 171 | Cristalli di Zater |
+| 16 | Le terre rare di Caten | Scienza e società | Applica | 35 | 1137 | 152 | Miniera Caten |
+| 17 | Le parole del magnetismo | Glossario ragionato | Base | 25 | 1073 | 61 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 869 | 652 | base delle stazioni |
+
+## 121. Relatività ristretta
+
+*Sotto un'aria sette volte più densa di quella terrestre, su un pianeta di foreste e tempeste che gira attorno a una stella bianco-gialla, una colonia simbiotica e il villaggio vicino scoprono che il tempo scorre in modo diverso per chi si muove, contano i pochi muoni che superano l'atmosfera, regolano gli orologi dei loro satelliti e discutono su quale debba essere l'ora del pianeta.* Pianeta F-36, area «Dalla relatività al Big Bang». Voci: Ofelia Sperandio, fisica delle particelle che conta i muoni dei raggi cosmici con un rivelatore all'avamposto di Vapa; Velio Gherardini, ingegnere che cura gli orologi atomici e i satelliti della rete di navigazione; Settimia Gualdoni, astronoma che misura con le antenne dell'osservatorio gli spostamenti verso il rosso e i getti delle galassie lontane; Ivano Calamai, studente che costruisce una camera a nebbia con un amico del villaggio.
+
+Concetti: postulati della relatività; relatività della simultaneità; dilatazione dei tempi; contrazione delle lunghezze; trasformazioni di Lorentz; intervallo e diagramma di Minkowski; composizione delle velocità; effetto Doppler relativistico; quantità di moto ed energia relativistiche; equivalenza fra massa ed energia; paradosso dei gemelli; relatività e navigazione satellitare.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | L'orologio di luce | Capitolo di campo | Base | 50 | 1534 | 135 | Nuova Ravadu |
+| 02 | Gli orologi che corrono in orbita | Capitolo di campo | Applica | 50 | 1559 | 115 | Stazione meteorologica Rais |
+| 03 | I muoni sotto sette atmosfere | Capitolo di campo | Approfondisci | 55 | 1535 | 115 | Avamposto Vapa |
+| 04 | I due topografi dell'arco | Analogia guidata | Base | 25 | 1241 | 188 | Arco di Termi |
+| 05 | Le tracce nella nebbia | Esperimento sul campo | Applica | 40 | 1338 | 139 | Serre di Isra |
+| 06 | Il peso del calore | Stima di Fermi | Applica | 35 | 1257 | 153 | Sorgente Zavel |
+| 07 | Dai postulati alle trasformazioni | Dimostrazione | Approfondisci | 45 | 1233 | 134 | Monolite Lerbe |
+| 08 | Cinque errori nella navetta | Errore del colono | Base | 25 | 1139 | 154 | Relitto Tenlo |
+| 09 | Il signor Orologio | Storia di una scoperta | Base | 30 | 1192 | 176 | Campo della prima spedizione |
+| 10 | L'orologio del faro | Biografia di uno strumento | Applica | 35 | 1159 | 138 | Faro Marver |
+| 11 | La gemella che torna giovane | Dialogo | Applica | 30 | 1142 | 145 | Sonda Moora |
+| 12 | Il getto più veloce della luce | Lettura di dati | Applica | 35 | 1209 | 148 | Osservatorio Isri |
+| 13 | I rilievi che scivolavano | Caso della colonia | Applica | 35 | 1111 | 138 | Miniera Cato |
+| 14 | Dove la teoria si ferma | Modello e limiti | Approfondisci | 40 | 1184 | 166 | Avamposto Nelo |
+| 15 | L'oro, il mercurio e la batteria | Ponte fra discipline | Approfondisci | 40 | 1205 | 159 | Cristalli di Terqua |
+| 16 | L'ora del pianeta | Scienza e società | Applica | 35 | 1264 | 132 | Stazione meteorologica Marra |
+| 17 | Le parole della relatività | Glossario ragionato | Base | 25 | 974 | 43 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 853 | 514 | base delle stazioni |
+
+## 122. Onde di materia, atomi e righe spettrali
+
+*Su un pianeta gelido, sotto un'aria sottile d'anidride carbonica dove le aurore accendono il cielo di verde e una sola luna oscura a tratti una stella bianco-gialla, una città portuale sulla banchisa impara a leggere la luce degli atomi, dalle righe della stella e del gas alle aurore, ai raggi X dei minerali e ai laser.* Pianeta F-37, area «Dalla relatività al Big Bang». Voci: Lavinia Corbetta, astronoma che osserva gli spettri della stella e delle aurore dall'osservatorio sulla scogliera; Raimondo Bettinelli, ingegnere che cura i laser della stazione meteorologica e i collegamenti ottici della colonia; Aurelia Fantoni, chimica che analizza i minerali delle miniere con la fluorescenza a raggi X; Tobia Merlini, studente che costruisce uno spettroscopio con un reticolo di plastica.
+
+Concetti: onde di materia e diffrazione degli elettroni; principio di indeterminazione e larghezza delle righe; particella in una buca e punti quantici; livelli dell'atomo di idrogeno; serie spettrali e formula di Rydberg; principio di esclusione e tavola periodica; effetto Zeeman; raggi X e legge di Moseley; emissione stimolata e laser; maser e laser naturali; righe delle stelle e temperatura; righe proibite e aurore.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La luce scomposta | Capitolo di campo | Base | 50 | 1513 | 108 | Porto Sepa |
+| 02 | Il laser delle nubi di ghiaccio | Capitolo di campo | Applica | 50 | 1571 | 146 | Stazione meteorologica Rael |
+| 03 | Il verde del cielo | Capitolo di campo | Approfondisci | 55 | 1517 | 131 | Osservatorio Elne |
+| 04 | Le note dei seracchi | Analogia guidata | Base | 25 | 1166 | 112 | Seracchi di Velfen |
+| 05 | Il righello delle righe | Esperimento sul campo | Applica | 40 | 1088 | 134 | Serre di Tova |
+| 06 | La sabbia e l'atomo | Stima di Fermi | Applica | 35 | 1035 | 88 | Barcane di Miton |
+| 07 | Perché l'idrogeno si vede poco | Dimostrazione | Approfondisci | 45 | 1199 | 127 | Osservatorio Duto |
+| 08 | Cinque errori nella nave del ghiaccio | Errore del colono | Base | 25 | 1099 | 151 | Relitto Sear |
+| 09 | L'elemento del Sole | Storia di una scoperta | Base | 30 | 1227 | 136 | Campo della prima spedizione |
+| 10 | La pistola a raggi X | Biografia di uno strumento | Applica | 35 | 1174 | 94 | Miniera Rimar |
+| 11 | I colori della fiamma | Dialogo | Applica | 30 | 1150 | 159 | Miniera Duli |
+| 12 | La stella che va e viene | Lettura di dati | Applica | 35 | 1064 | 92 | Sonda Isdu |
+| 13 | La compagna che mancava | Caso della colonia | Applica | 35 | 1131 | 124 | Avamposto Cari |
+| 14 | La lampada di Lomar | Modello e limiti | Approfondisci | 40 | 1426 | 245 | Avamposto Lomar |
+| 15 | L'antenna del monolite | Ponte fra discipline | Approfondisci | 40 | 1262 | 234 | Monolite Velda |
+| 16 | La luce del porto | Scienza e società | Applica | 35 | 1349 | 175 | Faro Marca |
+| 17 | Le parole degli atomi | Glossario ragionato | Base | 25 | 1143 | 63 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 1055 | 827 | base delle stazioni |
+
+## 123. Nuclei, decadimenti e datazioni
+
+*Su un pianeta caldo e arido, sotto un'aria sottilissima attraversata dalle aurore, una città sigillata scavata nella parete di un grande canyon impara a leggere il tempo nei nuclei degli atomi, dalle rocce stratificate alla foresta di pietra, dai meteoriti ai generatori delle sonde, e a misurare la radiazione che il cielo e il suolo le mandano.* Pianeta F-38, area «Dalla relatività al Big Bang». Voci: Viviana Castelbarco, geocronologa che data le rocce del canyon con lo spettrometro di massa del laboratorio; Gualtiero Sormani, ingegnere che cura i generatori a radioisotopi, le schermature e l'aria della città sigillata; Clotilde Bonacossa, medica che segue la dosimetria dei coloni e la sorveglianza del radon; Arnaldo Sabatini, studente che costruisce un contatore di radiazione e lo porta ovunque.
+
+Concetti: scoperta del nucleo e diffusione di Rutherford; raggio e densità dei nuclei; isotopi e valle di stabilità; energia di legame e curva per nucleone; legge del decadimento e tempo di dimezzamento; attività e catene di decadimento; decadimento alfa ed effetto tunnel; decadimento beta e neutrini; datazione radiometrica; carbonio-14 e isotopi cosmogenici; dose di radiazione e protezione; modello a goccia e numeri magici.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il vuoto nella roccia | Capitolo di campo | Base | 50 | 1779 | 148 | Porto Ararel |
+| 02 | Il gas della miniera | Capitolo di campo | Applica | 50 | 1550 | 161 | Miniera Marmar |
+| 03 | L'età della foresta di pietra | Capitolo di campo | Approfondisci | 55 | 1626 | 230 | Foresta pietrificata di Ulos |
+| 04 | Le lampade del faro | Analogia guidata | Base | 30 | 1291 | 146 | Faro Riten |
+| 05 | Il filtro della stazione | Esperimento sul campo | Applica | 45 | 1152 | 163 | Stazione meteorologica Verpa |
+| 06 | I camini e il cielo | Stima di Fermi | Applica | 35 | 1159 | 166 | Camini di Cormi |
+| 07 | La lavagna di Loca | Dimostrazione | Approfondisci | 45 | 1100 | 109 | Osservatorio Loca |
+| 08 | Il quaderno del serricoltore | Errore del colono | Base | 30 | 1121 | 180 | Serre di Elri |
+| 09 | La pellicola velata | Storia di una scoperta | Base | 30 | 1192 | 154 | Campo della prima spedizione |
+| 10 | Il cuore caldo della sonda | Biografia di uno strumento | Applica | 35 | 1171 | 161 | Sonda Tenel |
+| 11 | La luce dell'uscita | Dialogo | Applica | 35 | 1199 | 183 | Relitto Loel |
+| 12 | Il ferro che viene dal cielo | Lettura di dati | Applica | 40 | 1187 | 102 | Meteorite di Terfen |
+| 13 | L'argon di un altro cielo | Caso della colonia | Applica | 35 | 1085 | 148 | Miniera Nene |
+| 14 | Quanto sono fermi gli orologi | Modello e limiti | Approfondisci | 40 | 1289 | 158 | Avamposto Elne |
+| 15 | I cristalli di Beul | Ponte fra discipline | Approfondisci | 40 | 1074 | 145 | Cristalli di Beul |
+| 16 | Di che pietra fare le case | Scienza e società | Applica | 35 | 1113 | 164 | Avamposto Pamar |
+| 17 | Le parole del nucleo | Glossario ragionato | Base | 25 | 1062 | 103 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 965 | 715 | base delle stazioni |
+
+## 124. Energia dal nucleo: fusione nelle stelle
+
+*Su un pianeta vulcanico avvolto da un'aria densa e calda, sotto nubi chiare che a tratti si aprono su una stella bianco-gialla e sull'eclissi della sua unica luna, una città sul bordo di una caldera impara da dove viene l'energia dei nuclei, dal piccolo reattore che la alimenta alle reazioni che fanno brillare la stella.* Pianeta F-39, area «Dalla relatività al Big Bang». Voci: Eleonora Bassignana, astrofisica che costruisce i modelli della stella del sistema e ne segue la luce dall'osservatorio della città; Folco Ardizzone, ingegnere nucleare che gestisce il piccolo reattore a fissione della colonia; Lucrezia Gandolfi, fisica che costruisce in una miniera un rivelatore di antineutrini; Albertina Quaglieri, studentessa che vuole sapere perché la stella non si spegne.
+
+Concetti: fissione e reazione a catena; reattore nucleare e neutroni ritardati; reattore naturale di Oklo; barriera coulombiana ed effetto tunnel; picco di Gamow; catena protone-protone; ciclo CNO; struttura interna delle stelle; neutrini solari e oscillazioni; massa, luminosità e durata delle stelle; fusione dell'elio e nucleosintesi; fusione controllata e criterio di Lawson.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il nucleo che si spezza | Capitolo di campo | Base | 50 | 1523 | 169 | Base Versol |
+| 02 | Il muro e il tunnel | Capitolo di campo | Applica | 50 | 1625 | 160 | Osservatorio Vapa |
+| 03 | La stella come un lago di lava | Capitolo di campo | Approfondisci | 55 | 1654 | 166 | Lago di lava Fenbe |
+| 04 | La pentola e la stella | Analogia guidata | Base | 30 | 1119 | 192 | Sorgente Norvel |
+| 05 | Il foglio di calcolo di Pael | Esperimento sul campo | Applica | 45 | 1228 | 109 | Stazione meteorologica Pael |
+| 06 | Quanto brucia la stella | Stima di Fermi | Applica | 35 | 1187 | 157 | Faro Liri |
+| 07 | Perché proprio sei kiloelettronvolt | Dimostrazione | Approfondisci | 45 | 1117 | 103 | Serre di Lodu |
+| 08 | Cinque errori sulla luce delle stelle | Errore del colono | Base | 30 | 1058 | 139 | Serre di Arel |
+| 09 | Da ieri so perché brillano | Storia di una scoperta | Base | 30 | 1115 | 119 | Campo della prima spedizione |
+| 10 | Il lampo e l'eco | Biografia di uno strumento | Applica | 35 | 1262 | 133 | Miniera Isse |
+| 11 | I neutrini attraverso la luna | Dialogo | Applica | 35 | 1177 | 147 | Relitto Maris |
+| 12 | Cinque colonie, una stella | Lettura di dati | Applica | 40 | 1154 | 108 | Sonda Raver |
+| 13 | Il veleno del reattore | Caso della colonia | Applica | 35 | 1243 | 182 | Miniera Lori |
+| 14 | Dove i modelli si fermano | Modello e limiti | Approfondisci | 40 | 1246 | 112 | Avamposto Marne |
+| 15 | Di che cosa è fatto un tronco | Ponte fra discipline | Approfondisci | 40 | 1186 | 125 | Foresta pietrificata di Qualer |
+| 16 | Uranio o vulcano | Scienza e società | Applica | 35 | 1223 | 155 | Avamposto Padu |
+| 17 | Le parole della fusione | Glossario ragionato | Base | 25 | 1124 | 65 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 884 | 636 | base delle stazioni |
+
+## 125. Particelle, espansione e Big Bang
+
+*Su un pianeta di fiordi e lagune, sotto un'aria sette volte più densa di quella terrestre che quasi nasconde i raggi cosmici, una colonia simbiotica e il villaggio vicino mandano palloni oltre le nubi e telescopi verso le galassie lontane per conoscere le particelle di cui è fatta la materia e la storia dell'universo che le contiene.* Pianeta F-40, area «Dalla relatività al Big Bang». Voci: Prospero Zanotelli, fisico delle particelle che manda in quota palloni con emulsioni e rivelatori per studiare i raggi cosmici; Teodolinda Sanseverino, cosmologa che misura con il telescopio della colonia gli spostamenti verso il rosso delle galassie; Gualberto Tagliabue, ingegnere che costruisce i palloni, i loro strumenti e le antenne che ne ricevono i dati; Mirko Bellotti, studente che vuole sapere da dove viene tutto quanto, e il suo amico Kesaru, del villaggio, che segue con lui le lezioni.
+
+Concetti: particelle e antiparticelle; annichilazione e produzione di coppie; leptoni, adroni e leggi di conservazione; stranezza e multipletti; quark e confinamento; mediatori e modello standard; espansione e legge di Hubble-Lemaître; spostamento verso il rosso cosmologico; radiazione cosmica di fondo; nucleosintesi primordiale; materia oscura ed energia oscura; tensione sulla costante di Hubble.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le tracce nell'emulsione | Capitolo di campo | Base | 50 | 1730 | 199 | Rada Oratenca |
+| 02 | Le galassie che fuggono | Capitolo di campo | Applica | 50 | 1505 | 133 | Osservatorio Vaar |
+| 03 | Le stromatoliti e i primi minuti | Capitolo di campo | Approfondisci | 55 | 1534 | 160 | Stromatoliti di Bequa |
+| 04 | Il pallone della stazione | Analogia guidata | Base | 30 | 1116 | 163 | Stazione meteorologica Verra |
+| 05 | Le righe del Sombrero | Esperimento sul campo | Applica | 45 | 1096 | 123 | Faro Momar |
+| 06 | I fotoni del fondo | Stima di Fermi | Applica | 35 | 1012 | 103 | Sorgente Corsa |
+| 07 | Tre righe per l'universo | Dimostrazione | Approfondisci | 45 | 1099 | 112 | Serre di Marlo |
+| 08 | Cinque risposte sbagliate | Errore del colono | Base | 30 | 874 | 145 | Serre di Tenne |
+| 09 | Le galassie che girano troppo in fretta | Storia di una scoperta | Base | 30 | 1140 | 116 | Campo della prima spedizione |
+| 10 | Lo xeno sotto il fiordo | Biografia di uno strumento | Applica | 30 | 1376 | 180 | Miniera Pali |
+| 11 | Lo scafo spezzato e il protone intero | Dialogo | Approfondisci | 30 | 1231 | 188 | Relitto Solmo |
+| 12 | Otto galassie e una retta | Lettura di dati | Applica | 35 | 1248 | 120 | Sonda Verora |
+| 13 | La polvere che sembrava l'inizio | Caso della colonia | Approfondisci | 35 | 1216 | 141 | Miniera Vamar |
+| 14 | Le domande rimaste aperte | Modello e limiti | Approfondisci | 35 | 1449 | 199 | Avamposto Paora |
+| 15 | I muoni sotto l'arco | Ponte fra discipline | Applica | 30 | 1074 | 155 | Arco di Savel |
+| 16 | Dove cadono i palloni | Scienza e società | Base | 30 | 1206 | 156 | Avamposto Maris |
+| 17 | Le parole del cosmo | Glossario ragionato | Base | 25 | 1142 | 68 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 1104 | 853 | base delle stazioni |
