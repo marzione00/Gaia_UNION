@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 31 pianeti hanno i loro moduli: 558 moduli di 24 tipi, 692.279 parole, di cui 97.813 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 32 pianeti hanno i loro moduli: 576 moduli di 24 tipi, 714.442 parole, di cui 100.794 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -37,6 +37,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.182 | 14% | 91 | 685 |
 | 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.122 | 14% | 89 | 685 |
 | 113. Interferenza e interferometri | 18 | 16 | 6 | 22.151 | 13% | 72 | 695 |
+| 114. Diffrazione e potere risolutivo | 18 | 16 | 6 | 22.163 | 13% | 73 | 720 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -874,3 +875,30 @@ Concetti: sovrapposizione e fase; differenza di cammino; coerenza; esperimento d
 | 16 | Le esplosioni di Duora | Scienza e società | Applica | 35 | 1321 | 153 | Miniera Duora |
 | 17 | Le parole dell'interferenza | Glossario ragionato | Base | 25 | 1071 | 57 | base delle stazioni |
 | 18 | Problemi di interferenza e interferometri su F-28 | Banca di problemi | Applica | 90 | 993 | 795 | base delle stazioni |
+
+## 114. Diffrazione e potere risolutivo
+
+*Su un pianeta freddo e senza aria, lontano da una stella bianco-azzurra e accompagnato da due lune, una base sigillata scopre che le stelle non tremolano e che i suoi telescopi vedono fin dove lo permette la sola diffrazione, e impara a usare la diffrazione per separare i colori della luce, per cercare pianeti attorno ad altre stelle e per riconoscere i minerali del suolo.* Pianeta F-29, area «Luce e telescopi». Voci: Ludovica Ferrandi, astronoma responsabile del telescopio della base; Iñaki Echeverría, spettroscopista che costruisce e calibra gli spettrografi; Hedda Nyström, mineralogista che analizza le rocce con un diffrattometro a raggi X; Ettore Valsecchi, studente che misura con un puntatore laser il passo di un disco e lo spessore di un capello.
+
+Concetti: diffrazione da una fenditura; principio di Babinet; disco di Airy; criterio di Rayleigh; risoluzione dell'occhio e degli strumenti; turbolenza e ottica adattiva; campionamento e pixel; coronografi e pianeti extrasolari; reticoli di diffrazione; potere risolutivo di un reticolo; spettrografi e velocità radiali; legge di Bragg e raggi X.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La luce oltre il bordo | Capitolo di campo | Base | 50 | 1541 | 157 | Base Valois |
+| 02 | La doppia di Mardu | Capitolo di campo | Applica | 50 | 1538 | 124 | Osservatorio Mardu |
+| 03 | Lo spettrografo di Arora | Capitolo di campo | Approfondisci | 55 | 1533 | 114 | Avamposto Arora |
+| 04 | Il mare dietro l'arco | Analogia guidata | Base | 25 | 1186 | 185 | Arco di Teros |
+| 05 | I dischi di Ripa | Esperimento sul campo | Applica | 40 | 1071 | 141 | Serre di Ripa |
+| 06 | Che cosa vedeva la sonda | Stima di Fermi | Applica | 35 | 1253 | 185 | Cratere Gisil |
+| 07 | La spirale delle frecce | Dimostrazione | Approfondisci | 45 | 1208 | 150 | Monolite Gibe |
+| 08 | L'ingrandimento vuoto | Errore del colono | Base | 25 | 1145 | 156 | Relitto Risol |
+| 09 | Dalle ombre alle righe | Storia di una scoperta | Base | 30 | 1315 | 135 | Faro Vara |
+| 10 | Il diffrattometro di Arel | Biografia di uno strumento | Applica | 35 | 1279 | 152 | Stazione meteorologica Arel |
+| 11 | Le stelle ferme | Dialogo | Applica | 30 | 1172 | 100 | Masso di Terza |
+| 12 | La velocità del pianeta | Lettura di dati | Applica | 35 | 1179 | 132 | Campo della prima spedizione |
+| 13 | Le compagne della rete | Caso della colonia | Applica | 35 | 1177 | 162 | Serre di Line |
+| 14 | Sotto il limite | Modello e limiti | Approfondisci | 40 | 1243 | 83 | Miniera Tova |
+| 15 | I pixel della sonda | Ponte fra discipline | Approfondisci | 40 | 1209 | 108 | Sonda Caver |
+| 16 | Il cratere conteso | Scienza e società | Applica | 35 | 1118 | 121 | Miniera Vaver |
+| 17 | Le parole della diffrazione | Glossario ragionato | Base | 25 | 1052 | 46 | base delle stazioni |
+| 18 | Problemi di diffrazione e potere risolutivo su F-29 | Banca di problemi | Applica | 90 | 944 | 730 | base delle stazioni |
