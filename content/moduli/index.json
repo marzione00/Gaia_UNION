@@ -18926,6 +18926,638 @@
      ]
     }
    ]
+  },
+  "physics-28": {
+   "indice": 112,
+   "titolo": "Interferenza e interferometri",
+   "area": "Luce e telescopi",
+   "pianeta": "F-28",
+   "colonia": "Borgo Casolis",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo e senza aria, vicino a una stella bianco-azzurra e bersagliato dalle piogge di meteoriti, una colonia chiusa sotto le sue cupole impara che due fasci di luce possono sommarsi o cancellarsi, e usa le frange dell'interferenza per misurare frazioni di micrometro, per osservare il cielo con telescopi lontani fra loro come se fossero uno solo e per ascoltare il suolo che vibra.",
+    "filo": [
+     "La colonia Borgo Casolis è un borgo sigillato, fatto di cupole pressurizzate collegate da gallerie e semisepolte nel suolo per proteggersi dagli impatti dei piccoli meteoriti, che sul pianeta arrivano al suolo senza bruciare perché non c'è aria a fermarli. Intorno alle cupole stanno i pannelli solari, le serre, una miniera, una stazione che sorveglia gli impatti e il calore, e, su una piana pianeggiante, i telescopi dell'interferometro della colonia. Il pianeta è un poco più grande della Terra, con una gravità di 10,38 metri al secondo quadrato; il giorno dura 15,9 ore e l'anno circa 2,4 anni terrestri, e un'unica luna produce eclissi. La stella è una stella bianco-azzurra di tipo A, circa 10 volte più luminosa del Sole, e il pianeta le gira abbastanza vicino da riceverne circa 2,2 volte la luce che la Terra riceve dal Sole, circa 2955 watt per metro quadrato. Senza atmosfera il cielo è nero anche di giorno, il suolo si scalda moltissimo alla luce e si raffredda di notte, e la temperatura media è di circa 43 gradi.",
+     "I moduli di questo pianeta studiano l'interferenza della luce. Partono dalla sovrapposizione di due onde, dalla fase e dalla differenza di cammino, e dalla coerenza che rende visibili le frange. Seguono l'esperimento delle due fenditure di Young e l'intensità delle frange, e passano ai film sottili, che colorano le bolle e i veli d'olio e che, progettati, diventano strati antiriflesso e specchi dielettrici. Arrivano all'interferometro di Michelson, alle misure di lunghezza con la luce e ai rivelatori di onde gravitazionali, e si chiudono con gli interferometri astronomici e con i colori strutturali degli esseri viventi.",
+     "Alcuni moduli raccontano come Thomas Young mostrò che la luce si comporta come un'onda e come un giroscopio a fibra ottica guida i rover senza bussola; altri seguono la colonia mentre misura la lunghezza d'onda di un laser con due fenditure, ricostruisce dai registri della prima spedizione la dilatazione di una sbarra contando le frange, indaga sulle finestre che lasciavano entrare il calore all'alba e al tramonto e discute in consiglio le esplosioni della miniera che disturbano l'interferometro. Un glossario delle parole dell'interferenza e quindici problemi su tre livelli completano il percorso."
+    ]
+   },
+   "parole": 22151,
+   "autovalutazione": 2969,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-28/01-le-frange-nella-cupola.md",
+     "titolo": "Le frange nella cupola",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1547,
+     "autovalutazione": 151,
+     "esercizi": 5,
+     "sezioni": [
+      "strisce",
+      "somma",
+      "cammino",
+      "distanza",
+      "vetrino",
+      "coerenza",
+      "colori",
+      "ogni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Casolis"
+     },
+     "concetti": [
+      "sovrapposizione e fase",
+      "differenza di cammino",
+      "coerenza",
+      "esperimento di Young",
+      "intensità delle frange"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-28/02-i-telescopi-che-diventano-uno.md",
+     "titolo": "I telescopi che diventano uno",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1583,
+     "autovalutazione": 178,
+     "esercizi": 5,
+     "sezioni": [
+      "trave",
+      "limite",
+      "due",
+      "betelgeuse",
+      "piana",
+      "ritardo",
+      "rotazione",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Osservatorio Momar"
+     },
+     "concetti": [
+      "interferometri astronomici",
+      "coerenza",
+      "differenza di cammino",
+      "esperimento di Young",
+      "intensità delle frange"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-28/03-il-braccio-di-tenten.md",
+     "titolo": "Il braccio di Tenten",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1568,
+     "autovalutazione": 148,
+     "esercizi": 5,
+     "sezioni": [
+      "galleria",
+      "michelson",
+      "suolo",
+      "maree",
+      "morley",
+      "metro",
+      "onde",
+      "pianeta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Avamposto Tenten"
+     },
+     "concetti": [
+      "interferometro di Michelson",
+      "misure di lunghezza con la luce",
+      "onde gravitazionali",
+      "differenza di cammino",
+      "coerenza",
+      "intensità delle frange"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-28/04-le-file-di-tronchi.md",
+     "titolo": "Le file di tronchi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1182,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "foresta",
+      "ritmi",
+      "frange",
+      "righello",
+      "passo",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Foresta pietrificata di Silza"
+     },
+     "concetti": [
+      "sovrapposizione e fase",
+      "esperimento di Young",
+      "differenza di cammino",
+      "misure di lunghezza con la luce"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-28/05-il-righello-di-luce.md",
+     "titolo": "Il righello di luce",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1057,
+     "autovalutazione": 98,
+     "esercizi": 3,
+     "sezioni": [
+      "capannone",
+      "procedimento",
+      "rosso",
+      "incertezza",
+      "retta",
+      "verde",
+      "invisibili",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Serre di Verse"
+     },
+     "concetti": [
+      "esperimento di Young",
+      "differenza di cammino",
+      "coerenza",
+      "misure di lunghezza con la luce"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-28/06-quanto-deve-stare-fermo.md",
+     "titolo": "Quanto deve stare fermo",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1044,
+     "autovalutazione": 102,
+     "esercizi": 3,
+     "sezioni": [
+      "cratere",
+      "suolo",
+      "banco",
+      "coerenza",
+      "laser",
+      "fondo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Cratere Alton"
+     },
+     "concetti": [
+      "coerenza",
+      "differenza di cammino",
+      "interferometri astronomici",
+      "misure di lunghezza con la luce"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-28/07-la-somma-di-due-onde.md",
+     "titolo": "La somma di due onde",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1165,
+     "autovalutazione": 128,
+     "esercizi": 4,
+     "sezioni": [
+      "ombra",
+      "campi",
+      "intensita",
+      "fasori",
+      "incoerenti",
+      "film",
+      "antiriflesso",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolite Rinrin"
+     },
+     "concetti": [
+      "sovrapposizione e fase",
+      "intensità delle frange",
+      "interferenza nei film sottili",
+      "strati antiriflesso e specchi dielettrici",
+      "differenza di cammino"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-28/08-piu-luce-meno-luce.md",
+     "titolo": "Più luce, meno luce",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1021,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "telemetro",
+      "errore",
+      "perche",
+      "opposto",
+      "torce",
+      "dove",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Relitto Marten"
+     },
+     "concetti": [
+      "sovrapposizione e fase",
+      "intensità delle frange",
+      "interferometro di Michelson",
+      "esperimento di Young"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-28/09-gli-anelli-e-le-frange.md",
+     "titolo": "Gli anelli e le frange",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1187,
+     "autovalutazione": 111,
+     "esercizi": 3,
+     "sezioni": [
+      "lente",
+      "newton",
+      "young",
+      "fresnel",
+      "trasversali",
+      "lloyd",
+      "michelson",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Faro Duva"
+     },
+     "concetti": [
+      "esperimento di Young",
+      "interferenza nei film sottili",
+      "sovrapposizione e fase",
+      "interferometro di Michelson",
+      "interferometri astronomici"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-28/10-la-bobina-che-sente-ruotare.md",
+     "titolo": "La bobina che sente ruotare",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1278,
+     "autovalutazione": 105,
+     "esercizi": 3,
+     "sezioni": [
+      "bussola",
+      "bobina",
+      "sagnac",
+      "quanto",
+      "nord",
+      "anello",
+      "terra",
+      "taratura",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Stazione meteorologica Mois"
+     },
+     "concetti": [
+      "interferometro di Michelson",
+      "differenza di cammino",
+      "sovrapposizione e fase",
+      "misure di lunghezza con la luce",
+      "coerenza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-28/11-il-blu-delle-lamine.md",
+     "titolo": "Il blu delle lamine",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1200,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cristalli di Corgi"
+     },
+     "concetti": [
+      "colori strutturali",
+      "interferenza nei film sottili",
+      "differenza di cammino",
+      "strati antiriflesso e specchi dielettrici"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-28/12-la-sbarra-del-campo.md",
+     "titolo": "La sbarra del campo",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1153,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "metodo",
+      "dati",
+      "incrementi",
+      "coefficiente",
+      "cresce",
+      "sistematici",
+      "travi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "misure di lunghezza con la luce",
+      "interferometro di Michelson",
+      "differenza di cammino",
+      "coerenza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-28/13-il-calore-dell-alba.md",
+     "titolo": "Il calore dell'alba",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1291,
+     "autovalutazione": 134,
+     "esercizi": 3,
+     "sezioni": [
+      "settimane",
+      "ipotesi",
+      "indizio",
+      "banda",
+      "calore",
+      "polarizzazione",
+      "aria",
+      "precedente",
+      "soluzioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Moar"
+     },
+     "concetti": [
+      "strati antiriflesso e specchi dielettrici",
+      "interferenza nei film sottili",
+      "differenza di cammino",
+      "colori strutturali"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-28/14-dove-le-frange-si-fermano.md",
+     "titolo": "Dove le frange si fermano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1294,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "gallerie",
+      "coerenza",
+      "polarizzazione",
+      "ambiguita",
+      "rumore",
+      "movimento",
+      "vuoto",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Miniera Marsol"
+     },
+     "concetti": [
+      "coerenza",
+      "sovrapposizione e fase",
+      "interferometro di Michelson",
+      "misure di lunghezza con la luce",
+      "onde gravitazionali"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-28/15-le-frange-del-suolo.md",
+     "titolo": "Le frange del suolo",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1196,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "fase",
+      "interferogramma",
+      "trovato",
+      "landers",
+      "applicazioni",
+      "topografia",
+      "disturbi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Sonda Para"
+     },
+     "concetti": [
+      "misure di lunghezza con la luce",
+      "differenza di cammino",
+      "sovrapposizione e fase",
+      "coerenza"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-28/16-le-esplosioni-di-duora.md",
+     "titolo": "Le esplosioni di Duora",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1321,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "lamentela",
+      "misura",
+      "costo",
+      "ritardi",
+      "altri",
+      "assestamento",
+      "polvere",
+      "piano",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Miniera Duora"
+     },
+     "concetti": [
+      "interferometri astronomici",
+      "coerenza",
+      "misure di lunghezza con la luce",
+      "sovrapposizione e fase"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-28/17-le-parole-dell-interferenza.md",
+     "titolo": "Le parole dell'interferenza",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1071,
+     "autovalutazione": 57,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "fase",
+      "coerenza",
+      "young",
+      "film",
+      "interferometri",
+      "limiti",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "sovrapposizione e fase",
+      "differenza di cammino",
+      "coerenza",
+      "esperimento di Young",
+      "intensità delle frange",
+      "interferenza nei film sottili",
+      "strati antiriflesso e specchi dielettrici",
+      "interferometro di Michelson",
+      "misure di lunghezza con la luce",
+      "onde gravitazionali",
+      "interferometri astronomici",
+      "colori strutturali"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-28/18-problemi.md",
+     "titolo": "Problemi di interferenza e interferometri su F-28",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 993,
+     "autovalutazione": 795,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "sovrapposizione e fase",
+      "differenza di cammino",
+      "coerenza",
+      "esperimento di Young",
+      "intensità delle frange",
+      "interferenza nei film sottili",
+      "strati antiriflesso e specchi dielettrici",
+      "interferometro di Michelson",
+      "misure di lunghezza con la luce",
+      "interferometri astronomici"
+     ]
+    }
+   ]
   }
  }
 }

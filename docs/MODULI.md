@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 30 pianeti hanno i loro moduli: 540 moduli di 24 tipi, 670.128 parole, di cui 94.844 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 31 pianeti hanno i loro moduli: 558 moduli di 24 tipi, 692.279 parole, di cui 97.813 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -36,6 +36,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
 | 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.182 | 14% | 91 | 685 |
 | 112. Specchi, lenti e telescopi | 18 | 16 | 6 | 22.122 | 14% | 89 | 685 |
+| 113. Interferenza e interferometri | 18 | 16 | 6 | 22.151 | 13% | 72 | 695 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -846,3 +847,30 @@ Concetti: riflessione e specchi piani; rifrazione e legge di Snell; indice di ri
 | 16 | Gli specchi della miniera | Scienza e società | Applica | 35 | 1240 | 166 | Miniera Arse |
 | 17 | Le parole dell'ottica | Glossario ragionato | Base | 25 | 852 | 39 | base delle stazioni |
 | 18 | Problemi di specchi, lenti e telescopi su F-27 | Banca di problemi | Applica | 90 | 633 | 437 | base delle stazioni |
+
+## 113. Interferenza e interferometri
+
+*Su un pianeta caldo e senza aria, vicino a una stella bianco-azzurra e bersagliato dalle piogge di meteoriti, una colonia chiusa sotto le sue cupole impara che due fasci di luce possono sommarsi o cancellarsi, e usa le frange dell'interferenza per misurare frazioni di micrometro, per osservare il cielo con telescopi lontani fra loro come se fossero uno solo e per ascoltare il suolo che vibra.* Pianeta F-28, area «Luce e telescopi». Voci: Aurelio Brambilla, astronomo responsabile dell'interferometro ottico della colonia; Marisol Quintero, tecnica dei laser e dei rivestimenti ottici delle visiere e delle finestre; Galina Petrova, geofisica della stazione, che sorveglia i sismometri e gli impatti dei meteoriti; Nicolò Arena, studente che misura lunghezze d'onda con due fenditure e un puntatore laser.
+
+Concetti: sovrapposizione e fase; differenza di cammino; coerenza; esperimento di Young; intensità delle frange; interferenza nei film sottili; strati antiriflesso e specchi dielettrici; interferometro di Michelson; misure di lunghezza con la luce; onde gravitazionali; interferometri astronomici; colori strutturali.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le frange nella cupola | Capitolo di campo | Base | 45 | 1547 | 151 | Borgo Casolis |
+| 02 | I telescopi che diventano uno | Capitolo di campo | Applica | 45 | 1583 | 178 | Osservatorio Momar |
+| 03 | Il braccio di Tenten | Capitolo di campo | Approfondisci | 50 | 1568 | 148 | Avamposto Tenten |
+| 04 | Le file di tronchi | Analogia guidata | Base | 25 | 1182 | 107 | Foresta pietrificata di Silza |
+| 05 | Il righello di luce | Esperimento sul campo | Applica | 40 | 1057 | 98 | Serre di Verse |
+| 06 | Quanto deve stare fermo | Stima di Fermi | Applica | 30 | 1044 | 102 | Cratere Alton |
+| 07 | La somma di due onde | Dimostrazione | Approfondisci | 40 | 1165 | 128 | Monolite Rinrin |
+| 08 | Più luce, meno luce | Errore del colono | Base | 25 | 1021 | 107 | Relitto Marten |
+| 09 | Gli anelli e le frange | Storia di una scoperta | Base | 30 | 1187 | 111 | Faro Duva |
+| 10 | La bobina che sente ruotare | Biografia di uno strumento | Applica | 35 | 1278 | 105 | Stazione meteorologica Mois |
+| 11 | Il blu delle lamine | Dialogo | Applica | 30 | 1200 | 172 | Cristalli di Corgi |
+| 12 | La sbarra del campo | Lettura di dati | Applica | 35 | 1153 | 153 | Campo della prima spedizione |
+| 13 | Il calore dell'alba | Caso della colonia | Applica | 35 | 1291 | 134 | Serre di Moar |
+| 14 | Dove le frange si fermano | Modello e limiti | Approfondisci | 40 | 1294 | 132 | Miniera Marsol |
+| 15 | Le frange del suolo | Ponte fra discipline | Approfondisci | 40 | 1196 | 138 | Sonda Para |
+| 16 | Le esplosioni di Duora | Scienza e società | Applica | 35 | 1321 | 153 | Miniera Duora |
+| 17 | Le parole dell'interferenza | Glossario ragionato | Base | 25 | 1071 | 57 | base delle stazioni |
+| 18 | Problemi di interferenza e interferometri su F-28 | Banca di problemi | Applica | 90 | 993 | 795 | base delle stazioni |
