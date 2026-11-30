@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 28 pianeti hanno i loro moduli: 504 moduli di 24 tipi, 625.824 parole, di cui 88.574 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 29 pianeti hanno i loro moduli: 522 moduli di 24 tipi, 648.006 parole, di cui 91.697 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -34,6 +34,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 48. Circuiti e legge di Ohm | 18 | 16 | 6 | 22.241 | 15% | 81 | 740 |
 | 49. Induzione elettromagnetica | 18 | 16 | 6 | 22.144 | 13% | 82 | 740 |
 | 50. Fotoni ed energia quantizzata | 18 | 16 | 6 | 22.127 | 14% | 86 | 715 |
+| 111. Onde elettromagnetiche e pressione della luce | 18 | 16 | 6 | 22.182 | 14% | 91 | 685 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -790,3 +791,30 @@ Concetti: radiazione di corpo nero e ipotesi di Planck; effetto fotoelettrico; e
 | 16 | La luce fra i seracchi | Scienza e società | Applica | 35 | 1269 | 180 | Seracchi di Terter |
 | 17 | Le parole dei quanti | Glossario ragionato | Base | 25 | 1041 | 35 | base delle stazioni |
 | 18 | Problemi di fotoni e quanti su F-25 | Banca di problemi | Applica | 90 | 754 | 563 | base delle stazioni |
+
+## 111. Onde elettromagnetiche e pressione della luce
+
+*Su un pianeta mite e luminoso che gira lontano da una stella bianco-azzurra dieci volte più luminosa del Sole, sotto un'aria sottile d'anidride carbonica e un cielo che una sola luna oscura di tanto in tanto, una città adattata impara che la luce è un'onda di campi che si sostengono a vicenda, che trasporta energia e quantità di moto e che può spingere una vela fra i pianeti.* Pianeta F-26, area «Luce e telescopi». Voci: Chidinma Nnamdi, astronoma dell'osservatorio sulle colline, che misura la luce della stella in tutte le bande dello spettro; Tomasz Wiśniewski, ingegnere dei satelliti e della vela solare che la colonia sta costruendo; Joaquín Paredes, tecnico della stazione meteorologica, che cura i radiometri e le antenne; Benedetta Ruggeri, studentessa che misura la legge di Malus con gli schermi dei telefoni e conta i watt che arrivano dalla stella.
+
+Concetti: campi che si propagano; velocità della luce e costanti del vuoto; spettro elettromagnetico; finestre dell'atmosfera; intensità e vettore di Poynting; legge dell'inverso del quadrato; costante solare e flusso dei pianeti; quantità di moto della luce; pressione di radiazione; rapporto fra pressione della luce e gravità; vele solari; polarizzazione; legge di Malus; luminosità delle stelle.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La luce sulle terrazze | Capitolo di campo | Base | 45 | 1525 | 133 | Nuova Toelva |
+| 02 | Le finestre sulla collina | Capitolo di campo | Applica | 45 | 1711 | 171 | Osservatorio Pali |
+| 03 | La vela nella camera a vuoto | Capitolo di campo | Approfondisci | 50 | 1610 | 178 | Avamposto Seto |
+| 04 | La corda sotto l'arco | Analogia guidata | Base | 25 | 1205 | 158 | Arco di Osza |
+| 05 | Malus nelle serre di Verra | Esperimento sul campo | Applica | 40 | 1240 | 174 | Serre di Verra |
+| 06 | La spinta nel cratere | Stima di Fermi | Applica | 30 | 1150 | 181 | Cratere Tonvel |
+| 07 | Dai campi alla pressione | Dimostrazione | Approfondisci | 40 | 1203 | 130 | Monolite Daal |
+| 08 | Il mulinello nel relitto | Errore del colono | Base | 25 | 1147 | 180 | Relitto Rise |
+| 09 | La spinta che nessuno vedeva | Storia di una scoperta | Base | 30 | 1196 | 165 | Faro Seva |
+| 10 | Il radiometro di Riel | Biografia di uno strumento | Applica | 35 | 1351 | 124 | Stazione meteorologica Riel |
+| 11 | I colori che non si vedono | Dialogo | Applica | 30 | 1130 | 129 | Vena di Daler |
+| 12 | La luce fuori dall'aria | Lettura di dati | Applica | 35 | 1066 | 131 | Campo della prima spedizione |
+| 13 | Il pallone di Vaar | Caso della colonia | Applica | 35 | 1332 | 214 | Avamposto Vaar |
+| 14 | Le spinte che la formula dimentica | Modello e limiti | Approfondisci | 35 | 1265 | 173 | Miniera Sear |
+| 15 | La bussola delle api | Ponte fra discipline | Approfondisci | 35 | 1240 | 216 | Serre di Rito |
+| 16 | L'antenna fra i camini | Scienza e società | Applica | 35 | 1223 | 153 | Camini di Peda |
+| 17 | Le parole della luce | Glossario ragionato | Base | 25 | 899 | 35 | base delle stazioni |
+| 18 | Problemi di onde e luce su F-26 | Banca di problemi | Applica | 90 | 689 | 478 | base delle stazioni |
