@@ -328,6 +328,13 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - I calcoli delle intestazioni usano le stesse variabili dei lotti precedenti, con `albedo` per il bilancio radiativo del pianeta e con la funzione `exp` per i fattori di Boltzmann, per esempio la frazione di molecole in uno stato di vibrazione eccitato, `2*exp(-0.0827/(8.617e-5*T))`. Le costanti fisiche compaiono nei calcoli con il loro valore numerico, dichiarato nel testo del modulo.
 - `tests/moduli.test.mjs` controlla i ventotto pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi.
 
+## Moduli di fisica, quarto lotto (1.86.0)
+
+- Otto unità di fisica, da `physics-26` a `physics-33`, hanno la loro cartella in `content/moduli/` con `carta.md` e 18 moduli ciascuna. Il codice dei moduli e della vista è quello della 1.83.0, e l'indice `content/moduli/index.json` e `docs/MODULI.md` sono rigenerati da `node scripts/moduli.mjs`.
+- I calcoli delle intestazioni usano le stesse variabili dei lotti precedenti. Per il campo magnetico dei pianeti, che non è una variabile della carta, i moduli dichiarano nel testo il campo all'equatore magnetico e lo usano con il raggio del pianeta, per esempio il momento di dipolo `3.4e-5*(R*1000)^3/1e-7/1e22` o la distanza della magnetopausa `(2*(3.4e-5)^2/(4*pi*1e-7*P))^(1/6)`, con la pressione del vento scritta come numero.
+- Il segnaposto `{{villaggio}}` rende il nome completo, «Villaggio di …», come `{{colonia}}` rende «Borgo …» o «Base …»: i testi lo usano con l'articolo, «il {{villaggio}}», senza ripetere la parola. Ventidue moduli già pubblicati sono stati corretti di conseguenza.
+- `tests/moduli.test.mjs` controlla i trentasei pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:
