@@ -22639,6 +22639,633 @@
      ]
     }
    ]
+  },
+  "physics-34": {
+   "indice": 118,
+   "titolo": "Induzione, circuiti oscillanti e radio",
+   "area": "Campi e plasmi nello spazio",
+   "pianeta": "F-34",
+   "colonia": "Rada Ellois",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta senz'aria e gelido, lontano da una stella arancione e privo di un campo magnetico globale, una colonia sigillata impara come un flusso magnetico che cambia induce correnti, e usa le leggi di Faraday e di Lenz per proteggere i suoi circuiti, ricaricare i rover senza fili, ascoltare il cielo a frequenze che nessun radiotelescopio terrestre può ricevere e sondare con l'induzione l'interno del pianeta.",
+    "filo": [
+     "Rada Ellois è un insediamento sigillato, fatto di moduli pressurizzati sepolti sotto qualche metro di regolite, che li ripara dalle micrometeoriti e dalle particelle della stella, mai fermate da un'atmosfera. In superficie si vedono soltanto le cupole degli ingressi, i radiatori della centrale, i pannelli solari e, a qualche chilometro, le antenne di un osservatorio radio. Intorno alla colonia stanno le serre interrate, due miniere, una stazione che sorveglia lo spazio, alcuni avamposti e le rovine di due vecchi osservatori. Il pianeta è grande quasi come la Terra, con una gravità di 9,55 metri al secondo quadrato; il giorno dura 17,2 ore e l'anno 172 giorni terrestri, e nessuna luna lo accompagna. È privo d'aria, e chi esce indossa una tuta pressurizzata, e la temperatura media è di circa −62 gradi. La stella è una nana arancione di tipo K, circa dieci volte meno luminosa del Sole, e il pianeta ne riceve circa il 37% della luce che la Terra riceve dal Sole. Il pianeta è privo di un campo magnetico globale e, senza aria, anche di una ionosfera; il vento della stella arriva fino al suolo, e le onde radio del cielo arrivano a tutte le frequenze. Nelle notti degli sciami di meteoriti, sulla piana compaiono nuovi piccoli crateri.",
+     "I moduli di questo pianeta studiano l'induzione elettromagnetica e i circuiti oscillanti. Partono dalla legge di Faraday, per cui un flusso magnetico che cambia induce una forza elettromotrice, dalla legge di Lenz, che ne stabilisce il verso, e dai campi elettrici indotti, che esistono anche senza un circuito. Seguono l'induttanza, i circuiti RL e l'energia immagazzinata nel campo magnetico, la mutua induttanza dei trasformatori e della ricarica senza fili. Arrivano poi ai circuiti LC che oscillano, alla risonanza, al fattore di qualità e alla corrente alternata, e ai ricevitori che scelgono una frequenza fra migliaia. Si chiudono con l'induzione nei corpi celesti, che ha rivelato un oceano sotto il ghiaccio di Europa e che la colonia usa per guardare dentro il suo pianeta.",
+     "Alcuni moduli raccontano come Karl Jansky scoprì per caso le onde radio della Via Lattea e come Grote Reber costruì nel giardino di casa il primo radiotelescopio a parabola; altri seguono la colonia mentre misura la risonanza di una bobina e di un condensatore con gli strumenti della prima spedizione, legge i registri della radio di una sonda caduta, indaga su un relè delle serre che distruggeva i suoi interruttori e discute in consiglio se creare una zona di silenzio radio attorno all'osservatorio. Un glossario delle parole dell'induzione e quindici problemi su tre livelli completano il percorso."
+    ]
+   },
+   "parole": 22171,
+   "autovalutazione": 2961,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-34/01-la-spira-che-si-accende.md",
+     "titolo": "La spira che si accende",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1508,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "diodo",
+      "flusso",
+      "faraday",
+      "modi",
+      "moto",
+      "fermo",
+      "lenz",
+      "energia",
+      "alternatore",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Ellois"
+     },
+     "concetti": [
+      "legge di Faraday",
+      "legge di Lenz",
+      "forza elettromotrice di moto"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-34/02-il-circuito-che-sceglie.md",
+     "titolo": "Il circuito che sceglie",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1608,
+     "autovalutazione": 100,
+     "esercizi": 3,
+     "sezioni": [
+      "antenne",
+      "lc",
+      "smorzamento",
+      "risonanza",
+      "impedenza",
+      "supereterodina",
+      "corte",
+      "cielo",
+      "tempeste",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Osservatorio Palo"
+     },
+     "concetti": [
+      "oscillazioni LC",
+      "risonanza e fattore di qualità",
+      "corrente alternata e impedenza",
+      "ricevitori radio"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-34/03-la-risposta-del-sottosuolo.md",
+     "titolo": "La risposta del sottosuolo",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1562,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "magnetometri",
+      "indotto",
+      "correnti",
+      "profondita",
+      "nemo",
+      "reti",
+      "europa",
+      "luna",
+      "io",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Avamposto Nemo"
+     },
+     "concetti": [
+      "campi elettrici indotti",
+      "legge di Lenz",
+      "sondaggi a induzione",
+      "forza elettromotrice di moto",
+      "legge di Faraday"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-34/04-l-acqua-nel-tubo-lungo.md",
+     "titolo": "L'acqua nel tubo lungo",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1250,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "acqua",
+      "tempo",
+      "energia",
+      "molla",
+      "attrito",
+      "limite",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arco di Tongi"
+     },
+     "concetti": [
+      "induttanza e circuiti RL",
+      "oscillazioni LC",
+      "energia del campo magnetico",
+      "legge di Lenz"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-34/05-la-curva-di-risonanza.md",
+     "titolo": "La curva di risonanza",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1103,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "banco",
+      "circuito",
+      "curva",
+      "qualita",
+      "condensatori",
+      "errori",
+      "libero",
+      "radio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "oscillazioni LC",
+      "risonanza e fattore di qualità",
+      "corrente alternata e impedenza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-34/06-la-piazzola-senza-fili.md",
+     "titolo": "La piazzola senza fili",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1139,
+     "autovalutazione": 111,
+     "esercizi": 3,
+     "sezioni": [
+      "polvere",
+      "bobine",
+      "frequenza",
+      "compensazione",
+      "allineamento",
+      "esposizione",
+      "spina",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Cratere Savel"
+     },
+     "concetti": [
+      "mutua induttanza e trasformatori",
+      "legge di Faraday",
+      "risonanza e fattore di qualità",
+      "corrente alternata e impedenza"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-34/07-dal-solenoide-all-energia-del-campo.md",
+     "titolo": "Dal solenoide all'energia del campo",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1148,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "induttanza",
+      "rl",
+      "energia",
+      "densita",
+      "condensatore",
+      "lc",
+      "smorzamento",
+      "mutua",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Gicor"
+     },
+     "concetti": [
+      "induttanza e circuiti RL",
+      "energia del campo magnetico",
+      "oscillazioni LC",
+      "risonanza e fattore di qualità",
+      "mutua induttanza e trasformatori"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-34/08-il-magnete-che-non-regalava-energia.md",
+     "titolo": "Il magnete che non regalava energia",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1083,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "stiva",
+      "errore",
+      "fermo",
+      "paga",
+      "risonanza",
+      "continua",
+      "corretta",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Relitto Rase"
+     },
+     "concetti": [
+      "legge di Faraday",
+      "legge di Lenz",
+      "induttanza e circuiti RL",
+      "risonanza e fattore di qualità"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-34/09-il-fruscio-che-seguiva-le-stelle.md",
+     "titolo": "Il fruscio che seguiva le stelle",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1229,
+     "autovalutazione": 120,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "telefoni",
+      "fruscio",
+      "circuito",
+      "reber",
+      "emissione",
+      "rumore",
+      "eredita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Faro Rari"
+     },
+     "concetti": [
+      "ricevitori radio",
+      "risonanza e fattore di qualità",
+      "oscillazioni LC"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-34/10-il-cercametalli-a-impulsi.md",
+     "titolo": "Il cercametalli a impulsi",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1269,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "perforare",
+      "impulso",
+      "tempo",
+      "portata",
+      "roccia",
+      "meteoriti",
+      "grande",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Miniera Eldu"
+     },
+     "concetti": [
+      "legge di Faraday",
+      "legge di Lenz",
+      "induttanza e circuiti RL",
+      "sondaggi a induzione"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-34/11-il-trasformatore-della-stazione.md",
+     "titolo": "Il trasformatore della stazione",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1143,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Stazione meteorologica Dune"
+     },
+     "concetti": [
+      "mutua induttanza e trasformatori",
+      "corrente alternata e impedenza",
+      "legge di Faraday",
+      "energia del campo magnetico"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-34/12-i-registri-della-radio-di-neis.md",
+     "titolo": "I registri della radio di Neis",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1194,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "massimi",
+      "giorno",
+      "anno",
+      "larghi",
+      "spettro",
+      "assorbimento",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Sonda Neis"
+     },
+     "concetti": [
+      "ricevitori radio",
+      "oscillazioni LC",
+      "risonanza e fattore di qualità"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-34/13-il-rele-che-bruciava-i-transistor.md",
+     "titolo": "Il relè che bruciava i transistor",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1186,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "valvole",
+      "indizi",
+      "misura",
+      "causa",
+      "diodo",
+      "prezzo",
+      "vecchie",
+      "rimedio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Serre di Cava"
+     },
+     "concetti": [
+      "induttanza e circuiti RL",
+      "energia del campo magnetico",
+      "legge di Lenz",
+      "legge di Faraday"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-34/14-quando-il-circuito-diventa-un-antenna.md",
+     "titolo": "Quando il circuito diventa un'antenna",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1246,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "argano",
+      "onde",
+      "pelle",
+      "ferro",
+      "parassita",
+      "superconduttori",
+      "sondaggio",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Miniera Arlo"
+     },
+     "concetti": [
+      "induttanza e circuiti RL",
+      "corrente alternata e impedenza",
+      "oscillazioni LC",
+      "mutua induttanza e trasformatori",
+      "energia del campo magnetico",
+      "sondaggi a induzione"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-34/15-il-cristallo-che-batte-il-tempo.md",
+     "titolo": "Il cristallo che batte il tempo",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1225,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "cavita",
+      "piezo",
+      "equivalente",
+      "confronto",
+      "orologi",
+      "atomo",
+      "roccia",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cristalli di Tonal"
+     },
+     "concetti": [
+      "oscillazioni LC",
+      "risonanza e fattore di qualità",
+      "corrente alternata e impedenza",
+      "ricevitori radio"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-34/16-la-zona-del-silenzio.md",
+     "titolo": "La zona del silenzio",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1198,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "deposito",
+      "debole",
+      "orizzonte",
+      "senza",
+      "terra",
+      "proposte",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Raar"
+     },
+     "concetti": [
+      "ricevitori radio",
+      "mutua induttanza e trasformatori",
+      "corrente alternata e impedenza",
+      "risonanza e fattore di qualità"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-34/17-le-parole-dell-induzione.md",
+     "titolo": "Le parole dell'induzione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1101,
+     "autovalutazione": 47,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "induzione",
+      "bobine",
+      "alternata",
+      "risonanza",
+      "cielo",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "legge di Faraday",
+      "legge di Lenz",
+      "campi elettrici indotti",
+      "forza elettromotrice di moto",
+      "induttanza e circuiti RL",
+      "energia del campo magnetico",
+      "mutua induttanza e trasformatori",
+      "oscillazioni LC",
+      "risonanza e fattore di qualità",
+      "corrente alternata e impedenza",
+      "ricevitori radio",
+      "sondaggi a induzione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-34/18-problemi.md",
+     "titolo": "Problemi di induzione e circuiti su F-34",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 979,
+     "autovalutazione": 703,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "legge di Faraday",
+      "legge di Lenz",
+      "campi elettrici indotti",
+      "forza elettromotrice di moto",
+      "induttanza e circuiti RL",
+      "energia del campo magnetico",
+      "mutua induttanza e trasformatori",
+      "oscillazioni LC",
+      "risonanza e fattore di qualità",
+      "corrente alternata e impedenza",
+      "ricevitori radio",
+      "sondaggi a induzione"
+     ]
+    }
+   ]
   }
  }
 }

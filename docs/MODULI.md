@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 36 pianeti hanno i loro moduli: 648 moduli di 24 tipi, 802.887 parole, di cui 112.961 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 37 pianeti hanno i loro moduli: 666 moduli di 24 tipi, 825.058 parole, di cui 115.922 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -42,6 +42,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.152 | 13% | 68 | 720 |
 | 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.175 | 14% | 66 | 720 |
 | 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.148 | 14% | 65 | 720 |
+| 119. Induzione, circuiti oscillanti e radio | 18 | 16 | 6 | 22.171 | 13% | 65 | 720 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -1014,3 +1015,30 @@ Concetti: legge di Biot-Savart; campo di un filo e di una spira; forze fra corre
 | 16 | La linea attraverso i poligoni | Scienza e società | Applica | 35 | 1266 | 130 | Poligoni di Corbe |
 | 17 | Le parole delle correnti e dei campi | Glossario ragionato | Base | 25 | 1072 | 38 | base delle stazioni |
 | 18 | Problemi di correnti e campi su F-33 | Banca di problemi | Applica | 90 | 979 | 712 | base delle stazioni |
+
+## 119. Induzione, circuiti oscillanti e radio
+
+*Su un pianeta senz'aria e gelido, lontano da una stella arancione e privo di un campo magnetico globale, una colonia sigillata impara come un flusso magnetico che cambia induce correnti, e usa le leggi di Faraday e di Lenz per proteggere i suoi circuiti, ricaricare i rover senza fili, ascoltare il cielo a frequenze che nessun radiotelescopio terrestre può ricevere e sondare con l'induzione l'interno del pianeta.* Pianeta F-34, area «Campi e plasmi nello spazio». Voci: Tiziana Moretto, radioastronoma che rimette in funzione un osservatorio a bassa frequenza; Duccio Vannini, ingegnere che cura la rete elettrica e i trasformatori della colonia; Yuki Hasegawa, geofisica che sonda l'interno del pianeta con le correnti indotte dal vento della stella; Matilde Rovelli, studentessa che costruisce una radio con una bobina e un condensatore variabile.
+
+Concetti: legge di Faraday; legge di Lenz; campi elettrici indotti; forza elettromotrice di moto; induttanza e circuiti RL; energia del campo magnetico; mutua induttanza e trasformatori; oscillazioni LC; risonanza e fattore di qualità; corrente alternata e impedenza; ricevitori radio; sondaggi a induzione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La spira che si accende | Capitolo di campo | Base | 50 | 1508 | 140 | Rada Ellois |
+| 02 | Il circuito che sceglie | Capitolo di campo | Applica | 50 | 1608 | 100 | Osservatorio Palo |
+| 03 | La risposta del sottosuolo | Capitolo di campo | Approfondisci | 55 | 1562 | 151 | Avamposto Nemo |
+| 04 | L'acqua nel tubo lungo | Analogia guidata | Base | 25 | 1250 | 152 | Arco di Tongi |
+| 05 | La curva di risonanza | Esperimento sul campo | Applica | 40 | 1103 | 175 | Campo della prima spedizione |
+| 06 | La piazzola senza fili | Stima di Fermi | Applica | 35 | 1139 | 111 | Cratere Savel |
+| 07 | Dal solenoide all'energia del campo | Dimostrazione | Approfondisci | 45 | 1148 | 107 | Monolite Gicor |
+| 08 | Il magnete che non regalava energia | Errore del colono | Base | 25 | 1083 | 170 | Relitto Rase |
+| 09 | Il fruscio che seguiva le stelle | Storia di una scoperta | Base | 30 | 1229 | 120 | Faro Rari |
+| 10 | Il cercametalli a impulsi | Biografia di uno strumento | Applica | 35 | 1269 | 157 | Miniera Eldu |
+| 11 | Il trasformatore della stazione | Dialogo | Applica | 30 | 1143 | 118 | Stazione meteorologica Dune |
+| 12 | I registri della radio di Neis | Lettura di dati | Applica | 35 | 1194 | 156 | Sonda Neis |
+| 13 | Il relè che bruciava i transistor | Caso della colonia | Applica | 35 | 1186 | 140 | Serre di Cava |
+| 14 | Quando il circuito diventa un'antenna | Modello e limiti | Approfondisci | 40 | 1246 | 122 | Miniera Arlo |
+| 15 | Il cristallo che batte il tempo | Ponte fra discipline | Approfondisci | 40 | 1225 | 157 | Cristalli di Tonal |
+| 16 | La zona del silenzio | Scienza e società | Applica | 35 | 1198 | 135 | Avamposto Raar |
+| 17 | Le parole dell'induzione | Glossario ragionato | Base | 25 | 1101 | 47 | base delle stazioni |
+| 18 | Problemi di induzione e circuiti su F-34 | Banca di problemi | Applica | 90 | 979 | 703 | base delle stazioni |
