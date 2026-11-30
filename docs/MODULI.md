@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 35 pianeti hanno i loro moduli: 630 moduli di 24 tipi, 780.739 parole, di cui 109.935 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 36 pianeti hanno i loro moduli: 648 moduli di 24 tipi, 802.887 parole, di cui 112.961 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -41,6 +41,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 115. Radiazione termica e luce delle stelle | 18 | 16 | 6 | 22.041 | 14% | 74 | 725 |
 | 116. Legge di Gauss: gusci, pianeti e condensatori | 18 | 16 | 6 | 22.152 | 13% | 68 | 720 |
 | 117. Particelle cariche nei campi magnetici | 18 | 16 | 6 | 22.175 | 14% | 66 | 720 |
+| 118. Correnti, dipoli e dinamo dei pianeti | 18 | 16 | 6 | 22.148 | 14% | 65 | 720 |
 
 ## 101. Marte: acqua e abitabilità passata
 
@@ -986,3 +987,30 @@ Concetti: forza di Lorentz; selettore di velocità; effetto Hall; frequenza di c
 | 16 | Il ciclotrone dell'infermeria | Scienza e società | Applica | 35 | 1208 | 103 | Avamposto Pato |
 | 17 | Le parole delle cariche in moto | Glossario ragionato | Base | 25 | 1201 | 71 | base delle stazioni |
 | 18 | Problemi di cariche in moto su F-32 | Banca di problemi | Applica | 90 | 1114 | 809 | base delle stazioni |
+
+## 118. Correnti, dipoli e dinamo dei pianeti
+
+*Su un pianeta caldo e quasi senz'aria, vicinissimo a una stella arancione, un borgo sigillato che vive dell'energia del sole impara come le correnti elettriche producono i campi magnetici, e usa le leggi di Biot-Savart e di Ampère per progettare le sue linee elettriche, orientare i satelliti senza carburante, misurare il campo del pianeta e leggere nelle rocce la storia della dinamo che lo genera.* Pianeta F-33, area «Campi e plasmi nello spazio». Voci: Sigrun Vatne, geofisica che misura il campo del pianeta e ne studia la storia nelle lave antiche; Ngozi Okeke, ingegnera che progetta e guida i piccoli satelliti del borgo; Rosalba Fumagalli, tecnica che cura le linee elettriche e i quadri di potenza; Edoardo Caprioli, studente che misura il campo di una calamita con il telefono e di un filo con una bussola.
+
+Concetti: legge di Biot-Savart; campo di un filo e di una spira; forze fra correnti; legge di Ampère; solenoidi e toroidi; momento magnetico e momento torcente; campo di dipolo; orientamento magnetico dei satelliti; campo del pianeta e variazione secolare; inversioni e paleomagnetismo; dinamo planetaria; campi e magnetosfere dei pianeti.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | L'ago che si volta | Capitolo di campo | Base | 50 | 1528 | 142 | Borgo Paar |
+| 02 | Il percorso chiuso | Capitolo di campo | Applica | 50 | 1519 | 148 | Stazione meteorologica Lito |
+| 03 | Il motore sotto la crosta | Capitolo di campo | Approfondisci | 55 | 1541 | 105 | Osservatorio Marva |
+| 04 | Il turbine sulle dune | Analogia guidata | Base | 25 | 1112 | 151 | Barcane di Osnor |
+| 05 | Il telefono e la calamita | Esperimento sul campo | Applica | 40 | 1139 | 123 | Avamposto Tose |
+| 06 | Il disco sotto il cratere | Stima di Fermi | Applica | 35 | 1158 | 112 | Cratere Becor |
+| 07 | Dal tratto al dipolo | Dimostrazione | Approfondisci | 45 | 1216 | 119 | Monolite Lerbe |
+| 08 | Il nord che è un sud | Errore del colono | Base | 25 | 1191 | 152 | Relitto Loar |
+| 09 | Le strisce del fondo marino | Storia di una scoperta | Base | 30 | 1220 | 181 | Faro Lidu |
+| 10 | La pinza che abbraccia il cavo | Biografia di uno strumento | Applica | 35 | 1267 | 128 | Miniera Arri |
+| 11 | Il satellite senza carburante | Dialogo | Applica | 30 | 1180 | 182 | Stazione meteorologica Elmo |
+| 12 | L'avvicinamento della sonda Capa | Lettura di dati | Applica | 35 | 1144 | 158 | Sonda Capa |
+| 13 | Il carrello che perdeva la strada | Caso della colonia | Applica | 35 | 1147 | 126 | Serre di Solis |
+| 14 | Quando il dipolo non basta | Modello e limiti | Approfondisci | 40 | 1221 | 176 | Miniera Elra |
+| 15 | Le inversioni che datano i fossili | Ponte fra discipline | Approfondisci | 40 | 1248 | 143 | Foresta pietrificata di Pevel |
+| 16 | La linea attraverso i poligoni | Scienza e società | Applica | 35 | 1266 | 130 | Poligoni di Corbe |
+| 17 | Le parole delle correnti e dei campi | Glossario ragionato | Base | 25 | 1072 | 38 | base delle stazioni |
+| 18 | Problemi di correnti e campi su F-33 | Banca di problemi | Applica | 90 | 979 | 712 | base delle stazioni |

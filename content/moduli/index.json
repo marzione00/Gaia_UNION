@@ -22016,6 +22016,629 @@
      ]
     }
    ]
+  },
+  "physics-33": {
+   "indice": 117,
+   "titolo": "Correnti, dipoli e dinamo dei pianeti",
+   "area": "Campi e plasmi nello spazio",
+   "pianeta": "F-33",
+   "colonia": "Borgo Paar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo e quasi senz'aria, vicinissimo a una stella arancione, un borgo sigillato che vive dell'energia del sole impara come le correnti elettriche producono i campi magnetici, e usa le leggi di Biot-Savart e di Ampère per progettare le sue linee elettriche, orientare i satelliti senza carburante, misurare il campo del pianeta e leggere nelle rocce la storia della dinamo che lo genera.",
+    "filo": [
+     "Borgo Paar è un insediamento sigillato, fatto di moduli pressurizzati semisepolti in una piana di basalto, collegati da gallerie e coperti da un tetto di pannelli solari che si estende per ettari. Intorno al borgo stanno le serre chiuse, due miniere, due stazioni che sorvegliano il clima e il campo magnetico, alcuni avamposti e le rovine di un vecchio osservatorio. Il pianeta è grande quasi come la Terra, con una gravità di 9,61 metri al secondo quadrato; il giorno dura 44,2 ore e l'anno appena 43 giorni terrestri, e nessuna luna lo accompagna. L'aria è sottilissima, circa 49 ettopascal al suolo, e chi esce deve indossare una tuta pressurizzata. La stella è una nana arancione di tipo K, circa dieci volte meno luminosa del Sole, ma il pianeta le gira così vicino da riceverne circa 2,3 volte la luce che la Terra riceve dal Sole, e la temperatura media è di circa 53 gradi. Un campo magnetico intenso quanto quello terrestre avvolge il pianeta, devia il vento della stella e accende aurore frequenti sopra le regioni polari.",
+     "I moduli di questo pianeta studiano come le correnti generano i campi magnetici. Partono dalla scoperta di Ørsted e dalla legge di Biot-Savart, con il campo di un filo e di una spira, e dalle forze fra correnti parallele. Seguono la legge di Ampère, che con la simmetria dà il campo di fili, solenoidi e toroidi, e il momento magnetico di una spira, che in un campo subisce un momento torcente e produce a sua volta il campo di un dipolo. Applicano poi le stesse leggi ai satelliti che si orientano con bobine magnetiche e al campo del pianeta, con la sua variazione nel tempo e le inversioni registrate nelle lave. Si chiudono con la dinamo che genera il campo nel nucleo liquido, con i campi degli altri pianeti e con la magnetopausa, dove il campo ferma il vento della stella.",
+     "Alcuni moduli raccontano come le strisce magnetiche del fondo oceanico rivelarono che la Terra inverte il suo campo e come le inversioni registrate nei calcari di Gubbio permisero di datare l'estinzione dei dinosauri; altri seguono il borgo mentre misura il campo di una calamita con il telefono, legge i dati di una sonda che si avvicinava al pianeta, indaga su un carrello delle serre che perdeva la strada e discute in consiglio il percorso di una grande linea elettrica attraverso i poligoni della piana. Un glossario delle parole delle correnti e dei campi e quindici problemi su tre livelli completano il percorso."
+    ]
+   },
+   "parole": 22148,
+   "autovalutazione": 3026,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/physics-33/01-l-ago-che-si-volta.md",
+     "titolo": "L'ago che si volta",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1528,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "quadro",
+      "orsted",
+      "biot",
+      "filo",
+      "linee",
+      "tratto",
+      "ritorno",
+      "spira",
+      "calamita",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Paar"
+     },
+     "concetti": [
+      "legge di Biot-Savart",
+      "campo di un filo e di una spira",
+      "campo di dipolo"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/physics-33/02-il-percorso-chiuso.md",
+     "titolo": "Il percorso chiuso",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1519,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "tubo",
+      "forze",
+      "ampere-unita",
+      "legge",
+      "filo",
+      "solenoide",
+      "corto",
+      "coassiale",
+      "toroide",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Stazione meteorologica Lito"
+     },
+     "concetti": [
+      "forze fra correnti",
+      "legge di Ampère",
+      "solenoidi e toroidi",
+      "campo di un filo e di una spira"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/physics-33/03-il-motore-sotto-la-crosta.md",
+     "titolo": "Il motore sotto la crosta",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1541,
+     "autovalutazione": 105,
+     "esercizi": 3,
+     "sezioni": [
+      "registri",
+      "dipolo",
+      "calamita",
+      "decadimento",
+      "dinamo",
+      "inversioni",
+      "spenta",
+      "mondi",
+      "magnetopausa",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Osservatorio Marva"
+     },
+     "concetti": [
+      "campo del pianeta e variazione secolare",
+      "inversioni e paleomagnetismo",
+      "dinamo planetaria",
+      "campi e magnetosfere dei pianeti",
+      "campo di dipolo"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/physics-33/04-il-turbine-sulle-dune.md",
+     "titolo": "Il turbine sulle dune",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1112,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "vento",
+      "circuitazione",
+      "camminando",
+      "limite",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Barcane di Osnor"
+     },
+     "concetti": [
+      "campo di un filo e di una spira",
+      "legge di Ampère",
+      "forze fra correnti"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/physics-33/05-il-telefono-e-la-calamita.md",
+     "titolo": "Il telefono e la calamita",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1139,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "tavolo",
+      "sensore",
+      "fondo",
+      "misure",
+      "cubo",
+      "momento",
+      "bobina",
+      "errori",
+      "precauzioni",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Avamposto Tose"
+     },
+     "concetti": [
+      "campo di dipolo",
+      "momento magnetico e momento torcente",
+      "campo di un filo e di una spira"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/physics-33/06-il-disco-sotto-il-cratere.md",
+     "titolo": "Il disco sotto il cratere",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1158,
+     "autovalutazione": 112,
+     "esercizi": 3,
+     "sezioni": [
+      "mappa",
+      "roccia",
+      "disco",
+      "quanta",
+      "incertezza",
+      "energie",
+      "esterno",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Cratere Becor"
+     },
+     "concetti": [
+      "campo di dipolo",
+      "inversioni e paleomagnetismo",
+      "campo del pianeta e variazione secolare",
+      "momento magnetico e momento torcente"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/physics-33/07-dal-tratto-al-dipolo.md",
+     "titolo": "Dal tratto al dipolo",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1216,
+     "autovalutazione": 119,
+     "esercizi": 3,
+     "sezioni": [
+      "filo",
+      "spira",
+      "dipolo",
+      "fuori",
+      "solenoide",
+      "momento",
+      "forza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Monolite Lerbe"
+     },
+     "concetti": [
+      "legge di Biot-Savart",
+      "campo di un filo e di una spira",
+      "campo di dipolo",
+      "momento magnetico e momento torcente",
+      "forze fra correnti"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/physics-33/08-il-nord-che-e-un-sud.md",
+     "titolo": "Il nord che è un sud",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1191,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "scafo",
+      "errore",
+      "polo",
+      "nucleo",
+      "gilbert",
+      "cubo",
+      "momento",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Relitto Loar"
+     },
+     "concetti": [
+      "campo di dipolo",
+      "campo del pianeta e variazione secolare",
+      "dinamo planetaria",
+      "momento magnetico e momento torcente"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/physics-33/09-le-strisce-del-fondo-marino.md",
+     "titolo": "Le strisce del fondo marino",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1220,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "zebra",
+      "idea",
+      "morley",
+      "simmetria",
+      "registratore",
+      "rilievo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Faro Lidu"
+     },
+     "concetti": [
+      "inversioni e paleomagnetismo",
+      "campo del pianeta e variazione secolare",
+      "dinamo planetaria"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/physics-33/10-la-pinza-che-abbraccia-il-cavo.md",
+     "titolo": "La pinza che abbraccia il cavo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1267,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "nastro",
+      "dentro",
+      "ampere",
+      "posizione",
+      "entrambi",
+      "causa",
+      "pianeta",
+      "limiti",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Miniera Arri"
+     },
+     "concetti": [
+      "legge di Ampère",
+      "solenoidi e toroidi",
+      "campo di un filo e di una spira"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/physics-33/11-il-satellite-senza-carburante.md",
+     "titolo": "Il satellite senza carburante",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1180,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Stazione meteorologica Elmo"
+     },
+     "concetti": [
+      "orientamento magnetico dei satelliti",
+      "momento magnetico e momento torcente",
+      "campo di dipolo",
+      "solenoidi e toroidi"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/physics-33/12-l-avvicinamento-della-sonda-capa.md",
+     "titolo": "L'avvicinamento della sonda Capa",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1144,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "dati",
+      "confine",
+      "cubo",
+      "momento",
+      "suolo",
+      "scarti",
+      "pressioni",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Sonda Capa"
+     },
+     "concetti": [
+      "campo di dipolo",
+      "campi e magnetosfere dei pianeti",
+      "dinamo planetaria",
+      "campo del pianeta e variazione secolare"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/physics-33/13-il-carrello-che-perdeva-la-strada.md",
+     "titolo": "Il carrello che perdeva la strada",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1147,
+     "autovalutazione": 126,
+     "esercizi": 3,
+     "sezioni": [
+      "vasi",
+      "indizi",
+      "linea",
+      "conferma",
+      "vicini",
+      "forze",
+      "rimedi",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Solis"
+     },
+     "concetti": [
+      "campo di un filo e di una spira",
+      "legge di Biot-Savart",
+      "forze fra correnti"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/physics-33/14-quando-il-dipolo-non-basta.md",
+     "titolo": "Quando il dipolo non basta",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1221,
+     "autovalutazione": 176,
+     "esercizi": 3,
+     "sezioni": [
+      "galleria",
+      "materiali",
+      "simmetria",
+      "variabili",
+      "vicino",
+      "lontano",
+      "dinamo",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Miniera Elra"
+     },
+     "concetti": [
+      "legge di Ampère",
+      "campo di dipolo",
+      "legge di Biot-Savart",
+      "campi e magnetosfere dei pianeti",
+      "dinamo planetaria"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/physics-33/15-le-inversioni-che-datano-i-fossili.md",
+     "titolo": "Le inversioni che datano i fossili",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1248,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "alberi",
+      "bussola",
+      "laboratorio",
+      "gubbio",
+      "iridio",
+      "pevel",
+      "ponte",
+      "riassunto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Foresta pietrificata di Pevel"
+     },
+     "concetti": [
+      "inversioni e paleomagnetismo",
+      "momento magnetico e momento torcente",
+      "campo di dipolo",
+      "dinamo planetaria"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/physics-33/16-la-linea-attraverso-i-poligoni.md",
+     "titolo": "La linea attraverso i poligoni",
+     "tipo": "societa",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1266,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "tensione",
+      "campo-linea",
+      "stazione",
+      "poligoni",
+      "continua",
+      "forze",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Poligoni di Corbe"
+     },
+     "concetti": [
+      "campo di un filo e di una spira",
+      "forze fra correnti",
+      "legge di Biot-Savart",
+      "campo del pianeta e variazione secolare"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/physics-33/17-le-parole-delle-correnti-e-dei-campi.md",
+     "titolo": "Le parole delle correnti e dei campi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1072,
+     "autovalutazione": 38,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "correnti",
+      "ampere",
+      "dipoli",
+      "pianeta",
+      "dinamo",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "legge di Biot-Savart",
+      "campo di un filo e di una spira",
+      "forze fra correnti",
+      "legge di Ampère",
+      "solenoidi e toroidi",
+      "momento magnetico e momento torcente",
+      "campo di dipolo",
+      "orientamento magnetico dei satelliti",
+      "campo del pianeta e variazione secolare",
+      "inversioni e paleomagnetismo",
+      "dinamo planetaria",
+      "campi e magnetosfere dei pianeti"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/physics-33/18-problemi.md",
+     "titolo": "Problemi di correnti e campi su F-33",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 979,
+     "autovalutazione": 712,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "legge di Biot-Savart",
+      "campo di un filo e di una spira",
+      "forze fra correnti",
+      "legge di Ampère",
+      "solenoidi e toroidi",
+      "momento magnetico e momento torcente",
+      "campo di dipolo",
+      "orientamento magnetico dei satelliti",
+      "campo del pianeta e variazione secolare",
+      "inversioni e paleomagnetismo",
+      "dinamo planetaria",
+      "campi e magnetosfere dei pianeti"
+     ]
+    }
+   ]
   }
  }
 }
