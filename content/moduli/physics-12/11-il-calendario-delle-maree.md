@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Gravitazione», paragrafo «Maree, gradi
 ---
 ## La scena {#scena}
 
-Il villaggio di {{villaggio}} sorge su una baia dell'isola maggiore, dove la marea scopre ogni giorno una larga piana di sabbia e scogli. All'ingresso del villaggio, sotto una tettoia, è appeso il calendario delle maree: una lunga striscia di fibra intrecciata, con nodi e segni colorati, che la comunità aggiorna da generazioni. Ilunei ne è la custode. Bao Tran, astronomo dell'osservatorio delle eclissi della colonia, è venuto con Mateus Ribeiro per confrontare il calendario con i suoi calcoli: la colonia vuole costruire un pontile, e deve sapere fin dove arriva l'acqua.
+Il {{villaggio}} sorge su una baia dell'isola maggiore, dove la marea scopre ogni giorno una larga piana di sabbia e scogli. All'ingresso del villaggio, sotto una tettoia, è appeso il calendario delle maree: una lunga striscia di fibra intrecciata, con nodi e segni colorati, che la comunità aggiorna da generazioni. Ilunei ne è la custode. Bao Tran, astronomo dell'osservatorio delle eclissi della colonia, è venuto con Mateus Ribeiro per confrontare il calendario con i suoi calcoli: la colonia vuole costruire un pontile, e deve sapere fin dove arriva l'acqua.
 
 ## Il dialogo {#dialogo}
 

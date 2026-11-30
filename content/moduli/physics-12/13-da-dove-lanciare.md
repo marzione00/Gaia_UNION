@@ -49,7 +49,7 @@ La terza è chiedere alla nave di spostarsi su un'orbita inclinata di 35 gradi, 
 
 ## La sicurezza {#sicurezza}
 
-Mateus aggiunge alla tabella una colonna che i primi conti avevano trascurato: dove cadono gli stadi. Il primo stadio del razzo, esaurito, si stacca dopo un paio di minuti e ricade in mare, a qualche centinaio di chilometri dalla rampa nella direzione del lancio. Dal molo della colonia, verso est, la zona di caduta attraverserebbe lo stretto e le acque in cui pescano le barche del villaggio di {{villaggio}}. Dall'avamposto equatoriale cadrebbe in mare aperto. Lucía propone che, qualunque sia la scelta, il calendario dei lanci venga concordato con il villaggio, e che le zone di caduta siano annunciate con anticipo.
+Mateus aggiunge alla tabella una colonna che i primi conti avevano trascurato: dove cadono gli stadi. Il primo stadio del razzo, esaurito, si stacca dopo un paio di minuti e ricade in mare, a qualche centinaio di chilometri dalla rampa nella direzione del lancio. Dal molo della colonia, verso est, la zona di caduta attraverserebbe lo stretto e le acque in cui pescano le barche del {{villaggio}}. Dall'avamposto equatoriale cadrebbe in mare aperto. Lucía propone che, qualunque sia la scelta, il calendario dei lanci venga concordato con il villaggio, e che le zone di caduta siano annunciate con anticipo.
 
 ## Il ritorno {#ritorno}
 

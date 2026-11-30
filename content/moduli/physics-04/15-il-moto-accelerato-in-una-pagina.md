@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Moto uniformemente accelerato», sezioni
 ---
 ## Il cippo del sentiero {#cippo}
 
-All'incrocio fra il sentiero delle terrazze e la pista della costa, un cippo di pietre segna il punto in cui chi scende dal villaggio di {{villaggio}} incontra la strada dei rover. Qualcuno vi ha inciso una sola frase, nella lingua del villaggio e in italiano: chi va piano si ferma in tempo. Questo modulo raccoglie in poche pagine le idee del pianeta, nell'ordine in cui servono.
+All'incrocio fra il sentiero delle terrazze e la pista della costa, un cippo di pietre segna il punto in cui chi scende dal {{villaggio}}, a piedi o con i carretti, incontra la strada dei rover. Qualcuno vi ha inciso una sola frase, nella lingua del villaggio e in italiano: chi va piano si ferma in tempo. Questo modulo raccoglie in poche pagine le idee del pianeta, nell'ordine in cui servono.
 
 ## Le definizioni {#definizioni}
 

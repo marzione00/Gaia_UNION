@@ -16,7 +16,7 @@ c-d1: 0.01*365.25*86400/1000
 ---
 ## La pietra del campo {#pietra}
 
-Al centro di quello che resta del campo della prima spedizione, sulla costa settentrionale dell'isola maggiore, c'è una pietra scura e pesante, più densa di qualsiasi roccia dell'isola: un meteorite ferroso, caduto dal cielo prima dell'arrivo dei coloni e trovato dalla spedizione in un piccolo cratere sulla collina. Al villaggio di {{villaggio}} si racconta di una luce caduta sul mare ai tempi delle nonne delle nonne. Il consiglio della colonia ha convocato al campo un'assemblea aperta, con alcune persone del villaggio invitate da Ilunei, per discutere una proposta di Bao Tran: costruire una piccola rete di telescopi per sorvegliare i corpi che si avvicinano al pianeta. Lucía Ferreyra prepara i numeri; Mateus Ribeiro prende i verbali.
+Al centro di quello che resta del campo della prima spedizione, sulla costa settentrionale dell'isola maggiore, c'è una pietra scura e pesante, più densa di qualsiasi roccia dell'isola: un meteorite ferroso, caduto dal cielo prima dell'arrivo dei coloni e trovato dalla spedizione in un piccolo cratere sulla collina. Al {{villaggio}} si racconta di una luce caduta sul mare ai tempi delle nonne delle nonne. Il consiglio della colonia ha convocato al campo un'assemblea aperta, con alcune persone del villaggio invitate da Ilunei, per discutere una proposta di Bao Tran: costruire una piccola rete di telescopi per sorvegliare i corpi che si avvicinano al pianeta. Lucía Ferreyra prepara i numeri; Mateus Ribeiro prende i verbali.
 
 ## L'energia di un corpo che cade {#energia}
 

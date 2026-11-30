@@ -14,7 +14,7 @@ c-vb: 250*0.5/180
 ---
 ## La scena {#scena}
 
-Il villaggio di {{villaggio}} sorge sull'isola più vicina alla colonia, sulle rive di una baia riparata dove le canoe del villaggio, scavate in un solo tronco e rinforzate con fasce di fibra, vengono tirate in secco ogni sera. Saluu, navigatrice del villaggio, accompagna ogni settimana le persone della colonia che devono attraversare lo stretto. Questa volta porta Yara Costa, che deve consegnare al villaggio una cassa di strumenti e ha chiesto di imparare a pagaiare. La canoa, con loro due, le reti e il carico, ha una massa di circa 250 chilogrammi.
+Il {{villaggio}} sorge sull'isola più vicina alla colonia, sulle rive di una baia riparata dove le canoe del villaggio, scavate in un solo tronco e rinforzate con fasce di fibra, vengono tirate in secco ogni sera. Saluu, navigatrice del villaggio, accompagna ogni settimana le persone della colonia che devono attraversare lo stretto. Questa volta porta Yara Costa, che deve consegnare al villaggio una cassa di strumenti e ha chiesto di imparare a pagaiare. La canoa, con loro due, le reti e il carico, ha una massa di circa 250 chilogrammi.
 
 ## Il dialogo {#dialogo}
 

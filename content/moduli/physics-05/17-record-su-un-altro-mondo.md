@@ -14,7 +14,7 @@ c-bm: 8.90*sc
 ---
 ## I giochi comuni {#giochi}
 
-Ogni anno, alla fine della stagione delle piogge, la colonia e il villaggio di {{villaggio}} organizzano due giornate di giochi in un campo stagionale degli abitanti del villaggio, una piana erbosa vicino al fiume. Ci sono corse, lanci, salti, e giochi del villaggio che i coloni stanno ancora imparando. Quest'anno un giovane colono, che sulla Terra era un buon saltatore senza essere un campione, atterra nella sabbia del salto in lungo a 9,05 metri. Il record mondiale terrestre, stabilito nel 1991, è di 8,95 metri. Nella colonia qualcuno parla di record del mondo; altri ridono. La discussione che segue, nei giorni successivi, coinvolge fisica, regole e rispetto.
+Ogni anno, alla fine della stagione delle piogge, la colonia e il {{villaggio}} organizzano due giornate di giochi in un campo stagionale degli abitanti del villaggio, una piana erbosa vicino al fiume. Ci sono corse, lanci, salti, e giochi del villaggio che i coloni stanno ancora imparando. Quest'anno un giovane colono, che sulla Terra era un buon saltatore senza essere un campione, atterra nella sabbia del salto in lungo a 9,05 metri. Il record mondiale terrestre, stabilito nel 1991, è di 8,95 metri. Nella colonia qualcuno parla di record del mondo; altri ridono. La discussione che segue, nei giorni successivi, coinvolge fisica, regole e rispetto.
 
 ## Che cosa dice la fisica {#fisica}
 

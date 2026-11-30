@@ -18,7 +18,7 @@ c-npush: 60/Ps
 ---
 ## La scena {#scena}
 
-Ai margini del villaggio di {{villaggio}}, due altalene pendono dallo stesso ramo di un grande albero a ombrello. Le corde sono lunghe circa {{Ls|1}} metri. Teo Brannick, ingegnere delle passerelle della colonia, è venuto al villaggio per un sopralluogo e si ferma a guardare i bambini. Con lui c'è Sabri Oduya, che insegna fisica nella scuola della colonia e porta spesso i suoi studenti al villaggio. Il dialogo che segue è ricostruito dagli appunti di Sabri. Il lettore è invitato a leggerlo come un arbitro: per ogni affermazione deve decidere se è corretta, sbagliata o corretta solo in parte, e perché.
+Ai margini del {{villaggio}}, due altalene pendono dallo stesso ramo di un grande albero a ombrello. Le corde sono lunghe circa {{Ls|1}} metri. Teo Brannick, ingegnere delle passerelle della colonia, è venuto al villaggio per un sopralluogo e si ferma a guardare i bambini. Con lui c'è Sabri Oduya, che insegna fisica nella scuola della colonia e porta spesso i suoi studenti al villaggio. Il dialogo che segue è ricostruito dagli appunti di Sabri. Il lettore è invitato a leggerlo come un arbitro: per ogni affermazione deve decidere se è corretta, sbagliata o corretta solo in parte, e perché.
 
 ## Il dialogo {#dialogo}
 

@@ -22,7 +22,7 @@ c-ki: vi*3.6
 ---
 ## La richiesta {#richiesta}
 
-Ogni anno, nella stagione della raccolta, alcune famiglie del villaggio di {{villaggio}} si trasferiscono in un campo stagionale a qualche chilometro dal villaggio, vicino ai boschi di felci dove raccolgono le foglie giovani. Da due anni la nuova pista dei rover della colonia passa a poche centinaia di metri dal campo, e i bambini del campo la attraversano per andare a prendere l'acqua al torrente. In primavera un rover ha frenato bruscamente per non investire un ragazzo che correva sulla pista. Nessuno si è fatto male, ma il consiglio degli anziani del villaggio ha chiesto un incontro con il consiglio della colonia.
+Ogni anno, nella stagione della raccolta, alcune famiglie del {{villaggio}} si trasferiscono in un campo stagionale a qualche chilometro dal villaggio, vicino ai boschi di felci dove raccolgono le foglie giovani. Da due anni la nuova pista dei rover della colonia passa a poche centinaia di metri dal campo, e i bambini del campo la attraversano per andare a prendere l'acqua al torrente. In primavera un rover ha frenato bruscamente per non investire un ragazzo che correva sulla pista. Nessuno si è fatto male, ma il consiglio degli anziani del villaggio ha chiesto un incontro con il consiglio della colonia.
 
 La richiesta degli anziani è semplice e precisa: che i rover, vicino al campo, vadano abbastanza piano da potersi fermare se un bambino compare all'improvviso. Nari fa da interprete, e Bruno Ferraz porta i dati delle prove di frenata della colonia.
 
