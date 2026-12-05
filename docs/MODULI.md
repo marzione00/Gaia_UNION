@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 50 pianeti hanno i loro moduli: 900 moduli di 24 tipi, 1.112.902 parole, di cui 157.322 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 51 pianeti hanno i loro moduli: 918 moduli di 24 tipi, 1.135.021 parole, di cui 160.021 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -16,6 +16,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
 | 7. Geometria analitica | 18 | 16 | 6 | 22.194 | 14% | 69 | 680 |
 | 8. Funzioni | 18 | 16 | 6 | 22.166 | 13% | 69 | 705 |
+| 9. Trigonometria | 18 | 16 | 6 | 22.119 | 12% | 83 | 705 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -326,6 +327,33 @@ Concetti: funzione, dominio e codominio; immagine; dominio naturale; grafico di 
 | 16 | Le fasce della tariffa | Scienza e società | Base | 30 | 1081 | 119 | Serre di Tenmo |
 | 17 | Le parole delle funzioni | Glossario ragionato | Base | 25 | 1194 | 90 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 968 | 769 | base delle stazioni |
+
+## 9. Trigonometria
+
+*In una colonia simbiotica affacciata sul mare, ai piedi di un altopiano di lave, su un pianeta caldo dalle giornate lunghissime, dove le maree scandiscono il lavoro di una miniera costiera e una luna a volte oscura la stella, la colonia impara a misurare angoli e distanze e a descrivere con il seno e il coseno tutto ciò che ruota e si ripete, dall'antenna del porto alle maree, dall'altezza di un arco di roccia alla latitudine letta con un sestante.* Pianeta ECHO-09, area «Geometria e trasformazioni». Voci: Ottavia Lanzoni, insegnante della scuola, che chiede sempre di controllare un angolo con un disegno; Corrado Pallavicini, topografo della colonia, che misura ogni distanza con un triangolo; Elisabetta Tornielli, vulcanologa dell'avamposto che studia l'età delle lave; Sarume, incaricato dal villaggio di seguire i lavori della pista comune; Nicolò Fabbriani, studente, che converte ogni angolo in radianti prima di calcolare.
+
+Concetti: angoli orientati; radianti e lunghezza dell'arco; circonferenza goniometrica; seno e coseno; tangente; relazione fondamentale; angoli associati; valori notevoli; triangolo rettangolo; funzioni goniometriche inverse; area di un triangolo; teorema dei seni; teorema del coseno; formule di addizione; duplicazione e bisezione; equazioni goniometriche; selezione delle soluzioni in un intervallo; disequazioni goniometriche; sinusoidi, ampiezza, periodo e fase.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il radar dell'approdo | Capitolo di campo | Base | 45 | 1673 | 126 | Approdo Armopa |
+| 02 | La gola sulla pista del villaggio | Capitolo di campo | Applica | 45 | 1691 | 147 | Villaggio di Timama |
+| 03 | La bassa marea della miniera Paca | Capitolo di campo | Approfondisci | 50 | 1662 | 100 | Miniera Paca |
+| 04 | L'ombra dell'anemometro | Analogia guidata | Base | 30 | 1172 | 122 | Stazione meteorologica Marra |
+| 05 | L'altezza dell'arco di Silvel | Laboratorio rapido | Applica | 40 | 1097 | 158 | Arco di Silvel |
+| 06 | Angoli piccoli alla sorgente Silsa | Stima di Fermi | Applica | 35 | 1143 | 160 | Sorgente Silsa |
+| 07 | Tre prove all'osservatorio Tenmar | Dimostrazione | Approfondisci | 40 | 1095 | 97 | Osservatorio Tenmar |
+| 08 | Il quaderno dell'avamposto Isto | Errore del colono | Base | 30 | 1113 | 93 | Avamposto Isto |
+| 09 | Dalle corde ai seni | Storia di una scoperta | Base | 30 | 1178 | 154 | Campo della prima spedizione |
+| 10 | Il sestante del relitto Riri | Biografia di uno strumento | Applica | 35 | 1237 | 125 | Relitto Riri |
+| 11 | La temperatura delle saline | Dialogo | Approfondisci | 35 | 1160 | 160 | Avamposto Tomar |
+| 12 | La luce delle serre di Solsol | Lettura di dati | Applica | 35 | 1185 | 117 | Serre di Solsol |
+| 13 | La rampa delle terrazze di Tersil | Caso della colonia | Approfondisci | 40 | 1218 | 134 | Terrazze di Tersil |
+| 14 | Le tavole della miniera Rais | Modello e limiti | Approfondisci | 35 | 1256 | 173 | Miniera Rais |
+| 15 | La deriva della sonda Marca | Ponte fra discipline | Applica | 35 | 1175 | 198 | Sonda Marca |
+| 16 | L'ombra sul cortile della scuola | Scienza e società | Base | 30 | 1221 | 117 | Serre di Solse |
+| 17 | Le parole della trigonometria | Glossario ragionato | Base | 25 | 1196 | 51 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 647 | 467 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 
