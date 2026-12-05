@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 48 pianeti hanno i loro moduli: 864 moduli di 24 tipi, 1.068.542 parole, di cui 151.345 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 49 pianeti hanno i loro moduli: 882 moduli di 24 tipi, 1.090.736 parole, di cui 154.435 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -14,6 +14,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 4. Equazioni e sistemi | 18 | 16 | 6 | 22.127 | 15% | 65 | 675 |
 | 5. Disequazioni | 18 | 16 | 6 | 22.120 | 14% | 65 | 670 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
+| 7. Geometria analitica | 18 | 16 | 6 | 22.194 | 14% | 69 | 680 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -270,6 +271,33 @@ Concetti: potenze con esponente intero, negativo e frazionario; proprietà delle
 | 16 | Sintesi di esponenziali e logaritmi | Sintesi | Base | 15 | 759 | 145 | base delle stazioni |
 | 17 | Le scorte di ghiaccio e la colonia che cresce | Scienza e società | Applica | 30 | 931 | 125 | Miniera Seora |
 | 18 | Banca di problemi su esponenziali e logaritmi | Banca di problemi | Applica | 90 | 868 | 806 | base delle stazioni |
+
+## 7. Geometria analitica
+
+*In una colonia simbiotica su un pianeta temperato dall'aria densa, dove baccelli abitativi e torri vive si dispongono lungo la riva e una condotta d'acqua deve raggiungere un villaggio vicino, la colonia impara a tradurre le figure in coordinate e le proprietà dei punti in equazioni, dalla distanza fra due baccelli alla circonferenza di una sorgente, dalla retta di una condotta alle coniche che descrivono riflettori, orbite e segnali radio.* Pianeta ECHO-07, area «Geometria e trasformazioni». Voci: Ludmilla Ghislieri, insegnante della scuola, che chiede sempre di controllare un'equazione tornando alla proprietà da cui è nata; Ercole Canossa, cartografo della colonia, che disegna ogni mappa su una griglia di coordinate; Saverio Lambertini, botanico dell'avamposto che studia la siccità e le piante della steppa; Noralu, incaricato dal villaggio di seguire i lavori della condotta d'acqua; Fulvio Gherardesca, studente, che verifica ogni luogo geometrico sostituendo un punto.
+
+Concetti: coordinate cartesiane; distanza fra due punti; punto medio; luogo geometrico; asse di un segmento; equazione della retta; coefficiente angolare e intercetta; rette parallele e perpendicolari; retta per due punti; distanza di un punto da una retta; circonferenza, centro e raggio; posizione di una retta rispetto a una circonferenza; rette tangenti; parabola, fuoco e direttrice; ellisse, fuochi e semiassi; eccentricità; iperbole e asintoti; classificazione delle coniche; riduzione a forma canonica.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La griglia della colonia | Capitolo di campo | Base | 45 | 1729 | 98 | Rada Marmar |
+| 02 | La condotta per il villaggio | Capitolo di campo | Applica | 45 | 1504 | 81 | Villaggio di Luziru |
+| 03 | Cerchi e coniche alla Sorgente Lerfen | Capitolo di campo | Approfondisci | 50 | 1504 | 88 | Sorgente Lerfen |
+| 04 | L'indirizzo di una pianta | Analogia guidata | Base | 25 | 1238 | 164 | Serre di Orara |
+| 05 | L'anello della steppa | Laboratorio rapido | Applica | 40 | 1202 | 144 | Avamposto Toca |
+| 06 | Quando arriva il fronte | Stima di Fermi | Applica | 30 | 1152 | 232 | Stazione meteorologica Isca |
+| 07 | Tre prove al Monolite Quape | Dimostrazione | Approfondisci | 45 | 1060 | 80 | Monolite Quape |
+| 08 | Il quaderno dell'Avamposto Tento | Errore del colono | Base | 25 | 1089 | 102 | Avamposto Tento |
+| 09 | Da Apollonio a Descartes | Storia di una scoperta | Base | 25 | 1297 | 223 | Campo della prima spedizione |
+| 10 | Il navigatore iperbolico del relitto | Biografia di uno strumento | Applica | 30 | 1301 | 220 | Relitto Tenri |
+| 11 | Il fuoco dei riflettori | Dialogo | Approfondisci | 30 | 1101 | 117 | Serre di Arne |
+| 12 | Il profilo di una stromatolite | Lettura di dati | Applica | 35 | 1135 | 177 | Stromatoliti di Velul |
+| 13 | La strada intorno alla dolina | Caso della colonia | Approfondisci | 40 | 1117 | 133 | Miniera Pamo |
+| 14 | La curva di un arco di roccia | Modello e limiti | Approfondisci | 35 | 1184 | 138 | Arco di Saton |
+| 15 | Le orbite dell'Osservatorio Pamo | Ponte fra discipline | Applica | 35 | 1243 | 164 | Osservatorio Pamo |
+| 16 | Un pozzo per due comunità | Scienza e società | Base | 30 | 1117 | 133 | Terrazze di Ulcor |
+| 17 | Le parole della geometria analitica | Glossario ragionato | Base | 25 | 1290 | 52 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 931 | 744 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

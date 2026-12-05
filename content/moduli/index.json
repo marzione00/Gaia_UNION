@@ -5005,6 +5005,650 @@
     }
    ]
   },
+  "math-c07": {
+   "indice": 6,
+   "titolo": "Geometria analitica",
+   "area": "Geometria e trasformazioni",
+   "pianeta": "ECHO-07",
+   "colonia": "Rada Marmar",
+   "villaggio": "Villaggio di Luziru",
+   "carta": {
+    "angolo": "In una colonia simbiotica su un pianeta temperato dall'aria densa, dove baccelli abitativi e torri vive si dispongono lungo la riva e una condotta d'acqua deve raggiungere un villaggio vicino, la colonia impara a tradurre le figure in coordinate e le proprietà dei punti in equazioni, dalla distanza fra due baccelli alla circonferenza di una sorgente, dalla retta di una condotta alle coniche che descrivono riflettori, orbite e segnali radio.",
+    "filo": [
+     "La colonia Rada Marmar è un insediamento simbiotico: una sala centrale, baccelli abitativi, torri vive, serre a membrana e bioreattori, disposti lungo una riva su un pianeta temperato, dove l'aria al suolo ha una pressione di 5,22 bar e una temperatura media di 10 gradi. La gravità è 0,91 volte quella terrestre, la stella è una nana gialla e una luna produce eclissi; le tempeste arrivano dal mare come fronti allineati, e le aurore accendono le notti. Poco lontano sorge il Villaggio di Luziru, con cui la colonia condivide la steppa, l'acqua e le strade.",
+     "I moduli di questo pianeta insegnano la geometria analitica: le coordinate, la distanza e il punto medio ricavati dal teorema di Pitagora, i luoghi geometrici e il loro controllo nei due versi, l'equazione della retta nelle sue forme, il parallelismo, la perpendicolarità e la distanza di un punto da una retta, la circonferenza con le sue tangenti, e le coniche definite dalle distanze: la parabola con il suo fuoco e la sua direttrice, l'ellisse con la somma costante, l'iperbole con la differenza costante e i suoi asintoti, fino alla classificazione e alla riduzione a forma canonica.",
+     "Alcuni moduli raccontano come Apollonio diede nome alle coniche e come Descartes e Fermat legarono le curve alle equazioni, e come la radionavigazione iperbolica guidò navi e aerei per mezzo secolo; altri discutono gli errori più frequenti, l'arrivo di un fronte di tempesta, l'anello di piante della steppa, i riflettori parabolici delle serre abbandonate, il profilo delle stromatoliti, la strada che aggira una voragine, la forma di un arco di roccia e il pozzo comune fra la colonia e il villaggio. Il percorso termina con un glossario di trenta voci e con quindici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22194,
+   "autovalutazione": 3090,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c07/01-la-griglia-della-colonia.md",
+     "titolo": "La griglia della colonia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1729,
+     "autovalutazione": 98,
+     "esercizi": 3,
+     "sezioni": [
+      "mappa",
+      "griglia",
+      "pitagora",
+      "distanza",
+      "passerelle",
+      "medio",
+      "divisione",
+      "scala",
+      "luoghi",
+      "asse",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Marmar"
+     },
+     "concetti": [
+      "coordinate cartesiane",
+      "distanza fra due punti",
+      "punto medio",
+      "luogo geometrico",
+      "asse di un segmento"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c07/02-la-condotta-per-il-villaggio.md",
+     "titolo": "La condotta per il villaggio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1504,
+     "autovalutazione": 81,
+     "esercizi": 3,
+     "sezioni": [
+      "accordo",
+      "pendenza",
+      "forme",
+      "intercette",
+      "allineati",
+      "direzioni",
+      "quota",
+      "distanza",
+      "pista",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Luziru"
+     },
+     "concetti": [
+      "equazione della retta",
+      "coefficiente angolare e intercetta",
+      "rette parallele e perpendicolari",
+      "retta per due punti",
+      "distanza di un punto da una retta"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c07/03-cerchi-e-coniche-alla-sorgente-lerfen.md",
+     "titolo": "Cerchi e coniche alla Sorgente Lerfen",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1504,
+     "autovalutazione": 88,
+     "esercizi": 3,
+     "sezioni": [
+      "anelli",
+      "circonferenza",
+      "concentrici",
+      "posizione",
+      "tangenti",
+      "coniche",
+      "classificazione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Sorgente Lerfen"
+     },
+     "concetti": [
+      "circonferenza, centro e raggio",
+      "posizione di una retta rispetto a una circonferenza",
+      "rette tangenti",
+      "parabola, fuoco e direttrice",
+      "ellisse, fuochi e semiassi",
+      "iperbole e asintoti",
+      "classificazione delle coniche"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c07/04-l-indirizzo-di-una-pianta.md",
+     "titolo": "L'indirizzo di una pianta",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1238,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "file",
+      "coppia",
+      "origine",
+      "distanza",
+      "spazio",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Orara"
+     },
+     "concetti": [
+      "coordinate cartesiane",
+      "distanza fra due punti",
+      "punto medio",
+      "luogo geometrico"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c07/05-l-anello-della-steppa.md",
+     "titolo": "L'anello della steppa",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1202,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "anello",
+      "misure",
+      "assi",
+      "sistema",
+      "programma",
+      "errori",
+      "eta",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Toca"
+     },
+     "concetti": [
+      "circonferenza, centro e raggio",
+      "asse di un segmento",
+      "punto medio",
+      "rette parallele e perpendicolari",
+      "distanza fra due punti",
+      "luogo geometrico"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c07/06-quando-arriva-il-fronte.md",
+     "titolo": "Quando arriva il fronte",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1152,
+     "autovalutazione": 232,
+     "esercizi": 4,
+     "sezioni": [
+      "fronte",
+      "ipotesi",
+      "retta",
+      "velocita",
+      "arrivo",
+      "controllo16",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Isca"
+     },
+     "concetti": [
+      "retta per due punti",
+      "rette parallele e perpendicolari",
+      "distanza di un punto da una retta",
+      "equazione della retta",
+      "coordinate cartesiane"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c07/07-tre-prove-al-monolite-quape.md",
+     "titolo": "Tre prove al Monolite Quape",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1060,
+     "autovalutazione": 80,
+     "esercizi": 3,
+     "sezioni": [
+      "rilievo",
+      "perpendicolari",
+      "distanza",
+      "ellisse",
+      "esempi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Monolite Quape"
+     },
+     "concetti": [
+      "rette parallele e perpendicolari",
+      "distanza di un punto da una retta",
+      "ellisse, fuochi e semiassi",
+      "luogo geometrico",
+      "distanza fra due punti"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c07/08-il-quaderno-dell-avamposto-tento.md",
+     "titolo": "Il quaderno dell'Avamposto Tento",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1089,
+     "autovalutazione": 102,
+     "esercizi": 3,
+     "sezioni": [
+      "frana",
+      "distanza",
+      "medio",
+      "pendenza",
+      "perpendicolare",
+      "verticale",
+      "centro",
+      "origine",
+      "parallele",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Avamposto Tento"
+     },
+     "concetti": [
+      "distanza fra due punti",
+      "punto medio",
+      "coefficiente angolare e intercetta",
+      "rette parallele e perpendicolari",
+      "circonferenza, centro e raggio",
+      "distanza di un punto da una retta"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c07/09-da-apollonio-a-descartes.md",
+     "titolo": "Da Apollonio a Descartes",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1297,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "griglia",
+      "cono",
+      "equazioni",
+      "orbite",
+      "lettori",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "coordinate cartesiane",
+      "luogo geometrico",
+      "parabola, fuoco e direttrice",
+      "ellisse, fuochi e semiassi",
+      "iperbole e asintoti"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c07/10-il-navigatore-iperbolico-del-relitto.md",
+     "titolo": "Il navigatore iperbolico del relitto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1301,
+     "autovalutazione": 220,
+     "esercizi": 4,
+     "sezioni": [
+      "relitto",
+      "tempi",
+      "equazione",
+      "asintoti",
+      "spostamento",
+      "storia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Relitto Tenri"
+     },
+     "concetti": [
+      "iperbole e asintoti",
+      "luogo geometrico",
+      "distanza fra due punti",
+      "classificazione delle coniche",
+      "coordinate cartesiane"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c07/11-il-fuoco-dei-riflettori.md",
+     "titolo": "Il fuoco dei riflettori",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 30,
+     "parole": 1101,
+     "autovalutazione": 117,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Serre di Arne"
+     },
+     "concetti": [
+      "parabola, fuoco e direttrice",
+      "riduzione a forma canonica",
+      "luogo geometrico",
+      "distanza fra due punti",
+      "distanza di un punto da una retta"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c07/12-il-profilo-di-una-stromatolite.md",
+     "titolo": "Il profilo di una stromatolite",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1135,
+     "autovalutazione": 177,
+     "esercizi": 4,
+     "sezioni": [
+      "cupole",
+      "dati",
+      "modelli",
+      "scarti",
+      "controllo-misure",
+      "rms",
+      "parametri",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Stromatoliti di Velul"
+     },
+     "concetti": [
+      "ellisse, fuochi e semiassi",
+      "parabola, fuoco e direttrice",
+      "eccentricità",
+      "luogo geometrico",
+      "coordinate cartesiane"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c07/13-la-strada-intorno-alla-dolina.md",
+     "titolo": "La strada intorno alla dolina",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1117,
+     "autovalutazione": 133,
+     "esercizi": 3,
+     "sezioni": [
+      "pista",
+      "modello",
+      "svolta",
+      "contatto",
+      "alternative",
+      "decisione",
+      "allargamento",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Miniera Pamo"
+     },
+     "concetti": [
+      "rette tangenti",
+      "distanza di un punto da una retta",
+      "posizione di una retta rispetto a una circonferenza",
+      "circonferenza, centro e raggio",
+      "retta per due punti"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c07/14-la-curva-di-un-arco-di-roccia.md",
+     "titolo": "La curva di un arco di roccia",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1184,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "coniche",
+      "curvatura",
+      "vuote",
+      "misure",
+      "fragili",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Arco di Saton"
+     },
+     "concetti": [
+      "classificazione delle coniche",
+      "riduzione a forma canonica",
+      "parabola, fuoco e direttrice",
+      "ellisse, fuochi e semiassi",
+      "distanza fra due punti",
+      "luogo geometrico"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c07/15-le-orbite-dell-osservatorio-pamo.md",
+     "titolo": "Le orbite dell'Osservatorio Pamo",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1243,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "osservatorio",
+      "massa",
+      "cometa",
+      "aree",
+      "lancio",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Osservatorio Pamo"
+     },
+     "concetti": [
+      "ellisse, fuochi e semiassi",
+      "eccentricità",
+      "parabola, fuoco e direttrice",
+      "iperbole e asintoti",
+      "classificazione delle coniche"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c07/16-un-pozzo-per-due-comunita.md",
+     "titolo": "Un pozzo per due comunità",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1117,
+     "autovalutazione": 133,
+     "esercizi": 4,
+     "sezioni": [
+      "terrazze",
+      "condizioni",
+      "equidistanza",
+      "innesto",
+      "criteri",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Terrazze di Ulcor"
+     },
+     "concetti": [
+      "asse di un segmento",
+      "luogo geometrico",
+      "distanza fra due punti",
+      "distanza di un punto da una retta",
+      "posizione di una retta rispetto a una circonferenza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c07/17-le-parole-della-geometria-analitica.md",
+     "titolo": "Le parole della geometria analitica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1290,
+     "autovalutazione": 52,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "piano",
+      "retta",
+      "circonferenza",
+      "parabola-ellisse",
+      "coniche",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "coordinate cartesiane",
+      "distanza fra due punti",
+      "punto medio",
+      "luogo geometrico",
+      "asse di un segmento",
+      "equazione della retta",
+      "coefficiente angolare e intercetta",
+      "rette parallele e perpendicolari",
+      "retta per due punti",
+      "distanza di un punto da una retta",
+      "circonferenza, centro e raggio",
+      "posizione di una retta rispetto a una circonferenza",
+      "rette tangenti",
+      "parabola, fuoco e direttrice",
+      "ellisse, fuochi e semiassi",
+      "eccentricità",
+      "iperbole e asintoti",
+      "classificazione delle coniche",
+      "riduzione a forma canonica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c07/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 931,
+     "autovalutazione": 744,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "distanza fra due punti",
+      "punto medio",
+      "retta per due punti",
+      "rette parallele e perpendicolari",
+      "distanza di un punto da una retta",
+      "circonferenza, centro e raggio",
+      "posizione di una retta rispetto a una circonferenza",
+      "rette tangenti",
+      "parabola, fuoco e direttrice",
+      "ellisse, fuochi e semiassi",
+      "eccentricità",
+      "iperbole e asintoti",
+      "riduzione a forma canonica",
+      "luogo geometrico"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",
