@@ -2477,6 +2477,634 @@
     }
    ]
   },
+  "math-c03": {
+   "indice": 2,
+   "titolo": "Radicali",
+   "area": "Algebra ed equazioni",
+   "pianeta": "ECHO-03",
+   "colonia": "Approdo Solralo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una colonia sigillata in fondo a un canyon, dove l'aria esterna è quasi vuoto e ogni modulo abitabile si progetta partendo da un'area o da un volume, la colonia impara a tornare dalle aree ai lati e dai volumi agli spigoli, e scopre che quasi nessuno di quei lati è un numero razionale.",
+    "filo": [
+     "La colonia Approdo Solralo vive in moduli sigillati sul fondo di un canyon, su un pianeta desertico dove l'aria ha una pressione di appena 1392 pascal e il suolo arriva in media a −13 gradi. Fuori dagli habitat il vento carico di sabbia scolpisce pinnacoli, archi e dune, e i meteoroidi arrivano al suolo quasi senza essere frenati. Ogni progetto della colonia comincia da un'area da coprire o da un volume da sigillare, e chiede subito il lato o lo spigolo corrispondente.",
+     "I moduli di questo pianeta insegnano i radicali: la radice quadrata e quella di indice qualsiasi, il dominio e il valore assoluto, la stima e il confronto, le proprietà che permettono di trasformare un radicale, le potenze con esponente frazionario, la razionalizzazione, i radicali doppi e le equazioni irrazionali, dove elevare al quadrato può aggiungere soluzioni che non esistono. Le formule della fisica del pianeta, dalla velocità di fuga all'orizzonte visibile da una rupe, danno a ogni regola un numero da calcolare.",
+     "Alcuni moduli raccontano la storia delle grandezze incommensurabili, dai pitagorici alla tavoletta babilonese che approssimava radice di due, e quella del compasso di proporzione con cui Galileo estraeva radici senza fare calcoli; altri discutono errori di calcolo, le cadute misurate dalle creste delle dune, i depositi da costruire con le lamiere di una miniera chiusa e il formato dei fogli di carta. Chiudono il percorso un glossario di trenta voci e quindici problemi divisi in tre livelli."
+    ]
+   },
+   "parole": 22144,
+   "autovalutazione": 3699,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c03/01-lati-da-aree.md",
+     "titolo": "Lati da aree",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1505,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "modulo",
+      "quadrata",
+      "indice",
+      "dominio",
+      "assoluto",
+      "irrazionali",
+      "scala",
+      "formule",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Solralo"
+     },
+     "concetti": [
+      "radice quadrata e radice n-esima",
+      "indice pari e indice dispari",
+      "dominio di un radicale",
+      "radice di un quadrato e valore assoluto",
+      "numeri irrazionali"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c03/02-stimare-e-trasformare.md",
+     "titolo": "Stimare e trasformare",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1503,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "osservatorio",
+      "sistema",
+      "stima",
+      "proprieta",
+      "estrarre",
+      "simili",
+      "invariantiva",
+      "esponenti",
+      "telescopio",
+      "forme",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Osservatorio Verpa"
+     },
+     "concetti": [
+      "stima e confronto di radicali",
+      "proprietà del prodotto e del quoziente",
+      "proprietà invariantiva",
+      "estrazione e trasporto di fattori",
+      "radicali simili",
+      "potenze con esponente razionale"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c03/03-il-cratere-e-le-radici-false.md",
+     "titolo": "Il cratere e le radici false",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1503,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "cratere",
+      "razionalizzare",
+      "perche",
+      "doppio",
+      "equazioni",
+      "due",
+      "arrivo",
+      "controllo-forme",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Cratere Osbe"
+     },
+     "concetti": [
+      "razionalizzazione",
+      "radicali doppi",
+      "equazioni irrazionali e soluzioni estranee",
+      "verifica di forme equivalenti",
+      "dominio di un radicale"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c03/04-due-sentieri-e-una-discesa.md",
+     "titolo": "Due sentieri e una discesa",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1192,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "terrazza",
+      "funziona",
+      "limiti",
+      "retta",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Camini di Ulos"
+     },
+     "concetti": [
+      "radice quadrata e radice n-esima",
+      "indice pari e indice dispari",
+      "radice di un quadrato e valore assoluto",
+      "equazioni irrazionali e soluzioni estranee"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c03/05-il-metodo-di-erone.md",
+     "titolo": "Il metodo di Erone",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1042,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "suono",
+      "metodo",
+      "laboratorio",
+      "cifre",
+      "cubica",
+      "controllo-risultato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Stazione meteorologica Marsol"
+     },
+     "concetti": [
+      "metodo di Erone",
+      "stima e confronto di radicali",
+      "approssimazione e cifre significative",
+      "radice quadrata e radice n-esima"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c03/06-quanto-lontano-dalla-cima.md",
+     "titolo": "Quanto lontano dalla cima",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1152,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "cima",
+      "ipotesi",
+      "pitagora",
+      "incertezza",
+      "confronti",
+      "verifica",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Monolite Mifen"
+     },
+     "concetti": [
+      "teorema di Pitagora e distanze",
+      "leggi di scala",
+      "approssimazione e cifre significative",
+      "stima e confronto di radicali"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c03/07-tre-prove-in-miniera.md",
+     "titolo": "Tre prove in miniera",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1257,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "sala",
+      "prodotto",
+      "media",
+      "somma",
+      "storia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Cari"
+     },
+     "concetti": [
+      "proprietà del prodotto e del quoziente",
+      "numeri irrazionali",
+      "radice di un quadrato e valore assoluto",
+      "teorema di Pitagora e distanze"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c03/08-il-quaderno-delle-serre-di-tense.md",
+     "titolo": "Il quaderno delle Serre di Tense",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1080,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "quaderno",
+      "somma",
+      "segno",
+      "portata",
+      "estranea",
+      "negative",
+      "coniugato",
+      "dominio",
+      "origine",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Tense"
+     },
+     "concetti": [
+      "radice di un quadrato e valore assoluto",
+      "proprietà del prodotto e del quoziente",
+      "equazioni irrazionali e soluzioni estranee",
+      "dominio di un radicale",
+      "razionalizzazione",
+      "verifica di forme equivalenti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c03/09-la-diagonale-senza-misura-comune.md",
+     "titolo": "La diagonale senza misura comune",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1259,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "picchetti",
+      "babilonia",
+      "grecia",
+      "proporzioni",
+      "simbolo",
+      "disegno",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "numeri irrazionali",
+      "radice quadrata e radice n-esima",
+      "metodo di Erone",
+      "approssimazione e cifre significative"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c03/10-il-compasso-di-proporzione.md",
+     "titolo": "Il compasso di proporzione",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1221,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "storia",
+      "principio",
+      "pianta",
+      "radice",
+      "media",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Faro Tone"
+     },
+     "concetti": [
+      "leggi di scala",
+      "radice quadrata e radice n-esima",
+      "potenze con esponente razionale",
+      "stima e confronto di radicali"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c03/11-esponenti-accanto-al-relitto.md",
+     "titolo": "Esponenti accanto al relitto",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 30,
+     "parole": 1155,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "mezzo",
+      "unita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Relitto Vaora"
+     },
+     "concetti": [
+      "potenze con esponente razionale",
+      "leggi di scala",
+      "indice pari e indice dispari",
+      "proprietà del prodotto e del quoziente",
+      "approssimazione e cifre significative"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c03/12-cadute-dalle-creste.md",
+     "titolo": "Cadute dalle creste",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1235,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "barcane",
+      "dati",
+      "retta",
+      "gravita",
+      "ripetere",
+      "terra",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Barcane di Ulton"
+     },
+     "concetti": [
+      "leggi di scala",
+      "radice quadrata e radice n-esima",
+      "approssimazione e cifre significative",
+      "stima e confronto di radicali"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c03/13-le-lamiere-della-miniera-duli.md",
+     "titolo": "Le lamiere della Miniera Duli",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1159,
+     "autovalutazione": 230,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "quadrato",
+      "numero",
+      "copertura",
+      "vincolo",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Duli"
+     },
+     "concetti": [
+      "equazioni irrazionali e soluzioni estranee",
+      "razionalizzazione",
+      "leggi di scala",
+      "dominio di un radicale",
+      "stima e confronto di radicali"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c03/14-dove-le-radici-si-inceppano.md",
+     "titolo": "Dove le radici si inceppano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1280,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "rira",
+      "cifre",
+      "cancellazione",
+      "negativi",
+      "scala",
+      "processori",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Avamposto Rira"
+     },
+     "concetti": [
+      "razionalizzazione",
+      "approssimazione e cifre significative",
+      "indice pari e indice dispari",
+      "leggi di scala",
+      "numeri irrazionali"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c03/15-quanto-puo-crescere-un-tronco.md",
+     "titolo": "Quanto può crescere un tronco",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1174,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "tronchi",
+      "greenhill",
+      "calcolo",
+      "gravita",
+      "kleiber",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Foresta pietrificata di Dabe"
+     },
+     "concetti": [
+      "potenze con esponente razionale",
+      "leggi di scala",
+      "radice quadrata e radice n-esima",
+      "approssimazione e cifre significative"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c03/16-un-foglio-che-si-dimezza.md",
+     "titolo": "Un foglio che si dimezza",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1230,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "carte",
+      "problema",
+      "storia",
+      "formato",
+      "scale",
+      "accordo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Avamposto Elver"
+     },
+     "concetti": [
+      "radice quadrata e radice n-esima",
+      "potenze con esponente razionale",
+      "leggi di scala",
+      "approssimazione e cifre significative"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c03/17-le-parole-dei-radicali.md",
+     "titolo": "Le parole dei radicali",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1182,
+     "autovalutazione": 121,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "parti",
+      "numeri",
+      "proprieta",
+      "forme",
+      "leggi",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "radice quadrata e radice n-esima",
+      "indice pari e indice dispari",
+      "dominio di un radicale",
+      "radice di un quadrato e valore assoluto",
+      "stima e confronto di radicali",
+      "numeri irrazionali",
+      "proprietà del prodotto e del quoziente",
+      "proprietà invariantiva",
+      "estrazione e trasporto di fattori",
+      "radicali simili",
+      "potenze con esponente razionale",
+      "razionalizzazione",
+      "radicali doppi",
+      "equazioni irrazionali e soluzioni estranee",
+      "teorema di Pitagora e distanze",
+      "leggi di scala",
+      "metodo di Erone",
+      "approssimazione e cifre significative",
+      "verifica di forme equivalenti"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c03/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1015,
+     "autovalutazione": 810,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "radice quadrata e radice n-esima",
+      "dominio di un radicale",
+      "stima e confronto di radicali",
+      "estrazione e trasporto di fattori",
+      "radicali simili",
+      "potenze con esponente razionale",
+      "razionalizzazione",
+      "radicali doppi",
+      "equazioni irrazionali e soluzioni estranee",
+      "teorema di Pitagora e distanze",
+      "leggi di scala",
+      "metodo di Erone",
+      "approssimazione e cifre significative"
+     ]
+    }
+   ]
+  },
   "math-c06": {
    "indice": 5,
    "titolo": "Esponenziali e logaritmi",

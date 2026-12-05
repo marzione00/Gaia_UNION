@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 45 pianeti hanno i loro moduli: 810 moduli di 24 tipi, 1.002.151 parole, di cui 141.250 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 46 pianeti hanno i loro moduli: 828 moduli di 24 tipi, 1.024.295 parole, di cui 144.949 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -10,6 +10,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.702 | 17% | 61 | 700 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.124 | 15% | 59 | 660 |
 | 2. Algebra | 18 | 16 | 6 | 22.124 | 15% | 62 | 665 |
+| 3. Radicali | 18 | 16 | 6 | 22.144 | 17% | 65 | 660 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
@@ -159,6 +160,33 @@ Concetti: monomi e grado; monomi simili e riduzione; polinomi e grado; operazion
 | 16 | Una formula per dividere la spesa | Scienza e società | Base | 25 | 1161 | 176 | Avamposto Lolo |
 | 17 | Le parole dell'algebra | Glossario ragionato | Base | 25 | 919 | 120 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 677 | 540 | base delle stazioni |
+
+## 3. Radicali
+
+*In una colonia sigillata in fondo a un canyon, dove l'aria esterna è quasi vuoto e ogni modulo abitabile si progetta partendo da un'area o da un volume, la colonia impara a tornare dalle aree ai lati e dai volumi agli spigoli, e scopre che quasi nessuno di quei lati è un numero razionale.* Pianeta ECHO-03, area «Algebra ed equazioni». Voci: Elena Castagnola, insegnante della scuola, che pretende sempre il dominio prima del calcolo; Tiziano Ravizza, topografo, che misura distanze con il teorema di Pitagora e il telemetro; Corrado Bentivoglio, geologo dell'avamposto che studia le pareti del canyon; Agata Morosini, ingegnera del vetro alla miniera di silicati; Nora Buscaglia, studentessa, che diffida di ogni risultato con troppe cifre.
+
+Concetti: radice quadrata e radice n-esima; indice pari e indice dispari; dominio di un radicale; radice di un quadrato e valore assoluto; stima e confronto di radicali; numeri irrazionali; proprietà del prodotto e del quoziente; proprietà invariantiva; estrazione e trasporto di fattori; radicali simili; potenze con esponente razionale; razionalizzazione; radicali doppi; equazioni irrazionali e soluzioni estranee; teorema di Pitagora e distanze; leggi di scala; metodo di Erone; approssimazione e cifre significative; verifica di forme equivalenti.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Lati da aree | Capitolo di campo | Base | 45 | 1505 | 144 | Approdo Solralo |
+| 02 | Stimare e trasformare | Capitolo di campo | Applica | 45 | 1503 | 113 | Osservatorio Verpa |
+| 03 | Il cratere e le radici false | Capitolo di campo | Approfondisci | 50 | 1503 | 113 | Cratere Osbe |
+| 04 | Due sentieri e una discesa | Analogia guidata | Base | 25 | 1192 | 170 | Camini di Ulos |
+| 05 | Il metodo di Erone | Laboratorio rapido | Applica | 30 | 1042 | 178 | Stazione meteorologica Marsol |
+| 06 | Quanto lontano dalla cima | Stima di Fermi | Applica | 30 | 1152 | 224 | Monolite Mifen |
+| 07 | Tre prove in miniera | Dimostrazione | Approfondisci | 40 | 1257 | 184 | Miniera Cari |
+| 08 | Il quaderno delle Serre di Tense | Errore del colono | Base | 25 | 1080 | 127 | Serre di Tense |
+| 09 | La diagonale senza misura comune | Storia di una scoperta | Base | 25 | 1259 | 193 | Campo della prima spedizione |
+| 10 | Il compasso di proporzione | Biografia di uno strumento | Applica | 30 | 1221 | 234 | Faro Tone |
+| 11 | Esponenti accanto al relitto | Dialogo | Approfondisci | 30 | 1155 | 184 | Relitto Vaora |
+| 12 | Cadute dalle creste | Lettura di dati | Applica | 35 | 1235 | 196 | Barcane di Ulton |
+| 13 | Le lamiere della Miniera Duli | Caso della colonia | Approfondisci | 40 | 1159 | 230 | Miniera Duli |
+| 14 | Dove le radici si inceppano | Modello e limiti | Approfondisci | 35 | 1280 | 155 | Avamposto Rira |
+| 15 | Quanto può crescere un tronco | Ponte fra discipline | Applica | 35 | 1174 | 160 | Foresta pietrificata di Dabe |
+| 16 | Un foglio che si dimezza | Scienza e società | Base | 25 | 1230 | 163 | Avamposto Elver |
+| 17 | Le parole dei radicali | Glossario ragionato | Base | 25 | 1182 | 121 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 1015 | 810 | base delle stazioni |
 
 ## 6. Esponenziali e logaritmi
 
