@@ -5649,6 +5649,654 @@
     }
    ]
   },
+  "math-c08": {
+   "indice": 7,
+   "titolo": "Funzioni",
+   "area": "Funzioni e variazione",
+   "pianeta": "ECHO-08",
+   "colonia": "Nuova Liva",
+   "villaggio": "Villaggio di Talzien",
+   "carta": {
+    "angolo": "In una colonia simbiotica su un pianeta più massiccio della Terra, sotto una stella arancione, dove la gravità pesa un quinto in più e l'energia dei bioreattori viene divisa con un villaggio vicino, la colonia impara a leggere ogni relazione fra due grandezze come una funzione, dal livello di un serbatoio al costo dell'energia, dalla luce delle serre alla temperatura di una sorgente calda.",
+    "filo": [
+     "La colonia Nuova Liva è un insediamento simbiotico: baccelli abitativi e bioreattori raccolti intorno a una sala centrale, ai margini di una foresta. Il pianeta ha una massa di 1,77 volte quella della Terra e una gravità di 1,21 volte quella terrestre. Gira intorno a una nana arancione, più fredda del Sole, in 333 giorni, e riceve 0,48 volte la luce che arriva sulla Terra. L'aria al suolo ha una pressione di 2,69 bar e una temperatura media di 11 gradi, con molta anidride carbonica; le tempeste attraversano la regione, e le aurore illuminano le notti. Nella stessa regione sorge il Villaggio di Talzien, con cui la colonia ha firmato un accordo sull'acqua e sull'energia.",
+     "I moduli di questo pianeta insegnano le funzioni: dominio, codominio e immagine, il grafico e il test della retta verticale, zeri, segno e intersezioni, i grafici delle funzioni elementari, la crescita, le simmetrie e le trasformazioni che spostano, riflettono e dilatano una curva, i massimi e i minimi, l'iniettività, la suriettività e la funzione inversa, la composizione con il controllo degli ingressi, le funzioni definite a tratti e a gradini, fino all'ottimizzazione di un'area con un vincolo e alla ricostruzione di una legge a partire da una tabella.",
+     "Alcuni moduli raccontano come l'idea di funzione passò dalle figure di Oresme alla definizione di Dirichlet, e come un registratore di volo traccia una funzione del tempo; altri discutono gli errori più frequenti, la temperatura di una sorgente calda, l'energia dell'impatto che scavò un cratere, la luce che fa crescere la foresta, il carico del rover di una miniera, il recinto di una riva protetta, i pinnacoli che si consumano, un masso in bilico usato come misuratore di terremoti e le tariffe dell'energia. Chiudono il percorso un glossario di trenta voci e una raccolta di quindici problemi su tre livelli."
+    ]
+   },
+   "parole": 22166,
+   "autovalutazione": 2887,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c08/01-il-serbatoio-della-sala-centrale.md",
+     "titolo": "Il serbatoio della sala centrale",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1726,
+     "autovalutazione": 96,
+     "esercizi": 3,
+     "sezioni": [
+      "tabella",
+      "definizione",
+      "dominio",
+      "grafico",
+      "zeri",
+      "giornata",
+      "tre",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Liva"
+     },
+     "concetti": [
+      "funzione, dominio e codominio",
+      "immagine",
+      "dominio naturale",
+      "grafico di una funzione",
+      "zeri e segno",
+      "intersezioni fra grafici"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c08/02-la-luce-delle-serre-di-riis.md",
+     "titolo": "La luce delle serre di Riis",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1508,
+     "autovalutazione": 99,
+     "esercizi": 3,
+     "sezioni": [
+      "serre",
+      "forme",
+      "crescita",
+      "simmetrie",
+      "traslazioni",
+      "dilatazioni",
+      "stagioni",
+      "controllo-punti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Serre di Riis"
+     },
+     "concetti": [
+      "funzioni elementari",
+      "crescita e decrescenza",
+      "funzioni pari e dispari",
+      "traslazioni e riflessioni",
+      "dilatazioni"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c08/03-l-acqua-e-l-energia-per-il-villaggio.md",
+     "titolo": "L'acqua e l'energia per il villaggio",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1647,
+     "autovalutazione": 86,
+     "esercizi": 3,
+     "sezioni": [
+      "accordo",
+      "inversa",
+      "proprieta",
+      "livello",
+      "energia",
+      "tariffa",
+      "grafico-tariffa",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Talzien"
+     },
+     "concetti": [
+      "iniettività e suriettività",
+      "funzione inversa",
+      "composizione di funzioni",
+      "funzioni definite a tratti",
+      "funzioni a gradini"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c08/04-il-registro-della-stazione-lisol.md",
+     "titolo": "Il registro della stazione Lisol",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1183,
+     "autovalutazione": 120,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "definizione",
+      "immagine",
+      "inversa",
+      "catena",
+      "due",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Stazione meteorologica Lisol"
+     },
+     "concetti": [
+      "funzione, dominio e codominio",
+      "immagine",
+      "funzione inversa",
+      "composizione di funzioni"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c08/05-la-temperatura-della-sorgente-daul.md",
+     "titolo": "La temperatura della sorgente Daul",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1218,
+     "autovalutazione": 151,
+     "esercizi": 4,
+     "sezioni": [
+      "sorgente",
+      "misure",
+      "modello",
+      "confine",
+      "gradini",
+      "simmetria",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Sorgente Daul"
+     },
+     "concetti": [
+      "funzione, dominio e codominio",
+      "immagine",
+      "crescita e decrescenza",
+      "funzione inversa",
+      "funzioni definite a tratti",
+      "funzioni a gradini",
+      "composizione di funzioni"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c08/06-l-energia-del-cratere-coros.md",
+     "titolo": "L'energia del cratere Coros",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1134,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "cratere",
+      "ipotesi",
+      "catena",
+      "composizione",
+      "dilatazione",
+      "incertezza",
+      "terra",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Cratere Coros"
+     },
+     "concetti": [
+      "composizione di funzioni",
+      "dilatazioni",
+      "funzione inversa",
+      "crescita e decrescenza",
+      "funzione, dominio e codominio"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c08/07-tre-prove-sotto-l-arco-di-osfen.md",
+     "titolo": "Tre prove sotto l'arco di Osfen",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1104,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "monotonia",
+      "composizione",
+      "quadrato",
+      "corollario",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arco di Osfen"
+     },
+     "concetti": [
+      "crescita e decrescenza",
+      "iniettività e suriettività",
+      "funzione inversa",
+      "composizione di funzioni",
+      "massimi e minimi",
+      "ottimizzazione con vincoli"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c08/08-il-quaderno-dell-avamposto-mova.md",
+     "titolo": "Il quaderno dell'avamposto Mova",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1063,
+     "autovalutazione": 70,
+     "esercizi": 3,
+     "sezioni": [
+      "frana",
+      "reciproco",
+      "traslazione",
+      "composizione",
+      "dilatazione",
+      "test",
+      "linearita",
+      "origine",
+      "immagine",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Avamposto Mova"
+     },
+     "concetti": [
+      "funzione inversa",
+      "traslazioni e riflessioni",
+      "composizione di funzioni",
+      "dilatazioni",
+      "grafico di una funzione",
+      "iniettività e suriettività"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c08/09-da-oresme-a-dirichlet.md",
+     "titolo": "Da Oresme a Dirichlet",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1272,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "osservatorio",
+      "tavole",
+      "oresme",
+      "galileo",
+      "parola",
+      "dirichlet",
+      "keplero",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Osservatorio Mardu"
+     },
+     "concetti": [
+      "funzione, dominio e codominio",
+      "grafico di una funzione",
+      "funzioni elementari",
+      "ricostruzione della legge dai dati"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c08/10-il-registratore-del-relitto-dudu.md",
+     "titolo": "Il registratore del relitto Dudu",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1257,
+     "autovalutazione": 184,
+     "esercizi": 4,
+     "sezioni": [
+      "relitto",
+      "principio",
+      "dati",
+      "tasso",
+      "inversa",
+      "campionamento",
+      "impatto",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Relitto Dudu"
+     },
+     "concetti": [
+      "grafico di una funzione",
+      "crescita e decrescenza",
+      "massimi e minimi",
+      "funzione inversa",
+      "funzioni definite a tratti",
+      "ricostruzione della legge dai dati"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c08/11-la-luce-che-fa-crescere-la-foresta.md",
+     "titolo": "La luce che fa crescere la foresta",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1136,
+     "autovalutazione": 97,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Avamposto Tova"
+     },
+     "concetti": [
+      "crescita e decrescenza",
+      "immagine",
+      "funzioni definite a tratti",
+      "traslazioni e riflessioni",
+      "zeri e segno",
+      "funzione inversa",
+      "composizione di funzioni"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c08/12-il-carico-del-rover-di-versol.md",
+     "titolo": "Il carico del rover di Versol",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1174,
+     "autovalutazione": 71,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "dati",
+      "legge",
+      "scarti",
+      "significato",
+      "inversa",
+      "ritorno",
+      "per-tonnellata",
+      "estrapolazione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Miniera Versol"
+     },
+     "concetti": [
+      "ricostruzione della legge dai dati",
+      "funzione, dominio e codominio",
+      "funzione inversa",
+      "dilatazioni",
+      "funzioni elementari"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c08/13-il-recinto-delle-stromatoliti.md",
+     "titolo": "Il recinto delle stromatoliti",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1164,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "cupole",
+      "modello",
+      "vincoli",
+      "curvo",
+      "riva",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Stromatoliti di Ulza"
+     },
+     "concetti": [
+      "ottimizzazione con vincoli",
+      "massimi e minimi",
+      "crescita e decrescenza",
+      "funzione, dominio e codominio",
+      "funzioni a gradini"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c08/14-i-pinnacoli-che-si-consumano.md",
+     "titolo": "I pinnacoli che si consumano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1169,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "camini",
+      "dominio",
+      "evento",
+      "variabili",
+      "finestra",
+      "iterazioni",
+      "senza-formula",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Camini di Silfen"
+     },
+     "concetti": [
+      "funzione, dominio e codominio",
+      "funzioni definite a tratti",
+      "grafico di una funzione",
+      "crescita e decrescenza",
+      "ricostruzione della legge dai dati"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c08/15-il-masso-di-alal-come-sismometro.md",
+     "titolo": "Il masso di Alal come sismometro",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1168,
+     "autovalutazione": 180,
+     "esercizi": 4,
+     "sezioni": [
+      "masso",
+      "equilibrio",
+      "forma",
+      "sismometro",
+      "erosione",
+      "direzioni",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Masso di Alal"
+     },
+     "concetti": [
+      "funzioni elementari",
+      "crescita e decrescenza",
+      "funzione inversa",
+      "composizione di funzioni",
+      "funzione, dominio e codominio"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c08/16-le-fasce-della-tariffa.md",
+     "titolo": "Le fasce della tariffa",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1081,
+     "autovalutazione": 119,
+     "esercizi": 4,
+     "sezioni": [
+      "tenmo",
+      "numeri",
+      "tariffe",
+      "vincolo",
+      "medio",
+      "discussione",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Tenmo"
+     },
+     "concetti": [
+      "funzioni definite a tratti",
+      "crescita e decrescenza",
+      "funzione inversa",
+      "ottimizzazione con vincoli"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c08/17-le-parole-delle-funzioni.md",
+     "titolo": "Le parole delle funzioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1194,
+     "autovalutazione": 90,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "insiemi",
+      "grafico",
+      "andamento",
+      "trasformazioni",
+      "inversa",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "funzione, dominio e codominio",
+      "immagine",
+      "dominio naturale",
+      "grafico di una funzione",
+      "zeri e segno",
+      "intersezioni fra grafici",
+      "funzioni elementari",
+      "crescita e decrescenza",
+      "funzioni pari e dispari",
+      "traslazioni e riflessioni",
+      "dilatazioni",
+      "massimi e minimi",
+      "iniettività e suriettività",
+      "funzione inversa",
+      "composizione di funzioni",
+      "funzioni definite a tratti",
+      "funzioni a gradini",
+      "ottimizzazione con vincoli",
+      "ricostruzione della legge dai dati"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c08/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 968,
+     "autovalutazione": 769,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "funzione, dominio e codominio",
+      "immagine",
+      "dominio naturale",
+      "zeri e segno",
+      "funzioni pari e dispari",
+      "traslazioni e riflessioni",
+      "massimi e minimi",
+      "funzione inversa",
+      "composizione di funzioni",
+      "funzioni definite a tratti",
+      "funzioni a gradini",
+      "ottimizzazione con vincoli",
+      "ricostruzione della legge dai dati"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",

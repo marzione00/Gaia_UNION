@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 49 pianeti hanno i loro moduli: 882 moduli di 24 tipi, 1.090.736 parole, di cui 154.435 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 50 pianeti hanno i loro moduli: 900 moduli di 24 tipi, 1.112.902 parole, di cui 157.322 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -15,6 +15,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 5. Disequazioni | 18 | 16 | 6 | 22.120 | 14% | 65 | 670 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
 | 7. Geometria analitica | 18 | 16 | 6 | 22.194 | 14% | 69 | 680 |
+| 8. Funzioni | 18 | 16 | 6 | 22.166 | 13% | 69 | 705 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -298,6 +299,33 @@ Concetti: coordinate cartesiane; distanza fra due punti; punto medio; luogo geom
 | 16 | Un pozzo per due comunità | Scienza e società | Base | 30 | 1117 | 133 | Terrazze di Ulcor |
 | 17 | Le parole della geometria analitica | Glossario ragionato | Base | 25 | 1290 | 52 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 931 | 744 | base delle stazioni |
+
+## 8. Funzioni
+
+*In una colonia simbiotica su un pianeta più massiccio della Terra, sotto una stella arancione, dove la gravità pesa un quinto in più e l'energia dei bioreattori viene divisa con un villaggio vicino, la colonia impara a leggere ogni relazione fra due grandezze come una funzione, dal livello di un serbatoio al costo dell'energia, dalla luce delle serre alla temperatura di una sorgente calda.* Pianeta ECHO-08, area «Funzioni e variazione». Voci: Benedetta Marangoni, insegnante della scuola, che chiede sempre di dichiarare il dominio prima di scrivere la formula; Ginevra Salimbeni, ingegnera dell'energia della colonia, che descrive ogni impianto con una tabella e una curva; Ruggero Tassinari, ricercatore dell'avamposto che studia la produzione della foresta; Ilvari, incaricata dal villaggio di seguire l'accordo sull'acqua e sull'energia; Tobia Ranuzzi, studente, che controlla ogni grafico con il test della retta verticale.
+
+Concetti: funzione, dominio e codominio; immagine; dominio naturale; grafico di una funzione; zeri e segno; intersezioni fra grafici; funzioni elementari; crescita e decrescenza; funzioni pari e dispari; traslazioni e riflessioni; dilatazioni; massimi e minimi; iniettività e suriettività; funzione inversa; composizione di funzioni; funzioni definite a tratti; funzioni a gradini; ottimizzazione con vincoli; ricostruzione della legge dai dati.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il serbatoio della sala centrale | Capitolo di campo | Base | 45 | 1726 | 96 | Nuova Liva |
+| 02 | La luce delle serre di Riis | Capitolo di campo | Applica | 45 | 1508 | 99 | Serre di Riis |
+| 03 | L'acqua e l'energia per il villaggio | Capitolo di campo | Approfondisci | 50 | 1647 | 86 | Villaggio di Talzien |
+| 04 | Il registro della stazione Lisol | Analogia guidata | Base | 30 | 1183 | 120 | Stazione meteorologica Lisol |
+| 05 | La temperatura della sorgente Daul | Laboratorio rapido | Applica | 40 | 1218 | 151 | Sorgente Daul |
+| 06 | L'energia del cratere Coros | Stima di Fermi | Applica | 35 | 1134 | 113 | Cratere Coros |
+| 07 | Tre prove sotto l'arco di Osfen | Dimostrazione | Approfondisci | 40 | 1104 | 137 | Arco di Osfen |
+| 08 | Il quaderno dell'avamposto Mova | Errore del colono | Base | 30 | 1063 | 70 | Avamposto Mova |
+| 09 | Da Oresme a Dirichlet | Storia di una scoperta | Base | 30 | 1272 | 185 | Osservatorio Mardu |
+| 10 | Il registratore del relitto Dudu | Biografia di uno strumento | Applica | 35 | 1257 | 184 | Relitto Dudu |
+| 11 | La luce che fa crescere la foresta | Dialogo | Approfondisci | 35 | 1136 | 97 | Avamposto Tova |
+| 12 | Il carico del rover di Versol | Lettura di dati | Applica | 35 | 1174 | 71 | Miniera Versol |
+| 13 | Il recinto delle stromatoliti | Caso della colonia | Approfondisci | 40 | 1164 | 154 | Stromatoliti di Ulza |
+| 14 | I pinnacoli che si consumano | Modello e limiti | Approfondisci | 35 | 1169 | 166 | Camini di Silfen |
+| 15 | Il masso di Alal come sismometro | Ponte fra discipline | Applica | 35 | 1168 | 180 | Masso di Alal |
+| 16 | Le fasce della tariffa | Scienza e società | Base | 30 | 1081 | 119 | Serre di Tenmo |
+| 17 | Le parole delle funzioni | Glossario ragionato | Base | 25 | 1194 | 90 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 968 | 769 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 
