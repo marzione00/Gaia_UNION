@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 51 pianeti hanno i loro moduli: 918 moduli di 24 tipi, 1.135.021 parole, di cui 160.021 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 52 pianeti hanno i loro moduli: 936 moduli di 24 tipi, 1.157.177 parole, di cui 163.068 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -17,6 +17,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 7. Geometria analitica | 18 | 16 | 6 | 22.194 | 14% | 69 | 680 |
 | 8. Funzioni | 18 | 16 | 6 | 22.166 | 13% | 69 | 705 |
 | 9. Trigonometria | 18 | 16 | 6 | 22.119 | 12% | 83 | 705 |
+| 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.156 | 14% | 68 | 705 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -354,6 +355,33 @@ Concetti: angoli orientati; radianti e lunghezza dell'arco; circonferenza goniom
 | 16 | L'ombra sul cortile della scuola | Scienza e società | Base | 30 | 1221 | 117 | Serre di Solse |
 | 17 | Le parole della trigonometria | Glossario ragionato | Base | 25 | 1196 | 51 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 647 | 467 | base delle stazioni |
+
+## 10. Combinatoria, probabilità e statistica
+
+*In una colonia simbiotica sulla costa di un pianeta dall'aria densa, con due lune, aurore e tempeste che arrivano dal mare, dove le miniere lavorano sui fondali e un sistema d'allarme comune protegge la colonia e il villaggio vicino, la colonia impara a contare le possibilità, a misurare l'incertezza con la probabilità e a leggere i dati senza chiedere loro più di quanto possano dire.* Pianeta ECHO-10, area «Probabilità e dati». Voci: Annunziata Varchi, insegnante della scuola, che chiede sempre quale modello di probabilità si stia usando; Leopoldo Cicognani, responsabile della sala radio e delle statistiche della colonia; Fiorenza Malatesta, ricercatrice dell'avamposto che studia gli atolli e il livello del mare; Oseme, incaricato dal villaggio di seguire il sistema d'allarme comune per le tempeste; Ippolito Gualandi, studente, che prima di ogni calcolo disegna un albero delle possibilità.
+
+Concetti: principio del prodotto; disposizioni; permutazioni; permutazioni con ripetizione; combinazioni; combinazioni con ripetizione; binomio e triangolo di Tartaglia; spazio campionario ed eventi; probabilità classica; unione e complemento; probabilità condizionata; indipendenza; formula di Bayes; distribuzione binomiale; frequenza relativa e legge dei grandi numeri; distribuzioni di frequenza e istogrammi; media, mediana e moda; varianza e deviazione standard; conclusioni proporzionate ai dati.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | I codici della sala radio | Capitolo di campo | Base | 45 | 1540 | 105 | Nuova Solismar |
+| 02 | L'allarme comune con il villaggio | Capitolo di campo | Applica | 45 | 1501 | 113 | Villaggio di Luqeok |
+| 03 | I filtri della miniera Pane | Capitolo di campo | Approfondisci | 50 | 1504 | 89 | Miniera Pane |
+| 04 | L'urna dei giorni simili | Analogia guidata | Base | 30 | 1158 | 109 | Stazione meteorologica Risol |
+| 05 | I granelli delle barcane di Misa | Laboratorio rapido | Applica | 40 | 1124 | 114 | Barcane di Misa |
+| 06 | Quanti abitanti sulle stromatoliti | Stima di Fermi | Applica | 35 | 1148 | 130 | Stromatoliti di Fenza |
+| 07 | Tre prove sotto l'arco di Alcor | Dimostrazione | Approfondisci | 40 | 1007 | 116 | Arco di Alcor |
+| 08 | Sei errori nel registro di Ismar | Errore del colono | Base | 30 | 1073 | 99 | Avamposto Ismar |
+| 09 | Dalla posta interrotta alla legge dei grandi numeri | Storia di una scoperta | Base | 30 | 1287 | 148 | Osservatorio Paora |
+| 10 | Il bit di parità del faro Tover | Biografia di uno strumento | Applica | 35 | 1238 | 160 | Faro Tover |
+| 11 | Il livello del mare all'avamposto Riva | Dialogo | Approfondisci | 35 | 1269 | 264 | Avamposto Riva |
+| 12 | Due metodi nelle serre di Elva | Lettura di dati | Applica | 35 | 1304 | 202 | Serre di Elva |
+| 13 | Il registratore del relitto Oraten | Caso della colonia | Approfondisci | 40 | 1183 | 151 | Relitto Oraten |
+| 14 | Il masso di Terfen e gli eventi rari | Modello e limiti | Approfondisci | 35 | 1152 | 149 | Masso di Terfen |
+| 15 | Il cammino a caso nelle terrazze di Silqua | Ponte fra discipline | Applica | 35 | 1179 | 138 | Terrazze di Silqua |
+| 16 | Il sorteggio degli orti di Riis | Scienza e società | Base | 30 | 1143 | 110 | Serre di Riis |
+| 17 | Le parole del caso e dei dati | Glossario ragionato | Base | 25 | 1365 | 63 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 981 | 787 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

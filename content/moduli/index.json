@@ -6953,6 +6953,648 @@
     }
    ]
   },
+  "math-c10": {
+   "indice": 9,
+   "titolo": "Combinatoria, probabilità e statistica",
+   "area": "Probabilità e dati",
+   "pianeta": "ECHO-10",
+   "colonia": "Nuova Solismar",
+   "villaggio": "Villaggio di Luqeok",
+   "carta": {
+    "angolo": "In una colonia simbiotica sulla costa di un pianeta dall'aria densa, con due lune, aurore e tempeste che arrivano dal mare, dove le miniere lavorano sui fondali e un sistema d'allarme comune protegge la colonia e il villaggio vicino, la colonia impara a contare le possibilità, a misurare l'incertezza con la probabilità e a leggere i dati senza chiedere loro più di quanto possano dire.",
+    "filo": [
+     "La colonia Nuova Solismar è un insediamento simbiotico affacciato su una costa di atolli e lagune. L'aria al suolo ha una pressione di 8,23 bar e una temperatura media di 20 gradi, e la gravità vale 1,10 volte quella terrestre. La stella, bianco-gialla e più luminosa del Sole, illumina il pianeta da 2,34 unità astronomiche, e un anno dura 1081 giorni terrestri. Due lune producono eclissi, le aurore accendono le notti e le tempeste arrivano dal mare. Le miniere della colonia estraggono minerale dai fondali costieri, e con il Villaggio di Luqeok la colonia condivide un sistema d'allarme per le tempeste.",
+     "I moduli di questo pianeta insegnano la combinatoria, la probabilità e la statistica: il principio del prodotto, le disposizioni, le permutazioni e le combinazioni, anche con ripetizione, il binomio e il triangolo di Tartaglia; lo spazio campionario e gli eventi, la probabilità classica, l'unione e il complemento, la probabilità condizionata, l'indipendenza e la formula di Bayes; la distribuzione binomiale e il legame fra probabilità e frequenza; la raccolta dei dati, gli istogrammi, la media, la mediana, la moda, la varianza e la deviazione standard, fino alla scelta di conclusioni proporzionate ai dati raccolti.",
+     "Alcuni moduli raccontano come la probabilità nacque dalle lettere di Pascal e Fermat su una partita interrotta, e come un codice di controllo protegge i messaggi di un faro radio; altri discutono gli errori più frequenti, i granelli delle dune, il conteggio delle cupole di una riva, le misure del livello del mare, i raccolti delle serre, la ricerca di un registratore di volo fra i settori di una laguna, la caduta di un masso in bilico, la passeggiata casuale delle molecole e il sorteggio degli orti nelle serre riaperte. Trenta voci di glossario e quindici problemi distribuiti su tre livelli chiudono il percorso."
+    ]
+   },
+   "parole": 22156,
+   "autovalutazione": 3047,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c10/01-i-codici-della-sala-radio.md",
+     "titolo": "I codici della sala radio",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1540,
+     "autovalutazione": 105,
+     "esercizi": 3,
+     "sezioni": [
+      "sala",
+      "prodotto",
+      "disposizioni",
+      "combinazioni",
+      "elenco",
+      "ripetizione",
+      "tartaglia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Solismar"
+     },
+     "concetti": [
+      "principio del prodotto",
+      "disposizioni",
+      "permutazioni",
+      "permutazioni con ripetizione",
+      "combinazioni",
+      "combinazioni con ripetizione",
+      "binomio e triangolo di Tartaglia"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c10/02-l-allarme-comune-con-il-villaggio.md",
+     "titolo": "L'allarme comune con il villaggio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1501,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "allarme",
+      "spazio",
+      "classica",
+      "stazioni",
+      "falsi",
+      "frequenze",
+      "condizionata",
+      "incompatibili",
+      "urna",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Luqeok"
+     },
+     "concetti": [
+      "spazio campionario ed eventi",
+      "probabilità classica",
+      "unione e complemento",
+      "probabilità condizionata",
+      "indipendenza"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c10/03-i-filtri-della-miniera-pane.md",
+     "titolo": "I filtri della miniera Pane",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1504,
+     "autovalutazione": 89,
+     "esercizi": 3,
+     "sezioni": [
+      "filtri",
+      "bayes",
+      "binomiale",
+      "condizioni",
+      "collaudo",
+      "media",
+      "frequenza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Miniera Pane"
+     },
+     "concetti": [
+      "probabilità condizionata",
+      "formula di Bayes",
+      "distribuzione binomiale",
+      "frequenza relativa e legge dei grandi numeri",
+      "indipendenza"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c10/04-l-urna-dei-giorni-simili.md",
+     "titolo": "L'urna dei giorni simili",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1158,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "previsione",
+      "urna",
+      "frequenze",
+      "due",
+      "limiti",
+      "allarme",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Stazione meteorologica Risol"
+     },
+     "concetti": [
+      "probabilità classica",
+      "frequenza relativa e legge dei grandi numeri",
+      "indipendenza",
+      "spazio campionario ed eventi"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c10/05-i-granelli-delle-barcane-di-misa.md",
+     "titolo": "I granelli delle barcane di Misa",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1124,
+     "autovalutazione": 114,
+     "esercizi": 3,
+     "sezioni": [
+      "dune",
+      "misure",
+      "tabella",
+      "centro",
+      "dispersione",
+      "vento",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Barcane di Misa"
+     },
+     "concetti": [
+      "distribuzioni di frequenza e istogrammi",
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c10/06-quanti-abitanti-sulle-stromatoliti.md",
+     "titolo": "Quanti abitanti sulle stromatoliti",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1148,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "cupole",
+      "quadrati",
+      "conteggi",
+      "affidabilita",
+      "ricattura",
+      "confronto",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Stromatoliti di Fenza"
+     },
+     "concetti": [
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "conclusioni proporzionate ai dati",
+      "probabilità classica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c10/07-tre-prove-sotto-l-arco-di-alcor.md",
+     "titolo": "Tre prove sotto l'arco di Alcor",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1007,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "sassi",
+      "tartaglia",
+      "riga",
+      "varianza",
+      "fattoriali",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arco di Alcor"
+     },
+     "concetti": [
+      "combinazioni",
+      "binomio e triangolo di Tartaglia",
+      "varianza e deviazione standard",
+      "media, mediana e moda",
+      "principio del prodotto"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c10/08-sei-errori-nel-registro-di-ismar.md",
+     "titolo": "Sei errori nel registro di Ismar",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1073,
+     "autovalutazione": 99,
+     "esercizi": 3,
+     "sezioni": [
+      "mareggiata",
+      "giocatore",
+      "rovesciata",
+      "incompatibili",
+      "ordine",
+      "dadi",
+      "media",
+      "origine",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Avamposto Ismar"
+     },
+     "concetti": [
+      "indipendenza",
+      "probabilità condizionata",
+      "unione e complemento",
+      "combinazioni",
+      "probabilità classica",
+      "media, mediana e moda"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c10/09-dalla-posta-interrotta-alla-legge-dei-grandi-numeri.md",
+     "titolo": "Dalla posta interrotta alla legge dei grandi numeri",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1287,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "osservatorio",
+      "posta",
+      "galileo",
+      "lettere",
+      "trattati",
+      "bayes",
+      "graunt",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Osservatorio Paora"
+     },
+     "concetti": [
+      "probabilità classica",
+      "binomio e triangolo di Tartaglia",
+      "frequenza relativa e legge dei grandi numeri",
+      "formula di Bayes",
+      "distribuzione binomiale",
+      "media, mediana e moda"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c10/10-il-bit-di-parita-del-faro-tover.md",
+     "titolo": "Il bit di parità del faro Tover",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1238,
+     "autovalutazione": 160,
+     "esercizi": 4,
+     "sezioni": [
+      "scheda",
+      "parita",
+      "binomiale",
+      "giorno",
+      "registro",
+      "ripetizione",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Faro Tover"
+     },
+     "concetti": [
+      "distribuzione binomiale",
+      "combinazioni",
+      "indipendenza",
+      "unione e complemento",
+      "frequenza relativa e legge dei grandi numeri"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c10/11-il-livello-del-mare-all-avamposto-riva.md",
+     "titolo": "Il livello del mare all'avamposto Riva",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1269,
+     "autovalutazione": 264,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Avamposto Riva"
+     },
+     "concetti": [
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "distribuzioni di frequenza e istogrammi",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c10/12-due-metodi-nelle-serre-di-elva.md",
+     "titolo": "Due metodi nelle serre di Elva",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1304,
+     "autovalutazione": 202,
+     "esercizi": 4,
+     "sezioni": [
+      "serre",
+      "dati",
+      "posizione",
+      "dispersione",
+      "frequenze",
+      "guasto",
+      "incertezza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Elva"
+     },
+     "concetti": [
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "distribuzioni di frequenza e istogrammi",
+      "frequenza relativa e legge dei grandi numeri",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c10/13-il-registratore-del-relitto-oraten.md",
+     "titolo": "Il registratore del relitto Oraten",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1183,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "mappa",
+      "primo",
+      "bayes",
+      "giorni",
+      "confronto",
+      "rischi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Relitto Oraten"
+     },
+     "concetti": [
+      "formula di Bayes",
+      "probabilità condizionata",
+      "unione e complemento",
+      "indipendenza",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c10/14-il-masso-di-terfen-e-gli-eventi-rari.md",
+     "titolo": "Il masso di Terfen e gli eventi rari",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1152,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "masso",
+      "zero",
+      "millenni",
+      "grappoli",
+      "mancanti",
+      "precisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Masso di Terfen"
+     },
+     "concetti": [
+      "frequenza relativa e legge dei grandi numeri",
+      "indipendenza",
+      "distribuzione binomiale",
+      "unione e complemento",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c10/15-il-cammino-a-caso-nelle-terrazze-di-silqua.md",
+     "titolo": "Il cammino a caso nelle terrazze di Silqua",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1179,
+     "autovalutazione": 138,
+     "esercizi": 4,
+     "sezioni": [
+      "vasche",
+      "modello",
+      "percorsi",
+      "radice",
+      "diffusione",
+      "monete",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Terrazze di Silqua"
+     },
+     "concetti": [
+      "distribuzione binomiale",
+      "binomio e triangolo di Tartaglia",
+      "combinazioni",
+      "varianza e deviazione standard",
+      "frequenza relativa e legge dei grandi numeri"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c10/16-il-sorteggio-degli-orti-di-riis.md",
+     "titolo": "Il sorteggio degli orti di Riis",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1143,
+     "autovalutazione": 110,
+     "esercizi": 3,
+     "sezioni": [
+      "serre",
+      "equita",
+      "stagioni",
+      "urna",
+      "dado",
+      "titoli",
+      "storia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Serre di Riis"
+     },
+     "concetti": [
+      "probabilità classica",
+      "combinazioni",
+      "indipendenza",
+      "unione e complemento",
+      "probabilità condizionata"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c10/17-le-parole-del-caso-e-dei-dati.md",
+     "titolo": "Le parole del caso e dei dati",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1365,
+     "autovalutazione": 63,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "contare",
+      "eventi",
+      "condizionamento",
+      "frequenze",
+      "dati",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "principio del prodotto",
+      "disposizioni",
+      "permutazioni",
+      "permutazioni con ripetizione",
+      "combinazioni",
+      "combinazioni con ripetizione",
+      "binomio e triangolo di Tartaglia",
+      "spazio campionario ed eventi",
+      "probabilità classica",
+      "unione e complemento",
+      "probabilità condizionata",
+      "indipendenza",
+      "formula di Bayes",
+      "distribuzione binomiale",
+      "frequenza relativa e legge dei grandi numeri",
+      "distribuzioni di frequenza e istogrammi",
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c10/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 981,
+     "autovalutazione": 787,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "principio del prodotto",
+      "disposizioni",
+      "permutazioni con ripetizione",
+      "combinazioni",
+      "binomio e triangolo di Tartaglia",
+      "probabilità classica",
+      "unione e complemento",
+      "probabilità condizionata",
+      "indipendenza",
+      "formula di Bayes",
+      "distribuzione binomiale",
+      "distribuzioni di frequenza e istogrammi",
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "conclusioni proporzionate ai dati"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",
