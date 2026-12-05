@@ -3738,6 +3738,649 @@
     }
    ]
   },
+  "math-c05": {
+   "indice": 4,
+   "titolo": "Disequazioni",
+   "area": "Algebra ed equazioni",
+   "pianeta": "ECHO-05",
+   "colonia": "Nuova Arrili",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una colonia sigillata su un pianeta gelato, dove l'aria è sottile e fatta quasi tutta di anidride carbonica, ogni regola di sicurezza fissa una soglia da non superare o da non scendere, la colonia impara a scrivere le soglie come disequazioni, a leggere gli insiemi soluzione come intervalli e regioni e a controllare dove il verso si inverte, dove un denominatore vieta un punto e dove un quadrato nasconde un segno.",
+    "filo": [
+     "La colonia Nuova Arrili è un insieme di moduli sigillati, torri di moduli e cupole geodetiche, alcuni sepolti sotto la regolite per proteggersi dai meteoroidi. Fuori l'aria ha una pressione di 0,033 bar, è fatta per lo più di anidride carbonica, e la temperatura media al suolo è di −47 gradi. La gravità è 1,11 volte quella terrestre, la miniera principale estrae ghiaccio d'acqua, e un geyser freddo erutta di tanto in tanto vapore e cristalli. Ogni regola della colonia, dalla pressione minima di un modulo alla temperatura delle serre, è una soglia.",
+     "I moduli di questo pianeta insegnano le disequazioni: l'ordine sulla retta e le trasformazioni che conservano o invertono il verso, gli intervalli con le loro intersezioni e unioni, le disequazioni lineari e con parametro, lo studio del segno di un prodotto con la tabella dei segni, le disequazioni di secondo grado e il ruolo del discriminante, le disequazioni fratte con i punti vietati, quelle con valore assoluto lette come distanze e quelle irrazionali, i sistemi di disequazioni, le regioni del piano e le soluzioni intere. Le grandezze del pianeta, dalla densità dell'aria alla resistenza del granito, danno a ogni soglia un significato concreto.",
+     "Alcuni moduli raccontano come Archimede chiuse pi greco fra due frazioni e come nacquero i simboli di minore e maggiore, e come un termostato risolve da solo una disequazione; altri discutono gli errori più frequenti, la discesa di una sonda che non poteva usare il paracadute, la scelta del sito della colonia dentro una regione di vincoli, il fattore di sicurezza di un monolite di granito e le regole per i visitatori dei penitenti di ghiaccio. Il percorso si conclude con un glossario di trenta voci e con quindici problemi graduati su tre livelli."
+    ]
+   },
+   "parole": 22120,
+   "autovalutazione": 3159,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c05/01-soglie-nella-colonia-sigillata.md",
+     "titolo": "Soglie nella colonia sigillata",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1616,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "soglie",
+      "ordine",
+      "catena",
+      "tute",
+      "autonomia",
+      "intervalli",
+      "temperatura",
+      "parametro",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Arrili"
+     },
+     "concetti": [
+      "ordine e verso della disuguaglianza",
+      "trasformazioni che conservano o invertono il verso",
+      "intervalli, intersezione e unione",
+      "disequazioni lineari",
+      "disequazioni con parametro",
+      "quantità discrete e soluzioni intere"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c05/02-blocchi-di-ghiaccio-alla-miniera-dune.md",
+     "titolo": "Blocchi di ghiaccio alla Miniera Dune",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1550,
+     "autovalutazione": 106,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "trinomio",
+      "prodotto",
+      "tre",
+      "parabola",
+      "turno",
+      "vertice",
+      "doppi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Dune"
+     },
+     "concetti": [
+      "segno di un prodotto",
+      "tabella dei segni",
+      "zeri semplici e zeri doppi",
+      "disequazioni di secondo grado",
+      "segno del trinomio e discriminante",
+      "vincoli geometrici",
+      "quantità discrete e soluzioni intere"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c05/03-la-fascia-delle-serre-di-liva.md",
+     "titolo": "La fascia delle Serre di Liva",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1575,
+     "autovalutazione": 103,
+     "esercizi": 3,
+     "sezioni": [
+      "fascia",
+      "distanza",
+      "lampade",
+      "frazioni",
+      "semplificare",
+      "radici",
+      "sistemi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Serre di Liva"
+     },
+     "concetti": [
+      "valore assoluto come distanza",
+      "disequazioni con valore assoluto",
+      "disequazioni fratte e punti esclusi",
+      "disequazioni irrazionali",
+      "sistemi di disequazioni",
+      "intervalli, intersezione e unione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c05/04-lo-specchio-dell-avamposto-paora.md",
+     "titolo": "Lo specchio dell'Avamposto Paora",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1235,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "albedo",
+      "specchio",
+      "mosse",
+      "intervalli",
+      "limiti",
+      "esercizio",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Avamposto Paora"
+     },
+     "concetti": [
+      "ordine e verso della disuguaglianza",
+      "trasformazioni che conservano o invertono il verso",
+      "disequazioni lineari",
+      "intervalli, intersezione e unione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c05/05-gli-allarmi-della-stazione-duli.md",
+     "titolo": "Gli allarmi della stazione Duli",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1284,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "misure",
+      "regole",
+      "prova",
+      "confine",
+      "persistenza",
+      "batterie",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Stazione meteorologica Duli"
+     },
+     "concetti": [
+      "intervalli, intersezione e unione",
+      "disequazioni con valore assoluto",
+      "valore assoluto come distanza",
+      "disequazioni di secondo grado",
+      "sistemi di disequazioni",
+      "disequazioni lineari"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c05/06-un-paracadute-impossibile.md",
+     "titolo": "Un paracadute impossibile",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1204,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "ipotesi",
+      "densita",
+      "area",
+      "robustezza",
+      "proporzioni",
+      "retrorazzi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Sonda Tenmar"
+     },
+     "concetti": [
+      "disequazioni lineari",
+      "disequazioni di secondo grado",
+      "trasformazioni che conservano o invertono il verso",
+      "intervalli, intersezione e unione",
+      "vincoli geometrici"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c05/07-tre-prove-accanto-al-relitto-tenmo.md",
+     "titolo": "Tre prove accanto al relitto Tenmo",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1123,
+     "autovalutazione": 126,
+     "esercizi": 3,
+     "sezioni": [
+      "distanze",
+      "negativo",
+      "quadrato",
+      "triangolare",
+      "fascia",
+      "controllo-vanni",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Relitto Tenmo"
+     },
+     "concetti": [
+      "ordine e verso della disuguaglianza",
+      "trasformazioni che conservano o invertono il verso",
+      "disequazioni irrazionali",
+      "valore assoluto come distanza",
+      "disuguaglianze notevoli"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c05/08-correzioni-sotto-la-cupola-di-moar.md",
+     "titolo": "Correzioni sotto la cupola di Moar",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1094,
+     "autovalutazione": 124,
+     "esercizi": 3,
+     "sezioni": [
+      "rovine",
+      "verso",
+      "incognita",
+      "quadrato",
+      "assoluto",
+      "unione",
+      "vietato",
+      "arrotondato",
+      "origine",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Osservatorio Moar"
+     },
+     "concetti": [
+      "trasformazioni che conservano o invertono il verso",
+      "disequazioni fratte e punti esclusi",
+      "disequazioni irrazionali",
+      "disequazioni con valore assoluto",
+      "intervalli, intersezione e unione",
+      "disequazioni di secondo grado"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c05/09-pi-greco-fra-due-frazioni.md",
+     "titolo": "Pi greco fra due frazioni",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1230,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "due-fari",
+      "archimede",
+      "dopo",
+      "segni",
+      "analisi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Faro Isri"
+     },
+     "concetti": [
+      "ordine e verso della disuguaglianza",
+      "intervalli, intersezione e unione",
+      "disuguaglianze notevoli",
+      "quantità discrete e soluzioni intere"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c05/10-il-termostato-dell-avamposto-solmar.md",
+     "titolo": "Il termostato dell'Avamposto Solmar",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1322,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "solmar",
+      "lamina",
+      "soglia",
+      "regole",
+      "cicli",
+      "elettronici",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Avamposto Solmar"
+     },
+     "concetti": [
+      "ordine e verso della disuguaglianza",
+      "intervalli, intersezione e unione",
+      "sistemi di disequazioni",
+      "disequazioni lineari",
+      "valore assoluto come distanza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c05/11-parametri-nelle-serre-di-arva.md",
+     "titolo": "Parametri nelle serre di Arva",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 30,
+     "parole": 1110,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "grafico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Serre di Arva"
+     },
+     "concetti": [
+      "disequazioni con parametro",
+      "segno del trinomio e discriminante",
+      "disequazioni fratte e punti esclusi",
+      "disequazioni di secondo grado",
+      "valore assoluto come distanza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c05/12-gli-ultimi-anni-della-miniera-rine.md",
+     "titolo": "Gli ultimi anni della Miniera Rine",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1126,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "dati",
+      "lineare",
+      "parabola",
+      "confronto",
+      "anticipo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Miniera Rine"
+     },
+     "concetti": [
+      "disequazioni lineari",
+      "disequazioni di secondo grado",
+      "quantità discrete e soluzioni intere",
+      "segno del trinomio e discriminante",
+      "intervalli, intersezione e unione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c05/13-la-regione-dei-siti-possibili.md",
+     "titolo": "La regione dei siti possibili",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1226,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "quaderno",
+      "vincoli",
+      "regione",
+      "griglia",
+      "criterio",
+      "altro",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "regioni del piano e vincoli lineari",
+      "sistemi di disequazioni",
+      "disequazioni lineari",
+      "vincoli geometrici",
+      "intervalli, intersezione e unione"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c05/14-soglie-che-si-sfumano.md",
+     "titolo": "Soglie che si sfumano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1251,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "seracchi",
+      "incerte",
+      "allargano",
+      "media",
+      "storia",
+      "troppe",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Seracchi di Gisil"
+     },
+     "concetti": [
+      "intervalli, intersezione e unione",
+      "ordine e verso della disuguaglianza",
+      "sistemi di disequazioni",
+      "disuguaglianze notevoli",
+      "quantità discrete e soluzioni intere"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c05/15-il-margine-del-monolite-lergi.md",
+     "titolo": "Il margine del Monolite Lergi",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1160,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "granito",
+      "sicurezza",
+      "norme",
+      "traliccio",
+      "sistema",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Lergi"
+     },
+     "concetti": [
+      "disequazioni lineari",
+      "disequazioni irrazionali",
+      "vincoli geometrici",
+      "trasformazioni che conservano o invertono il verso",
+      "sistemi di disequazioni"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c05/16-quanti-visitatori-per-i-penitenti.md",
+     "titolo": "Quanti visitatori per i penitenti",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1167,
+     "autovalutazione": 112,
+     "esercizi": 3,
+     "sezioni": [
+      "lame",
+      "soglie",
+      "chi",
+      "costo",
+      "proprieta",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Penitenti di Veller"
+     },
+     "concetti": [
+      "sistemi di disequazioni",
+      "quantità discrete e soluzioni intere",
+      "regioni del piano e vincoli lineari",
+      "disequazioni lineari",
+      "intervalli, intersezione e unione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c05/17-le-parole-delle-disequazioni.md",
+     "titolo": "Le parole delle disequazioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1068,
+     "autovalutazione": 112,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "ordine-retta",
+      "intervalli",
+      "segno",
+      "strutture",
+      "regioni",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "ordine e verso della disuguaglianza",
+      "trasformazioni che conservano o invertono il verso",
+      "intervalli, intersezione e unione",
+      "disequazioni lineari",
+      "disequazioni con parametro",
+      "segno di un prodotto",
+      "tabella dei segni",
+      "zeri semplici e zeri doppi",
+      "disequazioni di secondo grado",
+      "segno del trinomio e discriminante",
+      "disequazioni fratte e punti esclusi",
+      "valore assoluto come distanza",
+      "disequazioni con valore assoluto",
+      "disequazioni irrazionali",
+      "sistemi di disequazioni",
+      "vincoli geometrici",
+      "quantità discrete e soluzioni intere",
+      "regioni del piano e vincoli lineari",
+      "disuguaglianze notevoli"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c05/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 779,
+     "autovalutazione": 592,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "disequazioni lineari",
+      "intervalli, intersezione e unione",
+      "segno di un prodotto",
+      "disequazioni di secondo grado",
+      "segno del trinomio e discriminante",
+      "disequazioni fratte e punti esclusi",
+      "disequazioni con valore assoluto",
+      "disequazioni irrazionali",
+      "disequazioni con parametro",
+      "sistemi di disequazioni",
+      "quantità discrete e soluzioni intere",
+      "vincoli geometrici"
+     ]
+    }
+   ]
+  },
   "math-c06": {
    "indice": 5,
    "titolo": "Esponenziali e logaritmi",

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 47 pianeti hanno i loro moduli: 846 moduli di 24 tipi, 1.046.422 parole, di cui 148.186 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 48 pianeti hanno i loro moduli: 864 moduli di 24 tipi, 1.068.542 parole, di cui 151.345 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -12,6 +12,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 2. Algebra | 18 | 16 | 6 | 22.124 | 15% | 62 | 665 |
 | 3. Radicali | 18 | 16 | 6 | 22.144 | 17% | 65 | 660 |
 | 4. Equazioni e sistemi | 18 | 16 | 6 | 22.127 | 15% | 65 | 675 |
+| 5. Disequazioni | 18 | 16 | 6 | 22.120 | 14% | 65 | 670 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
@@ -215,6 +216,33 @@ Concetti: uguaglianza, identità ed equazione; insieme soluzione; trasformazioni
 | 16 | Chi paga l'antenna | Scienza e società | Base | 25 | 1231 | 174 | Avamposto Lidu |
 | 17 | Le parole delle equazioni | Glossario ragionato | Base | 25 | 1128 | 133 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 761 | 577 | base delle stazioni |
+
+## 5. Disequazioni
+
+*In una colonia sigillata su un pianeta gelato, dove l'aria è sottile e fatta quasi tutta di anidride carbonica, ogni regola di sicurezza fissa una soglia da non superare o da non scendere, la colonia impara a scrivere le soglie come disequazioni, a leggere gli insiemi soluzione come intervalli e regioni e a controllare dove il verso si inverte, dove un denominatore vieta un punto e dove un quadrato nasconde un segno.* Pianeta ECHO-05, area «Algebra ed equazioni». Voci: Sveva Chiaramonti, insegnante della scuola, che disegna ogni insieme soluzione sulla retta prima di scriverlo; Vanni Brancaleoni, glaciologo dell'avamposto che studia l'albedo della neve e il bilancio dell'energia; Fiammetta Folengo, ingegnera della miniera di ghiaccio, abituata a lavorare fra limiti minimi e massimi; Mirella Scarabelli, coltivatrice delle serre, che tiene la temperatura delle piante dentro una fascia stretta; Galeazzo Malaspina, studente, che controlla ogni estremo chiedendosi se è incluso.
+
+Concetti: ordine e verso della disuguaglianza; trasformazioni che conservano o invertono il verso; intervalli, intersezione e unione; disequazioni lineari; disequazioni con parametro; segno di un prodotto; tabella dei segni; zeri semplici e zeri doppi; disequazioni di secondo grado; segno del trinomio e discriminante; disequazioni fratte e punti esclusi; valore assoluto come distanza; disequazioni con valore assoluto; disequazioni irrazionali; sistemi di disequazioni; vincoli geometrici; quantità discrete e soluzioni intere; regioni del piano e vincoli lineari; disuguaglianze notevoli.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Soglie nella colonia sigillata | Capitolo di campo | Base | 45 | 1616 | 132 | Nuova Arrili |
+| 02 | Blocchi di ghiaccio alla Miniera Dune | Capitolo di campo | Applica | 45 | 1550 | 106 | Miniera Dune |
+| 03 | La fascia delle Serre di Liva | Capitolo di campo | Approfondisci | 50 | 1575 | 103 | Serre di Liva |
+| 04 | Lo specchio dell'Avamposto Paora | Analogia guidata | Base | 25 | 1235 | 160 | Avamposto Paora |
+| 05 | Gli allarmi della stazione Duli | Laboratorio rapido | Applica | 40 | 1284 | 184 | Stazione meteorologica Duli |
+| 06 | Un paracadute impossibile | Stima di Fermi | Applica | 30 | 1204 | 215 | Sonda Tenmar |
+| 07 | Tre prove accanto al relitto Tenmo | Dimostrazione | Approfondisci | 40 | 1123 | 126 | Relitto Tenmo |
+| 08 | Correzioni sotto la cupola di Moar | Errore del colono | Base | 25 | 1094 | 124 | Osservatorio Moar |
+| 09 | Pi greco fra due frazioni | Storia di una scoperta | Base | 25 | 1230 | 162 | Faro Isri |
+| 10 | Il termostato dell'Avamposto Solmar | Biografia di uno strumento | Applica | 30 | 1322 | 194 | Avamposto Solmar |
+| 11 | Parametri nelle serre di Arva | Dialogo | Approfondisci | 30 | 1110 | 138 | Serre di Arva |
+| 12 | Gli ultimi anni della Miniera Rine | Lettura di dati | Applica | 35 | 1126 | 181 | Miniera Rine |
+| 13 | La regione dei siti possibili | Caso della colonia | Approfondisci | 40 | 1226 | 139 | Campo della prima spedizione |
+| 14 | Soglie che si sfumano | Modello e limiti | Approfondisci | 35 | 1251 | 211 | Seracchi di Gisil |
+| 15 | Il margine del Monolite Lergi | Ponte fra discipline | Applica | 35 | 1160 | 168 | Monolite Lergi |
+| 16 | Quanti visitatori per i penitenti | Scienza e società | Base | 25 | 1167 | 112 | Penitenti di Veller |
+| 17 | Le parole delle disequazioni | Glossario ragionato | Base | 25 | 1068 | 112 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 779 | 592 | base delle stazioni |
 
 ## 6. Esponenziali e logaritmi
 
