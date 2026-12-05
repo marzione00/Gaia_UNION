@@ -2,13 +2,14 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 54 pianeti hanno i loro moduli: 972 moduli di 24 tipi, 1.201.502 parole, di cui 168.711 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 55 pianeti hanno i loro moduli: 990 moduli di 24 tipi, 1.223.613 parole, di cui 171.511 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.488 | 16% | 53 | 675 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.702 | 17% | 61 | 700 |
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.129 | 12% | 81 | 705 |
+| 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.111 | 13% | 66 | 705 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.124 | 15% | 59 | 660 |
 | 2. Algebra | 18 | 16 | 6 | 22.124 | 15% | 62 | 665 |
 | 3. Radicali | 18 | 16 | 6 | 22.144 | 17% | 65 | 660 |
@@ -141,6 +142,33 @@ Concetti: zeri di un polinomio; teorema del resto; regola di Ruffini; fattorizza
 | 16 | I conti delle serre di Dune | Scienza e società | Base | 30 | 1148 | 100 | Serre di Dune |
 | 17 | Le parole degli zeri | Glossario ragionato | Base | 25 | 1128 | 49 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 577 | 401 | base delle stazioni |
+
+## 13. Esistenza, unicità e approssimazione
+
+*In una colonia sigillata su un pianeta piccolo e freddo, con un'aria così rada che le sonde scendono senza paracadute, due lune che producono eclissi e una stella arancione che a volte scaglia brillamenti, la colonia impara a distinguere l'esistenza di una soluzione dalla sua unicità e a calcolarla con un errore che si può garantire.* Pianeta ECHO-13, area «Numeri e ragionamento». Voci: Nerina Orlandini, insegnante della scuola, che a ogni risultato chiede quanto può essere sbagliato; Quirino Lazzarini, tecnico che cura le antenne e i calcoli di navigazione della colonia; Baldassarre Spadoni, ricercatore dell'avamposto che studia l'alterazione delle rocce nude; Adalgisa Bonomi, responsabile della miniera di silicati per il vetro e i semiconduttori; Iacopo Testoni, studente, che non si fida delle cifre che sembrano stabili.
+
+Concetti: teorema degli zeri; continuità come ipotesi; esistenza di una radice; unicità e monotonia stretta; monotonia dimostrata senza derivate; separazione delle radici; tabulazione e cambi di segno; metodo di bisezione; intervallo che contiene la radice; errore massimo del punto medio; criterio di arresto; numero di passi necessari; segno calcolato con valori arrotondati; residuo; errore sulla radice; certificazione di un'approssimazione; approssimazioni di radici irrazionali; controllo nelle equazioni di partenza; confronto fra metodi.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le proporzioni dei moduli | Capitolo di campo | Base | 45 | 1506 | 104 | Approdo Verse |
+| 02 | Il pannello del forno | Capitolo di campo | Applica | 45 | 1512 | 119 | Miniera Dura |
+| 03 | La vasca delle serre di Arto | Capitolo di campo | Approfondisci | 50 | 1505 | 102 | Serre di Arto |
+| 04 | Il cavo dei ragni di Osrin | Analogia guidata | Base | 30 | 1268 | 166 | Ragni di Osrin |
+| 05 | L'angolo delle barcane di Velton | Laboratorio rapido | Applica | 40 | 1185 | 118 | Barcane di Velton |
+| 06 | Il cubo di gesso dei cristalli di Alter | Stima di Fermi | Applica | 35 | 1187 | 147 | Cristalli di Alter |
+| 07 | La nota a matita dell'osservatorio Tois | Dimostrazione | Approfondisci | 40 | 1189 | 167 | Osservatorio Tois |
+| 08 | Le regole rapide dell'avamposto Isten | Errore del colono | Base | 30 | 1222 | 119 | Avamposto Isten |
+| 09 | Dalle tabelle di scavo a Bolzano | Storia di una scoperta | Base | 30 | 1133 | 75 | Campo della prima spedizione |
+| 10 | Il termometro dell'avamposto Marne | Biografia di uno strumento | Applica | 35 | 1125 | 95 | Avamposto Marne |
+| 11 | L'eclissi radente all'avamposto Marar | Dialogo | Approfondisci | 35 | 1172 | 134 | Avamposto Marar |
+| 12 | Il registro del relitto Eldu | Lettura di dati | Applica | 35 | 1193 | 165 | Relitto Eldu |
+| 13 | I serbatoi della miniera Lipa | Caso della colonia | Approfondisci | 40 | 1237 | 123 | Miniera Lipa |
+| 14 | Cinque equazioni alla stazione Topa | Modello e limiti | Approfondisci | 35 | 1167 | 141 | Stazione meteorologica Topa |
+| 15 | Una cometa sopra i camini di Miqua | Ponte fra discipline | Applica | 35 | 1051 | 106 | Camini di Miqua |
+| 16 | Le tolleranze delle serre di Vaca | Scienza e società | Base | 30 | 1142 | 130 | Serre di Vaca |
+| 17 | Le parole dell'approssimazione | Glossario ragionato | Base | 25 | 1435 | 97 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 882 | 692 | base delle stazioni |
 
 ## 1. Linguaggio e ragionamento matematico
 

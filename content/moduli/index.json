@@ -1895,6 +1895,663 @@
     }
    ]
   },
+  "math-b": {
+   "indice": 12,
+   "titolo": "Esistenza, unicità e approssimazione",
+   "area": "Numeri e ragionamento",
+   "pianeta": "ECHO-13",
+   "colonia": "Approdo Verse",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una colonia sigillata su un pianeta piccolo e freddo, con un'aria così rada che le sonde scendono senza paracadute, due lune che producono eclissi e una stella arancione che a volte scaglia brillamenti, la colonia impara a distinguere l'esistenza di una soluzione dalla sua unicità e a calcolarla con un errore che si può garantire.",
+    "filo": [
+     "La colonia Approdo Verse vive in moduli sigillati, perché l'aria del pianeta ha una pressione di appena 0,045 bar, troppo rada per respirare e persino per frenare una sonda con il paracadute. La temperatura media al suolo è di −32 gradi e la gravità vale 0,88 volte quella terrestre. Una stella arancione, più piccola e più fredda del Sole, illumina il pianeta da 0,83 unità astronomiche; un anno dura 294 giorni terrestri e un giorno 17,0 ore. Due lune producono eclissi. Senza un campo magnetico che lo protegga, il suolo è esposto alle particelle dei brillamenti stellari. La miniera della colonia estrae silicati per il vetro e i semiconduttori, e due avamposti studiano l'alterazione delle rocce nude.",
+     "I moduli di questo pianeta insegnano a stabilire che una soluzione esiste, che è unica e quanto la si conosce: il teorema degli zeri con la continuità come ipotesi, l'unicità che viene dalla monotonia stretta, dimostrata anche senza derivate, la separazione delle radici con una tabella di valori; il metodo di bisezione, l'intervallo che a ogni passo contiene la radice, l'errore massimo del punto medio e il numero di passi necessari, il criterio di arresto scelto prima dei calcoli e i segni calcolati con valori arrotondati; la differenza fra residuo ed errore, la certificazione di un'approssimazione e il controllo di una soluzione approssimata in tutte le equazioni di partenza.",
+     "Alcuni moduli raccontano come le prove di esistenza passarono dalle tavolette babilonesi a Bolzano e a Cauchy, e come un termometro a resistenza chiede un'equazione di quarto grado per ogni lettura sotto lo zero; altri discutono gli errori più frequenti, la ricerca di un guasto lungo un cavo dimezzandolo, l'angolo di riposo della sabbia trovato a tentativi, la radice cubica nascosta nella massa di un cristallo, il registro di un computer di guida che sceglie la metà sbagliata, il carico garantito di una gru, le equazioni che la bisezione non sa risolvere, l'equazione di Keplero e le tolleranze con cui una comunità misura ciò che distribuisce. Il percorso si chiude con un glossario di trenta voci e con quindici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22111,
+   "autovalutazione": 2800,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-b/01-le-proporzioni-dei-moduli.md",
+     "titolo": "Le proporzioni dei moduli",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1506,
+     "autovalutazione": 104,
+     "esercizi": 3,
+     "sezioni": [
+      "moduli",
+      "equazione",
+      "zeri",
+      "continuita",
+      "unicita",
+      "tabella",
+      "bisezione",
+      "passi",
+      "garanzia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Verse"
+     },
+     "concetti": [
+      "teorema degli zeri",
+      "continuità come ipotesi",
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "monotonia dimostrata senza derivate",
+      "separazione delle radici",
+      "tabulazione e cambi di segno",
+      "metodo di bisezione"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-b/02-il-pannello-del-forno.md",
+     "titolo": "Il pannello del forno",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1512,
+     "autovalutazione": 119,
+     "esercizi": 3,
+     "sezioni": [
+      "forno",
+      "equazione",
+      "esistenza",
+      "passi",
+      "bisezione",
+      "segno",
+      "arresto",
+      "controllo-fisico",
+      "telaio",
+      "spento",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Dura"
+     },
+     "concetti": [
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "errore massimo del punto medio",
+      "criterio di arresto",
+      "numero di passi necessari",
+      "segno calcolato con valori arrotondati"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-b/03-la-vasca-delle-serre-di-arto.md",
+     "titolo": "La vasca delle serre di Arto",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1505,
+     "autovalutazione": 102,
+     "esercizi": 3,
+     "sezioni": [
+      "vasca",
+      "quante",
+      "scelta",
+      "telo",
+      "dominio",
+      "bisezione",
+      "residuo",
+      "ritorno",
+      "certificare",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Serre di Arto"
+     },
+     "concetti": [
+      "separazione delle radici",
+      "unicità e monotonia stretta",
+      "monotonia dimostrata senza derivate",
+      "residuo",
+      "errore sulla radice",
+      "controllo nelle equazioni di partenza",
+      "certificazione di un'approssimazione",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-b/04-il-cavo-dei-ragni-di-osrin.md",
+     "titolo": "Il cavo dei ragni di Osrin",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1268,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "ragni",
+      "dimezzare",
+      "controlli",
+      "cammino",
+      "lezioni",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Ragni di Osrin"
+     },
+     "concetti": [
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "numero di passi necessari",
+      "continuità come ipotesi",
+      "segno calcolato con valori arrotondati",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-b/05-l-angolo-delle-barcane-di-velton.md",
+     "titolo": "L'angolo delle barcane di Velton",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1185,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "dune",
+      "prova",
+      "bisezione",
+      "quante",
+      "variabilita",
+      "due-soglie",
+      "gravita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Barcane di Velton"
+     },
+     "concetti": [
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "errore massimo del punto medio",
+      "criterio di arresto",
+      "numero di passi necessari",
+      "segno calcolato con valori arrotondati"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-b/06-il-cubo-di-gesso-dei-cristalli-di-alter.md",
+     "titolo": "Il cubo di gesso dei cristalli di Alter",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1187,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "campione",
+      "volume",
+      "iniziale",
+      "passi",
+      "densita",
+      "tempo",
+      "lastra",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Cristalli di Alter"
+     },
+     "concetti": [
+      "approssimazioni di radici irrazionali",
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "numero di passi necessari",
+      "errore massimo del punto medio",
+      "esistenza di una radice"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-b/07-la-nota-a-matita-dell-osservatorio-tois.md",
+     "titolo": "La nota a matita dell'osservatorio Tois",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1189,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "nota",
+      "invariante",
+      "zeri",
+      "quale",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Osservatorio Tois"
+     },
+     "concetti": [
+      "teorema degli zeri",
+      "continuità come ipotesi",
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "errore massimo del punto medio",
+      "unicità e monotonia stretta"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-b/08-le-regole-rapide-dell-avamposto-isten.md",
+     "titolo": "Le regole rapide dell'avamposto Isten",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1222,
+     "autovalutazione": 119,
+     "esercizi": 4,
+     "sezioni": [
+      "foglio",
+      "uguali",
+      "una",
+      "continuita",
+      "residuo",
+      "arrotondamento",
+      "controllo-finale",
+      "origine",
+      "prova",
+      "corretto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Avamposto Isten"
+     },
+     "concetti": [
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "continuità come ipotesi",
+      "residuo",
+      "errore sulla radice",
+      "segno calcolato con valori arrotondati",
+      "controllo nelle equazioni di partenza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-b/09-dalle-tabelle-di-scavo-a-bolzano.md",
+     "titolo": "Dalle tabelle di scavo a Bolzano",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1133,
+     "autovalutazione": 75,
+     "esercizi": 3,
+     "sezioni": [
+      "zona",
+      "tabelle",
+      "leonardo",
+      "stevin",
+      "domanda",
+      "cifre",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "tabulazione e cambi di segno",
+      "approssimazioni di radici irrazionali",
+      "teorema degli zeri",
+      "continuità come ipotesi",
+      "intervallo che contiene la radice",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-b/10-il-termometro-dell-avamposto-marne.md",
+     "titolo": "Il termometro dell'avamposto Marne",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1125,
+     "autovalutazione": 95,
+     "esercizi": 3,
+     "sezioni": [
+      "strumento",
+      "zero",
+      "unicita",
+      "bisezione",
+      "passi",
+      "taratura",
+      "scorciatoie",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Marne"
+     },
+     "concetti": [
+      "monotonia dimostrata senza derivate",
+      "unicità e monotonia stretta",
+      "metodo di bisezione",
+      "numero di passi necessari",
+      "criterio di arresto",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-b/11-l-eclissi-radente-all-avamposto-marar.md",
+     "titolo": "L'eclissi radente all'avamposto Marar",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1172,
+     "autovalutazione": 134,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Marar"
+     },
+     "concetti": [
+      "residuo",
+      "errore sulla radice",
+      "certificazione di un'approssimazione",
+      "esistenza di una radice",
+      "segno calcolato con valori arrotondati",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-b/12-il-registro-del-relitto-eldu.md",
+     "titolo": "Il registro del relitto Eldu",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1193,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "memoria",
+      "dati",
+      "finale",
+      "monotonia",
+      "atteso",
+      "correzione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Relitto Eldu"
+     },
+     "concetti": [
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "monotonia dimostrata senza derivate",
+      "unicità e monotonia stretta",
+      "certificazione di un'approssimazione",
+      "controllo nelle equazioni di partenza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-b/13-i-serbatoi-della-miniera-lipa.md",
+     "titolo": "I serbatoi della miniera Lipa",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1237,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "dati",
+      "equazione",
+      "lato",
+      "incertezze",
+      "decisione",
+      "cella",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Lipa"
+     },
+     "concetti": [
+      "certificazione di un'approssimazione",
+      "intervallo che contiene la radice",
+      "errore massimo del punto medio",
+      "criterio di arresto",
+      "monotonia dimostrata senza derivate",
+      "numero di passi necessari"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-b/14-cinque-equazioni-alla-stazione-topa.md",
+     "titolo": "Cinque equazioni alla stazione Topa",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1167,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "rumore",
+      "doppia",
+      "termostato",
+      "due",
+      "lentezza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Topa"
+     },
+     "concetti": [
+      "continuità come ipotesi",
+      "esistenza di una radice",
+      "segno calcolato con valori arrotondati",
+      "separazione delle radici",
+      "confronto fra metodi",
+      "numero di passi necessari"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-b/15-una-cometa-sopra-i-camini-di-miqua.md",
+     "titolo": "Una cometa sopra i camini di Miqua",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1051,
+     "autovalutazione": 106,
+     "esercizi": 3,
+     "sezioni": [
+      "cometa",
+      "keplero",
+      "intervallo",
+      "unicita",
+      "bisezione",
+      "anno",
+      "iterazione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Camini di Miqua"
+     },
+     "concetti": [
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "monotonia dimostrata senza derivate",
+      "metodo di bisezione",
+      "numero di passi necessari",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-b/16-le-tolleranze-delle-serre-di-vaca.md",
+     "titolo": "Le tolleranze delle serre di Vaca",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1142,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "registri",
+      "contatore",
+      "confezioni",
+      "controllo-strumento",
+      "periodica",
+      "chi",
+      "domande"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Serre di Vaca"
+     },
+     "concetti": [
+      "errore massimo del punto medio",
+      "intervallo che contiene la radice",
+      "criterio di arresto",
+      "certificazione di un'approssimazione",
+      "controllo nelle equazioni di partenza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-b/17-le-parole-dell-approssimazione.md",
+     "titolo": "Le parole dell'approssimazione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1435,
+     "autovalutazione": 97,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "esistenza",
+      "unicita",
+      "bisezione",
+      "errori",
+      "certificare",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "teorema degli zeri",
+      "continuità come ipotesi",
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "separazione delle radici",
+      "tabulazione e cambi di segno",
+      "metodo di bisezione",
+      "errore massimo del punto medio",
+      "criterio di arresto",
+      "numero di passi necessari",
+      "residuo",
+      "errore sulla radice",
+      "certificazione di un'approssimazione",
+      "controllo nelle equazioni di partenza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-b/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 882,
+     "autovalutazione": 692,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "teorema degli zeri",
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "monotonia dimostrata senza derivate",
+      "separazione delle radici",
+      "tabulazione e cambi di segno",
+      "metodo di bisezione",
+      "errore massimo del punto medio",
+      "numero di passi necessari",
+      "residuo",
+      "certificazione di un'approssimazione",
+      "controllo nelle equazioni di partenza"
+     ]
+    }
+   ]
+  },
   "math-c01": {
    "indice": 0,
    "titolo": "Linguaggio e ragionamento matematico",
