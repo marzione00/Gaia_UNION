@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 52 pianeti hanno i loro moduli: 936 moduli di 24 tipi, 1.157.177 parole, di cui 163.068 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 53 pianeti hanno i loro moduli: 954 moduli di 24 tipi, 1.179.373 parole, di cui 166.021 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -18,6 +18,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 8. Funzioni | 18 | 16 | 6 | 22.166 | 13% | 69 | 705 |
 | 9. Trigonometria | 18 | 16 | 6 | 22.119 | 12% | 83 | 705 |
 | 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.156 | 14% | 68 | 705 |
+| 11. Geometria elementare | 18 | 16 | 6 | 22.196 | 13% | 69 | 705 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -382,6 +383,33 @@ Concetti: principio del prodotto; disposizioni; permutazioni; permutazioni con r
 | 16 | Il sorteggio degli orti di Riis | Scienza e società | Base | 30 | 1143 | 110 | Serre di Riis |
 | 17 | Le parole del caso e dei dati | Glossario ragionato | Base | 25 | 1365 | 63 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 981 | 787 | base delle stazioni |
+
+## 11. Geometria elementare
+
+*In una colonia sigillata su un pianeta senz'aria e gelido, sotto un cielo da cui cadono sciami di meteoriti, fra crateri, monoliti di granito, archi di roccia e cristalli di gesso lunghi come una casa, la colonia impara a ragionare sulle figure: che cosa resta uguale quando una figura si sposta o si ingrandisce, che cosa basta sapere per misurarla, e perché le aree e i volumi crescono più in fretta delle lunghezze.* Pianeta ECHO-11, area «Geometria e trasformazioni». Voci: Ersilia Mancuso, insegnante della scuola, che prima di ogni formula chiede quali dati bastano; Ottorino Pagliarini, ingegnere che cura la tenuta dei moduli sigillati della colonia; Cornelio Biffi, ricercatore dell'avamposto che studia le fratture della crosta; Agostina Ferrante, responsabile della miniera di terre rare; Damiano Casadei, studente, che non si fida di un disegno finché non ne conosce le ipotesi.
+
+Concetti: rette parallele e trasversali; somma degli angoli di un triangolo; disuguaglianza triangolare; classificazione dei triangoli; criteri di congruenza; similitudine e rapporto di scala; teorema di Pitagora; teoremi di Euclide; mediane e baricentro; assi, bisettrici e circonferenze; aree dei poligoni; formula di Erone; circonferenza e cerchio; angoli al centro e alla circonferenza; prismi e cilindri; piramidi e coni; sfera e principio di Cavalieri; leggi di scala per aree e volumi; dati sufficienti e costruzioni ausiliarie.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Gli angoli dei corridoi | Capitolo di campo | Base | 45 | 1636 | 162 | Porto Line |
+| 02 | Ombre nette alla miniera Neel | Capitolo di campo | Applica | 45 | 1561 | 145 | Miniera Neel |
+| 03 | Cupole e tunnel nelle serre di Orato | Capitolo di campo | Approfondisci | 50 | 1530 | 137 | Serre di Orato |
+| 04 | Le lastre del monolite Rinbe | Analogia guidata | Base | 30 | 1147 | 145 | Monolite Rinbe |
+| 05 | Il volume del cratere Ulmi | Laboratorio rapido | Applica | 40 | 1167 | 159 | Cratere Ulmi |
+| 06 | Quanto pesa un cristallo di Dasil | Stima di Fermi | Applica | 35 | 1167 | 113 | Cristalli di Dasil |
+| 07 | Tre prove sul binario dell'osservatorio | Dimostrazione | Approfondisci | 40 | 1271 | 110 | Osservatorio Ramar |
+| 08 | Il progetto di riparazione dell'avamposto Isar | Errore del colono | Base | 30 | 1100 | 98 | Avamposto Isar |
+| 09 | Dai campi del Nilo agli indivisibili | Storia di una scoperta | Base | 30 | 1154 | 110 | Campo della prima spedizione |
+| 10 | La corda a dodici nodi dell'avamposto Dune | Biografia di uno strumento | Applica | 35 | 1161 | 114 | Avamposto Dune |
+| 11 | Le colonne dell'avamposto Tenne | Dialogo | Approfondisci | 35 | 1230 | 175 | Avamposto Tenne |
+| 12 | I frammenti del relitto Toora | Lettura di dati | Applica | 35 | 1211 | 183 | Relitto Toora |
+| 13 | I serbatoi della miniera Neri | Caso della colonia | Approfondisci | 40 | 1198 | 140 | Miniera Neri |
+| 14 | Triangoli troppo grandi al faro Solis | Modello e limiti | Approfondisci | 35 | 1179 | 183 | Faro Solis |
+| 15 | Perché l'arco di Dasil resta piccolo | Ponte fra discipline | Applica | 35 | 1100 | 122 | Arco di Dasil |
+| 16 | Dividere il pavimento delle serre di Lilo | Scienza e società | Base | 30 | 1202 | 156 | Serre di Lilo |
+| 17 | Le parole delle figure | Glossario ragionato | Base | 25 | 1340 | 54 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 842 | 647 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 
