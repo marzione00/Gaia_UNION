@@ -1226,6 +1226,675 @@
     }
    ]
   },
+  "math-a": {
+   "indice": 11,
+   "titolo": "Dagli zeri alla struttura di un polinomio",
+   "area": "Algebra ed equazioni",
+   "pianeta": "ECHO-12",
+   "colonia": "Porto Lone",
+   "villaggio": "Villaggio di Enzilu",
+   "carta": {
+    "angolo": "In una colonia simbiotica in riva a un porto, su un pianeta dall'aria rada e dalle giornate lunghe più di un giorno e mezzo terrestre, dove una luna oscura la stella, le aurore accendono le notti e un fiume attraversa la piana che la colonia divide con il villaggio vicino, la colonia impara a leggere un polinomio a partire dai suoi zeri: dove si annulla, quante volte, da che parte passa, e che cosa cambia quando lo si divide per un altro.",
+    "filo": [
+     "La colonia Porto Lone è un insediamento simbiotico costruito attorno a un porto naturale, alla foce di un fiume. L'aria al suolo ha una pressione di 0,45 bar, meno della metà di quella terrestre, e una temperatura media di 15 gradi; la gravità vale 1,25 volte quella terrestre. Una stella bianco-gialla, più calda e più luminosa del Sole, illumina il pianeta da 3,61 unità astronomiche. Il giorno del pianeta dura 34,2 ore, l'anno 1975 giorni terrestri. Una luna produce eclissi, e le aurore accendono le notti. Le miniere della colonia estraggono rame e ferro, e con il Villaggio di Enzilu la colonia condivide le misure del fiume che attraversa la piana alluvionale.",
+     "I moduli di questo pianeta collegano zeri, fattori e segni di un polinomio: il teorema del resto e la regola di Ruffini, la scomposizione in fattori e la molteplicità di uno zero, il cambiamento di segno che dipende dalla parità della molteplicità, la ricostruzione di un polinomio dai suoi zeri e il comportamento lontano dall'origine; il criterio delle radici razionali, i fattori quadratici irriducibili e il teorema fondamentale dell'algebra, le biquadratiche e la regola dei segni di Cartesio; la tabella dei segni e le disequazioni polinomiali, le frazioni algebriche con il loro dominio, le cancellazioni che lasciano punti esclusi e le disequazioni fratte, fino al grafico qualitativo di un polinomio.",
+     "Alcuni moduli raccontano come la ricerca delle radici passò dalle formule di Cardano alla regola di Ruffini, al teorema fondamentale di Gauss e all'impossibilità del quinto grado, e come uno schema di numeri divide un polinomio con poche moltiplicazioni; altri discutono gli errori più frequenti, il sentiero fra i camini di roccia che attraversa o sfiora un torrente, una vasca di travertino che chiede un'equazione di terzo grado, il raccolto delle serre fra due zeri, la quota di un rimorchiatore nei suoi ultimi secondi di volo, i conti per riaprire una miniera, i polinomi che sbagliano lontano dai dati, la linea delle spinte di un arco e i flussi di denaro di una serra da riaprire. Trenta voci di glossario e quindici problemi su tre livelli chiudono il percorso."
+    ]
+   },
+   "parole": 22129,
+   "autovalutazione": 2690,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-a/01-il-fondale-del-porto.md",
+     "titolo": "Il fondale del porto",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1501,
+     "autovalutazione": 111,
+     "esercizi": 3,
+     "sezioni": [
+      "fondale",
+      "domande",
+      "resto",
+      "ruffini",
+      "calcolo",
+      "molteplicita",
+      "segno",
+      "lontano",
+      "quadro",
+      "ricostruire",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Lone"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "teorema del resto",
+      "regola di Ruffini",
+      "fattorizzazione e zeri",
+      "molteplicità di uno zero",
+      "cambiamento di segno e parità della molteplicità",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "termine principale e comportamento lontano"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-a/02-la-piena-del-fiume-nella-piana.md",
+     "titolo": "La piena del fiume nella piana",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1507,
+     "autovalutazione": 117,
+     "esercizi": 4,
+     "sezioni": [
+      "fiume",
+      "doppio",
+      "semplici",
+      "ore",
+      "margine",
+      "alternanza",
+      "isolato",
+      "biquadratica",
+      "grafico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Enzilu"
+     },
+     "concetti": [
+      "tabella dei segni",
+      "disequazioni polinomiali",
+      "cambiamento di segno e parità della molteplicità",
+      "molteplicità di uno zero",
+      "biquadratiche e sostituzione",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-a/03-il-silo-della-miniera-versol.md",
+     "titolo": "Il silo della miniera Versol",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1505,
+     "autovalutazione": 135,
+     "esercizi": 4,
+     "sezioni": [
+      "silo",
+      "cartesio",
+      "razionali",
+      "quadratico",
+      "vincoli",
+      "coefficiente",
+      "altri",
+      "limiti",
+      "cancellazione",
+      "fratta",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Miniera Versol"
+     },
+     "concetti": [
+      "criterio delle radici razionali",
+      "fattori quadratici irriducibili",
+      "teorema fondamentale dell'algebra",
+      "regola dei segni di Cartesio",
+      "frazioni algebriche e dominio",
+      "cancellazioni e punti esclusi",
+      "disequazioni fratte"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-a/04-il-sentiero-fra-i-camini-di-osda.md",
+     "titolo": "Il sentiero fra i camini di Osda",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1264,
+     "autovalutazione": 195,
+     "esercizi": 4,
+     "sezioni": [
+      "camini",
+      "sponde",
+      "zeri",
+      "parita",
+      "mappa",
+      "seconda",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Camini di Osda"
+     },
+     "concetti": [
+      "cambiamento di segno e parità della molteplicità",
+      "molteplicità di uno zero",
+      "zeri di un polinomio",
+      "tabella dei segni",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-a/05-la-vasca-delle-terrazze-di-zada.md",
+     "titolo": "La vasca delle terrazze di Zada",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1327,
+     "autovalutazione": 166,
+     "esercizi": 4,
+     "sezioni": [
+      "vasca",
+      "forma",
+      "pompa",
+      "meta",
+      "scelta",
+      "zeri",
+      "simile",
+      "secchio",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Terrazze di Zada"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "criterio delle radici razionali",
+      "regola dei segni di Cartesio",
+      "regola di Ruffini",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-a/06-il-raccolto-fra-due-zeri.md",
+     "titolo": "Il raccolto fra due zeri",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1180,
+     "autovalutazione": 154,
+     "esercizi": 4,
+     "sezioni": [
+      "serre",
+      "vertice",
+      "convenienti",
+      "cubico",
+      "dato",
+      "stima",
+      "stagione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Serre di Verri"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "grafico qualitativo di un polinomio",
+      "disequazioni polinomiali",
+      "termine principale e comportamento lontano"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-a/07-tre-prove-all-osservatorio-liver.md",
+     "titolo": "Tre prove all'osservatorio Liver",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1180,
+     "autovalutazione": 144,
+     "esercizi": 4,
+     "sezioni": [
+      "osservatorio",
+      "resto",
+      "nzeri",
+      "parita",
+      "lagrange",
+      "tabelle",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Osservatorio Liver"
+     },
+     "concetti": [
+      "teorema del resto",
+      "zeri di un polinomio",
+      "fattorizzazione e zeri",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "cambiamento di segno e parità della molteplicità",
+      "molteplicità di uno zero"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-a/08-il-quaderno-sotto-la-frana.md",
+     "titolo": "Il quaderno sotto la frana",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1207,
+     "autovalutazione": 98,
+     "esercizi": 5,
+     "sezioni": [
+      "avamposto",
+      "escluso",
+      "doppio",
+      "ruffini",
+      "cartesio",
+      "candidato",
+      "divisione",
+      "corretta",
+      "origine",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Lone"
+     },
+     "concetti": [
+      "cancellazioni e punti esclusi",
+      "cambiamento di segno e parità della molteplicità",
+      "regola di Ruffini",
+      "regola dei segni di Cartesio",
+      "criterio delle radici razionali",
+      "disequazioni polinomiali"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-a/09-dalle-formule-alla-struttura.md",
+     "titolo": "Dalle formule alla struttura",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1264,
+     "autovalutazione": 151,
+     "esercizi": 4,
+     "sezioni": [
+      "campo",
+      "formule",
+      "descartes",
+      "gauss",
+      "ruffini",
+      "approssimare",
+      "abel",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "teorema fondamentale dell'algebra",
+      "regola di Ruffini",
+      "regola dei segni di Cartesio",
+      "fattorizzazione e zeri",
+      "zeri di un polinomio",
+      "criterio delle radici razionali"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-a/10-lo-schema-di-ruffini-nell-avamposto-mois.md",
+     "titolo": "Lo schema di Ruffini nell'avamposto Mois",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1222,
+     "autovalutazione": 115,
+     "esercizi": 4,
+     "sezioni": [
+      "registratore",
+      "operazioni",
+      "esempio",
+      "arrotondamenti",
+      "zeri",
+      "ripetuto",
+      "controlli",
+      "tabella",
+      "storia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Mois"
+     },
+     "concetti": [
+      "regola di Ruffini",
+      "teorema del resto",
+      "zeri di un polinomio",
+      "fattorizzazione e zeri",
+      "criterio delle radici razionali"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-a/11-cinque-radici-al-faro-toto.md",
+     "titolo": "Cinque radici al faro Toto",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1193,
+     "autovalutazione": 152,
+     "esercizi": 4,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Faro Toto"
+     },
+     "concetti": [
+      "criterio delle radici razionali",
+      "regola dei segni di Cartesio",
+      "teorema fondamentale dell'algebra",
+      "fattori quadratici irriducibili",
+      "zeri di un polinomio",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-a/12-gli-ultimi-dieci-secondi-del-relitto-paver.md",
+     "titolo": "Gli ultimi dieci secondi del relitto Paver",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1188,
+     "autovalutazione": 168,
+     "esercizi": 4,
+     "sezioni": [
+      "relitto",
+      "dati",
+      "differenze",
+      "ricostruire",
+      "semplice",
+      "zero",
+      "lettura",
+      "sporca",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Relitto Paver"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "teorema del resto",
+      "regola di Ruffini",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-a/13-riaprire-la-miniera-cadu.md",
+     "titolo": "Riaprire la miniera Cadu",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1197,
+     "autovalutazione": 141,
+     "esercizi": 4,
+     "sezioni": [
+      "miniera",
+      "modello",
+      "pareggio",
+      "segni",
+      "ritmo",
+      "turno",
+      "costi",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Miniera Cadu"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "criterio delle radici razionali",
+      "regola di Ruffini",
+      "tabella dei segni",
+      "disequazioni polinomiali",
+      "molteplicità di uno zero"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-a/14-i-polinomi-della-stazione-raten.md",
+     "titolo": "I polinomi della stazione Raten",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1296,
+     "autovalutazione": 152,
+     "esercizi": 4,
+     "sezioni": [
+      "stazione",
+      "estrapolazione",
+      "periodico",
+      "runge",
+      "sensibilita",
+      "criteri",
+      "formula",
+      "doppio",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Stazione meteorologica Raten"
+     },
+     "concetti": [
+      "termine principale e comportamento lontano",
+      "zeri di un polinomio",
+      "molteplicità di uno zero",
+      "criterio delle radici razionali",
+      "teorema fondamentale dell'algebra",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-a/15-polinomi-sotto-l-arco-di-peton.md",
+     "titolo": "Polinomi sotto l'arco di Peton",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1245,
+     "autovalutazione": 141,
+     "esercizi": 4,
+     "sezioni": [
+      "arco",
+      "parabola",
+      "sasso",
+      "dieci",
+      "passerella",
+      "forma",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Arco di Peton"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "regola dei segni di Cartesio",
+      "fattorizzazione e zeri",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-a/16-i-conti-delle-serre-di-dune.md",
+     "titolo": "I conti delle serre di Dune",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1148,
+     "autovalutazione": 100,
+     "esercizi": 4,
+     "sezioni": [
+      "progetti",
+      "valore",
+      "rendimento",
+      "due",
+      "rapporto",
+      "tre",
+      "numero",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Serre di Dune"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "regola dei segni di Cartesio",
+      "disequazioni polinomiali",
+      "tabella dei segni",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-a/17-le-parole-degli-zeri.md",
+     "titolo": "Le parole degli zeri",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1128,
+     "autovalutazione": 49,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "zeri",
+      "molteplicita",
+      "razionali",
+      "criteri",
+      "frazioni",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "teorema del resto",
+      "regola di Ruffini",
+      "fattorizzazione e zeri",
+      "molteplicità di uno zero",
+      "cambiamento di segno e parità della molteplicità",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "termine principale e comportamento lontano",
+      "criterio delle radici razionali",
+      "fattori quadratici irriducibili",
+      "teorema fondamentale dell'algebra",
+      "biquadratiche e sostituzione",
+      "regola dei segni di Cartesio",
+      "tabella dei segni",
+      "disequazioni polinomiali",
+      "frazioni algebriche e dominio",
+      "cancellazioni e punti esclusi",
+      "disequazioni fratte",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-a/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 577,
+     "autovalutazione": 401,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "teorema del resto",
+      "regola di Ruffini",
+      "molteplicità di uno zero",
+      "cambiamento di segno e parità della molteplicità",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "criterio delle radici razionali",
+      "regola dei segni di Cartesio",
+      "biquadratiche e sostituzione",
+      "tabella dei segni",
+      "disequazioni polinomiali",
+      "cancellazioni e punti esclusi",
+      "disequazioni fratte"
+     ]
+    }
+   ]
+  },
   "math-c01": {
    "indice": 0,
    "titolo": "Linguaggio e ragionamento matematico",

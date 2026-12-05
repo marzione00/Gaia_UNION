@@ -2,12 +2,13 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 53 pianeti hanno i loro moduli: 954 moduli di 24 tipi, 1.179.373 parole, di cui 166.021 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 54 pianeti hanno i loro moduli: 972 moduli di 24 tipi, 1.201.502 parole, di cui 168.711 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.488 | 16% | 53 | 675 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.702 | 17% | 61 | 700 |
+| 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.129 | 12% | 81 | 705 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.124 | 15% | 59 | 660 |
 | 2. Algebra | 18 | 16 | 6 | 22.124 | 15% | 62 | 665 |
 | 3. Radicali | 18 | 16 | 6 | 22.144 | 17% | 65 | 660 |
@@ -113,6 +114,33 @@ Concetti: acidi e basi secondo Arrhenius; acidi e basi secondo Brønsted e Lowry
 | 16 | Le parole di acidi e basi | Glossario ragionato | Base | 25 | 1031 | 75 | base delle stazioni |
 | 17 | Relazione di campo sulla Polla azzurra | Relazione di campo | Approfondisci | 90 | 1069 | 184 | Avamposto Elmo |
 | 18 | Banca di problemi su acidi, basi e pH | Banca di problemi | Applica | 75 | 605 | 542 | base delle stazioni |
+
+## 12. Dagli zeri alla struttura di un polinomio
+
+*In una colonia simbiotica in riva a un porto, su un pianeta dall'aria rada e dalle giornate lunghe più di un giorno e mezzo terrestre, dove una luna oscura la stella, le aurore accendono le notti e un fiume attraversa la piana che la colonia divide con il villaggio vicino, la colonia impara a leggere un polinomio a partire dai suoi zeri: dove si annulla, quante volte, da che parte passa, e che cosa cambia quando lo si divide per un altro.* Pianeta ECHO-12, area «Algebra ed equazioni». Voci: Graziella Ingrassia, insegnante della scuola, che davanti a ogni polinomio chiede prima di tutto dove si annulla; Tiberio Sangalli, ricercatore dell'avamposto che studia l'erosione dei versanti; Orsola Zanetti, responsabile della miniera di rame e di ferro; Tamaru, incaricato dal villaggio di seguire con la colonia le misure del fiume nella piana; Ilde Vaccari, studentessa, che vuole sempre sapere se un risultato è l'unico possibile.
+
+Concetti: zeri di un polinomio; teorema del resto; regola di Ruffini; fattorizzazione e zeri; molteplicità di uno zero; cambiamento di segno e parità della molteplicità; ricostruzione di un polinomio dai suoi zeri; termine principale e comportamento lontano; criterio delle radici razionali; fattori quadratici irriducibili; teorema fondamentale dell'algebra; biquadratiche e sostituzione; regola dei segni di Cartesio; tabella dei segni; disequazioni polinomiali; frazioni algebriche e dominio; cancellazioni e punti esclusi; disequazioni fratte; grafico qualitativo di un polinomio.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il fondale del porto | Capitolo di campo | Base | 45 | 1501 | 111 | Porto Lone |
+| 02 | La piena del fiume nella piana | Capitolo di campo | Applica | 45 | 1507 | 117 | Villaggio di Enzilu |
+| 03 | Il silo della miniera Versol | Capitolo di campo | Approfondisci | 50 | 1505 | 135 | Miniera Versol |
+| 04 | Il sentiero fra i camini di Osda | Analogia guidata | Base | 30 | 1264 | 195 | Camini di Osda |
+| 05 | La vasca delle terrazze di Zada | Laboratorio rapido | Applica | 40 | 1327 | 166 | Terrazze di Zada |
+| 06 | Il raccolto fra due zeri | Stima di Fermi | Applica | 35 | 1180 | 154 | Serre di Verri |
+| 07 | Tre prove all'osservatorio Liver | Dimostrazione | Approfondisci | 40 | 1180 | 144 | Osservatorio Liver |
+| 08 | Il quaderno sotto la frana | Errore del colono | Base | 30 | 1207 | 98 | Avamposto Lone |
+| 09 | Dalle formule alla struttura | Storia di una scoperta | Base | 30 | 1264 | 151 | Campo della prima spedizione |
+| 10 | Lo schema di Ruffini nell'avamposto Mois | Biografia di uno strumento | Applica | 35 | 1222 | 115 | Avamposto Mois |
+| 11 | Cinque radici al faro Toto | Dialogo | Approfondisci | 35 | 1193 | 152 | Faro Toto |
+| 12 | Gli ultimi dieci secondi del relitto Paver | Lettura di dati | Applica | 35 | 1188 | 168 | Relitto Paver |
+| 13 | Riaprire la miniera Cadu | Caso della colonia | Approfondisci | 40 | 1197 | 141 | Miniera Cadu |
+| 14 | I polinomi della stazione Raten | Modello e limiti | Approfondisci | 35 | 1296 | 152 | Stazione meteorologica Raten |
+| 15 | Polinomi sotto l'arco di Peton | Ponte fra discipline | Applica | 35 | 1245 | 141 | Arco di Peton |
+| 16 | I conti delle serre di Dune | Scienza e società | Base | 30 | 1148 | 100 | Serre di Dune |
+| 17 | Le parole degli zeri | Glossario ragionato | Base | 25 | 1128 | 49 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 577 | 401 | base delle stazioni |
 
 ## 1. Linguaggio e ragionamento matematico
 
