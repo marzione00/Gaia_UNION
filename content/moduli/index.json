@@ -9567,6 +9567,636 @@
     }
    ]
   },
+  "math-p01": {
+   "indice": 13,
+   "titolo": "Ragionamento, conteggio e infinito",
+   "area": "Numeri e ragionamento",
+   "pianeta": "ECHO-14",
+   "colonia": "Base Casol",
+   "villaggio": "Villaggio di Lurumo",
+   "carta": {
+    "angolo": "In una colonia simbiotica su un pianeta più massiccio della Terra, con un'aria dodici volte più densa, coste battute dalle mareggiate, due lune e una stella arancione, accanto a un villaggio con cui divide la regione, la colonia impara a passare dai controlli alle dimostrazioni, a contare le forme senza elencarle e a confrontare insiemi infiniti.",
+    "filo": [
+     "La colonia Base Casol è un insediamento simbiotico: baccelli abitativi e bioreattori raccolti attorno a una sala comune, a poca distanza dal mare. Il pianeta ha una massa di 2,20 volte quella terrestre, e la gravità vale 1,30 volte quella della Terra. L'aria al suolo ha una pressione di 12,5 bar e una temperatura media di 23 gradi, tenuta alta da un forte effetto serra. Una stella arancione, più piccola del Sole, dà al pianeta un anno di 235 giorni terrestri, e un giorno dura 17,3 ore. Nel cielo girano due lune, che a volte eclissano la stella; di notte compaiono aurore, e dal mare risalgono tempeste. Nella stessa regione sorge il Villaggio di Lurumo, i cui ragazzi possono frequentare la scuola della colonia.",
+     "I moduli di questo pianeta insegnano a ragionare sugli insiemi finiti e su quelli infiniti: l'algebra booleana e il sommatore binario, il controllo esaustivo quando i casi sono pochi, il principio di induzione e l'induzione forte, le definizioni ricorsive e le torri di Hanoi con la prova che nessuna strategia fa meglio; gli invarianti e la differenza fra condizione necessaria e condizione sufficiente, l'albero delle decisioni che limita il numero di domande e la ricerca binaria; i numeri di Catalan con i cammini di Dyck, il principio di riflessione e le corrispondenze biunivoche, le serie formali che conservano i conteggi, gli insiemi numerabili, l'argomento diagonale, i numeri algebrici e quelli trascendenti, e il limite di ciò che una descrizione finita può nominare.",
+     "Alcuni moduli raccontano come l'induzione, le torri di Hanoi, i numeri di Catalan e l'argomento diagonale entrarono nella matematica, e come il contatore della miniera somma con porte logiche; altri discutono gli errori più frequenti, le vasche di travertino che si riempiono una dopo l'altra, la ricerca di una provetta contaminata fra mille, i granelli di una duna, i bit di controllo nel registro di una navetta precipitata, i container impilati in una banchina, ciò che il conteggio non sa dire, le molecole che si ripiegano senza incrociarsi e lo spoglio di una votazione in cui un candidato resta sempre in testa. Chiudono il percorso trenta voci di glossario e quindici problemi su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22164,
+   "autovalutazione": 2748,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p01/01-dieci-controlli-e-una-dimostrazione.md",
+     "titolo": "Dieci controlli e una dimostrazione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1509,
+     "autovalutazione": 75,
+     "esercizi": 3,
+     "sezioni": [
+      "valvola",
+      "esaustivo",
+      "sommatore",
+      "dieci",
+      "induzione",
+      "forte",
+      "hanoi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Base Casol"
+     },
+     "concetti": [
+      "algebra booleana",
+      "sommatore binario",
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "induzione forte",
+      "definizione ricorsiva",
+      "torri di Hanoi e ottimalità"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p01/02-i-telai-delle-serre-di-rilo.md",
+     "titolo": "I telai delle serre di Rilo",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1609,
+     "autovalutazione": 82,
+     "esercizi": 3,
+     "sezioni": [
+      "telai",
+      "triangolazioni",
+      "parentesi",
+      "cammini",
+      "ricorrenza",
+      "alberi",
+      "riflessione",
+      "serie",
+      "forme",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Rilo"
+     },
+     "concetti": [
+      "numeri di Catalan",
+      "cammini di Dyck e principio di riflessione",
+      "corrispondenza biunivoca",
+      "definizione ricorsiva",
+      "serie formali"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p01/03-il-catalogo-dell-osservatorio-vato.md",
+     "titolo": "Il catalogo dell'osservatorio Vato",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1635,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "catalogo",
+      "numerabili",
+      "frazioni",
+      "parole",
+      "diagonale",
+      "irrazionali",
+      "algebrici",
+      "descrizioni",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Vato"
+     },
+     "concetti": [
+      "insiemi numerabili",
+      "corrispondenza biunivoca",
+      "argomento diagonale",
+      "numeri algebrici e trascendenti",
+      "descrizioni finite"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p01/04-le-vasche-delle-terrazze-di-tongi.md",
+     "titolo": "Le vasche delle terrazze di Tongi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1169,
+     "autovalutazione": 89,
+     "esercizi": 3,
+     "sezioni": [
+      "vasche",
+      "induzione",
+      "rottura",
+      "forte",
+      "limiti",
+      "altrove",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Terrazze di Tongi"
+     },
+     "concetti": [
+      "principio di induzione",
+      "induzione forte",
+      "condizione necessaria e condizione sufficiente",
+      "definizione ricorsiva"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p01/05-mille-provette-all-avamposto-vaten.md",
+     "titolo": "Mille provette all'avamposto Vaten",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1232,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "coltura",
+      "limite",
+      "meta",
+      "binario",
+      "due",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Avamposto Vaten"
+     },
+     "concetti": [
+      "albero delle decisioni e limite inferiore",
+      "ricerca binaria e ordine di grandezza del costo",
+      "sommatore binario",
+      "condizione necessaria e condizione sufficiente"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p01/06-i-granelli-delle-barcane-di-saqua.md",
+     "titolo": "I granelli delle barcane di Saqua",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1173,
+     "autovalutazione": 106,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "volume",
+      "granelli",
+      "domande",
+      "coordinate",
+      "cifre",
+      "hanoi",
+      "catalan",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Barcane di Saqua"
+     },
+     "concetti": [
+      "albero delle decisioni e limite inferiore",
+      "ricerca binaria e ordine di grandezza del costo",
+      "torri di Hanoi e ottimalità",
+      "numeri di Catalan"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p01/07-tre-prove-fra-le-stromatoliti-di-ulcor.md",
+     "titolo": "Tre prove fra le stromatoliti di Ulcor",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1236,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "riva",
+      "hanoi",
+      "albero",
+      "invariante",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Stromatoliti di Ulcor"
+     },
+     "concetti": [
+      "torri di Hanoi e ottimalità",
+      "principio di induzione",
+      "induzione forte",
+      "albero delle decisioni e limite inferiore",
+      "invariante",
+      "condizione necessaria e condizione sufficiente"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p01/08-la-bacheca-dell-avamposto-verva.md",
+     "titolo": "La bacheca dell'avamposto Verva",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1061,
+     "autovalutazione": 106,
+     "esercizi": 3,
+     "sezioni": [
+      "bacheca",
+      "cerchi",
+      "inizio",
+      "salta",
+      "vincolo",
+      "fitte",
+      "garanzia",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Verva"
+     },
+     "concetti": [
+      "principio di induzione",
+      "controllo esaustivo su un dominio finito",
+      "numeri di Catalan",
+      "insiemi numerabili",
+      "invariante",
+      "condizione necessaria e condizione sufficiente"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p01/09-dai-dispari-di-maurolico-agli-infiniti-di-cantor.md",
+     "titolo": "Dai dispari di Maurolico agli infiniti di Cantor",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1089,
+     "autovalutazione": 91,
+     "esercizi": 3,
+     "sezioni": [
+      "campioni",
+      "maurolico",
+      "lucas",
+      "euler",
+      "cantor",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "principio di induzione",
+      "torri di Hanoi e ottimalità",
+      "numeri di Catalan",
+      "insiemi numerabili",
+      "argomento diagonale",
+      "numeri algebrici e trascendenti"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p01/10-il-contatore-della-miniera-ismo.md",
+     "titolo": "Il contatore della miniera Ismo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1109,
+     "autovalutazione": 111,
+     "esercizi": 3,
+     "sezioni": [
+      "contatore",
+      "registro",
+      "riporto",
+      "traboccamento",
+      "esaustivo",
+      "induzione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Ismo"
+     },
+     "concetti": [
+      "sommatore binario",
+      "algebra booleana",
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "invariante"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p01/11-un-albergo-infinito-all-avamposto-maris.md",
+     "titolo": "Un albergo infinito all'avamposto Maris",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1170,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Avamposto Maris"
+     },
+     "concetti": [
+      "insiemi numerabili",
+      "corrispondenza biunivoca",
+      "argomento diagonale",
+      "descrizioni finite",
+      "numeri algebrici e trascendenti"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p01/12-i-bit-di-controllo-del-relitto-mois.md",
+     "titolo": "I bit di controllo del relitto Mois",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1134,
+     "autovalutazione": 120,
+     "esercizi": 3,
+     "sezioni": [
+      "memoria",
+      "dati",
+      "parita",
+      "correggere",
+      "doppio",
+      "discesa",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Relitto Mois"
+     },
+     "concetti": [
+      "algebra booleana",
+      "invariante",
+      "condizione necessaria e condizione sufficiente",
+      "controllo esaustivo su un dominio finito"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p01/13-i-container-della-miniera-marse.md",
+     "titolo": "I container della miniera Marse",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1326,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "tre",
+      "parentesi",
+      "impossibili",
+      "scelta",
+      "molti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Miniera Marse"
+     },
+     "concetti": [
+      "numeri di Catalan",
+      "corrispondenza biunivoca",
+      "cammini di Dyck e principio di riflessione",
+      "condizione necessaria e condizione sufficiente",
+      "controllo esaustivo su un dominio finito"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p01/14-sei-limiti-alla-stazione-capa.md",
+     "titolo": "Sei limiti alla stazione Capa",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1133,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "esaustivo",
+      "scoprire",
+      "costanti",
+      "serie",
+      "esistenza",
+      "invariante",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Capa"
+     },
+     "concetti": [
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "ricerca binaria e ordine di grandezza del costo",
+      "serie formali",
+      "numeri algebrici e trascendenti",
+      "invariante",
+      "condizione necessaria e condizione sufficiente"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p01/15-le-molecole-della-sorgente-tonsa.md",
+     "titolo": "Le molecole della sorgente Tonsa",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1193,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "anelli",
+      "catena",
+      "parentesi",
+      "scomposizione",
+      "chimica",
+      "caldo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Sorgente Tonsa"
+     },
+     "concetti": [
+      "numeri di Catalan",
+      "corrispondenza biunivoca",
+      "definizione ricorsiva",
+      "cammini di Dyck e principio di riflessione",
+      "serie formali"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p01/16-lo-spoglio-delle-serre-di-liora.md",
+     "titolo": "Lo spoglio delle serre di Liora",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1097,
+     "autovalutazione": 133,
+     "esercizi": 3,
+     "sezioni": [
+      "spoglio",
+      "probabilita",
+      "illusione",
+      "controllo-pubblico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Liora"
+     },
+     "concetti": [
+      "cammini di Dyck e principio di riflessione",
+      "corrispondenza biunivoca",
+      "controllo esaustivo su un dominio finito",
+      "numeri di Catalan"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p01/17-le-parole-del-ragionamento.md",
+     "titolo": "Le parole del ragionamento",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1420,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "logica",
+      "induzione",
+      "invarianti",
+      "contare",
+      "infinito",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "algebra booleana",
+      "sommatore binario",
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "induzione forte",
+      "definizione ricorsiva",
+      "invariante",
+      "condizione necessaria e condizione sufficiente",
+      "albero delle decisioni e limite inferiore",
+      "numeri di Catalan",
+      "cammini di Dyck e principio di riflessione",
+      "corrispondenza biunivoca",
+      "serie formali",
+      "insiemi numerabili",
+      "argomento diagonale",
+      "numeri algebrici e trascendenti"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p01/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 869,
+     "autovalutazione": 711,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "algebra booleana",
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "induzione forte",
+      "torri di Hanoi e ottimalità",
+      "invariante",
+      "albero delle decisioni e limite inferiore",
+      "numeri di Catalan",
+      "cammini di Dyck e principio di riflessione",
+      "serie formali",
+      "insiemi numerabili",
+      "argomento diagonale"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",

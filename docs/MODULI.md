@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 55 pianeti hanno i loro moduli: 990 moduli di 24 tipi, 1.223.613 parole, di cui 171.511 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 56 pianeti hanno i loro moduli: 1008 moduli di 24 tipi, 1.245.777 parole, di cui 174.259 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -21,6 +21,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 9. Trigonometria | 18 | 16 | 6 | 22.119 | 12% | 83 | 705 |
 | 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.156 | 14% | 68 | 705 |
 | 11. Geometria elementare | 18 | 16 | 6 | 22.196 | 13% | 69 | 705 |
+| 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.164 | 12% | 65 | 710 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -466,6 +467,33 @@ Concetti: rette parallele e trasversali; somma degli angoli di un triangolo; dis
 | 16 | Dividere il pavimento delle serre di Lilo | Scienza e società | Base | 30 | 1202 | 156 | Serre di Lilo |
 | 17 | Le parole delle figure | Glossario ragionato | Base | 25 | 1340 | 54 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 842 | 647 | base delle stazioni |
+
+## 14. Ragionamento, conteggio e infinito
+
+*In una colonia simbiotica su un pianeta più massiccio della Terra, con un'aria dodici volte più densa, coste battute dalle mareggiate, due lune e una stella arancione, accanto a un villaggio con cui divide la regione, la colonia impara a passare dai controlli alle dimostrazioni, a contare le forme senza elencarle e a confrontare insiemi infiniti.* Pianeta ECHO-14, area «Numeri e ragionamento». Voci: Cesira Bellincioni, insegnante della scuola, che davanti a ogni verifica chiede se si tratti di un controllo o di una dimostrazione; Nazzareno Pagliarani, tecnico che cura i circuiti di controllo dei bioreattori e l'archivio della colonia; Adelmo Sabbatini, ricercatore dell'avamposto che studia gli organismi capaci di tollerare il sale; Elvira Montanaro, responsabile della miniera che estrae minerale dai fondali costieri; Taoni, studentessa che viene dal villaggio e frequenta la scuola della colonia, e che prima di accettare una regola chiede quanti casi siano stati provati.
+
+Concetti: algebra booleana; sommatore binario; controllo esaustivo su un dominio finito; principio di induzione; induzione forte; definizione ricorsiva; torri di Hanoi e ottimalità; invariante; condizione necessaria e condizione sufficiente; albero delle decisioni e limite inferiore; ricerca binaria e ordine di grandezza del costo; numeri di Catalan; cammini di Dyck e principio di riflessione; corrispondenza biunivoca; serie formali; insiemi numerabili; argomento diagonale; numeri algebrici e trascendenti; descrizioni finite.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Dieci controlli e una dimostrazione | Capitolo di campo | Base | 45 | 1509 | 75 | Base Casol |
+| 02 | I telai delle serre di Rilo | Capitolo di campo | Applica | 50 | 1609 | 82 | Serre di Rilo |
+| 03 | Il catalogo dell'osservatorio Vato | Capitolo di campo | Approfondisci | 50 | 1635 | 161 | Osservatorio Vato |
+| 04 | Le vasche delle terrazze di Tongi | Analogia guidata | Base | 30 | 1169 | 89 | Terrazze di Tongi |
+| 05 | Mille provette all'avamposto Vaten | Laboratorio rapido | Applica | 40 | 1232 | 125 | Avamposto Vaten |
+| 06 | I granelli delle barcane di Saqua | Stima di Fermi | Applica | 35 | 1173 | 106 | Barcane di Saqua |
+| 07 | Tre prove fra le stromatoliti di Ulcor | Dimostrazione | Approfondisci | 40 | 1236 | 219 | Stromatoliti di Ulcor |
+| 08 | La bacheca dell'avamposto Verva | Errore del colono | Base | 30 | 1061 | 106 | Avamposto Verva |
+| 09 | Dai dispari di Maurolico agli infiniti di Cantor | Storia di una scoperta | Base | 30 | 1089 | 91 | Campo della prima spedizione |
+| 10 | Il contatore della miniera Ismo | Biografia di uno strumento | Applica | 35 | 1109 | 111 | Miniera Ismo |
+| 11 | Un albergo infinito all'avamposto Maris | Dialogo | Approfondisci | 35 | 1170 | 147 | Avamposto Maris |
+| 12 | I bit di controllo del relitto Mois | Lettura di dati | Applica | 35 | 1134 | 120 | Relitto Mois |
+| 13 | I container della miniera Marse | Caso della colonia | Approfondisci | 40 | 1326 | 109 | Miniera Marse |
+| 14 | Sei limiti alla stazione Capa | Modello e limiti | Approfondisci | 35 | 1133 | 128 | Stazione meteorologica Capa |
+| 15 | Le molecole della sorgente Tonsa | Ponte fra discipline | Applica | 35 | 1193 | 135 | Sorgente Tonsa |
+| 16 | Lo spoglio delle serre di Liora | Scienza e società | Base | 30 | 1097 | 133 | Serre di Liora |
+| 17 | Le parole del ragionamento | Glossario ragionato | Base | 25 | 1420 | 100 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 869 | 711 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 
