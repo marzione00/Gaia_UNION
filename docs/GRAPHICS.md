@@ -341,6 +341,13 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - I calcoli delle intestazioni usano le stesse variabili dei lotti precedenti. Le unità da `physics-36` a `physics-40` condividono la stessa stella, e i moduli ne ricavano la massa con la terza legge di Keplero, `a^3/(year/365.25)^2`, e confrontano le velocità orbitali dei cinque pianeti, `2*pi*a*1.496e11/(year*86400)/1000`. Per la colonna d'aria e l'energia persa dai muoni i moduli usano `pPa/g/10` in grammi per centimetro quadrato, e per la densità dell'aria al suolo `pPa*0.029/(8.314*T)`.
 - `tests/moduli.test.mjs` controlla i quarantatré pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi.
 
+## Moduli di matematica, primo lotto (1.88.0)
+
+- Otto unità di matematica, da `math-c01` a `math-c05` e da `math-c07` a `math-c09`, hanno la loro cartella in `content/moduli/` con `carta.md` e 18 moduli ciascuna; `math-c06` era il pianeta pilota della 1.82.0. Il codice dei moduli e della vista è quello della 1.83.0, e l'indice `content/moduli/index.json` e `docs/MODULI.md` sono rigenerati da `node scripts/moduli.mjs`.
+- I calcoli delle intestazioni usano le variabili dei lotti precedenti, fra cui `dayH` per la durata del giorno, `Rstar` e `Mstar` per la stella e `MRel` per la massa del pianeta in masse terrestri. I nomi dei calcoli non possono coincidere con quelli delle variabili del pianeta, e `scripts/moduli.mjs` rifiuta, per esempio, un calcolo chiamato `Tc`.
+- Nei pianeti con un villaggio i moduli usano soltanto nomi individuali di fantasia e luoghi diversi dai campi stagionali e dalle rovine del popolo nativo.
+- `tests/moduli.test.mjs` controlla i cinquantuno pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:
