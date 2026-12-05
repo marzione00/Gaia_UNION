@@ -2,13 +2,14 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 44 pianeti hanno i loro moduli: 792 moduli di 24 tipi, 980.027 parole, di cui 137.855 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 45 pianeti hanno i loro moduli: 810 moduli di 24 tipi, 1.002.151 parole, di cui 141.250 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.488 | 16% | 53 | 675 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.702 | 17% | 61 | 700 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.124 | 15% | 59 | 660 |
+| 2. Algebra | 18 | 16 | 6 | 22.124 | 15% | 62 | 665 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
@@ -131,6 +132,33 @@ Concetti: insiemi numerici; frazioni e operazioni; ordine delle operazioni; insi
 | 16 | L'assemblea delle tensioni | Scienza e società | Base | 25 | 1197 | 125 | Avamposto Duca |
 | 17 | Le parole del ragionamento | Glossario ragionato | Base | 25 | 912 | 101 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 774 | 590 | base delle stazioni |
+
+## 2. Algebra
+
+*In un porto costruito su un atollo, dove ogni pontile, vasca e serbatoio è fatto di moduli che si sommano e si moltiplicano, la colonia scopre che la stessa quantità può essere scritta in forme diverse e che ogni forma mostra qualcosa che le altre nascondono.* Pianeta ECHO-02, area «Algebra ed equazioni». Voci: Ermanno Castelvetro, ingegnere del porto, che progetta pontili e serbatoi e controlla ogni formula sviluppandola; Ludovica Braghieri, insegnante della scuola, che preferisce le dimostrazioni alle ricette; Bianca Santamaria, biologa dell'avamposto di ricerca sulle isole; Gianmaria Tavernari, magazziniere, che fa i conti delle scorte con carta e matita; Lucilla Arcangeli, studentessa, che vuole sempre sapere perché una regola funziona.
+
+Concetti: monomi e grado; monomi simili e riduzione; polinomi e grado; operazioni fra monomi e polinomi; MCD e mcm di monomi; proprietà distributiva; prodotti notevoli; triangolo di Tartaglia e potenze di un binomio; raccoglimento totale e parziale; scomposizione con i prodotti notevoli; trinomio di secondo grado; divisione fra polinomi; teorema del resto; regola di Ruffini; radici razionali di un polinomio; frazioni algebriche e dominio; operazioni fra frazioni algebriche; zeri e molteplicità; legge di annullamento del prodotto; identità e verifica per sviluppo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | I moduli del pontile | Capitolo di campo | Base | 45 | 1704 | 121 | Porto Arcaora |
+| 02 | La distributività fa i conti | Capitolo di campo | Applica | 45 | 1513 | 72 | Stazione meteorologica Paar |
+| 03 | Scomporre per trovare gli zeri | Capitolo di campo | Approfondisci | 50 | 1714 | 91 | Sorgente Rinmi |
+| 04 | Tessere nell'aiuola | Analogia guidata | Base | 25 | 1278 | 209 | Serre di Tento |
+| 05 | La tabella di Ruffini | Laboratorio rapido | Applica | 30 | 1018 | 195 | Faro Solpa |
+| 06 | Il volume delle vasche | Esempio svolto | Applica | 35 | 1107 | 145 | Terrazze di Bequa |
+| 07 | Perché il resto è P di a | Dimostrazione | Approfondisci | 40 | 1171 | 121 | Miniera Vaar |
+| 08 | I conti delle Serre di Arver | Errore del colono | Base | 30 | 1047 | 161 | Serre di Arver |
+| 09 | Dalle parole alle lettere | Storia di una scoperta | Base | 30 | 1249 | 197 | Campo della prima spedizione |
+| 10 | La macchina delle differenze | Biografia di uno strumento | Applica | 30 | 1255 | 208 | Sonda Oraar |
+| 11 | Tre forme per una buca | Dialogo | Approfondisci | 30 | 1317 | 202 | Relitto Dumar |
+| 12 | Il profilo dell'arco | Lettura di dati | Applica | 30 | 1132 | 193 | Arco di Lernor |
+| 13 | Vassoi dalla miniera chiusa | Caso della colonia | Approfondisci | 40 | 1143 | 214 | Miniera Veris |
+| 14 | Dove i polinomi si fermano | Modello e limiti | Approfondisci | 35 | 1222 | 215 | Avamposto Marca |
+| 15 | Tre punti bastano | Ponte fra discipline | Applica | 30 | 1497 | 215 | Masso di Peler |
+| 16 | Una formula per dividere la spesa | Scienza e società | Base | 25 | 1161 | 176 | Avamposto Lolo |
+| 17 | Le parole dell'algebra | Glossario ragionato | Base | 25 | 919 | 120 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 677 | 540 | base delle stazioni |
 
 ## 6. Esponenziali e logaritmi
 

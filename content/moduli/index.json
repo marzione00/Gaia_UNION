@@ -1847,6 +1847,636 @@
     }
    ]
   },
+  "math-c02": {
+   "indice": 1,
+   "titolo": "Algebra",
+   "area": "Algebra ed equazioni",
+   "pianeta": "ECHO-02",
+   "colonia": "Porto Arcaora",
+   "villaggio": "Villaggio di Shanomo",
+   "carta": {
+    "angolo": "In un porto costruito su un atollo, dove ogni pontile, vasca e serbatoio è fatto di moduli che si sommano e si moltiplicano, la colonia scopre che la stessa quantità può essere scritta in forme diverse e che ogni forma mostra qualcosa che le altre nascondono.",
+    "filo": [
+     "La colonia Porto Arcaora sorge su un atollo di un pianeta oceanico, dove l'aria ha una pressione di circa 11,6 bar e il suolo arriva in media a 29 gradi. Le tempeste spazzano la laguna, il giorno dura circa 50 ore terrestri e un anno più di tre anni terrestri. Pontili, vasche e magazzini del porto sono costruiti con moduli standard, e ogni progetto comincia con un'espressione che ne descrive l'area o il volume.",
+     "I moduli di questo pianeta insegnano l'algebra dei polinomi: monomi e polinomi, i prodotti che la proprietà distributiva genera e i prodotti notevoli, la scomposizione che li legge al contrario, la divisione con il suo resto, il teorema e la regola di Ruffini, le frazioni algebriche con il loro dominio, gli zeri e la loro molteplicità. Il filo che li lega è un'idea sola: un'espressione può essere riscritta in molte forme equivalenti, e la forma giusta dipende dalla domanda.",
+     "Alcuni moduli raccontano la storia dell'algebra, da al-Khwarizmi a Descartes, e quella della macchina con cui Charles Babbage voleva calcolare tavole di polinomi; altri discutono errori di calcolo, il profilo di un arco di roccia, i serbatoi di una miniera chiusa e la divisione equa di una spesa con il villaggio vicino. L'ultimo modulo raccoglie quindici problemi su tre livelli."
+    ]
+   },
+   "parole": 22124,
+   "autovalutazione": 3395,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c02/01-i-moduli-del-pontile.md",
+     "titolo": "I moduli del pontile",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1704,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "porto",
+      "monomi",
+      "simili",
+      "polinomi",
+      "somme",
+      "operazioni",
+      "mcd",
+      "tradurre",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Arcaora"
+     },
+     "concetti": [
+      "monomi e grado",
+      "monomi simili e riduzione",
+      "polinomi e grado",
+      "operazioni fra monomi e polinomi",
+      "MCD e mcm di monomi"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c02/02-la-distributivita-fa-i-conti.md",
+     "titolo": "La distributività fa i conti",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1513,
+     "autovalutazione": 72,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "distributiva",
+      "quadrato",
+      "differenza",
+      "travestiti",
+      "cubo",
+      "cornice",
+      "verifica",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Stazione meteorologica Paar"
+     },
+     "concetti": [
+      "proprietà distributiva",
+      "operazioni fra monomi e polinomi",
+      "prodotti notevoli",
+      "triangolo di Tartaglia e potenze di un binomio",
+      "identità e verifica per sviluppo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c02/03-scomporre-per-trovare-gli-zeri.md",
+     "titolo": "Scomporre per trovare gli zeri",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1714,
+     "autovalutazione": 91,
+     "esercizi": 3,
+     "sezioni": [
+      "sorgente",
+      "annullamento",
+      "raccoglimento",
+      "notevoli",
+      "trinomio",
+      "due",
+      "numeri",
+      "segno",
+      "molteplicita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Sorgente Rinmi"
+     },
+     "concetti": [
+      "raccoglimento totale e parziale",
+      "scomposizione con i prodotti notevoli",
+      "trinomio di secondo grado",
+      "legge di annullamento del prodotto",
+      "zeri e molteplicità"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c02/04-tessere-nell-aiuola.md",
+     "titolo": "Tessere nell'aiuola",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1278,
+     "autovalutazione": 209,
+     "esercizi": 3,
+     "sezioni": [
+      "aiuole",
+      "funziona",
+      "limiti",
+      "lavagna",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Serre di Tento"
+     },
+     "concetti": [
+      "proprietà distributiva",
+      "trinomio di secondo grado",
+      "raccoglimento totale e parziale",
+      "identità e verifica per sviluppo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c02/05-la-tabella-di-ruffini.md",
+     "titolo": "La tabella di Ruffini",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1018,
+     "autovalutazione": 195,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "horner",
+      "divisione",
+      "zeri",
+      "divisori",
+      "risultato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Faro Solpa"
+     },
+     "concetti": [
+      "regola di Ruffini",
+      "teorema del resto",
+      "radici razionali di un polinomio",
+      "divisione fra polinomi"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c02/06-il-volume-delle-vasche.md",
+     "titolo": "Il volume delle vasche",
+     "tipo": "esempio",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1107,
+     "autovalutazione": 145,
+     "esercizi": 2,
+     "sezioni": [
+      "vasche",
+      "polinomio",
+      "valutare",
+      "inverso",
+      "pareti",
+      "errore",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Terrazze di Bequa"
+     },
+     "concetti": [
+      "polinomi e grado",
+      "operazioni fra monomi e polinomi",
+      "regola di Ruffini",
+      "radici razionali di un polinomio",
+      "identità e verifica per sviluppo"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c02/07-perche-il-resto-e-p-di-a.md",
+     "titolo": "Perché il resto è P di a",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1171,
+     "autovalutazione": 121,
+     "esercizi": 2,
+     "sezioni": [
+      "bilancia",
+      "divisione",
+      "resto",
+      "ruffini",
+      "razionali",
+      "nzeri",
+      "principio",
+      "cifre",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Vaar"
+     },
+     "concetti": [
+      "teorema del resto",
+      "divisione fra polinomi",
+      "radici razionali di un polinomio",
+      "zeri e molteplicità",
+      "identità e verifica per sviluppo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c02/08-i-conti-delle-serre-di-arver.md",
+     "titolo": "I conti delle Serre di Arver",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1047,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "quaderno",
+      "quadrato",
+      "addendi",
+      "dominio",
+      "segno",
+      "esponenti",
+      "origine",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Arver"
+     },
+     "concetti": [
+      "prodotti notevoli",
+      "frazioni algebriche e dominio",
+      "operazioni fra frazioni algebriche",
+      "operazioni fra monomi e polinomi",
+      "legge di annullamento del prodotto"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c02/09-dalle-parole-alle-lettere.md",
+     "titolo": "Dalle parole alle lettere",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1249,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "parole",
+      "khwarizmi",
+      "zero",
+      "europa",
+      "lettere",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "polinomi e grado",
+      "trinomio di secondo grado",
+      "proprietà distributiva",
+      "identità e verifica per sviluppo"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c02/10-la-macchina-delle-differenze.md",
+     "titolo": "La macchina delle differenze",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1255,
+     "autovalutazione": 208,
+     "esercizi": 2,
+     "sezioni": [
+      "tabella",
+      "differenze",
+      "controllo-tabella",
+      "somme",
+      "babbage",
+      "londra",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Sonda Oraar"
+     },
+     "concetti": [
+      "polinomi e grado",
+      "operazioni fra monomi e polinomi",
+      "identità e verifica per sviluppo"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c02/11-tre-forme-per-una-buca.md",
+     "titolo": "Tre forme per una buca",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 30,
+     "parole": 1317,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "materiale",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Relitto Dumar"
+     },
+     "concetti": [
+      "trinomio di secondo grado",
+      "prodotti notevoli",
+      "zeri e molteplicità",
+      "identità e verifica per sviluppo",
+      "frazioni algebriche e dominio"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c02/12-il-profilo-dell-arco.md",
+     "titolo": "Il profilo dell'arco",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1132,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "tabella",
+      "differenze",
+      "formula",
+      "confronto",
+      "meglio",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arco di Lernor"
+     },
+     "concetti": [
+      "polinomi e grado",
+      "zeri e molteplicità",
+      "trinomio di secondo grado",
+      "identità e verifica per sviluppo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c02/13-vassoi-dalla-miniera-chiusa.md",
+     "titolo": "Vassoi dalla miniera chiusa",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1143,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "lamiere",
+      "modello",
+      "massimo",
+      "cento",
+      "scelta",
+      "rettangolari",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Miniera Veris"
+     },
+     "concetti": [
+      "polinomi e grado",
+      "regola di Ruffini",
+      "radici razionali di un polinomio",
+      "zeri e molteplicità",
+      "trinomio di secondo grado"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c02/14-dove-i-polinomi-si-fermano.md",
+     "titolo": "Dove i polinomi si fermano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1222,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "abel",
+      "reali",
+      "runge",
+      "wilkinson",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Marca"
+     },
+     "concetti": [
+      "polinomi e grado",
+      "zeri e molteplicità",
+      "radici razionali di un polinomio",
+      "identità e verifica per sviluppo"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c02/15-tre-punti-bastano.md",
+     "titolo": "Tre punti bastano",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1497,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "masso",
+      "codici",
+      "esempio",
+      "segreti",
+      "bezier",
+      "piedistallo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Masso di Peler"
+     },
+     "concetti": [
+      "polinomi e grado",
+      "identità e verifica per sviluppo",
+      "operazioni fra monomi e polinomi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c02/16-una-formula-per-dividere-la-spesa.md",
+     "titolo": "Una formula per dividere la spesa",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1161,
+     "autovalutazione": 176,
+     "esercizi": 3,
+     "sezioni": [
+      "antenna",
+      "costo",
+      "proposte",
+      "confronto",
+      "formula",
+      "arrotondamenti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Avamposto Lolo"
+     },
+     "concetti": [
+      "polinomi e grado",
+      "raccoglimento totale e parziale",
+      "frazioni algebriche e dominio",
+      "operazioni fra frazioni algebriche"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c02/17-le-parole-dell-algebra.md",
+     "titolo": "Le parole dell'algebra",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 919,
+     "autovalutazione": 120,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "pezzi",
+      "prodotti",
+      "scomposizione",
+      "divisione",
+      "frazioni",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "monomi e grado",
+      "monomi simili e riduzione",
+      "polinomi e grado",
+      "operazioni fra monomi e polinomi",
+      "MCD e mcm di monomi",
+      "proprietà distributiva",
+      "prodotti notevoli",
+      "triangolo di Tartaglia e potenze di un binomio",
+      "raccoglimento totale e parziale",
+      "scomposizione con i prodotti notevoli",
+      "trinomio di secondo grado",
+      "divisione fra polinomi",
+      "teorema del resto",
+      "regola di Ruffini",
+      "radici razionali di un polinomio",
+      "frazioni algebriche e dominio",
+      "operazioni fra frazioni algebriche",
+      "zeri e molteplicità",
+      "legge di annullamento del prodotto",
+      "identità e verifica per sviluppo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c02/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 677,
+     "autovalutazione": 540,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "monomi e grado",
+      "monomi simili e riduzione",
+      "polinomi e grado",
+      "operazioni fra monomi e polinomi",
+      "proprietà distributiva",
+      "prodotti notevoli",
+      "raccoglimento totale e parziale",
+      "scomposizione con i prodotti notevoli",
+      "trinomio di secondo grado",
+      "divisione fra polinomi",
+      "teorema del resto",
+      "regola di Ruffini",
+      "radici razionali di un polinomio",
+      "frazioni algebriche e dominio",
+      "operazioni fra frazioni algebriche",
+      "zeri e molteplicità",
+      "legge di annullamento del prodotto",
+      "identità e verifica per sviluppo"
+     ]
+    }
+   ]
+  },
   "math-c06": {
    "indice": 5,
    "titolo": "Esponenziali e logaritmi",
