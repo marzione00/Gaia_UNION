@@ -2,12 +2,13 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 43 pianeti hanno i loro moduli: 774 moduli di 24 tipi, 957.903 parole, di cui 134.576 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 44 pianeti hanno i loro moduli: 792 moduli di 24 tipi, 980.027 parole, di cui 137.855 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.488 | 16% | 53 | 675 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.702 | 17% | 61 | 700 |
+| 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.124 | 15% | 59 | 660 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
@@ -103,6 +104,33 @@ Concetti: acidi e basi secondo Arrhenius; acidi e basi secondo Brønsted e Lowry
 | 16 | Le parole di acidi e basi | Glossario ragionato | Base | 25 | 1031 | 75 | base delle stazioni |
 | 17 | Relazione di campo sulla Polla azzurra | Relazione di campo | Approfondisci | 90 | 1069 | 184 | Avamposto Elmo |
 | 18 | Banca di problemi su acidi, basi e pH | Banca di problemi | Applica | 75 | 605 | 542 | base delle stazioni |
+
+## 1. Linguaggio e ragionamento matematico
+
+*Su un pianeta glaciale dall'aria rarefatta, dove le stazioni automatiche mandano ogni giorno numeri e allarmi, la colonia impara a distinguere ciò che è vero sempre da ciò che è vero soltanto a volte.* Pianeta ECHO-01, area «Numeri e ragionamento». Voci: Ginevra Altobelli, che dirige la sala radio della colonia e controlla ogni messaggio prima di inoltrarlo; Matilde Ferrabosco, insegnante della scuola, che usa i bollettini come materiale per le lezioni; Severina Locatelli, responsabile delle scorte, che ragiona per percentuali; Tobia Venturelli, glaciologo dell'avamposto di ricerca, abituato a dedurre il passato dalle tracce; Dario Pescarolo, studente, che fa le domande più scomode.
+
+Concetti: insiemi numerici; frazioni e operazioni; ordine delle operazioni; insiemi e intervalli; unione, intersezione e differenza; proposizioni ed enunciati aperti; connettivi e tavole di verità; implicazione e doppia implicazione; inversa e contronominale; condizioni necessarie e sufficienti; quantificatori; negazione con quantificatori; controesempio; dimostrazione diretta; dimostrazione per assurdo; espressioni e dominio; trasformazioni equivalenti; funzione come dipendenza; unità di misura e analisi dimensionale; approssimazione ed errore; percentuali e variazioni successive.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il bollettino del mattino | Capitolo di campo | Base | 45 | 1601 | 175 | Borgo Elne |
+| 02 | Le regole della stazione | Capitolo di campo | Applica | 45 | 1541 | 254 | Stazione meteorologica Solten |
+| 03 | Ogni canale e qualche canale | Capitolo di campo | Approfondisci | 50 | 1516 | 144 | Ragni di Fenton |
+| 04 | Recinti nelle serre | Analogia guidata | Base | 25 | 1239 | 136 | Serre di Verri |
+| 05 | Due sensori su tre | Laboratorio rapido | Applica | 30 | 1089 | 166 | Avamposto Mosol |
+| 06 | Quanta acqua nei penitenti | Stima di Fermi | Applica | 30 | 1450 | 215 | Penitenti di Zaza |
+| 07 | Tre dimostrazioni sotto la cupola | Dimostrazione | Approfondisci | 40 | 1203 | 147 | Osservatorio Tenmo |
+| 08 | Il registro delle serre chiuse | Errore del colono | Base | 30 | 1196 | 146 | Serre di Vadu |
+| 09 | Dal sillogismo al relè | Storia di una scoperta | Base | 30 | 1183 | 86 | Campo della prima spedizione |
+| 10 | La vita del metro | Biografia di uno strumento | Applica | 30 | 1263 | 154 | Faro Cava |
+| 11 | Che cosa dice il rapporto | Dialogo | Approfondisci | 30 | 1211 | 140 | Relitto Semo |
+| 12 | Il registro della discesa | Lettura di dati | Applica | 30 | 1082 | 154 | Sonda Rili |
+| 13 | Le scorte d'inverno | Caso della colonia | Approfondisci | 40 | 1191 | 197 | Miniera Marse |
+| 14 | Dove il vero e il falso non bastano | Modello e limiti | Approfondisci | 35 | 1303 | 188 | Avamposto Nelo |
+| 15 | Il masso che testimonia | Ponte fra discipline | Applica | 30 | 1173 | 161 | Masso di Tonbe |
+| 16 | L'assemblea delle tensioni | Scienza e società | Base | 25 | 1197 | 125 | Avamposto Duca |
+| 17 | Le parole del ragionamento | Glossario ragionato | Base | 25 | 912 | 101 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 774 | 590 | base delle stazioni |
 
 ## 6. Esponenziali e logaritmi
 

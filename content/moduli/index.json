@@ -1226,6 +1226,627 @@
     }
    ]
   },
+  "math-c01": {
+   "indice": 0,
+   "titolo": "Linguaggio e ragionamento matematico",
+   "area": "Numeri e ragionamento",
+   "pianeta": "ECHO-01",
+   "colonia": "Borgo Elne",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta glaciale dall'aria rarefatta, dove le stazioni automatiche mandano ogni giorno numeri e allarmi, la colonia impara a distinguere ciò che è vero sempre da ciò che è vero soltanto a volte.",
+    "filo": [
+     "La colonia Borgo Elne sorge su un pianeta coperto di ghiacciai, dove l'aria, fatta soprattutto di anidride carbonica, ha una pressione di circa 10 827 pascal e il suolo arriva in media a −46 gradi. Le stazioni automatiche della zona mandano ogni giorno bollettini e allarmi, i geyser freddi eruttano a intervalli irregolari, e la sala radio deve decidere ogni mattina quali messaggi sono affidabili.",
+     "I moduli di questo pianeta insegnano il linguaggio con cui la matematica scrive e controlla le proprie affermazioni: gli insiemi di numeri e gli intervalli, le proposizioni e i connettivi, l'implicazione e la sua contronominale, i quantificatori e le loro negazioni, il controesempio e la dimostrazione. Accanto alla logica stanno gli strumenti che rendono affidabile un calcolo: il dominio di un'espressione, le trasformazioni che conservano le soluzioni, le unità di misura, l'approssimazione e le percentuali.",
+     "Alcuni moduli raccontano la storia della logica, da Aristotele a Boole e Shannon, e quella del metro; altri discutono un incidente, un errore di ragionamento, le scorte d'inverno e un masso in bilico che testimonia l'assenza di grandi terremoti. Quindici problemi su tre livelli, nell'ultimo modulo, mettono alla prova l'intero percorso."
+    ]
+   },
+   "parole": 22124,
+   "autovalutazione": 3279,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c01/01-il-bollettino-del-mattino.md",
+     "titolo": "Il bollettino del mattino",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1601,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "sala",
+      "insiemi",
+      "frazioni",
+      "ordine",
+      "intervalli",
+      "operazioni",
+      "scelta",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Elne"
+     },
+     "concetti": [
+      "insiemi numerici",
+      "frazioni e operazioni",
+      "ordine delle operazioni",
+      "insiemi e intervalli",
+      "unione, intersezione e differenza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c01/02-le-regole-della-stazione.md",
+     "titolo": "Le regole della stazione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1541,
+     "autovalutazione": 254,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "proposizioni",
+      "connettivi",
+      "implicazione",
+      "contronominale",
+      "condizioni",
+      "solose",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Stazione meteorologica Solten"
+     },
+     "concetti": [
+      "proposizioni ed enunciati aperti",
+      "connettivi e tavole di verità",
+      "implicazione e doppia implicazione",
+      "inversa e contronominale",
+      "condizioni necessarie e sufficienti"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c01/03-ogni-canale-e-qualche-canale.md",
+     "titolo": "Ogni canale e qualche canale",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1516,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "ragni",
+      "quantificatori",
+      "negazione",
+      "ordine",
+      "dominio",
+      "controesempio",
+      "dimostrazione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Ragni di Fenton"
+     },
+     "concetti": [
+      "quantificatori",
+      "negazione con quantificatori",
+      "controesempio",
+      "dimostrazione diretta",
+      "dimostrazione per assurdo"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c01/04-recinti-nelle-serre.md",
+     "titolo": "Recinti nelle serre",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1239,
+     "autovalutazione": 136,
+     "esercizi": 2,
+     "sezioni": [
+      "bancali",
+      "funziona",
+      "inclusione",
+      "tre",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Serre di Verri"
+     },
+     "concetti": [
+      "insiemi e intervalli",
+      "unione, intersezione e differenza",
+      "condizioni necessarie e sufficienti"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c01/05-due-sensori-su-tre.md",
+     "titolo": "Due sensori su tre",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1089,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "allarme",
+      "proposizioni",
+      "coppie",
+      "seconda",
+      "manutenzione",
+      "collaudo",
+      "spazio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Mosol"
+     },
+     "concetti": [
+      "connettivi e tavole di verità",
+      "implicazione e doppia implicazione",
+      "proposizioni ed enunciati aperti"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c01/06-quanta-acqua-nei-penitenti.md",
+     "titolo": "Quanta acqua nei penitenti",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1450,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "calcolo",
+      "incertezza",
+      "scala",
+      "peso",
+      "fermi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Penitenti di Zaza"
+     },
+     "concetti": [
+      "unità di misura e analisi dimensionale",
+      "approssimazione ed errore",
+      "funzione come dipendenza"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c01/07-tre-dimostrazioni-sotto-la-cupola.md",
+     "titolo": "Tre dimostrazioni sotto la cupola",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1203,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "osservatorio",
+      "somma",
+      "figura",
+      "radice",
+      "primi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Osservatorio Tenmo"
+     },
+     "concetti": [
+      "dimostrazione diretta",
+      "dimostrazione per assurdo",
+      "inversa e contronominale",
+      "controesempio"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c01/08-il-registro-delle-serre-chiuse.md",
+     "titolo": "Il registro delle serre chiuse",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1196,
+     "autovalutazione": 146,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "inversa",
+      "generalizzare",
+      "negazione",
+      "divisione",
+      "percentuali",
+      "wason",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Serre di Vadu"
+     },
+     "concetti": [
+      "inversa e contronominale",
+      "controesempio",
+      "negazione con quantificatori",
+      "trasformazioni equivalenti",
+      "percentuali e variazioni successive"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c01/09-dal-sillogismo-al-rele.md",
+     "titolo": "Dal sillogismo al relè",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1183,
+     "autovalutazione": 86,
+     "esercizi": 2,
+     "sezioni": [
+      "campo",
+      "aristotele",
+      "boole",
+      "demorgan",
+      "frege",
+      "shannon",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "proposizioni ed enunciati aperti",
+      "connettivi e tavole di verità",
+      "quantificatori"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c01/10-la-vita-del-metro.md",
+     "titolo": "La vita del metro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1263,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "meridiano",
+      "luce",
+      "chilogrammo",
+      "targa",
+      "conversioni",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Faro Cava"
+     },
+     "concetti": [
+      "unità di misura e analisi dimensionale",
+      "approssimazione ed errore",
+      "funzione come dipendenza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c01/11-che-cosa-dice-il-rapporto.md",
+     "titolo": "Che cosa dice il rapporto",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 30,
+     "parole": 1211,
+     "autovalutazione": 140,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "regola",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Relitto Semo"
+     },
+     "concetti": [
+      "implicazione e doppia implicazione",
+      "inversa e contronominale",
+      "condizioni necessarie e sufficienti",
+      "quantificatori",
+      "negazione con quantificatori"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c01/12-il-registro-della-discesa.md",
+     "titolo": "Il registro della discesa",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1082,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "unita",
+      "tabella",
+      "percentuale",
+      "semilog",
+      "cifre",
+      "verifica",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Sonda Rili"
+     },
+     "concetti": [
+      "unità di misura e analisi dimensionale",
+      "approssimazione ed errore",
+      "percentuali e variazioni successive",
+      "funzione come dipendenza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c01/13-le-scorte-d-inverno.md",
+     "titolo": "Le scorte d'inverno",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1191,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "deficit",
+      "piani",
+      "dominio",
+      "inverni",
+      "incertezza",
+      "scelta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Miniera Marse"
+     },
+     "concetti": [
+      "percentuali e variazioni successive",
+      "funzione come dipendenza",
+      "espressioni e dominio",
+      "approssimazione ed errore"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c01/14-dove-il-vero-e-il-falso-non-bastano.md",
+     "titolo": "Dove il vero e il falso non bastano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1303,
+     "autovalutazione": 188,
+     "esercizi": 2,
+     "sezioni": [
+      "avamposto",
+      "soglie",
+      "russell",
+      "godel",
+      "brouwer",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Avamposto Nelo"
+     },
+     "concetti": [
+      "proposizioni ed enunciati aperti",
+      "insiemi e intervalli",
+      "dimostrazione per assurdo",
+      "quantificatori"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c01/15-il-masso-che-testimonia.md",
+     "titolo": "Il masso che testimonia",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1173,
+     "autovalutazione": 161,
+     "esercizi": 2,
+     "sezioni": [
+      "masso",
+      "geologia",
+      "popper",
+      "alibi",
+      "programma",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Masso di Tonbe"
+     },
+     "concetti": [
+      "inversa e contronominale",
+      "controesempio",
+      "quantificatori",
+      "condizioni necessarie e sufficienti"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c01/16-l-assemblea-delle-tensioni.md",
+     "titolo": "L'assemblea delle tensioni",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1197,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "avviso",
+      "percentuali",
+      "tutti",
+      "regola",
+      "grafici",
+      "cifre",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Avamposto Duca"
+     },
+     "concetti": [
+      "percentuali e variazioni successive",
+      "negazione con quantificatori",
+      "condizioni necessarie e sufficienti",
+      "approssimazione ed errore"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c01/17-le-parole-del-ragionamento.md",
+     "titolo": "Le parole del ragionamento",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 912,
+     "autovalutazione": 101,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "numeri",
+      "operazioni",
+      "proposizioni",
+      "conseguenze",
+      "dimostrare",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "insiemi numerici",
+      "frazioni e operazioni",
+      "ordine delle operazioni",
+      "insiemi e intervalli",
+      "unione, intersezione e differenza",
+      "proposizioni ed enunciati aperti",
+      "connettivi e tavole di verità",
+      "implicazione e doppia implicazione",
+      "inversa e contronominale",
+      "condizioni necessarie e sufficienti",
+      "quantificatori",
+      "negazione con quantificatori",
+      "controesempio",
+      "dimostrazione diretta",
+      "dimostrazione per assurdo",
+      "espressioni e dominio",
+      "trasformazioni equivalenti",
+      "funzione come dipendenza",
+      "unità di misura e analisi dimensionale",
+      "approssimazione ed errore",
+      "percentuali e variazioni successive"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c01/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 774,
+     "autovalutazione": 590,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "insiemi numerici",
+      "frazioni e operazioni",
+      "ordine delle operazioni",
+      "insiemi e intervalli",
+      "unione, intersezione e differenza",
+      "proposizioni ed enunciati aperti",
+      "connettivi e tavole di verità",
+      "implicazione e doppia implicazione",
+      "inversa e contronominale",
+      "condizioni necessarie e sufficienti",
+      "quantificatori",
+      "negazione con quantificatori",
+      "controesempio",
+      "dimostrazione diretta",
+      "dimostrazione per assurdo",
+      "espressioni e dominio",
+      "trasformazioni equivalenti",
+      "unità di misura e analisi dimensionale",
+      "percentuali e variazioni successive"
+     ]
+    }
+   ]
+  },
   "math-c06": {
    "indice": 5,
    "titolo": "Esponenziali e logaritmi",
