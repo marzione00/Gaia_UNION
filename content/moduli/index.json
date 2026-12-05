@@ -3105,6 +3105,639 @@
     }
    ]
   },
+  "math-c04": {
+   "indice": 3,
+   "titolo": "Equazioni e sistemi",
+   "area": "Algebra ed equazioni",
+   "pianeta": "ECHO-04",
+   "colonia": "Approdo Oraliten",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una città adattata su un pianeta vulcanico, dove l'aria è venti volte più densa di quella terrestre, la miniera estrae zolfo e ogni decisione della colonia si traduce in una condizione da rispettare, la colonia impara a scrivere le condizioni come equazioni e sistemi, a risolverli senza perdere soluzioni e a controllare quali soluzioni hanno senso.",
+    "filo": [
+     "La colonia Approdo Oraliten è una città adattata: blocchi su piloni e a gradoni, processori atmosferici, serbatoi sferici e serre industriali, su un pianeta vulcanico dove l'aria al suolo ha una pressione di 20,7 bar e una temperatura media di 87 gradi. La gravità è 1,29 volte quella terrestre, le colate di lava cambiano il paesaggio e la miniera principale estrae minerale ricco di zolfo. Ogni scelta della colonia, dal carico di un rover alla miscela da mandare in fonderia, si scrive come una condizione su grandezze incognite.",
+     "I moduli di questo pianeta insegnano le equazioni e i sistemi: la differenza fra identità ed equazione, le trasformazioni che conservano le soluzioni e quelle che ne aggiungono o ne perdono, le equazioni lineari con parametro, il completamento del quadrato e la formula risolutiva, le relazioni fra coefficienti e radici, le equazioni con valori assoluti e radicali, i sistemi lineari con i metodi di sostituzione, riduzione e Cramer, e il caso in cui un parametro cambia il grado. Le grandezze del pianeta, dalla gravità alla pressione dell'aria, danno a ogni equazione un significato fisico e una verifica.",
+     "Alcuni moduli raccontano come gli scribi cinesi risolvevano sistemi con le bacchette da calcolo e come si arrivò alla regola di Cramer, e come i nomogrammi permettevano di risolvere equazioni tracciando una retta; altri discutono gli errori più frequenti, la discesa di una sonda nell'aria densa, il livello dello zolfo in un serbatoio sferico, le reazioni del travertino da bilanciare e la divisione delle spese per una strada. Chiudono il percorso un glossario di trenta termini e quindici problemi su tre livelli."
+    ]
+   },
+   "parole": 22127,
+   "autovalutazione": 3237,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c04/01-due-rover-per-la-miniera.md",
+     "titolo": "Due rover per la miniera",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1694,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "rover",
+      "uguaglianze",
+      "equivalenti",
+      "lineare",
+      "parametro",
+      "frazionarie",
+      "testo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Oraliten"
+     },
+     "concetti": [
+      "uguaglianza, identità ed equazione",
+      "insieme soluzione",
+      "trasformazioni equivalenti",
+      "equazioni lineari",
+      "equazioni con parametro",
+      "equazioni frazionarie e dominio"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c04/02-il-bordo-del-lago-di-lava.md",
+     "titolo": "Il bordo del lago di lava",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1617,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "lago",
+      "fascia",
+      "completare",
+      "scorciatoie",
+      "discriminante",
+      "verifica",
+      "vieta",
+      "superiore",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Lago di lava Coros"
+     },
+     "concetti": [
+      "completamento del quadrato",
+      "formula risolutiva e discriminante",
+      "relazioni fra coefficienti e radici",
+      "equazioni di grado superiore e sostituzione",
+      "dal testo all'equazione"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c04/03-la-miscela-della-miniera-lora.md",
+     "titolo": "La miscela della Miniera Lora",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1628,
+     "autovalutazione": 126,
+     "esercizi": 3,
+     "sezioni": [
+      "carico",
+      "metodi",
+      "unita",
+      "rette",
+      "cramer",
+      "parametro",
+      "tre",
+      "nonlineare",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Miniera Lora"
+     },
+     "concetti": [
+      "proporzioni",
+      "sistemi lineari e posizione delle rette",
+      "sostituzione, confronto e riduzione",
+      "metodo di Cramer",
+      "sistemi non lineari",
+      "equazioni con parametro"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c04/04-la-bilancia-delle-serre.md",
+     "titolo": "La bilancia delle serre",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1202,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancia",
+      "mosse",
+      "vuota",
+      "limiti",
+      "due",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Serre di Solora"
+     },
+     "concetti": [
+      "uguaglianza, identità ed equazione",
+      "trasformazioni equivalenti",
+      "equazioni lineari",
+      "insieme soluzione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c04/05-il-livello-nel-serbatoio-sferico.md",
+     "titolo": "Il livello nel serbatoio sferico",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1242,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "serbatoi",
+      "volume",
+      "cubica",
+      "bisezione",
+      "perche",
+      "simmetria",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Miniera Duar"
+     },
+     "concetti": [
+      "equazioni di grado superiore e sostituzione",
+      "insieme soluzione",
+      "dal testo all'equazione",
+      "formula risolutiva e discriminante"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c04/06-la-discesa-della-sonda-nemo.md",
+     "titolo": "La discesa della Sonda Nemo",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1180,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "sonda",
+      "ipotesi",
+      "densita",
+      "velocita",
+      "incertezza",
+      "unita",
+      "terra",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Sonda Nemo"
+     },
+     "concetti": [
+      "dal testo all'equazione",
+      "equazioni lineari",
+      "formula risolutiva e discriminante",
+      "insieme soluzione",
+      "proporzioni"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c04/07-tre-prove-sotto-la-cupola-crollata.md",
+     "titolo": "Tre prove sotto la cupola crollata",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1149,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "micrometro",
+      "cramer",
+      "radici",
+      "identita",
+      "quadrato",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Osservatorio Sedu"
+     },
+     "concetti": [
+      "metodo di Cramer",
+      "sistemi lineari e posizione delle rette",
+      "equazioni di grado superiore e sostituzione",
+      "equazioni irrazionali e verifica",
+      "trasformazioni equivalenti"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c04/08-il-registro-dell-evacuazione.md",
+     "titolo": "Il registro dell'evacuazione",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1096,
+     "autovalutazione": 103,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "divisione",
+      "dominio",
+      "segno",
+      "radice",
+      "assoluto",
+      "verifica",
+      "parametro",
+      "origine",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Arne"
+     },
+     "concetti": [
+      "trasformazioni equivalenti",
+      "equazioni frazionarie e dominio",
+      "insieme soluzione",
+      "equazioni con valore assoluto",
+      "sistemi lineari e posizione delle rette",
+      "equazioni con parametro"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c04/09-dalle-bacchette-alla-regola-di-cramer.md",
+     "titolo": "Dalle bacchette alla regola di Cramer",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1035,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "campioni",
+      "grano",
+      "colonne",
+      "determinanti",
+      "gauss",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "sistemi lineari e posizione delle rette",
+      "sostituzione, confronto e riduzione",
+      "metodo di Cramer",
+      "dal testo all'equazione"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c04/10-il-nomogramma-della-stazione.md",
+     "titolo": "Il nomogramma della stazione",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1194,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "scheda",
+      "somma",
+      "secondo",
+      "graduare",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Stazione meteorologica Camo"
+     },
+     "concetti": [
+      "formula risolutiva e discriminante",
+      "relazioni fra coefficienti e radici",
+      "sistemi lineari e posizione delle rette",
+      "equazioni lineari"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c04/11-candidati-accanto-al-relitto.md",
+     "titolo": "Candidati accanto al relitto",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 30,
+     "parole": 1130,
+     "autovalutazione": 131,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "grafico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Relitto Verver"
+     },
+     "concetti": [
+      "equazioni con valore assoluto",
+      "equazioni irrazionali e verifica",
+      "parametro che cambia il grado",
+      "formula risolutiva e discriminante",
+      "insieme soluzione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c04/12-il-profilo-della-sorgente-silcor.md",
+     "titolo": "Il profilo della Sorgente Silcor",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1095,
+     "autovalutazione": 171,
+     "esercizi": 3,
+     "sezioni": [
+      "sorgente",
+      "dati",
+      "lineare",
+      "parabola",
+      "confine",
+      "estrapolare",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Sorgente Silcor"
+     },
+     "concetti": [
+      "sistemi lineari e posizione delle rette",
+      "sostituzione, confronto e riduzione",
+      "formula risolutiva e discriminante",
+      "dal testo all'equazione",
+      "insieme soluzione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c04/13-proteggere-i-cristalli-di-noros.md",
+     "titolo": "Proteggere i cristalli di Noros",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1361,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "consumo",
+      "proposte",
+      "incroci",
+      "medio",
+      "sensibilita",
+      "pioggia",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cristalli di Noros"
+     },
+     "concetti": [
+      "dal testo all'equazione",
+      "sistemi lineari e posizione delle rette",
+      "equazioni lineari",
+      "proporzioni",
+      "equazioni con parametro"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c04/14-quando-le-equazioni-ingannano.md",
+     "titolo": "Quando le equazioni ingannano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1314,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "contatori",
+      "condizionamento",
+      "riconoscere",
+      "cifre",
+      "formula",
+      "numero",
+      "esatte",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Serre di Rane"
+     },
+     "concetti": [
+      "sistemi lineari e posizione delle rette",
+      "metodo di Cramer",
+      "formula risolutiva e discriminante",
+      "relazioni fra coefficienti e radici",
+      "insieme soluzione"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c04/15-bilanciare-le-terrazze-di-ulnor.md",
+     "titolo": "Bilanciare le terrazze di Ulnor",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1070,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "vasche",
+      "elementi",
+      "soluzione",
+      "troppe",
+      "vulcani",
+      "deposito",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Terrazze di Ulnor"
+     },
+     "concetti": [
+      "sistemi lineari e posizione delle rette",
+      "sostituzione, confronto e riduzione",
+      "proporzioni",
+      "dal testo all'equazione",
+      "insieme soluzione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c04/16-chi-paga-l-antenna.md",
+     "titolo": "Chi paga l'antenna",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1231,
+     "autovalutazione": 174,
+     "esercizi": 3,
+     "sezioni": [
+      "antenna",
+      "criteri",
+      "confronto",
+      "proprieta",
+      "talmud",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Avamposto Lidu"
+     },
+     "concetti": [
+      "proporzioni",
+      "equazioni lineari",
+      "dal testo all'equazione",
+      "sistemi lineari e posizione delle rette"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c04/17-le-parole-delle-equazioni.md",
+     "titolo": "Le parole delle equazioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1128,
+     "autovalutazione": 133,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "base",
+      "trasformare",
+      "gradi",
+      "strutture",
+      "sistemi",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "uguaglianza, identità ed equazione",
+      "insieme soluzione",
+      "trasformazioni equivalenti",
+      "equazioni lineari",
+      "equazioni con parametro",
+      "equazioni frazionarie e dominio",
+      "completamento del quadrato",
+      "formula risolutiva e discriminante",
+      "relazioni fra coefficienti e radici",
+      "equazioni di grado superiore e sostituzione",
+      "equazioni con valore assoluto",
+      "equazioni irrazionali e verifica",
+      "proporzioni",
+      "sistemi lineari e posizione delle rette",
+      "sostituzione, confronto e riduzione",
+      "metodo di Cramer",
+      "sistemi non lineari",
+      "parametro che cambia il grado",
+      "dal testo all'equazione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c04/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 761,
+     "autovalutazione": 577,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "equazioni lineari",
+      "equazioni con parametro",
+      "equazioni frazionarie e dominio",
+      "formula risolutiva e discriminante",
+      "relazioni fra coefficienti e radici",
+      "equazioni di grado superiore e sostituzione",
+      "equazioni con valore assoluto",
+      "equazioni irrazionali e verifica",
+      "sistemi lineari e posizione delle rette",
+      "metodo di Cramer",
+      "sistemi non lineari",
+      "dal testo all'equazione"
+     ]
+    }
+   ]
+  },
   "math-c06": {
    "indice": 5,
    "titolo": "Esponenziali e logaritmi",

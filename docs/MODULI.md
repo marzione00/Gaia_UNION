@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 46 pianeti hanno i loro moduli: 828 moduli di 24 tipi, 1.024.295 parole, di cui 144.949 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 47 pianeti hanno i loro moduli: 846 moduli di 24 tipi, 1.046.422 parole, di cui 148.186 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11,6 +11,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.124 | 15% | 59 | 660 |
 | 2. Algebra | 18 | 16 | 6 | 22.124 | 15% | 62 | 665 |
 | 3. Radicali | 18 | 16 | 6 | 22.144 | 17% | 65 | 660 |
+| 4. Equazioni e sistemi | 18 | 16 | 6 | 22.127 | 15% | 65 | 675 |
 | 6. Esponenziali e logaritmi | 18 | 16 | 6 | 22.166 | 14% | 58 | 640 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
@@ -187,6 +188,33 @@ Concetti: radice quadrata e radice n-esima; indice pari e indice dispari; domini
 | 16 | Un foglio che si dimezza | Scienza e società | Base | 25 | 1230 | 163 | Avamposto Elver |
 | 17 | Le parole dei radicali | Glossario ragionato | Base | 25 | 1182 | 121 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 1015 | 810 | base delle stazioni |
+
+## 4. Equazioni e sistemi
+
+*In una città adattata su un pianeta vulcanico, dove l'aria è venti volte più densa di quella terrestre, la miniera estrae zolfo e ogni decisione della colonia si traduce in una condizione da rispettare, la colonia impara a scrivere le condizioni come equazioni e sistemi, a risolverli senza perdere soluzioni e a controllare quali soluzioni hanno senso.* Pianeta ECHO-04, area «Algebra ed equazioni». Voci: Ortensia Balestrieri, insegnante della scuola, che chiede sempre quale trasformazione si sta facendo e perché è lecita; Arrigo Sacchetti, vulcanologo dell'avamposto che studia il raffreddamento delle colate; Clelia Tornabuoni, ingegnera della miniera di zolfo, abituata a miscelare minerali di tenore diverso; Romolo Bevilacqua, coltivatore delle serre, che pesa raccolti e sementi con una bilancia a due piatti; Livia Righini, studentessa, che verifica ogni soluzione sostituendola.
+
+Concetti: uguaglianza, identità ed equazione; insieme soluzione; trasformazioni equivalenti; equazioni lineari; equazioni con parametro; equazioni frazionarie e dominio; completamento del quadrato; formula risolutiva e discriminante; relazioni fra coefficienti e radici; equazioni di grado superiore e sostituzione; equazioni con valore assoluto; equazioni irrazionali e verifica; proporzioni; sistemi lineari e posizione delle rette; sostituzione, confronto e riduzione; metodo di Cramer; sistemi non lineari; parametro che cambia il grado; dal testo all'equazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Due rover per la miniera | Capitolo di campo | Base | 45 | 1694 | 150 | Approdo Oraliten |
+| 02 | Il bordo del lago di lava | Capitolo di campo | Applica | 45 | 1617 | 130 | Lago di lava Coros |
+| 03 | La miscela della Miniera Lora | Capitolo di campo | Approfondisci | 50 | 1628 | 126 | Miniera Lora |
+| 04 | La bilancia delle serre | Analogia guidata | Base | 25 | 1202 | 212 | Serre di Solora |
+| 05 | Il livello nel serbatoio sferico | Laboratorio rapido | Applica | 40 | 1242 | 187 | Miniera Duar |
+| 06 | La discesa della Sonda Nemo | Stima di Fermi | Applica | 30 | 1180 | 218 | Sonda Nemo |
+| 07 | Tre prove sotto la cupola crollata | Dimostrazione | Approfondisci | 45 | 1149 | 156 | Osservatorio Sedu |
+| 08 | Il registro dell'evacuazione | Errore del colono | Base | 25 | 1096 | 103 | Avamposto Arne |
+| 09 | Dalle bacchette alla regola di Cramer | Storia di una scoperta | Base | 25 | 1035 | 125 | Campo della prima spedizione |
+| 10 | Il nomogramma della stazione | Biografia di uno strumento | Applica | 30 | 1194 | 182 | Stazione meteorologica Camo |
+| 11 | Candidati accanto al relitto | Dialogo | Approfondisci | 30 | 1130 | 131 | Relitto Verver |
+| 12 | Il profilo della Sorgente Silcor | Lettura di dati | Applica | 35 | 1095 | 171 | Sorgente Silcor |
+| 13 | Proteggere i cristalli di Noros | Caso della colonia | Approfondisci | 40 | 1361 | 156 | Cristalli di Noros |
+| 14 | Quando le equazioni ingannano | Modello e limiti | Approfondisci | 35 | 1314 | 167 | Serre di Rane |
+| 15 | Bilanciare le terrazze di Ulnor | Ponte fra discipline | Applica | 35 | 1070 | 139 | Terrazze di Ulnor |
+| 16 | Chi paga l'antenna | Scienza e società | Base | 25 | 1231 | 174 | Avamposto Lidu |
+| 17 | Le parole delle equazioni | Glossario ragionato | Base | 25 | 1128 | 133 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 761 | 577 | base delle stazioni |
 
 ## 6. Esponenziali e logaritmi
 
