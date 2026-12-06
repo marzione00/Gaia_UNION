@@ -14,8 +14,8 @@ const it = n => Number(n).toLocaleString('it-IT');
 const hours = min => min < 60 ? `${min} minuti` : `circa ${String(Math.round(min / 6) / 10).replace('.', ',')} ore`;
 
 export class ModuleLibrary {
-    constructor({ index, fetchJson, openModule, goTo = null, readCount = () => 0, log = () => ({ recenti: [], rivedere: [] }), onReview = () => {}, onClose = () => {}, top = () => 82 }) {
-        Object.assign(this, { index, fetchJson, openModule, goTo, readCount, log, onReview, onClose, top });
+    constructor({ index, fetchJson, openModule, goTo = null, readCount = () => 0, log = () => ({ recenti: [], rivedere: [] }), onReview = () => {}, onClose = () => {}, onUnitPaths = null, top = () => 82 }) {
+        Object.assign(this, { index, fetchJson, openModule, goTo, readCount, log, onReview, onClose, onUnitPaths, top });
         this.list = catalogueOf(index); this.planets = planetsOf(index); this.byKey = new Map(this.list.map(e => [e.key, e]));
         this.tab = 'cerca'; this.query = ''; this.filters = {}; this.limit = STEP; this.visible = false; this.subtitles = null; this.paths = null; this.pathError = '';
         this.root = Object.assign(document.createElement('div'), { className: 'libro moduli biblioteca', hidden: true });
@@ -28,15 +28,22 @@ export class ModuleLibrary {
         this.root.addEventListener?.('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.onClose?.(); } });
     }
     state(e) { return stateOf(e, this.readCount); }
-    /** Shows the library on tab `tab` (or the last one). Idempotent while it is shown. */
-    show(tab = null) {
+    /** Shows the library on tab `tab` (or the last one), on the thematic path `path` when one is named (1.92.0).
+     * Idempotent while it is shown. */
+    show(tab = null, path = null) {
         if (tab && tab !== this.tab) { this.tab = tab; this.visible = false; }
+        if (path) { this.pathShown = path; this.visible = false; }
         if (this.visible) return;
         this.visible = true; this.root.hidden = false; this.root.style?.setProperty?.('--libro-top', this.top() + 'px');
         this.render();
         // The subtitles of the modules for the search and the paths come with the first visit.
         if (!this.subtitles) this.fetchJson('content/moduli/ricerca.json').then(j => { this.subtitles = j?.sottotitoli || {}; if (this.visible && this.tab === 'cerca' && this.query) this.results(); }).catch(() => { this.subtitles = {}; });
-        if (!this.paths && !this.pathError) this.fetchJson('content/moduli/percorsi.json').then(j => { this.paths = readPaths(j, this.list); if (this.visible && this.tab === 'percorsi') this.render(); }).catch(e => { this.pathError = e.message; if (this.visible && this.tab === 'percorsi') this.render(); });
+        if (!this.paths && !this.pathError) this.loadPaths().then(() => { if (this.visible && this.tab === 'percorsi') this.render(); });
+    }
+    /** The thematic paths, loaded once for the library and for the page PERCORSI (1.92.0). */
+    loadPaths() {
+        if (this.paths || this.pathError) return Promise.resolve(this.paths);
+        return this.pathsLoading ||= this.fetchJson('content/moduli/percorsi.json').then(j => (this.paths ||= readPaths(j, this.list))).catch(e => { this.pathError = e.message; return null; });
     }
     hide() { if (!this.visible) return; this.visible = false; this.root.hidden = true; this.root.innerHTML = ''; }
     /** Shown again with the progress of now, after a module was read. */
@@ -44,7 +51,7 @@ export class ModuleLibrary {
     setVisible(on) { this.root.style.visibility = on ? '' : 'hidden'; }
     render() {
         const read = this.list.filter(e => this.state(e) === 'letto').length;
-        const tabs = [['cerca', 'Cerca'], ['percorsi', 'Percorsi'], ['avanzamento', 'Avanzamento']].map(([k, v]) => `<button data-scheda="${k}" role="tab" aria-selected="${this.tab === k}">${v}</button>`).join('');
+        const tabs = [['cerca', 'Cerca'], ['percorsi', 'Percorsi tematici'], ['avanzamento', 'Avanzamento']].map(([k, v]) => `<button data-scheda="${k}" role="tab" aria-selected="${this.tab === k}">${v}</button>`).join('');
         const body = this.tab === 'percorsi' ? this.pathsHtml() : this.tab === 'avanzamento' ? this.progressHtml() : this.searchHtml();
         this.root.innerHTML = `<main class="libro-pagina" tabindex="-1"><div class="libro-colonna">
  <div class="libro-strumenti-mobile"><button data-azione="chiudi">Chiudi</button></div>
@@ -57,6 +64,8 @@ export class ModuleLibrary {
 </div></main>`;
         if (this.tab === 'cerca') this.results();
         this.root.querySelector('.libro-pagina')?.focus?.({ preventScroll: true });
+        // A path chosen on the page PERCORSI or in the search of the site comes into view.
+        if (this.tab === 'percorsi' && this.pathShown && this.paths) { this.root.querySelector('#percorso-' + this.pathShown)?.scrollIntoView?.({ block: 'start' }); this.pathShown = null; }
     }
     /** The search form: the query and the filters, with the results below. */
     searchHtml() {
@@ -103,7 +112,8 @@ export class ModuleLibrary {
  <div class="libro-barra-progresso"><span style="width:${Math.round(g.share * 100)}%"></span></div>
  <p>${escapeHtml(p.about)}</p><p class="biblioteca-nota">Prima di cominciare: ${escapeHtml(p.needs)}</p>${action}<ol class="moduli-elenco biblioteca-tappe">${stages}</ol></section>`;
         };
-        return `<p class="biblioteca-nota">Ogni percorso attraversa più pianeti, quasi sempre di discipline diverse, in un ordine pensato per costruire un'idea un passo alla volta. Una tappa conta come letta quando tutte le sue sezioni sono state lette.</p>${this.paths.map(path).join('')}`;
+        const units = this.onUnitPaths ? ' <button class="biblioteca-collegamento" data-azione="unita">Percorsi delle unità</button>' : '';
+        return `<p class="biblioteca-nota">Ogni percorso attraversa più pianeti, quasi sempre di discipline diverse, in un ordine pensato per costruire un'idea un passo alla volta. Una tappa conta come letta quando tutte le sue sezioni sono state lette. Le unità di studio hanno i loro percorsi, per disciplina e fra le discipline, nella pagina PERCORSI.${units}</p>${this.paths.map(path).join('')}`;
     }
     /** Progress by discipline and planet, the recent modules and the exercises to review. */
     progressHtml() {
@@ -133,6 +143,7 @@ export class ModuleLibrary {
     click(e) {
         const a = e.target.closest('button,a'); if (!a || !this.root.contains(a)) return;
         if (a.dataset.azione === 'chiudi') { e.preventDefault(); this.onClose?.(); return; }
+        if (a.dataset.azione === 'unita') { e.preventDefault(); this.onUnitPaths?.(); return; }
         if (a.dataset.scheda) { e.preventDefault(); this.show(a.dataset.scheda); this.root.querySelector(`[data-scheda="${a.dataset.scheda}"]`)?.focus?.(); return; }
         if (a.dataset.azione === 'altri') { e.preventDefault(); this.limit += STEP; this.results(); return; }
         if (a.dataset.chip) {

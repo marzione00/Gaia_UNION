@@ -98,8 +98,8 @@ export const GUIDE = [
     { title:'1 / Quattro bracci, quattro discipline', text:'Ogni braccio è una disciplina: ambra la matematica, azzurro la fisica, viola la chimica, verde la biologia. Ogni esagono è un\u2019area: pieno se l\u2019hai visitata, con un arco per le unità completate. Le linee sono i passaggi scoperti leggendo.', target:'map' },
     { title:'2 / Scegli una disciplina', text:'Questi quattro pulsanti evidenziano un braccio, ne mostrano i nomi delle aree e limitano la ricerca a quella disciplina. Toccalo di nuovo per vederle tutte.', target:'legend' },
     { title:'3 / Apri un\u2019unità', text:'La scheda elenca le unità dell\u2019area selezionata. Scegline una e premi \u00abApri l\u2019unità\u00bb, oppure \u00abSistema 3D\u00bb per visitare i pianeti.', target:'card' },
-    { title:'4 / Cerca per nome', text:'\u00abCerca\u00bb trova un argomento scrivendone il nome, per esempio \u00abgas\u00bb o \u00abgenetica\u00bb, e porta la mappa sulla sua area.', target:'list' },
-    { title:'5 / Percorsi e ripresa', text:'\u00abPercorsi\u00bb collega unità di discipline diverse. \u00abRiprendi\u00bb riapre le ultime unità studiate su questo dispositivo. La guida si riapre da \u00abGuida\u00bb.', target:'routes' }
+    { title:'4 / Trova sulla mappa', text:'\u00abTrova sulla mappa\u00bb cerca un argomento per nome, per esempio \u00abgas\u00bb o \u00abgenetica\u00bb, e porta la mappa sulla sua area. Il pulsante CERCA della barra in alto cerca in tutto il sito.', target:'list' },
+    { title:'5 / Rotte e cronologia', text:'\u00abRotte\u00bb disegna sulla mappa i percorsi delle unità, anche fra discipline diverse. \u00abCronologia\u00bb elenca le ultime unità studiate su questo dispositivo, e RIPRENDI nella barra in alto riapre l\u2019ultima attività. La guida si riapre da \u00abGuida\u00bb.', target:'routes' }
 ];
 /** Frame the galaxy inside the usable map rectangle, without moving any star. */
 export function galaxyCamera(s,w,h) {

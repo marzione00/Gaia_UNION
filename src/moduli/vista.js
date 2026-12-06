@@ -84,14 +84,15 @@ export class ModuleView {
         const { unit, id } = splitKey(key), P = this.planet(unit); if (!P || !this.entry(key)) return;
         if (from !== undefined) this.from = from;
         this.unit = unit; this.open = true; this.moduleId = id; this.root.hidden = true;
-        this.reader.labels = { ...this.reader.labels, ...(this.from === 'biblioteca' ? { close: 'Biblioteca dei moduli', closeShort: 'Biblioteca' } : { close: 'Elenco dei moduli', closeShort: 'Elenco' }) };
+        this.reader.labels = { ...this.reader.labels, ...(this.from === 'biblioteca' ? { close: 'Biblioteca dei moduli', closeShort: 'Biblioteca' } : this.from === 'ricerca' ? { close: 'Chiudi il modulo', closeShort: 'Chiudi' } : { close: 'Elenco dei moduli', closeShort: 'Elenco' }) };
         this.reader.index = P.moduli.map(m => ({ unit: moduleKey(unit, m.id), file: m.file, titolo: m.titolo }));
         if (this.reader.visible && this.reader.unit !== key) this.reader.hide();
         this.reader.show(key, section);
         this.onOpen?.(key);
     }
-    /** One step back: from a module to the list (or to the library), from the list out. */
-    back() { if (this.moduleId && this.from === 'biblioteca') { this.close(); this.onLibrary?.(); return; } if (this.moduleId) this.showList(this.unit); else this.close(); }
+    /** One step back: from a module to the list (or to the library), from the list out; a module opened from the
+     * search of the site or from «Riprendi» (1.92.0) closes. */
+    back() { if (this.moduleId && this.from === 'biblioteca') { this.close(); this.onLibrary?.(); return; } if (this.moduleId && this.from === 'ricerca') { this.close(); return; } if (this.moduleId) this.showList(this.unit); else this.close(); }
     close() { const was = this.open; this.open = false; this.moduleId = null; this.from = null; this.root.hidden = true; this.root.innerHTML = ''; this.reader.hide(); if (was) this.onClose?.(); }
     /** The modules of other planets that treat concepts close to those of module `key` (1.91.0,
      * src/moduli/biblioteca.js), as the block «Lo stesso concetto altrove» at the end of the module. */

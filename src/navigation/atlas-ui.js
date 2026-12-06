@@ -82,7 +82,7 @@ export class AtlasUI {
     }
     key(e){if(e.target?.tagName==='INPUT'||e.target?.tagName==='TEXTAREA')return false;
         if(e.key==='Escape'&&this.sheet){e.preventDefault();this.close();return true;}
-        if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&this.S.scene==='galaxy'){e.preventDefault();this.search();return true;}
+        // Ctrl+K opens the search of the whole site (1.92.0, src/app.js).
         if(e.altKey&&e.key.toLowerCase()==='a'){e.preventDefault();this.open('access');return true;}
         if(this.sheet&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','PageUp','PageDown',' '].includes(e.key)&&e.target?.tagName!=='BUTTON'){e.preventDefault();return true;}
         if(this.S.scene==='galaxy'&&!this.sheet&&e.key==='Home'){e.preventDefault();this.reset();return true;}
@@ -108,7 +108,8 @@ export class AtlasUI {
     draw(U){const l=this.layout,R=this.R,S=this.S;const {toolbar:t,card:c,controls:k}=l;this.rects={};
         const area=AREAS[systemForPlanet(S.selected)];
         // One row: the trail on the left (wide screens), the sheets on the right.
-        const tabs=[['list',l.compact?'Cerca':'Cerca un argomento'],['routes','Percorsi'],['history','Riprendi'],['guide','Guida'],['access',l.compact?'Aa':'Accessibilità']];
+        // Names of the map (1.92.0): the search and «Riprendi» of the whole site are in the bar at the top.
+        const tabs=[['list',l.compact?'Trova':'Trova sulla mappa'],['routes','Rotte'],['history','Cronologia'],['guide','Guida'],['access',l.compact?'Aa':'Accessibilità']];
         const widths=l.compact?null:[190,110,110,96,130],gap=6,total=widths?widths.reduce((a,b)=>a+b,0)+gap*4:t.w,accessW=48;
         let x=t.x+t.w-total;const y=t.y;
         if(widths&&x-t.x>160){let trail=`Galassia ▸ ${DISCIPLINES[area.sector]} ▸ ${area.name}`;while(trail.includes(' ▸ ')&&R.textWidth(trail.toUpperCase(),'micro',.7)>x-t.x-16)trail=trail.slice(trail.indexOf(' ▸ ')+3);U.tag(trail,t.x,y+15,SECTOR_COLORS[area.sector]);}
@@ -193,7 +194,7 @@ export class AtlasUI {
         const r=narrow?{x:base.x+(base.w-sw)/2,y:base.y+Math.max(0,Math.min(60,(base.h-sh)/3)),w:sw,h:sh}:base;
         // Modal controls replace underlying actions, including map and global navigation.
         U.buttons=[];this.R.rect(0,90,this.R.w,this.R.h-90,color('#03121d',.97));U.panel(r.x,r.y,r.w,r.h,C.cyan,1);
-        const headings={list:'CERCA UN ARGOMENTO',detail:'SCHEDA DELL’UNITÀ',routes:'PERCORSI DI STUDIO',history:'UNITÀ STUDIATE DI RECENTE',access:'ACCESSIBILITÀ',welcome:'BENVENUTO IN GAIA',rapporto:'RAPPORTO SULLO SCIAME DELLA FRONTIERA',esercizi:this.drill?.topic==='energia'?'ENERGIA E INFORMAZIONE':this.drill?.topic==='crescita'?'CRESCITA E REPLICAZIONE':'ESERCIZI SUL RAPPORTO'};
+        const headings={list:'TROVA SULLA MAPPA',detail:'SCHEDA DELL’UNITÀ',routes:'ROTTE DEI PERCORSI DELLE UNITÀ',history:'UNITÀ STUDIATE DI RECENTE',access:'ACCESSIBILITÀ',welcome:'BENVENUTO IN GAIA',rapporto:'RAPPORTO SULLO SCIAME DELLA FRONTIERA',esercizi:this.drill?.topic==='energia'?'ENERGIA E INFORMAZIONE':this.drill?.topic==='crescita'?'CRESCITA E REPLICAZIONE':'ESERCIZI SUL RAPPORTO'};
         this.text(this.sheet==='rapporto'&&r.w<560?(r.w<400?'RAPPORTO':'RAPPORTO SULLO SCIAME'):this.sheet==='esercizi'&&r.w<400?({energia:'ENERGIA',crescita:'CRESCITA'}[this.drill?.topic]||'ESERCIZI'):headings[this.sheet],r.x+14,r.y+16,r.w-126,'mini',C.lime,1);
         this.button(U,'close','CHIUDI',r.x+r.w-108,r.y+4,94,()=>this.close());
         const body={x:r.x+14,y:r.y+62,w:r.w-28,h:r.h-72};
@@ -280,7 +281,7 @@ export class AtlasUI {
     }
     routesUI(U,r){const rows=[{id:null,title:'NESSUN PERCORSO · Esplorazione libera'},...this.bundle.paths],cap=Math.max(1,Math.floor((r.h-108)/50)),pages=Math.max(1,Math.ceil(rows.length/cap));this.page=clamp(this.page,0,pages-1);
         this.text('Ogni percorso collega unità di più aree in un ordine consigliato.',r.x,r.y,r.w,'mini',C.muted,1);
-        rows.slice(this.page*cap,(this.page+1)*cap).forEach((p,i)=>this.button(U,'path-'+(p.id||'none'),p.title,r.x,r.y+36+i*50,r.w,()=>{this.pathId=p.id;this.S.sector=-1;this.query='';this.close();if(p.units?.length){const m=this.catalogue.modules.find(m=>m.id===p.units[0]);this.api.selectIndex(m.planetIndex);this.focusSystem(systemForPlanet(m.planetIndex));}this.announce(p.id?'Percorso attivo: '+p.title+'. Usa CERCA per vederne le tappe.':'Percorsi nascosti.');},{active:this.pathId===p.id}));this.pager(U,r,pages);
+        rows.slice(this.page*cap,(this.page+1)*cap).forEach((p,i)=>this.button(U,'path-'+(p.id||'none'),p.title,r.x,r.y+36+i*50,r.w,()=>{this.pathId=p.id;this.S.sector=-1;this.query='';this.close();if(p.units?.length){const m=this.catalogue.modules.find(m=>m.id===p.units[0]);this.api.selectIndex(m.planetIndex);this.focusSystem(systemForPlanet(m.planetIndex));}this.announce(p.id?'Percorso attivo: '+p.title+'. Usa TROVA SULLA MAPPA per vederne le tappe.':'Percorsi nascosti.');},{active:this.pathId===p.id}));this.pager(U,r,pages);
     }
     historyUI(U,r){const ids=this.prefs.recent,cap=Math.max(1,Math.floor((r.h-110)/64)),pages=Math.max(1,Math.ceil(ids.length/cap));this.page=clamp(this.page,0,pages-1);
         this.text(this.store.persistent?'Salvato su questo dispositivo.':'Solo sessione: esporta il diario.',r.x,r.y,r.w,'mini',C.muted,1);
@@ -305,8 +306,11 @@ export class AtlasUI {
         this.button(U,'guide-next',last?'FINE':'AVANTI',bx+28+2*w,y,w,()=>{if(last)this.endGuide();else this.guideStep++;},{active:true});
     }
     welcomeUI(U,r){const lastId=this.prefs.lastUnit,last=lastId?this.catalogue.modules.find(m=>m.id===lastId):null,scale=this.prefs.textScale,line=24*scale,gap=56;
-        const rows=[['welcome-search','CERCA UN ARGOMENTO',()=>{this.close();this.api.route('catalogue');}],['welcome-paths','SEGUI UN PERCORSO DI STUDIO',()=>{this.close();this.api.route('paths');}],['welcome-map','ESPLORA LA GALASSIA',()=>{this.close();if(!this.prefs.guideDone)this.startGuide();}]];
-        if(last)rows.unshift(['welcome-resume','RIPRENDI: '+last.title,()=>{this.close();this.api.openCourse(last.id);}]);
+        // The search of the whole site and the last activity of any kind (1.92.0), when the app offers them.
+        const L=this.api.lastActivity?.();
+        const rows=[['welcome-search','CERCA NEL SITO',()=>{this.close();if(this.api.openSearch)this.api.openSearch();else this.api.route('catalogue');}],['welcome-paths','SEGUI UN PERCORSO DI STUDIO',()=>{this.close();this.api.route('paths');}],['welcome-map','ESPLORA LA GALASSIA',()=>{this.close();if(!this.prefs.guideDone)this.startGuide();}]];
+        if(L&&this.api.resumeLast)rows.unshift(['welcome-resume','RIPRENDI: '+L.t,()=>{this.close();this.api.resumeLast();}]);
+        else if(last)rows.unshift(['welcome-resume','RIPRENDI: '+last.title,()=>{this.close();this.api.openCourse(last.id);}]);
         const intro=r.w<560?UNIT_COUNT+' unità di matematica, fisica, chimica e biologia, ciascuna con lezione, laboratorio e verifica.':'GAIA raccoglie '+UNIT_COUNT+' unità di matematica, fisica, chimica e biologia. Ogni unità ha una lezione su tre livelli, un laboratorio e quattro domande di verifica. Puoi arrivarci in tre modi.';
         const room=Math.max(0,Math.floor((r.h-rows.length*gap-40)/line)),lines=fittedRows(this.R,[intro],r.w/scale).slice(0,room);
         lines.forEach((t,i)=>scaledText(this.R,t,r.x,r.y+i*line,'body',C.pale,scale));

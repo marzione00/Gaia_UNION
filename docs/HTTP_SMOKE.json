@@ -1,6 +1,6 @@
 {
-  "version": "1.91.0",
-  "passed": 327,
+  "version": "1.92.0",
+  "passed": 330,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -881,7 +881,7 @@
     {
       "path": "src/education/course-ui.js",
       "status": 200,
-      "bytes": 30595,
+      "bytes": 31096,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1637,13 +1637,13 @@
     {
       "path": "src/book/reader.js",
       "status": 200,
-      "bytes": 16802,
+      "bytes": 17133,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/reader.css",
       "status": 200,
-      "bytes": 14144,
+      "bytes": 14879,
       "type": "text/css; charset=utf-8"
     },
     {
@@ -1655,7 +1655,7 @@
     {
       "path": "src/moduli/vista.js",
       "status": 200,
-      "bytes": 11508,
+      "bytes": 11749,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1667,7 +1667,7 @@
     {
       "path": "src/moduli/biblioteca-vista.js",
       "status": 200,
-      "bytes": 17217,
+      "bytes": 18251,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1675,6 +1675,24 @@
       "status": 200,
       "bytes": 5638,
       "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/navigation/ricerca.js",
+      "status": 200,
+      "bytes": 9008,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/navigation/ricerca-vista.js",
+      "status": 200,
+      "bytes": 7412,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "content/ricerca/indice.json",
+      "status": 200,
+      "bytes": 350573,
+      "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/moduli/index.json",
@@ -1763,7 +1781,7 @@
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 44136,
+      "bytes": 44541,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1781,7 +1799,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 293753,
+      "bytes": 310515,
       "type": "text/javascript; charset=utf-8"
     },
     {

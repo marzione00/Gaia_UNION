@@ -206,29 +206,32 @@ export class CourseUI{
   U.button('course-original',d.originalSource?'Dispensa PDF':'Testo locale',x,y+40,bw,bh,()=>d.originalSource?this.api.openPDF(d.originalSource.pdfPages[0],docOf(d.originalSource)):this.api.download('GAIA_'+this.id+'_testo.txt',d.steps.map(s=>s.title+'\n'+s.text[rLevel(this.record)].join('\n\n')).join('\n\n'),'text/plain;charset=utf-8'));
   U.button('course-connection','Unità collegata',x+bw+6,y+40,bw,bh,()=>this.goUnit(d.connections[0]));
  }
- drawPathsUI(U,state){
-  const R=this.R,pad=R.w<500?14:24,paths=this.bundle.paths,ww=R.w-pad*2;
+ /** The paths of the units (page PERCORSI): below the choice between the paths of the units and the thematic ones
+  * (src/app.js, 1.92.0), from `top`; on short screens without the heading. */
+ drawPathsUI(U,state,top=104){
+  const R=this.R,pad=R.w<500?14:24,paths=this.bundle.paths,ww=R.w-pad*2,compact=R.h<600;
   this.pathIndex=clamp(this.pathIndex,0,paths.length-1);const path=paths[this.pathIndex];
-  U.tag('Curriculum · navigazione libera',pad,104,C.lime);
-  this.txt(U,'Percorsi di studio',pad,128,R.w<500?'sub':'head',C.pale);
-  const cw=(ww-15)/4;['MATEMATICA','FISICA','CHIMICA','BIOLOGIA'].forEach((name,i)=>U.button('path-select-'+i,R.w<400?['MAT','FIS','CHI','BIO'][i]:name,pad+i*(cw+5),174,cw,34,()=>{this.pathIndex=i;this.pathPage=0;},{active:this.pathIndex===i}));
-  const tw=(ww-10)/3;['CLIMA','MATERIA','POPOLAZIONI'].forEach((name,j)=>{const i=j+4;U.button('path-select-'+i,name,pad+j*(tw+5),214,tw,34,()=>{this.pathIndex=i;this.pathPage=0;},{active:this.pathIndex===i});});
+  if(!compact){U.tag('Le unità in sequenza · navigazione libera',pad,top,C.lime);this.txt(U,'Percorsi delle unità',pad,top+24,R.w<500?'sub':'head',C.pale);}
+  // On short and wide screens (a phone held across) the seven paths share one row.
+  const one=compact&&R.w>=640,ys=compact?top:top+70,yc=one?ys:ys+40,yl=one?ys+44:ys+85,y0=one?ys+72:ys+118;
+  const cw=one?(ww-30)/7:(ww-15)/4;['MATEMATICA','FISICA','CHIMICA','BIOLOGIA'].forEach((name,i)=>U.button('path-select-'+i,R.w<400||one?['MAT','FIS','CHI','BIO'][i]:name,pad+i*(cw+5),ys,cw,34,()=>{this.pathIndex=i;this.pathPage=0;},{active:this.pathIndex===i}));
+  const tw=one?cw:(ww-10)/3,tx=one?pad+4*(cw+5):pad;['CLIMA','MATERIA','POPOLAZIONI'].forEach((name,j)=>{const i=j+4;U.button('path-select-'+i,name,tx+j*(tw+5),yc,tw,34,()=>{this.pathIndex=i;this.pathPage=0;},{active:this.pathIndex===i});});
   const complete=path.units.filter(id=>{const r=this.store.data.courses?.[id];return r&&courseProgress(this.byId.get(id),r,this.store.data.notes['course:'+id]||'').completed;}).length;
-  this.txt(U,this.short(path.title+' · '+complete+'/'+path.units.length+' percorsi registrati',ww,'mini'),pad,259,'mini',C.lime);
-  const rows=Math.max(1,Math.floor((R.h-398)/68)),pages=Math.max(1,Math.ceil(path.units.length/rows));this.pathPage=clamp(this.pathPage,0,pages-1);
+  this.txt(U,this.short(path.title+' · '+complete+'/'+path.units.length+' percorsi registrati',ww,'mini'),pad,yl,'mini',C.lime);
+  const rows=Math.max(1,Math.floor((R.h-106-y0)/68)),pages=Math.max(1,Math.ceil(path.units.length/rows));this.pathPage=clamp(this.pathPage,0,pages-1);
   path.units.slice(this.pathPage*rows,(this.pathPage+1)*rows).forEach((id,i)=>{
-   const d=this.byId.get(id),r=this.store.data.courses?.[id],y=292+i*68,s=r?courseProgress(d,r,this.store.data.notes['course:'+id]||''):null;
+   const d=this.byId.get(id),r=this.store.data.courses?.[id],y=y0+i*68,s=r?courseProgress(d,r,this.store.data.notes['course:'+id]||''):null;
    U.button('path-unit-'+id,'',pad,y,ww,61,()=>this.goUnit(id),{active:s?.completed});U.buttons.at(-1).label=d.title+(s?.completed?' — percorso registrato':'');
    this.rows([d.title],ww-28,'mini').filter(Boolean).slice(0,2).forEach((t,j)=>this.txt(U,t,pad+14,y+8+j*19,'mini',C.pale));
    this.txt(U,s?.completed?'Attività registrate':s?'Autoverifica '+s.correct+'/'+s.total:'Da iniziare',pad+14,y+44,'micro',s?.completed?C.lime:C.muted);
   });
-  this.txt(U,'Il completamento non è una certificazione.',pad,R.h-111,'micro',C.muted);
+  if(!compact)this.txt(U,'Il completamento non è una certificazione.',pad,R.h-111,'micro',C.muted);
   const bw=(ww-12)/3,by=R.h-82;
   U.button('paths-prev','◂',pad,by,bw,40,()=>this.pathPage--,{disabled:this.pathPage===0});U.buttons.at(-1).label='Pagina precedente';
   U.button('paths-catalogue','Catalogo',pad+bw+6,by,bw,40,()=>this.api.route('catalogue'));
   U.button('paths-next','▸',pad+2*(bw+6),by,bw,40,()=>this.pathPage++,{disabled:this.pathPage===pages-1});U.buttons.at(-1).label='Pagina successiva';
  }
- semanticPathsText(){const path=this.bundle.paths[this.pathIndex];return ['Percorsi di studio. La navigazione non è bloccata dai prerequisiti.',path.title,...path.units.map(id=>this.byId.get(id).title),'Il completamento registra attività e autoverifica, non certifica competenze.'].join('\n\n');}
+ semanticPathsText(){const path=this.bundle.paths[this.pathIndex];return ['Percorsi delle unità. La navigazione non è bloccata dai prerequisiti.',path.title,...path.units.map(id=>this.byId.get(id).title),'Il completamento registra attività e autoverifica, non certifica competenze.'].join('\n\n');}
  semanticKey(){return [this.activity.key(),JSON.stringify(this.record.activity),this.id,this.record.stage,this.record.level,this.page,this.question,this.feedback,this.view,this.controlTab,this.sourceIndex,this.time,this.mode,this.focusReading,parameterKey(this.id,this.record.parameters),JSON.stringify(this.record.answers),JSON.stringify(this.record.snapshots),this.record.completedAt,this.record.acknowledgedLimits,this.reflection].join('|');}
  semanticText(){const d=this.definition,r=this.record,m=descriptor(this.id),q=d.questions[clamp(this.question,0,d.questions.length-1)];
   if(d.activity)return [d.title,d.narrativeStatus,...d.objectives,d.steps[r.stage].title,...d.steps[r.stage].text[r.level],this.activity.semanticText(this.activityState,d.activity),...(r.stage===4?[q.prompt,...q.options.map(o=>o.id+'. '+o.text),q.options.find(o=>o.id===r.answers[q.id])?.feedback||'']:[]),...d.glossary.map(g=>g.term+': '+g.definition),...d.sources.map(id=>this.bundle.sources.find(s=>s.id===id).title),`Autoverifica ${this.summary.correct}/${this.summary.total}.`].join('\n\n');

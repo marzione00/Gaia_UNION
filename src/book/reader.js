@@ -25,6 +25,9 @@ function loadMathJax(base = 'vendor/mathjax/') {
     return mathjax;
 }
 
+/** A heading as plain text for the table of contents, without the dollars of its formulas: «$p$–$V$» becomes
+ * «p–V» (1.92.0). */
+export const plainTitle = s => String(s).replace(/\$([^$]*)\$/g, '$1');
 export class BookReader {
     constructor({ index, fetchText, onClose, onUnit, onRead, isRead = () => false, onSolved = null, isSolved = () => false, onReview = null, isReview = () => false, after = () => '', expeditionNote = () => '', unitInfo = () => null, top = () => 82, labels = {} }) {
         // onReview and isReview (1.91.0): the button «Da rivedere» of each exercise; after(unit): HTML shown after the
@@ -73,7 +76,7 @@ export class BookReader {
     }
     render(unit, entry, ch) {
         const info = this.unitInfo(unit) || {}, minutes = Math.max(1, Math.round(ch.words / 200)), sections = ch.toc.filter(t => t.level === 2);
-        const toc = ch.toc.map(t => `<li><a href="#" data-anchor="${t.id}" class="${t.level === 3 ? 'sotto' : ''}${this.isRead(unit, t.id) ? ' letta' : ''}">${escapeHtml(t.title)}</a></li>`).join('');
+        const toc = ch.toc.map(t => `<li><a href="#" data-anchor="${t.id}" class="${t.level === 3 ? 'sotto' : ''}${this.isRead(unit, t.id) ? ' letta' : ''}">${escapeHtml(plainTitle(t.title))}</a></li>`).join('');
         const prev = this.index[this.index.indexOf(entry) - 1], next = this.index[this.index.indexOf(entry) + 1];
         this.root.innerHTML = `
 <nav class="libro-indice" aria-label="Indice del capitolo"><h2>Indice del capitolo</h2><ol>${toc}</ol>
@@ -105,6 +108,8 @@ export class BookReader {
         const top = this.page.getBoundingClientRect().top + 80; let current = null;
         for (const h of this.root.querySelectorAll('.libro-sezione')) if (h.getBoundingClientRect().top <= top) current = h.id;
         for (const a of this.root.querySelectorAll('.libro-indice a')) a.classList.toggle('attiva', a.dataset.anchor === current);
+        // The section on screen, which «Riprendi» (1.92.0) opens again.
+        this.current = current;
     }
     /** Adds the «Risolto» button to every exercise and the expeditions line at the start of the exercises. */
     exercises(unit) {

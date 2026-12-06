@@ -169,3 +169,12 @@
 .libro button[data-azione="rivedere"][aria-pressed="true"]{background:#ffd27a;color:#08111f;border-color:#ffd27a}
 @media (max-width:849px){.biblioteca-selezioni{grid-template-columns:1fr 1fr}.biblioteca-percorso{padding:4px 12px 14px}}
 @media print{.moduli-collegati{display:none}}
+/* The search of the whole site (1.92.0, src/navigation/ricerca-vista.js): the same page as the library, darker, with
+   the field at the top while the results scroll. */
+.libro.cerca-sito{background:rgba(7,12,24,.97);z-index:25}
+.cerca-sito-campo{position:sticky;top:-34px;z-index:1;background:rgba(7,12,24,.98);padding:6px 0 10px;margin:0 0 6px}
+.libro .cerca-sito-altri{margin:10px 0 0;font-size:13px}
+.libro.cerca-sito .biblioteca-sezione h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#9fe0bf;margin:26px 0 10px}
+.libro .cerca-sito-voce:focus-visible{background:#18243a}
+@media (max-width:849px){.cerca-sito-campo{top:-18px}}
+.libro .biblioteca-collegamento{margin-left:6px;padding:4px 10px;font-size:13px}
