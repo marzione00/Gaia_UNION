@@ -2,12 +2,14 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 51 pianeti hanno i loro moduli: 918 moduli di 24 tipi, 1.135.021 parole, di cui 160.021 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 59 pianeti hanno i loro moduli: 1062 moduli di 24 tipi, 1.312.240 parole, di cui 182.740 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.488 | 16% | 53 | 675 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.702 | 17% | 61 | 700 |
+| 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.129 | 12% | 81 | 705 |
+| 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.111 | 13% | 66 | 705 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.124 | 15% | 59 | 660 |
 | 2. Algebra | 18 | 16 | 6 | 22.124 | 15% | 62 | 665 |
 | 3. Radicali | 18 | 16 | 6 | 22.144 | 17% | 65 | 660 |
@@ -17,6 +19,12 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 7. Geometria analitica | 18 | 16 | 6 | 22.194 | 14% | 69 | 680 |
 | 8. Funzioni | 18 | 16 | 6 | 22.166 | 13% | 69 | 705 |
 | 9. Trigonometria | 18 | 16 | 6 | 22.119 | 12% | 83 | 705 |
+| 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.156 | 14% | 68 | 705 |
+| 11. Geometria elementare | 18 | 16 | 6 | 22.196 | 13% | 69 | 705 |
+| 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.164 | 12% | 65 | 710 |
+| 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.150 | 13% | 65 | 710 |
+| 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.154 | 13% | 68 | 785 |
+| 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.159 | 13% | 73 | 785 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -111,6 +119,60 @@ Concetti: acidi e basi secondo Arrhenius; acidi e basi secondo Brønsted e Lowry
 | 16 | Le parole di acidi e basi | Glossario ragionato | Base | 25 | 1031 | 75 | base delle stazioni |
 | 17 | Relazione di campo sulla Polla azzurra | Relazione di campo | Approfondisci | 90 | 1069 | 184 | Avamposto Elmo |
 | 18 | Banca di problemi su acidi, basi e pH | Banca di problemi | Applica | 75 | 605 | 542 | base delle stazioni |
+
+## 12. Dagli zeri alla struttura di un polinomio
+
+*In una colonia simbiotica in riva a un porto, su un pianeta dall'aria rada e dalle giornate lunghe più di un giorno e mezzo terrestre, dove una luna oscura la stella, le aurore accendono le notti e un fiume attraversa la piana che la colonia divide con il villaggio vicino, la colonia impara a leggere un polinomio a partire dai suoi zeri: dove si annulla, quante volte, da che parte passa, e che cosa cambia quando lo si divide per un altro.* Pianeta ECHO-12, area «Algebra ed equazioni». Voci: Graziella Ingrassia, insegnante della scuola, che davanti a ogni polinomio chiede prima di tutto dove si annulla; Tiberio Sangalli, ricercatore dell'avamposto che studia l'erosione dei versanti; Orsola Zanetti, responsabile della miniera di rame e di ferro; Tamaru, incaricato dal villaggio di seguire con la colonia le misure del fiume nella piana; Ilde Vaccari, studentessa, che vuole sempre sapere se un risultato è l'unico possibile.
+
+Concetti: zeri di un polinomio; teorema del resto; regola di Ruffini; fattorizzazione e zeri; molteplicità di uno zero; cambiamento di segno e parità della molteplicità; ricostruzione di un polinomio dai suoi zeri; termine principale e comportamento lontano; criterio delle radici razionali; fattori quadratici irriducibili; teorema fondamentale dell'algebra; biquadratiche e sostituzione; regola dei segni di Cartesio; tabella dei segni; disequazioni polinomiali; frazioni algebriche e dominio; cancellazioni e punti esclusi; disequazioni fratte; grafico qualitativo di un polinomio.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il fondale del porto | Capitolo di campo | Base | 45 | 1501 | 111 | Porto Lone |
+| 02 | La piena del fiume nella piana | Capitolo di campo | Applica | 45 | 1507 | 117 | Villaggio di Enzilu |
+| 03 | Il silo della miniera Versol | Capitolo di campo | Approfondisci | 50 | 1505 | 135 | Miniera Versol |
+| 04 | Il sentiero fra i camini di Osda | Analogia guidata | Base | 30 | 1264 | 195 | Camini di Osda |
+| 05 | La vasca delle terrazze di Zada | Laboratorio rapido | Applica | 40 | 1327 | 166 | Terrazze di Zada |
+| 06 | Il raccolto fra due zeri | Stima di Fermi | Applica | 35 | 1180 | 154 | Serre di Verri |
+| 07 | Tre prove all'osservatorio Liver | Dimostrazione | Approfondisci | 40 | 1180 | 144 | Osservatorio Liver |
+| 08 | Il quaderno sotto la frana | Errore del colono | Base | 30 | 1207 | 98 | Avamposto Lone |
+| 09 | Dalle formule alla struttura | Storia di una scoperta | Base | 30 | 1264 | 151 | Campo della prima spedizione |
+| 10 | Lo schema di Ruffini nell'avamposto Mois | Biografia di uno strumento | Applica | 35 | 1222 | 115 | Avamposto Mois |
+| 11 | Cinque radici al faro Toto | Dialogo | Approfondisci | 35 | 1193 | 152 | Faro Toto |
+| 12 | Gli ultimi dieci secondi del relitto Paver | Lettura di dati | Applica | 35 | 1188 | 168 | Relitto Paver |
+| 13 | Riaprire la miniera Cadu | Caso della colonia | Approfondisci | 40 | 1197 | 141 | Miniera Cadu |
+| 14 | I polinomi della stazione Raten | Modello e limiti | Approfondisci | 35 | 1296 | 152 | Stazione meteorologica Raten |
+| 15 | Polinomi sotto l'arco di Peton | Ponte fra discipline | Applica | 35 | 1245 | 141 | Arco di Peton |
+| 16 | I conti delle serre di Dune | Scienza e società | Base | 30 | 1148 | 100 | Serre di Dune |
+| 17 | Le parole degli zeri | Glossario ragionato | Base | 25 | 1128 | 49 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 577 | 401 | base delle stazioni |
+
+## 13. Esistenza, unicità e approssimazione
+
+*In una colonia sigillata su un pianeta piccolo e freddo, con un'aria così rada che le sonde scendono senza paracadute, due lune che producono eclissi e una stella arancione che a volte scaglia brillamenti, la colonia impara a distinguere l'esistenza di una soluzione dalla sua unicità e a calcolarla con un errore che si può garantire.* Pianeta ECHO-13, area «Numeri e ragionamento». Voci: Nerina Orlandini, insegnante della scuola, che a ogni risultato chiede quanto può essere sbagliato; Quirino Lazzarini, tecnico che cura le antenne e i calcoli di navigazione della colonia; Baldassarre Spadoni, ricercatore dell'avamposto che studia l'alterazione delle rocce nude; Adalgisa Bonomi, responsabile della miniera di silicati per il vetro e i semiconduttori; Iacopo Testoni, studente, che non si fida delle cifre che sembrano stabili.
+
+Concetti: teorema degli zeri; continuità come ipotesi; esistenza di una radice; unicità e monotonia stretta; monotonia dimostrata senza derivate; separazione delle radici; tabulazione e cambi di segno; metodo di bisezione; intervallo che contiene la radice; errore massimo del punto medio; criterio di arresto; numero di passi necessari; segno calcolato con valori arrotondati; residuo; errore sulla radice; certificazione di un'approssimazione; approssimazioni di radici irrazionali; controllo nelle equazioni di partenza; confronto fra metodi.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le proporzioni dei moduli | Capitolo di campo | Base | 45 | 1506 | 104 | Approdo Verse |
+| 02 | Il pannello del forno | Capitolo di campo | Applica | 45 | 1512 | 119 | Miniera Dura |
+| 03 | La vasca delle serre di Arto | Capitolo di campo | Approfondisci | 50 | 1505 | 102 | Serre di Arto |
+| 04 | Il cavo dei ragni di Osrin | Analogia guidata | Base | 30 | 1268 | 166 | Ragni di Osrin |
+| 05 | L'angolo delle barcane di Velton | Laboratorio rapido | Applica | 40 | 1185 | 118 | Barcane di Velton |
+| 06 | Il cubo di gesso dei cristalli di Alter | Stima di Fermi | Applica | 35 | 1187 | 147 | Cristalli di Alter |
+| 07 | La nota a matita dell'osservatorio Tois | Dimostrazione | Approfondisci | 40 | 1189 | 167 | Osservatorio Tois |
+| 08 | Le regole rapide dell'avamposto Isten | Errore del colono | Base | 30 | 1222 | 119 | Avamposto Isten |
+| 09 | Dalle tabelle di scavo a Bolzano | Storia di una scoperta | Base | 30 | 1133 | 75 | Campo della prima spedizione |
+| 10 | Il termometro dell'avamposto Marne | Biografia di uno strumento | Applica | 35 | 1125 | 95 | Avamposto Marne |
+| 11 | L'eclissi radente all'avamposto Marar | Dialogo | Approfondisci | 35 | 1172 | 134 | Avamposto Marar |
+| 12 | Il registro del relitto Eldu | Lettura di dati | Applica | 35 | 1193 | 165 | Relitto Eldu |
+| 13 | I serbatoi della miniera Lipa | Caso della colonia | Approfondisci | 40 | 1237 | 123 | Miniera Lipa |
+| 14 | Cinque equazioni alla stazione Topa | Modello e limiti | Approfondisci | 35 | 1167 | 141 | Stazione meteorologica Topa |
+| 15 | Una cometa sopra i camini di Miqua | Ponte fra discipline | Applica | 35 | 1051 | 106 | Camini di Miqua |
+| 16 | Le tolleranze delle serre di Vaca | Scienza e società | Base | 30 | 1142 | 130 | Serre di Vaca |
+| 17 | Le parole dell'approssimazione | Glossario ragionato | Base | 25 | 1435 | 97 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 882 | 692 | base delle stazioni |
 
 ## 1. Linguaggio e ragionamento matematico
 
@@ -354,6 +416,168 @@ Concetti: angoli orientati; radianti e lunghezza dell'arco; circonferenza goniom
 | 16 | L'ombra sul cortile della scuola | Scienza e società | Base | 30 | 1221 | 117 | Serre di Solse |
 | 17 | Le parole della trigonometria | Glossario ragionato | Base | 25 | 1196 | 51 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 647 | 467 | base delle stazioni |
+
+## 10. Combinatoria, probabilità e statistica
+
+*In una colonia simbiotica sulla costa di un pianeta dall'aria densa, con due lune, aurore e tempeste che arrivano dal mare, dove le miniere lavorano sui fondali e un sistema d'allarme comune protegge la colonia e il villaggio vicino, la colonia impara a contare le possibilità, a misurare l'incertezza con la probabilità e a leggere i dati senza chiedere loro più di quanto possano dire.* Pianeta ECHO-10, area «Probabilità e dati». Voci: Annunziata Varchi, insegnante della scuola, che chiede sempre quale modello di probabilità si stia usando; Leopoldo Cicognani, responsabile della sala radio e delle statistiche della colonia; Fiorenza Malatesta, ricercatrice dell'avamposto che studia gli atolli e il livello del mare; Oseme, incaricato dal villaggio di seguire il sistema d'allarme comune per le tempeste; Ippolito Gualandi, studente, che prima di ogni calcolo disegna un albero delle possibilità.
+
+Concetti: principio del prodotto; disposizioni; permutazioni; permutazioni con ripetizione; combinazioni; combinazioni con ripetizione; binomio e triangolo di Tartaglia; spazio campionario ed eventi; probabilità classica; unione e complemento; probabilità condizionata; indipendenza; formula di Bayes; distribuzione binomiale; frequenza relativa e legge dei grandi numeri; distribuzioni di frequenza e istogrammi; media, mediana e moda; varianza e deviazione standard; conclusioni proporzionate ai dati.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | I codici della sala radio | Capitolo di campo | Base | 45 | 1540 | 105 | Nuova Solismar |
+| 02 | L'allarme comune con il villaggio | Capitolo di campo | Applica | 45 | 1501 | 113 | Villaggio di Luqeok |
+| 03 | I filtri della miniera Pane | Capitolo di campo | Approfondisci | 50 | 1504 | 89 | Miniera Pane |
+| 04 | L'urna dei giorni simili | Analogia guidata | Base | 30 | 1158 | 109 | Stazione meteorologica Risol |
+| 05 | I granelli delle barcane di Misa | Laboratorio rapido | Applica | 40 | 1124 | 114 | Barcane di Misa |
+| 06 | Quanti abitanti sulle stromatoliti | Stima di Fermi | Applica | 35 | 1148 | 130 | Stromatoliti di Fenza |
+| 07 | Tre prove sotto l'arco di Alcor | Dimostrazione | Approfondisci | 40 | 1007 | 116 | Arco di Alcor |
+| 08 | Sei errori nel registro di Ismar | Errore del colono | Base | 30 | 1073 | 99 | Avamposto Ismar |
+| 09 | Dalla posta interrotta alla legge dei grandi numeri | Storia di una scoperta | Base | 30 | 1287 | 148 | Osservatorio Paora |
+| 10 | Il bit di parità del faro Tover | Biografia di uno strumento | Applica | 35 | 1238 | 160 | Faro Tover |
+| 11 | Il livello del mare all'avamposto Riva | Dialogo | Approfondisci | 35 | 1269 | 264 | Avamposto Riva |
+| 12 | Due metodi nelle serre di Elva | Lettura di dati | Applica | 35 | 1304 | 202 | Serre di Elva |
+| 13 | Il registratore del relitto Oraten | Caso della colonia | Approfondisci | 40 | 1183 | 151 | Relitto Oraten |
+| 14 | Il masso di Terfen e gli eventi rari | Modello e limiti | Approfondisci | 35 | 1152 | 149 | Masso di Terfen |
+| 15 | Il cammino a caso nelle terrazze di Silqua | Ponte fra discipline | Applica | 35 | 1179 | 138 | Terrazze di Silqua |
+| 16 | Il sorteggio degli orti di Riis | Scienza e società | Base | 30 | 1143 | 110 | Serre di Riis |
+| 17 | Le parole del caso e dei dati | Glossario ragionato | Base | 25 | 1365 | 63 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 981 | 787 | base delle stazioni |
+
+## 11. Geometria elementare
+
+*In una colonia sigillata su un pianeta senz'aria e gelido, sotto un cielo da cui cadono sciami di meteoriti, fra crateri, monoliti di granito, archi di roccia e cristalli di gesso lunghi come una casa, la colonia impara a ragionare sulle figure: che cosa resta uguale quando una figura si sposta o si ingrandisce, che cosa basta sapere per misurarla, e perché le aree e i volumi crescono più in fretta delle lunghezze.* Pianeta ECHO-11, area «Geometria e trasformazioni». Voci: Ersilia Mancuso, insegnante della scuola, che prima di ogni formula chiede quali dati bastano; Ottorino Pagliarini, ingegnere che cura la tenuta dei moduli sigillati della colonia; Cornelio Biffi, ricercatore dell'avamposto che studia le fratture della crosta; Agostina Ferrante, responsabile della miniera di terre rare; Damiano Casadei, studente, che non si fida di un disegno finché non ne conosce le ipotesi.
+
+Concetti: rette parallele e trasversali; somma degli angoli di un triangolo; disuguaglianza triangolare; classificazione dei triangoli; criteri di congruenza; similitudine e rapporto di scala; teorema di Pitagora; teoremi di Euclide; mediane e baricentro; assi, bisettrici e circonferenze; aree dei poligoni; formula di Erone; circonferenza e cerchio; angoli al centro e alla circonferenza; prismi e cilindri; piramidi e coni; sfera e principio di Cavalieri; leggi di scala per aree e volumi; dati sufficienti e costruzioni ausiliarie.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Gli angoli dei corridoi | Capitolo di campo | Base | 45 | 1636 | 162 | Porto Line |
+| 02 | Ombre nette alla miniera Neel | Capitolo di campo | Applica | 45 | 1561 | 145 | Miniera Neel |
+| 03 | Cupole e tunnel nelle serre di Orato | Capitolo di campo | Approfondisci | 50 | 1530 | 137 | Serre di Orato |
+| 04 | Le lastre del monolite Rinbe | Analogia guidata | Base | 30 | 1147 | 145 | Monolite Rinbe |
+| 05 | Il volume del cratere Ulmi | Laboratorio rapido | Applica | 40 | 1167 | 159 | Cratere Ulmi |
+| 06 | Quanto pesa un cristallo di Dasil | Stima di Fermi | Applica | 35 | 1167 | 113 | Cristalli di Dasil |
+| 07 | Tre prove sul binario dell'osservatorio | Dimostrazione | Approfondisci | 40 | 1271 | 110 | Osservatorio Ramar |
+| 08 | Il progetto di riparazione dell'avamposto Isar | Errore del colono | Base | 30 | 1100 | 98 | Avamposto Isar |
+| 09 | Dai campi del Nilo agli indivisibili | Storia di una scoperta | Base | 30 | 1154 | 110 | Campo della prima spedizione |
+| 10 | La corda a dodici nodi dell'avamposto Dune | Biografia di uno strumento | Applica | 35 | 1161 | 114 | Avamposto Dune |
+| 11 | Le colonne dell'avamposto Tenne | Dialogo | Approfondisci | 35 | 1230 | 175 | Avamposto Tenne |
+| 12 | I frammenti del relitto Toora | Lettura di dati | Applica | 35 | 1211 | 183 | Relitto Toora |
+| 13 | I serbatoi della miniera Neri | Caso della colonia | Approfondisci | 40 | 1198 | 140 | Miniera Neri |
+| 14 | Triangoli troppo grandi al faro Solis | Modello e limiti | Approfondisci | 35 | 1179 | 183 | Faro Solis |
+| 15 | Perché l'arco di Dasil resta piccolo | Ponte fra discipline | Applica | 35 | 1100 | 122 | Arco di Dasil |
+| 16 | Dividere il pavimento delle serre di Lilo | Scienza e società | Base | 30 | 1202 | 156 | Serre di Lilo |
+| 17 | Le parole delle figure | Glossario ragionato | Base | 25 | 1340 | 54 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 842 | 647 | base delle stazioni |
+
+## 14. Ragionamento, conteggio e infinito
+
+*In una colonia simbiotica su un pianeta più massiccio della Terra, con un'aria dodici volte più densa, coste battute dalle mareggiate, due lune e una stella arancione, accanto a un villaggio con cui divide la regione, la colonia impara a passare dai controlli alle dimostrazioni, a contare le forme senza elencarle e a confrontare insiemi infiniti.* Pianeta ECHO-14, area «Numeri e ragionamento». Voci: Cesira Bellincioni, insegnante della scuola, che davanti a ogni verifica chiede se si tratti di un controllo o di una dimostrazione; Nazzareno Pagliarani, tecnico che cura i circuiti di controllo dei bioreattori e l'archivio della colonia; Adelmo Sabbatini, ricercatore dell'avamposto che studia gli organismi capaci di tollerare il sale; Elvira Montanaro, responsabile della miniera che estrae minerale dai fondali costieri; Taoni, studentessa che viene dal villaggio e frequenta la scuola della colonia, e che prima di accettare una regola chiede quanti casi siano stati provati.
+
+Concetti: algebra booleana; sommatore binario; controllo esaustivo su un dominio finito; principio di induzione; induzione forte; definizione ricorsiva; torri di Hanoi e ottimalità; invariante; condizione necessaria e condizione sufficiente; albero delle decisioni e limite inferiore; ricerca binaria e ordine di grandezza del costo; numeri di Catalan; cammini di Dyck e principio di riflessione; corrispondenza biunivoca; serie formali; insiemi numerabili; argomento diagonale; numeri algebrici e trascendenti; descrizioni finite.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Dieci controlli e una dimostrazione | Capitolo di campo | Base | 45 | 1509 | 75 | Base Casol |
+| 02 | I telai delle serre di Rilo | Capitolo di campo | Applica | 50 | 1609 | 82 | Serre di Rilo |
+| 03 | Il catalogo dell'osservatorio Vato | Capitolo di campo | Approfondisci | 50 | 1635 | 161 | Osservatorio Vato |
+| 04 | Le vasche delle terrazze di Tongi | Analogia guidata | Base | 30 | 1169 | 89 | Terrazze di Tongi |
+| 05 | Mille provette all'avamposto Vaten | Laboratorio rapido | Applica | 40 | 1232 | 125 | Avamposto Vaten |
+| 06 | I granelli delle barcane di Saqua | Stima di Fermi | Applica | 35 | 1173 | 106 | Barcane di Saqua |
+| 07 | Tre prove fra le stromatoliti di Ulcor | Dimostrazione | Approfondisci | 40 | 1236 | 219 | Stromatoliti di Ulcor |
+| 08 | La bacheca dell'avamposto Verva | Errore del colono | Base | 30 | 1061 | 106 | Avamposto Verva |
+| 09 | Dai dispari di Maurolico agli infiniti di Cantor | Storia di una scoperta | Base | 30 | 1089 | 91 | Campo della prima spedizione |
+| 10 | Il contatore della miniera Ismo | Biografia di uno strumento | Applica | 35 | 1109 | 111 | Miniera Ismo |
+| 11 | Un albergo infinito all'avamposto Maris | Dialogo | Approfondisci | 35 | 1170 | 147 | Avamposto Maris |
+| 12 | I bit di controllo del relitto Mois | Lettura di dati | Applica | 35 | 1134 | 120 | Relitto Mois |
+| 13 | I container della miniera Marse | Caso della colonia | Approfondisci | 40 | 1326 | 109 | Miniera Marse |
+| 14 | Sei limiti alla stazione Capa | Modello e limiti | Approfondisci | 35 | 1133 | 128 | Stazione meteorologica Capa |
+| 15 | Le molecole della sorgente Tonsa | Ponte fra discipline | Applica | 35 | 1193 | 135 | Sorgente Tonsa |
+| 16 | Lo spoglio delle serre di Liora | Scienza e società | Base | 30 | 1097 | 133 | Serre di Liora |
+| 17 | Le parole del ragionamento | Glossario ragionato | Base | 25 | 1420 | 100 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 869 | 711 | base delle stazioni |
+
+## 15. Vettori, matrici, dati e vincoli
+
+*In una colonia sigillata su un pianeta gelido, con un'aria sottilissima, campi di ghiaccio azzurro, geyser freddi e aurore in un cielo senza lune, attorno a una stella gialla poco più calda del Sole, la colonia impara a trattare insieme molte grandezze: sistemi e trasformazioni, vincoli e regioni di scelte possibili, dati che non stanno su una retta e decisioni che devono resistere all'incertezza.* Pianeta ECHO-15, area «Geometria e trasformazioni». Voci: Romilda Ferracuti, insegnante della scuola, che a ogni tabella di numeri chiede quale trasformazione la produca; Lamberto Lucchesini, tecnico che cura le camere, gli strumenti di misura e il loro archivio; Brunella Zanardelli, ricercatrice dell'avamposto che raccoglie le meteoriti scoperte dal vento sul ghiaccio azzurro; Agenore Mancinelli, responsabile della miniera che estrae ghiaccio d'acqua; Fosca Benvenuti, studentessa che davanti a ogni numero chiede in quale unità sia scritto.
+
+Concetti: grandezze, unità e scale; eliminazione e matrici; vettori e combinazioni lineari; basi e indipendenza lineare; determinante come fattore di area; trasformazioni lineari del piano; nucleo e insieme delle soluzioni; rango; autovettori e autovalori; ricorrenze lineari; regioni ammissibili e convessità; programmazione lineare e certificati; disuguaglianza fra media aritmetica e media geometrica; norme e distanze; mediana e media come scelte ottime; minimi quadrati e proiezione ortogonale; decomposizione ai valori singolari; componenti principali; aritmetica degli intervalli e scelte robuste.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Tre soluzioni per una vasca | Capitolo di campo | Base | 45 | 1527 | 164 | Nuova Ismar |
+| 02 | Le scelte delle serre di Ismo | Capitolo di campo | Applica | 50 | 1510 | 152 | Serre di Ismo |
+| 03 | Gli strati delle immagini dell'osservatorio Solmo | Capitolo di campo | Approfondisci | 50 | 1514 | 129 | Osservatorio Solmo |
+| 04 | Le ombre dei penitenti di Tergi | Analogia guidata | Base | 30 | 1282 | 137 | Penitenti di Tergi |
+| 05 | Le meteoriti dell'avamposto Mori | Laboratorio rapido | Applica | 40 | 1268 | 144 | Avamposto Mori |
+| 06 | La massa dei seracchi di Tervel | Stima di Fermi | Applica | 35 | 1208 | 119 | Seracchi di Tervel |
+| 07 | Tre prove ai piedi del monolite Velgi | Dimostrazione | Approfondisci | 40 | 1171 | 137 | Monolite Velgi |
+| 08 | I calcoli dell'avamposto Vali | Errore del colono | Base | 30 | 1269 | 83 | Avamposto Vali |
+| 09 | Dalle bacchette di calcolo a Cerere | Storia di una scoperta | Base | 30 | 1221 | 133 | Campo della prima spedizione |
+| 10 | La camera della stazione Marlo | Biografia di uno strumento | Applica | 35 | 1088 | 109 | Stazione meteorologica Marlo |
+| 11 | L'energia della stazione Dulo | Dialogo | Approfondisci | 35 | 1109 | 128 | Stazione meteorologica Dulo |
+| 12 | La scia del relitto Caora | Lettura di dati | Applica | 35 | 1029 | 144 | Relitto Caora |
+| 13 | L'acqua della miniera Marora | Caso della colonia | Approfondisci | 40 | 1227 | 136 | Miniera Marora |
+| 14 | Sei limiti davanti ai ragni di Micor | Modello e limiti | Approfondisci | 35 | 1251 | 129 | Ragni di Micor |
+| 15 | Il reticolo dei cristalli di Corbe | Ponte fra discipline | Applica | 35 | 1139 | 143 | Cristalli di Corbe |
+| 16 | Un ripetitore al posto del faro Liver | Scienza e società | Base | 30 | 1366 | 153 | Faro Liver |
+| 17 | Le parole delle matrici e dei vincoli | Glossario ragionato | Base | 25 | 1260 | 107 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 711 | 566 | base delle stazioni |
+
+## 16. Complessi, aritmetica e polinomi
+
+*In una colonia sigillata su un pianeta quasi privo di atmosfera, gelido e più massiccio della Terra, attorno a una stella bianco-gialla più calda del Sole, con una luna che a volte la eclissa e piogge di meteoriti che arrivano fino al suolo, la colonia impara a calcolare con i resti, a leggere i numeri complessi come rotazioni del piano e a usare i polinomi per proteggere, dividere e ricostruire informazioni.* Pianeta ECHO-16, area «Algebra ed equazioni». Voci: Smeralda Ricciotti, insegnante della scuola, che davanti a ogni calcolo chiede in quale insieme di numeri si stia lavorando; Remigio Castagnoli, tecnico che cura il ponte radio dell'avamposto e la trasmissione dei dati delle stazioni automatiche; Ottavina Bartolozzi, astronoma della colonia, che osserva le eclissi della luna e le piogge di meteoriti; Gaudenzio Spadavecchia, responsabile della miniera che estrae minerale e terre rare; Dalila Giacomazzi, studentessa che non si fida di un risultato finché non lo ha ottenuto per due strade diverse.
+
+Concetti: congruenze e classi di resti; operazioni modulo n; algoritmo di Euclide; identità di Bézout ed equazioni diofantee lineari; inversi modulari e divisori dello zero; teorema di Eulero e piccolo teorema di Fermat; ordine di un elemento e gruppi; teorema cinese del resto; potenze per quadrati successivi; RSA: correttezza e limiti; numeri complessi e piano complesso; modulo, coniugato e divisione; forma polare e prodotto come rotazione; esponenziale complesso e formula di Eulero; radici n-esime e radici dell'unità; polinomi di Chebyshev; MCD di polinomi e campi finiti; interpolazione di Lagrange; condivisione di un segreto; codici correttori di Reed–Solomon.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Gli orologi della colonia | Capitolo di campo | Base | 50 | 1629 | 102 | Rada Nemo |
+| 02 | Le stelle ruotate dell'Osservatorio Mopa | Capitolo di campo | Applica | 50 | 1540 | 97 | Osservatorio Mopa |
+| 03 | I pacchetti della Stazione Rava | Capitolo di campo | Approfondisci | 55 | 1616 | 115 | Stazione meteorologica Rava |
+| 04 | Gli ingranaggi della Miniera Oraver | Analogia guidata | Base | 35 | 1164 | 116 | Miniera Oraver |
+| 05 | Una chiave per l'Avamposto Dumar | Laboratorio rapido | Applica | 45 | 1101 | 99 | Avamposto Dumar |
+| 06 | I numeri del Faro Loca | Stima di Fermi | Applica | 40 | 1179 | 115 | Faro Loca |
+| 07 | Tre prove sulle lastre del Monolite Tergi | Dimostrazione | Approfondisci | 45 | 1113 | 143 | Monolite Tergi |
+| 08 | Il registro dell'Avamposto Toar | Errore del colono | Base | 35 | 1076 | 155 | Avamposto Toar |
+| 09 | Da Euclide alle chiavi pubbliche | Storia di una scoperta | Base | 35 | 1182 | 105 | Campo della prima spedizione |
+| 10 | Le etichette della Miniera Casol | Biografia di uno strumento | Applica | 40 | 1112 | 152 | Miniera Casol |
+| 11 | L'ultima trasmissione della Sonda Ridu | Dialogo | Approfondisci | 35 | 1044 | 129 | Sonda Ridu |
+| 12 | La luce sui banconi delle Serre di Isto II | Lettura di dati | Applica | 45 | 1251 | 127 | Serre di Isto II |
+| 13 | Il codice della Miniera Elto | Caso della colonia | Approfondisci | 45 | 1188 | 139 | Miniera Elto |
+| 14 | Sei limiti sotto l'Arco di Zasa | Modello e limiti | Approfondisci | 40 | 1172 | 131 | Arco di Zasa |
+| 15 | Le simmetrie dei cristalli di Ulter | Ponte fra discipline | Applica | 40 | 1180 | 113 | Cristalli di Ulter |
+| 16 | Il voto delle Serre di Nepa | Scienza e società | Base | 35 | 1243 | 160 | Serre di Nepa |
+| 17 | Le parole dei resti e dei polinomi | Glossario ragionato | Base | 25 | 1461 | 122 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 903 | 752 | base delle stazioni |
+
+## 17. Limiti, variazione e accumulazione
+
+*In una città adattata su un pianeta caldo e vulcanico, con un'aria poco più densa di quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.* Pianeta ECHO-17, area «Funzioni e variazione». Voci: Gilberta Mazzocchi, insegnante della scuola, che davanti a ogni approssimazione chiede quale errore si stia promettendo; Tarcisio Pignatelli, tecnico che cura i processori atmosferici, i serbatoi e gli impianti di raffreddamento della città; Olimpia Sbaraglia, vulcanologa dell'avamposto che studia i coni vulcanici e il lago di lava; Venanzio Ruggerini, responsabile della miniera che estrae minerale ricco di zolfo; Ninfa Bellagamba, studentessa che a ogni formula chiede che cosa succede quando una grandezza diventa molto piccola o molto grande.
+
+Concetti: convergenza e tolleranza; limite di una funzione; completezza dei reali; continuità e teorema dei valori intermedi; massimi e minimi su un intervallo chiuso; derivata come approssimazione lineare; regole di derivazione e regola della catena; teorema del valor medio e stime; derivata seconda e convessità; formula di Taylor e ordine dell'errore; esponenziale e legge di composizione; somme di Riemann e integrale; teorema fondamentale del calcolo; sostituzione e integrazione per parti; equazioni differenziali del primo ordine; equazioni separabili, esistenza e unicità; oscillazioni ed equazioni del secondo ordine; derivate parziali e gradiente.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La tolleranza dei processori | Capitolo di campo | Base | 50 | 1555 | 107 | Approdo Marelver |
+| 02 | Un'eclissi sulla Stazione Lomar | Capitolo di campo | Applica | 50 | 1531 | 99 | Stazione meteorologica Lomar |
+| 03 | L'energia del Lago di lava Terpe | Capitolo di campo | Approfondisci | 55 | 1567 | 125 | Lago di lava Terpe |
+| 04 | Le vasche delle Terrazze di Danor | Analogia guidata | Base | 35 | 1216 | 132 | Terrazze di Danor |
+| 05 | Un campione di basalto all'Avamposto Lolo | Laboratorio rapido | Applica | 45 | 1132 | 91 | Avamposto Lolo |
+| 06 | La corsa delle Barcane di Saza | Stima di Fermi | Applica | 40 | 1220 | 161 | Barcane di Saza |
+| 07 | Tre prove davanti al Monolite Quada | Dimostrazione | Approfondisci | 45 | 1115 | 115 | Monolite Quada |
+| 08 | I quaderni dell'Avamposto Elli | Errore del colono | Base | 35 | 1057 | 132 | Avamposto Elli |
+| 09 | Da Archimede a Riemann | Storia di una scoperta | Base | 35 | 1105 | 151 | Campo della prima spedizione |
+| 10 | L'accelerometro del rover della Miniera Lose | Biografia di uno strumento | Applica | 40 | 1182 | 154 | Miniera Lose |
+| 11 | Il paracadute della Sonda Loel | Dialogo | Approfondisci | 35 | 1141 | 132 | Sonda Loel |
+| 12 | La curva di luce dell'Osservatorio Marmar | Lettura di dati | Applica | 45 | 1293 | 151 | Osservatorio Marmar |
+| 13 | Il serbatoio della Miniera Marora | Caso della colonia | Approfondisci | 45 | 1304 | 161 | Miniera Marora |
+| 14 | Sei limiti fra i Camini di Ulter | Modello e limiti | Approfondisci | 40 | 1199 | 158 | Camini di Ulter |
+| 15 | Il sismometro accanto al Masso di Velsil | Ponte fra discipline | Applica | 40 | 1221 | 114 | Masso di Velsil |
+| 16 | L'acqua delle Serre di Casol | Scienza e società | Base | 35 | 1240 | 170 | Serre di Casol |
+| 17 | Le parole dei limiti e delle variazioni | Glossario ragionato | Base | 25 | 1366 | 141 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 715 | 502 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

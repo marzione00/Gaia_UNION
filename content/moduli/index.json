@@ -1226,6 +1226,1332 @@
     }
    ]
   },
+  "math-a": {
+   "indice": 11,
+   "titolo": "Dagli zeri alla struttura di un polinomio",
+   "area": "Algebra ed equazioni",
+   "pianeta": "ECHO-12",
+   "colonia": "Porto Lone",
+   "villaggio": "Villaggio di Enzilu",
+   "carta": {
+    "angolo": "In una colonia simbiotica in riva a un porto, su un pianeta dall'aria rada e dalle giornate lunghe più di un giorno e mezzo terrestre, dove una luna oscura la stella, le aurore accendono le notti e un fiume attraversa la piana che la colonia divide con il villaggio vicino, la colonia impara a leggere un polinomio a partire dai suoi zeri: dove si annulla, quante volte, da che parte passa, e che cosa cambia quando lo si divide per un altro.",
+    "filo": [
+     "La colonia Porto Lone è un insediamento simbiotico costruito attorno a un porto naturale, alla foce di un fiume. L'aria al suolo ha una pressione di 0,45 bar, meno della metà di quella terrestre, e una temperatura media di 15 gradi; la gravità vale 1,25 volte quella terrestre. Una stella bianco-gialla, più calda e più luminosa del Sole, illumina il pianeta da 3,61 unità astronomiche. Il giorno del pianeta dura 34,2 ore, l'anno 1975 giorni terrestri. Una luna produce eclissi, e le aurore accendono le notti. Le miniere della colonia estraggono rame e ferro, e con il Villaggio di Enzilu la colonia condivide le misure del fiume che attraversa la piana alluvionale.",
+     "I moduli di questo pianeta collegano zeri, fattori e segni di un polinomio: il teorema del resto e la regola di Ruffini, la scomposizione in fattori e la molteplicità di uno zero, il cambiamento di segno che dipende dalla parità della molteplicità, la ricostruzione di un polinomio dai suoi zeri e il comportamento lontano dall'origine; il criterio delle radici razionali, i fattori quadratici irriducibili e il teorema fondamentale dell'algebra, le biquadratiche e la regola dei segni di Cartesio; la tabella dei segni e le disequazioni polinomiali, le frazioni algebriche con il loro dominio, le cancellazioni che lasciano punti esclusi e le disequazioni fratte, fino al grafico qualitativo di un polinomio.",
+     "Alcuni moduli raccontano come la ricerca delle radici passò dalle formule di Cardano alla regola di Ruffini, al teorema fondamentale di Gauss e all'impossibilità del quinto grado, e come uno schema di numeri divide un polinomio con poche moltiplicazioni; altri discutono gli errori più frequenti, il sentiero fra i camini di roccia che attraversa o sfiora un torrente, una vasca di travertino che chiede un'equazione di terzo grado, il raccolto delle serre fra due zeri, la quota di un rimorchiatore nei suoi ultimi secondi di volo, i conti per riaprire una miniera, i polinomi che sbagliano lontano dai dati, la linea delle spinte di un arco e i flussi di denaro di una serra da riaprire. Trenta voci di glossario e quindici problemi su tre livelli chiudono il percorso."
+    ]
+   },
+   "parole": 22129,
+   "autovalutazione": 2690,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-a/01-il-fondale-del-porto.md",
+     "titolo": "Il fondale del porto",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1501,
+     "autovalutazione": 111,
+     "esercizi": 3,
+     "sezioni": [
+      "fondale",
+      "domande",
+      "resto",
+      "ruffini",
+      "calcolo",
+      "molteplicita",
+      "segno",
+      "lontano",
+      "quadro",
+      "ricostruire",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Lone"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "teorema del resto",
+      "regola di Ruffini",
+      "fattorizzazione e zeri",
+      "molteplicità di uno zero",
+      "cambiamento di segno e parità della molteplicità",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "termine principale e comportamento lontano"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-a/02-la-piena-del-fiume-nella-piana.md",
+     "titolo": "La piena del fiume nella piana",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1507,
+     "autovalutazione": 117,
+     "esercizi": 4,
+     "sezioni": [
+      "fiume",
+      "doppio",
+      "semplici",
+      "ore",
+      "margine",
+      "alternanza",
+      "isolato",
+      "biquadratica",
+      "grafico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Enzilu"
+     },
+     "concetti": [
+      "tabella dei segni",
+      "disequazioni polinomiali",
+      "cambiamento di segno e parità della molteplicità",
+      "molteplicità di uno zero",
+      "biquadratiche e sostituzione",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-a/03-il-silo-della-miniera-versol.md",
+     "titolo": "Il silo della miniera Versol",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1505,
+     "autovalutazione": 135,
+     "esercizi": 4,
+     "sezioni": [
+      "silo",
+      "cartesio",
+      "razionali",
+      "quadratico",
+      "vincoli",
+      "coefficiente",
+      "altri",
+      "limiti",
+      "cancellazione",
+      "fratta",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Miniera Versol"
+     },
+     "concetti": [
+      "criterio delle radici razionali",
+      "fattori quadratici irriducibili",
+      "teorema fondamentale dell'algebra",
+      "regola dei segni di Cartesio",
+      "frazioni algebriche e dominio",
+      "cancellazioni e punti esclusi",
+      "disequazioni fratte"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-a/04-il-sentiero-fra-i-camini-di-osda.md",
+     "titolo": "Il sentiero fra i camini di Osda",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1264,
+     "autovalutazione": 195,
+     "esercizi": 4,
+     "sezioni": [
+      "camini",
+      "sponde",
+      "zeri",
+      "parita",
+      "mappa",
+      "seconda",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Camini di Osda"
+     },
+     "concetti": [
+      "cambiamento di segno e parità della molteplicità",
+      "molteplicità di uno zero",
+      "zeri di un polinomio",
+      "tabella dei segni",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-a/05-la-vasca-delle-terrazze-di-zada.md",
+     "titolo": "La vasca delle terrazze di Zada",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1327,
+     "autovalutazione": 166,
+     "esercizi": 4,
+     "sezioni": [
+      "vasca",
+      "forma",
+      "pompa",
+      "meta",
+      "scelta",
+      "zeri",
+      "simile",
+      "secchio",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Terrazze di Zada"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "criterio delle radici razionali",
+      "regola dei segni di Cartesio",
+      "regola di Ruffini",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-a/06-il-raccolto-fra-due-zeri.md",
+     "titolo": "Il raccolto fra due zeri",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1180,
+     "autovalutazione": 154,
+     "esercizi": 4,
+     "sezioni": [
+      "serre",
+      "vertice",
+      "convenienti",
+      "cubico",
+      "dato",
+      "stima",
+      "stagione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Serre di Verri"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "grafico qualitativo di un polinomio",
+      "disequazioni polinomiali",
+      "termine principale e comportamento lontano"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-a/07-tre-prove-all-osservatorio-liver.md",
+     "titolo": "Tre prove all'osservatorio Liver",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1180,
+     "autovalutazione": 144,
+     "esercizi": 4,
+     "sezioni": [
+      "osservatorio",
+      "resto",
+      "nzeri",
+      "parita",
+      "lagrange",
+      "tabelle",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Osservatorio Liver"
+     },
+     "concetti": [
+      "teorema del resto",
+      "zeri di un polinomio",
+      "fattorizzazione e zeri",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "cambiamento di segno e parità della molteplicità",
+      "molteplicità di uno zero"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-a/08-il-quaderno-sotto-la-frana.md",
+     "titolo": "Il quaderno sotto la frana",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1207,
+     "autovalutazione": 98,
+     "esercizi": 5,
+     "sezioni": [
+      "avamposto",
+      "escluso",
+      "doppio",
+      "ruffini",
+      "cartesio",
+      "candidato",
+      "divisione",
+      "corretta",
+      "origine",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Lone"
+     },
+     "concetti": [
+      "cancellazioni e punti esclusi",
+      "cambiamento di segno e parità della molteplicità",
+      "regola di Ruffini",
+      "regola dei segni di Cartesio",
+      "criterio delle radici razionali",
+      "disequazioni polinomiali"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-a/09-dalle-formule-alla-struttura.md",
+     "titolo": "Dalle formule alla struttura",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1264,
+     "autovalutazione": 151,
+     "esercizi": 4,
+     "sezioni": [
+      "campo",
+      "formule",
+      "descartes",
+      "gauss",
+      "ruffini",
+      "approssimare",
+      "abel",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "teorema fondamentale dell'algebra",
+      "regola di Ruffini",
+      "regola dei segni di Cartesio",
+      "fattorizzazione e zeri",
+      "zeri di un polinomio",
+      "criterio delle radici razionali"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-a/10-lo-schema-di-ruffini-nell-avamposto-mois.md",
+     "titolo": "Lo schema di Ruffini nell'avamposto Mois",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1222,
+     "autovalutazione": 115,
+     "esercizi": 4,
+     "sezioni": [
+      "registratore",
+      "operazioni",
+      "esempio",
+      "arrotondamenti",
+      "zeri",
+      "ripetuto",
+      "controlli",
+      "tabella",
+      "storia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Mois"
+     },
+     "concetti": [
+      "regola di Ruffini",
+      "teorema del resto",
+      "zeri di un polinomio",
+      "fattorizzazione e zeri",
+      "criterio delle radici razionali"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-a/11-cinque-radici-al-faro-toto.md",
+     "titolo": "Cinque radici al faro Toto",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1193,
+     "autovalutazione": 152,
+     "esercizi": 4,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Faro Toto"
+     },
+     "concetti": [
+      "criterio delle radici razionali",
+      "regola dei segni di Cartesio",
+      "teorema fondamentale dell'algebra",
+      "fattori quadratici irriducibili",
+      "zeri di un polinomio",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-a/12-gli-ultimi-dieci-secondi-del-relitto-paver.md",
+     "titolo": "Gli ultimi dieci secondi del relitto Paver",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1188,
+     "autovalutazione": 168,
+     "esercizi": 4,
+     "sezioni": [
+      "relitto",
+      "dati",
+      "differenze",
+      "ricostruire",
+      "semplice",
+      "zero",
+      "lettura",
+      "sporca",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Relitto Paver"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "teorema del resto",
+      "regola di Ruffini",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-a/13-riaprire-la-miniera-cadu.md",
+     "titolo": "Riaprire la miniera Cadu",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1197,
+     "autovalutazione": 141,
+     "esercizi": 4,
+     "sezioni": [
+      "miniera",
+      "modello",
+      "pareggio",
+      "segni",
+      "ritmo",
+      "turno",
+      "costi",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Miniera Cadu"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "criterio delle radici razionali",
+      "regola di Ruffini",
+      "tabella dei segni",
+      "disequazioni polinomiali",
+      "molteplicità di uno zero"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-a/14-i-polinomi-della-stazione-raten.md",
+     "titolo": "I polinomi della stazione Raten",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1296,
+     "autovalutazione": 152,
+     "esercizi": 4,
+     "sezioni": [
+      "stazione",
+      "estrapolazione",
+      "periodico",
+      "runge",
+      "sensibilita",
+      "criteri",
+      "formula",
+      "doppio",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Stazione meteorologica Raten"
+     },
+     "concetti": [
+      "termine principale e comportamento lontano",
+      "zeri di un polinomio",
+      "molteplicità di uno zero",
+      "criterio delle radici razionali",
+      "teorema fondamentale dell'algebra",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-a/15-polinomi-sotto-l-arco-di-peton.md",
+     "titolo": "Polinomi sotto l'arco di Peton",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1245,
+     "autovalutazione": 141,
+     "esercizi": 4,
+     "sezioni": [
+      "arco",
+      "parabola",
+      "sasso",
+      "dieci",
+      "passerella",
+      "forma",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Arco di Peton"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "regola dei segni di Cartesio",
+      "fattorizzazione e zeri",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-a/16-i-conti-delle-serre-di-dune.md",
+     "titolo": "I conti delle serre di Dune",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1148,
+     "autovalutazione": 100,
+     "esercizi": 4,
+     "sezioni": [
+      "progetti",
+      "valore",
+      "rendimento",
+      "due",
+      "rapporto",
+      "tre",
+      "numero",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Serre di Dune"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "regola dei segni di Cartesio",
+      "disequazioni polinomiali",
+      "tabella dei segni",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-a/17-le-parole-degli-zeri.md",
+     "titolo": "Le parole degli zeri",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1128,
+     "autovalutazione": 49,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "zeri",
+      "molteplicita",
+      "razionali",
+      "criteri",
+      "frazioni",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "teorema del resto",
+      "regola di Ruffini",
+      "fattorizzazione e zeri",
+      "molteplicità di uno zero",
+      "cambiamento di segno e parità della molteplicità",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "termine principale e comportamento lontano",
+      "criterio delle radici razionali",
+      "fattori quadratici irriducibili",
+      "teorema fondamentale dell'algebra",
+      "biquadratiche e sostituzione",
+      "regola dei segni di Cartesio",
+      "tabella dei segni",
+      "disequazioni polinomiali",
+      "frazioni algebriche e dominio",
+      "cancellazioni e punti esclusi",
+      "disequazioni fratte",
+      "grafico qualitativo di un polinomio"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-a/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 577,
+     "autovalutazione": 401,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "zeri di un polinomio",
+      "teorema del resto",
+      "regola di Ruffini",
+      "molteplicità di uno zero",
+      "cambiamento di segno e parità della molteplicità",
+      "ricostruzione di un polinomio dai suoi zeri",
+      "criterio delle radici razionali",
+      "regola dei segni di Cartesio",
+      "biquadratiche e sostituzione",
+      "tabella dei segni",
+      "disequazioni polinomiali",
+      "cancellazioni e punti esclusi",
+      "disequazioni fratte"
+     ]
+    }
+   ]
+  },
+  "math-b": {
+   "indice": 12,
+   "titolo": "Esistenza, unicità e approssimazione",
+   "area": "Numeri e ragionamento",
+   "pianeta": "ECHO-13",
+   "colonia": "Approdo Verse",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una colonia sigillata su un pianeta piccolo e freddo, con un'aria così rada che le sonde scendono senza paracadute, due lune che producono eclissi e una stella arancione che a volte scaglia brillamenti, la colonia impara a distinguere l'esistenza di una soluzione dalla sua unicità e a calcolarla con un errore che si può garantire.",
+    "filo": [
+     "La colonia Approdo Verse vive in moduli sigillati, perché l'aria del pianeta ha una pressione di appena 0,045 bar, troppo rada per respirare e persino per frenare una sonda con il paracadute. La temperatura media al suolo è di −32 gradi e la gravità vale 0,88 volte quella terrestre. Una stella arancione, più piccola e più fredda del Sole, illumina il pianeta da 0,83 unità astronomiche; un anno dura 294 giorni terrestri e un giorno 17,0 ore. Due lune producono eclissi. Senza un campo magnetico che lo protegga, il suolo è esposto alle particelle dei brillamenti stellari. La miniera della colonia estrae silicati per il vetro e i semiconduttori, e due avamposti studiano l'alterazione delle rocce nude.",
+     "I moduli di questo pianeta insegnano a stabilire che una soluzione esiste, che è unica e quanto la si conosce: il teorema degli zeri con la continuità come ipotesi, l'unicità che viene dalla monotonia stretta, dimostrata anche senza derivate, la separazione delle radici con una tabella di valori; il metodo di bisezione, l'intervallo che a ogni passo contiene la radice, l'errore massimo del punto medio e il numero di passi necessari, il criterio di arresto scelto prima dei calcoli e i segni calcolati con valori arrotondati; la differenza fra residuo ed errore, la certificazione di un'approssimazione e il controllo di una soluzione approssimata in tutte le equazioni di partenza.",
+     "Alcuni moduli raccontano come le prove di esistenza passarono dalle tavolette babilonesi a Bolzano e a Cauchy, e come un termometro a resistenza chiede un'equazione di quarto grado per ogni lettura sotto lo zero; altri discutono gli errori più frequenti, la ricerca di un guasto lungo un cavo dimezzandolo, l'angolo di riposo della sabbia trovato a tentativi, la radice cubica nascosta nella massa di un cristallo, il registro di un computer di guida che sceglie la metà sbagliata, il carico garantito di una gru, le equazioni che la bisezione non sa risolvere, l'equazione di Keplero e le tolleranze con cui una comunità misura ciò che distribuisce. Il percorso si chiude con un glossario di trenta voci e con quindici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22111,
+   "autovalutazione": 2800,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-b/01-le-proporzioni-dei-moduli.md",
+     "titolo": "Le proporzioni dei moduli",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1506,
+     "autovalutazione": 104,
+     "esercizi": 3,
+     "sezioni": [
+      "moduli",
+      "equazione",
+      "zeri",
+      "continuita",
+      "unicita",
+      "tabella",
+      "bisezione",
+      "passi",
+      "garanzia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Verse"
+     },
+     "concetti": [
+      "teorema degli zeri",
+      "continuità come ipotesi",
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "monotonia dimostrata senza derivate",
+      "separazione delle radici",
+      "tabulazione e cambi di segno",
+      "metodo di bisezione"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-b/02-il-pannello-del-forno.md",
+     "titolo": "Il pannello del forno",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1512,
+     "autovalutazione": 119,
+     "esercizi": 3,
+     "sezioni": [
+      "forno",
+      "equazione",
+      "esistenza",
+      "passi",
+      "bisezione",
+      "segno",
+      "arresto",
+      "controllo-fisico",
+      "telaio",
+      "spento",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Dura"
+     },
+     "concetti": [
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "errore massimo del punto medio",
+      "criterio di arresto",
+      "numero di passi necessari",
+      "segno calcolato con valori arrotondati"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-b/03-la-vasca-delle-serre-di-arto.md",
+     "titolo": "La vasca delle serre di Arto",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1505,
+     "autovalutazione": 102,
+     "esercizi": 3,
+     "sezioni": [
+      "vasca",
+      "quante",
+      "scelta",
+      "telo",
+      "dominio",
+      "bisezione",
+      "residuo",
+      "ritorno",
+      "certificare",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Serre di Arto"
+     },
+     "concetti": [
+      "separazione delle radici",
+      "unicità e monotonia stretta",
+      "monotonia dimostrata senza derivate",
+      "residuo",
+      "errore sulla radice",
+      "controllo nelle equazioni di partenza",
+      "certificazione di un'approssimazione",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-b/04-il-cavo-dei-ragni-di-osrin.md",
+     "titolo": "Il cavo dei ragni di Osrin",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1268,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "ragni",
+      "dimezzare",
+      "controlli",
+      "cammino",
+      "lezioni",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Ragni di Osrin"
+     },
+     "concetti": [
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "numero di passi necessari",
+      "continuità come ipotesi",
+      "segno calcolato con valori arrotondati",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-b/05-l-angolo-delle-barcane-di-velton.md",
+     "titolo": "L'angolo delle barcane di Velton",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1185,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "dune",
+      "prova",
+      "bisezione",
+      "quante",
+      "variabilita",
+      "due-soglie",
+      "gravita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Barcane di Velton"
+     },
+     "concetti": [
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "errore massimo del punto medio",
+      "criterio di arresto",
+      "numero di passi necessari",
+      "segno calcolato con valori arrotondati"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-b/06-il-cubo-di-gesso-dei-cristalli-di-alter.md",
+     "titolo": "Il cubo di gesso dei cristalli di Alter",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1187,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "campione",
+      "volume",
+      "iniziale",
+      "passi",
+      "densita",
+      "tempo",
+      "lastra",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Cristalli di Alter"
+     },
+     "concetti": [
+      "approssimazioni di radici irrazionali",
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "numero di passi necessari",
+      "errore massimo del punto medio",
+      "esistenza di una radice"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-b/07-la-nota-a-matita-dell-osservatorio-tois.md",
+     "titolo": "La nota a matita dell'osservatorio Tois",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1189,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "nota",
+      "invariante",
+      "zeri",
+      "quale",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Osservatorio Tois"
+     },
+     "concetti": [
+      "teorema degli zeri",
+      "continuità come ipotesi",
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "errore massimo del punto medio",
+      "unicità e monotonia stretta"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-b/08-le-regole-rapide-dell-avamposto-isten.md",
+     "titolo": "Le regole rapide dell'avamposto Isten",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1222,
+     "autovalutazione": 119,
+     "esercizi": 4,
+     "sezioni": [
+      "foglio",
+      "uguali",
+      "una",
+      "continuita",
+      "residuo",
+      "arrotondamento",
+      "controllo-finale",
+      "origine",
+      "prova",
+      "corretto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Avamposto Isten"
+     },
+     "concetti": [
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "continuità come ipotesi",
+      "residuo",
+      "errore sulla radice",
+      "segno calcolato con valori arrotondati",
+      "controllo nelle equazioni di partenza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-b/09-dalle-tabelle-di-scavo-a-bolzano.md",
+     "titolo": "Dalle tabelle di scavo a Bolzano",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1133,
+     "autovalutazione": 75,
+     "esercizi": 3,
+     "sezioni": [
+      "zona",
+      "tabelle",
+      "leonardo",
+      "stevin",
+      "domanda",
+      "cifre",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "tabulazione e cambi di segno",
+      "approssimazioni di radici irrazionali",
+      "teorema degli zeri",
+      "continuità come ipotesi",
+      "intervallo che contiene la radice",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-b/10-il-termometro-dell-avamposto-marne.md",
+     "titolo": "Il termometro dell'avamposto Marne",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1125,
+     "autovalutazione": 95,
+     "esercizi": 3,
+     "sezioni": [
+      "strumento",
+      "zero",
+      "unicita",
+      "bisezione",
+      "passi",
+      "taratura",
+      "scorciatoie",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Marne"
+     },
+     "concetti": [
+      "monotonia dimostrata senza derivate",
+      "unicità e monotonia stretta",
+      "metodo di bisezione",
+      "numero di passi necessari",
+      "criterio di arresto",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-b/11-l-eclissi-radente-all-avamposto-marar.md",
+     "titolo": "L'eclissi radente all'avamposto Marar",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1172,
+     "autovalutazione": 134,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Marar"
+     },
+     "concetti": [
+      "residuo",
+      "errore sulla radice",
+      "certificazione di un'approssimazione",
+      "esistenza di una radice",
+      "segno calcolato con valori arrotondati",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-b/12-il-registro-del-relitto-eldu.md",
+     "titolo": "Il registro del relitto Eldu",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1193,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "memoria",
+      "dati",
+      "finale",
+      "monotonia",
+      "atteso",
+      "correzione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Relitto Eldu"
+     },
+     "concetti": [
+      "metodo di bisezione",
+      "intervallo che contiene la radice",
+      "monotonia dimostrata senza derivate",
+      "unicità e monotonia stretta",
+      "certificazione di un'approssimazione",
+      "controllo nelle equazioni di partenza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-b/13-i-serbatoi-della-miniera-lipa.md",
+     "titolo": "I serbatoi della miniera Lipa",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1237,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "dati",
+      "equazione",
+      "lato",
+      "incertezze",
+      "decisione",
+      "cella",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Lipa"
+     },
+     "concetti": [
+      "certificazione di un'approssimazione",
+      "intervallo che contiene la radice",
+      "errore massimo del punto medio",
+      "criterio di arresto",
+      "monotonia dimostrata senza derivate",
+      "numero di passi necessari"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-b/14-cinque-equazioni-alla-stazione-topa.md",
+     "titolo": "Cinque equazioni alla stazione Topa",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1167,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "rumore",
+      "doppia",
+      "termostato",
+      "due",
+      "lentezza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Topa"
+     },
+     "concetti": [
+      "continuità come ipotesi",
+      "esistenza di una radice",
+      "segno calcolato con valori arrotondati",
+      "separazione delle radici",
+      "confronto fra metodi",
+      "numero di passi necessari"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-b/15-una-cometa-sopra-i-camini-di-miqua.md",
+     "titolo": "Una cometa sopra i camini di Miqua",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1051,
+     "autovalutazione": 106,
+     "esercizi": 3,
+     "sezioni": [
+      "cometa",
+      "keplero",
+      "intervallo",
+      "unicita",
+      "bisezione",
+      "anno",
+      "iterazione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Camini di Miqua"
+     },
+     "concetti": [
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "monotonia dimostrata senza derivate",
+      "metodo di bisezione",
+      "numero di passi necessari",
+      "confronto fra metodi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-b/16-le-tolleranze-delle-serre-di-vaca.md",
+     "titolo": "Le tolleranze delle serre di Vaca",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1142,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "registri",
+      "contatore",
+      "confezioni",
+      "controllo-strumento",
+      "periodica",
+      "chi",
+      "domande"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Serre di Vaca"
+     },
+     "concetti": [
+      "errore massimo del punto medio",
+      "intervallo che contiene la radice",
+      "criterio di arresto",
+      "certificazione di un'approssimazione",
+      "controllo nelle equazioni di partenza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-b/17-le-parole-dell-approssimazione.md",
+     "titolo": "Le parole dell'approssimazione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1435,
+     "autovalutazione": 97,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "esistenza",
+      "unicita",
+      "bisezione",
+      "errori",
+      "certificare",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "teorema degli zeri",
+      "continuità come ipotesi",
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "separazione delle radici",
+      "tabulazione e cambi di segno",
+      "metodo di bisezione",
+      "errore massimo del punto medio",
+      "criterio di arresto",
+      "numero di passi necessari",
+      "residuo",
+      "errore sulla radice",
+      "certificazione di un'approssimazione",
+      "controllo nelle equazioni di partenza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-b/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 882,
+     "autovalutazione": 692,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "teorema degli zeri",
+      "esistenza di una radice",
+      "unicità e monotonia stretta",
+      "monotonia dimostrata senza derivate",
+      "separazione delle radici",
+      "tabulazione e cambi di segno",
+      "metodo di bisezione",
+      "errore massimo del punto medio",
+      "numero di passi necessari",
+      "residuo",
+      "certificazione di un'approssimazione",
+      "controllo nelle equazioni di partenza"
+     ]
+    }
+   ]
+  },
   "math-c01": {
    "indice": 0,
    "titolo": "Linguaggio e ragionamento matematico",
@@ -6949,6 +8275,3794 @@
       "formule di addizione",
       "sinusoidi, ampiezza, periodo e fase",
       "selezione delle soluzioni in un intervallo"
+     ]
+    }
+   ]
+  },
+  "math-c10": {
+   "indice": 9,
+   "titolo": "Combinatoria, probabilità e statistica",
+   "area": "Probabilità e dati",
+   "pianeta": "ECHO-10",
+   "colonia": "Nuova Solismar",
+   "villaggio": "Villaggio di Luqeok",
+   "carta": {
+    "angolo": "In una colonia simbiotica sulla costa di un pianeta dall'aria densa, con due lune, aurore e tempeste che arrivano dal mare, dove le miniere lavorano sui fondali e un sistema d'allarme comune protegge la colonia e il villaggio vicino, la colonia impara a contare le possibilità, a misurare l'incertezza con la probabilità e a leggere i dati senza chiedere loro più di quanto possano dire.",
+    "filo": [
+     "La colonia Nuova Solismar è un insediamento simbiotico affacciato su una costa di atolli e lagune. L'aria al suolo ha una pressione di 8,23 bar e una temperatura media di 20 gradi, e la gravità vale 1,10 volte quella terrestre. La stella, bianco-gialla e più luminosa del Sole, illumina il pianeta da 2,34 unità astronomiche, e un anno dura 1081 giorni terrestri. Due lune producono eclissi, le aurore accendono le notti e le tempeste arrivano dal mare. Le miniere della colonia estraggono minerale dai fondali costieri, e con il Villaggio di Luqeok la colonia condivide un sistema d'allarme per le tempeste.",
+     "I moduli di questo pianeta insegnano la combinatoria, la probabilità e la statistica: il principio del prodotto, le disposizioni, le permutazioni e le combinazioni, anche con ripetizione, il binomio e il triangolo di Tartaglia; lo spazio campionario e gli eventi, la probabilità classica, l'unione e il complemento, la probabilità condizionata, l'indipendenza e la formula di Bayes; la distribuzione binomiale e il legame fra probabilità e frequenza; la raccolta dei dati, gli istogrammi, la media, la mediana, la moda, la varianza e la deviazione standard, fino alla scelta di conclusioni proporzionate ai dati raccolti.",
+     "Alcuni moduli raccontano come la probabilità nacque dalle lettere di Pascal e Fermat su una partita interrotta, e come un codice di controllo protegge i messaggi di un faro radio; altri discutono gli errori più frequenti, i granelli delle dune, il conteggio delle cupole di una riva, le misure del livello del mare, i raccolti delle serre, la ricerca di un registratore di volo fra i settori di una laguna, la caduta di un masso in bilico, la passeggiata casuale delle molecole e il sorteggio degli orti nelle serre riaperte. Trenta voci di glossario e quindici problemi distribuiti su tre livelli chiudono il percorso."
+    ]
+   },
+   "parole": 22156,
+   "autovalutazione": 3047,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c10/01-i-codici-della-sala-radio.md",
+     "titolo": "I codici della sala radio",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1540,
+     "autovalutazione": 105,
+     "esercizi": 3,
+     "sezioni": [
+      "sala",
+      "prodotto",
+      "disposizioni",
+      "combinazioni",
+      "elenco",
+      "ripetizione",
+      "tartaglia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Solismar"
+     },
+     "concetti": [
+      "principio del prodotto",
+      "disposizioni",
+      "permutazioni",
+      "permutazioni con ripetizione",
+      "combinazioni",
+      "combinazioni con ripetizione",
+      "binomio e triangolo di Tartaglia"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c10/02-l-allarme-comune-con-il-villaggio.md",
+     "titolo": "L'allarme comune con il villaggio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1501,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "allarme",
+      "spazio",
+      "classica",
+      "stazioni",
+      "falsi",
+      "frequenze",
+      "condizionata",
+      "incompatibili",
+      "urna",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 1,
+      "name": "Villaggio di Luqeok"
+     },
+     "concetti": [
+      "spazio campionario ed eventi",
+      "probabilità classica",
+      "unione e complemento",
+      "probabilità condizionata",
+      "indipendenza"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c10/03-i-filtri-della-miniera-pane.md",
+     "titolo": "I filtri della miniera Pane",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1504,
+     "autovalutazione": 89,
+     "esercizi": 3,
+     "sezioni": [
+      "filtri",
+      "bayes",
+      "binomiale",
+      "condizioni",
+      "collaudo",
+      "media",
+      "frequenza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Miniera Pane"
+     },
+     "concetti": [
+      "probabilità condizionata",
+      "formula di Bayes",
+      "distribuzione binomiale",
+      "frequenza relativa e legge dei grandi numeri",
+      "indipendenza"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c10/04-l-urna-dei-giorni-simili.md",
+     "titolo": "L'urna dei giorni simili",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1158,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "previsione",
+      "urna",
+      "frequenze",
+      "due",
+      "limiti",
+      "allarme",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Stazione meteorologica Risol"
+     },
+     "concetti": [
+      "probabilità classica",
+      "frequenza relativa e legge dei grandi numeri",
+      "indipendenza",
+      "spazio campionario ed eventi"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c10/05-i-granelli-delle-barcane-di-misa.md",
+     "titolo": "I granelli delle barcane di Misa",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1124,
+     "autovalutazione": 114,
+     "esercizi": 3,
+     "sezioni": [
+      "dune",
+      "misure",
+      "tabella",
+      "centro",
+      "dispersione",
+      "vento",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Barcane di Misa"
+     },
+     "concetti": [
+      "distribuzioni di frequenza e istogrammi",
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c10/06-quanti-abitanti-sulle-stromatoliti.md",
+     "titolo": "Quanti abitanti sulle stromatoliti",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1148,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "cupole",
+      "quadrati",
+      "conteggi",
+      "affidabilita",
+      "ricattura",
+      "confronto",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Stromatoliti di Fenza"
+     },
+     "concetti": [
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "conclusioni proporzionate ai dati",
+      "probabilità classica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c10/07-tre-prove-sotto-l-arco-di-alcor.md",
+     "titolo": "Tre prove sotto l'arco di Alcor",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1007,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "sassi",
+      "tartaglia",
+      "riga",
+      "varianza",
+      "fattoriali",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arco di Alcor"
+     },
+     "concetti": [
+      "combinazioni",
+      "binomio e triangolo di Tartaglia",
+      "varianza e deviazione standard",
+      "media, mediana e moda",
+      "principio del prodotto"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c10/08-sei-errori-nel-registro-di-ismar.md",
+     "titolo": "Sei errori nel registro di Ismar",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1073,
+     "autovalutazione": 99,
+     "esercizi": 3,
+     "sezioni": [
+      "mareggiata",
+      "giocatore",
+      "rovesciata",
+      "incompatibili",
+      "ordine",
+      "dadi",
+      "media",
+      "origine",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Avamposto Ismar"
+     },
+     "concetti": [
+      "indipendenza",
+      "probabilità condizionata",
+      "unione e complemento",
+      "combinazioni",
+      "probabilità classica",
+      "media, mediana e moda"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c10/09-dalla-posta-interrotta-alla-legge-dei-grandi-numeri.md",
+     "titolo": "Dalla posta interrotta alla legge dei grandi numeri",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1287,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "osservatorio",
+      "posta",
+      "galileo",
+      "lettere",
+      "trattati",
+      "bayes",
+      "graunt",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Osservatorio Paora"
+     },
+     "concetti": [
+      "probabilità classica",
+      "binomio e triangolo di Tartaglia",
+      "frequenza relativa e legge dei grandi numeri",
+      "formula di Bayes",
+      "distribuzione binomiale",
+      "media, mediana e moda"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c10/10-il-bit-di-parita-del-faro-tover.md",
+     "titolo": "Il bit di parità del faro Tover",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1238,
+     "autovalutazione": 160,
+     "esercizi": 4,
+     "sezioni": [
+      "scheda",
+      "parita",
+      "binomiale",
+      "giorno",
+      "registro",
+      "ripetizione",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Faro Tover"
+     },
+     "concetti": [
+      "distribuzione binomiale",
+      "combinazioni",
+      "indipendenza",
+      "unione e complemento",
+      "frequenza relativa e legge dei grandi numeri"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c10/11-il-livello-del-mare-all-avamposto-riva.md",
+     "titolo": "Il livello del mare all'avamposto Riva",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1269,
+     "autovalutazione": 264,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Avamposto Riva"
+     },
+     "concetti": [
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "distribuzioni di frequenza e istogrammi",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c10/12-due-metodi-nelle-serre-di-elva.md",
+     "titolo": "Due metodi nelle serre di Elva",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1304,
+     "autovalutazione": 202,
+     "esercizi": 4,
+     "sezioni": [
+      "serre",
+      "dati",
+      "posizione",
+      "dispersione",
+      "frequenze",
+      "guasto",
+      "incertezza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Elva"
+     },
+     "concetti": [
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "distribuzioni di frequenza e istogrammi",
+      "frequenza relativa e legge dei grandi numeri",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c10/13-il-registratore-del-relitto-oraten.md",
+     "titolo": "Il registratore del relitto Oraten",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1183,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "mappa",
+      "primo",
+      "bayes",
+      "giorni",
+      "confronto",
+      "rischi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Relitto Oraten"
+     },
+     "concetti": [
+      "formula di Bayes",
+      "probabilità condizionata",
+      "unione e complemento",
+      "indipendenza",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c10/14-il-masso-di-terfen-e-gli-eventi-rari.md",
+     "titolo": "Il masso di Terfen e gli eventi rari",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1152,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "masso",
+      "zero",
+      "millenni",
+      "grappoli",
+      "mancanti",
+      "precisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Masso di Terfen"
+     },
+     "concetti": [
+      "frequenza relativa e legge dei grandi numeri",
+      "indipendenza",
+      "distribuzione binomiale",
+      "unione e complemento",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c10/15-il-cammino-a-caso-nelle-terrazze-di-silqua.md",
+     "titolo": "Il cammino a caso nelle terrazze di Silqua",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1179,
+     "autovalutazione": 138,
+     "esercizi": 4,
+     "sezioni": [
+      "vasche",
+      "modello",
+      "percorsi",
+      "radice",
+      "diffusione",
+      "monete",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Terrazze di Silqua"
+     },
+     "concetti": [
+      "distribuzione binomiale",
+      "binomio e triangolo di Tartaglia",
+      "combinazioni",
+      "varianza e deviazione standard",
+      "frequenza relativa e legge dei grandi numeri"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c10/16-il-sorteggio-degli-orti-di-riis.md",
+     "titolo": "Il sorteggio degli orti di Riis",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1143,
+     "autovalutazione": 110,
+     "esercizi": 3,
+     "sezioni": [
+      "serre",
+      "equita",
+      "stagioni",
+      "urna",
+      "dado",
+      "titoli",
+      "storia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Serre di Riis"
+     },
+     "concetti": [
+      "probabilità classica",
+      "combinazioni",
+      "indipendenza",
+      "unione e complemento",
+      "probabilità condizionata"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c10/17-le-parole-del-caso-e-dei-dati.md",
+     "titolo": "Le parole del caso e dei dati",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1365,
+     "autovalutazione": 63,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "contare",
+      "eventi",
+      "condizionamento",
+      "frequenze",
+      "dati",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "principio del prodotto",
+      "disposizioni",
+      "permutazioni",
+      "permutazioni con ripetizione",
+      "combinazioni",
+      "combinazioni con ripetizione",
+      "binomio e triangolo di Tartaglia",
+      "spazio campionario ed eventi",
+      "probabilità classica",
+      "unione e complemento",
+      "probabilità condizionata",
+      "indipendenza",
+      "formula di Bayes",
+      "distribuzione binomiale",
+      "frequenza relativa e legge dei grandi numeri",
+      "distribuzioni di frequenza e istogrammi",
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "conclusioni proporzionate ai dati"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c10/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 981,
+     "autovalutazione": 787,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "principio del prodotto",
+      "disposizioni",
+      "permutazioni con ripetizione",
+      "combinazioni",
+      "binomio e triangolo di Tartaglia",
+      "probabilità classica",
+      "unione e complemento",
+      "probabilità condizionata",
+      "indipendenza",
+      "formula di Bayes",
+      "distribuzione binomiale",
+      "distribuzioni di frequenza e istogrammi",
+      "media, mediana e moda",
+      "varianza e deviazione standard",
+      "conclusioni proporzionate ai dati"
+     ]
+    }
+   ]
+  },
+  "math-c11": {
+   "indice": 10,
+   "titolo": "Geometria elementare",
+   "area": "Geometria e trasformazioni",
+   "pianeta": "ECHO-11",
+   "colonia": "Porto Line",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una colonia sigillata su un pianeta senz'aria e gelido, sotto un cielo da cui cadono sciami di meteoriti, fra crateri, monoliti di granito, archi di roccia e cristalli di gesso lunghi come una casa, la colonia impara a ragionare sulle figure: che cosa resta uguale quando una figura si sposta o si ingrandisce, che cosa basta sapere per misurarla, e perché le aree e i volumi crescono più in fretta delle lunghezze.",
+    "filo": [
+     "La colonia Porto Line vive in moduli sigillati, collegati da corridoi pressurizzati, perché il pianeta non ha un'atmosfera da respirare. La temperatura media al suolo è di −70 gradi, la gravità vale 1,24 volte quella terrestre, e una stella gialla simile al Sole illumina il pianeta da 2,06 unità astronomiche, con un flusso di poco inferiore a un terzo di quello terrestre. Un giorno dura 17,3 ore e un anno 1048 giorni terrestri. Il pianeta non ha lune. Senza aria che li freni, i frammenti di uno sciame arrivano al suolo, e il terreno è segnato da crateri di ogni dimensione. La miniera della colonia estrae terre rare, le serre crescono sotto lampade, e un avamposto studia le fratture della crosta.",
+     "I moduli di questo pianeta insegnano la geometria elementare: le rette parallele tagliate da una trasversale, la somma degli angoli e la disuguaglianza triangolare, la classificazione dei triangoli e i criteri di congruenza, la similitudine e il rapporto di scala, il teorema di Pitagora e i teoremi di Euclide; i punti notevoli del triangolo, con le mediane, gli assi e le bisettrici; le aree dei poligoni e la formula di Erone; la circonferenza, il cerchio e gli angoli che vi insistono; i prismi, i cilindri, le piramidi, i coni e la sfera, con il principio di Cavalieri e le leggi di scala per le aree e i volumi, fino alla scelta dei dati che bastano a risolvere un problema.",
+     "Alcuni moduli raccontano come la geometria passò dalle misure dei campi agli Elementi di Euclide, alla sfera di Archimede e agli indivisibili di Cavalieri, e come una corda annodata e due corde di un arco trovano un angolo retto e un centro; altri discutono gli errori più frequenti, le lastre di un monolite di granito, il volume di un cratere recente, la massa di un cristallo di gesso, le colonne di basalto a sei lati, i frammenti di un corriere precipitato, i serbatoi di una miniera chiusa, i triangoli troppo grandi per essere piani, l'arco di roccia che la gravità obbliga a restare piccolo e la divisione del pavimento di una serra abbandonata. Trenta voci di glossario e quindici problemi su tre livelli concludono il percorso."
+    ]
+   },
+   "parole": 22196,
+   "autovalutazione": 2953,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-c11/01-gli-angoli-dei-corridoi.md",
+     "titolo": "Gli angoli dei corridoi",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1636,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "corridoi",
+      "rette",
+      "trasversale",
+      "verifica",
+      "somma",
+      "disuguaglianza",
+      "classificazione",
+      "congruenza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Line"
+     },
+     "concetti": [
+      "rette parallele e trasversali",
+      "somma degli angoli di un triangolo",
+      "disuguaglianza triangolare",
+      "classificazione dei triangoli",
+      "criteri di congruenza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-c11/02-ombre-nette-alla-miniera-neel.md",
+     "titolo": "Ombre nette alla miniera Neel",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1561,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "ombra",
+      "simili",
+      "criteri",
+      "rampa",
+      "euclide",
+      "pozzo",
+      "plastico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Neel"
+     },
+     "concetti": [
+      "similitudine e rapporto di scala",
+      "criteri di congruenza",
+      "teorema di Pitagora",
+      "teoremi di Euclide",
+      "leggi di scala per aree e volumi"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-c11/03-cupole-e-tunnel-nelle-serre-di-orato.md",
+     "titolo": "Cupole e tunnel nelle serre di Orato",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1530,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "serre",
+      "unita",
+      "prismi",
+      "tunnel",
+      "coni",
+      "tronchi",
+      "cupola",
+      "confronto",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Serre di Orato"
+     },
+     "concetti": [
+      "prismi e cilindri",
+      "piramidi e coni",
+      "sfera e principio di Cavalieri",
+      "leggi di scala per aree e volumi",
+      "dati sufficienti e costruzioni ausiliarie"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-c11/04-le-lastre-del-monolite-rinbe.md",
+     "titolo": "Le lastre del monolite Rinbe",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1147,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "pila",
+      "conseguenze",
+      "gusci",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Rinbe"
+     },
+     "concetti": [
+      "sfera e principio di Cavalieri",
+      "prismi e cilindri",
+      "piramidi e coni",
+      "aree dei poligoni"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-c11/05-il-volume-del-cratere-ulmi.md",
+     "titolo": "Il volume del cratere Ulmi",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1167,
+     "autovalutazione": 159,
+     "esercizi": 4,
+     "sezioni": [
+      "cratere",
+      "diametro",
+      "profondita",
+      "anelli",
+      "tronchi",
+      "modelli",
+      "massa",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Cratere Ulmi"
+     },
+     "concetti": [
+      "piramidi e coni",
+      "prismi e cilindri",
+      "circonferenza e cerchio",
+      "sfera e principio di Cavalieri",
+      "dati sufficienti e costruzioni ausiliarie"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-c11/06-quanto-pesa-un-cristallo-di-dasil.md",
+     "titolo": "Quanto pesa un cristallo di Dasil",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1167,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "cristalli",
+      "sezione",
+      "tronco",
+      "massa",
+      "incertezza",
+      "frammento",
+      "scala",
+      "angoli",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Cristalli di Dasil"
+     },
+     "concetti": [
+      "aree dei poligoni",
+      "prismi e cilindri",
+      "piramidi e coni",
+      "similitudine e rapporto di scala",
+      "leggi di scala per aree e volumi"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-c11/07-tre-prove-sul-binario-dell-osservatorio.md",
+     "titolo": "Tre prove sul binario dell'osservatorio",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1271,
+     "autovalutazione": 110,
+     "esercizi": 3,
+     "sezioni": [
+      "binario",
+      "inscritto",
+      "diametro",
+      "centro",
+      "inscritto-area",
+      "tangente",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Ramar"
+     },
+     "concetti": [
+      "angoli al centro e alla circonferenza",
+      "circonferenza e cerchio",
+      "assi, bisettrici e circonferenze",
+      "somma degli angoli di un triangolo",
+      "classificazione dei triangoli"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-c11/08-il-progetto-di-riparazione-dell-avamposto-isar.md",
+     "titolo": "Il progetto di riparazione dell'avamposto Isar",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1100,
+     "autovalutazione": 98,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "altezza",
+      "scala",
+      "settore",
+      "apotema",
+      "pitagora",
+      "aste",
+      "origine",
+      "progetto",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Avamposto Isar"
+     },
+     "concetti": [
+      "aree dei poligoni",
+      "leggi di scala per aree e volumi",
+      "circonferenza e cerchio",
+      "piramidi e coni",
+      "teorema di Pitagora",
+      "disuguaglianza triangolare"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-c11/09-dai-campi-del-nilo-agli-indivisibili.md",
+     "titolo": "Dai campi del Nilo agli indivisibili",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1154,
+     "autovalutazione": 110,
+     "esercizi": 4,
+     "sezioni": [
+      "campo",
+      "origini",
+      "greci",
+      "euclide",
+      "archimede",
+      "viaggio",
+      "cavalieri",
+      "hilbert",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "teorema di Pitagora",
+      "sfera e principio di Cavalieri",
+      "formula di Erone",
+      "angoli al centro e alla circonferenza",
+      "somma degli angoli di un triangolo",
+      "rette parallele e trasversali"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-c11/10-la-corda-a-dodici-nodi-dell-avamposto-dune.md",
+     "titolo": "La corda a dodici nodi dell'avamposto Dune",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1161,
+     "autovalutazione": 114,
+     "esercizi": 3,
+     "sezioni": [
+      "fratture",
+      "nodi",
+      "asse",
+      "lontano",
+      "sensibilita",
+      "arco",
+      "controllo-tre",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Dune"
+     },
+     "concetti": [
+      "teorema di Pitagora",
+      "assi, bisettrici e circonferenze",
+      "circonferenza e cerchio",
+      "dati sufficienti e costruzioni ausiliarie"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-c11/11-le-colonne-dell-avamposto-tenne.md",
+     "titolo": "Le colonne dell'avamposto Tenne",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1230,
+     "autovalutazione": 175,
+     "esercizi": 4,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "conto",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Avamposto Tenne"
+     },
+     "concetti": [
+      "aree dei poligoni",
+      "somma degli angoli di un triangolo",
+      "classificazione dei triangoli",
+      "circonferenza e cerchio",
+      "dati sufficienti e costruzioni ausiliarie"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-c11/12-i-frammenti-del-relitto-toora.md",
+     "titolo": "I frammenti del relitto Toora",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1211,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "relitto",
+      "dati",
+      "distanze",
+      "baricentro",
+      "area",
+      "zona",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Relitto Toora"
+     },
+     "concetti": [
+      "teorema di Pitagora",
+      "mediane e baricentro",
+      "formula di Erone",
+      "aree dei poligoni",
+      "circonferenza e cerchio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-c11/13-i-serbatoi-della-miniera-neri.md",
+     "titolo": "I serbatoi della miniera Neri",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1198,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "vecchi",
+      "forme",
+      "rover",
+      "uno-due",
+      "isolante",
+      "calore",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Neri"
+     },
+     "concetti": [
+      "prismi e cilindri",
+      "sfera e principio di Cavalieri",
+      "leggi di scala per aree e volumi",
+      "dati sufficienti e costruzioni ausiliarie",
+      "circonferenza e cerchio"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-c11/14-triangoli-troppo-grandi-al-faro-solis.md",
+     "titolo": "Triangoli troppo grandi al faro Solis",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1179,
+     "autovalutazione": 183,
+     "esercizi": 4,
+     "sezioni": [
+      "faro",
+      "curvatura",
+      "orizzonte",
+      "parallele",
+      "misure",
+      "postulato",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Faro Solis"
+     },
+     "concetti": [
+      "somma degli angoli di un triangolo",
+      "rette parallele e trasversali",
+      "teorema di Pitagora",
+      "circonferenza e cerchio",
+      "dati sufficienti e costruzioni ausiliarie"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-c11/15-perche-l-arco-di-dasil-resta-piccolo.md",
+     "titolo": "Perché l'arco di Dasil resta piccolo",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1100,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "legge",
+      "gravita",
+      "galileo",
+      "colonna",
+      "colonia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arco di Dasil"
+     },
+     "concetti": [
+      "leggi di scala per aree e volumi",
+      "similitudine e rapporto di scala",
+      "prismi e cilindri",
+      "dati sufficienti e costruzioni ausiliarie"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-c11/16-dividere-il-pavimento-delle-serre-di-lilo.md",
+     "titolo": "Dividere il pavimento delle serre di Lilo",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1202,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "serra",
+      "pavimento",
+      "divisione",
+      "paralleli",
+      "valore",
+      "storia",
+      "verifica",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Serre di Lilo"
+     },
+     "concetti": [
+      "aree dei poligoni",
+      "teorema di Pitagora",
+      "dati sufficienti e costruzioni ausiliarie",
+      "similitudine e rapporto di scala"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-c11/17-le-parole-delle-figure.md",
+     "titolo": "Le parole delle figure",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1340,
+     "autovalutazione": 54,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "rette",
+      "triangoli",
+      "teoremi",
+      "aree",
+      "solidi",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "rette parallele e trasversali",
+      "somma degli angoli di un triangolo",
+      "disuguaglianza triangolare",
+      "classificazione dei triangoli",
+      "criteri di congruenza",
+      "similitudine e rapporto di scala",
+      "teorema di Pitagora",
+      "teoremi di Euclide",
+      "mediane e baricentro",
+      "assi, bisettrici e circonferenze",
+      "aree dei poligoni",
+      "formula di Erone",
+      "circonferenza e cerchio",
+      "angoli al centro e alla circonferenza",
+      "prismi e cilindri",
+      "piramidi e coni",
+      "sfera e principio di Cavalieri",
+      "leggi di scala per aree e volumi",
+      "dati sufficienti e costruzioni ausiliarie"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-c11/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 842,
+     "autovalutazione": 647,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "rette parallele e trasversali",
+      "somma degli angoli di un triangolo",
+      "disuguaglianza triangolare",
+      "similitudine e rapporto di scala",
+      "teorema di Pitagora",
+      "teoremi di Euclide",
+      "assi, bisettrici e circonferenze",
+      "aree dei poligoni",
+      "formula di Erone",
+      "circonferenza e cerchio",
+      "angoli al centro e alla circonferenza",
+      "prismi e cilindri",
+      "piramidi e coni",
+      "sfera e principio di Cavalieri",
+      "leggi di scala per aree e volumi"
+     ]
+    }
+   ]
+  },
+  "math-p01": {
+   "indice": 13,
+   "titolo": "Ragionamento, conteggio e infinito",
+   "area": "Numeri e ragionamento",
+   "pianeta": "ECHO-14",
+   "colonia": "Base Casol",
+   "villaggio": "Villaggio di Lurumo",
+   "carta": {
+    "angolo": "In una colonia simbiotica su un pianeta più massiccio della Terra, con un'aria dodici volte più densa, coste battute dalle mareggiate, due lune e una stella arancione, accanto a un villaggio con cui divide la regione, la colonia impara a passare dai controlli alle dimostrazioni, a contare le forme senza elencarle e a confrontare insiemi infiniti.",
+    "filo": [
+     "La colonia Base Casol è un insediamento simbiotico: baccelli abitativi e bioreattori raccolti attorno a una sala comune, a poca distanza dal mare. Il pianeta ha una massa di 2,20 volte quella terrestre, e la gravità vale 1,30 volte quella della Terra. L'aria al suolo ha una pressione di 12,5 bar e una temperatura media di 23 gradi, tenuta alta da un forte effetto serra. Una stella arancione, più piccola del Sole, dà al pianeta un anno di 235 giorni terrestri, e un giorno dura 17,3 ore. Nel cielo girano due lune, che a volte eclissano la stella; di notte compaiono aurore, e dal mare risalgono tempeste. Nella stessa regione sorge il Villaggio di Lurumo, i cui ragazzi possono frequentare la scuola della colonia.",
+     "I moduli di questo pianeta insegnano a ragionare sugli insiemi finiti e su quelli infiniti: l'algebra booleana e il sommatore binario, il controllo esaustivo quando i casi sono pochi, il principio di induzione e l'induzione forte, le definizioni ricorsive e le torri di Hanoi con la prova che nessuna strategia fa meglio; gli invarianti e la differenza fra condizione necessaria e condizione sufficiente, l'albero delle decisioni che limita il numero di domande e la ricerca binaria; i numeri di Catalan con i cammini di Dyck, il principio di riflessione e le corrispondenze biunivoche, le serie formali che conservano i conteggi, gli insiemi numerabili, l'argomento diagonale, i numeri algebrici e quelli trascendenti, e il limite di ciò che una descrizione finita può nominare.",
+     "Alcuni moduli raccontano come l'induzione, le torri di Hanoi, i numeri di Catalan e l'argomento diagonale entrarono nella matematica, e come il contatore della miniera somma con porte logiche; altri discutono gli errori più frequenti, le vasche di travertino che si riempiono una dopo l'altra, la ricerca di una provetta contaminata fra mille, i granelli di una duna, i bit di controllo nel registro di una navetta precipitata, i container impilati in una banchina, ciò che il conteggio non sa dire, le molecole che si ripiegano senza incrociarsi e lo spoglio di una votazione in cui un candidato resta sempre in testa. Chiudono il percorso trenta voci di glossario e quindici problemi su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22164,
+   "autovalutazione": 2748,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p01/01-dieci-controlli-e-una-dimostrazione.md",
+     "titolo": "Dieci controlli e una dimostrazione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1509,
+     "autovalutazione": 75,
+     "esercizi": 3,
+     "sezioni": [
+      "valvola",
+      "esaustivo",
+      "sommatore",
+      "dieci",
+      "induzione",
+      "forte",
+      "hanoi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Base Casol"
+     },
+     "concetti": [
+      "algebra booleana",
+      "sommatore binario",
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "induzione forte",
+      "definizione ricorsiva",
+      "torri di Hanoi e ottimalità"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p01/02-i-telai-delle-serre-di-rilo.md",
+     "titolo": "I telai delle serre di Rilo",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1609,
+     "autovalutazione": 82,
+     "esercizi": 3,
+     "sezioni": [
+      "telai",
+      "triangolazioni",
+      "parentesi",
+      "cammini",
+      "ricorrenza",
+      "alberi",
+      "riflessione",
+      "serie",
+      "forme",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Rilo"
+     },
+     "concetti": [
+      "numeri di Catalan",
+      "cammini di Dyck e principio di riflessione",
+      "corrispondenza biunivoca",
+      "definizione ricorsiva",
+      "serie formali"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p01/03-il-catalogo-dell-osservatorio-vato.md",
+     "titolo": "Il catalogo dell'osservatorio Vato",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1635,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "catalogo",
+      "numerabili",
+      "frazioni",
+      "parole",
+      "diagonale",
+      "irrazionali",
+      "algebrici",
+      "descrizioni",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Vato"
+     },
+     "concetti": [
+      "insiemi numerabili",
+      "corrispondenza biunivoca",
+      "argomento diagonale",
+      "numeri algebrici e trascendenti",
+      "descrizioni finite"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p01/04-le-vasche-delle-terrazze-di-tongi.md",
+     "titolo": "Le vasche delle terrazze di Tongi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1169,
+     "autovalutazione": 89,
+     "esercizi": 3,
+     "sezioni": [
+      "vasche",
+      "induzione",
+      "rottura",
+      "forte",
+      "limiti",
+      "altrove",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Terrazze di Tongi"
+     },
+     "concetti": [
+      "principio di induzione",
+      "induzione forte",
+      "condizione necessaria e condizione sufficiente",
+      "definizione ricorsiva"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p01/05-mille-provette-all-avamposto-vaten.md",
+     "titolo": "Mille provette all'avamposto Vaten",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1232,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "coltura",
+      "limite",
+      "meta",
+      "binario",
+      "due",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Avamposto Vaten"
+     },
+     "concetti": [
+      "albero delle decisioni e limite inferiore",
+      "ricerca binaria e ordine di grandezza del costo",
+      "sommatore binario",
+      "condizione necessaria e condizione sufficiente"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p01/06-i-granelli-delle-barcane-di-saqua.md",
+     "titolo": "I granelli delle barcane di Saqua",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1173,
+     "autovalutazione": 106,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "volume",
+      "granelli",
+      "domande",
+      "coordinate",
+      "cifre",
+      "hanoi",
+      "catalan",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Barcane di Saqua"
+     },
+     "concetti": [
+      "albero delle decisioni e limite inferiore",
+      "ricerca binaria e ordine di grandezza del costo",
+      "torri di Hanoi e ottimalità",
+      "numeri di Catalan"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p01/07-tre-prove-fra-le-stromatoliti-di-ulcor.md",
+     "titolo": "Tre prove fra le stromatoliti di Ulcor",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1236,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "riva",
+      "hanoi",
+      "albero",
+      "invariante",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Stromatoliti di Ulcor"
+     },
+     "concetti": [
+      "torri di Hanoi e ottimalità",
+      "principio di induzione",
+      "induzione forte",
+      "albero delle decisioni e limite inferiore",
+      "invariante",
+      "condizione necessaria e condizione sufficiente"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p01/08-la-bacheca-dell-avamposto-verva.md",
+     "titolo": "La bacheca dell'avamposto Verva",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1061,
+     "autovalutazione": 106,
+     "esercizi": 3,
+     "sezioni": [
+      "bacheca",
+      "cerchi",
+      "inizio",
+      "salta",
+      "vincolo",
+      "fitte",
+      "garanzia",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Verva"
+     },
+     "concetti": [
+      "principio di induzione",
+      "controllo esaustivo su un dominio finito",
+      "numeri di Catalan",
+      "insiemi numerabili",
+      "invariante",
+      "condizione necessaria e condizione sufficiente"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p01/09-dai-dispari-di-maurolico-agli-infiniti-di-cantor.md",
+     "titolo": "Dai dispari di Maurolico agli infiniti di Cantor",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1089,
+     "autovalutazione": 91,
+     "esercizi": 3,
+     "sezioni": [
+      "campioni",
+      "maurolico",
+      "lucas",
+      "euler",
+      "cantor",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "principio di induzione",
+      "torri di Hanoi e ottimalità",
+      "numeri di Catalan",
+      "insiemi numerabili",
+      "argomento diagonale",
+      "numeri algebrici e trascendenti"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p01/10-il-contatore-della-miniera-ismo.md",
+     "titolo": "Il contatore della miniera Ismo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1109,
+     "autovalutazione": 111,
+     "esercizi": 3,
+     "sezioni": [
+      "contatore",
+      "registro",
+      "riporto",
+      "traboccamento",
+      "esaustivo",
+      "induzione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Ismo"
+     },
+     "concetti": [
+      "sommatore binario",
+      "algebra booleana",
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "invariante"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p01/11-un-albergo-infinito-all-avamposto-maris.md",
+     "titolo": "Un albergo infinito all'avamposto Maris",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1170,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Avamposto Maris"
+     },
+     "concetti": [
+      "insiemi numerabili",
+      "corrispondenza biunivoca",
+      "argomento diagonale",
+      "descrizioni finite",
+      "numeri algebrici e trascendenti"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p01/12-i-bit-di-controllo-del-relitto-mois.md",
+     "titolo": "I bit di controllo del relitto Mois",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1134,
+     "autovalutazione": 120,
+     "esercizi": 3,
+     "sezioni": [
+      "memoria",
+      "dati",
+      "parita",
+      "correggere",
+      "doppio",
+      "discesa",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Relitto Mois"
+     },
+     "concetti": [
+      "algebra booleana",
+      "invariante",
+      "condizione necessaria e condizione sufficiente",
+      "controllo esaustivo su un dominio finito"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p01/13-i-container-della-miniera-marse.md",
+     "titolo": "I container della miniera Marse",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1326,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "tre",
+      "parentesi",
+      "impossibili",
+      "scelta",
+      "molti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Miniera Marse"
+     },
+     "concetti": [
+      "numeri di Catalan",
+      "corrispondenza biunivoca",
+      "cammini di Dyck e principio di riflessione",
+      "condizione necessaria e condizione sufficiente",
+      "controllo esaustivo su un dominio finito"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p01/14-sei-limiti-alla-stazione-capa.md",
+     "titolo": "Sei limiti alla stazione Capa",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1133,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "esaustivo",
+      "scoprire",
+      "costanti",
+      "serie",
+      "esistenza",
+      "invariante",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Capa"
+     },
+     "concetti": [
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "ricerca binaria e ordine di grandezza del costo",
+      "serie formali",
+      "numeri algebrici e trascendenti",
+      "invariante",
+      "condizione necessaria e condizione sufficiente"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p01/15-le-molecole-della-sorgente-tonsa.md",
+     "titolo": "Le molecole della sorgente Tonsa",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1193,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "anelli",
+      "catena",
+      "parentesi",
+      "scomposizione",
+      "chimica",
+      "caldo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Sorgente Tonsa"
+     },
+     "concetti": [
+      "numeri di Catalan",
+      "corrispondenza biunivoca",
+      "definizione ricorsiva",
+      "cammini di Dyck e principio di riflessione",
+      "serie formali"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p01/16-lo-spoglio-delle-serre-di-liora.md",
+     "titolo": "Lo spoglio delle serre di Liora",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1097,
+     "autovalutazione": 133,
+     "esercizi": 3,
+     "sezioni": [
+      "spoglio",
+      "probabilita",
+      "illusione",
+      "controllo-pubblico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Serre di Liora"
+     },
+     "concetti": [
+      "cammini di Dyck e principio di riflessione",
+      "corrispondenza biunivoca",
+      "controllo esaustivo su un dominio finito",
+      "numeri di Catalan"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p01/17-le-parole-del-ragionamento.md",
+     "titolo": "Le parole del ragionamento",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1420,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "logica",
+      "induzione",
+      "invarianti",
+      "contare",
+      "infinito",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "algebra booleana",
+      "sommatore binario",
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "induzione forte",
+      "definizione ricorsiva",
+      "invariante",
+      "condizione necessaria e condizione sufficiente",
+      "albero delle decisioni e limite inferiore",
+      "numeri di Catalan",
+      "cammini di Dyck e principio di riflessione",
+      "corrispondenza biunivoca",
+      "serie formali",
+      "insiemi numerabili",
+      "argomento diagonale",
+      "numeri algebrici e trascendenti"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p01/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 869,
+     "autovalutazione": 711,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "algebra booleana",
+      "controllo esaustivo su un dominio finito",
+      "principio di induzione",
+      "induzione forte",
+      "torri di Hanoi e ottimalità",
+      "invariante",
+      "albero delle decisioni e limite inferiore",
+      "numeri di Catalan",
+      "cammini di Dyck e principio di riflessione",
+      "serie formali",
+      "insiemi numerabili",
+      "argomento diagonale"
+     ]
+    }
+   ]
+  },
+  "math-p02": {
+   "indice": 14,
+   "titolo": "Vettori, matrici, dati e vincoli",
+   "area": "Geometria e trasformazioni",
+   "pianeta": "ECHO-15",
+   "colonia": "Nuova Ismar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una colonia sigillata su un pianeta gelido, con un'aria sottilissima, campi di ghiaccio azzurro, geyser freddi e aurore in un cielo senza lune, attorno a una stella gialla poco più calda del Sole, la colonia impara a trattare insieme molte grandezze: sistemi e trasformazioni, vincoli e regioni di scelte possibili, dati che non stanno su una retta e decisioni che devono resistere all'incertezza.",
+    "filo": [
+     "La colonia Nuova Ismar è un insediamento sigillato: moduli pressurizzati collegati da gallerie, perché all'esterno l'aria ha una pressione di appena 0,017 bar e una temperatura media di −39 gradi. La gravità vale 1,05 volte quella terrestre, e un giorno dura 20,5 ore. Una stella gialla, di poco più calda e luminosa del Sole, illumina il pianeta da 1,23 unità astronomiche, e un anno dura 486 giorni terrestri. Il cielo è privo di lune; di notte lo attraversano le aurore, e in alcune valli i geyser freddi lanciano getti di vapore e cristalli di ghiaccio. Il vento scopre lastre di ghiaccio azzurro, dove si raccolgono meteoriti cadute da tempi lunghissimi.",
+     "I moduli di questo pianeta insegnano a trattare più grandezze insieme: le unità e le scale con cui si confrontano, i vettori, le combinazioni lineari, le basi e l'eliminazione, il determinante come fattore con cui una trasformazione moltiplica le aree, il nucleo e il rango che descrivono la forma dell'insieme delle soluzioni, gli autovettori che una trasformazione conserva e le ricorrenze che crescono lungo di essi; le regioni di scelte ammesse e la loro convessità, la programmazione lineare con i certificati che ne dimostrano l'ottimo, la disuguaglianza fra le medie, le norme, la mediana e la media come scelte ottime per criteri diversi; i minimi quadrati come proiezione, la decomposizione ai valori singolari che ordina gli strati di un'immagine, le componenti principali di una nuvola di dati, e i calcoli con intervalli che proteggono una decisione dall'incertezza.",
+     "Alcuni moduli raccontano come l'eliminazione, i minimi quadrati, la programmazione lineare e le componenti principali entrarono nella matematica, e come una camera del cielo corregge i colori con una matrice; altri discutono gli errori più frequenti, le ombre che i penitenti di ghiaccio proiettano sul suolo, la densità delle meteoriti misurata con una bilancia, la massa incerta di un seracco, la scia di detriti di un corriere precipitato, l'acqua da miscelare con limiti di qualità, ciò che i modelli lineari non sanno descrivere, il reticolo dei cristalli di gesso e il luogo dove installare un nuovo ripetitore radio. Il percorso si chiude con un glossario di trenta voci e quindici problemi su tre livelli."
+    ]
+   },
+   "parole": 22150,
+   "autovalutazione": 2813,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p02/01-tre-soluzioni-per-una-vasca.md",
+     "titolo": "Tre soluzioni per una vasca",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1527,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "ricetta",
+      "sistema",
+      "eliminazione",
+      "determinante",
+      "basi",
+      "nucleo",
+      "rango",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Ismar"
+     },
+     "concetti": [
+      "grandezze, unità e scale",
+      "eliminazione e matrici",
+      "vettori e combinazioni lineari",
+      "basi e indipendenza lineare",
+      "determinante come fattore di area",
+      "nucleo e insieme delle soluzioni",
+      "rango"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p02/02-le-scelte-delle-serre-di-ismo.md",
+     "titolo": "Le scelte delle serre di Ismo",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1510,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "piano",
+      "regione",
+      "convessita",
+      "ottimo",
+      "aiuola",
+      "norme",
+      "mediana",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Serre di Ismo"
+     },
+     "concetti": [
+      "regioni ammissibili e convessità",
+      "programmazione lineare e certificati",
+      "disuguaglianza fra media aritmetica e media geometrica",
+      "norme e distanze",
+      "mediana e media come scelte ottime",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p02/03-gli-strati-delle-immagini-dell-osservatorio-solmo.md",
+     "titolo": "Gli strati delle immagini dell'osservatorio Solmo",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1514,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "archivio",
+      "autovettori",
+      "ricorrenza",
+      "simmetrica",
+      "strati",
+      "componenti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Solmo"
+     },
+     "concetti": [
+      "autovettori e autovalori",
+      "ricorrenze lineari",
+      "decomposizione ai valori singolari",
+      "componenti principali",
+      "basi e indipendenza lineare",
+      "norme e distanze"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p02/04-le-ombre-dei-penitenti-di-tergi.md",
+     "titolo": "Le ombre dei penitenti di Tergi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1282,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "lame",
+      "ombra",
+      "nucleo",
+      "perpendicolare",
+      "idempotenza",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Penitenti di Tergi"
+     },
+     "concetti": [
+      "trasformazioni lineari del piano",
+      "nucleo e insieme delle soluzioni",
+      "minimi quadrati e proiezione ortogonale",
+      "vettori e combinazioni lineari"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p02/05-le-meteoriti-dell-avamposto-mori.md",
+     "titolo": "Le meteoriti dell'avamposto Mori",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1268,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "ghiaccio",
+      "misure",
+      "retta",
+      "scarti",
+      "mediana",
+      "pesi",
+      "precisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Mori"
+     },
+     "concetti": [
+      "minimi quadrati e proiezione ortogonale",
+      "mediana e media come scelte ottime",
+      "grandezze, unità e scale",
+      "norme e distanze"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p02/06-la-massa-dei-seracchi-di-tervel.md",
+     "titolo": "La massa dei seracchi di Tervel",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1208,
+     "autovalutazione": 119,
+     "esercizi": 3,
+     "sezioni": [
+      "torri",
+      "intervalli",
+      "regole",
+      "dipendenza",
+      "sicurezza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Seracchi di Tervel"
+     },
+     "concetti": [
+      "aritmetica degli intervalli e scelte robuste",
+      "grandezze, unità e scale",
+      "disuguaglianza fra media aritmetica e media geometrica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p02/07-tre-prove-ai-piedi-del-monolite-velgi.md",
+     "titolo": "Tre prove ai piedi del monolite Velgi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1171,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "misure",
+      "proiezione",
+      "mediana",
+      "certificato",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Velgi"
+     },
+     "concetti": [
+      "minimi quadrati e proiezione ortogonale",
+      "mediana e media come scelte ottime",
+      "programmazione lineare e certificati",
+      "regioni ammissibili e convessità",
+      "norme e distanze"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p02/08-i-calcoli-dell-avamposto-vali.md",
+     "titolo": "I calcoli dell'avamposto Vali",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1269,
+     "autovalutazione": 83,
+     "esercizi": 3,
+     "sezioni": [
+      "analisi",
+      "unita",
+      "singolare",
+      "arrotondamento",
+      "robusto",
+      "retta",
+      "dipendenza",
+      "origine",
+      "firma",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Vali"
+     },
+     "concetti": [
+      "grandezze, unità e scale",
+      "determinante come fattore di area",
+      "nucleo e insieme delle soluzioni",
+      "programmazione lineare e certificati",
+      "aritmetica degli intervalli e scelte robuste",
+      "minimi quadrati e proiezione ortogonale"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p02/09-dalle-bacchette-di-calcolo-a-cerere.md",
+     "titolo": "Dalle bacchette di calcolo a Cerere",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1221,
+     "autovalutazione": 133,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "fangcheng",
+      "cerere",
+      "kantorovich",
+      "nome",
+      "pearson",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "eliminazione e matrici",
+      "minimi quadrati e proiezione ortogonale",
+      "programmazione lineare e certificati",
+      "componenti principali",
+      "decomposizione ai valori singolari"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p02/10-la-camera-della-stazione-marlo.md",
+     "titolo": "La camera della stazione Marlo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1088,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "camera",
+      "colonne",
+      "inversa",
+      "rumore",
+      "tre",
+      "taratura",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Stazione meteorologica Marlo"
+     },
+     "concetti": [
+      "trasformazioni lineari del piano",
+      "determinante come fattore di area",
+      "vettori e combinazioni lineari",
+      "minimi quadrati e proiezione ortogonale",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p02/11-l-energia-della-stazione-dulo.md",
+     "titolo": "L'energia della stazione Dulo",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1109,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Stazione meteorologica Dulo"
+     },
+     "concetti": [
+      "aritmetica degli intervalli e scelte robuste",
+      "programmazione lineare e certificati",
+      "regioni ammissibili e convessità",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p02/12-la-scia-del-relitto-caora.md",
+     "titolo": "La scia del relitto Caora",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1029,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "corriere",
+      "dati",
+      "direzione",
+      "proiezione",
+      "unita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Relitto Caora"
+     },
+     "concetti": [
+      "componenti principali",
+      "autovettori e autovalori",
+      "grandezze, unità e scale",
+      "minimi quadrati e proiezione ortogonale",
+      "norme e distanze"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p02/13-l-acqua-della-miniera-marora.md",
+     "titolo": "L'acqua della miniera Marora",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1227,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "vincoli",
+      "ottimo",
+      "incertezza",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Marora"
+     },
+     "concetti": [
+      "programmazione lineare e certificati",
+      "regioni ammissibili e convessità",
+      "aritmetica degli intervalli e scelte robuste",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p02/14-sei-limiti-davanti-ai-ragni-di-micor.md",
+     "titolo": "Sei limiti davanti ai ragni di Micor",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1251,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "ragni",
+      "soglia",
+      "anomalo",
+      "singolare",
+      "stella",
+      "interi",
+      "intervalli",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Ragni di Micor"
+     },
+     "concetti": [
+      "minimi quadrati e proiezione ortogonale",
+      "determinante come fattore di area",
+      "componenti principali",
+      "programmazione lineare e certificati",
+      "aritmetica degli intervalli e scelte robuste",
+      "mediana e media come scelte ottime"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p02/15-il-reticolo-dei-cristalli-di-corbe.md",
+     "titolo": "Il reticolo dei cristalli di Corbe",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1139,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "prismi",
+      "reticolo",
+      "cella",
+      "taglio",
+      "basi",
+      "facce",
+      "densita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cristalli di Corbe"
+     },
+     "concetti": [
+      "vettori e combinazioni lineari",
+      "basi e indipendenza lineare",
+      "determinante come fattore di area",
+      "trasformazioni lineari del piano",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p02/16-un-ripetitore-al-posto-del-faro-liver.md",
+     "titolo": "Un ripetitore al posto del faro Liver",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1366,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "luoghi",
+      "criteri",
+      "portata",
+      "sensibilita",
+      "chi",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Faro Liver"
+     },
+     "concetti": [
+      "mediana e media come scelte ottime",
+      "norme e distanze",
+      "regioni ammissibili e convessità",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p02/17-le-parole-delle-matrici-e-dei-vincoli.md",
+     "titolo": "Le parole delle matrici e dei vincoli",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1260,
+     "autovalutazione": 107,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "vettori",
+      "sistemi",
+      "direzioni",
+      "vincoli",
+      "errori",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "grandezze, unità e scale",
+      "vettori e combinazioni lineari",
+      "basi e indipendenza lineare",
+      "eliminazione e matrici",
+      "determinante come fattore di area",
+      "nucleo e insieme delle soluzioni",
+      "rango",
+      "autovettori e autovalori",
+      "decomposizione ai valori singolari",
+      "componenti principali",
+      "regioni ammissibili e convessità",
+      "programmazione lineare e certificati",
+      "norme e distanze",
+      "mediana e media come scelte ottime",
+      "minimi quadrati e proiezione ortogonale",
+      "aritmetica degli intervalli e scelte robuste"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p02/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 711,
+     "autovalutazione": 566,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "eliminazione e matrici",
+      "determinante come fattore di area",
+      "nucleo e insieme delle soluzioni",
+      "rango",
+      "autovettori e autovalori",
+      "regioni ammissibili e convessità",
+      "programmazione lineare e certificati",
+      "disuguaglianza fra media aritmetica e media geometrica",
+      "norme e distanze",
+      "mediana e media come scelte ottime",
+      "minimi quadrati e proiezione ortogonale",
+      "decomposizione ai valori singolari",
+      "componenti principali",
+      "aritmetica degli intervalli e scelte robuste"
+     ]
+    }
+   ]
+  },
+  "math-p03": {
+   "indice": 15,
+   "titolo": "Complessi, aritmetica e polinomi",
+   "area": "Algebra ed equazioni",
+   "pianeta": "ECHO-16",
+   "colonia": "Rada Nemo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una colonia sigillata su un pianeta quasi privo di atmosfera, gelido e più massiccio della Terra, attorno a una stella bianco-gialla più calda del Sole, con una luna che a volte la eclissa e piogge di meteoriti che arrivano fino al suolo, la colonia impara a calcolare con i resti, a leggere i numeri complessi come rotazioni del piano e a usare i polinomi per proteggere, dividere e ricostruire informazioni.",
+    "filo": [
+     "La colonia Rada Nemo è un insediamento sigillato: moduli pressurizzati collegati da gallerie, perché il pianeta è quasi privo di atmosfera. La pressione al suolo vale 0,000 bar e la temperatura media −57 gradi, vicina a quella che il suolo raggiungerebbe scambiando con lo spazio soltanto radiazione. La gravità è 1,27 volte quella terrestre, e un giorno dura 21,8 ore. Una stella bianco-gialla, più calda e molto più luminosa del Sole, illumina il pianeta da 4,14 unità astronomiche, e un anno dura 2421 giorni terrestri. Attorno al pianeta gira una luna, che a volte passa davanti alla stella e la eclissa. Senza un'aria che li freni, anche i meteoroidi più piccoli arrivano al suolo, e durante le piogge di meteoriti la colonia sospende le uscite.",
+     "I moduli di questo pianeta insegnano a scegliere l'insieme di numeri adatto a un problema: le congruenze e le classi di resti, le operazioni che si possono compiere conservando soltanto il resto, l'algoritmo di Euclide e l'identità di Bézout, gli inversi modulari e i divisori dello zero, i teoremi di Eulero e di Fermat sulle potenze che ritornano all'unità, il teorema cinese del resto e le potenze calcolate per quadrati successivi, fino alla costruzione di RSA, alla prova della sua correttezza e ai suoi limiti; i numeri complessi come punti del piano, il prodotto che ruota e dilata, l'esponenziale complesso, le radici dell'unità disposte sui poligoni regolari e i polinomi di Chebyshev nascosti negli angoli multipli; l'algoritmo di Euclide fra polinomi, i campi finiti, l'interpolazione di Lagrange, la condivisione di un segreto fra più persone e i codici che correggono gli errori di trasmissione.",
+     "Alcuni moduli raccontano come l'algoritmo di Euclide, le congruenze, i numeri complessi e la crittografia a chiave pubblica entrarono nella matematica, e come un codice di controllo protegge le etichette dei campioni di una miniera; altri discutono gli errori più frequenti, gli ingranaggi di un nastro trasportatore che spiegano il teorema cinese del resto, una chiave costruita a mano per il ponte radio di un avamposto, la grandezza dei numeri che proteggono un messaggio vero, le trasmissioni incomplete di una sonda caduta, le misure di una serra interpolate con un polinomio, un codice d'accesso diviso fra cinque persone, ciò che questi strumenti non garantiscono, le simmetrie permesse ai cristalli e un voto contato senza leggere le schede. In fondo al percorso si trovano un glossario di trenta voci e quindici problemi ordinati su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22154,
+   "autovalutazione": 2872,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p03/01-gli-orologi-della-colonia.md",
+     "titolo": "Gli orologi della colonia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1629,
+     "autovalutazione": 102,
+     "esercizi": 3,
+     "sezioni": [
+      "orologio",
+      "operazioni",
+      "euclide",
+      "bezout",
+      "inversi",
+      "potenze",
+      "cinese",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Nemo"
+     },
+     "concetti": [
+      "congruenze e classi di resti",
+      "operazioni modulo n",
+      "algoritmo di Euclide",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "inversi modulari e divisori dello zero",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "teorema cinese del resto"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p03/02-le-stelle-ruotate-dell-osservatorio-mopa.md",
+     "titolo": "Le stelle ruotate dell'Osservatorio Mopa",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1540,
+     "autovalutazione": 97,
+     "esercizi": 3,
+     "sezioni": [
+      "archivio",
+      "coordinate",
+      "trasformazione",
+      "prodotto",
+      "composizione",
+      "esponenziale",
+      "radici",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Osservatorio Mopa"
+     },
+     "concetti": [
+      "numeri complessi e piano complesso",
+      "modulo, coniugato e divisione",
+      "forma polare e prodotto come rotazione",
+      "esponenziale complesso e formula di Eulero",
+      "radici n-esime e radici dell'unità"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p03/03-i-pacchetti-della-stazione-rava.md",
+     "titolo": "I pacchetti della Stazione Rava",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1616,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "euclide",
+      "lagrange",
+      "famiglie",
+      "finito",
+      "segreto",
+      "correzione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Stazione meteorologica Rava"
+     },
+     "concetti": [
+      "MCD di polinomi e campi finiti",
+      "interpolazione di Lagrange",
+      "condivisione di un segreto",
+      "codici correttori di Reed–Solomon",
+      "inversi modulari e divisori dello zero"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p03/04-gli-ingranaggi-della-miniera-oraver.md",
+     "titolo": "Gli ingranaggi della Miniera Oraver",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1164,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "tamburi",
+      "resti",
+      "ruote",
+      "evitano",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Oraver"
+     },
+     "concetti": [
+      "congruenze e classi di resti",
+      "algoritmo di Euclide",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "teorema cinese del resto"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p03/05-una-chiave-per-l-avamposto-dumar.md",
+     "titolo": "Una chiave per l'Avamposto Dumar",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1101,
+     "autovalutazione": 99,
+     "esercizi": 3,
+     "sezioni": [
+      "ponte",
+      "chiave",
+      "codifica",
+      "cifrare",
+      "decifrare",
+      "risposta",
+      "fisso",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Dumar"
+     },
+     "concetti": [
+      "RSA: correttezza e limiti",
+      "potenze per quadrati successivi",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "teorema cinese del resto",
+      "operazioni modulo n"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p03/06-i-numeri-del-faro-loca.md",
+     "titolo": "I numeri del Faro Loca",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1179,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "quanti",
+      "forza",
+      "uso",
+      "distanza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Faro Loca"
+     },
+     "concetti": [
+      "RSA: correttezza e limiti",
+      "potenze per quadrati successivi",
+      "algoritmo di Euclide",
+      "teorema di Eulero e piccolo teorema di Fermat"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p03/07-tre-prove-sulle-lastre-del-monolite-tergi.md",
+     "titolo": "Tre prove sulle lastre del Monolite Tergi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1113,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "lastre",
+      "eulero",
+      "rsa",
+      "segreto",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Monolite Tergi"
+     },
+     "concetti": [
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "RSA: correttezza e limiti",
+      "teorema cinese del resto",
+      "condivisione di un segreto",
+      "ordine di un elemento e gruppi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p03/08-il-registro-dell-avamposto-toar.md",
+     "titolo": "Il registro dell'Avamposto Toar",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1076,
+     "autovalutazione": 155,
+     "esercizi": 4,
+     "sezioni": [
+      "registro",
+      "divisione",
+      "cancellazione",
+      "fermat",
+      "segno",
+      "radici",
+      "blocchi",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Toar"
+     },
+     "concetti": [
+      "inversi modulari e divisori dello zero",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "numeri complessi e piano complesso",
+      "radici n-esime e radici dell'unità",
+      "RSA: correttezza e limiti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p03/09-da-euclide-alle-chiavi-pubbliche.md",
+     "titolo": "Da Euclide alle chiavi pubbliche",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1182,
+     "autovalutazione": 105,
+     "esercizi": 4,
+     "sezioni": [
+      "campo",
+      "euclide",
+      "sunzi",
+      "fermat",
+      "bombelli",
+      "novecento",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "algoritmo di Euclide",
+      "teorema cinese del resto",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "congruenze e classi di resti",
+      "numeri complessi e piano complesso",
+      "RSA: correttezza e limiti",
+      "codici correttori di Reed–Solomon"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p03/10-le-etichette-della-miniera-casol.md",
+     "titolo": "Le etichette della Miniera Casol",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1112,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "codici",
+      "calcolo",
+      "singolo",
+      "scambi",
+      "dieci",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Miniera Casol"
+     },
+     "concetti": [
+      "operazioni modulo n",
+      "inversi modulari e divisori dello zero",
+      "congruenze e classi di resti",
+      "codici correttori di Reed–Solomon"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p03/11-l-ultima-trasmissione-della-sonda-ridu.md",
+     "titolo": "L'ultima trasmissione della Sonda Ridu",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1044,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Sonda Ridu"
+     },
+     "concetti": [
+      "codici correttori di Reed–Solomon",
+      "interpolazione di Lagrange",
+      "MCD di polinomi e campi finiti",
+      "condivisione di un segreto"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p03/12-la-luce-sui-banconi-delle-serre-di-isto-ii.md",
+     "titolo": "La luce sui banconi delle Serre di Isto II",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1251,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "lampade",
+      "interpolazione",
+      "chebyshev",
+      "incertezza",
+      "polinomi",
+      "modello",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Serre di Isto II"
+     },
+     "concetti": [
+      "interpolazione di Lagrange",
+      "polinomi di Chebyshev",
+      "forma polare e prodotto come rotazione",
+      "radici n-esime e radici dell'unità"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p03/13-il-codice-della-miniera-elto.md",
+     "titolo": "Il codice della Miniera Elto",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1188,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "impianti",
+      "campo",
+      "rischi",
+      "lettura",
+      "falsa",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Miniera Elto"
+     },
+     "concetti": [
+      "condivisione di un segreto",
+      "interpolazione di Lagrange",
+      "codici correttori di Reed–Solomon",
+      "MCD di polinomi e campi finiti"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p03/14-sei-limiti-sotto-l-arco-di-zasa.md",
+     "titolo": "Sei limiti sotto l'Arco di Zasa",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1172,
+     "autovalutazione": 131,
+     "esercizi": 4,
+     "sezioni": [
+      "arco",
+      "deterministico",
+      "malleabile",
+      "fattore",
+      "eulero",
+      "correzione",
+      "quantistico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arco di Zasa"
+     },
+     "concetti": [
+      "RSA: correttezza e limiti",
+      "codici correttori di Reed–Solomon",
+      "algoritmo di Euclide",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "condivisione di un segreto"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p03/15-le-simmetrie-dei-cristalli-di-ulter.md",
+     "titolo": "Le simmetrie dei cristalli di Ulter",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1180,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "cristalli",
+      "reticolo",
+      "restrizione",
+      "traccia",
+      "gesso",
+      "quasicristalli",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Cristalli di Ulter"
+     },
+     "concetti": [
+      "radici n-esime e radici dell'unità",
+      "forma polare e prodotto come rotazione",
+      "numeri complessi e piano complesso",
+      "modulo, coniugato e divisione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p03/16-il-voto-delle-serre-di-nepa.md",
+     "titolo": "Il voto delle Serre di Nepa",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1243,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "decisione",
+      "pezzi",
+      "somme",
+      "segreto",
+      "assente",
+      "fiducia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Nepa"
+     },
+     "concetti": [
+      "operazioni modulo n",
+      "condivisione di un segreto",
+      "congruenze e classi di resti",
+      "teorema cinese del resto"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p03/17-le-parole-dei-resti-e-dei-polinomi.md",
+     "titolo": "Le parole dei resti e dei polinomi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1461,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "resti",
+      "potenze",
+      "chiavi",
+      "complessi",
+      "polinomi",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "congruenze e classi di resti",
+      "operazioni modulo n",
+      "algoritmo di Euclide",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "inversi modulari e divisori dello zero",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "ordine di un elemento e gruppi",
+      "teorema cinese del resto",
+      "potenze per quadrati successivi",
+      "RSA: correttezza e limiti",
+      "numeri complessi e piano complesso",
+      "modulo, coniugato e divisione",
+      "forma polare e prodotto come rotazione",
+      "esponenziale complesso e formula di Eulero",
+      "radici n-esime e radici dell'unità",
+      "polinomi di Chebyshev",
+      "MCD di polinomi e campi finiti",
+      "interpolazione di Lagrange",
+      "condivisione di un segreto",
+      "codici correttori di Reed–Solomon"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p03/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 903,
+     "autovalutazione": 752,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "congruenze e classi di resti",
+      "algoritmo di Euclide",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "inversi modulari e divisori dello zero",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "ordine di un elemento e gruppi",
+      "teorema cinese del resto",
+      "potenze per quadrati successivi",
+      "RSA: correttezza e limiti",
+      "modulo, coniugato e divisione",
+      "radici n-esime e radici dell'unità",
+      "polinomi di Chebyshev",
+      "interpolazione di Lagrange",
+      "condivisione di un segreto",
+      "codici correttori di Reed–Solomon"
+     ]
+    }
+   ]
+  },
+  "math-p04": {
+   "indice": 16,
+   "titolo": "Limiti, variazione e accumulazione",
+   "area": "Funzioni e variazione",
+   "pianeta": "ECHO-17",
+   "colonia": "Approdo Marelver",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una città adattata su un pianeta caldo e vulcanico, con un'aria poco più densa di quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.",
+    "filo": [
+     "La colonia Approdo Marelver è una città adattata: blocchi d'acciaio su piloni e a gradoni, processori atmosferici, serbatoi sferici e serre industriali, su un pianeta più piccolo della Terra e segnato dai vulcani. L'aria al suolo ha una pressione di 1,19 bar e una temperatura media di 86 gradi, alzata dall'effetto serra, e chi esce dai blocchi porta una maschera. Al suolo la gravità è 0,79 volte quella della Terra. Una stella arancione, più piccola e più fredda del Sole, è così vicina, appena 0,24 unità astronomiche, che il pianeta ne riceve più di sei volte l'energia che la Terra riceve dal Sole, e un anno dura soltanto 47 giorni terrestri; un giorno dura 20,4 ore. Una luna eclissa a volte la stella, le aurore attraversano il cielo notturno, e nei campi di geyser i getti d'acqua bollente si alzano a intervalli irregolari. Fra le colate di lava crescono specie che esistono soltanto su questo pianeta.",
+     "I moduli di questo pianeta insegnano a controllare le approssimazioni: la convergenza di una successione con una tolleranza fissata in anticipo, il limite di una funzione, la completezza dei reali, la continuità e il teorema dei valori intermedi con il metodo di bisezione, i massimi e i minimi su un intervallo chiuso; la derivata come parte lineare della variazione, le regole di derivazione e la regola della catena, il teorema del valor medio che trasforma una pendenza in una stima, la derivata seconda e la formula di Taylor con l'ordine dell'errore; l'esponenziale ricostruito dalla legge di composizione del tempo, le somme di Riemann e l'integrale, il teorema fondamentale del calcolo, la sostituzione e l'integrazione per parti; le equazioni differenziali del primo ordine, le equazioni separabili con i loro limiti di esistenza e di unicità, le oscillazioni descritte da equazioni del secondo ordine e le derivate parziali di una grandezza che dipende da più variabili.",
+     "Alcuni moduli raccontano come le aree, le tangenti e i limiti entrarono nella matematica, da Archimede a Riemann, e come un accelerometro ricostruisce la posizione di un rover integrando due volte; altri discutono gli errori più frequenti, le terrazze di travertino che spiegano le somme di Riemann, un campione di lava che si raffredda in laboratorio, la velocità delle dune a mezzaluna, la discesa col paracadute di una sonda, la curva di luce di un'eclissi, un serbatoio che si svuota, ciò che il calcolo non garantisce, il sismometro accanto a un masso in bilico e la riserva d'acqua di una serra. In fondo al percorso si trovano un glossario di trenta voci e quindici problemi distribuiti su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22159,
+   "autovalutazione": 2796,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p04/01-la-tolleranza-dei-processori.md",
+     "titolo": "La tolleranza dei processori",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1555,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "regolatore",
+      "convergenza",
+      "funzione",
+      "completezza",
+      "bisezione",
+      "weierstrass",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Marelver"
+     },
+     "concetti": [
+      "convergenza e tolleranza",
+      "limite di una funzione",
+      "completezza dei reali",
+      "continuità e teorema dei valori intermedi",
+      "massimi e minimi su un intervallo chiuso"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p04/02-un-eclissi-sulla-stazione-lomar.md",
+     "titolo": "Un'eclissi sulla Stazione Lomar",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1531,
+     "autovalutazione": 99,
+     "esercizi": 4,
+     "sezioni": [
+      "piastra",
+      "derivata",
+      "differenze",
+      "regole",
+      "valormedio",
+      "seconda",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Stazione meteorologica Lomar"
+     },
+     "concetti": [
+      "derivata come approssimazione lineare",
+      "regole di derivazione e regola della catena",
+      "teorema del valor medio e stime",
+      "derivata seconda e convessità",
+      "formula di Taylor e ordine dell'errore"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p04/03-l-energia-del-lago-di-lava-terpe.md",
+     "titolo": "L'energia del Lago di lava Terpe",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1567,
+     "autovalutazione": 125,
+     "esercizi": 4,
+     "sezioni": [
+      "lago",
+      "somme",
+      "sezioni",
+      "fondamentale",
+      "frattura",
+      "equazioni",
+      "unicita",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Lago di lava Terpe"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "sostituzione e integrazione per parti",
+      "equazioni differenziali del primo ordine",
+      "equazioni separabili, esistenza e unicità",
+      "esponenziale e legge di composizione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p04/04-le-vasche-delle-terrazze-di-danor.md",
+     "titolo": "Le vasche delle Terrazze di Danor",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1216,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "vasche",
+      "gradini",
+      "somma",
+      "bordo",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Terrazze di Danor"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "derivata come approssimazione lineare"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p04/05-un-campione-di-basalto-all-avamposto-lolo.md",
+     "titolo": "Un campione di basalto all'Avamposto Lolo",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1132,
+     "autovalutazione": 91,
+     "esercizi": 3,
+     "sezioni": [
+      "campione",
+      "misure",
+      "rapporti",
+      "logaritmo",
+      "dimezzamento",
+      "incertezze",
+      "equazione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Lolo"
+     },
+     "concetti": [
+      "esponenziale e legge di composizione",
+      "equazioni differenziali del primo ordine",
+      "derivata come approssimazione lineare",
+      "convergenza e tolleranza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p04/06-la-corsa-delle-barcane-di-saza.md",
+     "titolo": "La corsa delle Barcane di Saza",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1220,
+     "autovalutazione": 161,
+     "esercizi": 4,
+     "sezioni": [
+      "dune",
+      "velocita",
+      "sensibilita",
+      "integrale",
+      "sorpasso",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Barcane di Saza"
+     },
+     "concetti": [
+      "derivata come approssimazione lineare",
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "derivata seconda e convessità"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p04/07-tre-prove-davanti-al-monolite-quada.md",
+     "titolo": "Tre prove davanti al Monolite Quada",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1115,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "zeri",
+      "valormedio",
+      "fondamentale",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Monolite Quada"
+     },
+     "concetti": [
+      "continuità e teorema dei valori intermedi",
+      "completezza dei reali",
+      "massimi e minimi su un intervallo chiuso",
+      "teorema del valor medio e stime",
+      "teorema fondamentale del calcolo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p04/08-i-quaderni-dell-avamposto-elli.md",
+     "titolo": "I quaderni dell'Avamposto Elli",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1057,
+     "autovalutazione": 132,
+     "esercizi": 4,
+     "sezioni": [
+      "avamposto",
+      "indice",
+      "limite",
+      "catena",
+      "distanza",
+      "soluzioni",
+      "gradi",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Avamposto Elli"
+     },
+     "concetti": [
+      "convergenza e tolleranza",
+      "limite di una funzione",
+      "regole di derivazione e regola della catena",
+      "somme di Riemann e integrale",
+      "equazioni separabili, esistenza e unicità",
+      "derivata come approssimazione lineare"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p04/09-da-archimede-a-riemann.md",
+     "titolo": "Da Archimede a Riemann",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1105,
+     "autovalutazione": 151,
+     "esercizi": 4,
+     "sezioni": [
+      "campo",
+      "archimede",
+      "seicento",
+      "bolzano",
+      "riemann",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "convergenza e tolleranza",
+      "continuità e teorema dei valori intermedi",
+      "derivata come approssimazione lineare",
+      "teorema fondamentale del calcolo"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p04/10-l-accelerometro-del-rover-della-miniera-lose.md",
+     "titolo": "L'accelerometro del rover della Miniera Lose",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1182,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "rover",
+      "viaggio",
+      "scarto",
+      "gravita",
+      "correzioni",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Miniera Lose"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "formula di Taylor e ordine dell'errore",
+      "regole di derivazione e regola della catena"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p04/11-il-paracadute-della-sonda-loel.md",
+     "titolo": "Il paracadute della Sonda Loel",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1141,
+     "autovalutazione": 132,
+     "esercizi": 4,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Sonda Loel"
+     },
+     "concetti": [
+      "equazioni differenziali del primo ordine",
+      "equazioni separabili, esistenza e unicità",
+      "convergenza e tolleranza",
+      "somme di Riemann e integrale",
+      "esponenziale e legge di composizione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p04/12-la-curva-di-luce-dell-osservatorio-marmar.md",
+     "titolo": "La curva di luce dell'Osservatorio Marmar",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1293,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "archivio",
+      "rapidita",
+      "energia",
+      "passo",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Marmar"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "derivata come approssimazione lineare",
+      "derivata seconda e convessità",
+      "massimi e minimi su un intervallo chiuso"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p04/13-il-serbatoio-della-miniera-marora.md",
+     "titolo": "Il serbatoio della Miniera Marora",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1304,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "serbatoio",
+      "torricelli",
+      "opzioni",
+      "fasi",
+      "decisione",
+      "passato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Marora"
+     },
+     "concetti": [
+      "equazioni separabili, esistenza e unicità",
+      "equazioni differenziali del primo ordine",
+      "teorema fondamentale del calcolo",
+      "regole di derivazione e regola della catena"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p04/14-sei-limiti-fra-i-camini-di-ulter.md",
+     "titolo": "Sei limiti fra i Camini di Ulter",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1199,
+     "autovalutazione": 158,
+     "esercizi": 4,
+     "sezioni": [
+      "camini",
+      "tangente",
+      "salto",
+      "collo",
+      "parziali",
+      "risonanza",
+      "dirichlet",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Camini di Ulter"
+     },
+     "concetti": [
+      "derivata come approssimazione lineare",
+      "continuità e teorema dei valori intermedi",
+      "equazioni separabili, esistenza e unicità",
+      "derivate parziali e gradiente",
+      "oscillazioni ed equazioni del secondo ordine",
+      "somme di Riemann e integrale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p04/15-il-sismometro-accanto-al-masso-di-velsil.md",
+     "titolo": "Il sismometro accanto al Masso di Velsil",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1221,
+     "autovalutazione": 114,
+     "esercizi": 4,
+     "sezioni": [
+      "masso",
+      "soglia",
+      "sismometro",
+      "libero",
+      "caratteristica",
+      "scelta",
+      "registra",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Masso di Velsil"
+     },
+     "concetti": [
+      "oscillazioni ed equazioni del secondo ordine",
+      "equazioni differenziali del primo ordine",
+      "derivata seconda e convessità",
+      "esponenziale e legge di composizione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p04/16-l-acqua-delle-serre-di-casol.md",
+     "titolo": "L'acqua delle Serre di Casol",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1240,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "riserva",
+      "velocita",
+      "rallenta",
+      "stagioni",
+      "assemblea",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Serre di Casol"
+     },
+     "concetti": [
+      "teorema fondamentale del calcolo",
+      "somme di Riemann e integrale",
+      "derivata seconda e convessità",
+      "derivata come approssimazione lineare"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p04/17-le-parole-dei-limiti-e-delle-variazioni.md",
+     "titolo": "Le parole dei limiti e delle variazioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1366,
+     "autovalutazione": 141,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "limiti",
+      "derivata",
+      "stime",
+      "integrale",
+      "equazioni",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "convergenza e tolleranza",
+      "limite di una funzione",
+      "completezza dei reali",
+      "continuità e teorema dei valori intermedi",
+      "massimi e minimi su un intervallo chiuso",
+      "derivata come approssimazione lineare",
+      "regole di derivazione e regola della catena",
+      "teorema del valor medio e stime",
+      "derivata seconda e convessità",
+      "formula di Taylor e ordine dell'errore",
+      "esponenziale e legge di composizione",
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "sostituzione e integrazione per parti",
+      "equazioni differenziali del primo ordine",
+      "equazioni separabili, esistenza e unicità",
+      "oscillazioni ed equazioni del secondo ordine",
+      "derivate parziali e gradiente"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p04/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 715,
+     "autovalutazione": 502,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "convergenza e tolleranza",
+      "limite di una funzione",
+      "continuità e teorema dei valori intermedi",
+      "massimi e minimi su un intervallo chiuso",
+      "derivata come approssimazione lineare",
+      "teorema del valor medio e stime",
+      "formula di Taylor e ordine dell'errore",
+      "esponenziale e legge di composizione",
+      "somme di Riemann e integrale",
+      "sostituzione e integrazione per parti",
+      "equazioni differenziali del primo ordine",
+      "equazioni separabili, esistenza e unicità",
+      "oscillazioni ed equazioni del secondo ordine",
+      "derivate parziali e gradiente"
      ]
     }
    ]
