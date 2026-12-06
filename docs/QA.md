@@ -1,31 +1,31 @@
-# Collaudo GAIA 1.89.0
+# Collaudo GAIA 1.90.0
 
-Eseguito il 6 dicembre 2026 sul ramo `feat/moduli-matematica-2-20261205`, costruito sopra `main` alla versione 1.88.0 (pull request #94), con Node.js 22.
+Eseguito il 6 dicembre 2026 sul ramo `feat/moduli-matematica-3-20261206`, costruito sopra `main` alla versione 1.89.0 (pull request #95), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 796 / 796 |
-| Moduli: tipi e famiglie, soglie dei cinquantanove pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento, calcoli, vista nell'app | `node --test tests/moduli.test.mjs` | 11 / 11 |
+| Moduli: tipi e famiglie, soglie dei sessantasette pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento, calcoli, vista nell'app | `node --test tests/moduli.test.mjs` | 11 / 11 |
 | Indice dei moduli aggiornato | `node scripts/moduli.mjs --check` | `content/moduli/index.json` e `docs/MODULI.md` corrispondono ai file |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4242 / 4242 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 322 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Moduli in Chromium | superficie di «Complessi, aritmetica e polinomi» (pianeta 16) a 1280 × 800 e di «Limiti, variazione e accumulazione» (pianeta 17) a 390 × 844: pulsante MODULI DEL PIANETA, elenco, apertura di un capitolo di campo, lettura a metà pagina, Esc dal modulo all'elenco e dall'elenco alla scena | 18 moduli per pianeta, numeri e nomi del pianeta nel testo, formule composte, fonti senza sintassi di collegamento, nessun errore di pagina |
+| Moduli in Chromium | superficie di «Scala, energia, equilibrio e trasformazioni» (pianeta 24) a 1280 × 800 e di «Oscillazioni, molecole e quantizzazione» (pianeta 25) a 390 × 844: pulsante MODULI DEL PIANETA, elenco, apertura di un capitolo di campo, lettura a metà pagina, Esc dal modulo all'elenco e dall'elenco alla scena | 18 moduli per pianeta, numeri e nomi del pianeta nel testo, formule composte, fonti senza sintassi di collegamento, nessun errore di pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione aggiunge i moduli di otto pianeti di matematica, da «Combinatoria, probabilità e statistica» a «Limiti, variazione e accumulazione»; è descritta nella sezione «Moduli di matematica, secondo lotto (1.89.0)» di `docs/GRAPHICS.md`. Il codice dell'app, del mondo e della scena resta quello della 1.88.0, a parte il numero di versione; cambiano i contenuti in `content/moduli/`, l'indice generato e la documentazione. I fatti storici e scientifici citati nei moduli sono stati verificati sulle fonti indicate o su fonti pubbliche controllate durante la scrittura.
+La versione aggiunge i moduli degli otto argomenti avanzati di matematica, da «Radici, campi e nuovi sistemi numerici» a «Oscillazioni, molecole e quantizzazione», e completa i 25 pianeti di matematica; è descritta nella sezione «Moduli di matematica, terzo lotto (1.90.0)» di `docs/GRAPHICS.md`. Il codice dell'app, del mondo e della scena resta quello della 1.89.0, a parte il numero di versione; cambiano i contenuti in `content/moduli/`, l'indice generato e la documentazione. I fatti storici e scientifici citati nei moduli sono stati verificati sulle fonti indicate o su fonti pubbliche controllate durante la scrittura.
 
-Collaudo precedente, 1.88.0 (5 dicembre 2026, ramo `feat/moduli-matematica-1-20261205`): 796 test Node, 4242 controlli di riferimenti e risorse, 322 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; moduli dei pianeti 8 e 9 in Chromium senza errori.
+Collaudo precedente, 1.89.0 (6 dicembre 2026, ramo `feat/moduli-matematica-2-20261205`): 796 test Node, 4242 controlli di riferimenti e risorse, 322 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; moduli dei pianeti 16 e 17 in Chromium senza errori.
 
 ## Integrazione continua
 
-Il workflow `.github/workflows/pages.yml` esegue su `main` test, controllo delle risorse, build, verifiche HTTP, interazioni reali dell’atlante e pubblicazione su GitHub Pages. Dal 22 novembre 2026, dopo la pull request #66, le pull request non avviano più il workflow, per ridurre il consumo di GitHub Actions. Ogni versione è collaudata in locale con gli stessi comandi prima di aprire la pull request, e l'esecuzione su `main` dopo l'unione resta la condizione per pubblicare. Il passo finale scarica dal sito pubblico `build-info.json` e il curriculum e verifica che corrispondano al commit appena pubblicato e ai corsi del curriculum, 125 dalla 1.26.0. L'ultima esecuzione su `main`, per l'unione della pull request #94 (`2b13883`), è riuscita, con la verifica del sito pubblicato.
+Il workflow `.github/workflows/pages.yml` esegue su `main` test, controllo delle risorse, build, verifiche HTTP, interazioni reali dell’atlante e pubblicazione su GitHub Pages. Dal 22 novembre 2026, dopo la pull request #66, le pull request non avviano più il workflow, per ridurre il consumo di GitHub Actions. Ogni versione è collaudata in locale con gli stessi comandi prima di aprire la pull request, e l'esecuzione su `main` dopo l'unione resta la condizione per pubblicare. Il passo finale scarica dal sito pubblico `build-info.json` e il curriculum e verifica che corrispondano al commit appena pubblicato e ai corsi del curriculum, 125 dalla 1.26.0. L'ultima esecuzione su `main`, per l'unione della pull request #95 (`09cb0fb`), è riuscita, con la verifica del sito pubblicato.
 
 ## Controllo del repository
 
-- `main` ha un solo commit radice. Dei 98 rami presenti su GitHub con quello di questo collaudo, 97 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
+- `main` ha un solo commit radice. Dei 99 rami presenti su GitHub con quello di questo collaudo, 98 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
 - Nessuna pull request o segnalazione aperta.
 - Gli autori dei commit usano indirizzi noreply, di GitHub e di Anthropic.
 - Due esecuzioni fallite nella storia di `main`, entrambe superate dai commit successivi: il primo tentativo di pubblicazione (`bacea5c`, errore in `configure-pages`) e l’unione della pull request #5 (`1d6c911`, verifica del sito pubblicato con un numero di versione fisso, corretta in `b7dc1e8`).
