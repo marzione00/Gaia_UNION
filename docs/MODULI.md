@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 66 pianeti hanno i loro moduli: 1188 moduli di 24 tipi, 1.472.022 parole, di cui 206.089 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 67 pianeti hanno i loro moduli: 1206 moduli di 24 tipi, 1.494.302 parole, di cui 209.351 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -32,6 +32,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.090 | 14% | 68 | 790 |
 | 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.026 | 17% | 68 | 795 |
 | 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.417 | 17% | 68 | 795 |
+| 25. Oscillazioni, molecole e quantizzazione | 18 | 16 | 6 | 22.280 | 15% | 66 | 735 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -774,6 +775,33 @@ Concetti: dimensioni e omogeneità delle leggi; gruppi adimensionali e teorema d
 | 16 | I materiali del reattore presso le serre di Pane | Scienza e società | Base | 35 | 1065 | 152 | Serre di Pane |
 | 17 | Le parole delle leggi e delle trasformazioni | Glossario ragionato | Base | 25 | 1745 | 174 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 963 | 714 | base delle stazioni |
+
+## 25. Oscillazioni, molecole e quantizzazione
+
+*In una città simbiotica affacciata su un arcipelago, su un pianeta poco più grande della Terra, con aria densa e ricca di anidride carbonica, stromatoliti lungo le rive, una sorgente calda e terrazze di travertino, attorno a una stella gemella del Sole che dà un giorno di ventisette ore, stagioni marcate e aurore in un cielo senza lune, la colonia impara a riconoscere le oscillazioni: un minimo di energia che diventa una molla, attriti che spengono e forze che alimentano, circuiti che risuonano, molecole che vibrano in modi collettivi e assorbono la luce infrarossa, corde e scatole che ammettono soltanto alcune forme.* Pianeta ECHO-25, area «Matematica per le scienze». Voci: Clementina Bertolini, insegnante della scuola, che davanti a ogni oscillazione chiede quale energia si stia scambiando con quale; Filiberto Ferrigno, ingegnere del porto e delle strutture della colonia; Giacinta Pittaluga, tecnica dei circuiti e delle comunicazioni radio; Nazario Crisafulli, chimico che studia le molecole con la luce infrarossa; Rosolino Landolfi, studente che di ogni modello domanda che cosa accada quando l'ampiezza diventa grande.
+
+Concetti: approssimazione armonica di un minimo; oscillatore armonico ed energia; smorzamento e risposta libera; oscillazioni forzate e risonanza; circuito RLC e bilancio di energia; impedenza e fasori; larghezza del picco e fattore di qualità; modi normali di oscillatori accoppiati; problema generalizzato e matrice delle masse; massa ridotta ed effetto isotopico; conteggio dei modi vibrazionali; stiramenti simmetrico e antisimmetrico; attività infrarossa e derivata del dipolo; simmetria dei modi vibrazionali; onde stazionarie e condizioni al bordo; particella in una scatola e livelli di energia; densità di probabilità e regola di Born; sovrapposizione di stati e fase temporale.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le piattaforme a foglia del porto | Capitolo di campo | Base | 50 | 1712 | 202 | Porto Arlo |
+| 02 | Il circuito accordato del faro Riis | Capitolo di campo | Applica | 50 | 1585 | 132 | Faro Riis |
+| 03 | Le bande dell'aria sopra la stazione Vapa | Capitolo di campo | Approfondisci | 55 | 1691 | 167 | Stazione meteorologica Vapa |
+| 04 | Le onde nelle vasche di Fenda | Analogia guidata | Base | 30 | 1133 | 162 | Terrazze di Fenda |
+| 05 | Le molle recuperate dal relitto Sene | Laboratorio rapido | Applica | 45 | 1126 | 110 | Relitto Sene |
+| 06 | Le vibrazioni dell'acqua della sorgente Quaqua | Stima di Fermi | Applica | 35 | 1232 | 128 | Sorgente Quaqua |
+| 07 | Tre dimostrazioni fra le stromatoliti di Ulton | Dimostrazione | Approfondisci | 40 | 1055 | 181 | Stromatoliti di Ulton |
+| 08 | Gli appunti allagati dell'avamposto Neel | Errore del colono | Base | 30 | 1061 | 137 | Avamposto Neel |
+| 09 | Da Hooke a Born | Storia di una scoperta | Base | 30 | 1052 | 128 | Campo della prima spedizione |
+| 10 | L'orologio al quarzo dell'osservatorio Duora | Biografia di uno strumento | Applica | 35 | 1119 | 98 | Osservatorio Duora |
+| 11 | Il paracadute della sonda Toar | Dialogo | Approfondisci | 35 | 1101 | 163 | Sonda Toar |
+| 12 | Il pennone della stazione Isse | Lettura di dati | Applica | 40 | 1106 | 83 | Stazione meteorologica Isse |
+| 13 | La pompa della miniera Rica | Caso della colonia | Approfondisci | 40 | 1083 | 113 | Miniera Rica |
+| 14 | I confini dei modelli fra i telai di Liar | Modello e limiti | Approfondisci | 40 | 1159 | 153 | Serre di Liar |
+| 15 | Le proteine del sale all'avamposto Nemo | Ponte fra discipline | Applica | 35 | 1115 | 152 | Avamposto Nemo |
+| 16 | Una passerella verso le serre di Liis | Scienza e società | Base | 30 | 1070 | 148 | Serre di Liis |
+| 17 | Le parole delle oscillazioni e dei livelli | Glossario ragionato | Base | 25 | 1750 | 128 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 1130 | 877 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

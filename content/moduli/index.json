@@ -16412,6 +16412,595 @@
     }
    ]
   },
+  "math-p12": {
+   "indice": 24,
+   "titolo": "Oscillazioni, molecole e quantizzazione",
+   "area": "Matematica per le scienze",
+   "pianeta": "ECHO-25",
+   "colonia": "Porto Arlo",
+   "villaggio": "Villaggio di Moqemo",
+   "carta": {
+    "angolo": "In una città simbiotica affacciata su un arcipelago, su un pianeta poco più grande della Terra, con aria densa e ricca di anidride carbonica, stromatoliti lungo le rive, una sorgente calda e terrazze di travertino, attorno a una stella gemella del Sole che dà un giorno di ventisette ore, stagioni marcate e aurore in un cielo senza lune, la colonia impara a riconoscere le oscillazioni: un minimo di energia che diventa una molla, attriti che spengono e forze che alimentano, circuiti che risuonano, molecole che vibrano in modi collettivi e assorbono la luce infrarossa, corde e scatole che ammettono soltanto alcune forme.",
+    "filo": [
+     "La colonia Porto Arlo è un insediamento simbiotico costruito sulla riva di un arcipelago: dalla sala centrale partono sette strade a raggiera unite da anelli, lungo le quali crescono baccelli abitativi, torri vive, bioreattori, serre a membrana e antenne ramificate, edifici sviluppati dalla biomassa del pianeta. Il pianeta ha un raggio di circa 6700 km e una massa di 1,18 volte quella terrestre, e chi cammina al suolo pesa 1,06 volte quanto peserebbe sulla Terra. L'aria ha una pressione di 1,19 bar ma contiene circa un quarto di anidride carbonica, e all'aperto si respira con una maschera; l'effetto serra porta la temperatura media al suolo a 21 gradi. La stella è quasi identica al Sole, e il pianeta ne riceve circa nove decimi del flusso che arriva alla Terra. Un anno dura 406 giorni terrestri e il giorno 27,0 ore; l'asse inclinato di circa 19 gradi dà stagioni marcate. Il pianeta non ha lune, e di notte il cielo è attraversato soltanto dalle aurore. Lungo le rive crescono stromatoliti, cupole costruite strato su strato da microrganismi, e nell'interno si trovano una sorgente calda, terrazze di travertino e un campo di dune.",
+     "I moduli di questo pianeta studiano le oscillazioni e le loro conseguenze, dalla meccanica alla fisica quantistica. Vicino a un minimo non degenere ogni energia potenziale è approssimata da una parabola, e il moto diventa quello di un oscillatore armonico, con un'energia che passa dalla forma cinetica a quella potenziale; un attrito spegne la risposta libera, e una forza periodica produce una risposta che dipende dalla frequenza e può avere un massimo di risonanza. Il circuito con un resistore, un induttore e un condensatore obbedisce alle stesse equazioni: il bilancio di energia distingue la potenza fornita da quella dissipata, l'impedenza raccoglie ampiezza e fase con i fasori, e il fattore di qualità misura la larghezza del picco. Quando più coordinate sono accoppiate, i modi normali separano il moto in oscillatori indipendenti, risolvendo un problema agli autovalori in cui conta la matrice delle masse. Le molecole vibrano in questo modo: la massa ridotta spiega l'effetto di un isotopo, il numero dei modi si conta dalle coordinate, gli stiramenti simmetrico e antisimmetrico organizzano i movimenti, e soltanto i modi che cambiano il dipolo assorbono la luce infrarossa, secondo regole di simmetria. Infine le condizioni al bordo scelgono le onde stazionarie di una corda e, con un postulato nuovo, i livelli di energia di una particella in una scatola, con una densità di probabilità che non descrive una traiettoria e sovrapposizioni di stati la cui fase cambia nel tempo.",
+     "Alcuni moduli raccontano come queste idee entrarono nella scienza, da Hooke e Hertz a Tyndall, Schrödinger e Born; altri presentano un'analogia fra le onde nelle vasche di travertino, le note di una corda e i livelli di una scatola, un laboratorio con molle recuperate da un relitto, la stima delle vibrazioni dell'acqua di una sorgente calda, gli errori più frequenti, l'orologio al quarzo di un osservatorio, un dialogo sul paracadute oscillante di una sonda, le oscillazioni di un pennone registrate da una stazione, una pompa che vibrava in una miniera, i limiti dei modelli lineari e quantistici, le vibrazioni delle proteine studiate in un avamposto e una passerella pedonale fra le isole. Il percorso termina con un glossario di trenta voci e una raccolta di quindici problemi graduati."
+    ]
+   },
+   "parole": 22280,
+   "autovalutazione": 3262,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p12/01-le-piattaforme-a-foglia-del-porto.md",
+     "titolo": "Le piattaforme a foglia del porto",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1712,
+     "autovalutazione": 202,
+     "esercizi": 4,
+     "sezioni": [
+      "piattaforma",
+      "minimo",
+      "spinta",
+      "energia",
+      "smorzamento",
+      "forzante",
+      "tre",
+      "controlli"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Porto Arlo"
+     },
+     "concetti": [
+      "approssimazione armonica di un minimo",
+      "oscillatore armonico ed energia",
+      "smorzamento e risposta libera",
+      "oscillazioni forzate e risonanza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p12/02-il-circuito-accordato-del-faro-riis.md",
+     "titolo": "Il circuito accordato del faro Riis",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1585,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "bobina",
+      "grandezze",
+      "bilancio",
+      "fasori",
+      "risonanza",
+      "larghezza",
+      "spegnimento",
+      "accordo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Faro Riis"
+     },
+     "concetti": [
+      "circuito RLC e bilancio di energia",
+      "impedenza e fasori",
+      "larghezza del picco e fattore di qualità"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p12/03-le-bande-dell-aria-sopra-la-stazione-vapa.md",
+     "titolo": "Le bande dell'aria sopra la stazione Vapa",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1691,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "spettro",
+      "due",
+      "masse",
+      "isotopi",
+      "conteggio",
+      "triatomica",
+      "dipolo",
+      "simmetria"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Stazione meteorologica Vapa"
+     },
+     "concetti": [
+      "modi normali di oscillatori accoppiati",
+      "problema generalizzato e matrice delle masse",
+      "massa ridotta ed effetto isotopico",
+      "conteggio dei modi vibrazionali",
+      "stiramenti simmetrico e antisimmetrico",
+      "attività infrarossa e derivata del dipolo",
+      "simmetria dei modi vibrazionali"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p12/04-le-onde-nelle-vasche-di-fenda.md",
+     "titolo": "Le onde nelle vasche di Fenda",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1133,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "bordi",
+      "scatola",
+      "limiti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Terrazze di Fenda"
+     },
+     "concetti": [
+      "onde stazionarie e condizioni al bordo",
+      "particella in una scatola e livelli di energia",
+      "sovrapposizione di stati e fase temporale"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p12/05-le-molle-recuperate-dal-relitto-sene.md",
+     "titolo": "Le molle recuperate dal relitto Sene",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1126,
+     "autovalutazione": 110,
+     "esercizi": 3,
+     "sezioni": [
+      "materiale",
+      "taratura",
+      "modi",
+      "incertezza",
+      "battimenti",
+      "masse",
+      "conclusioni"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Relitto Sene"
+     },
+     "concetti": [
+      "modi normali di oscillatori accoppiati",
+      "problema generalizzato e matrice delle masse",
+      "smorzamento e risposta libera"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p12/06-le-vibrazioni-dell-acqua-della-sorgente-quaqua.md",
+     "titolo": "Le vibrazioni dell'acqua della sorgente Quaqua",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1232,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "frequenza",
+      "rigidita",
+      "isotopi",
+      "modi",
+      "popolazioni",
+      "conferma",
+      "bilancio"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Sorgente Quaqua"
+     },
+     "concetti": [
+      "massa ridotta ed effetto isotopico",
+      "conteggio dei modi vibrazionali",
+      "oscillatore armonico ed energia"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p12/07-tre-dimostrazioni-fra-le-stromatoliti-di-ulton.md",
+     "titolo": "Tre dimostrazioni fra le stromatoliti di Ulton",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1055,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "energia",
+      "ortogonalita",
+      "conseguenza",
+      "scatola",
+      "comune"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Stromatoliti di Ulton"
+     },
+     "concetti": [
+      "smorzamento e risposta libera",
+      "problema generalizzato e matrice delle masse",
+      "particella in una scatola e livelli di energia",
+      "densità di probabilità e regola di Born"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p12/08-gli-appunti-allagati-dell-avamposto-neel.md",
+     "titolo": "Gli appunti allagati dell'avamposto Neel",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1061,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "quaderni",
+      "pulsazione",
+      "massimo",
+      "qualita",
+      "modi",
+      "dipolo",
+      "born",
+      "miscela"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Avamposto Neel"
+     },
+     "concetti": [
+      "oscillazioni forzate e risonanza",
+      "larghezza del picco e fattore di qualità",
+      "conteggio dei modi vibrazionali",
+      "attività infrarossa e derivata del dipolo",
+      "densità di probabilità e regola di Born",
+      "sovrapposizione di stati e fase temporale"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p12/09-da-hooke-a-born.md",
+     "titolo": "Da Hooke a Born",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1052,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "hooke",
+      "hertz",
+      "serra",
+      "quantistica"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "approssimazione armonica di un minimo",
+      "circuito RLC e bilancio di energia",
+      "attività infrarossa e derivata del dipolo",
+      "particella in una scatola e livelli di energia",
+      "densità di probabilità e regola di Born"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p12/10-l-orologio-al-quarzo-dell-osservatorio-duora.md",
+     "titolo": "L'orologio al quarzo dell'osservatorio Duora",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1119,
+     "autovalutazione": 98,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "piezo",
+      "equivalente",
+      "qualita",
+      "divisione",
+      "errori",
+      "invecchiamento",
+      "lezione"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Osservatorio Duora"
+     },
+     "concetti": [
+      "oscillazioni forzate e risonanza",
+      "larghezza del picco e fattore di qualità",
+      "circuito RLC e bilancio di energia",
+      "modi normali di oscillatori accoppiati"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p12/11-il-paracadute-della-sonda-toar.md",
+     "titolo": "Il paracadute della sonda Toar",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1101,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Sonda Toar"
+     },
+     "concetti": [
+      "oscillazioni forzate e risonanza",
+      "smorzamento e risposta libera",
+      "approssimazione armonica di un minimo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p12/12-il-pennone-della-stazione-isse.md",
+     "titolo": "Il pennone della stazione Isse",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1106,
+     "autovalutazione": 83,
+     "esercizi": 3,
+     "sezioni": [
+      "registrazione",
+      "retta",
+      "minimi",
+      "qualita",
+      "risonanza",
+      "origine",
+      "dubbi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Isse"
+     },
+     "concetti": [
+      "smorzamento e risposta libera",
+      "larghezza del picco e fattore di qualità"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p12/13-la-pompa-della-miniera-rica.md",
+     "titolo": "La pompa della miniera Rica",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1083,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "diagnosi",
+      "rimedi",
+      "massa-accordata",
+      "storia"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Miniera Rica"
+     },
+     "concetti": [
+      "oscillazioni forzate e risonanza",
+      "modi normali di oscillatori accoppiati",
+      "smorzamento e risposta libera"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p12/14-i-confini-dei-modelli-fra-i-telai-di-liar.md",
+     "titolo": "I confini dei modelli fra i telai di Liar",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1159,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "anarmonicita",
+      "attrito",
+      "concentrati",
+      "nuclei",
+      "scatola",
+      "born"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Serre di Liar"
+     },
+     "concetti": [
+      "approssimazione armonica di un minimo",
+      "circuito RLC e bilancio di energia",
+      "particella in una scatola e livelli di energia",
+      "densità di probabilità e regola di Born",
+      "sovrapposizione di stati e fase temporale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p12/15-le-proteine-del-sale-all-avamposto-nemo.md",
+     "titolo": "Le proteine del sale all'avamposto Nemo",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1115,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "struttura",
+      "ammide",
+      "forma",
+      "acqua",
+      "risultati"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Avamposto Nemo"
+     },
+     "concetti": [
+      "attività infrarossa e derivata del dipolo",
+      "massa ridotta ed effetto isotopico",
+      "modi normali di oscillatori accoppiati"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p12/16-una-passerella-verso-le-serre-di-liis.md",
+     "titolo": "Una passerella verso le serre di Liis",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1070,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "proposta",
+      "modi",
+      "passo",
+      "sincronia",
+      "scelte"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Liis"
+     },
+     "concetti": [
+      "oscillazioni forzate e risonanza",
+      "modi normali di oscillatori accoppiati",
+      "smorzamento e risposta libera"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p12/17-le-parole-delle-oscillazioni-e-dei-livelli.md",
+     "titolo": "Le parole delle oscillazioni e dei livelli",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1750,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "oscillatore",
+      "forzate",
+      "molte",
+      "molecole",
+      "livelli",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "approssimazione armonica di un minimo",
+      "oscillatore armonico ed energia",
+      "smorzamento e risposta libera",
+      "oscillazioni forzate e risonanza",
+      "circuito RLC e bilancio di energia",
+      "impedenza e fasori",
+      "larghezza del picco e fattore di qualità",
+      "modi normali di oscillatori accoppiati",
+      "problema generalizzato e matrice delle masse",
+      "massa ridotta ed effetto isotopico",
+      "conteggio dei modi vibrazionali",
+      "stiramenti simmetrico e antisimmetrico",
+      "attività infrarossa e derivata del dipolo",
+      "simmetria dei modi vibrazionali",
+      "onde stazionarie e condizioni al bordo",
+      "particella in una scatola e livelli di energia",
+      "densità di probabilità e regola di Born",
+      "sovrapposizione di stati e fase temporale"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p12/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1130,
+     "autovalutazione": 877,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "oscillatore armonico ed energia",
+      "smorzamento e risposta libera",
+      "oscillazioni forzate e risonanza",
+      "circuito RLC e bilancio di energia",
+      "larghezza del picco e fattore di qualità",
+      "modi normali di oscillatori accoppiati",
+      "problema generalizzato e matrice delle masse",
+      "massa ridotta ed effetto isotopico",
+      "conteggio dei modi vibrazionali",
+      "stiramenti simmetrico e antisimmetrico",
+      "attività infrarossa e derivata del dipolo",
+      "simmetria dei modi vibrazionali",
+      "particella in una scatola e livelli di energia",
+      "densità di probabilità e regola di Born",
+      "sovrapposizione di stati e fase temporale"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",
