@@ -15787,6 +15787,631 @@
     }
    ]
   },
+  "math-p11": {
+   "indice": 23,
+   "titolo": "Scala, energia, equilibrio e trasformazioni",
+   "area": "Matematica per le scienze",
+   "pianeta": "ECHO-24",
+   "colonia": "Nuova Vertomo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In un avamposto sigillato su un pianeta di ghiaccio azzurro e crepacci, poco più piccolo della Terra, con un'aria rarefatta di anidride carbonica, penitenti, seracchi e massi erratici, attorno a una stella gemella del Sole che dà un giorno di sedici ore, due lune con eclissi e aurore, la colonia impara a passare dalle unità di misura alle leggi: gruppi adimensionali che sostituiscono le formule, frazioni che si perdono in tempi uguali, luce che diventa una concentrazione, stati contati che diventano equilibrio, logaritmi che misurano l'acidità e un potenziale elettrico, e una forza che disegna le orbite.",
+    "filo": [
+     "La colonia Nuova Vertomo è un avamposto sigillato: dal nodo di comando partono sei strade a raggiera unite da anelli, lungo le quali stanno moduli abitativi cilindrici, alcuni coperti di regolite contro la radiazione, cupole geodetiche, torri di moduli, una serra pressurizzata, un reattore, un campo solare con i suoi radiatori e tre antenne per lo spazio profondo. Il pianeta ha un raggio di circa 5300 km e una massa di 0,59 volte quella terrestre, e la gravità al suolo vale 0,84 volte quella della Terra. L'aria, fatta per circa tre quarti di anidride carbonica, ha una pressione di appena 0,05 bar: si vive in ambienti pressurizzati e si esce con la tuta. La stella è quasi identica al Sole, e il pianeta ne riceve circa sette decimi del flusso che arriva alla Terra; la temperatura media al suolo è di −41 gradi. Un anno dura 487 giorni terrestri, il giorno 16,0 ore, e l'asse inclinato di circa 13 gradi dà stagioni miti. Due lune attraversano il cielo, con eclissi, e di notte compaiono le aurore. Intorno all'avamposto si stendono distese di ghiaccio azzurro e campi di crepacci, con lame di ghiaccio scolpite dalla sublimazione, seracchi, massi lasciati dai ghiacciai e grandi cristalli di gesso.",
+     "I moduli di questo pianeta collegano la matematica a leggi della fisica e della chimica. Le dimensioni delle grandezze trasformano la ricerca di una legge in un sistema lineare sugli esponenti: i gruppi adimensionali, contati dal teorema di Buckingham, riducono le variabili, e la similitudine permette di studiare un oggetto con un modello in scala purché i numeri come quello di Reynolds restino uguali. Una velocità proporzionale alla quantità presente produce un decadimento esponenziale, con un tempo di dimezzamento costante; altri ordini di reazione e le reazioni reversibili mostrano che cosa cambia quando l'ipotesi è diversa. Lo stesso esponenziale descrive la luce assorbita da una soluzione, e la legge di Beer e Lambert, con una retta di calibrazione e la sua incertezza, trasforma un'assorbanza in una concentrazione. Contare i microstati porta all'entropia, la distribuzione canonica assegna le probabilità degli stati con la funzione di partizione e rende minima un'energia libera, e l'energia libera di Gibbs, con il quoziente di reazione e la costante di equilibrio, fissa la composizione finale. Il pH, l'equilibrio di un acido debole, le soluzioni tampone e l'equazione di Nernst usano il logaritmo per misurare l'acidità e un potenziale elettrico. Una forza che diminuisce con il quadrato della distanza, infine, conserva il momento angolare, spazza aree uguali in tempi uguali e produce orbite coniche, la cui forma dipende dall'energia.",
+     "Alcuni moduli raccontano come queste idee entrarono nella scienza, da Fourier e Reynolds a Boltzmann, Sørensen e Keplero; altri presentano un'analogia fra due stanze e una reazione reversibile, un laboratorio con dadi che decadono e strati di plastica colorata, la stima delle dimensioni di un cratere, gli errori più frequenti, l'elettrodo che misura il pH nelle serre, un dialogo sull'aria che la sonda attraversò scendendo, le lune misurate da un osservatorio, l'acqua acida di una miniera di ghiaccio, i limiti dei modelli di equilibrio, la vita dei microrganismi dove la viscosità domina e la decisione sui materiali radioattivi del reattore. Concludono il percorso trenta voci di glossario e quindici problemi graduati."
+    ]
+   },
+   "parole": 22417,
+   "autovalutazione": 3785,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p11/01-il-pendolo-del-nodo-di-comando.md",
+     "titolo": "Il pendolo del nodo di comando",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1879,
+     "autovalutazione": 296,
+     "esercizi": 4,
+     "sezioni": [
+      "orologio",
+      "dimensioni",
+      "omogeneita",
+      "esponenti",
+      "buckingham",
+      "pendolo",
+      "scala",
+      "reynolds",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Vertomo"
+     },
+     "concetti": [
+      "dimensioni e omogeneità delle leggi",
+      "gruppi adimensionali e teorema di Buckingham",
+      "similitudine e numero di Reynolds"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p11/02-la-luce-nelle-vasche-delle-serre-di-tenva.md",
+     "titolo": "La luce nelle vasche delle serre di Tenva",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1562,
+     "autovalutazione": 213,
+     "esercizi": 4,
+     "sezioni": [
+      "colorante",
+      "strati",
+      "calibrazione",
+      "errore",
+      "decadimento",
+      "ordine",
+      "reversibile",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Serre di Tenva"
+     },
+     "concetti": [
+      "legge di Beer e Lambert e assorbanza",
+      "retta di calibrazione e incertezza",
+      "cinetica del primo ordine e tempo di dimezzamento",
+      "ordini di reazione e reazioni reversibili",
+      "dimensioni e omogeneità delle leggi"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p11/03-le-orbite-dall-osservatorio-marver.md",
+     "titolo": "Le orbite dall'osservatorio Marver",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1516,
+     "autovalutazione": 188,
+     "esercizi": 4,
+     "sezioni": [
+      "cupola",
+      "forza",
+      "aree",
+      "traiettoria",
+      "energia",
+      "efficace",
+      "periodi",
+      "anno",
+      "cometa",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Osservatorio Marver"
+     },
+     "concetti": [
+      "momento angolare e legge delle aree",
+      "orbite coniche ed eccentricità",
+      "energia orbitale, vis viva e legge dei periodi",
+      "dimensioni e omogeneità delle leggi"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p11/04-due-stanze-e-le-lame-di-ulnor.md",
+     "titolo": "Due stanze e le lame di Ulnor",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1093,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "penitenti",
+      "cupole",
+      "rapporto",
+      "vapore",
+      "limiti",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Penitenti di Ulnor"
+     },
+     "concetti": [
+      "ordini di reazione e reazioni reversibili",
+      "costante di equilibrio e composizione",
+      "cinetica del primo ordine e tempo di dimezzamento",
+      "microstati, molteplicità ed entropia"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p11/05-i-dadi-e-i-fogli-colorati-del-faro-neri.md",
+     "titolo": "I dadi e i fogli colorati del faro Neri",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1179,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "dadi",
+      "conteggi",
+      "variante",
+      "fogli",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Faro Neri"
+     },
+     "concetti": [
+      "cinetica del primo ordine e tempo di dimezzamento",
+      "legge di Beer e Lambert e assorbanza",
+      "retta di calibrazione e incertezza",
+      "microstati, molteplicità ed entropia"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p11/06-il-corpo-che-scavo-il-cratere-miqua.md",
+     "titolo": "Il corpo che scavò il cratere Miqua",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1121,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "cratere",
+      "velocita",
+      "energia",
+      "legge",
+      "costante",
+      "tempo",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Cratere Miqua"
+     },
+     "concetti": [
+      "gruppi adimensionali e teorema di Buckingham",
+      "dimensioni e omogeneità delle leggi",
+      "similitudine e numero di Reynolds",
+      "energia orbitale, vis viva e legge dei periodi"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p11/07-tre-minimi-accanto-al-masso-di-giza.md",
+     "titolo": "Tre minimi accanto al masso di Giza",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1009,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "masso",
+      "canonica",
+      "miscela",
+      "periodi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Masso di Giza"
+     },
+     "concetti": [
+      "distribuzione canonica e funzione di partizione",
+      "energia libera e principio di minimo",
+      "energia libera di Gibbs e quoziente di reazione",
+      "costante di equilibrio e composizione",
+      "momento angolare e legge delle aree",
+      "energia orbitale, vis viva e legge dei periodi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p11/08-i-registri-schiacciati-dell-avamposto-isse.md",
+     "titolo": "I registri schiacciati dell'avamposto Isse",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1056,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "logaritmo",
+      "assorbanza",
+      "ordine",
+      "dimezzamento",
+      "neutro",
+      "periodo",
+      "comune",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Avamposto Isse"
+     },
+     "concetti": [
+      "dimensioni e omogeneità delle leggi",
+      "legge di Beer e Lambert e assorbanza",
+      "ordini di reazione e reazioni reversibili",
+      "cinetica del primo ordine e tempo di dimezzamento",
+      "pH ed equilibrio di un acido debole",
+      "energia orbitale, vis viva e legge dei periodi"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p11/09-da-keplero-a-sorensen.md",
+     "titolo": "Da Keplero a Sørensen",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1068,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "orbite",
+      "dimensioni",
+      "cinetica",
+      "luce",
+      "statistica",
+      "acidita",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "momento angolare e legge delle aree",
+      "gruppi adimensionali e teorema di Buckingham",
+      "cinetica del primo ordine e tempo di dimezzamento",
+      "legge di Beer e Lambert e assorbanza",
+      "microstati, molteplicità ed entropia",
+      "pH ed equilibrio di un acido debole"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p11/10-l-elettrodo-delle-serre-di-dumo.md",
+     "titolo": "L'elettrodo delle serre di Dumo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1090,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "radici",
+      "membrana",
+      "taratura",
+      "lettura",
+      "temperatura",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Serre di Dumo"
+     },
+     "concetti": [
+      "equazione di Nernst",
+      "pH ed equilibrio di un acido debole",
+      "retta di calibrazione e incertezza",
+      "soluzioni tampone e relazione di Henderson e Hasselbalch",
+      "dimensioni e omogeneità delle leggi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p11/11-l-aria-attraversata-dalla-sonda-elver.md",
+     "titolo": "L'aria attraversata dalla sonda Elver",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1216,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Sonda Elver"
+     },
+     "concetti": [
+      "distribuzione canonica e funzione di partizione",
+      "microstati, molteplicità ed entropia",
+      "dimensioni e omogeneità delle leggi",
+      "cinetica del primo ordine e tempo di dimezzamento"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p11/12-le-lune-dell-osservatorio-camar.md",
+     "titolo": "Le lune dell'osservatorio Camar",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1176,
+     "autovalutazione": 126,
+     "esercizi": 3,
+     "sezioni": [
+      "registro",
+      "dati",
+      "costante",
+      "logaritmi",
+      "massa",
+      "controlli",
+      "trasferimento",
+      "stazionaria",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Osservatorio Camar"
+     },
+     "concetti": [
+      "energia orbitale, vis viva e legge dei periodi",
+      "orbite coniche ed eccentricità",
+      "retta di calibrazione e incertezza",
+      "dimensioni e omogeneità delle leggi"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p11/13-l-acqua-acida-della-miniera-dumar.md",
+     "titolo": "L'acqua acida della miniera Dumar",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1280,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "pressione",
+      "henry",
+      "ph",
+      "rame",
+      "soluzioni",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Dumar"
+     },
+     "concetti": [
+      "pH ed equilibrio di un acido debole",
+      "soluzioni tampone e relazione di Henderson e Hasselbalch",
+      "costante di equilibrio e composizione",
+      "energia libera di Gibbs e quoziente di reazione"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p11/14-i-limiti-dell-equilibrio-fra-i-ragni-di-daul.md",
+     "titolo": "I limiti dell'equilibrio fra i ragni di Daul",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1268,
+     "autovalutazione": 238,
+     "esercizi": 3,
+     "sezioni": [
+      "ragni",
+      "dimensioni",
+      "equilibrio",
+      "temperatura",
+      "luce",
+      "attivita",
+      "nernst",
+      "orbite",
+      "sintesi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Ragni di Daul"
+     },
+     "concetti": [
+      "gruppi adimensionali e teorema di Buckingham",
+      "energia libera e principio di minimo",
+      "cinetica del primo ordine e tempo di dimezzamento",
+      "legge di Beer e Lambert e assorbanza",
+      "pH ed equilibrio di un acido debole",
+      "equazione di Nernst",
+      "orbite coniche ed eccentricità"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p11/15-la-vita-viscosa-studiata-all-avamposto-pase.md",
+     "titolo": "La vita viscosa studiata all'avamposto Pase",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1131,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "tasche",
+      "reynolds",
+      "resistenza",
+      "inerzia",
+      "capasanta",
+      "avamposto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Avamposto Pase"
+     },
+     "concetti": [
+      "similitudine e numero di Reynolds",
+      "gruppi adimensionali e teorema di Buckingham",
+      "dimensioni e omogeneità delle leggi",
+      "cinetica del primo ordine e tempo di dimezzamento"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p11/16-i-materiali-del-reattore-presso-le-serre-di-pane.md",
+     "titolo": "I materiali del reattore presso le serre di Pane",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1065,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "assemblea",
+      "sostanze",
+      "durata",
+      "miscela",
+      "proposte",
+      "decisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Pane"
+     },
+     "concetti": [
+      "cinetica del primo ordine e tempo di dimezzamento",
+      "microstati, molteplicità ed entropia",
+      "dimensioni e omogeneità delle leggi",
+      "energia orbitale, vis viva e legge dei periodi"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p11/17-le-parole-delle-leggi-e-delle-trasformazioni.md",
+     "titolo": "Le parole delle leggi e delle trasformazioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1745,
+     "autovalutazione": 174,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "unita",
+      "velocita",
+      "stati",
+      "equilibrio",
+      "orbite",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "dimensioni e omogeneità delle leggi",
+      "gruppi adimensionali e teorema di Buckingham",
+      "similitudine e numero di Reynolds",
+      "cinetica del primo ordine e tempo di dimezzamento",
+      "ordini di reazione e reazioni reversibili",
+      "legge di Beer e Lambert e assorbanza",
+      "retta di calibrazione e incertezza",
+      "microstati, molteplicità ed entropia",
+      "distribuzione canonica e funzione di partizione",
+      "energia libera e principio di minimo",
+      "energia libera di Gibbs e quoziente di reazione",
+      "costante di equilibrio e composizione",
+      "pH ed equilibrio di un acido debole",
+      "soluzioni tampone e relazione di Henderson e Hasselbalch",
+      "equazione di Nernst",
+      "momento angolare e legge delle aree",
+      "orbite coniche ed eccentricità",
+      "energia orbitale, vis viva e legge dei periodi"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p11/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 963,
+     "autovalutazione": 714,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "dimensioni e omogeneità delle leggi",
+      "gruppi adimensionali e teorema di Buckingham",
+      "similitudine e numero di Reynolds",
+      "cinetica del primo ordine e tempo di dimezzamento",
+      "ordini di reazione e reazioni reversibili",
+      "legge di Beer e Lambert e assorbanza",
+      "retta di calibrazione e incertezza",
+      "distribuzione canonica e funzione di partizione",
+      "energia libera e principio di minimo",
+      "costante di equilibrio e composizione",
+      "pH ed equilibrio di un acido debole",
+      "soluzioni tampone e relazione di Henderson e Hasselbalch",
+      "equazione di Nernst",
+      "orbite coniche ed eccentricità",
+      "energia orbitale, vis viva e legge dei periodi"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",

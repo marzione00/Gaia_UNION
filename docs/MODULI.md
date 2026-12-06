@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 65 pianeti hanno i loro moduli: 1170 moduli di 24 tipi, 1.449.605 parole, di cui 202.304 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 66 pianeti hanno i loro moduli: 1188 moduli di 24 tipi, 1.472.022 parole, di cui 206.089 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -31,6 +31,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.238 | 13% | 76 | 790 |
 | 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.090 | 14% | 68 | 790 |
 | 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.026 | 17% | 68 | 795 |
+| 24. Scala, energia, equilibrio e trasformazioni | 18 | 16 | 6 | 22.417 | 17% | 68 | 795 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -746,6 +747,33 @@ Concetti: grafo pesato e matrice laplaciana; matrice di incidenza e fattorizzazi
 | 16 | Un cavo nuovo presso le serre di Lover | Scienza e società | Base | 35 | 1127 | 194 | Serre di Lover |
 | 17 | Le parole delle reti e dei bilanci | Glossario ragionato | Base | 25 | 1955 | 181 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 1073 | 822 | base delle stazioni |
+
+## 24. Scala, energia, equilibrio e trasformazioni
+
+*In un avamposto sigillato su un pianeta di ghiaccio azzurro e crepacci, poco più piccolo della Terra, con un'aria rarefatta di anidride carbonica, penitenti, seracchi e massi erratici, attorno a una stella gemella del Sole che dà un giorno di sedici ore, due lune con eclissi e aurore, la colonia impara a passare dalle unità di misura alle leggi: gruppi adimensionali che sostituiscono le formule, frazioni che si perdono in tempi uguali, luce che diventa una concentrazione, stati contati che diventano equilibrio, logaritmi che misurano l'acidità e un potenziale elettrico, e una forza che disegna le orbite.* Pianeta ECHO-24, area «Matematica per le scienze». Voci: Tecla Pedrazzini, insegnante della scuola, che davanti a ogni formula chiede prima di controllarne le unità; Gregorio Cavazzuti, astronomo dell'osservatorio della colonia; Ambrogina Tomasello, chimica dell'acqua e delle serre; Bonifacio Brugnoli, tecnico degli strumenti e degli impianti dell'avamposto; Arcangelo Iacobelli, studente che di ogni legge domanda in quali condizioni smetta di valere.
+
+Concetti: dimensioni e omogeneità delle leggi; gruppi adimensionali e teorema di Buckingham; similitudine e numero di Reynolds; cinetica del primo ordine e tempo di dimezzamento; ordini di reazione e reazioni reversibili; legge di Beer e Lambert e assorbanza; retta di calibrazione e incertezza; microstati, molteplicità ed entropia; distribuzione canonica e funzione di partizione; energia libera e principio di minimo; energia libera di Gibbs e quoziente di reazione; costante di equilibrio e composizione; pH ed equilibrio di un acido debole; soluzioni tampone e relazione di Henderson e Hasselbalch; equazione di Nernst; momento angolare e legge delle aree; orbite coniche ed eccentricità; energia orbitale, vis viva e legge dei periodi.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il pendolo del nodo di comando | Capitolo di campo | Base | 50 | 1879 | 296 | Nuova Vertomo |
+| 02 | La luce nelle vasche delle serre di Tenva | Capitolo di campo | Applica | 55 | 1562 | 213 | Serre di Tenva |
+| 03 | Le orbite dall'osservatorio Marver | Capitolo di campo | Approfondisci | 55 | 1516 | 188 | Osservatorio Marver |
+| 04 | Due stanze e le lame di Ulnor | Analogia guidata | Base | 35 | 1093 | 167 | Penitenti di Ulnor |
+| 05 | I dadi e i fogli colorati del faro Neri | Laboratorio rapido | Applica | 50 | 1179 | 169 | Faro Neri |
+| 06 | Il corpo che scavò il cratere Miqua | Stima di Fermi | Applica | 40 | 1121 | 169 | Cratere Miqua |
+| 07 | Tre minimi accanto al masso di Giza | Dimostrazione | Approfondisci | 50 | 1009 | 147 | Masso di Giza |
+| 08 | I registri schiacciati dell'avamposto Isse | Errore del colono | Base | 35 | 1056 | 173 | Avamposto Isse |
+| 09 | Da Keplero a Sørensen | Storia di una scoperta | Base | 35 | 1068 | 145 | Campo della prima spedizione |
+| 10 | L'elettrodo delle serre di Dumo | Biografia di uno strumento | Applica | 40 | 1090 | 152 | Serre di Dumo |
+| 11 | L'aria attraversata dalla sonda Elver | Dialogo | Approfondisci | 35 | 1216 | 152 | Sonda Elver |
+| 12 | Le lune dell'osservatorio Camar | Lettura di dati | Applica | 40 | 1176 | 126 | Osservatorio Camar |
+| 13 | L'acqua acida della miniera Dumar | Caso della colonia | Approfondisci | 45 | 1280 | 206 | Miniera Dumar |
+| 14 | I limiti dell'equilibrio fra i ragni di Daul | Modello e limiti | Approfondisci | 40 | 1268 | 238 | Ragni di Daul |
+| 15 | La vita viscosa studiata all'avamposto Pase | Ponte fra discipline | Applica | 40 | 1131 | 204 | Avamposto Pase |
+| 16 | I materiali del reattore presso le serre di Pane | Scienza e società | Base | 35 | 1065 | 152 | Serre di Pane |
+| 17 | Le parole delle leggi e delle trasformazioni | Glossario ragionato | Base | 25 | 1745 | 174 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 963 | 714 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 
