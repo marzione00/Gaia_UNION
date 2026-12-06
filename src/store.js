@@ -70,6 +70,9 @@ export function cleanState(value) {
     o.preferences.graphicsSet = value.preferences?.graphicsSet === true;
     o.preferences.motion = value.preferences?.motion !== false;
     o.preferences.explorer = value.preferences?.explorer !== false;
+    // The first visit (1.93.0, src/navigation/visita.js): the profile chosen and whether the visit was seen.
+    if (['studente', 'docente', 'curioso'].includes(value.preferences?.profile)) o.preferences.profile = value.preferences.profile;
+    if (value.preferences?.tourDone === true) o.preferences.tourDone = true;
     o.missions = cleanMissionRecords(value.missions);
     o.courses = cleanCourseRecords(value.courses);
     o.atlas = cleanAtlas(value.atlas);
