@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 62 pianeti hanno i loro moduli: 1116 moduli di 24 tipi, 1.379.251 parole, di cui 192.129 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 63 pianeti hanno i loro moduli: 1134 moduli di 24 tipi, 1.401.489 parole, di cui 194.953 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -28,6 +28,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.743 | 14% | 69 | 785 |
 | 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.125 | 14% | 69 | 785 |
 | 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.143 | 15% | 68 | 790 |
+| 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.238 | 13% | 76 | 790 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -662,6 +663,33 @@ Concetti: valore atteso e linearità; varianza e indipendenza; passeggiata aleat
 | 16 | Il fungo delle serre di Padu | Scienza e società | Base | 35 | 1065 | 147 | Serre di Padu |
 | 17 | Le parole del caso e dell'informazione | Glossario ragionato | Base | 25 | 1525 | 135 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 1285 | 986 | base delle stazioni |
+
+## 21. Iterazioni, stabilità e precisione numerica
+
+*In un insediamento simbiotico sulla costa di un pianeta più grande e più pesante della Terra, con aria densa di anidride carbonica, scogliere, una laguna chiusa da un atollo, foreste e un altopiano vulcanico, attorno a una nana arancione che dà un anno di circa otto mesi terrestri, la colonia impara a ripetere un calcolo sapendo che cosa ne garantisce il risultato: orbite che si avvicinano a un punto fisso o se ne allontanano, una parabola che passa dall'equilibrio ai cicli e al disordine, residui piccoli che nascondono errori grandi, dati che amplificano le perturbazioni, sottrazioni che distruggono le cifre, tangenti che trovano le radici in pochi passi e numeri che portano con sé la propria derivata.* Pianeta ECHO-21, area «Funzioni e variazione». Voci: Benvenuta Lazzarotto, insegnante della scuola, che davanti a ogni numero calcolato chiede quale garanzia lo accompagni; Romualdo Pezzimenti, tecnico dei calcolatori e dei sistemi di controllo della sala centrale; Leonilde Capuozzo, ricercatrice dell'avamposto che studia la produzione della foresta e l'anidride carbonica che assorbe; Ezio Marangon, responsabile della miniera che estrae minerale dai fondali costieri; Soravi, studente che viene dal {{villaggio}} e frequenta la scuola della colonia, e che di ogni procedura chiede che cosa accada ripetendola molte volte.
+
+Concetti: orbite e punti fissi; costruzione a ragnatela; contrazioni e stime dell'errore; mappa logistica; stabilità e derivata nel punto fisso; cicli e moltiplicatore; biforcazioni; sensibilità alle condizioni iniziali; residuo ed errore in avanti; condizionamento; radici multiple; cancellazione numerica; arrotondamento e precisione finita; metodo di Newton e convergenza quadratica; intervalli certificati; stabilità all'indietro; bacini di attrazione nel piano complesso; numeri duali e derivazione automatica.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La vasca dei bioreattori | Capitolo di campo | Base | 50 | 1522 | 150 | Approdo Oramar |
+| 02 | Gli impollinatori delle serre di Vapa | Capitolo di campo | Applica | 50 | 1507 | 138 | Serre di Vapa |
+| 03 | Il bilancio della foresta all'avamposto Verlo | Capitolo di campo | Approfondisci | 55 | 1512 | 148 | Avamposto Verlo |
+| 04 | La mappa sotto l'arco di Besa | Analogia guidata | Base | 35 | 1112 | 130 | Arco di Besa |
+| 05 | Il galleggiante della miniera Marri | Laboratorio rapido | Applica | 45 | 1178 | 147 | Miniera Marri |
+| 06 | L'ebollizione della sorgente Corda | Stima di Fermi | Applica | 40 | 1099 | 117 | Sorgente Corda |
+| 07 | Tre garanzie ai piedi del masso di Corcor | Dimostrazione | Approfondisci | 50 | 1167 | 121 | Masso di Corcor |
+| 08 | I registri allagati dell'avamposto Armar | Errore del colono | Base | 35 | 1187 | 89 | Avamposto Armar |
+| 09 | Dalle tavolette babilonesi al caos | Storia di una scoperta | Base | 35 | 1169 | 126 | Campo della prima spedizione |
+| 10 | Il calcolatore di orbite dell'osservatorio Arca | Biografia di uno strumento | Applica | 40 | 1185 | 137 | Osservatorio Arca |
+| 11 | Il software della sonda Duver | Dialogo | Approfondisci | 35 | 1106 | 97 | Sonda Duver |
+| 12 | Il termometro della stazione Elsol | Lettura di dati | Applica | 40 | 1177 | 137 | Stazione meteorologica Elsol |
+| 13 | Le pompe della miniera Riri | Caso della colonia | Approfondisci | 45 | 1098 | 136 | Miniera Riri |
+| 14 | Sei confini sulle terrazze di Velza | Modello e limiti | Approfondisci | 45 | 1290 | 129 | Terrazze di Velza |
+| 15 | Dalle iterazioni all'apprendimento automatico | Ponte fra discipline | Applica | 40 | 1181 | 117 | Avamposto Verora |
+| 16 | La decisione sulle serre di Solse | Scienza e società | Base | 35 | 1159 | 136 | Serre di Solse |
+| 17 | Le parole delle iterazioni | Glossario ragionato | Base | 25 | 1640 | 88 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 949 | 681 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 
