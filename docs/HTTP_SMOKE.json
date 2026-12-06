@@ -1,6 +1,6 @@
 {
-  "version": "1.90.0",
-  "passed": 322,
+  "version": "1.91.0",
+  "passed": 327,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1637,13 +1637,13 @@
     {
       "path": "src/book/reader.js",
       "status": 200,
-      "bytes": 15681,
+      "bytes": 16802,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/reader.css",
       "status": 200,
-      "bytes": 11220,
+      "bytes": 14144,
       "type": "text/css; charset=utf-8"
     },
     {
@@ -1655,13 +1655,43 @@
     {
       "path": "src/moduli/vista.js",
       "status": 200,
-      "bytes": 8762,
+      "bytes": 11508,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/moduli/biblioteca.js",
+      "status": 200,
+      "bytes": 12527,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/moduli/biblioteca-vista.js",
+      "status": 200,
+      "bytes": 17217,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/moduli/segnali.js",
+      "status": 200,
+      "bytes": 5638,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "content/moduli/index.json",
       "status": 200,
       "bytes": 1146496,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "content/moduli/ricerca.json",
+      "status": 200,
+      "bytes": 370106,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "content/moduli/percorsi.json",
+      "status": 200,
+      "bytes": 13890,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1751,7 +1781,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 279675,
+      "bytes": 293753,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1811,7 +1841,7 @@
     {
       "path": "src/scene/minor-bodies.js",
       "status": 200,
-      "bytes": 3333,
+      "bytes": 3999,
       "type": "text/javascript; charset=utf-8"
     },
     {
