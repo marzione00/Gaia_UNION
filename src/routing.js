@@ -6,7 +6,7 @@ export function resolveRoute(hash, modules, lessonIds) {
     const parts = path.split('/');
     const q = new URLSearchParams(query);
     const aliases = { study: 'theory', planet: 'orbit', archive: 'catalogue', notebook: 'journal', nave: 'ship', nucleo: 'gaia', avamposto: 'outpost', regione: 'region', modelli: 'craft' };
-    const allowed = ['galaxy', 'system', 'orbit', 'surface', 'research', 'catalogue', 'briefing', 'theory', 'pdf', 'lab', 'quiz', 'journal', 'sources', 'mission', 'pilot', 'paths', 'libro', 'ship', 'gaia', 'outpost', 'region', 'craft'];
+    const allowed = ['galaxy', 'system', 'orbit', 'surface', 'research', 'catalogue', 'briefing', 'theory', 'pdf', 'lab', 'quiz', 'journal', 'sources', 'mission', 'pilot', 'paths', 'libro', 'moduli', 'ship', 'gaia', 'outpost', 'region', 'craft'];
     const name = aliases[parts[0]] || parts[0];
     let scene = allowed.includes(name) ? name : 'galaxy';
     const moduleId = q.get('unit') || (['study', 'planet', 'briefing'].includes(parts[0]) ? parts[1] : null);

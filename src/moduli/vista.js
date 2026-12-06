@@ -6,15 +6,18 @@
 import { BookReader } from '../book/reader.js';
 import { escapeHtml } from '../book/markdown.js';
 import { TYPES, FAMILIES, LEVELS, moduleChapter, planetVars } from './moduli.js';
+import { catalogueOf, conceptWeights, relatedModules, sharedWords, DISCIPLINES } from './biblioteca.js';
 
 /** Key of a module in the reader and in the diary: unit and module, as «physics-16/m03». */
 export const moduleKey = (unit, id) => unit + '/' + id;
 export const splitKey = key => { const [unit, id] = String(key).split('/'); return { unit, id }; };
 
 export class ModuleView {
-    constructor({ index, fetchText, onClose, onGo = null, canGo = () => false, onChapter = () => {}, isRead = () => false, onRead = () => {}, onSolved = null, isSolved = () => false, top = () => 82 }) {
-        Object.assign(this, { index, fetchText, onClose, onGo, canGo, onChapter, isRead, top });
-        this.unit = null; this.open = false; this.moduleId = null; this.filter = 'tutti';
+    constructor({ index, fetchText, onClose, onGo = null, canGo = () => false, onChapter = () => {}, isRead = () => false, onRead = () => {}, onSolved = null, isSolved = () => false, onReview = null, isReview = () => false, onOpen = () => {}, onLibrary = () => {}, top = () => 82 }) {
+        // onOpen(key) and onLibrary() (1.91.0): a module opened, for the list of the recent ones, and the way back to
+        // the library of the modules when the module was opened from there.
+        Object.assign(this, { index, fetchText, onClose, onGo, canGo, onChapter, isRead, onOpen, onLibrary, top });
+        this.unit = null; this.open = false; this.moduleId = null; this.filter = 'tutti'; this.from = null;
         this.root = Object.assign(document.createElement('div'), { className: 'libro moduli', hidden: true });
         this.root.setAttribute?.('role', 'region'); this.root.setAttribute?.('aria-label', 'Moduli del pianeta');
         document.body?.append?.(this.root);
@@ -25,6 +28,7 @@ export class ModuleView {
             onUnit: (unit, anchor) => { if (unit.includes('/')) this.openModule(unit); else this.onChapter(unit, anchor); },
             onRead: (key, section) => onRead(key, section), isRead: (key, section) => isRead(key, section),
             onSolved: onSolved && ((key, exercise, value) => onSolved(key, exercise, value)), isSolved: (key, exercise) => isSolved(key, exercise),
+            onReview: onReview && ((key, exercise, title, value) => onReview(key, exercise, title, value)), isReview: (key, exercise) => isReview(key, exercise), after: key => this.relatedHtml(key),
             unitInfo: key => { const m = this.entry(key); return m ? { title: m.titolo, area: this.planet(splitKey(key).unit)?.area } : null; },
             top, labels: { close: 'Elenco dei moduli', closeShort: 'Elenco', region: 'Modulo didattico' }
         });
@@ -63,7 +67,7 @@ export class ModuleView {
  <div class="moduli-intro">${P.carta.filo.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div>
  <div class="moduli-filtri" role="group" aria-label="Filtra i moduli per famiglia o livello">${chips}</div>
  ${groups}
- <footer class="libro-piede"><button data-azione="chiudi">Torna alle stazioni</button></footer>
+ <footer class="libro-piede"><button data-azione="chiudi">Torna alle stazioni</button> <button data-azione="biblioteca">Tutti i moduli della galassia</button></footer>
 </div></main>`;
         this.applyFilter();
         this.root.querySelector('.libro-pagina')?.focus?.({ preventScroll: true });
@@ -74,21 +78,36 @@ export class ModuleView {
         for (const s of this.root.querySelectorAll?.('.moduli-famiglia') || []) s.hidden = ![...s.querySelectorAll('.moduli-voce')].some(li => !li.hidden);
         for (const b of this.root.querySelectorAll?.('[data-filtro]') || []) b.setAttribute('aria-pressed', String(b.dataset.filtro === f));
     }
-    /** Opens module `key` («unit/mNN») in the reader. */
-    openModule(key) {
+    /** Opens module `key` («unit/mNN») in the reader, at `section` when given. Opened from the library of the
+     * modules (`from` 'biblioteca', 1.91.0), the way back leads there instead of to the list of the planet. */
+    openModule(key, { from, section = null } = {}) {
         const { unit, id } = splitKey(key), P = this.planet(unit); if (!P || !this.entry(key)) return;
+        if (from !== undefined) this.from = from;
         this.unit = unit; this.open = true; this.moduleId = id; this.root.hidden = true;
+        this.reader.labels = { ...this.reader.labels, ...(this.from === 'biblioteca' ? { close: 'Biblioteca dei moduli', closeShort: 'Biblioteca' } : { close: 'Elenco dei moduli', closeShort: 'Elenco' }) };
         this.reader.index = P.moduli.map(m => ({ unit: moduleKey(unit, m.id), file: m.file, titolo: m.titolo }));
-        this.reader.show(key);
+        if (this.reader.visible && this.reader.unit !== key) this.reader.hide();
+        this.reader.show(key, section);
+        this.onOpen?.(key);
     }
-    /** One step back: from a module to the list, from the list out. */
-    back() { if (this.moduleId) this.showList(this.unit); else this.close(); }
-    close() { const was = this.open; this.open = false; this.moduleId = null; this.root.hidden = true; this.root.innerHTML = ''; this.reader.hide(); if (was) this.onClose?.(); }
+    /** One step back: from a module to the list (or to the library), from the list out. */
+    back() { if (this.moduleId && this.from === 'biblioteca') { this.close(); this.onLibrary?.(); return; } if (this.moduleId) this.showList(this.unit); else this.close(); }
+    close() { const was = this.open; this.open = false; this.moduleId = null; this.from = null; this.root.hidden = true; this.root.innerHTML = ''; this.reader.hide(); if (was) this.onClose?.(); }
+    /** The modules of other planets that treat concepts close to those of module `key` (1.91.0,
+     * src/moduli/biblioteca.js), as the block «Lo stesso concetto altrove» at the end of the module. */
+    relatedHtml(key) {
+        if (!this.index?.pianeti) return '';
+        this.catalogue ||= catalogueOf(this.index); this.weights ||= conceptWeights(this.catalogue);
+        const near = relatedModules(this.catalogue, key, { weights: this.weights }); if (!near.length) return '';
+        const item = ({ entry: e, shared }) => `<li class="moduli-voce"><a href="#" class="moduli-apri" data-unit="${e.key}"><span class="moduli-tipo">${escapeHtml(DISCIPLINES[e.discipline] || '')} · ${escapeHtml(e.planet)} · ${escapeHtml(e.typeName)}</span><span class="moduli-titolo">${escapeHtml(e.title)}</span><span class="moduli-luogo">Concetti in comune: ${escapeHtml(sharedWords(e, shared).join(', '))}</span></a></li>`;
+        return `<section class="moduli-collegati" aria-label="Lo stesso concetto altrove"><h2>Lo stesso concetto altrove</h2><p class="moduli-collegati-nota">Moduli di altri pianeti che lavorano su concetti vicini a quelli di questo modulo.</p><ul class="moduli-elenco">${near.map(item).join('')}</ul></section>`;
+    }
     /** Hidden while a menu of the canvas is open. */
     setVisible(on) { const v = on ? '' : 'hidden'; this.root.style.visibility = v; this.reader.root.style.visibility = v; }
     click(e) {
         const a = e.target.closest('button,a'); if (!a || !this.root.contains(a)) return;
         if (a.dataset.azione === 'chiudi') { e.preventDefault(); this.close(); return; }
+        if (a.dataset.azione === 'biblioteca') { e.preventDefault(); this.close(); this.onLibrary?.(); return; }
         if (a.dataset.filtro) { e.preventDefault(); this.filter = a.dataset.filtro; this.applyFilter(); return; }
         if (a.dataset.modulo) { e.preventDefault(); this.openModule(a.dataset.modulo); return; }
         if (a.dataset.vai) { e.preventDefault(); const m = this.entry(a.dataset.vai), unit = this.unit; this.close(); this.onGo?.(unit, m); }

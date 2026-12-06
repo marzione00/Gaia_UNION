@@ -26,8 +26,10 @@ function loadMathJax(base = 'vendor/mathjax/') {
 }
 
 export class BookReader {
-    constructor({ index, fetchText, onClose, onUnit, onRead, isRead = () => false, onSolved = null, isSolved = () => false, expeditionNote = () => '', unitInfo = () => null, top = () => 82, labels = {} }) {
-        Object.assign(this, { index, fetchText, onClose, onUnit, onRead, isRead, onSolved, isSolved, expeditionNote, unitInfo, top });
+    constructor({ index, fetchText, onClose, onUnit, onRead, isRead = () => false, onSolved = null, isSolved = () => false, onReview = null, isReview = () => false, after = () => '', expeditionNote = () => '', unitInfo = () => null, top = () => 82, labels = {} }) {
+        // onReview and isReview (1.91.0): the button «Da rivedere» of each exercise; after(unit): HTML shown after the
+        // text, before the links to the previous and next chapter, as the links of a module to other planets.
+        Object.assign(this, { index, fetchText, onClose, onUnit, onRead, isRead, onSolved, isSolved, onReview, isReview, after, expeditionNote, unitInfo, top });
         // Words of the buttons and of the region; the teaching modules of the planets (1.82.0) use their own.
         this.labels = { close: 'Torna al pianeta', closeShort: 'Pianeta', region: 'Libro della galassia', ...labels };
         this.cache = new Map(); this.unit = null; this.visible = false;
@@ -82,6 +84,7 @@ export class BookReader {
  <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml(ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo">${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}
  <p class="libro-dati">${sections.length} sezioni · ${ch.figures.length} figure · ${ch.exercises.length} esercizi · circa ${ch.words.toLocaleString('it-IT')} parole, ${minutes} minuti di lettura${ch.meta.fonte ? ' · ' + escapeHtml(ch.meta.fonte) : ''}</p></header>
  <article class="libro-capitolo">${ch.html}</article>
+ ${this.after(unit) || ''}
  <footer class="libro-piede"><div class="libro-navigazione">${prev ? `<a href="#" data-unit="${prev.unit}">◂ ${escapeHtml(prev.titolo)}</a>` : '<span></span>'}${next ? `<a href="#" data-unit="${next.unit}">${escapeHtml(next.titolo)} ▸</a>` : '<span></span>'}</div></footer>
 </div></main>`;
         this.page = this.root.querySelector('.libro-pagina'); this.exercises(unit); this.updateProgress();
@@ -110,9 +113,10 @@ export class BookReader {
         if (section) section.querySelector('h2')?.insertAdjacentHTML('afterend', '<p class="libro-spedizioni" data-spedizioni></p><p class="libro-nota-spedizioni">Segna un esercizio come risolto dopo aver confrontato il tuo svolgimento con la soluzione: è un’autovalutazione, e conta per le spedizioni del pianeta.</p>');
         for (const ex of this.root.querySelectorAll('.libro-esercizio')) {
             const solution = ex.querySelector('details.libro-soluzione'), done = this.isSolved(unit, ex.id);
-            ex.insertAdjacentHTML('beforeend', `<div class="libro-risolto-riga"><button data-azione="risolto" data-esercizio="${ex.id}" aria-pressed="${done}"${done || !solution ? '' : ' disabled'}>${done ? 'Risolto ✓' : 'Segna come risolto'}</button>${done || !solution ? '' : '<span>Apri la soluzione per confrontarla con il tuo svolgimento.</span>'}</div>`);
+            const review = this.onReview ? this.isReview(unit, ex.id) : null, later = review === null ? '' : `<button data-azione="rivedere" data-esercizio="${ex.id}" aria-pressed="${review}">${review ? 'Da rivedere ✓' : 'Da rivedere'}</button>`;
+            ex.insertAdjacentHTML('beforeend', `<div class="libro-risolto-riga"><button data-azione="risolto" data-esercizio="${ex.id}" aria-pressed="${done}"${done || !solution ? '' : ' disabled'}>${done ? 'Risolto ✓' : 'Segna come risolto'}</button>${later}${done || !solution ? '' : '<span>Apri la soluzione per confrontarla con il tuo svolgimento.</span>'}</div>`);
             // The button wakes up once the solution has been opened.
-            solution?.addEventListener('toggle', () => { const b = ex.querySelector('[data-azione="risolto"]'); if (solution.open && b) { b.disabled = false; b.nextElementSibling?.remove(); } });
+            solution?.addEventListener('toggle', () => { const b = ex.querySelector('[data-azione="risolto"]'); if (solution.open && b) { b.disabled = false; ex.querySelector('.libro-risolto-riga > span')?.remove(); } });
         }
     }
     updateProgress() {
@@ -165,6 +169,11 @@ export class BookReader {
             e.preventDefault(); const value = a.getAttribute('aria-pressed') !== 'true';
             this.onSolved?.(this.unit, a.dataset.esercizio, value);
             a.setAttribute('aria-pressed', String(value)); a.textContent = value ? 'Risolto ✓' : 'Segna come risolto'; this.updateProgress(); return;
+        }
+        if (a.dataset.azione === 'rivedere') {
+            e.preventDefault(); const value = a.getAttribute('aria-pressed') !== 'true', ex = a.closest('.libro-esercizio');
+            this.onReview?.(this.unit, a.dataset.esercizio, ex?.querySelector('.libro-titolo-blocco')?.textContent || ex?.querySelector('.libro-etichetta')?.textContent || '', value);
+            a.setAttribute('aria-pressed', String(value)); a.textContent = value ? 'Da rivedere ✓' : 'Da rivedere'; return;
         }
         if (a.dataset.unit) { e.preventDefault(); this.onUnit?.(a.dataset.unit, a.dataset.anchor || null); return; }
         if (a.dataset.anchor) { e.preventDefault(); this.scrollTo(a.dataset.anchor, true); }

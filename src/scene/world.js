@@ -1,4 +1,5 @@
-import { beltRing, dustBand, unitTail } from './minor-bodies.js';
+import { beltRing, dustBand, unitTail, unitColumn } from './minor-bodies.js';
+import { signalInstances, sparkInstances, SIGNAL_HEIGHT } from '../moduli/segnali.js';
 import { distanceMap, systemBelts, systemComets, cometState, streamOf, meteorShowers, showerState, ringOmega, years, visViva } from './comete.js';
 import { createCosmos, enrichCosmicStars, regionAt } from './cosmos.js';
 import { galaxyCamera } from '../navigation/atlas-model.js';
@@ -525,6 +526,8 @@ export class World {
             if(this.R.makeInstances)system.comets.forEach((c,k)=>{const p=streamOf(c,system.map),d=new Float32Array(p.length/3*8);for(let j=0;j<p.length/3;j++)d.set([p[j*3],p[j*3+1],p[j*3+2],.022,.82,.74,.6,.24],j*8);this.R.makeInstances(`stream-${system.id}-${k}`,'lowSphere',d);});
         }
         this.R.makeMesh('comet-ion',unitTail(.025));this.R.makeMesh('comet-dust',unitTail(.085,.3));
+        // Columns of light over the places of the teaching modules in the zone (1.91.0).
+        this.R.makeMesh('module-column',unitColumn(.014));
         return this.systems;
     }
     systemPosition(id) { return this.systems[id]?.position || [0,0,0]; }
@@ -1327,6 +1330,10 @@ export class World {
                 const t=s.exploreTarget,c=t?.type==='species'?this.liveCentre(t.index):null;
                 if(c)R.drawMesh('ring',this.vp,transform(c[0],c[1]+.3,c[2],7),{eye:this.eye,tint:[.6,.95,.7,1],emission:.7,opacity:.6});
             }
+            // Signals of the teaching modules (1.91.0, src/moduli/segnali.js): a golden column of light over each place
+            // with modules still to read, a pale and lower one where all are read, sparks rising along the golden
+            // ones; three draw calls for the whole zone, at the stations and in the exploration.
+            this.drawSignals(s);
             // Rain, snow, dust or ash around the eye (1.79.0), after everything else, since they are translucent.
             this.drawWeather(light);
         }
@@ -1437,6 +1444,24 @@ export class World {
         // A building or a street of a settlement selects the settlement (1.64.0).
         (this.surface?.settlements || []).forEach((t, k) => { for (const b of t.buildings) { const d = Math.hypot(b.x - point[0], b.z - point[2]) - b.radius; if (d < d0) { d0 = d; best = { type: 'settlement', index: k }; } } });
         return best;
+    }
+    /** The columns of light of the modules of the zone, rebuilt when the signals change (s.moduleSignals and its
+     * key s.moduleSignalKey, set by src/app.js). In the exploration each column of a place still to read has a
+     * mark for its label, halfway up. */
+    drawSignals(s) {
+        const R=this.R,sig=s.moduleSignals;if(!sig?.length||!R.makeInstances||!R.meshes.has('module-column'))return;
+        if(this.signalKey!==s.moduleSignalKey){
+            this.signalKey=s.moduleSignalKey;
+            const fresh=signalInstances(sig,false,s.signalNear),done=signalInstances(sig,true,s.signalNear),sparks=sparkInstances(sig,10,s.signalNear);
+            R.makeInstances('module-columns-new','module-column',fresh.data);R.makeInstances('module-columns-read','module-column',done.data);R.makeInstances('module-sparks','lowSphere',sparks.data);
+            this.signalCounts=[fresh.count,done.count,sparks.count];
+        }
+        const [nf,nd,ns]=this.signalCounts||[0,0,0],id=transform();
+        // A translucent column of even light (material 16), easy to see against the sky and the ground at any distance.
+        if(nd)R.drawMesh('module-column',this.vp,id,{eye:this.eye,material:16,tint:[.66,.95,.9,1],opacity:.3,instances:'module-columns-read',instanceMode:5,count:nd});
+        if(nf)R.drawMesh('module-column',this.vp,id,{eye:this.eye,material:16,tint:[1,.8,.36,1],opacity:.5,instances:'module-columns-new',instanceMode:5,count:nf});
+        if(ns)R.drawMesh('lowSphere',this.vp,id,{eye:this.eye,material:16,tint:[1,.88,.55,1],opacity:.85,instances:'module-sparks',instanceMode:2,motion:[.2,40,.9,0],count:ns});
+        if(s.explore)sig.forEach((g,k)=>{if(!g.done&&g.type!=='base')this.projections.push({type:'module',index:k,...xyToObj(project([g.x,g.y+22,g.z],this.vp,R.w,R.h)),r:22,position:[g.x,g.y,g.z]});});
     }
     pick(x, y, s) {
         if(this.cameraProgress<1)return null;

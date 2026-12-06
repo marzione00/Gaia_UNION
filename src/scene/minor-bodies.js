@@ -53,3 +53,18 @@ export function unitTail(width,bend=0){
  }
  return {v:new Float32Array(v),i:new Uint32Array(ix)};
 }
+/** A column of light of unit length along +z from its foot at the origin (1.91.0): `width` wide at the foot,
+ * a little narrower at the top, for the signals of the teaching modules in the zone (src/moduli/segnali.js).
+ * The material of the tails (14) fades it towards the top. */
+export function unitColumn(width){
+ const v=[],ix=[];
+ for(let j=0;j<=12;j++){
+  const t=j/12,rad=width*(1-.35*t);
+  for(let k=0;k<=10;k++){
+   const a=k/10*Math.PI*2,n=[Math.cos(a),Math.sin(a),0];
+   v.push(n[0]*rad,n[1]*rad,t,...n,k/10,t,1,1,1,1);
+   if(j<12&&k<10){const p=j*11+k;ix.push(p,p+11,p+1,p+1,p+11,p+12);}
+  }
+ }
+ return {v:new Float32Array(v),i:new Uint32Array(ix)};
+}
