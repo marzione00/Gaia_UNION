@@ -12677,6 +12677,604 @@
     }
    ]
   },
+  "math-p06": {
+   "indice": 18,
+   "titolo": "Geometrie, trasformazioni e simmetrie",
+   "area": "Geometria e trasformazioni",
+   "pianeta": "ECHO-19",
+   "colonia": "Base Tensolel",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una città adattata su un pianeta più piccolo della Terra, con un'aria sottilissima di anidride carbonica, mesa, campi di dune e pinnacoli scolpiti dal vento, attorno a una stella gialla lontana che dà un anno di oltre ottocento giorni, la colonia impara a riconoscere una figura dalle trasformazioni che la lasciano invariata: le coniche lette con le matrici, i punti razionali e quelli all'infinito, la somma dei punti di una cubica, le curve disegnate con pochi punti di controllo, i gruppi di simmetria, la chiralità, la sfera, il disco iperbolico e le figure che si ripetono a ogni scala.",
+    "filo": [
+     "La colonia Base Tensolel è una città adattata: blocchi d'acciaio su piloni, processori atmosferici, serbatoi e serre industriali, costruiti ai piedi di una mesa, vicino a un campo di dune. Il pianeta è più piccolo della Terra, con un raggio di circa 4600 km e una massa di 0,37 volte quella terrestre, e al suolo la gravità vale 0,71 volte quella della Terra. L'aria è sottilissima, con una pressione di 0,17 bar, e composta in gran parte di anidride carbonica; la temperatura media è di −30 gradi, e fuori dai blocchi serve una tuta pressurizzata. La stella, gialla e un poco più luminosa del Sole, è lontana, e il pianeta ne riceve meno della metà dell'energia che la Terra riceve dal Sole. Un anno dura 863 giorni terrestri, un giorno dura 28,7 ore, e l'asse inclinato produce stagioni marcate. Due lune a volte eclissano la stella, e di notte compaiono aurore.",
+     "I moduli di questo pianeta mostrano come una figura si riconosce dalle trasformazioni che la conservano: le coniche ricondotte agli assi propri di una matrice simmetrica, le celle di Voronoi che dividono un territorio fra più centri, la retta di Eulero che allinea tre centri di un triangolo, i punti razionali di una conica e i punti all'infinito del piano proiettivo; le curve ellittiche, sulle quali i punti si sommano con corde e tangenti, e il loro uso nei campi finiti per condividere un segreto; le curve di Bézier, costruite con l'algoritmo di de Casteljau e controllate dai polinomi di Bernstein; i gruppi di simmetria, le orbite e gli stabilizzatori; l'orientazione che distingue un oggetto dalla sua immagine speculare; i triangoli sferici con la formula di Girard e la formula di Eulero per i poliedri; le trasformazioni di Möbius, il birapporto e il disco di Poincaré; le leggi di potenza lette su assi logaritmici e le figure autosimili con la loro dimensione.",
+     "Alcuni moduli raccontano come queste idee entrarono nella matematica, da Eulero a Mandelbrot, e come un astrolabio trasporta il cielo su un piano conservando i cerchi; altri presentano gli errori più frequenti, un mondo immaginato da Poincaré dentro un cratere, un globo di vetro su cui si disegnano triangoli, i canali ramificati scavati dal ghiaccio che sublima, i messaggi cifrati di una sonda, le raffiche di polvere registrate da una stazione, il binario curvo di una miniera, ciò che questi metodi non garantiscono, i cristalli giganti di gesso con le loro simmetrie e i rifugi da assegnare ai quartieri della colonia. Il percorso termina con trenta voci di glossario e con quindici problemi graduati in tre livelli."
+    ]
+   },
+   "parole": 22125,
+   "autovalutazione": 3076,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p06/01-la-piazza-ellittica-della-colonia.md",
+     "titolo": "La piazza ellittica della colonia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1547,
+     "autovalutazione": 146,
+     "esercizi": 4,
+     "sezioni": [
+      "piazza",
+      "discriminante",
+      "voronoi",
+      "eulero",
+      "razionali",
+      "proiettivo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Base Tensolel"
+     },
+     "concetti": [
+      "coniche e forme quadratiche",
+      "celle di Voronoi",
+      "retta di Eulero",
+      "punti razionali sulle coniche",
+      "piano proiettivo e punti all'infinito"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p06/02-gli-archi-delle-serre-di-orali.md",
+     "titolo": "Gli archi delle serre di Orali",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1531,
+     "autovalutazione": 149,
+     "esercizi": 4,
+     "sezioni": [
+      "archi",
+      "decasteljau",
+      "raccordi",
+      "razionale",
+      "simmetrie",
+      "orbite",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Orali"
+     },
+     "concetti": [
+      "curve di Bézier e algoritmo di de Casteljau",
+      "polinomi di Bernstein e raccordi",
+      "gruppi di simmetria e gruppo diedrale",
+      "azioni, orbite e stabilizzatori"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p06/03-il-ponte-radio-dell-avamposto-topa.md",
+     "titolo": "Il ponte radio dell'avamposto Topa",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1531,
+     "autovalutazione": 179,
+     "esercizi": 4,
+     "sezioni": [
+      "ponte",
+      "cubica",
+      "finito",
+      "segreto",
+      "sfera",
+      "eulero",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Avamposto Topa"
+     },
+     "concetti": [
+      "curve ellittiche e legge di gruppo",
+      "curve ellittiche su campi finiti e crittografia",
+      "geometria sferica e formula di Girard",
+      "formula di Eulero e caratteristica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p06/04-il-mondo-di-poincare-nel-cratere-givel.md",
+     "titolo": "Il mondo di Poincaré nel cratere Givel",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1199,
+     "autovalutazione": 111,
+     "esercizi": 3,
+     "sezioni": [
+      "cratere",
+      "poincare",
+      "passi",
+      "rette",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cratere Givel"
+     },
+     "concetti": [
+      "disco di Poincaré e geometria iperbolica",
+      "geometria sferica e formula di Girard",
+      "trasformazioni di Möbius e birapporto"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p06/05-triangoli-su-un-globo-della-miniera-camar.md",
+     "titolo": "Triangoli su un globo della miniera Camar",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1191,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "vetro",
+      "metodo",
+      "misure",
+      "incertezza",
+      "spicchio",
+      "lampada",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Miniera Camar"
+     },
+     "concetti": [
+      "geometria sferica e formula di Girard",
+      "formula di Eulero e caratteristica"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p06/06-la-dimensione-dei-ragni-di-ulqua.md",
+     "titolo": "La dimensione dei ragni di Ulqua",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1109,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "ragni",
+      "conteggio",
+      "logaritmi",
+      "autosimili",
+      "lunghezza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Ragni di Ulqua"
+     },
+     "concetti": [
+      "frattali e dimensione di similitudine",
+      "leggi di potenza e scale logaritmiche"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p06/07-tre-prove-sotto-il-monolite-pegi.md",
+     "titolo": "Tre prove sotto il monolite Pegi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1127,
+     "autovalutazione": 146,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "birapporto",
+      "orbite",
+      "chiralita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Pegi"
+     },
+     "concetti": [
+      "trasformazioni di Möbius e birapporto",
+      "azioni, orbite e stabilizzatori",
+      "orientazione e chiralità",
+      "gruppi di simmetria e gruppo diedrale"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p06/08-i-quaderni-impolverati-dell-avamposto-vamar.md",
+     "titolo": "I quaderni impolverati dell'avamposto Vamar",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1119,
+     "autovalutazione": 130,
+     "esercizi": 4,
+     "sezioni": [
+      "avamposto",
+      "ellisse",
+      "controllo-curva",
+      "ordine",
+      "raddoppio",
+      "incollaggio",
+      "koch",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Avamposto Vamar"
+     },
+     "concetti": [
+      "coniche e forme quadratiche",
+      "curve di Bézier e algoritmo di de Casteljau",
+      "gruppi di simmetria e gruppo diedrale",
+      "curve ellittiche e legge di gruppo",
+      "formula di Eulero e caratteristica",
+      "frattali e dimensione di similitudine"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p06/09-da-desargues-a-mandelbrot.md",
+     "titolo": "Da Desargues a Mandelbrot",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1131,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "proiettiva",
+      "eulero",
+      "iperbolica",
+      "bezier",
+      "frattali",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "piano proiettivo e punti all'infinito",
+      "retta di Eulero",
+      "disco di Poincaré e geometria iperbolica",
+      "curve di Bézier e algoritmo di de Casteljau",
+      "frattali e dimensione di similitudine"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p06/10-l-astrolabio-dell-osservatorio-isne.md",
+     "titolo": "L'astrolabio dell'osservatorio Isne",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1221,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "astrolabio",
+      "proiezione",
+      "tropici",
+      "rotazione",
+      "orizzonte",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Osservatorio Isne"
+     },
+     "concetti": [
+      "trasformazioni di Möbius e birapporto",
+      "piano proiettivo e punti all'infinito",
+      "geometria sferica e formula di Girard"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p06/11-i-comandi-della-sonda-orase.md",
+     "titolo": "I comandi della sonda Orase",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1143,
+     "autovalutazione": 120,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Sonda Orase"
+     },
+     "concetti": [
+      "curve ellittiche su campi finiti e crittografia",
+      "curve ellittiche e legge di gruppo",
+      "leggi di potenza e scale logaritmiche"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p06/12-i-vortici-della-stazione-rase.md",
+     "titolo": "I vortici della stazione Rase",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1139,
+     "autovalutazione": 103,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "misure",
+      "retta",
+      "scala",
+      "rari",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Stazione meteorologica Rase"
+     },
+     "concetti": [
+      "leggi di potenza e scale logaritmiche",
+      "frattali e dimensione di similitudine"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p06/13-il-binario-curvo-della-miniera-elra.md",
+     "titolo": "Il binario curvo della miniera Elra",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1192,
+     "autovalutazione": 87,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "curvatura",
+      "arco",
+      "cubiche",
+      "decisione",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Elra"
+     },
+     "concetti": [
+      "curve di Bézier e algoritmo di de Casteljau",
+      "polinomi di Bernstein e raccordi",
+      "coniche e forme quadratiche"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p06/14-sei-limiti-fra-i-camini-di-bebe.md",
+     "titolo": "Sei limiti fra i camini di Bebe",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1239,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "camini",
+      "voronoi",
+      "prospettiva",
+      "nodo",
+      "chiralita",
+      "foro",
+      "scala",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Camini di Bebe"
+     },
+     "concetti": [
+      "celle di Voronoi",
+      "polinomi di Bernstein e raccordi",
+      "curve ellittiche e legge di gruppo",
+      "orientazione e chiralità",
+      "formula di Eulero e caratteristica",
+      "frattali e dimensione di similitudine"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p06/15-le-simmetrie-dei-cristalli-di-fenton.md",
+     "titolo": "Le simmetrie dei cristalli di Fenton",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1121,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "cristalli",
+      "reticolo",
+      "gesso",
+      "chiralita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Cristalli di Fenton"
+     },
+     "concetti": [
+      "gruppi di simmetria e gruppo diedrale",
+      "azioni, orbite e stabilizzatori",
+      "orientazione e chiralità"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p06/16-i-rifugi-e-le-serre-di-riri.md",
+     "titolo": "I rifugi e le serre di Riri",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1190,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "serre",
+      "celle",
+      "gola",
+      "pesi",
+      "assemblea",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Serre di Riri"
+     },
+     "concetti": [
+      "celle di Voronoi",
+      "retta di Eulero",
+      "coniche e forme quadratiche"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p06/17-le-parole-delle-trasformazioni.md",
+     "titolo": "Le parole delle trasformazioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1399,
+     "autovalutazione": 140,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "coniche",
+      "cubiche",
+      "bezier",
+      "simmetrie",
+      "superfici",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "coniche e forme quadratiche",
+      "celle di Voronoi",
+      "retta di Eulero",
+      "punti razionali sulle coniche",
+      "piano proiettivo e punti all'infinito",
+      "curve ellittiche e legge di gruppo",
+      "curve ellittiche su campi finiti e crittografia",
+      "curve di Bézier e algoritmo di de Casteljau",
+      "polinomi di Bernstein e raccordi",
+      "gruppi di simmetria e gruppo diedrale",
+      "azioni, orbite e stabilizzatori",
+      "orientazione e chiralità",
+      "geometria sferica e formula di Girard",
+      "formula di Eulero e caratteristica",
+      "trasformazioni di Möbius e birapporto",
+      "disco di Poincaré e geometria iperbolica",
+      "leggi di potenza e scale logaritmiche",
+      "frattali e dimensione di similitudine"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p06/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 996,
+     "autovalutazione": 776,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "coniche e forme quadratiche",
+      "celle di Voronoi",
+      "retta di Eulero",
+      "punti razionali sulle coniche",
+      "piano proiettivo e punti all'infinito",
+      "curve ellittiche e legge di gruppo",
+      "curve ellittiche su campi finiti e crittografia",
+      "curve di Bézier e algoritmo di de Casteljau",
+      "polinomi di Bernstein e raccordi",
+      "gruppi di simmetria e gruppo diedrale",
+      "azioni, orbite e stabilizzatori",
+      "orientazione e chiralità",
+      "geometria sferica e formula di Girard",
+      "formula di Eulero e caratteristica",
+      "trasformazioni di Möbius e birapporto",
+      "disco di Poincaré e geometria iperbolica",
+      "frattali e dimensione di similitudine"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",

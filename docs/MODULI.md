@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 60 pianeti hanno i loro moduli: 1080 moduli di 24 tipi, 1.334.983 parole, di cui 185.840 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 61 pianeti hanno i loro moduli: 1098 moduli di 24 tipi, 1.357.108 parole, di cui 188.916 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -26,6 +26,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.154 | 13% | 68 | 785 |
 | 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.159 | 13% | 73 | 785 |
 | 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.743 | 14% | 69 | 785 |
+| 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.125 | 14% | 69 | 785 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -606,6 +607,33 @@ Concetti: frazioni continue e convergenti; equazione di Pell e discesa; campi qu
 | 16 | I fogli delle serre di Pamar | Scienza e società | Base | 35 | 1185 | 129 | Serre di Pamar |
 | 17 | Le parole dei nuovi sistemi numerici | Glossario ragionato | Base | 25 | 1503 | 127 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 1015 | 805 | base delle stazioni |
+
+## 19. Geometrie, trasformazioni e simmetrie
+
+*In una città adattata su un pianeta più piccolo della Terra, con un'aria sottilissima di anidride carbonica, mesa, campi di dune e pinnacoli scolpiti dal vento, attorno a una stella gialla lontana che dà un anno di oltre ottocento giorni, la colonia impara a riconoscere una figura dalle trasformazioni che la lasciano invariata: le coniche lette con le matrici, i punti razionali e quelli all'infinito, la somma dei punti di una cubica, le curve disegnate con pochi punti di controllo, i gruppi di simmetria, la chiralità, la sfera, il disco iperbolico e le figure che si ripetono a ogni scala.* Pianeta ECHO-19, area «Geometria e trasformazioni». Voci: Domitilla Ciampolini, insegnante della scuola, che davanti a ogni figura chiede quali trasformazioni la lasciano uguale; Ubaldo Tramontin, topografo della colonia, che disegna le mappe e le aree di servizio; Ornella Manganaro, ricercatrice dell'avamposto che studia gli strati delle mesa e i ponti radio; Tarquinio Benincasa, responsabile della miniera che estrae silicati per il vetro e i semiconduttori; Gisella Frassinelli, studentessa che cerca sempre il caso in cui una regola smette di valere.
+
+Concetti: coniche e forme quadratiche; celle di Voronoi; retta di Eulero; punti razionali sulle coniche; piano proiettivo e punti all'infinito; curve ellittiche e legge di gruppo; curve ellittiche su campi finiti e crittografia; curve di Bézier e algoritmo di de Casteljau; polinomi di Bernstein e raccordi; gruppi di simmetria e gruppo diedrale; azioni, orbite e stabilizzatori; orientazione e chiralità; geometria sferica e formula di Girard; formula di Eulero e caratteristica; trasformazioni di Möbius e birapporto; disco di Poincaré e geometria iperbolica; leggi di potenza e scale logaritmiche; frattali e dimensione di similitudine.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La piazza ellittica della colonia | Capitolo di campo | Base | 50 | 1547 | 146 | Base Tensolel |
+| 02 | Gli archi delle serre di Orali | Capitolo di campo | Applica | 50 | 1531 | 149 | Serre di Orali |
+| 03 | Il ponte radio dell'avamposto Topa | Capitolo di campo | Approfondisci | 55 | 1531 | 179 | Avamposto Topa |
+| 04 | Il mondo di Poincaré nel cratere Givel | Analogia guidata | Base | 35 | 1199 | 111 | Cratere Givel |
+| 05 | Triangoli su un globo della miniera Camar | Laboratorio rapido | Applica | 45 | 1191 | 147 | Miniera Camar |
+| 06 | La dimensione dei ragni di Ulqua | Stima di Fermi | Applica | 40 | 1109 | 165 | Ragni di Ulqua |
+| 07 | Tre prove sotto il monolite Pegi | Dimostrazione | Approfondisci | 45 | 1127 | 146 | Monolite Pegi |
+| 08 | I quaderni impolverati dell'avamposto Vamar | Errore del colono | Base | 35 | 1119 | 130 | Avamposto Vamar |
+| 09 | Da Desargues a Mandelbrot | Storia di una scoperta | Base | 35 | 1131 | 116 | Campo della prima spedizione |
+| 10 | L'astrolabio dell'osservatorio Isne | Biografia di uno strumento | Applica | 40 | 1221 | 132 | Osservatorio Isne |
+| 11 | I comandi della sonda Orase | Dialogo | Approfondisci | 35 | 1143 | 120 | Sonda Orase |
+| 12 | I vortici della stazione Rase | Lettura di dati | Applica | 45 | 1139 | 103 | Stazione meteorologica Rase |
+| 13 | Il binario curvo della miniera Elra | Caso della colonia | Approfondisci | 45 | 1192 | 87 | Miniera Elra |
+| 14 | Sei limiti fra i camini di Bebe | Modello e limiti | Approfondisci | 40 | 1239 | 128 | Camini di Bebe |
+| 15 | Le simmetrie dei cristalli di Fenton | Ponte fra discipline | Applica | 40 | 1121 | 142 | Cristalli di Fenton |
+| 16 | I rifugi e le serre di Riri | Scienza e società | Base | 35 | 1190 | 159 | Serre di Riri |
+| 17 | Le parole delle trasformazioni | Glossario ragionato | Base | 25 | 1399 | 140 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 996 | 776 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 
