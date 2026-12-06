@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 59 pianeti hanno i loro moduli: 1062 moduli di 24 tipi, 1.312.240 parole, di cui 182.740 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 60 pianeti hanno i loro moduli: 1080 moduli di 24 tipi, 1.334.983 parole, di cui 185.840 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -25,6 +25,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.150 | 13% | 65 | 710 |
 | 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.154 | 13% | 68 | 785 |
 | 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.159 | 13% | 73 | 785 |
+| 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.743 | 14% | 69 | 785 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -578,6 +579,33 @@ Concetti: convergenza e tolleranza; limite di una funzione; completezza dei real
 | 16 | L'acqua delle Serre di Casol | Scienza e società | Base | 35 | 1240 | 170 | Serre di Casol |
 | 17 | Le parole dei limiti e delle variazioni | Glossario ragionato | Base | 25 | 1366 | 141 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 715 | 502 | base delle stazioni |
+
+## 18. Radici, campi e nuovi sistemi numerici
+
+*In un insediamento simbiotico su un pianeta più grande e più massiccio della Terra, con un'aria rarefatta fatta quasi soltanto di anidride carbonica, valli fluviali, mesa e coste, attorno a una stella arancione che dà un anno di oltre quattrocento giorni, la colonia impara ad ampliare i sistemi numerici: dalle frazioni che approssimano la radice di due ai campi che la contengono, dalle simmetrie delle radici ai limiti delle formule, dagli interi gaussiani ai numeri p-adici, nei quali la vicinanza si misura con la divisibilità.* Pianeta ECHO-18, area «Numeri e ragionamento». Voci: Ermelinda Saporiti, insegnante della scuola, che davanti a ogni nuovo numero chiede quali operazioni restano possibili; Fausto Caporaso, responsabile della miniera che estrae minerale di rame e di ferro; Wanda Ricchiuti, ricercatrice dell'avamposto che studia l'età degli strati delle mesa; Vittorino Sgarbossa, tecnico della stazione meteorologica e dei ponti radio; Kesiro, studente che viene dal {{villaggio}} e frequenta la scuola della colonia, e che a ogni regola chiede che cosa succederebbe cambiandola.
+
+Concetti: frazioni continue e convergenti; equazione di Pell e discesa; campi quadratici e norma; costruzioni con riga e compasso; grado di un'estensione e legge della torre; impossibilità della duplicazione del cubo; relazioni di Viète; automorfismi di un campo; polinomio minimo e coniugati algebrici; gruppo di Galois e risolubilità per radicali; interi gaussiani e unità; divisione euclidea e algoritmo di Euclide; fattorizzazione unica e teorema di Wilson; somme di due quadrati; valutazione e distanza p-adica; interi p-adici e completezza; sollevamento di Hensel; metodo di Newton in due distanze.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La diagonale della sala comune | Capitolo di campo | Base | 50 | 1617 | 124 | Base Vasene |
+| 02 | I telai cubici delle serre di Vasol | Capitolo di campo | Applica | 50 | 1601 | 177 | Serre di Vasol |
+| 03 | I picchetti dell'avamposto Cael | Capitolo di campo | Approfondisci | 55 | 1554 | 162 | Avamposto Cael |
+| 04 | I tronchi della foresta pietrificata di Sarin | Analogia guidata | Base | 35 | 1207 | 112 | Foresta pietrificata di Sarin |
+| 05 | I tiranti della miniera Tose | Laboratorio rapido | Applica | 45 | 1177 | 123 | Miniera Tose |
+| 06 | I picchetti nel cratere Alnor | Stima di Fermi | Applica | 40 | 1153 | 141 | Cratere Alnor |
+| 07 | Tre prove ai piedi del monolite Rinda | Dimostrazione | Approfondisci | 45 | 1108 | 120 | Monolite Rinda |
+| 08 | Gli appunti sepolti dell'avamposto Toto | Errore del colono | Base | 35 | 1118 | 118 | Avamposto Toto |
+| 09 | Da Brahmagupta a Hensel | Storia di una scoperta | Base | 35 | 1142 | 113 | Campo della prima spedizione |
+| 10 | Il compasso graduato dell'osservatorio Duse | Biografia di uno strumento | Applica | 40 | 1264 | 159 | Osservatorio Duse |
+| 11 | Il contatore della sonda Rane | Dialogo | Approfondisci | 35 | 1169 | 105 | Sonda Rane |
+| 12 | Il calendario della stazione Toto | Lettura di dati | Applica | 45 | 1226 | 168 | Stazione meteorologica Toto |
+| 13 | Un serbatoio doppio per la miniera Raten | Caso della colonia | Approfondisci | 45 | 1252 | 143 | Miniera Raten |
+| 14 | Sei limiti attorno ai camini di Osos | Modello e limiti | Approfondisci | 40 | 1313 | 149 | Camini di Osos |
+| 15 | Le terne pitagoriche sotto l'arco di Terfen | Ponte fra discipline | Applica | 40 | 1139 | 125 | Arco di Terfen |
+| 16 | I fogli delle serre di Pamar | Scienza e società | Base | 35 | 1185 | 129 | Serre di Pamar |
+| 17 | Le parole dei nuovi sistemi numerici | Glossario ragionato | Base | 25 | 1503 | 127 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 1015 | 805 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

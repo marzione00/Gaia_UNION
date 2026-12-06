@@ -12067,6 +12067,616 @@
     }
    ]
   },
+  "math-p05": {
+   "indice": 17,
+   "titolo": "Radici, campi e nuovi sistemi numerici",
+   "area": "Numeri e ragionamento",
+   "pianeta": "ECHO-18",
+   "colonia": "Base Vasene",
+   "villaggio": "Villaggio di Lunolu",
+   "carta": {
+    "angolo": "In un insediamento simbiotico su un pianeta più grande e più massiccio della Terra, con un'aria rarefatta fatta quasi soltanto di anidride carbonica, valli fluviali, mesa e coste, attorno a una stella arancione che dà un anno di oltre quattrocento giorni, la colonia impara ad ampliare i sistemi numerici: dalle frazioni che approssimano la radice di due ai campi che la contengono, dalle simmetrie delle radici ai limiti delle formule, dagli interi gaussiani ai numeri p-adici, nei quali la vicinanza si misura con la divisibilità.",
+    "filo": [
+     "La colonia Base Vasene è un insediamento simbiotico: una sala comune circondata da baccelli abitativi, serre a membrana e bioreattori, costruita in una valle fluviale fra le mesa e la costa. Il pianeta ha un raggio di circa 7600 km e una massa di 1,71 volte quella terrestre, e al suolo la gravità vale 1,20 volte quella della Terra. L'aria, composta quasi tutta di anidride carbonica, ha una pressione di 0,71 bar; l'effetto serra porta la temperatura media a 7 gradi, e fuori dai baccelli si respira con una maschera. La stella, arancione e meno luminosa del Sole, illumina il pianeta con meno della metà dell'energia che la Terra riceve, e un anno dura 423 giorni terrestri; un giorno dura 21,5 ore. Due lune attraversano il cielo e a volte eclissano la stella, e di notte compaiono aurore. A poca distanza dalla colonia sorge il Villaggio di Lunolu, e alcuni dei suoi ragazzi studiano nella scuola della sala comune.",
+     "I moduli di questo pianeta mostrano come un sistema numerico si amplia conservando le operazioni già note: le frazioni continue che approssimano la radice di due con un errore controllato, l'equazione di Pell e la discesa che ne trova tutte le soluzioni, i campi quadratici con la loro norma, le costruzioni con riga e compasso e la legge della torre che esclude la duplicazione del cubo; le relazioni di Viète fra coefficienti e radici, gli automorfismi che scambiano le radici rispettando ogni relazione razionale, il polinomio minimo con i coniugati algebrici e il gruppo di Galois, che spiega perché le equazioni di quinto grado non hanno una formula generale; gli interi gaussiani con la divisione euclidea, la fattorizzazione unica e il criterio che dice quali interi sono somme di due quadrati; la valutazione p-adica, la distanza ultrametrica, gli interi p-adici, il sollevamento di Hensel e il metodo di Newton letto con due distanze diverse.",
+     "Alcuni moduli raccontano come queste idee entrarono nella matematica, da Brahmagupta a Hensel, e come un compasso graduato del Seicento portava sulle gambe le radici cubiche; altri presentano gli errori più frequenti, i tronchi pietrificati che illustrano una sostituzione rispettosa della forma, i telai di una miniera chiusi da tiranti di lunghezza intera, i picchetti piantati in un cratere, il contatore di una sonda che segnava meno uno, un calendario ricavato dalle misure della stazione meteorologica, un serbatoio di volume doppio, ciò che questi metodi non garantiscono, le terne pitagoriche usate per rilevare un arco di roccia e i fogli di membrana da recuperare in serre abbandonate. Chiudono il percorso trenta voci di glossario e quindici problemi, cinque per ciascuno dei tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22743,
+   "autovalutazione": 3100,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p05/01-la-diagonale-della-sala-comune.md",
+     "titolo": "La diagonale della sala comune",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1617,
+     "autovalutazione": 124,
+     "esercizi": 4,
+     "sezioni": [
+      "diagonale",
+      "convergenti",
+      "pell",
+      "campo",
+      "costruzioni",
+      "cubo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Base Vasene"
+     },
+     "concetti": [
+      "frazioni continue e convergenti",
+      "equazione di Pell e discesa",
+      "campi quadratici e norma",
+      "costruzioni con riga e compasso",
+      "grado di un'estensione e legge della torre",
+      "impossibilità della duplicazione del cubo"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p05/02-i-telai-cubici-delle-serre-di-vasol.md",
+     "titolo": "I telai cubici delle serre di Vasol",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1601,
+     "autovalutazione": 177,
+     "esercizi": 4,
+     "sezioni": [
+      "telaio",
+      "viete",
+      "automorfismi",
+      "coniugati",
+      "galois",
+      "gaussiani",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Serre di Vasol"
+     },
+     "concetti": [
+      "relazioni di Viète",
+      "automorfismi di un campo",
+      "polinomio minimo e coniugati algebrici",
+      "gruppo di Galois e risolubilità per radicali",
+      "interi gaussiani e unità",
+      "divisione euclidea e algoritmo di Euclide"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p05/03-i-picchetti-dell-avamposto-cael.md",
+     "titolo": "I picchetti dell'avamposto Cael",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1554,
+     "autovalutazione": 162,
+     "esercizi": 4,
+     "sezioni": [
+      "picchetti",
+      "fattorizzazione",
+      "wilson",
+      "criterio",
+      "padici",
+      "hensel",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Avamposto Cael"
+     },
+     "concetti": [
+      "fattorizzazione unica e teorema di Wilson",
+      "somme di due quadrati",
+      "valutazione e distanza p-adica",
+      "interi p-adici e completezza",
+      "sollevamento di Hensel",
+      "metodo di Newton in due distanze"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p05/04-i-tronchi-della-foresta-pietrificata-di-sarin.md",
+     "titolo": "I tronchi della foresta pietrificata di Sarin",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1207,
+     "autovalutazione": 112,
+     "esercizi": 3,
+     "sezioni": [
+      "tronchi",
+      "sostituzione",
+      "norma",
+      "vietate",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Foresta pietrificata di Sarin"
+     },
+     "concetti": [
+      "automorfismi di un campo",
+      "campi quadratici e norma",
+      "gruppo di Galois e risolubilità per radicali"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p05/05-i-tiranti-della-miniera-tose.md",
+     "titolo": "I tiranti della miniera Tose",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1177,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "telai",
+      "metodo",
+      "misure",
+      "segno",
+      "identita",
+      "scelta",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Miniera Tose"
+     },
+     "concetti": [
+      "frazioni continue e convergenti",
+      "equazione di Pell e discesa",
+      "campi quadratici e norma"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p05/06-i-picchetti-nel-cratere-alnor.md",
+     "titolo": "I picchetti nel cratere Alnor",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1153,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "griglia",
+      "conteggio",
+      "cerchi",
+      "media",
+      "mancanti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Cratere Alnor"
+     },
+     "concetti": [
+      "somme di due quadrati",
+      "interi gaussiani e unità",
+      "fattorizzazione unica e teorema di Wilson"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p05/07-tre-prove-ai-piedi-del-monolite-rinda.md",
+     "titolo": "Tre prove ai piedi del monolite Rinda",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1108,
+     "autovalutazione": 120,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "discesa",
+      "simmetrie",
+      "ultrametrica",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Monolite Rinda"
+     },
+     "concetti": [
+      "equazione di Pell e discesa",
+      "automorfismi di un campo",
+      "grado di un'estensione e legge della torre",
+      "valutazione e distanza p-adica"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p05/08-gli-appunti-sepolti-dell-avamposto-toto.md",
+     "titolo": "Gli appunti sepolti dell'avamposto Toto",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1118,
+     "autovalutazione": 118,
+     "esercizi": 4,
+     "sezioni": [
+      "avamposto",
+      "frazione",
+      "inverso",
+      "cubo",
+      "scambio",
+      "norme",
+      "sollevamento",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Toto"
+     },
+     "concetti": [
+      "frazioni continue e convergenti",
+      "campi quadratici e norma",
+      "impossibilità della duplicazione del cubo",
+      "automorfismi di un campo",
+      "interi gaussiani e unità",
+      "sollevamento di Hensel"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p05/09-da-brahmagupta-a-hensel.md",
+     "titolo": "Da Brahmagupta a Hensel",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1142,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "brahmagupta",
+      "wantzel",
+      "galois",
+      "gauss",
+      "hensel",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "equazione di Pell e discesa",
+      "impossibilità della duplicazione del cubo",
+      "gruppo di Galois e risolubilità per radicali",
+      "somme di due quadrati",
+      "valutazione e distanza p-adica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p05/10-il-compasso-graduato-dell-osservatorio-duse.md",
+     "titolo": "Il compasso graduato dell'osservatorio Duse",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1264,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "compasso",
+      "aritmetiche",
+      "geometriche",
+      "stereometriche",
+      "precisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Osservatorio Duse"
+     },
+     "concetti": [
+      "costruzioni con riga e compasso",
+      "grado di un'estensione e legge della torre",
+      "impossibilità della duplicazione del cubo"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p05/11-il-contatore-della-sonda-rane.md",
+     "titolo": "Il contatore della sonda Rane",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1169,
+     "autovalutazione": 105,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Sonda Rane"
+     },
+     "concetti": [
+      "valutazione e distanza p-adica",
+      "interi p-adici e completezza",
+      "metodo di Newton in due distanze",
+      "sollevamento di Hensel"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p05/12-il-calendario-della-stazione-toto.md",
+     "titolo": "Il calendario della stazione Toto",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1226,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "anno",
+      "misure",
+      "incertezza",
+      "frazione",
+      "regole",
+      "terra",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Stazione meteorologica Toto"
+     },
+     "concetti": [
+      "frazioni continue e convergenti",
+      "divisione euclidea e algoritmo di Euclide"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p05/13-un-serbatoio-doppio-per-la-miniera-raten.md",
+     "titolo": "Un serbatoio doppio per la miniera Raten",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1252,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "serbatoi",
+      "opzioni",
+      "delo",
+      "frazioni",
+      "newton",
+      "decisione",
+      "esatto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Miniera Raten"
+     },
+     "concetti": [
+      "impossibilità della duplicazione del cubo",
+      "metodo di Newton in due distanze",
+      "frazioni continue e convergenti",
+      "polinomio minimo e coniugati algebrici"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p05/14-sei-limiti-attorno-ai-camini-di-osos.md",
+     "titolo": "Sei limiti attorno ai camini di Osos",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1313,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "camini",
+      "periodo",
+      "grado",
+      "quintica",
+      "fattorizzazione",
+      "hensel",
+      "locale",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Camini di Osos"
+     },
+     "concetti": [
+      "frazioni continue e convergenti",
+      "grado di un'estensione e legge della torre",
+      "gruppo di Galois e risolubilità per radicali",
+      "fattorizzazione unica e teorema di Wilson",
+      "sollevamento di Hensel",
+      "interi p-adici e completezza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p05/15-le-terne-pitagoriche-sotto-l-arco-di-terfen.md",
+     "titolo": "Le terne pitagoriche sotto l'arco di Terfen",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1139,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "corda",
+      "quadrati",
+      "primitive",
+      "cerchio",
+      "rilievo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Arco di Terfen"
+     },
+     "concetti": [
+      "interi gaussiani e unità",
+      "somme di due quadrati",
+      "fattorizzazione unica e teorema di Wilson"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p05/16-i-fogli-delle-serre-di-pamar.md",
+     "titolo": "I fogli delle serre di Pamar",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1185,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "serre",
+      "rapporto",
+      "millimetri",
+      "storia",
+      "assemblea",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Serre di Pamar"
+     },
+     "concetti": [
+      "frazioni continue e convergenti",
+      "campi quadratici e norma",
+      "costruzioni con riga e compasso"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p05/17-le-parole-dei-nuovi-sistemi-numerici.md",
+     "titolo": "Le parole dei nuovi sistemi numerici",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1503,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "frazioni",
+      "campi",
+      "simmetrie",
+      "gaussiani",
+      "padici",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "frazioni continue e convergenti",
+      "equazione di Pell e discesa",
+      "campi quadratici e norma",
+      "costruzioni con riga e compasso",
+      "grado di un'estensione e legge della torre",
+      "impossibilità della duplicazione del cubo",
+      "relazioni di Viète",
+      "automorfismi di un campo",
+      "polinomio minimo e coniugati algebrici",
+      "gruppo di Galois e risolubilità per radicali",
+      "interi gaussiani e unità",
+      "divisione euclidea e algoritmo di Euclide",
+      "fattorizzazione unica e teorema di Wilson",
+      "somme di due quadrati",
+      "valutazione e distanza p-adica",
+      "interi p-adici e completezza",
+      "sollevamento di Hensel",
+      "metodo di Newton in due distanze"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p05/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1015,
+     "autovalutazione": 805,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "frazioni continue e convergenti",
+      "equazione di Pell e discesa",
+      "campi quadratici e norma",
+      "grado di un'estensione e legge della torre",
+      "impossibilità della duplicazione del cubo",
+      "relazioni di Viète",
+      "automorfismi di un campo",
+      "polinomio minimo e coniugati algebrici",
+      "interi gaussiani e unità",
+      "divisione euclidea e algoritmo di Euclide",
+      "fattorizzazione unica e teorema di Wilson",
+      "somme di due quadrati",
+      "valutazione e distanza p-adica",
+      "interi p-adici e completezza",
+      "sollevamento di Hensel",
+      "metodo di Newton in due distanze"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",
