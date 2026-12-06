@@ -15160,6 +15160,633 @@
     }
    ]
   },
+  "math-p10": {
+   "indice": 22,
+   "titolo": "Reti, conservazione e strategie",
+   "area": "Probabilità e dati",
+   "pianeta": "ECHO-23",
+   "colonia": "Nuova Momarse",
+   "villaggio": "Villaggio di Luenlu",
+   "carta": {
+    "angolo": "In una città simbiotica cresciuta dalla biomassa locale su un pianeta un po' più piccolo della Terra, con aria densa e ricca di anidride carbonica, brughiere, foreste e mesa, attorno a una stella di tipo F più calda del Sole che dà un giorno di quasi trentadue ore, un asse quasi diritto e due lune che producono eclissi, la colonia impara a leggere tre tipi di bilancio: correnti che si dividono fra i cavi di una rete secondo la media dei vicini, passeggiate casuali governate dalle stesse equazioni, atomi che si conservano mentre le molecole cambiano e garanzie che resistono a qualunque scelta di un avversario.",
+    "filo": [
+     "La colonia Nuova Momarse è un insediamento simbiotico, con edifici cresciuti dalla biomassa del pianeta. Dalla sala centrale partono sei strade a raggiera, collegate da anelli; lungo le strade stanno i baccelli abitativi, singoli e gemelli, le torri vive, i bioreattori, le serre a membrana, le piattaforme a foglia, un'antenna ramificata e i regolatori di albedo, superfici chiare e scure che aiutano a mantenere stabile la temperatura. Il pianeta ha un raggio di circa 5000 km e una massa di 0,49 volte quella terrestre, e chi cammina al suolo pesa 0,79 volte quanto peserebbe sulla Terra. L'aria è più densa di quella terrestre, con una pressione di 1,49 bar, e contiene circa il 42 per cento di anidride carbonica: fuori dagli edifici si respira con una maschera, e l'effetto serra porta la temperatura media al suolo a 19 gradi. La stella, di tipo F e più calda del Sole, è lontana; il pianeta ne riceve circa sei decimi del flusso che la Terra riceve dal Sole, e un anno dura 1519 giorni terrestri. Il giorno dura 31,8 ore. L'asse di rotazione è quasi perpendicolare al piano dell'orbita, così le stagioni mancano; due lune attraversano il cielo e, quando passano davanti alla stella, producono eclissi. Intorno alla colonia si stendono brughiere e foreste, si alzano mesa e un monolite di granito, e una sorgente calda bolle al centro di una conca di depositi minerali.",
+     "I moduli di questo pianeta studiano tre famiglie di problemi che conducono agli stessi sistemi lineari. Una rete di cavi si descrive con un grafo pesato e con la sua matrice laplaciana, che la matrice di incidenza scompone in differenze lungo gli archi; le leggi di Ohm e di Kirchhoff fissano i potenziali interni quando quelli del bordo sono assegnati, e da essi si ricava la resistenza efficace fra due punti. Ogni potenziale interno è una media pesata dei vicini, e il principio del massimo ne garantisce l'unicità; le stesse equazioni descrivono la probabilità che una passeggiata casuale raggiunga un confine prima di un altro e, con un termine in più, il numero medio di passi prima dell'arresto, mentre la soluzione rende minima una somma di quadrati legata alla potenza dissipata. Nelle reazioni chimiche una matrice di composizione conta gli atomi nelle specie, e il suo nucleo contiene i vettori stechiometrici; l'avanzamento di una reazione e il reagente limitante traducono i coefficienti in quantità, una riga in più impone il bilancio della carica, e una matrice delle reazioni separa le quantità conservate dai flussi che lasciano invariate tutte le specie. Nei giochi a somma zero, infine, una strategia mista fornisce una garanzia sul guadagno atteso, il teorema minimax la fa coincidere con quella dell'avversario, la dualità della programmazione lineare ne dà un certificato, e l'indifferenza sul supporto con la dominanza permette di calcolare le miscele ottime.",
+     "Alcuni moduli raccontano come queste idee entrarono nella scienza, da Ohm e Kirchhoff ai bilanci chimici e alla teoria dei giochi; altri presentano un'analogia fra le vasche di travertino e un circuito, un laboratorio con resistori recuperati e una passeggiata giocata con i dadi, la stima dell'idrogeno e dello zolfo che passano per la lavorazione dei minerali, gli errori più frequenti, il ponte di misura di un termometro a resistenza, un dialogo fra i cavi di un relitto, i gas misurati nelle serre, la ventilazione di una miniera chiusa, i limiti di questi bilanci, le strategie che si alternano negli animali e la scelta di un nuovo cavo per la rete della colonia. Chiudono il percorso un glossario di trenta voci e quindici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 26026,
+   "autovalutazione": 4361,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p10/01-la-rete-dei-cavi-fra-i-baccelli.md",
+     "titolo": "La rete dei cavi fra i baccelli",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 2183,
+     "autovalutazione": 269,
+     "esercizi": 4,
+     "sezioni": [
+      "prova",
+      "grafo",
+      "laplaciana",
+      "kirchhoff",
+      "potenziali",
+      "resistenza",
+      "media",
+      "potenza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Momarse"
+     },
+     "concetti": [
+      "grafo pesato e matrice laplaciana",
+      "matrice di incidenza e fattorizzazione del laplaciano",
+      "legge di Ohm e legge dei nodi di Kirchhoff",
+      "potenziali fissati al bordo e resistenza efficace",
+      "funzioni armoniche e principio del massimo",
+      "energia di Dirichlet e potenza dissipata"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p10/02-gli-atomi-delle-serre-di-tose.md",
+     "titolo": "Gli atomi delle serre di Tose",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 2045,
+     "autovalutazione": 294,
+     "esercizi": 4,
+     "sezioni": [
+      "serre",
+      "composizione",
+      "nucleo",
+      "bruciatore",
+      "avanzamento",
+      "carica",
+      "reazioni",
+      "conservate",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Serre di Tose"
+     },
+     "concetti": [
+      "matrice di composizione e bilanciamento",
+      "vettore stechiometrico e nucleo",
+      "avanzamento di reazione e reagente limitante",
+      "bilancio della carica",
+      "quantità conservate e nucleo sinistro",
+      "flussi stazionari e nucleo destro"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p10/03-i-rigori-ai-piedi-del-monolite-algi.md",
+     "titolo": "I rigori ai piedi del monolite Algi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 2245,
+     "autovalutazione": 271,
+     "esercizi": 4,
+     "sezioni": [
+      "partita",
+      "pure",
+      "miste",
+      "portiere",
+      "media",
+      "simplesso",
+      "dualita",
+      "minimax",
+      "indifferenza",
+      "simmetria",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Algi"
+     },
+     "concetti": [
+      "strategia mista e garanzia",
+      "teorema minimax e valore del gioco",
+      "dualità della programmazione lineare",
+      "indifferenza sul supporto e dominanza"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p10/04-le-vasche-di-dape-come-un-circuito.md",
+     "titolo": "Le vasche di Dape come un circuito",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1323,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "terrazze",
+      "contenitori",
+      "continuita",
+      "massimo",
+      "potenza",
+      "limiti",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Terrazze di Dape"
+     },
+     "concetti": [
+      "legge di Ohm e legge dei nodi di Kirchhoff",
+      "potenziali fissati al bordo e resistenza efficace",
+      "funzioni armoniche e principio del massimo",
+      "energia di Dirichlet e potenza dissipata"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p10/05-il-cubo-di-resistori-del-faro-arli.md",
+     "titolo": "Il cubo di resistori del faro Arli",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1384,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "resistori",
+      "opposti",
+      "vicini",
+      "passeggiata",
+      "frequenze",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Faro Arli"
+     },
+     "concetti": [
+      "passeggiata casuale e probabilità di arrivo",
+      "tempo medio di arresto",
+      "potenziali fissati al bordo e resistenza efficace",
+      "grafo pesato e matrice laplaciana"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p10/06-l-idrogeno-e-lo-zolfo-della-miniera-tosol.md",
+     "titolo": "L'idrogeno e lo zolfo della miniera Tosol",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1174,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "minerale",
+      "idrogeno",
+      "energia",
+      "zolfo",
+      "limitante",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Miniera Tosol"
+     },
+     "concetti": [
+      "vettore stechiometrico e nucleo",
+      "avanzamento di reazione e reagente limitante",
+      "matrice di composizione e bilanciamento",
+      "quantità conservate e nucleo sinistro"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p10/07-tre-teoremi-accanto-al-masso-di-corton.md",
+     "titolo": "Tre teoremi accanto al masso di Corton",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1335,
+     "autovalutazione": 237,
+     "esercizi": 3,
+     "sezioni": [
+      "masso",
+      "unicita",
+      "minimo",
+      "certificati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Masso di Corton"
+     },
+     "concetti": [
+      "funzioni armoniche e principio del massimo",
+      "potenziali fissati al bordo e resistenza efficace",
+      "energia di Dirichlet e potenza dissipata",
+      "dualità della programmazione lineare",
+      "indifferenza sul supporto e dominanza",
+      "teorema minimax e valore del gioco"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p10/08-le-schede-sotto-la-frana-dell-avamposto-nepa.md",
+     "titolo": "Le schede sotto la frana dell'avamposto Nepa",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1333,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "cartella",
+      "percorso",
+      "primopasso",
+      "pedice",
+      "carica",
+      "limitante",
+      "indifferenza",
+      "comune",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Avamposto Nepa"
+     },
+     "concetti": [
+      "potenziali fissati al bordo e resistenza efficace",
+      "passeggiata casuale e probabilità di arrivo",
+      "matrice di composizione e bilanciamento",
+      "bilancio della carica",
+      "avanzamento di reazione e reagente limitante",
+      "indifferenza sul supporto e dominanza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p10/09-da-ohm-a-von-neumann.md",
+     "titolo": "Da Ohm a von Neumann",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1407,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "ohm",
+      "kirchhoff",
+      "chimica",
+      "giochi",
+      "dualita",
+      "passeggiate",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "legge di Ohm e legge dei nodi di Kirchhoff",
+      "matrice di composizione e bilanciamento",
+      "teorema minimax e valore del gioco",
+      "dualità della programmazione lineare",
+      "passeggiata casuale e probabilità di arrivo",
+      "matrice di incidenza e fattorizzazione del laplaciano"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p10/10-il-ponte-di-misura-della-stazione-ardu.md",
+     "titolo": "Il ponte di misura della stazione Ardu",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1124,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "termometro",
+      "ponte",
+      "equilibrio",
+      "fili",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Stazione meteorologica Ardu"
+     },
+     "concetti": [
+      "legge di Ohm e legge dei nodi di Kirchhoff",
+      "potenziali fissati al bordo e resistenza efficace",
+      "funzioni armoniche e principio del massimo",
+      "grafo pesato e matrice laplaciana"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p10/11-fra-i-cavi-del-relitto-arne.md",
+     "titolo": "Fra i cavi del relitto Arne",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1148,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Relitto Arne"
+     },
+     "concetti": [
+      "passeggiata casuale e probabilità di arrivo",
+      "tempo medio di arresto",
+      "potenziali fissati al bordo e resistenza efficace",
+      "funzioni armoniche e principio del massimo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p10/12-il-quoziente-delle-serre-di-line.md",
+     "titolo": "Il quoziente delle serre di Line",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1267,
+     "autovalutazione": 226,
+     "esercizi": 3,
+     "sezioni": [
+      "camera",
+      "dati",
+      "modello",
+      "nitrato",
+      "scarto",
+      "carica",
+      "notte",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Serre di Line"
+     },
+     "concetti": [
+      "matrice di composizione e bilanciamento",
+      "vettore stechiometrico e nucleo",
+      "bilancio della carica",
+      "quantità conservate e nucleo sinistro",
+      "flussi stazionari e nucleo destro"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p10/13-l-aria-della-miniera-moel.md",
+     "titolo": "L'aria della miniera Moel",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1490,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "leggi",
+      "prima",
+      "dopo",
+      "perche",
+      "soluzioni",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Miniera Moel"
+     },
+     "concetti": [
+      "legge di Ohm e legge dei nodi di Kirchhoff",
+      "potenziali fissati al bordo e resistenza efficace",
+      "funzioni armoniche e principio del massimo",
+      "energia di Dirichlet e potenza dissipata",
+      "matrice di incidenza e fattorizzazione del laplaciano"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p10/14-i-limiti-dei-bilanci-accanto-alla-sorgente-mifen.md",
+     "titolo": "I limiti dei bilanci accanto alla sorgente Mifen",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1242,
+     "autovalutazione": 205,
+     "esercizi": 3,
+     "sezioni": [
+      "sorgente",
+      "diodo",
+      "infinita",
+      "isolata",
+      "equilibrio",
+      "aperto",
+      "nucleare",
+      "giochi",
+      "sintesi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Sorgente Mifen"
+     },
+     "concetti": [
+      "legge di Ohm e legge dei nodi di Kirchhoff",
+      "funzioni armoniche e principio del massimo",
+      "passeggiata casuale e probabilità di arrivo",
+      "vettore stechiometrico e nucleo",
+      "quantità conservate e nucleo sinistro",
+      "teorema minimax e valore del gioco"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p10/15-le-strategie-degli-animali-all-avamposto-verar.md",
+     "titolo": "Le strategie degli animali all'avamposto Verar",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1171,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "frequenze",
+      "falco",
+      "lucertole",
+      "conservata",
+      "ponte",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Avamposto Verar"
+     },
+     "concetti": [
+      "strategia mista e garanzia",
+      "indifferenza sul supporto e dominanza",
+      "teorema minimax e valore del gioco",
+      "quantità conservate e nucleo sinistro"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p10/16-un-cavo-nuovo-presso-le-serre-di-lover.md",
+     "titolo": "Un cavo nuovo presso le serre di Lover",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1127,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "assemblea",
+      "diretto",
+      "grosso",
+      "perdite",
+      "sicurezza",
+      "costo",
+      "decisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Serre di Lover"
+     },
+     "concetti": [
+      "potenziali fissati al bordo e resistenza efficace",
+      "energia di Dirichlet e potenza dissipata",
+      "grafo pesato e matrice laplaciana",
+      "legge di Ohm e legge dei nodi di Kirchhoff"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p10/17-le-parole-delle-reti-e-dei-bilanci.md",
+     "titolo": "Le parole delle reti e dei bilanci",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1955,
+     "autovalutazione": 181,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "grafo",
+      "potenziali",
+      "reazioni",
+      "conservazioni",
+      "giochi",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "grafo pesato e matrice laplaciana",
+      "matrice di incidenza e fattorizzazione del laplaciano",
+      "legge di Ohm e legge dei nodi di Kirchhoff",
+      "potenziali fissati al bordo e resistenza efficace",
+      "funzioni armoniche e principio del massimo",
+      "passeggiata casuale e probabilità di arrivo",
+      "tempo medio di arresto",
+      "energia di Dirichlet e potenza dissipata",
+      "matrice di composizione e bilanciamento",
+      "vettore stechiometrico e nucleo",
+      "avanzamento di reazione e reagente limitante",
+      "bilancio della carica",
+      "quantità conservate e nucleo sinistro",
+      "flussi stazionari e nucleo destro",
+      "strategia mista e garanzia",
+      "teorema minimax e valore del gioco",
+      "dualità della programmazione lineare",
+      "indifferenza sul supporto e dominanza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p10/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1073,
+     "autovalutazione": 822,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "grafo pesato e matrice laplaciana",
+      "potenziali fissati al bordo e resistenza efficace",
+      "passeggiata casuale e probabilità di arrivo",
+      "tempo medio di arresto",
+      "energia di Dirichlet e potenza dissipata",
+      "matrice di composizione e bilanciamento",
+      "vettore stechiometrico e nucleo",
+      "avanzamento di reazione e reagente limitante",
+      "bilancio della carica",
+      "quantità conservate e nucleo sinistro",
+      "flussi stazionari e nucleo destro",
+      "strategia mista e garanzia",
+      "teorema minimax e valore del gioco",
+      "indifferenza sul supporto e dominanza"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",

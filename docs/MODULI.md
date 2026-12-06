@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 64 pianeti hanno i loro moduli: 1152 moduli di 24 tipi, 1.423.579 parole, di cui 197.943 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 65 pianeti hanno i loro moduli: 1170 moduli di 24 tipi, 1.449.605 parole, di cui 202.304 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -30,6 +30,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.143 | 15% | 68 | 790 |
 | 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.238 | 13% | 76 | 790 |
 | 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.090 | 14% | 68 | 790 |
+| 23. Reti, conservazione e strategie | 18 | 16 | 6 | 26.026 | 17% | 68 | 795 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -718,6 +719,33 @@ Concetti: radici dell'unità e ortogonalità; trasformata discreta di Fourier; r
 | 16 | Un'antenna sulle serre di Islo | Scienza e società | Base | 35 | 1134 | 151 | Serre di Islo |
 | 17 | Le parole delle frequenze | Glossario ragionato | Base | 25 | 1613 | 101 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 959 | 710 | base delle stazioni |
+
+## 23. Reti, conservazione e strategie
+
+*In una città simbiotica cresciuta dalla biomassa locale su un pianeta un po' più piccolo della Terra, con aria densa e ricca di anidride carbonica, brughiere, foreste e mesa, attorno a una stella di tipo F più calda del Sole che dà un giorno di quasi trentadue ore, un asse quasi diritto e due lune che producono eclissi, la colonia impara a leggere tre tipi di bilancio: correnti che si dividono fra i cavi di una rete secondo la media dei vicini, passeggiate casuali governate dalle stesse equazioni, atomi che si conservano mentre le molecole cambiano e garanzie che resistono a qualunque scelta di un avversario.* Pianeta ECHO-23, area «Probabilità e dati». Voci: Rosalinda Sanfelice, insegnante della scuola, che davanti a ogni calcolo chiede quale grandezza resti invariata; Valdemaro Ugolini, tecnico della rete elettrica e dei circuiti della colonia; Guendalina Carandini, chimica delle serre e dei bioreattori; Erminio Tirelli, responsabile della miniera che estrae minerali di rame e di ferro; Corradino Scarpellini, studente che di ogni equazione domanda se descriva una sola cosa o più cose diverse.
+
+Concetti: grafo pesato e matrice laplaciana; matrice di incidenza e fattorizzazione del laplaciano; legge di Ohm e legge dei nodi di Kirchhoff; potenziali fissati al bordo e resistenza efficace; funzioni armoniche e principio del massimo; passeggiata casuale e probabilità di arrivo; tempo medio di arresto; energia di Dirichlet e potenza dissipata; matrice di composizione e bilanciamento; vettore stechiometrico e nucleo; avanzamento di reazione e reagente limitante; bilancio della carica; quantità conservate e nucleo sinistro; flussi stazionari e nucleo destro; strategia mista e garanzia; teorema minimax e valore del gioco; dualità della programmazione lineare; indifferenza sul supporto e dominanza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La rete dei cavi fra i baccelli | Capitolo di campo | Base | 50 | 2183 | 269 | Nuova Momarse |
+| 02 | Gli atomi delle serre di Tose | Capitolo di campo | Applica | 55 | 2045 | 294 | Serre di Tose |
+| 03 | I rigori ai piedi del monolite Algi | Capitolo di campo | Approfondisci | 55 | 2245 | 271 | Monolite Algi |
+| 04 | Le vasche di Dape come un circuito | Analogia guidata | Base | 35 | 1323 | 196 | Terrazze di Dape |
+| 05 | Il cubo di resistori del faro Arli | Laboratorio rapido | Applica | 50 | 1384 | 190 | Faro Arli |
+| 06 | L'idrogeno e lo zolfo della miniera Tosol | Stima di Fermi | Applica | 40 | 1174 | 190 | Miniera Tosol |
+| 07 | Tre teoremi accanto al masso di Corton | Dimostrazione | Approfondisci | 50 | 1335 | 237 | Masso di Corton |
+| 08 | Le schede sotto la frana dell'avamposto Nepa | Errore del colono | Base | 35 | 1333 | 196 | Avamposto Nepa |
+| 09 | Da Ohm a von Neumann | Storia di una scoperta | Base | 35 | 1407 | 206 | Campo della prima spedizione |
+| 10 | Il ponte di misura della stazione Ardu | Biografia di uno strumento | Applica | 40 | 1124 | 175 | Stazione meteorologica Ardu |
+| 11 | Fra i cavi del relitto Arne | Dialogo | Approfondisci | 35 | 1148 | 161 | Relitto Arne |
+| 12 | Il quoziente delle serre di Line | Lettura di dati | Applica | 40 | 1267 | 226 | Serre di Line |
+| 13 | L'aria della miniera Moel | Caso della colonia | Approfondisci | 45 | 1490 | 207 | Miniera Moel |
+| 14 | I limiti dei bilanci accanto alla sorgente Mifen | Modello e limiti | Approfondisci | 40 | 1242 | 205 | Sorgente Mifen |
+| 15 | Le strategie degli animali all'avamposto Verar | Ponte fra discipline | Applica | 40 | 1171 | 141 | Avamposto Verar |
+| 16 | Un cavo nuovo presso le serre di Lover | Scienza e società | Base | 35 | 1127 | 194 | Serre di Lover |
+| 17 | Le parole delle reti e dei bilanci | Glossario ragionato | Base | 25 | 1955 | 181 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 1073 | 822 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 
