@@ -44,6 +44,7 @@ import { ModuleView, moduleKey, splitKey } from './moduli/vista.js';
 import { ModuleLibrary } from './moduli/biblioteca-vista.js';
 import { touchRecent, setReview, pathProgress } from './moduli/biblioteca.js';
 import { SiteSearch } from './navigation/ricerca-vista.js';
+import { PROFILES, TOURS, tourTarget } from './navigation/visita.js';
 import { pageEntries, unitEntries, areaEntries, chapterEntries, moduleEntries, pathEntries, labEntries, worldEntries } from './navigation/ricerca.js';
 import { moduleSignals, signalHere, arrivalText, baseOfZone } from './moduli/segnali.js';
 import { fittedRows } from './education/course-ui.js';
@@ -52,7 +53,7 @@ import { openStore, grade } from './store.js';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.92.0-navigazione';
+const VERSION = '1.93.0-plancia';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -406,9 +407,9 @@ function signalBeacons(mobile) {
     const sig = S.moduleSignals || [], A = S.avatar; if (!sig.length || !A || A.aboard) return;
     const w = R.w, h = R.h, top = mobile ? 104 : 88;
     const items = W.projections.filter(p => p.type === 'module' && p.depth > 0 && Number.isFinite(p.x) && p.x > 10 && p.x < w - 10 && sig[p.index]).map(p => ({ p, g: sig[p.index], d: Math.hypot(sig[p.index].x - A.x, sig[p.index].z - A.z) })).filter(o => o.d > 40).sort((a, b) => a.d - b.d);
-    // A mark that would cover the button ← of the row of levels goes just below it.
-    const up = U.buttons.find(b => b.id === 'level-up'), below = (x, y) => up && x > up.x - 10 && x < up.x + up.w + 10 && y < up.y + up.h + 4 ? up.y + up.h + 4 : y;
-    for (const { p } of items) { const y = below(p.x, Math.max(top, Math.min(p.y - 26, h - 150))); R.rect(p.x - 2, y, 4, 17, MODULE_TINT); R.poly([[p.x - 8, y + 16], [p.x + 8, y + 16], [p.x, y + 26]], MODULE_TINT); }
+    // A mark that would cover the button ← of the row of levels is left out: the compass shows the place too.
+    const up = U.buttons.find(b => b.id === 'level-up'), hidden = (x, y) => up && x > up.x - 10 && x < up.x + up.w + 10 && y < up.y + up.h + 4;
+    for (const { p } of items) { const y = Math.max(top, Math.min(p.y - 26, h - 150)); if (hidden(p.x, y)) continue; R.rect(p.x - 2, y, 4, 17, MODULE_TINT); R.poly([[p.x - 8, y + 16], [p.x + 8, y + 16], [p.x, y + 26]], MODULE_TINT); }
     if (mobile) return;
     for (const { p, g, d } of items.slice(0, 5)) {
         const label = `${g.modules.length > 1 ? g.modules.length + ' MODULI' : 'MODULO'} · ${g.name} · ${distanceText(d)}`, tw = R.textWidth(label, 'mini') + 24, x = p.x - tw / 2, y = Math.max(top + 26, Math.min(p.y - 13, h - 150) + 8);
@@ -532,8 +533,44 @@ function searchGo(g) {
     else if (g.to === 'place') { S.pendingPlace = { planet: g.planet, type: g.type, index: g.index, name: g.name }; route('surface', { selected: g.planet, explore: true }); S.exploreCard = R.w >= 850; S.exploreGoal = null; updateHash(); }
     else if (g.to === 'access') atlas.open('access');
     else if (g.to === 'settings') S.settings = true;
+    else if (g.to === 'tour') openTour();
 }
 
+/** The first visit (1.93.0, src/navigation/visita.js): the choice of a profile, then three steps that frame the
+ * controls of the bar at the top. It starts from the welcome of the map, from the settings, from the menu of the
+ * phones or from the search; Esc closes it, the arrows move between the steps. */
+function openTour(profile = null) { S.menu = false; S.settings = false; siteSearch?.hide(); atlas?.close?.(); S.tour = { profile, step: 0 }; if (profile) { store.data.preferences.profile = profile; store.save(); } semanticSignature = ''; }
+function endTour() { S.tour = null; store.data.preferences.tourDone = true; store.save(); semanticSignature = ''; }
+function tourStep(d) { const T0 = S.tour, list = T0?.profile ? TOURS[T0.profile] : null; if (!list) return; const k = T0.step + d; if (k >= list.length) endTour(); else if (k >= 0) { T0.step = k; semanticSignature = ''; } }
+function tourText() { const T0 = S.tour; if (!T0) return ''; if (!T0.profile) return 'Prima visita guidata, in tre passi. Scegli: ' + Object.values(PROFILES).join(', ') + '.'; const s = TOURS[T0.profile][T0.step]; return `Prima visita, ${PROFILES[T0.profile]}, passo ${T0.step + 1} di 3. ${s.title}. ${s.text}`; }
+function tourUI() {
+    const T0 = S.tour; if (!T0) return;
+    const w = R.w, h = R.h, mobile = w < 850, shade = color('#020c14', .66), bw = Math.min(460, w - 32);
+    if (!T0.profile) {
+        U.buttons = []; R.rect(0, 0, w, h, shade);
+        const bh = 236, bx = (w - bw) / 2, by = Math.max(110, (h - bh) / 2);
+        U.panel(bx, by, bw, bh, C.lime, 1); U.tag('Prima visita guidata', bx + 18, by + 18, C.lime);
+        wrapClipText('Tre passi per conoscere GAIA. Chi sei?', bx + 18, by + 44, bw - 36, 'sub', C.pale, 2);
+        const pw = (bw - 36 - 16) / 3;
+        Object.entries(PROFILES).forEach(([k, name], i) => U.button('tour-' + k, name.toUpperCase(), bx + 18 + i * (pw + 8), by + 112, pw, 44, () => openTour(k), { active: i === 0 }));
+        wrapClipText('La scelta resta nel diario di questo dispositivo; la visita si riapre dalle impostazioni o dal menu.', bx + 18, by + 168, bw - 36, 'micro', C.muted, 2);
+        U.button('tour-close', 'CHIUDI', bx + bw - 118, by + bh - 50, 100, 36, endTour, { small: true });
+        return;
+    }
+    const list = TOURS[T0.profile], s = list[T0.step], last = T0.step === list.length - 1, b = U.buttons.find(x => x.id === tourTarget(s, mobile));
+    U.buttons = [];
+    if (b) { const p = 6, x0 = b.x - p, y0 = b.y - p, x1 = b.x + b.w + p, y1 = b.y + b.h + p; R.rect(0, 0, w, Math.max(0, y0), shade); R.rect(0, y1, w, Math.max(0, h - y1), shade); R.rect(0, y0, Math.max(0, x0), y1 - y0, shade); R.rect(x1, y0, Math.max(0, w - x1), y1 - y0, shade); const ring = R.roundPoints(x0, y0, x1 - x0, y1 - y0, 12); R.polyline([...ring, ring[0]], C.lime, 3, 6); }
+    else R.rect(0, 0, w, h, shade);
+    const style = mobile ? 'mini' : 'body', lh = mobile ? 22 : 25, rows = Math.min(8, R.multilineCount(s.text, bw - 36, style)), bh = 132 + rows * lh, bx = b ? clamp(b.x + b.w / 2 - bw / 2, 16, w - bw - 16) : (w - bw) / 2, by = b ? Math.min(b.y + b.h + 18, h - bh - 46) : (h - bh) / 2;
+    U.panel(bx, by, bw, bh, C.lime, 1);
+    U.tag(mobile ? `Passo ${T0.step + 1} di ${list.length} · ${PROFILES[T0.profile]}` : `Prima visita · ${PROFILES[T0.profile]} · passo ${T0.step + 1} di ${list.length}`, bx + 18, by + 16, C.lime);
+    wrapClipText(s.title, bx + 18, by + 40, bw - 36, 'sub', C.amber, 1);
+    U.wrap(s.text, bx + 18, by + 74, bw - 36, C.pale, lh, rows, style);
+    const qw = (bw - 36 - 16) / 3, qy = by + bh - 50;
+    U.button('tour-close', 'CHIUDI', bx + 18, qy, qw, 36, endTour, { small: true });
+    U.button('tour-prev', 'INDIETRO', bx + 26 + qw, qy, qw, 36, () => tourStep(-1), { small: true, disabled: T0.step === 0 });
+    U.button('tour-next', last ? 'FINE' : 'AVANTI', bx + 34 + 2 * qw, qy, qw, 36, () => tourStep(1), { active: true, small: true });
+}
 /** The page PERCORSI (1.92.0): one page with the paths of the units and the thematic paths of the modules. A
  * thematic path opens in the library of the modules; its next stage opens directly. */
 /** `s` cut to `width` pixels in `style`, with an ellipsis when it is cut. */
@@ -784,8 +821,9 @@ function compassHUD(mobile, card) {
     // The places of the teaching modules (1.91.0), always, as a small column above the strip.
     for (const g of S.moduleSignals || []) if (g.type !== 'base') points.push({ x: g.x, z: g.z, kind: 'module', done: g.done });
     let x0 = 480, x1 = Math.min(R.w - 372, 1000), y = R.h - 86;
-    if (mobile) { x0 = 18; x1 = R.w - 18; y = card ? 200 : 318; }
-    else if (x1 - x0 < 260) { x0 = 35; x1 = 35 + Math.min(420, R.w - 35 - 353 - 24); y = R.h - 306; }
+    // Below the instruments of the dashboard (1.93.0); on short phones it stops before the column of the jump.
+    if (mobile) { x0 = 18; x1 = !card && R.h < 700 ? R.w - 152 : R.w - 18; y = card ? 200 : R.h < 700 ? 318 : 356; }
+    else if (x1 - x0 < 260) { x0 = 35; x1 = 35 + Math.min(420, R.w - 35 - 353 - 24); y = R.h - 126 - PLANCIA_H - 46; }
     const wd = x1 - x0, mid = x0 + wd / 2, hgt = 36, toX = side => mid + side / (COMPASS_FIELD / 2) * (wd / 2 - 12), heading = bearingOf(axes, f[0], f[1]);
     R.roundRect(x0, y, wd, hgt, 10, color(T.bg, .86), color(T.line, 1));
     for (let a = Math.ceil((heading - COMPASS_FIELD / 2) / 15) * 15; a <= heading + COMPASS_FIELD / 2; a += 15) { const x = toX(a - heading); if (a % 45) R.line([x, y + hgt - 7], [x, y + hgt - 3], C.dim, 1); }
@@ -809,6 +847,7 @@ function compassHUD(mobile, card) {
     const at = chosen?.at, d = at ? Math.hypot(at[0] - A.x, at[2] - A.z) : 0;
     const line = `${Math.round(heading) % 360}° ${pointOf(heading)}` + (at && d > 4 ? ` · ${chosen.data.name} a ${distanceText(d)} verso ${pointOf(bearingOf(axes, at[0] - A.x, at[2] - A.z))}` : '');
     const tw = Math.min(wd, R.textWidth(line, 'micro') + 24), ly = mobile ? y + hgt + 4 : y - 26;
+    if (mobile && !card && R.h < 700) return;
     R.roundRect(mid - tw / 2, ly, tw, 22, 11, color(T.bg, .86), color(T.line, 1));
     wrapClipText(line, mid - tw / 2 + 12, ly + 4, tw - 24, 'micro', C.pale, 1);
 }
@@ -1249,9 +1288,13 @@ function surfaceUI() {
             U.text(String(p.index + 1), x + 15, y + 8, 'micro', on ? color(T.ink) : C.pale, { align: 'center' });
             U.text(label, x + 32, y + 7, 'mini', on ? C.pale : C.muted);
         }
-    const sw = mobile ? 55 : 124;
-    U.button('back-planet',mobile?'ORBITA':'TORNA AL PIANETA',mobile?294:35+4*(sw+8)+12,h-86,mobile?Math.max(65,w-312):190,36,()=>route('orbit'),{small:mobile});
-    if (exploreReady()) U.button('explore-start', mobile ? 'ESPLORA' : 'ESPLORA IL PIANETA', mobile ? px + pw - 104 : Math.min(773, w - 220), mobile ? py + 10 : w < 1000 ? h - 132 : h - 86, mobile ? 90 : 200, mobile ? 28 : 36, startExplore, { small: mobile });
+    // On narrow phones (1.93.0) the four stations get narrower, so that ORBITA stays inside the screen.
+    const sw = mobile ? Math.min(55, (w - 35 - 18 - 65 - 4 * 8) / 4) : 124, bxo = 35 + 4 * (sw + 8);
+    U.button('back-planet',mobile?'ORBITA':'TORNA AL PIANETA',mobile?bxo:35+4*(sw+8)+12,h-86,mobile?Math.max(65,w-18-bxo):190,36,()=>route('orbit'),{small:mobile});
+    // Between 850 and 1000 pixels (1.93.0) the exploration and the map of the zone sit side by side under the panel
+    // of the station, where they cover neither the panel nor the row of the stations.
+    const under = !mobile && w < 1000 && h >= py + ph + 52 + 86, uw = (pw - 8) / 2;
+    if (exploreReady()) U.button('explore-start', mobile ? 'ESPLORA' : under ? 'ESPLORA' : 'ESPLORA IL PIANETA', mobile ? px + pw - 104 : under ? px : Math.min(773, w - 220), mobile ? py + 10 : under ? py + ph + 8 : w < 1000 ? h - 132 : h - 86, mobile ? 90 : under ? uw : 200, mobile ? 28 : 36, startExplore, { small: mobile });
     // The map of the zone (1.75.0): the explorer boards the ship and lands where it is chosen.
     // The teaching modules of the planet (1.82.0): inside the panel of the stations, above the phone panel.
     const shelf = moduleShelf?.planet(m.id);
@@ -1272,7 +1315,7 @@ function surfaceUI() {
         U.button('follow-signals', `SEGNALI · ${left}`, bx, by, bw, bh, followSignals, { small: true }); U.buttons.at(-1).label = `${left} ${left === 1 ? 'luogo della zona ha moduli' : 'luoghi della zona hanno moduli'} da leggere: esplora la zona rivolto verso il più vicino`;
         R.roundRect(bx + 7, by + bh / 2 - 7, 4, 14, 2, MODULE_TINT);
     }
-    if (exploreReady() && S.lander) { U.button('zone-map', mobile ? 'MAPPA' : 'MAPPA DELLA ZONA', mobile ? px + pw - 90 : Math.min(773, w - 220), mobile ? py - 40 : w < 1000 ? h - 178 : h - 132, mobile ? 90 : 200, mobile ? 30 : 36, openZoneMap, { small: mobile }); U.buttons.at(-1).label = 'Apri la mappa della zona e scegli dove atterrare con la nave'; }
+    if (exploreReady() && S.lander) { U.button('zone-map', mobile ? 'MAPPA' : under ? 'MAPPA' : 'MAPPA DELLA ZONA', mobile ? px + pw - 90 : under ? px + uw + 8 : Math.min(773, w - 220), mobile ? py - 40 : under ? py + ph + 8 : w < 1000 ? h - 178 : h - 132, mobile ? 90 : under ? uw : 200, mobile ? 30 : 36, openZoneMap, { small: mobile }); U.buttons.at(-1).label = 'Apri la mappa della zona e scegli dove atterrare con la nave'; }
     for (let i = 0; i < 4; i++)
         U.button('station-' + i, mobile ? String(i + 1) : (i + 1) + ' · ' + short[i], 35 + i * (sw + 8), h - 86, sw, 36, () => S.station = i, { active: S.station === i });
     zoneMapUI(mobile);
@@ -1290,7 +1333,7 @@ function entryModel(e) {
 function stickZone() {
     if (S.scene !== 'surface' || !S.explore || !S.avatar) return null;
     const mobile = R.w < 850; if (mobile ? S.exploreCard || S.groundFollow : !S.touch) return null;
-    return mobile ? { x: 92, y: R.h - 196, r: 56 } : { x: 95, y: R.h - 372, r: 56 };
+    return mobile ? (R.h < 700 ? { x: 92, y: R.h - 160, r: 48 } : { x: 92, y: R.h - 196, r: 56 }) : { x: 95, y: R.h - 126 - PLANCIA_H - 80, r: 56 };
 }
 function moveStick(x, y) { const z = stickZone(); if (!z || !stick) return; let dx = (x - z.x) / z.r, dy = (y - z.y) / z.r; const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; } stick.v = [dx, dy]; stick.push = Math.min(1, m); }
 /** The subject «Che cosa succede» of the jump of the explorer (src/craft/succede.js). */
@@ -1590,50 +1633,84 @@ function explorerLines(mobile) {
     const motion = (mobile && biome ? `${biome} · ${how} · ${one(v)} m/s · ${g} g` : `${how} · ${one(v)} m/s · gravità ${g} g`) + meteo;
     return { tag: 'Esploratore · ' + (A.mode === 'rover' ? 'rover' : 'a piedi') + (biome && !mobile ? ' · ' + biome : '') + home, motion, jump, scanner, goal };
 }
-/** The explorer on the ground (1.68.0): its numbers, the jump, rover and scanner buttons and, on phones, the
- * joystick. On phones the card of the entry closes to show them. */
+/** Icons of the dashboard of the explorer (1.93.0), drawn with lines and shapes in a box of about 18 pixels
+ * centred at (cx, cy): jump, rover, scanner, impulse, weather, physics, base, ship, map, modules and card. */
+function icon(kind, cx, cy, c) {
+    const L = (a, b, w = 1.6) => R.line(a, b, c, w), O = (r, x = cx, y = cy) => R.roundRect(x - r, y - r, 2 * r, 2 * r, r, color('#000000', 0), c), D = (r, x = cx, y = cy) => R.roundRect(x - r, y - r, 2 * r, 2 * r, r, c);
+    const arc = (r, a0, a1, x = cx, y = cy) => { const p = []; for (let i = 0; i <= 10; i++) { const a = a0 + (a1 - a0) * i / 10; p.push([x + r * Math.cos(a), y + r * Math.sin(a)]); } R.polyline(p, c, 1.6); };
+    if (kind === 'salta') { L([cx, cy + 6], [cx, cy - 4], 2); R.poly([[cx - 5, cy - 2], [cx + 5, cy - 2], [cx, cy - 8]], c); L([cx - 8, cy + 8], [cx + 8, cy + 8], 1.4); }
+    else if (kind === 'rover') { R.roundRect(cx - 8, cy - 4, 16, 6, 2, c); D(2.6, cx - 5, cy + 4); D(2.6, cx + 5, cy + 4); L([cx + 4, cy - 4], [cx + 6, cy - 9], 1.4); }
+    else if (kind === 'scanner') { D(2, cx - 6, cy); arc(5, -.9, .9, cx - 6); arc(9.5, -.75, .75, cx - 6); }
+    else if (kind === 'impulso') { D(2); O(5); O(8.5); }
+    else if (kind === 'meteo') { D(4, cx - 4, cy - 1); D(5, cx + 1, cy - 3); D(3.6, cx + 5, cy); R.rect(cx - 7, cy - 1, 14, 4.5, c); L([cx - 4, cy + 6], [cx - 5, cy + 9], 1.3); L([cx + 1, cy + 6], [cx, cy + 9], 1.3); L([cx + 6, cy + 6], [cx + 5, cy + 9], 1.3); }
+    else if (kind === 'fisica') { const p = []; for (let i = 0; i <= 12; i++) { const u = -1 + i / 6; p.push([cx + u * 8, cy + 7 - 13 * (1 - u * u)]); } R.polyline(p, c, 1.6); D(2, cx, cy - 6); L([cx - 9, cy + 8], [cx + 9, cy + 8], 1.2); }
+    else if (kind === 'base') { const p = []; for (let i = 0; i <= 10; i++) { const a = Math.PI + Math.PI * i / 10; p.push([cx + 8 * Math.cos(a), cy + 4 + 8 * Math.sin(a)]); } R.poly([[cx, cy + 4], ...p], c); L([cx - 9, cy + 5], [cx + 9, cy + 5], 1.6); }
+    else if (kind === 'nave') { R.poly([[cx, cy - 8], [cx + 5, cy + 2], [cx - 5, cy + 2]], c); L([cx - 3, cy + 2], [cx - 7, cy + 8], 1.4); L([cx + 3, cy + 2], [cx + 7, cy + 8], 1.4); L([cx, cy + 2], [cx, cy + 7], 1.2); }
+    else if (kind === 'mappa') { const p = [[cx - 8, cy - 6], [cx - 3, cy - 8], [cx + 3, cy - 6], [cx + 8, cy - 8], [cx + 8, cy + 6], [cx + 3, cy + 8], [cx - 3, cy + 6], [cx - 8, cy + 8]]; R.polyline([...p, p[0]], c, 1.5); L([cx - 3, cy - 8], [cx - 3, cy + 6], 1.1); L([cx + 3, cy - 6], [cx + 3, cy + 8], 1.1); }
+    else if (kind === 'moduli') { R.polyline([[cx, cy - 5], [cx - 8, cy - 7], [cx - 8, cy + 6], [cx, cy + 8], [cx + 8, cy + 6], [cx + 8, cy - 7], [cx, cy - 5], [cx, cy + 8]], c, 1.5); L([cx - 6, cy - 2], [cx - 2, cy - 1], 1.1); L([cx + 2, cy - 1], [cx + 6, cy - 2], 1.1); }
+    else if (kind === 'scheda') { R.roundRect(cx - 7, cy - 8, 14, 16, 2, color('#000000', 0), c); L([cx - 4, cy - 3], [cx + 4, cy - 3], 1.3); L([cx - 4, cy + 1], [cx + 4, cy + 1], 1.3); L([cx - 4, cy + 5], [cx + 1, cy + 5], 1.3); }
+}
+/** A button of the dashboard (1.93.0): an icon and a word, side by side, or the icon alone where the word does not
+ * fit; `tint` colours the icon by group. */
+function dockButton(id, label, kind, x, y, bw, bh, action, { tint = C.pale, active = false, disabled = false, hint = '' } = {}) {
+    U.button(id, '', x, y, bw, bh, action, { active, disabled, small: true }); U.buttons.at(-1).label = hint || caseLabel(label);
+    const ink = active ? color(T.ink) : disabled ? C.dim : C.pale, ic = active ? color(T.ink) : disabled ? C.dim : tint, word = caseLabel(label), tw = R.textWidth(word, 'micro');
+    if (tw + 34 > bw) { icon(kind, x + bw / 2, y + bh / 2, ic); return; }
+    const gx = x + (bw - tw - 26) / 2; icon(kind, gx + 9, y + bh / 2, ic); U.text(word, gx + 24, y + bh / 2 - 8, 'micro', ink);
+}
+/** Height of the dashboard of the explorer on wide screens (1.93.0). */
+const PLANCIA_H = 214;
+const KEY_LINES = ['W A S D per camminare · Maiuscolo per correre · Spazio per saltare, tenuto per lo zaino', 'R rover · F scanner · Q impulso · B base · N nave · M mappa della zona', 'Clic sul terreno per andarci · trascina per ruotare · / cerca nel sito'];
+/** The tab DIARIO of the dashboard: what the diary holds of this planet. */
+function diaryLines() {
+    const rec = exploreRecord(S.selected), list = exploreEntries(), ns = list.filter(e => e.type === 'species').length, np = list.filter(e => e.type !== 'species' && e.type !== 'ship').length;
+    const p = explorerTotals() || rec.p || { w: 0, d: 0, j: 0 }, n = v => Math.round(v || 0).toLocaleString('it-IT'), places = rec.l.length + (rec.r?.length || 0) + (rec.n?.length || 0) + (rec.f?.length || 0);
+    return [`Nel diario ${rec.s.length} specie su ${ns} e ${places} luoghi su ${np}`, `Percorsi ${n(p.w)} m a piedi e ${n(p.d)} m in rover · salto migliore ${n(p.j)} cm`, `Biomi attraversati ${rec.b?.length || 0} · meteo osservati ${rec.e?.length || 0} · atterraggi della nave ${rec.t || 0}`];
+}
+/** The explorer on the ground (1.68.0), as a dashboard since 1.93.0 («plancia di bordo»). On wide screens a panel
+ * with three tabs, STATO (motion, jump, scanner), TASTI and DIARIO, and ten instruments in two rows, each with an
+ * icon coloured by group: moving (green), instruments (blue), travel (violet) and study (gold). On phones the jump,
+ * the rover and the scanner stand at the right, under the thumb, and the other instruments in two rows of icons
+ * below the panel; the card of the entry closes to show them. */
 function explorerHUD(mobile, card, tint) {
     const A = S.avatar; if (!A || !W.surface?.genome) return;
-    const w = R.w, h = R.h, L = explorerLines(mobile), rover = A.mode === 'rover';
-    const jump = (x, y, bw, bh, small) => { U.button('explore-jump', 'SALTA', x, y, bw, bh, () => { S.jumpAsk = true; }, { active: !rover, small, disabled: rover }); U.buttons.at(-1).label = 'Salta con la gravità del pianeta; tieni premuto per accendere lo zaino a reazione';
-        // The charge of the jetpack (1.76.0), as a bar along the bottom of the button.
-        if (!rover) { const f = Math.max(0, Math.min(1, (A.fuel ?? PACK.burn) / PACK.burn)); R.rect(x + 8, y + bh - 6, bw - 16, 3, color(T.ink, .35)); R.rect(x + 8, y + bh - 6, (bw - 16) * f, 3, A.boosting ? C.amber : color(T.ink, .85)); } };
+    const w = R.w, h = R.h, L = explorerLines(mobile), rover = A.mode === 'rover', ship = shipLabel(), shelf = moduleShelf?.planet(selected().id);
+    const G = { moto: C.lime, strumenti: C.cyan, viaggio: C.purple, studio: MODULE_TINT };
+    const fuel = (x, y, bw, bh) => { if (rover) return; const f = Math.max(0, Math.min(1, (A.fuel ?? PACK.burn) / PACK.burn)); R.rect(x + 8, y + bh - 6, bw - 16, 3, color(T.ink, .35)); R.rect(x + 8, y + bh - 6, (bw - 16) * f, 3, A.boosting ? C.amber : color(T.ink, .85)); };
+    const jumpHint = 'Salta con la gravità del pianeta; tieni premuto per accendere lo zaino a reazione';
+    const shipHint = ship === 'DECOLLA' ? 'Sali a bordo e decolla verso l’orbita' : 'Torna alla nave con un viaggio rapido';
+    const tools = [
+        ['explore-pulse', 'IMPULSO', 'impulso', impulse, 'strumenti', 'Impulso dello scanner: rileva siti e luoghi rari entro 1,3 km'],
+        ['explore-weather', 'METEO', 'meteo', () => followGround('meteo'), 'strumenti', 'Il meteo della zona e la sua fisica'],
+        ['explore-physics', 'FISICA', 'fisica', () => followGround('salto'), 'strumenti', 'La fisica del salto su questo pianeta'],
+        ['explore-base', 'BASE', 'base', goBase, 'viaggio', 'Torna alla base con un viaggio rapido'],
+        ['explore-ship', ship === 'DECOLLA' ? 'DECOLLA' : 'NAVE', 'nave', shipAction, 'viaggio', shipHint],
+        ['zone-map', 'MAPPA', 'mappa', openZoneMap, 'viaggio', 'Apri la mappa della zona e scegli dove atterrare'],
+        ...(shelf ? [['explore-modules', 'MODULI', 'moduli', () => moduleShelf.showList(selected().id), 'studio', `Apri l’elenco dei ${shelf.moduli.length} moduli didattici del pianeta`]] : [])
+    ];
     if (!mobile) {
-        const x = 35, hw = Math.min(500, w - 35 - 353 - 24), y = h - 298, bw = (hw - 32 - 48) / 7;
-        U.panel(x, y, hw, 172, tint, .84); U.tag(L.tag, x + 18, y + 16, C.lime);
-        wrapClipText(L.motion, x + 18, y + 36, hw - 36, 'micro', C.pale, 1); wrapClipText(L.goal || L.jump, x + 18, y + 54, hw - 36, 'micro', C.pale, 1); wrapClipText(L.scanner, x + 18, y + 72, hw - 36, 'micro', S.scanInfo?.name ? C.lime : C.muted, 1);
-        jump(x + 16, y + 94, bw, 30, true);
-        U.button('explore-rover', rover ? 'SCENDI' : 'ROVER', x + 16 + (bw + 8), y + 94, bw, 30, roverToggle, { small: true }); U.buttons.at(-1).label = rover ? 'Scendi dal rover' : 'Sali sul rover';
-        U.button('explore-scan', 'SCANNER', x + 16 + 2 * (bw + 8), y + 94, bw, 30, scan, { small: true }); U.buttons.at(-1).label = 'Scanner: registra nel diario la specie o il luogo più vicino';
-        U.button('explore-physics', 'FISICA', x + 16 + 3 * (bw + 8), y + 94, bw, 30, () => followGround('salto'), { small: true }); U.buttons.at(-1).label = 'La fisica del salto su questo pianeta';
-        U.button('explore-base', 'BASE', x + 16 + 4 * (bw + 8), y + 94, bw, 30, goBase, { small: true }); U.buttons.at(-1).label = 'Torna alla base con un viaggio rapido';
-        U.button('explore-pulse', 'IMPULSO', x + 16 + 5 * (bw + 8), y + 94, bw, 30, impulse, { small: true }); U.buttons.at(-1).label = 'Impulso dello scanner: rileva siti e luoghi rari entro 1,3 km';
-        // The weather of the zone (1.79.0) and its physics.
-        U.button('explore-weather', 'METEO', x + 16 + 6 * (bw + 8), y + 94, bw, 30, () => followGround('meteo'), { small: true }); U.buttons.at(-1).label = 'Il meteo della zona e la sua fisica';
-        // The ship (1.75.0): a quick travel to its ramp, or the take-off beside it; the map of the zone to land elsewhere.
-        // The teaching modules of the planet (1.82.0) share the last row with the ship and the map of the zone.
-        const shelf = moduleShelf?.planet(selected().id), n = shelf ? 3 : 2, half = (hw - 32 - 8 * (n - 1)) / n, ship = shipLabel();
-        U.button('explore-ship', ship === 'DECOLLA' ? (shelf ? 'DECOLLA' : 'DECOLLA PER L’ORBITA') : (shelf ? 'ALLA NAVE' : 'TORNA ALLA NAVE'), x + 16, y + 132, half, 30, shipAction, { small: true, active: ship === 'DECOLLA' }); U.buttons.at(-1).label = ship === 'DECOLLA' ? 'Sali a bordo e decolla verso l’orbita' : 'Torna alla nave con un viaggio rapido';
-        U.button('zone-map', shelf ? 'MAPPA' : 'MAPPA DELLA ZONA', x + 16 + half + 8, y + 132, half, 30, openZoneMap, { small: true }); U.buttons.at(-1).label = 'Apri la mappa della zona e scegli dove atterrare';
-        if (shelf) { U.button('explore-modules', 'MODULI', x + 16 + 2 * (half + 8), y + 132, half, 30, () => moduleShelf.showList(selected().id), { small: true }); U.buttons.at(-1).label = `Apri l’elenco dei ${shelf.moduli.length} moduli didattici del pianeta`; }
+        const x = 35, hw = Math.min(520, w - 35 - 353 - 24), y = h - 126 - PLANCIA_H, tab = S.plancia || 'stato';
+        U.panel(x, y, hw, PLANCIA_H, tint, .86); U.tag(L.tag, x + 18, y + 14, C.lime);
+        [['stato', 'STATO'], ['tasti', 'TASTI'], ['diario', 'DIARIO']].forEach(([k, label], i) => { U.button('plancia-' + k, label, x + 16 + i * 90, y + 34, 84, 26, () => { S.plancia = k; semanticSignature = ''; }, { small: true, active: tab === k }); U.buttons.at(-1).label = 'Plancia: ' + caseLabel(label); });
+        const lines = tab === 'tasti' ? KEY_LINES : tab === 'diario' ? diaryLines() : [L.motion, L.goal || L.jump, L.scanner];
+        lines.forEach((s, i) => wrapClipText(s, x + 18, y + 70 + i * 18, hw - 36, 'micro', tab === 'stato' && i === 2 ? (S.scanInfo?.name ? C.lime : C.muted) : C.pale, 1));
+        const bw = (hw - 32 - 4 * 6) / 5, bh = 34, r1 = y + 130, r2 = y + 170, at = i => x + 16 + i * (bw + 6);
+        dockButton('explore-jump', 'SALTA', 'salta', at(0), r1, bw, bh, () => { S.jumpAsk = true; }, { tint: G.moto, active: !rover, disabled: rover, hint: jumpHint }); fuel(at(0), r1, bw, bh);
+        dockButton('explore-rover', rover ? 'SCENDI' : 'ROVER', 'rover', at(1), r1, bw, bh, roverToggle, { tint: G.moto, hint: rover ? 'Scendi dal rover' : 'Sali sul rover' });
+        dockButton('explore-scan', 'SCANNER', 'scanner', at(2), r1, bw, bh, scan, { tint: G.strumenti, hint: 'Scanner: registra nel diario la specie o il luogo più vicino' });
+        tools.forEach(([id, label, kind, act, group, hint], i) => { const k = i + 3; dockButton(id, label, kind, at(k % 5), k < 5 ? r1 : r2, bw, bh, act, { tint: G[group], hint, active: id === 'explore-ship' && ship === 'DECOLLA' }); });
     } else if (!card) {
         const y = 196; U.panel(18, y, w - 36, 74, tint, .84); U.tag(L.tag, 36, y + 14, C.lime);
         wrapClipText(L.motion, 36, y + 32, w - 72, 'micro', C.pale, 1); wrapClipText(S.scanInfo || !L.goal ? L.scanner : L.goal, 36, y + 51, w - 72, 'micro', S.scanInfo?.name ? C.lime : C.muted, 1);
-        const bx = w - 134;
-        jump(bx, h - 312, 116, 48, false);
-        U.button('explore-rover', rover ? 'SCENDI' : 'ROVER', bx, h - 256, 116, 36, roverToggle, { small: true }); U.buttons.at(-1).label = rover ? 'Scendi dal rover' : 'Sali sul rover';
-        U.button('explore-scan', 'SCANNER', bx, h - 212, 116, 36, scan, { small: true }); U.buttons.at(-1).label = 'Scanner: registra nel diario la specie o il luogo più vicino';
-        U.button('explore-card', 'SCHEDA', bx, h - 168, 116, 36, () => { S.exploreCard = true; }, { small: true }); U.buttons.at(-1).label = 'Apri la scheda della voce scelta';
-        U.button('explore-pulse', 'IMPULSO', bx, h - 124, 116, 34, impulse, { small: true }); U.buttons.at(-1).label = 'Impulso dello scanner: rileva siti e luoghi rari entro 1,3 km';
-        U.button('explore-weather', 'METEO', bx, h - 356, 116, 36, () => followGround('meteo'), { small: true }); U.buttons.at(-1).label = 'Il meteo della zona e la sua fisica';
-        // The teaching modules (1.82.0), above the column when the phone is tall enough to leave the panel free.
-        const shelf = moduleShelf?.planet(selected().id);
-        if (shelf && h - 400 > y + 120) { U.button('explore-modules', 'MODULI', bx, h - 400, 116, 36, () => moduleShelf.showList(selected().id), { small: true }); U.buttons.at(-1).label = `Apri l’elenco dei ${shelf.moduli.length} moduli didattici del pianeta`; }
-        U.button('explore-physics', 'FISICA', 18, y + 82, 78, 28, () => followGround('salto'), { small: true }); U.buttons.at(-1).label = 'La fisica del salto su questo pianeta';
-        U.button('explore-base', 'BASE', 102, y + 82, 70, 28, goBase, { small: true }); U.buttons.at(-1).label = 'Torna alla base con un viaggio rapido';
-        const ship = shipLabel();
-        U.button('explore-ship', ship, 178, y + 82, 82, 28, shipAction, { small: true, active: ship === 'DECOLLA' }); U.buttons.at(-1).label = ship === 'DECOLLA' ? 'Sali a bordo e decolla verso l’orbita' : 'Torna alla nave con un viaggio rapido';
-        U.button('zone-map', 'MAPPA', 266, y + 82, Math.min(80, w - 18 - 266), 28, openZoneMap, { small: true }); U.buttons.at(-1).label = 'Apri la mappa della zona e scegli dove atterrare';
+        // The other instruments in two rows of icons below the panel, the card of the entry first.
+        // On short phones the icons share one row, without their words.
+        const items = [['explore-card', 'SCHEDA', 'scheda', () => { S.exploreCard = true; }, 'studio', 'Apri la scheda della voce scelta'], ...tools], per = h < 700 ? items.length : Math.ceil(items.length / 2), sw = (w - 36 - (per - 1) * 4) / per;
+        items.forEach(([id, label, kind, act, group, hint], i) => dockButton(id, label, kind, 18 + (i % per) * (sw + 4), y + 80 + Math.floor(i / per) * 38, sw, 34, act, { tint: G[group], hint, active: id === 'explore-ship' && ship === 'DECOLLA' }));
+        // The jump, the rover and the scanner at the right, under the thumb, above the buttons at the bottom.
+        const bx = w - 134, jh = h < 700 ? 40 : 48, sy = h - 130, ry = sy - 42, jy = ry - 6 - jh;
+        U.button('explore-jump', 'SALTA', bx, jy, 116, jh, () => { S.jumpAsk = true; }, { active: !rover, disabled: rover }); U.buttons.at(-1).label = jumpHint; fuel(bx, jy, 116, jh);
+        U.button('explore-rover', rover ? 'SCENDI' : 'ROVER', bx, ry, 116, 36, roverToggle, { small: true }); U.buttons.at(-1).label = rover ? 'Scendi dal rover' : 'Sali sul rover';
+        U.button('explore-scan', 'SCANNER', bx, sy, 116, 36, scan, { small: true }); U.buttons.at(-1).label = 'Scanner: registra nel diario la specie o il luogo più vicino';
     }
     const z = stickZone();
     if (z) {
@@ -1647,7 +1724,7 @@ function exploreUI(m, mobile) {
     const w = R.w, h = R.h, tint = sectorColors[m.sector], list = exploreEntries(), rec = exploreRecord(S.selected);
     // On phones the card of the entry and the controls of the explorer take turns (1.68.0).
     const card = !mobile || S.exploreCard || !!S.groundFollow;
-    title(levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]]), m.title, mobile ? (card ? 'Tocca il terreno per andarci, trascina per ruotare.' : '') : 'W A S D per camminare, Maiuscolo per correre, spazio per saltare e, tenuto, per lo zaino; R rover, F scanner, Q impulso, B base, N nave, M mappa.');
+    title(levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]]), m.title, mobile ? (card ? 'Tocca il terreno per andarci, trascina per ruotare.' : '') : 'Clic sul terreno per andarci, trascina per ruotare; i tasti sono nella scheda TASTI della plancia.');
     const px = mobile ? 18 : w - 353, pw = mobile ? w - 36 : 320, ph = mobile ? 300 : Math.min(520, h - 368), py = mobile ? h - 384 : 258;
     // On board the ship (1.75.0) its numbers take the place of those of the explorer.
     const aboard = !!S.avatar?.aboard;
@@ -2716,9 +2793,9 @@ function overlay() {
     if (S.menu) {
         U.panel(15, 108, w - 30, h - 161, C.cyan, .97);
         // «Riprendi» and the search of the whole site (1.92.0) come first; each page has its line on one column.
-        const L=store.data.ultimo,entries=[...(L?[['resume','RIPRENDI · '+L.t]]:[]),['site-search','CERCA NEL SITO'],...nav,['sources','FONTI'],['access','ACCESSIBILITÀ']],rows=Math.max(1,Math.floor((h-195)/50)),columns=Math.ceil(entries.length/rows),bw=(w-70-(columns-1)*8)/columns;
+        const L=store.data.ultimo,entries=[...(L?[['resume','RIPRENDI · '+L.t]]:[]),['site-search','CERCA NEL SITO'],...nav,['sources','FONTI'],['access','ACCESSIBILITÀ'],['tour','VISITA GUIDATA']],rows=Math.max(1,Math.floor((h-195)/50)),columns=Math.ceil(entries.length/rows),bw=(w-70-(columns-1)*8)/columns;
         entries.forEach(([id,label],i)=>{const bx=35+Math.floor(i/rows)*(bw+8),by=132+(i%rows)*50,note=columns===1&&nav.some(n=>n[0]===id)?navNote(id):'';
-            U.button('mobile-'+id,label,bx,by,bw,44,()=>id==='access'?atlas.open('access'):id==='site-search'?openSearch():id==='resume'?resumeLast():route(id),{active:id==='resume'||id==='site-search'?false:navActive(id),small:columns>1});
+            U.button('mobile-'+id,label,bx,by,bw,44,()=>id==='access'?atlas.open('access'):id==='site-search'?openSearch():id==='resume'?resumeLast():id==='tour'?openTour():route(id),{active:['resume','site-search','tour'].includes(id)?false:navActive(id),small:columns>1});
             if(id==='resume')U.buttons.at(-1).label=resumeText(L);
             if(note&&R.textWidth(note,'micro')<bw/2-60)U.text(note,bx+bw-14,by+15,'micro',navActive(id)?color(T.ink):C.dim,{align:'right'});});
     }
@@ -2728,7 +2805,9 @@ function overlay() {
         U.tag('RENDERING E ACCESSIBILITÀ', x + 19, y + 21);
         [['high','DETTAGLIO ALTO · 1.000.000 STELLE'],['balanced','BILANCIATO · 1.000.000 STELLE'],['low','LEGGERO · 1.000.000 STELLE']].forEach(([mode,label],i)=>U.button('graphics-'+mode,label,x+18,y+61+i*45,pw-36,36,()=>{S.graphics=mode;store.data.preferences.graphics=mode;store.data.preferences.graphicsSet=true;store.data.preferences.quality=MIN_STARS;store.save();},{active:S.graphics===mode}));
         U.button('toggle-motion', S.paused ? 'ATTIVA IL MOVIMENTO' : 'RIDUCI IL MOVIMENTO', x + 18, y + 208, pw - 36, 36, () => { S.paused = !S.paused; store.data.preferences.motion = !S.paused; store.save(); });
-        U.button('open-sources', 'FONTI, MATERIALI E LIMITI', x + 18, y + 254, pw - 36, 36, () => route('sources'));
+        U.button('open-sources', 'FONTI E LIMITI', x + 18, y + 254, (pw - 44) / 2, 36, () => route('sources')); U.buttons.at(-1).label = 'Fonti, materiali e limiti';
+        // The first visit (1.93.0), again.
+        U.button('open-tour', 'VISITA GUIDATA', x + 26 + (pw - 44) / 2, y + 254, (pw - 44) / 2, 36, () => openTour()); U.buttons.at(-1).label = 'Prima visita guidata, in tre passi';
         U.button('open-access', 'TESTO, CONTRASTO E NAVIGAZIONE', x + 18, y + 300, pw - 36, 44, () => atlas.open('access'));
         U.button('close-settings', 'CHIUDI', x + 18, y + 352, pw - 36, 44, () => S.settings = false);
     }
@@ -2739,6 +2818,8 @@ function overlay() {
         U.text(editor.value || '…', x + 20, 246, 'number', C.pale);
         U.button('confirm-page', 'VAI ALLA PAGINA', x + 20, 301, pw - 40, 38, () => finishEdit());
     }
+    // The first visit (1.93.0) frames one control at a time over everything else.
+    if (S.tour) tourUI();
     if (S.toastNext && !(performance.now() < S.toastUntil)) { say(S.toastNext); S.toastNext = null; }
     if (S.toast && performance.now() < S.toastUntil) {
         // Two lines, up to four for a long message on a narrow screen (the descriptions of the biomes, 1.71.0).
@@ -2870,11 +2951,11 @@ function syncSemantic() {
         if (e && document.activeElement !== e)
             e.value = b.value;
     }
-    const key = S.scene === 'system' && S.follow && W.followed ? 'follow-' + followKey(S.follow) + '-' + Math.floor(S.time / 5) : physicsOpen() ? 'physics-' + S.selected + '-' + store.data.updatedAt : expeditionsOpen() ? 'expeditions-' + S.selected + '-' + store.data.updatedAt : S.scene === 'ship' ? 'ship-' + store.data.updatedAt + '-' + (S.shipPage || 0) : S.scene === 'gaia' ? 'gaia-' + store.data.updatedAt + '-' + S.gaiaTab + '-' + (S.gaiaPage || 0) + '-' + S.gaiaWorld : S.scene === 'region' ? 'region-' + S.system + '-' + store.data.updatedAt : S.scene === 'craft' ? 'craft-' + craftEntry().id + '-' + (W.viewerInfo?.full ?? 0) + '-' + (S.craftDrill ? S.craftDrill.id + S.craftDrill.seed + '-' + S.craftDrill.i + '-' + S.craftDrill.chosen.join('.') : '') : S.scene === 'outpost' ? 'outpost-' + S.system + '-' + store.data.updatedAt : (S.scene==='galaxy'||atlas?.sheet)?atlas?.semanticKey():S.scene==='paths'?'paths-'+(S.pathsKind||'unita')+'-'+education.pathIndex+'-'+education.pathPage+'-'+(S.pathsPage||0)+'-'+(library?.paths?1:0)+'-'+store.data.updatedAt:['mission','pilot'].includes(S.scene) ? activeEducation().semanticKey() : S.scene === 'theory' ? lessons[S.reader]?.sections[S.section]?.id : S.scene === 'quiz' ? (quizList()[S.quizIndex]?.id + (S.quizSolution ? '-solution' : '-question')) : S.scene === 'pdf' ? 'pdf-' + S.pdfPage : S.scene;
+    const key = S.tour ? 'tour-' + (S.tour.profile || '') + '-' + S.tour.step : S.scene === 'system' && S.follow && W.followed ? 'follow-' + followKey(S.follow) + '-' + Math.floor(S.time / 5) : physicsOpen() ? 'physics-' + S.selected + '-' + store.data.updatedAt : expeditionsOpen() ? 'expeditions-' + S.selected + '-' + store.data.updatedAt : S.scene === 'ship' ? 'ship-' + store.data.updatedAt + '-' + (S.shipPage || 0) : S.scene === 'gaia' ? 'gaia-' + store.data.updatedAt + '-' + S.gaiaTab + '-' + (S.gaiaPage || 0) + '-' + S.gaiaWorld : S.scene === 'region' ? 'region-' + S.system + '-' + store.data.updatedAt : S.scene === 'craft' ? 'craft-' + craftEntry().id + '-' + (W.viewerInfo?.full ?? 0) + '-' + (S.craftDrill ? S.craftDrill.id + S.craftDrill.seed + '-' + S.craftDrill.i + '-' + S.craftDrill.chosen.join('.') : '') : S.scene === 'outpost' ? 'outpost-' + S.system + '-' + store.data.updatedAt : (S.scene==='galaxy'||atlas?.sheet)?atlas?.semanticKey():S.scene==='paths'?'paths-'+(S.pathsKind||'unita')+'-'+education.pathIndex+'-'+education.pathPage+'-'+(S.pathsPage||0)+'-'+(library?.paths?1:0)+'-'+store.data.updatedAt:['mission','pilot'].includes(S.scene) ? activeEducation().semanticKey() : S.scene === 'theory' ? lessons[S.reader]?.sections[S.section]?.id : S.scene === 'quiz' ? (quizList()[S.quizIndex]?.id + (S.quizSolution ? '-solution' : '-question')) : S.scene === 'pdf' ? 'pdf-' + S.pdfPage : S.scene;
     if (key !== textSignature) {
         const el = document.querySelector('#semantic-text');
         if (el)
-            el.textContent = S.scene === 'system' && S.follow && W.followed ? followText() : physicsOpen() ? 'Dati fisici del pianeta ' + selected().title + '. ' + physicsText(planetPhysics()[S.selected], speciesCount(S.selected), cardReveal()) : expeditionsOpen() ? expeditionsText(selected()) : S.scene === 'ship' ? shipText() : S.scene === 'gaia' ? gaiaText() : S.scene === 'craft' ? craftPageText() : S.scene === 'outpost' ? outpostText() : S.scene === 'region' ? regionText() : (S.scene==='galaxy'||atlas?.sheet)?atlas?.semanticText():S.scene==='paths'?(S.pathsKind==='tematici'&&library?thematicText():education.semanticPathsText()):['mission','pilot'].includes(S.scene) ? activeEducation().semanticText() : S.scene === 'pdf' ? pdfIndexes[docKey(S.pdfDoc)]?.[S.pdfPage - 1]?.text : S.scene === 'sources' ? sourcesText() : readerIndex[key]?.text || selected().description;
+            el.textContent = S.tour ? tourText() : S.scene === 'system' && S.follow && W.followed ? followText() : physicsOpen() ? 'Dati fisici del pianeta ' + selected().title + '. ' + physicsText(planetPhysics()[S.selected], speciesCount(S.selected), cardReveal()) : expeditionsOpen() ? expeditionsText(selected()) : S.scene === 'ship' ? shipText() : S.scene === 'gaia' ? gaiaText() : S.scene === 'craft' ? craftPageText() : S.scene === 'outpost' ? outpostText() : S.scene === 'region' ? regionText() : (S.scene==='galaxy'||atlas?.sheet)?atlas?.semanticText():S.scene==='paths'?(S.pathsKind==='tematici'&&library?thematicText():education.semanticPathsText()):['mission','pilot'].includes(S.scene) ? activeEducation().semanticText() : S.scene === 'pdf' ? pdfIndexes[docKey(S.pdfDoc)]?.[S.pdfPage - 1]?.text : S.scene === 'sources' ? sourcesText() : readerIndex[key]?.text || selected().description;
         textSignature = key;
     }
 }
@@ -2977,6 +3058,8 @@ function events() {
             S.scroll = clamp(S.scroll + e.deltaY * .7, 0, S.maxScroll);
     }, { passive: false });
     window.addEventListener('keydown', e => {
+        // The first visit (1.93.0): Esc closes it, the arrows and Enter move between its steps.
+        if (S.tour) { if (e.key === 'Escape') { e.preventDefault(); endTour(); } else if (S.tour.profile && ['ArrowRight', 'Enter'].includes(e.key)) { e.preventDefault(); tourStep(1); } else if (S.tour.profile && e.key === 'ArrowLeft') { e.preventDefault(); tourStep(-1); } return; }
         // The search of the whole site (1.92.0) keeps the keys while it is open; / and Ctrl+K open it from anywhere.
         if (siteSearch?.visible && !S.menu && !S.settings) { if (e.key === 'Escape') { e.preventDefault(); closeSearch(); } return; }
         const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable;
@@ -3212,12 +3295,12 @@ async function init() {
         computeLab();
         events();
         S.loaded = true;
-        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, get siteSearch() { return siteSearch; }, searchEntries: () => searchEntries(), openSearch, resumeLast, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : W.surface.mesh.i.length/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
+        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, get siteSearch() { return siteSearch; }, searchEntries: () => searchEntries(), openSearch, resumeLast, openTour, endTour, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : W.surface.mesh.i.length/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
         U = new UI(R);
         pilotEducation = new MissionUI(R, store, missionDefinition, { state:S, route, openTheory, openPDF, download, say });
         education = new CourseUI(R,store,curriculum,{state:S,route,openCourse,openTheory,openPDF,openExternal,download,say,currentUnit:()=>selected().id});
         education.select(selected().id);
-        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),route,zoom:changeZoom,updateHash,say,
+        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,startTour:p=>openTour(p),tourDone:()=>store.data.preferences.tourDone===true,openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),route,zoom:changeZoom,updateHash,say,
             invalidate:()=>{semanticSignature='';textSignature='';},focusCanvas:()=>canvas.focus(),reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
         atlas.onRoute(S.scene);
         if(S.scene==='galaxy'&&!/[a-z]/i.test(initialHash.replace(/^#\/?(galaxy)?/,'')))atlas.open('welcome');

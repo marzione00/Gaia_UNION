@@ -1,24 +1,23 @@
-# Collaudo GAIA 1.92.0
+# Collaudo GAIA 1.93.0
 
-Eseguito il 6 dicembre 2026 sul ramo `feat/navigazione-1-20261206`, costruito sopra `main` alla versione 1.91.0 (pull request #97), con Node.js 22.
+Eseguito il 6 dicembre 2026 sul ramo `feat/navigazione-2-20261206`, costruito sopra il ramo della 1.92.0 (pull request #98, da unire), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 809 / 809 |
-| Ricerca nel sito e «Riprendi»: indice delle sezioni e di quattro zone confrontato con il codice, voci di ogni tipo, gruppi e punteggi, accenti, luoghi e specie, ultima attività nel diario, collegamenti nell'app | `node --test tests/ricerca.test.mjs` | 5 / 5 |
-| Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | `content/ricerca/indice.json`, `content/moduli/index.json`, `content/moduli/ricerca.json` e `docs/MODULI.md` corrispondono ai file |
-| Riferimenti e risorse | `node scripts/check.mjs` | 4266 / 4266 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 330 controlli |
+| Test Node | `node --test tests/*.test.mjs` | 812 / 812 |
+| Plancia e prima visita: profili e passi, testi nella guida di stile, comandi inquadrati esistenti, preferenze nel diario, schede, icone e collegamenti nell'app | `node --test tests/plancia.test.mjs` | 3 / 3 |
+| Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4269 / 4269 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 331 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Ricerca e «Riprendi» in Chromium | 1280 × 800 e 390 × 844: tasto / e pulsante CERCA, campo vuoto, «keplero» (29 risultati in quattro gruppi), «felce» fino a una specie del pianeta 2 raggiunta con il viaggio rapido, «entropia» fino a una sezione del capitolo di termodinamica, pulsante «Riprendi» con il capitolo e poi con il modulo, percorsi tematici con «Comincia» e Esc di nuovo sulla pagina | nessun errore di pagina |
-| Barra, menu e percorsi in Chromium | 1280 × 800, 900 × 700, 320 × 568 e 844 × 390: tutti i comandi dentro lo schermo nella mappa, nel menu dei telefoni e nelle due schede di PERCORSI | nessun errore di pagina |
+| Plancia e visita in Chromium | 1280 × 800, 900 × 700, 390 × 844 e 320 × 568: benvenuto con i tre profili, visita dello studente (passi 1 e 2) e scelta del profilo, vista delle stazioni ed esplorazione del pianeta 25 con le schede STATO, TASTI e DIARIO | tutti i comandi dentro lo schermo e nessun pulsante sovrapposto a un altro nelle stazioni e nell'esplorazione; nessun errore di pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione aggiunge la ricerca in tutto il sito, il pulsante «Riprendi» e l'unica pagina dei percorsi; è descritta nella sezione «Ricerca nel sito, «Riprendi» e pagina dei percorsi (1.92.0)» di `docs/GRAPHICS.md`. I contenuti didattici restano quelli della 1.91.0; si aggiunge l'indice della ricerca `content/ricerca/indice.json`.
+La versione aggiunge la plancia di bordo dell'esploratore e la prima visita guidata; è descritta nella sezione «Plancia di bordo e prima visita (1.93.0)» di `docs/GRAPHICS.md`. I contenuti didattici restano quelli della 1.91.0.
 
-Collaudo precedente, 1.91.0 (6 dicembre 2026, ramo `feat/biblioteca-moduli-20261206`): 804 test Node, 4257 controlli di riferimenti e risorse, 327 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; biblioteca e segnali in Chromium senza errori.
+Collaudo precedente, 1.92.0 (6 dicembre 2026, ramo `feat/navigazione-1-20261206`): 809 test Node, 4266 controlli di riferimenti e risorse, 330 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; ricerca, «Riprendi» e percorsi in Chromium senza errori.
 
 ## Integrazione continua
 
@@ -26,7 +25,7 @@ Il workflow `.github/workflows/pages.yml` esegue su `main` test, controllo delle
 
 ## Controllo del repository
 
-- `main` ha un solo commit radice. Dei 101 rami presenti su GitHub con quello di questo collaudo, 100 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
+- `main` ha un solo commit radice. Dei 102 rami presenti su GitHub con quello di questo collaudo, 100 sono interamente contenuti in `main`; hanno commit propri il ramo della 1.92.0, in attesa di unione, e quello di questo collaudo, che lo contiene. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
 - Nessuna pull request o segnalazione aperta.
 - Gli autori dei commit usano indirizzi noreply, di GitHub e di Anthropic.
 - Due esecuzioni fallite nella storia di `main`, entrambe superate dai commit successivi: il primo tentativo di pubblicazione (`bacea5c`, errore in `configure-pages`) e l’unione della pull request #5 (`1d6c911`, verifica del sito pubblicato con un numero di versione fisso, corretta in `b7dc1e8`).

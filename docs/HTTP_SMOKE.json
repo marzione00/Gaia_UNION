@@ -1,6 +1,6 @@
 {
-  "version": "1.92.0",
-  "passed": 330,
+  "version": "1.93.0",
+  "passed": 331,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1679,13 +1679,19 @@
     {
       "path": "src/navigation/ricerca.js",
       "status": 200,
-      "bytes": 9008,
+      "bytes": 9147,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/navigation/ricerca-vista.js",
       "status": 200,
       "bytes": 7412,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/navigation/visita.js",
+      "status": 200,
+      "bytes": 2962,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1769,7 +1775,7 @@
     {
       "path": "src/navigation/atlas-model.js",
       "status": 200,
-      "bytes": 9014,
+      "bytes": 9179,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1781,7 +1787,7 @@
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 44541,
+      "bytes": 45043,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1799,7 +1805,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 310515,
+      "bytes": 320736,
       "type": "text/javascript; charset=utf-8"
     },
     {
