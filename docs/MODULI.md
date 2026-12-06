@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 63 pianeti hanno i loro moduli: 1134 moduli di 24 tipi, 1.401.489 parole, di cui 194.953 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 64 pianeti hanno i loro moduli: 1152 moduli di 24 tipi, 1.423.579 parole, di cui 197.943 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -29,6 +29,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.125 | 14% | 69 | 785 |
 | 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.143 | 15% | 68 | 790 |
 | 21. Iterazioni, stabilità e precisione numerica | 18 | 16 | 6 | 22.238 | 13% | 76 | 790 |
+| 22. Onde, frequenze e ricostruzione | 18 | 16 | 6 | 22.090 | 14% | 68 | 790 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -690,6 +691,33 @@ Concetti: orbite e punti fissi; costruzione a ragnatela; contrazioni e stime del
 | 16 | La decisione sulle serre di Solse | Scienza e società | Base | 35 | 1159 | 136 | Serre di Solse |
 | 17 | Le parole delle iterazioni | Glossario ragionato | Base | 25 | 1640 | 88 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 949 | 681 | base delle stazioni |
+
+## 22. Onde, frequenze e ricostruzione
+
+*In una città adattata su un pianeta caldo e un po' più grande della Terra, con aria sottile, mesa, saline, campi di dune e grandi cristalli di gesso, attorno a una stella simile al Sole che dà un giorno di quasi due giorni terrestri e due lune che producono eclissi, la colonia impara a scomporre i segnali nelle loro frequenze: campioni letti come coordinate lungo oscillazioni elementari, energie che si conservano, calcoli accelerati dividendo il problema in due, frequenze che si confondono quando si misura troppo di rado, calore che si diffonde spegnendo prima i dettagli più fini e cristalli che rivelano le loro distanze ma nascondono le fasi.* Pianeta ECHO-22, area «Matematica per le scienze». Voci: Gelsomina Rapisarda, insegnante della scuola, che davanti a ogni segnale chiede da quali oscillazioni sia composto; Arduino Tamburrini, tecnico delle comunicazioni e degli strumenti di misura della colonia; Ernestina Malvezzi, ricercatrice dell'avamposto che studia l'età degli strati delle mesa; Nevio Bortolotti, responsabile della miniera che estrae silicati per il vetro e i semiconduttori; Olindo Ceccarelli, studente che di ogni misura chiede che cosa si perda fra un campione e il successivo.
+
+Concetti: radici dell'unità e ortogonalità; trasformata discreta di Fourier; ricostruzione e identità di Parseval; traslazioni, fasi e filtri; trasformata veloce di Fourier; convoluzione e prodotto di polinomi; fasori, interferenza e battimenti; esponenziale complesso e oscillatore armonico; serie di Fourier e fenomeno di Gibbs; campionamento e aliasing; cammino casuale e diffusione; legge di Fick e bilancio di conservazione; decadimento dei modi nell'equazione del calore; nucleo gaussiano e convoluzione continua; schema esplicito e condizione di stabilità; legge di Bragg; reticolo reciproco e somme geometriche; fattore di struttura e problema delle fasi.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il termometro sul tetto del centro di controllo | Capitolo di campo | Base | 50 | 1505 | 152 | Borgo Sese |
+| 02 | Il gel delle serre di Pamar | Capitolo di campo | Applica | 50 | 1507 | 165 | Serre di Pamar |
+| 03 | I raggi X sui cristalli di Lervel | Capitolo di campo | Approfondisci | 55 | 1518 | 156 | Cristalli di Lervel |
+| 04 | Il ricevitore del faro Isver | Analogia guidata | Base | 35 | 1152 | 134 | Faro Isver |
+| 05 | Il vaglio vibrante della miniera Tenmar | Laboratorio rapido | Applica | 45 | 1152 | 117 | Miniera Tenmar |
+| 06 | Il calore nel fondo del cratere Ossa | Stima di Fermi | Applica | 40 | 1142 | 104 | Cratere Ossa |
+| 07 | Tre identità sotto il monolite Zaza | Dimostrazione | Approfondisci | 50 | 1102 | 122 | Monolite Zaza |
+| 08 | I quaderni salati dell'avamposto Arra | Errore del colono | Base | 35 | 1095 | 106 | Avamposto Arra |
+| 09 | Dal calore di Fourier ai cristalli dei Bragg | Storia di una scoperta | Base | 35 | 1132 | 127 | Campo della prima spedizione |
+| 10 | Il fotometro dell'osservatorio Lora | Biografia di uno strumento | Applica | 40 | 1117 | 117 | Osservatorio Lora |
+| 11 | La discesa della sonda Moca | Dialogo | Approfondisci | 35 | 1255 | 172 | Sonda Moca |
+| 12 | Le sonde nel suolo della stazione Raora | Lettura di dati | Applica | 40 | 1114 | 130 | Stazione meteorologica Raora |
+| 13 | Il guasto nascosto della miniera Vaora | Caso della colonia | Approfondisci | 45 | 1205 | 162 | Miniera Vaora |
+| 14 | Sei cautele fra i camini di Norton | Modello e limiti | Approfondisci | 45 | 1260 | 141 | Camini di Norton |
+| 15 | Le increspature delle barcane di Lerbe | Ponte fra discipline | Applica | 40 | 1128 | 123 | Barcane di Lerbe |
+| 16 | Un'antenna sulle serre di Islo | Scienza e società | Base | 35 | 1134 | 151 | Serre di Islo |
+| 17 | Le parole delle frequenze | Glossario ragionato | Base | 25 | 1613 | 101 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 959 | 710 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

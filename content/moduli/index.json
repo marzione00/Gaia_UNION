@@ -14534,6 +14534,632 @@
     }
    ]
   },
+  "math-p09": {
+   "indice": 21,
+   "titolo": "Onde, frequenze e ricostruzione",
+   "area": "Matematica per le scienze",
+   "pianeta": "ECHO-22",
+   "colonia": "Borgo Sese",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una città adattata su un pianeta caldo e un po' più grande della Terra, con aria sottile, mesa, saline, campi di dune e grandi cristalli di gesso, attorno a una stella simile al Sole che dà un giorno di quasi due giorni terrestri e due lune che producono eclissi, la colonia impara a scomporre i segnali nelle loro frequenze: campioni letti come coordinate lungo oscillazioni elementari, energie che si conservano, calcoli accelerati dividendo il problema in due, frequenze che si confondono quando si misura troppo di rado, calore che si diffonde spegnendo prima i dettagli più fini e cristalli che rivelano le loro distanze ma nascondono le fasi.",
+    "filo": [
+     "La colonia Borgo Sese è una città adattata: un centro di controllo da cui partono strade a raggiera, blocchi abitativi su piloni e a gradoni, serbatoi sferici, una serra industriale, un processore atmosferico e campi di pannelli solari. Il pianeta è un po' più grande della Terra, con un raggio di circa 7400 km e una massa di 1,54 volte quella terrestre, e al suolo la gravità vale 1,16 volte quella della Terra. L'aria è sottile, con una pressione di 0,11 bar, e fuori dagli edifici si respira con un respiratore; la stella, simile al Sole, è vicina, e la temperatura media al suolo raggiunge 53 gradi. Un anno dura 201 giorni terrestri, mentre il giorno è lunghissimo: 47,8 ore, quasi due giorni terrestri, con un'escursione di temperatura che penetra a lungo nel suolo. Due lune attraversano il cielo, e quando passano davanti alla stella producono eclissi; di notte compaiono le aurore. Intorno alla città si alzano mesa, si stendono saline e campi di dune, e una cavità aperta dall'erosione mostra cristalli di gesso lunghi diversi metri.",
+     "I moduli di questo pianeta insegnano a leggere un segnale attraverso le sue frequenze. Le radici dell'unità, ortogonali fra loro, fanno della trasformata discreta di Fourier un cambiamento di coordinate, che si inverte esattamente e conserva l'energia secondo l'identità di Parseval; le traslazioni cambiano soltanto le fasi, i filtri moltiplicano ogni frequenza per un proprio fattore, la trasformata veloce riorganizza i calcoli e la convoluzione diventa un prodotto, anche per moltiplicare polinomi. I fasori descrivono l'interferenza e i battimenti, l'esponenziale complesso l'oscillatore armonico, la serie di Fourier le funzioni periodiche con il fenomeno di Gibbs vicino ai salti. Il campionamento può confondere frequenze diverse. Il cammino casuale porta alla diffusione, la legge di Fick al bilancio della materia e del calore, e ogni frequenza spaziale si spegne con un proprio tempo, mentre il nucleo gaussiano descrive una macchia che si allarga e uno schema numerico richiede una condizione di stabilità. La legge di Bragg, il reticolo reciproco e il fattore di struttura, infine, collegano un cristallo alle direzioni in cui diffonde i raggi X, e mostrano quale informazione la misura delle sole intensità lascia sfuggire.",
+     "Alcuni moduli raccontano come queste idee entrarono nella scienza, da Fourier e dal calore ai Bragg e al calcolo veloce, e come un fotometro trova i periodi nella luce di una stella; altri presentano gli errori più frequenti, un ricevitore radio che illustra il calcolo di un coefficiente, un laboratorio sulle frequenze di una macchina in miniera, il calore del giorno che scende nel suolo di un cratere, la telemetria di una sonda campionata troppo di rado, le temperature registrate a due profondità da una stazione, un guasto che una miniera non riuscì a vedere, ciò che questi metodi non garantiscono, le increspature della sabbia lette come un reticolo e la ripartizione delle frequenze radio fra le comunità. Il percorso si chiude con trenta voci di glossario e con quindici problemi su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22090,
+   "autovalutazione": 2990,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p09/01-il-termometro-sul-tetto-del-centro-di-controllo.md",
+     "titolo": "Il termometro sul tetto del centro di controllo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1505,
+     "autovalutazione": 152,
+     "esercizi": 4,
+     "sezioni": [
+      "letture",
+      "radici",
+      "dft",
+      "giornata",
+      "inversa",
+      "parseval",
+      "filtri",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Borgo Sese"
+     },
+     "concetti": [
+      "radici dell'unità e ortogonalità",
+      "trasformata discreta di Fourier",
+      "ricostruzione e identità di Parseval",
+      "traslazioni, fasi e filtri"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p09/02-il-gel-delle-serre-di-pamar.md",
+     "titolo": "Il gel delle serre di Pamar",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1507,
+     "autovalutazione": 165,
+     "esercizi": 4,
+     "sezioni": [
+      "gel",
+      "cammino",
+      "fick",
+      "calore",
+      "modi",
+      "gauss",
+      "schema",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Pamar"
+     },
+     "concetti": [
+      "cammino casuale e diffusione",
+      "legge di Fick e bilancio di conservazione",
+      "decadimento dei modi nell'equazione del calore",
+      "nucleo gaussiano e convoluzione continua",
+      "schema esplicito e condizione di stabilità"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p09/03-i-raggi-x-sui-cristalli-di-lervel.md",
+     "titolo": "I raggi X sui cristalli di Lervel",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1518,
+     "autovalutazione": 156,
+     "esercizi": 4,
+     "sezioni": [
+      "cristalli",
+      "fasori",
+      "fila",
+      "bragg",
+      "reciproco",
+      "struttura",
+      "fasi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cristalli di Lervel"
+     },
+     "concetti": [
+      "fasori, interferenza e battimenti",
+      "legge di Bragg",
+      "reticolo reciproco e somme geometriche",
+      "fattore di struttura e problema delle fasi",
+      "radici dell'unità e ortogonalità",
+      "traslazioni, fasi e filtri"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p09/04-il-ricevitore-del-faro-isver.md",
+     "titolo": "Il ricevitore del faro Isver",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1152,
+     "autovalutazione": 134,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "ricevitore",
+      "fase",
+      "tempo",
+      "travestimento",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Faro Isver"
+     },
+     "concetti": [
+      "trasformata discreta di Fourier",
+      "radici dell'unità e ortogonalità",
+      "fasori, interferenza e battimenti",
+      "campionamento e aliasing"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p09/05-il-vaglio-vibrante-della-miniera-tenmar.md",
+     "titolo": "Il vaglio vibrante della miniera Tenmar",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1152,
+     "autovalutazione": 117,
+     "esercizi": 3,
+     "sezioni": [
+      "vaglio",
+      "metodo",
+      "misure",
+      "aliasing",
+      "stroboscopio",
+      "risoluzione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Miniera Tenmar"
+     },
+     "concetti": [
+      "campionamento e aliasing",
+      "trasformata discreta di Fourier",
+      "trasformata veloce di Fourier",
+      "traslazioni, fasi e filtri"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p09/06-il-calore-nel-fondo-del-cratere-ossa.md",
+     "titolo": "Il calore nel fondo del cratere Ossa",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1142,
+     "autovalutazione": 104,
+     "esercizi": 3,
+     "sezioni": [
+      "cratere",
+      "onda",
+      "stima",
+      "incertezza",
+      "impatto",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Cratere Ossa"
+     },
+     "concetti": [
+      "decadimento dei modi nell'equazione del calore",
+      "cammino casuale e diffusione",
+      "legge di Fick e bilancio di conservazione",
+      "esponenziale complesso e oscillatore armonico"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p09/07-tre-identita-sotto-il-monolite-zaza.md",
+     "titolo": "Tre identità sotto il monolite Zaza",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1102,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "inversione",
+      "convoluzione",
+      "stabilita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Monolite Zaza"
+     },
+     "concetti": [
+      "radici dell'unità e ortogonalità",
+      "ricostruzione e identità di Parseval",
+      "convoluzione e prodotto di polinomi",
+      "schema esplicito e condizione di stabilità",
+      "trasformata discreta di Fourier"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p09/08-i-quaderni-salati-dell-avamposto-arra.md",
+     "titolo": "I quaderni salati dell'avamposto Arra",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1095,
+     "autovalutazione": 106,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "bragg",
+      "avvolgimento",
+      "aliasing",
+      "diffusione",
+      "parseval",
+      "schema",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Arra"
+     },
+     "concetti": [
+      "legge di Bragg",
+      "convoluzione e prodotto di polinomi",
+      "campionamento e aliasing",
+      "cammino casuale e diffusione",
+      "ricostruzione e identità di Parseval",
+      "schema esplicito e condizione di stabilità"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p09/09-dal-calore-di-fourier-ai-cristalli-dei-bragg.md",
+     "titolo": "Dal calore di Fourier ai cristalli dei Bragg",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1132,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "fourier",
+      "gibbs",
+      "fft",
+      "fick",
+      "bragg",
+      "campionamento",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "esponenziale complesso e oscillatore armonico",
+      "serie di Fourier e fenomeno di Gibbs",
+      "trasformata veloce di Fourier",
+      "legge di Fick e bilancio di conservazione",
+      "legge di Bragg",
+      "fattore di struttura e problema delle fasi",
+      "campionamento e aliasing"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p09/10-il-fotometro-dell-osservatorio-lora.md",
+     "titolo": "Il fotometro dell'osservatorio Lora",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1117,
+     "autovalutazione": 117,
+     "esercizi": 3,
+     "sezioni": [
+      "osservatorio",
+      "fotometro",
+      "periodogramma",
+      "risoluzione",
+      "finestra",
+      "precisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Osservatorio Lora"
+     },
+     "concetti": [
+      "trasformata discreta di Fourier",
+      "campionamento e aliasing",
+      "convoluzione e prodotto di polinomi",
+      "ricostruzione e identità di Parseval",
+      "trasformata veloce di Fourier"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p09/11-la-discesa-della-sonda-moca.md",
+     "titolo": "La discesa della sonda Moca",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1255,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Sonda Moca"
+     },
+     "concetti": [
+      "campionamento e aliasing",
+      "ricostruzione e identità di Parseval",
+      "serie di Fourier e fenomeno di Gibbs",
+      "traslazioni, fasi e filtri",
+      "trasformata discreta di Fourier"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p09/12-le-sonde-nel-suolo-della-stazione-raora.md",
+     "titolo": "Le sonde nel suolo della stazione Raora",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1114,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "dati",
+      "dft",
+      "modello",
+      "stime",
+      "armoniche",
+      "media",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Stazione meteorologica Raora"
+     },
+     "concetti": [
+      "trasformata discreta di Fourier",
+      "decadimento dei modi nell'equazione del calore",
+      "traslazioni, fasi e filtri",
+      "legge di Fick e bilancio di conservazione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p09/13-il-guasto-nascosto-della-miniera-vaora.md",
+     "titolo": "Il guasto nascosto della miniera Vaora",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1205,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "sistema",
+      "analisi",
+      "scelte",
+      "dati",
+      "costi",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Miniera Vaora"
+     },
+     "concetti": [
+      "campionamento e aliasing",
+      "trasformata discreta di Fourier",
+      "trasformata veloce di Fourier",
+      "traslazioni, fasi e filtri",
+      "ricostruzione e identità di Parseval"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p09/14-sei-cautele-fra-i-camini-di-norton.md",
+     "titolo": "Sei cautele fra i camini di Norton",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1260,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "camini",
+      "gibbs",
+      "finestra",
+      "aliasing",
+      "fasi",
+      "velocita",
+      "linearita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Camini di Norton"
+     },
+     "concetti": [
+      "serie di Fourier e fenomeno di Gibbs",
+      "campionamento e aliasing",
+      "fattore di struttura e problema delle fasi",
+      "nucleo gaussiano e convoluzione continua",
+      "legge di Fick e bilancio di conservazione",
+      "decadimento dei modi nell'equazione del calore"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p09/15-le-increspature-delle-barcane-di-lerbe.md",
+     "titolo": "Le increspature delle barcane di Lerbe",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1128,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "barcane",
+      "spazio",
+      "creste",
+      "armoniche",
+      "cristalli",
+      "compressione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Barcane di Lerbe"
+     },
+     "concetti": [
+      "trasformata discreta di Fourier",
+      "reticolo reciproco e somme geometriche",
+      "ricostruzione e identità di Parseval",
+      "radici dell'unità e ortogonalità",
+      "traslazioni, fasi e filtri"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p09/16-un-antenna-sulle-serre-di-islo.md",
+     "titolo": "Un'antenna sulle serre di Islo",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1134,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "serre",
+      "banda",
+      "ripartizione",
+      "terra",
+      "musica",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Serre di Islo"
+     },
+     "concetti": [
+      "campionamento e aliasing",
+      "traslazioni, fasi e filtri",
+      "fasori, interferenza e battimenti",
+      "trasformata discreta di Fourier"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p09/17-le-parole-delle-frequenze.md",
+     "titolo": "Le parole delle frequenze",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1613,
+     "autovalutazione": 101,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "coordinate",
+      "operazioni",
+      "continue",
+      "campionamento",
+      "cristalli",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "radici dell'unità e ortogonalità",
+      "trasformata discreta di Fourier",
+      "ricostruzione e identità di Parseval",
+      "traslazioni, fasi e filtri",
+      "trasformata veloce di Fourier",
+      "convoluzione e prodotto di polinomi",
+      "fasori, interferenza e battimenti",
+      "esponenziale complesso e oscillatore armonico",
+      "serie di Fourier e fenomeno di Gibbs",
+      "campionamento e aliasing",
+      "cammino casuale e diffusione",
+      "legge di Fick e bilancio di conservazione",
+      "decadimento dei modi nell'equazione del calore",
+      "nucleo gaussiano e convoluzione continua",
+      "schema esplicito e condizione di stabilità",
+      "legge di Bragg",
+      "reticolo reciproco e somme geometriche",
+      "fattore di struttura e problema delle fasi"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p09/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 959,
+     "autovalutazione": 710,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "radici dell'unità e ortogonalità",
+      "trasformata discreta di Fourier",
+      "ricostruzione e identità di Parseval",
+      "traslazioni, fasi e filtri",
+      "trasformata veloce di Fourier",
+      "convoluzione e prodotto di polinomi",
+      "fasori, interferenza e battimenti",
+      "campionamento e aliasing",
+      "cammino casuale e diffusione",
+      "decadimento dei modi nell'equazione del calore",
+      "schema esplicito e condizione di stabilità",
+      "legge di Bragg",
+      "fattore di struttura e problema delle fasi"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",
