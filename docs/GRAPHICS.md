@@ -355,6 +355,13 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - I calcoli delle intestazioni usano le variabili dei lotti precedenti; i segnaposti più usati sono `colonia`, `Tc`, `pBar`, `gRel`, `year`, `dayH` e `a`. Nei tre pianeti con un villaggio (`math-c10`, `math-a`, `math-p01`) i moduli usano soltanto nomi individuali di fantasia e luoghi diversi dai campi stagionali e dalle rovine del popolo nativo.
 - `tests/moduli.test.mjs` controlla i cinquantanove pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi e delle costruzioni vietate dalla guida editoriale, anche con l'iniziale maiuscola.
 
+## Moduli di matematica, terzo lotto (1.90.0)
+
+- Gli otto argomenti avanzati da `math-p05` a `math-p12` hanno la loro cartella in `content/moduli/` con `carta.md` e 18 moduli ciascuna, e completano i 25 pianeti di matematica. Il codice dei moduli e della vista è quello della 1.83.0, e l'indice `content/moduli/index.json` e `docs/MODULI.md` sono rigenerati da `node scripts/moduli.mjs`.
+- Le fonti citano gli argomenti avanzati P05–P12 della dispensa con i titoli dei paragrafi usati; i problemi dei moduli finali riprendono, con dati nuovi, i problemi avanzati della dispensa. Le fonti storiche e i dati esterni, come i numeri d'onda delle molecole dal database HITRAN, sono indicati nell'intestazione di ciascun modulo.
+- I calcoli delle intestazioni usano le variabili dei lotti precedenti; i segnaposti più usati sono `colonia`, `MRel`, `gRel`, `pBar`, `Tc`, `year` e `dayH`. Nei pianeti con un villaggio i moduli usano soltanto nomi individuali di fantasia e luoghi diversi dai campi stagionali e dalle rovine del popolo nativo.
+- `tests/moduli.test.mjs` controlla i sessantasette pianeti con moduli con le stesse soglie dei pianeti pilota, compresa l'assenza di frasi ripetute fra pianeti diversi e delle costruzioni vietate dalla guida editoriale.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:
