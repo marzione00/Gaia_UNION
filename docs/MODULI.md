@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 57 pianeti hanno i loro moduli: 1026 moduli di 24 tipi, 1.267.927 parole, di cui 177.072 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 58 pianeti hanno i loro moduli: 1044 moduli di 24 tipi, 1.290.081 parole, di cui 179.944 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -23,6 +23,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 11. Geometria elementare | 18 | 16 | 6 | 22.196 | 13% | 69 | 705 |
 | 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.164 | 12% | 65 | 710 |
 | 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.150 | 13% | 65 | 710 |
+| 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.154 | 13% | 68 | 785 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -522,6 +523,33 @@ Concetti: grandezze, unità e scale; eliminazione e matrici; vettori e combinazi
 | 16 | Un ripetitore al posto del faro Liver | Scienza e società | Base | 30 | 1366 | 153 | Faro Liver |
 | 17 | Le parole delle matrici e dei vincoli | Glossario ragionato | Base | 25 | 1260 | 107 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 711 | 566 | base delle stazioni |
+
+## 16. Complessi, aritmetica e polinomi
+
+*In una colonia sigillata su un pianeta quasi privo di atmosfera, gelido e più massiccio della Terra, attorno a una stella bianco-gialla più calda del Sole, con una luna che a volte la eclissa e piogge di meteoriti che arrivano fino al suolo, la colonia impara a calcolare con i resti, a leggere i numeri complessi come rotazioni del piano e a usare i polinomi per proteggere, dividere e ricostruire informazioni.* Pianeta ECHO-16, area «Algebra ed equazioni». Voci: Smeralda Ricciotti, insegnante della scuola, che davanti a ogni calcolo chiede in quale insieme di numeri si stia lavorando; Remigio Castagnoli, tecnico che cura il ponte radio dell'avamposto e la trasmissione dei dati delle stazioni automatiche; Ottavina Bartolozzi, astronoma della colonia, che osserva le eclissi della luna e le piogge di meteoriti; Gaudenzio Spadavecchia, responsabile della miniera che estrae minerale e terre rare; Dalila Giacomazzi, studentessa che non si fida di un risultato finché non lo ha ottenuto per due strade diverse.
+
+Concetti: congruenze e classi di resti; operazioni modulo n; algoritmo di Euclide; identità di Bézout ed equazioni diofantee lineari; inversi modulari e divisori dello zero; teorema di Eulero e piccolo teorema di Fermat; ordine di un elemento e gruppi; teorema cinese del resto; potenze per quadrati successivi; RSA: correttezza e limiti; numeri complessi e piano complesso; modulo, coniugato e divisione; forma polare e prodotto come rotazione; esponenziale complesso e formula di Eulero; radici n-esime e radici dell'unità; polinomi di Chebyshev; MCD di polinomi e campi finiti; interpolazione di Lagrange; condivisione di un segreto; codici correttori di Reed–Solomon.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Gli orologi della colonia | Capitolo di campo | Base | 50 | 1629 | 102 | Rada Nemo |
+| 02 | Le stelle ruotate dell'Osservatorio Mopa | Capitolo di campo | Applica | 50 | 1540 | 97 | Osservatorio Mopa |
+| 03 | I pacchetti della Stazione Rava | Capitolo di campo | Approfondisci | 55 | 1616 | 115 | Stazione meteorologica Rava |
+| 04 | Gli ingranaggi della Miniera Oraver | Analogia guidata | Base | 35 | 1164 | 116 | Miniera Oraver |
+| 05 | Una chiave per l'Avamposto Dumar | Laboratorio rapido | Applica | 45 | 1101 | 99 | Avamposto Dumar |
+| 06 | I numeri del Faro Loca | Stima di Fermi | Applica | 40 | 1179 | 115 | Faro Loca |
+| 07 | Tre prove sulle lastre del Monolite Tergi | Dimostrazione | Approfondisci | 45 | 1113 | 143 | Monolite Tergi |
+| 08 | Il registro dell'Avamposto Toar | Errore del colono | Base | 35 | 1076 | 155 | Avamposto Toar |
+| 09 | Da Euclide alle chiavi pubbliche | Storia di una scoperta | Base | 35 | 1182 | 105 | Campo della prima spedizione |
+| 10 | Le etichette della Miniera Casol | Biografia di uno strumento | Applica | 40 | 1112 | 152 | Miniera Casol |
+| 11 | L'ultima trasmissione della Sonda Ridu | Dialogo | Approfondisci | 35 | 1044 | 129 | Sonda Ridu |
+| 12 | La luce sui banconi delle Serre di Isto II | Lettura di dati | Applica | 45 | 1251 | 127 | Serre di Isto II |
+| 13 | Il codice della Miniera Elto | Caso della colonia | Approfondisci | 45 | 1188 | 139 | Miniera Elto |
+| 14 | Sei limiti sotto l'Arco di Zasa | Modello e limiti | Approfondisci | 40 | 1172 | 131 | Arco di Zasa |
+| 15 | Le simmetrie dei cristalli di Ulter | Ponte fra discipline | Applica | 40 | 1180 | 113 | Cristalli di Ulter |
+| 16 | Il voto delle Serre di Nepa | Scienza e società | Base | 35 | 1243 | 160 | Serre di Nepa |
+| 17 | Le parole dei resti e dei polinomi | Glossario ragionato | Base | 25 | 1461 | 122 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 903 | 752 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

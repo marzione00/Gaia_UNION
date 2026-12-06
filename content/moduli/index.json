@@ -10825,6 +10825,633 @@
     }
    ]
   },
+  "math-p03": {
+   "indice": 15,
+   "titolo": "Complessi, aritmetica e polinomi",
+   "area": "Algebra ed equazioni",
+   "pianeta": "ECHO-16",
+   "colonia": "Rada Nemo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una colonia sigillata su un pianeta quasi privo di atmosfera, gelido e più massiccio della Terra, attorno a una stella bianco-gialla più calda del Sole, con una luna che a volte la eclissa e piogge di meteoriti che arrivano fino al suolo, la colonia impara a calcolare con i resti, a leggere i numeri complessi come rotazioni del piano e a usare i polinomi per proteggere, dividere e ricostruire informazioni.",
+    "filo": [
+     "La colonia Rada Nemo è un insediamento sigillato: moduli pressurizzati collegati da gallerie, perché il pianeta è quasi privo di atmosfera. La pressione al suolo vale 0,000 bar e la temperatura media −57 gradi, vicina a quella che il suolo raggiungerebbe scambiando con lo spazio soltanto radiazione. La gravità è 1,27 volte quella terrestre, e un giorno dura 21,8 ore. Una stella bianco-gialla, più calda e molto più luminosa del Sole, illumina il pianeta da 4,14 unità astronomiche, e un anno dura 2421 giorni terrestri. Attorno al pianeta gira una luna, che a volte passa davanti alla stella e la eclissa. Senza un'aria che li freni, anche i meteoroidi più piccoli arrivano al suolo, e durante le piogge di meteoriti la colonia sospende le uscite.",
+     "I moduli di questo pianeta insegnano a scegliere l'insieme di numeri adatto a un problema: le congruenze e le classi di resti, le operazioni che si possono compiere conservando soltanto il resto, l'algoritmo di Euclide e l'identità di Bézout, gli inversi modulari e i divisori dello zero, i teoremi di Eulero e di Fermat sulle potenze che ritornano all'unità, il teorema cinese del resto e le potenze calcolate per quadrati successivi, fino alla costruzione di RSA, alla prova della sua correttezza e ai suoi limiti; i numeri complessi come punti del piano, il prodotto che ruota e dilata, l'esponenziale complesso, le radici dell'unità disposte sui poligoni regolari e i polinomi di Chebyshev nascosti negli angoli multipli; l'algoritmo di Euclide fra polinomi, i campi finiti, l'interpolazione di Lagrange, la condivisione di un segreto fra più persone e i codici che correggono gli errori di trasmissione.",
+     "Alcuni moduli raccontano come l'algoritmo di Euclide, le congruenze, i numeri complessi e la crittografia a chiave pubblica entrarono nella matematica, e come un codice di controllo protegge le etichette dei campioni di una miniera; altri discutono gli errori più frequenti, gli ingranaggi di un nastro trasportatore che spiegano il teorema cinese del resto, una chiave costruita a mano per il ponte radio di un avamposto, la grandezza dei numeri che proteggono un messaggio vero, le trasmissioni incomplete di una sonda caduta, le misure di una serra interpolate con un polinomio, un codice d'accesso diviso fra cinque persone, ciò che questi strumenti non garantiscono, le simmetrie permesse ai cristalli e un voto contato senza leggere le schede. In fondo al percorso si trovano un glossario di trenta voci e quindici problemi ordinati su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22154,
+   "autovalutazione": 2872,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p03/01-gli-orologi-della-colonia.md",
+     "titolo": "Gli orologi della colonia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1629,
+     "autovalutazione": 102,
+     "esercizi": 3,
+     "sezioni": [
+      "orologio",
+      "operazioni",
+      "euclide",
+      "bezout",
+      "inversi",
+      "potenze",
+      "cinese",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Rada Nemo"
+     },
+     "concetti": [
+      "congruenze e classi di resti",
+      "operazioni modulo n",
+      "algoritmo di Euclide",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "inversi modulari e divisori dello zero",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "teorema cinese del resto"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p03/02-le-stelle-ruotate-dell-osservatorio-mopa.md",
+     "titolo": "Le stelle ruotate dell'Osservatorio Mopa",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1540,
+     "autovalutazione": 97,
+     "esercizi": 3,
+     "sezioni": [
+      "archivio",
+      "coordinate",
+      "trasformazione",
+      "prodotto",
+      "composizione",
+      "esponenziale",
+      "radici",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Osservatorio Mopa"
+     },
+     "concetti": [
+      "numeri complessi e piano complesso",
+      "modulo, coniugato e divisione",
+      "forma polare e prodotto come rotazione",
+      "esponenziale complesso e formula di Eulero",
+      "radici n-esime e radici dell'unità"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p03/03-i-pacchetti-della-stazione-rava.md",
+     "titolo": "I pacchetti della Stazione Rava",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1616,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "euclide",
+      "lagrange",
+      "famiglie",
+      "finito",
+      "segreto",
+      "correzione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Stazione meteorologica Rava"
+     },
+     "concetti": [
+      "MCD di polinomi e campi finiti",
+      "interpolazione di Lagrange",
+      "condivisione di un segreto",
+      "codici correttori di Reed–Solomon",
+      "inversi modulari e divisori dello zero"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p03/04-gli-ingranaggi-della-miniera-oraver.md",
+     "titolo": "Gli ingranaggi della Miniera Oraver",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1164,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "tamburi",
+      "resti",
+      "ruote",
+      "evitano",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Oraver"
+     },
+     "concetti": [
+      "congruenze e classi di resti",
+      "algoritmo di Euclide",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "teorema cinese del resto"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p03/05-una-chiave-per-l-avamposto-dumar.md",
+     "titolo": "Una chiave per l'Avamposto Dumar",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1101,
+     "autovalutazione": 99,
+     "esercizi": 3,
+     "sezioni": [
+      "ponte",
+      "chiave",
+      "codifica",
+      "cifrare",
+      "decifrare",
+      "risposta",
+      "fisso",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Dumar"
+     },
+     "concetti": [
+      "RSA: correttezza e limiti",
+      "potenze per quadrati successivi",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "teorema cinese del resto",
+      "operazioni modulo n"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p03/06-i-numeri-del-faro-loca.md",
+     "titolo": "I numeri del Faro Loca",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1179,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "quanti",
+      "forza",
+      "uso",
+      "distanza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Faro Loca"
+     },
+     "concetti": [
+      "RSA: correttezza e limiti",
+      "potenze per quadrati successivi",
+      "algoritmo di Euclide",
+      "teorema di Eulero e piccolo teorema di Fermat"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p03/07-tre-prove-sulle-lastre-del-monolite-tergi.md",
+     "titolo": "Tre prove sulle lastre del Monolite Tergi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1113,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "lastre",
+      "eulero",
+      "rsa",
+      "segreto",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Monolite Tergi"
+     },
+     "concetti": [
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "RSA: correttezza e limiti",
+      "teorema cinese del resto",
+      "condivisione di un segreto",
+      "ordine di un elemento e gruppi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p03/08-il-registro-dell-avamposto-toar.md",
+     "titolo": "Il registro dell'Avamposto Toar",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1076,
+     "autovalutazione": 155,
+     "esercizi": 4,
+     "sezioni": [
+      "registro",
+      "divisione",
+      "cancellazione",
+      "fermat",
+      "segno",
+      "radici",
+      "blocchi",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Avamposto Toar"
+     },
+     "concetti": [
+      "inversi modulari e divisori dello zero",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "numeri complessi e piano complesso",
+      "radici n-esime e radici dell'unità",
+      "RSA: correttezza e limiti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p03/09-da-euclide-alle-chiavi-pubbliche.md",
+     "titolo": "Da Euclide alle chiavi pubbliche",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1182,
+     "autovalutazione": 105,
+     "esercizi": 4,
+     "sezioni": [
+      "campo",
+      "euclide",
+      "sunzi",
+      "fermat",
+      "bombelli",
+      "novecento",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "algoritmo di Euclide",
+      "teorema cinese del resto",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "congruenze e classi di resti",
+      "numeri complessi e piano complesso",
+      "RSA: correttezza e limiti",
+      "codici correttori di Reed–Solomon"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p03/10-le-etichette-della-miniera-casol.md",
+     "titolo": "Le etichette della Miniera Casol",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1112,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "codici",
+      "calcolo",
+      "singolo",
+      "scambi",
+      "dieci",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Miniera Casol"
+     },
+     "concetti": [
+      "operazioni modulo n",
+      "inversi modulari e divisori dello zero",
+      "congruenze e classi di resti",
+      "codici correttori di Reed–Solomon"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p03/11-l-ultima-trasmissione-della-sonda-ridu.md",
+     "titolo": "L'ultima trasmissione della Sonda Ridu",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1044,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Sonda Ridu"
+     },
+     "concetti": [
+      "codici correttori di Reed–Solomon",
+      "interpolazione di Lagrange",
+      "MCD di polinomi e campi finiti",
+      "condivisione di un segreto"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p03/12-la-luce-sui-banconi-delle-serre-di-isto-ii.md",
+     "titolo": "La luce sui banconi delle Serre di Isto II",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1251,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "lampade",
+      "interpolazione",
+      "chebyshev",
+      "incertezza",
+      "polinomi",
+      "modello",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Serre di Isto II"
+     },
+     "concetti": [
+      "interpolazione di Lagrange",
+      "polinomi di Chebyshev",
+      "forma polare e prodotto come rotazione",
+      "radici n-esime e radici dell'unità"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p03/13-il-codice-della-miniera-elto.md",
+     "titolo": "Il codice della Miniera Elto",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1188,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "impianti",
+      "campo",
+      "rischi",
+      "lettura",
+      "falsa",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Miniera Elto"
+     },
+     "concetti": [
+      "condivisione di un segreto",
+      "interpolazione di Lagrange",
+      "codici correttori di Reed–Solomon",
+      "MCD di polinomi e campi finiti"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p03/14-sei-limiti-sotto-l-arco-di-zasa.md",
+     "titolo": "Sei limiti sotto l'Arco di Zasa",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1172,
+     "autovalutazione": 131,
+     "esercizi": 4,
+     "sezioni": [
+      "arco",
+      "deterministico",
+      "malleabile",
+      "fattore",
+      "eulero",
+      "correzione",
+      "quantistico",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arco di Zasa"
+     },
+     "concetti": [
+      "RSA: correttezza e limiti",
+      "codici correttori di Reed–Solomon",
+      "algoritmo di Euclide",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "condivisione di un segreto"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p03/15-le-simmetrie-dei-cristalli-di-ulter.md",
+     "titolo": "Le simmetrie dei cristalli di Ulter",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1180,
+     "autovalutazione": 113,
+     "esercizi": 3,
+     "sezioni": [
+      "cristalli",
+      "reticolo",
+      "restrizione",
+      "traccia",
+      "gesso",
+      "quasicristalli",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Cristalli di Ulter"
+     },
+     "concetti": [
+      "radici n-esime e radici dell'unità",
+      "forma polare e prodotto come rotazione",
+      "numeri complessi e piano complesso",
+      "modulo, coniugato e divisione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p03/16-il-voto-delle-serre-di-nepa.md",
+     "titolo": "Il voto delle Serre di Nepa",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1243,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "decisione",
+      "pezzi",
+      "somme",
+      "segreto",
+      "assente",
+      "fiducia",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Serre di Nepa"
+     },
+     "concetti": [
+      "operazioni modulo n",
+      "condivisione di un segreto",
+      "congruenze e classi di resti",
+      "teorema cinese del resto"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p03/17-le-parole-dei-resti-e-dei-polinomi.md",
+     "titolo": "Le parole dei resti e dei polinomi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1461,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "resti",
+      "potenze",
+      "chiavi",
+      "complessi",
+      "polinomi",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "congruenze e classi di resti",
+      "operazioni modulo n",
+      "algoritmo di Euclide",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "inversi modulari e divisori dello zero",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "ordine di un elemento e gruppi",
+      "teorema cinese del resto",
+      "potenze per quadrati successivi",
+      "RSA: correttezza e limiti",
+      "numeri complessi e piano complesso",
+      "modulo, coniugato e divisione",
+      "forma polare e prodotto come rotazione",
+      "esponenziale complesso e formula di Eulero",
+      "radici n-esime e radici dell'unità",
+      "polinomi di Chebyshev",
+      "MCD di polinomi e campi finiti",
+      "interpolazione di Lagrange",
+      "condivisione di un segreto",
+      "codici correttori di Reed–Solomon"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p03/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 903,
+     "autovalutazione": 752,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "congruenze e classi di resti",
+      "algoritmo di Euclide",
+      "identità di Bézout ed equazioni diofantee lineari",
+      "inversi modulari e divisori dello zero",
+      "teorema di Eulero e piccolo teorema di Fermat",
+      "ordine di un elemento e gruppi",
+      "teorema cinese del resto",
+      "potenze per quadrati successivi",
+      "RSA: correttezza e limiti",
+      "modulo, coniugato e divisione",
+      "radici n-esime e radici dell'unità",
+      "polinomi di Chebyshev",
+      "interpolazione di Lagrange",
+      "condivisione di un segreto",
+      "codici correttori di Reed–Solomon"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",
