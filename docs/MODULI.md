@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 56 pianeti hanno i loro moduli: 1008 moduli di 24 tipi, 1.245.777 parole, di cui 174.259 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 57 pianeti hanno i loro moduli: 1026 moduli di 24 tipi, 1.267.927 parole, di cui 177.072 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -22,6 +22,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 10. Combinatoria, probabilità e statistica | 18 | 16 | 6 | 22.156 | 14% | 68 | 705 |
 | 11. Geometria elementare | 18 | 16 | 6 | 22.196 | 13% | 69 | 705 |
 | 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.164 | 12% | 65 | 710 |
+| 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.150 | 13% | 65 | 710 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -494,6 +495,33 @@ Concetti: algebra booleana; sommatore binario; controllo esaustivo su un dominio
 | 16 | Lo spoglio delle serre di Liora | Scienza e società | Base | 30 | 1097 | 133 | Serre di Liora |
 | 17 | Le parole del ragionamento | Glossario ragionato | Base | 25 | 1420 | 100 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 869 | 711 | base delle stazioni |
+
+## 15. Vettori, matrici, dati e vincoli
+
+*In una colonia sigillata su un pianeta gelido, con un'aria sottilissima, campi di ghiaccio azzurro, geyser freddi e aurore in un cielo senza lune, attorno a una stella gialla poco più calda del Sole, la colonia impara a trattare insieme molte grandezze: sistemi e trasformazioni, vincoli e regioni di scelte possibili, dati che non stanno su una retta e decisioni che devono resistere all'incertezza.* Pianeta ECHO-15, area «Geometria e trasformazioni». Voci: Romilda Ferracuti, insegnante della scuola, che a ogni tabella di numeri chiede quale trasformazione la produca; Lamberto Lucchesini, tecnico che cura le camere, gli strumenti di misura e il loro archivio; Brunella Zanardelli, ricercatrice dell'avamposto che raccoglie le meteoriti scoperte dal vento sul ghiaccio azzurro; Agenore Mancinelli, responsabile della miniera che estrae ghiaccio d'acqua; Fosca Benvenuti, studentessa che davanti a ogni numero chiede in quale unità sia scritto.
+
+Concetti: grandezze, unità e scale; eliminazione e matrici; vettori e combinazioni lineari; basi e indipendenza lineare; determinante come fattore di area; trasformazioni lineari del piano; nucleo e insieme delle soluzioni; rango; autovettori e autovalori; ricorrenze lineari; regioni ammissibili e convessità; programmazione lineare e certificati; disuguaglianza fra media aritmetica e media geometrica; norme e distanze; mediana e media come scelte ottime; minimi quadrati e proiezione ortogonale; decomposizione ai valori singolari; componenti principali; aritmetica degli intervalli e scelte robuste.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Tre soluzioni per una vasca | Capitolo di campo | Base | 45 | 1527 | 164 | Nuova Ismar |
+| 02 | Le scelte delle serre di Ismo | Capitolo di campo | Applica | 50 | 1510 | 152 | Serre di Ismo |
+| 03 | Gli strati delle immagini dell'osservatorio Solmo | Capitolo di campo | Approfondisci | 50 | 1514 | 129 | Osservatorio Solmo |
+| 04 | Le ombre dei penitenti di Tergi | Analogia guidata | Base | 30 | 1282 | 137 | Penitenti di Tergi |
+| 05 | Le meteoriti dell'avamposto Mori | Laboratorio rapido | Applica | 40 | 1268 | 144 | Avamposto Mori |
+| 06 | La massa dei seracchi di Tervel | Stima di Fermi | Applica | 35 | 1208 | 119 | Seracchi di Tervel |
+| 07 | Tre prove ai piedi del monolite Velgi | Dimostrazione | Approfondisci | 40 | 1171 | 137 | Monolite Velgi |
+| 08 | I calcoli dell'avamposto Vali | Errore del colono | Base | 30 | 1269 | 83 | Avamposto Vali |
+| 09 | Dalle bacchette di calcolo a Cerere | Storia di una scoperta | Base | 30 | 1221 | 133 | Campo della prima spedizione |
+| 10 | La camera della stazione Marlo | Biografia di uno strumento | Applica | 35 | 1088 | 109 | Stazione meteorologica Marlo |
+| 11 | L'energia della stazione Dulo | Dialogo | Approfondisci | 35 | 1109 | 128 | Stazione meteorologica Dulo |
+| 12 | La scia del relitto Caora | Lettura di dati | Applica | 35 | 1029 | 144 | Relitto Caora |
+| 13 | L'acqua della miniera Marora | Caso della colonia | Approfondisci | 40 | 1227 | 136 | Miniera Marora |
+| 14 | Sei limiti davanti ai ragni di Micor | Modello e limiti | Approfondisci | 35 | 1251 | 129 | Ragni di Micor |
+| 15 | Il reticolo dei cristalli di Corbe | Ponte fra discipline | Applica | 35 | 1139 | 143 | Cristalli di Corbe |
+| 16 | Un ripetitore al posto del faro Liver | Scienza e società | Base | 30 | 1366 | 153 | Faro Liver |
+| 17 | Le parole delle matrici e dei vincoli | Glossario ragionato | Base | 25 | 1260 | 107 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 711 | 566 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

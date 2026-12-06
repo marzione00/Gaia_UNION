@@ -10197,6 +10197,634 @@
     }
    ]
   },
+  "math-p02": {
+   "indice": 14,
+   "titolo": "Vettori, matrici, dati e vincoli",
+   "area": "Geometria e trasformazioni",
+   "pianeta": "ECHO-15",
+   "colonia": "Nuova Ismar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una colonia sigillata su un pianeta gelido, con un'aria sottilissima, campi di ghiaccio azzurro, geyser freddi e aurore in un cielo senza lune, attorno a una stella gialla poco più calda del Sole, la colonia impara a trattare insieme molte grandezze: sistemi e trasformazioni, vincoli e regioni di scelte possibili, dati che non stanno su una retta e decisioni che devono resistere all'incertezza.",
+    "filo": [
+     "La colonia Nuova Ismar è un insediamento sigillato: moduli pressurizzati collegati da gallerie, perché all'esterno l'aria ha una pressione di appena 0,017 bar e una temperatura media di −39 gradi. La gravità vale 1,05 volte quella terrestre, e un giorno dura 20,5 ore. Una stella gialla, di poco più calda e luminosa del Sole, illumina il pianeta da 1,23 unità astronomiche, e un anno dura 486 giorni terrestri. Il cielo è privo di lune; di notte lo attraversano le aurore, e in alcune valli i geyser freddi lanciano getti di vapore e cristalli di ghiaccio. Il vento scopre lastre di ghiaccio azzurro, dove si raccolgono meteoriti cadute da tempi lunghissimi.",
+     "I moduli di questo pianeta insegnano a trattare più grandezze insieme: le unità e le scale con cui si confrontano, i vettori, le combinazioni lineari, le basi e l'eliminazione, il determinante come fattore con cui una trasformazione moltiplica le aree, il nucleo e il rango che descrivono la forma dell'insieme delle soluzioni, gli autovettori che una trasformazione conserva e le ricorrenze che crescono lungo di essi; le regioni di scelte ammesse e la loro convessità, la programmazione lineare con i certificati che ne dimostrano l'ottimo, la disuguaglianza fra le medie, le norme, la mediana e la media come scelte ottime per criteri diversi; i minimi quadrati come proiezione, la decomposizione ai valori singolari che ordina gli strati di un'immagine, le componenti principali di una nuvola di dati, e i calcoli con intervalli che proteggono una decisione dall'incertezza.",
+     "Alcuni moduli raccontano come l'eliminazione, i minimi quadrati, la programmazione lineare e le componenti principali entrarono nella matematica, e come una camera del cielo corregge i colori con una matrice; altri discutono gli errori più frequenti, le ombre che i penitenti di ghiaccio proiettano sul suolo, la densità delle meteoriti misurata con una bilancia, la massa incerta di un seracco, la scia di detriti di un corriere precipitato, l'acqua da miscelare con limiti di qualità, ciò che i modelli lineari non sanno descrivere, il reticolo dei cristalli di gesso e il luogo dove installare un nuovo ripetitore radio. Il percorso si chiude con un glossario di trenta voci e quindici problemi su tre livelli."
+    ]
+   },
+   "parole": 22150,
+   "autovalutazione": 2813,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p02/01-tre-soluzioni-per-una-vasca.md",
+     "titolo": "Tre soluzioni per una vasca",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1527,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "ricetta",
+      "sistema",
+      "eliminazione",
+      "determinante",
+      "basi",
+      "nucleo",
+      "rango",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nuova Ismar"
+     },
+     "concetti": [
+      "grandezze, unità e scale",
+      "eliminazione e matrici",
+      "vettori e combinazioni lineari",
+      "basi e indipendenza lineare",
+      "determinante come fattore di area",
+      "nucleo e insieme delle soluzioni",
+      "rango"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p02/02-le-scelte-delle-serre-di-ismo.md",
+     "titolo": "Le scelte delle serre di Ismo",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1510,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "piano",
+      "regione",
+      "convessita",
+      "ottimo",
+      "aiuola",
+      "norme",
+      "mediana",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Serre di Ismo"
+     },
+     "concetti": [
+      "regioni ammissibili e convessità",
+      "programmazione lineare e certificati",
+      "disuguaglianza fra media aritmetica e media geometrica",
+      "norme e distanze",
+      "mediana e media come scelte ottime",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p02/03-gli-strati-delle-immagini-dell-osservatorio-solmo.md",
+     "titolo": "Gli strati delle immagini dell'osservatorio Solmo",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1514,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "archivio",
+      "autovettori",
+      "ricorrenza",
+      "simmetrica",
+      "strati",
+      "componenti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Solmo"
+     },
+     "concetti": [
+      "autovettori e autovalori",
+      "ricorrenze lineari",
+      "decomposizione ai valori singolari",
+      "componenti principali",
+      "basi e indipendenza lineare",
+      "norme e distanze"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p02/04-le-ombre-dei-penitenti-di-tergi.md",
+     "titolo": "Le ombre dei penitenti di Tergi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1282,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "lame",
+      "ombra",
+      "nucleo",
+      "perpendicolare",
+      "idempotenza",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Penitenti di Tergi"
+     },
+     "concetti": [
+      "trasformazioni lineari del piano",
+      "nucleo e insieme delle soluzioni",
+      "minimi quadrati e proiezione ortogonale",
+      "vettori e combinazioni lineari"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p02/05-le-meteoriti-dell-avamposto-mori.md",
+     "titolo": "Le meteoriti dell'avamposto Mori",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1268,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "ghiaccio",
+      "misure",
+      "retta",
+      "scarti",
+      "mediana",
+      "pesi",
+      "precisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Avamposto Mori"
+     },
+     "concetti": [
+      "minimi quadrati e proiezione ortogonale",
+      "mediana e media come scelte ottime",
+      "grandezze, unità e scale",
+      "norme e distanze"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p02/06-la-massa-dei-seracchi-di-tervel.md",
+     "titolo": "La massa dei seracchi di Tervel",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1208,
+     "autovalutazione": 119,
+     "esercizi": 3,
+     "sezioni": [
+      "torri",
+      "intervalli",
+      "regole",
+      "dipendenza",
+      "sicurezza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Seracchi di Tervel"
+     },
+     "concetti": [
+      "aritmetica degli intervalli e scelte robuste",
+      "grandezze, unità e scale",
+      "disuguaglianza fra media aritmetica e media geometrica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p02/07-tre-prove-ai-piedi-del-monolite-velgi.md",
+     "titolo": "Tre prove ai piedi del monolite Velgi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1171,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "misure",
+      "proiezione",
+      "mediana",
+      "certificato",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolite Velgi"
+     },
+     "concetti": [
+      "minimi quadrati e proiezione ortogonale",
+      "mediana e media come scelte ottime",
+      "programmazione lineare e certificati",
+      "regioni ammissibili e convessità",
+      "norme e distanze"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p02/08-i-calcoli-dell-avamposto-vali.md",
+     "titolo": "I calcoli dell'avamposto Vali",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1269,
+     "autovalutazione": 83,
+     "esercizi": 3,
+     "sezioni": [
+      "analisi",
+      "unita",
+      "singolare",
+      "arrotondamento",
+      "robusto",
+      "retta",
+      "dipendenza",
+      "origine",
+      "firma",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Vali"
+     },
+     "concetti": [
+      "grandezze, unità e scale",
+      "determinante come fattore di area",
+      "nucleo e insieme delle soluzioni",
+      "programmazione lineare e certificati",
+      "aritmetica degli intervalli e scelte robuste",
+      "minimi quadrati e proiezione ortogonale"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p02/09-dalle-bacchette-di-calcolo-a-cerere.md",
+     "titolo": "Dalle bacchette di calcolo a Cerere",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1221,
+     "autovalutazione": 133,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "fangcheng",
+      "cerere",
+      "kantorovich",
+      "nome",
+      "pearson",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "eliminazione e matrici",
+      "minimi quadrati e proiezione ortogonale",
+      "programmazione lineare e certificati",
+      "componenti principali",
+      "decomposizione ai valori singolari"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p02/10-la-camera-della-stazione-marlo.md",
+     "titolo": "La camera della stazione Marlo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1088,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "camera",
+      "colonne",
+      "inversa",
+      "rumore",
+      "tre",
+      "taratura",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Stazione meteorologica Marlo"
+     },
+     "concetti": [
+      "trasformazioni lineari del piano",
+      "determinante come fattore di area",
+      "vettori e combinazioni lineari",
+      "minimi quadrati e proiezione ortogonale",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p02/11-l-energia-della-stazione-dulo.md",
+     "titolo": "L'energia della stazione Dulo",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1109,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Stazione meteorologica Dulo"
+     },
+     "concetti": [
+      "aritmetica degli intervalli e scelte robuste",
+      "programmazione lineare e certificati",
+      "regioni ammissibili e convessità",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p02/12-la-scia-del-relitto-caora.md",
+     "titolo": "La scia del relitto Caora",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1029,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "corriere",
+      "dati",
+      "direzione",
+      "proiezione",
+      "unita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Relitto Caora"
+     },
+     "concetti": [
+      "componenti principali",
+      "autovettori e autovalori",
+      "grandezze, unità e scale",
+      "minimi quadrati e proiezione ortogonale",
+      "norme e distanze"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p02/13-l-acqua-della-miniera-marora.md",
+     "titolo": "L'acqua della miniera Marora",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1227,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "caso",
+      "vincoli",
+      "ottimo",
+      "incertezza",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Marora"
+     },
+     "concetti": [
+      "programmazione lineare e certificati",
+      "regioni ammissibili e convessità",
+      "aritmetica degli intervalli e scelte robuste",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p02/14-sei-limiti-davanti-ai-ragni-di-micor.md",
+     "titolo": "Sei limiti davanti ai ragni di Micor",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1251,
+     "autovalutazione": 129,
+     "esercizi": 3,
+     "sezioni": [
+      "ragni",
+      "soglia",
+      "anomalo",
+      "singolare",
+      "stella",
+      "interi",
+      "intervalli",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Ragni di Micor"
+     },
+     "concetti": [
+      "minimi quadrati e proiezione ortogonale",
+      "determinante come fattore di area",
+      "componenti principali",
+      "programmazione lineare e certificati",
+      "aritmetica degli intervalli e scelte robuste",
+      "mediana e media come scelte ottime"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p02/15-il-reticolo-dei-cristalli-di-corbe.md",
+     "titolo": "Il reticolo dei cristalli di Corbe",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1139,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "prismi",
+      "reticolo",
+      "cella",
+      "taglio",
+      "basi",
+      "facce",
+      "densita",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Cristalli di Corbe"
+     },
+     "concetti": [
+      "vettori e combinazioni lineari",
+      "basi e indipendenza lineare",
+      "determinante come fattore di area",
+      "trasformazioni lineari del piano",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p02/16-un-ripetitore-al-posto-del-faro-liver.md",
+     "titolo": "Un ripetitore al posto del faro Liver",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1366,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "luoghi",
+      "criteri",
+      "portata",
+      "sensibilita",
+      "chi",
+      "decisione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Faro Liver"
+     },
+     "concetti": [
+      "mediana e media come scelte ottime",
+      "norme e distanze",
+      "regioni ammissibili e convessità",
+      "grandezze, unità e scale"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p02/17-le-parole-delle-matrici-e-dei-vincoli.md",
+     "titolo": "Le parole delle matrici e dei vincoli",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1260,
+     "autovalutazione": 107,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "vettori",
+      "sistemi",
+      "direzioni",
+      "vincoli",
+      "errori",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "grandezze, unità e scale",
+      "vettori e combinazioni lineari",
+      "basi e indipendenza lineare",
+      "eliminazione e matrici",
+      "determinante come fattore di area",
+      "nucleo e insieme delle soluzioni",
+      "rango",
+      "autovettori e autovalori",
+      "decomposizione ai valori singolari",
+      "componenti principali",
+      "regioni ammissibili e convessità",
+      "programmazione lineare e certificati",
+      "norme e distanze",
+      "mediana e media come scelte ottime",
+      "minimi quadrati e proiezione ortogonale",
+      "aritmetica degli intervalli e scelte robuste"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p02/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 711,
+     "autovalutazione": 566,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "eliminazione e matrici",
+      "determinante come fattore di area",
+      "nucleo e insieme delle soluzioni",
+      "rango",
+      "autovettori e autovalori",
+      "regioni ammissibili e convessità",
+      "programmazione lineare e certificati",
+      "disuguaglianza fra media aritmetica e media geometrica",
+      "norme e distanze",
+      "mediana e media come scelte ottime",
+      "minimi quadrati e proiezione ortogonale",
+      "decomposizione ai valori singolari",
+      "componenti principali",
+      "aritmetica degli intervalli e scelte robuste"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",
