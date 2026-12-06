@@ -1,8 +1,9 @@
-/** Builds the index of the teaching modules of the planets (1.82.0), content/moduli/index.json, and the list
+/** Builds the index of the teaching modules of the planets (1.82.0), content/moduli/index.json, the subtitles for
+ * the search of the library of the modules (1.91.0), content/moduli/ricerca.json, and the list
  * docs/MODULI.md from the files of content/moduli/<unit>/: the editorial card of each planet (carta.md) and its
  * modules. Every module is read with the numbers of its planet, its sections are counted as the reader shows
  * them and its place in the zone is chosen by anchorModules (src/moduli/moduli.js). Usage:
- *   node scripts/moduli.mjs        writes both files
+ *   node scripts/moduli.mjs        writes the three files
  *   node scripts/moduli.mjs --check   exits with an error if they differ from the files on disk
  * tests/moduli.test.mjs checks the modules and that both files match the code. */
 import fs from 'node:fs';
@@ -51,6 +52,13 @@ export function moduleIndex(planets = allModules()) {
     };
     return JSON.stringify({ schemaVersion: 1, nota: 'Generato da node scripts/moduli.mjs a partire da content/moduli/: non modificare a mano.', pianeti }, null, 1) + '\n';
 }
+/** content/moduli/ricerca.json (1.91.0): the subtitle of every module, «unit/mNN», which the search of the library
+ * reads together with the titles and concepts of the index; fetched only when the library is opened. */
+export function moduleSearch(planets = allModules()) {
+    const sottotitoli = {};
+    for (const P of planets) for (const m of P.modules) sottotitoli[P.unit + '/' + m.id] = m.subtitle;
+    return JSON.stringify({ schemaVersion: 1, nota: 'Generato da node scripts/moduli.mjs: sottotitoli dei moduli per la ricerca della biblioteca.', sottotitoli }) + '\n';
+}
 const pct = x => Math.round(x * 100) + '%', it = n => n.toLocaleString('it-IT');
 /** docs/MODULI.md: the modules of every planet, with kinds, levels, words and places. */
 export function modulesDoc(planets = allModules()) {
@@ -67,7 +75,7 @@ export function modulesDoc(planets = allModules()) {
     return lines.join('\n') + '\n';
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    const planets = allModules(), files = [['content/moduli/index.json', moduleIndex(planets)], ['docs/MODULI.md', modulesDoc(planets)]];
+    const planets = allModules(), files = [['content/moduli/index.json', moduleIndex(planets)], ['content/moduli/ricerca.json', moduleSearch(planets)], ['docs/MODULI.md', modulesDoc(planets)]];
     if (process.argv.includes('--check')) { const bad = files.filter(([p, s]) => !fs.existsSync(new URL(p, root)) || read(p) !== s).map(([p]) => p); if (bad.length) { console.error('Da rigenerare: ' + bad.join(', ')); process.exit(1); } console.log('Moduli aggiornati.'); }
     else { for (const [p, s] of files) fs.writeFileSync(new URL(p, root), s); console.log(`${planets.length} pianeti, ${planets.reduce((a, P) => a + P.modules.length, 0)} moduli`); }
 }

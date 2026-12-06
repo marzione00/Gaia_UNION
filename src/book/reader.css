@@ -136,3 +136,36 @@
 .libro button[data-azione="risolto"][aria-pressed="true"]{background:#9fe0bf;color:#08111f;border-color:#9fe0bf}
 .libro button[disabled]{opacity:.55;cursor:default}
 @media print{.libro-risolto-riga,.libro-nota-spedizioni,.libro-spedizioni{display:none}}
+/* Library of the modules (1.91.0): tabs, search, filters, paths and progress; links of a module to other planets;
+ * the button «Da rivedere» of the exercises. */
+.biblioteca-schede{display:flex;gap:8px;margin:0 0 22px;border-bottom:1px solid #273754;padding-bottom:12px;flex-wrap:wrap}
+.libro .biblioteca-schede button[aria-selected="true"]{background:#24406a;border-color:#8ab8ff}
+.biblioteca-cerca{margin:0 0 12px}
+.biblioteca-campo{display:grid;gap:5px;font:600 12px/1.3 Inter,system-ui,sans-serif;color:#9aa6ba;letter-spacing:.03em}
+.biblioteca-campo input,.biblioteca-campo select{font:400 15px/1.3 Inter,system-ui,sans-serif;color:#eef2f8;background:#0d1526;border:1px solid #273754;border-radius:9px;padding:9px 11px;min-width:0;width:100%}
+.biblioteca-campo input:focus-visible,.biblioteca-campo select:focus-visible{outline:2px solid #9fe0bf;outline-offset:2px}
+.biblioteca-testo input{font-size:17px;padding:11px 13px}
+.biblioteca-selezioni{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.biblioteca-conteggio{font:600 13px/1.4 Inter,system-ui,sans-serif;color:#9fe0bf;margin:18px 0 10px}
+.biblioteca-altri{margin:14px 0}
+.biblioteca-nota{font:14px/1.5 Inter,system-ui,sans-serif;color:#aeb9cb}
+.biblioteca-dati{font:13px/1.5 Inter,system-ui,sans-serif;color:#8592a8;margin:0 0 6px}
+.biblioteca-percorso{border:1px solid #273754;border-radius:12px;padding:6px 18px 18px;margin:18px 0;background:rgba(13,21,38,.6)}
+.libro .biblioteca-percorso h2{margin:18px 0 6px;font-size:23px}
+.biblioteca-percorso>p{font:16px/1.55 Georgia,'Iowan Old Style',serif;color:#d6deea}
+.libro .biblioteca-azione{background:#24406a;border-color:#8ab8ff;margin:4px 0 14px}
+.biblioteca-tappe{counter-reset:tappa}
+.biblioteca-tappa[data-stato="letto"] .moduli-titolo::after,.moduli-voce[data-stato="letto"] .moduli-titolo::after{content:" ✓";color:#9fe0bf}
+.libro .biblioteca-sezione h2{font-size:22px;margin:34px 0 12px}
+.biblioteca-discipline li{display:grid;gap:4px;padding:10px 14px;background:#111b2d;border-radius:9px}
+.biblioteca-barra{display:flex;height:6px}
+.biblioteca-barra span{display:block;height:100%;background:#9fe0bf}
+.biblioteca-barra .biblioteca-iniziati{background:#5d7fae}
+.moduli-collegati{margin:46px 0 10px;padding-top:6px;border-top:1px solid #273754}
+.libro .moduli-collegati h2{font-size:22px;margin:24px 0 6px}
+.moduli-collegati-nota{font:14px/1.5 Inter,system-ui,sans-serif;color:#aeb9cb;margin:0 0 12px}
+.libro .moduli-collegati a.moduli-apri{text-decoration:none;border:1px solid #273754;border-radius:9px}
+.libro .moduli-collegati a.moduli-apri:hover{background:#18243a}
+.libro button[data-azione="rivedere"][aria-pressed="true"]{background:#ffd27a;color:#08111f;border-color:#ffd27a}
+@media (max-width:849px){.biblioteca-selezioni{grid-template-columns:1fr 1fr}.biblioteca-percorso{padding:4px 12px 14px}}
+@media print{.moduli-collegati{display:none}}

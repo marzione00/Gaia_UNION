@@ -8,7 +8,7 @@ import { BIOME } from './worlds/biomes.js';
 /** Kinds of weather of the zone (1.79.0), as in src/worlds/weather.js. */
 const WEATHER = ['sereno', 'nuvoloso', 'pioggia', 'neve', 'nebbia', 'polvere', 'cenere'];
 export const STORE_KEY = 'gaia.beyond-knowledge.v1';
-export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
+export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], moduli: { recenti: [], rivedere: [] }, preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
 /** Exploration diary: per planet index, the registered species (s0, s1…), places (l0, l1…), the
  * instruments whose measurements are in the log (m), the biomes crossed (b), the sites (r) and the rare places (n)
  * registered, those the scanner has detected (k), and the landings of the ship (t). Planet indices run up to
@@ -76,7 +76,18 @@ export function cleanState(value) {
     o.explore = cleanExplore(value.explore);
     // Exercises of the book marked as solved, «unit#exercise» (src/navigation/expeditions.js).
     o.solved = cleanSolved(value.solved);
+    // The library of the modules (1.91.0): the modules opened last and the exercises marked «da rivedere».
+    o.moduli = cleanModuleLog(value.moduli);
     return o;
+}
+/** Records of the library of the modules (1.91.0, src/moduli/biblioteca.js): the keys «unit/mNN» of the modules
+ * opened most recently, newest first, and the exercises marked «da rivedere», as { k: «unit/mNN#esercizio-N», t:
+ * title of the exercise }. */
+export function cleanModuleLog(value) {
+    const ok = k => typeof k === 'string' && /^[a-z]+-[\w-]{1,12}\/m\d{2}$/.test(k);
+    const recenti = Array.isArray(value?.recenti) ? [...new Set(value.recenti.filter(ok))].slice(0, 12) : [], seen = new Set();
+    const rivedere = (Array.isArray(value?.rivedere) ? value.rivedere : []).filter(x => x && typeof x.k === 'string' && /^[a-z]+-[\w-]{1,12}\/m\d{2}#[\w-]{1,40}$/.test(x.k) && !seen.has(x.k) && seen.add(x.k)).map(x => ({ k: x.k, t: typeof x.t === 'string' ? x.t.slice(0, 160) : '' })).slice(0, 300);
+    return { recenti, rivedere };
 }
 export function openStore(storage) {
     let data = fresh(), persistent = true, message = '';

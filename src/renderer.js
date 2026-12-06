@@ -141,6 +141,8 @@ void main(){gl_Position=vec4(aPos.x/uRes.x*2.-1.,1.-aPos.y/uRes.y*2.,0.,1.);vUV=
 const fsUI = `#version 300 es
 precision highp float;in vec2 vUV;in vec4 vCol;in float vMode;uniform sampler2D uFont;out vec4 outColor;
 void main(){vec4 tex=texture(uFont,vUV);if(vMode>1.5){vec3 rgb=vMode>2.5?vec3(1.)-tex.rgb:tex.rgb;outColor=vec4(rgb*vCol.rgb,tex.a*vCol.a);}else{float a=vMode>.5?tex.r:1.;outColor=vec4(vCol.rgb,vCol.a*a);}}`;
+/** Characters drawn with the glyph of another that looks the same: the micro sign of «µs» with the Greek mu of the atlas. */
+const GLYPH_ALIAS = { '\u00b5': '\u03bc' };
 export class GPU {
     constructor(canvas) {
         this.canvas = canvas;
@@ -474,7 +476,7 @@ export class GPU {
             return s.length * 10;
         let w = 0;
         for (let c of String(s)) {
-            let g = m.glyphs[c] || m.glyphs['?'];
+            let g = m.glyphs[c] || m.glyphs[GLYPH_ALIAS[c]] || m.glyphs['?'];
             w += (g?.advance || 7) + tracking;
         }
         return w;
@@ -492,7 +494,7 @@ export class GPU {
         const atlasW = this.metrics.width, atlasH = this.metrics.height;
         const base = y + m.size * .86;
         for (let chr of str) {
-            let g = m.glyphs[chr] || m.glyphs['?'];
+            let g = m.glyphs[chr] || m.glyphs[GLYPH_ALIAS[chr]] || m.glyphs['?'];
             if (!g)
                 continue;
             if (chr !== ' ' && g.w > 1) {
