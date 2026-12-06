@@ -380,6 +380,12 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - La pagina PERCORSI disegna in alto la scelta fra i due tipi; `drawPathsUI` in `src/education/course-ui.js` riceve la quota da cui cominciare e, sugli schermi bassi, lascia il titolo alla scelta. I percorsi tematici sono caricati una volta da `ModuleLibrary.loadPaths` e condivisi con la biblioteca e con la ricerca.
 - Mentre la ricerca copre la scena, la scena è ridisegnata circa cinque volte al secondo, come con il libro e la biblioteca aperti.
 
+## Plancia di bordo e prima visita (1.93.0)
+
+- `explorerHUD` in `src/app.js` disegna la plancia: sugli schermi larghi un pannello alto 214 pixel (`PLANCIA_H`) con le schede STATO, TASTI e DIARIO e dieci strumenti in due righe; sui telefoni la colonna di salto, rover e scanner e le icone degli altri strumenti sotto il pannello. `dockButton` disegna un pulsante con l'icona e la parola accanto, o con l'icona sola dove la parola non entra; `icon` disegna le undici icone con linee e figure del renderer (salto, rover, scanner, impulso, meteo, fisica, base, nave, mappa, moduli, scheda), senza immagini. I colori dei gruppi sono quelli della palette dell'interfaccia: verde, azzurro, viola e l'oro dei segnali dei moduli.
+- La bussola, il joystick dei telefoni e quello degli schermi tattili larghi si spostano con la plancia; sui telefoni più bassi di 700 pixel la bussola si ferma prima della colonna di destra e senza la riga del luogo scelto.
+- `src/navigation/visita.js` contiene i tre profili e i loro passi, con il comando inquadrato sugli schermi larghi e sui telefoni. `tourUI` scurisce lo schermo attorno al comando, lo cerchia e mostra la scheda del passo; mentre la visita è aperta restano attivi soltanto i suoi pulsanti. Il profilo e la visita vista sono `preferences.profile` e `preferences.tourDone` del diario.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:
