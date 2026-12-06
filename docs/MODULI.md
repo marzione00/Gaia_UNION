@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 61 pianeti hanno i loro moduli: 1098 moduli di 24 tipi, 1.357.108 parole, di cui 188.916 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 62 pianeti hanno i loro moduli: 1116 moduli di 24 tipi, 1.379.251 parole, di cui 192.129 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -27,6 +27,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.159 | 13% | 73 | 785 |
 | 18. Radici, campi e nuovi sistemi numerici | 18 | 16 | 6 | 22.743 | 14% | 69 | 785 |
 | 19. Geometrie, trasformazioni e simmetrie | 18 | 16 | 6 | 22.125 | 14% | 69 | 785 |
+| 20. Probabilità, informazione e fenomeni collettivi | 18 | 16 | 6 | 22.143 | 15% | 68 | 790 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -634,6 +635,33 @@ Concetti: coniche e forme quadratiche; celle di Voronoi; retta di Eulero; punti 
 | 16 | I rifugi e le serre di Riri | Scienza e società | Base | 35 | 1190 | 159 | Serre di Riri |
 | 17 | Le parole delle trasformazioni | Glossario ragionato | Base | 25 | 1399 | 140 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 996 | 776 | base delle stazioni |
+
+## 20. Probabilità, informazione e fenomeni collettivi
+
+*In un avamposto sigillato sotto la regolite di un pianeta poco più grande della Terra, quasi privo d'aria, con saline, canyon e campi di dune, attorno a una stella bianco-gialla lontana che dà un anno di oltre milleduecento giorni, la colonia impara a ragionare con l'incertezza: medie e dispersioni calcolate dal modello, frequenze che si stabilizzano, curve normali che emergono dalle somme, stati che dipendono soltanto dal presente, ipotesi aggiornate dai dati, messaggi compressi fino al limite dell'entropia e procedure casuali che vanno descritte con precisione.* Pianeta ECHO-20, area «Probabilità e dati». Voci: Speranza Cavalcanti, insegnante della scuola, che davanti a ogni previsione chiede quale modello la sostiene; Feliciano Zambelli, tecnico delle comunicazioni e dei calcolatori del nodo di comando; Gioconda Ferraresi, ricercatrice dell'avamposto che studia la crosta di sale e l'evaporazione; Vitaliano Scognamiglio, responsabile della miniera che estrae silicati per il vetro e i semiconduttori; Zelinda Rocchetti, studentessa che a ogni media chiede di quanto ci si possa sbagliare.
+
+Concetti: valore atteso e linearità; varianza e indipendenza; passeggiata aleatoria; polinomi generatori e convoluzione; disuguaglianza di Chebyshev; legge dei grandi numeri; teorema centrale del limite; catene di Markov e distribuzione stazionaria; aggiornamento bayesiano e probabilità predittiva; bit e codici di lunghezza fissa; autoinformazione ed entropia; codici prefissi e algoritmo di Huffman; disuguaglianza di Kraft e limite dell'entropia; divergenza relativa; paradosso di Bertrand; funzione di distribuzione e densità; modelli di campionamento e simulazione; metodo Monte Carlo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | I dadi del nodo di comando | Capitolo di campo | Base | 50 | 1529 | 165 | Base Ranever |
+| 02 | I semi delle serre di Isca | Capitolo di campo | Applica | 50 | 1530 | 149 | Serre di Isca |
+| 03 | La crosta dell'avamposto Seli | Capitolo di campo | Approfondisci | 55 | 1649 | 169 | Avamposto Seli |
+| 04 | I traccianti dei poligoni di Fenpe | Analogia guidata | Base | 35 | 1115 | 110 | Poligoni di Fenpe |
+| 05 | Le bacchette della miniera Soldu | Laboratorio rapido | Applica | 45 | 1065 | 102 | Miniera Soldu |
+| 06 | I meteoroidi del cratere Darin | Stima di Fermi | Applica | 40 | 1091 | 112 | Cratere Darin |
+| 07 | Le dimostrazioni all'ombra del monolite Osza | Dimostrazione | Approfondisci | 50 | 1112 | 86 | Monolite Osza |
+| 08 | I registri dell'avamposto Isli | Errore del colono | Base | 35 | 1154 | 152 | Avamposto Isli |
+| 09 | Da Pascal a Ulam | Storia di una scoperta | Base | 35 | 1093 | 118 | Campo della prima spedizione |
+| 10 | Il contatore di fotoni dell'osservatorio Semar | Biografia di uno strumento | Applica | 40 | 1092 | 135 | Osservatorio Semar |
+| 11 | La telemetria della sonda Elpa | Dialogo | Approfondisci | 35 | 1191 | 181 | Sonda Elpa |
+| 12 | I giorni di polvere della stazione Lira | Lettura di dati | Applica | 40 | 1098 | 133 | Stazione meteorologica Lira |
+| 13 | La chiusura della miniera Tori | Caso della colonia | Approfondisci | 45 | 1078 | 107 | Miniera Tori |
+| 14 | I confini dei modelli fra i camini di Silal | Modello e limiti | Approfondisci | 45 | 1284 | 107 | Camini di Silal |
+| 15 | I granelli delle barcane di Osrin | Ponte fra discipline | Applica | 40 | 1187 | 119 | Barcane di Osrin |
+| 16 | Il fungo delle serre di Padu | Scienza e società | Base | 35 | 1065 | 147 | Serre di Padu |
+| 17 | Le parole del caso e dell'informazione | Glossario ragionato | Base | 25 | 1525 | 135 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 1285 | 986 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

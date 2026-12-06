@@ -13275,6 +13275,635 @@
     }
    ]
   },
+  "math-p07": {
+   "indice": 19,
+   "titolo": "Probabilità, informazione e fenomeni collettivi",
+   "area": "Probabilità e dati",
+   "pianeta": "ECHO-20",
+   "colonia": "Base Ranever",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In un avamposto sigillato sotto la regolite di un pianeta poco più grande della Terra, quasi privo d'aria, con saline, canyon e campi di dune, attorno a una stella bianco-gialla lontana che dà un anno di oltre milleduecento giorni, la colonia impara a ragionare con l'incertezza: medie e dispersioni calcolate dal modello, frequenze che si stabilizzano, curve normali che emergono dalle somme, stati che dipendono soltanto dal presente, ipotesi aggiornate dai dati, messaggi compressi fino al limite dell'entropia e procedure casuali che vanno descritte con precisione.",
+    "filo": [
+     "La colonia Base Ranever è un avamposto sigillato: moduli abitativi coperti di regolite, cupole geodetiche, serre pressurizzate, radiatori e campi solari, raccolti attorno a un nodo di comando e a un'antenna per lo spazio profondo. Il pianeta è poco più grande della Terra, con un raggio di circa 6900 km e una massa di 1,24 volte quella terrestre, e al suolo la gravità vale 1,08 volte quella della Terra. L'aria è quasi assente, con una pressione di 0,014 bar, e nessuno esce senza tuta; la temperatura media è di −26 gradi. La stella, bianco-gialla e cinque volte più luminosa del Sole, è così lontana che il pianeta ne riceve circa tre quarti dell'energia che la Terra riceve dal Sole. Un anno dura 1296 giorni terrestri e un giorno dura 26,8 ore. Il pianeta non ha lune, e di notte il cielo è attraversato da aurore. Attorno all'avamposto si stendono saline, canyon e campi di dune.",
+     "I moduli di questo pianeta insegnano a ragionare con l'incertezza: il valore atteso e la varianza calcolati dal modello, la passeggiata aleatoria, i polinomi generatori che trasformano le somme di variabili indipendenti in prodotti, la disuguaglianza di Chebyshev con la legge dei grandi numeri e il teorema centrale del limite; le catene di Markov con la loro distribuzione stazionaria e l'aggiornamento bayesiano di un'ipotesi; il bit, l'autoinformazione e l'entropia, i codici prefissi costruiti con l'algoritmo di Huffman, la disuguaglianza di Kraft e la divergenza relativa, che fissano il limite di ogni compressione; il paradosso di Bertrand, la funzione di distribuzione, i modelli di campionamento e il metodo Monte Carlo, nei quali la parola «caso» deve essere tradotta in una procedura.",
+     "Alcuni moduli raccontano come queste idee entrarono nella matematica, da Pascal e Fermat a Shannon e a Ulam, e come un rivelatore di luce raccoglie fotoni casuali in un'immagine nitida; altri presentano gli errori più frequenti, i poligoni di sale che illustrano una dipendenza dal solo presente, le corde gettate su un disco in una miniera, i meteoroidi che colpiscono la superficie, la telemetria compressa di una sonda, i giorni di polvere registrati da una stazione, il campionamento di una miniera esaurita, ciò che questi metodi non garantiscono, i granelli di una duna che saltano a caso e un test per un fungo parassita. Il percorso termina con trenta voci di glossario e con quindici problemi, cinque per ciascun livello di difficoltà."
+    ]
+   },
+   "parole": 22143,
+   "autovalutazione": 3213,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p07/01-i-dadi-del-nodo-di-comando.md",
+     "titolo": "I dadi del nodo di comando",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1529,
+     "autovalutazione": 165,
+     "esercizi": 4,
+     "sezioni": [
+      "attesa",
+      "varianza",
+      "passeggiata",
+      "generatori",
+      "chebyshev",
+      "normale",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Base Ranever"
+     },
+     "concetti": [
+      "valore atteso e linearità",
+      "varianza e indipendenza",
+      "passeggiata aleatoria",
+      "polinomi generatori e convoluzione",
+      "disuguaglianza di Chebyshev",
+      "legge dei grandi numeri",
+      "teorema centrale del limite"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p07/02-i-semi-delle-serre-di-isca.md",
+     "titolo": "I semi delle serre di Isca",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1530,
+     "autovalutazione": 149,
+     "esercizi": 4,
+     "sezioni": [
+      "markov",
+      "bayes",
+      "bertrand",
+      "distribuzione",
+      "montecarlo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Serre di Isca"
+     },
+     "concetti": [
+      "catene di Markov e distribuzione stazionaria",
+      "aggiornamento bayesiano e probabilità predittiva",
+      "paradosso di Bertrand",
+      "funzione di distribuzione e densità",
+      "modelli di campionamento e simulazione",
+      "metodo Monte Carlo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p07/03-la-crosta-dell-avamposto-seli.md",
+     "titolo": "La crosta dell'avamposto Seli",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1649,
+     "autovalutazione": 169,
+     "esercizi": 4,
+     "sezioni": [
+      "bit",
+      "autoinformazione",
+      "entropia",
+      "prefissi",
+      "huffman",
+      "kraft",
+      "limite",
+      "divergenza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Avamposto Seli"
+     },
+     "concetti": [
+      "bit e codici di lunghezza fissa",
+      "autoinformazione ed entropia",
+      "codici prefissi e algoritmo di Huffman",
+      "disuguaglianza di Kraft e limite dell'entropia",
+      "divergenza relativa"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p07/04-i-traccianti-dei-poligoni-di-fenpe.md",
+     "titolo": "I traccianti dei poligoni di Fenpe",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1115,
+     "autovalutazione": 110,
+     "esercizi": 3,
+     "sezioni": [
+      "poligoni",
+      "traccianti",
+      "equilibrio",
+      "vasche",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Poligoni di Fenpe"
+     },
+     "concetti": [
+      "catene di Markov e distribuzione stazionaria",
+      "legge dei grandi numeri",
+      "modelli di campionamento e simulazione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p07/05-le-bacchette-della-miniera-soldu.md",
+     "titolo": "Le bacchette della miniera Soldu",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1065,
+     "autovalutazione": 102,
+     "esercizi": 3,
+     "sezioni": [
+      "vaglio",
+      "metodo",
+      "misure",
+      "incertezza",
+      "simulazione",
+      "buffon",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Miniera Soldu"
+     },
+     "concetti": [
+      "paradosso di Bertrand",
+      "funzione di distribuzione e densità",
+      "disuguaglianza di Chebyshev",
+      "metodo Monte Carlo"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p07/06-i-meteoroidi-del-cratere-darin.md",
+     "titolo": "I meteoroidi del cratere Darin",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1091,
+     "autovalutazione": 112,
+     "esercizi": 3,
+     "sezioni": [
+      "cratere",
+      "corpo",
+      "conteggio",
+      "piccoli",
+      "incertezza",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Cratere Darin"
+     },
+     "concetti": [
+      "valore atteso e linearità",
+      "varianza e indipendenza",
+      "modelli di campionamento e simulazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p07/07-le-dimostrazioni-all-ombra-del-monolite-osza.md",
+     "titolo": "Le dimostrazioni all'ombra del monolite Osza",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1112,
+     "autovalutazione": 86,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "grandi-numeri",
+      "gibbs",
+      "generatori",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Monolite Osza"
+     },
+     "concetti": [
+      "varianza e indipendenza",
+      "disuguaglianza di Chebyshev",
+      "legge dei grandi numeri",
+      "autoinformazione ed entropia",
+      "divergenza relativa",
+      "polinomi generatori e convoluzione"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p07/08-i-registri-dell-avamposto-isli.md",
+     "titolo": "I registri dell'avamposto Isli",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1154,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "giocatore",
+      "sensori",
+      "chebyshev",
+      "ambiguo",
+      "allarme",
+      "cifre",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Avamposto Isli"
+     },
+     "concetti": [
+      "catene di Markov e distribuzione stazionaria",
+      "varianza e indipendenza",
+      "disuguaglianza di Chebyshev",
+      "codici prefissi e algoritmo di Huffman",
+      "metodo Monte Carlo"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p07/09-da-pascal-a-ulam.md",
+     "titolo": "Da Pascal a Ulam",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1093,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "pascal",
+      "bernoulli",
+      "bayes",
+      "buffon",
+      "markov",
+      "shannon",
+      "montecarlo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "valore atteso e linearità",
+      "legge dei grandi numeri",
+      "teorema centrale del limite",
+      "aggiornamento bayesiano e probabilità predittiva",
+      "paradosso di Bertrand",
+      "catene di Markov e distribuzione stazionaria",
+      "passeggiata aleatoria",
+      "autoinformazione ed entropia",
+      "codici prefissi e algoritmo di Huffman",
+      "metodo Monte Carlo"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p07/10-il-contatore-di-fotoni-dell-osservatorio-semar.md",
+     "titolo": "Il contatore di fotoni dell'osservatorio Semar",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1092,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "osservatorio",
+      "strumento",
+      "radice",
+      "somma",
+      "fondo",
+      "lampo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Osservatorio Semar"
+     },
+     "concetti": [
+      "varianza e indipendenza",
+      "legge dei grandi numeri",
+      "teorema centrale del limite",
+      "disuguaglianza di Chebyshev"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p07/11-la-telemetria-della-sonda-elpa.md",
+     "titolo": "La telemetria della sonda Elpa",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1191,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Sonda Elpa"
+     },
+     "concetti": [
+      "codici prefissi e algoritmo di Huffman",
+      "disuguaglianza di Kraft e limite dell'entropia",
+      "autoinformazione ed entropia",
+      "divergenza relativa",
+      "catene di Markov e distribuzione stazionaria"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p07/12-i-giorni-di-polvere-della-stazione-lira.md",
+     "titolo": "I giorni di polvere della stazione Lira",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1098,
+     "autovalutazione": 133,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "coppie",
+      "incertezza",
+      "stazionaria",
+      "serie",
+      "memoria",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Stazione meteorologica Lira"
+     },
+     "concetti": [
+      "catene di Markov e distribuzione stazionaria",
+      "varianza e indipendenza",
+      "legge dei grandi numeri",
+      "modelli di campionamento e simulazione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p07/13-la-chiusura-della-miniera-tori.md",
+     "titolo": "La chiusura della miniera Tori",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1078,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "dati",
+      "sorpresa",
+      "bayes",
+      "correlazione",
+      "dopo",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Miniera Tori"
+     },
+     "concetti": [
+      "valore atteso e linearità",
+      "varianza e indipendenza",
+      "disuguaglianza di Chebyshev",
+      "teorema centrale del limite",
+      "aggiornamento bayesiano e probabilità predittiva",
+      "modelli di campionamento e simulazione"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p07/14-i-confini-dei-modelli-fra-i-camini-di-silal.md",
+     "titolo": "I confini dei modelli fra i camini di Silal",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1284,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "camini",
+      "dipendenza",
+      "cauchy",
+      "periodica",
+      "code",
+      "interi",
+      "montecarlo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Camini di Silal"
+     },
+     "concetti": [
+      "legge dei grandi numeri",
+      "teorema centrale del limite",
+      "catene di Markov e distribuzione stazionaria",
+      "paradosso di Bertrand",
+      "funzione di distribuzione e densità",
+      "metodo Monte Carlo"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p07/15-i-granelli-delle-barcane-di-osrin.md",
+     "titolo": "I granelli delle barcane di Osrin",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1187,
+     "autovalutazione": 119,
+     "esercizi": 3,
+     "sezioni": [
+      "barcane",
+      "granello",
+      "regimi",
+      "storia",
+      "duna",
+      "cautele",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Barcane di Osrin"
+     },
+     "concetti": [
+      "passeggiata aleatoria",
+      "varianza e indipendenza",
+      "teorema centrale del limite",
+      "legge dei grandi numeri",
+      "disuguaglianza di Chebyshev"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p07/16-il-fungo-delle-serre-di-padu.md",
+     "titolo": "Il fungo delle serre di Padu",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1065,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "serre",
+      "raccolti",
+      "test",
+      "frequenze",
+      "secondo",
+      "costi",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Serre di Padu"
+     },
+     "concetti": [
+      "aggiornamento bayesiano e probabilità predittiva",
+      "valore atteso e linearità",
+      "varianza e indipendenza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p07/17-le-parole-del-caso-e-dell-informazione.md",
+     "titolo": "Le parole del caso e dell'informazione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1525,
+     "autovalutazione": 135,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "medie",
+      "somme",
+      "modelli",
+      "codici",
+      "simulazione",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "valore atteso e linearità",
+      "varianza e indipendenza",
+      "passeggiata aleatoria",
+      "polinomi generatori e convoluzione",
+      "disuguaglianza di Chebyshev",
+      "legge dei grandi numeri",
+      "teorema centrale del limite",
+      "catene di Markov e distribuzione stazionaria",
+      "aggiornamento bayesiano e probabilità predittiva",
+      "bit e codici di lunghezza fissa",
+      "autoinformazione ed entropia",
+      "codici prefissi e algoritmo di Huffman",
+      "disuguaglianza di Kraft e limite dell'entropia",
+      "divergenza relativa",
+      "paradosso di Bertrand",
+      "funzione di distribuzione e densità",
+      "modelli di campionamento e simulazione",
+      "metodo Monte Carlo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p07/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1285,
+     "autovalutazione": 986,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "valore atteso e linearità",
+      "varianza e indipendenza",
+      "passeggiata aleatoria",
+      "polinomi generatori e convoluzione",
+      "disuguaglianza di Chebyshev",
+      "teorema centrale del limite",
+      "catene di Markov e distribuzione stazionaria",
+      "aggiornamento bayesiano e probabilità predittiva",
+      "autoinformazione ed entropia",
+      "codici prefissi e algoritmo di Huffman",
+      "disuguaglianza di Kraft e limite dell'entropia",
+      "divergenza relativa",
+      "paradosso di Bertrand",
+      "funzione di distribuzione e densità",
+      "metodo Monte Carlo"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",
