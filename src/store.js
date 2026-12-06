@@ -8,7 +8,7 @@ import { BIOME } from './worlds/biomes.js';
 /** Kinds of weather of the zone (1.79.0), as in src/worlds/weather.js. */
 const WEATHER = ['sereno', 'nuvoloso', 'pioggia', 'neve', 'nebbia', 'polvere', 'cenere'];
 export const STORE_KEY = 'gaia.beyond-knowledge.v1';
-export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], moduli: { recenti: [], rivedere: [] }, preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
+export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], moduli: { recenti: [], rivedere: [] }, ultimo: null, preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
 /** Exploration diary: per planet index, the registered species (s0, s1…), places (l0, l1…), the
  * instruments whose measurements are in the log (m), the biomes crossed (b), the sites (r) and the rare places (n)
  * registered, those the scanner has detected (k), and the landings of the ship (t). Planet indices run up to
@@ -78,6 +78,8 @@ export function cleanState(value) {
     o.solved = cleanSolved(value.solved);
     // The library of the modules (1.91.0): the modules opened last and the exercises marked «da rivedere».
     o.moduli = cleanModuleLog(value.moduli);
+    // The last activity (1.92.0), for the button «Riprendi».
+    o.ultimo = cleanLast(value.ultimo);
     return o;
 }
 /** Records of the library of the modules (1.91.0, src/moduli/biblioteca.js): the keys «unit/mNN» of the modules
@@ -88,6 +90,18 @@ export function cleanModuleLog(value) {
     const recenti = Array.isArray(value?.recenti) ? [...new Set(value.recenti.filter(ok))].slice(0, 12) : [], seen = new Set();
     const rivedere = (Array.isArray(value?.rivedere) ? value.rivedere : []).filter(x => x && typeof x.k === 'string' && /^[a-z]+-[\w-]{1,12}\/m\d{2}#[\w-]{1,40}$/.test(x.k) && !seen.has(x.k) && seen.add(x.k)).map(x => ({ k: x.k, t: typeof x.t === 'string' ? x.t.slice(0, 160) : '' })).slice(0, 300);
     return { recenti, rivedere };
+}
+/** The last activity of the reader (1.92.0), for the button «Riprendi»: a module «unit/mNN», a chapter of the
+ * book or a unit (by unit), a laboratory (by name) or the exploration of a planet (by index), with its title, the
+ * section on screen when there is one and the time. */
+export const LAST_KINDS = Object.freeze({ modulo: /^[a-z]+-[\w-]{1,12}\/m\d{2}$/, capitolo: /^[a-z]+-[\w-]{1,12}$/, unita: /^[a-z]+-[\w-]{1,12}$/, laboratorio: /^[a-z]{3,16}$/, pianeta: /^\d{1,3}$/ });
+export function cleanLast(v) {
+    if (!v || typeof v !== 'object' || !Object.hasOwn(LAST_KINDS, v.k) || typeof v.id !== 'string' || !LAST_KINDS[v.k].test(v.id) || typeof v.t !== 'string' || !v.t.trim()) return null;
+    if (v.k === 'pianeta' && Number(v.id) >= UNIT_COUNT) return null;
+    const o = { k: v.k, id: v.id, t: v.t.slice(0, 160) };
+    if (typeof v.s === 'string' && /^[\w-]{1,60}$/.test(v.s)) o.s = v.s;
+    if (typeof v.at === 'string' && v.at.length < 40) o.at = v.at;
+    return o;
 }
 export function openStore(storage) {
     let data = fresh(), persistent = true, message = '';

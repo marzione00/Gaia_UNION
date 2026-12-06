@@ -42,7 +42,9 @@ import { SYNTHESIS_WORLDS, modelText } from './worlds/synthesis.js';
 import { BookReader } from './book/reader.js';
 import { ModuleView, moduleKey, splitKey } from './moduli/vista.js';
 import { ModuleLibrary } from './moduli/biblioteca-vista.js';
-import { touchRecent, setReview } from './moduli/biblioteca.js';
+import { touchRecent, setReview, pathProgress } from './moduli/biblioteca.js';
+import { SiteSearch } from './navigation/ricerca-vista.js';
+import { pageEntries, unitEntries, areaEntries, chapterEntries, moduleEntries, pathEntries, labEntries, worldEntries } from './navigation/ricerca.js';
 import { moduleSignals, signalHere, arrivalText, baseOfZone } from './moduli/segnali.js';
 import { fittedRows } from './education/course-ui.js';
 import { descriptor as modelDescriptor } from './models/curriculum.js';
@@ -50,7 +52,7 @@ import { openStore, grade } from './store.js';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.91.0-biblioteca';
+const VERSION = '1.92.0-navigazione';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -77,7 +79,7 @@ let stick = null;
 /** Two fingers on the views with a zoom (1.80.0): the fingers and their distance in pixels. */
 let pinch = null;
 const pinchable = () => ['galaxy', 'system', 'orbit'].includes(S.scene) || (S.scene === 'surface' && !S.explore);
-let hoverPointer = null, touchTarget = null, book = null, moduleShelf = null, library = null, passages = [], instrumentSections = {}, expeditionLists = {}, chapterSections = {};
+let hoverPointer = null, touchTarget = null, book = null, moduleShelf = null, library = null, siteSearch = null, passages = [], instrumentSections = {}, expeditionLists = {}, chapterSections = {};
 /** Index of the models of the living worlds (content/worlds/modelli.json) and their entries, built on the first
  * visit to the catalogue (1.69.0). */
 let worldIndex = null, worldCache = null, worldById = new Map(), itemsCache = ['', []];
@@ -89,6 +91,11 @@ const CRAFT_STYLE = { matematica: [DISCIPLINE[0], 'Matematica', '#f2b766'], fisi
     plant: [color('#8fd88a'), 'Piante', '#8fd88a'], animal: [color('#e6b878'), 'Animali', '#e6b878'], fungus: [color('#c9a2e6'), 'Funghi', '#c9a2e6'], sigillato: [color('#cfd8e0'), 'Avamposti sigillati', '#cfd8e0'], simbiotico: [color('#7fd6b0'), 'Insediamenti simbiotici', '#7fd6b0'], adattato: [color('#e0a070'), 'Città adattate', '#e0a070'], villaggio: [color('#d9b46a'), 'Villaggi nativi', '#d9b46a'] };
 const nav = [['galaxy', 'MAPPA'], ['catalogue', 'ARGOMENTI'], ['moduli', 'MODULI'], ['paths', 'PERCORSI'], ['lab', 'LABORATORI'], ['journal', 'DIARIO']];
 const navGroups = { galaxy: ['galaxy', 'system', 'orbit', 'surface', 'outpost', 'region', 'craft'], catalogue: ['catalogue', 'mission', 'briefing', 'theory', 'pdf', 'quiz', 'sources', 'research', 'pilot', 'libro'], moduli: ['moduli'], paths: ['paths'], lab: ['lab'], journal: ['journal', 'ship', 'gaia'] };
+/** The line under each entry of the menu (1.92.0): what the page holds. */
+const NAV_NOTES = { galaxy: 'galassia', catalogue: 'unità di studio', moduli: 'moduli dei pianeti', paths: 'itinerari', lab: 'modelli', journal: 'le tue note' };
+const navNote = id => id === 'catalogue' ? `${UNIT_COUNT} unità` : id === 'moduli' && library ? `${library.list.length} moduli` : NAV_NOTES[id] || '';
+/** The entry of the menu of the page on screen; the thematic paths of the library belong to PERCORSI (1.92.0). */
+const navActive = id => id === 'paths' ? S.scene === 'paths' || (S.scene === 'moduli' && library?.tab === 'percorsi') : id === 'moduli' ? S.scene === 'moduli' && library?.tab !== 'percorsi' : (navGroups[id] || [id]).includes(S.scene);
 const sceneNames = { ship: 'NAVE', gaia: 'NUCLEO DI GAIA', craft: 'CATALOGO DEI MODELLI', outpost: 'MAPPA', region: 'MAPPA', system: 'MAPPA', orbit: 'MAPPA', surface: 'MAPPA', mission: 'UNITÀ', briefing: 'UNITÀ', theory: 'TEORIA', pdf: 'DISPENSA', quiz: 'VERIFICA', sources: 'FONTI', research: 'RICERCA', pilot: 'MISSIONE' };
 const labNames = { daisyworld: 'Daisyworld', transform: 'Trasformazioni', rectangle: 'Area a perimetro fissato', radical: 'Dominio dei radicali', linear: 'Due vincoli lineari', reserve: 'Riserve e decadimento', rational: 'Zeri, segni e punti esclusi' };
 const labIds = Object.keys(labNames);
@@ -107,6 +114,8 @@ function route(scene, extra = {}) {
         return;
     }
     if (scene === 'moduli' && S.scene !== 'moduli') S.libraryFrom = S.scene;
+    // A new view closes the search of the site (1.92.0).
+    siteSearch?.hide();
     const moved = navigation.move(S, scene, extra);
     leaveView(moved, extra);
     if(scene==='orbit')S.reader=selected().id;
@@ -308,16 +317,27 @@ function common() {
         U.button('menu', 'MENU', w - 90, 16, 66, 35, () => S.menu = !S.menu);
         U.text(nav.find(x => x[0] === S.scene)?.[1] || sceneNames[S.scene] || S.scene.toUpperCase(), 28, 69, 'mini', C.lime, { track: 1.1 });
         U.button('settings', '⚙', w - 136, 16, 38, 35, () => S.settings = !S.settings);
+        // The search of the whole site (1.92.0).
+        U.button('site-search', '', w - 182, 16, 38, 35, () => openSearch(), { active: !!siteSearch?.visible }); U.buttons.at(-1).label = 'Cerca in tutto il sito';
+        lens(w - 163, 33.5, siteSearch?.visible ? color(T.ink) : C.pale);
     }
     else {
+        // At the right, before the settings, the search of the whole site and «Riprendi» (1.92.0); under each entry of
+        // the menu, on wide screens, a line with what the page holds.
+        const sw = w >= 1100 ? 96 : 38, sx = w - 60 - 8 - sw;
         let x = 220;
         for (const [id, label] of nav) {
-            const ww = R.textWidth(caseLabel(label), 'mini') + 28;
-            if (x + ww > w - 75)
+            const ww = R.textWidth(caseLabel(label), 'mini') + 28, on = navActive(id);
+            if (x + ww > sx - 8)
                 break;
-            U.button('nav-' + id, label, x, 23, ww, 36, () => route(id), { active: navGroups[id].includes(S.scene) });
+            U.button('nav-' + id, label, x, 23, ww, 36, () => route(id), { active: on });
+            const note = navNote(id);
+            if (w >= 1000 && note && R.textWidth(note, 'micro') <= ww + 6) U.text(note, x + ww / 2, 63, 'micro', on ? C.lime : C.dim, { align: 'center' });
             x += ww + 8;
         }
+        resumeButton(x + 8, sx - 8);
+        U.button('site-search', w >= 1100 ? 'CERCA' : '', sx, 23, sw, 36, () => openSearch(), { active: !!siteSearch?.visible }); U.buttons.at(-1).label = 'Cerca in tutto il sito (tasto / oppure Ctrl+K)';
+        lens(w >= 1100 ? sx + 17 : sx + sw / 2, 41, siteSearch?.visible ? color(T.ink) : C.pale);
         U.button('settings', '⚙', w - 60, 23, 38, 36, () => S.settings = !S.settings);
     }
     R.rect(0, h - 36, w, 36, color(T.bg, .97));
@@ -330,6 +350,8 @@ function common() {
     if (U.focus === 'credits') R.roundRect(cx - 8, h - 33, cw + 16, 30, 8, color('#000000', 0), color('#ffffff', .85), 0);
     U.buttons.push({ id: 'credits', label: `Autore e licenza: ${AUTHOR}, ${LICENCE.short}`, x: cx - 8, y: h - 36, w: cw + 16, h: 36, action: () => route('sources') });
 }
+/** A magnifying glass centred at (cx, cy), for the button of the search (1.92.0). */
+function lens(cx, cy, c = C.pale) { R.roundRect(cx - 7, cy - 7, 11, 11, 5.5, color('#000000', 0), c); R.line([cx + 2.5, cy + 2.5], [cx + 7, cy + 7], c, 2); }
 /** Text screens sit on a near-opaque veil; the 3D graph of a unit, when visible, keeps a window. */
 function scrim() {
     if (!['mission', 'pilot', 'paths', 'catalogue', 'briefing', 'theory', 'pdf', 'journal', 'sources'].includes(S.scene)) return;
@@ -420,6 +442,133 @@ function goToModule(e) {
     S.pendingPlace = { planet: P.indice, type: e.place.type, index: e.place.index, title: e.title };
     route('surface', { selected: P.indice, explore: true }); S.exploreCard = R.w >= 850; S.exploreGoal = null; updateHash();
 }
+/** «Riprendi» (1.92.0): the last activity, kept in the diary (store.data.ultimo) and opened again where it was
+ * left, from the bar at the top, from the menu of the phones and from the search of the site. */
+const LAST_NAMES = { modulo: 'Modulo', capitolo: 'Capitolo del libro', unita: 'Unità', laboratorio: 'Laboratorio', pianeta: 'Esplorazione del pianeta' };
+const LAST_WORDS = { modulo: 'il modulo', capitolo: 'il capitolo', unita: 'l’unità', laboratorio: 'il laboratorio', pianeta: 'l’esplorazione di' };
+const resumeText = L => L ? `Riprendi ${LAST_WORDS[L.k]} «${L.t}»` : 'Riprendi';
+/** The share done of the last activity, when it can be measured: sections read of a module or of a chapter, stage
+ * of a unit. */
+function resumeProgress(L) {
+    if (L?.k === 'modulo') { const m = moduleShelf?.entry(L.id); return m?.sezioni?.length ? moduleShelf.readCount(splitKey(L.id).unit, m) / m.sezioni.length : null; }
+    if (L?.k === 'capitolo') { const s = (searchData.index?.capitoli?.[L.id] || []).filter(x => x[2] === 2); return s.length ? s.filter(x => store.data.read.includes('libro:' + L.id + '#' + x[0])).length / s.length : null; }
+    if (L?.k === 'unita') { const r = store.data.courses?.[L.id], d = education?.byId?.get(L.id); return r && d?.steps?.length ? Math.min(1, ((r.stage || 0) + 1) / d.steps.length) : null; }
+    return null;
+}
+const resumeSub = L => { const p = resumeProgress(L); return LAST_NAMES[L.k] + (p !== null ? ` · avanzamento ${Math.round(p * 100)}%` : ''); };
+function resumeButton(x0, x1) {
+    const L = store.data.ultimo, room = x1 - x0; if (!L || room < 170) return;
+    const bw = Math.min(room, 330), bx = x1 - bw, p = resumeProgress(L);
+    U.button('resume', '▸ RIPRENDI · ' + L.t, bx, 23, bw, 36, resumeLast); U.buttons.at(-1).label = resumeText(L);
+    if (p !== null) { R.rect(bx + 12, 54, bw - 24, 2, color(T.line, 1)); if (p > 0) R.rect(bx + 12, 54, (bw - 24) * p, 2, C.lime); }
+}
+function resumeLast() {
+    const L = store.data.ultimo; if (!L) return;
+    siteSearch?.hide(); S.menu = false;
+    if (L.k === 'modulo') moduleShelf?.openModule(L.id, { from: 'ricerca', section: L.s || null });
+    else if (L.k === 'capitolo') openChapter(L.id, L.s || null);
+    else if (L.k === 'unita') openCourse(L.id);
+    else if (L.k === 'laboratorio' && labNames[L.id]) { S.lab = L.id; S.labCompare = null; route('lab'); }
+    else if (L.k === 'pianeta') route('surface', { selected: Number(L.id), explore: true });
+}
+/** The activity on screen: a module, a chapter, a unit, a laboratory or the exploration of a planet, or null. */
+function currentActivity() {
+    const M = moduleShelf;
+    if (M?.open && M.reader?.visible && M.reader.unit) { const m = M.entry(M.reader.unit); if (m) return { k: 'modulo', id: M.reader.unit, t: m.titolo, s: M.reader.current || null }; }
+    if (S.scene === 'libro' && book?.visible && book.unit) { const c = book.entry(book.unit); if (c) return { k: 'capitolo', id: c.unit, t: c.titolo, s: book.current || null }; }
+    if (S.scene === 'mission' && education?.id) { const m = moduleById(education.id); if (m) return { k: 'unita', id: m.id, t: m.title }; }
+    if (S.scene === 'lab' && labNames[S.lab]) return { k: 'laboratorio', id: S.lab, t: labNames[S.lab] };
+    if (S.scene === 'surface' && S.explore) return { k: 'pianeta', id: String(S.selected), t: selected().title };
+    return null;
+}
+/** Keeps the last activity in the diary when it changes. */
+function trackActivity() {
+    const a = currentActivity(); if (!a) return;
+    const L = store.data.ultimo; if (L && L.k === a.k && L.id === a.id && (L.s || null) === (a.s || null)) return;
+    store.data.ultimo = { k: a.k, id: a.id, t: a.t, ...(a.s ? { s: a.s } : {}), at: new Date().toISOString() }; store.save();
+}
+
+/** The search of the whole site (1.92.0, src/navigation/ricerca.js and ricerca-vista.js). The entries are built
+ * once from what the app holds, and again when the index of the sections, places and species, the subtitles of
+ * the modules and the thematic paths have arrived with the first opening. */
+let searchData = { index: null, subtitles: null }, searchCache = null;
+function searchEntries() {
+    if (searchCache) return searchCache;
+    const byPlanet = modulesByPlanet();
+    searchCache = [...pageEntries(), ...unitEntries(data.modules, m => areaOf(m.planetIndex).name), ...chapterEntries(book?.index || [], searchData.index?.capitoli || {}),
+        ...pathEntries(education?.bundle?.paths || [], library?.paths || []), ...labEntries(labNames), ...(library ? moduleEntries(library.list, searchData.subtitles || {}) : []),
+        ...areaEntries(AREAS), ...worldEntries(searchData.index?.pianeti || [], i => byPlanet[i]?.title || '')];
+    return searchCache;
+}
+async function loadSearch() {
+    const [index, subtitles] = await Promise.all([json('content/ricerca/indice.json').catch(() => null), json('content/moduli/ricerca.json').catch(() => null), library?.loadPaths()]);
+    searchData = { index, subtitles: subtitles?.sottotitoli || {} }; searchCache = null;
+}
+function openSearch(query = null) { S.menu = false; S.settings = false; siteSearch?.show(query); }
+function closeSearch() { siteSearch?.hide(); canvas.focus?.({ preventScroll: true }); }
+/** With the field empty: the last activity and the modules and units opened last. */
+function resumeEntry() { const L = store.data.ultimo; return L ? { kind: 'pagina', key: 'riprendi', title: L.t, sub: resumeSub(L), go: { to: 'resume' } } : null; }
+function recentEntries() {
+    const byKey = new Map(searchEntries().map(e => [e.key, e]));
+    return [...store.data.moduli.recenti.slice(0, 4).map(k => byKey.get('modulo:' + k)), ...(store.data.atlas?.recent || []).slice(0, 3).map(id => byKey.get('unita:' + id))].filter(Boolean);
+}
+/** A unit opened as from the list of the topics: its chapter, its guided path or its card. */
+function openUnit(id) { const m = moduleById(id); if (!m) return; if (book?.has(m.id)) openChapter(m.id); else if (m.curriculum) openCourse(m.id); else { selectIndex(m.planetIndex); route('briefing'); } }
+/** A thematic path in the library of the modules, or the tab of the paths when `id` is null. */
+function openThematic(id) { S.pathsKind = 'tematici'; route('moduli'); library?.show('percorsi', id); }
+/** Where a result of the search leads. */
+function searchGo(g) {
+    if (g.to === 'resume') resumeLast();
+    else if (g.to === 'route') route(g.scene);
+    else if (g.to === 'library') { route('moduli'); library?.show(g.tab); }
+    else if (g.to === 'paths') { S.pathsKind = g.kind; if (Number.isInteger(g.index)) { education.pathIndex = g.index; education.pathPage = 0; } if (g.kind === 'tematici' && g.id) openThematic(g.id); else route('paths'); }
+    else if (g.to === 'lab') { S.lab = g.id; S.labCompare = null; route('lab'); }
+    else if (g.to === 'unit') openUnit(g.id);
+    else if (g.to === 'planet') { const m = moduleById(g.id); if (m) enterPlanet(m.planetIndex); }
+    else if (g.to === 'system') route('system', { system: g.index });
+    else if (g.to === 'chapter') openChapter(g.unit, g.section);
+    else if (g.to === 'module') moduleShelf?.openModule(g.key, { from: 'ricerca' });
+    else if (g.to === 'module-place') { const e = library?.byKey.get(g.key); if (e) goToModule(e); }
+    else if (g.to === 'place') { S.pendingPlace = { planet: g.planet, type: g.type, index: g.index, name: g.name }; route('surface', { selected: g.planet, explore: true }); S.exploreCard = R.w >= 850; S.exploreGoal = null; updateHash(); }
+    else if (g.to === 'access') atlas.open('access');
+    else if (g.to === 'settings') S.settings = true;
+}
+
+/** The page PERCORSI (1.92.0): one page with the paths of the units and the thematic paths of the modules. A
+ * thematic path opens in the library of the modules; its next stage opens directly. */
+/** `s` cut to `width` pixels in `style`, with an ellipsis when it is cut. */
+function fit(s, width, style = 'micro') { if (R.textWidth(s, style) <= width) return s; let o = s; while (o.length > 1 && R.textWidth(o + '…', style) > width) o = o.slice(0, -1); return o.trimEnd() + '…'; }
+const hoursText = min => min < 60 ? `${min} minuti` : `circa ${String(Math.round(min / 6) / 10).replace('.', ',')} ore`;
+function pathsUI() {
+    const w = R.w, pad = w < 500 ? 14 : 24, ww = w - pad * 2, mobile = w < 850, kind = library ? S.pathsKind || 'unita' : 'unita', bw = (ww - 8) / 2, n = library?.paths?.length;
+    [['unita', mobile ? 'DELLE UNITÀ' : `PERCORSI DELLE UNITÀ · ${education.bundle.paths.length}`], ['tematici', mobile ? 'TEMATICI' : `PERCORSI TEMATICI DEI MODULI${n ? ' · ' + n : ''}`]].forEach(([k, label], i) => {
+        U.button('paths-kind-' + k, label, pad + i * (bw + 8), 104, bw, 36, () => { S.pathsKind = k; S.pathsPage = 0; semanticSignature = ''; }, { active: kind === k, small: mobile, disabled: k === 'tematici' && !library });
+    });
+    if (kind === 'unita') { education.drawPathsUI(U, S, 154); return; }
+    thematicUI(pad, ww, 154);
+}
+function thematicUI(x, ww, top) {
+    const w = R.w, h = R.h, compact = h < 600, paths = library.paths;
+    if (!paths) { library.loadPaths().then(() => { semanticSignature = ''; }); U.text(library.pathError ? 'I percorsi tematici non sono disponibili.' : 'Caricamento dei percorsi tematici…', x, top + 10, 'mini', C.muted); return; }
+    if (!compact) { U.tag('Moduli di pianeti diversi in un ordine pensato', x, top, C.lime); U.text('Percorsi tematici dei moduli', x, top + 24, w < 500 ? 'sub' : 'head', C.pale); }
+    const y0 = compact ? top : top + 76, rows = Math.max(1, Math.floor((h - 106 - y0) / 74)), pages = Math.max(1, Math.ceil(paths.length / rows));
+    S.pathsPage = clamp(S.pathsPage || 0, 0, pages - 1);
+    const done = e => library.state(e) === 'letto', gw = w < 600 ? 104 : 150, cw = ww - gw - 8;
+    paths.slice(S.pathsPage * rows, (S.pathsPage + 1) * rows).forEach((p, i) => {
+        const y = y0 + i * 74, g = pathProgress(p, done), tags = p.disciplines.map(d => sectors[d]).join(' e ');
+        U.button('thematic-' + p.id, '', x, y, cw, 66, () => openThematic(p.id)); U.buttons.at(-1).label = `${p.title}: ${p.stages.length} tappe, ${g.done} lette. Apri il percorso nella biblioteca dei moduli`;
+        U.text(fit(p.title, cw - 28, 'mini'), x + 14, y + 9, 'mini', C.pale);
+        U.text(fit(w < 600 ? `${p.stages.length} tappe · ${hoursText(p.minutes)} · lette ${g.done}` : `${tags} · ${p.stages.length} tappe · ${hoursText(p.minutes)} · lette ${g.done} di ${g.total}`, cw - 28, 'micro'), x + 14, y + 32, 'micro', C.muted);
+        R.rect(x + 14, y + 52, cw - 28, 3, color(T.line, 1)); if (g.share > 0) R.rect(x + 14, y + 52, (cw - 28) * g.share, 3, C.lime);
+        if (g.next) { U.button('thematic-next-' + p.id, g.done ? 'CONTINUA' : 'COMINCIA', x + ww - gw, y + 15, gw, 36, () => moduleShelf?.openModule(g.next.entry.key, { from: 'ricerca' }), { active: g.done > 0, small: w < 600 }); U.buttons.at(-1).label = `${g.done ? 'Continua' : 'Comincia'} il percorso «${p.title}» con il modulo «${g.next.entry.title}»`; }
+        else U.text('Completato ✓', x + ww - gw / 2, y + 25, 'mini', C.lime, { align: 'center' });
+    });
+    const bw = (ww - 12) / 3, by = h - 82;
+    U.button('thematic-prev', '◂', x, by, bw, 40, () => S.pathsPage--, { disabled: S.pathsPage === 0 }); U.buttons.at(-1).label = 'Pagina precedente';
+    U.button('thematic-library', w < 600 ? 'Biblioteca' : 'Biblioteca dei moduli', x + bw + 6, by, bw, 40, () => openThematic(null));
+    U.button('thematic-next', '▸', x + 2 * (bw + 6), by, bw, 40, () => S.pathsPage++, { disabled: S.pathsPage === pages - 1 }); U.buttons.at(-1).label = 'Pagina successiva';
+}
+function thematicText() { return ['Percorsi tematici dei moduli.', ...(library?.paths || []).map(p => `${p.title}: ${p.about} ${p.stages.length} tappe.`)].join('\n\n'); }
 function exploreEntries() {
     if (!exploreReady()) return [];
     // The endemic species of the biomes (1.72.0) follow those of the planet; each is sought where it is nearest.
@@ -483,7 +632,8 @@ function exploreTick() {
     // The place of a module chosen in the library (1.91.0): reached with a quick travel once the zone is ready.
     if (S.pendingPlace && S.pendingPlace.planet === S.selected && !S.avatar.aboard) {
         const P0 = S.pendingPlace, list = exploreEntries(), k = list.findIndex(e => e.type === P0.type && e.index === P0.index); S.pendingPlace = null;
-        if (k >= 0) { selectEntry(k); S.exploreCard = R.w >= 850; S.pendingSay = `Viaggio rapido verso ${list[k].data.name}, il luogo del modulo «${P0.title}».`; }
+        // A place or a species chosen in the search of the site (1.92.0) has no module title.
+        if (k >= 0) { selectEntry(k); S.exploreCard = R.w >= 850; S.pendingSay = P0.title ? `Viaggio rapido verso ${list[k].data.name}, il luogo del modulo «${P0.title}».` : P0.type === 'species' ? `Viaggio rapido verso ${list[k].data.name}: la scheda ne descrive la forma e il modo di vivere.` : `Viaggio rapido verso ${list[k].data.name}.`; }
     }
     // On board the ship (1.75.0) the explorer travels with it; the camera of the flight follows the ship.
     if (S.avatar.aboard) { const P = S.landerPose; if (P) { S.exploreFocus = [P.x, P.z]; Object.assign(S.avatar, { x: P.x, z: P.z }); } S.exploreTarget = null; return; }
@@ -2565,8 +2715,12 @@ function overlay() {
     const w = R.w, h = R.h;
     if (S.menu) {
         U.panel(15, 108, w - 30, h - 161, C.cyan, .97);
-        const entries=[...nav,['sources','FONTI'],['access','ACCESSIBILITÀ']],rows=Math.max(1,Math.floor((h-195)/50)),columns=Math.ceil(entries.length/rows),bw=(w-70-(columns-1)*8)/columns;
-        entries.forEach(([id,label],i)=>U.button('mobile-'+id,label,35+Math.floor(i/rows)*(bw+8),132+(i%rows)*50,bw,44,()=>id==='access'?atlas.open('access'):route(id),{active:(navGroups[id]||[id]).includes(S.scene),small:columns>1}));
+        // «Riprendi» and the search of the whole site (1.92.0) come first; each page has its line on one column.
+        const L=store.data.ultimo,entries=[...(L?[['resume','RIPRENDI · '+L.t]]:[]),['site-search','CERCA NEL SITO'],...nav,['sources','FONTI'],['access','ACCESSIBILITÀ']],rows=Math.max(1,Math.floor((h-195)/50)),columns=Math.ceil(entries.length/rows),bw=(w-70-(columns-1)*8)/columns;
+        entries.forEach(([id,label],i)=>{const bx=35+Math.floor(i/rows)*(bw+8),by=132+(i%rows)*50,note=columns===1&&nav.some(n=>n[0]===id)?navNote(id):'';
+            U.button('mobile-'+id,label,bx,by,bw,44,()=>id==='access'?atlas.open('access'):id==='site-search'?openSearch():id==='resume'?resumeLast():route(id),{active:id==='resume'||id==='site-search'?false:navActive(id),small:columns>1});
+            if(id==='resume')U.buttons.at(-1).label=resumeText(L);
+            if(note&&R.textWidth(note,'micro')<bw/2-60)U.text(note,bx+bw-14,by+15,'micro',navActive(id)?color(T.ink):C.dim,{align:'right'});});
     }
     if (S.settings) {
         const pw = Math.min(480, w - 32), x = w - pw - 16, y = 111;
@@ -2614,6 +2768,10 @@ let bookFrames = 0;
 function draw() {
     if (!S.loaded || S.contextLost)
         return;
+    // «Riprendi» (1.92.0) follows the activity on screen.
+    trackActivity();
+    // While the search of the site covers the scene, the scene is redrawn about five times a second.
+    if (siteSearch?.visible) { siteSearch.setVisible(!S.menu && !S.settings); if (!S.menu && !S.settings && ++bookFrames % 12) return; }
     // While a chapter is open the 3D backdrop is redrawn about five times a second, which keeps reading light.
     if (S.scene === 'libro' && book?.visible && !S.menu && !S.settings && ++bookFrames % 12) { syncBook(); return; }
     // The same while the library of the modules is open (1.91.0).
@@ -2634,7 +2792,7 @@ function draw() {
     common();
     syncBook();
     syncLibrary();
-    const screens = { libro: () => {}, moduli: () => {}, ship: shipUI, gaia: gaiaUI, outpost: outpostUI, region: regionUI, craft: craftUI, galaxy: galaxyUI, system: systemUI, orbit: orbitUI, surface: surfaceUI, research: researchUI, catalogue: catalogueUI, briefing: briefingUI, theory: theoryUI, pdf: pdfUI, lab: labUI, quiz: quizUI, journal: journalUI, sources: sourcesUI, mission: () => education.drawUI(U, S), pilot: () => pilotEducation.drawUI(U,S), paths: () => education.drawPathsUI(U,S) };
+    const screens = { libro: () => {}, moduli: () => {}, ship: shipUI, gaia: gaiaUI, outpost: outpostUI, region: regionUI, craft: craftUI, galaxy: galaxyUI, system: systemUI, orbit: orbitUI, surface: surfaceUI, research: researchUI, catalogue: catalogueUI, briefing: briefingUI, theory: theoryUI, pdf: pdfUI, lab: labUI, quiz: quizUI, journal: journalUI, sources: sourcesUI, mission: () => education.drawUI(U, S), pilot: () => pilotEducation.drawUI(U,S), paths: pathsUI };
     (screens[S.scene] || galaxyUI)();
     drawHover();
     overlay();
@@ -2712,11 +2870,11 @@ function syncSemantic() {
         if (e && document.activeElement !== e)
             e.value = b.value;
     }
-    const key = S.scene === 'system' && S.follow && W.followed ? 'follow-' + followKey(S.follow) + '-' + Math.floor(S.time / 5) : physicsOpen() ? 'physics-' + S.selected + '-' + store.data.updatedAt : expeditionsOpen() ? 'expeditions-' + S.selected + '-' + store.data.updatedAt : S.scene === 'ship' ? 'ship-' + store.data.updatedAt + '-' + (S.shipPage || 0) : S.scene === 'gaia' ? 'gaia-' + store.data.updatedAt + '-' + S.gaiaTab + '-' + (S.gaiaPage || 0) + '-' + S.gaiaWorld : S.scene === 'region' ? 'region-' + S.system + '-' + store.data.updatedAt : S.scene === 'craft' ? 'craft-' + craftEntry().id + '-' + (W.viewerInfo?.full ?? 0) + '-' + (S.craftDrill ? S.craftDrill.id + S.craftDrill.seed + '-' + S.craftDrill.i + '-' + S.craftDrill.chosen.join('.') : '') : S.scene === 'outpost' ? 'outpost-' + S.system + '-' + store.data.updatedAt : (S.scene==='galaxy'||atlas?.sheet)?atlas?.semanticKey():S.scene==='paths'?'paths-'+education.pathIndex+'-'+education.pathPage+'-'+store.data.updatedAt:['mission','pilot'].includes(S.scene) ? activeEducation().semanticKey() : S.scene === 'theory' ? lessons[S.reader]?.sections[S.section]?.id : S.scene === 'quiz' ? (quizList()[S.quizIndex]?.id + (S.quizSolution ? '-solution' : '-question')) : S.scene === 'pdf' ? 'pdf-' + S.pdfPage : S.scene;
+    const key = S.scene === 'system' && S.follow && W.followed ? 'follow-' + followKey(S.follow) + '-' + Math.floor(S.time / 5) : physicsOpen() ? 'physics-' + S.selected + '-' + store.data.updatedAt : expeditionsOpen() ? 'expeditions-' + S.selected + '-' + store.data.updatedAt : S.scene === 'ship' ? 'ship-' + store.data.updatedAt + '-' + (S.shipPage || 0) : S.scene === 'gaia' ? 'gaia-' + store.data.updatedAt + '-' + S.gaiaTab + '-' + (S.gaiaPage || 0) + '-' + S.gaiaWorld : S.scene === 'region' ? 'region-' + S.system + '-' + store.data.updatedAt : S.scene === 'craft' ? 'craft-' + craftEntry().id + '-' + (W.viewerInfo?.full ?? 0) + '-' + (S.craftDrill ? S.craftDrill.id + S.craftDrill.seed + '-' + S.craftDrill.i + '-' + S.craftDrill.chosen.join('.') : '') : S.scene === 'outpost' ? 'outpost-' + S.system + '-' + store.data.updatedAt : (S.scene==='galaxy'||atlas?.sheet)?atlas?.semanticKey():S.scene==='paths'?'paths-'+(S.pathsKind||'unita')+'-'+education.pathIndex+'-'+education.pathPage+'-'+(S.pathsPage||0)+'-'+(library?.paths?1:0)+'-'+store.data.updatedAt:['mission','pilot'].includes(S.scene) ? activeEducation().semanticKey() : S.scene === 'theory' ? lessons[S.reader]?.sections[S.section]?.id : S.scene === 'quiz' ? (quizList()[S.quizIndex]?.id + (S.quizSolution ? '-solution' : '-question')) : S.scene === 'pdf' ? 'pdf-' + S.pdfPage : S.scene;
     if (key !== textSignature) {
         const el = document.querySelector('#semantic-text');
         if (el)
-            el.textContent = S.scene === 'system' && S.follow && W.followed ? followText() : physicsOpen() ? 'Dati fisici del pianeta ' + selected().title + '. ' + physicsText(planetPhysics()[S.selected], speciesCount(S.selected), cardReveal()) : expeditionsOpen() ? expeditionsText(selected()) : S.scene === 'ship' ? shipText() : S.scene === 'gaia' ? gaiaText() : S.scene === 'craft' ? craftPageText() : S.scene === 'outpost' ? outpostText() : S.scene === 'region' ? regionText() : (S.scene==='galaxy'||atlas?.sheet)?atlas?.semanticText():S.scene==='paths'?education.semanticPathsText():['mission','pilot'].includes(S.scene) ? activeEducation().semanticText() : S.scene === 'pdf' ? pdfIndexes[docKey(S.pdfDoc)]?.[S.pdfPage - 1]?.text : S.scene === 'sources' ? sourcesText() : readerIndex[key]?.text || selected().description;
+            el.textContent = S.scene === 'system' && S.follow && W.followed ? followText() : physicsOpen() ? 'Dati fisici del pianeta ' + selected().title + '. ' + physicsText(planetPhysics()[S.selected], speciesCount(S.selected), cardReveal()) : expeditionsOpen() ? expeditionsText(selected()) : S.scene === 'ship' ? shipText() : S.scene === 'gaia' ? gaiaText() : S.scene === 'craft' ? craftPageText() : S.scene === 'outpost' ? outpostText() : S.scene === 'region' ? regionText() : (S.scene==='galaxy'||atlas?.sheet)?atlas?.semanticText():S.scene==='paths'?(S.pathsKind==='tematici'&&library?thematicText():education.semanticPathsText()):['mission','pilot'].includes(S.scene) ? activeEducation().semanticText() : S.scene === 'pdf' ? pdfIndexes[docKey(S.pdfDoc)]?.[S.pdfPage - 1]?.text : S.scene === 'sources' ? sourcesText() : readerIndex[key]?.text || selected().description;
         textSignature = key;
     }
 }
@@ -2819,6 +2977,10 @@ function events() {
             S.scroll = clamp(S.scroll + e.deltaY * .7, 0, S.maxScroll);
     }, { passive: false });
     window.addEventListener('keydown', e => {
+        // The search of the whole site (1.92.0) keeps the keys while it is open; / and Ctrl+K open it from anywhere.
+        if (siteSearch?.visible && !S.menu && !S.settings) { if (e.key === 'Escape') { e.preventDefault(); closeSearch(); } return; }
+        const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName) || e.target?.isContentEditable;
+        if (siteSearch && (((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') || (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey))) { e.preventDefault(); openSearch(); return; }
         // In the book the browser scrolls and selects text; only Escape goes back to the planet.
         if (S.scene === 'libro' && !S.menu && !S.settings) { if (e.key === 'Escape') backToParent(); return; }
         // Over the modules of a planet (1.82.0) the explorer stays still; Escape goes back one step.
@@ -3015,8 +3177,11 @@ async function init() {
             openModule: (key, section) => moduleShelf.openModule(key, { from: 'biblioteca', section }),
             goTo: e => goToModule(e), readCount: e => moduleShelf.readCount(e.unit, { id: e.id, sezioni: e.sections }), log: () => store.data.moduli,
             onReview: (key, id, title, value) => { if (setReview(store.data.moduli, key + '#' + id, title, value)) store.save(); },
-            onClose: () => leaveLibrary(), top: () => R.w < 850 ? 98 : 82
+            onClose: () => leaveLibrary(), onUnitPaths: () => { S.pathsKind = 'unita'; route('paths'); }, top: () => R.w < 850 ? 98 : 82
         });
+        // The search of the whole site (1.92.0): pages, units, chapters, modules, paths, laboratories, areas, places
+        // and species, with «Riprendi» while the field is empty.
+        siteSearch = new SiteSearch({ entries: () => searchEntries(), load: () => loadSearch(), onGo: g => searchGo(g), onClose: () => closeSearch(), resume: () => resumeEntry(), recent: () => recentEntries(), top: () => R.w < 850 ? 98 : 82 });
         const sceneManifest = await json('assets/scenes/manifest.json');
         // Only the scene metadata: the landing surfaces are generated, the Blender geometry (about 52 MB) is not needed.
         const biomes = sceneMetadata(sceneManifest);
@@ -3047,12 +3212,12 @@ async function init() {
         computeLab();
         events();
         S.loaded = true;
-        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : W.surface.mesh.i.length/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
+        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, get siteSearch() { return siteSearch; }, searchEntries: () => searchEntries(), openSearch, resumeLast, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : W.surface.mesh.i.length/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
         U = new UI(R);
         pilotEducation = new MissionUI(R, store, missionDefinition, { state:S, route, openTheory, openPDF, download, say });
         education = new CourseUI(R,store,curriculum,{state:S,route,openCourse,openTheory,openPDF,openExternal,download,say,currentUnit:()=>selected().id});
         education.select(selected().id);
-        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),route,zoom:changeZoom,updateHash,say,
+        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),route,zoom:changeZoom,updateHash,say,
             invalidate:()=>{semanticSignature='';textSignature='';},focusCanvas:()=>canvas.focus(),reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
         atlas.onRoute(S.scene);
         if(S.scene==='galaxy'&&!/[a-z]/i.test(initialHash.replace(/^#\/?(galaxy)?/,'')))atlas.open('welcome');
