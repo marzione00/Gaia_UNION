@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 58 pianeti hanno i loro moduli: 1044 moduli di 24 tipi, 1.290.081 parole, di cui 179.944 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 59 pianeti hanno i loro moduli: 1062 moduli di 24 tipi, 1.312.240 parole, di cui 182.740 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -24,6 +24,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 14. Ragionamento, conteggio e infinito | 18 | 16 | 6 | 22.164 | 12% | 65 | 710 |
 | 15. Vettori, matrici, dati e vincoli | 18 | 16 | 6 | 22.150 | 13% | 65 | 710 |
 | 16. Complessi, aritmetica e polinomi | 18 | 16 | 6 | 22.154 | 13% | 68 | 785 |
+| 17. Limiti, variazione e accumulazione | 18 | 16 | 6 | 22.159 | 13% | 73 | 785 |
 | 26. Misure, unità e incertezza | 18 | 16 | 6 | 22.444 | 16% | 55 | 670 |
 | 27. Vettori e sistemi di riferimento | 18 | 16 | 6 | 22.726 | 14% | 56 | 735 |
 | 28. Moto rettilineo uniforme | 18 | 16 | 6 | 22.044 | 13% | 51 | 705 |
@@ -550,6 +551,33 @@ Concetti: congruenze e classi di resti; operazioni modulo n; algoritmo di Euclid
 | 16 | Il voto delle Serre di Nepa | Scienza e società | Base | 35 | 1243 | 160 | Serre di Nepa |
 | 17 | Le parole dei resti e dei polinomi | Glossario ragionato | Base | 25 | 1461 | 122 | base delle stazioni |
 | 18 | Problemi | Banca di problemi | Applica | 90 | 903 | 752 | base delle stazioni |
+
+## 17. Limiti, variazione e accumulazione
+
+*In una città adattata su un pianeta caldo e vulcanico, con un'aria poco più densa di quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.* Pianeta ECHO-17, area «Funzioni e variazione». Voci: Gilberta Mazzocchi, insegnante della scuola, che davanti a ogni approssimazione chiede quale errore si stia promettendo; Tarcisio Pignatelli, tecnico che cura i processori atmosferici, i serbatoi e gli impianti di raffreddamento della città; Olimpia Sbaraglia, vulcanologa dell'avamposto che studia i coni vulcanici e il lago di lava; Venanzio Ruggerini, responsabile della miniera che estrae minerale ricco di zolfo; Ninfa Bellagamba, studentessa che a ogni formula chiede che cosa succede quando una grandezza diventa molto piccola o molto grande.
+
+Concetti: convergenza e tolleranza; limite di una funzione; completezza dei reali; continuità e teorema dei valori intermedi; massimi e minimi su un intervallo chiuso; derivata come approssimazione lineare; regole di derivazione e regola della catena; teorema del valor medio e stime; derivata seconda e convessità; formula di Taylor e ordine dell'errore; esponenziale e legge di composizione; somme di Riemann e integrale; teorema fondamentale del calcolo; sostituzione e integrazione per parti; equazioni differenziali del primo ordine; equazioni separabili, esistenza e unicità; oscillazioni ed equazioni del secondo ordine; derivate parziali e gradiente.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La tolleranza dei processori | Capitolo di campo | Base | 50 | 1555 | 107 | Approdo Marelver |
+| 02 | Un'eclissi sulla Stazione Lomar | Capitolo di campo | Applica | 50 | 1531 | 99 | Stazione meteorologica Lomar |
+| 03 | L'energia del Lago di lava Terpe | Capitolo di campo | Approfondisci | 55 | 1567 | 125 | Lago di lava Terpe |
+| 04 | Le vasche delle Terrazze di Danor | Analogia guidata | Base | 35 | 1216 | 132 | Terrazze di Danor |
+| 05 | Un campione di basalto all'Avamposto Lolo | Laboratorio rapido | Applica | 45 | 1132 | 91 | Avamposto Lolo |
+| 06 | La corsa delle Barcane di Saza | Stima di Fermi | Applica | 40 | 1220 | 161 | Barcane di Saza |
+| 07 | Tre prove davanti al Monolite Quada | Dimostrazione | Approfondisci | 45 | 1115 | 115 | Monolite Quada |
+| 08 | I quaderni dell'Avamposto Elli | Errore del colono | Base | 35 | 1057 | 132 | Avamposto Elli |
+| 09 | Da Archimede a Riemann | Storia di una scoperta | Base | 35 | 1105 | 151 | Campo della prima spedizione |
+| 10 | L'accelerometro del rover della Miniera Lose | Biografia di uno strumento | Applica | 40 | 1182 | 154 | Miniera Lose |
+| 11 | Il paracadute della Sonda Loel | Dialogo | Approfondisci | 35 | 1141 | 132 | Sonda Loel |
+| 12 | La curva di luce dell'Osservatorio Marmar | Lettura di dati | Applica | 45 | 1293 | 151 | Osservatorio Marmar |
+| 13 | Il serbatoio della Miniera Marora | Caso della colonia | Approfondisci | 45 | 1304 | 161 | Miniera Marora |
+| 14 | Sei limiti fra i Camini di Ulter | Modello e limiti | Approfondisci | 40 | 1199 | 158 | Camini di Ulter |
+| 15 | Il sismometro accanto al Masso di Velsil | Ponte fra discipline | Applica | 40 | 1221 | 114 | Masso di Velsil |
+| 16 | L'acqua delle Serre di Casol | Scienza e società | Base | 35 | 1240 | 170 | Serre di Casol |
+| 17 | Le parole dei limiti e delle variazioni | Glossario ragionato | Base | 25 | 1366 | 141 | base delle stazioni |
+| 18 | Problemi | Banca di problemi | Applica | 90 | 715 | 502 | base delle stazioni |
 
 ## 26. Misure, unità e incertezza
 

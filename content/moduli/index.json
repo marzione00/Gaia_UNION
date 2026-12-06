@@ -11452,6 +11452,621 @@
     }
    ]
   },
+  "math-p04": {
+   "indice": 16,
+   "titolo": "Limiti, variazione e accumulazione",
+   "area": "Funzioni e variazione",
+   "pianeta": "ECHO-17",
+   "colonia": "Approdo Marelver",
+   "villaggio": "",
+   "carta": {
+    "angolo": "In una città adattata su un pianeta caldo e vulcanico, con un'aria poco più densa di quella terrestre, laghi di lava, geyser e aurore, attorno a una stella arancione vicinissima che dà un anno di poche settimane, la colonia impara a controllare un'approssimazione con una precisione fissata in anticipo, a leggere la variazione istantanea come derivata e a ricostruire una grandezza accumulata con l'integrale e con le equazioni differenziali.",
+    "filo": [
+     "La colonia Approdo Marelver è una città adattata: blocchi d'acciaio su piloni e a gradoni, processori atmosferici, serbatoi sferici e serre industriali, su un pianeta più piccolo della Terra e segnato dai vulcani. L'aria al suolo ha una pressione di 1,19 bar e una temperatura media di 86 gradi, alzata dall'effetto serra, e chi esce dai blocchi porta una maschera. Al suolo la gravità è 0,79 volte quella della Terra. Una stella arancione, più piccola e più fredda del Sole, è così vicina, appena 0,24 unità astronomiche, che il pianeta ne riceve più di sei volte l'energia che la Terra riceve dal Sole, e un anno dura soltanto 47 giorni terrestri; un giorno dura 20,4 ore. Una luna eclissa a volte la stella, le aurore attraversano il cielo notturno, e nei campi di geyser i getti d'acqua bollente si alzano a intervalli irregolari. Fra le colate di lava crescono specie che esistono soltanto su questo pianeta.",
+     "I moduli di questo pianeta insegnano a controllare le approssimazioni: la convergenza di una successione con una tolleranza fissata in anticipo, il limite di una funzione, la completezza dei reali, la continuità e il teorema dei valori intermedi con il metodo di bisezione, i massimi e i minimi su un intervallo chiuso; la derivata come parte lineare della variazione, le regole di derivazione e la regola della catena, il teorema del valor medio che trasforma una pendenza in una stima, la derivata seconda e la formula di Taylor con l'ordine dell'errore; l'esponenziale ricostruito dalla legge di composizione del tempo, le somme di Riemann e l'integrale, il teorema fondamentale del calcolo, la sostituzione e l'integrazione per parti; le equazioni differenziali del primo ordine, le equazioni separabili con i loro limiti di esistenza e di unicità, le oscillazioni descritte da equazioni del secondo ordine e le derivate parziali di una grandezza che dipende da più variabili.",
+     "Alcuni moduli raccontano come le aree, le tangenti e i limiti entrarono nella matematica, da Archimede a Riemann, e come un accelerometro ricostruisce la posizione di un rover integrando due volte; altri discutono gli errori più frequenti, le terrazze di travertino che spiegano le somme di Riemann, un campione di lava che si raffredda in laboratorio, la velocità delle dune a mezzaluna, la discesa col paracadute di una sonda, la curva di luce di un'eclissi, un serbatoio che si svuota, ciò che il calcolo non garantisce, il sismometro accanto a un masso in bilico e la riserva d'acqua di una serra. In fondo al percorso si trovano un glossario di trenta voci e quindici problemi distribuiti su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22159,
+   "autovalutazione": 2796,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/math-p04/01-la-tolleranza-dei-processori.md",
+     "titolo": "La tolleranza dei processori",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1555,
+     "autovalutazione": 107,
+     "esercizi": 3,
+     "sezioni": [
+      "regolatore",
+      "convergenza",
+      "funzione",
+      "completezza",
+      "bisezione",
+      "weierstrass",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Approdo Marelver"
+     },
+     "concetti": [
+      "convergenza e tolleranza",
+      "limite di una funzione",
+      "completezza dei reali",
+      "continuità e teorema dei valori intermedi",
+      "massimi e minimi su un intervallo chiuso"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/math-p04/02-un-eclissi-sulla-stazione-lomar.md",
+     "titolo": "Un'eclissi sulla Stazione Lomar",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1531,
+     "autovalutazione": 99,
+     "esercizi": 4,
+     "sezioni": [
+      "piastra",
+      "derivata",
+      "differenze",
+      "regole",
+      "valormedio",
+      "seconda",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Stazione meteorologica Lomar"
+     },
+     "concetti": [
+      "derivata come approssimazione lineare",
+      "regole di derivazione e regola della catena",
+      "teorema del valor medio e stime",
+      "derivata seconda e convessità",
+      "formula di Taylor e ordine dell'errore"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/math-p04/03-l-energia-del-lago-di-lava-terpe.md",
+     "titolo": "L'energia del Lago di lava Terpe",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1567,
+     "autovalutazione": 125,
+     "esercizi": 4,
+     "sezioni": [
+      "lago",
+      "somme",
+      "sezioni",
+      "fondamentale",
+      "frattura",
+      "equazioni",
+      "unicita",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Lago di lava Terpe"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "sostituzione e integrazione per parti",
+      "equazioni differenziali del primo ordine",
+      "equazioni separabili, esistenza e unicità",
+      "esponenziale e legge di composizione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/math-p04/04-le-vasche-delle-terrazze-di-danor.md",
+     "titolo": "Le vasche delle Terrazze di Danor",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1216,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "vasche",
+      "gradini",
+      "somma",
+      "bordo",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Terrazze di Danor"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "derivata come approssimazione lineare"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/math-p04/05-un-campione-di-basalto-all-avamposto-lolo.md",
+     "titolo": "Un campione di basalto all'Avamposto Lolo",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1132,
+     "autovalutazione": 91,
+     "esercizi": 3,
+     "sezioni": [
+      "campione",
+      "misure",
+      "rapporti",
+      "logaritmo",
+      "dimezzamento",
+      "incertezze",
+      "equazione",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Avamposto Lolo"
+     },
+     "concetti": [
+      "esponenziale e legge di composizione",
+      "equazioni differenziali del primo ordine",
+      "derivata come approssimazione lineare",
+      "convergenza e tolleranza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/math-p04/06-la-corsa-delle-barcane-di-saza.md",
+     "titolo": "La corsa delle Barcane di Saza",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1220,
+     "autovalutazione": 161,
+     "esercizi": 4,
+     "sezioni": [
+      "dune",
+      "velocita",
+      "sensibilita",
+      "integrale",
+      "sorpasso",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Barcane di Saza"
+     },
+     "concetti": [
+      "derivata come approssimazione lineare",
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "derivata seconda e convessità"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/math-p04/07-tre-prove-davanti-al-monolite-quada.md",
+     "titolo": "Tre prove davanti al Monolite Quada",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1115,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "monolite",
+      "zeri",
+      "valormedio",
+      "fondamentale",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Monolite Quada"
+     },
+     "concetti": [
+      "continuità e teorema dei valori intermedi",
+      "completezza dei reali",
+      "massimi e minimi su un intervallo chiuso",
+      "teorema del valor medio e stime",
+      "teorema fondamentale del calcolo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/math-p04/08-i-quaderni-dell-avamposto-elli.md",
+     "titolo": "I quaderni dell'Avamposto Elli",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1057,
+     "autovalutazione": 132,
+     "esercizi": 4,
+     "sezioni": [
+      "avamposto",
+      "indice",
+      "limite",
+      "catena",
+      "distanza",
+      "soluzioni",
+      "gradi",
+      "origine",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Avamposto Elli"
+     },
+     "concetti": [
+      "convergenza e tolleranza",
+      "limite di una funzione",
+      "regole di derivazione e regola della catena",
+      "somme di Riemann e integrale",
+      "equazioni separabili, esistenza e unicità",
+      "derivata come approssimazione lineare"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/math-p04/09-da-archimede-a-riemann.md",
+     "titolo": "Da Archimede a Riemann",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1105,
+     "autovalutazione": 151,
+     "esercizi": 4,
+     "sezioni": [
+      "campo",
+      "archimede",
+      "seicento",
+      "bolzano",
+      "riemann",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Campo della prima spedizione"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "convergenza e tolleranza",
+      "continuità e teorema dei valori intermedi",
+      "derivata come approssimazione lineare",
+      "teorema fondamentale del calcolo"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/math-p04/10-l-accelerometro-del-rover-della-miniera-lose.md",
+     "titolo": "L'accelerometro del rover della Miniera Lose",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1182,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "rover",
+      "viaggio",
+      "scarto",
+      "gravita",
+      "correzioni",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Miniera Lose"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "formula di Taylor e ordine dell'errore",
+      "regole di derivazione e regola della catena"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/math-p04/11-il-paracadute-della-sonda-loel.md",
+     "titolo": "Il paracadute della Sonda Loel",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1141,
+     "autovalutazione": 132,
+     "esercizi": 4,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Sonda Loel"
+     },
+     "concetti": [
+      "equazioni differenziali del primo ordine",
+      "equazioni separabili, esistenza e unicità",
+      "convergenza e tolleranza",
+      "somme di Riemann e integrale",
+      "esponenziale e legge di composizione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/math-p04/12-la-curva-di-luce-dell-osservatorio-marmar.md",
+     "titolo": "La curva di luce dell'Osservatorio Marmar",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1293,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "archivio",
+      "rapidita",
+      "energia",
+      "passo",
+      "limiti",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Osservatorio Marmar"
+     },
+     "concetti": [
+      "somme di Riemann e integrale",
+      "derivata come approssimazione lineare",
+      "derivata seconda e convessità",
+      "massimi e minimi su un intervallo chiuso"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/math-p04/13-il-serbatoio-della-miniera-marora.md",
+     "titolo": "Il serbatoio della Miniera Marora",
+     "tipo": "caso",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1304,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "serbatoio",
+      "torricelli",
+      "opzioni",
+      "fasi",
+      "decisione",
+      "passato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Miniera Marora"
+     },
+     "concetti": [
+      "equazioni separabili, esistenza e unicità",
+      "equazioni differenziali del primo ordine",
+      "teorema fondamentale del calcolo",
+      "regole di derivazione e regola della catena"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/math-p04/14-sei-limiti-fra-i-camini-di-ulter.md",
+     "titolo": "Sei limiti fra i Camini di Ulter",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1199,
+     "autovalutazione": 158,
+     "esercizi": 4,
+     "sezioni": [
+      "camini",
+      "tangente",
+      "salto",
+      "collo",
+      "parziali",
+      "risonanza",
+      "dirichlet",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Camini di Ulter"
+     },
+     "concetti": [
+      "derivata come approssimazione lineare",
+      "continuità e teorema dei valori intermedi",
+      "equazioni separabili, esistenza e unicità",
+      "derivate parziali e gradiente",
+      "oscillazioni ed equazioni del secondo ordine",
+      "somme di Riemann e integrale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/math-p04/15-il-sismometro-accanto-al-masso-di-velsil.md",
+     "titolo": "Il sismometro accanto al Masso di Velsil",
+     "tipo": "ponte",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1221,
+     "autovalutazione": 114,
+     "esercizi": 4,
+     "sezioni": [
+      "masso",
+      "soglia",
+      "sismometro",
+      "libero",
+      "caratteristica",
+      "scelta",
+      "registra",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Masso di Velsil"
+     },
+     "concetti": [
+      "oscillazioni ed equazioni del secondo ordine",
+      "equazioni differenziali del primo ordine",
+      "derivata seconda e convessità",
+      "esponenziale e legge di composizione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/math-p04/16-l-acqua-delle-serre-di-casol.md",
+     "titolo": "L'acqua delle Serre di Casol",
+     "tipo": "societa",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1240,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "riserva",
+      "velocita",
+      "rallenta",
+      "stagioni",
+      "assemblea",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Serre di Casol"
+     },
+     "concetti": [
+      "teorema fondamentale del calcolo",
+      "somme di Riemann e integrale",
+      "derivata seconda e convessità",
+      "derivata come approssimazione lineare"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/math-p04/17-le-parole-dei-limiti-e-delle-variazioni.md",
+     "titolo": "Le parole dei limiti e delle variazioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1366,
+     "autovalutazione": 141,
+     "esercizi": 2,
+     "sezioni": [
+      "ordine",
+      "limiti",
+      "derivata",
+      "stime",
+      "integrale",
+      "equazioni",
+      "verifica"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "convergenza e tolleranza",
+      "limite di una funzione",
+      "completezza dei reali",
+      "continuità e teorema dei valori intermedi",
+      "massimi e minimi su un intervallo chiuso",
+      "derivata come approssimazione lineare",
+      "regole di derivazione e regola della catena",
+      "teorema del valor medio e stime",
+      "derivata seconda e convessità",
+      "formula di Taylor e ordine dell'errore",
+      "esponenziale e legge di composizione",
+      "somme di Riemann e integrale",
+      "teorema fondamentale del calcolo",
+      "sostituzione e integrazione per parti",
+      "equazioni differenziali del primo ordine",
+      "equazioni separabili, esistenza e unicità",
+      "oscillazioni ed equazioni del secondo ordine",
+      "derivate parziali e gradiente"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/math-p04/18-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 715,
+     "autovalutazione": 502,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "verifica",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "convergenza e tolleranza",
+      "limite di una funzione",
+      "continuità e teorema dei valori intermedi",
+      "massimi e minimi su un intervallo chiuso",
+      "derivata come approssimazione lineare",
+      "teorema del valor medio e stime",
+      "formula di Taylor e ordine dell'errore",
+      "esponenziale e legge di composizione",
+      "somme di Riemann e integrale",
+      "sostituzione e integrazione per parti",
+      "equazioni differenziali del primo ordine",
+      "equazioni separabili, esistenza e unicità",
+      "oscillazioni ed equazioni del secondo ordine",
+      "derivate parziali e gradiente"
+     ]
+    }
+   ]
+  },
   "physics-01": {
    "indice": 25,
    "titolo": "Misure, unità e incertezza",
