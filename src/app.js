@@ -45,6 +45,8 @@ import { ModuleLibrary } from './moduli/biblioteca-vista.js';
 import { touchRecent, setReview, pathProgress } from './moduli/biblioteca.js';
 import { SiteSearch } from './navigation/ricerca-vista.js';
 import { PROFILES, TOURS, tourTarget } from './navigation/visita.js';
+import { milestones, areaLight, passport, planetLight } from './navigation/taccuino.js';
+import { unitStatus } from './navigation/atlas-model.js';
 import { pageEntries, unitEntries, areaEntries, chapterEntries, moduleEntries, pathEntries, labEntries, worldEntries } from './navigation/ricerca.js';
 import { moduleSignals, signalHere, arrivalText, baseOfZone } from './moduli/segnali.js';
 import { fittedRows } from './education/course-ui.js';
@@ -53,7 +55,7 @@ import { openStore, grade } from './store.js';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.93.0-plancia';
+const VERSION = '1.94.0-rotte';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -534,6 +536,7 @@ function searchGo(g) {
     else if (g.to === 'access') atlas.open('access');
     else if (g.to === 'settings') S.settings = true;
     else if (g.to === 'tour') openTour();
+    else if (g.to === 'notebook') { finishEdit(); S.journalTab = 'taccuino'; route('journal'); S.scroll = 0; }
 }
 
 /** The first visit (1.93.0, src/navigation/visita.js): the choice of a profile, then three steps that frame the
@@ -571,6 +574,68 @@ function tourUI() {
     U.button('tour-prev', 'INDIETRO', bx + 26 + qw, qy, qw, 36, () => tourStep(-1), { small: true, disabled: T0.step === 0 });
     U.button('tour-next', last ? 'FINE' : 'AVANTI', bx + 34 + 2 * qw, qy, qw, 36, () => tourStep(1), { active: true, small: true });
 }
+/** What has been done on each planet (1.94.0), for the light of the map and for the notebook: the share of its
+ * modules read, the modules read, whether it was explored and whether its unit is complete. Made again when the
+ * diary changes. */
+let planetsCache = [null, null];
+function planetsState() {
+    const key = store.data.updatedAt + '|' + store.data.read.length + '|' + Object.keys(store.data.explore).length; if (planetsCache[0] === key) return planetsCache[1];
+    const out = data.modules.map(m => ({ modules: null, read: 0, explored: landed(m.planetIndex), course: unitStatus(m, store.data).code === 'complete', discipline: m.sector }));
+    for (const [unit, P] of Object.entries(moduleShelf?.index?.pianeti || {})) {
+        const o = out[P.indice]; if (!o) continue;
+        o.read = P.moduli.filter(m => m.sezioni?.length && moduleShelf.readCount(unit, m) >= m.sezioni.length).length; o.modules = P.moduli.length ? o.read / P.moduli.length : null; o.total = P.moduli.length;
+    }
+    // The planets indexed as the map does: data.modules is in the order of the planets.
+    const byPlanet = []; data.modules.forEach((m, k) => { byPlanet[m.planetIndex] = out[k]; });
+    planetsCache = [key, byPlanet]; return byPlanet;
+}
+/** The light of the thirty areas of the map. */
+const mapLight = () => areaLight(AREAS, planetsState());
+/** The numbers of the milestones of the notebook. */
+function notebookStats() {
+    const P = planetsState().filter(Boolean), recs = Object.values(store.data.explore);
+    const paths = (library?.paths || []).filter(p => pathProgress(p, e => library.state(e) === 'letto').next === null).length;
+    return { modules: P.reduce((a, p) => a + p.read, 0), planets: P.filter(p => p.total && p.read === p.total).length, paths, disciplines: new Set(P.filter(p => p.read).map(p => p.discipline)).size,
+        book: store.data.read.filter(k => k.startsWith('libro:')).length, solved: store.data.solved.length, landings: recs.filter(r => r.v === 1 || r.t > 0 || r.s?.length).length,
+        species: recs.reduce((a, r) => a + (r.s?.length || 0), 0), biomes: recs.reduce((a, r) => a + (r.b?.length || 0), 0), walked: recs.reduce((a, r) => a + (r.p?.w || 0), 0) };
+}
+/** A living thing drawn as on a plate of a naturalist (1.94.0): a plant, an animal or a fungus in its colour. */
+function lifeGlyph(kind, cx, cy, c) {
+    const L = (a, b, w = 1.8) => R.line(a, b, c, w);
+    if (kind === 'plant') { L([cx, cy + 15], [cx, cy - 12], 2); for (const [y, s] of [[cy + 4, -1], [cy - 2, 1], [cy - 8, -1], [cy + 9, 1]]) R.poly([[cx, y], [cx + s * 13, y - 7], [cx + s * 5, y + 3]], c); L([cx - 12, cy + 16], [cx + 12, cy + 16], 1.2); }
+    else if (kind === 'fungus') { const p = []; for (let i = 0; i <= 12; i++) { const a = Math.PI + Math.PI * i / 12; p.push([cx + 14 * Math.cos(a), cy - 1 + 11 * Math.sin(a)]); } R.poly([[cx, cy - 1], ...p], c); R.rect(cx - 3, cy - 1, 6, 16, c); L([cx - 12, cy + 16], [cx + 12, cy + 16], 1.2); }
+    else { R.roundRect(cx - 13, cy - 5, 24, 12, 6, c); R.roundRect(cx + 8, cy - 12, 10, 10, 5, c); for (const dx of [-9, -4, 3, 8]) L([cx + dx, cy + 5], [cx + dx + (dx < 0 ? -2 : 2), cy + 15], 1.8); L([cx - 13, cy], [cx - 19, cy - 6], 1.6); }
+}
+/** A stamp of the notebook: a double ring with its mark, coloured when the goal is reached, faint before. */
+function stamp(cx, cy, r, mark, c, done, share = 0) {
+    const ink = done ? c : color(T.line, 1), clear = color('#000000', 0);
+    if (done) R.roundRect(cx - r, cy - r, 2 * r, 2 * r, r, color(T.bg, .9), c);
+    R.roundRect(cx - r, cy - r, 2 * r, 2 * r, r, clear, ink); R.roundRect(cx - r + 4, cy - r + 4, 2 * r - 8, 2 * r - 8, r - 4, clear, ink);
+    // Before the goal, a short arc on the outer ring shows how far the way has gone.
+    if (!done && share > 0) { const p = []; for (let i = 0; i <= 24; i++) { const a = -Math.PI / 2 + 2 * Math.PI * share * i / 24; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } R.polyline(p, c, 2.4); }
+    U.text(mark, cx, cy - (r > 28 ? 11 : 8), r > 28 ? 'sub' : 'mini', done ? c : C.dim, { align: 'center' });
+}
+/** The tab TACCUINO of the diary (1.94.0): milestones, passport of the planets and plates of the species. */
+function notebookUI(x, by, ww, hh) {
+    const P = planetsState(), list = milestones(notebookStats()), genomes = planetGenomes(), species = planetSpecies(), endemics = planetEndemics();
+    const blocks = [], head = t => blocks.push({ h: 40, draw: y => U.tag(t, x + 22, y + 14, C.lime) }), note = t => blocks.push({ h: 30, draw: y => wrapClipText(t, x + 22, y + 4, ww - 44, 'mini', C.muted, 1) });
+    const grid = (items, cw, ch, draw) => { const cols = Math.max(1, Math.floor((ww - 44) / cw)); for (let i = 0; i < items.length; i += cols) { const row = items.slice(i, i + cols); blocks.push({ h: ch, draw: y => row.forEach((it, j) => draw(it, x + 22 + j * cw, y)) }); } };
+    head(`Traguardi · ${list.filter(m => m.done).length} di ${list.length}`);
+    grid(list, 124, 132, (m, cx, y) => { stamp(cx + 52, y + 40, 34, m.mark, MODULE_TINT, m.done, m.share); wrapClipText(m.title, cx, y + 82, 112, 'micro', m.done ? C.pale : C.muted, 1); wrapClipText(m.text, cx, y + 100, 112, 'micro', C.dim, 2); });
+    const pass = passport(P);
+    head(`Passaporto dei pianeti · ${pass.length} di ${P.filter(Boolean).length}`);
+    if (!pass.length) note('Ogni pianeta di cui leggi un modulo, completi l’unità o esplori la superficie riceve qui il suo timbro.');
+    else grid(pass, 70, 86, (s, cx, y) => { const m = data.modules.find(u => u.planetIndex === s.index); stamp(cx + 28, y + 30, 24, String(s.index + 1), sectorColors[m?.sector ?? 0], s.light >= .5, s.light); U.text(fit(m?.title || '', 60, 'micro'), cx + 28, y + 60, 'micro', C.muted, { align: 'center' }); });
+    const plates = [];
+    for (const [k, rec] of Object.entries(store.data.explore)) { const i = Number(k); for (const sp of [...(species[i] || []), ...(endemics[i] || [])]) if (rec.s?.includes(sp.id)) plates.push({ sp, i }); }
+    head(`Tavole naturalistiche · ${plates.length} specie`);
+    if (!plates.length) note('Le specie registrate con lo scanner durante l’esplorazione diventano qui tavole da naturalista.');
+    else grid(plates, 236, 86, ({ sp, i }, cx, y) => { R.roundRect(cx, y + 4, 224, 74, 10, color(T.raised, .7), color(T.line, 1)); lifeGlyph(sp.kind, cx + 34, y + 40, [...sp.color.map(v => Math.min(1, v * 1.35)), 1]); U.text(fit(sp.name, 150, 'mini'), cx + 66, y + 14, 'mini', C.pale); U.text(fit(sp.label, 150, 'micro'), cx + 66, y + 36, 'micro', C.muted); U.text(fit(`pianeta ${i + 1} · ${genomes[i] ? data.modules.find(u => u.planetIndex === i)?.title || '' : ''}`, 150, 'micro'), cx + 66, y + 54, 'micro', C.dim); });
+    const total = blocks.reduce((a, b) => a + b.h, 0) + 16;
+    S.maxScroll = Math.max(0, total - hh); S.scroll = clamp(S.scroll, 0, S.maxScroll);
+    let y = by + 8 - S.scroll;
+    for (const b of blocks) { if (y >= by + 2 && y + b.h <= by + hh - 2) b.draw(y); y += b.h; }
+}
 /** The page PERCORSI (1.92.0): one page with the paths of the units and the thematic paths of the modules. A
  * thematic path opens in the library of the modules; its next stage opens directly. */
 /** `s` cut to `width` pixels in `style`, with an ellipsis when it is cut. */
@@ -590,13 +655,15 @@ function thematicUI(x, ww, top) {
     if (!compact) { U.tag('Moduli di pianeti diversi in un ordine pensato', x, top, C.lime); U.text('Percorsi tematici dei moduli', x, top + 24, w < 500 ? 'sub' : 'head', C.pale); }
     const y0 = compact ? top : top + 76, rows = Math.max(1, Math.floor((h - 106 - y0) / 74)), pages = Math.max(1, Math.ceil(paths.length / rows));
     S.pathsPage = clamp(S.pathsPage || 0, 0, pages - 1);
-    const done = e => library.state(e) === 'letto', gw = w < 600 ? 104 : 150, cw = ww - gw - 8;
+    // Beside each path, the button of its route on the map (1.94.0).
+    const done = e => library.state(e) === 'letto', gw = w < 600 ? 104 : 150, cw = ww - gw - 8 - 52;
     paths.slice(S.pathsPage * rows, (S.pathsPage + 1) * rows).forEach((p, i) => {
         const y = y0 + i * 74, g = pathProgress(p, done), tags = p.disciplines.map(d => sectors[d]).join(' e ');
         U.button('thematic-' + p.id, '', x, y, cw, 66, () => openThematic(p.id)); U.buttons.at(-1).label = `${p.title}: ${p.stages.length} tappe, ${g.done} lette. Apri il percorso nella biblioteca dei moduli`;
         U.text(fit(p.title, cw - 28, 'mini'), x + 14, y + 9, 'mini', C.pale);
         U.text(fit(w < 600 ? `${p.stages.length} tappe · ${hoursText(p.minutes)} · lette ${g.done}` : `${tags} · ${p.stages.length} tappe · ${hoursText(p.minutes)} · lette ${g.done} di ${g.total}`, cw - 28, 'micro'), x + 14, y + 32, 'micro', C.muted);
         R.rect(x + 14, y + 52, cw - 28, 3, color(T.line, 1)); if (g.share > 0) R.rect(x + 14, y + 52, (cw - 28) * g.share, 3, C.lime);
+        dockButton('thematic-route-' + p.id, 'ROTTA', 'mappa', x + cw + 8, y + 15, 44, 36, () => { route('galaxy'); atlas?.showRoute('tema-' + p.id); }, { tint: MODULE_TINT, hint: `Mostra sulla mappa la rotta del percorso «${p.title}»` });
         if (g.next) { U.button('thematic-next-' + p.id, g.done ? 'CONTINUA' : 'COMINCIA', x + ww - gw, y + 15, gw, 36, () => moduleShelf?.openModule(g.next.entry.key, { from: 'ricerca' }), { active: g.done > 0, small: w < 600 }); U.buttons.at(-1).label = `${g.done ? 'Continua' : 'Comincia'} il percorso «${p.title}» con il modulo «${g.next.entry.title}»`; }
         else U.text('Completato ✓', x + ww - gw / 2, y + 25, 'mini', C.lime, { align: 'center' });
     });
@@ -2668,14 +2735,18 @@ function gaiaText() {
 }
 function journalUI() {
     const w = R.w, h = R.h, mobile = w < 850;
-    title('DIARIO / IPOTESI, ESPERIMENTI E CONCLUSIONI', S.journalTab.startsWith('course:') ? 'DIARIO: '+(moduleById(S.journalTab.slice(7))?.code||'UNITÀ') : S.journalTab === 'mission:echo08-signal' ? 'DIARIO DELLA MISSIONE ECHO-08' : S.journalTab === 'explore' ? 'DIARIO DI ESPLORAZIONE' : 'LA MEMORIA DELLA SPEDIZIONE', store.persistent ? 'Salvataggio locale attivo. Esporta una copia per trasferire il lavoro fra dispositivi.' : 'Persistenza non disponibile: esporta il diario prima di chiudere.');
+    title('DIARIO / IPOTESI, ESPERIMENTI E CONCLUSIONI', S.journalTab.startsWith('course:') ? 'DIARIO: '+(moduleById(S.journalTab.slice(7))?.code||'UNITÀ') : S.journalTab === 'mission:echo08-signal' ? 'DIARIO DELLA MISSIONE ECHO-08' : S.journalTab === 'explore' ? 'DIARIO DI ESPLORAZIONE' : S.journalTab === 'taccuino' ? 'TACCUINO DELL’ESPLORATORE' : 'LA MEMORIA DELLA SPEDIZIONE', store.persistent ? 'Salvataggio locale attivo. Esporta una copia per trasferire il lavoro fra dispositivi.' : 'Persistenza non disponibile: esporta il diario prima di chiudere.');
     const x = mobile ? 20 : 40, ww = mobile ? w - 40 : w - 80;
-    const tw = Math.min(220, (ww - 16) / 3);
+    // Four tabs since 1.94.0: the notebook of the explorer joins the general diary, the unit and the exploration.
+    const tw = Math.min(220, (ww - 24) / 4);
     U.button('journal-global', mobile ? 'GENERALE' : 'DIARIO GENERALE', x, 245, tw, 35, () => { finishEdit(); S.journalTab = 'general'; S.scroll = 0; }, { active: S.journalTab === 'general', small: mobile });
     U.button('journal-module', 'UNITÀ ' + selected().code, x + tw + 8, 245, tw, 35, () => { finishEdit(); S.journalTab = 'course:'+selected().id; S.scroll = 0; }, { active: S.journalTab === 'course:'+selected().id, small: mobile });
-    U.button('journal-explore', 'ESPLORAZIONE', x + 2 * (tw + 8), 245, tw, 35, () => { finishEdit(); S.journalTab = 'explore'; S.scroll = 0; }, { active: S.journalTab === 'explore', small: mobile });
-    const by = 298, hh = h - by - 180, log = S.journalTab === 'explore';
+    U.button('journal-explore', mobile ? 'ESPLORA' : 'ESPLORAZIONE', x + 2 * (tw + 8), 245, tw, 35, () => { finishEdit(); S.journalTab = 'explore'; S.scroll = 0; }, { active: S.journalTab === 'explore', small: mobile });
+    U.button('journal-notebook', 'TACCUINO', x + 3 * (tw + 8), 245, tw, 35, () => { finishEdit(); S.journalTab = 'taccuino'; S.scroll = 0; }, { active: S.journalTab === 'taccuino', small: mobile }); U.buttons.at(-1).label = 'Taccuino dell’esploratore: traguardi, passaporto dei pianeti e tavole delle specie';
+    const by = 298, hh = h - by - 180, log = S.journalTab === 'explore', book = S.journalTab === 'taccuino';
     U.panel(x, by, ww, hh, C.cyan, .85);
+    if (book) notebookUI(x, by, ww, hh);
+    else {
     const text = log ? exploreLog() : S.editing === 'notes' ? editor.value : store.data.notes[S.journalTab] || 'Domanda → Ipotesi → Parametri → Osservazioni → Conclusioni → Limiti.\n\nSeleziona «Scrivi» per iniziare.';
     const rows = [];
     for (const paragraph of text.split('\n')) {
@@ -2706,8 +2777,10 @@ function journalUI() {
     }
     if (S.editing === 'notes' && Math.floor(performance.now() / 600) % 2 === 0)
         R.rect(x + 24, Math.min(yy, by + hh - 25), 2, 19, C.lime);
+    }
     const bottom = h - 156, bw = mobile ? (ww - 16) / 3 : 170;
-    if (log) { U.button('open-ship', 'LA NAVE', x, bottom, bw, 38, () => route('ship')); U.button('open-gaia', mobile ? 'GAIA' : 'NUCLEO DI GAIA', x + bw + 8, bottom, bw, 38, () => route('gaia')); U.buttons.at(-1).label = 'Apri il Nucleo di Gaia: la diagnosi di Lovelock dei pianeti misurati'; }
+    if (book) { U.button('open-progress', mobile ? 'LETTURA' : 'AVANZAMENTO', x, bottom, bw, 38, () => searchGo({ to: 'library', tab: 'avanzamento' })); U.buttons.at(-1).label = 'Avanzamento della lettura nella biblioteca dei moduli'; U.button('open-map', 'MAPPA', x + bw + 8, bottom, bw, 38, () => route('galaxy')); U.buttons.at(-1).label = 'La mappa della galassia, con le aree illuminate da ciò che hai fatto'; }
+    else if (log) { U.button('open-ship', 'LA NAVE', x, bottom, bw, 38, () => route('ship')); U.button('open-gaia', mobile ? 'GAIA' : 'NUCLEO DI GAIA', x + bw + 8, bottom, bw, 38, () => route('gaia')); U.buttons.at(-1).label = 'Apri il Nucleo di Gaia: la diagnosi di Lovelock dei pianeti misurati'; }
     else { U.button('edit-notes', 'SCRIVI', x, bottom, bw, 38, () => startEdit('notes'), { active: S.editing === 'notes' }); U.button('save-notes', 'SALVA', x + bw + 8, bottom, bw, 38, () => finishEdit(true)); }
     U.button('export-journal', 'ESPORTA', x + 2 * (bw + 8), bottom, bw, 38, () => {
         if (S.editing === 'notes')
@@ -3300,7 +3373,7 @@ async function init() {
         pilotEducation = new MissionUI(R, store, missionDefinition, { state:S, route, openTheory, openPDF, download, say });
         education = new CourseUI(R,store,curriculum,{state:S,route,openCourse,openTheory,openPDF,openExternal,download,say,currentUnit:()=>selected().id});
         education.select(selected().id);
-        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,startTour:p=>openTour(p),tourDone:()=>store.data.preferences.tourDone===true,openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),route,zoom:changeZoom,updateHash,say,
+        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,startTour:p=>openTour(p),tourDone:()=>store.data.preferences.tourDone===true,thematicPaths:()=>library?.paths||null,loadThematic:()=>library?.loadPaths(),light:()=>mapLight(),openModule:key=>moduleShelf?.openModule(key,{from:'ricerca'}),openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),route,zoom:changeZoom,updateHash,say,
             invalidate:()=>{semanticSignature='';textSignature='';},focusCanvas:()=>canvas.focus(),reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
         atlas.onRoute(S.scene);
         if(S.scene==='galaxy'&&!/[a-z]/i.test(initialHash.replace(/^#\/?(galaxy)?/,'')))atlas.open('welcome');

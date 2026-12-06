@@ -38,6 +38,7 @@ export const PAGES = Object.freeze([
     ['gaia', 'Nucleo di Gaia', 'I mondi di sintesi', 'nucleo gaia sintesi mondi', { to: 'route', scene: 'gaia' }],
     ['craft', 'Catalogo dei modelli 3D', 'Stazioni, navi e mondi', 'catalogo modelli stazioni navi', { to: 'route', scene: 'craft' }],
     ['sources', 'Fonti, materiali e licenza', 'Da dove vengono i contenuti e come si possono usare', 'fonti licenza autore materiali limiti', { to: 'route', scene: 'sources' }],
+    ['taccuino', 'Taccuino dell’esploratore', 'Traguardi, passaporto dei pianeti e tavole delle specie', 'taccuino traguardi passaporto tavole specie diario', { to: 'notebook' }],
     ['tour', 'Prima visita guidata', 'Tre passi per studenti, docenti e curiosi', 'visita guida aiuto tour introduzione', { to: 'tour' }],
     ['access', 'Accessibilità', 'Dimensione del testo, contrasto e navigazione', 'accessibilita testo contrasto tastiera', { to: 'access' }],
     ['settings', 'Impostazioni della grafica', 'Dettaglio, movimento e prestazioni', 'impostazioni grafica qualita movimento', { to: 'settings' }]
