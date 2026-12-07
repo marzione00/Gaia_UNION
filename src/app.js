@@ -56,11 +56,12 @@ import { descriptor as modelDescriptor } from './models/curriculum.js';
 import { openStore, grade } from './store.js';
 import { newFlight, stepFlight, chaseView, heightOver, dipOf, FLY, CEILING } from './worlds/flight.js';
 import { bendStrength } from './scene/bend.js';
-import { globe, regionOf as globeRegion, offPlane, onPlane, changePlane, RADIUS as GLOBE_RADIUS } from './worlds/globe.js';
+import { globe, regionOf as globeRegion, regionsOf as globeRegions, offPlane, onPlane, changePlane, RADIUS as GLOBE_RADIUS } from './worlds/globe.js';
+import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, regionName, regionCount, toChart, fromChart, ownerIndex, groundMetres, arrival as travelArrival, scanReach, CHART_W, CHART_H, ARRIVE_OVER } from './worlds/regioni.js';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.96.0-volo';
+const VERSION = '1.97.0-regioni';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -142,7 +143,7 @@ function route(scene, extra = {}) {
 function leaveView(moved, extra = {}) {
     if (moved.from !== moved.to && !extra.explore) { saveExplorer(); Object.assign(S, { explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreBlend: 0, avatar: null, scanTarget: null, scanInfo: null }); held.clear(); stick = null; }
     if (moved.from !== moved.to) moduleShelf?.close();
-    if (moved.from !== moved.to) Object.assign(S, { physicsFor: null, physicsPage: 0, follow: null, followZoom: null, zoneMap: null, landerView: null, pull: 0, pullAt: null, groundFollow: null });
+    if (moved.from !== moved.to) Object.assign(S, { physicsFor: null, physicsPage: 0, follow: null, followZoom: null, zoneMap: null, chart: null, landerView: null, pull: 0, pullAt: null, groundFollow: null });
     if (moved.from !== moved.to && /^(orbit|system|galaxy)/.test(moved.to)) Object.assign(S, { lander: null, flight: null, steer: null, region: 'base' });
 }
 function enterSystem(id=S.system) { route('system',{system:id}); }
@@ -1657,8 +1658,9 @@ function flightTick(L, s) {
     S.landerView = { key: 'pilota', ...view, fov: .86 };
     const lead = Math.min(220, v * .9); FL.focus = [F.x + Math.sin(F.h) * lead, F.z + Math.cos(F.h) * lead]; FL.over = F.y - ground;
     S.exploreFocus = [F.x, F.z];
-    regionTick(F, L, s);
-    if (FL.wantLand && !FL.next) requestLanding();
+    if (FL.travel) travelTick(FL); else regionTick(F, L, s);
+    flightBeacons();
+    if (FL.wantLand && !FL.next && !FL.travel) requestLanding();
 }
 /** The regions under the ship: the next one is prepared as soon as the ship is over it, and its plane takes over once
  * ready, when the ship is 0,03 rad past the line between the two middles, or at once when the ship must land there;
@@ -1681,6 +1683,7 @@ function switchRegion(from, to) {
     if (S.avatar) S.avatar.rover = null;
     Object.assign(S, { region: to.id, exploreFocus: [F.x, F.z], exploreGoal: null, scanTarget: null, scanInfo: null, zoneMap: null, exploreEntry: 0, groundFollow: null });
     FL.next = null; FL.focus = [F.x, F.z];
+    if (noteRegion(to.id)) { const n = regionsSeen(store.data.explore[String(S.selected)]).over.size; say(`Nuova regione sorvolata: ${regionName(to.id)}, ${n} di ${regionCount(S.selected)}. La carta del pianeta (M) ne mostra i colori.`); }
 }
 /** ATTERRA: the nearest point where the ship can land within about 400 m of the point 40 units ahead of it, in the
  * region that holds the ship; the ship flies there and comes down braking uniformly from its height. */
@@ -1693,7 +1696,7 @@ function requestLanding() {
     if (!P) { say('Nessun punto adatto entro 400 m: acqua, pendii troppo ripidi o costruzioni. Vola oltre e riprova.'); return; }
     const D = landingDrop(Math.max(0, F.y - P.y)), from = [F.x, F.y, F.z], to = [P.x, P.y + D.H, P.z], vy = F.speed < FLY.slow ? F.vy * METRE : Math.sin(F.pitch) * F.speed * METRE;
     Object.assign(L, { phase: 'cruise', t0: Date.now(), then: 'explore', x: F.x, z: F.z, h: F.h, dropH: D.H, dropT: D.T, cruise: { from, to, v0: vy, v1: -D.v, seconds: cruiseSeconds(Math.hypot(to[0] - from[0], to[2] - from[2])), h: P.h, pose: P } });
-    S.flight = null; S.steer = null;
+    S.flight = null; S.steer = null; S.chart = null; noteRegion(S.region || 'base', 'u');
     const b = s.field?.biomeAt?.(P.x, P.z)?.name;
     say(`Atterraggio a ${distanceText(Math.hypot(P.x - F.x, P.z - F.z))}${b ? ', ' + b.toLowerCase() : ''}: la nave frena da ${Math.round(D.H / METRE)} m di quota.`);
 }
@@ -1702,7 +1705,7 @@ function leaveFlight() { const FL = S.flight; if (!FL || FL.leaving) return; FL.
 function leaveForOrbit() {
     const L = S.lander, planet = L?.planet ?? S.selected;
     if (S.avatar) S.avatar.aboard = false;
-    Object.assign(S, { lander: null, landerPose: null, landerView: null, flight: null, steer: null, region: 'base' });
+    Object.assign(S, { lander: null, landerPose: null, landerView: null, flight: null, steer: null, region: 'base', chart: null, flightBeacons: null });
     route('orbit'); if (!motionReduced()) S.arrive = { t0: performance.now(), color: skyOf(planet) };
 }
 /** VOLA, from the orbit: the surface opens with the ship in flight over the base. */
@@ -1723,10 +1726,10 @@ function pilotLines(mobile) {
     const biome = s.field?.biomeAt?.(F.x, F.z)?.name || '', g = s.genome.gravity.toFixed(2).replace('.', ',');
     const state = F.boost ? 'postbruciatore' : F.speed < FLY.slow ? 'in volo stazionario' : `manetta ${Math.round(F.throttle * 100)} %`;
     return {
-        tag: `${SHIP_NAME} · ${S.flight.leaving ? 'verso l’orbita' : 'in volo'}${biome && !mobile ? ' · ' + biome : ''}`,
+        tag: `${SHIP_NAME} · ${S.flight.leaving ? 'verso l’orbita' : S.flight.travel ? 'viaggio rapido' : 'in volo'} · ${mobile ? regionName(S.region).replace('Regione della base', 'Base').replace('Regione', 'Reg.') : regionName(S.region)}${biome && !mobile ? ' · ' + biome : ''}`,
         speed: `${one(v)} m/s (${one(v * 3.6)} km/h) · quota ${one(over)} m · rotta ${Math.round(deg)}° ${pointOf(deg)}`,
         state: `${state[0].toUpperCase() + state.slice(1)} · gravità ${g} g · base a ${km} km`,
-        warn: F.warn ? 'Terreno davanti: tira su il muso o rallenta.' : F.high ? 'Quota massima vicina: per salire oltre usa ORBITA.' : S.flight.wantLand ? 'Preparo la zona di atterraggio.' : ''
+        warn: F.warn ? 'Terreno davanti: tira su il muso o rallenta.' : F.high ? 'Quota massima vicina: per salire oltre usa ORBITA.' : S.flight.wantLand ? 'Preparo la zona di atterraggio.' : S.flight.travel ? `Preparo ${regionName(S.flight.travel.id).replace('Regione', 'la regione')}.` : ''
     };
 }
 /** The attitude of the ship at the middle of the view: the horizon line turned with the bank and moved with the
@@ -1747,13 +1750,15 @@ function pilotHUD(mobile, tint) {
     if (!mobile) {
         const x = 35, hw = Math.min(560, w - 35 - 24), y = h - 126 - PLANCIA_H;
         U.panel(x, y, hw, PLANCIA_H, tint, .86); U.tag(L.tag, x + 18, y + 14, C.lime);
-        [L.speed, L.state, 'Trascina sulla vista per virare e salire · W e S manetta · Maiuscolo postbruciatore · Spazio freno · L atterra · O orbita · C camera'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, 1));
+        [L.speed, L.state, 'Trascina sulla vista per virare e salire · W e S manetta · Maiuscolo postbruciatore · Spazio freno · L atterra · O orbita · F scanner · M carta · C camera'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, 1));
         // The throttle as a bar, with the afterburner in amber.
         const bx = x + 18, by = y + 106, bw = hw - 36; R.rect(bx, by, bw, 5, color(T.ink, .25)); R.rect(bx, by, bw * F.throttle, 5, F.boost ? C.amber : C.lime);
         const c4 = (hw - 32 - 18) / 4, at = i => x + 16 + i * (c4 + 6), r1 = y + 122, r2 = y + 162;
         B('fly-land', 'ATTERRA', at(0), r1, c4, 34, requestLanding, 'Atterra nel punto adatto più vicino davanti alla nave', { active: true });
         B('fly-orbit', 'ORBITA', at(1), r1, c4, 34, leaveFlight, 'Sali con il postbruciatore e lascia il pianeta per l’orbita', { active: FL.leaving });
-        B('fly-camera', S.chaseFar ? 'CAMERA VICINA' : 'CAMERA LONTANA', at(2), r1, c4 * 2 + 6, 34, () => { S.chaseFar = !S.chaseFar; }, 'Camera più vicina o più lontana dalla nave');
+        B('fly-scan', 'SCANNER', at(2), r1, c4, 34, flightScan, 'Scanner di bordo: siti e luoghi rari fino all’orizzonte');
+        B('fly-chart', 'CARTA', at(3), r1, c4, 34, toggleChart, 'Carta del pianeta: regioni sorvolate e viaggio rapido', { active: !!S.chart });
+        B('fly-camera', S.chaseFar ? 'CAMERA VICINA' : 'CAMERA LONTANA', x + hw - 16 - 132, y + 10, 132, 26, () => { S.chaseFar = !S.chaseFar; }, 'Camera più vicina o più lontana dalla nave');
         B('fly-slow', 'MANETTA −', at(0), r2, c4, 34, tune(-.25), 'Riduci la manetta di un quarto');
         B('fly-fast', 'MANETTA +', at(1), r2, c4, 34, tune(.25), 'Aumenta la manetta di un quarto');
         B('fly-boost', 'POSTBRUCIATORE', at(2), r2, c4, 34, () => {}, 'Tieni premuto per il postbruciatore', { active: S.boostHeld != null || F.boost });
@@ -1761,10 +1766,12 @@ function pilotHUD(mobile, tint) {
     } else {
         const y = 196; U.panel(18, y, w - 36, 74, tint, .84); U.tag(L.tag, 36, y + 14, C.lime);
         wrapClipText(L.speed, 36, y + 32, w - 72, 'micro', C.pale, 1); wrapClipText(L.state, 36, y + 51, w - 72, 'micro', C.muted, 1);
-        const sw = (w - 36 - 8) / 3;
+        const sw = (w - 36 - 12) / 4;
         B('fly-land', 'ATTERRA', 18, y + 80, sw, 34, requestLanding, 'Atterra nel punto adatto più vicino davanti alla nave', { active: true });
         B('fly-orbit', 'ORBITA', 22 + sw, y + 80, sw, 34, leaveFlight, 'Sali con il postbruciatore e lascia il pianeta per l’orbita', { active: FL.leaving });
-        B('fly-camera', S.chaseFar ? 'VICINA' : 'LONTANA', 26 + 2 * sw, y + 80, sw, 34, () => { S.chaseFar = !S.chaseFar; }, 'Camera più vicina o più lontana dalla nave');
+        B('fly-scan', 'SCANNER', 26 + 2 * sw, y + 80, sw, 34, flightScan, 'Scanner di bordo: siti e luoghi rari fino all’orizzonte');
+        B('fly-chart', 'CARTA', 30 + 3 * sw, y + 80, sw, 34, toggleChart, 'Carta del pianeta: regioni sorvolate e viaggio rapido', { active: !!S.chart });
+        B('fly-camera', S.chaseFar ? 'VICINA' : 'LONTANA', w - 18 - 16 - 84, y + 8, 84, 26, () => { S.chaseFar = !S.chaseFar; }, 'Camera più vicina o più lontana dalla nave');
         const bx = w - 134, sy = h - 130, ry = sy - 50, ty = ry - 44;
         B('fly-slow', '−', bx, ty, 56, 36, tune(-.25), 'Riduci la manetta di un quarto'); B('fly-fast', '+', bx + 60, ty, 56, 36, tune(.25), 'Aumenta la manetta di un quarto');
         B('fly-boost', 'POSTBRUC.', bx, ry, 116, 44, () => {}, 'Tieni premuto per il postbruciatore', { active: S.boostHeld != null || F.boost, small: false });
@@ -1775,6 +1782,151 @@ function pilotHUD(mobile, tint) {
     if (z) { R.roundRect(z.x - z.r, z.y - z.r, 2 * z.r, 2 * z.r, z.r, color(T.bg, .55), color(T.line, 1)); const v = stick?.v || [0, 0]; R.roundRect(z.x + v[0] * z.r * .6 - 24, z.y + v[1] * z.r * .6 - 24, 48, 48, 24, stick ? C.cyan : color(T.raised, .95), color(T.line, 1)); }
 }
 
+
+/** The regions of the planet from the ship (1.97.0, src/worlds/regioni.js). Region `id` of the open planet is noted as
+ * flown over (o) or as the place of a landing (u) in the record of the planet; true when it is new. The base counts
+ * as flown over from the start. */
+function noteRegion(id, key = 'o') {
+    if (!id || (key === 'o' && id === 'base')) return false;
+    const rec = store.data.explore[String(S.selected)] ||= { s: [], l: [] };
+    if (!markRegion(rec, key, id)) return false;
+    rec.at = new Date().toISOString(); store.save(); return true;
+}
+/** SCANNER of the ship: the sites and rare places of the region below it out to the horizon of the planet, which
+ * depends on the height of the ship (scanReach, from 500 m to 3 km), and the minor places within FIND_SCAN of the
+ * point below it. They go in the diary of the region as detected (k), their columns take their colours and a ring
+ * spreads on the ground; one every SCAN_COOLDOWN milliseconds, as the impulse of the explorer. */
+function flightScan() {
+    const FL = S.flight, s = W.surface; if (!FL || !s?.heightAt || FL.travel) return;
+    const now = Date.now(); if (now - (S.pulseAt || 0) < SCAN_COOLDOWN) { say('Scanner di bordo in ricarica.'); return; }
+    const F = FL.F, ground = Math.max(s.heightAt(F.x, F.z), s.seaY ?? -99), over = Math.max(0, F.y - ground) / METRE, reach = scanReach(over) * METRE;
+    S.pulseAt = now; S.scanPulse = { x: F.x, y: ground, z: F.z, t: now, r: reach };
+    const wide = detect([...(s.sites || []).map(o => ({ ...o, type: 'site' })), ...(s.rares || []).map(o => ({ ...o, type: 'rare' }))], F.x, F.z, reach), small = detect((s.finds || []).map(o => ({ ...o, type: 'find' })), F.x, F.z, FIND_SCAN), found = [...wide, ...small];
+    const rec = store.data.explore[String(S.selected)] ||= { s: [], l: [] }, k = (zoneStore().k ||= []), away = o => Math.hypot(o.x - F.x, o.z - F.z), fresh = found.filter(o => !k.includes(o.id)).sort((a, b) => away(a) - away(b));
+    if (fresh.length) { k.push(...fresh.map(o => o.id)); rec.at = new Date().toISOString(); store.save(); }
+    const head = `Scanner di bordo fino all’orizzonte, a ${distanceText(reach)} dalla quota di ${Math.round(over).toLocaleString('it-IT')} m`;
+    if (!found.length) { say(`${head}: nessun sito e nessun luogo raro in vista.`); return; }
+    const n = wide.filter(o => o.type === 'site').length, m = wide.length - n, f = small.length, first = fresh[0], axes = axesOf(s);
+    const words = [n ? (n === 1 ? '1 sito' : n + ' siti') : '', m ? (m === 1 ? '1 luogo raro' : m + ' luoghi rari') : '', f ? (f === 1 ? '1 luogo minore' : f + ' luoghi minori') + ' sotto la nave' : ''].filter(Boolean).join(', ');
+    say(`${head}: ${words}${fresh.length ? `; ${fresh.length === 1 ? 'uno nuovo' : fresh.length + ' nuovi'}` : ''}.${first ? ` Il più vicino dei nuovi: ${first.name}, a ${distanceText(away(first))} verso ${pointOf(bearingOf(axes, first.x - F.x, first.z - F.z))}.` : ''}`);
+}
+/** Columns of light over the sites and rare places of the region in flight, drawn by the World (drawBeacons): tall
+ * and in the colour of the place when it is in the diary, lower and pale when it is still to be found. Height in
+ * scene units. */
+const BEACON = Object.freeze({ known: 380, hidden: 220 }), LABEL_FAR = 4000 * METRE;
+const knownHere = () => { const r = exploreRecord(S.selected); return new Set([...(r.k || []), ...(r.r || []), ...(r.n || [])]); };
+function flightBeacons() {
+    const s = W.surface; if (!S.flight || !s?.sites) { S.flightBeacons = null; return; }
+    const known = knownHere(), key = s.key + ':' + [...known].sort().join(','); if (S.flightBeacons?.key === key) return;
+    const pack = list => { const a = new Float32Array(Math.max(1, list.length) * 8); list.forEach((o, i) => a.set([o.x, o.y, o.z, known.has(o.id) ? BEACON.known : BEACON.hidden, 0, 1, 0, 0], i * 8)); return { data: a, count: list.length }; };
+    const all = [...s.sites, ...(s.rares || [])];
+    S.flightBeacons = { key, site: pack(s.sites.filter(o => known.has(o.id))), rare: pack((s.rares || []).filter(o => known.has(o.id))), hidden: pack(all.filter(o => !known.has(o.id))) };
+}
+/** Names over the columns in flight: the places in the diary with their distance, the others as a question mark;
+ * the nearest in view within LABEL_FAR, eight on wide screens and four on phones. */
+function flightLabels(mobile) {
+    const FL = S.flight, s = W.surface; if (!FL || !s?.sites || !W.proj || S.chart) return;
+    const F = FL.F, known = knownHere(), w = R.w, h = R.h;
+    const list = [...s.sites.map(o => ({ o, kind: 'site' })), ...(s.rares || []).map(o => ({ o, kind: 'rare' }))].map(e => ({ ...e, d: Math.hypot(e.o.x - F.x, e.o.z - F.z), known: known.has(e.o.id) })).filter(e => e.d < LABEL_FAR).sort((a, b) => a.d - b.d);
+    let shown = 0; const taken = [];
+    for (const e of list) {
+        if (shown >= (mobile ? 4 : 8)) break;
+        const p = W.proj([e.o.x, e.o.y + (e.known ? BEACON.known : BEACON.hidden), e.o.z]); if (!p || !(p[2] > 0) || !Number.isFinite(p[0])) continue;
+        const label = e.known ? `${e.o.name} · ${distanceText(e.d)}` : `? · ${distanceText(e.d)}`, tw = R.textWidth(label, 'micro') + 18, x = p[0] - tw / 2, y = p[1] - 24;
+        if (x < 10 || x + tw > w - 10 || y < 96 || y > h - 130 || (mobile ? y < 320 || (x + tw > w - 140 && y > h - 280) : x < 620 && y + 22 > h - 126 - PLANCIA_H)) continue;
+        // A name that would cover a nearer one is left out.
+        if (taken.some(t => x < t[0] + t[2] + 4 && x + tw + 4 > t[0] && y < t[1] + 26 && y + 26 > t[1])) continue;
+        taken.push([x, y, tw]);
+        R.roundRect(x, y, tw, 22, 11, color(T.bg, .84), e.known ? (e.kind === 'rare' ? RARE_TINT : SITE_TINTS[e.o.state]) : color(T.line, 1));
+        U.text(label, x + 9, y + 4, 'micro', e.known ? C.pale : C.muted);
+        shown++;
+    }
+}
+/** CARTA, or M in flight: the chart of the planet. */
+function toggleChart() { S.chart = S.chart ? null : { pick: null, note: '' }; }
+/** The chart of the open planet: made a few rows at a frame, and painted again when a region is flown over. */
+const charts = new Map();
+function chartTick() {
+    let M = charts.get(S.selected);
+    if (!M) { if (charts.size > 2) charts.delete(charts.keys().next().value); M = { C: planetChart(S.selected), key: null, texture: null }; charts.set(S.selected, M); }
+    if (!M.C.done && !M.C.step(7)) return M;
+    const seen = regionsSeen(store.data.explore[String(S.selected)]), key = [...seen.over].join(',');
+    if (M.key !== key && R.uploadPixels) { M.texture = R.uploadPixels(CHART_W, CHART_H, chartPixels(M.C, seen.over), M.texture || null); M.key = key; }
+    return M;
+}
+/** Where the ship is on the sphere, and where it points: two unit directions. */
+function shipOnGlobe() {
+    const F = S.flight?.F; if (!F) return null; const r = globeRegion(S.selected, S.region || 'base');
+    return { at: offPlane(r, F.x, F.z), ahead: offPlane(r, F.x + Math.sin(F.h) * 300, F.z + Math.cos(F.h) * 300) };
+}
+/** A tap on the chart chooses the region under it. */
+function chartTap(x, y) {
+    const Z = S.chart; if (!Z?.rect) return; const [cx, cy, cw, ch] = Z.rect;
+    if (x < cx || y < cy || x > cx + cw || y > cy + ch) return;
+    const regions = globeRegions(S.selected), r = regions[ownerIndex(regions, fromChart((x - cx) / cw, (y - cy) / ch))]; Z.pick = r.id; Z.note = '';
+}
+/** The panel of the chart (1.97.0): the regions flown over in the colours of their ground, the others grey; the base,
+ * the regions of the landings, the ship and its heading; the region chosen with what the diary holds of it, its
+ * distance and the quick travel. */
+function chartUI(mobile) {
+    const Z = S.chart; if (!Z) return;
+    const w = R.w, h = R.h, M = chartTick(), cw = Math.round(Math.max(240, Math.min(mobile ? w - 36 : 860, (h - (mobile ? 330 : 300)) * 2))), ch = Math.round(cw / 2), cx = Math.round((w - cw) / 2), cy = mobile ? 128 : 146;
+    Z.rect = [cx, cy, cw, ch];
+    const rec = store.data.explore[String(S.selected)] || { s: [], l: [] }, seen = regionsSeen(rec), total = regionCount(S.selected), regions = globeRegions(S.selected);
+    R.rect(0, 0, w, h, color(T.bg, .74));
+    U.panel(cx - 16, cy - 78, cw + 32, ch + (mobile ? 236 : 186), C.cyan, .95);
+    U.tag(mobile ? `Carta del pianeta · ${seen.over.size} di ${total}` : `Carta del pianeta · ${seen.over.size} regioni sorvolate su ${total} · ${Math.round(seen.over.size / total * 100)} %`, cx, cy - 60, C.cyan);
+    wrapClipText(Z.note || (mobile ? 'Tocca una regione. Il viaggio rapido porta la nave sopra le regioni già sorvolate.' : 'Le regioni sorvolate prendono i colori del suolo, le altre restano grigie. Tocca una regione per vederla; il viaggio rapido porta la nave sopra quelle già sorvolate.'), cx, cy - 38, cw, 'micro', C.pale, 2);
+    R.rect(cx, cy, cw, ch, color(T.raised, 1));
+    if (M.texture) R.drawImage(M.texture, cx, cy, cw, ch);
+    else U.text('Disegno la carta…', cx + cw / 2, cy + ch / 2 - 8, 'mini', C.pale, { align: 'center' });
+    const toS = p => { const [u, v] = toChart(p); return [cx + u * cw, cy + v * ch]; };
+    // The equator of the map and the regions of the landings.
+    R.line([cx, cy + ch / 2], [cx + cw, cy + ch / 2], color(T.ink, .18), 1);
+    for (const id of seen.landed) { const r = regions.find(q => q.id === id); if (r) { const [x, y] = toS(r.dir); R.roundRect(x - 3, y - 3, 6, 6, 3, C.amber); } }
+    { const [x, y] = toS(regions[0].dir); R.roundRect(x - 5, y - 5, 10, 10, 2, C.cyan); U.text('BASE', x + 8, y - 7, 'micro', C.cyan); }
+    const sel = Z.pick ? regions.find(r => r.id === Z.pick) : null;
+    if (sel) { const [x, y] = toS(sel.dir); R.roundRect(x - 10, y - 10, 20, 20, 10, color('#000000', 0), C.pale, 0); }
+    const G = shipOnGlobe();
+    if (G) { const [x, y] = toS(G.at), [ax, ay] = toS(G.ahead); let dx = ax - x, dy = ay - y; if (Math.abs(dx) > cw / 2) dx -= Math.sign(dx) * cw; const l = Math.hypot(dx, dy) || 1, fx = dx / l, fy = dy / l; R.poly([[x + fx * 10, y + fy * 10], [x - fx * 6 + fy * 6, y - fy * 6 - fx * 6], [x - fx * 6 - fy * 6, y - fy * 6 + fx * 6]], C.amber); }
+    // The region chosen.
+    const by = cy + ch + 14;
+    if (sel) {
+        const over = seen.over.has(sel.id), landed = seen.landed.has(sel.id), places = regionPlaces(rec, sel.id), here = sel.id === (S.region || 'base');
+        const km = G ? (groundMetres(G.at, sel.dir) / 1000).toFixed(1).replace('.', ',') : null;
+        const state = here ? 'la nave è qui' : sel.id === 'base' ? 'la regione della base' : landed ? 'sorvolata, con un atterraggio' : over ? 'sorvolata' : 'ancora da sorvolare';
+        wrapClipText(`${regionName(sel.id)}: ${state}${places ? `, ${places === 1 ? '1 luogo' : places + ' luoghi'} nel diario` : ''}${km && !here ? `, a ${km} km dalla nave` : ''}.`, cx, by, cw, mobile ? 'micro' : 'mini', over ? C.lime : C.pale, 2);
+    } else wrapClipText(mobile ? 'Carta equirettangolare, come la mappa dell’orbita: verso i poli le regioni appaiono più larghe.' : 'Carta equirettangolare, come la mappa vista dall’orbita: longitudine e colatitudine in proporzione, così verso i poli le regioni appaiono più larghe di quanto sono.', cx, by, cw, 'micro', C.muted, 2);
+    const go = !!sel && seen.over.has(sel.id) && sel.id !== (S.region || 'base') && !!S.flight && !S.flight.travel;
+    const bw = mobile ? (cw - 8) / 2 : 200, bx = mobile ? cx : cx + cw - 2 * bw - 8, row = by + (mobile ? 46 : 44);
+    U.button('chart-go', 'VIAGGIO RAPIDO', bx, row, bw, 36, () => regionTravel(sel.id), { active: go, disabled: !go }); U.buttons.at(-1).label = sel ? `Viaggio rapido sopra ${regionName(sel.id)}` : 'Scegli una regione già sorvolata';
+    U.button('chart-close', 'CHIUDI', bx + bw + 8, row, bw, 36, () => { S.chart = null; }); U.buttons.at(-1).label = 'Chiudi la carta del pianeta';
+}
+/** VIAGGIO RAPIDO from the chart: the region is prepared round the point of arrival while the ship flies on, then the
+ * view fades and the ship comes out over it (travelTick, arriveRegion). */
+function regionTravel(id) {
+    const FL = S.flight; if (!FL || FL.travel || id === (S.region || 'base')) return;
+    // The base is the middle of its stations, on the plane of the region of the base.
+    const st = id === 'base' ? W.regionSurfaceOf?.(S.selected, 'base')?.stations || [] : [], b = st.length ? [st.reduce((a, q) => a + q.position[0], 0) / st.length, st.reduce((a, q) => a + q.position[2], 0) / st.length] : [0, 0], to = travelArrival(id, b, FL.F.h);
+    FL.travel = { id, to }; FL.next = null; FL.wantLand = false; S.chart = null;
+    say(`Viaggio rapido verso ${regionName(id).replace('Regione', 'la regione')}: preparo il terreno.`);
+}
+function travelTick(FL) {
+    const T = FL.travel; if (S.fade) return;
+    if (!W.prepareRegion(S.selected, T.id, [T.to.x, T.to.z], 0)) return;
+    S.fade = { t0: performance.now(), done: false, run() { arriveRegion(T); } };
+}
+/** The ship over the region of a quick travel: ARRIVE_OVER units over its ground, at 120 m/s. */
+function arriveRegion(T) {
+    const FL = S.flight; if (!FL || FL.travel !== T) return;
+    const F = FL.F, s = W.regionSurfaceOf(S.selected, T.id), ground = Math.max(s.heightAt(T.to.x, T.to.z), s.seaY ?? -99);
+    Object.assign(F, { x: T.to.x, z: T.to.z, h: T.to.h, y: ground + ARRIVE_OVER, speed: 120, vy: 0, pitch: 0, roll: 0 });
+    const L = S.lander; if (L) Object.assign(L, { x: F.x, z: F.z, h: F.h, region: T.id });
+    if (S.avatar) Object.assign(S.avatar, { x: F.x, z: F.z, rover: null });
+    Object.assign(S, { region: T.id, exploreFocus: [F.x, F.z], exploreGoal: null, scanTarget: null, scanInfo: null, zoneMap: null, exploreEntry: 0, groundFollow: null });
+    FL.travel = null; FL.next = null; FL.focus = [F.x, F.z];
+    say(`${SHIP_NAME} sopra ${regionName(T.id).replace('Regione', 'la regione')}, a ${Math.round(ARRIVE_OVER / METRE)} m di quota.`);
+}
 
 /** Map of the zone of the landing site (1.75.0): the colours of the ground with the light of a low sun from the
  * north-west, grey and darker where the ship cannot land (water, or ground steeper than its legs take: the middle of
@@ -2136,6 +2288,8 @@ function exploreUI(m, mobile) {
         U.text(S.flight ? `Ipotesi illustrative: il pianeta è in scala ridotta, con ${Math.round(2 * Math.PI * GLOBE_RADIUS / METRE / 1000)} km di circonferenza.` : 'Ipotesi illustrative ricavate dalla carta d’identità del pianeta.', 35, h - 112, 'micro', C.muted);
         for (const p of W.projections) {
             if (!['place', 'settlement', 'site', 'rare', 'find', 'ship'].includes(p.type) || !Number.isFinite(p.x) || p.depth <= 0 || (p.type === 'ship' && aboard)) continue;
+            // In flight (1.97.0) the sites and rare places have their names over their columns (flightLabels).
+            if (S.flight && ['site', 'rare', 'find'].includes(p.type)) continue;
             const place = p.type === 'ship' ? { id: 'nave', name: p.name } : (p.type === 'place' ? W.surface.places : p.type === 'site' ? W.surface.sites : p.type === 'rare' ? W.surface.rares : p.type === 'find' ? W.surface.finds : W.surface.settlements)[p.index], on = S.exploreTarget?.type === p.type && S.exploreTarget.index === p.index, label = (p.type !== 'ship' && isRegistered({ type: p.type, id: place.id }, exploreRecord(S.selected)) ? '✓ ' : '') + place.name, tw = R.textWidth(label, 'mini') + 24, x = p.x - tw / 2, y = p.y - 34;
             if (x < 20 || x + tw > w - 370 || y < 96 || (y < 250 && x < 760) || y > h - 120 || (S.flight && x < 620 && y + 26 > h - 126 - PLANCIA_H)) continue;
             R.roundRect(x, y, tw, 26, 13, color(T.bg, .88), on ? tint : color(T.line, 1));
@@ -2143,11 +2297,13 @@ function exploreUI(m, mobile) {
         }
     }
     signalBeacons(mobile);
+    if (S.flight) flightLabels(mobile);
     // In flight (1.96.0) the panel of the ship has its own ways out: ATTERRA and ORBITA.
     if (!S.flight) {
         U.button('explore-stop', mobile ? 'STAZIONI' : wildRegion() ? 'TORNA ALLA BASE' : 'TORNA ALLE STAZIONI', 35, h - 86, mobile ? 120 : 220, 36, stopExplore, { small: mobile });
         U.button('back-planet', mobile ? 'ORBITA' : 'TORNA AL PIANETA', mobile ? w - 140 : 267, h - 86, mobile ? 105 : 190, 36, () => route('orbit'), { small: mobile });
     }
+    chartUI(mobile);
     zoneMapUI(mobile);
     fadeUI();
 }
@@ -3352,7 +3508,7 @@ function events() {
         // The afterburner and the brake of the flight (1.96.0) work while held, each with its own finger.
         if (b?.id === 'fly-boost') { S.boostHeld = e.pointerId; canvas.setPointerCapture(e.pointerId); return; }
         if (b?.id === 'fly-brake') { S.brakeHeld = e.pointerId; canvas.setPointerCapture(e.pointerId); return; }
-        pointer = { id: e.pointerId, x, y, startX: x, startY: y, moved: false, pointerType:e.pointerType||'mouse', blocked:!!b||!!S.zoneMap||(['galaxy','system'].includes(S.scene)&&sceneBlocked(x,y)) };
+        pointer = { id: e.pointerId, x, y, startX: x, startY: y, moved: false, pointerType:e.pointerType||'mouse', blocked:!!b||!!S.zoneMap||!!S.chart||(['galaxy','system'].includes(S.scene)&&sceneBlocked(x,y)) };
         hover.clear();S.hoveredTarget=null;
         activeSlider = b?.slider ? b : null;
         if (activeSlider)
@@ -3402,9 +3558,11 @@ function events() {
         if (pointer && !pointer.moved && !activeSlider) {
             const b = U.hit(x, y);
             // While the map of the zone is open (1.75.0) only its buttons answer, and a tap on it chooses a point.
-            if (b && (!S.zoneMap || b.id.startsWith('zone-')))
+            if (b && (!S.zoneMap || b.id.startsWith('zone-')) && (!S.chart || b.id.startsWith('chart-')))
                 U.activate(b, x);
             else if (S.zoneMap) zoneTap(x, y);
+            // While the chart of the planet is open (1.97.0) a tap on it chooses a region.
+            else if (S.chart) chartTap(x, y);
             else if(!pointer.blocked){
                 const hit=W.pick(x,y,S);
                 if(hit?.type==='system'||hit?.type==='planet'){
@@ -3466,9 +3624,10 @@ function events() {
         if (e.target?.tagName === 'BUTTON' && ['Enter', ' '].includes(e.key))
             return;
         // Backspace climbs one level, like Esc and the button ← (1.80.0).
-        if (e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && parentOf(S)) { e.preventDefault(); if (S.zoneMap) S.zoneMap = null; else backToParent(); return; }
+        if (e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && parentOf(S)) { e.preventDefault(); if (S.zoneMap) S.zoneMap = null; else if (S.chart) S.chart = null; else backToParent(); return; }
         if (e.key === 'Escape') {
             if(S.zoneMap){S.zoneMap=null;return;}
+            if(S.chart){S.chart=null;return;}
             if(S.scene==='system'&&S.follow&&!S.menu&&!S.settings&&!S.editing){stopFollow();return;}
             if(!S.menu&&!S.settings&&!S.editing)backToParent();
             S.menu = false;
@@ -3487,13 +3646,17 @@ function events() {
         // impulse of the scanner (1.74.0), N goes back to the ship or takes off beside it, M opens the map of the
         // zone (1.75.0). On board the ship only M works.
         // The flight of the ship (1.96.0): A D and the arrows steer, W S the throttle, Shift the afterburner, the space
-        // bar brakes, L lands, O leaves for the orbit, C moves the camera.
+        // bar brakes, L lands, O leaves for the orbit, C moves the camera; F runs the scanner of the ship and M opens
+        // the chart of the planet (1.97.0).
         if (S.scene === 'surface' && S.flight && !e.ctrlKey && !e.metaKey && !e.altKey) {
             const c = e.key.toLowerCase();
             if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' '].includes(c)) { held.add(c); e.preventDefault(); return; }
             if (c === 'l' && !e.repeat) { requestLanding(); return; }
             if (c === 'o' && !e.repeat) { leaveFlight(); return; }
             if (c === 'c' && !e.repeat) { S.chaseFar = !S.chaseFar; return; }
+            // The scanner of the ship and the chart of the planet (1.97.0).
+            if (c === 'f' && !e.repeat) { flightScan(); return; }
+            if (c === 'm' && !e.repeat) { toggleChart(); return; }
             if (e.key !== 'Escape' && e.key !== 'Backspace') return;
         }
         if (S.scene === 'surface' && S.explore && S.avatar && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -3687,7 +3850,7 @@ async function init() {
         computeLab();
         events();
         S.loaded = true;
-        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, get siteSearch() { return siteSearch; }, sounds, descend, flyFromOrbit, requestLanding, leaveFlight, pilotAction, speak, searchEntries: () => searchEntries(), openSearch, resumeLast, openTour, endTour, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : (W.surface.mesh?.i.length||0)/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
+        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, get siteSearch() { return siteSearch; }, sounds, descend, flyFromOrbit, requestLanding, leaveFlight, pilotAction, flightScan, toggleChart, regionTravel, speak, searchEntries: () => searchEntries(), openSearch, resumeLast, openTour, endTour, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : (W.surface.mesh?.i.length||0)/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
         U = new UI(R);
         // A soft tick for every button, when the sounds are on (1.95.0).
         U.onActivate = () => sounds.play('click');

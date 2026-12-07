@@ -1,3 +1,11 @@
+# 1.97.0: le regioni del pianeta dal volo
+
+- In volo i siti e i luoghi rari della regione sotto la nave hanno una colonna di luce visibile da chilometri: pallida e bassa finché il luogo è da scoprire, alta e nel colore del luogo quando è nel diario. Sopra le colonne più vicine, entro 4 km, compaiono il nome e la distanza, o un punto interrogativo per i luoghi ancora da scoprire.
+- Lo scanner di bordo (SCANNER, o F in volo) rileva i siti e i luoghi rari fino all'orizzonte del pianeta, che dipende dalla quota: circa 1 km a 40 m di quota, 2,6 km a 250 m, al più 3 km. I luoghi minori si rilevano entro 500 m dal punto sotto la nave. I luoghi rilevati entrano nel diario della regione e, a terra, la bussola li indica.
+- La carta del pianeta (CARTA, o M in volo) mostra tutte le regioni su una carta equirettangolare, come la mappa vista dall'orbita. Le regioni sorvolate prendono i colori del suolo e le altre restano grigie; sulla carta ci sono la base, gli atterraggi e la nave con la sua rotta. Toccando una regione se ne leggono lo stato, i luoghi nel diario e la distanza dalla nave.
+- Il viaggio rapido porta la nave sopra una regione già sorvolata, a circa 1 km di quota, dopo averne preparato il terreno; verso la base arriva a 1,5 km dalle stazioni, con il muso rivolto verso di esse.
+- Il diario del pianeta registra le regioni sorvolate e quelle dove la nave è atterrata. Il pannello di volo indica la regione sotto la nave, e un messaggio annuncia ogni nuova regione sorvolata.
+
 # 1.96.0: il pianeta intero e la nave da pilotare
 
 - Ogni pianeta si percorre per intero. Il terreno prosegue oltre la zona di atterraggio fino all'orizzonte e copre tutta la sfera, in scala ridotta: un pianeta misura circa 83 km di circonferenza e 2209 km² di superficie, circa 140 volte la zona della base. La sfera è divisa in regioni, la regione della base e da 141 a 145 regioni selvagge larghe circa 4,2 km, ciascuna con i biomi del suo tratto di pianeta; vicino al confine fra due regioni il terreno sfuma dall'una all'altra. Le zone già esplorate restano identiche.

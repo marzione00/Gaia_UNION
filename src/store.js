@@ -55,7 +55,12 @@ export function cleanExplore(value) {
             }
             if (Object.keys(z).length) rec.z = z;
         }
-        if (rec.s.length || rec.l.length || m.length || rec.v || rec.p || rec.b || rec.r || rec.n || rec.f || rec.k || rec.e || rec.t || rec.z) out[k] = rec;
+        // o and u (1.97.0, src/worlds/regioni.js): the wild regions flown over by the ship and the regions, the base
+        // included, where it landed.
+        const region = x => x === 'base' || (/^z\d{1,3}$/.test(x) && Number(x.slice(1)) < 150);
+        const o = ids(v.o, x => x !== 'base' && region(x), 150); if (o.length) rec.o = o;
+        const u = ids(v.u, region, 151); if (u.length) rec.u = u;
+        if (rec.s.length || rec.l.length || m.length || rec.v || rec.p || rec.b || rec.r || rec.n || rec.f || rec.k || rec.e || rec.t || rec.z || rec.o || rec.u) out[k] = rec;
     }
     return out;
 }

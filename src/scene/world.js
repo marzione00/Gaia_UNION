@@ -1368,7 +1368,7 @@ export class World {
                 const v=A.rover;if(v&&R.meshes.has('planet-rover'))R.drawMesh('planet-rover',this.vp,roverMatrix(v.x,v.y??S0.heightAt(v.x,v.z),v.z,v.h,v.pitch||0,v.roll||0),{eye:this.eye,light,lightColor,material:10});
                 if(s.scanTarget){const c=s.scanTarget;R.drawMesh('ring',this.vp,transform(c[0],c[1]+.3,c[2],1.6+.5*Math.sin(s.time*4)),{eye:this.eye,tint:[.55,.95,1,1],emission:.8,opacity:.7});}
                 // The impulse of the scanner (1.74.0): two rings spread from the explorer to SCAN_RANGE in 1.8 s.
-                if(s.scanPulse){const p=s.scanPulse,t=(Date.now()-p.t)/1800;if(t<1)for(const lag of [0,.07])R.drawMesh('ring',this.vp,transform(p.x,p.y+.6,p.z,6+Math.max(0,t-lag)*SCAN_RANGE),{eye:this.eye,tint:[.55,.95,1,1],emission:.9,opacity:.65*(1-t)});}
+                if(s.scanPulse){const p=s.scanPulse,t=(Date.now()-p.t)/1800;if(t<1)for(const lag of [0,.07])R.drawMesh('ring',this.vp,transform(p.x,p.y+.6,p.z,6+Math.max(0,t-lag)*(p.r||SCAN_RANGE)),{eye:this.eye,tint:[.55,.95,1,1],emission:.9,opacity:.65*(1-t)});}
             }
             this.drawLander(s,light,lightColor);
             if(R.instanceSets?.has('planet-geyser'))R.drawMesh('lowSphere',this.vp,id,{eye:this.eye,light,material:19,instances:'planet-geyser',instanceMode:2,motion:[.16,10,.7,0],opacity:.32});
@@ -1432,6 +1432,8 @@ export class World {
             // with modules still to read, a pale and lower one where all are read, sparks rising along the golden
             // ones; three draw calls for the whole zone, at the stations and in the exploration.
             this.drawSignals(s);
+            // In flight (1.97.0) a column of light over each site and rare place of the region (src/app.js, flightBeacons).
+            if(s.flight&&s.flightBeacons)this.drawBeacons(s.flightBeacons);
             // Rain, snow, dust or ash around the eye (1.79.0), after everything else, since they are translucent.
             this.drawWeather(light);
         }
@@ -1566,6 +1568,15 @@ export class World {
         if(nf)R.drawMesh('module-column',this.vp,id,{eye:this.eye,material:16,tint:[1,.8,.36,1],opacity:.5,instances:'module-columns-new',instanceMode:5,count:nf});
         if(ns)R.drawMesh('lowSphere',this.vp,id,{eye:this.eye,material:16,tint:[1,.88,.55,1],opacity:.85,instances:'module-sparks',instanceMode:2,motion:[.2,40,.9,0],count:ns});
         if(s.explore)sig.forEach((g,k)=>{if(!g.done&&g.type!=='base')this.projections.push({type:'module',index:k,...xyToObj(this.proj([g.x,g.y+22,g.z])),r:22,position:[g.x,g.y,g.z]});});
+    }
+    /** The columns of the places of the region in flight (1.97.0): in the colour of the sites and of the rare places
+     * when they are in the diary, pale and fainter while still to find; three draw calls, rebuilt when the key of
+     * the list changes. */
+    drawBeacons(B) {
+        const R=this.R;if(!R.makeInstances||!R.meshes.has('module-column'))return;
+        if(this.beaconKey!==B.key){this.beaconKey=B.key;for(const k of ['site','rare','hidden'])R.makeInstances('flight-beacons-'+k,'module-column',B[k].data);}
+        const id=transform(),draw=(k,tint,opacity)=>{if(B[k].count)R.drawMesh('module-column',this.vp,id,{eye:this.eye,material:16,tint,opacity,instances:'flight-beacons-'+k,instanceMode:5,count:B[k].count});};
+        draw('hidden',[.86,.88,.9,1],.18);draw('site',[.55,.86,1,1],.45);draw('rare',RARE_TINT,.45);
     }
     pick(x, y, s) {
         if(this.cameraProgress<1)return null;
