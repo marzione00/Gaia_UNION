@@ -16,7 +16,35 @@ export const FLY = Object.freeze({ top: 220, boost: 420, hover: 25, accel: 40, b
 /** Least height of the feet of the ship over the ground or the sea (units); the highest flight over the sea
  * (units, about 4.8 km), beyond which the ship can only leave for the orbit; the look-ahead of the warning (s). */
 export const CLEAR = 4, CEILING = 3000, WARN_AHEAD = 3;
+/** The edge of space of the scene (1.98.0): the height (units, about 8.9 km) where the ship meets the orbit, on the way
+ * down and on the way up. */
+export const SPACE = 5600;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+
+/** The flight by the planet (1.98.0). The air: density at the sea level of the Earth (kg/m³) and the dynamic
+ * pressure ½ρv² of that air at 120 m/s (Pa), at which the wings and fins of the ship steer it fully. The engines:
+ * the hover thrusters lift twice the weight of the ship on the Earth (THRUST). Without air the ship turns on its
+ * reaction thrusters alone, RCS of the turn rate of the wings, and flies flat, without banking. */
+export const RHO_EARTH = 1.225, Q_REF = .5 * RHO_EARTH * 120 * 120, THRUST = 2, RCS = .45;
+/** Density of the air at the surface of a planet, ρ = P·M / (R·T), from its pressure (bar), temperature (K) and the
+ * share of carbon dioxide, the rest of the air taken as nitrogen (molar masses 0.044 and 0.028 kg/mol); 0 without
+ * air. */
+export function airDensity(bar, kelvin, co2 = 0) {
+    if (!(bar > 0) || !(kelvin > 0)) return 0;
+    const M = .028 * (1 - co2) + .044 * co2; return bar * 1e5 * M / (8.314 * kelvin);
+}
+/** The flight model of a planet from its gravity (in g) and the density of its air (kg/m³). Top speeds: thrust and
+ * drag balance where ½ρv² stays the same, so v goes as ρ^(−1/2); the arcade flight softens this to ρ^(−1/3), between
+ * 150 and 420 m/s, and without air the flight computer holds 420 m/s. The vertical speed of the hover follows the
+ * margin of the thrusters over the weight, THRUST/g − 1, between 6 and 40 m/s. */
+export function flightModel(gravity = 1, rho = RHO_EARTH) {
+    const air = rho / RHO_EARTH, top = air > 0 ? clamp(FLY.top * Math.cbrt(1 / air), 150, 420) : 420, margin = THRUST / Math.max(.05, gravity) - 1;
+    return { gravity, rho, air, top, boost: Math.min(700, top * 1.9), hover: clamp(FLY.hover * margin, 6, 40), margin, boostAccel: FLY.boostAccel };
+}
+/** Share of the turn rate and of the bank that the air gives at speed v (m/s): ½ρv² against Q_REF, at most 1. */
+export const aeroShare = (rho, v) => Math.min(1, .5 * rho * v * v / Q_REF);
+/** The default model, an Earth-like planet, for flights without one. */
+const EARTH = flightModel(1, RHO_EARTH);
 
 /** A new flight at (x, y, z) with heading h, at rest in the air. */
 export function newFlight(x, y, z, h) {
@@ -29,19 +57,21 @@ export const noseOf = F => [Math.sin(F.h) * Math.cos(F.pitch), Math.sin(F.pitch)
  * setting), boost, brake. `env`: ground(x, z) in units, sea (units or null), gravity (in g). Returns the events of the
  * step: 'terreno' when the ship slides on the ground, 'tetto' at the ceiling. */
 export function stepFlight(F, input, dt, env) {
-    const ev = [], g = (env.gravity ?? 1) * G0, U = METRE, turn = clamp(input.turn || 0, -1, 1), climb = clamp(input.climb || 0, -1, 1);
+    const ev = [], g = (env.gravity ?? 1) * G0, U = METRE, turn = clamp(input.turn || 0, -1, 1), climb = clamp(input.climb || 0, -1, 1), M = env.model || EARTH, ceiling = env.ceiling ?? CEILING;
     F.throttle = clamp(input.throttle ?? F.throttle, 0, 1); F.boost = !!input.boost && !input.brake;
     // Speed (m/s) towards the setting: throttle, afterburner or brake; climbing takes speed, diving gives it.
-    const want = input.brake ? 0 : F.boost ? FLY.boost : F.throttle * FLY.top, rate = input.brake ? FLY.brake : F.boost ? FLY.boostAccel : want < F.speed ? FLY.brake * .5 : FLY.accel;
+    const want = input.brake ? 0 : F.boost ? M.boost : F.throttle * M.top, rate = input.brake ? FLY.brake : F.boost ? M.boostAccel : want < F.speed ? FLY.brake * .5 : FLY.accel;
     F.speed += clamp(want - F.speed, -rate * dt, rate * dt);
     F.speed = Math.max(0, F.speed - .5 * g * Math.sin(F.pitch) * dt * (F.speed > FLY.slow ? 1 : 0));
     const hover = F.speed < FLY.slow;
-    // Turns: the heading turns with the input, the ship banks into the turn and levels out after it.
-    F.yawRate += (turn * FLY.yaw - F.yawRate) * Math.min(1, dt * 4);
+    // Turns: the heading turns with the input, the ship banks into the turn and levels out after it. The air gives
+    // the turn its full rate and the bank (aeroShare); the reaction thrusters give RCS of it at any speed.
+    const a = M.rho > 0 ? aeroShare(M.rho, F.speed) : 0, yaw = FLY.yaw * (RCS + (1 - RCS) * a); F.aero = a;
+    F.yawRate += (turn * yaw - F.yawRate) * Math.min(1, dt * 4);
     F.h += F.yawRate * dt;
-    F.roll += (-F.yawRate / FLY.yaw * FLY.bank * (hover ? .3 : 1) - F.roll) * Math.min(1, dt * 3);
+    F.roll += (-F.yawRate / FLY.yaw * FLY.bank * a * (hover ? .3 : 1) - F.roll) * Math.min(1, dt * 3);
     // The nose: up or down with the input, back to level without it; hovering, the input moves the ship up and down.
-    if (hover) { F.pitch += (0 - F.pitch) * Math.min(1, dt * 2); F.vy += (climb * FLY.hover - F.vy) * Math.min(1, dt * 3); }
+    if (hover) { F.pitch += (0 - F.pitch) * Math.min(1, dt * 2); F.vy += (climb * M.hover - F.vy) * Math.min(1, dt * 3); }
     else { F.pitch = clamp(F.pitch + (climb ? climb * FLY.pitch * dt : -F.pitch * FLY.level * dt), -FLY.pitchMax, FLY.pitchMax); F.vy += (0 - F.vy) * Math.min(1, dt * 3); }
     const v = F.speed * U, n = noseOf(F), cp = Math.cos(F.pitch);
     const dx = Math.sin(F.h) * cp * v * dt, dz = Math.cos(F.h) * cp * v * dt, dy = (hover ? F.vy * U : Math.sin(F.pitch) * v) * dt;
@@ -49,8 +79,8 @@ export function stepFlight(F, input, dt, env) {
     // The ground and the sea: the ship slides on them, losing a little speed, with the nose raised.
     const floor = Math.max(env.ground(F.x, F.z), env.sea ?? -Infinity) + CLEAR; F.scrape = false;
     if (F.y < floor) { F.y = floor; F.scrape = true; if (F.pitch < 0) F.pitch *= .5; F.speed *= Math.pow(.6, dt); if (F.vy < 0) F.vy = 0; ev.push('terreno'); }
-    if (F.y > CEILING) { F.y = CEILING; if (F.pitch > 0) F.pitch *= .5; if (F.vy > 0) F.vy = 0; ev.push('tetto'); }
-    F.high = F.y > CEILING * .9;
+    if (F.y > ceiling) { F.y = ceiling; if (F.pitch > 0) F.pitch *= .5; if (F.vy > 0) F.vy = 0; ev.push('tetto'); }
+    F.high = F.y > CEILING * .9 && ceiling <= CEILING;
     // Warning: the ground WARN_AHEAD seconds ahead along the path, above the ship.
     F.warn = false;
     if (!hover && v > 1) for (let t = .5; t <= WARN_AHEAD; t += .5) { const x = F.x + n[0] * v * t, z = F.z + n[2] * v * t, y = F.y + n[1] * v * t; if (y < Math.max(env.ground(x, z), env.sea ?? -Infinity) + CLEAR) { F.warn = true; break; } }
@@ -82,3 +112,15 @@ export function chaseView(F, back = 70, up = 18, down = 0) {
     const lean = F.roll * .45, upv = [-Math.cos(F.h) * Math.sin(lean), Math.cos(lean), Math.sin(F.h) * Math.sin(lean)];
     return { eye, target, up: upv };
 }
+
+/** The way down from the orbit (1.98.0): a Hermite curve from `from` to `to` (points in units), leaving along the
+ * velocity v0 and arriving along v1 (units a second), in T seconds. `at(u)` gives the point at the share u of the
+ * time, `velocity(u)` its velocity in units a second. */
+export function entryPath(from, to, v0, v1, T) {
+    const at = u => { const t = clamp(u, 0, 1), t2 = t * t, t3 = t2 * t, a = 2 * t3 - 3 * t2 + 1, b = t3 - 2 * t2 + t, c = -2 * t3 + 3 * t2, d = t3 - t2; return [0, 1, 2].map(k => a * from[k] + b * T * v0[k] + c * to[k] + d * T * v1[k]); };
+    const velocity = u => { const t = clamp(u, 0, 1), t2 = t * t, a = 6 * t2 - 6 * t, b = 3 * t2 - 4 * t + 1, c = -6 * t2 + 6 * t, d = 3 * t2 - 2 * t; return [0, 1, 2].map(k => (a * from[k] + c * to[k]) / T + b * v0[k] + d * v1[k]); };
+    return { from, to, T, at, velocity };
+}
+/** Glow of the air heated in front of the nose: from the density of the air (kg/m³) and the speed (m/s); 0 below
+ * 250 m/s or without air, 1 for air as dense as the Earth's at 750 m/s and beyond. */
+export const plasmaOf = (rho, v) => clamp(Math.min(1.5, rho / RHO_EARTH) * clamp((v - 250) / 500, 0, 1), 0, 1);

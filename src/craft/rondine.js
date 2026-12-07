@@ -171,7 +171,8 @@ const NOZ_X = 1.3, NOZ_Y = 1.25, NOZ_IN = [.64, .33];
 const CAN = [[10.8, .1, 0], [9.4, .52, .48], [7.6, .8, .8], [5.6, .9, .9], [3.6, .86, .76], [2.4, .74, .5], [0, .6, .36], [-6, .52, .3], [-10, .4, .2], [-12.2, .16, 0]];
 const canTop = z => { const [, w, h] = rowAt(CAN, z); return topAt(w, z) - .03 + h; };
 
-/** The meshes of the ship at level of detail `level` (0 near, 1 far): the hull, and the points of its two nozzles. */
+/** The meshes of the ship at level of detail `level` (0 near, 1 far): the hull, the points of its two nozzles and the
+ * tip of its nose. */
 export function rondineModel(level = 0) {
     const S = new Facets(), near = level === 0, shade = (c, a, b, span = .32) => tint(c, 1 - span / 2 + span * hash(a, b));
 
@@ -318,7 +319,7 @@ export function rondineModel(level = 0) {
     }
 
     const nozzles = [[NOZ_X, NOZ_Y, -HALF], [-NOZ_X, NOZ_Y, -HALF]];
-    return { mesh: S.mesh(), nozzles };
+    return { mesh: S.mesh(), nozzles, nose: [0, 1.0, HALF] };
 }
 
 /** The exhaust of one engine in flight: a hot core and a soft glow along −z from the exit of the nozzle, flattened

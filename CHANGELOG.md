@@ -1,3 +1,10 @@
+# 1.98.0: dall'orbita al suolo senza stacchi e il volo secondo il pianeta
+
+- VOLA SUL PIANETA parte dall'orbita: la camera scende verso il pianeta e l'ultima immagine dell'orbita si dissolve nella vista della nave, che entra nell'aria a circa 8,9 km di quota e a 1100 m/s. L'autopilota la porta in 15 secondi sopra la base, a circa 1 km di quota e a 160 m/s; un comando di volo qualsiasi la passa subito al pilota. Dove c'è aria, l'aria scaldata davanti al muso brilla, tanto più quanto è densa e quanto la nave è veloce.
+- ORBITA porta la nave con il postbruciatore fino al limite dello spazio, a circa 8,9 km; poi l'ultima immagine della salita si dissolve nell'orbita, con la camera che parte vicino al pianeta e si allontana. Anche la discesa alle stazioni e il decollo per l'orbita passano da una scena all'altra con la dissolvenza. Il velo del colore del cielo resta dove l'immagine non si può conservare, e con il movimento ridotto i passaggi restano immediati.
+- Il volo segue la carta del pianeta. La densità dell'aria in superficie si ricava da pressione, temperatura e quota di anidride carbonica (ρ = P·M/(R·T)): va da circa 0,01 a 43 kg/m³, e 22 pianeti ne sono privi. Nell'aria più densa la velocità massima scende fino a 150 m/s, in quella più rarefatta sale fino a 420 m/s, la stessa velocità che vale senz'aria. Le virate e l'inclinazione dipendono dalla pressione dinamica ½ρv²: senz'aria la nave vira con i soli propulsori di assetto, al 45 % della rapidità piena, e senza inclinarsi. I motori di sostegno salgono più lenti dove la gravità è forte, da 13 a 40 m/s.
+- Il pannello di volo indica la densità dell'aria e la quota dei comandi aerodinamici; quando il pilota prende i comandi, un messaggio riassume che cosa l'aria e la gravità del pianeta fanno al volo.
+
 # 1.97.0: le regioni del pianeta dal volo
 
 - In volo i siti e i luoghi rari della regione sotto la nave hanno una colonna di luce visibile da chilometri: pallida e bassa finché il luogo è da scoprire, alta e nel colore del luogo quando è nel diario. Sopra le colonne più vicine, entro 4 km, compaiono il nome e la distanza, o un punto interrogativo per i luoghi ancora da scoprire.

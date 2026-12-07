@@ -54,14 +54,14 @@ import { moduleSignals, signalHere, arrivalText, baseOfZone } from './moduli/seg
 import { fittedRows } from './education/course-ui.js';
 import { descriptor as modelDescriptor } from './models/curriculum.js';
 import { openStore, grade } from './store.js';
-import { newFlight, stepFlight, chaseView, heightOver, dipOf, FLY, CEILING } from './worlds/flight.js';
+import { newFlight, stepFlight, chaseView, heightOver, dipOf, flightModel, airDensity, entryPath, plasmaOf, FLY, CEILING, SPACE, RHO_EARTH } from './worlds/flight.js';
 import { bendStrength } from './scene/bend.js';
 import { globe, regionOf as globeRegion, regionsOf as globeRegions, offPlane, onPlane, changePlane, RADIUS as GLOBE_RADIUS } from './worlds/globe.js';
 import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, regionName, regionCount, toChart, fromChart, ownerIndex, groundMetres, arrival as travelArrival, scanReach, CHART_W, CHART_H, ARRIVE_OVER } from './worlds/regioni.js';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.97.0-regioni';
+const VERSION = '1.98.0-orbita';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -460,18 +460,28 @@ const DIVE_MS = 1300, ARRIVE_MS = 900;
 const motionReduced = () => S.paused || !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 /** The colour of the sky of planet i, for the veil of the dive and of the climb; dark where the air is too thin. */
 function skyOf(i) { const g = planetGenomes()[i], a = g?.atmosphere; if (!a || planetPhysics()[i]?.exosphere) return [.04, .05, .08]; return a.sky.map(v => Math.min(1, v * .85 + .15)); }
-/** From the orbit to the surface in one movement: the camera falls towards the planet while a veil of the colour
- * of its sky closes, then the surface opens behind the same veil. */
-function descend() { if (motionReduced() || S.dive) { route('surface'); return; } S.dive = { t0: performance.now(), planet: S.selected }; sounds.sweep(false, DIVE_MS / 1000 + .4); }
+/** From the orbit to the surface in one movement: the camera falls towards the planet; since 1.98.0 the last image
+ * of the dive stays on screen and dissolves into the surface (crossfade), without the veil of the colour of the
+ * sky of 1.95.0, which remains where the image cannot be kept. With `fly` the surface opens with the ship coming down
+ * from space (flyNow). */
+function descend(fly = false) { if (motionReduced() || S.dive) { if (fly) flyNow(); else route('surface'); return; } S.dive = { t0: performance.now(), planet: S.selected, fly }; sounds.sweep(false, DIVE_MS / 1000 + .4); }
+/** The passage without a cut (1.98.0): the image of the last frame is kept by the renderer and drawn over the new scene,
+ * fading in `ms` milliseconds; false when motion is reduced or the image cannot be kept. */
+const DISSOLVE_MS = 1100, RISE_MS = 1700;
+function crossfade(ms = DISSOLVE_MS) { if (motionReduced() || !R.snapshot?.()) return false; S.dissolve = { t0: performance.now(), ms }; return true; }
 function cinemaTick(now) {
+    if (S.orbitAsk) toOrbit(now);
     if (S.dive) {
         // S.cinemaHold (a number from 0 to 1) stops the journeys at one point, for the screenshots of the checks.
         const u = S.cinemaHold ?? (now - S.dive.t0) / DIVE_MS; S.diveU = clamp(u, 0, 1);
         if (S.scene !== 'orbit') { S.dive = null; S.diveU = 0; }
-        else if (u >= 1) { const d = S.dive; S.dive = null; S.diveU = 0; route('surface'); S.arrive = { t0: now, color: skyOf(d.planet) }; sounds.play('arrive'); }
+        else if (u >= 1) { const d = S.dive; S.dive = null; const kept = crossfade(); S.diveU = 0; if (d.fly) flyNow(); else route('surface'); if (!kept) S.arrive = { t0: now, color: skyOf(d.planet) }; sounds.play('arrive'); }
     }
-    // The veil waits for the zone while it is still being prepared, at most four seconds.
+    // Up from the surface (1.98.0): the orbit opens with the camera near the planet, which pulls back to its place.
+    if (S.rise) { const u = (now - S.rise.t0) / RISE_MS; if (S.scene !== 'orbit' || u >= 1) { S.rise = null; S.diveU = 0; } else S.diveU = Math.pow(1 - u, 1.6); }
+    // The veil, and the image of the passage, wait for the zone while it is still being prepared, at most four seconds.
     if (S.arrive && S.scene === 'surface' && !exploreReady() && now - S.arrive.t0 < 4000) S.arrive.hold = now;
+    if (S.dissolve && S.scene === 'surface' && !exploreReady() && now - S.dissolve.t0 < 4000) S.dissolve.hold = now;
     // The jump between the map and a system: a sweep of noise when it starts.
     const tr = !!W.travelling; if (tr && !S.wasTravelling) sounds.sweep(S.scene === 'system', 1.6); S.wasTravelling = tr;
 }
@@ -482,8 +492,10 @@ function cinema() {
         const k = Math.pow(Math.sin(Math.PI * W.cameraProgress), 1.4), half = Math.hypot(w, h) / 2;
         if (k > .02) for (let i = 0; i < 96; i++) { const a = i * 2.39996, r0 = (.1 + ((i * 37) % 100) / 100 * .55) * half, len = k * (30 + ((i * 53) % 100) * 2.2), c = Math.cos(a), s = Math.sin(a), x = w / 2 + c * r0, y = h / 2 + s * r0; R.line([x, y], [x + c * len, y + s * len], color(i % 3 ? '#cfe3ff' : '#9fe0bf', .16 * k + .14 * k * ((i * 13) % 5) / 5), 1.1 + (i % 4) * .35); }
     }
-    if (S.dive) { const c = skyOf(S.dive.planet), u = S.diveU || 0; R.rect(0, 0, w, h, [c[0], c[1], c[2], Math.pow(u, 3)]); }
+    // The veil of the dive (1.95.0) stays light since 1.98.0, when the last image dissolves into the surface.
+    if (S.dive) { const c = skyOf(S.dive.planet), u = S.diveU || 0; R.rect(0, 0, w, h, [c[0], c[1], c[2], Math.pow(u, 3) * (R.snapshot ? .35 : 1)]); }
     if (S.arrive) { const v = S.cinemaHold ?? 1 - (now - (S.arrive.hold || S.arrive.t0)) / ARRIVE_MS; if (v <= 0) S.arrive = null; else { const c = S.arrive.color; R.rect(0, 0, w, h, [c[0], c[1], c[2], v * v]); } }
+    if (S.dissolve) { const v = 1 - (now - (S.dissolve.hold || S.dissolve.t0)) / S.dissolve.ms; if (v <= 0) S.dissolve = null; else R.drawSnapshot(v * v * (3 - 2 * v)); }
 }
 /** The voice of the ship, when it is not silenced. */
 function speak(text) { if (store.data.preferences.voice === false || !text) return; sayAfter(text, true); if (!(S.toast && S.toastVoice && S.toast === text)) return; sounds.play('voice'); }
@@ -1558,9 +1570,8 @@ function landerDone(L, now, s) {
         L.phase = 'parked'; delete L.dropH; delete L.dropT; if (L.then === 'explore') leaveShip(L); L.then = null; L.cam = false;
     } else if (L.phase === 'ascent' && L.then === 'pilot') { startFlight(L);
     } else if (L.phase === 'ascent' && L.then === 'orbit') {
-        if (S.avatar) S.avatar.aboard = false; S.lander = null; S.landerPose = null; S.landerView = null; route('orbit');
-        // Out of the atmosphere (1.95.0): the orbit opens behind a veil of the colour of the sky.
-        if (!motionReduced()) S.arrive = { t0: performance.now(), color: skyOf(L.planet) };
+        // Out of the atmosphere (1.95.0): since 1.98.0 the orbit opens under the last image of the climb (toOrbit).
+        S.orbitAsk = { planet: L.planet };
     } else if (L.phase === 'ascent' && L.then === 'hop') {
         const D = L.to, from = [L.x, L.pose.y + L.state.height, L.z], to = [D.x, D.y + DESCENT.metres * METRE, D.z];
         L.cruise = { from, to, v0: L.state.speed, v1: -descentSpeed(), seconds: cruiseSeconds(Math.hypot(to[0] - from[0], to[2] - from[2])), h: D.h, pose: D };
@@ -1616,23 +1627,62 @@ const shipLabel = () => { const g = shipGap(); return g !== null && g < BOARD ? 
  * are prepared round the point ahead of it and the flight goes on on its plane. ATTERRA chooses a point where the
  * ship can land near the point below it, in the region that holds it, and the ship comes down there; ORBITA climbs to
  * the ceiling and leaves for the orbit. */
-const flightEnv = s => ({ ground: (x, z) => s.heightAt(x, z), sea: s.seaY, gravity: s.genome.gravity });
+const flightEnv = s => ({ ground: (x, z) => s.heightAt(x, z), sea: s.seaY, gravity: s.genome.gravity, model: modelOf(s.index) });
+/** The flight by the planet (1.98.0, src/worlds/flight.js): the density of the air at the surface from the pressure,
+ * the temperature and the carbon dioxide of the card of the planet (src/worlds/planet-physics.js), and the model of
+ * the flight from it and from the gravity; made once a planet. */
+const models = new Map();
+function modelOf(i) {
+    if (models.has(i)) return models.get(i);
+    const p = planetPhysics()[i], g = planetGenomes()[i], rho = p && !p.exosphere ? airDensity(p.pressure, p.ts, p.co2Share) : 0, M = flightModel(g.gravity, rho);
+    models.set(i, M); return M;
+}
+/** One number in Italian with `d` decimals at most. */
+const num = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('it-IT');
+/** What the air and the gravity of the planet make of the flight, said when the pilot takes the controls. */
+function flightText(i) {
+    const M = modelOf(i), hover = `motori di sostegno fino a ${Math.round(M.hover)} m/s con gravità ${num(M.gravity, 2)} g.`;
+    if (!M.rho) return `Senz’aria la nave vira con i soli propulsori di assetto, più lenta e senza inclinarsi; velocità massima ${Math.round(M.top)} m/s, ${hover}`;
+    return `Aria di ${num(M.rho, M.rho < .1 ? 3 : 2)} kg/m³, ${num(M.rho / RHO_EARTH, M.rho < .1 ? 2 : 1)} volte quella della Terra: velocità massima ${Math.round(M.top)} m/s, ${Math.round(M.boost)} con il postbruciatore; ${hover}`;
+}
 /** A ship that takes off (board 'pilot') hands its controls to the pilot at the end of its climb. */
 function startFlight(L) {
     const st = L.state || { height: 0, speed: 0 }, F = newFlight(L.x, L.pose.y + st.height, L.z, L.h);
     F.vy = st.speed / METRE; F.throttle = .35;
     Object.assign(L, { phase: 'pilot', cam: true, then: null, region: S.region || 'base' });
     S.flight = { F, focus: [F.x, F.z], over: st.height, leaving: false, next: null, wantLand: false };
-    say(`${SHIP_NAME} ai tuoi comandi: trascina sulla vista per virare e salire, W e S regolano la manetta.`);
+    say(`${SHIP_NAME} ai tuoi comandi. ${flightText(S.selected)}`);
 }
-/** The ship over the base, 1 km high and 1,5 km away, facing the stations, for the flight from the orbit. */
+/** The ship over the base, 1 km high and 1,5 km away, facing the stations, for the flight from the orbit. Since
+ * 1.98.0 it gets there from space: it meets the air at SPACE, ENTRY.back units farther from the base along the same
+ * line, and comes down on the autopilot along entryPath in ENTRY.seconds, braking from ENTRY.speed to ENTRY.end
+ * metres a second; any control gives it to the pilot at once. */
+const ENTRY = Object.freeze({ seconds: 15, back: 5000, speed: 1100, end: 160, pitch: -.35 });
 function flightFromOrbit(s) {
     const b = baseOf(), a = 2.3, x = b[0] + Math.cos(a) * 950, z = b[1] + Math.sin(a) * 950, h = Math.atan2(b[0] - x, b[1] - z), y = Math.max(s.heightAt(x, z), s.seaY ?? -99) + 640;
     const F = newFlight(x, y, z, h); F.speed = 120; F.throttle = .55;
     if (S.avatar) Object.assign(S.avatar, { aboard: true, x, z, speed: 0, vy: 0 });
-    S.flight = { F, focus: [x, z], over: 640, leaving: false, next: null, wantLand: false };
-    say(`${SHIP_NAME} in volo sopra la base: trascina sulla vista per virare e salire, W e S regolano la manetta.`);
+    const FL = S.flight = { F, focus: [x, z], over: 640, leaving: false, next: null, wantLand: false };
+    if (motionReduced()) say(`${SHIP_NAME} in volo sopra la base. ${flightText(S.selected)}`);
+    else {
+        const from = [x - Math.sin(h) * ENTRY.back, SPACE - 50, z - Math.cos(h) * ENTRY.back], c = Math.cos(ENTRY.pitch), v0 = [Math.sin(h) * c, Math.sin(ENTRY.pitch), Math.cos(h) * c].map(v => v * ENTRY.speed * METRE), v1 = [Math.sin(h), 0, Math.cos(h)].map(v => v * ENTRY.end * METRE);
+        FL.entry = { path: entryPath(from, [x, y, z], v0, v1, ENTRY.seconds), t0: Date.now() };
+        Object.assign(F, { x: from[0], y: from[1], z: from[2], speed: ENTRY.speed });
+        say(modelOf(S.selected).rho ? `Rientro a ${ENTRY.speed.toLocaleString('it-IT')} m/s: l’aria davanti al muso si scalda e frena la nave fin sopra la base. Un comando qualsiasi la passa a te.` : `Discesa senz’aria: la nave frena con i motori fin sopra la base. Un comando qualsiasi la passa a te.`);
+    }
     return { planet: S.selected, x, z, h, pose: { y, drop: [0, 0, 0, 0], end: [x, y, z], ok: true }, phase: 'pilot', t0: Date.now(), then: null, cam: true, region: 'base' };
+}
+/** One frame of the way down from space: the ship follows the path; at its end, or at the first control of the
+ * pilot, the flight is in the pilot's hands. */
+function entryStep(FL) {
+    const E = FL.entry, F = FL.F, u = (Date.now() - E.t0) / 1000 / E.path.T, p = E.path.at(u), v = E.path.velocity(u), hv = Math.hypot(v[0], v[2]);
+    Object.assign(F, { x: p[0], y: p[1], z: p[2], h: Math.atan2(v[0], v[2]), pitch: Math.atan2(v[1], hv), roll: 0, speed: Math.hypot(v[0], v[1], v[2]) / METRE, vy: 0, yawRate: 0, warn: false });
+    if (u >= 1) endEntry(FL, false);
+}
+function endEntry(FL, pilot) {
+    const F = FL.F; FL.entry = null; F.throttle = .55;
+    if (!pilot) { F.pitch = 0; F.speed = Math.min(F.speed, modelOf(S.selected).top); }
+    say(`${SHIP_NAME} ai tuoi comandi${pilot ? '' : ' sopra la base'}. ${flightText(S.selected)}`);
 }
 /** One frame of the flight: the controls (keys, the pointer dragged on the view, the stick on touch screens and the
  * buttons of the panel), the step of the flight, the pose of the ship, the camera behind it and the regions. */
@@ -1647,20 +1697,24 @@ function flightTick(L, s) {
         boost: key('shift') || S.boostHeld != null, brake: key(' ') || S.brakeHeld != null
     };
     if (FL.leaving) Object.assign(input, { climb: 1, boost: true, brake: false, turn: 0 });
-    const ev = stepFlight(F, input, dt, env);
-    if (FL.leaving && (ev.includes('tetto') || F.y >= CEILING - 2)) { leaveForOrbit(); return; }
+    // Leaving (1.98.0) the ship climbs to the edge of space with the afterburner of the way up.
+    if (FL.leaving) Object.assign(env, { ceiling: SPACE, model: { ...env.model, boost: 1200, boostAccel: 140 } });
+    if (FL.entry && !FL.leaving && (input.turn || input.climb || key('w') || key('s') || input.boost || input.brake)) endEntry(FL, true);
+    let ev = [];
+    if (FL.entry) entryStep(FL); else ev = stepFlight(F, input, dt, env);
+    if (FL.leaving && (ev.includes('tetto') || F.y >= SPACE - 2)) { leaveForOrbit(); return; }
     if (ev.includes('terreno') && Date.now() - (FL.scraped || 0) > 5000) { FL.scraped = Date.now(); say('La nave sfiora il terreno: tira su il muso.'); }
-    const ground = Math.max(s.heightAt(F.x, F.z), s.seaY ?? -99), v = F.speed * METRE, hover = F.speed < FLY.slow;
-    S.landerPose = { planet: L.planet, flight: true, x: F.x, y: F.y, z: F.z, h: F.h, pitch: F.pitch, roll: F.roll, legs: 0, ramp: 0, open: 0, thrust: hover ? 1 : Math.max(0, .9 - F.speed / 60), exhaust: hover ? 0 : 3 + 9 * F.throttle + (F.boost ? 10 : 0), dust: Math.max(0, 1 - (F.y - ground) / 26), dustAt: [F.x, ground, F.z], drop: [0, 0, 0, 0], height: F.y - ground, speed: hover ? F.vy * METRE : Math.sin(F.pitch) * v, run: Math.cos(F.pitch) * v };
+    const ground = Math.max(s.heightAt(F.x, F.z), s.seaY ?? -99), v = F.speed * METRE, hover = F.speed < FLY.slow && !FL.entry;
+    S.landerPose = { planet: L.planet, flight: true, plasma: plasmaOf(env.model.rho, F.speed), x: F.x, y: F.y, z: F.z, h: F.h, pitch: F.pitch, roll: F.roll, legs: 0, ramp: 0, open: 0, thrust: FL.entry ? 0 : hover ? 1 : Math.max(0, .9 - F.speed / 60), exhaust: hover || FL.entry ? 0 : 3 + 9 * F.throttle + (F.boost ? 10 : 0), dust: Math.max(0, 1 - (F.y - ground) / 26), dustAt: [F.x, ground, F.z], drop: [0, 0, 0, 0], height: F.y - ground, speed: hover ? F.vy * METRE : Math.sin(F.pitch) * v, run: Math.cos(F.pitch) * v };
     Object.assign(L, { x: F.x, z: F.z, h: F.h }); L.pose = { ...L.pose, y: F.y, end: [F.x, F.y, F.z] };
     if (S.avatar) Object.assign(S.avatar, { x: F.x, z: F.z, aboard: true });
     const over = F.y - ground, k = bendStrength(over), far = (S.chaseFar ? 1.8 : 1) * (1 + .7 * k), view = chaseView(F, 70 * far, 18 * far, (dipOf(over, GLOBE_RADIUS) + .05) * .85 * k);
     S.landerView = { key: 'pilota', ...view, fov: .86 };
     const lead = Math.min(220, v * .9); FL.focus = [F.x + Math.sin(F.h) * lead, F.z + Math.cos(F.h) * lead]; FL.over = F.y - ground;
     S.exploreFocus = [F.x, F.z];
-    if (FL.travel) travelTick(FL); else regionTick(F, L, s);
+    if (FL.travel) travelTick(FL); else if (!FL.entry) regionTick(F, L, s);
     flightBeacons();
-    if (FL.wantLand && !FL.next && !FL.travel) requestLanding();
+    if (FL.wantLand && !FL.next && !FL.travel && !FL.entry) requestLanding();
 }
 /** The regions under the ship: the next one is prepared as soon as the ship is over it, and its plane takes over once
  * ready, when the ship is 0,03 rad past the line between the two middles, or at once when the ship must land there;
@@ -1689,6 +1743,7 @@ function switchRegion(from, to) {
  * region that holds the ship; the ship flies there and comes down braking uniformly from its height. */
 function requestLanding() {
     const FL = S.flight, L = S.lander, s = W.surface; if (!FL || !L || !s?.heightAt) return;
+    if (FL.entry) { say('Il rientro è ancora in corso: un comando di volo ti passa la nave, poi ATTERRA.'); return; }
     const F = FL.F, here = globeRegion(S.selected, S.region || 'base'), own = globe(S.selected).owner(offPlane(here, F.x, F.z));
     if (own.id !== here.id) { if (!FL.wantLand) say('Preparo la zona di atterraggio sotto la nave.'); FL.wantLand = true; return; }
     FL.wantLand = false;
@@ -1702,14 +1757,22 @@ function requestLanding() {
 }
 /** ORBITA, ← or Esc in flight: the ship climbs to the ceiling with the afterburner and leaves for the orbit. */
 function leaveFlight() { const FL = S.flight; if (!FL || FL.leaving) return; FL.leaving = true; say('La nave sale verso l’orbita con il postbruciatore.'); }
-function leaveForOrbit() {
-    const L = S.lander, planet = L?.planet ?? S.selected;
-    if (S.avatar) S.avatar.aboard = false;
+function leaveForOrbit() { S.orbitAsk = { planet: S.lander?.planet ?? S.selected, flight: true }; }
+/** The orbit after a climb (1.98.0), at the start of the next frame, while the image of the climb is still there to
+ * keep: the camera starts near the planet and pulls back (S.rise) under that image; with the motion reduced, or
+ * where the image cannot be kept, the veil of 1.95.0. */
+function toOrbit(now) {
+    const A = S.orbitAsk; S.orbitAsk = null; if (!A) return;
+    const kept = crossfade(); if (S.avatar) S.avatar.aboard = false;
     Object.assign(S, { lander: null, landerPose: null, landerView: null, flight: null, steer: null, region: 'base', chart: null, flightBeacons: null });
-    route('orbit'); if (!motionReduced()) S.arrive = { t0: performance.now(), color: skyOf(planet) };
+    route('orbit');
+    if (motionReduced()) return;
+    if (kept) { S.rise = { t0: now }; S.diveU = 1; } else S.arrive = { t0: now, color: skyOf(A.planet) };
 }
 /** VOLA, from the orbit: the surface opens with the ship in flight over the base. */
-function flyFromOrbit() { S.pendingFlight = S.selected; S.region = 'base'; S.lander = null; route('surface', { selected: S.selected, explore: true }); S.exploreCard = false; updateHash(); if (!motionReduced()) S.arrive = { t0: performance.now(), color: skyOf(S.selected) }; }
+function flyFromOrbit() { descend(true); }
+/** The surface opens with the ship in flight (1.96.0); since 1.98.0 it comes down from space (flightFromOrbit). */
+function flyNow() { S.pendingFlight = S.selected; S.region = 'base'; S.lander = null; route('surface', { selected: S.selected, explore: true }); S.exploreCard = false; updateHash(); }
 /** PILOTA: by the ramp the explorer boards and the ship takes off with the pilot at the controls; farther away the
  * explorer first goes back to the ship. */
 function pilotAction() {
@@ -1724,12 +1787,14 @@ function pilotLines(mobile) {
     const axes = S.compassAxes?.key === s.key ? S.compassAxes.axes : (S.compassAxes = { key: s.key, axes: axesOf(s) }).axes, deg = bearingOf(axes, Math.sin(F.h), Math.cos(F.h));
     const b = baseOf(), home = s.region ? s.fromBase(F.x, F.z) : Math.hypot(F.x - b[0], F.z - b[1]), km = (home / METRE / 1000).toFixed(1).replace('.', ',');
     const biome = s.field?.biomeAt?.(F.x, F.z)?.name || '', g = s.genome.gravity.toFixed(2).replace('.', ',');
-    const state = F.boost ? 'postbruciatore' : F.speed < FLY.slow ? 'in volo stazionario' : `manetta ${Math.round(F.throttle * 100)} %`;
+    const state = S.flight.entry ? 'autopilota del rientro' : F.boost ? 'postbruciatore' : F.speed < FLY.slow ? 'in volo stazionario' : `manetta ${Math.round(F.throttle * 100)} %`;
+    // The air of the planet (1.98.0) and how much of the turn it gives at this speed.
+    const M = env.model, air = !M.rho ? (mobile ? 'senz’aria' : 'senz’aria, solo propulsori') : `aria ${num(M.rho, M.rho < .1 ? 3 : 2)} kg/m³${mobile ? '' : `, comandi aerodinamici ${Math.round((F.aero ?? 0) * 100)} %`}`;
     return {
-        tag: `${SHIP_NAME} · ${S.flight.leaving ? 'verso l’orbita' : S.flight.travel ? 'viaggio rapido' : 'in volo'} · ${mobile ? regionName(S.region).replace('Regione della base', 'Base').replace('Regione', 'Reg.') : regionName(S.region)}${biome && !mobile ? ' · ' + biome : ''}`,
+        tag: `${SHIP_NAME} · ${S.flight.leaving ? 'verso l’orbita' : S.flight.entry ? 'rientro' : S.flight.travel ? 'viaggio rapido' : 'in volo'} · ${mobile ? regionName(S.region).replace('Regione della base', 'Base').replace('Regione', 'Reg.') : regionName(S.region)}${biome && !mobile ? ' · ' + biome : ''}`,
         speed: `${one(v)} m/s (${one(v * 3.6)} km/h) · quota ${one(over)} m · rotta ${Math.round(deg)}° ${pointOf(deg)}`,
-        state: `${state[0].toUpperCase() + state.slice(1)} · gravità ${g} g · base a ${km} km`,
-        warn: F.warn ? 'Terreno davanti: tira su il muso o rallenta.' : F.high ? 'Quota massima vicina: per salire oltre usa ORBITA.' : S.flight.wantLand ? 'Preparo la zona di atterraggio.' : S.flight.travel ? `Preparo ${regionName(S.flight.travel.id).replace('Regione', 'la regione')}.` : ''
+        state: `${state[0].toUpperCase() + state.slice(1)} · gravità ${g} g · ${air} · base a ${km} km`,
+        warn: S.flight.entry ? (mobile ? 'Autopilota: un comando ti passa la nave.' : 'Rientro con l’autopilota: un comando di volo qualsiasi ti passa la nave.') : F.warn ? 'Terreno davanti: tira su il muso o rallenta.' : F.high ? 'Quota massima vicina: per salire oltre usa ORBITA.' : S.flight.wantLand ? 'Preparo la zona di atterraggio.' : S.flight.travel ? `Preparo ${regionName(S.flight.travel.id).replace('Regione', 'la regione')}.` : ''
     };
 }
 /** The attitude of the ship at the middle of the view: the horizon line turned with the bank and moved with the
@@ -1825,7 +1890,7 @@ function flightBeacons() {
 /** Names over the columns in flight: the places in the diary with their distance, the others as a question mark;
  * the nearest in view within LABEL_FAR, eight on wide screens and four on phones. */
 function flightLabels(mobile) {
-    const FL = S.flight, s = W.surface; if (!FL || !s?.sites || !W.proj || S.chart) return;
+    const FL = S.flight, s = W.surface; if (!FL || !s?.sites || !W.proj || S.chart || FL.entry) return;
     const F = FL.F, known = knownHere(), w = R.w, h = R.h;
     const list = [...s.sites.map(o => ({ o, kind: 'site' })), ...(s.rares || []).map(o => ({ o, kind: 'rare' }))].map(e => ({ ...e, d: Math.hypot(e.o.x - F.x, e.o.z - F.z), known: known.has(e.o.id) })).filter(e => e.d < LABEL_FAR).sort((a, b) => a.d - b.d);
     let shown = 0; const taken = [];
@@ -2285,7 +2350,7 @@ function exploreUI(m, mobile) {
     if (mobile) { U.button('explore-play', 'CONTROLLI', px + pw - 132, py - 40, 132, 30, () => { S.exploreCard = false; }, { small: true }); U.buttons.at(-1).label = 'Chiudi la scheda e mostra i controlli dell’esploratore'; }
     }
     if (!mobile) {
-        U.text(S.flight ? `Ipotesi illustrative: il pianeta è in scala ridotta, con ${Math.round(2 * Math.PI * GLOBE_RADIUS / METRE / 1000)} km di circonferenza.` : 'Ipotesi illustrative ricavate dalla carta d’identità del pianeta.', 35, h - 112, 'micro', C.muted);
+        U.text(S.flight ? `Ipotesi illustrative: il pianeta è in scala ridotta, con ${Math.round(2 * Math.PI * GLOBE_RADIUS / METRE / 1000)} km di circonferenza; il volo segue la gravità e l’aria della sua carta.` : 'Ipotesi illustrative ricavate dalla carta d’identità del pianeta.', 35, h - 112, 'micro', C.muted);
         for (const p of W.projections) {
             if (!['place', 'settlement', 'site', 'rare', 'find', 'ship'].includes(p.type) || !Number.isFinite(p.x) || p.depth <= 0 || (p.type === 'ship' && aboard)) continue;
             // In flight (1.97.0) the sites and rare places have their names over their columns (flightLabels).
