@@ -37,9 +37,11 @@ export function airDensity(bar, kelvin, co2 = 0) {
  * drag balance where ½ρv² stays the same, so v goes as ρ^(−1/2); the arcade flight softens this to ρ^(−1/3), between
  * 150 and 420 m/s, and without air the flight computer holds 420 m/s. The vertical speed of the hover follows the
  * margin of the thrusters over the weight, THRUST/g − 1, between 6 and 40 m/s. */
-export function flightModel(gravity = 1, rho = RHO_EARTH) {
-    const air = rho / RHO_EARTH, top = air > 0 ? clamp(FLY.top * Math.cbrt(1 / air), 150, 420) : 420, margin = THRUST / Math.max(.05, gravity) - 1;
-    return { gravity, rho, air, top, boost: Math.min(700, top * 1.9), hover: clamp(FLY.hover * margin, 6, 40), margin, boostAccel: FLY.boostAccel };
+export function flightModel(gravity = 1, rho = RHO_EARTH, H = null) {
+    const air = rho / RHO_EARTH, base = air > 0 ? clamp(FLY.top * Math.cbrt(1 / air), 150, 420) : 420, margin = THRUST / Math.max(.05, gravity) - 1;
+    // The handling of the ship of the hangar (1.99.0, src/craft/hangar.js) multiplies speeds, turns and the hover.
+    const h = H || {}, k = (name, v) => v * (h[name] ?? 1), top = k('top', base);
+    return { gravity, rho, air, top, boost: k('boost', Math.min(700, base * 1.9)), hover: k('hover', clamp(FLY.hover * margin, 6, 40)), margin, yaw: k('yaw', FLY.yaw), accel: k('accel', FLY.accel), boostAccel: k('accel', FLY.boostAccel) };
 }
 /** Share of the turn rate and of the bank that the air gives at speed v (m/s): ½ρv² against Q_REF, at most 1. */
 export const aeroShare = (rho, v) => Math.min(1, .5 * rho * v * v / Q_REF);
@@ -60,16 +62,16 @@ export function stepFlight(F, input, dt, env) {
     const ev = [], g = (env.gravity ?? 1) * G0, U = METRE, turn = clamp(input.turn || 0, -1, 1), climb = clamp(input.climb || 0, -1, 1), M = env.model || EARTH, ceiling = env.ceiling ?? CEILING;
     F.throttle = clamp(input.throttle ?? F.throttle, 0, 1); F.boost = !!input.boost && !input.brake;
     // Speed (m/s) towards the setting: throttle, afterburner or brake; climbing takes speed, diving gives it.
-    const want = input.brake ? 0 : F.boost ? M.boost : F.throttle * M.top, rate = input.brake ? FLY.brake : F.boost ? M.boostAccel : want < F.speed ? FLY.brake * .5 : FLY.accel;
+    const want = input.brake ? 0 : F.boost ? M.boost : F.throttle * M.top, rate = input.brake ? FLY.brake : F.boost ? M.boostAccel : want < F.speed ? FLY.brake * .5 : M.accel ?? FLY.accel;
     F.speed += clamp(want - F.speed, -rate * dt, rate * dt);
     F.speed = Math.max(0, F.speed - .5 * g * Math.sin(F.pitch) * dt * (F.speed > FLY.slow ? 1 : 0));
     const hover = F.speed < FLY.slow;
     // Turns: the heading turns with the input, the ship banks into the turn and levels out after it. The air gives
     // the turn its full rate and the bank (aeroShare); the reaction thrusters give RCS of it at any speed.
-    const a = M.rho > 0 ? aeroShare(M.rho, F.speed) : 0, yaw = FLY.yaw * (RCS + (1 - RCS) * a); F.aero = a;
+    const a = M.rho > 0 ? aeroShare(M.rho, F.speed) : 0, full = M.yaw ?? FLY.yaw, yaw = full * (RCS + (1 - RCS) * a); F.aero = a;
     F.yawRate += (turn * yaw - F.yawRate) * Math.min(1, dt * 4);
     F.h += F.yawRate * dt;
-    F.roll += (-F.yawRate / FLY.yaw * FLY.bank * a * (hover ? .3 : 1) - F.roll) * Math.min(1, dt * 3);
+    F.roll += (-F.yawRate / full * FLY.bank * a * (hover ? .3 : 1) - F.roll) * Math.min(1, dt * 3);
     // The nose: up or down with the input, back to level without it; hovering, the input moves the ship up and down.
     if (hover) { F.pitch += (0 - F.pitch) * Math.min(1, dt * 2); F.vy += (climb * M.hover - F.vy) * Math.min(1, dt * 3); }
     else { F.pitch = clamp(F.pitch + (climb ? climb * FLY.pitch * dt : -F.pitch * FLY.level * dt), -FLY.pitchMax, FLY.pitchMax); F.vy += (0 - F.vy) * Math.min(1, dt * 3); }

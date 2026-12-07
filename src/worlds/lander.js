@@ -9,7 +9,7 @@
  * is h(1 − τ)² and its thrust (a + g)/g times its weight, with a = 2h/T²; it takes off with a thrust twice its
  * weight, so it climbs with an acceleration equal to g. */
 import { CATALOG } from '../craft/catalog.js';
-import { rondineModel, rondineExhaust, RONDINE_STYLE } from '../craft/rondine.js';
+import { shipOf } from '../craft/hangar.js';
 import { Kit } from '../craft/kit.js';
 import { EDGE, METRE } from './explorer.js';
 import { CORE } from './field.js';
@@ -20,8 +20,13 @@ import { findList } from './finds.js';
 
 export const LANDER = CATALOG.find(e => e.id === 's06-6');
 /** The ship of the explorer since 1.96.0: the Rondine, with the length of the shuttle of the catalogue and a model of
- * its own (src/craft/rondine.js). */
-export const SHIP_NAME = 'Rondine';
+ * its own (src/craft/rondine.js). Since 1.99.0 it is the ship chosen in the hangar (src/craft/hangar.js, setShip):
+ * SHIP_NAME follows it. */
+export let SHIP_NAME = 'Rondine';
+let shipKey = 'rondine';
+/** The ship chosen in the hangar, and the choice of another one. */
+export const currentShip = () => shipOf(shipKey);
+export function setShip(key) { const s = shipOf(key); shipKey = s.key; SHIP_NAME = s.name; return s; }
 export const LANDER_METRES = parseFloat(LANDER.size.replace(/[^\d.]/g, '')), LENGTH = LANDER_METRES * METRE;
 /** Height of the keel over the feet, length of the ramp, and the largest difference of height that the legs take
  * between their feet (units). */
@@ -36,14 +41,15 @@ const G0 = 9.80665;
 const it = (x, d = 1) => x.toFixed(d).replace('.', ',');
 const smooth = (a, b, x) => { const k = Math.max(0, Math.min(1, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 
-let cache = null;
+const cache = new Map();
 /** Meshes of the ship at two levels of detail (hull), and of its ramp and plumes, with its sizes. The hull lies
  * along +z (the bow) with its keel LEG units over the feet; the ramp turns about its hinge, at the origin of its
  * mesh, and stretches towards −z; the legs (landerLegs) and the plumes hang under the hull. */
-export function landerMeshes() {
-    if (cache) return cache;
-    // Since 1.96.0 the hull is the Rondine (src/craft/rondine.js), in its livery; legs, ramp and pad wear it too.
-    const st = RONDINE_STYLE, models = [0, 1].map(level => rondineModel(level)), hulls = models.map(m => m.mesh);
+export function landerMeshes(key = shipKey) {
+    if (cache.has(key)) return cache.get(key);
+    // Since 1.96.0 the hull is the Rondine (src/craft/rondine.js), in its livery; legs, ramp and pad wear it too. Since
+    // 1.99.0 it is the ship of the hangar with key `key`, each made once.
+    const ship = shipOf(key), st = ship.style, models = [0, 1].map(level => ship.model(level)), hulls = models.map(m => m.mesh);
     const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], m0 = hulls[0];
     for (let k = 0; k < m0.v.length; k += 16) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], m0.v[k + a]); hi[a] = Math.max(hi[a], m0.v[k + a]); }
     const s = LENGTH / (hi[2] - lo[2]), cx = (lo[0] + hi[0]) / 2, cz = (lo[2] + hi[2]) / 2;
@@ -94,8 +100,8 @@ export function landerMeshes() {
         plume.push(at); plume.glow([1, .74, .45, 1], 2.4); plume.cyl(1.7, .55, -9, 0, 18, { caps: false }); plume.glow([1, .86, .66, 1], 2.4); plume.cyl(1.05, .3, -5.5, 0, 16, { caps: false }); plume.pop();
         flame.push(at); flame.dark(); flame.cyl(.75, .62, -.1, .15, 16); flame.glow([.8, .9, 1, 1], 3.2); flame.cyl(.5, .06, -2.6, -.1, 14, { caps: false }); flame.pop();
     }
-    cache = { hulls, ramp: ramp.mesh(), plume: plume.mesh(), flame: flame.mesh(), exhaust: rondineExhaust(), nozzles, nose, half, height, legX, legXf, legZ, tops, hinge, style: st };
-    return cache;
+    const out = { key: ship.key, hulls, ramp: ramp.mesh(), plume: plume.mesh(), flame: flame.mesh(), exhaust: ship.exhaust(), nozzles, nose, half, height, legX, legXf, legZ, tops, hinge, style: st };
+    cache.set(ship.key, out); return out;
 }
 
 const legCache = new Map();
@@ -103,7 +109,7 @@ const legCache = new Map();
  * piston from the housing under the hull to a foot pad, splayed outwards. Order: bow right, bow left, stern
  * right, stern left. */
 export function landerLegs(drop = [0, 0, 0, 0]) {
-    const key = drop.map(d => d.toFixed(2)).join(',');
+    const key = shipKey + ':' + drop.map(d => d.toFixed(2)).join(',');
     if (legCache.has(key)) return legCache.get(key);
     const { tops, style } = landerMeshes(), legs = new Kit(style);
     tops.forEach((t, k) => {

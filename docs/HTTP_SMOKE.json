@@ -1,6 +1,6 @@
 {
-  "version": "1.98.0",
-  "passed": 339,
+  "version": "1.99.0",
+  "passed": 344,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1721,7 +1721,7 @@
     {
       "path": "src/worlds/flight.js",
       "status": 200,
-      "bytes": 11284,
+      "bytes": 11614,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1733,13 +1733,43 @@
     {
       "path": "src/craft/rondine.js",
       "status": 200,
-      "bytes": 27295,
+      "bytes": 17205,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/craft/facets.js",
+      "status": 200,
+      "bytes": 11306,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/craft/scafi.js",
+      "status": 200,
+      "bytes": 9777,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/craft/rondone.js",
+      "status": 200,
+      "bytes": 5817,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/craft/albatro.js",
+      "status": 200,
+      "bytes": 6537,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/craft/hangar.js",
+      "status": 200,
+      "bytes": 2130,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/worlds/regioni.js",
       "status": 200,
-      "bytes": 6902,
+      "bytes": 7024,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1853,7 +1883,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 386522,
+      "bytes": 390471,
       "type": "text/javascript; charset=utf-8"
     },
     {

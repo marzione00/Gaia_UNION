@@ -120,7 +120,8 @@ test('nave nel mondo: modelli, gambe sul terreno, ostacoli, camera dei voli e ap
  const drawn=[],dm=R.drawMesh.bind(R);R.drawMesh=(id,vp,m,o={})=>{drawn.push(o.instances==='lander-dust'?'lander-dust':id);return dm(id,vp,m,o);};
  const frame=o=>{st.landerPose=o;drawn.length=0;R.begin();w.draw('surface',st,{modules:[]});return drawn.filter(id=>/^lander-/.test(id)).sort();};
  assert.deepEqual(frame(pose()),['lander-hull-0','lander-legs','lander-pad','lander-ramp']);
- assert.ok(R.meshes.has('lander-legs'));assert.equal(w.legKey,P.drop.map(v=>v.toFixed(2)).join(','));
+ // Since 1.99.0 the key of the legs starts with the ship of the hangar.
+ assert.ok(R.meshes.has('lander-legs'));assert.equal(w.legKey,'rondine:'+P.drop.map(v=>v.toFixed(2)).join(','));
  // The legs stop the explorer; the end of the ramp stays free; the ship can be picked and has a label.
  const env=w.explorerEnv(),[bx,bz]=landerBlocks(P)[0];assert.ok(env.blocked(bx,bz));assert.ok(!env.blocked(P.end[0],P.end[2]));
  assert.deepEqual(w.nearest([P.x,P.y,P.z]),{type:'ship',index:0});assert.ok(w.projections.some(p=>p.type==='ship'&&p.name===SHIP_NAME));
