@@ -1,6 +1,6 @@
 {
-  "version": "1.96.0",
-  "passed": 338,
+  "version": "1.97.0",
+  "passed": 339,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1737,6 +1737,12 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "path": "src/worlds/regioni.js",
+      "status": 200,
+      "bytes": 6902,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "path": "content/ricerca/indice.json",
       "status": 200,
       "bytes": 350573,
@@ -1847,7 +1853,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 363693,
+      "bytes": 379960,
       "type": "text/javascript; charset=utf-8"
     },
     {
