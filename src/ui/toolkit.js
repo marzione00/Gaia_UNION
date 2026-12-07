@@ -64,8 +64,11 @@ export class UI {
             const stepped = b.min + Math.round((v - b.min) / b.step) * b.step;
             b.action(Number(clamp(stepped, b.min, b.max).toPrecision(12)));
         }
-        else
+        else {
+            // A hook for the sound of the buttons (1.95.0), set by the app.
+            this.onActivate?.(b);
             b.action?.();
+        }
     }
     graph(x, y, w, h, series, { xmin = 0, xmax = 1, ymin = 0, ymax = 1, xLabel = '', yLabel = '', ticks = 4 } = {}) {
         const R = this.R;

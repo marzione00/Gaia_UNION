@@ -47,6 +47,8 @@ import { SiteSearch } from './navigation/ricerca-vista.js';
 import { PROFILES, TOURS, tourTarget } from './navigation/visita.js';
 import { milestones, areaLight, passport, planetLight } from './navigation/taccuino.js';
 import { unitStatus } from './navigation/atlas-model.js';
+import { Sounds, ambientFor } from './audio/suoni.js';
+import { voiceSystem, voiceOrbit, voiceHint, voiceModule } from './navigation/voce.js';
 import { pageEntries, unitEntries, areaEntries, chapterEntries, moduleEntries, pathEntries, labEntries, worldEntries } from './navigation/ricerca.js';
 import { moduleSignals, signalHere, arrivalText, baseOfZone } from './moduli/segnali.js';
 import { fittedRows } from './education/course-ui.js';
@@ -55,7 +57,7 @@ import { openStore, grade } from './store.js';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.94.0-rotte';
+const VERSION = '1.95.0-viaggi';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -103,7 +105,7 @@ const sceneNames = { ship: 'NAVE', gaia: 'NUCLEO DI GAIA', craft: 'CATALOGO DEI 
 const labNames = { daisyworld: 'Daisyworld', transform: 'Trasformazioni', rectangle: 'Area a perimetro fissato', radical: 'Dominio dei radicali', linear: 'Due vincoli lineari', reserve: 'Riserve e decadimento', rational: 'Zeri, segni e punti esclusi' };
 const labIds = Object.keys(labNames);
 const sourceLabs = { 'function-transform': 'transform', 'rectangle-area': 'rectangle', 'radical-domain': 'radical', 'linear-system': 'linear', 'exponential-reserve': 'reserve', 'rational-signs': 'rational' };
-function say(t) { S.toast = t; S.toastUntil = performance.now() + 6500; document.querySelector('#status').textContent = t; }
+function say(t, voice = false) { S.toast = t; S.toastVoice = voice; S.toastUntil = performance.now() + 6500; document.querySelector('#status').textContent = t; }
 function selected() { return data.modules[S.selected] || data.modules[7]; }
 function moduleById(id) { return data.modules.find(m => m.id === id); }
 function selectIndex(i) { S.observedBody=null;S.selected = clamp(i, 0, UNIT_COUNT - 1); S.system = systemForPlanet(S.selected); S.scroll = 0; S.reader = selected().id; }
@@ -435,7 +437,7 @@ function followSignals() {
 }
 /** A second message in the same moment as the first one is added to it instead of replacing it. */
 /** A notice of less weight (the graphics made lighter) waits for the message on screen to end instead of replacing it. */
-function sayAfter(t) { if (S.toast && performance.now() < S.toastUntil) S.toastNext = t; else say(t); }
+function sayAfter(t, voice = false) { if (S.toast && performance.now() < S.toastUntil) S.toastNext = { t, voice }; else say(t, voice); }
 function sayMore(t) { if (S.toast && performance.now() + 6500 - (S.toastUntil || 0) < 80) say(S.toast + ' ' + t); else say(t); }
 /** «Vai al luogo» from the library of the modules (1.91.0): the planet of the module, the exploration, and a quick
  * travel to its place as soon as the zone is ready; a module of the base opens the stations. */
@@ -445,6 +447,85 @@ function goToModule(e) {
     S.pendingPlace = { planet: P.indice, type: e.place.type, index: e.place.index, title: e.title };
     route('surface', { selected: P.indice, explore: true }); S.exploreCard = R.w >= 850; S.exploreGoal = null; updateHash();
 }
+/** The journeys between the levels, the voice of the ship and the sounds (1.95.0). */
+const sounds = new Sounds();
+const DIVE_MS = 1300, ARRIVE_MS = 900;
+const motionReduced = () => S.paused || !!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+/** The colour of the sky of planet i, for the veil of the dive and of the climb; dark where the air is too thin. */
+function skyOf(i) { const g = planetGenomes()[i], a = g?.atmosphere; if (!a || planetPhysics()[i]?.exosphere) return [.04, .05, .08]; return a.sky.map(v => Math.min(1, v * .85 + .15)); }
+/** From the orbit to the surface in one movement: the camera falls towards the planet while a veil of the colour
+ * of its sky closes, then the surface opens behind the same veil. */
+function descend() { if (motionReduced() || S.dive) { route('surface'); return; } S.dive = { t0: performance.now(), planet: S.selected }; sounds.sweep(false, DIVE_MS / 1000 + .4); }
+function cinemaTick(now) {
+    if (S.dive) {
+        // S.cinemaHold (a number from 0 to 1) stops the journeys at one point, for the screenshots of the checks.
+        const u = S.cinemaHold ?? (now - S.dive.t0) / DIVE_MS; S.diveU = clamp(u, 0, 1);
+        if (S.scene !== 'orbit') { S.dive = null; S.diveU = 0; }
+        else if (u >= 1) { const d = S.dive; S.dive = null; S.diveU = 0; route('surface'); S.arrive = { t0: now, color: skyOf(d.planet) }; sounds.play('arrive'); }
+    }
+    // The veil waits for the zone while it is still being prepared, at most four seconds.
+    if (S.arrive && S.scene === 'surface' && !exploreReady() && now - S.arrive.t0 < 4000) S.arrive.hold = now;
+    // The jump between the map and a system: a sweep of noise when it starts.
+    const tr = !!W.travelling; if (tr && !S.wasTravelling) sounds.sweep(S.scene === 'system', 1.6); S.wasTravelling = tr;
+}
+function cinema() {
+    const now = performance.now(), w = R.w, h = R.h;
+    // Hyperspace between the map and a system: streaks of light from the centre, strongest halfway through.
+    if (W.travelling && !motionReduced()) {
+        const k = Math.pow(Math.sin(Math.PI * W.cameraProgress), 1.4), half = Math.hypot(w, h) / 2;
+        if (k > .02) for (let i = 0; i < 96; i++) { const a = i * 2.39996, r0 = (.1 + ((i * 37) % 100) / 100 * .55) * half, len = k * (30 + ((i * 53) % 100) * 2.2), c = Math.cos(a), s = Math.sin(a), x = w / 2 + c * r0, y = h / 2 + s * r0; R.line([x, y], [x + c * len, y + s * len], color(i % 3 ? '#cfe3ff' : '#9fe0bf', .16 * k + .14 * k * ((i * 13) % 5) / 5), 1.1 + (i % 4) * .35); }
+    }
+    if (S.dive) { const c = skyOf(S.dive.planet), u = S.diveU || 0; R.rect(0, 0, w, h, [c[0], c[1], c[2], Math.pow(u, 3)]); }
+    if (S.arrive) { const v = S.cinemaHold ?? 1 - (now - (S.arrive.hold || S.arrive.t0)) / ARRIVE_MS; if (v <= 0) S.arrive = null; else { const c = S.arrive.color; R.rect(0, 0, w, h, [c[0], c[1], c[2], v * v]); } }
+}
+/** The voice of the ship, when it is not silenced. */
+function speak(text) { if (store.data.preferences.voice === false || !text) return; sayAfter(text, true); if (!(S.toast && S.toastVoice && S.toast === text)) return; sounds.play('voice'); }
+const voiceState = { system: null, orbit: null, hintAt: 0, quietSince: 0, records: -1, modules: null, last: 0 };
+/** When the voice speaks: arrivals in an area and in an orbit, a module read to the end, a hint while exploring. */
+function voiceTick(now) {
+    if (store.data.preferences.voice === false || S.tour || S.menu || now - voiceState.last < 1500) return;
+    const P = planetsState(), say1 = t => { voiceState.last = now; speak(t); };
+    if (S.scene === 'system' && W.cameraProgress === 1 && voiceState.system !== S.system) {
+        voiceState.system = S.system; const units = AREAS[S.system]?.units || [], withM = units.filter(i => P[i]?.total), left = withM.filter(i => P[i].read < P[i].total).length;
+        say1(voiceSystem({ area: AREAS[S.system].name, planets: units.length, withModules: withM.length, left })); return;
+    }
+    if (S.scene === 'orbit' && W.cameraProgress === 1 && !S.dive && voiceState.orbit !== S.selected) {
+        voiceState.orbit = S.selected; const p = P[S.selected];
+        say1(voiceOrbit({ index: S.selected, title: selected().title, total: p?.total || 0, left: p?.total ? p.total - p.read : 0, explored: !!p?.explored })); return;
+    }
+    // A module read to the end: its key is read when every section is.
+    const M = moduleShelf, key = M?.open && M.reader?.visible ? M.reader.unit : null, m = key ? M.entry(key) : null;
+    if (m) { const unit = splitKey(key).unit, done = m.sezioni?.length && M.readCount(unit, m) >= m.sezioni.length;
+        if (voiceState.modules?.key !== key) voiceState.modules = { key, done };
+        else if (done && !voiceState.modules.done) { voiceState.modules.done = true; say1(moduleVoice(key, m)); return; } }
+    // Exploring: after two minutes without new entries in the diary, the nearest place or species to register.
+    if (S.scene === 'surface' && S.explore && S.avatar && !S.avatar.aboard) {
+        const rec = store.data.explore[String(S.selected)] || {}, count = (rec.s?.length || 0) + (rec.l?.length || 0) + (rec.r?.length || 0) + (rec.n?.length || 0) + (rec.f?.length || 0);
+        if (count !== voiceState.records || !voiceState.quietSince) { voiceState.records = count; voiceState.quietSince = now; }
+        if (now - voiceState.quietSince > 120000 && now - voiceState.hintAt > 120000) {
+            voiceState.hintAt = now; const A = S.avatar, done = new Set([...(rec.s || []), ...(rec.l || []), ...(rec.r || []), ...(rec.n || []), ...(rec.f || [])]);
+            let best = null, bd = 600 * METRE; for (const e of exploreEntries()) { if (!e.at || e.type === 'ship' || done.has(e.id)) continue; const d = Math.hypot(e.at[0] - A.x, e.at[2] - A.z); if (d < bd && d > 12 * METRE) { bd = d; best = e; } }
+            if (best) { const b = bearing(A, best.at); say1(voiceHint({ name: best.data.name, metres: b.metres, where: b.where, species: best.type === 'species' })); }
+        }
+    }
+}
+/** What follows a module read to the end: the next stage of a thematic path that holds it, or the next module of
+ * the planet still to read. */
+function moduleVoice(key, m) {
+    const done = m.titolo, unit = splitKey(key).unit;
+    for (const p of library?.paths || []) { const k = p.stages.findIndex(s => s.entry.key === key); if (k >= 0 && p.stages[k + 1]) return voiceModule({ done, path: p.title, next: p.stages[k + 1].entry.title }); }
+    const P = moduleShelf.index?.pianeti?.[unit], rest = (P?.moduli || []).filter(x => x.id !== m.id && !(x.sezioni?.length && moduleShelf.readCount(unit, x) >= x.sezioni.length));
+    return voiceModule({ done, left: rest.length, next: rest[0]?.titolo || null });
+}
+/** The background of the sounds follows the place, checked twice a second. */
+let soundKey = '', soundAt = 0;
+function soundTick(now) {
+    if (!sounds.on || now - soundAt < 500) return; soundAt = now;
+    const surface = S.scene === 'surface' && W.surface?.index === S.selected, p = surface ? planetPhysics()[S.selected] : null;
+    const L = ambientFor({ scene: S.scene, exosphere: !!p?.exosphere, density: planetGenomes()[S.selected]?.atmosphere?.density || 0, family: p?.family || '', species: surface ? (W.surface.species?.length || 0) : 0, thrust: S.landerPose?.thrust || 0 });
+    const key = JSON.stringify(L); if (key !== soundKey) { soundKey = key; sounds.ambient(L); }
+}
+function toggleSound() { const on = !(store.data.preferences.sound === true); store.data.preferences.sound = on; store.save(); if (on) { if (!sounds.enable()) { store.data.preferences.sound = false; say('Questo browser non offre la sintesi dei suoni.'); return; } soundKey = ''; sounds.play('arrive'); } else sounds.disable(); }
 /** «Riprendi» (1.92.0): the last activity, kept in the diary (store.data.ultimo) and opened again where it was
  * left, from the bar at the top, from the menu of the phones and from the search of the site. */
 const LAST_NAMES = { modulo: 'Modulo', capitolo: 'Capitolo del libro', unita: 'Unità', laboratorio: 'Laboratorio', pianeta: 'Esplorazione del pianeta' };
@@ -721,7 +802,7 @@ function stopExplore() { saveExplorer(); S.explore = false; S.groundFollow = nul
 function register(e) {
     const key = String(S.selected), rec = store.data.explore[key] ||= { s: [], l: [] }, list = e.type === 'species' ? rec.s : e.type === 'site' ? rec.r ||= [] : e.type === 'rare' ? rec.n ||= [] : e.type === 'find' ? rec.f ||= [] : rec.l;
     if (list.includes(e.id)) return;
-    list.push(e.id); rec.at = new Date().toISOString(); store.save();
+    list.push(e.id); rec.at = new Date().toISOString(); store.save(); sounds.play('register');
     say((e.type === 'species' ? 'Specie registrata: ' : e.type === 'site' ? 'Sito registrato: ' : e.type === 'rare' ? 'Luogo raro registrato: ' : e.type === 'find' ? 'Luogo minore registrato: ' : 'Luogo registrato: ') + e.data.name);
 }
 function exploreTick() {
@@ -1300,7 +1381,7 @@ function orbitUI() {
     else if (expeditionsOpen()) expeditionsPanel(m, mobile);
     else orbitPanel(m, mobile);
     const bw = mobile ? (w - 60) / 3 : 0;
-    U.button('surface', mobile?'SUPERFICIE':'SCENDI IN SUPERFICIE', mobile?18:35, h-88, mobile?bw:230,39,()=>route('surface'),{small:mobile});
+    U.button('surface', mobile?'SUPERFICIE':'SCENDI IN SUPERFICIE', mobile?18:35, h-88, mobile?bw:230,39,()=>descend(),{small:mobile,disabled:!!S.dive});
     U.button('back-system',mobile?'ALL’AREA':'TORNA ALL’AREA',mobile?30+bw:277,h-88,mobile?bw:220,39,()=>route('system',{system:S.system}),{small:mobile});
     U.button('physics', physicsOpen() ? (mobile ? 'CHIUDI' : 'CHIUDI LA SCHEDA') : 'DATI FISICI', mobile?42+2*bw:509,h-88,mobile?bw:200,39,toggle,{small:mobile,active:physicsOpen()});
 }
@@ -1448,6 +1529,8 @@ function landerDone(L, now, s) {
         L.phase = 'parked'; if (L.then === 'explore') leaveShip(L); L.then = null; L.cam = false;
     } else if (L.phase === 'ascent' && L.then === 'orbit') {
         if (S.avatar) S.avatar.aboard = false; S.lander = null; S.landerPose = null; S.landerView = null; route('orbit');
+        // Out of the atmosphere (1.95.0): the orbit opens behind a veil of the colour of the sky.
+        if (!motionReduced()) S.arrive = { t0: performance.now(), color: skyOf(L.planet) };
     } else if (L.phase === 'ascent' && L.then === 'hop') {
         const D = L.to, from = [L.x, L.pose.y + L.state.height, L.z], to = [D.x, D.y + DESCENT.metres * METRE, D.z];
         L.cruise = { from, to, v0: L.state.speed, v1: -descentSpeed(), seconds: cruiseSeconds(Math.hypot(to[0] - from[0], to[2] - from[2])), h: D.h, pose: D };
@@ -2877,11 +2960,15 @@ function overlay() {
         U.panel(x, y, pw, 416, C.cyan, .97);
         U.tag('RENDERING E ACCESSIBILITÀ', x + 19, y + 21);
         [['high','DETTAGLIO ALTO · 1.000.000 STELLE'],['balanced','BILANCIATO · 1.000.000 STELLE'],['low','LEGGERO · 1.000.000 STELLE']].forEach(([mode,label],i)=>U.button('graphics-'+mode,label,x+18,y+61+i*45,pw-36,36,()=>{S.graphics=mode;store.data.preferences.graphics=mode;store.data.preferences.graphicsSet=true;store.data.preferences.quality=MIN_STARS;store.save();},{active:S.graphics===mode}));
-        U.button('toggle-motion', S.paused ? 'ATTIVA IL MOVIMENTO' : 'RIDUCI IL MOVIMENTO', x + 18, y + 208, pw - 36, 36, () => { S.paused = !S.paused; store.data.preferences.motion = !S.paused; store.save(); });
-        U.button('open-sources', 'FONTI E LIMITI', x + 18, y + 254, (pw - 44) / 2, 36, () => route('sources')); U.buttons.at(-1).label = 'Fonti, materiali e limiti';
+        // Movement and voice of the ship side by side; sounds beside the accessibility (1.95.0).
+        const half = (pw - 44) / 2, voiceOn = store.data.preferences.voice !== false, soundOn = store.data.preferences.sound === true;
+        U.button('toggle-motion', S.paused ? 'MOVIMENTO: RIDOTTO' : 'MOVIMENTO: PIENO', x + 18, y + 208, half, 36, () => { S.paused = !S.paused; store.data.preferences.motion = !S.paused; store.save(); }); U.buttons.at(-1).label = S.paused ? 'Attiva il movimento' : 'Riduci il movimento';
+        U.button('toggle-voice', voiceOn ? 'VOCE DI BORDO: SÌ' : 'VOCE DI BORDO: NO', x + 26 + half, y + 208, half, 36, () => { store.data.preferences.voice = !voiceOn; store.save(); }, { active: voiceOn }); U.buttons.at(-1).label = voiceOn ? 'Spegni la voce di bordo' : 'Accendi la voce di bordo';
+        U.button('open-sources', 'FONTI', x + 18, y + 254, (pw - 44) / 2, 36, () => route('sources')); U.buttons.at(-1).label = 'Fonti, materiali e limiti';
         // The first visit (1.93.0), again.
         U.button('open-tour', 'VISITA GUIDATA', x + 26 + (pw - 44) / 2, y + 254, (pw - 44) / 2, 36, () => openTour()); U.buttons.at(-1).label = 'Prima visita guidata, in tre passi';
-        U.button('open-access', 'TESTO, CONTRASTO E NAVIGAZIONE', x + 18, y + 300, pw - 36, 44, () => atlas.open('access'));
+        U.button('open-access', 'ACCESSIBILITÀ', x + 18, y + 300, half, 44, () => atlas.open('access')); U.buttons.at(-1).label = 'Testo, contrasto e navigazione';
+        U.button('toggle-sound', soundOn ? 'SUONI: SÌ' : 'SUONI: NO', x + 26 + half, y + 300, half, 44, toggleSound, { active: soundOn }); U.buttons.at(-1).label = soundOn ? 'Spegni i suoni' : 'Accendi i suoni leggeri, sintetizzati nel browser';
         U.button('close-settings', 'CHIUDI', x + 18, y + 352, pw - 36, 44, () => S.settings = false);
     }
     if (S.editing === 'page') {
@@ -2893,12 +2980,15 @@ function overlay() {
     }
     // The first visit (1.93.0) frames one control at a time over everything else.
     if (S.tour) tourUI();
-    if (S.toastNext && !(performance.now() < S.toastUntil)) { say(S.toastNext); S.toastNext = null; }
+    if (S.toastNext && !(performance.now() < S.toastUntil)) { const q = S.toastNext; S.toastNext = null; say(q.t ?? q, !!q.voice); if (q.voice) sounds.play('voice'); }
     if (S.toast && performance.now() < S.toastUntil) {
         // Two lines, up to four for a long message on a narrow screen (the descriptions of the biomes, 1.71.0).
-        const pw = Math.min(w - 30, 850), x = (w - pw) / 2, n = Math.max(2, Math.min(4, R.multilineCount(S.toast, pw - 28, 'mini'))), up = (n - 2) * 22;
-        U.panel(x, h - 47 - 68 - up, pw, 62 + up, C.lime, .96);
-        U.wrap(S.toast, x + 14, h - 103 - up, pw - 28, C.pale, 22, n, 'mini');
+        const pw = Math.min(w - 30, 850), x = (w - pw) / 2, n = Math.max(2, Math.min(4, R.multilineCount(S.toast, S.toastVoice ? pw - 62 : pw - 28, 'mini'))), up = (n - 2) * 22;
+        // The voice of the ship (1.95.0) speaks with a mark of its own: a small antenna and the word BORDO.
+        const voice = S.toastVoice, tx = voice ? x + 48 : x + 14, tw = voice ? pw - 62 : pw - 28;
+        U.panel(x, h - 47 - 68 - up, pw, 62 + up, voice ? C.cyan : C.lime, .96);
+        if (voice) { const cx = x + 24, cy = h - 82 - up; R.roundRect(cx - 2.5, cy - 2.5, 5, 5, 2.5, C.cyan); for (const r of [7, 12]) { const p = []; for (let i = 0; i <= 8; i++) { const a = -2.2 + 1.4 * i / 8; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } R.polyline(p, C.cyan, 1.5); } U.text('BORDO', cx, cy + 10, 'micro', C.cyan, { align: 'center' }); }
+        U.wrap(S.toast, tx, h - 103 - up, tw, C.pale, 22, n, 'mini');
     }
 }
 function drawMathObjects() {
@@ -2922,8 +3012,9 @@ let bookFrames = 0;
 function draw() {
     if (!S.loaded || S.contextLost)
         return;
-    // «Riprendi» (1.92.0) follows the activity on screen.
+    // «Riprendi» (1.92.0) follows the activity on screen; the voice, the journeys and the sounds (1.95.0) too.
     trackActivity();
+    { const now = performance.now(); cinemaTick(now); voiceTick(now); soundTick(now); }
     // While the search of the site covers the scene, the scene is redrawn about five times a second.
     if (siteSearch?.visible) { siteSearch.setVisible(!S.menu && !S.settings); if (!S.menu && !S.settings && ++bookFrames % 12) return; }
     // While a chapter is open the 3D backdrop is redrawn about five times a second, which keeps reading light.
@@ -2943,6 +3034,7 @@ function draw() {
     if(S.scene==='pilot')pilotEducation.draw3D({...S,scene:'mission'});else education.draw3D(S);
     drawMathObjects();
     scrim();
+    cinema();
     common();
     syncBook();
     syncLibrary();
@@ -3034,6 +3126,8 @@ function syncSemantic() {
 }
 function pointerXY(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
 function events() {
+    // Sounds chosen in an earlier visit start with the first gesture, as the browsers require (1.95.0).
+    window.addEventListener('pointerdown', () => { if (store.data.preferences.sound === true && !sounds.on) sounds.enable(); }, { capture: true });
     canvas.addEventListener('pointerdown', e => {
         const [x, y] = pointerXY(e), b = U.hit(x, y);
         if (e.pointerType === 'touch') S.touch = true;
@@ -3368,8 +3462,10 @@ async function init() {
         computeLab();
         events();
         S.loaded = true;
-        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, get siteSearch() { return siteSearch; }, searchEntries: () => searchEntries(), openSearch, resumeLast, openTour, endTour, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : W.surface.mesh.i.length/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
+        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, get siteSearch() { return siteSearch; }, sounds, descend, speak, searchEntries: () => searchEntries(), openSearch, resumeLast, openTour, endTour, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : W.surface.mesh.i.length/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
         U = new UI(R);
+        // A soft tick for every button, when the sounds are on (1.95.0).
+        U.onActivate = () => sounds.play('click');
         pilotEducation = new MissionUI(R, store, missionDefinition, { state:S, route, openTheory, openPDF, download, say });
         education = new CourseUI(R,store,curriculum,{state:S,route,openCourse,openTheory,openPDF,openExternal,download,say,currentUnit:()=>selected().id});
         education.select(selected().id);
