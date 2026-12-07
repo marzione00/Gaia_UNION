@@ -386,6 +386,12 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - La bussola, il joystick dei telefoni e quello degli schermi tattili larghi si spostano con la plancia; sui telefoni più bassi di 700 pixel la bussola si ferma prima della colonna di destra e senza la riga del luogo scelto.
 - `src/navigation/visita.js` contiene i tre profili e i loro passi, con il comando inquadrato sugli schermi larghi e sui telefoni. `tourUI` scurisce lo schermo attorno al comando, lo cerchia e mostra la scheda del passo; mentre la visita è aperta restano attivi soltanto i suoi pulsanti. Il profilo e la visita vista sono `preferences.profile` e `preferences.tourDone` del diario.
 
+## Rotte del sapere, luce della galassia e taccuino (1.94.0)
+
+- `AtlasUI` unisce alle rotte delle unità quelle tematiche (`allPaths`), costruite dai percorsi della biblioteca con le unità delle tappe; `routeSystems` le porta sui sistemi della mappa. `AtlasScene` disegna la rotta con gli archi di `routePoints` e una luce, un esagono chiaro rivolto alla camera, che la percorre a velocità costante lungo la lunghezza calcolata da `alongRoute`; con il movimento ridotto la luce resta all'inizio. Il viaggio lungo la rotta usa `focusSystem` per ogni tappa e passa alla successiva dopo 5,2 secondi.
+- La luce delle aree viene da `src/navigation/taccuino.js`: `planetLight` è la media di esplorazione, unità completata e, contata due volte, parte dei moduli letti; `areaLight` è la media dei pianeti di ogni area. La scena ne prende la radice quadrata, perché i primi passi si vedano, e disegna un alone di scala 1,4-1,85 volte l'esagono con opacità da 0,18 a 0,68, che pulsa appena; le aree illuminate sono contate in `frameStats.atlasLit`.
+- Il taccuino (`notebookUI` in `src/app.js`) è disegnato nella scheda del diario a blocchi, con lo scorrimento della rotella: timbri dei traguardi (`milestones`), timbri del passaporto (`passport`) e tavole delle specie registrate, disegnate da `lifeGlyph` con linee e figure nel colore della specie. `planetsState` raccoglie ciò che è stato fatto su ogni pianeta e si rifà soltanto quando il diario cambia.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:

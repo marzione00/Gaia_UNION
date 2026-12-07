@@ -1,6 +1,6 @@
 {
-  "version": "1.93.0",
-  "passed": 331,
+  "version": "1.94.0",
+  "passed": 332,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1679,7 +1679,7 @@
     {
       "path": "src/navigation/ricerca.js",
       "status": 200,
-      "bytes": 9147,
+      "bytes": 9329,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1692,6 +1692,12 @@
       "path": "src/navigation/visita.js",
       "status": 200,
       "bytes": 2962,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/navigation/taccuino.js",
+      "status": 200,
+      "bytes": 3539,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1775,19 +1781,19 @@
     {
       "path": "src/navigation/atlas-model.js",
       "status": 200,
-      "bytes": 9179,
+      "bytes": 9132,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/navigation/atlas-scene.js",
       "status": 200,
-      "bytes": 8191,
+      "bytes": 10342,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 45043,
+      "bytes": 48715,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1805,7 +1811,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 320736,
+      "bytes": 329466,
       "type": "text/javascript; charset=utf-8"
     },
     {

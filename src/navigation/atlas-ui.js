@@ -25,7 +25,17 @@ export class AtlasUI {
     get S(){return this.api.state;}
     get prefs(){return this.store.data.atlas ||= cleanAtlas();}
     get layout(){return atlasLayout(this.R.w,this.R.h,this.prefs.textScale);}
-    get path(){return this.bundle.paths.find(p=>p.id===this.pathId)||null;}
+    /** The routes of the map: the paths of the units and, since 1.94.0, the thematic paths of the modules, whose
+     * stages are modules of the units named in `units`. */
+    get thematic(){const list=this.api.thematicPaths?.();if(!list){if(!this.thematicAsked){this.thematicAsked=true;this.api.loadThematic?.();}return [];}
+        if(this.thematicFrom!==list){this.thematicFrom=list;this.thematicCache=list.map(p=>({id:'tema-'+p.id,title:p.title,units:p.stages.map(s=>s.entry.unit),stages:p.stages,thematic:true}));}return this.thematicCache;}
+    get allPaths(){return [...this.bundle.paths,...this.thematic];}
+    get path(){return this.allPaths.find(p=>p.id===this.pathId)||null;}
+    /** Shows the route `id` on the map (from the page PERCORSI or from the search). */
+    showRoute(id){this.routeTour=null;this.pathId=id;this.S.sector=-1;this.query='';this.close();const p=this.path;if(p?.units?.length){const m=this.catalogue.modules.find(m=>m.id===p.units[0]);if(m){this.api.selectIndex(m.planetIndex);this.S.system=systemForPlanet(m.planetIndex);this.focusSystem(this.S.system);}}}
+    /** The journey along a thematic route (1.94.0): the map moves from stage to stage, about five seconds each. */
+    startRouteTour(){const p=this.path;if(!p?.stages?.length)return;this.routeTour={k:0,t0:performance.now()};this.tourStop(0);}
+    tourStop(k){const p=this.path,s=p?.stages?.[k];if(!s)return;const m=this.catalogue.modules.find(u=>u.id===s.entry.unit);if(m){this.api.selectIndex(m.planetIndex);this.S.system=systemForPlanet(m.planetIndex);this.focusSystem(this.S.system);}this.announce(`Tappa ${k+1} di ${p.stages.length}: «${s.entry.title}», pianeta ${s.entry.indice+1}. ${s.why}`);}
     get module(){const id=this.hoverId??this.S.system,units=indicesForSystem(id),index=units.includes(this.S.selected)?this.S.selected:units[0];return this.catalogue.modules[index];}
     get results(){return searchModules(this.catalogue.modules,this.query,this.S.sector,this.path);}
     save(){this.store.save();}
@@ -56,8 +66,9 @@ export class AtlasUI {
     tick(now){this.applyPreferences();this.S.atlasViewport=this.layout.map;
         if(this.S.scene!=='galaxy')return;
         if(this.flight){const f=this.flight,t=this.S.paused||this.api.reducedMotion?.()?1:clamp((now-f.start)/f.duration,0,1),u=t*t*(3-2*t);this.S.atlasTarget=f.from.map((v,i)=>v+(f.to[i]-v)*u);if(t===1)this.flight=null;}
+        const RT=this.routeTour;if(RT&&!this.sheet&&now-RT.t0>5200){RT.k++;RT.t0=now;if(RT.k>=(this.path?.stages?.length||0)){this.routeTour=null;this.announce('Fine della rotta: ogni tappa si apre dalla biblioteca dei moduli o con «Apri la tappa».');}else this.tourStop(RT.k);}
     }
-    onRoute(scene){if(scene!=='galaxy')this.cancelFlight();this.sheet=null;this.hoverId=null;if(this.input){this.input.disabled=true;this.input.blur();}
+    onRoute(scene){if(scene!=='galaxy'){this.cancelFlight();this.routeTour=null;}this.sheet=null;this.hoverId=null;if(this.input){this.input.disabled=true;this.input.blur();}
         const m=this.catalogue.modules[this.S.selected];if(m&&['system','orbit','surface','mission','pilot'].includes(scene)){rememberVisit(this.store.data,m,scene==='system'||scene==='orbit'||scene==='surface');this.save();}
     }
     blocked(x,y){return !!this.sheet||this.S.menu||this.S.settings||!contains(this.layout.map,x,y);}
@@ -71,7 +82,7 @@ export class AtlasUI {
         this.hoverId=!blocked&&candidate!==null&&(focusMatch||performance.now()-this.hoverSince>=130)?candidate:null;
         state.hoveredTarget=this.hoverId!==null?this.world.projections.find(p=>p.type==='system'&&p.index===this.hoverId)||null:null;
         const e=this.explored,open=(this.api.passages||[]).filter(p=>e.open.has(p.id));
-        this.scene.draw(this.world,state,this.layout,{selected:state.system,hover:this.hoverId,contrast:this.prefs.contrast,path:this.path,modules:this.catalogue.modules,progress:this.progress(),passages:open,visited:new Set(this.prefs.visited)});
+        this.scene.draw(this.world,state,this.layout,{selected:state.system,hover:this.hoverId,contrast:this.prefs.contrast,path:this.path,modules:this.catalogue.modules,progress:this.progress(),passages:open,visited:new Set(this.prefs.visited),light:this.api.light?.()||[],time:state.paused||this.api.reducedMotion?.()?0:performance.now()/1000});
     }
     /** Per area: completed units, unit count, and whether any unit was started or visited. */
     progress(){return this.world.systems.map(sys=>{const units=indicesForSystem(sys.id).map(i=>this.catalogue.modules[i]).filter(Boolean),codes=units.map(m=>unitStatus(m,this.store.data).code);
@@ -127,9 +138,16 @@ export class AtlasUI {
         if(front){const pulse=.5+.5*Math.sin(Date.now()/300);for(const p of this.world.projections){if(p.type!=='system'||!contains(l.map,p.x,p.y))continue;const v=front.pressure(p.index);if(!v)continue;const hot=v>=.8,r=18+8*v+(hot?4*pulse:0),a=hot?.5+.45*pulse:.45+.4*v;for(const [q,w] of [[0,2.2],[5,1.2]]){const pts=[];for(let i=0;i<=40;i++){const t=i/40*Math.PI*2;pts.push([p.x+Math.cos(t)*(r+q),p.y+Math.sin(t)*(r+q)]);}R.polyline(pts,color('#7fe3ff',q?a*.5:a),w);}}}
         this.legend(U,l);
         if(this.scene.edge){const e=this.scene.edge;this.text('CENTRA',clamp(e.x-28,l.map.x,l.map.x+l.map.w-60),clamp(e.y+18,l.map.y,l.map.y+l.map.h-18),64,'micro',C.amber,1);U.buttons.push({id:'atlas-offscreen',label:'Centra l’area selezionata, fuori campo',x:e.x-22,y:e.y-22,w:44,h:44,action:()=>this.focusSystem()});}
-        if(this.path)this.text('PERCORSO · '+this.path.title,l.map.x+86,l.map.y+8,Math.max(60,l.map.w-90),'micro',C.amber,1);
+        if(this.path){const top=l.controls.y<l.map.y+30,ly=top?l.controls.y+l.controls.h+6:l.map.y+8;this.text((this.path.thematic?'ROTTA TEMATICA · ':'ROTTA · ')+this.path.title,top?l.map.x+8:l.map.x+86,ly,Math.max(60,l.map.w-(top?16:90)),'micro',C.amber,1);
+            // A thematic route (1.94.0) can be travelled: the map moves from stage to stage, and a stage opens its module.
+            // With the controls of the map at the top (phones) the journey sits at the bottom of the map.
+            if(this.path.thematic&&l.map.h>220){const RT=this.routeTour,bw=Math.min(280,l.map.w-8),s=RT?this.path.stages[RT.k]:null,room=s&&l.map.h>300,low=top&&l.controls.x<l.map.x+bw+12,lg=this.rects?.legend,floor=lg&&lg.y>l.map.y+l.map.h/2?lg.y-8:l.map.y+l.map.h,y0=low?floor-(room?162:46):l.map.y+30;
+                this.button(U,'route-tour',RT?'FERMA IL VIAGGIO':'VIAGGIO LUNGO LA ROTTA',l.map.x+4,y0,bw,()=>{if(this.routeTour)this.routeTour=null;else this.startRouteTour();},{active:!RT});
+                if(room){R.roundRect(l.map.x+4,y0+50,bw,62,8,color(T.bg,.9),C.amber);this.text(`TAPPA ${RT.k+1} DI ${this.path.stages.length} · PIANETA ${s.entry.indice+1}`,l.map.x+14,y0+58,bw-20,'micro',C.amber,1);this.text(s.entry.title,l.map.x+14,y0+80,bw-20,'mini',C.pale,1);
+                    this.button(U,'route-open',"APRI LA TAPPA",l.map.x+4,y0+118,bw,()=>{this.routeTour=null;this.api.openModule?.(s.entry.key);});}}}
         else{// Exploration summary: top left of the map, below the controls when these sit in the top corner.
-            const e=this.explored,top=l.controls.y<l.map.y+30,long=`ESPLORATI ${e.visited} DI ${e.systems} SISTEMI · PASSAGGI ${e.opened} DI ${e.passages}`,short=`SISTEMI ${e.visited}/${e.systems} · PASSAGGI ${e.opened}/${e.passages}`;
+            // The light of the galaxy (1.94.0): the mean light of the thirty areas.
+            const e=this.explored,top=l.controls.y<l.map.y+30,lights=this.api.light?.()||[],lux=lights.length?Math.round(100*lights.reduce((a,b)=>a+b,0)/lights.length):0,long=`ESPLORATI ${e.visited} DI ${e.systems} SISTEMI · PASSAGGI ${e.opened} DI ${e.passages} · LUCE ${lux}%`,short=`SISTEMI ${e.visited}/${e.systems} · PASSAGGI ${e.opened}/${e.passages}`;
             const y=top?l.controls.y+l.controls.h+6:l.map.y+4,s=R.textWidth(long,'micro',.7)+16<=l.map.w-16?long:short,w=R.textWidth(s,'micro',.7)+16;
             if(w<=l.map.w-8&&y+24<l.map.y+l.map.h-56){R.roundRect(l.map.x+4,y,w,24,4,color(T.bg,.88));U.tag(s,l.map.x+12,y+6,C.muted);}
             // State of the front, under the exploration summary.
@@ -279,9 +297,9 @@ export class AtlasUI {
         if(drill){this.button(U,'detail-esercizi',r.w<560?'Esercizi nella galassia':chain?'Esercizi nella galassia: le stazioni del catalogo':energy?'Esercizi nella galassia: energia e informazione':growth?'Esercizi nella galassia: crescita e replicazione':'Esercizi nella galassia: il Rapporto sullo Sciame',r.x,r.y+r.h-98,r.w,()=>chain?(this.close(),this.api.openStationDrill(m.id)):this.openExercises(energy?'energia':growth?'crescita':'statistica'));U.buttons.at(-1).label=chain?'Esercizi di stechiometria e velocità con le ricette delle stazioni':energy?'Esercizi di energia e informazione con le temperature dei pianeti del fronte':growth?'Esercizi di crescita delle popolazioni con i numeri dello Sciame':'Esercizi di probabilità e statistica con i numeri del Rapporto sullo Sciame della Frontiera';}
         const w=(r.w-6)/2;this.button(U,'detail-enter','SISTEMA 3D',r.x,r.y+r.h-46,w,()=>this.api.enterSystem(sys));const chapter=!!this.api.hasChapter?.(m.id);this.button(U,'learn',chapter?'LEGGI IL CAPITOLO':'APRI L’UNITÀ',r.x+w+6,r.y+r.h-46,w,()=>chapter?this.api.openChapter(m.id):this.api.openCourse(m.id),{active:true});
     }
-    routesUI(U,r){const rows=[{id:null,title:'NESSUN PERCORSO · Esplorazione libera'},...this.bundle.paths],cap=Math.max(1,Math.floor((r.h-108)/50)),pages=Math.max(1,Math.ceil(rows.length/cap));this.page=clamp(this.page,0,pages-1);
-        this.text('Ogni percorso collega unità di più aree in un ordine consigliato.',r.x,r.y,r.w,'mini',C.muted,1);
-        rows.slice(this.page*cap,(this.page+1)*cap).forEach((p,i)=>this.button(U,'path-'+(p.id||'none'),p.title,r.x,r.y+36+i*50,r.w,()=>{this.pathId=p.id;this.S.sector=-1;this.query='';this.close();if(p.units?.length){const m=this.catalogue.modules.find(m=>m.id===p.units[0]);this.api.selectIndex(m.planetIndex);this.focusSystem(systemForPlanet(m.planetIndex));}this.announce(p.id?'Percorso attivo: '+p.title+'. Usa TROVA SULLA MAPPA per vederne le tappe.':'Percorsi nascosti.');},{active:this.pathId===p.id}));this.pager(U,r,pages);
+    routesUI(U,r){const rows=[{id:null,title:'NESSUNA ROTTA · Esplorazione libera'},...this.allPaths],cap=Math.max(1,Math.floor((r.h-108)/50)),pages=Math.max(1,Math.ceil(rows.length/cap));this.page=clamp(this.page,0,pages-1);
+        this.text('Rotte delle unità in ambra, rotte tematiche dei moduli in oro.',r.x,r.y,r.w,'mini',C.muted,1);
+        rows.slice(this.page*cap,(this.page+1)*cap).forEach((p,i)=>this.button(U,'path-'+(p.id||'none'),(p.thematic?'TEMATICA · ':'')+p.title,r.x,r.y+36+i*50,r.w,()=>{this.routeTour=null;this.pathId=p.id;this.S.sector=-1;this.query='';this.close();if(p.units?.length){const m=this.catalogue.modules.find(m=>m.id===p.units[0]);this.api.selectIndex(m.planetIndex);this.focusSystem(systemForPlanet(m.planetIndex));}this.announce(p.id?(p.thematic?'Rotta tematica: '+p.title+'. VIAGGIO LUNGO LA ROTTA porta la mappa da una tappa all’altra.':'Rotta attiva: '+p.title+'. Usa TROVA SULLA MAPPA per vederne le tappe.'):'Rotte nascoste.');},{active:this.pathId===p.id}));this.pager(U,r,pages);
     }
     historyUI(U,r){const ids=this.prefs.recent,cap=Math.max(1,Math.floor((r.h-110)/64)),pages=Math.max(1,Math.ceil(ids.length/cap));this.page=clamp(this.page,0,pages-1);
         this.text(this.store.persistent?'Salvato su questo dispositivo.':'Solo sessione: esporta il diario.',r.x,r.y,r.w,'mini',C.muted,1);

@@ -27,14 +27,22 @@ export function arcGeometry(fraction, radius=1.34) {
     return tubePath(Array.from({length:n},(_,k)=>{const a=Math.PI/2-2*Math.PI*fraction*k/(n-1);return [Math.cos(a)*radius,Math.sin(a)*radius,0];}),.075,6);
 }
 export const ARC_STEPS=12;
-export function routeGeometry(ids, systems) {
-    const parts=[];
+/** The points of a route through the systems `ids`: arcs raised above the plane of the galaxy. */
+export function routePoints(ids, systems) {
+    const out=[];
     for(let i=1;i<ids.length;i++){
         const a=systems[ids[i-1]]?.position,b=systems[ids[i]]?.position;if(!a||!b||ids[i]===ids[i-1])continue;
-        const points=Array.from({length:17},(_,j)=>{const t=j/16;return a.map((v,k)=>v+(b[k]-v)*t+(k===1?Math.sin(Math.PI*t)*1.5:0));});
-        parts.push(tubePath(points,.045,5));
+        out.push(Array.from({length:17},(_,j)=>{const t=j/16;return a.map((v,k)=>v+(b[k]-v)*t+(k===1?Math.sin(Math.PI*t)*1.5:0));}));
     }
-    return mergeMeshes(parts);
+    return out;
+}
+export function routeGeometry(ids, systems) { return mergeMeshes(routePoints(ids,systems).map(points=>tubePath(points,.045,5))); }
+/** The point at fraction `u` (0 to 1) of the length of a route, for the light that runs along it (1.94.0). */
+export function alongRoute(parts, u) {
+    const pts=parts.flat(),len=[0];for(let i=1;i<pts.length;i++)len.push(len[i-1]+Math.hypot(...pts[i].map((v,k)=>v-pts[i-1][k])));
+    const total=len.at(-1);if(!pts.length)return null;if(!total)return pts[0];
+    const d=(((u%1)+1)%1)*total;let i=1;while(i<len.length-1&&len[i]<d)i++;const f=(d-len[i-1])/Math.max(1e-9,len[i]-len[i-1]);
+    return pts[i-1].map((v,k)=>v+(pts[i][k]-v)*f);
 }
 /** Arcs between the systems of each pair, raised above the galactic plane by `lift`. */
 export function passageGeometry(pairs, systems, lift=1, radius=.03) {
@@ -65,12 +73,16 @@ export class AtlasScene {
         for(let k=1;k<=ARC_STEPS;k++)R.makeMesh('atlas-arc-'+k,arcGeometry(k/ARC_STEPS));
         R.makeMesh('atlas-arc-track',arcGeometry(1));this.ready=true;
     }
-    draw(world,state,layout,{selected,hover,contrast,path,modules,progress=[],labels=true,passages=[],visited=null}){
-        const R=this.R;this.drawn=0;this.signals=0;this.edge=null;if(state.scene!=='galaxy'||world.cameraProgress<1)return;
+    draw(world,state,layout,{selected,hover,contrast,path,modules,progress=[],labels=true,passages=[],visited=null,light=[],time=0}){
+        const R=this.R;this.drawn=0;this.signals=0;this.lit=0;this.edge=null;if(state.scene!=='galaxy'||world.cameraProgress<1)return;
         this.init();
         const ids=routeSystems(path,modules),key=ids.join(',');
-        if(key!==this.routeKey){R.deleteMesh('atlas-route');if(ids.length>1)R.makeMesh('atlas-route',routeGeometry(ids,world.systems));this.routeKey=key;}
-        if(ids.length>1)R.drawMesh('atlas-route',world.vp,transform(),{eye:world.eye,tint:[.85,.68,.4,1],emission:.65,opacity:.7});
+        if(key!==this.routeKey){R.deleteMesh('atlas-route');this.routeParts=ids.length>1?routePoints(ids,world.systems):[];if(ids.length>1)R.makeMesh('atlas-route',routeGeometry(ids,world.systems));this.routeKey=key;}
+        // The thematic routes of the modules (1.94.0) in gold, those of the units in amber; a light runs along both.
+        const gold=path?.thematic?[1,.84,.46,1]:[.85,.68,.4,1];
+        if(ids.length>1){R.drawMesh('atlas-route',world.vp,transform(),{eye:world.eye,tint:gold,emission:.65,opacity:path?.thematic?.85:.7});
+            const at=alongRoute(this.routeParts,time*.05/Math.max(1,ids.length-1));
+            if(at){const d=Math.hypot(...at.map((v,k)=>v-world.eye[k])),s=2*d*Math.tan(world.fov/2)*9/R.h,frame=billboard(at,world.eye,world.target,s);R.drawMesh('atlas-hex-fill',world.vp,frame,{eye:world.eye,tint:[1,.95,.78,1],material:16,opacity:.95});R.drawMesh('atlas-hex',world.vp,frame,{eye:world.eye,tint:[1,1,1,1],material:16,opacity:.9});}}
         if(!path)this.passages(world,passages,selected);
         const selectedIds=new Set(ids),radius=layout.compact?14:18;
         for(const point of world.projections){if(point.type!=='system'||point.depth<=0)continue;
@@ -83,7 +95,11 @@ export class AtlasScene {
             // A system never visited is still a signal: outline only, fainter, until the student goes there.
             const signal=visited&&!visited.has(point.index)&&!p.active&&!active&&!highlighted;
             const opacity=(onPath||active?1:filtered?.3:.55)*(signal?.62:1),frame=billboard(position,world.eye,world.target,scale);
-            if(!signal)R.drawMesh('atlas-hex-fill',world.vp,frame,{eye:world.eye,tint,material,opacity:opacity*(active?.42:highlighted||p.active?.3:.16)});
+            // The light of the area (1.94.0): a halo that grows and brightens with what has been read and explored there.
+            // The square root lights an area at its first steps already, where a share of a few hundredths would not show.
+            const glow=Math.sqrt(Math.max(0,Math.min(1,light[point.index]||0)));
+            if(glow>.005&&(onPath||active)){const pulse=1+.03*Math.sin(time*1.6+point.index),halo=billboard(position,world.eye,world.target,scale*(1.4+.45*glow)*pulse);R.drawMesh('atlas-hex-fill',world.vp,halo,{eye:world.eye,tint,material,opacity:.05+.2*glow});R.drawMesh('atlas-hex',world.vp,halo,{eye:world.eye,tint,material,opacity:.18+.5*glow});this.lit++;}
+            if(!signal)R.drawMesh('atlas-hex-fill',world.vp,frame,{eye:world.eye,tint,material,opacity:opacity*(active?.42:highlighted||p.active?.3:.16)+.25*glow});
             R.drawMesh('atlas-hex',world.vp,frame,{eye:world.eye,tint:active?[1,1,1,1]:tint,material,opacity});
             if(signal)this.signals++;
             // Completed units of the area, as a clockwise arc; the faint track shows the whole.
@@ -98,6 +114,6 @@ export class AtlasScene {
         if(this.edge){const ortho=new Float32Array([2/R.w,0,0,0,0,-2/R.h,0,0,0,0,-.01,0,-1,1,0,1]),oldFog=R.fogDensity;R.fogDensity=0;R.gl.disable(R.gl.DEPTH_TEST);
             const e=this.edge,co=Math.cos(e.angle),si=Math.sin(e.angle),s=12,mat=new Float32Array([s*co,s*si,0,0,-s*si,s*co,0,0,0,0,s,0,e.x,e.y,0,1]);R.drawMesh('atlas-arrow',ortho,mat,{eye:[e.x,e.y,100],tint:[1,.84,.45,1],emission:1});
             R.gl.enable(R.gl.DEPTH_TEST);R.fogDensity=oldFog;}
-        R.frameStats.atlasMarkers=this.drawn;R.frameStats.atlasSignals=this.signals;
+        R.frameStats.atlasMarkers=this.drawn;R.frameStats.atlasSignals=this.signals;R.frameStats.atlasLit=this.lit;
     }
 }
