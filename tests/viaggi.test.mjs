@@ -66,8 +66,9 @@ test('voce di bordo: frasi dai numeri, al singolare e al plurale, nella guida di
 
 test('viaggi, voce e suoni collegati nell\'app, nella scena e nelle preferenze', () => {
     const app = read('src/app.js'), world = read('src/scene/world.js'), ui = read('src/ui/toolkit.js');
-    for (const s of ['function descend()', 'function cinemaTick(now)', 'function cinema()', '    cinema();\n    common();', 'function voiceTick(now)', 'function soundTick(now)', 'function toggleSound()', "()=>descend()",
-        "U.button('toggle-voice'", "U.button('toggle-sound'", "U.onActivate = () => sounds.play('click')", 'S.arrive = { t0: performance.now(), color: skyOf(L.planet) }', "sounds.play('register')", 'S.cinemaHold ??']) assert.ok(app.includes(s), s);
+    // Since 1.98.0 descend takes `fly`, for the flight from the orbit, and the passages dissolve (tests/orbita.test.mjs).
+    for (const s of ['function descend(fly = false)', 'function cinemaTick(now)', 'function cinema()', '    cinema();\n    common();', 'function voiceTick(now)', 'function soundTick(now)', 'function toggleSound()', "()=>descend()",
+        "U.button('toggle-voice'", "U.button('toggle-sound'", "U.onActivate = () => sounds.play('click')", 'else S.arrive = { t0: now, color: skyOf(A.planet) }', "sounds.play('register')", 'S.cinemaHold ??']) assert.ok(app.includes(s), s);
     assert.ok(world.includes('if(s.diveU>0){'));
     assert.ok(ui.includes('this.onActivate?.(b);'));
     assert.equal(cleanState({ schema: 1, preferences: {} }).preferences.voice, undefined);

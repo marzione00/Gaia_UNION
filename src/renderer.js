@@ -140,7 +140,7 @@ uniform vec2 uRes;out vec2 vUV;out vec4 vCol;out float vMode;
 void main(){gl_Position=vec4(aPos.x/uRes.x*2.-1.,1.-aPos.y/uRes.y*2.,0.,1.);vUV=aUV;vCol=aCol;vMode=aMode;}`;
 const fsUI = `#version 300 es
 precision highp float;in vec2 vUV;in vec4 vCol;in float vMode;uniform sampler2D uFont;out vec4 outColor;
-void main(){vec4 tex=texture(uFont,vUV);if(vMode>1.5){vec3 rgb=vMode>2.5?vec3(1.)-tex.rgb:tex.rgb;outColor=vec4(rgb*vCol.rgb,tex.a*vCol.a);}else{float a=vMode>.5?tex.r:1.;outColor=vec4(vCol.rgb,vCol.a*a);}}`;
+void main(){vec4 tex=texture(uFont,vUV);if(vMode>3.5){outColor=vec4(tex.rgb*vCol.rgb,vCol.a);}else if(vMode>1.5){vec3 rgb=vMode>2.5?vec3(1.)-tex.rgb:tex.rgb;outColor=vec4(rgb*vCol.rgb,tex.a*vCol.a);}else{float a=vMode>.5?tex.r:1.;outColor=vec4(vCol.rgb,vCol.a*a);}}`;
 /** Characters drawn with the glyph of another that looks the same: the micro sign of «µs» with the Greek mu of the atlas. */
 const GLYPH_ALIAS = { '\u00b5': '\u03bc' };
 export class GPU {
@@ -538,6 +538,25 @@ export class GPU {
         return line ? Math.min(maxLines, n + 1) : n;
     }
     lineGraph(points, x, y, w, h, c, width = 1.8) { let pts = points.map(([px, py]) => [x + px * w, y + (1 - py) * h]); this.polyline(pts, c, width, 4); }
+    /** The image of the scene of the last frame kept aside (1.98.0), for a passage between two scenes without a cut:
+     * the colour of the scene, before the light pass, copied into a texture of its own. */
+    snapshot() {
+        const g = this.gl, w = this.sceneWidth, h = this.sceneHeight; if (!this.sceneFbo || !w || !h) return null;
+        if (!this.snapFbo || this.snapW !== w || this.snapH !== h) {
+            if (this.snapFbo) { g.deleteFramebuffer(this.snapFbo); g.deleteTexture(this.snapTexture); }
+            this.snapTexture = g.createTexture(); g.bindTexture(g.TEXTURE_2D, this.snapTexture);
+            g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null);
+            g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+            g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+            this.snapFbo = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, this.snapFbo); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, this.snapTexture, 0);
+            this.snapW = w; this.snapH = h;
+        }
+        g.bindFramebuffer(g.READ_FRAMEBUFFER, this.sceneFbo); g.bindFramebuffer(g.DRAW_FRAMEBUFFER, this.snapFbo);
+        g.blitFramebuffer(0, 0, w, h, 0, 0, w, h, g.COLOR_BUFFER_BIT, g.NEAREST); g.bindFramebuffer(g.FRAMEBUFFER, null);
+        return this.snapTexture;
+    }
+    /** The image kept by snapshot over the whole canvas, opaque in proportion to `alpha`. */
+    drawSnapshot(alpha) { if (!this.snapTexture) return; this.drawUI(); this.uiData.length = 0; this.quad(0, 0, this.w, this.h, [1, 1, 1, alpha], 4, [0, 1, 1, 0]); this.drawUI(this.snapTexture); this.uiData.length = 0; }
     drawImage(texture, x, y, w, h, uv = [0, 0, 1, 1], invert = false) { this.drawUI(); this.uiData.length = 0; this.quad(x, y, w, h, [1, 1, 1, 1], invert ? 3 : 2, uv); this.drawUI(texture); this.uiData.length = 0; }
     flush() { this.drawUI(); this.uiData.length = 0; }
     drawUI(texture = this.atlas) {

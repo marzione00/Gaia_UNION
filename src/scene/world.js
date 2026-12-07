@@ -1519,6 +1519,9 @@ export class World {
         if(P.thrust>0){R.drawMesh('lander-flame',this.vp,m,{eye:this.eye,light,lightColor,material:10});R.drawMesh('lander-plume',this.vp,m,{eye:this.eye,material:17,blend:true,opacity:Math.min(.95,.5+.2*P.thrust)});}
         // The two engines in flight (1.96.0): the exhaust stretches with the throttle and the afterburner.
         if(P.flight&&P.exhaust>0&&R.meshes.has('lander-exhaust'))for(const q of L.nozzles){const M=flightMatrix(P,q);for(const k of [8,9,10])M[k]*=P.exhaust;R.drawMesh('lander-exhaust',this.vp,M,{eye:this.eye,material:17,blend:true,opacity:Math.min(.95,.45+.06*P.exhaust)});}
+        // The way down from space (1.98.0): the air heated in front of the nose, a glow over the front of the hull,
+        // orange outside and pale inside, as bright as plasmaOf says (src/worlds/flight.js).
+        if(P.flight&&P.plasma>.02)for(const [sc,tint,op] of [[[6.5,4.2,15],[1,.5,.22,1],.42],[[3.6,2.4,8],[1,.86,.62,1],.6]]){const q=[L.nose[0],L.nose[1],L.nose[2]-sc[2]*.55],M=flightMatrix(P,q);for(let c=0;c<3;c++)for(const k of [0,1,2])M[c*4+k]*=sc[c];R.drawMesh('lowSphere',this.vp,M,{eye:this.eye,material:17,blend:true,tint,opacity:op*P.plasma});}
         if(P.dust>.01&&P.dustAt){const k=P.dustAt.map(v=>v.toFixed(1)).join(',');
             if(k!==this.dustKey&&R.makeInstances){R.deleteInstances?.('lander-dust');const r=random(Math.round(P.dustAt[0]*7+P.dustAt[2]*13)),c=S0.genome.palette.rock,items=[];
                 for(let j=0;j<44;j++){const a=r()*Math.PI*2,q=5+r()*13,x=P.dustAt[0]+Math.cos(a)*q,z=P.dustAt[2]+Math.sin(a)*q;items.push({x,y:S0.heightAt(x,z)+.3,z,s:2.2+r()*2.4,r:c[0]*.7+.25,g:c[1]*.7+.23,b:c[2]*.7+.2,h:r()*6.283});}

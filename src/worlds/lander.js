@@ -49,7 +49,7 @@ export function landerMeshes() {
     const s = LENGTH / (hi[2] - lo[2]), cx = (lo[0] + hi[0]) / 2, cz = (lo[2] + hi[2]) / 2;
     for (const m of hulls) for (let k = 0; k < m.v.length; k += 16) { m.v[k] = (m.v[k] - cx) * s; m.v[k + 1] = (m.v[k + 1] - lo[1]) * s + LEG; m.v[k + 2] = (m.v[k + 2] - cz) * s; }
     // The exits of the two nozzles on the same frame, for the exhaust of the flight.
-    const nozzles = models[0].nozzles.map(p => [(p[0] - cx) * s, (p[1] - lo[1]) * s + LEG, (p[2] - cz) * s]);
+    const place = p => [(p[0] - cx) * s, (p[1] - lo[1]) * s + LEG, (p[2] - cz) * s], nozzles = models[0].nozzles.map(place), nose = place(models[0].nose);
     // The underside of the hull at (x, z): the lowest point where a vertical line meets its triangles, or null.
     const under = (x, z) => {
         const V = m0.v, I = m0.i; let y = Infinity;
@@ -94,7 +94,7 @@ export function landerMeshes() {
         plume.push(at); plume.glow([1, .74, .45, 1], 2.4); plume.cyl(1.7, .55, -9, 0, 18, { caps: false }); plume.glow([1, .86, .66, 1], 2.4); plume.cyl(1.05, .3, -5.5, 0, 16, { caps: false }); plume.pop();
         flame.push(at); flame.dark(); flame.cyl(.75, .62, -.1, .15, 16); flame.glow([.8, .9, 1, 1], 3.2); flame.cyl(.5, .06, -2.6, -.1, 14, { caps: false }); flame.pop();
     }
-    cache = { hulls, ramp: ramp.mesh(), plume: plume.mesh(), flame: flame.mesh(), exhaust: rondineExhaust(), nozzles, half, height, legX, legXf, legZ, tops, hinge, style: st };
+    cache = { hulls, ramp: ramp.mesh(), plume: plume.mesh(), flame: flame.mesh(), exhaust: rondineExhaust(), nozzles, nose, half, height, legX, legXf, legZ, tops, hinge, style: st };
     return cache;
 }
 
