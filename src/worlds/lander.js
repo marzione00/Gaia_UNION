@@ -8,8 +8,8 @@
  * screen: the ship brakes uniformly from DESCENT.metres over the ground to a stop in DESCENT.seconds, so its height
  * is h(1 − τ)² and its thrust (a + g)/g times its weight, with a = 2h/T²; it takes off with a thrust twice its
  * weight, so it climbs with an acceleration equal to g. */
-import { CATALOG, build as buildCraft, LOW_DETAIL } from '../craft/catalog.js';
-import { style as craftStyle } from '../craft/styles.js';
+import { CATALOG } from '../craft/catalog.js';
+import { rondineModel, rondineExhaust, RONDINE_STYLE } from '../craft/rondine.js';
 import { Kit } from '../craft/kit.js';
 import { EDGE, METRE } from './explorer.js';
 import { CORE } from './field.js';
@@ -19,6 +19,9 @@ import { rareList, reliefOf } from './wonders.js';
 import { findList } from './finds.js';
 
 export const LANDER = CATALOG.find(e => e.id === 's06-6');
+/** The ship of the explorer since 1.96.0: the Rondine, with the length of the shuttle of the catalogue and a model of
+ * its own (src/craft/rondine.js). */
+export const SHIP_NAME = 'Rondine';
 export const LANDER_METRES = parseFloat(LANDER.size.replace(/[^\d.]/g, '')), LENGTH = LANDER_METRES * METRE;
 /** Height of the keel over the feet, length of the ramp, and the largest difference of height that the legs take
  * between their feet (units). */
@@ -39,18 +42,14 @@ let cache = null;
  * mesh, and stretches towards −z; the legs (landerLegs) and the plumes hang under the hull. */
 export function landerMeshes() {
     if (cache) return cache;
-    const st = craftStyle(LANDER.style);
-    const hulls = [0, 1].map(level => {
-        const model = buildCraft(LANDER, LANDER.seed, level ? { detail: LOW_DETAIL } : {}), parts = model.parts.map(p => p.mesh);
-        let nv = 0, ni = 0; for (const m of parts) { nv += m.v.length; ni += m.i.length; }
-        const v = new Float32Array(nv), i = new Uint32Array(ni); let ov = 0, oi = 0;
-        for (const m of parts) { v.set(m.v, ov); for (let k = 0; k < m.i.length; k++) i[oi + k] = m.i[k] + ov / 16; ov += m.v.length; oi += m.i.length; }
-        return { v, i, stride: 16 };
-    });
+    // Since 1.96.0 the hull is the Rondine (src/craft/rondine.js), in its livery; legs, ramp and pad wear it too.
+    const st = RONDINE_STYLE, models = [0, 1].map(level => rondineModel(level)), hulls = models.map(m => m.mesh);
     const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], m0 = hulls[0];
     for (let k = 0; k < m0.v.length; k += 16) for (let a = 0; a < 3; a++) { lo[a] = Math.min(lo[a], m0.v[k + a]); hi[a] = Math.max(hi[a], m0.v[k + a]); }
     const s = LENGTH / (hi[2] - lo[2]), cx = (lo[0] + hi[0]) / 2, cz = (lo[2] + hi[2]) / 2;
     for (const m of hulls) for (let k = 0; k < m.v.length; k += 16) { m.v[k] = (m.v[k] - cx) * s; m.v[k + 1] = (m.v[k + 1] - lo[1]) * s + LEG; m.v[k + 2] = (m.v[k + 2] - cz) * s; }
+    // The exits of the two nozzles on the same frame, for the exhaust of the flight.
+    const nozzles = models[0].nozzles.map(p => [(p[0] - cx) * s, (p[1] - lo[1]) * s + LEG, (p[2] - cz) * s]);
     // The underside of the hull at (x, z): the lowest point where a vertical line meets its triangles, or null.
     const under = (x, z) => {
         const V = m0.v, I = m0.i; let y = Infinity;
@@ -58,22 +57,24 @@ export function landerMeshes() {
             const a = I[t] * 16, b = I[t + 1] * 16, c = I[t + 2] * 16, ax = V[a], az = V[a + 2], bx = V[b], bz = V[b + 2], cx2 = V[c], cz2 = V[c + 2];
             const d = (bz - cz2) * (ax - cx2) + (cx2 - bx) * (az - cz2); if (Math.abs(d) < 1e-9) continue;
             const u = ((bz - cz2) * (x - cx2) + (cx2 - bx) * (z - cz2)) / d, w = ((cz2 - az) * (x - cx2) + (ax - cx2) * (z - cz2)) / d;
-            if (u < 0 || w < 0 || u + w > 1) continue;
+            // A line through an edge shared by two triangles counts for both (the hull of 1.96.0 has seams under its keel).
+            if (u < -1e-7 || w < -1e-7 || u + w > 1 + 1e-7) continue;
             y = Math.min(y, u * V[a + 1] + w * V[b + 1] + (1 - u - w) * V[c + 1]);
         }
         return y < Infinity ? y : null;
     };
     const half = (hi[0] - lo[0]) * s / 2, height = (hi[1] - lo[1]) * s, legZ = LENGTH * .26;
-    // The legs hang from the widest point of the underside, at most 2.2 units over the keel, at the bow and stern.
-    let legX = 1.5; for (let x = 8; x >= 1.5; x -= .25) { const a = under(x, legZ), b = under(x, -legZ); if (a !== null && b !== null && a < LEG + 2.2 && b < LEG + 2.2) { legX = x; break; } }
-    const tops = [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([sx, sz]) => [sx * legX, under(sx * legX, sz * legZ) + .2, sz * legZ]);
+    // The legs hang from the widest point of the underside, at most 2.2 units over the keel, at the bow and stern;
+    // since 1.96.0 each pair has its own width (the nose of the Rondine is narrower than its wings), at most 4.5.
+    const widest = sz => { for (let x = 4.5; x >= 1.5; x -= .25) { const y = under(x, sz * legZ); if (y !== null && y < LEG + 2.2) return x; } return 1.5; };
+    const legXf = widest(1), legX = widest(-1), wide = sz => sz > 0 ? legXf : legX;
+    const tops = [[1, 1], [-1, 1], [1, -1], [-1, -1]].map(([sx, sz]) => [sx * wide(sz), under(sx * wide(sz), sz * legZ) + .2, sz * legZ]);
     // The ramp: its hinge at the forward edge of the hatch, under the middle of the hull.
     const hz = -LENGTH * .12, hinge = [0, under(0, hz) - .06, hz];
     // Housings of the legs, the frame of the hatch and the landing lights, added to both hulls.
     const extra = new Kit(st);
-    for (const t of tops) { extra.dark(); extra.box([t[0], t[1] + .15, t[2]], [.75, .35, 1.1], 0); extra.glow([1, .86, .6, 1], 2); extra.box([t[0] * 1.02, t[1] - .02, t[2] + Math.sign(t[2]) * 1.15], [.18, .1, .06]); }
-    extra.dark(); for (const sx of [-1, 1]) extra.box([sx * 1.85, hinge[1] + .04, hz - RAMP / 2], [.08, .08, RAMP / 2 + .15]);
-    extra.box([0, hinge[1] + .04, hz + .1], [1.9, .08, .08]);
+    // Since 1.96.0 the legs fold into the hull of the Rondine: only a small landing light marks each one.
+    for (const t of tops) { extra.glow([1, .86, .6, 1], 2); extra.box([t[0], t[1] - .22, t[2] + Math.sign(t[2]) * .6], [.12, .04, .05]); }
     const add = extra.mesh();
     for (const m of hulls) {
         const v = new Float32Array(m.v.length + add.v.length), i = new Uint32Array(m.i.length + add.i.length);
@@ -89,11 +90,11 @@ export function landerMeshes() {
     // nozzle is a dark ring under the hull.
     const plume = new Kit(st), flame = new Kit(st);
     for (const [sx, sz] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
-        const at = [sx * Math.max(1, legX * .55), under(sx * Math.max(1, legX * .55), sz * legZ * .62) ?? LEG, sz * legZ * .62];
+        const ax = sx * Math.max(1, wide(sz) * .55), at = [ax, under(ax, sz * legZ * .62) ?? LEG, sz * legZ * .62];
         plume.push(at); plume.glow([1, .74, .45, 1], 2.4); plume.cyl(1.7, .55, -9, 0, 18, { caps: false }); plume.glow([1, .86, .66, 1], 2.4); plume.cyl(1.05, .3, -5.5, 0, 16, { caps: false }); plume.pop();
         flame.push(at); flame.dark(); flame.cyl(.75, .62, -.1, .15, 16); flame.glow([.8, .9, 1, 1], 3.2); flame.cyl(.5, .06, -2.6, -.1, 14, { caps: false }); flame.pop();
     }
-    cache = { hulls, ramp: ramp.mesh(), plume: plume.mesh(), flame: flame.mesh(), half, height, legX, legZ, tops, hinge, style: st };
+    cache = { hulls, ramp: ramp.mesh(), plume: plume.mesh(), flame: flame.mesh(), exhaust: rondineExhaust(), nozzles, half, height, legX, legXf, legZ, tops, hinge, style: st };
     return cache;
 }
 
@@ -150,7 +151,7 @@ export function landerPose(s, x, z, h) {
 export function landingSpot(s, x, z, h = 0, reach = 160) {
     const r = Math.max(landerMeshes().half, LENGTH / 2) + 3, pad = s.pad;
     const fits = (px, pz) => {
-        if (Math.abs(px) > EDGE - r - 20 || Math.abs(pz) > EDGE - r - 20) return null;
+        if (Math.abs(px) > (s.edge ?? EDGE) - r - 20 || Math.abs(pz) > (s.edge ?? EDGE) - r - 20) return null;
         if (pad && Math.hypot(px - pad.x, pz - pad.z) < PAD_R - r + 2) { const P = landerPose(s, px, pz, h); return P.ok ? P : null; }
         if (s.stations.some(st => Math.hypot(st.position[0] - px, st.position[2] - pz) < 30 + r)) return null;
         if (s.siteClear?.(px, pz, r - 4) || (s.places || []).some(p => Math.hypot(p.position[0] - px, p.position[2] - pz) < r + 6)) return null;
@@ -249,14 +250,15 @@ export function padMesh() {
  * (units/s, positive up), legs (0 folded, 1 down), ramp (0 closed, 1 open), thrust in weights, dust (0 to 1), and
  * whether the phase is over. */
 export function landerState(L, now, gravity) {
-    const g = gravity * G0 * METRE, t = Math.max(0, (now - L.t0) / 1000), H = DESCENT.metres * METRE, T = DESCENT.seconds;
+    // A landing from the flight of the ship (1.96.0) starts lower: its own height H and time T, with the same braking.
+    const g = gravity * G0 * METRE, t = Math.max(0, (now - L.t0) / 1000), H = L.dropH ?? DESCENT.metres * METRE, T = L.dropT ?? DESCENT.seconds;
     if (L.phase === 'descent') {
         const tau = Math.min(1, t / T), h = H * (1 - tau) ** 2, v = tau < 1 ? -2 * H * (1 - tau) / T : 0, a = 2 * H / (T * T);
         const ramp = Math.max(0, Math.min(1, (t - T) / RAMP_SECONDS));
         return { height: h, speed: v, legs: smooth(.55, .85, tau), ramp, thrust: tau < 1 ? (a + g) / g : 0, dust: tau < 1 ? Math.max(0, 1 - h / 28) : Math.max(0, 1 - (t - T) / 1.2), done: t >= T + RAMP_SECONDS };
     }
     if (L.phase === 'ascent') {
-        const c = ASCENT.close, tt = Math.max(0, t - c), a = (ASCENT.thrust - 1) * g, h = .5 * a * tt * tt, end = L.then === 'hop' ? HOP_CLIMB : ASCENT.seconds;
+        const c = ASCENT.close, tt = Math.max(0, t - c), a = (ASCENT.thrust - 1) * g, h = .5 * a * tt * tt, end = L.then === 'hop' || L.then === 'pilot' ? HOP_CLIMB : ASCENT.seconds;
         return { height: h, speed: a * tt, legs: 1 - smooth(1.2, 2.4, tt), ramp: Math.max(0, 1 - t / c), thrust: t > c * .7 ? ASCENT.thrust : 0, dust: t > c * .7 ? Math.max(0, 1 - h / 30) : 0, done: t >= c + end };
     }
     return { height: 0, speed: 0, legs: 1, ramp: 1, thrust: 0, dust: 0, done: false };
@@ -276,6 +278,12 @@ export function cruiseAt(C, u) {
 }
 /** Speed at which the descent begins (units/s, downwards). */
 export const descentSpeed = () => 2 * DESCENT.metres * METRE / DESCENT.seconds;
+/** A landing from the flight (1.96.0): the height over the point chosen where the braking begins, between 60 units
+ * and that of DESCENT, and its time, which keeps the deceleration of DESCENT (a = 2H/T²). */
+export function landingDrop(over) {
+    const H0 = DESCENT.metres * METRE, H = Math.max(60, Math.min(H0, over)), T = DESCENT.seconds * Math.sqrt(H / H0);
+    return { H, T, v: 2 * H / T };
+}
 
 /** Circles (x, z, r) that stop the explorer: the four legs of a ship that has landed. The hull is high enough to
  * walk under it, as from the end of the ramp. */
@@ -295,7 +303,7 @@ export function landerMatrix(x, y, z, h, local = [0, 0, 0], pitch = 0) {
 export function landerStory(i, gravity) {
     const p = planetPhysics()[i], g = gravity * G0, a = 2 * DESCENT.metres / DESCENT.seconds ** 2, v0 = 2 * DESCENT.metres / DESCENT.seconds, orbit = p.escape / Math.SQRT2;
     return [
-        `${LANDER.name}, lunga ${LANDER_METRES} m, con quattro gambe che si allungano fino al terreno, una rampa sotto lo scafo e quattro motori verticali.`,
+        `${SHIP_NAME}, lunga ${LANDER_METRES} m, con quattro gambe che si allungano fino al terreno, una rampa sotto lo scafo e quattro motori verticali.`,
         `In orbita bassa la nave viaggia a circa ${it(orbit, 1)} km/s, la velocità di fuga del pianeta divisa per √2: per atterrare deve perdere quasi tutta questa velocità.`,
         p.pressure >= .1 ? `L’atmosfera, con ${it(p.pressure, p.pressure < 1 ? 2 : 1)} bar, frena la nave con l’attrito e la scalda: lo scudo termico disperde l’energia, e i motori lavorano soltanto negli ultimi chilometri.`
             : 'Senza un’atmosfera densa che la freni, tutta la velocità va tolta con i motori, come per gli atterraggi sulla Luna.',

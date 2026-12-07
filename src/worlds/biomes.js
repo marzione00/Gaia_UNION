@@ -258,8 +258,9 @@ function shapeOf(g, b, t, own, S, L) {
 
 /** Biome map of planet g on its field. `T` is the map of the sphere, `dir(x, z)` the direction of a point,
  * `own(x, z)` the local style in field units (around 0.5), S and L the scales of the field. */
-export function biomeMap(g, { T, dir, own, S, L }) {
-    const ids = biomesOf(g), types = ids.map(id => BIOME[id]), sea = T.sea, seed = g.terrain.seed;
+export function biomeMap(g, { T, dir, own, S, L, wild = false, seed = g.terrain.seed }) {
+    // A wild region of the planet (1.96.0, src/worlds/globe.js) has its own seed and no base: no cell is fixed.
+    const ids = biomesOf(g), types = ids.map(id => BIOME[id]), sea = T.sea;
     const shapes = types.map((b, t) => shapeOf(g, b, BIOMES.indexOf(b) * 7 + t, own, S, L));
     const height = (x, z) => (T.height(dir(x, z)) - sea) * S;
     // Points of the cells: one per square of the lattice, jittered by up to 0.35 of the spacing.
@@ -282,7 +283,7 @@ export function biomeMap(g, { T, dir, own, S, L }) {
     const pick = c => { let best = 0, top = -Infinity; for (let t = 0; t < types.length; t++) { const s = score(c, t); if (s > top) { top = s; best = t; } } return best; };
     // The cells within 330 units of the base, and the nearest one, are the biome of the planet's own style.
     let first = zone[0]; for (const c of zone) if (Math.hypot(c.x, c.z) < Math.hypot(first.x, first.z)) first = c;
-    for (const c of zone) { c.fixed = c === first || Math.hypot(c.x, c.z) < 330; c.t = c.fixed ? 0 : pick(c); }
+    for (const c of zone) { c.fixed = !wild && (c === first || Math.hypot(c.x, c.z) < 330); c.t = c.fixed ? 0 : pick(c); }
     // Every biome in the zone at least MIN_CELLS times: the missing ones take the cells that suit them best
     // among those of the most common biomes.
     const inZone = c => Math.abs(c.x) <= EDGE && Math.abs(c.z) <= EDGE, count = t => zone.filter(c => inZone(c) && c.t === t).length;

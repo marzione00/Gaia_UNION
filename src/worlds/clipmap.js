@@ -11,11 +11,15 @@
  * 1.74.0 the relief of the rare places (reliefAt, src/worlds/wonders.js) is added to the heights of the field.
  * Since 1.77.0 a level computes only the points its triangles use, leaving out those inside the hole of the
  * level within it, and the first build of the outer levels may wait: update leaves them pending and fill builds
- * them a few rows at a time within a budget of milliseconds, from the inside out, so a surface opens sooner. */
+ * them a few rows at a time within a budget of milliseconds, from the inside out, so a surface opens sooner.
+ * Since 1.96.0 there are eight grids, up to 8192 units, for the flight of the ship over the whole planet. In flight
+ * the finest grids are left out when the ship is high (`finest`): the finest grid drawn has no hole, and a change of
+ * the finest grid is prepared in the next frames, as the pending grids, before it is drawn (`goal`). With `full`
+ * every grid computes all its points, also those under the grid within it, so a grid can become the finest at once. */
 import { colorAt } from './terrain.js';
 import { CORE, stitch } from './field.js';
 
-export const LEVELS = 6, CELLS = 128;
+export const LEVELS = 8, CELLS = 128;
 /** Half side covered by level k, and the reach of the whole ground from its centre. */
 export const half = k => CELLS / 2 * 2 ** k;
 export const REACH = half(LEVELS - 1);
@@ -34,6 +38,7 @@ export class GroundClipmap {
     /** `s` is a landing surface: heightAt, field (E, lava, sea), genome. */
     constructor(s) {
         this.s = s; this.levels = Array.from({ length: LEVELS }, (_, k) => level(k)); this.samples = 0; this.built = 0; this.pending = new Set();
+        this.finest = 0; this.goal = 0; this.full = false;
         const g = s.genome, F = s.field, h = CORE / 2, n = s.n, grid = s.cell === 1 && s.fieldGrid ? s.fieldGrid : null;
         this.rough = .88 - .3 * (g.family === 'arctic');
         // Height, height of the field for the colour and lava at a point of the lattice of level L. Inside the
@@ -67,15 +72,17 @@ export class GroundClipmap {
      * hole of the level within it, which no triangle uses (1.77.0); on the outer edge of every level but the last
      * the points between two points of the coarser grid are set on the line between them. With a deadline
      * (performance.now) the rows stop when it passes and go on from L.row at the next call; null until done. */
+    /** The grid inside level L, whose square L leaves empty: none for the finest grid drawn. */
+    innerOf(L) { return L.k > this.finest ? this.levels[L.k - 1] : null; }
     vertices(L, deadline = Infinity) {
         const n = CELLS + 1, v = L.v ||= new Float32Array(n * n * FLOATS), [cx, cz] = L.centre, a0 = cx / L.step - CELLS / 2, b0 = cz / L.step - CELLS / 2;
-        const inner = L.k ? this.levels[L.k - 1] : null, h = inner?.centre ? half(inner.k) - L.step / 2 - 1e-9 : -1, [ix, iz] = inner?.centre || [0, 0];
+        const inner = this.full || L.solid ? null : this.innerOf(L), h = inner?.centre ? half(inner.k) - L.step / 2 - 1e-9 : -1, [ix, iz] = inner?.centre || [0, 0];
         for (let j = L.row || 0; j < n; j++) {
             if (deadline < Infinity && j > (L.row || 0) && performance.now() > deadline) { L.row = j; return null; }
             const inRow = Math.abs(cz + (j - CELLS / 2) * L.step - iz) < h;
             for (let i = 0; i < n; i++) { if (inRow && Math.abs(cx + (i - CELLS / 2) * L.step - ix) < h) continue; const o = this.record(L, a0 + i, b0 + j); v.set(L.rec.subarray(o, o + FLOATS), (j * n + i) * FLOATS); }
         }
-        L.row = 0; L.hole = inner?.centre ? [ix, iz] : null;
+        L.row = 0; L.hole = inner?.centre ? [ix, iz] : null; L.full = !inner?.centre;
         if (L.k < LEVELS - 1) {
             const Y = this.edge ||= new Float32Array(n * n); for (let k = 0; k < n * n; k++) Y[k] = v[k * FLOATS + 1];
             for (const edge of [k => k, k => (n - 1) * n + k, k => k * n, k => k * n + n - 1]) stitch(Y, n, L.step, 2 * L.step, edge);
@@ -97,7 +104,7 @@ export class GroundClipmap {
     }
     /** Triangles of level L: every cell of its grid but those inside the level within it. */
     indices(L) {
-        const n = CELLS + 1, inner = L.k ? this.levels[L.k - 1] : null, out = L.idx ||= new Uint32Array(CELLS * CELLS * 6), [cx, cz] = L.centre, h = inner ? half(inner.k) : 0;
+        const n = CELLS + 1, inner = this.innerOf(L), out = L.idx ||= new Uint32Array(CELLS * CELLS * 6), [cx, cz] = L.centre, h = inner ? half(inner.k) : 0;
         let q = 0;
         for (let j = 0; j < CELLS; j++) for (let i = 0; i < CELLS; i++) {
             if (inner) { const x = cx + (i - CELLS / 2 + .5) * L.step, z = cz + (j - CELLS / 2 + .5) * L.step; if (Math.abs(x - inner.centre[0]) < h && Math.abs(z - inner.centre[1]) < h) continue; }
@@ -109,30 +116,54 @@ export class GroundClipmap {
      * level outside each of them, whose hole moved and may need points it left out. Levels from `eager` out that
      * have never been built wait for fill (1.77.0); a pending level that moves starts again. */
     update(x, z, eager = LEVELS) {
-        const moved = new Set(), out = [];
-        for (const L of this.levels) { const c = centreOf(L.k, x, z); if (!L.centre || L.centre[0] !== c[0] || L.centre[1] !== c[1]) { L.centre = c; moved.add(L.k); } }
+        const moved = new Set(), out = [], lo = this.staged();
+        for (const L of this.levels) { if (L.k < lo) continue; const c = centreOf(L.k, x, z); if (!L.centre || L.centre[0] !== c[0] || L.centre[1] !== c[1]) { L.centre = c; moved.add(L.k); } }
         const changed = new Set(); for (const k of moved) { changed.add(k); if (k + 1 < LEVELS) changed.add(k + 1); }
         for (const k of [...changed].sort((a, b) => a - b)) {
             const L = this.levels[k];
-            if (this.pending.has(k) || (k >= eager && !L.mesh)) { this.pending.add(k); L.row = 0; continue; }
-            if (moved.has(k) || !L.v || !L.hole) this.vertices(L); else this.uncover(L);
+            // A grid on its way to become the finest is built in the next frames (fill), as a pending one.
+            if (this.pending.has(k) || (k >= eager && !L.mesh) || k < this.finest) { this.pending.add(k); L.row = 0; continue; }
+            if (moved.has(k) || !L.v) this.vertices(L); else if (!L.full && L.hole) this.uncover(L);
             L.mesh = { v: L.v, i: this.indices(L), stride: FLOATS }; this.built++; out.push(k);
         }
+        return out;
+    }
+    /** The finest grid updated: the finest drawn, or the one under it while it is prepared to become the finest. */
+    staged() { return this.goal < this.finest ? this.finest - 1 : this.finest; }
+    /** Asks for `k` as the finest grid drawn (flight, 1.96.0). A coarser one becomes the finest at once when it has
+     * all its points, otherwise it is rebuilt first; a finer one is built in the next frames, one grid at a time.
+     * Returns the levels whose mesh changed. */
+    setFinest(k) {
+        this.goal = Math.max(0, Math.min(LEVELS - 2, k)); const out = [];
+        if (this.goal > this.finest) {
+            const L = this.levels[this.goal];
+            if (L.full && L.mesh) { this.finest = this.goal; for (let j = 0; j < this.goal; j++) this.pending.delete(j); L.mesh = { v: L.v, i: this.indices(L), stride: FLOATS }; out.push(this.goal); }
+            else if (L.centre) { this.pending.add(this.goal); L.row = 0; L.solid = true; }
+        }
+        return out;
+    }
+    /** After grid k was built by fill: a grid prepared to become the finest becomes it, and the grid outside it gets
+     * its hole; a coarser grid rebuilt with all its points becomes the finest. Returns the levels whose mesh changed. */
+    promote(k) {
+        const out = [], L = this.levels[k];
+        if (k === this.finest - 1 && this.goal < this.finest) { this.finest = k; const O = this.levels[k + 1]; if (O.mesh) { O.mesh = { v: O.v, i: this.indices(O), stride: FLOATS }; out.push(k + 1); } }
+        else if (L.solid && k === this.goal && k > this.finest) { L.solid = false; this.finest = k; for (let j = 0; j < k; j++) this.pending.delete(j); L.mesh = { v: L.v, i: this.indices(L), stride: FLOATS }; out.push(k); }
         return out;
     }
     /** The levels as data, to be moved from the worker of the zone to the main thread (1.81.0): the centres, and the
      * caches and meshes of the levels already built, whose buffers can be transferred. */
     state() {
-        const levels = this.levels.map(L => L.mesh ? { k: L.k, centre: L.centre, hole: L.hole, heights: L.heights, hTag: L.hTag, rec: L.rec, rTag: L.rTag, v: L.v, idx: L.idx, count: L.mesh.i.length } : { k: L.k, centre: L.centre });
-        return { samples: this.samples, built: this.built, pending: [...this.pending], levels };
+        const levels = this.levels.map(L => L.mesh ? { k: L.k, centre: L.centre, hole: L.hole, full: !!L.full, heights: L.heights, hTag: L.hTag, rec: L.rec, rTag: L.rTag, v: L.v, idx: L.idx, count: L.mesh.i.length } : { k: L.k, centre: L.centre });
+        return { samples: this.samples, built: this.built, pending: [...this.pending], levels, finest: this.finest, goal: this.goal, full: this.full };
     }
     /** Takes the levels made elsewhere (state): the ground is the one update would have built here. */
     adopt(st) {
         for (const d of st.levels) {
             const L = this.levels[d.k]; L.centre = d.centre; L.row = 0;
-            if (d.v) { Object.assign(L, { hole: d.hole, heights: d.heights, hTag: d.hTag, rec: d.rec, rTag: d.rTag, v: d.v, idx: d.idx }); L.mesh = { v: d.v, i: d.idx.subarray(0, d.count), stride: FLOATS }; }
+            if (d.v) { Object.assign(L, { hole: d.hole, full: d.full, heights: d.heights, hTag: d.hTag, rec: d.rec, rTag: d.rTag, v: d.v, idx: d.idx }); L.mesh = { v: d.v, i: d.idx.subarray(0, d.count), stride: FLOATS }; }
         }
         this.samples = st.samples; this.built = st.built; this.pending = new Set(st.pending);
+        this.finest = st.finest || 0; this.goal = st.goal ?? this.finest; this.full = !!st.full;
         return this.levels.filter(L => L.mesh).map(L => L.k);
     }
     /** The buffers of a state, to be transferred instead of copied. */
@@ -141,10 +172,13 @@ export class GroundClipmap {
     fill(ms) {
         const out = [], deadline = performance.now() + ms;
         for (const k of [...this.pending].sort((a, b) => a - b)) {
-            const L = this.levels[k], v = this.vertices(L, deadline); if (!v) break;
-            L.mesh = { v, i: this.indices(L), stride: FLOATS }; this.built++; this.pending.delete(k); out.push(k);
+            const L = this.levels[k]; if (!L.centre) { this.pending.delete(k); continue; }
+            const v = this.vertices(L, deadline); if (!v) break;
+            L.mesh = { v, i: this.indices(L), stride: FLOATS }; this.built++; this.pending.delete(k); out.push(k, ...this.promote(k));
             if (performance.now() > deadline) break;
         }
         return out;
     }
+    /** Levels drawn: from the finest on, those built. */
+    drawn() { return this.levels.filter(L => L.k >= this.finest && L.mesh).map(L => L.k); }
 }

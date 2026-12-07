@@ -43,7 +43,19 @@ export function cleanExplore(value) {
         const e = ids(v.e, x => WEATHER.includes(x), 7); if (e.length) rec.e = e;
         // t (1.75.0): the landings of the ship of the explorer on the planet.
         if (whole(v.t, 1e6) && v.t > 0) rec.t = v.t;
-        if (rec.s.length || rec.l.length || m.length || rec.v || rec.p || rec.b || rec.r || rec.n || rec.f || rec.k || rec.e || rec.t) out[k] = rec;
+        // z (1.96.0): the sites, rare places and minor places registered and detected in the wild regions of the
+        // planet (src/worlds/globe.js), by region, with the same names as those of the zone of the base.
+        if (v.z && typeof v.z === 'object' && !Array.isArray(v.z)) {
+            const z = {};
+            for (const [id, q] of Object.entries(v.z).slice(0, 160)) {
+                if (!/^z\d{1,3}$/.test(id) || Number(id.slice(1)) >= 150 || !q || typeof q !== 'object' || Array.isArray(q)) continue;
+                const o = {}, r = ids(q.r, x => /^r(1[0-8]|\d)$/.test(x), 19), n = ids(q.n, x => /^n[0-8]$/.test(x), 9), f = ids(q.f, x => /^f([1-3]?\d)$/.test(x), 40), kk = ids(q.k, x => /^(r(1[0-8]|\d)|n[0-8]|f([1-3]?\d))$/.test(x), 68);
+                if (r.length) o.r = r; if (n.length) o.n = n; if (f.length) o.f = f; if (kk.length) o.k = kk;
+                if (Object.keys(o).length) z[id] = o;
+            }
+            if (Object.keys(z).length) rec.z = z;
+        }
+        if (rec.s.length || rec.l.length || m.length || rec.v || rec.p || rec.b || rec.r || rec.n || rec.f || rec.k || rec.e || rec.t || rec.z) out[k] = rec;
     }
     return out;
 }

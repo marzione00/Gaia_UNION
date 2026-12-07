@@ -2,7 +2,7 @@
  * grids of the ground built at the landing, the meshes of its species, buildings and inhabitants, and the models
  * of its sites, rare places and minor places. They are pure functions of the planet, so the worker and the main
  * thread make the same results; the worker keeps the last surfaces it made, for the models that follow. */
-import { planetSurface, surfaceScatter } from './surface.js';
+import { planetSurface, regionSurface, surfaceScatter } from './surface.js';
 import { prepareZone } from './lander.js';
 import { GroundClipmap } from './clipmap.js';
 import { siteModel } from './sites.js';
@@ -19,6 +19,20 @@ export function preparedSurface(index) {
     let s = surfaces.get(index);
     if (!s) { s = prepareZone(planetSurface(index)); surfaces.set(index, s); if (surfaces.size > KEEP) surfaces.delete(surfaces.keys().next().value); }
     return s;
+}
+/** The prepared surface of the wild region `id` of planet `index` (1.96.0, src/worlds/globe.js), or of the base. */
+export function preparedRegion(index, id) {
+    if (!id || id === 'base') return preparedSurface(index);
+    const key = index + ':' + id; let s = surfaces.get(key);
+    if (!s) { s = prepareZone(regionSurface(index, id)); surfaces.set(key, s); if (surfaces.size > KEEP + 2) surfaces.delete(surfaces.keys().next().value); }
+    return s;
+}
+/** A region of the whole planet for the flight of the ship (1.96.0): its sites, rare places and minor places, and
+ * every grid of its ground built round the point `focus` of its plane, from the level `finest` out. */
+export function regionData({ index, id, focus, finest = 0 }) {
+    const s = preparedRegion(index, id), g = new GroundClipmap(s);
+    g.finest = finest; g.update(focus[0], focus[1]);
+    return { zone: { sites: s.sites, rares: s.rares, pad: s.pad, finds: s.finds }, ground: g.state() };
 }
 /** Meshes of the landing on surface `s` (src/scene/world.js, activatePlanet), by the name the World gives them: the
  * two levels of detail of every species of the planet and of the biomes, of every type of building and of every
@@ -51,13 +65,13 @@ export function surfaceData(index, eager = 0) {
 }
 /** The model of one feature of the zone of planet `index`: `type` site, rare or find, `j` its place in its list,
  * `level` 0 near or 1 far. */
-export function featureModel({ index, type, j, level }) {
-    const s = preparedSurface(index), list = type === 'site' ? s.sites : type === 'rare' ? s.rares : s.finds, o = list[j];
+export function featureModel({ index, type, j, level, region = null }) {
+    const s = preparedRegion(index, region), list = type === 'site' ? s.sites : type === 'rare' ? s.rares : s.finds, o = list[j];
     if (!o) throw Error(`Elemento della zona sconosciuto: ${type} ${j} del pianeta ${index}`);
     return (type === 'site' ? siteModel : type === 'rare' ? rareModel : findModel)(s, o, level);
 }
 /** One job: { kind: 'surface', index, eager } or { kind: 'model', index, type, j, level }. */
-export function runJob(job) { return job.kind === 'surface' ? surfaceData(job.index, job.eager) : featureModel(job); }
+export function runJob(job) { return job.kind === 'surface' ? surfaceData(job.index, job.eager) : job.kind === 'region' ? regionData(job) : featureModel(job); }
 /** The buffers of a result that can be moved to the main thread instead of copied. */
 export function movable(result) {
     const meshes = result?.pre ? [result.pre.mesh, ...(result.meshes || []).map(([, m]) => m)] : [result?.mesh], out = [];

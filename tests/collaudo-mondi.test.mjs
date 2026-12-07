@@ -14,10 +14,10 @@ const used=L=>[...new Set(L.mesh.i)],same=(A,B)=>{assert.deepEqual(Array.from(A.
 test('terreno: le griglie esterne si costruiscono nei fotogrammi seguenti, uguali a quelle costruite subito',()=>{
  assert.equal(GROUND_EAGER,3);assert.equal(GROUND_MS,10);assert.equal(half(GROUND_EAGER-1),256);
  const s=planetSurface(38),A=new GroundClipmap(s),B=new GroundClipmap(s);
- assert.deepEqual(A.update(2,2,GROUND_EAGER),[0,1,2]);assert.deepEqual([...A.pending].sort(),[3,4,5]);for(let k=3;k<LEVELS;k++)assert.equal(A.levels[k].mesh,null);
+ assert.deepEqual(A.update(2,2,GROUND_EAGER),[0,1,2]);assert.deepEqual([...A.pending].sort(),Array.from({length:LEVELS-3},(_,k)=>k+3));for(let k=3;k<LEVELS;k++)assert.equal(A.levels[k].mesh,null);
  // A short budget makes progress a few rows at a time, from the inside out.
  const done=[];let calls=0;while(A.pending.size&&calls<5000){done.push(...A.fill(1));calls++;}
- assert.deepEqual(done,[3,4,5]);assert.ok(calls>3,calls);
+ assert.deepEqual(done,Array.from({length:LEVELS-3},(_,k)=>k+3));assert.ok(calls>3,calls);
  B.update(2,2);for(let k=0;k<LEVELS;k++)same(A.levels[k],B.levels[k]);
  // A pending level that moves starts again on its new centre.
  const C=new GroundClipmap(s);C.update(2,2,GROUND_EAGER);C.fill(.5);C.update(700,-300,GROUND_EAGER);while(C.pending.size)C.fill(Infinity);const D=new GroundClipmap(s);D.update(700,-300);for(let k=0;k<LEVELS;k++)same(C.levels[k],D.levels[k]);

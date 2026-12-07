@@ -53,7 +53,7 @@ export function marksOf(s) {
  * src/worlds/lander.js): { id 'f0'…, kind, x, y, z, h, r, biome, seed, name, story, and the sizes of its model }. */
 export function findList(s) {
     const F = s.field; if (!F?.biomes) return [];
-    const g = s.genome, p = planetPhysics()[s.index], r = seededRandom(g.terrain.seed ^ 0xF1D5), sea = s.seaY, step = FIND_STEP * METRE, n = Math.floor(2 * EDGE / step), at = k => -EDGE + (k + .5) * step;
+    const g = s.genome, p = planetPhysics()[s.index], r = seededRandom((s.seed ?? g.terrain.seed) ^ 0xF1D5), sea = s.seaY, step = FIND_STEP * METRE, n = Math.floor(2 * EDGE / step), at = k => -EDGE + (k + .5) * step;
     const marks = marksOf(s), clear = clearingOf([...(s.sites || []), ...(s.rares || []), ...(s.pad ? [{ x: s.pad.x, z: s.pad.z, r: 42 }] : [])]);
     // The points of dry land, as in scripts/varieta.mjs, with the square of their distance from the nearest place to see.
     const LX = [], LZ = [];
@@ -92,7 +92,7 @@ export function findList(s) {
     }
     const used = new Set(), animals = s.species.filter(boned);
     return out.map((o, j) => {
-        const rr = seededRandom((g.terrain.seed ^ 0xF17D) + j * 7907), K = FIND_KINDS[o.kind];
+        const rr = seededRandom(((s.seed ?? g.terrain.seed) ^ 0xF17D) + j * 7907), K = FIND_KINDS[o.kind];
         let name; do name = K.name + ' ' + word(rr); while (used.has(name)); used.add(name);
         const place = { id: 'f' + j, kind: o.kind, x: o.x, y: +s.heightAt(o.x, o.z).toFixed(3), z: o.z, h: +(rr() * Math.PI * 2).toFixed(4), r: K.r, biome: o.b, seed: Math.floor(rr() * 1e9), name };
         findSizes(place, rr, g);

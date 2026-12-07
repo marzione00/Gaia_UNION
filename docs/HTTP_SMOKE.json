@@ -1,6 +1,6 @@
 {
-  "version": "1.95.0",
-  "passed": 334,
+  "version": "1.96.0",
+  "passed": 338,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -983,13 +983,13 @@
     {
       "path": "src/worlds/surface.js",
       "status": 200,
-      "bytes": 9523,
+      "bytes": 12773,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/worlds/species.js",
       "status": 200,
-      "bytes": 36957,
+      "bytes": 36969,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1713,6 +1713,30 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "path": "src/worlds/globe.js",
+      "status": 200,
+      "bytes": 13013,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/worlds/flight.js",
+      "status": 200,
+      "bytes": 7554,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/scene/bend.js",
+      "status": 200,
+      "bytes": 3460,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/craft/rondine.js",
+      "status": 200,
+      "bytes": 27250,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "path": "content/ricerca/indice.json",
       "status": 200,
       "bytes": 350573,
@@ -1823,7 +1847,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 339767,
+      "bytes": 363693,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1841,19 +1865,19 @@
     {
       "path": "src/worlds/zone-factory.js",
       "status": 200,
-      "bytes": 4969,
+      "bytes": 6161,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/worlds/zone-jobs.js",
       "status": 200,
-      "bytes": 4908,
+      "bytes": 5952,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/scene/shaders.js",
       "status": 200,
-      "bytes": 19256,
+      "bytes": 20673,
       "type": "text/javascript; charset=utf-8"
     },
     {

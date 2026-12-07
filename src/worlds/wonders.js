@@ -114,7 +114,7 @@ const riseAt = (s, x, z, y, d) => Math.max(...Array.from({ length: 8 }, (_, k) =
  * seed, name, story, and the sizes of its model }. */
 export function rareList(s, sites = s.sites || []) {
     const F = s.field; if (!F?.biomes) return [];
-    const g = s.genome, p = planetPhysics()[s.index], r = seededRandom(g.terrain.seed ^ 0x2A7E5), sea = s.seaY, clear = clearingOf(sites);
+    const g = s.genome, p = planetPhysics()[s.index], r = seededRandom((s.seed ?? g.terrain.seed) ^ 0x2A7E5), sea = s.seaY, clear = clearingOf(sites);
     const off = [r() * 30, r() * 30], cells = [];
     for (let z = -EDGE + 120 + off[1]; z <= EDGE - 120; z += 30) for (let x = -EDGE + 120 + off[0]; x <= EDGE - 120; x += 30) if (Math.hypot(x, z) >= RARE_INNER) cells.push({ x, z, b: F.biomeAt(x, z).id });
     const kinds = shuffle(Object.keys(RARE_KINDS).filter(k => RARE_KINDS[k].when(p, s)), r), out = [], used = new Set();
@@ -142,7 +142,7 @@ export function rareList(s, sites = s.sites || []) {
     }
     const axes = axesOf(s), plants = s.species.filter(sp => sp.kind === 'plant');
     return out.map((o, j) => {
-        const rr = seededRandom((g.terrain.seed ^ 0x51DE) + j * 7919), K = RARE_KINDS[o.kind];
+        const rr = seededRandom(((s.seed ?? g.terrain.seed) ^ 0x51DE) + j * 7919), K = RARE_KINDS[o.kind];
         let name; do name = NAMES[o.kind] + ' ' + word(rr); while (used.has(name)); used.add(name);
         const place = { id: 'n' + j, kind: o.kind, x: +o.x.toFixed(2), y: 0, z: +o.z.toFixed(2), h: +(rr() * Math.PI * 2).toFixed(4), r: K.r, biome: o.b, seed: Math.floor(rr() * 1e9), name };
         place.y = +s.heightAt(place.x, place.z).toFixed(3);

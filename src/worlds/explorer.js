@@ -45,7 +45,9 @@ export function newExplorer(x, z, h, env, park = 3) {
 /** Whether the explorer may step from (x0, z0) to (x, z): inside the map, outside the buildings and the
  * stations, out of water deeper than it can wade, and not up a slope steeper than it can climb. */
 export function passable(x, z, x0, z0, env, limits, airborne) {
-    if (Math.abs(x) > EDGE || Math.abs(z) > EDGE || env.blocked(x, z)) return false;
+    // A wild region of the planet (1.96.0) is wider than the zone of the base (env.edge).
+    const E = env.edge ?? EDGE;
+    if (Math.abs(x) > E || Math.abs(z) > E || env.blocked(x, z)) return false;
     const y = env.ground(x, z);
     if (env.sea !== null && env.sea !== undefined && y < env.sea - limits.wade) return false;
     const run = Math.hypot(x - x0, z - z0), rise = y - env.ground(x0, z0);
@@ -85,7 +87,7 @@ export function stepExplorer(a, input, dt, env) {
     if (Math.abs(step) > 1e-7) {
         const [fx, fz] = forward(a.h), air = !a.grounded, ok = (x, z) => passable(x, z, a.x, a.z, env, L, air) && (!rover || corners(x, z, a.h).every(([cx, cz]) => !env.blocked(cx, cz)));
         let nx = a.x + fx * step, nz = a.z + fz * step;
-        if (!ok(nx, nz)) { if (Math.abs(nx) > EDGE || Math.abs(nz) > EDGE) ev.push('confine'); if (Math.abs(nx - a.x) > 1e-9 && ok(nx, a.z)) nz = a.z; else if (Math.abs(nz - a.z) > 1e-9 && ok(a.x, nz)) nx = a.x; else { nx = a.x; nz = a.z; a.speed = 0; ev.push('fermo'); } }
+        if (!ok(nx, nz)) { if (Math.abs(nx) > (env.edge ?? EDGE) || Math.abs(nz) > (env.edge ?? EDGE)) ev.push('confine'); if (Math.abs(nx - a.x) > 1e-9 && ok(nx, a.z)) nz = a.z; else if (Math.abs(nz - a.z) > 1e-9 && ok(a.x, nz)) nx = a.x; else { nx = a.x; nz = a.z; a.speed = 0; ev.push('fermo'); } }
         const moved = Math.hypot(nx - a.x, nz - a.z) / M; a.x = nx; a.z = nz;
         if (rover) a.driven += moved; else a.walked += moved;
     }
@@ -167,7 +169,7 @@ export function toggleRover(a, env) {
         for (const s of [1, -1, 2, -2]) { const x = a.x + fz * s * 1.8, z = a.z - fx * s * 1.8; if (passable(x, z, x, z, env, FOOT, true)) { a.rover = { x: a.x, z: a.z, h: a.h, ...lean(a.x, a.z, a.h, env) }; a.mode = 'piedi'; a.x = x; a.z = z; a.y = env.ground(x, z); a.speed = 0; a.pitch = a.roll = 0; return true; } }
         return false;
     }
-    if (Math.hypot(a.rover.x - a.x, a.rover.z - a.z) > 6) return false;
+    if (!a.rover || Math.hypot(a.rover.x - a.x, a.rover.z - a.z) > 6) return false;
     const L0 = lean(a.rover.x, a.rover.z, a.rover.h, env);
     Object.assign(a, { mode: 'rover', x: a.rover.x, z: a.rover.z, h: a.rover.h, cam: a.rover.h, speed: 0, vy: 0, grounded: true, jumping: false, y: L0.y, pitch: L0.pitch, roll: L0.roll });
     return true;
