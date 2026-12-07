@@ -1,21 +1,23 @@
-# Collaudo GAIA 1.95.0
+# Collaudo GAIA 1.96.0
 
-Eseguito il 7 dicembre 2026 sul ramo `feat/navigazione-4-20261207`, costruito sopra `main` alla versione 1.94.0 (pull request #100), con Node.js 22.
+Eseguito il 7 dicembre 2026 sul ramo `feat/volo-1-20261207`, costruito sopra `main` alla versione 1.95.0 (pull request #101), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 820 / 820 |
-| Viaggi, voce e suoni: livelli del fondo e silenzio senz'aria, motore audio su un contesto simulato, frasi della voce al singolare e al plurale e nella guida di stile, collegamenti nell'app, nella scena e nelle preferenze | `node --test tests/viaggi.test.mjs` | 4 / 4 |
+| Test Node | `node --test tests/*.test.mjs` | 829 / 829 |
+| Pianeta intero e volo: regioni che coprono la sfera, terreno uguale da ogni piano e identico nella zona della base, passaggio di punti e rotte fra piani, un solo sole, regioni selvagge con luoghi propri, modello di volo, rotondità, griglie fino a 8 km, mondo che apre, popola e lascia una regione, diario delle regioni e testi | `node --test tests/volo.test.mjs` | 9 / 9 |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
-| Riferimenti e risorse | `node scripts/check.mjs` | 4279 / 4279 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 334 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4301 / 4301 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 337 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Viaggi in Chromium | 1280 × 800 e 390 × 844: suoni accesi con un clic (contesto audio attivo), salto dalla mappa al sistema 5 con le scie, voce all'arrivo nell'area e in orbita, discesa sul pianeta 25 fermata a 0,62 e velo d'arrivo a 0,55, fondo sonoro della superficie (vento, mare e vita) | nessun errore di pagina; a 390 × 844 la scena conta 36 chiamate di disegno durante il salto e 55 nel sistema, perché scie e velo non ne aggiungono |
+| Volo in Chromium | 1280 × 800 e 390 × 844: VOLA dall'orbita sui pianeti 7 e 30, volo a 1 km, a 40 m e a 3,8 km di quota, passaggio dalla regione della base alla regione z20 del pianeta 7, atterraggio in z20 con 26 gruppi di specie e un nuovo bioma nel diario; sul pianeta 36 PILOTA dalla rampa, atterraggio, nuovo decollo e salita fino all'orbita | nessun errore della pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione aggiunge i viaggi continui fra i livelli, la voce di bordo e i suoni leggeri; è descritta nella sezione «Viaggi fra i livelli, voce di bordo e suoni (1.95.0)» di `docs/GRAPHICS.md`. I contenuti didattici restano quelli della 1.91.0. La prova su un telefono vero, per la resa dei suoni e la fluidità della discesa, resta da fare a mano: il collaudo automatico usa un rendering software e un contesto audio senza altoparlanti.
+La versione rende percorribile tutto il pianeta e pilotabile la nave dell'esploratore; è descritta nella sezione «Il pianeta intero e la nave da pilotare (1.96.0)» di `docs/GRAPHICS.md`. I contenuti didattici restano quelli della 1.91.0. La prova su una scheda grafica vera, per la fluidità del volo e del passaggio fra le regioni, resta da fare a mano: il collaudo automatico usa un rendering software, con fotogrammi da 0,1 a 0,25 secondi.
+
+Collaudo precedente, 1.95.0 (7 dicembre 2026, ramo `feat/navigazione-4-20261207`): 820 test Node, 4279 controlli di riferimenti e risorse, 334 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; viaggi, voce e suoni in Chromium senza errori.
 
 Collaudo precedente, 1.94.0 (6 dicembre 2026, ramo `feat/navigazione-3-20261206`): 816 test Node, 4273 controlli di riferimenti e risorse, 332 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; rotte e taccuino in Chromium senza errori.
 
@@ -25,7 +27,7 @@ Il workflow `.github/workflows/pages.yml` esegue su `main` test, controllo delle
 
 ## Controllo del repository
 
-- `main` ha un solo commit radice. Dei 104 rami presenti su GitHub con quello di questo collaudo, 103 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
+- `main` ha un solo commit radice. Dei 105 rami presenti su GitHub con quello di questo collaudo, 104 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
 - Nessuna pull request o segnalazione aperta.
 - Gli autori dei commit usano indirizzi noreply, di GitHub e di Anthropic.
 - Due esecuzioni fallite nella storia di `main`, entrambe superate dai commit successivi: il primo tentativo di pubblicazione (`bacea5c`, errore in `configure-pages`) e l’unione della pull request #5 (`1d6c911`, verifica del sito pubblicato con un numero di versione fisso, corretta in `b7dc1e8`).
