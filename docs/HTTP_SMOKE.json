@@ -1,6 +1,6 @@
 {
-  "version": "1.94.0",
-  "passed": 332,
+  "version": "1.95.0",
+  "passed": 334,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1701,6 +1701,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "path": "src/navigation/voce.js",
+      "status": 200,
+      "bytes": 2489,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/audio/suoni.js",
+      "status": 200,
+      "bytes": 6885,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "path": "content/ricerca/indice.json",
       "status": 200,
       "bytes": 350573,
@@ -1811,7 +1823,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 329466,
+      "bytes": 339767,
       "type": "text/javascript; charset=utf-8"
     },
     {

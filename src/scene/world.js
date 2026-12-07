@@ -559,6 +559,9 @@ export class World {
             // Wide screens: planet left of the card. Phones: planet in the upper half, card below.
             const framing=phone?[0,-4.6,0]:[Math.cos(angle)*2,0,-Math.sin(angle)*2];
             eye=heroEye.map((v,i)=>body.position[i]+(v+framing[i])*scale);target=body.position.map((v,i)=>v+framing[i]*scale);space='system';
+            // The dive towards the surface (1.95.0): the camera falls towards the planet, faster and faster, until the limb
+            // fills the view; the app then opens the surface behind a veil of the colour of the sky.
+            if(s.diveU>0){const u=s.diveU*s.diveU,out=normal(eye.map((v,i)=>v-body.position[i])),end=body.position.map((v,i)=>v+out[i]*displayRadius(body)*1.18);eye=eye.map((v,i)=>v+(end[i]-v)*u);target=target.map((v,i)=>v+(body.position[i]-v)*Math.min(1,u*1.4));}
         }else if(scene==='surface'){
             // Prototype worlds may ask for their own framing (for example a low camera for the sky).
             // Generated surfaces use a lower camera with the horizon in view; the old surfaces keep theirs.
