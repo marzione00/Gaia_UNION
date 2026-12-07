@@ -29,7 +29,7 @@ import { RARE_KINDS, rareList } from './worlds/wonders.js';
 import { FIND_KINDS, FIND_SCAN } from './worlds/finds.js';
 import { WEATHER_KINDS, strengthWord } from './worlds/weather.js';
 import { axesOf, bearingOf, pointOf, compassMarks, detect, distanceText, SCAN_RANGE, SCAN_COOLDOWN, COMPASS_FIELD } from './worlds/compass.js';
-import { LANDER, LANDER_METRES, BOARD, DESCENT, prepareZone, landingSpot, landerPose, landerState, landerStory, cruiseAt, cruiseSeconds, descentSpeed, landingDrop } from './worlds/lander.js';
+import { LANDER, SHIP_NAME, LANDER_METRES, BOARD, DESCENT, prepareZone, landingSpot, landerPose, landerState, landerStory, cruiseAt, cruiseSeconds, descentSpeed, landingDrop } from './worlds/lander.js';
 import { lifelessReason } from './worlds/species.js';
 import { planetPhysics, physicsRows, physicsText, speciesCount, it as italian } from './worlds/planet-physics.js';
 import { cleanPassages, exploration, linkOpen } from './navigation/passages.js';
@@ -773,7 +773,7 @@ function exploreEntries() {
         // Minor places (1.78.0): veins, caves, meteorites, beacons, abandoned drills, cairns and skeletons.
         ...(s.finds || []).map((x, k) => ({ type: 'find', index: k, id: x.id, data: x, at: [x.x, x.y, x.z] })),
         // The ship of the explorer (1.75.0), with the physics of its descent and take-off.
-        ...(S.lander?.planet === S.selected ? [{ type: 'ship', index: 0, id: 'nave', data: { name: LANDER.name, story: shipStory(S.selected, s.genome.gravity) }, at: [S.lander.x, S.lander.pose.y, S.lander.z] }] : [])];
+        ...(S.lander?.planet === S.selected ? [{ type: 'ship', index: 0, id: 'nave', data: { name: SHIP_NAME, story: shipStory(S.selected, s.genome.gravity) }, at: [S.lander.x, S.lander.pose.y, S.lander.z] }] : [])];
 }
 const shipStories = new Map(), shipStory = (i, g) => shipStories.get(i) || shipStories.set(i, landerStory(i, g)).get(i);
 /** The record of planet `index` as the open zone sees it: in a wild region of the planet (1.96.0) the sites, rare
@@ -1589,7 +1589,7 @@ function leaveShip(L) {
     if (!travelTo(A, out[0], out[1], env, 0)) travelTo(A, e[0], e[2], env, 0);
     A.h = A.cam = Math.atan2(-(L.z - A.z), L.x - A.x);
     S.exploreFocus = [A.x, A.z]; S.chaseYaw = S.yaw; S.exploreGoal = null;
-    say(`${LANDER.name} a terra: l’esploratore scende dalla rampa.`);
+    say(`${SHIP_NAME} a terra: l’esploratore scende dalla rampa.`);
 }
 /** The explorer boards the ship, which takes off for the orbit (then 'orbit') or for the pose `dest` (then 'hop'). */
 function board(then, dest = null) {
@@ -1605,7 +1605,7 @@ const shipGap = () => { const A = S.avatar, L = S.lander; return A && !A.aboard 
 function shipAction() {
     const A = S.avatar, L = S.lander, gap = shipGap(), env = W.explorerEnv?.(); if (!A || !L || A.aboard || !env) return;
     if (L.phase !== 'parked') { say('La nave sta ancora atterrando.'); return; }
-    if (gap < BOARD) { board('orbit'); say(`Decollo: i motori danno una spinta doppia del peso e ${LANDER.name} sale verso l’orbita.`); return; }
+    if (gap < BOARD) { board('orbit'); say(`Decollo: i motori danno una spinta doppia del peso e la ${SHIP_NAME} sale verso l’orbita.`); return; }
     if (travelTo(A, L.pose.end[0], L.pose.end[2], env, 3)) { S.exploreGoal = null; S.chaseYaw = S.yaw; say('Di ritorno alla nave.'); }
 }
 const shipLabel = () => { const g = shipGap(); return g !== null && g < BOARD ? 'DECOLLA' : 'NAVE'; };
@@ -1622,7 +1622,7 @@ function startFlight(L) {
     F.vy = st.speed / METRE; F.throttle = .35;
     Object.assign(L, { phase: 'pilot', cam: true, then: null, region: S.region || 'base' });
     S.flight = { F, focus: [F.x, F.z], over: st.height, leaving: false, next: null, wantLand: false };
-    say(`${LANDER.name} ai comandi: trascina sulla vista per virare e salire, W e S regolano la manetta.`);
+    say(`${SHIP_NAME} ai tuoi comandi: trascina sulla vista per virare e salire, W e S regolano la manetta.`);
 }
 /** The ship over the base, 1 km high and 1,5 km away, facing the stations, for the flight from the orbit. */
 function flightFromOrbit(s) {
@@ -1630,7 +1630,7 @@ function flightFromOrbit(s) {
     const F = newFlight(x, y, z, h); F.speed = 120; F.throttle = .55;
     if (S.avatar) Object.assign(S.avatar, { aboard: true, x, z, speed: 0, vy: 0 });
     S.flight = { F, focus: [x, z], over: 640, leaving: false, next: null, wantLand: false };
-    say(`${LANDER.name} in volo sopra la base: trascina sulla vista per virare e salire, W e S regolano la manetta.`);
+    say(`${SHIP_NAME} in volo sopra la base: trascina sulla vista per virare e salire, W e S regolano la manetta.`);
     return { planet: S.selected, x, z, h, pose: { y, drop: [0, 0, 0, 0], end: [x, y, z], ok: true }, phase: 'pilot', t0: Date.now(), then: null, cam: true, region: 'base' };
 }
 /** One frame of the flight: the controls (keys, the pointer dragged on the view, the stick on touch screens and the
@@ -1650,7 +1650,7 @@ function flightTick(L, s) {
     if (FL.leaving && (ev.includes('tetto') || F.y >= CEILING - 2)) { leaveForOrbit(); return; }
     if (ev.includes('terreno') && Date.now() - (FL.scraped || 0) > 5000) { FL.scraped = Date.now(); say('La nave sfiora il terreno: tira su il muso.'); }
     const ground = Math.max(s.heightAt(F.x, F.z), s.seaY ?? -99), v = F.speed * METRE, hover = F.speed < FLY.slow;
-    S.landerPose = { planet: L.planet, flight: true, x: F.x, y: F.y, z: F.z, h: F.h, pitch: F.pitch, roll: F.roll, legs: 0, ramp: 0, open: 0, thrust: hover ? 1 : .45 + .4 * F.throttle + (F.boost ? .5 : 0), dust: Math.max(0, 1 - (F.y - ground) / 26), dustAt: [F.x, ground, F.z], drop: [0, 0, 0, 0], height: F.y - ground, speed: hover ? F.vy * METRE : Math.sin(F.pitch) * v, run: Math.cos(F.pitch) * v };
+    S.landerPose = { planet: L.planet, flight: true, x: F.x, y: F.y, z: F.z, h: F.h, pitch: F.pitch, roll: F.roll, legs: 0, ramp: 0, open: 0, thrust: hover ? 1 : Math.max(0, .9 - F.speed / 60), exhaust: hover ? 0 : 3 + 9 * F.throttle + (F.boost ? 10 : 0), dust: Math.max(0, 1 - (F.y - ground) / 26), dustAt: [F.x, ground, F.z], drop: [0, 0, 0, 0], height: F.y - ground, speed: hover ? F.vy * METRE : Math.sin(F.pitch) * v, run: Math.cos(F.pitch) * v };
     Object.assign(L, { x: F.x, z: F.z, h: F.h }); L.pose = { ...L.pose, y: F.y, end: [F.x, F.y, F.z] };
     if (S.avatar) Object.assign(S.avatar, { x: F.x, z: F.z, aboard: true });
     const over = F.y - ground, k = bendStrength(over), far = (S.chaseFar ? 1.8 : 1) * (1 + .7 * k), view = chaseView(F, 70 * far, 18 * far, (dipOf(over, GLOBE_RADIUS) + .05) * .85 * k);
@@ -1712,7 +1712,7 @@ function flyFromOrbit() { S.pendingFlight = S.selected; S.region = 'base'; S.lan
 function pilotAction() {
     const A = S.avatar, L = S.lander, gap = shipGap(), env = W.explorerEnv?.(); if (!A || !L || A.aboard || !env) return;
     if (L.phase !== 'parked') { say('La nave sta ancora atterrando.'); return; }
-    if (gap < BOARD) { board('pilot'); say(`Decollo: ${LANDER.name} sale e passa ai tuoi comandi.`); return; }
+    if (gap < BOARD) { board('pilot'); say(`Decollo: la ${SHIP_NAME} sale e passa ai tuoi comandi.`); return; }
     if (travelTo(A, L.pose.end[0], L.pose.end[2], env, 3)) { S.exploreGoal = null; S.chaseYaw = S.yaw; say('Di ritorno alla nave: premi di nuovo PILOTA per decollare.'); }
 }
 /** Lines of the panel of the flight: speed, height, heading and the region below, the throttle, the base. */
@@ -1723,7 +1723,7 @@ function pilotLines(mobile) {
     const biome = s.field?.biomeAt?.(F.x, F.z)?.name || '', g = s.genome.gravity.toFixed(2).replace('.', ',');
     const state = F.boost ? 'postbruciatore' : F.speed < FLY.slow ? 'in volo stazionario' : `manetta ${Math.round(F.throttle * 100)} %`;
     return {
-        tag: `${LANDER.name} · ${S.flight.leaving ? 'verso l’orbita' : 'in volo'}${biome && !mobile ? ' · ' + biome : ''}`,
+        tag: `${SHIP_NAME} · ${S.flight.leaving ? 'verso l’orbita' : 'in volo'}${biome && !mobile ? ' · ' + biome : ''}`,
         speed: `${one(v)} m/s (${one(v * 3.6)} km/h) · quota ${one(over)} m · rotta ${Math.round(deg)}° ${pointOf(deg)}`,
         state: `${state[0].toUpperCase() + state.slice(1)} · gravità ${g} g · base a ${km} km`,
         warn: F.warn ? 'Terreno davanti: tira su il muso o rallenta.' : F.high ? 'Quota massima vicina: per salire oltre usa ORBITA.' : S.flight.wantLand ? 'Preparo la zona di atterraggio.' : ''
@@ -1813,7 +1813,7 @@ function openZoneMap() { S.zoneMap = { pick: null, spot: null, dest: null, note:
 /** The places known on the open surface, for the map and the quick travel (1.76.0, src/worlds/travel.js). */
 const placesKnown = () => {
     const s = W.surface, L = S.lander; if (!s) return [];
-    const known = knownPlaces(s, exploreRecord(S.selected), L?.planet === S.selected && L.phase === 'parked' ? { name: LANDER.name, x: L.pose.end[0], z: L.pose.end[2] } : null).filter(p => !s.region || p.id !== 'base');
+    const known = knownPlaces(s, exploreRecord(S.selected), L?.planet === S.selected && L.phase === 'parked' ? { name: SHIP_NAME, x: L.pose.end[0], z: L.pose.end[2] } : null).filter(p => !s.region || p.id !== 'base');
     // The places of the teaching modules (1.91.0): on the map and in its list even before they are discovered.
     for (const g of S.moduleSignals || []) {
         const p = known.find(q => q.id === (g.type === 'base' ? 'base' : g.id)); if (p) { p.modulo = g; continue; }
@@ -1958,7 +1958,7 @@ function flightHUD(mobile, tint) {
     const P = S.landerPose, L = S.lander; if (!P || !L) return;
     const w = R.w, x = mobile ? 18 : 35, y = mobile ? 196 : R.h - 262, pw = mobile ? w - 36 : Math.min(500, w - 35 - 353 - 24), one = v => (Math.abs(v) < 9.95 ? v.toFixed(1) : v.toFixed(0)).replace('.', ','), m = v => Math.round(v / METRE);
     const phase = L.phase === 'ascent' ? (L.then === 'orbit' && !mobile ? 'Decollo verso l’orbita' : 'Decollo') : L.phase === 'cruise' ? (mobile ? 'Volo' : 'Volo verso il punto scelto') : 'Discesa', g = W.surface.genome.gravity;
-    U.panel(x, y, pw, mobile ? 80 : 112, tint, .86); U.tag(LANDER.name + ' · ' + phase, x + 18, y + 16, C.lime);
+    U.panel(x, y, pw, mobile ? 80 : 112, tint, .86); U.tag(SHIP_NAME + ' · ' + phase, x + 18, y + 16, C.lime);
     wrapClipText(mobile ? `Quota ${m(P.height)} m · ${one(P.speed / METRE)} m/s in verticale${P.run ? `, ${one(P.run / METRE)} in avanti` : ''}` : `Quota ${m(P.height)} m · velocità verticale ${one(P.speed / METRE)} m/s${P.run ? ` · in avanti ${one(P.run / METRE)} m/s` : ''}`, x + 18, y + 38, pw - 36, 'micro', C.pale, 1);
     wrapClipText(P.thrust > 0 ? (mobile ? `Spinta ${one(P.thrust)} pesi${P.left ? ` · mancano ${distanceText(P.left)}` : ''}` : `Spinta ${one(P.thrust)} volte il peso, gravità ${g.toFixed(2).replace('.', ',')} g${P.left ? ` · mancano ${distanceText(P.left)}` : ''}`) : 'Motori spenti', x + 18, y + 58, pw - 36, 'micro', C.muted, 1);
     if (!mobile) wrapClipText(L.phase === 'descent' ? 'Frenata uniforme: la spinta supera il peso finché la nave si ferma a terra.' : L.phase === 'cruise' ? 'In volo i motori reggono il peso e spingono la nave in avanti.' : 'Con una spinta doppia del peso la nave sale con accelerazione g.', x + 18, y + 80, pw - 36, 'micro', C.muted, 1);
@@ -2577,7 +2577,7 @@ function exploreLog() {
         // The weather met (1.79.0), in the order of the kinds.
         const seenSky = Object.keys(WEATHER_KINDS).filter(k => rec.e?.includes(k)).map(k => WEATHER_KINDS[k].label), sky = seenSky.length ? 'Meteo osservato: ' + seenSky.join(', ') + '.' : '';
         // The landings of the ship (1.75.0).
-        const flights = rec.t ? `Atterraggi della ${LANDER.name}: ${rec.t}.` : '';
+        const flights = rec.t ? `Atterraggi della ${SHIP_NAME}: ${rec.t}.` : '';
         rows.push([m.title.toUpperCase() + ' (' + areaOf(i).name + ').', sp.length ? 'Specie: ' + sp.join(', ') + '.' : '', pl.length ? 'Luoghi: ' + pl.join(', ') + '.' : '', seen, wonders, minor, sky, measured.length ? 'Misure: ' + measured.join(', ') + '.' : '', trip, flights, biomes, lovelock].filter(Boolean).join(' '));
     }
     const total = species.reduce((n, x) => n + x.length, 0) + endemics.reduce((n, x) => n + x.length, 0), totalPlaces = places.reduce((n, x) => n + x.length, 0);

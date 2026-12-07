@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import { planetSurface } from '../src/worlds/surface.js';
 import { siteList, clearingOf } from '../src/worlds/sites.js';
 import { rareList } from '../src/worlds/wonders.js';
-import { LANDER, LANDER_METRES, LENGTH, LEG, RAMP, DROP, DESCENT, ASCENT, RAMP_SECONDS, BOARD, PAD_R, PAD_BLEND, HOP_CLIMB, landerMeshes, landerLegs, feetOf, toWorld, landerPose, landingSpot, padOf, padRelief, joinRelief, prepareZone, padMesh, landerState, cruiseSeconds, cruiseAt, descentSpeed, landerBlocks, landerMatrix, landerStory } from '../src/worlds/lander.js';
+import { LANDER, SHIP_NAME, LANDER_METRES, LENGTH, LEG, RAMP, DROP, DESCENT, ASCENT, RAMP_SECONDS, BOARD, PAD_R, PAD_BLEND, HOP_CLIMB, landerMeshes, landerLegs, feetOf, toWorld, landerPose, landingSpot, padOf, padRelief, joinRelief, prepareZone, padMesh, landerState, cruiseSeconds, cruiseAt, descentSpeed, landerBlocks, landerMatrix, landerStory } from '../src/worlds/lander.js';
 import { CATALOG } from '../src/craft/catalog.js';
 import { EDGE, METRE } from '../src/worlds/explorer.js';
 import { CORE } from '../src/worlds/field.js';
@@ -25,7 +25,7 @@ test('nave: la navetta del catalogo alla sua lunghezza, con gambe, rampa e getti
  const [lo,hi]=box(M.hulls[0]);assert.ok(Math.abs(hi[2]-lo[2]-LENGTH)<1e-3&&Math.abs(hi[2]+lo[2])<1e-3,JSON.stringify([lo,hi]));assert.ok(Math.abs(lo[1]-LEG)<.3,lo[1]);
  assert.ok(M.half>4&&M.half<16&&M.height>4&&M.height<20,M.half+' '+M.height);
  // Legs hang from the underside, on both sides, at bow and stern; the hinge of the ramp is under the hull.
- assert.equal(M.tops.length,4);for(const t of M.tops){assert.ok(t[1]>LEG&&t[1]<LEG+2.6,t);assert.ok(Math.abs(Math.abs(t[0])-M.legX)<1e-9&&M.legX>=2,t);}
+ assert.equal(M.tops.length,4);for(const t of M.tops){assert.ok(t[1]>LEG&&t[1]<LEG+2.6,t);assert.ok(Math.abs(Math.abs(t[0])-(t[2]>0?M.legXf:M.legX))<1e-9&&M.legX>=2&&M.legXf>=1.5,t);}
  assert.ok(M.hinge[1]>LEG-.2&&M.hinge[1]<LEG+1.5&&M.hinge[2]<0&&M.hinge[2]-RAMP>-LENGTH/2,M.hinge);
  for(const [m,name] of [[M.ramp,'rampa'],[M.plume,'getti'],[M.flame,'fiamme'],[padMesh(),'piazzola']])valid(m,name);
  const [rl,rh]=box(M.ramp);assert.ok(rl[2]>=-RAMP-.2&&rh[2]<=.2&&rh[1]<1.2,'rampa');
@@ -104,7 +104,7 @@ test('nave: scheda con la fisica, diario e salvataggio',()=>{
  const P=planetPhysics();
  for(const i of [0,7,38,77,124]){const t=landerStory(i,P[i].gravity);assert.equal(t.length,5);
   for(const x of t){assert.ok(x.length>40&&/[.]$/.test(x),x);for(const r of STYLE)assert.ok(!r.test(x),x+' '+r);assert.ok(!/undefined|NaN|Infinity/.test(x),x);}
-  assert.ok(t[0].startsWith(LANDER.name+', lunga 50 m'));
+  assert.ok(t[0].startsWith(SHIP_NAME+', lunga 50 m'));
   assert.ok(t[1].includes((P[i].escape/Math.SQRT2).toFixed(1).replace('.',',')+' km/s'),t[1]);
   assert.ok(t[2].includes(P[i].pressure>=.1?'L’atmosfera':'Luna'),t[2]);
   const g=P[i].gravity*G,a=2*670/100;assert.ok(t[3].includes('13,4 m/s²')&&t[3].includes(((a+g)/g).toFixed(2).replace('.',',')+' volte il peso'),t[3]);
@@ -123,10 +123,11 @@ test('nave nel mondo: modelli, gambe sul terreno, ostacoli, camera dei voli e ap
  assert.ok(R.meshes.has('lander-legs'));assert.equal(w.legKey,P.drop.map(v=>v.toFixed(2)).join(','));
  // The legs stop the explorer; the end of the ramp stays free; the ship can be picked and has a label.
  const env=w.explorerEnv(),[bx,bz]=landerBlocks(P)[0];assert.ok(env.blocked(bx,bz));assert.ok(!env.blocked(P.end[0],P.end[2]));
- assert.deepEqual(w.nearest([P.x,P.y,P.z]),{type:'ship',index:0});assert.ok(w.projections.some(p=>p.type==='ship'&&p.name===LANDER.name));
+ assert.deepEqual(w.nearest([P.x,P.y,P.z]),{type:'ship',index:0});assert.ok(w.projections.some(p=>p.type==='ship'&&p.name===SHIP_NAME));
  // In flight: the plumes, the hot cores and the dust are three more draws, the legs fold away.
  assert.deepEqual(frame(pose({y:P.y+5,height:5,legs:.9,open:0,thrust:1.5,dust:.8})),['lander-dust','lander-flame','lander-hull-0','lander-legs','lander-pad','lander-plume','lander-ramp']);assert.ok(R.instanceSets.has('lander-dust'));
- assert.deepEqual(frame(pose({y:P.y+200,height:200,legs:0,open:0,thrust:1.05,dust:0})),['lander-flame','lander-hull-0','lander-pad','lander-plume','lander-ramp']);assert.equal(w.shipBlocks,null);
+ // Since 1.96.0 the ramp of the Rondine lies inside the hull while the legs are folded and the hatch is shut.
+ assert.deepEqual(frame(pose({y:P.y+200,height:200,legs:0,open:0,thrust:1.05,dust:0})),['lander-flame','lander-hull-0','lander-pad','lander-plume']);assert.equal(w.shipBlocks,null);
  // Another planet's ship is not drawn; far from the camera the hull has its light model.
  assert.deepEqual(frame(pose({planet:i+1})),['lander-pad']);
  drawn.length=0;st.landerPose=pose();w.eye=[P.x+900,P.y+40,P.z];w.drawLander(st,[0,1,0],[1,1,1]);assert.ok(drawn.includes('lander-hull-1')&&!drawn.includes('lander-hull-0')&&!drawn.includes('lander-ramp'),drawn.join());

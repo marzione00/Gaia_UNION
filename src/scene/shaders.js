@@ -129,6 +129,12 @@ void main(){
   if(kind<1.5){float near=1.-smoothstep(60.,240.,length(uEye-vWorld)),grain=fbm(vWorld*.7);base*=mix(1.,.5+grain*1.0,near);base*=mix(vec3(.92,.94,.79),mix(vec3(.72,.80,.64),vec3(1.12,1.08,.93),smoothstep(.34,.63,fbm(vWorld*2.5))),near);vec3 dp1=dFdx(vWorld),dp2=dFdy(vWorld),r1=cross(dp2,n),r2=cross(n,dp1);float det=dot(dp1,r1),h=noise3(vWorld*4.)*.013*near;n=normalize(n-sign(det)*(dFdx(h)*r1+dFdy(h)*r2)/max(abs(det),.00001));}
   if(kind>1.5&&kind<2.5){float a=vWorld.x*2.3+vWorld.z*1.45+uTime*.48,b=vWorld.z*3.6-vWorld.x*.7-uTime*.32;n=normalize(n+vec3(cos(a)*.036+cos(b*1.8)*.012,0,sin(b)*.037+sin(a*2.1)*.014));base=vec3(.008,.046,.065);rough=.16;metal=.05;}
   c=shade(base,n,l,v,metal,rough,shadow(normalize(vNormal),l))*uLightColor;
+  // Paint (kind 5) and glass (kind 6) of the ship of the explorer (1.96.0): a clear coat that reflects the sky
+  // above the horizon and the ground below it, stronger at grazing angles, and a sharp highlight of the sun.
+  if(kind>4.5){vec3 r=reflect(-v,n);vec3 env=r.y>0.?mix(uFogColor*1.1,uFogColor*.45+vec3(.015,.03,.06),smoothstep(0.,.75,r.y)):mix(uFogColor*.5,vec3(.035,.032,.03),smoothstep(0.,.5,-r.y));
+   float fr=.04+.96*pow(1.-max(dot(n,v),0.),5.),glass=kind>5.5?1.:0.,sh=shadow(normalize(vNormal),l);
+   c=c*(1.-.55*glass)+env*mix(.22+.78*fr,.18+.82*fr,glass)*mix(.55+.45*metal,1.,glass);
+   vec3 hh=normalize(l+v);c+=uLightColor*pow(max(dot(n,hh),0.),mix(180.,900.,glass))*(.9+1.5*glass)*sh*step(0.,dot(n,l));}
   if(kind>1.5&&kind<2.5){float fres=pow(1.-max(0.,dot(n,v)),5.);c+=vec3(.2,.33,.38)*(.12+fres*.65);c+=pow(max(dot(reflect(-l,n),v),0.),120.)*vec3(2.1,1.8,1.4);}
   c+=base*max(vPBR.z,uEmission)*1.4;
   if(kind>2.5&&kind<3.5)c+=base*max(0.,dot(-n,l))*.8;

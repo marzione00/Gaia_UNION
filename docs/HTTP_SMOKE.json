@@ -1,6 +1,6 @@
 {
   "version": "1.96.0",
-  "passed": 337,
+  "passed": 338,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1731,6 +1731,12 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "path": "src/craft/rondine.js",
+      "status": 200,
+      "bytes": 27250,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "path": "content/ricerca/indice.json",
       "status": 200,
       "bytes": 350573,
@@ -1841,7 +1847,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 363641,
+      "bytes": 363693,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1871,7 +1877,7 @@
     {
       "path": "src/scene/shaders.js",
       "status": 200,
-      "bytes": 19949,
+      "bytes": 20673,
       "type": "text/javascript; charset=utf-8"
     },
     {

@@ -4,14 +4,15 @@ Eseguito il 7 dicembre 2026 sul ramo `feat/volo-1-20261207`, costruito sopra `ma
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 829 / 829 |
+| Test Node | `node --test tests/*.test.mjs` | 831 / 831 |
 | Pianeta intero e volo: regioni che coprono la sfera, terreno uguale da ogni piano e identico nella zona della base, passaggio di punti e rotte fra piani, un solo sole, regioni selvagge con luoghi propri, modello di volo, rotondità, griglie fino a 8 km, mondo che apre, popola e lascia una regione, diario delle regioni e testi | `node --test tests/volo.test.mjs` | 9 / 9 |
+| Nave Rondine: scafo di 50 m a facce piane, simmetrico, con le normali coerenti con i triangoli, due livelli di dettaglio, cuciture che emettono luce, ugelli, getti e riflessi della vernice e del vetro | `node --test tests/rondine.test.mjs` | 2 / 2 |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
-| Riferimenti e risorse | `node scripts/check.mjs` | 4301 / 4301 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 337 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4304 / 4304 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 338 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Volo in Chromium | 1280 × 800 e 390 × 844: VOLA dall'orbita sui pianeti 7 e 30, volo a 1 km, a 40 m e a 3,8 km di quota, passaggio dalla regione della base alla regione z20 del pianeta 7, atterraggio in z20 con 26 gruppi di specie e un nuovo bioma nel diario; sul pianeta 36 PILOTA dalla rampa, atterraggio, nuovo decollo e salita fino all'orbita | nessun errore della pagina |
+| Volo in Chromium | 1280 × 800 e 390 × 844: VOLA dall'orbita sui pianeti 7 e 30, volo a 1 km, a 40 m e a 3,8 km di quota, passaggio dalla regione della base alla regione z20 del pianeta 7, atterraggio in z20 con 26 gruppi di specie e un nuovo bioma nel diario; sul pianeta 36 PILOTA dalla rampa, atterraggio, nuovo decollo e salita fino all'orbita; la Rondine in volo sui pianeti 7 e 30 da sei punti di vista e posata sul pianeta 36 | nessun errore della pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 

@@ -39,7 +39,7 @@ import { siteModel } from '../worlds/sites.js';
 import { rareModel } from '../worlds/wonders.js';
 import { findModel } from '../worlds/finds.js';
 import { ZoneFactory } from '../worlds/zone-factory.js';
-import { prepareZone, adoptZone, landerMeshes, landerLegs, landerMatrix, landerBlocks, padMesh, LEG, LENGTH, RAMP, LANDER } from '../worlds/lander.js';
+import { prepareZone, adoptZone, landerMeshes, landerLegs, landerMatrix, landerBlocks, padMesh, LEG, LENGTH, RAMP, LANDER, SHIP_NAME } from '../worlds/lander.js';
 import { SCAN_RANGE, axesOf, pointOf } from '../worlds/compass.js';
 import { climateOf, weatherAt, WEATHER_KINDS, EARTH as EARTH_AIR } from '../worlds/weather.js';
 import { bodyMesh } from '../worlds/bodyplan.js';
@@ -398,7 +398,7 @@ export class World {
                 const J = jetMeshes(em); R.makeMesh('jet-flame', J.flame); R.makeMesh('jet-plume', J.plume); this.jetAt = J.at;
                 R.makeMesh('planet-rover', made.get('planet-rover') || roverMesh(archPalette(s.genome, typ0), typ0, 0));
                 // The ship of the explorer and the pad of the base (1.75.0); the legs follow the ground of each landing.
-                if (!this.landerReady) { const L = landerMeshes(); L.hulls.forEach((m, l) => R.makeMesh('lander-hull-' + l, m)); R.makeMesh('lander-ramp', L.ramp); R.makeMesh('lander-plume', L.plume); R.makeMesh('lander-flame', L.flame); R.makeMesh('lander-pad', padMesh()); this.landerReady = true; }
+                if (!this.landerReady) { const L = landerMeshes(); L.hulls.forEach((m, l) => R.makeMesh('lander-hull-' + l, m)); R.makeMesh('lander-ramp', L.ramp); R.makeMesh('lander-plume', L.plume); R.makeMesh('lander-flame', L.flame); R.makeMesh('lander-exhaust', L.exhaust); R.makeMesh('lander-pad', padMesh()); this.landerReady = true; }
                 this.legKey = null; this.dustKey = null; R.deleteInstances?.('lander-dust');
                 R.deleteInstances?.('planet-geyser');
                 const geyser = s.places.find(p => p.event === 'eruzione di geyser');
@@ -1512,8 +1512,11 @@ export class World {
         R.drawMesh('lander-hull-'+(d<320?0:1),this.vp,m,draw);
         const key=P.drop.map(v=>v.toFixed(2)).join(',');if(key!==this.legKey){R.deleteMesh?.('lander-legs');R.makeMesh('lander-legs',landerLegs(P.drop));this.legKey=key;}
         if(P.legs>.02)R.drawMesh('lander-legs',this.vp,landerMatrix(P.x,P.y+(1-P.legs)*4.6,P.z,P.h),draw);
-        if(d<700)R.drawMesh('lander-ramp',this.vp,P.flight?flightMatrix(P,L.hinge):landerMatrix(P.x,P.y,P.z,P.h,L.hinge,P.ramp*P.open),draw);
+        // In flight the hatch is shut and the ramp lies inside the hull (1.96.0).
+        if(d<700&&!P.flight&&(P.open>.01||P.legs>.5))R.drawMesh('lander-ramp',this.vp,landerMatrix(P.x,P.y,P.z,P.h,L.hinge,P.ramp*P.open),draw);
         if(P.thrust>0){R.drawMesh('lander-flame',this.vp,m,{eye:this.eye,light,lightColor,material:10});R.drawMesh('lander-plume',this.vp,m,{eye:this.eye,material:17,blend:true,opacity:Math.min(.95,.5+.2*P.thrust)});}
+        // The two engines in flight (1.96.0): the exhaust stretches with the throttle and the afterburner.
+        if(P.flight&&P.exhaust>0&&R.meshes.has('lander-exhaust'))for(const q of L.nozzles){const M=flightMatrix(P,q);for(const k of [8,9,10])M[k]*=P.exhaust;R.drawMesh('lander-exhaust',this.vp,M,{eye:this.eye,material:17,blend:true,opacity:Math.min(.95,.45+.06*P.exhaust)});}
         if(P.dust>.01&&P.dustAt){const k=P.dustAt.map(v=>v.toFixed(1)).join(',');
             if(k!==this.dustKey&&R.makeInstances){R.deleteInstances?.('lander-dust');const r=random(Math.round(P.dustAt[0]*7+P.dustAt[2]*13)),c=S0.genome.palette.rock,items=[];
                 for(let j=0;j<44;j++){const a=r()*Math.PI*2,q=5+r()*13,x=P.dustAt[0]+Math.cos(a)*q,z=P.dustAt[2]+Math.sin(a)*q;items.push({x,y:S0.heightAt(x,z)+.3,z,s:2.2+r()*2.4,r:c[0]*.7+.25,g:c[1]*.7+.23,b:c[2]*.7+.2,h:r()*6.283});}
@@ -1521,7 +1524,7 @@ export class World {
             R.drawMesh('lowSphere',this.vp,transform(),{eye:this.eye,light,material:19,instances:'lander-dust',instanceMode:2,motion:[.22,7,3,0],opacity:Math.min(.6,.6*P.dust)});}
         // The legs stop the explorer while the ship stands on the ground.
         if(P.height<.05)this.shipBlocks=landerBlocks(P);
-        this.projections.push({type:'ship',index:0,...xyToObj(this.proj([P.x,P.y+L.height*.8,P.z])),r:24,name:LANDER.name});
+        this.projections.push({type:'ship',index:0,...xyToObj(this.proj([P.x,P.y+L.height*.8,P.z])),r:24,name:SHIP_NAME});
     }
     /** Ground of the explorer (1.68.0, src/worlds/explorer.js): the relief, the sea, the buildings (the streets
      * are free) and the stations of the landing site, and the gravity of the planet. */
