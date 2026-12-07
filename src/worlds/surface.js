@@ -4,8 +4,9 @@
  * orbit around its landing site (src/worlds/field.js), with rings of coarser terrain up to the horizon. */
 import { planetCards, STARS, starTypes } from './genome.js';
 import { colorAt } from './terrain.js';
-import { surfaceField, stitch, CORE, RINGS } from './field.js';
-import { LANDING_SITES } from './landing-sites.js';
+import { stitch, CORE, RINGS, ANGLE } from './field.js';
+import { frameField, regionOf, regionDay, offPlane, reachEdge } from './globe.js';
+import { sunAt } from './ecosystem.js';
 import { seededRandom } from '../scene/systems.js';
 import { allSpecies, allEndemics, populate } from './species.js';
 import { placeList, locatePlaces } from './places.js';
@@ -27,7 +28,9 @@ const norm = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l); }
  * heavy part, the grids, the stations, the places, the settlements, the mesh and the cells, may come already made
  * by the worker of the zone (`pre`, src/worlds/zone-jobs.js): the result is the same, without the wait. */
 export function planetSurface(index, n = GRID, pre = null) {
-    const g = planetGenomes()[index], F = surfaceField(g, LANDING_SITES[index]), r = seededRandom(g.terrain.seed ^ 0x5EA);
+    // Since 1.96.0 the field is that of the region of the base on the whole planet (src/worlds/globe.js): the same as
+    // before over the zone of the base, joined beyond it to the ground of the regions around.
+    const g = planetGenomes()[index], F = frameField(index, 'base'), r = seededRandom(g.terrain.seed ^ 0x5EA);
     const cell = EXTENT / (n - 1), X = i => -EXTENT / 2 + i * cell, Y = pre?.Y || new Float32Array(n * n), E = pre?.E || new Float32Array(n * n), lavaGrid = g.terrain.style === 'colate' ? pre?.lava || new Float32Array(n * n) : null;
     if (!pre) for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = j * n + i, e = F.E(X(i), X(j)); E[k] = e; Y[k] = (e - F.sea) * F.S; if (lavaGrid) lavaGrid[k] = F.lava(X(i), X(j)); }
     const seaY = F.sea >= 0 ? 0 : null;
@@ -53,7 +56,8 @@ export function planetSurface(index, n = GRID, pre = null) {
     const sunAz = r() * Math.PI * 2, sunEl = .45 + r() * .45, light = norm([Math.cos(sunAz) * Math.cos(sunEl), Math.sin(sunEl), Math.sin(sunAz) * Math.cos(sunEl)]);
     const density = g.atmosphere.density, horizon = density > .04 ? g.atmosphere.sky : [.035, .035, .04], top = density > .04 ? mix([.004, .006, .012], g.atmosphere.sky.map(c => c * .45), Math.min(1, density * 1.4)) : [.002, .002, .004];
     const out = {
-        key: 'planet-' + index, index, genome: g, n, cell, heights: Y, fieldGrid: E, lavaGrid, heightAt, lavaAt, seaY, stations, mesh: null, field: F, site: F.site,
+        // Since 1.96.0 the explorer and the ship reach every point of the region of the base (edge).
+        key: 'planet-' + index, index, edge: reachEdge(regionOf(index, 'base')), genome: g, n, cell, heights: Y, fieldGrid: E, lavaGrid, heightAt, lavaAt, seaY, stations, mesh: null, field: F, site: F.site,
         grid: { radius: 2, cells: [] }, water: g.palette.water, light: { direction: light, color: g.star.light },
         fog: { color: horizon, density: .0004 + .0016 * density }, sky: { top, horizon, sun: g.star.light, stars: Math.max(0, 1 - density * 3) },
         // Moons sit right of the screen title, from the centre of the view to its right edge.
@@ -83,9 +87,36 @@ export function planetSurface(index, n = GRID, pre = null) {
     out.mesh = { v, i: idx, stride: 16 };
     return out;
 }
+/** Surface of the wild region `id` of planet `index` (1.96.0, src/worlds/globe.js), where the ship of the explorer
+ * flies and lands: the ground of the whole planet on the plane of the region, with the light, sky, fog and moons of
+ * the planet, and the sun of the day of the base seen from there (regionDay). It has no stations, no settlements and
+ * no places of the base; its sites, rare places, minor places and species come with their own seed (s.seed), and
+ * the distances from the base are measured on the sphere (fromBase). */
+export function regionSurface(index, id) {
+    const g = planetGenomes()[index], R = regionOf(index, id);
+    if (!R || id === 'base') return planetSurface(index);
+    const F = frameField(index, id), r = seededRandom(g.terrain.seed ^ 0x5EA), base = regionOf(index, 'base');
+    r(); r();
+    const seaY = F.sea >= 0 ? 0 : null, D = regionDay(index, id), light = sunAt(D, 0).dir;
+    const relief = { at: null }, heightAt = (x, z) => { const y = F.Y(x, z); return relief.at ? y + relief.at(x, z, y) : y; };
+    const lavaAt = g.terrain.style === 'colate' ? (x, z) => F.lava(x, z) : null;
+    const density = g.atmosphere.density, horizon = density > .04 ? g.atmosphere.sky : [.035, .035, .04], top = density > .04 ? mix([.004, .006, .012], g.atmosphere.sky.map(c => c * .45), Math.min(1, density * 1.4)) : [.002, .002, .004];
+    const fromBase = (x, z) => { const p = offPlane(R, x, z); return Math.acos(Math.max(-1, Math.min(1, p[0] * base.dir[0] + p[1] * base.dir[1] + p[2] * base.dir[2]))) / ANGLE; };
+    const out = {
+        key: 'planet-' + index + ':' + id, index, region: id, seed: R.seed, edge: reachEdge(R), pad: null, genome: g, n: 0, cell: 0, heights: null, fieldGrid: null, lavaGrid: null, heightAt, lavaAt, seaY, stations: [], mesh: null, field: F, site: F.site,
+        grid: { radius: 2, cells: [] }, water: g.palette.water, light: { direction: light, color: g.star.light }, dayModel: D, fromBase,
+        fog: { color: horizon, density: .0004 + .0016 * density }, sky: { top, horizon, sun: g.star.light, stars: Math.max(0, 1 - density * 3) },
+        moons: Array.from({ length: g.satellites.moons }, (_, k) => ({ azimuth: .1 + k * .14 + r() * .05, elevation: .06 + r() * .08, size: 4 + r() * 6 })),
+        vegetation: ['terrestrial', 'oceanic', 'volcanic'].includes(g.family) ? Math.min(1, density * 1.6) * (g.family === 'volcanic' ? .25 : 1) : 0,
+        species: planetSpecies()[index], endemics: planetEndemics()[index], places: [], settlements: [], clear: clearance([]),
+        reliefAt: null, setRelief(f) { relief.at = f; this.reliefAt = f; }
+    };
+    for (let z = -50; z <= 50; z += 2) for (let x = -50; x <= 50; x += 2) { const y = heightAt(x, z); out.grid.cells.push({ x, z, groundY: y, wet: seaY !== null && y <= seaY + .05, veg: 0 }); }
+    return out;
+}
 /** Instances of the species (src/worlds/species.js) and of the rocks for the surface, deterministic. */
 export function surfaceScatter(s) {
-    const g = s.genome, r = seededRandom(g.terrain.seed ^ 0xF10), rocks = [], near = (x, z) => s.stations.some(st => Math.hypot(st.position[0] - x, st.position[2] - z) < 6);
+    const g = s.genome, r = seededRandom((s.seed ?? g.terrain.seed) ^ 0xF10), rocks = [], near = (x, z) => s.stations.some(st => Math.hypot(st.position[0] - x, st.position[2] - z) < 6);
     for (let k = 0; k < 900 && rocks.length < 260; k++) {
         const x = (r() - .5) * 130, z = (r() - .5) * 130, y = s.heightAt(x, z);
         if ((s.seaY !== null && y < s.seaY - .2) || near(x, z) || s.clear?.blocked(x, z)) continue;

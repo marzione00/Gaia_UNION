@@ -28,6 +28,8 @@ export function dayOf(g, site, light) {
 }
 /** Sun of a day at time `t` of the scene from the landing: direction, height in radians, fraction of the day. */
 export function sunAt(D, t) {
+    // The day of a region of the whole planet (1.96.0, src/worlds/globe.js, regionDay) carries its own sun.
+    if (D.at) return D.at(t);
     const f = ((D.start + t / D.seconds) % 1 + 1) % 1, H = 2 * Math.PI * (f - .5), s = D.lat < 0 ? -1 : 1;
     const noon = [Math.cos(D.az), Math.sin(D.az)], north = [-noon[0] * s, -noon[1] * s], east = [-noon[1], noon[0]];
     const e = -Math.sin(H), u = Math.cos(D.lat) * Math.cos(H), n = -Math.sin(D.lat) * Math.cos(H);

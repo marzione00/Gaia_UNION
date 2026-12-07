@@ -40,19 +40,31 @@ export class ZoneFactory {
         this.done.delete(key); return r.result;
     }
     /** Ask for the model of a place of the zone of planet `index` (`type` site, rare or find, `j` its place in its
-     * list, `level` 0 near or 1 far); `slot` is the place of the feature in the list of the World. */
-    wantModel(index, type, j, level, slot) {
-        const key = `model:${index}:${type}:${j}:${level}`;
+     * list, `level` 0 near or 1 far); `slot` is the place of the feature in the list of the World. Since 1.96.0 the
+     * zone may be that of a wild region of the planet (`region`, src/worlds/globe.js). */
+    wantModel(index, type, j, level, slot, region = null) {
+        const key = region ? `model:${index}:${region}:${type}:${j}:${level}` : `model:${index}:${type}:${j}:${level}`;
         if (!this.worker || this.has(key)) return false;
-        this.queue.push({ key, kind: 'model', index, type, j, level, slot, generation: this.generation, asked: clock() });
+        this.queue.push({ key, kind: 'model', index, region, type, j, level, slot, generation: this.generation, asked: clock() });
         return true;
     }
-    /** The models of planet `index` arrived since the last call: { job, result } or { job, error }. */
-    takeModels(index) {
+    /** The models of planet `index` (and region) arrived since the last call: { job, result } or { job, error }. */
+    takeModels(index, region = null) {
         const out = [];
-        for (const [key, r] of this.done) if (r.job.kind === 'model' && r.job.index === index) { out.push(r); this.done.delete(key); }
+        for (const [key, r] of this.done) if (r.job.kind === 'model' && r.job.index === index && (r.job.region || null) === region) { out.push(r); this.done.delete(key); }
         return out;
     }
+    /** Ask for the region `id` of planet `index` with its ground round `focus` (1.96.0); true if it is on its way.
+     * The regions come before the models, after the surfaces. */
+    wantRegion(index, id, focus, finest = 0) {
+        const key = `region:${index}:${id}:${Math.round(focus[0])}:${Math.round(focus[1])}:${finest}`;
+        if (!this.worker || this.failed.has(key)) return null;
+        if (!this.has(key)) { const at = this.queue.findIndex(j => j.kind !== 'surface'); this.queue.splice(at < 0 ? this.queue.length : at, 0, { key, kind: 'region', index, id, focus: [...focus], finest, generation: this.generation, asked: clock() }); }
+        return key;
+    }
+    /** The region asked with `key`, handed over once; null while it is still being made. */
+    takeRegion(key) { const r = this.done.get(key); if (!r) return null; this.done.delete(key); return r.result; }
+    failedRegion(key) { return this.failed.has(key); }
     /** Keeps only the work for planet `index`: the other jobs are dropped, and those at the worker are discarded
      * when they arrive. */
     forget(index) {

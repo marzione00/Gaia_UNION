@@ -318,7 +318,7 @@ export function allEndemics(genomes, species) {
  * habitat and stay clear of the stations. Returns, per species, instances (x, y, z, scale, colour, heading)
  * and the centre of the first cluster, used to bring the camera there. */
 export function populate(s, species) {
-    const g = s.genome, r = seededRandom(g.terrain.seed ^ 0x9091A7E), sea = s.seaY, land = [];
+    const g = s.genome, r = seededRandom((s.seed ?? g.terrain.seed) ^ 0x9091A7E), sea = s.seaY, land = [];
     for (let z = -70; z <= 70; z += 3) for (let x = -70; x <= 70; x += 3) { const y = s.heightAt(x, z); if (sea === null || y > sea + .3) land.push(y); }
     land.sort((a, b) => a - b);
     const q = p => land.length ? land[Math.min(land.length - 1, Math.floor(p * land.length))] : 0;

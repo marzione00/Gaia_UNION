@@ -150,7 +150,7 @@ export function landerPose(s, x, z, h) {
 export function landingSpot(s, x, z, h = 0, reach = 160) {
     const r = Math.max(landerMeshes().half, LENGTH / 2) + 3, pad = s.pad;
     const fits = (px, pz) => {
-        if (Math.abs(px) > EDGE - r - 20 || Math.abs(pz) > EDGE - r - 20) return null;
+        if (Math.abs(px) > (s.edge ?? EDGE) - r - 20 || Math.abs(pz) > (s.edge ?? EDGE) - r - 20) return null;
         if (pad && Math.hypot(px - pad.x, pz - pad.z) < PAD_R - r + 2) { const P = landerPose(s, px, pz, h); return P.ok ? P : null; }
         if (s.stations.some(st => Math.hypot(st.position[0] - px, st.position[2] - pz) < 30 + r)) return null;
         if (s.siteClear?.(px, pz, r - 4) || (s.places || []).some(p => Math.hypot(p.position[0] - px, p.position[2] - pz) < r + 6)) return null;
@@ -249,14 +249,15 @@ export function padMesh() {
  * (units/s, positive up), legs (0 folded, 1 down), ramp (0 closed, 1 open), thrust in weights, dust (0 to 1), and
  * whether the phase is over. */
 export function landerState(L, now, gravity) {
-    const g = gravity * G0 * METRE, t = Math.max(0, (now - L.t0) / 1000), H = DESCENT.metres * METRE, T = DESCENT.seconds;
+    // A landing from the flight of the ship (1.96.0) starts lower: its own height H and time T, with the same braking.
+    const g = gravity * G0 * METRE, t = Math.max(0, (now - L.t0) / 1000), H = L.dropH ?? DESCENT.metres * METRE, T = L.dropT ?? DESCENT.seconds;
     if (L.phase === 'descent') {
         const tau = Math.min(1, t / T), h = H * (1 - tau) ** 2, v = tau < 1 ? -2 * H * (1 - tau) / T : 0, a = 2 * H / (T * T);
         const ramp = Math.max(0, Math.min(1, (t - T) / RAMP_SECONDS));
         return { height: h, speed: v, legs: smooth(.55, .85, tau), ramp, thrust: tau < 1 ? (a + g) / g : 0, dust: tau < 1 ? Math.max(0, 1 - h / 28) : Math.max(0, 1 - (t - T) / 1.2), done: t >= T + RAMP_SECONDS };
     }
     if (L.phase === 'ascent') {
-        const c = ASCENT.close, tt = Math.max(0, t - c), a = (ASCENT.thrust - 1) * g, h = .5 * a * tt * tt, end = L.then === 'hop' ? HOP_CLIMB : ASCENT.seconds;
+        const c = ASCENT.close, tt = Math.max(0, t - c), a = (ASCENT.thrust - 1) * g, h = .5 * a * tt * tt, end = L.then === 'hop' || L.then === 'pilot' ? HOP_CLIMB : ASCENT.seconds;
         return { height: h, speed: a * tt, legs: 1 - smooth(1.2, 2.4, tt), ramp: Math.max(0, 1 - t / c), thrust: t > c * .7 ? ASCENT.thrust : 0, dust: t > c * .7 ? Math.max(0, 1 - h / 30) : 0, done: t >= c + end };
     }
     return { height: 0, speed: 0, legs: 1, ramp: 1, thrust: 0, dust: 0, done: false };
@@ -276,6 +277,12 @@ export function cruiseAt(C, u) {
 }
 /** Speed at which the descent begins (units/s, downwards). */
 export const descentSpeed = () => 2 * DESCENT.metres * METRE / DESCENT.seconds;
+/** A landing from the flight (1.96.0): the height over the point chosen where the braking begins, between 60 units
+ * and that of DESCENT, and its time, which keeps the deceleration of DESCENT (a = 2H/T²). */
+export function landingDrop(over) {
+    const H0 = DESCENT.metres * METRE, H = Math.max(60, Math.min(H0, over)), T = DESCENT.seconds * Math.sqrt(H / H0);
+    return { H, T, v: 2 * H / T };
+}
 
 /** Circles (x, z, r) that stop the explorer: the four legs of a ship that has landed. The hull is high enough to
  * walk under it, as from the end of the ramp. */

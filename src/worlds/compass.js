@@ -14,7 +14,8 @@ export const SCAN_RANGE = 820, SCAN_COOLDOWN = 4000, COMPASS_FIELD = 120;
 
 /** North and east of the zone, as unit vectors (x, z), and the latitude of the landing site. */
 export function axesOf(s) {
-    const D = dayOf(s.genome, s.site, s.light.direction), noon = [Math.cos(D.az), Math.sin(D.az)];
+    // A wild region of the planet (1.96.0, src/worlds/globe.js) carries the day of the base seen from it.
+    const D = s.dayModel || dayOf(s.genome, s.site, s.light.direction), noon = [Math.cos(D.az), Math.sin(D.az)];
     const east = [-noon[1], noon[0]], north = [east[1], -east[0]];
     return { north, east, noon, lat: D.lat };
 }

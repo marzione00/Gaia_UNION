@@ -10,7 +10,9 @@ import { random, raySphere, backgroundStars } from './data.js';
 import { planetProfile } from './assets.js';
 import { DISCIPLINE } from '../ui/toolkit.js';
 import { pilotWorld } from '../worlds/pilots.js';
-import { planetSurface, surfaceScatter, systemStarLight, planetGenomes, GRID } from '../worlds/surface.js';
+import { planetSurface, regionSurface, surfaceScatter, systemStarLight, planetGenomes, GRID } from '../worlds/surface.js';
+import { bendState, bendPoint, bendDirection, bendStrength } from './bend.js';
+import { flightMatrix } from '../worlds/flight.js';
 import { orbitMap } from '../worlds/orbit-texture.js';
 import { systemCraft, systemExtras, systemShipExtras, systemDefence, systemDefenceShips, LOW_DETAIL } from '../craft/catalog.js';
 import { CraftFactory } from '../craft/factory.js';
@@ -28,7 +30,7 @@ import { CHAIN_STATIONS } from '../craft/esercizi-catene.js';
 import { planetPhysics } from '../worlds/planet-physics.js';
 import { pressureFromDensity, APPRECIABLE_DENSITY } from '../worlds/physics.js';
 import { CORE, RINGS } from '../worlds/field.js';
-import { GroundClipmap, LEVELS as GROUND_LEVELS } from '../worlds/clipmap.js';
+import { GroundClipmap, LEVELS as GROUND_LEVELS, half as groundHalf } from '../worlds/clipmap.js';
 import { LANDING_SITES } from '../worlds/landing-sites.js';
 import { tuft, rock, slab, spire, station as stationMesh, seaPlane, seaRing, beacon, curtain } from '../worlds/geometry.js';
 import { chunkRocks, CHUNK } from '../worlds/biomes.js';
@@ -77,6 +79,12 @@ export const TOWN_NEAR = 70, TOWN_FAR = 900, FOLK_NEAR = 26, FOLK_FAR = 180, WAL
 export const EXPLORER_TINT = Object.freeze([.93, .52, .2]), STATION_CLEAR = 2.6;
 /** Grids of the ground built when a surface opens, and milliseconds a frame for the others (1.77.0). */
 export const GROUND_EAGER = 3, GROUND_MS = 10;
+/** The finest grid of the ground drawn for a ship `over` units over the ground (1.96.0): about one cell of the
+ * finest grid for every 40 to 60 units of height, up to the fifth grid; between the two the grid stays as it is. */
+let finestNow = 0;
+export const finestFor = over => { const up = Math.floor(Math.log2(Math.max(1, over) / 60)), down = Math.floor(Math.log2(Math.max(1, over) / 40)); finestNow = Math.max(0, Math.min(4, finestNow < up ? up : finestNow > down ? down : finestNow)); return finestNow; };
+/** Reach of the ground in the flight of the ship (1.96.0): the outer edge of the coarsest grid. */
+export const FLIGHT_REACH = groundHalf(GROUND_LEVELS - 1);
 /** Sites (1.73.0) and rare places (1.74.0) of the zone: the light model is built when the camera comes within
  * SITE_REACH, the detailed one within SITE_DETAIL; the detailed model is drawn within ZONE_NEAR of the camera (it
  * returns to the light one beyond ZONE_NEAR + 12), and the light models of each quarter of the zone are merged
@@ -313,7 +321,9 @@ export class World {
     /** Landing surface generated from the planet's identity card; meshes are uploaded once per planet. Since 1.81.0
      * the surface, the first grids of the ground and the meshes of the landing may come made by the worker of the
      * zone (prefetchPlanet): the same data, without the wait of the main thread. */
-    activatePlanet(index) {
+    activatePlanet(index, region = null) {
+        // A wild region of the planet in the flight of the ship (1.96.0, src/worlds/globe.js).
+        if (region && region !== 'base') { this.activateRegion(index, region); return; }
         this.planetCache ||= new Map();
         let s = this.planetCache.get(index);
         const ready = this.uploadedPlanet !== 'planet-' + index ? this.zones?.takeSurface(index) : null;
@@ -337,7 +347,9 @@ export class World {
             // horizon, centred here on the view of the stations and moved with the camera at every frame.
             // Since 1.77.0 the three outer grids, beyond 256 units, are built in the next frames (GROUND_EAGER, GROUND_MS).
             for (let k = 0; k < GROUND_LEVELS; k++) R.deleteMesh?.('planet-ground-' + k);
-            this.ground = new GroundClipmap(s); for (const k of ready?.ground ? this.ground.adopt(ready.ground) : this.ground.update(2, 2, GROUND_EAGER)) R.makeMesh('planet-ground-' + k, this.ground.levels[k].mesh);
+            // Back over the base in flight (1.96.0) the ground comes prepared round the ship (prepareRegion).
+            const back = this.prepared?.key === s.key ? this.prepared : null; this.prepared = null;
+            this.ground = new GroundClipmap(s); for (const k of back?.ground ? this.ground.adopt(back.ground) : ready?.ground ? this.ground.adopt(ready.ground) : this.ground.update(2, 2, GROUND_EAGER)) R.makeMesh('planet-ground-' + k, this.ground.levels[k].mesh);
             // Rocks (1.71.0), plants and animals (1.72.0) of the biomes around the camera, in chunks of 64 units, made
             // again when it changes chunk.
             this.rockChunks = new Map(); this.rockKey = null; for (const k of [0, 1, 2]) R.deleteInstances?.('biome-rocks-' + k);
@@ -357,7 +369,8 @@ export class World {
                 // The meshes made by the worker of the zone (1.81.0, src/worlds/zone-jobs.js, landingMeshes) have the same names.
                 const made = new Map(ready?.meshes || []), groups = this.groups = [], group = (name, mesh, items, o) => {
                     const G = { meshes: [0, 1].map(l => o.meshIds ? o.meshIds[l] : `${name}-mesh-${l}`), sets: [0, 1].map(l => `${name}-${l}`), all: packItems(items), items, n: items.length, drawn: [0, 0], ...o };
-                    for (const l of [0, 1]) { R.makeMesh(G.meshes[l], made.get(G.meshes[l]) || mesh(l)); if (items.length) R.makeInstances(G.sets[l], G.meshes[l], G.all); }
+                    // Back on the same planet (1.96.0) the meshes of its species and buildings are already there.
+                    for (const l of [0, 1]) { if (!(this.meshPlanet === s.index && R.meshes?.has(G.meshes[l]))) R.makeMesh(G.meshes[l], made.get(G.meshes[l]) || mesh(l)); if (items.length) R.makeInstances(G.sets[l], G.meshes[l], G.all); }
                     groups.push(G); return G;
                 };
                 this.population.forEach((p, k) => {
@@ -365,7 +378,8 @@ export class World {
                     p.life = group(`life-${k}`, l => bodyMesh(sp.plan, l), p.instances, { meshIds: [`life-mesh-${k}-0`, `life-mesh-${k}-1`], mode: LIFE[sp.form][0], motion: legs ? [...LIFE[sp.form][1].slice(0, 3), legs(sp.plan)] : LIFE[sp.form][1], pbr: LIFE[sp.form][2], near: LIFE_NEAR, far: LIFE_FAR, thin: true, live: sp.kind === 'animal' });
                 });
                 // Herds, packs, flocks and drifting colonies (1.65.0), and the day of the landing site.
-                this.eco = ecosystem(s, sc.species); this.day = dayOf(s.genome, s.site, s.light.direction); this.landTime = null; this.ecoTime = null;
+                // The clock of the day starts at the landing on the planet; the regions of the same planet keep it (1.96.0).
+                this.eco = ecosystem(s, sc.species); this.day = dayOf(s.genome, s.site, s.light.direction); if (this.dayPlanet !== s.index) { this.landTime = null; this.dayPlanet = s.index; } this.ecoTime = null;
                 (s.settlements || []).forEach((t, a) => {
                     Object.entries(t.types).forEach(([type, spec], b) => group(`town-${a}-${b}`, l => t.kind === 'colonia' ? archMesh(spec, l) : buildingMesh(spec, l), t.buildings.filter(x => x.type === type).map(x => ({ x: x.x, y: x.y, z: x.z, s: x.s, r: x.tint[0], g: x.tint[1], b: x.tint[2], h: x.h })), { mode: 1, motion: [0, 0, 0, 0], pbr: [.05, .8, 0, 4], near: TOWN_NEAR, far: TOWN_FAR, thin: false }));
                     t.figures.forEach((f, b) => group(`folk-${a}-${b}`, l => t.kind === 'colonia' ? colonistMesh(f, l) : nativeMesh(f, l), t.walkers.filter(w => w.figure === b).map(w => ({ x: w.x, y: w.y, z: w.z, s: w.s, r: w.tint[0], g: w.tint[1], b: w.tint[2], h: walkHeading(w.h, w.slope) })), { mode: 7, motion: [WALK_SPEED, WALK[t.kind], 0, t.kind === 'colonia' ? f.legs : nativeLegs(f)], pbr: [0, .75, 0, 0], near: FOLK_NEAR, far: FOLK_FAR, thin: true }));
@@ -392,8 +406,73 @@ export class World {
             }
             if (s.genome.events.includes('aurora')) R.makeMesh('planet-aurora', curtain(Math.atan2(-Math.cos(.6), -Math.sin(.6)) - .35, 1.5, s.index % 7));
             this.aurora = s.genome.events.includes('aurora');
-            this.uploadedPlanet = s.key; this.builtWorld = null; this.towers = s.stations.map(t => t.position); this.terrain = { height: new Map(s.grid.cells.map((p, i) => [String(i), p])) };
+            this.uploadedPlanet = s.key; this.builtWorld = null; this.towers = s.stations.map(t => t.position); this.terrain = { height: new Map(s.grid.cells.map((p, i) => [String(i), p])) }; this.meshPlanet = s.index; this.groundFocus = null;
         }
+    }
+    /** Prepares region `id` of planet `index` for the flight (1.96.0): its zone and every grid of its ground round the
+     * point `focus` of its plane, from the grid `finest` out, by the worker of the zone when there is one, here
+     * otherwise. True once ready: activatePlanet then takes it without waiting. */
+    prepareRegion(index, id, focus, finest = 0) {
+        const key = id === 'base' ? 'planet-' + index : 'planet-' + index + ':' + id;
+        if (this.prepared?.key === key) return true;
+        const Z = this.zones;
+        if (Z?.worker) {
+            if (this.regionJob?.key !== key) this.regionJob = { key, ask: Z.wantRegion(index, id, focus, finest) };
+            const J = this.regionJob, r = J.ask ? Z.takeRegion(J.ask) : null;
+            if (r) { this.prepared = { key, zone: r.zone, ground: r.ground }; this.regionJob = null; return true; }
+            if (J.ask && !Z.failedRegion(J.ask)) return false;
+        }
+        const s = this.regionSurfaceOf(index, id); prepareZone(s);
+        const G = new GroundClipmap(s); G.full = true; G.finest = G.goal = finest; G.update(focus[0], focus[1]);
+        this.prepared = { key, zone: null, ground: G.state() }; this.regionJob = null;
+        return true;
+    }
+    /** The surface of region `id` of planet `index`, made once and kept (three at most); the base from planetCache. */
+    regionSurfaceOf(index, id) {
+        if (id === 'base') { this.planetCache ||= new Map(); let s = this.planetCache.get(index); if (!s) { s = planetSurface(index); this.planetCache.set(index, s); } return s; }
+        const key = 'planet-' + index + ':' + id; this.regionCache ||= new Map();
+        let s = this.regionCache.get(key); if (!s) { s = regionSurface(index, id); this.regionCache.set(key, s); if (this.regionCache.size > 3) this.regionCache.delete(this.regionCache.keys().next().value); }
+        return s;
+    }
+    /** A wild region of the planet as the open surface (1.96.0): its ground, its sites, rare places and minor places, its
+     * day and its rocks; its plants and animals come when the ship lands there (populateRegion). The meshes of the
+     * planet made at the base stay. */
+    activateRegion(index, id) {
+        const s = this.regionSurfaceOf(index, id), P = this.prepared?.key === s.key ? this.prepared : null;
+        if (!s.siteClear) { if (P?.zone) adoptZone(s, P.zone); else prepareZone(s); }
+        this.surface = s; this.biome = s.key;
+        if (this.uploadedPlanet === s.key) return;
+        const R = this.R; this.prepared = null; this.featureAsked = new Set(); this.madeAhead = false;
+        (this.featureNear || []).forEach((on, j) => { if (on) R.deleteMesh?.('zone-near-' + j); });
+        this.features = [...s.sites.map((o, index) => ({ type: 'site', index, o })), ...s.rares.map((o, index) => ({ type: 'rare', index, o })), ...s.finds.map((o, index) => ({ type: 'find', index, o }))];
+        this.featureBuilt = this.features.map(() => 0); this.featureFar = []; this.featureNear = []; this.nearOn = new Set(); this.farDirty = new Set(); this.siteBlocks = [];
+        for (const t of [0, 1, 2, 3]) R.deleteMesh?.('zone-far-' + t); this.farTiles = [0, 0, 0, 0];
+        for (let k = 0; k < GROUND_LEVELS; k++) R.deleteMesh?.('planet-ground-' + k);
+        this.ground = new GroundClipmap(s); this.ground.full = true;
+        for (const k of P?.ground ? this.ground.adopt(P.ground) : this.ground.update(0, 0, GROUND_EAGER)) R.makeMesh('planet-ground-' + k, this.ground.levels[k].mesh);
+        this.rockChunks = new Map(); this.rockKey = null; for (const k of [0, 1, 2]) R.deleteInstances?.('biome-rocks-' + k);
+        // No plants, animals, buildings or inhabitants until the ship lands: the groups of the base are emptied.
+        for (const G of this.groups || []) for (const l of [0, 1]) { R.deleteInstances?.(G.sets[l]); G.drawn[l] = 0; }
+        this.groups = []; this.population = []; this.eco = null; this.lifeSets = null; this.zoneAnimals = []; this.planetCounts = [0, 0]; this.lifeAt = null; this.populated = null;
+        R.deleteInstances?.('planet-rocks'); R.deleteInstances?.('planet-geyser');
+        this.day = s.dayModel; if (this.dayPlanet !== index) { this.landTime = null; this.dayPlanet = index; } this.ecoTime = null;
+        this.uploadedPlanet = s.key; this.builtWorld = null; this.towers = []; this.terrain = { height: new Map(s.grid.cells.map((p, i) => [String(i), p])) }; this.groundFocus = null;
+    }
+    /** The plants and animals of the open wild region (1.96.0), once the ship has landed there: the species of the
+     * planet placed round the middle of the region, the herds and flocks of the ecosystem and the life of the biomes. */
+    populateRegion() {
+        const s = this.surface, R = this.R; if (!s?.region || this.populated === s.key || !R.makeInstances) return;
+        const sc = surfaceScatter(s), groups = this.groups = [];
+        this.population = [...sc.species, ...(s.endemics || []).map((sp, j) => ({ species: sp, instances: [], centre: null, index: sc.species.length + j }))];
+        this.planetCounts = [sc.species.reduce((n, p) => n + p.instances.length, 0), sc.rocks.length]; this.lifeAt = null;
+        this.lifeSets = s.field?.biomes ? assemblages(s, this.population) : null; this.zoneAnimals = [];
+        R.makeInstances('planet-rocks', 'world-rock', packItems(sc.rocks));
+        this.population.forEach((p, k) => {
+            const sp = p.species, legs = LEGS[sp.form], G = { meshes: [`life-mesh-${k}-0`, `life-mesh-${k}-1`], sets: [0, 1].map(l => `life-${k}-${l}`), all: packItems(p.instances), items: p.instances, n: p.instances.length, drawn: [0, 0], mode: LIFE[sp.form][0], motion: legs ? [...LIFE[sp.form][1].slice(0, 3), legs(sp.plan)] : LIFE[sp.form][1], pbr: LIFE[sp.form][2], near: LIFE_NEAR, far: LIFE_FAR, thin: true, live: sp.kind === 'animal' };
+            for (const l of [0, 1]) { if (!(this.meshPlanet === s.index && R.meshes?.has(G.meshes[l]))) R.makeMesh(G.meshes[l], bodyMesh(sp.plan, l)); if (G.n) R.makeInstances(G.sets[l], G.meshes[l], G.all); }
+            p.life = G; groups.push(G);
+        });
+        this.eco = ecosystem(s, sc.species); this.ecoTime = null; this.rockKey = null; this.rockChunks = new Map(); this.populated = s.key;
     }
     /** Builds the outer grids of the ground still pending for at most `ms` milliseconds and uploads those done
      * (1.77.0). Returns how many grids are still pending. */
@@ -638,9 +717,15 @@ export class World {
             this.target=from.target.map((v,i)=>v*(1-targetT)+to.target[i]*targetT);this.eye=this.target.map((v,i)=>v+direction[i]*distance);this.fov=from.fov*(1-t)+to.fov*t;
         }else{this.eye=[...to.eye];this.target=[...to.target];this.fov=to.fov;}
         this.cameraSpace=this.travelling?'galaxy':desired.space;this.cameraSystem=this.travelling?this.travelSystem:desired.system;
-        // Landing surfaces reach the haze of the horizon at HORIZON units (1.62.0).
-        const ground=scene==='surface'&&!!this.surface?.field;
-        this.vp=mul(perspective(this.fov,this.R.w/this.R.h,this.cameraSpace==='galaxy'?.00004:ground?.05:.012,ground?HORIZON*2.2:400),lookAt(this.eye,this.target));
+        // Landing surfaces reach the haze of the horizon at HORIZON units (1.62.0). In the flight of the ship (1.96.0)
+        // the ground reaches FLIGHT_REACH units and bends with the roundness of the planet as the eye rises
+        // (src/scene/bend.js); the up of the view may lean with the ship (s.landerView.up).
+        const ground=scene==='surface'&&!!this.surface?.field,flying=ground&&!!s.flight;
+        const over=flying?this.eye[1]-Math.max(this.surface.heightAt(this.eye[0],this.eye[2]),this.surface.seaY??-99):0;
+        this.bend=flying?bendState(this.eye,bendStrength(over)):null;this.R.bend=this.bend;
+        this.eyeR=bendPoint(this.bend,this.eye);this.targetR=bendPoint(this.bend,this.target);
+        const upv=flying&&s.landerView?.up?s.landerView.up:[0,1,0],upR=this.bend?normal(bendPoint(this.bend,this.eye.map((v,i)=>v+upv[i])).map((v,i)=>v-this.eyeR[i])):upv;
+        this.vp=mul(perspective(this.fov,this.R.w/this.R.h,this.cameraSpace==='galaxy'?.00004:flying?Math.max(.05,Math.min(2,over*.004)):ground?.05:.012,flying?FLIGHT_REACH*2.4:ground?HORIZON*2.2:400),lookAt(this.eyeR,this.targetR,upR));
         const cosmic=this.galacticCamera({eye:this.eye,target:this.target,fov:this.fov,space:this.cameraSpace,system:this.cameraSystem});
         this.galaxyEye=cosmic.eye;this.galaxyTarget=cosmic.target;
         this.galaxyVP=mul(perspective(this.fov,this.R.w/this.R.h,.00004,500),lookAt(cosmic.eye,cosmic.target));
@@ -1027,14 +1112,14 @@ export class World {
         // Since 1.81.0 the models are made by the worker of the zone when there is one (src/worlds/zone-factory.js):
         // those arrived are placed here, a model the worker could not make is made on the main thread, and if the
         // worker stops the models asked are made again here.
-        if(Z?.worker)for(const r of Z.takeModels(S0.index)){const j=r.job.slot;if(!asked.delete(j))continue;this.placeFeature(j,r.job.level?1:2,r.error?model(this.features[j],r.job.level):r.result);}
+        if(Z?.worker)for(const r of Z.takeModels(S0.index,S0.region||null)){const j=r.job.slot;if(!asked.delete(j))continue;this.placeFeature(j,r.job.level?1:2,r.error?model(this.features[j],r.job.level):r.result);}
         else asked.clear();
         let best=-1,d0=Infinity;
         // The minor places (1.78.0) wait for the sites and rare places in reach: small and many, they come last.
         this.features.forEach((F,j)=>{const d=Math.hypot(F.o.x-f[0],F.o.z-f[2]),want=d<SITE_DETAIL?2:d<SITE_REACH?1:0,rank=F.type==='find'?d+SITE_REACH:d;if(want>this.featureBuilt[j]&&!asked.has(j)&&rank<d0){d0=rank;best=j;}});
         if(best<0)return;
         const F=this.features[best],step=this.featureBuilt[best]+1;
-        if(Z?.worker){if(Z.pending()>=ZONE_ASK)return;if(Z.wantModel(S0.index,F.type,F.index,step===1?1:0,best)){asked.add(best);return;}}
+        if(Z?.worker){if(Z.pending()>=ZONE_ASK)return;if(Z.wantModel(S0.index,F.type,F.index,step===1?1:0,best,S0.region||null)){asked.add(best);return;}}
         this.placeFeature(best,step,model(F,step===1?1:0));
     }
     /** Places the model of feature j: the light one (step 1) joins the merged mesh of its quarter and stops the
@@ -1211,7 +1296,7 @@ export class World {
         // The worker of the zone (1.81.0) gets its next jobs; in the orbit of a planet it prepares the surface.
         this.zones??=new ZoneFactory();if(scene==='orbit')this.prefetchPlanet(s.selected);this.zones.pump();
         if(scene==='system'||scene==='orbit')this.orbitTick(6,scene==='orbit'?s.selected:-1);
-        if(surface)this.activatePlanet(s.selected);else this.activateBiome(s.selected);
+        if(surface)this.activatePlanet(s.selected,s.region);else this.activateBiome(s.selected);
         this.camera(scene, s); R.time=s.time;
         this.projections = [];
         const planet=surface&&this.surface.genome;
@@ -1221,10 +1306,12 @@ export class World {
         this.weatherNow=planet&&this.sunNow?this.weatherTick(s):null;
         const sun=this.sunNow;
         R.fogColor=sun?sun.fog:planet?this.surface.fog.color:this.surface.fog.color.map(x=>x*.58);R.fogDensity=surface?Math.max(this.surface.fog.density,this.weatherNow?.fog||0):0;R.mist=false;
+        // In flight (1.96.0) the air thins with the height of the ship and the haze moves out to the edge of the ground.
+        const flying=surface&&!!s.flight;R.haze=flying?[FLIGHT_REACH*.55,FLIGHT_REACH*1.05]:null;if(flying)R.fogDensity/=1+Math.max(0,s.flight.over||0)/150;
         const cosmic=['galaxy','system','orbit'].includes(scene);
         // Inside a system the nebulae are dimmed, so the planets keep their contrast.
         const exposure=scene==='system'?.42:scene==='orbit'?.55:cosmic?.72:1;this.exposure=s.paused||this.exposure===undefined?exposure:this.exposure+(exposure-this.exposure)*.08;
-        R.drawEnvironment(surface?2:cosmic?1:0,cosmic?this.galaxyEye:this.eye,cosmic?this.galaxyTarget:this.target,this.fov,sun?sun.dir:this.surface.light.direction,R.fogColor,this.exposure,planet?sun?.sky||this.surface.sky:null);
+        R.drawEnvironment(surface?2:cosmic?1:0,cosmic?this.galaxyEye:this.eyeR||this.eye,cosmic?this.galaxyTarget:this.targetR||this.target,this.fov,bendDirection(surface?this.bend:null,sun?sun.dir:this.surface.light.direction),R.fogColor,this.exposure,planet?sun?.sky||this.surface.sky:null);
         if(cosmic){
             if(R.starCount<MIN_STARS)throw Error('Rendering interrotto: meno di un milione di stelle');
             R.drawStars(this.galaxyVP,R.starCount,0,false,.28+.57*Math.min(1,Math.hypot(...this.galaxyEye.map((v,i)=>v-this.galaxyTarget[i]))/30));
@@ -1243,19 +1330,24 @@ export class World {
             // grids, on a square of 120 units, and the near sea, moved by whole steps of its waves.
             // While the camera flies across the zone (a quick travel) the ground waits: it moves again once the
             // point looked at shifts by less than 8 units a frame, so a flight never rebuilds every grid each frame.
-            const focus=this.target||[2,0,2],last=this.groundFocus,jump=last?Math.hypot(focus[0]-last[0],focus[2]-last[1]):0;this.groundFocus=[focus[0],focus[2]];
+            // In flight (1.96.0) the ground follows the point under the ship at every frame, and the higher the ship the
+            // coarser its finest grid (src/worlds/clipmap.js, setFinest).
+            const focus=flying&&s.flight.focus?[s.flight.focus[0],0,s.flight.focus[1]]:this.target||[2,0,2],last=this.groundFocus,jump=last&&!flying?Math.hypot(focus[0]-last[0],focus[2]-last[1]):0;this.groundFocus=[focus[0],focus[2]];
+            if(this.ground){this.ground.full=flying||this.ground.full;for(const k of this.ground.setFinest(flying?finestFor(s.flight.over):0))R.makeMesh('planet-ground-'+k,this.ground.levels[k].mesh);}
             if(this.ground&&jump<8)for(const k of this.ground.update(focus[0],focus[2],GROUND_EAGER))R.makeMesh('planet-ground-'+k,this.ground.levels[k].mesh);
             this.fillGround(GROUND_MS);
-            const rk=Math.floor(focus[0]/CHUNK)+','+Math.floor(focus[2]/CHUNK);if(S0.field&&jump<8&&rk!==this.rockKey&&R.makeInstances){this.rockKey=rk;this.zoneChunks(focus);}
+            const rk=Math.floor(focus[0]/CHUNK)+','+Math.floor(focus[2]/CHUNK);if(S0.field&&jump<8&&rk!==this.rockKey&&R.makeInstances&&!(flying&&s.flight.over>150)){this.rockKey=rk;this.zoneChunks(focus);}
             if(this.features?.length&&jump<8)this.zoneModels(focus);
             const sc=[Math.round(focus[0]/8)*8,Math.round(focus[2]/8)*8],cy=S0.heightAt?S0.heightAt(sc[0],sc[1]):0,sea=[Math.round(focus[0]/320)*320,Math.round(focus[2]/320)*320],seaM=transform(sea[0],0,sea[1]);
             const light=sun?sun.light:S0.light.direction,lightColor=sun?sun.color:S0.light.color,lightVP=mul(ortho,lookAt([sc[0]+light[0]*90,cy+light[1]*90,sc[1]+light[2]*90],[sc[0],cy,sc[1]]));
-            R.renderShadow(this.biome+':'+sc.join(','),['planet-ground-0','planet-ground-1'],lightVP);
+            R.renderShadow(this.biome+':'+sc.join(','),[0,1].filter(k=>!this.ground||this.ground.drawn().includes(k)).map(k=>'planet-ground-'+k),lightVP);
             // Prototype worlds draw their phenomenon on top of the generated surface (src/worlds/pilots.js).
             const unit=data?.modules?.[s.selected]?.id,world=unit&&s.worldState?pilotWorld(unit):null,id=transform();
-            for(let k=0;k<GROUND_LEVELS;k++)R.drawMesh('planet-ground-'+k,this.vp,id,{eye:this.eye,light,lightColor,material:10});
+            for(const k of this.ground?this.ground.drawn():[])R.drawMesh('planet-ground-'+k,this.vp,id,{eye:this.eye,light,lightColor,material:10});
             if(S0.seaY!==null&&!world?.hidesWater)R.drawMesh('planet-sea',this.vp,seaM,{eye:this.eye,light,lightColor,material:18,tint:[...S0.water.map(v=>Math.min(1,v*1.6)),1],motion:[S0.seaY,.12,sea[0],sea[1]],opacity:.96,depthBias:8});
             if(S0.seaY!==null&&S0.field&&!world?.hidesWater)R.drawMesh('planet-sea-far',this.vp,seaM,{eye:this.eye,light,lightColor,material:18,tint:[...S0.water.map(v=>Math.min(1,v*1.6)),1],motion:[S0.seaY,.12,sea[0],sea[1]],opacity:.96,depthBias:8});
+            // The sea out to the edge of the ground in flight (1.96.0), centred on the ship by steps of 512 units.
+            if(flying&&S0.seaY!==null&&S0.field&&!world?.hidesWater){if(!R.meshes.has('planet-sea-sky'))R.makeMesh('planet-sea-sky',seaRing(FLIGHT_REACH+1024,HORIZON-600,256));const q=[Math.round(focus[0]/512)*512,Math.round(focus[2]/512)*512];R.drawMesh('planet-sea-sky',this.vp,transform(q[0],-.3,q[1]),{eye:this.eye,light,lightColor,material:18,tint:[...S0.water.map(v=>Math.min(1,v*1.6)),1],motion:[S0.seaY,0,q[0],q[1]],opacity:.96,depthBias:8});}
             // Species in two levels of detail (1.63.0); lower graphics settings draw a share of the individuals.
             this.lifeSplit();
             for(const L of this.groups||[])for(const l of [0,1])if(L.drawn[l])R.drawMesh(L.meshes[l],this.vp,id,{eye:this.eye,light,lightColor,material:10,instances:L.sets[l],instanceMode:L.mode,motion:L.motion,pbr:L.pbr});
@@ -1289,17 +1381,20 @@ export class World {
             ['world-rock','world-slab','world-spire'].forEach((mesh,k)=>{if(R.instanceSets?.get('biome-rocks-'+k)?.n)R.drawMesh(mesh,this.vp,id,{eye:this.eye,light,lightColor,material:10,instances:'biome-rocks-'+k,instanceMode:1,pbr:[0,.9,0,1]});});
             // Moons above the horizon, right of the default view, where the sky is clear of the title.
             // Moons beyond the horizon (1.62.0), with the same apparent size as before at 320 units.
-            for(const m of S0.moons){const az=Math.atan2(-Math.cos(.6),-Math.sin(.6))+m.azimuth,d=S0.field?3200:320,pos=[Math.cos(az)*d,Math.tan(m.elevation*.7)*d+6,Math.sin(az)*d];const back=normal(this.eye.map((v,i)=>v-pos[i])),moonLight=normal(light.map((v,i)=>v+back[i]*.7));R.drawMesh('sphere',this.vp,transform(...pos,m.size*d/320),{eye:this.eye,light:moonLight,material:12,texture:this.textures.moon});}
+            // In flight (1.96.0) the moons keep their direction from the eye, as the sky does, drawn upright with it.
+            for(const m of S0.moons){const az=Math.atan2(-Math.cos(.6),-Math.sin(.6))+m.azimuth,d=S0.field?3200:320,pos=[Math.cos(az)*d,Math.tan(m.elevation*.7)*d+6,Math.sin(az)*d];
+                if(flying){const u=bendDirection(this.bend,normal(pos)),pr=this.eyeR.map((v,i)=>v+u[i]*d),back=u.map(v=>-v),moonLight=normal(bendDirection(this.bend,light).map((v,i)=>v+back[i]*.7));R.drawMesh('sphere',this.vp,transform(...pr,m.size*d/320),{eye:this.eyeR,light:moonLight,material:12,texture:this.textures.moon,bend:false});continue;}
+                const back=normal(this.eye.map((v,i)=>v-pos[i])),moonLight=normal(light.map((v,i)=>v+back[i]*.7));R.drawMesh('sphere',this.vp,transform(...pos,m.size*d/320),{eye:this.eye,light:moonLight,material:12,texture:this.textures.moon});}
             if(world){
                 if(this.builtWorld!==unit){world.build(R,S0);this.builtWorld=unit;}
                 world.update(R,s.worldState);world.draw(R,{vp:this.vp,eye:this.eye,target:this.target,light,sun:light,lightColor,identity:id},s.worldState,this.textures);
-                this.worldLabels=world.labels?world.labels(s.worldState).map(l=>({...l,screen:project(l.position,this.vp,R.w,R.h)})):[];
+                this.worldLabels=world.labels?world.labels(s.worldState).map(l=>({...l,screen:this.proj(l.position)})):[];
             }else this.worldLabels=[];
             for(const station of S0.stations){
                 const p=station.position,label=station.labelPosition,selected=station.index===s.station;
                 R.drawMesh('planet-station',this.vp,transform(p[0],p[1],p[2],.68,.4*station.index),{eye:this.eye,light,lightColor,material:10,pbr:[.1,.5,.05,4]});
                 if(selected)R.drawMesh('ring',this.vp,transform(p[0],p[1]+.35,p[2],station.radius*1.08),{eye:this.eye,tint:TINTS[station.index],emission:.7,opacity:.7});
-                if(!s.explore)this.projections.push({type:'station',index:station.index,...xyToObj(project(label,this.vp,R.w,R.h)),r:28,position:p,worldRadius:station.radius});
+                if(!s.explore)this.projections.push({type:'station',index:station.index,...xyToObj(this.proj(label)),r:28,position:p,worldRadius:station.radius});
             }
             // Exploration: markers of the places and a ring around the selected species or place.
             if(s.explore){
@@ -1307,29 +1402,29 @@ export class World {
                     R.drawMesh('planet-beacon',this.vp,transform(q[0],q[1],q[2],1),{eye:this.eye,light,lightColor,material:10,pbr:[.2,.5,0,4]});
                     R.drawMesh('lowSphere',this.vp,transform(q[0],q[1]+5.3,q[2],on?.55:.42),{eye:this.eye,material:16,tint:PLACE_TINTS[p.kind]});
                     if(on)R.drawMesh('ring',this.vp,transform(q[0],q[1]+.3,q[2],3.2),{eye:this.eye,tint:PLACE_TINTS[p.kind],emission:.7,opacity:.75});
-                    this.projections.push({type:'place',index:k,...xyToObj(project([q[0],q[1]+6.6,q[2]],this.vp,R.w,R.h)),r:26,position:q});});
+                    this.projections.push({type:'place',index:k,...xyToObj(this.proj([q[0],q[1]+6.6,q[2]])),r:26,position:q});});
                 // Settlements (1.64.0): a marker over the square of the colony and over the fire of the village.
                 (S0.settlements||[]).forEach((t0,k)=>{const q=t0.position,on=s.exploreTarget?.type==='settlement'&&s.exploreTarget.index===k,top=Math.max(...t0.buildings.filter(b=>Math.hypot(b.x-q[0],b.z-q[2])<12).map(b=>b.y+b.height),q[1])+3;
                     R.drawMesh('lowSphere',this.vp,transform(q[0],top+2.3,q[2],on?.7:.55),{eye:this.eye,material:16,tint:PLACE_TINTS[t0.kind]});
                     if(on)R.drawMesh('ring',this.vp,transform(q[0],q[1]+.3,q[2],t0.kind==='colonia'?14:10),{eye:this.eye,tint:PLACE_TINTS[t0.kind],emission:.7,opacity:.75});
-                    this.projections.push({type:'settlement',index:k,...xyToObj(project([q[0],top+3.6,q[2]],this.vp,R.w,R.h)),r:28,position:q});});
+                    this.projections.push({type:'settlement',index:k,...xyToObj(this.proj([q[0],top+3.6,q[2]])),r:28,position:q});});
                 // Sites of the zone (1.73.0): a marker over each one within SITE_MARK and over the selected one, a ring
                 // round the selected one; farther sites show their buildings up to TOWN_FAR and, on wide screens, their
                 // names, so the markers add at most a few draw calls.
                 (S0.sites||[]).forEach((x,k)=>{const d=Math.hypot(x.x-this.eye[0],x.z-this.eye[2]);if(d>TOWN_FAR)return;const on=s.exploreTarget?.type==='site'&&s.exploreTarget.index===k,top=x.y+14;
                     if(on||d<SITE_MARK)R.drawMesh('lowSphere',this.vp,transform(x.x,top,x.z,on?.8:.6),{eye:this.eye,material:16,tint:SITE_TINTS[x.state]});
                     if(on)R.drawMesh('ring',this.vp,transform(x.x,x.y+.3,x.z,20),{eye:this.eye,tint:SITE_TINTS[x.state],emission:.7,opacity:.75});
-                    this.projections.push({type:'site',index:k,...xyToObj(project([x.x,top+1.4,x.z],this.vp,R.w,R.h)),r:28,position:[x.x,x.y,x.z]});});
+                    this.projections.push({type:'site',index:k,...xyToObj(this.proj([x.x,top+1.4,x.z])),r:28,position:[x.x,x.y,x.z]});});
                 // Rare places (1.74.0): the same marks, in the colour of the natural places.
                 (S0.rares||[]).forEach((x,k)=>{const d=Math.hypot(x.x-this.eye[0],x.z-this.eye[2]);if(d>TOWN_FAR)return;const on=s.exploreTarget?.type==='rare'&&s.exploreTarget.index===k,top=x.y+16;
                     if(on||d<SITE_MARK)R.drawMesh('lowSphere',this.vp,transform(x.x,top,x.z,on?.8:.6),{eye:this.eye,material:16,tint:RARE_TINT});
                     if(on)R.drawMesh('ring',this.vp,transform(x.x,x.y+.3,x.z,Math.min(60,x.r*.8)),{eye:this.eye,tint:RARE_TINT,emission:.7,opacity:.75});
-                    this.projections.push({type:'rare',index:k,...xyToObj(project([x.x,top+1.4,x.z],this.vp,R.w,R.h)),r:28,position:[x.x,x.y,x.z]});});
+                    this.projections.push({type:'rare',index:k,...xyToObj(this.proj([x.x,top+1.4,x.z])),r:28,position:[x.x,x.y,x.z]});});
                 // Minor places (1.78.0): a marker and a ring only on the one chosen, and a name within FIND_MARK, so
                 // the many small places add no draw calls and few labels.
                 (S0.finds||[]).forEach((x,k)=>{const d=Math.hypot(x.x-this.eye[0],x.z-this.eye[2]),on=s.exploreTarget?.type==='find'&&s.exploreTarget.index===k;if(!on&&d>FIND_MARK)return;const top=x.y+(x.kind==='faro'?x.height+5:9);
                     if(on){R.drawMesh('lowSphere',this.vp,transform(x.x,top,x.z,.6),{eye:this.eye,material:16,tint:FIND_TINT});R.drawMesh('ring',this.vp,transform(x.x,x.y+.3,x.z,x.r+3),{eye:this.eye,tint:FIND_TINT,emission:.7,opacity:.75});}
-                    this.projections.push({type:'find',index:k,...xyToObj(project([x.x,top+1.4,x.z],this.vp,R.w,R.h)),r:24,position:[x.x,x.y,x.z]});});
+                    this.projections.push({type:'find',index:k,...xyToObj(this.proj([x.x,top+1.4,x.z])),r:24,position:[x.x,x.y,x.z]});});
                 const t=s.exploreTarget,c=t?.type==='species'?this.liveCentre(t.index):null;
                 if(c)R.drawMesh('ring',this.vp,transform(c[0],c[1]+.3,c[2],7),{eye:this.eye,tint:[.6,.95,.7,1],emission:.7,opacity:.6});
             }
@@ -1365,6 +1460,8 @@ export class World {
             R.drawMesh('sphere', this.vp, transform(10, 0, -13, 7, s.time * .023), { texture: this.textures.earth, eye: this.eye, rim: .4, opacity: .48 });
         }
     }
+    /** A point of the surface on the screen, with the roundness of the planet in flight (1.96.0). */
+    proj(p) { return project(bendPoint(this.bend, p), this.vp, this.R.w, this.R.h); }
     /** Nearest species (by its individuals) or place within `radius` of a ground point, for exploration. */
     /** The pad of the base and the ship of the explorer (1.75.0, src/worlds/lander.js): the hull in two levels of
      * detail, the legs made for the ground of each landing and lowered from the hull, the ramp turned about its
@@ -1410,11 +1507,12 @@ export class World {
         if(pad&&R.meshes.has('lander-pad')&&far([pad.x,0,pad.z])<1100)R.drawMesh('lander-pad',this.vp,transform(pad.x,pad.y,pad.z),{eye:this.eye,light,lightColor,material:10});
         this.shipBlocks=null;this.landerPoseOf=P;
         if(!P||P.planet!==S0.index||!R.meshes.has('lander-hull-0'))return;
-        const L=landerMeshes(),d=far([P.x,0,P.z]),m=landerMatrix(P.x,P.y,P.z,P.h),draw={eye:this.eye,light,lightColor,material:10};if(d>1500)return;
+        // In the flight of the ship (1.96.0) the hull turns with the heading, the pitch and the bank of the pose.
+        const L=landerMeshes(),d=far([P.x,0,P.z]),m=P.flight?flightMatrix(P):landerMatrix(P.x,P.y,P.z,P.h),draw={eye:this.eye,light,lightColor,material:10};if(d>1500)return;
         R.drawMesh('lander-hull-'+(d<320?0:1),this.vp,m,draw);
         const key=P.drop.map(v=>v.toFixed(2)).join(',');if(key!==this.legKey){R.deleteMesh?.('lander-legs');R.makeMesh('lander-legs',landerLegs(P.drop));this.legKey=key;}
         if(P.legs>.02)R.drawMesh('lander-legs',this.vp,landerMatrix(P.x,P.y+(1-P.legs)*4.6,P.z,P.h),draw);
-        if(d<700)R.drawMesh('lander-ramp',this.vp,landerMatrix(P.x,P.y,P.z,P.h,L.hinge,P.ramp*P.open),draw);
+        if(d<700)R.drawMesh('lander-ramp',this.vp,P.flight?flightMatrix(P,L.hinge):landerMatrix(P.x,P.y,P.z,P.h,L.hinge,P.ramp*P.open),draw);
         if(P.thrust>0){R.drawMesh('lander-flame',this.vp,m,{eye:this.eye,light,lightColor,material:10});R.drawMesh('lander-plume',this.vp,m,{eye:this.eye,material:17,blend:true,opacity:Math.min(.95,.5+.2*P.thrust)});}
         if(P.dust>.01&&P.dustAt){const k=P.dustAt.map(v=>v.toFixed(1)).join(',');
             if(k!==this.dustKey&&R.makeInstances){R.deleteInstances?.('lander-dust');const r=random(Math.round(P.dustAt[0]*7+P.dustAt[2]*13)),c=S0.genome.palette.rock,items=[];
@@ -1423,13 +1521,13 @@ export class World {
             R.drawMesh('lowSphere',this.vp,transform(),{eye:this.eye,light,material:19,instances:'lander-dust',instanceMode:2,motion:[.22,7,3,0],opacity:Math.min(.6,.6*P.dust)});}
         // The legs stop the explorer while the ship stands on the ground.
         if(P.height<.05)this.shipBlocks=landerBlocks(P);
-        this.projections.push({type:'ship',index:0,...xyToObj(project([P.x,P.y+L.height*.8,P.z],this.vp,R.w,R.h)),r:24,name:LANDER.name});
+        this.projections.push({type:'ship',index:0,...xyToObj(this.proj([P.x,P.y+L.height*.8,P.z])),r:24,name:LANDER.name});
     }
     /** Ground of the explorer (1.68.0, src/worlds/explorer.js): the relief, the sea, the buildings (the streets
      * are free) and the stations of the landing site, and the gravity of the planet. */
     explorerEnv() {
         const S0 = this.surface; if (!S0?.heightAt) return null;
-        if (this.envOf?.key !== S0.key) this.envOf = { key: S0.key, env: { ground: (x, z) => S0.heightAt(x, z), sea: S0.seaY, gravity: S0.genome.gravity, blocked: (x, z) => !!S0.clear?.solid(x, z) || S0.stations.some(st => Math.hypot(st.position[0] - x, st.position[2] - z) < STATION_CLEAR) || (this.siteBlocks || []).some(([bx, bz, br]) => Math.abs(bx - x) < br && Math.abs(bz - z) < br && Math.hypot(bx - x, bz - z) < br) || (this.shipBlocks || []).some(([bx, bz, br]) => Math.hypot(bx - x, bz - z) < br) } };
+        if (this.envOf?.key !== S0.key) this.envOf = { key: S0.key, env: { ground: (x, z) => S0.heightAt(x, z), sea: S0.seaY, gravity: S0.genome.gravity, edge: S0.edge ?? EDGE, blocked: (x, z) => !!S0.clear?.solid(x, z) || S0.stations.some(st => Math.hypot(st.position[0] - x, st.position[2] - z) < STATION_CLEAR) || (this.siteBlocks || []).some(([bx, bz, br]) => Math.abs(bx - x) < br && Math.abs(bz - z) < br && Math.hypot(bx - x, bz - z) < br) || (this.shipBlocks || []).some(([bx, bz, br]) => Math.hypot(bx - x, bz - z) < br) } };
         return this.envOf.env;
     }
     nearest(point, radius = 7) {
@@ -1464,7 +1562,7 @@ export class World {
         if(nd)R.drawMesh('module-column',this.vp,id,{eye:this.eye,material:16,tint:[.66,.95,.9,1],opacity:.3,instances:'module-columns-read',instanceMode:5,count:nd});
         if(nf)R.drawMesh('module-column',this.vp,id,{eye:this.eye,material:16,tint:[1,.8,.36,1],opacity:.5,instances:'module-columns-new',instanceMode:5,count:nf});
         if(ns)R.drawMesh('lowSphere',this.vp,id,{eye:this.eye,material:16,tint:[1,.88,.55,1],opacity:.85,instances:'module-sparks',instanceMode:2,motion:[.2,40,.9,0],count:ns});
-        if(s.explore)sig.forEach((g,k)=>{if(!g.done&&g.type!=='base')this.projections.push({type:'module',index:k,...xyToObj(project([g.x,g.y+22,g.z],this.vp,R.w,R.h)),r:22,position:[g.x,g.y,g.z]});});
+        if(s.explore)sig.forEach((g,k)=>{if(!g.done&&g.type!=='base')this.projections.push({type:'module',index:k,...xyToObj(this.proj([g.x,g.y+22,g.z])),r:22,position:[g.x,g.y,g.z]});});
     }
     pick(x, y, s) {
         if(this.cameraProgress<1)return null;
@@ -1486,7 +1584,7 @@ export class World {
             const direction=normal(f.map((v,i)=>v+right[i]*(2*x/this.R.w-1)*t*this.R.w/this.R.h+up[i]*(1-2*y/this.R.h)*t));
             const label=this.projections.find(p=>p.depth>0&&Math.hypot(p.x-x,p.y-y)<p.r);if(label)return label;
             // Exploration: the first point where the ray meets the ground or the sea.
-            if(s.explore&&this.surface.heightAt){const S0=this.surface;for(let t=1;t<900;t+=t<200?.5:2){const q=this.eye.map((v,i)=>v+direction[i]*t);if(Math.abs(q[0])>EDGE||Math.abs(q[2])>EDGE)break;const ground=Math.max(S0.heightAt(q[0],q[2]),S0.seaY??-99,S0.clear?S0.clear.roofAt(q[0],q[2]):-99);if(q[1]<=ground)return {type:'ground',point:[q[0],ground,q[2]]};}return null;}
+            if(s.explore&&this.surface.heightAt){const S0=this.surface;for(let t=1;t<900;t+=t<200?.5:2){const q=this.eye.map((v,i)=>v+direction[i]*t);if(Math.abs(q[0])>(S0.edge??EDGE)||Math.abs(q[2])>(S0.edge??EDGE))break;const ground=Math.max(S0.heightAt(q[0],q[2]),S0.seaY??-99,S0.clear?S0.clear.roofAt(q[0],q[2]):-99);if(q[1]<=ground)return {type:'ground',point:[q[0],ground,q[2]]};}return null;}
             let hit=null,near=Infinity;
             for(const station of this.surface.stations){const center=[station.position[0],(station.position[1]+station.labelPosition[1])*.5,station.position[2]],d=raySphere(this.eye,direction,center,station.radius);if(d!==null&&d<near){near=d;hit={type:'station',index:station.index};}}
             return hit;

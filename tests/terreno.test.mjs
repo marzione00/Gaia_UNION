@@ -37,8 +37,9 @@ test('superficie dalla sfera: coste e mari dell\'orizzonte sono quelli della map
  assert.ok(diffs[62]<=.02,'mediana '+diffs[62]);assert.ok(diffs[124]<=.3,'massimo '+diffs[124]);
  assert.equal(sphereTerrain(G[7]).sea,surfaceField(G[7],LANDING_SITES[7]).sea);
 });
-test('terreno in streaming: sei griglie annidate fino a 2048 unità, senza crepe, uguali al quadrato delle stazioni',()=>{
- assert.equal(EXTENT,CORE);assert.equal(HORIZON,CORE/2*2**RINGS.length);assert.equal(REACH,2048);assert.equal(half(0),64);assert.ok(EDGE+half(0)<REACH);
+// Since 1.96.0 there are eight grids, up to 8192 units, for the flight of the ship over the whole planet.
+test('terreno in streaming: otto griglie annidate fino a 8192 unità, senza crepe, uguali al quadrato delle stazioni',()=>{
+ assert.equal(EXTENT,CORE);assert.equal(HORIZON,CORE/2*2**RINGS.length);assert.equal(REACH,8192);assert.equal(half(0),64);assert.ok(EDGE+half(0)<REACH);
  // The edges of the grid of the stations still fall on the lines of a 4-unit grid.
  RINGS.forEach((step,k)=>assert.equal((CORE/2*2**k)%step,0,'bordo fuori griglia per il passo '+step));
  for(const i of [7,36,99]){
@@ -112,5 +113,6 @@ test('scena: terreno in streaming e mare lontano in GPU, camera fino all\'orizzo
  w.eye=[-x*10,-y*10,-z*10];draws.length=0;w.drawPlanet(body,0,[0,0,0],1,[1,0,0],true);assert.equal(w.landingMark,null);assert.ok(!draws.some(d=>d.id==='lowSphere'&&d.o.material===17));
  const shaders=read('src/scene/shaders.js'),renderer=read('src/renderer.js');
  assert.ok(shaders.includes('texel=mix(texture(uTexPrev,uv),texel,uTexFade)')&&renderer.includes("uniform1f(this.uniform(p,'uTexFade')"));
- assert.ok(shaders.includes('near=1.-smoothstep(60.,240.,length(uEye-vWorld))')&&shaders.includes('smoothstep(1250.,1750.,distanceToEye)'));
+ // The haze of the horizon starts at 1250 units on foot (uHaze, [1250, 1750] by default) and at the edge of the ground in flight (1.96.0).
+ assert.ok(shaders.includes('near=1.-smoothstep(60.,240.,length(uEye-vWorld))')&&shaders.includes('smoothstep(uHaze.x,uHaze.y,distanceToEye)')&&renderer.includes("this.haze||[1250,1750]"));
 });

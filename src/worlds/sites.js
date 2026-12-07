@@ -103,7 +103,7 @@ function causeOf(g, p, r) {
 /** Sites of surface s (src/worlds/surface.js): place, kind, name, state and story of each, with the choices its
  * model needs. Deterministic: the same planet always has the same sites. */
 export function siteList(s) {
-    const g = s.genome, r = seededRandom(g.terrain.seed ^ 0x517E5), p = planetPhysics()[s.index], sea = s.seaY;
+    const g = s.genome, r = seededRandom((s.seed ?? g.terrain.seed) ^ 0x517E5), p = planetPhysics()[s.index], sea = s.seaY;
     const colony = s.settlements?.find(t => t.kind === 'colonia'), village = s.settlements?.find(t => t.kind === 'villaggio');
     const P = colonyParams(g, s.species?.length || 0), want = FEWEST_SITES + Math.floor(r() * (MOST_SITES - FEWEST_SITES + 1)), spots = [];
     // Places: dry, fairly level, far enough from the base and from one another.
@@ -134,7 +134,7 @@ export function siteList(s) {
     const used = new Set(), lists = s.species || [], plants = lists.filter(sp => sp.kind === 'plant'), endemics = s.endemics || [], system = p.system, base = colony?.name || 'la colonia';
     return spots.map((o, j) => {
         const state = states[j], kind = kindOf(state), biome = s.field?.biomeAt ? s.field.biomeAt(o.x, o.z) : null, b = biome?.id;
-        const near = Math.hypot(o.x, o.z), years = 4 + Math.floor(r() * 30), crew = 3 + Math.floor(r() * 10), Name = word(r, SYL, 2), endemic = endemics.find(sp => sp.biome === b);
+        const near = s.fromBase ? s.fromBase(o.x, o.z) : Math.hypot(o.x, o.z), years = 4 + Math.floor(r() * 30), crew = 3 + Math.floor(r() * 10), Name = word(r, SYL, 2), endemic = endemics.find(sp => sp.biome === b);
         const X = +o.x.toFixed(2), Z = +o.z.toFixed(2), site = { id: 'r' + j, kind, state, x: X, y: +s.heightAt(X, Z).toFixed(3), z: Z, h: +(r() * 6.283).toFixed(3), biome: b || null, seed: Math.floor(r() * 1e9) };
         const story = [];
         if (kind === 'avamposto') {
