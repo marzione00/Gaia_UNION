@@ -1,6 +1,6 @@
 {
-  "version": "1.103.0",
-  "passed": 348,
+  "version": "1.104.0",
+  "passed": 349,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1701,6 +1701,12 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "path": "src/navigation/tasti.js",
+      "status": 200,
+      "bytes": 8173,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "path": "src/navigation/voce.js",
       "status": 200,
       "bytes": 2489,
@@ -1907,7 +1913,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 425838,
+      "bytes": 432682,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2027,7 +2033,7 @@
     {
       "path": "assets/glyph-atlas.png",
       "status": 200,
-      "bytes": 760095,
+      "bytes": 772094,
       "type": "image/png"
     },
     {

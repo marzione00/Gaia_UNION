@@ -1,3 +1,23 @@
+# 1.104.0: i tasti sui pulsanti e la guida dei tasti
+
+- Ogni pulsante che ha un tasto lo mostra in un piccolo tasto disegnato a destra della scritta; nella plancia dell'esploratore il tasto prende il posto dell'icona. I tasti compaiono sugli schermi larghi usati con la tastiera e restano nascosti sui telefoni e dopo un tocco dello schermo. Maiusc, Invio e Backspace hanno i simboli ⇧, ↵ e ⌫, aggiunti all'atlante dei caratteri senza spostare quelli che c'erano.
+- H, o il punto interrogativo, apre la guida dei tasti della vista in cui ci si trova, che si apre anche dal pulsante TASTI al centro della barra in basso. La guida copre quattordici luoghi del sito, dalla mappa della galassia al volo dello shuttle, e alla fine elenca i tasti validi ovunque. La prima volta che si cammina sul pianeta, si pilota la nave o si comanda l'incrociatore con la tastiera, la guida si apre da sola.
+- Tasti nuovi:
+  - Invio scende di un livello in ogni vista: dalla galassia al sistema, all'orbita, alla stazione e all'esplorazione a piedi;
+  - nella vista del sistema C prende il comando dell'incrociatore;
+  - nell'orbita V pilota la nave, N apre l'hangar e C torna all'incrociatore;
+  - alla stazione E esplora il pianeta e M apre la mappa della zona;
+  - all'attracco I apre la scheda della stazione o del porto, e al porto polare K sceglie la nave dello shuttle.
+- Tasti e pulsanti stanno in una sola tabella, `src/navigation/tasti.js`, che la guida e i pulsanti leggono. Il gestore dei tasti esegue il pulsante nominato dalla tabella solo quando è sullo schermo e attivo, così un tasto fa sempre quello che fa il suo pulsante.
+- Correzioni emerse da una prova di navigazione condotta come un utente al primo accesso:
+  - nell'incrociatore Esc e Backspace riportavano alla mappa della galassia; ora sganciano la nave quando è attraccata e altrimenti lasciano il comando per la vista del sistema, come dice il pannello;
+  - lontano dalla nave, PILOT porta l'esploratore alla nave e decolla con una sola pressione;
+  - durante il rientro con l'autopilot LAND prende i comandi e atterra subito;
+  - Spazio, che nelle viste della mappa ferma il moto, lo segnala con un messaggio;
+  - i messaggi in basso salgono sopra i pulsanti che coprirebbero;
+  - nel rover la scheda TASTI della plancia ha righe proprie, e il sottotitolo del volo indica il pulsante in alto a sinistra per tornare in orbita, dove prima indicava «←», che nel volo vira;
+  - nell'orbita il pulsante dell'hangar si chiama HANGAR.
+
 # 1.103.0: nomi latini nel sito, nomi inglesi per i comandi
 
 - Le navi dell'esploratore hanno nomi latini. L'incrociatore si chiama Viator, il viaggiatore. Le tre navi dell'hangar prendono il nome latino degli uccelli da cui erano partite: Hirundo (la rondine), Apus (il rondone) e Diomedea (il genere dei grandi albatri). I porti polari si chiamano Portus Polaris, seguiti dal nome del loro esploratore.

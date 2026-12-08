@@ -46,6 +46,7 @@ import { touchRecent, setReview, pathProgress } from './moduli/biblioteca.js';
 import { SiteSearch } from './navigation/ricerca-vista.js';
 import { PROFILES, TOURS, tourTarget } from './navigation/visita.js';
 import { milestones, areaLight, passport, planetLight } from './navigation/taccuino.js';
+import { KEYS, buttonKey, keyPlace, keyGuideLines, keyName } from './navigation/tasti.js';
 import { unitStatus } from './navigation/atlas-model.js';
 import { Sounds, ambientFor } from './audio/suoni.js';
 import { voiceSystem, voiceOrbit, voiceHint, voiceModule } from './navigation/voce.js';
@@ -65,7 +66,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.103.0-nomi';
+const VERSION = '1.104.0-tasti';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -325,6 +326,8 @@ function buttonsModule(m, x, y, w) {
 function common() {
     const w = R.w, h = R.h, mobile = w < 850;
     U.begin();
+    // The keys (1.104.0): on wide screens used with a keyboard every button shows the key that runs it.
+    U.keys = !mobile && !S.touch; const place = keyPlace(S); U.keyOf = id => buttonKey(place, id);
     R.rect(0, 0, w, mobile ? 98 : 82, color(T.bg, .97));
     R.line([0, mobile ? 97.5 : 81.5], [w, mobile ? 97.5 : 81.5], color(T.line, .9), 1);
     U.text('GAIA', 26, 12, mobile ? 'head' : 'number', C.pale, { track: 4 });
@@ -364,6 +367,9 @@ function common() {
     const lead = 'GAIA · Atlante scientifico', both = R.textWidth(lead, 'micro') + R.textWidth(CREDIT.long, 'micro') + 100 <= w, credit = both ? CREDIT.long : CREDIT.short, cw = R.textWidth(credit, 'micro'), cx = both ? w - 26 - cw : 26;
     if (both) U.text(lead, 26, h - 26, 'micro', C.dim);
     U.text(credit, cx, h - 26, 'micro', U.hover === 'credits' ? C.pale : C.dim);
+    // The guide of the keys (1.104.0), in the middle of the bar, where a keyboard is used.
+    const gw = 132, gx = w / 2 - gw / 2;
+    if (U.keys && gx > (both ? 26 + R.textWidth(lead, 'micro') + 16 : 26) && gx + gw < cx - 16) { U.button('key-guide', 'TASTI', gx, h - 33, gw, 30, toggleKeyGuide, { small: true, active: !!S.keyGuide }); U.buttons.at(-1).label = 'Guida dei tasti di questa vista (tasto H)'; }
     if (U.focus === 'credits') R.roundRect(cx - 8, h - 33, cw + 16, 30, 8, color('#000000', 0), color('#ffffff', .85), 0);
     U.buttons.push({ id: 'credits', label: `Autore e licenza: ${AUTHOR}, ${LICENCE.short}`, x: cx - 8, y: h - 36, w: cw + 16, h: 36, action: () => route('sources') });
 }
@@ -1437,7 +1443,7 @@ function orbitUI() {
     // The flight over the whole planet (1.96.0): the ship comes in high over the base, with the pilot at the controls.
     U.button('fly', mobile?'FLY':'FLY OVER PLANET', mobile?w-18-104:35, mobile?h-372-46:h-134, mobile?104:230, mobile?36:39, flyFromOrbit, {small:mobile,disabled:!!S.dive}); U.buttons.at(-1).label='Vola sul pianeta con la nave, dalla quota della base';
     // The hangar (1.99.0): the ships of the explorer, one to choose.
-    U.button('hangar', mobile ? 'SHIP' : 'SHIP · ' + SHIP_NAME, mobile ? w - 18 - 104 - 8 - 104 : 273, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, toggleHangar, { small: mobile, active: !!S.hangar, disabled: !!S.dive }); U.buttons.at(-1).label = 'Hangar: scegli la nave dell’esploratore';
+    U.button('hangar', mobile ? 'HANGAR' : 'HANGAR · ' + SHIP_NAME, mobile ? w - 18 - 104 - 8 - 104 : 273, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, toggleHangar, { small: mobile, active: !!S.hangar, disabled: !!S.dive }); U.buttons.at(-1).label = 'Hangar: scegli la nave dell’esploratore';
     // The cruiser waiting at the port of this planet (1.102.0): the shuttle goes back up to it.
     if (mothershipHere()) { U.button('mothership', mobile ? CRUISER_NAME : 'RETURN TO ' + CRUISER_NAME, mobile ? w - 18 - 3 * 104 - 16 : 511, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, returnToCruiser, { small: mobile, active: true, disabled: !!S.dive }); U.buttons.at(-1).label = `La nave risale al ${CRUISER_NAME}, al ${S.mothership.name}`; }
     U.button('back-system',mobile?'ALL’AREA':'TORNA ALL’AREA',mobile?30+bw:277,h-88,mobile?bw:220,39,()=>route('system',{system:S.system}),{small:mobile});
@@ -1618,8 +1624,8 @@ function cruiseUI(mobile, system, tint) {
     if (!mobile) {
         const x = 35, hw = Math.min(560, w - 35 - 24), y = h - 60 - CRUISE_PH;
         U.panel(x, y, hw, CRUISE_PH, tint, .86); U.tag(`${CRUISER_NAME} · ${drive}`, x + 18, y + 14, C.lime);
-        B('cruise-exit', 'EXIT', x + hw - 16 - 64, y + 8, 64, 26, stopCruise, 'Torna alla vista del sistema');
-        [speed, aim, 'Trascina o A D e frecce per virare · W S motore · Maiuscolo afterburner · Spazio brake · C cruise · T target · G autopilot · O orbit · P dock · N shuttle · Esc exit'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, i === 2 ? 2 : 1));
+        B('cruise-exit', 'EXIT', x + hw - 16 - 84, y + 8, 84, 26, stopCruise, 'Torna alla vista del sistema');
+        [speed, aim, 'A D e frecce, o trascina sulla vista, per virare e salire · W S motore · H guida dei tasti'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, i === 2 ? 2 : 1));
         const bx = x + 18, by = y + 122, bw = hw - 36; R.rect(bx, by, bw, 5, color(T.ink, .25)); R.rect(bx, by, bw * Math.min(1, K.speed / CRUISE.cruise), 5, K.drive === 'impulso' ? C.lime : C.cyan);
         const c4 = (hw - 32 - 18) / 4, at = i => x + 16 + i * (c4 + 6), r1 = y + 134, r2 = y + 176;
         B('cruise-drive', 'CRUISE', at(0), r1, c4, 34, toggleCruiseDrive, 'Cruise per i tratti lunghi', { active: K.drive !== 'impulso', disabled: !!D });
@@ -2074,7 +2080,8 @@ function switchRegion(from, to) {
  * region that holds the ship; the ship flies there and comes down braking uniformly from its height. */
 function requestLanding() {
     const FL = S.flight, L = S.lander, s = W.surface; if (!FL || !L || !s?.heightAt) return;
-    if (FL.entry) { say('Il rientro è ancora in corso: un comando di volo ti passa la nave, poi LAND.'); return; }
+    // During the re-entry (1.104.0) LAND takes the ship from the autopilot and lands at once.
+    if (FL.entry) { endEntry(FL, true); FL.wantLand = true; return; }
     const F = FL.F, here = globeRegion(S.selected, S.region || 'base'), own = globe(S.selected).owner(offPlane(here, F.x, F.z));
     if (own.id !== here.id) { if (!FL.wantLand) say('Preparo la zona di atterraggio sotto la nave.'); FL.wantLand = true; return; }
     FL.wantLand = false;
@@ -2111,7 +2118,8 @@ function pilotAction() {
     const A = S.avatar, L = S.lander, gap = shipGap(), env = W.explorerEnv?.(); if (!A || !L || A.aboard || !env) return;
     if (L.phase !== 'parked') { say('La nave sta ancora atterrando.'); return; }
     if (gap < BOARD) { board('pilot'); say(`Decollo: la ${SHIP_NAME} sale e passa ai tuoi comandi.`); return; }
-    if (travelTo(A, L.pose.end[0], L.pose.end[2], env, 3)) { S.exploreGoal = null; S.chaseYaw = S.yaw; say('Di ritorno alla nave: premi di nuovo PILOT per decollare.'); }
+    // Far from the ship (1.104.0) PILOT brings the explorer back to it and takes off in the same press.
+    if (travelTo(A, L.pose.end[0], L.pose.end[2], env, 3)) { S.exploreGoal = null; S.chaseYaw = S.yaw; if (shipGap() < BOARD) { board('pilot'); say(`Di ritorno alla nave e decollo: la ${SHIP_NAME} passa ai tuoi comandi.`); } else say('Di ritorno alla nave: premi di nuovo PILOT per decollare.'); }
 }
 /** Lines of the panel of the flight: speed, height, heading and the region below, the throttle, the base. */
 function pilotLines(mobile) {
@@ -2147,7 +2155,7 @@ function pilotHUD(mobile, tint) {
     if (!mobile) {
         const x = 35, hw = Math.min(560, w - 35 - 24), y = h - 126 - PLANCIA_H;
         U.panel(x, y, hw, PLANCIA_H, tint, .86); U.tag(L.tag, x + 18, y + 14, C.lime);
-        [L.speed, L.state, 'Trascina sulla vista per virare e salire · W S motore · Maiuscolo afterburner · Spazio brake · L land · O orbit · F scanner · M map · C camera'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, 1));
+        [L.speed, L.state, 'A D e frecce, o trascina sulla vista, per virare e salire · W S motore · H guida dei tasti'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, 1));
         // The throttle as a bar, with the afterburner in amber.
         const bx = x + 18, by = y + 106, bw = hw - 36; R.rect(bx, by, bw, 5, color(T.ink, .25)); R.rect(bx, by, bw * F.throttle, 5, F.boost ? C.amber : C.lime);
         const c4 = (hw - 32 - 18) / 4, at = i => x + 16 + i * (c4 + 6), r1 = y + 122, r2 = y + 162;
@@ -2552,14 +2560,54 @@ function icon(kind, cx, cy, c) {
 /** A button of the dashboard (1.93.0): an icon and a word, side by side, or the icon alone where the word does not
  * fit; `tint` colours the icon by group. */
 function dockButton(id, label, kind, x, y, bw, bh, action, { tint = C.pale, active = false, disabled = false, hint = '' } = {}) {
-    U.button(id, '', x, y, bw, bh, action, { active, disabled, small: true }); U.buttons.at(-1).label = hint || caseLabel(label);
+    const key = U.keyOf?.(id) || '';
+    U.button(id, '', x, y, bw, bh, action, { active, disabled, small: true, key: '' }); Object.assign(U.buttons.at(-1), { label: hint || caseLabel(label), key });
     const ink = active ? color(T.ink) : disabled ? C.dim : C.pale, ic = active ? color(T.ink) : disabled ? C.dim : tint, word = caseLabel(label), tw = R.textWidth(word, 'micro');
+    // The key of the keyboard (1.104.0) takes the place of the icon when the word still fits beside it.
+    const cap = U.capWidth(key);
+    if (cap && cap + tw + 19 <= bw) { const gx = x + (bw - cap - tw - 7) / 2; U.keycap(key, gx, y + bh / 2, { active, disabled, tint: ic }); U.text(word, gx + cap + 7, y + bh / 2 - 8, 'micro', ink); return; }
     if (tw + 34 > bw) { icon(kind, x + bw / 2, y + bh / 2, ic); return; }
     const gx = x + (bw - tw - 26) / 2; icon(kind, gx + 9, y + bh / 2, ic); U.text(word, gx + 24, y + bh / 2 - 8, 'micro', ink);
 }
+/** The guide of the keys (1.104.0), opened and closed by H, by ? and by the button TASTI of the bottom bar. */
+function toggleKeyGuide() { S.keyGuide = !S.keyGuide; }
+/** The first time the reader walks, flies the ship or commands the cruiser with a keyboard, the guide opens by itself. */
+function keyGuideTick() {
+    const place = keyPlace(S); if (place === S.keyPlace) return;
+    S.keyPlace = place;
+    const seen = store.data.preferences.keysSeen || [];
+    if (U.keys && ['piedi', 'volo', 'incrociatore'].includes(place) && !seen.includes(place)) { store.data.preferences.keysSeen = [...seen, place]; store.save(); S.keyGuide = true; }
+}
+/** The panel of the guide: the keys of the place where the reader is, then those valid everywhere. On narrow
+ * screens a line can take two rows. */
+function keyGuideUI() {
+    keyGuideTick();
+    if (!S.keyGuide) return;
+    const w = R.w, mobile = w < 850, G = keyGuideLines(keyPlace(S)), pw = Math.min(470, w - 32), x = mobile ? 16 : w - 24 - pw, y = mobile ? 106 : 96, col = x + 18 + (w < 600 ? 96 : 118);
+    const capW = k => Math.max(20, R.textWidth(k, 'micro') + 10), lay = ([keys, what]) => { const tx = Math.max(col, x + 18 + keys.reduce((a, k) => a + capW(k) + 4, 0) + 6), n = Math.max(1, R.multilineCount(what, x + pw - 16 - tx, 'micro', 2)); return { keys, what, tx, h: 7 + 19 * n }; };
+    const own = G.own.map(lay), all = G.all.map(lay), sum = list => list.reduce((a, r) => a + r.h, 0), ph = 50 + sum(own) + 30 + sum(all) + 12;
+    U.panel(x, y, pw, ph, C.cyan, .97); U.tag('Tasti · ' + G.title, x + 18, y + 14, C.lime);
+    U.button('key-guide-close', 'CHIUDI', x + pw - 16 - 104, y + 8, 104, 26, () => { S.keyGuide = false; }, { small: true, key: U.keys ? 'H' : '' }); U.buttons.at(-1).label = 'Chiudi la guida dei tasti';
+    let yy = y + 46;
+    const line = r => { let kx = x + 18; for (const k of r.keys) kx += U.keycap(k, kx, yy + 10) + 4; wrapClipText(r.what, r.tx, yy + 2, x + pw - 16 - r.tx, 'micro', C.pale, 2); yy += r.h; };
+    own.forEach(line);
+    U.tag('Ovunque', x + 18, yy + 8, C.muted); yy += 30;
+    all.forEach(line);
+}
+/** A key of the table of src/navigation/tasti.js runs its button, when the button is on screen and enabled. */
+function pressButtonKey(e) {
+    const k = keyName(e); if (!k) return false;
+    for (const [keys, , id] of KEYS[keyPlace(S)] || []) {
+        if (!id || !keys.includes(k)) continue;
+        const b = U.buttons.find(x => x.id === id && !x.disabled);
+        if (b) { U.activate(b); return true; }
+    }
+    return false;
+}
 /** Height of the dashboard of the explorer on wide screens (1.93.0). */
 const PLANCIA_H = 214;
-const KEY_LINES = ['W A S D per camminare · Maiuscolo per correre · Spazio per saltare, tenuto per lo zaino', 'R rover · F scanner · Q impulso · B base · N ship · V pilot · M mappa della zona', 'Clic sul terreno per andarci · trascina per ruotare · / cerca nel sito'];
+const KEY_LINES = ['W A S D o frecce per camminare · Maiusc per correre · Spazio per saltare, tenuto per lo zaino', 'R rover · F scanner · Q impulso · B base · N ship · V pilot · M mappa della zona', 'Clic sul terreno per andarci · trascina per ruotare · H guida dei tasti · / cerca nel sito'];
+const ROVER_LINES = ['W A S D o frecce per guidare il rover · R per scendere', 'F scanner · Q impulso · B base · N ship · V pilot · M mappa della zona', 'Clic sul terreno per andarci · trascina per ruotare · H guida dei tasti · / cerca nel sito'];
 /** The tab DIARIO of the dashboard: what the diary holds of this planet. */
 function diaryLines() {
     const rec = exploreRecord(S.selected), list = exploreEntries(), ns = list.filter(e => e.type === 'species').length, np = list.filter(e => e.type !== 'species' && e.type !== 'ship').length;
@@ -2589,10 +2637,10 @@ function explorerHUD(mobile, card, tint) {
         ...(shelf ? [['explore-modules', 'MODULI', 'moduli', () => moduleShelf.showList(selected().id), 'studio', `Apri l’elenco dei ${shelf.moduli.length} moduli didattici del pianeta`]] : [])
     ];
     if (!mobile) {
-        const x = 35, hw = Math.min(620, w - 35 - 353 - 24), y = h - 126 - PLANCIA_H, tab = S.plancia || 'stato';
+        const x = 35, hw = Math.min(700, w - 35 - 353 - 24), y = h - 126 - PLANCIA_H, tab = S.plancia || 'stato';
         U.panel(x, y, hw, PLANCIA_H, tint, .86); U.tag(L.tag, x + 18, y + 14, C.lime);
         [['stato', 'STATO'], ['tasti', 'TASTI'], ['diario', 'DIARIO']].forEach(([k, label], i) => { U.button('plancia-' + k, label, x + 16 + i * 90, y + 34, 84, 26, () => { S.plancia = k; semanticSignature = ''; }, { small: true, active: tab === k }); U.buttons.at(-1).label = 'Plancia: ' + caseLabel(label); });
-        const lines = tab === 'tasti' ? KEY_LINES : tab === 'diario' ? diaryLines() : [L.motion, L.goal || L.jump, L.scanner];
+        const lines = tab === 'tasti' ? (rover ? ROVER_LINES : KEY_LINES) : tab === 'diario' ? diaryLines() : [L.motion, L.goal || L.jump, L.scanner];
         lines.forEach((s, i) => wrapClipText(s, x + 18, y + 70 + i * 18, hw - 36, 'micro', tab === 'stato' && i === 2 ? (S.scanInfo?.name ? C.lime : C.muted) : C.pale, 1));
         // Six buttons a row since 1.96.0, for PILOTA.
         const bw = (hw - 32 - 5 * 6) / 6, bh = 34, r1 = y + 130, r2 = y + 170, at = i => x + 16 + i * (bw + 6);
@@ -2626,8 +2674,8 @@ function exploreUI(m, mobile) {
     // On phones the card of the entry and the controls of the explorer take turns (1.68.0).
     const card = !mobile || S.exploreCard || !!S.groundFollow;
     // In flight (1.96.0) the trail ends with the flight, and ← leaves for the orbit.
-    if (S.flight) title(levelTrail(m, [['VOLO', null]]), m.title, mobile ? '' : 'Trascina sulla vista per virare e salire; ← o Esc riportano in orbita.');
-    else title(levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]]), m.title, mobile ? (card ? 'Tocca il terreno per andarci, trascina per ruotare.' : '') : 'Clic sul terreno per andarci, trascina per ruotare; i tasti sono nella scheda TASTI della plancia.');
+    if (S.flight) title(levelTrail(m, [['VOLO', null]]), m.title, mobile ? '' : 'Trascina sulla vista per virare e salire; Esc o il pulsante in alto a sinistra riportano in orbita.');
+    else title(levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]]), m.title, mobile ? (card ? 'Tocca il terreno per andarci, trascina per ruotare.' : '') : 'Clic sul terreno per andarci, trascina per ruotare; H elenca i tasti.');
     const px = mobile ? 18 : w - 353, pw = mobile ? w - 36 : 320, ph = mobile ? 300 : Math.min(520, h - 368), py = mobile ? h - 384 : 258;
     // On board the ship (1.75.0) its numbers take the place of those of the explorer.
     const aboard = !!S.avatar?.aboard;
@@ -3748,9 +3796,19 @@ function overlay() {
         const pw = side ? Math.min(w - side - 24, 850) : Math.min(w - 30, 850), x = side || (w - pw) / 2, n = Math.max(2, Math.min(4, R.multilineCount(S.toast, S.toastVoice ? pw - 62 : pw - 28, 'mini'))), up = (n - 2) * 22;
         // The voice of the ship (1.95.0) speaks with a mark of its own: a small antenna and the word BORDO.
         const voice = S.toastVoice, tx = voice ? x + 48 : x + 14, tw = voice ? pw - 62 : pw - 28;
-        U.panel(x, h - 47 - 68 - up, pw, 62 + up, voice ? C.cyan : C.lime, .96);
-        if (voice) { const cx = x + 24, cy = h - 82 - up; R.roundRect(cx - 2.5, cy - 2.5, 5, 5, 2.5, C.cyan); for (const r of [7, 12]) { const p = []; for (let i = 0; i <= 8; i++) { const a = -2.2 + 1.4 * i / 8; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } R.polyline(p, C.cyan, 1.5); } U.text('BORDO', cx, cy + 10, 'micro', C.cyan, { align: 'center' }); }
-        U.wrap(S.toast, tx, h - 103 - up, tw, C.pale, 22, n, 'mini');
+        // On wide screens (1.104.0) a message over buttons rises above them, one row at a time, while it stays in the
+        // lower part of the view; where no free place is found it keeps its place at the bottom.
+        let rise = 0;
+        for (let k = 0; w >= 850 && k < 8; k++) {
+            const top = h - 115 - up - rise, hit = U.buttons.filter(b => b.y > h * .4 && b.y < h - 53 - rise && b.y + b.h > top && b.x < x + pw && b.x + b.w > x);
+            if (!hit.length) break;
+            const next = h - 45 - Math.min(...hit.map(b => b.y));
+            if (h - 115 - up - next < h * .4) { rise = 0; break; }
+            rise = next;
+        }
+        U.panel(x, h - 47 - 68 - up - rise, pw, 62 + up, voice ? C.cyan : C.lime, .96);
+        if (voice) { const cx = x + 24, cy = h - 82 - up - rise; R.roundRect(cx - 2.5, cy - 2.5, 5, 5, 2.5, C.cyan); for (const r of [7, 12]) { const p = []; for (let i = 0; i <= 8; i++) { const a = -2.2 + 1.4 * i / 8; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } R.polyline(p, C.cyan, 1.5); } U.text('BORDO', cx, cy + 10, 'micro', C.cyan, { align: 'center' }); }
+        U.wrap(S.toast, tx, h - 103 - up - rise, tw, C.pale, 22, n, 'mini');
     }
 }
 function drawMathObjects() {
@@ -3802,6 +3860,7 @@ function draw() {
     syncLibrary();
     const screens = { libro: () => {}, moduli: () => {}, ship: shipUI, gaia: gaiaUI, outpost: outpostUI, region: regionUI, craft: craftUI, galaxy: galaxyUI, system: systemUI, orbit: orbitUI, surface: surfaceUI, research: researchUI, catalogue: catalogueUI, briefing: briefingUI, theory: theoryUI, pdf: pdfUI, lab: labUI, quiz: quizUI, journal: journalUI, sources: sourcesUI, mission: () => education.drawUI(U, S), pilot: () => pilotEducation.drawUI(U,S), paths: pathsUI };
     (screens[S.scene] || galaxyUI)();
+    keyGuideUI();
     drawHover();
     overlay();
     atlas?.drawOverlay(U);
@@ -3858,6 +3917,7 @@ function syncSemantic() {
             else {
                 el.textContent = b.label;
                 el.disabled = Boolean(b.disabled);
+                if (b.key) el.setAttribute('aria-keyshortcuts', b.key.split(' ').map(k => ({ '⇧': 'Shift', '↵': 'Enter', Spazio: 'Space', Esc: 'Escape', '−': '-' })[k] || k).join(' '));
                 el.onclick = () => [...U.buttons,...sceneActions()].find(x => x.id === b.id)?.action?.();
             }
             el.onfocus = () => { U.focus = b.id; const match=/^scene-system-(\d+)$/.exec(b.id);if(S.scene==='galaxy'&&match)atlas?.focusKey(Number(match[1])); };
@@ -4024,6 +4084,12 @@ function events() {
             return;
         if (e.target?.tagName === 'BUTTON' && ['Enter', ' '].includes(e.key))
             return;
+        // The guide of the keys (1.104.0): H or ? opens and closes it, Esc closes it before going back.
+        if (!S.menu && !S.settings && !S.editing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && ['h', 'H', '?'].includes(e.key)) { e.preventDefault(); toggleKeyGuide(); return; }
+        if (e.key === 'Escape' && S.keyGuide && !S.menu && !S.settings) { e.preventDefault(); S.keyGuide = false; return; }
+        // The cruiser keeps Esc and Backspace (1.104.0): undock when moored, wait while the shuttle flies, else leave the
+        // command for the view of the system; before, the climb of one level took them to the galaxy.
+        if ((e.key === 'Escape' || e.key === 'Backspace') && S.scene === 'system' && S.cruise && !S.menu && !S.settings && !S.editing) { e.preventDefault(); if (!S.cruise.shuttle) { if (moored()) leaveDock(); else stopCruise(); } return; }
         // Backspace climbs one level, like Esc and the button ← (1.80.0).
         if (e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && parentOf(S)) { e.preventDefault(); if (S.zoneMap) S.zoneMap = null; else if (S.chart) S.chart = null; else backToParent(); return; }
         if (e.key === 'Escape') {
@@ -4068,6 +4134,8 @@ function events() {
             if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' '].includes(c)) { held.add(c); e.preventDefault(); return; }
             // While the shuttle flies (1.102.0) the keys wait; docked, the commands of flight wait for the undock.
             if (S.cruise.shuttle) { if (e.key === 'Escape' || e.key === 'Backspace') e.preventDefault(); return; }
+            // Docked (1.104.0), the keys of the table run the buttons of the dock: I info, K the next ship, N shuttle.
+            if (S.cruise.dock && !e.repeat && pressButtonKey(e)) { e.preventDefault(); return; }
             if (S.cruise.dock && ['c', 't', 'g', 'o'].includes(c)) return;
             if (c === 'c' && !e.repeat) { toggleCruiseDrive(); return; }
             if (c === 't' && !e.repeat) { nextTarget(); return; }
@@ -4091,6 +4159,11 @@ function events() {
             if (c === 'b' && !e.repeat) { goBase(); return; }
             if (c === 'q' && !e.repeat) { impulse(); return; }
         }
+        // The map of the zone opened from the station closes with M too (1.104.0).
+        if (S.scene === 'surface' && S.zoneMap && !S.explore && e.key.toLowerCase() === 'm' && !e.repeat) { S.zoneMap = null; return; }
+        // In the system, in orbit and at the station of the surface (1.104.0) a key of the table runs its button:
+        // C the cruiser, Invio down a level, V pilot, N the hangar, E explore, M the map of the zone.
+        if (['sistema', 'orbita', 'superficie'].includes(keyPlace(S)) && !S.menu && !S.settings && !S.editing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && pressButtonKey(e)) { e.preventDefault(); return; }
         if (e.key === 'ArrowLeft')
             S.yaw -= .1;
         if (e.key === 'ArrowRight')
@@ -4129,6 +4202,7 @@ function events() {
         if (e.key === ' ') {
             e.preventDefault();
             S.paused = !S.paused;
+            say(S.paused ? 'Moto in pausa: Spazio lo riprende.' : 'Moto ripreso.');
         }
     });
     editor.addEventListener('input', () => {
