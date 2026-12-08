@@ -59,6 +59,7 @@ L'interfaccia conserva navigazione, pannelli, controlli e tipografia della versi
 - Dalla 1.98.0 si passa dall'orbita al suolo e ritorno senza stacchi, con il rientro della nave nell'aria e la salita fino al limite dello spazio, e il volo segue la gravità e la densità dell'aria di ciascun pianeta.
 - Dalla 1.99.0 l'hangar (NAVE, nella vista dell'orbita) offre tre navi all'esploratore: la Rondine, il Rondone, leggero e veloce, e l'Albatro, pesante e con lo scanner più lungo.
 - Dalla 1.100.0 nella vista di un sistema si pilota l'Airone, un incrociatore a facce piane, fra la stella, i pianeti e le stazioni, con il motore a impulso, la crociera per i tratti lunghi, un autopilota verso il bersaglio scelto e il passaggio all'orbita dei pianeti con le loro unità.
+- Dalla 1.101.0 l'Airone attracca di fianco alle stazioni con un tubo d'attracco; da attraccati si leggono il lavoro della stazione, la sua scheda e i suoi esercizi, e il taccuino tiene il registro degli attracchi.
 - Dalla 1.21.0 i pianeti diventano i capitoli di un libro: «Leggi il capitolo» apre sopra la galassia una pagina con testo, formule, figure ed esercizi risolti. Il primo capitolo, pilota, è «Forze e leggi di Newton». Formato e regole in `docs/LIBRO.md`.
 - Dalla 1.22.0 il volume di fisica è completo: 25 capitoli, uno per pianeta, con il testo, i diagrammi e gli esercizi della dispensa di fisica del corso.
 - Dalla 1.23.0 comincia il volume di chimica, con il capitolo pilota «Mole e quantità di sostanza», scritto per il sito.

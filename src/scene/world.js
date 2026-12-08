@@ -18,8 +18,8 @@ import { systemCraft, systemExtras, systemShipExtras, systemDefence, systemDefen
 import { CraftFactory } from '../craft/factory.js';
 import { chooseLevels, LOW_SHARE } from '../craft/detail.js';
 import { placeStations, stationPosition, stationYaw } from '../craft/placement.js';
-import { chaseCruise, cruiseMatrix, CRUISER } from './cruise.js';
-import { aironeModel, aironeExhaust } from '../craft/airone.js';
+import { chaseCruise, cruiseMatrix, CRUISER, BEAM, dockView, dockShare, tubeEnds } from './cruise.js';
+import { aironeModel, aironeExhaust, dockTubeModel } from '../craft/airone.js';
 import { Economy, RESOURCES, stationReport, shipReport } from '../craft/economy.js';
 import { Threats, THREAT } from '../craft/threats.js';
 import { Frontier, raidLength } from '../craft/swarm.js';
@@ -626,7 +626,7 @@ export class World {
             const distance=s.distance*Math.max(1,systemArchitecture(system).outerRadius/13)*Math.max(1,1.05/(w/h)),pitch=s.pitch;
             eye=[Math.sin(s.yaw)*distance*Math.cos(pitch),distance*Math.sin(pitch),Math.cos(s.yaw)*distance*Math.cos(pitch)];target=w<850?[0,0,0]:[2.4,0,0];fov=.78;space='system';
             // The cruiser (1.100.0, src/scene/cruise.js): the camera rides behind it.
-            if(s.cruise){const v=chaseCruise(s.cruise.C);this.cruiseUp=v.up;this.followed=null;return {eye:v.eye,target:v.target,fov:v.fov,space,system};}
+            if(s.cruise){const D=s.cruise.dock,site=D?this.dockSite(s,this.systems[system],D.station):null,v=site&&dockShare(D)>0?dockView(s.cruise.C,D,site,s.time,dockShare(D)):chaseCruise(s.cruise.C);this.cruiseUp=v.up;this.followed=null;return {eye:v.eye,target:v.target,fov:v.fov,space,system};}
             // A followed object (1.58.0): the camera turns around it at a distance measured in its radii, with
             // the object left of the panel on wide screens and above it on phones.
             const F=this.followed=s.follow?this.followSubject(s):null;
@@ -808,7 +808,7 @@ export class World {
         }
         if(!this.travelling&&this.cameraSpace==='system')this.drawStations(s,id,system);
         // The cruiser (1.100.0) and what it must keep clear of, and can aim at: the star, the planets, the stations.
-        if(s.cruise&&!this.travelling&&this.cameraSpace==='system'){this.cruiseTargets=this.cruiseList(s,system);this.drawCruiser(s.cruise);}
+        if(s.cruise&&!this.travelling&&this.cameraSpace==='system'){this.cruiseTargets=this.cruiseList(s,system);this.drawCruiser(s.cruise,s,system);}
     }
     /** The bodies of the open system for the cruiser: the star, every planet and every station, with their place in
      * the scene, their radius and their name. */
@@ -818,13 +818,29 @@ export class World {
         const C=this.craft;if(C?.system===system.id&&C.list)C.list.forEach((item,k)=>{const site=this.craftSite(system,{station:k},s.time);out.push({kind:'stazione',name:item.placement.entry.name,position:site.position,radius:Math.max(.05,site.radius),station:k});});
         return out;
     }
-    /** The Airone at its pose, near and far levels of detail, with an exhaust from each nozzle stretched by speed. */
-    drawCruiser(cr){
+    /** A station of the open system for a dock (1.101.0): its place, its radius as the cruiser sees it and its
+     * heading, the same that turns its model. */
+    dockSite(s,system,k){
+        const C=this.craft;if(!system||C?.system!==system.id||!C.list?.[k])return null;
+        const site=this.craftSite(system,{station:k},s.time);return {position:site.position,radius:Math.max(.05,site.radius),yaw:stationYaw(C.list[k].placement,s.time,site.position)};
+    }
+    /** The Airone at its pose, near and far levels of detail, with an exhaust from each nozzle stretched by speed;
+     * at a station, the docking tube from the station to its flank. */
+    drawCruiser(cr,s,system){
         const R=this.R;if(!this.cruiserReady){[0,1].forEach(l=>R.makeMesh('cruiser-'+l,aironeModel(l).mesh));R.makeMesh('cruiser-exhaust',aironeExhaust(0));this.cruiserReady=aironeModel(0).nozzles;}
         const C=cr.C,M=cruiseMatrix(C),far=Math.hypot(...this.eye.map((v,i)=>v-C.p[i]))>CRUISER*14;
         R.drawMesh('cruiser-'+(far?1:0),this.vp,M,{eye:this.eye,light:[0,0,0],material:10});
         const len=C.drive==='crociera'?60:2+8*C.throttle*(C.speed>.01?1:.3)+(C.boost?8:0);
-        for(const q of this.cruiserReady){const E=new Float32Array(M);for(let i=0;i<3;i++)E[12+i]=M[12+i]+M[i]*q[0]+M[4+i]*q[1]+M[8+i]*q[2];const s=q[0]===0?1.25:.85;for(const k of [0,1,2])E[k]*=s;for(const k of [4,5,6])E[k]*=s;for(const k of [8,9,10])E[k]*=len;R.drawMesh('cruiser-exhaust',this.vp,E,{eye:this.eye,material:17,blend:true,opacity:C.drive==='crociera'?.95:.7});}
+        const D=cr.dock,moored=D&&['aggancio','attraccato','sgancio'].includes(D.phase);
+        if(D&&D.tube>0){
+            const site=this.dockSite(s,system,D.station);
+            if(site){
+                if(!this.tubeReady){R.makeMesh('dock-tube',dockTubeModel());this.tubeReady=true;}
+                const [a,b]=tubeEnds(D,site,BEAM/2),z=b.map((v,i)=>v-a[i]),r=CRUISER*.045,x0=[z[2],0,-z[0]],lx=Math.hypot(...x0)||1,x=x0.map(v=>v/lx*r),zl=Math.hypot(...z)||1,y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]].map(v=>v/zl);
+                R.drawMesh('dock-tube',this.vp,new Float32Array([...x,0,...y,0,...z,0,...a,1]),{eye:this.eye,light:[0,0,0],material:10});
+            }
+        }
+        if(!moored)for(const q of this.cruiserReady){const E=new Float32Array(M);for(let i=0;i<3;i++)E[12+i]=M[12+i]+M[i]*q[0]+M[4+i]*q[1]+M[8+i]*q[2];const s=q[0]===0?1.25:.85;for(const k of [0,1,2])E[k]*=s;for(const k of [4,5,6])E[k]*=s;for(const k of [8,9,10])E[k]*=len;R.drawMesh('cruiser-exhaust',this.vp,E,{eye:this.eye,material:17,blend:true,opacity:C.drive==='crociera'?.95:.7});}
     }
     /** Stations and ships of the open system (src/craft/). Only that system is built, and the meshes of the
      * previous system are released. Models come from the factory (src/craft/factory.js, a module worker in

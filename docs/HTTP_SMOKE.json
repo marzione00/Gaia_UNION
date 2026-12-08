@@ -1,5 +1,5 @@
 {
-  "version": "1.100.0",
+  "version": "1.101.0",
   "passed": 346,
   "checks": [
     {
@@ -1697,7 +1697,7 @@
     {
       "path": "src/navigation/taccuino.js",
       "status": 200,
-      "bytes": 3539,
+      "bytes": 3870,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1769,13 +1769,13 @@
     {
       "path": "src/craft/airone.js",
       "status": 200,
-      "bytes": 7758,
+      "bytes": 8543,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/scene/cruise.js",
       "status": 200,
-      "bytes": 8187,
+      "bytes": 15288,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1895,7 +1895,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 405451,
+      "bytes": 414398,
       "type": "text/javascript; charset=utf-8"
     },
     {

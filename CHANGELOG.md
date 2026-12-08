@@ -1,3 +1,10 @@
+# 1.101.0: l'attracco alle stazioni
+
+- Con l'Airone fermo o lento, al motore a impulso, ATTRACCA (tasto P) lo porta di fianco alla stazione scelta come bersaglio, se è entro 6 raggi e 4 lunghezze della nave, oppure alla più vicina entro quella distanza. Da più lontano l'autopilota vola fino alla stazione e poi attracca.
+- L'attracco ha tre fasi. Nell'avvicinamento la nave scivola, in un tempo fra 2,5 e 9 secondi, sulla retta fra la stazione e il punto da cui parte e si ferma poco fuori dalla sfera di sicurezza, girata di fianco. Nell'accosto si sposta di lato per 3 secondi, fino a 0,05 unità dal bordo disegnato della stazione. Nell'aggancio un tubo d'attracco a otto facce esce dalla stazione e in 1,2 secondi raggiunge il fianco della nave. Durante l'accosto la camera passa dalle spalle della nave a una vista da fuori che inquadra la stazione e la nave affiancate, e vi torna mentre la nave riparte. Da attraccata la nave gira e viaggia con la stazione. Un comando di volo prima dell'aggancio interrompe l'attracco.
+- Da attraccati il pannello mostra il tipo della stazione, quello che fa in quel momento e il numero delle stazioni nel registro. SCHEDA apre il pannello «Che cosa succede» della stazione. Sulle 178 stazioni con gli esercizi sulle ricette della 1.53.0 c'è ESERCIZI; sulle altre CATALOGO apre il modello nel catalogo 3D. SGANCIA, o Esc, ritira il tubo in 1 secondo; poi la nave si allontana di fianco in 2,5 secondi e torna al pilota a manetta bassa.
+- Il taccuino del diario ha un registro degli attracchi con ogni stazione visitata e il suo sistema, e due traguardi nuovi, il primo attracco e dieci stazioni diverse: i traguardi sono ora 14.
+
 # 1.100.0: l'incrociatore nei sistemi
 
 - Nella vista di un sistema PILOTA L'AIRONE (INCROCIATORE sui telefoni) mette ai comandi l'Airone, l'incrociatore dell'esploratore, vicino al pianeta dell'unità aperta. La camera lo segue alle spalle e si inclina con lui nelle virate. Il volo attraversa la mappa del sistema, che ha distanze ridotte, così i tragitti durano secondi.
