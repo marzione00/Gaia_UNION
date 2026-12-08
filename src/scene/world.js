@@ -18,7 +18,9 @@ import { systemCraft, systemExtras, systemShipExtras, systemDefence, systemDefen
 import { CraftFactory } from '../craft/factory.js';
 import { chooseLevels, LOW_SHARE } from '../craft/detail.js';
 import { placeStations, stationPosition, stationYaw } from '../craft/placement.js';
-import { chaseCruise, cruiseMatrix, CRUISER, BEAM, dockView, dockShare, tubeEnds } from './cruise.js';
+import { chaseCruise, cruiseMatrix, CRUISER, BEAM, dockView, dockShare, tubeEnds, bayPoint } from './cruise.js';
+import { portsOf, portPose, portMatrix, portPoint, portDirection, berthSite, approachPoint, portTraffic, portLights, shuttleFlight, SHUTTLE, PORT } from './porto.js';
+import { portBody as portHull, portRing } from '../craft/porto.js';
 import { aironeModel, aironeExhaust, dockTubeModel } from '../craft/airone.js';
 import { Economy, RESOURCES, stationReport, shipReport } from '../craft/economy.js';
 import { Threats, THREAT } from '../craft/threats.js';
@@ -626,7 +628,7 @@ export class World {
             const distance=s.distance*Math.max(1,systemArchitecture(system).outerRadius/13)*Math.max(1,1.05/(w/h)),pitch=s.pitch;
             eye=[Math.sin(s.yaw)*distance*Math.cos(pitch),distance*Math.sin(pitch),Math.cos(s.yaw)*distance*Math.cos(pitch)];target=w<850?[0,0,0]:[2.4,0,0];fov=.78;space='system';
             // The cruiser (1.100.0, src/scene/cruise.js): the camera rides behind it.
-            if(s.cruise){const D=s.cruise.dock,site=D?this.dockSite(s,this.systems[system],D.station):null,v=site&&dockShare(D)>0?dockView(s.cruise.C,D,site,s.time,dockShare(D)):chaseCruise(s.cruise.C);this.cruiseUp=v.up;this.followed=null;return {eye:v.eye,target:v.target,fov:v.fov,space,system};}
+            if(s.cruise){const D=s.cruise.dock,sys=this.systems[system],site=D?this.siteOfDock(s,sys,D):null;let v=site&&dockShare(D)>0?dockView(s.cruise.C,D,site,s.time,dockShare(D)):chaseCruise(s.cruise.C);if(s.cruise.shuttle&&sys)v=this.shuttleView(s,sys,v)||v;this.cruiseUp=v.up;this.followed=null;return {eye:v.eye,target:v.target,fov:v.fov,space,system};}
             // A followed object (1.58.0): the camera turns around it at a distance measured in its radii, with
             // the object left of the panel on wide screens and above it on phones.
             const F=this.followed=s.follow?this.followSubject(s):null;
@@ -806,7 +808,7 @@ export class World {
             const xy=project(center,this.vp,R.w,R.h),apparent=radius*R.h/(2*Math.tan(this.fov/2)*xy[2]);
             if(s.scene==='system'&&!this.travelling)this.projections.push({type:body.explorable?'planet':'ambient',index:body.explorable?body.index:body.slot,body,...xyToObj(xy),r:Math.max(11,apparent*1.12),position:center,worldRadius:radius});
         }
-        if(!this.travelling&&this.cameraSpace==='system')this.drawStations(s,id,system);
+        if(!this.travelling&&this.cameraSpace==='system'){this.drawStations(s,id,system);this.drawPorts(s,system);}
         // The cruiser (1.100.0) and what it must keep clear of, and can aim at: the star, the planets, the stations.
         if(s.cruise&&!this.travelling&&this.cameraSpace==='system'){this.cruiseTargets=this.cruiseList(s,system);this.drawCruiser(s.cruise,s,system);}
     }
@@ -814,9 +816,62 @@ export class World {
      * the scene, their radius and their name. */
     cruiseList(s,system){
         const out=[{kind:'stella',name:system.name,position:[0,0,0],radius:system.starRadius*1.6}];
+        for(const port of this.portsFor(system)){const P=this.portPoseOf(system,port,s.time);out.push({kind:'porto',name:port.name,position:P.position,radius:PORT.body,port:port.slot,index:port.index});}
         for(const body of system.bodies){const p=bodyAtTime(body,s.time);out.push({kind:'pianeta',name:body.profile?.name||'Pianeta '+(body.slot+1),position:p.position,radius:displayRadius(p),index:body.explorable?body.index:null,slot:body.slot});}
         const C=this.craft;if(C?.system===system.id&&C.list)C.list.forEach((item,k)=>{const site=this.craftSite(system,{station:k},s.time);out.push({kind:'stazione',name:item.placement.entry.name,position:site.position,radius:Math.max(.05,site.radius),station:k});});
         return out;
+    }
+    /** The polar ports of a system (1.102.0, src/scene/porto.js), one over each planet with units; the height of each
+     * comes from the stations placed round its planet, as in drawStations. */
+    portsFor(system){
+        if(this.portCache?.id!==system.id){const id=system.id,entries=[...systemCraft(id),...systemExtras(id),...systemShipExtras(id),...systemDefence(id),...systemDefenceShips(id)];this.portCache={id,list:portsOf(system,placeStations(system,entries,displayRadius),displayRadius)};}
+        return this.portCache.list;
+    }
+    portPoseOf(system,port,time){const body=system.bodies.find(b=>b.slot===port.slot);return portPose(port,bodyAtTime(body,time).position,time);}
+    /** The berth of the cruiser at the port over the planet of slot `slot`, as the site of a dock, and the point in
+     * front of it where the cruiser comes first. */
+    portSite(s,system,slot){const port=system&&this.portsFor(system).find(p=>p.slot===slot);return port?berthSite(this.portPoseOf(system,port,s.time)):null;}
+    portApproach(s,system,slot){const port=system&&this.portsFor(system).find(p=>p.slot===slot);return port?approachPoint(this.portPoseOf(system,port,s.time)):null;}
+    siteOfDock(s,system,D){return D.port!=null?this.portSite(s,system,D.port):this.dockSite(s,system,D.station);}
+    /** The ports of the open system: body and turning ring, the lights blinking, the ships moored and those that come
+     * and go. Far away a port is a point of light; the ships are drawn when it is large enough on screen. */
+    drawPorts(s,system){
+        const R=this.R,ports=this.portsFor(system);if(!ports.length)return;
+        if(!this.portReady){[0,1].forEach(l=>{R.makeMesh('port-body-'+l,portHull(l));R.makeMesh('port-ring-'+l,portRing(l));});this.portReady=true;}
+        if(!this.serviceReady){for(const k of SERVICE_KINDS)R.makeMesh('service-'+k,serviceMesh(k));this.serviceReady=true;}
+        const px=2*Math.tan(this.fov/2)/R.h,lightColor=systemStarLight(system.id).map(v=>v*.8),ships=Object.fromEntries(SERVICE_KINDS.map(k=>[k,[]])),glows=[];
+        for(const port of ports){
+            const P=this.portPoseOf(system,port,s.time),pixel=Math.hypot(...this.eye.map((v,i)=>v-P.position[i]))*px,apparent=P.size/pixel;
+            if(apparent<1.5){glows.push(...P.position,pixel*2.4,1,.85,.62,.85);continue;}
+            const level=apparent<70?1:0,draw={eye:this.eye,light:[0,0,0],lightColor,material:10};
+            R.drawMesh('port-body-'+level,this.vp,portMatrix(P),draw);R.drawMesh('port-ring-'+level,this.vp,portMatrix(P,P.ring),draw);
+            for(const L of portLights(port,s.time,P.ring)){const q=portPoint(P,L.position);glows.push(...q,Math.max(L.size*P.size,pixel*(L.on>.5?2:1.3)),...L.color,L.on);}
+            if(apparent<25)continue;
+            for(const v of portTraffic(port,s.time)){const q=portPoint(P,v.position),f=portDirection(P,v.forward),size=SERVICE_SIZE[v.kind]*1.15;ships[v.kind].push(...q,size,...f,0);if(v.moving)glows.push(...q.map((x,i)=>x-f[i]*size*1.1),Math.max(size*.45,pixel*1.2),.55,.8,1,.75);}
+        }
+        for(const k of SERVICE_KINDS){const data=ships[k];if(!data.length)continue;const key='port-ships-'+k,f=new Float32Array(data);if(R.instanceSets?.has(key))R.updateInstances(key,f);else R.makeInstances(key,'service-'+k,f);R.drawMesh('service-'+k,this.vp,IDENTITY,{eye:this.eye,light:[0,0,0],lightColor,material:10,instances:key,instanceMode:5});}
+        if(glows.length){const key='port-glows',f=new Float32Array(glows);if(R.instanceSets?.has(key))R.updateInstances(key,f);else R.makeInstances(key,'lowSphere',f);R.drawMesh('lowSphere',this.vp,IDENTITY,{eye:this.eye,material:17,instances:key,instanceMode:6,blend:true});}
+    }
+    /** The shuttle between the bay of the cruiser and the planet (1.102.0): its place and heading now, and the way it
+     * moves (down to the planet, or up to the bay). */
+    shuttlePose(s,system){
+        const sh=s.cruise?.shuttle,body=sh&&system.bodies.find(b=>b.slot===sh.slot);if(!body)return null;
+        const p=bodyAtTime(body,s.time).position,f=shuttleFlight(bayPoint(s.cruise.C),p,displayRadius(body),Math.min(1,Math.max(0,sh.u)));
+        return {...f,moving:sh.mode==='risalita'?f.forward.map(v=>-v):f.forward};
+    }
+    /** The camera of the shuttle: behind it and a little above, blended with the view of the dock at the bay. */
+    shuttleView(s,system,dock){
+        const sh=s.cruise.shuttle,Q=this.shuttlePose(s,system);if(!Q)return null;
+        const m=Q.moving,eye=Q.position.map((v,i)=>v-m[i]*.2+(i===1?.06:0)),target=Q.position.map((v,i)=>v+m[i]*.5),k=Math.min(1,sh.u/(sh.mode==='risalita'?.2:.15)),u=k*k*(3-2*k);
+        return {eye:dock.eye.map((v,i)=>v+(eye[i]-v)*u),target:dock.target.map((v,i)=>v+(target[i]-v)*u),up:[0,1,0],fov:.9};
+    }
+    drawShuttle(s,system){
+        const Q=this.shuttlePose(s,system);if(!Q)return;const R=this.R,key=s.cruise.shuttle.key,id='hangar-'+key,L=landerMeshes(key);if(!R.meshes.has(id))R.makeMesh(id,L.hulls[0]);
+        // The bow points where the shuttle goes: down to the planet, or up to the bay.
+        const f=Q.moving,x0=[f[2],0,-f[0]],lx=Math.hypot(...x0)||1,x=x0.map(v=>v/lx),y=[f[1]*x[2]-f[2]*x[1],f[2]*x[0]-f[0]*x[2],f[0]*x[1]-f[1]*x[0]],k=SHUTTLE.size/LENGTH,o=Q.position.map((v,i)=>v-y[i]*L.height*.5*k);
+        R.drawMesh(id,this.vp,new Float32Array([...x.map(v=>v*k),0,...y.map(v=>v*k),0,...f.map(v=>v*k),0,...o,1]),{eye:this.eye,light:[0,0,0],lightColor:systemStarLight(system.id).map(v=>v*.8),material:10});
+        const tail=Q.position.map((v,i)=>v-Q.moving[i]*SHUTTLE.size*.6),glow=new Float32Array([...tail,SHUTTLE.size*.22,1,.72,.4,.85]);
+        if(this.R.instanceSets?.has('shuttle-glow'))R.updateInstances('shuttle-glow',glow);else R.makeInstances('shuttle-glow','lowSphere',glow);R.drawMesh('lowSphere',this.vp,IDENTITY,{eye:this.eye,material:17,instances:'shuttle-glow',instanceMode:6,blend:true});
     }
     /** A station of the open system for a dock (1.101.0): its place, its radius as the cruiser sees it and its
      * heading, the same that turns its model. */
@@ -832,8 +887,9 @@ export class World {
         R.drawMesh('cruiser-'+(far?1:0),this.vp,M,{eye:this.eye,light:[0,0,0],material:10});
         const len=C.drive==='crociera'?60:2+8*C.throttle*(C.speed>.01?1:.3)+(C.boost?8:0);
         const D=cr.dock,moored=D&&['aggancio','attraccato','sgancio'].includes(D.phase);
+        if(cr.shuttle)this.drawShuttle(s,system);
         if(D&&D.tube>0){
-            const site=this.dockSite(s,system,D.station);
+            const site=this.siteOfDock(s,system,D);
             if(site){
                 if(!this.tubeReady){R.makeMesh('dock-tube',dockTubeModel());this.tubeReady=true;}
                 const [a,b]=tubeEnds(D,site,BEAM/2),z=b.map((v,i)=>v-a[i]),r=CRUISER*.045,x0=[z[2],0,-z[0]],lx=Math.hypot(...x0)||1,x=x0.map(v=>v/lx*r),zl=Math.hypot(...z)||1,y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]].map(v=>v/zl);

@@ -8,7 +8,7 @@ import { BIOME } from './worlds/biomes.js';
 /** Kinds of weather of the zone (1.79.0), as in src/worlds/weather.js. */
 const WEATHER = ['sereno', 'nuvoloso', 'pioggia', 'neve', 'nebbia', 'polvere', 'cenere'];
 export const STORE_KEY = 'gaia.beyond-knowledge.v1';
-export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], moduli: { recenti: [], rivedere: [] }, ultimo: null, attracchi: [], preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
+export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], moduli: { recenti: [], rivedere: [] }, ultimo: null, attracchi: [], porti: [], preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
 /** Exploration diary: per planet index, the registered species (s0, s1…), places (l0, l1…), the
  * instruments whose measurements are in the log (m), the biomes crossed (b), the sites (r) and the rare places (n)
  * registered, those the scanner has detected (k), and the landings of the ship (t). Planet indices run up to
@@ -107,6 +107,8 @@ export function cleanState(value) {
     o.ultimo = cleanLast(value.ultimo);
     // The stations where the cruiser has docked (1.101.0), by the id of their model in the catalogue, «s00-0».
     o.attracchi = Array.isArray(value.attracchi) ? [...new Set(value.attracchi.filter(x => typeof x === 'string' && /^s\d{2}-\d{1,3}$/.test(x)))].slice(0, 1000) : [];
+    // The polar ports where it has docked (1.102.0), by the index of their planet.
+    o.porti = Array.isArray(value.porti) ? [...new Set(value.porti.filter(x => Number.isInteger(x) && x >= 0 && x < UNIT_COUNT))] : [];
     return o;
 }
 /** Records of the library of the modules (1.91.0, src/moduli/biblioteca.js): the keys «unit/mNN» of the modules
