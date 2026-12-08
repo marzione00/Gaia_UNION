@@ -43,7 +43,7 @@ test('livelli: due dita avvicinano e allontanano la camera',()=>{
 test('livelli nell’app: pulsante ←, percorso cliccabile, tasti, rotella, dita e indietro del browser',()=>{
  const app=read('src/app.js');
  for(const t of ["U.button('level-up', label, x, y, bw, 30, backToParent, { small: true })","'Torna a ' + up.name + ' (Esc)'","function levelTrail(m, extra = [], system = true)","title(levelTrail(m,[],false),system.name,","title(levelTrail(m), m.title,","title(levelTrail(m, [['SUPERFICIE', null]]), m.title,","title(levelTrail(m, [['SUPERFICIE', stopExplore], ['ESPLORAZIONE', null]]), m.title,",
-  "e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && parentOf(S)","(S.scene === 'surface' && !S.explore && e.deltaY > 0)","changeZoom(pinchFactor(pinch.d, d))","const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p);","if (z.go) { backToParent(); Object.assign(S, { pull: 0, pullAt: performance.now(), pullHold: true }); }","if (p.kind === 'stations') stopExplore();"])assert.ok(app.includes(t),t);
+  "e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && (parentOf(S) || awayPage())","(S.scene === 'surface' && !S.explore && e.deltaY > 0)","changeZoom(pinchFactor(pinch.d, d))","const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p);","if (z.go) { backToParent(); Object.assign(S, { pull: 0, pullAt: performance.now(), pullHold: true }); }","if (p.kind === 'stations') stopExplore();"])assert.ok(app.includes(t),t);
  // One function closes what a change of view leaves behind, for the buttons and for the back of the browser.
  assert.equal((app.match(/leaveView\(/g)||[]).length,3);assert.ok(!app.includes('areaTrail'));
 });

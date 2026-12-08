@@ -1,3 +1,9 @@
+# 1.104.1: dalle pagine si torna all'incrociatore
+
+- Una pagina aperta dall'incrociatore, attraccato o in volo, riporta all'incrociatore dove era rimasto: l'unità o il capitolo aperti dalla scheda di una stazione, gli esercizi, il catalogo e le altre pagine del sito. Prima il cambio di vista toglieva il comando e la pagina portava altrove, per esempio alla scheda dell'unità, senza una strada per tornare a navigare.
+- La strada per tornare è il pulsante RETURN TO VIATOR nella barra in alto, al posto di «Riprendi», o nella barra in basso dove in alto non c'è spazio; tornano all'incrociatore anche Esc, Backspace e il pulsante ← in alto a sinistra. Nell'orbita di un pianeta dello stesso sistema c'è il pulsante RETURN TO VIATOR, con il tasto C, e nella vista del sistema FLY VIATOR riprende l'incrociatore da dove era. L'incrociatore viene dimenticato quando si passa a un altro sistema.
+- A bordo il pulsante ← in alto a sinistra fa quello che fa Esc: attraccati sgancia la nave, in volo torna alla vista del sistema. Prima portava alla mappa della galassia e lasciava indietro l'incrociatore.
+
 # 1.104.0: i tasti sui pulsanti e la guida dei tasti
 
 - Ogni pulsante che ha un tasto lo mostra in un piccolo tasto disegnato a destra della scritta; nella plancia dell'esploratore il tasto prende il posto dell'icona. I tasti compaiono sugli schermi larghi usati con la tastiera e restano nascosti sui telefoni e dopo un tocco dello schermo. Maiusc, Invio e Backspace hanno i simboli ⇧, ↵ e ⌫, aggiunti all'atlante dei caratteri senza spostare quelli che c'erano.
