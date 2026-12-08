@@ -1,6 +1,6 @@
 {
-  "version": "1.99.0",
-  "passed": 344,
+  "version": "1.100.0",
+  "passed": 346,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -947,7 +947,7 @@
     {
       "path": "build-info.json",
       "status": 200,
-      "bytes": 118,
+      "bytes": 119,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1767,6 +1767,18 @@
       "type": "text/javascript; charset=utf-8"
     },
     {
+      "path": "src/craft/airone.js",
+      "status": 200,
+      "bytes": 7758,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/scene/cruise.js",
+      "status": 200,
+      "bytes": 8187,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "path": "src/worlds/regioni.js",
       "status": 200,
       "bytes": 7024,
@@ -1877,13 +1889,13 @@
     {
       "path": "index.html",
       "status": 200,
-      "bytes": 1914,
+      "bytes": 1915,
       "type": "text/html; charset=utf-8"
     },
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 390471,
+      "bytes": 405451,
       "type": "text/javascript; charset=utf-8"
     },
     {

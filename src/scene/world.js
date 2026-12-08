@@ -18,6 +18,8 @@ import { systemCraft, systemExtras, systemShipExtras, systemDefence, systemDefen
 import { CraftFactory } from '../craft/factory.js';
 import { chooseLevels, LOW_SHARE } from '../craft/detail.js';
 import { placeStations, stationPosition, stationYaw } from '../craft/placement.js';
+import { chaseCruise, cruiseMatrix, CRUISER } from './cruise.js';
+import { aironeModel, aironeExhaust } from '../craft/airone.js';
 import { Economy, RESOURCES, stationReport, shipReport } from '../craft/economy.js';
 import { Threats, THREAT } from '../craft/threats.js';
 import { Frontier, raidLength } from '../craft/swarm.js';
@@ -623,6 +625,8 @@ export class World {
         }else if(scene==='system'){
             const distance=s.distance*Math.max(1,systemArchitecture(system).outerRadius/13)*Math.max(1,1.05/(w/h)),pitch=s.pitch;
             eye=[Math.sin(s.yaw)*distance*Math.cos(pitch),distance*Math.sin(pitch),Math.cos(s.yaw)*distance*Math.cos(pitch)];target=w<850?[0,0,0]:[2.4,0,0];fov=.78;space='system';
+            // The cruiser (1.100.0, src/scene/cruise.js): the camera rides behind it.
+            if(s.cruise){const v=chaseCruise(s.cruise.C);this.cruiseUp=v.up;this.followed=null;return {eye:v.eye,target:v.target,fov:v.fov,space,system};}
             // A followed object (1.58.0): the camera turns around it at a distance measured in its radii, with
             // the object left of the panel on wide screens and above it on phones.
             const F=this.followed=s.follow?this.followSubject(s):null;
@@ -695,7 +699,7 @@ export class World {
         return {eye,target,fov,space,system};
     }
     camera(scene,s) {
-        const desired=this.desiredCamera(scene,s),key=viewKey(scene,s)+(scene==='system'&&s.follow&&this.followed?'|'+followKey(s.follow):'')+(scene==='surface'&&s.landerView?'|nave:'+s.landerView.key:''),previous=this.cameraSpace;
+        const desired=this.desiredCamera(scene,s),key=viewKey(scene,s)+(scene==='system'&&s.follow&&this.followed?'|'+followKey(s.follow):'')+(scene==='surface'&&s.landerView?'|nave:'+s.landerView.key:'')+(scene==='system'&&s.cruise?'|incrociatore':''),previous=this.cameraSpace;
         if(this.cameraScene!==key){
             this.cameraFrom=this.vp?{eye:[...this.eye],target:[...this.target],fov:this.fov,space:this.cameraSpace,system:this.cameraSystem}:null;
             this.cameraProgress=0;this.cameraScene=key;
@@ -725,7 +729,7 @@ export class World {
         const over=flying?this.eye[1]-Math.max(this.surface.heightAt(this.eye[0],this.eye[2]),this.surface.seaY??-99):0;
         this.bend=flying?bendState(this.eye,bendStrength(over)):null;this.R.bend=this.bend;
         this.eyeR=bendPoint(this.bend,this.eye);this.targetR=bendPoint(this.bend,this.target);
-        const upv=flying&&s.landerView?.up?s.landerView.up:[0,1,0],upR=this.bend?normal(bendPoint(this.bend,this.eye.map((v,i)=>v+upv[i])).map((v,i)=>v-this.eyeR[i])):upv;
+        const upv=flying&&s.landerView?.up?s.landerView.up:scene==='system'&&s.cruise&&this.cruiseUp?this.cruiseUp:[0,1,0],upR=this.bend?normal(bendPoint(this.bend,this.eye.map((v,i)=>v+upv[i])).map((v,i)=>v-this.eyeR[i])):upv;
         this.vp=mul(perspective(this.fov,this.R.w/this.R.h,this.cameraSpace==='galaxy'?.00004:flying?Math.max(.05,Math.min(2,over*.004)):ground?.05:.012,flying?FLIGHT_REACH*2.4:ground?HORIZON*2.2:400),lookAt(this.eyeR,this.targetR,upR));
         const cosmic=this.galacticCamera({eye:this.eye,target:this.target,fov:this.fov,space:this.cameraSpace,system:this.cameraSystem});
         this.galaxyEye=cosmic.eye;this.galaxyTarget=cosmic.target;
@@ -803,6 +807,24 @@ export class World {
             if(s.scene==='system'&&!this.travelling)this.projections.push({type:body.explorable?'planet':'ambient',index:body.explorable?body.index:body.slot,body,...xyToObj(xy),r:Math.max(11,apparent*1.12),position:center,worldRadius:radius});
         }
         if(!this.travelling&&this.cameraSpace==='system')this.drawStations(s,id,system);
+        // The cruiser (1.100.0) and what it must keep clear of, and can aim at: the star, the planets, the stations.
+        if(s.cruise&&!this.travelling&&this.cameraSpace==='system'){this.cruiseTargets=this.cruiseList(s,system);this.drawCruiser(s.cruise);}
+    }
+    /** The bodies of the open system for the cruiser: the star, every planet and every station, with their place in
+     * the scene, their radius and their name. */
+    cruiseList(s,system){
+        const out=[{kind:'stella',name:system.name,position:[0,0,0],radius:system.starRadius*1.6}];
+        for(const body of system.bodies){const p=bodyAtTime(body,s.time);out.push({kind:'pianeta',name:body.profile?.name||'Pianeta '+(body.slot+1),position:p.position,radius:displayRadius(p),index:body.explorable?body.index:null,slot:body.slot});}
+        const C=this.craft;if(C?.system===system.id&&C.list)C.list.forEach((item,k)=>{const site=this.craftSite(system,{station:k},s.time);out.push({kind:'stazione',name:item.placement.entry.name,position:site.position,radius:Math.max(.05,site.radius),station:k});});
+        return out;
+    }
+    /** The Airone at its pose, near and far levels of detail, with an exhaust from each nozzle stretched by speed. */
+    drawCruiser(cr){
+        const R=this.R;if(!this.cruiserReady){[0,1].forEach(l=>R.makeMesh('cruiser-'+l,aironeModel(l).mesh));R.makeMesh('cruiser-exhaust',aironeExhaust(0));this.cruiserReady=aironeModel(0).nozzles;}
+        const C=cr.C,M=cruiseMatrix(C),far=Math.hypot(...this.eye.map((v,i)=>v-C.p[i]))>CRUISER*14;
+        R.drawMesh('cruiser-'+(far?1:0),this.vp,M,{eye:this.eye,light:[0,0,0],material:10});
+        const len=C.drive==='crociera'?60:2+8*C.throttle*(C.speed>.01?1:.3)+(C.boost?8:0);
+        for(const q of this.cruiserReady){const E=new Float32Array(M);for(let i=0;i<3;i++)E[12+i]=M[12+i]+M[i]*q[0]+M[4+i]*q[1]+M[8+i]*q[2];const s=q[0]===0?1.25:.85;for(const k of [0,1,2])E[k]*=s;for(const k of [4,5,6])E[k]*=s;for(const k of [8,9,10])E[k]*=len;R.drawMesh('cruiser-exhaust',this.vp,E,{eye:this.eye,material:17,blend:true,opacity:C.drive==='crociera'?.95:.7});}
     }
     /** Stations and ships of the open system (src/craft/). Only that system is built, and the meshes of the
      * previous system are released. Models come from the factory (src/craft/factory.js, a module worker in
