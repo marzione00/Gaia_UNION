@@ -18,7 +18,7 @@ c-hi: 300*160*4/2*800/1000
 ---
 ## Una domanda di Severina {#domanda}
 
-La Miniera Loten è stata abbandonata undici anni fa, quando il filone di ghiaccio d'acqua si è esaurito, e oggi l'acqua di {{colonia}} viene quasi tutta dalla Miniera Marse. Severina Locatelli, responsabile delle scorte, vuole sapere quanto potrebbe valere una riserva di emergenza. A sud della colonia si stende il campo dei Penitenti di Zaza: lame di neve e ghiaccio alte fino a quattro metri e mezzo, allineate in file da est a ovest e inclinate verso la stella di mezzogiorno. Quanta acqua contengono?
+La Fodina Loten è stata abbandonata undici anni fa, quando il filone di ghiaccio d'acqua si è esaurito, e oggi l'acqua di {{colonia}} viene quasi tutta dalla Fodina Marse. Severina Locatelli, responsabile delle scorte, vuole sapere quanto potrebbe valere una riserva di emergenza. A sud della colonia si stende il campo dei Paenitentes Zaza: lame di neve e ghiaccio alte fino a quattro metri e mezzo, allineate in file da est a ovest e inclinate verso la stella di mezzogiorno. Quanta acqua contengono?
 
 Nessuno ha misurato il campo con precisione, e una misura completa richiederebbe settimane. Severina chiede a Tobia Venturelli e a Dario Pescarolo una stima in un pomeriggio, con un'avvertenza: ogni ipotesi va scritta, e il risultato deve dichiarare quanto può essere sbagliato.
 

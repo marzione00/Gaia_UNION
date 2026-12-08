@@ -20,7 +20,7 @@ c-lhe: 6.626e-34/sqrt(2*pi*(0.004/6.022e23)*1.381e-23*4)*1e9
 ---
 ## La bombola che sciaguatta {#bombola}
 
-Il Campo della prima spedizione è un gruppo di moduli smontati e di casse vuote su una spianata vicino alla costa, lasciato da chi arrivò sul pianeta prima della colonia. Fra le casse, Oluwaseun Adeyemi trova una bombola d'acciaio con la scritta «CO₂», e la porta nel laboratorio dei moduli. Il manometro segna circa 57 bar, e scuotendo la bombola si sente un liquido che sciaguatta all'interno.
+Il Castrum primae expeditionis è un gruppo di moduli smontati e di casse vuote su una spianata vicino alla costa, lasciato da chi arrivò sul pianeta prima della colonia. Fra le casse, Oluwaseun Adeyemi trova una bombola d'acciaio con la scritta «CO₂», e la porta nel laboratorio dei moduli. Il manometro segna circa 57 bar, e scuotendo la bombola si sente un liquido che sciaguatta all'interno.
 
 Defne Kaya gli spiega che dentro c'è anidride carbonica liquida. A 20 °C, compressa sopra circa 57 bar, l'anidride carbonica diventa liquida, e nella bombola il liquido convive con il suo vapore. Oluwaseun prova a usare l'equazione del gas ideale per il vapore: a 57,3 bar e 293 K, la densità dovrebbe essere di circa {{rid|0}} kg/m³. Le tabelle danno per il vapore saturo, a quella temperatura, circa 194 kg/m³, quasi il doppio, e per il liquido circa 773. L'equazione che ha funzionato così bene nell'aria del pianeta, qui, sbaglia di un fattore due e non prevede affatto il liquido.
 

@@ -1,7 +1,7 @@
 ---
 id: m06
 titolo: Un paracadute impossibile
-sottotitolo: Stima di Fermi sulla Sonda Tenmar, scesa con i soli retrorazzi; una disequazione dice quanto avrebbe dovuto essere grande un paracadute per un atterraggio sicuro nell'aria sottile, e una catena di disuguaglianze mostra che la conclusione resiste anche alle ipotesi più favorevoli
+sottotitolo: Stima di Fermi sulla Bolis Tenmar, scesa con i soli retrorazzi; una disequazione dice quanto avrebbe dovuto essere grande un paracadute per un atterraggio sicuro nell'aria sottile, e una catena di disuguaglianze mostra che la conclusione resiste anche alle ipotesi più favorevoli
 tipo: stima
 livello: applica
 minuti: 30
@@ -18,7 +18,7 @@ c-W: 50*g
 ---
 ## La sonda dei retrorazzi {#sonda}
 
-La Sonda Tenmar era stata lanciata da {{colonia}} per studiare l'atmosfera. Quattordici anni fa ha perso il contatto ed è scesa con i soli retrorazzi, perché l'aria era troppo rada per un paracadute. Durante la discesa ha misurato pressione e temperatura fino al suolo, dove ha registrato {{pBar|3}} bar e {{Tc|0}} gradi. Galeazzo Malaspina, in visita al relitto della sonda con Vanni Brancaleoni, legge la frase «troppo rada per un paracadute» e chiede quanto rada debba essere l'aria perché un paracadute diventi inutile.
+La Bolis Tenmar era stata lanciata da {{colonia}} per studiare l'atmosfera. Quattordici anni fa ha perso il contatto ed è scesa con i soli retrorazzi, perché l'aria era troppo rada per un paracadute. Durante la discesa ha misurato pressione e temperatura fino al suolo, dove ha registrato {{pBar|3}} bar e {{Tc|0}} gradi. Galeazzo Malaspina, in visita al relitto della sonda con Vanni Brancaleoni, legge la frase «troppo rada per un paracadute» e chiede quanto rada debba essere l'aria perché un paracadute diventi inutile.
 
 Vanni propone di rovesciare la domanda: invece di chiedersi se un paracadute funzioni, chiedersi quanto grande dovrebbe essere per funzionare. La risposta sarà una disequazione, e la stima mostrerà se il risultato è ragionevole.
 

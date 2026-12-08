@@ -25,7 +25,7 @@ Oluwaseun Adeyemi ha costruito il suo termometro con materiale di recupero: una 
 
 Il primo punto è nel ghiaccio fondente: la bottiglia resta mezz'ora immersa in un secchio d'acqua e ghiaccio tritato, a 0 °C, e il manometro si stabilizza. Il secondo è la temperatura del laboratorio, 20 °C, quella di chiusura. Il terzo è l'acqua che bolle in una pentola del laboratorio: alla pressione dei moduli, 100 kPa, l'acqua bolle a circa 99,6 °C, poco sotto i cento gradi del livello del mare terrestre.
 
-Il quarto punto è fuori, fra i Seracchi di Osrin, le torri di ghiaccio che si alzano dove il ghiacciaio scende verso la costa e si spacca, a qualche centinaio di metri dalla colonia. Defne Kaya accompagna Oluwaseun nella camera stagna e fuori, in tuta. Lasciano la bottiglia all'ombra di un seracco, appesa a un treppiede, accanto al termometro a resistenza della stazione, che segna {{te|1}} °C.
+Il quarto punto è fuori, fra gli Scopuli Osrin, le torri di ghiaccio che si alzano dove il ghiacciaio scende verso la costa e si spacca, a qualche centinaio di metri dalla colonia. Defne Kaya accompagna Oluwaseun nella camera stagna e fuori, in tuta. Lasciano la bottiglia all'ombra di un seracco, appesa a un treppiede, accanto al termometro a resistenza della stazione, che segna {{te|1}} °C.
 
 Le letture del manometro, corrette per l'errore di zero dello strumento, sono queste:
 

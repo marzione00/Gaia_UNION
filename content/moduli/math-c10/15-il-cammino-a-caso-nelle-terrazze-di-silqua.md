@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## Le vasche e il gas {#vasche}
 
-Le Terrazze di Silqua sono nove vasche di travertino scese una dall'altra lungo il pendio, a qualche ora di cammino da {{colonia}}. L'acqua sotterranea, ricca di anidride carbonica, scioglie il calcare; quando sgorga perde il gas, e il carbonato di calcio precipita:
+Le Scalae Silqua sono nove vasche di travertino scese una dall'altra lungo il pendio, a qualche ora di cammino da {{colonia}}. L'acqua sotterranea, ricca di anidride carbonica, scioglie il calcare; quando sgorga perde il gas, e il carbonato di calcio precipita:
 
 $$\mathrm{Ca^{2+}}+2\,\mathrm{HCO_3^-}\to\mathrm{CaCO_3}+\mathrm{CO_2}+\mathrm{H_2O}.$$
 

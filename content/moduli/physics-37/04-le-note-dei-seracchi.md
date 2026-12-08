@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Onde di materia, atomi e righe spettrali
 ---
 ## Il ghiaccio che canta {#ghiaccio}
 
-I Seracchi di Velfen sono una foresta di torri di ghiaccio alte come case, dove la banchisa si spacca contro la costa, a qualche chilometro da {{colonia}}. Quando il vento soffia da nord entra nei crepacci fra le torri e il ghiaccio canta. Tobia Merlini, che vi accompagna Lavinia Corbetta, nota che ogni crepaccio emette sempre le stesse note: un tono basso, a volte un tono più alto, mai le note intermedie. Lavinia gli propone di partire da quel suono per capire i livelli degli atomi.
+Gli Scopuli Velfen sono una foresta di torri di ghiaccio alte come case, dove la banchisa si spacca contro la costa, a qualche chilometro da {{colonia}}. Quando il vento soffia da nord entra nei crepacci fra le torri e il ghiaccio canta. Tobia Merlini, che vi accompagna Lavinia Corbetta, nota che ogni crepaccio emette sempre le stesse note: un tono basso, a volte un tono più alto, mai le note intermedie. Lavinia gli propone di partire da quel suono per capire i livelli degli atomi.
 
 ## Le note permesse {#note}
 

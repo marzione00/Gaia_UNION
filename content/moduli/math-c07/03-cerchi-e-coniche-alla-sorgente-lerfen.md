@@ -1,6 +1,6 @@
 ---
 id: m03
-titolo: Cerchi e coniche alla Sorgente Lerfen
+titolo: Cerchi e coniche alla Scaturigo Lerfen
 sottotitolo: Capitolo di campo intorno a una sorgente calda dagli anelli colorati, per imparare l'equazione della circonferenza, il completamento dei quadrati, le tangenti e le posizioni di una retta, e poi le altre coniche definite dalle distanze, la parabola, l'ellisse e l'iperbole, fino alla loro classificazione
 tipo: capitolo
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria analitica»,
 ---
 ## Gli anelli della sorgente {#anelli}
 
-La Sorgente Lerfen è una vasca d'acqua calda larga 24 metri, al centro di una conca di depositi minerali. Con una pressione di {{pBar|2}} bar l'acqua bolle a 153 gradi, e al centro arriva vicina all'ebollizione; verso il bordo si raffredda, fino alla temperatura dell'aria, in media {{Tc|0}} gradi. Ogni anello colorato è un tappeto di microrganismi che prospera in una propria fascia di temperatura, mentre il centro, troppo caldo, resta azzurro.
+La Scaturigo Lerfen è una vasca d'acqua calda larga 24 metri, al centro di una conca di depositi minerali. Con una pressione di {{pBar|2}} bar l'acqua bolle a 153 gradi, e al centro arriva vicina all'ebollizione; verso il bordo si raffredda, fino alla temperatura dell'aria, in media {{Tc|0}} gradi. Ogni anello colorato è un tappeto di microrganismi che prospera in una propria fascia di temperatura, mentre il centro, troppo caldo, resta azzurro.
 
 Il consiglio di {{colonia}} vuole costruire una passerella per i visitatori, che resti fuori dall'acqua e permetta di vedere gli anelli da vicino. Le sponde della conca sono incrostate di minerali fragili, e camminare sul bordo li rompe: una passerella sollevata protegge insieme i visitatori e i depositi. Ercole Canossa, il cartografo, porta alla sorgente Fulvio Gherardesca e Ludmilla Ghislieri in una mattina senza vento. Sulla mappa di Ercole il centro della vasca ha coordinate $(30,20)$, in metri, e il bordo è con buona approssimazione una circonferenza di raggio 12.
 
@@ -75,7 +75,7 @@ La classificazione riguarda soltanto la forma dei termini di secondo grado. Biso
 
 ## Che cosa resta {#bilancio}
 
-Le coniche sono luoghi definiti da distanze: distanza costante da un punto per la circonferenza, uguaglianza fra la distanza da un punto e da una retta per la parabola, somma costante delle distanze da due punti per l'ellisse, differenza costante per l'iperbole. Ciascuna definizione, tradotta con la formula della distanza ed elevata al quadrato con attenzione ai segni, dà un'equazione di secondo grado. Il completamento dei quadrati riporta le equazioni alla forma che mostra centro, raggio o semiassi, e il secondo membro dice se la curva esiste. Per la circonferenza, la distanza fra il centro e una retta decide se la retta è secante, tangente o esterna. La passerella della Sorgente Lerfen, costruita lungo la retta spostata, corre a due metri dal bordo, e da lì si vedono tutti gli anelli. Saverio ha chiesto di aggiungere lungo il parapetto tre cartelli, uno per ogni confine fra i colori, con la distanza dal centro e l'intervallo di temperatura di ciascun tappeto.
+Le coniche sono luoghi definiti da distanze: distanza costante da un punto per la circonferenza, uguaglianza fra la distanza da un punto e da una retta per la parabola, somma costante delle distanze da due punti per l'ellisse, differenza costante per l'iperbole. Ciascuna definizione, tradotta con la formula della distanza ed elevata al quadrato con attenzione ai segni, dà un'equazione di secondo grado. Il completamento dei quadrati riporta le equazioni alla forma che mostra centro, raggio o semiassi, e il secondo membro dice se la curva esiste. Per la circonferenza, la distanza fra il centro e una retta decide se la retta è secante, tangente o esterna. La passerella della Scaturigo Lerfen, costruita lungo la retta spostata, corre a due metri dal bordo, e da lì si vedono tutti gli anelli. Saverio ha chiesto di aggiungere lungo il parapetto tre cartelli, uno per ogni confine fra i colori, con la distanza dal centro e l'intervallo di temperatura di ciascun tappeto.
 
 ## Domande di controllo {#controllo}
 

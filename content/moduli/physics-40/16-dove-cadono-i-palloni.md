@@ -17,7 +17,7 @@ c-k2: 0.5*300*vp^2
 ---
 ## La riunione {#riunione}
 
-L'Avamposto Maris dista un chilometro da {{colonia}}. Sette ricercatori vi studiano la salinità della laguna, le maree e una specie che vive soltanto qui, Octotalia lagunaris; i loro dati raggiungono la colonia per ponte radio, attraverso l'antenna dell'avamposto. Una sera la sala comune ospita una riunione insolita. Gualberto Tagliabue e Prospero Zanotelli presentano il programma dei palloni scientifici per l'anno successivo: dodici lanci, ciascuno con una pila di lastre di emulsione appesa sotto il pallone, per registrare le tracce delle particelle dei raggi cosmici in alta quota. Alla fine di ogni volo il carico si stacca e scende con un paracadute. La domanda è dove.
+L'Excubitorium Maris dista un chilometro da {{colonia}}. Sette ricercatori vi studiano la salinità della laguna, le maree e una specie che vive soltanto qui, Octotalia lagunaris; i loro dati raggiungono la colonia per ponte radio, attraverso l'antenna dell'avamposto. Una sera la sala comune ospita una riunione insolita. Gualberto Tagliabue e Prospero Zanotelli presentano il programma dei palloni scientifici per l'anno successivo: dodici lanci, ciascuno con una pila di lastre di emulsione appesa sotto il pallone, per registrare le tracce delle particelle dei raggi cosmici in alta quota. Alla fine di ogni volo il carico si stacca e scende con un paracadute. La domanda è dove.
 
 Al tavolo siedono la responsabile dell'avamposto, Gioacchina Rusconi, che conosce la laguna meglio di chiunque, e Teruani, che il {{villaggio}} ha incaricato di seguire la questione perché la costa nord, dove finirebbero molte ellissi di caduta, è vicina alle sue case. Mirko Bellotti e Kesaru assistono dal fondo della sala.
 

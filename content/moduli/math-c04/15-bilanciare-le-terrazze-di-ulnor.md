@@ -13,7 +13,7 @@ c-rco: co2*pBar/0.00042
 ---
 ## Le vasche a gradini {#vasche}
 
-Le Terrazze di Ulnor sono nove vasche di travertino a gradini, scese una dall'altra lungo il pendio. L'acqua sotterranea, ricca di anidride carbonica, scioglie il calcare in profondità; quando sgorga perde anidride carbonica, e il carbonato di calcio precipita. Il deposito cresce più in fretta sui bordi, dove l'acqua scorre veloce e perde più gas, e così le vasche si alzano e restano piene.
+Le Scalae Ulnor sono nove vasche di travertino a gradini, scese una dall'altra lungo il pendio. L'acqua sotterranea, ricca di anidride carbonica, scioglie il calcare in profondità; quando sgorga perde anidride carbonica, e il carbonato di calcio precipita. Il deposito cresce più in fretta sui bordi, dove l'acqua scorre veloce e perde più gas, e così le vasche si alzano e restano piene.
 
 Arrigo Sacchetti porta Livia Righini alle terrazze per un campionamento chiesto dai geochimici di {{colonia}}. Sul cartello del sito è scritta la reazione,
 $$\mathrm{Ca^{2+}+2\,HCO_3^-\longrightarrow CaCO_3+CO_2+H_2O},$$

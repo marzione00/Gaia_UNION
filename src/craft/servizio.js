@@ -9,7 +9,7 @@ import { Kit, TAU } from './kit.js';
 import { style } from './styles.js';
 
 export const SERVICE_KINDS = Object.freeze(['navetta', 'chiatta', 'rimorchiatore', 'container', 'minatore', 'cisterna', 'scorta', 'manutenzione']);
-export const SERVICE_NAMES = Object.freeze({ navetta: 'Navetta di servizio', chiatta: 'Chiatta', rimorchiatore: 'Rimorchiatore', container: 'Container', minatore: 'Minatore', cisterna: 'Cisterna', scorta: 'Caccia di scorta', manutenzione: 'Modulo di manutenzione' });
+export const SERVICE_NAMES = Object.freeze({ navetta: 'Navicula ministra', chiatta: 'Linter', rimorchiatore: 'Tractor', container: 'Capsa', minatore: 'Fossor', cisterna: 'Cisterna', scorta: 'Venator praesidii', manutenzione: 'Faber' });
 /** What each kind does, for the hover card of the scene. */
 export const SERVICE_ABOUT = Object.freeze({ navetta: 'Navetta di servizio: porta equipaggi, ricambi e piccoli carichi fra stazioni vicine.', chiatta: 'Chiatta da carico: aspetta il suo turno in coda e attracca quando il molo si libera.', rimorchiatore: 'Rimorchiatore: traina i container dal cantiere, o dalla porta, alle stazioni.', container: 'Container trainato da un rimorchiatore.', minatore: 'Minatore: estrae minerale dalla fascia degli asteroidi o lo porta alle miniere.', cisterna: 'Cisterna: rifornisce di propellente le navi attraccate alle stazioni.', scorta: 'Caccia di scorta: accompagna i convogli dei sistemi vicini lungo la rotta.', manutenzione: 'Modulo di manutenzione: gira attorno alla stazione e ne controlla lo scafo.' });
 /** Drawn radius of each kind, in system units: a cargo ship of the economy is 0.1. */

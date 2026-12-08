@@ -8,7 +8,7 @@ const valid=(m,name)=>{assert.equal(m.stride,16,name);assert.ok(m.v.length%16===
 const box=m=>{const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let k=0;k<m.v.length;k+=16)for(let a=0;a<3;a++){lo[a]=Math.min(lo[a],m.v[k+a]);hi[a]=Math.max(hi[a],m.v[k+a]);}return [lo,hi];};
 
 test('rondine: scafo a facce piane di 50 m, simmetrico, con due livelli di dettaglio',()=>{
- assert.equal(SHIP_NAME,'Rondine');assert.equal(RONDINE_STYLE.name,SHIP_NAME);
+ assert.equal(SHIP_NAME,'Hirundo');assert.equal(RONDINE_STYLE.name,SHIP_NAME);
  const near=rondineModel(0),far=rondineModel(1);
  for(const [M,l] of [[near,0],[far,1]]){
   valid(M.mesh,'livello '+l);

@@ -21,7 +21,7 @@ c-rr: (R+2000)/(R+300)
 ---
 ## I dati {#dati}
 
-Una parte dei problemi riguarda luoghi intorno a {{colonia}}. Il pianeta ha una gravità di {{g|2}} m/s² e un raggio di {{R|0}} km. Il rover della Miniera Pamo percorre 0,7 km per portare il minerale alla colonia, e l'Avamposto Toca dista 1,0 km dalla base. I pinnacoli dei Camini di Rinter raggiungono i 16 m, la Foresta pietrificata di Tonler conta sette tronchi, il più lungo di 18 m, e la Sorgente Lerfen è larga 24 m. Ogni altro dato si trova nel testo del problema.
+Una parte dei problemi riguarda luoghi intorno a {{colonia}}. Il pianeta ha una gravità di {{g|2}} m/s² e un raggio di {{R|0}} km. Il rover della Fodina Pamo percorre 0,7 km per portare il minerale alla colonia, e l'Excubitorium Toca dista 1,0 km dalla base. I pinnacoli degli Obelisci Rinter raggiungono i 16 m, la Silva lapidea Tonler conta sette tronchi, il più lungo di 18 m, e la Scaturigo Lerfen è larga 24 m. Ogni altro dato si trova nel testo del problema.
 
 ## Come verificare un risultato {#verifica}
 
@@ -54,7 +54,7 @@ Completando i quadrati: $(x+2)^2+(y-5)^2=4+25-20=9$. Centro $(-2,5)$, raggio 3.
 :::
 
 ::: esercizio Il percorso del rover [base]
-Sulla mappa della colonia, in chilometri, la colonia sta nell'origine e la Miniera Pamo in $(0{,}42;0{,}56)$. Verifica che la distanza è 0,7 km, scrivi l'equazione del percorso rettilineo e trova il punto in cui il rover ha percorso 0,3 km dalla colonia.
+Sulla mappa della colonia, in chilometri, la colonia sta nell'origine e la Fodina Pamo in $(0{,}42;0{,}56)$. Verifica che la distanza è 0,7 km, scrivi l'equazione del percorso rettilineo e trova il punto in cui il rover ha percorso 0,3 km dalla colonia.
 >>> soluzione
 $\sqrt{0{,}42^2+0{,}56^2}=\sqrt{0{,}49}=0{,}7$. La pendenza è $0{,}56/0{,}42=\tfrac43$, quindi $y=\tfrac43x$. Il punto cercato sta ai $\tfrac37$ del percorso: $\left(\tfrac37\cdot0{,}42;\tfrac37\cdot0{,}56\right)=(0{,}18;0{,}24)$, che dista $\sqrt{0{,}0324+0{,}0576}=0{,}3$ km dall'origine.
 :::
@@ -62,7 +62,7 @@ $\sqrt{0{,}42^2+0{,}56^2}=\sqrt{0{,}49}=0{,}7$. La pendenza è $0{,}56/0{,}42=\t
 ## Livello medio {#medio}
 
 ::: esercizio Un sentiero verso la strada [medio]
-Con la colonia nell'origine e l'Avamposto Toca in $A(0{,}6;0{,}8)$, in chilometri, una nuova strada rettilinea ha equazione $x+y-2=0$. Quanto dista l'avamposto dalla strada? In quale punto conviene allacciare un sentiero perpendicolare?
+Con la colonia nell'origine e l'Excubitorium Toca in $A(0{,}6;0{,}8)$, in chilometri, una nuova strada rettilinea ha equazione $x+y-2=0$. Quanto dista l'avamposto dalla strada? In quale punto conviene allacciare un sentiero perpendicolare?
 >>> soluzione
 $d=|0{,}6+0{,}8-2|/\sqrt2=0{,}6/\sqrt2\approx0{,}42$ km. Il sentiero segue la direzione $(1,1)$, perpendicolare alla strada: il piede è $A+0{,}3\cdot(1,1)=(0{,}9;1{,}1)$, che soddisfa $0{,}9+1{,}1=2$. La distanza da $A$ al piede è $\sqrt{0{,}09+0{,}09}\approx0{,}42$ km, come previsto.
 :::
@@ -80,13 +80,13 @@ Il raggio è $\sqrt8=2\sqrt2$, la distanza della retta dal centro $|k|/\sqrt2$. 
 :::
 
 ::: esercizio Un sasso dal camino [medio]
-Dalla cima di un pinnacolo dei Camini di Rinter, alta 16 m, un sasso parte in orizzontale a 5 m/s. Trascurando la resistenza dell'aria, con l'origine ai piedi del pinnacolo, la traiettoria è $y=16-\dfrac{g}{50}x^2$. Dove tocca terra il sasso? Dove stanno il fuoco e la direttrice della parabola?
+Dalla cima di un pinnacolo degli Obelisci Rinter, alta 16 m, un sasso parte in orizzontale a 5 m/s. Trascurando la resistenza dell'aria, con l'origine ai piedi del pinnacolo, la traiettoria è $y=16-\dfrac{g}{50}x^2$. Dove tocca terra il sasso? Dove stanno il fuoco e la direttrice della parabola?
 >>> soluzione
 Con $y=0$: $x=\sqrt{800/g}\approx{{xc|2}}$ m. Riscritta come $x^2=-\tfrac{50}{g}(y-16)$, la parabola ha vertice $(0,16)$, è rivolta verso il basso e ha $4p=50/g$, quindi $p\approx{{pf|2}}$ m. Il fuoco è $(0;{{yf|1}})$ e la direttrice la retta $y\approx{{zf|1}}$.
 :::
 
 ::: esercizio La sezione di un tronco [medio]
-Un tronco della Foresta pietrificata di Tonler, schiacciato durante la sepoltura, ha una sezione ellittica larga 1,2 m e alta 0,8 m. Scrivi l'equazione della sezione con il centro nell'origine, trova fuochi ed eccentricità, e calcola l'area, che per un'ellisse vale $\pi ab$.
+Un tronco della Silva lapidea Tonler, schiacciato durante la sepoltura, ha una sezione ellittica larga 1,2 m e alta 0,8 m. Scrivi l'equazione della sezione con il centro nell'origine, trova fuochi ed eccentricità, e calcola l'area, che per un'ellisse vale $\pi ab$.
 >>> soluzione
 $a=0{,}6$, $b=0{,}4$: $\dfrac{x^2}{0{,}36}+\dfrac{y^2}{0{,}16}=1$. $c=\sqrt{0{,}36-0{,}16}=\sqrt{0{,}2}\approx0{,}45$, fuochi $(\pm0{,}45;0)$, $e\approx0{,}75$. L'area è $\pi\cdot0{,}6\cdot0{,}4\approx0{,}75$ m², quella di un cerchio di raggio circa 0,49 m.
 :::
@@ -112,7 +112,7 @@ $\sqrt{x^2+(y-2)^2}=|y+2|$; elevando al quadrato, $x^2+y^2-4y+4=y^2+4y+4$, cioè
 :::
 
 ::: esercizio Le visuali sulla sorgente [avanzato]
-Il bordo della Sorgente Lerfen è una circonferenza di raggio 12 m con centro nell'origine. Un fotografo si mette in $(20,0)$. Trova le due rette tangenti al bordo che passano per il fotografo, i punti di contatto e l'angolo fra le due visuali.
+Il bordo della Scaturigo Lerfen è una circonferenza di raggio 12 m con centro nell'origine. Un fotografo si mette in $(20,0)$. Trova le due rette tangenti al bordo che passano per il fotografo, i punti di contatto e l'angolo fra le due visuali.
 >>> soluzione
 Il segmento tangente misura $\sqrt{400-144}=16$ m. I punti di contatto hanno $x=144/20=7{,}2$ e $y=\pm\sqrt{144-51{,}84}=\pm9{,}6$. Le tangenti sono $3x+4y-60=0$ e $3x-4y-60=0$, entrambe a distanza $60/5=12$ dal centro. Il seno del mezzo angolo vale $12/20=0{,}6$, quindi il mezzo angolo è circa 36,9° e le visuali formano circa 73,7°.
 :::

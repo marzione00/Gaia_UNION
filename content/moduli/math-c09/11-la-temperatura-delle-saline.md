@@ -16,7 +16,7 @@ c-len: 1.4454*dayH/(2*3.14159265)
 ---
 ## La scena {#scena}
 
-L'Avamposto Tomar sta a poca distanza dalla base di {{colonia}}, ai margini delle saline costiere. Otto ricercatori vi studiano gli organismi che tollerano il sale, fra cui la specie endemica Calamoneella halophila. I dati arrivano alla colonia per ponte radio, e Corrado Pallavicini è venuto a controllare l'antenna. Ottavia Lanzoni e Nicolò Fabbriani lo hanno accompagnato, e davanti allo schermo del sensore di temperatura delle saline comincia una conversazione.
+L'Excubitorium Tomar sta a poca distanza dalla base di {{colonia}}, ai margini delle saline costiere. Otto ricercatori vi studiano gli organismi che tollerano il sale, fra cui la specie endemica Calamoneella halophila. I dati arrivano alla colonia per ponte radio, e Corrado Pallavicini è venuto a controllare l'antenna. Ottavia Lanzoni e Nicolò Fabbriani lo hanno accompagnato, e davanti allo schermo del sensore di temperatura delle saline comincia una conversazione.
 
 ## Il dialogo {#dialogo}
 

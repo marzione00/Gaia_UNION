@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Funzioni», paragrafi 
 ---
 ## Le serre di Tenmo {#tenmo}
 
-Le Serre di Tenmo furono abbandonate diciotto anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di seguito. C'era anche un'altra ragione: con {{flux|2}} volte la luce che la Terra riceve dal Sole, le colture avevano bisogno di lampade, e l'energia delle lampade costava più di quanto valesse il raccolto. Fra i telai rotti qualche pianta coltivata cresce ancora, inselvatichita.
+Le Domus vitreae Tenmo furono abbandonate diciotto anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di seguito. C'era anche un'altra ragione: con {{flux|2}} volte la luce che la Terra riceve dal Sole, le colture avevano bisogno di lampade, e l'energia delle lampade costava più di quanto valesse il raccolto. Fra i telai rotti qualche pianta coltivata cresce ancora, inselvatichita.
 
 Ora {{colonia}} vuole costruire serre nuove, e l'assemblea deve decidere la tariffa dell'energia. Ginevra Salimbeni ha preparato i numeri, e Benedetta Marangoni ha ottenuto che la classe assista alla discussione. Alla riunione partecipa anche Ilvari, perché la tariffa decisa per la colonia sarà il riferimento per quella del villaggio.
 
@@ -49,7 +49,7 @@ Per la tariffa decrescente lo stesso calcolo dà, sopra i 50 kWh, $0{,}20+5/E$: 
 
 ## La discussione {#discussione}
 
-Un membro dell'assemblea difende la tariffa crescente: protegge le famiglie, e premia chi risparmia. Ruggero Tassinari ricorda le Serre di Tenmo: una tariffa che fa pagare alle serre quasi il doppio rischia di farle chiudere di nuovo, e il cibo che producono serve a tutti. Ilvari osserva che il costo delle serre ricade comunque sulle famiglie, attraverso il prezzo del cibo: spostarlo dalla bolletta al mercato cambia il percorso del costo e lascia invariato chi lo paga alla fine.
+Un membro dell'assemblea difende la tariffa crescente: protegge le famiglie, e premia chi risparmia. Ruggero Tassinari ricorda le Domus vitreae Tenmo: una tariffa che fa pagare alle serre quasi il doppio rischia di farle chiudere di nuovo, e il cibo che producono serve a tutti. Ilvari osserva che il costo delle serre ricade comunque sulle famiglie, attraverso il prezzo del cibo: spostarlo dalla bolletta al mercato cambia il percorso del costo e lascia invariato chi lo paga alla fine.
 
 Benedetta fa notare alla classe che la matematica ha chiarito tre cose. Ogni tariffa è una funzione a tratti, e la pendenza di ogni tratto dice quanto costa un kilowattora in più. Il vincolo di coprire i costi lega le scelte: abbassare il prezzo per qualcuno significa alzarlo per qualcun altro. Le bollette di ogni utente si calcolano per ogni tariffa, prima di votare. La scelta fra le tariffe, invece, dipende da ciò che l'assemblea considera giusto, e la matematica la lascia alle persone.
 

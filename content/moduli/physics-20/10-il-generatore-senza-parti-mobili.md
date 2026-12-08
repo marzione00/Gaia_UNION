@@ -15,7 +15,7 @@ c-sc: 2000-110
 ---
 ## La sonda Rase {#sonda}
 
-La Sonda Rase è un lander scientifico arrivato sul pianeta molti anni prima della colonia, con un piccolo braccio robotico e una stazione meteorologica. Si posò male, su un pendio di sabbia, e le sue ruote non riuscirono mai a muoversi; ma per anni continuò a trasmettere dati dal punto in cui era ferma, alimentata da un generatore che non aveva bisogno della luce della stella. Quando la colonia la ritrovò, il generatore era ancora tiepido.
+La Bolis Rase è un lander scientifico arrivato sul pianeta molti anni prima della colonia, con un piccolo braccio robotico e una stazione meteorologica. Si posò male, su un pendio di sabbia, e le sue ruote non riuscirono mai a muoversi; ma per anni continuò a trasmettere dati dal punto in cui era ferma, alimentata da un generatore che non aveva bisogno della luce della stella. Quando la colonia la ritrovò, il generatore era ancora tiepido.
 
 Tendai Moyo vi porta Fatou Ndiaye per mostrarle un motore termico molto diverso da quelli della centrale: un cilindro scuro con lunghe alette, senza un solo pezzo che si muova.
 
@@ -23,7 +23,7 @@ Tendai Moyo vi porta Fatou Ndiaye per mostrarle un motore termico molto diverso 
 
 Il cuore del generatore è una pila di piccoli blocchi di ossido di plutonio-238, un isotopo radioattivo che decade emettendo particelle alfa. Le particelle si fermano subito nel materiale stesso e lo scaldano. Il plutonio-238 ha un tempo di dimezzamento di circa 88 anni, e la sua potenza termica cala lentamente: è una sorgente di calore stabile per decenni.
 
-Generatori di questo tipo alimentano da quasi cinquant'anni le sonde terrestri che lavorano lontano dal Sole o in luoghi bui. Le due sonde Voyager, lanciate nel 1977, hanno ancora a bordo i loro generatori a radioisotopi, che alimentano gli strumenti rimasti accesi ai confini del sistema solare. Il generatore usato dai rover marziani più recenti contiene circa 4,8 chili di ossido di plutonio, che all'inizio producono circa 2000 watt di calore; la potenza elettrica, all'inizio della missione, è di circa 110 watt. Il generatore della Sonda Rase ha una taglia simile.
+Generatori di questo tipo alimentano da quasi cinquant'anni le sonde terrestri che lavorano lontano dal Sole o in luoghi bui. Le due sonde Voyager, lanciate nel 1977, hanno ancora a bordo i loro generatori a radioisotopi, che alimentano gli strumenti rimasti accesi ai confini del sistema solare. Il generatore usato dai rover marziani più recenti contiene circa 4,8 chili di ossido di plutonio, che all'inizio producono circa 2000 watt di calore; la potenza elettrica, all'inizio della missione, è di circa 110 watt. Il generatore della Bolis Rase ha una taglia simile.
 
 ## L'effetto Seebeck {#seebeck}
 
@@ -53,7 +53,7 @@ La scelta mostra un compromesso tipico della progettazione. Un convertitore più
 
 La potenza del generatore cala nel tempo per due ragioni. La prima è il decadimento del plutonio: dopo vent'anni, la potenza termica è scesa a circa il {{dec|0}} per cento di quella iniziale. La seconda è l'invecchiamento delle coppie di semiconduttori, che a temperature alte si degradano lentamente. Per i generatori dei rover marziani la potenza elettrica cala di qualche per cento ogni anno, più di quanto farebbe il solo decadimento.
 
-La Sonda Rase trasmise i suoi ultimi dati quando la potenza scese sotto il minimo necessario alla radio. Il calore del plutonio, però, continua: il generatore è ancora tiepido, e lo resterà per secoli.
+La Bolis Rase trasmise i suoi ultimi dati quando la potenza scese sotto il minimo necessario alla radio. Il calore del plutonio, però, continua: il generatore è ancora tiepido, e lo resterà per secoli.
 
 ## Riassunto {#riassunto}
 

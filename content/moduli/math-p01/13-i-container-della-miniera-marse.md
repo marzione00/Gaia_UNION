@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## Il caso {#caso}
 
-La Miniera Marse è chiusa da diciotto anni, da quando il filone di minerale dei fondali costieri si è esaurito. Sul piazzale sono rimasti serbatoi, macchinari fermi e una fila di container ancora in buono stato. Elvira Montanaro vuole portarne alcuni alla colonia {{colonia}}, dove servono come magazzini, ma la gru del piazzale è fuori uso. Resta funzionante soltanto il binario di servizio, con un carrello a motore e un tronchino: un breve binario laterale a fondo cieco, in cui i container possono essere spinti e poi ripresi.
+La Fodina Marse è chiusa da diciotto anni, da quando il filone di minerale dei fondali costieri si è esaurito. Sul piazzale sono rimasti serbatoi, macchinari fermi e una fila di container ancora in buono stato. Elvira Montanaro vuole portarne alcuni alla colonia {{colonia}}, dove servono come magazzini, ma la gru del piazzale è fuori uso. Resta funzionante soltanto il binario di servizio, con un carrello a motore e un tronchino: un breve binario laterale a fondo cieco, in cui i container possono essere spinti e poi ripresi.
 
 I container stanno sul binario principale in fila, numerati 1, 2, 3, 4 a partire da quello più vicino al tronchino. Il carrello può fare due cose: spingere nel tronchino il primo container della fila, oppure estrarre dal tronchino l'ultimo container entrato e mandarlo verso il rover che lo porterà alla colonia. Un container entrato per ultimo deve uscire per primo, perché il tronchino è chiuso da un lato. Elvira ha un ordine preferito per le consegne, perché alcuni container servono prima di altri, e chiede quali ordini siano possibili.
 

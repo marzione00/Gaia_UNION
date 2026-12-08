@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Radicali», paragrafo 
 ---
 ## La terrazza dei camini {#terrazza}
 
-I Camini di Ulos sono tredici pinnacoli di roccia tenera, alti fino a diciotto metri, ciascuno protetto da un cappello di roccia più dura. Dove il cappello resiste, la colonna resta in piedi; dove cade, la colonna si consuma in fretta. Fra i pinnacoli si alza una terrazza naturale da cui si vede tutto il canyon, e i coloni di {{colonia}} la raggiungono volentieri nei giorni di visita. Alla terrazza portano due sentieri: uno sale dal versante orientale, uno da quello occidentale, e partono da punti alla stessa distanza dal centro della valle, uno a est e uno a ovest. Per scendere, il regolamento della colonia impone un solo sentiero, quello orientale, meglio attrezzato.
+Gli Obelisci Ulos sono tredici pinnacoli di roccia tenera, alti fino a diciotto metri, ciascuno protetto da un cappello di roccia più dura. Dove il cappello resiste, la colonna resta in piedi; dove cade, la colonna si consuma in fretta. Fra i pinnacoli si alza una terrazza naturale da cui si vede tutto il canyon, e i coloni di {{colonia}} la raggiungono volentieri nei giorni di visita. Alla terrazza portano due sentieri: uno sale dal versante orientale, uno da quello occidentale, e partono da punti alla stessa distanza dal centro della valle, uno a est e uno a ovest. Per scendere, il regolamento della colonia impone un solo sentiero, quello orientale, meglio attrezzato.
 
 Elena Castagnola porta lì la classe, e Nora Buscaglia si accorge per prima che il regolamento dei sentieri somiglia a una regola della matematica.
 

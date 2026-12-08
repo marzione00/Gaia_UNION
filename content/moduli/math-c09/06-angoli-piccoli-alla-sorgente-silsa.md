@@ -12,7 +12,7 @@ c-th: 2*Rstar*696000/(a*1.496e8)*180/3.14159265
 ---
 ## La pozza vista dal crinale {#pozza}
 
-La Sorgente Silsa è una pozza d'acqua calda al centro di una conca di depositi minerali. Con la pressione di {{pBar|2}} bar l'acqua bolle soltanto intorno ai 156 gradi, e al centro della pozza arriva vicina a quella temperatura; verso il bordo si raffredda, fino alla temperatura dell'aria. Avvicinarsi è pericoloso, e Ottavia Lanzoni porta la classe su un crinale da cui la pozza si vede intera. Nicolò Fabbriani propone di stimarne la larghezza senza scendere.
+La Scaturigo Silsa è una pozza d'acqua calda al centro di una conca di depositi minerali. Con la pressione di {{pBar|2}} bar l'acqua bolle soltanto intorno ai 156 gradi, e al centro della pozza arriva vicina a quella temperatura; verso il bordo si raffredda, fino alla temperatura dell'aria. Avvicinarsi è pericoloso, e Ottavia Lanzoni porta la classe su un crinale da cui la pozza si vede intera. Nicolò Fabbriani propone di stimarne la larghezza senza scendere.
 
 ## Un angolo e una distanza {#larghezza}
 

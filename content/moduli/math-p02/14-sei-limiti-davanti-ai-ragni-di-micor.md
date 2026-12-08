@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Disegni sul suolo {#ragni}
 
-Ai Ragni di Micor si vedono cinque reti di solchi scuri, fino a 31 m di diametro, che partono ciascuna da un centro come i raggi di una ruota. Ogni primavera il ghiaccio di anidride carbonica che copre il terreno, trasparente come vetro, lascia passare la luce, che scalda il suolo da sotto; il gas che si forma alla base si accumula finché rompe la copertura ed esce con violenza, portando con sé polvere scura e incidendo i solchi. Su Marte, nelle regioni vicine al polo sud, le sonde hanno fotografato disegni molto simili. Brunella Zanardelli, che le studia insieme alle meteoriti, ha portato la classe della colonia {{colonia}} a vederle, e Romilda Ferracuti ne approfitta per una lezione sui limiti degli strumenti lineari.
+Agli Aranei Micor si vedono cinque reti di solchi scuri, fino a 31 m di diametro, che partono ciascuna da un centro come i raggi di una ruota. Ogni primavera il ghiaccio di anidride carbonica che copre il terreno, trasparente come vetro, lascia passare la luce, che scalda il suolo da sotto; il gas che si forma alla base si accumula finché rompe la copertura ed esce con violenza, portando con sé polvere scura e incidendo i solchi. Su Marte, nelle regioni vicine al polo sud, le sonde hanno fotografato disegni molto simili. Brunella Zanardelli, che le studia insieme alle meteoriti, ha portato la classe della colonia {{colonia}} a vederle, e Romilda Ferracuti ne approfitta per una lezione sui limiti degli strumenti lineari.
 
 ## Primo limite: una soglia {#soglia}
 

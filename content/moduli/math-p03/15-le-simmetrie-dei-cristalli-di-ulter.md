@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Cristalli lunghi come un modulo {#cristalli}
 
-I Cristalli di Ulter sono prismi di gesso lunghi fino a quindici metri, venuti alla luce quando l'erosione ha aperto la cavità in cui erano cresciuti. Si formarono in centinaia di migliaia di anni, immersi in acqua satura di solfato di calcio a una temperatura quasi costante e inferiore a circa 58 °C, la soglia sotto la quale il gesso è più stabile dell'anidrite. Le loro facce piane seguono i piani del reticolo degli atomi. All'aperto, senza aria e a {{Tc|0}} gradi, si consumano molto lentamente. Ottavina Bartolozzi accompagna la classe di Smeralda Ricciotti fra i cristalli e pone una domanda: perché in natura si trovano cristalli con sezioni a tre, quattro e sei lati, e nessun cristallo con una simmetria a cinque lati?
+I Crystalli Ulter sono prismi di gesso lunghi fino a quindici metri, venuti alla luce quando l'erosione ha aperto la cavità in cui erano cresciuti. Si formarono in centinaia di migliaia di anni, immersi in acqua satura di solfato di calcio a una temperatura quasi costante e inferiore a circa 58 °C, la soglia sotto la quale il gesso è più stabile dell'anidrite. Le loro facce piane seguono i piani del reticolo degli atomi. All'aperto, senza aria e a {{Tc|0}} gradi, si consumano molto lentamente. Ottavina Bartolozzi accompagna la classe di Smeralda Ricciotti fra i cristalli e pone una domanda: perché in natura si trovano cristalli con sezioni a tre, quattro e sei lati, e nessun cristallo con una simmetria a cinque lati?
 
 Smeralda risponde che la risposta è un teorema, e che i numeri complessi permettono di dimostrarlo in poche righe.
 

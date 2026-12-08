@@ -1,6 +1,6 @@
 ---
 id: m05
-titolo: Una chiave per l'Avamposto Dumar
+titolo: Una chiave per l'Excubitorium Dumar
 sottotitolo: Laboratorio su RSA costruito a mano con numeri piccoli; la scelta dei due primi e degli esponenti con l'algoritmo di Euclide, la codifica dei simboli in blocchi, la cifratura con le potenze per quadrati successivi e la decifratura controllata per due strade, direttamente e attraverso due resti
 tipo: laboratorio
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Un ponte radio da proteggere {#ponte}
 
-L'Avamposto Dumar sorge a due chilometri dalla colonia {{colonia}}. Quattro ricercatori vi studiano come le rocce si frantumano sotto il gelo e sotto le forti escursioni di temperatura fra il giorno e la notte, e i loro dati raggiungono la colonia attraverso l'antenna dell'avamposto e un ponte radio. Chiunque possieda un ricevitore potrebbe ascoltare le trasmissioni. Remigio Castagnoli, che cura il ponte radio, vuole mostrare alla classe di Smeralda Ricciotti come funziona un metodo di cifratura a chiave pubblica, RSA, costruendone uno a mano. Avverte subito che i numeri del laboratorio sono così piccoli che chiunque romperebbe la chiave in pochi secondi: servono a seguire ogni passaggio, e i numeri veri hanno centinaia di cifre.
+L'Excubitorium Dumar sorge a due chilometri dalla colonia {{colonia}}. Quattro ricercatori vi studiano come le rocce si frantumano sotto il gelo e sotto le forti escursioni di temperatura fra il giorno e la notte, e i loro dati raggiungono la colonia attraverso l'antenna dell'avamposto e un ponte radio. Chiunque possieda un ricevitore potrebbe ascoltare le trasmissioni. Remigio Castagnoli, che cura il ponte radio, vuole mostrare alla classe di Smeralda Ricciotti come funziona un metodo di cifratura a chiave pubblica, RSA, costruendone uno a mano. Avverte subito che i numeri del laboratorio sono così piccoli che chiunque romperebbe la chiave in pochi secondi: servono a seguire ogni passaggio, e i numeri veri hanno centinaia di cifre.
 
 Il materiale è semplice: carta, matita e una tabella dei quadrati preparata in anticipo. Dalila Giacomazzi riceve un compito in più: ogni risultato deve essere controllato per due strade diverse.
 

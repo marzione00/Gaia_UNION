@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## Quante piante per metro quadrato {#serre}
 
-Nelle Serre di Verri otto coltivatori producono una parte del cibo di {{colonia}}. La stella dà a questa distanza un flusso pari a {{flux|2}} volte quello terrestre, e lampade a luce rossa e blu integrano quella che manca. L'anno del pianeta conta {{year|0}} giorni terrestri, e il calendario delle semine segue le sue stagioni. Per la nuova stagione i coltivatori devono decidere la densità di semina di una varietà di legume: poche piante lasciano luce inutilizzata, troppe si fanno ombra e si contendono l'acqua. Graziella Ingrassia propone alla classe di stimare la densità migliore e il raccolto atteso.
+Nelle Domus vitreae Verri otto coltivatori producono una parte del cibo di {{colonia}}. La stella dà a questa distanza un flusso pari a {{flux|2}} volte quello terrestre, e lampade a luce rossa e blu integrano quella che manca. L'anno del pianeta conta {{year|0}} giorni terrestri, e il calendario delle semine segue le sue stagioni. Per la nuova stagione i coltivatori devono decidere la densità di semina di una varietà di legume: poche piante lasciano luce inutilizzata, troppe si fanno ombra e si contendono l'acqua. Graziella Ingrassia propone alla classe di stimare la densità migliore e il raccolto atteso.
 
 ## Due zeri e un vertice {#vertice}
 

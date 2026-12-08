@@ -1,6 +1,6 @@
 ---
 angolo: Su un pianeta senz'aria, dove l'acqua liquida non può esistere alla superficie, una foresta pietrificata dice che un tempo c'erano acqua, aria e vita; Marte è il termine di confronto.
-voci: Ilaria Fenwick, astrobiologa della colonia, che distingue con ostinazione un ambiente abitabile da un ambiente abitato; Jonas Leino, geologo planetario, che legge le rocce come pagine e conta i crateri; Mara Okafor, ingegnera dell'acqua di Nuova Ridu, per la quale ogni litro ha un costo in energia; Tilde e Bruno, l'equipaggio che ha trivellato il primo pozzo di ghiaccio
+voci: Ilaria Fenwick, astrobiologa della colonia, che distingue con ostinazione un ambiente abitabile da un ambiente abitato; Jonas Leino, geologo planetario, che legge le rocce come pagine e conta i crateri; Mara Okafor, ingegnera dell'acqua di Nova Ridu, per la quale ogni litro ha un costo in energia; Tilde e Bruno, l'equipaggio che ha trivellato il primo pozzo di ghiaccio
 concetti: diagramma di fase dell'acqua; punto triplo; pressione di vapore ed ebollizione; sublimazione; acqua liquida e abitabilità; attività dell'acqua; fonti di energia per la vita; elementi essenziali per la vita; ambiente abitabile e ambiente abitato; rocce sedimentarie e minerali dell'acqua; argille, solfati e carbonati; principio di sovrapposizione; datazione con il conteggio dei crateri; ghiaccio nelle trappole fredde; perdita dell'atmosfera; rapporto fra deuterio e idrogeno; zona abitabile; protezione planetaria; fossilizzazione
 c-pv: 10^(8.07131-1730.63/(233.426+Tc))*133.322
 c-pvr: round(pv/100)*100

@@ -1,6 +1,6 @@
 ---
 id: m08
-titolo: Il registro dell'Avamposto Toar
+titolo: Il registro dell'Excubitorium Toar
 sottotitolo: Sei errori trovati nel registro di calcolo di un avamposto abbandonato; una congruenza divisa senza cambiare il modulo, una cancellazione modulo un numero composto, una prova di Fermat presa per una certificazione, il segno dimenticato di i al quadrato, due radici perdute e blocchi troppo grandi per il modulo
 tipo: errore
 livello: base
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Un registro rimasto sotto la polvere {#registro}
 
-L'Avamposto Toar fu lasciato tredici anni fa. Sotto il suolo del sito c'era uno strato di ghiaccio, l'unica riserva d'acqua del luogo, e quando si esaurì l'acqua avrebbe dovuto arrivare ogni volta dalla colonia {{colonia}}, con un costo che nessuno poteva sostenere. Gli strumenti sono rimasti dov'erano, sotto uno strato di polvere di regolite. Remigio Castagnoli ha recuperato il calcolatore dell'avamposto e vi ha trovato un registro di calcoli, scritto dal personale negli ultimi anni di attività. Smeralda Ricciotti ne ha scelti sei, ciascuno con un errore, e li propone alla classe. La consegna è trovare l'errore, correggerlo e dire quale regola lo avrebbe evitato.
+L'Excubitorium Toar fu lasciato tredici anni fa. Sotto il suolo del sito c'era uno strato di ghiaccio, l'unica riserva d'acqua del luogo, e quando si esaurì l'acqua avrebbe dovuto arrivare ogni volta dalla colonia {{colonia}}, con un costo che nessuno poteva sostenere. Gli strumenti sono rimasti dov'erano, sotto uno strato di polvere di regolite. Remigio Castagnoli ha recuperato il calcolatore dell'avamposto e vi ha trovato un registro di calcoli, scritto dal personale negli ultimi anni di attività. Smeralda Ricciotti ne ha scelti sei, ciascuno con un errore, e li propone alla classe. La consegna è trovare l'errore, correggerlo e dire quale regola lo avrebbe evitato.
 
 ## Primo calcolo: una congruenza divisa a metà {#divisione}
 

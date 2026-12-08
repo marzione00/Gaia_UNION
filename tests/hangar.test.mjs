@@ -14,7 +14,7 @@ const box=m=>{const lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let k=0;k<m.v.lengt
 
 test('hangar: tre navi a facce piane, lunghe 50 m, simmetriche, con due livelli di dettaglio',()=>{
  assert.deepEqual(SHIPS.map(s=>s.key),['rondine','rondone','albatro']);assert.equal(new Set(SHIPS.map(s=>s.name)).size,3);
- assert.equal(shipOf('albatro').name,'Albatro');assert.equal(shipOf('nessuna').key,'rondine');
+ assert.equal(shipOf('albatro').name,'Diomedea');assert.equal(shipOf('nessuna').key,'rondine');
  const spans={};
  for(const s of SHIPS){
   const near=s.model(0),far=s.model(1),m=near.mesh,v=m.v,I=m.i;
@@ -38,7 +38,7 @@ test('hangar: tre navi a facce piane, lunghe 50 m, simmetriche, con due livelli 
 });
 
 test('hangar: la nave scelta passa al lander, con gambe, rampa e nome propri',()=>{
- assert.equal(NAME0,'Rondine');
+ assert.equal(NAME0,'Hirundo');
  for(const s of SHIPS){
   assert.equal(setShip(s.key),shipOf(s.key));assert.equal(currentShip().key,s.key);assert.equal(lander.SHIP_NAME,s.name);
   const M=landerMeshes();assert.equal(M.key,s.key);assert.equal(landerMeshes(s.key),M);
@@ -50,7 +50,7 @@ test('hangar: la nave scelta passa al lander, con gambe, rampa e nome propri',()
  }
  // Each ship keeps its own legs.
  setShip('rondine');const a=landerLegs([0,0,0,0]);setShip('albatro');const b=landerLegs([0,0,0,0]);assert.notEqual(a,b);
- setShip('rondine');assert.equal(lander.SHIP_NAME,'Rondine');
+ setShip('rondine');assert.equal(lander.SHIP_NAME,'Hirundo');
  // The choice stays in the preferences, with the names of the hangar only.
  assert.equal(cleanState({schema:1,preferences:{ship:'albatro'}}).preferences.ship,'albatro');
  assert.equal(cleanState({schema:1,preferences:{ship:'rondine'}}).preferences.ship,undefined);assert.equal(cleanState({schema:1,preferences:{ship:'x'}}).preferences.ship,undefined);
@@ -69,7 +69,7 @@ test('hangar: ogni nave vola a modo suo',()=>{
 
 test('hangar: pannello, anteprima e testi',()=>{
  const app=read('src/app.js'),w=read('src/scene/world.js');
- for(const s of ["function hangarPanel(m, mobile)","function useShip(key)","U.button('hangar', mobile ? 'NAVE' : 'NAVE · ' + SHIP_NAME.toUpperCase()","setShip(store.data.preferences.ship);"])assert.ok(app.includes(s),s);
+ for(const s of ["function hangarPanel(m, mobile)","function useShip(key)","U.button('hangar', mobile ? 'SHIP' : 'SHIP · ' + SHIP_NAME","setShip(store.data.preferences.ship);"])assert.ok(app.includes(s),s);
  assert.ok(w.includes("if(scene==='orbit'&&s.hangar)this.drawHangar(s.hangar.pick);")&&w.includes('if (this.landerReady !== currentShip().key)'));
  for(const s of SHIPS)for(const r of STYLE)assert.ok(!r.test(s.text)&&!r.test(s.role),s.key);
  for(const t of [...app.matchAll(/`(Nave \$\{ship\.name\}[^`]*)`/g)].map(m=>m[1]))for(const r of STYLE)assert.ok(!r.test(t),t);

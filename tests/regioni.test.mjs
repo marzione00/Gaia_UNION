@@ -69,7 +69,7 @@ test('regioni: registro delle regioni sorvolate e degli atterraggi, viaggio rapi
 
 test('regioni: comandi in volo, colonne dei luoghi e testi',()=>{
  const app=read('src/app.js'),w=read('src/scene/world.js');
- for(const s of ["B('fly-scan', 'SCANNER'","B('fly-chart', 'CARTA'","if (c === 'f' && !e.repeat) { flightScan(); return; }","if (c === 'm' && !e.repeat) { toggleChart(); return; }","U.button('chart-go', 'VIAGGIO RAPIDO'","if (S.flight) flightLabels(mobile);","chartUI(mobile);","flightScan, toggleChart, regionTravel"])assert.ok(app.includes(s),s);
+ for(const s of ["B('fly-scan', 'SCANNER'","B('fly-chart', 'MAP'","if (c === 'f' && !e.repeat) { flightScan(); return; }","if (c === 'm' && !e.repeat) { toggleChart(); return; }","U.button('chart-go', 'VIAGGIO RAPIDO'","if (S.flight) flightLabels(mobile);","chartUI(mobile);","flightScan, toggleChart, regionTravel"])assert.ok(app.includes(s),s);
  assert.ok(w.includes('if(s.flight&&s.flightBeacons)this.drawBeacons(s.flightBeacons);'));assert.ok(w.includes("(p.r||SCAN_RANGE)"));
  // The texts of the flight, of the scanner and of the chart, in the house style.
  const texts=[...app.matchAll(/(?:say|wrapClipText)\(`([^`]+)`/g)].map(m=>m[1]).filter(t=>/regione|Scanner di bordo|Carta|orizzonte|Viaggio rapido/i.test(t));

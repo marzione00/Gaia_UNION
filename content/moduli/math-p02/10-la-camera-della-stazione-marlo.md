@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Una camera per le aurore {#camera}
 
-La Stazione meteorologica Marlo lavora da sola e i tecnici della colonia {{colonia}} la visitano una volta al mese. Oltre ai sensori di temperatura, pressione e vento, sul tetto c'è una camera che fotografa il cielo ogni notte, per registrare le aurore. Per distinguere i colori la camera ha due canali, uno che dovrebbe rispondere soltanto alla luce rossa e uno soltanto a quella verde. Lamberto Lucchesini, che cura gli strumenti, sa che i filtri sono imperfetti e lasciano passare un poco anche del colore sbagliato, e le immagini delle aurore escono con i colori mescolati. Porta il problema a scuola, insieme ai numeri della taratura.
+La Statio tempestatum Marlo lavora da sola e i tecnici della colonia {{colonia}} la visitano una volta al mese. Oltre ai sensori di temperatura, pressione e vento, sul tetto c'è una camera che fotografa il cielo ogni notte, per registrare le aurore. Per distinguere i colori la camera ha due canali, uno che dovrebbe rispondere soltanto alla luce rossa e uno soltanto a quella verde. Lamberto Lucchesini, che cura gli strumenti, sa che i filtri sono imperfetti e lasciano passare un poco anche del colore sbagliato, e le immagini delle aurore escono con i colori mescolati. Porta il problema a scuola, insieme ai numeri della taratura.
 
 ## Le colonne della matrice {#colonne}
 

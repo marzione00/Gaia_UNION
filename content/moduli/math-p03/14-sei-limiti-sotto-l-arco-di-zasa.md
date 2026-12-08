@@ -1,6 +1,6 @@
 ---
 id: m14
-titolo: Sei limiti sotto l'Arco di Zasa
+titolo: Sei limiti sotto l'Arcus Zasa
 sottotitolo: Sei punti in cui gli strumenti di questo pianeta smettono di garantire ciò che sembrano promettere; un messaggio che si riconosce senza decifrarlo, un cifrato modificabile, un fattore che sfugge, la funzione di Eulero che equivale alla chiave, una correzione sicura di sé e sbagliata, e un calcolatore che ancora manca
 tipo: limiti
 livello: approfondisci
@@ -11,11 +11,11 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Un arco e la linea delle spinte {#arco}
 
-L'Arco di Zasa è un ponte di roccia largo una trentina di metri e alto diciotto, scavato dalle escursioni di temperatura fra il giorno e la notte, che hanno sgretolato uno strato tenero sotto uno più resistente. La roccia dell'arco è compressa lungo la curva, come i conci di un arco di pietra, e resiste finché la sua forma segue la linea delle spinte. Su un pianeta con una gravità di {{gRel|2}} volte quella terrestre, un arco della stessa roccia e della stessa forma deve essere più piccolo di uno terrestre per reggersi. Smeralda Ricciotti porta la classe sotto l'arco e paragona la sua stabilità a quella degli strumenti studiati: ciascuno regge finché valgono le sue ipotesi. Annuncia sei limiti, e chiede a Dalila Giacomazzi di trovare per ciascuno l'ipotesi che manca.
+L'Arcus Zasa è un ponte di roccia largo una trentina di metri e alto diciotto, scavato dalle escursioni di temperatura fra il giorno e la notte, che hanno sgretolato uno strato tenero sotto uno più resistente. La roccia dell'arco è compressa lungo la curva, come i conci di un arco di pietra, e resiste finché la sua forma segue la linea delle spinte. Su un pianeta con una gravità di {{gRel|2}} volte quella terrestre, un arco della stessa roccia e della stessa forma deve essere più piccolo di uno terrestre per reggersi. Smeralda Ricciotti porta la classe sotto l'arco e paragona la sua stabilità a quella degli strumenti studiati: ciascuno regge finché valgono le sue ipotesi. Annuncia sei limiti, e chiede a Dalila Giacomazzi di trovare per ciascuno l'ipotesi che manca.
 
 ## Primo limite: un messaggio che si riconosce {#deterministico}
 
-Remigio Castagnoli usa ancora la chiave del laboratorio, $(187;7)$. Supponiamo che l'Avamposto Dumar debba rispondere soltanto «sì» o «no», codificati come 21 e 30. Un ascoltatore conosce la chiave pubblica e calcola da solo i due cifrati: $21^7\equiv98$ e $30^7\equiv123 \pmod{187}$. Quando intercetta 98, sa che la risposta è «sì», senza aver decifrato nulla. La correttezza di RSA garantisce che il destinatario ritrova il messaggio, e nessun teorema garantisce che l'ascoltatore non lo indovini. Il metodo elementare è deterministico: lo stesso messaggio dà sempre lo stesso cifrato, e un insieme piccolo di messaggi si può elencare. Ingrandire il modulo non cambia nulla. Gli schemi usati in pratica, come RSAES-OAEP, preparano il messaggio aggiungendo una parte casuale prima della potenza.
+Remigio Castagnoli usa ancora la chiave del laboratorio, $(187;7)$. Supponiamo che l'Excubitorium Dumar debba rispondere soltanto «sì» o «no», codificati come 21 e 30. Un ascoltatore conosce la chiave pubblica e calcola da solo i due cifrati: $21^7\equiv98$ e $30^7\equiv123 \pmod{187}$. Quando intercetta 98, sa che la risposta è «sì», senza aver decifrato nulla. La correttezza di RSA garantisce che il destinatario ritrova il messaggio, e nessun teorema garantisce che l'ascoltatore non lo indovini. Il metodo elementare è deterministico: lo stesso messaggio dà sempre lo stesso cifrato, e un insieme piccolo di messaggi si può elencare. Ingrandire il modulo non cambia nulla. Gli schemi usati in pratica, come RSAES-OAEP, preparano il messaggio aggiungendo una parte casuale prima della potenza.
 
 ## Secondo limite: un cifrato che si modifica {#malleabile}
 
@@ -41,7 +41,7 @@ Il codice della stazione Rava trasmette i valori in cinque ascisse di un polinom
 
 L'ultimo limite riguarda il futuro. La sicurezza di RSA poggia sulla difficoltà di fattorizzare numeri di centinaia di cifre con i calcolatori esistenti. Nel 1994 Peter Shor descrisse un algoritmo che, su un calcolatore quantistico abbastanza grande e affidabile, fattorizzerebbe in un tempo che cresce soltanto come una potenza del numero di cifre. Finora nessun calcolatore quantistico costruito si è avvicinato alla fattorizzazione di moduli di quella grandezza, ma la possibilità ha spinto a sviluppare metodi a chiave pubblica fondati su problemi diversi. Remigio nota che un messaggio cifrato oggi e conservato da qualcuno potrebbe essere letto quando quel calcolatore esisterà, e che per i dati da proteggere a lungo la questione è già attuale.
 
-Smeralda aggiunge che la condivisione di Shamir sfugge a questo limite: la sua riservatezza discende dalla casualità dei coefficienti e regge contro qualunque capacità di calcolo, quantistica compresa. Ha però altri limiti, come le parti false discusse per la Miniera Elto.
+Smeralda aggiunge che la condivisione di Shamir sfugge a questo limite: la sua riservatezza discende dalla casualità dei coefficienti e regge contro qualunque capacità di calcolo, quantistica compresa. Ha però altri limiti, come le parti false discusse per la Fodina Elto.
 
 ## Che cosa resta {#bilancio}
 

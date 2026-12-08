@@ -1,21 +1,24 @@
-# Collaudo GAIA 1.102.0
+# Collaudo GAIA 1.103.0
 
-Eseguito l'8 dicembre 2026 sul ramo `feat/sbarco-1-20261208`, con Node.js 22.
+Eseguito l'8 dicembre 2026 sul ramo `feat/nomi-1-20261208`, con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 866 / 866 |
-| Porti polari: modello a facce piane con anello, luci e ormeggi, un porto sopra ogni pianeta con unità e sopra le sue stazioni, meno di un millesimo del tempo con altro nello spazio del porto, posa e matrice, attracco in testa al molo dal davanti e uscita fuori dallo scudo, navi all'ormeggio e in viaggio, navette che entrano nel pianeta, luci, volo della navetta, registro e comandi | `node --test tests/porto.test.mjs` | 8 / 8 |
-| Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
+| Nomi: le navi Hirundo, Apus e Diomedea, l'incrociatore Viator, i comandi di volo in inglese e il motore al posto della manetta | `node --test tests/hangar.test.mjs tests/rondine.test.mjs tests/incrociatore.test.mjs tests/volo.test.mjs tests/nave.test.mjs tests/regioni.test.mjs` | tutti superati |
+| Nomi latini nel sito: tipi di stazione e classi di nave concordati, catalogo, flotta di difesa, siti, luoghi rari e minori, colonne dei moduli | `node --test tests/grammar.test.mjs tests/shipclasses.test.mjs tests/catalogo.test.mjs tests/difesa.test.mjs tests/siti.test.mjs tests/rari.test.mjs tests/minori.test.mjs tests/biblioteca.test.mjs` | tutti superati |
+| Indici e documenti aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check` e i test che confrontano `CATALOGO.md`, `SITI.md`, `LUOGHI_RARI.md`, `LUOGHI_MINORI.md`, `CATALOGO_MONDI.md` ed `ESERCIZI_SISTEMI.md` con il codice | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4351 / 4351 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 348 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Porto e navetta in Chromium | 1280 × 800 sul pianeta 7 e 390 × 844 sul pianeta 36: porti nella vista del sistema, attracco al molo, scheda del porto, discesa della navetta, volo sopra la base, ritorno in orbita, risalita nella baia | nessun errore della pagina |
+| Nomi in Chromium | 1280 × 800 e 390 × 844: orbita, vista del sistema, pannello del Viator, volo della Hirundo, esplorazione a piedi, ricerca «Pharus», scheda del Venator Kuipers nel catalogo | etichette dentro i pulsanti, nomi latini nella ricerca e nel catalogo, nessun errore della pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione aggiunge i porti polari dei pianeti e la navetta dell'incrociatore; è descritta nella sezione «I porti polari e la navetta (1.102.0)» di `docs/GRAPHICS.md`. I contenuti didattici restano quelli della 1.91.0. La prova su una scheda grafica vera resta da fare a mano: il collaudo automatico usa un rendering software.
+La versione cambia i nomi delle navi, delle stazioni, dei luoghi dei pianeti e dei comandi di volo; i file dei modelli e le chiavi interne conservano i nomi di prima (`src/craft/rondine.js`, `airone.js` e gli altri), così i salvataggi restano validi. Nei testi dei moduli cambiano soltanto i nomi dei luoghi. La prova su una scheda grafica vera resta da fare a mano: il collaudo automatico usa un rendering software.
+
+Collaudo precedente, 1.102.0 (8 dicembre 2026, ramo `feat/sbarco-1-20261208`): 866 test Node, 4351 controlli di riferimenti e risorse, 348 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; porto e navetta in Chromium senza errori.
 
 Collaudo precedente, 1.101.0 (8 dicembre 2026, ramo `feat/attracco-1-20261208`): 858 test Node, 4342 controlli di riferimenti e risorse, 346 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; attracco in Chromium senza errori.
 
@@ -39,7 +42,7 @@ Il workflow `.github/workflows/pages.yml` esegue su `main` test, controllo delle
 
 ## Controllo del repository
 
-- `main` ha un solo commit radice. Dei 111 rami presenti su GitHub con quello di questo collaudo, 110 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
+- `main` ha un solo commit radice. Dei 112 rami presenti su GitHub con quello di questo collaudo, 111 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
 - Nessuna pull request o segnalazione aperta.
 - Gli autori dei commit usano indirizzi noreply, di GitHub e di Anthropic.
 - Due esecuzioni fallite nella storia di `main`, entrambe superate dai commit successivi: il primo tentativo di pubblicazione (`bacea5c`, errore in `configure-pages`) e l’unione della pull request #5 (`1d6c911`, verifica del sito pubblicato con un numero di versione fisso, corretta in `b7dc1e8`).

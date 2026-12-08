@@ -1,7 +1,7 @@
 ---
 id: m05
 titolo: L'anello della steppa
-sottotitolo: Laboratorio all'Avamposto Toca, dove un anello di piante a cuscino viene misurato per trovarne il centro e il raggio con due metodi, l'incrocio degli assi di due corde e un sistema lineare nei coefficienti dell'equazione, e dove le misure in più servono a stimare l'errore
+sottotitolo: Laboratorio all'Excubitorium Toca, dove un anello di piante a cuscino viene misurato per trovarne il centro e il raggio con due metodi, l'incrocio degli assi di due corde e un sistema lineare nei coefficienti dell'equazione, e dove le misure in più servono a stimare l'errore
 tipo: laboratorio
 livello: applica
 minuti: 40
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria analitica»,
 ---
 ## Un anello nella steppa {#anello}
 
-L'Avamposto Toca, a un chilometro dalla base di {{colonia}}, ospita dieci ricercatori che studiano la siccità, la resistenza delle piante della steppa e la specie endemica Stylorinia steppica. Saverio Lambertini, il botanico, ha trovato a qualche centinaio di metri dall'avamposto un anello quasi perfetto di piante a cuscino della specie Pulviveria viridis. Al centro la terra è nuda. Saverio ha un'ipotesi: una sola pianta, molto tempo fa, ha cominciato a crescere al centro e si è allargata verso l'esterno; la parte vecchia, al centro, è morta, e resta un anello che continua a espandersi. Per verificarla deve misurare il raggio dell'anello oggi e tra qualche anno.
+L'Excubitorium Toca, a un chilometro dalla base di {{colonia}}, ospita dieci ricercatori che studiano la siccità, la resistenza delle piante della steppa e la specie endemica Stylorinia steppica. Saverio Lambertini, il botanico, ha trovato a qualche centinaio di metri dall'avamposto un anello quasi perfetto di piante a cuscino della specie Pulviveria viridis. Al centro la terra è nuda. Saverio ha un'ipotesi: una sola pianta, molto tempo fa, ha cominciato a crescere al centro e si è allargata verso l'esterno; la parte vecchia, al centro, è morta, e resta un anello che continua a espandersi. Per verificarla deve misurare il raggio dell'anello oggi e tra qualche anno.
 
 Fulvio Gherardesca e la classe di Ludmilla Ghislieri lo aiutano con il laboratorio. Il compito è trovare il centro e il raggio dell'anello senza poter stare al centro con un metro a nastro, perché lì il terreno è fragile e calpestarlo altererebbe l'esperimento.
 

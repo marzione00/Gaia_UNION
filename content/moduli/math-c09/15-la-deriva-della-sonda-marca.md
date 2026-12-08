@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Trigonometria», parag
 ---
 ## La sonda {#sonda}
 
-La Sonda Marca fu lanciata da {{colonia}} per studiare l'atmosfera. Dodici anni fa perse il contatto e scese con il paracadute; durante la discesa continuò a misurare pressione e temperatura, e al suolo registrò {{pBar|2}} bar e {{Tc|0}} gradi. Il suo registratore è stato recuperato soltanto di recente, e Corrado Pallavicini vuole capire perché la sonda fu trovata così lontano dal punto previsto. Ottavia Lanzoni ne fa una lezione sul legame fra la trigonometria e la fisica del moto.
+La Bolis Marca fu lanciata da {{colonia}} per studiare l'atmosfera. Dodici anni fa perse il contatto e scese con il paracadute; durante la discesa continuò a misurare pressione e temperatura, e al suolo registrò {{pBar|2}} bar e {{Tc|0}} gradi. Il suo registratore è stato recuperato soltanto di recente, e Corrado Pallavicini vuole capire perché la sonda fu trovata così lontano dal punto previsto. Ottavia Lanzoni ne fa una lezione sul legame fra la trigonometria e la fisica del moto.
 
 ## Due velocità, una traiettoria {#velocita}
 

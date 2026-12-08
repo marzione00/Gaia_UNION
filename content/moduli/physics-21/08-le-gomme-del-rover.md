@@ -11,13 +11,13 @@ fonti: Libro della galassia, capitolo «Cariche e campo elettrico», paragrafi �
 ---
 ## Il rover bruciato {#relitto}
 
-Il Relitto Neca è un vecchio rover da carico, fermo da anni su una cresta rocciosa sopra il fiordo, a mezza giornata da {{colonia}}. Sul tetto ha un foro annerito, e una delle ruote posteriori è squarciata. Durante uno dei rari temporali del pianeta, quando il rover era in viaggio, una scarica lo colpì in pieno. I due coloni a bordo restarono illesi, ma l'elettronica bruciò, e il rover non ripartì più.
+Il Naufragium Neca è un vecchio rover da carico, fermo da anni su una cresta rocciosa sopra il fiordo, a mezza giornata da {{colonia}}. Sul tetto ha un foro annerito, e una delle ruote posteriori è squarciata. Durante uno dei rari temporali del pianeta, quando il rover era in viaggio, una scarica lo colpì in pieno. I due coloni a bordo restarono illesi, ma l'elettronica bruciò, e il rover non ripartì più.
 
 Nicola Barbieri, guardando le gomme spesse del rover, dice ad Akosua Boateng di aver capito: le gomme, isolanti, hanno impedito alla scarica di attraversare i passeggeri. Akosua scuote la testa. È uno degli errori più diffusi sull'elettricità, e anche sulla Terra moltissimi automobilisti lo credono.
 
 ## L'errore: le gomme isolanti {#gomme}
 
-Una scarica elettrica di quel tipo attraversa centinaia di metri o chilometri d'aria, che è un ottimo isolante. Arrivata a un metro dal suolo, qualche centimetro di gomma è per lei un ostacolo irrilevante: una scarica capace di forare l'aria per un chilometro fora anche le gomme, o le scavalca passando sulla loro superficie. La ruota squarciata del Relitto Neca mostra esattamente questo: la scarica è passata di lì per raggiungere il suolo.
+Una scarica elettrica di quel tipo attraversa centinaia di metri o chilometri d'aria, che è un ottimo isolante. Arrivata a un metro dal suolo, qualche centimetro di gomma è per lei un ostacolo irrilevante: una scarica capace di forare l'aria per un chilometro fora anche le gomme, o le scavalca passando sulla loro superficie. La ruota squarciata del Naufragium Neca mostra esattamente questo: la scarica è passata di lì per raggiungere il suolo.
 
 A proteggere i passeggeri è stata la scocca metallica del rover. Un involucro conduttore chiuso, o quasi chiuso, si comporta come una gabbia di Faraday. Quando la scarica lo colpisce, la corrente scorre lungo la superficie esterna del metallo, che è un conduttore molto migliore del corpo umano, e raggiunge il suolo per la via più facile. Dentro, i campi elettrici dovuti alle cariche della scarica restano confinati alla superficie esterna, e i passeggeri, lontani dalle pareti, restano fuori dal percorso della corrente.
 
@@ -29,7 +29,7 @@ Dentro un veicolo metallico, poi, la protezione vale finché non si toccano le p
 
 ## Il parafulmine della colonia {#parafulmine}
 
-Dopo l'incidente del Relitto Neca, Akosua fece installare parafulmini su tutti i moduli della colonia. Nicola chiede se servano davvero, su un pianeta dove i temporali sono rari. Akosua risponde che un parafulmine costa poco e che un fulmine su un modulo di legno coltivato può costare moltissimo.
+Dopo l'incidente del Naufragium Neca, Akosua fece installare parafulmini su tutti i moduli della colonia. Nicola chiede se servano davvero, su un pianeta dove i temporali sono rari. Akosua risponde che un parafulmine costa poco e che un fulmine su un modulo di legno coltivato può costare moltissimo.
 
 Il parafulmine di Franklin è un'asta metallica appuntita, più alta del tetto, collegata al suolo con un grosso conduttore e con una rete di picchetti piantati nel terreno. Il suo compito è più modesto di quanto si creda, perché i fulmini lontani restano lontani: quando una scarica scende dalla nube e si avvicina all'edificio, l'asta, con la sua punta e il campo intenso intorno a essa, offre il punto d'attacco più vicino e una strada a bassa resistenza verso il suolo. La corrente del fulmine, decine di migliaia di ampere, scorre lungo il conduttore senza attraversare le pareti.
 

@@ -27,7 +27,7 @@ c-nc: round(0.3*4000*(Tc-30)/(2100*10+334000+4180*30)*1000/20)
 ---
 ## Il fischio dei geyser {#geyser}
 
-La Stazione meteorologica Pamar è un modulo rotondo su un costone di basalto, a poche centinaia di metri dal campo di geyser che i coloni chiamano la Caldaia. Itzel Ramírez vi lavora quasi ogni giorno: misura la temperatura dell'acqua delle sorgenti, la portata dei geyser e la composizione del vapore. Lukas Steiner la accompagna per la prima volta, e assiste a un'eruzione. Prima si sente un gorgoglio, poi un getto d'acqua e vapore sale per decine di metri con un fischio continuo, e dopo qualche minuto tutto si placa.
+La Statio tempestatum Pamar è un modulo rotondo su un costone di basalto, a poche centinaia di metri dal campo di geyser che i coloni chiamano la Caldaia. Itzel Ramírez vi lavora quasi ogni giorno: misura la temperatura dell'acqua delle sorgenti, la portata dei geyser e la composizione del vapore. Lukas Steiner la accompagna per la prima volta, e assiste a un'eruzione. Prima si sente un gorgoglio, poi un getto d'acqua e vapore sale per decine di metri con un fischio continuo, e dopo qualche minuto tutto si placa.
 
 Lukas chiede da dove venga tanta energia. Itzel risponde che viene dalla roccia calda, e che il geyser è una macchina che trasforma in vapore, all'improvviso, l'acqua scaldata lentamente in profondità. Per capirla bisogna studiare i cambiamenti di fase.
 

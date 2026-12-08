@@ -15,7 +15,7 @@ c-rep: (3*pow(0.01,2)*0.99+pow(0.01,3))*dayH*3600
 ---
 ## La scheda nelle macerie {#scheda}
 
-Il Faro Tover guidava le navi della prima spedizione verso il sito della colonia {{colonia}}. È crollato ventinove anni fa, quando la colonia ha acceso il proprio faro, e nessuno lo ha più riparato. Leopoldo Cicognani ha recuperato fra le macerie la scheda che codificava i messaggi, e l'ha portata alla sala radio insieme al manuale. Il faro trasmetteva parole di otto bit: sette per l'informazione, l'ottavo per il controllo. Annunziata Varchi chiede alla classe di capire come funziona quel bit e quanto si può contare su di esso.
+Il Pharus Tover guidava le navi della prima spedizione verso il sito della colonia {{colonia}}. È crollato ventinove anni fa, quando la colonia ha acceso il proprio faro, e nessuno lo ha più riparato. Leopoldo Cicognani ha recuperato fra le macerie la scheda che codificava i messaggi, e l'ha portata alla sala radio insieme al manuale. Il faro trasmetteva parole di otto bit: sette per l'informazione, l'ottavo per il controllo. Annunziata Varchi chiede alla classe di capire come funziona quel bit e quanto si può contare su di esso.
 
 ## La regola della parità {#parita}
 

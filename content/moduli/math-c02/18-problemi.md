@@ -12,7 +12,7 @@ c-dmax: 0.01*17.5^2
 ---
 ## I dati {#dati}
 
-Un problema usa il modello del profilo della Sorgente Rinmi, nella zona di {{colonia}}: lungo un diametro, a distanza $x$ metri dal bordo occidentale, la profondità vale circa $0{,}01\,x(35-x)$ metri, per $0\le x\le35$. Gli altri problemi non richiedono dati esterni.
+Un problema usa il modello del profilo della Scaturigo Rinmi, nella zona di {{colonia}}: lungo un diametro, a distanza $x$ metri dal bordo occidentale, la profondità vale circa $0{,}01\,x(35-x)$ metri, per $0\le x\le35$. Gli altri problemi non richiedono dati esterni.
 
 ## Come verificare un risultato {#verifica}
 
@@ -103,7 +103,7 @@ Con $ax^2+bx+c$: $c=1$, $a+b=2$, $4a+2b=6$; quindi $a=1$, $b=1$ e il polinomio �
 :::
 
 ::: esercizio La profondità della sorgente [avanzato]
-Con il modello della Sorgente Rinmi, trova il punto più profondo e la profondità massima, scrivendo il polinomio in forma completata.
+Con il modello della Scaturigo Rinmi, trova il punto più profondo e la profondità massima, scrivendo il polinomio in forma completata.
 >>> soluzione
 $0{,}01x(35-x)=0{,}01(35x-x^2)=-0{,}01\big((x-17{,}5)^2-306{,}25\big)$, perché $(x-17{,}5)^2=x^2-35x+306{,}25$. Il quadrato è minimo, e nullo, per $x=17{,}5$: la profondità massima è $0{,}01\cdot306{,}25\approx{{dmax|2}}$ metri, al centro della conca, come suggerisce la simmetria del prodotto $x(35-x)$.
 :::

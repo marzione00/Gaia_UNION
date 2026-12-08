@@ -15,7 +15,7 @@ c-rk: 2*12*2.6*100/1000
 ---
 ## Un arco da conoscere dall'interno {#arco}
 
-L'Arco di Savel è largo 37 metri e alto 24, scavato dall'acqua e dal vento in uno strato di roccia tenera che sta sotto uno più resistente. Il peso comprime la roccia lungo la curva, come i conci di un arco di pietra, e l'arco regge finché la sua forma segue la linea delle spinte. La colonia vorrebbe far passare sotto l'arco un sentiero verso la costa, e Gualberto Tagliabue deve sapere se all'interno della roccia ci sono cavità o fratture che indeboliscono la curva. Perforare l'arco per controllarlo sarebbe rischioso. Prospero Zanotelli propone di guardarci dentro con le particelle che lo attraversano da milioni di anni senza danneggiarlo: i muoni.
+L'Arcus Savel è largo 37 metri e alto 24, scavato dall'acqua e dal vento in uno strato di roccia tenera che sta sotto uno più resistente. Il peso comprime la roccia lungo la curva, come i conci di un arco di pietra, e l'arco regge finché la sua forma segue la linea delle spinte. La colonia vorrebbe far passare sotto l'arco un sentiero verso la costa, e Gualberto Tagliabue deve sapere se all'interno della roccia ci sono cavità o fratture che indeboliscono la curva. Perforare l'arco per controllarlo sarebbe rischioso. Prospero Zanotelli propone di guardarci dentro con le particelle che lo attraversano da milioni di anni senza danneggiarlo: i muoni.
 
 ## Particelle che arrivano dal cielo {#muoni}
 

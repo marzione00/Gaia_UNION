@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## La stazione e i suoi modelli {#stazione}
 
-La Stazione meteorologica Raten lavora da sola, e i tecnici di {{colonia}} la visitano una volta al mese. Registra al suolo una temperatura media di {{Tc|0}} gradi e una pressione di {{pBar|2}} bar; l'effetto serra dell'atmosfera alza la temperatura di molte decine di gradi rispetto a quella che il pianeta avrebbe senz'aria. Nel suo programma, scritto dalla prima spedizione, ogni grandezza è riassunta da un polinomio, aggiornato ogni giorno. Graziella Ingrassia porta qui la classe per discutere dove quei polinomi funzionano e dove smettono di funzionare. Ilde Vaccari arriva con la domanda che fa sempre: il risultato è l'unico possibile?
+La Statio tempestatum Raten lavora da sola, e i tecnici di {{colonia}} la visitano una volta al mese. Registra al suolo una temperatura media di {{Tc|0}} gradi e una pressione di {{pBar|2}} bar; l'effetto serra dell'atmosfera alza la temperatura di molte decine di gradi rispetto a quella che il pianeta avrebbe senz'aria. Nel suo programma, scritto dalla prima spedizione, ogni grandezza è riassunta da un polinomio, aggiornato ogni giorno. Graziella Ingrassia porta qui la classe per discutere dove quei polinomi funzionano e dove smettono di funzionare. Ilde Vaccari arriva con la domanda che fa sempre: il risultato è l'unico possibile?
 
 ## Primo limite: lontano dai dati {#estrapolazione}
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## I dati {#dati}
 
-Alcuni problemi riguardano la colonia {{colonia}} e i suoi dintorni. Il Cratere Ulcor è largo 70 m e profondo 7 m, e il suo bordo è ancora netto. Il Masso di Ulcor ha una massa di circa 430 t. La gravità vale {{gRel|2}} volte quella terrestre. Le forme del cratere e del masso sono semplificate in una calotta sferica e in una sfera, e i serbatoi, la gru e le misure di contatto sono inventati per gli esercizi.
+Alcuni problemi riguardano la colonia {{colonia}} e i suoi dintorni. Il Crater Ulcor è largo 70 m e profondo 7 m, e il suo bordo è ancora netto. Il Saxum Ulcor ha una massa di circa 430 t. La gravità vale {{gRel|2}} volte quella terrestre. Le forme del cratere e del masso sono semplificate in una calotta sferica e in una sfera, e i serbatoi, la gru e le misure di contatto sono inventati per gli esercizi.
 
 ## Come verificare un risultato {#verifica}
 
@@ -52,13 +52,13 @@ $f(1{,}25)=1{,}5625-3{,}125+1{,}5=-0{,}0625<0$. I cambi di segno in $(0;1{,}25)$
 ## Livello medio {#medio}
 
 ::: esercizio La profondità del cratere [medio]
-Una calotta sferica con raggio di base $a$ e altezza $h$ ha volume $V=\pi h\,(3a^2+h^2)/6$. Con $a=35$ m, il volume del Cratere Ulcor è circa 13 650 m³. Quale profondità avrebbe un cratere largo uguale con un volume di 10 000 m³? Trova l'intervallo di un decimetro che la contiene.
+Una calotta sferica con raggio di base $a$ e altezza $h$ ha volume $V=\pi h\,(3a^2+h^2)/6$. Con $a=35$ m, il volume del Crater Ulcor è circa 13 650 m³. Quale profondità avrebbe un cratere largo uguale con un volume di 10 000 m³? Trova l'intervallo di un decimetro che la contiene.
 >>> soluzione
 $V$ cresce con $h$. $V(5)\approx9687$ e $V(6)\approx11\,658$; poi $V(5{,}1)\approx9883$ e $V(5{,}2)\approx10\,080$. La profondità sta fra 5,1 e 5,2 m, circa 5,16 m.
 :::
 
 ::: esercizio Il raggio del masso [medio]
-Supponi che il Masso di Ulcor sia una sfera con densità 2700 kg/m³. Trova il volume, poi esegui due passi di bisezione per il raggio partendo da due metri interi consecutivi.
+Supponi che il Saxum Ulcor sia una sfera con densità 2700 kg/m³. Trova il volume, poi esegui due passi di bisezione per il raggio partendo da due metri interi consecutivi.
 >>> soluzione
 $V=430\,000/2700\approx159{,}3$ m³. $\tfrac43\pi\,3^3\approx113{,}1$ e $\tfrac43\pi\,4^3\approx268{,}1$: raggio in $[3;4]$. $\tfrac43\pi\,3{,}5^3\approx179{,}6$: $[3;3{,}5]$. $\tfrac43\pi\,3{,}25^3\approx143{,}8$: $[3{,}25;3{,}5]$. Punto medio 3,375 m, errore al più 0,125 m; il valore vero è circa 3,36 m.
 :::

@@ -13,7 +13,7 @@ c-rv: (993/340)^(1/(1.4-1))
 ---
 ## Sotto l'arco {#arco}
 
-L'Arco di Bemi è un ponte di roccia rossa, alto una trentina di metri, scavato dal vento in un costone di arenaria a un'ora di rover da {{colonia}}. Sotto la sua volta c'è l'unica ombra della piana, e i coloni che passano di lì vi si fermano. Tendai Moyo vi si ferma con Fatou Ndiaye, che gli ha chiesto di dimostrarle la formula del rendimento di Carnot invece di raccontarla. Tendai prende il taccuino e procede in tre passi.
+L'Arcus Bemi è un ponte di roccia rossa, alto una trentina di metri, scavato dal vento in un costone di arenaria a un'ora di rover da {{colonia}}. Sotto la sua volta c'è l'unica ombra della piana, e i coloni che passano di lì vi si fermano. Tendai Moyo vi si ferma con Fatou Ndiaye, che gli ha chiesto di dimostrarle la formula del rendimento di Carnot invece di raccontarla. Tendai prende il taccuino e procede in tre passi.
 
 ## Primo passo: l'adiabatica {#adiabatica}
 

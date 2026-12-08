@@ -18,7 +18,7 @@ test('classi: 120, una per ruolo e famiglia di scafo, con nomi unici concordati 
  assert.equal(SHIP_ROLE_KEYS.length,10);assert.equal(HULL_KEYS.length,12);assert.equal(SHIP_TYPES.length,120);
  assert.equal(new Set(SHIP_TYPES.map(t=>t.name)).size,120);
  for(const t of SHIP_TYPES){for(const ch of t.name+t.about)assert.ok(ch in glyphs,`${t.key}: «${ch}»`);assert.ok(t.name.endsWith(HULLS[t.family][SHIP_ROLES[t.role].gender]));}
- assert.equal(SHIP_TYPES.find(t=>t.key==='cisterna-affusolato').name,'Cisterna affusolata');assert.equal(SHIP_TYPES.find(t=>t.key==='cargo-affusolato').name,'Cargo affusolato');
+ assert.equal(SHIP_TYPES.find(t=>t.key==='cisterna-affusolato').name,'Cisterna teres');assert.equal(SHIP_TYPES.find(t=>t.key==='cargo-affusolato').name,'Oneraria teres');
 });
 test('moduli di bordo: 40, ognuno costruito in ogni stile dentro la presa',()=>{
  const keys=Object.keys(SHIP_MODULES);assert.equal(keys.length,40);

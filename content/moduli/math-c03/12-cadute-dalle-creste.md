@@ -1,7 +1,7 @@
 ---
 id: m12
 titolo: Cadute dalle creste
-sottotitolo: Cinque sfere lasciate cadere dalle creste delle Barcane di Ulton producono una tabella di tempi e altezze; la radice quadrata dell'altezza la trasforma in una retta, e la pendenza della retta restituisce l'accelerazione di gravità del pianeta con la sua incertezza
+sottotitolo: Cinque sfere lasciate cadere dalle creste delle Arenae Ulton producono una tabella di tempi e altezze; la radice quadrata dell'altezza la trasforma in una retta, e la pendenza della retta restituisce l'accelerazione di gravità del pianeta con la sua incertezza
 tipo: dati
 livello: applica
 minuti: 35
@@ -12,7 +12,7 @@ c-t84: sqrt(2*8.4/g)
 ---
 ## Le barcane {#barcane}
 
-Le Barcane di Ulton sono cinque dune a mezzaluna, alte da 2,6 a 8,4 metri, con le corna rivolte verso sud: il vento dominante soffia da nord. Il fianco esposto al vento sale dolcemente; quello opposto, la faccia di scivolamento, è ripido, vicino all'angolo di riposo della sabbia, circa 33 gradi. Le dune piccole avanzano più in fretta delle grandi, perché per spostarsi di un metro una duna alta deve muovere più sabbia.
+Le Arenae Ulton sono cinque dune a mezzaluna, alte da 2,6 a 8,4 metri, con le corna rivolte verso sud: il vento dominante soffia da nord. Il fianco esposto al vento sale dolcemente; quello opposto, la faccia di scivolamento, è ripido, vicino all'angolo di riposo della sabbia, circa 33 gradi. Le dune piccole avanzano più in fretta delle grandi, perché per spostarsi di un metro una duna alta deve muovere più sabbia.
 
 La classe di Elena Castagnola usa le dune come torri di caduta naturali. Dalla cresta di ciascuna, Nora Buscaglia lascia cadere una sfera d'acciaio lungo la verticale della faccia di scivolamento, e una telecamera ad alta frequenza, sistemata a distanza, registra l'istante del rilascio e quello dell'impatto. Il dislivello fra la cresta e il punto d'arrivo, misurato con il telemetro di Tiziano Ravizza, coincide con l'altezza della duna. Con un'aria rarefatta come quella del pianeta, l'attrito dell'aria su una sfera d'acciaio che cade per pochi metri è trascurabile.
 

@@ -17,7 +17,7 @@ c-e1: 1000/(R*R)*206265
 ---
 ## Il faro e il suo orizzonte {#faro}
 
-Il Faro Solis guidava le navi della prima spedizione verso il sito della colonia {{colonia}}. È crollato ventun anni fa, quando la colonia ha acceso il proprio faro, e nessuno lo ha più riparato. Il suo segnale, che viaggiava alla velocità della luce, copriva in 2,4 µs i 0,7 km fino alla base. Del traliccio resta il basamento, e accanto un'antenna di riserva alta 20 m, ancora in piedi.
+Il Pharus Solis guidava le navi della prima spedizione verso il sito della colonia {{colonia}}. È crollato ventun anni fa, quando la colonia ha acceso il proprio faro, e nessuno lo ha più riparato. Il suo segnale, che viaggiava alla velocità della luce, copriva in 2,4 µs i 0,7 km fino alla base. Del traliccio resta il basamento, e accanto un'antenna di riserva alta 20 m, ancora in piedi.
 
 Ersilia Mancuso porta qui la classe con una domanda: fin dove arriva la geometria che la classe ha studiato? Tutti i teoremi del percorso valgono in un piano. Il pianeta, invece, è una sfera di {{R|0}} km di raggio, e il terreno è pieno di crateri.
 
@@ -27,7 +27,7 @@ Su una sfera la linea più breve fra due punti è un arco di cerchio massimo, il
 $$\alpha+\beta+\gamma-\pi=\frac{A}{R^2}.$$
 La formula, che si dimostra nella geometria della sfera, qui si assume.
 
-Per il triangolo che unisce la base, il Faro Solis e l'Avamposto Dune, con lati di uno o due chilometri e un'area di circa mezzo chilometro quadrato, l'eccesso è circa {{exs}} secondi d'arco: nessuno strumento della colonia potrebbe misurarlo. Per un triangolo equilatero con lati di mille chilometri e un'area di circa 433 000 km², l'eccesso sale a circa {{exc|2}} gradi, ben misurabile. Il caso estremo è il triangolo con un vertice al polo e due vertici sull'equatore, distanti un quarto di giro: ha tre angoli retti, la somma vale $270°$, e la sua area, un ottavo della sfera, è circa {{oct}} km².
+Per il triangolo che unisce la base, il Pharus Solis e l'Excubitorium Dune, con lati di uno o due chilometri e un'area di circa mezzo chilometro quadrato, l'eccesso è circa {{exs}} secondi d'arco: nessuno strumento della colonia potrebbe misurarlo. Per un triangolo equilatero con lati di mille chilometri e un'area di circa 433 000 km², l'eccesso sale a circa {{exc|2}} gradi, ben misurabile. Il caso estremo è il triangolo con un vertice al polo e due vertici sull'equatore, distanti un quarto di giro: ha tre angoli retti, la somma vale $270°$, e la sua area, un ottavo della sfera, è circa {{oct}} km².
 
 La geometria del piano è dunque un'approssimazione eccellente per i problemi della colonia, e diventa sbagliata per triangoli confrontabili con il raggio del pianeta.
 

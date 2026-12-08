@@ -1,6 +1,6 @@
 ---
 id: m16
-titolo: L'acqua delle Serre di Casol
+titolo: L'acqua delle Domus vitreae Casol
 sottotitolo: Una decisione comune sulla riserva d'acqua della colonia; la differenza fra una velocità di consumo e una quantità accumulata, un calo che rallenta senza fermarsi, una scadenza calcolata con un integrale, le stagioni che si compensano in un anno e il modo di presentare i dati perché tutti possano decidere
 tipo: societa
 livello: base
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Una riserva che scende {#riserva}
 
-Nelle Serre di Casol quattro coltivatori producono cibo per la colonia {{colonia}}. La luce della stella arancione è abbondante, più di sei volte quella che la Terra riceve dal Sole, e le serre seguono stagioni proprie, perché un anno dura soltanto {{year|0}} giorni terrestri. L'acqua, invece, è scarsa: la colonia la ricava dall'aria con i processori atmosferici e la conserva in una riserva comune. Due serre, negli anni passati, sono state abbandonate dopo che un fungo parassita aveva distrutto i raccolti, e anche lì l'acqua doveva arrivare dalla colonia. Ora il consiglio deve decidere come ripartire l'acqua, e Gilberta Mazzocchi propone alla classe di preparare i dati per l'assemblea.
+Nelle Domus vitreae Casol quattro coltivatori producono cibo per la colonia {{colonia}}. La luce della stella arancione è abbondante, più di sei volte quella che la Terra riceve dal Sole, e le serre seguono stagioni proprie, perché un anno dura soltanto {{year|0}} giorni terrestri. L'acqua, invece, è scarsa: la colonia la ricava dall'aria con i processori atmosferici e la conserva in una riserva comune. Due serre, negli anni passati, sono state abbandonate dopo che un fungo parassita aveva distrutto i raccolti, e anche lì l'acqua doveva arrivare dalla colonia. Ora il consiglio deve decidere come ripartire l'acqua, e Gilberta Mazzocchi propone alla classe di preparare i dati per l'assemblea.
 
 Tarcisio Pignatelli, che cura i processori, fornisce i numeri. La riserva contiene 1200 m³. I processori ne producono in media 20 m³ al giorno, e la colonia, serre comprese, ne consuma 35. Sotto i 300 m³ scatta il razionamento d'emergenza.
 
@@ -41,7 +41,7 @@ Le stagioni contano però per il minimo. Se il consumo fosse esattamente uguale 
 
 La classe prepara per l'assemblea tre grafici: la quantità d'acqua nella riserva, la velocità con cui cambia, e il numero di giorni che mancano alla soglia se la velocità restasse quella attuale. Gilberta insiste che ogni grafico indichi le unità, metri cubi oppure metri cubi al giorno, perché la confusione nasce quasi sempre da lì.
 
-All'assemblea i coltivatori delle diverse serre discutono la ripartizione. Le Serre di Casol, con quattro coltivatori, producono meno cibo delle serre più grandi, ma coltivano le varietà che resistono meglio alla siccità. Un coltivatore propone di ripartire l'acqua in proporzione al cibo prodotto; un altro di proteggere le colture che si perderebbero per sempre con un'interruzione dell'irrigazione. Ninfa osserva che la scelta fra queste proposte spetta all'assemblea, mentre la matematica dice con precisione quanto tempo ciascuna lascia prima della soglia: con un consumo di 24 m³ al giorno la riserva perde 4 m³ al giorno e arriva alla soglia in 225 giorni, con 20 m³ al giorno resta stabile.
+All'assemblea i coltivatori delle diverse serre discutono la ripartizione. Le Domus vitreae Casol, con quattro coltivatori, producono meno cibo delle serre più grandi, ma coltivano le varietà che resistono meglio alla siccità. Un coltivatore propone di ripartire l'acqua in proporzione al cibo prodotto; un altro di proteggere le colture che si perderebbero per sempre con un'interruzione dell'irrigazione. Ninfa osserva che la scelta fra queste proposte spetta all'assemblea, mentre la matematica dice con precisione quanto tempo ciascuna lascia prima della soglia: con un consumo di 24 m³ al giorno la riserva perde 4 m³ al giorno e arriva alla soglia in 225 giorni, con 20 m³ al giorno resta stabile.
 
 Il consiglio decide di portare il consumo a 22 m³ al giorno, con una riduzione distribuita fra tutti i settori della colonia, e di installare un nuovo processore che aggiungerà 3 m³ al giorno entro un anno. Tarcisio calcola che con questi numeri la riserva tornerà a crescere, di circa 1 m³ al giorno, quando il processore sarà in funzione.
 

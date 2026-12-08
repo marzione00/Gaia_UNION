@@ -20,7 +20,7 @@ test('tipi: 120, uno per ruolo e famiglia, con nomi unici concordati e scritti c
   assert.ok(t.name.startsWith(ROLES[t.role].noun+' '));assert.ok(t.name.endsWith(FAMILIES[t.family][ROLES[t.role].gender]));
   assert.ok(!/—/.test(t.about)&&t.about.length<220,t.key);
  }
- assert.equal(TYPES.find(t=>t.key==='fonderia-sfera').name,'Fonderia sferica');assert.equal(TYPES.find(t=>t.key==='abitazione-sfera').name,'Habitat sferico');
+ assert.equal(TYPES.find(t=>t.key==='fonderia-sfera').name,'Conflatorium sphaericum');assert.equal(TYPES.find(t=>t.key==='abitazione-sfera').name,'Habitaculum sphaericum');
 });
 test('moduli: almeno 60, ognuno costruito su una presa in ogni stile, mesh valide entro la presa',()=>{
  const keys=Object.keys(MODULES);assert.ok(keys.length>=60,keys.length);

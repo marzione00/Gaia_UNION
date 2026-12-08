@@ -12,7 +12,7 @@ c-yr: year
 ---
 ## La lezione fra le rovine {#rovine}
 
-L'Osservatorio Moar fu costruito dalla prima spedizione e lasciato quando {{colonia}} ebbe il proprio. Da qui si misurarono l'anno del pianeta, circa {{yr|0}} giorni terrestri, e la distanza dalla stella, 3,18 unità astronomiche. La cupola è crollata e il telescopio è stato portato alla colonia. Restano i muri circolari e una piattaforma di cemento, riparata dal vento, dove Sveva Chiaramonti porta talvolta la classe per una lezione all'aperto, con le tute pressurizzate e i caschi collegati alla stessa radio.
+L'Observatorium Moar fu costruito dalla prima spedizione e lasciato quando {{colonia}} ebbe il proprio. Da qui si misurarono l'anno del pianeta, circa {{yr|0}} giorni terrestri, e la distanza dalla stella, 3,18 unità astronomiche. La cupola è crollata e il telescopio è stato portato alla colonia. Restano i muri circolari e una piattaforma di cemento, riparata dal vento, dove Sveva Chiaramonti porta talvolta la classe per una lezione all'aperto, con le tute pressurizzate e i caschi collegati alla stessa radio.
 
 Oggi la lezione è una correzione collettiva. Sveva ha raccolto gli errori più frequenti dei compiti sulle disequazioni, senza i nomi degli autori, e li proietta sul visore dei caschi uno alla volta. Galeazzo Malaspina e i compagni devono trovare l'errore e il controllo che lo avrebbe scoperto.
 

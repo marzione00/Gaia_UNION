@@ -14,7 +14,7 @@ c-ls: 1.5/5e-7/1000
 ---
 ## Le colonne del fiordo {#stromatoliti}
 
-Nelle acque basse e calde di un'insenatura del fiordo, a un'ora di barca da {{colonia}}, crescono le Stromatoliti di Tonsa: colonne e cuscini di roccia stratificata, alti fino a un metro, costruiti lentamente da comunità di microrganismi che intrappolano sedimenti e depositano carbonato. Sulla Terra strutture simili esistono da più di tre miliardi di anni, e alcune crescono ancora oggi, per esempio nella baia di Shark Bay, in Australia. Dariusz Wrona vi accompagna Nicola Barbieri e una biologa della colonia, che studia le correnti elettriche nei fanghi intorno alle colonne.
+Nelle acque basse e calde di un'insenatura del fiordo, a un'ora di barca da {{colonia}}, crescono le Crustae Tonsa: colonne e cuscini di roccia stratificata, alti fino a un metro, costruiti lentamente da comunità di microrganismi che intrappolano sedimenti e depositano carbonato. Sulla Terra strutture simili esistono da più di tre miliardi di anni, e alcune crescono ancora oggi, per esempio nella baia di Shark Bay, in Australia. Dariusz Wrona vi accompagna Nicola Barbieri e una biologa della colonia, che studia le correnti elettriche nei fanghi intorno alle colonne.
 
 Nicola si chiede che cosa c'entri l'elettricità con la vita. La biologa gli risponde che c'entra dappertutto, e comincia dalla cellula.
 

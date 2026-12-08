@@ -17,7 +17,7 @@ c-tb: ((0.95*5.67e-8*303^4+0.05*5.67e-8*T^4-0.05*5.67e-8*T^4)/(0.95*5.67e-8))^0.
 ---
 ## La sonda {#sonda}
 
-La Sonda Lira scese sul pianeta molti anni prima della colonia, per misurarne il suolo e l'atmosfera. Il suo paracadute si strappò nell'aria densa, che lo frenava con una forza superiore a quella prevista, e la sonda toccò il suolo troppo veloce, piegando le zampe; funzionò per poche settimane, poi il calore ne fuse l'elettronica. Il suo strumento più prezioso era un radiometro a infrarossi, un piccolo cilindro puntato verso il suolo, che misurava la temperatura delle rocce senza toccarle.
+La Bolis Lira scese sul pianeta molti anni prima della colonia, per misurarne il suolo e l'atmosfera. Il suo paracadute si strappò nell'aria densa, che lo frenava con una forza superiore a quella prevista, e la sonda toccò il suolo troppo veloce, piegando le zampe; funzionò per poche settimane, poi il calore ne fuse l'elettronica. Il suo strumento più prezioso era un radiometro a infrarossi, un piccolo cilindro puntato verso il suolo, che misurava la temperatura delle rocce senza toccarle.
 
 Wanjiru Kamau vi porta Lukas Steiner perché nella colonia lo stesso principio è ovunque: ogni tecnico del raffreddamento porta in tasca un pirometro, un termometro a infrarossi che si punta come una torcia e legge la temperatura di un tubo o di una parete in un istante. Wanjiru vuole che Lukas capisca come funziona, e soprattutto quando sbaglia.
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## Il rimorchiatore e la domanda {#relitto}
 
-Il Relitto Oraten è un rimorchiatore minerario della stessa classe di quello che oggi serve il sistema. Ventisei anni fa, durante la discesa verso {{colonia}}, i motori di frenata si guastarono; l'atmosfera densa rallentò la caduta, e lo scafo arrivò al suolo spezzato in due sulla riva della laguna. Il registratore di volo era montato vicino alla linea di rottura, e da allora nessuno lo ha ritrovato. Oggi gli ingegneri che curano i rimorchiatori della stessa classe vogliono leggerlo, perché i dati dei motori di frenata potrebbero chiarire un guasto che si è ripresentato in forma lieve.
+Il Naufragium Oraten è un rimorchiatore minerario della stessa classe di quello che oggi serve il sistema. Ventisei anni fa, durante la discesa verso {{colonia}}, i motori di frenata si guastarono; l'atmosfera densa rallentò la caduta, e lo scafo arrivò al suolo spezzato in due sulla riva della laguna. Il registratore di volo era montato vicino alla linea di rottura, e da allora nessuno lo ha ritrovato. Oggi gli ingegneri che curano i rimorchiatori della stessa classe vogliono leggerlo, perché i dati dei motori di frenata potrebbero chiarire un guasto che si è ripresentato in forma lieve.
 
 Il segnalatore acustico del registratore si è spento poche settimane dopo l'incidente. Resta la ricerca con il sonar trainato da una barca, che in un giorno copre un settore della laguna. Fiorenza Malatesta conosce i fondali e guida la barca; Leopoldo Cicognani prepara i calcoli; la classe di Annunziata Varchi segue la ricerca dalla sala radio.
 

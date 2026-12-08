@@ -20,7 +20,7 @@ c-tx: 295*(1/7)^(0.4/1.4)-273.15
 ---
 ## I martelli della galleria {#martelli}
 
-La Miniera Moli scava una vena di sali di potassio sotto le dune, a qualche chilometro da {{colonia}}. La galleria principale è pressurizzata con l'aria dei moduli, e i minatori vi lavorano senza tuta. Per perforare la roccia usano martelli pneumatici, alimentati da una rete di tubi d'aria compressa a 7 bar. L'aria arriva da un compressore elettrico all'ingresso della galleria, passa in un grande serbatoio e corre lungo i tubi fino agli attrezzi.
+La Fodina Moli scava una vena di sali di potassio sotto le dune, a qualche chilometro da {{colonia}}. La galleria principale è pressurizzata con l'aria dei moduli, e i minatori vi lavorano senza tuta. Per perforare la roccia usano martelli pneumatici, alimentati da una rete di tubi d'aria compressa a 7 bar. L'aria arriva da un compressore elettrico all'ingresso della galleria, passa in un grande serbatoio e corre lungo i tubi fino agli attrezzi.
 
 Tendai Moyo, che deve dividere l'energia della centrale fra tutti gli usi della colonia, ha chiesto a Hamid Rahimi una stima: quanta dell'energia elettrica che entra nel compressore arriva davvero alla punta dei martelli? Hamid ne fa una con Fatou Ndiaye, seguendo un metro cubo d'aria lungo il suo percorso.
 
@@ -68,7 +68,7 @@ Tendai, leggendo la stima, osserva che l'aria compressa ha anche un uso diverso:
 
 Il problema termodinamico è quello della miniera. L'aria compressa si scalda, e se il calore va perso il rendimento del ciclo completo, dall'elettricità all'elettricità, resta modesto; nelle due centrali l'aria va riscaldata bruciando gas prima della turbina. I progetti più recenti cercano di conservare il calore della compressione in serbatoi di materiale refrigerato, per restituirlo all'aria durante l'espansione: un rigeneratore su scala industriale, con la stessa idea del pastore Stirling.
 
-Nella colonia l'idea è allettante, perché le miniere esaurite offrono gallerie già scavate. Tendai sta valutando di usare la Miniera Mora, chiusa da anni, come serbatoio d'aria per le notti senza stella.
+Nella colonia l'idea è allettante, perché le miniere esaurite offrono gallerie già scavate. Tendai sta valutando di usare la Fodina Mora, chiusa da anni, come serbatoio d'aria per le notti senza stella.
 
 ## Riassunto {#riassunto}
 

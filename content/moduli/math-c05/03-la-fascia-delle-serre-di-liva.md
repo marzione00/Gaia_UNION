@@ -1,6 +1,6 @@
 ---
 id: m03
-titolo: La fascia delle Serre di Liva
+titolo: La fascia delle Domus vitreae Liva
 sottotitolo: Capitolo di campo nelle serre pressurizzate, dove la fascia di temperatura delle colture, le distanze dalle lampade e i rapporti fra grandezze portano alle disequazioni con valore assoluto, a quelle fratte con i punti vietati, a quelle irrazionali e ai sistemi di disequazioni
 tipo: capitolo
 livello: approfondisci
@@ -13,7 +13,7 @@ c-yr: year
 ---
 ## La fascia di temperatura {#fascia}
 
-Nelle Serre di Liva dieci coltivatori producono cibo per {{colonia}}. La stella dà a questa distanza un flusso di energia pari a {{fl|2}} volte quello che la Terra riceve dal Sole, e un anno del pianeta dura circa {{yr|0}} giorni terrestri: le serre seguono stagioni proprie, regolate da lampade e da riscaldatori più che dal cielo. Fuori la temperatura media è di {{Tc|0}} gradi; dentro, Mirella Scarabelli, la coltivatrice responsabile, mantiene i pomodori fra 19 e 25 gradi.
+Nelle Domus vitreae Liva dieci coltivatori producono cibo per {{colonia}}. La stella dà a questa distanza un flusso di energia pari a {{fl|2}} volte quello che la Terra riceve dal Sole, e un anno del pianeta dura circa {{yr|0}} giorni terrestri: le serre seguono stagioni proprie, regolate da lampade e da riscaldatori più che dal cielo. Fuori la temperatura media è di {{Tc|0}} gradi; dentro, Mirella Scarabelli, la coltivatrice responsabile, mantiene i pomodori fra 19 e 25 gradi.
 
 Galeazzo Malaspina passa una settimana nelle serre per il suo progetto di fine anno. Mirella gli mostra il pannello di controllo, dove la condizione è scritta in un modo che lo sorprende: $|T-22|\le3$. Mirella spiega che 22 è la temperatura ideale per quella varietà e 3 lo scarto massimo tollerato, in un senso o nell'altro.
 

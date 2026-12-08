@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Algebra», paragrafi �
 ---
 ## Un'antenna dopo la tempesta {#antenna}
 
-All'Avamposto Lolo, a 1,7 chilometri dalla base, dieci ricercatori studiano come l'isolamento cambia le popolazioni delle isole della laguna, e una specie che vive soltanto qui, Octoluria insularis. I loro dati arrivano a {{colonia}} per ponte radio, attraverso l'antenna dell'avamposto. L'ultima tempesta l'ha piegata, e va sostituita con un ripetitore più alto, che coprirebbe anche il {{villaggio}}. Lì gli abitanti hanno chiesto da tempo di ricevere gli avvisi di tempesta della stazione meteorologica, che oggi arrivano soltanto alla colonia.
+All'Excubitorium Lolo, a 1,7 chilometri dalla base, dieci ricercatori studiano come l'isolamento cambia le popolazioni delle isole della laguna, e una specie che vive soltanto qui, Octoluria insularis. I loro dati arrivano a {{colonia}} per ponte radio, attraverso l'antenna dell'avamposto. L'ultima tempesta l'ha piegata, e va sostituita con un ripetitore più alto, che coprirebbe anche il {{villaggio}}. Lì gli abitanti hanno chiesto da tempo di ricevere gli avvisi di tempesta della stazione meteorologica, che oggi arrivano soltanto alla colonia.
 
 Il consiglio della colonia convoca una riunione all'avamposto. Partecipano Bianca Santamaria per i ricercatori, Gianmaria Tavernari per il magazzino della colonia, che tiene i conti, e Oromeni, che il {{villaggio}} ha incaricato di seguire la questione. Ludovica Braghieri presiede, e Lucilla Arcangeli scrive il verbale. La domanda è semplice da porre e difficile da risolvere: come dividere la spesa?
 

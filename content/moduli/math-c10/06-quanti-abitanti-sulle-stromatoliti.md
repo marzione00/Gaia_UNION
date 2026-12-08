@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## Le cupole e i loro abitanti {#cupole}
 
-Le Stromatoliti di Fenza sono quaranta cupole stratificate, alte fino a 1,7 metri, lungo la riva e in parte sommerse. Le costruiscono tappeti di microrganismi fotosintetici, che crescono verso la luce, intrappolano granuli di sedimento e fanno precipitare carbonato, uno strato dopo l'altro. Sulle cupole emerse vivono piccoli animali a guscio, lunghi pochi millimetri, che brucano i tappeti microbici. Fiorenza Malatesta, la ricercatrice dell'Avamposto Riva di {{colonia}}, vuole sapere quanti sono, per capire se stiano consumando i tappeti più in fretta di quanto crescano.
+Le Crustae Fenza sono quaranta cupole stratificate, alte fino a 1,7 metri, lungo la riva e in parte sommerse. Le costruiscono tappeti di microrganismi fotosintetici, che crescono verso la luce, intrappolano granuli di sedimento e fanno precipitare carbonato, uno strato dopo l'altro. Sulle cupole emerse vivono piccoli animali a guscio, lunghi pochi millimetri, che brucano i tappeti microbici. Fiorenza Malatesta, la ricercatrice dell'Excubitorium Riva di {{colonia}}, vuole sapere quanti sono, per capire se stiano consumando i tappeti più in fretta di quanto crescano.
 
 Contarli tutti è impossibile: sono troppi, piccoli e sparsi su una superficie irregolare. Annunziata Varchi porta la classe a preparare una stima per campionamento.
 

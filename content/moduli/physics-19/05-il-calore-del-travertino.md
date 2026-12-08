@@ -15,7 +15,7 @@ c-rd: (0.4*4180+60)*(43.0-30)/(0.25*(150-43.0))/(5*3*8.314/0.1001)*100
 ---
 ## Le terrazze {#terrazze}
 
-Le Terrazze di Davel sono una scalinata di vasche bianche sul fianco di una collina, costruite in migliaia d'anni dal carbonato di calcio che l'acqua di una sorgente calda deposita raffreddandosi. L'acqua esce dalla roccia a circa 150 °C, liquida grazie alla pressione dell'atmosfera, e scende di vasca in vasca fino a raggiungere la temperatura dell'aria, {{Tc|0}} gradi, nelle vasche più basse.
+Le Scalae Davel sono una scalinata di vasche bianche sul fianco di una collina, costruite in migliaia d'anni dal carbonato di calcio che l'acqua di una sorgente calda deposita raffreddandosi. L'acqua esce dalla roccia a circa 150 °C, liquida grazie alla pressione dell'atmosfera, e scende di vasca in vasca fino a raggiungere la temperatura dell'aria, {{Tc|0}} gradi, nelle vasche più basse.
 
 Lukas Steiner vuole misurare il calore specifico del travertino, la roccia delle terrazze. Itzel Ramírez gli ha dato un campione di 250 grammi, un cilindretto tagliato con la sega, e Lukas ha portato un thermos, un termometro elettronico, una bilancia e un filo d'acciaio. L'idea è quella della calorimetria di miscela: scaldare il campione a una temperatura nota, immergerlo in una quantità nota d'acqua più fredda e misurare la temperatura finale.
 

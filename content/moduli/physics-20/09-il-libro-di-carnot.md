@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Termodinamica e rendimento», paragrafi 
 ---
 ## Il generatore della spedizione {#generatore}
 
-Nel Campo della prima spedizione, fra i moduli smontati, c'è ancora il primo generatore elettrico del pianeta: una piccola turbina a vapore, con una caldaia scaldata da un concentratore solare e un condensatore a radiatori. Funzionò per due anni, finché la colonia non costruì la centrale di specchi e motori Stirling. Tendai Moyo vi porta Fatou Ndiaye per mostrarle una macchina che, in fondo, è la stessa che due secoli fa diede origine alla termodinamica.
+Nel Castrum primae expeditionis, fra i moduli smontati, c'è ancora il primo generatore elettrico del pianeta: una piccola turbina a vapore, con una caldaia scaldata da un concentratore solare e un condensatore a radiatori. Funzionò per due anni, finché la colonia non costruì la centrale di specchi e motori Stirling. Tendai Moyo vi porta Fatou Ndiaye per mostrarle una macchina che, in fondo, è la stessa che due secoli fa diede origine alla termodinamica.
 
 Sulla targa della caldaia qualcuno ha inciso una frase in francese, presa da un libro del 1824. Tendai ne racconta la storia.
 

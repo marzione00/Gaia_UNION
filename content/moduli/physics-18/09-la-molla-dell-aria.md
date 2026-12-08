@@ -14,7 +14,7 @@ c-hpa: pPa/100
 ---
 ## Il barometro dell'osservatorio {#barometro}
 
-L'Osservatorio Aris è una cupola sventrata su un'altura a nord di {{colonia}}, abbandonata dopo che una tempesta di polvere ne rovinò lo specchio. Fra i detriti, Mateo Iturriaga ha recuperato un barometro a mercurio: un tubo di vetro chiuso in alto, pieno di mercurio, capovolto in una vaschetta. L'aria che preme sulla vaschetta sostiene la colonna di mercurio nel tubo, e l'altezza della colonna misura la pressione.
+L'Observatorium Aris è una cupola sventrata su un'altura a nord di {{colonia}}, abbandonata dopo che una tempesta di polvere ne rovinò lo specchio. Fra i detriti, Mateo Iturriaga ha recuperato un barometro a mercurio: un tubo di vetro chiuso in alto, pieno di mercurio, capovolto in una vaschetta. L'aria che preme sulla vaschetta sostiene la colonna di mercurio nel tubo, e l'altezza della colonna misura la pressione.
 
 Mateo mostra a Oluwaseun Adeyemi una curiosità. Fuori, con l'aria del pianeta a {{hpa|0}} ettopascal e una gravità più debole di quella terrestre, la colonna di mercurio è alta appena {{ho|1}} centimetri. Nei moduli, a 100 kPa, sarebbe alta circa {{hb|2}} metri, più dei 76 centimetri a cui sono abituati i manuali terrestri, perché sul pianeta il mercurio pesa meno. Il barometro è lo strumento con cui, nel Seicento, cominciò la storia che porta all'equazione dei gas.
 

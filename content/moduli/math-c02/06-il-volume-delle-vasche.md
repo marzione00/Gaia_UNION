@@ -16,7 +16,7 @@ c-s4: 2*4^2+4.5*4
 ---
 ## Nove vasche sul pendio {#vasche}
 
-Le Terrazze di Bequa sono nove vasche di travertino che scendono a gradini lungo un pendio, a qualche chilometro da {{colonia}}. L'acqua sotterranea, ricca di anidride carbonica, scioglie il calcare in profondità; quando sgorga perde il gas, e il carbonato di calcio precipita formando i bordi delle vasche. I bordi crescono più in fretta dove l'acqua scorre veloce, e così le vasche si alzano e restano piene. Gianmaria Tavernari, il magazziniere, vorrebbe sapere quanta acqua contengono in tutto: in caso di guasto al dissalatore, le terrazze potrebbero servire da riserva per l'irrigazione delle serre.
+Le Scalae Bequa sono nove vasche di travertino che scendono a gradini lungo un pendio, a qualche chilometro da {{colonia}}. L'acqua sotterranea, ricca di anidride carbonica, scioglie il calcare in profondità; quando sgorga perde il gas, e il carbonato di calcio precipita formando i bordi delle vasche. I bordi crescono più in fretta dove l'acqua scorre veloce, e così le vasche si alzano e restano piene. Gianmaria Tavernari, il magazziniere, vorrebbe sapere quanta acqua contengono in tutto: in caso di guasto al dissalatore, le terrazze potrebbero servire da riserva per l'irrigazione delle serre.
 
 Lucilla Arcangeli si offre di fare il conto. Ha misurato le nove vasche con un nastro e un'asta graduata, e ha notato una regolarità: la lunghezza di ogni vasca supera di circa 3 metri la sua larghezza, e la profondità media è circa un quarto della larghezza. Le vasche più larghe sono anche più profonde, perché i bordi crescono insieme alle pareti. Il modello è approssimato, e Lucilla lo dichiara come ipotesi.
 

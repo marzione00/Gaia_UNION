@@ -18,7 +18,7 @@ c-cx: pPa/1000*co2/0.12
 ---
 ## La scena {#scena}
 
-Le Serre di Vara sono una fila di cupole trasparenti a qualche centinaio di metri da {{colonia}}, collegate ai moduli da un corridoio pressurizzato. Dentro crescono ortaggi, cereali e piante da frutto sotto la luce della stella e di lampade a fila. Oluwaseun Adeyemi vi entra per la prima volta con Defne Kaya, e si stupisce di due cose: la porta fra il corridoio e le serre è una camera stagna, e Defne gli porge una maschera con una piccola bombola d'ossigeno prima di aprirla.
+Le Domus vitreae Vara sono una fila di cupole trasparenti a qualche centinaio di metri da {{colonia}}, collegate ai moduli da un corridoio pressurizzato. Dentro crescono ortaggi, cereali e piante da frutto sotto la luce della stella e di lampade a fila. Oluwaseun Adeyemi vi entra per la prima volta con Defne Kaya, e si stupisce di due cose: la porta fra il corridoio e le serre è una camera stagna, e Defne gli porge una maschera con una piccola bombola d'ossigeno prima di aprirla.
 
 ## Il dialogo {#dialogo}
 

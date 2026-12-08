@@ -1,7 +1,7 @@
 ---
 id: m04
 titolo: La bilancia delle serre
-sottotitolo: Una bilancia a due piatti nelle Serre di Solora come immagine dell'equazione, per capire perché aggiungere o togliere la stessa quantità conserva le soluzioni, perché moltiplicare per zero cancella l'informazione e dove l'analogia smette di funzionare
+sottotitolo: Una bilancia a due piatti nelle Domus vitreae Solora come immagine dell'equazione, per capire perché aggiungere o togliere la stessa quantità conserva le soluzioni, perché moltiplicare per zero cancella l'informazione e dove l'analogia smette di funzionare
 tipo: analogia
 livello: base
 minuti: 25
@@ -12,7 +12,7 @@ c-fl: flux
 ---
 ## La bilancia di Romolo {#bilancia}
 
-Nelle Serre di Solora tre coltivatori producono cibo per {{colonia}}. La stella dà alle serre un flusso di energia pari a {{fl|2}} volte quello che la Terra riceve dal Sole, e i pannelli filtranti ne lasciano passare soltanto una parte; un anno del pianeta dura 258 giorni terrestri, e le serre seguono stagioni proprie. Romolo Bevilacqua, il coltivatore più anziano, pesa ancora le sementi con una bilancia a due piatti, perché funziona senza corrente e senza taratura elettronica.
+Nelle Domus vitreae Solora tre coltivatori producono cibo per {{colonia}}. La stella dà alle serre un flusso di energia pari a {{fl|2}} volte quello che la Terra riceve dal Sole, e i pannelli filtranti ne lasciano passare soltanto una parte; un anno del pianeta dura 258 giorni terrestri, e le serre seguono stagioni proprie. Romolo Bevilacqua, il coltivatore più anziano, pesa ancora le sementi con una bilancia a due piatti, perché funziona senza corrente e senza taratura elettronica.
 
 Ortensia Balestrieri porta la classe nelle serre per una lezione sulle equazioni, e chiede a Romolo di preparare un esperimento. Su un piatto Romolo mette tre sacchetti di semi identici, di massa incognita, e un peso da 20 grammi; sull'altro un peso da 50 grammi e un sacchetto uguale agli altri. La bilancia è in equilibrio. Livia Righini scrive alla lavagna portatile la situazione: indicando con $x$ la massa di un sacchetto in grammi,
 $$3x+20=x+50.$$

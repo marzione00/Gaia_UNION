@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Funzioni», paragrafi 
 ---
 ## La nave di soccorso {#relitto}
 
-Il Relitto Dudu è una nave di soccorso precipitata trent'anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. L'aria, {{pBar|2}} bar al suolo, ha frenato la caduta, e lo scafo è arrivato a terra spezzato in due ma riconoscibile. Per rimetterlo in orbita bisognerebbe superare la velocità di fuga del pianeta, circa {{vesc|1}} km/s, e nessuno lo ha mai tentato.
+Il Naufragium Dudu è una nave di soccorso precipitata trent'anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. L'aria, {{pBar|2}} bar al suolo, ha frenato la caduta, e lo scafo è arrivato a terra spezzato in due ma riconoscibile. Per rimetterlo in orbita bisognerebbe superare la velocità di fuga del pianeta, circa {{vesc|1}} km/s, e nessuno lo ha mai tentato.
 
 Ginevra Salimbeni ha recuperato dal relitto il registratore di volo, una scatola corazzata che memorizza la quota, la velocità e lo stato dei motori. Benedetta Marangoni porta la classe a vedere come lo strumento trasforma un volo in una funzione.
 

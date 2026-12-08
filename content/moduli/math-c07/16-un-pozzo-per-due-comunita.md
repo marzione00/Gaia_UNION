@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Un pozzo per due comunità
-sottotitolo: La colonia e il villaggio vogliono un pozzo comune vicino alle Terrazze di Ulcor; l'asse di un segmento descrive i punti alla stessa distanza dalle due comunità, una circonferenza delimita la falda, e la scelta finale fra due rami separati e un solo innesto nella condotta esistente spetta alle persone
+sottotitolo: La colonia e il villaggio vogliono un pozzo comune vicino alle Scalae Ulcor; l'asse di un segmento descrive i punti alla stessa distanza dalle due comunità, una circonferenza delimita la falda, e la scelta finale fra due rami separati e un solo innesto nella condotta esistente spetta alle persone
 tipo: societa
 livello: base
 minuti: 30
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria analitica»,
 ---
 ## Le terrazze e la falda {#terrazze}
 
-Le Terrazze di Ulcor sono otto vasche di travertino disposte a gradini lungo un pendio. Le alimenta un'acqua sotterranea carica di anidride carbonica, che lungo il percorso scioglie il calcare; quando l'acqua esce all'aperto il gas si libera e il carbonato di calcio si deposita, più in fretta sui bordi delle vasche. Sotto le terrazze c'è dunque una falda, e nella stagione secca la colonia {{colonia}} e il {{villaggio}} hanno deciso di scavare insieme un pozzo per attingervi.
+Le Scalae Ulcor sono otto vasche di travertino disposte a gradini lungo un pendio. Le alimenta un'acqua sotterranea carica di anidride carbonica, che lungo il percorso scioglie il calcare; quando l'acqua esce all'aperto il gas si libera e il carbonato di calcio si deposita, più in fretta sui bordi delle vasche. Sotto le terrazze c'è dunque una falda, e nella stagione secca la colonia {{colonia}} e il {{villaggio}} hanno deciso di scavare insieme un pozzo per attingervi.
 
 Noralu, che per il villaggio segue già i lavori della condotta d'acqua, ed Ercole Canossa, per la colonia, riportano i dati sulla mappa usata per la condotta, con le coordinate in metri. La stazione di pompaggio della colonia sta in $P(100,50)$, la cisterna del villaggio in $C(700,850)$, e la condotta esistente segue il segmento $PC$, sulla retta $4x-3y-250=0$. La sorgente principale delle terrazze sta in $S(800,300)$.
 

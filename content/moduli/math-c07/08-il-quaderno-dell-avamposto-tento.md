@@ -1,6 +1,6 @@
 ---
 id: m08
-titolo: Il quaderno dell'Avamposto Tento
+titolo: Il quaderno dell'Excubitorium Tento
 sottotitolo: Nell'avamposto sepolto in parte da una frana, il quaderno del vecchio rilievo contiene sei errori frequenti di geometria analitica, dalle coordinate del centro lette con il segno sbagliato alla pendenza capovolta, ciascuno con il controllo che lo avrebbe scoperto
 tipo: errore
 livello: base
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria analitica»,
 ---
 ## L'avamposto e la frana {#frana}
 
-L'Avamposto Tento è stato abbandonato trentatré anni fa. Dopo una stagione di piogge intense una frana coprì la strada e i moduli più bassi; gli strumenti sono ancora al loro posto, coperti dalla polvere della steppa. Ercole Canossa deve aggiornare per {{colonia}} la mappa della zona, e nel modulo più alto, rimasto intatto, trova il quaderno del rilievo originale. Lo porta in classe da Ludmilla Ghislieri: il quaderno è scritto con cura, ma contiene errori, alcuni corretti a matita da una mano diversa, altri mai scoperti.
+L'Excubitorium Tento è stato abbandonato trentatré anni fa. Dopo una stagione di piogge intense una frana coprì la strada e i moduli più bassi; gli strumenti sono ancora al loro posto, coperti dalla polvere della steppa. Ercole Canossa deve aggiornare per {{colonia}} la mappa della zona, e nel modulo più alto, rimasto intatto, trova il quaderno del rilievo originale. Lo porta in classe da Ludmilla Ghislieri: il quaderno è scritto con cura, ma contiene errori, alcuni corretti a matita da una mano diversa, altri mai scoperti.
 
 Ludmilla trasforma il quaderno in una lezione. Fulvio Gherardesca e i compagni devono trovare ogni errore e il controllo che l'avrebbe rivelato.
 

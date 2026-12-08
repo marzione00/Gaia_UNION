@@ -1,6 +1,6 @@
 ---
 id: m07
-titolo: Tre prove sulle lastre del Monolite Tergi
+titolo: Tre prove sulle lastre del Monolithus Tergi
 sottotitolo: Tre dimostrazioni complete; il teorema di Eulero ottenuto rimescolando le classi invertibili, la correttezza di RSA per ogni messaggio, compresi quelli che non hanno un inverso, e la prova che due parti di un segreto diviso con un polinomio non rivelano nulla
 tipo: dimostrazione
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Una lavagna di granito {#lastre}
 
-Il Monolite Tergi è un blocco di granito alto una cinquantina di metri e lungo più di cento, rimasto in piedi mentre l'erosione consumava le rocce intorno, più fratturate. Alla sua base la roccia sopporta il peso di tutta la colonna sovrastante. Liberato dal carico delle rocce erose, il granito si è dilatato appena, e dalla superficie si staccano lastre curve, una dopo l'altra. Smeralda Ricciotti porta la classe ai piedi del monolite durante un'uscita, e usa una lastra caduta, liscia e piana, come lavagna. Annuncia tre dimostrazioni, ciascuna costruita sulla precedente come le lastre del monolite.
+Il Monolithus Tergi è un blocco di granito alto una cinquantina di metri e lungo più di cento, rimasto in piedi mentre l'erosione consumava le rocce intorno, più fratturate. Alla sua base la roccia sopporta il peso di tutta la colonna sovrastante. Liberato dal carico delle rocce erose, il granito si è dilatato appena, e dalla superficie si staccano lastre curve, una dopo l'altra. Smeralda Ricciotti porta la classe ai piedi del monolite durante un'uscita, e usa una lastra caduta, liscia e piana, come lavagna. Annuncia tre dimostrazioni, ciascuna costruita sulla precedente come le lastre del monolite.
 
 Dalila Giacomazzi chiede perché servano dimostrazioni, visto che negli esempi tutto ha funzionato. Smeralda risponde che gli esempi controllano casi singoli, e che RSA viene usato con numeri che nessuno potrà mai provare uno per uno.
 

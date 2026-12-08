@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## Una vasca e due condizioni {#vasca}
 
-Nelle Serre di Arto dieci coltivatori producono una parte del cibo di {{colonia}}. La stella arancione dà a questa distanza un flusso pari a {{flux|2}} volte quello terrestre, e l'anno, di {{year|0}} giorni terrestri, scandisce stagioni brevi. L'acqua arriva dalla colonia, e i coltivatori vogliono una riserva propria: una vasca a base quadrata, scavata nel pavimento della serra, che contenga 50 m³. Per rivestirla hanno a disposizione 70 m² di telo impermeabile, recuperato da un modulo dismesso, che deve coprire il fondo e le quattro pareti, senza avanzi.
+Nelle Domus vitreae Arto dieci coltivatori producono una parte del cibo di {{colonia}}. La stella arancione dà a questa distanza un flusso pari a {{flux|2}} volte quello terrestre, e l'anno, di {{year|0}} giorni terrestri, scandisce stagioni brevi. L'acqua arriva dalla colonia, e i coltivatori vogliono una riserva propria: una vasca a base quadrata, scavata nel pavimento della serra, che contenga 50 m³. Per rivestirla hanno a disposizione 70 m² di telo impermeabile, recuperato da un modulo dismesso, che deve coprire il fondo e le quattro pareti, senza avanzi.
 
 In una colonia sigillata ogni materiale arriva da lontano o si recupera, e il telo, robusto e flessibile, va tagliato senza sprechi, tanto più che il recupero di un altro rotolo richiederebbe mesi: i coltivatori vogliono sapere, prima di scavare, quali misure usano esattamente tutto il telo e niente di più. Nerina Orlandini porta il problema in classe. Con $x$ il lato della base e $y$ la profondità, in metri, le due condizioni sono
 $$x^2y=50,\qquad x^2+4xy=70.$$

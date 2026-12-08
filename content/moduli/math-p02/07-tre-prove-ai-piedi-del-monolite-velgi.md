@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Tre misure di un'altezza {#misure}
 
-Il Monolite Velgi è un blocco di granito alto una quarantina di metri e lungo 163, sopravvissuto all'erosione che ha consumato le rocce circostanti, più fratturate. Sulla roccia della base grava una pressione di circa 1,1 MPa, il peso della colonna di granito che le sta sopra. Senza più il carico delle rocce scomparse, il granito si è disteso appena, e il suo strato esterno si sfoglia in gusci curvi. Lamberto Lucchesini sta misurando l'altezza del monolite con un telemetro da tre posizioni diverse, per la carta dei dintorni della colonia {{colonia}}, e ottiene 39,6, 40,3 e 40,2 m.
+Il Monolithus Velgi è un blocco di granito alto una quarantina di metri e lungo 163, sopravvissuto all'erosione che ha consumato le rocce circostanti, più fratturate. Sulla roccia della base grava una pressione di circa 1,1 MPa, il peso della colonna di granito che le sta sopra. Senza più il carico delle rocce scomparse, il granito si è disteso appena, e il suo strato esterno si sfoglia in gusci curvi. Lamberto Lucchesini sta misurando l'altezza del monolite con un telemetro da tre posizioni diverse, per la carta dei dintorni della colonia {{colonia}}, e ottiene 39,6, 40,3 e 40,2 m.
 
 Fosca Benvenuti propone di prendere la media, 40,03 m; un compagno propone la mediana, 40,2 m. Romilda Ferracuti dice che entrambe le proposte sono le risposte giuste a domande diverse, e che per esserne sicuri servono due dimostrazioni. La terza riguarderà il certificato delle serre di Ismo.
 

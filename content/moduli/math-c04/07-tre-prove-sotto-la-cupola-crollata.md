@@ -12,7 +12,7 @@ c-yr: year
 ---
 ## La taratura del micrometro {#micrometro}
 
-L'Osservatorio Sedu fu costruito dalla prima spedizione e lasciato quando {{colonia}} ebbe il proprio. Da qui si misurarono l'anno del pianeta, circa {{yr|0}} giorni terrestri, e la distanza dalla stella, 0,93 unità astronomiche, due numeri che la terza legge di Keplero lega fra loro. La cupola è crollata e il telescopio è stato portato alla colonia; resta il basamento di pietra, con una lavagna di ardesia murata nella parete, dove gli astronomi annotavano i conti.
+L'Observatorium Sedu fu costruito dalla prima spedizione e lasciato quando {{colonia}} ebbe il proprio. Da qui si misurarono l'anno del pianeta, circa {{yr|0}} giorni terrestri, e la distanza dalla stella, 0,93 unità astronomiche, due numeri che la terza legge di Keplero lega fra loro. La cupola è crollata e il telescopio è stato portato alla colonia; resta il basamento di pietra, con una lavagna di ardesia murata nella parete, dove gli astronomi annotavano i conti.
 
 Ortensia Balestrieri porta qui la classe, e scrive sulla lavagna un problema che gli astronomi della spedizione dovettero risolvere davvero. Il micrometro del telescopio misurava le distanze angolari fra due stelle in divisioni di una vite; per convertirle in secondi d'arco serviva una legge lineare, $\alpha=kr+c$, dove $r$ è la lettura e $k$ e $c$ sono costanti dello strumento. Due coppie di stelle con separazioni note danno due equazioni: una separazione di 31 secondi d'arco letta come 120 divisioni, una di 51 letta come 200. Il sistema
 $$\begin{cases}120k+c=31\\200k+c=51\end{cases}$$

@@ -34,7 +34,7 @@ c-dt: sqrt(2/(2900*840)*365.25*86400/pi)
 ---
 ## La stazione del faro {#faro}
 
-Il Faro Oramar è una torre di pietra in rovina su un promontorio di basalto nero, a un'ora di rover da {{colonia}}. Alla sua base Itzel Ramírez ha installato una piccola stazione che misura, ogni cinque minuti, la temperatura dell'aria all'ombra e quella della superficie di una lastra di basalto esposta al cielo, con un sensore incollato alla roccia. La lastra è scura, assorbe bene la luce, e a mezzogiorno è più calda dell'aria.
+Il Pharus Oramar è una torre di pietra in rovina su un promontorio di basalto nero, a un'ora di rover da {{colonia}}. Alla sua base Itzel Ramírez ha installato una piccola stazione che misura, ogni cinque minuti, la temperatura dell'aria all'ombra e quella della superficie di una lastra di basalto esposta al cielo, con un sensore incollato alla roccia. La lastra è scura, assorbe bene la luce, e a mezzogiorno è più calda dell'aria.
 
 Il giorno dell'ultima eclissi, quando la luna più grande ha coperto la stella per quaranta minuti, poco dopo mezzogiorno, la stazione ha registrato le due temperature. Itzel ha copiato i dati per Lukas Steiner, con l'istante zero all'inizio della totalità.
 

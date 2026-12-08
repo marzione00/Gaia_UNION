@@ -13,7 +13,7 @@ c-rap: 8.617e-5*T/1.16e-4
 ---
 ## Un campo di lame {#lame}
 
-I Penitenti di Corsil sono un campo di lame di ghiaccio alte fino a un paio di metri, in una conca riparata a sud della colonia. Si formano dove la luce della stella fa sublimare il ghiaccio in modo irregolare: le cavità si approfondiscono, le creste restano, e alla fine il campo diventa una foresta di lame sottili, tutte inclinate nella stessa direzione, verso il punto del cielo in cui la stella passa a mezzogiorno. Gioele Albertini, in visita con Amparo Carrasco, dice che sembrano tanti aghi di bussola allineati. Amparo lo prende in parola e gli propone un'analogia, a patto di costruirla con attenzione e di dire alla fine dove smette di funzionare.
+I Paenitentes Corsil sono un campo di lame di ghiaccio alte fino a un paio di metri, in una conca riparata a sud della colonia. Si formano dove la luce della stella fa sublimare il ghiaccio in modo irregolare: le cavità si approfondiscono, le creste restano, e alla fine il campo diventa una foresta di lame sottili, tutte inclinate nella stessa direzione, verso il punto del cielo in cui la stella passa a mezzogiorno. Gioele Albertini, in visita con Amparo Carrasco, dice che sembrano tanti aghi di bussola allineati. Amparo lo prende in parola e gli propone un'analogia, a patto di costruirla con attenzione e di dire alla fine dove smette di funzionare.
 
 ## Un prato di banderuole {#banderuole}
 

@@ -14,7 +14,7 @@ c-u1: 1-1/pow(dayH/4,2)
 ---
 ## Le lampade delle serre {#serre}
 
-Nelle Serre di Riis tre coltivatori producono una parte del cibo di {{colonia}}. La stella, una nana arancione, manda sul pianeta {{flux|2}} volte la luce che il Sole manda sulla Terra, e lampade a luce rossa e blu integrano quella che manca. Il programma che accende le lampade è vecchio, e Ginevra Salimbeni deve riscriverlo. Le serve una funzione che descriva la luce naturale nel corso della giornata, e una seconda funzione, ricavata dalla prima, che dica alle lampade quanta luce aggiungere.
+Nelle Domus vitreae Riis tre coltivatori producono una parte del cibo di {{colonia}}. La stella, una nana arancione, manda sul pianeta {{flux|2}} volte la luce che il Sole manda sulla Terra, e lampade a luce rossa e blu integrano quella che manca. Il programma che accende le lampade è vecchio, e Ginevra Salimbeni deve riscriverlo. Le serve una funzione che descriva la luce naturale nel corso della giornata, e una seconda funzione, ricavata dalla prima, che dica alle lampade quanta luce aggiungere.
 
 Il giorno del pianeta dura circa {{dayH|1}} ore. Intorno all'equinozio la luce dura circa metà del giorno, e la stella resta sopra l'orizzonte per circa $2D$ ore, con $D\approx{{D|2}}$. Ginevra misura il tempo $t$ in ore a partire dal mezzogiorno locale, l'istante in cui la stella è più alta, e descrive la luce come frazione del valore massimo con una parabola:
 $$u(t)=1-\frac{t^2}{D^2},\qquad -D\le t\le D.$$

@@ -13,7 +13,7 @@ c-gs: yd*(yd+1)/2
 ---
 ## L'osservatorio senza cupola {#osservatorio}
 
-L'Osservatorio Tenmo fu costruito dalla prima spedizione e abbandonato quando {{colonia}} costruì il proprio. Da qui si misurarono l'anno del pianeta, circa {{yd|0}} giorni terrestri, e la distanza dalla stella, che la terza legge di Keplero lega alla durata dell'anno. La cupola è crollata e il telescopio è stato portato alla colonia; restano le pareti, il pavimento circolare e un tavolo di pietra. Matilde Ferrabosco vi porta tre studenti per una lezione all'aperto, sotto il cielo dove la luna del pianeta attraversa a volte il disco della stella e produce un'eclissi.
+L'Observatorium Tenmo fu costruito dalla prima spedizione e abbandonato quando {{colonia}} costruì il proprio. Da qui si misurarono l'anno del pianeta, circa {{yd|0}} giorni terrestri, e la distanza dalla stella, che la terza legge di Keplero lega alla durata dell'anno. La cupola è crollata e il telescopio è stato portato alla colonia; restano le pareti, il pavimento circolare e un tavolo di pietra. Matilde Ferrabosco vi porta tre studenti per una lezione all'aperto, sotto il cielo dove la luna del pianeta attraversa a volte il disco della stella e produce un'eclissi.
 
 La lezione ha un titolo scritto sul quaderno: «Una dimostrazione vale per sempre». Una misura può essere migliorata, un'ipotesi fisica può essere smentita da un dato nuovo; un teorema dimostrato resta vero finché valgono le sue ipotesi, e lo resterà su ogni pianeta. Matilde ne mostra tre, ciascuna con un metodo diverso.
 

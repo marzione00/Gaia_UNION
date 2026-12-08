@@ -14,7 +14,7 @@ c-sd: sqrt(year*24/dayH*0.16)
 ---
 ## I dati {#dati}
 
-I problemi sono ambientati a {{colonia}} e nei dintorni. Un giorno del pianeta dura {{dayH|2}} ore, un anno {{year|0}} giorni terrestri. Nella Miniera Tense lavorano undici persone, che estraggono minerale dai fondali costieri. Lungo la riva le Stromatoliti di Fenza formano quaranta cupole stratificate, alte fino a 1,7 m. La sala radio registra i messaggi del giorno e della notte, e le serre della colonia controllano le piantine prima di trapiantarle. I dati mancanti sono indicati nei testi.
+I problemi sono ambientati a {{colonia}} e nei dintorni. Un giorno del pianeta dura {{dayH|2}} ore, un anno {{year|0}} giorni terrestri. Nella Fodina Tense lavorano undici persone, che estraggono minerale dai fondali costieri. Lungo la riva le Crustae Fenza formano quaranta cupole stratificate, alte fino a 1,7 m. La sala radio registra i messaggi del giorno e della notte, e le serre della colonia controllano le piantine prima di trapiantarle. I dati mancanti sono indicati nei testi.
 
 ## Come verificare un risultato {#verifica}
 
@@ -55,7 +55,7 @@ Per complemento: $1-0{,}15^3=1-0{,}003375\approx0{,}9966$.
 ## Livello medio {#medio}
 
 ::: esercizio Un turno con il caposquadra [medio]
-Fra gli undici minatori della Miniera Tense si forma un turno di quattro persone, una delle quali fa da caposquadra. In quanti modi? Verifica il risultato contando in due modi diversi.
+Fra gli undici minatori della Fodina Tense si forma un turno di quattro persone, una delle quali fa da caposquadra. In quanti modi? Verifica il risultato contando in due modi diversi.
 >>> soluzione
 Scegliendo prima il caposquadra e poi i tre compagni: $11\cdot\binom{10}3=11\cdot120=1320$. Scegliendo prima il gruppo e poi il caposquadra al suo interno: $\binom{11}4\cdot4=330\cdot4=1320$.
 :::

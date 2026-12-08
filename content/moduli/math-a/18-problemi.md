@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## I dati {#dati}
 
-Alcuni problemi riguardano {{colonia}} e i suoi dintorni. Nella Miniera Arten dieci persone estraggono rame e ferro, a 2,0 km dalla colonia. L'Arco di Peton è largo 43 m e alto 30 m. Le misure della stazione meteorologica e i registri delle miniere, citati in alcuni problemi, sono semplificati e arrotondati, perché i conti si possano fare a mano con la regola di Ruffini. Gli altri dati sono nei testi.
+Alcuni problemi riguardano {{colonia}} e i suoi dintorni. Nella Fodina Arten dieci persone estraggono rame e ferro, a 2,0 km dalla colonia. L'Arcus Peton è largo 43 m e alto 30 m. Le misure della stazione meteorologica e i registri delle miniere, citati in alcuni problemi, sono semplificati e arrotondati, perché i conti si possano fare a mano con la regola di Ruffini. Gli altri dati sono nei testi.
 
 ## Come verificare un risultato {#verifica}
 

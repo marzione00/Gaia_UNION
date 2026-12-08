@@ -12,7 +12,7 @@ c-dc: sqrt(2*R*1000*18)/1000
 ---
 ## I dati {#dati}
 
-Alcuni problemi usano dati della zona di {{colonia}}. Il pianeta ha raggio {{R|0}} km, gravità {{g|2}} m/s² e velocità di fuga {{vesc|1}} km/s. I Camini di Ulos sono tredici pinnacoli alti fino a 18 m. Il Masso di Silnor, in bilico su un piedistallo, ha una massa di circa 644 t. Il Cratere Osbe è largo 82 m e fu scavato da un corpo di circa 4,1 m. Secondo i geologi della colonia, un arco di roccia può essere circa 1,08 volte più grande di uno terrestre della stessa roccia e della stessa forma prima di cedere. I problemi restanti si risolvono con i soli dati del testo.
+Alcuni problemi usano dati della zona di {{colonia}}. Il pianeta ha raggio {{R|0}} km, gravità {{g|2}} m/s² e velocità di fuga {{vesc|1}} km/s. Gli Obelisci Ulos sono tredici pinnacoli alti fino a 18 m. Il Saxum Silnor, in bilico su un piedistallo, ha una massa di circa 644 t. Il Crater Osbe è largo 82 m e fu scavato da un corpo di circa 4,1 m. Secondo i geologi della colonia, un arco di roccia può essere circa 1,08 volte più grande di uno terrestre della stessa roccia e della stessa forma prima di cedere. I problemi restanti si risolvono con i soli dati del testo.
 
 ## Come verificare un risultato {#verifica}
 
@@ -77,7 +77,7 @@ Primo passo: la media fra 4 e $20/4=5$ è 4,5. Secondo passo: la media fra 4,5 e
 :::
 
 ::: esercizio Un cratere doppio [medio]
-Il Cratere Osbe è largo circa venti volte il corpo che lo ha scavato. Un cratere largo il doppio, 164 m, quale corpo richiederebbe? Di quante volte sarebbe più pesante, a parità di materiale? E per un corpo di massa 27 volte maggiore, quanto sarebbe largo il cratere?
+Il Crater Osbe è largo circa venti volte il corpo che lo ha scavato. Un cratere largo il doppio, 164 m, quale corpo richiederebbe? Di quante volte sarebbe più pesante, a parità di materiale? E per un corpo di massa 27 volte maggiore, quanto sarebbe largo il cratere?
 >>> soluzione
 Con lo stesso rapporto, il corpo misurerebbe circa 8,2 m, il doppio. La massa cresce con il cubo del diametro: $2^3=8$ volte. Per una massa 27 volte maggiore il diametro cresce di $27^{1/3}=3$, e il cratere sarebbe largo circa $3\cdot82=246$ m, se la proporzione con il diametro restasse la stessa.
 :::
@@ -85,13 +85,13 @@ Con lo stesso rapporto, il corpo misurerebbe circa 8,2 m, il doppio. La massa cr
 ## Livello avanzato {#avanzato}
 
 ::: esercizio L'orizzonte da un pinnacolo [avanzato]
-Stima la distanza dell'orizzonte dalla cima del più alto dei Camini di Ulos, trascurando la statura dell'osservatore. Se l'altezza fosse nota con un'incertezza di 1 m, quale incertezza avrebbe la distanza?
+Stima la distanza dell'orizzonte dalla cima del più alto degli Obelisci Ulos, trascurando la statura dell'osservatore. Se l'altezza fosse nota con un'incertezza di 1 m, quale incertezza avrebbe la distanza?
 >>> soluzione
 Con $d\approx\sqrt{2Rh}$ e $h=18$ m si ottiene $d\approx{{dc|1}}$ km. L'incertezza relativa sull'altezza è circa $1/18\approx5{,}6\%$, e sulla distanza si dimezza, circa il 2,8%: qualche centinaio di metri. Il termine $h^2$ trascurato vale, rispetto a $2Rh$, circa un milionesimo e mezzo.
 :::
 
 ::: esercizio Il volume del masso [avanzato]
-Supponi che il Masso di Silnor sia di granito, con densità $2700\ \text{kg/m}^3$. Calcola il suo volume, lo spigolo di un cubo con lo stesso volume e il diametro di una sfera con lo stesso volume.
+Supponi che il Saxum Silnor sia di granito, con densità $2700\ \text{kg/m}^3$. Calcola il suo volume, lo spigolo di un cubo con lo stesso volume e il diametro di una sfera con lo stesso volume.
 >>> soluzione
 Il volume è $644\,000/2700\approx238{,}5\ \text{m}^3$. Lo spigolo del cubo è $\sqrt[3]{238{,}5}\approx6{,}20$ m. Per la sfera, $V=\pi d^3/6$ dà $d=\sqrt[3]{6V/\pi}\approx\sqrt[3]{455{,}5}\approx7{,}69$ m. Controllo: $6{,}2^3\approx238$. La forma reale del masso è irregolare, e i due valori ne danno l'ordine di grandezza.
 :::

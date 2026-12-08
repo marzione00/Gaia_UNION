@@ -15,7 +15,7 @@ c-ewc: (1-67/720)*100
 ---
 ## La cabina rovente {#cabina}
 
-Il Relitto Verca è un trasporto a sei ruote, insabbiato in una conca fra le dune a mezza giornata da {{colonia}}. Anni fa il suo condizionatore si guastò durante un viaggio, e l'autista restò bloccato per una notte e un giorno in attesa dei soccorsi, con la temperatura della cabina che saliva. Nel diario di bordo, che Fatou Ndiaye ha trovato sotto il sedile, l'autista racconta una sua idea disperata: aprire del tutto lo sportello del piccolo frigorifero delle medicine, che funzionava ancora, per rinfrescare la cabina.
+Il Naufragium Verca è un trasporto a sei ruote, insabbiato in una conca fra le dune a mezza giornata da {{colonia}}. Anni fa il suo condizionatore si guastò durante un viaggio, e l'autista restò bloccato per una notte e un giorno in attesa dei soccorsi, con la temperatura della cabina che saliva. Nel diario di bordo, che Fatou Ndiaye ha trovato sotto il sedile, l'autista racconta una sua idea disperata: aprire del tutto lo sportello del piccolo frigorifero delle medicine, che funzionava ancora, per rinfrescare la cabina.
 
 Il diario annota che la cabina, nelle ore successive, si scaldò più in fretta di prima. Hamid Rahimi, leggendo il diario con Fatou, le chiede di capire perché.
 
@@ -41,7 +41,7 @@ L'autista avrebbe ottenuto un vero raffreddamento soltanto se la griglia calda f
 
 Hamid mostra a Fatou il condizionatore di un rover, smontato sul banco dell'officina. È un frigorifero diviso in due. La parte fredda, l'evaporatore, sta nella cabina: un fluido vi evapora a bassa pressione, e per evaporare assorbe calore dall'aria che un ventilatore gli soffia contro. La parte calda, il condensatore, sta all'esterno: il compressore vi spinge il vapore ad alta pressione, e il vapore, condensando, cede calore all'aria di fuori, o, su questo pianeta, a un piccolo radiatore che irraggia verso il cielo.
 
-Fra le due parti corrono soltanto due tubi. Il calore entra nel fluido dentro la cabina ed esce fuori, e il compressore paga il viaggio. Per la cabina il bilancio è una perdita netta di calore, quella che l'autista del Relitto Verca avrebbe voluto ottenere. Il suo frigorifero, invece, aveva entrambe le parti dentro la stessa cabina: poteva raffreddare la cella, ma non la stanza in cui stava.
+Fra le due parti corrono soltanto due tubi. Il calore entra nel fluido dentro la cabina ed esce fuori, e il compressore paga il viaggio. Per la cabina il bilancio è una perdita netta di calore, quella che l'autista del Naufragium Verca avrebbe voluto ottenere. Il suo frigorifero, invece, aveva entrambe le parti dentro la stessa cabina: poteva raffreddare la cella, ma non la stanza in cui stava.
 
 ## Un secondo errore: l'energia gratuita {#cop}
 

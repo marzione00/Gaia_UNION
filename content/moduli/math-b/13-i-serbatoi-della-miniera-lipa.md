@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## Il caso {#caso}
 
-La Miniera Lipa è chiusa da cinque anni, da quando il filone di silicati si è esaurito. Portare il minerale in orbita costava ormai più di quanto valesse. Nei piazzali aspettano ancora serbatoi, container e macchinari spenti. Adalgisa Bonomi vuole recuperare quattro serbatoi sferici per la colonia {{colonia}}, dove servirebbero come riserve d'acqua, e caricarli interi su un rover con la gru della miniera, che funziona ancora.
+La Fodina Lipa è chiusa da cinque anni, da quando il filone di silicati si è esaurito. Portare il minerale in orbita costava ormai più di quanto valesse. Nei piazzali aspettano ancora serbatoi, container e macchinari spenti. Adalgisa Bonomi vuole recuperare quattro serbatoi sferici per la colonia {{colonia}}, dove servirebbero come riserve d'acqua, e caricarli interi su un rover con la gru della miniera, che funziona ancora.
 
 C'è un problema. I serbatoi contenevano acqua per il lavaggio del minerale, e a {{Tc|0}} °C quell'acqua è diventata ghiaccio. Svuotarli richiederebbe di scaldarli per giorni. Sollevarli pieni è più rapido, purché la massa totale resti entro il carico che la gru garantisce. Adalgisa chiede alla scuola di stabilire una regola semplice: fino a quale livello di ghiaccio un serbatoio si può sollevare?
 

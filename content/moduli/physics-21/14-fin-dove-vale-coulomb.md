@@ -14,7 +14,7 @@ c-fv: 8.99e9*(1.602e-19)^2/((0.28e-9)^2)*1e9
 ---
 ## L'isolatore spaccato {#isolatore}
 
-La Miniera Semo fu chiusa dopo un crollo, e la sua galleria principale è rimasta com'era il giorno dell'abbandono. Akosua Boateng vi scende con Nicola Barbieri per recuperare il cavo di rame della vecchia linea elettrica, e trova appeso a una trave un isolatore di ceramica spaccato in due, con una striscia annerita che lo attraversa. Una scarica, in un giorno lontano, ha trovato la sua strada attraverso un materiale che avrebbe dovuto fermarla.
+La Fodina Semo fu chiusa dopo un crollo, e la sua galleria principale è rimasta com'era il giorno dell'abbandono. Akosua Boateng vi scende con Nicola Barbieri per recuperare il cavo di rame della vecchia linea elettrica, e trova appeso a una trave un isolatore di ceramica spaccato in due, con una striscia annerita che lo attraversa. Una scarica, in un giorno lontano, ha trovato la sua strada attraverso un materiale che avrebbe dovuto fermarla.
 
 Nicola, che ha studiato la legge di Coulomb e la legge di Gauss, chiede se quelle leggi valgano sempre. Akosua risponde che valgono con una precisione straordinaria nel loro campo, e che i loro confini sono istruttivi quanto le leggi stesse.
 

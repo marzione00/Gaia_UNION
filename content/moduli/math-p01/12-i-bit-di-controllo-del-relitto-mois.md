@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## La memoria della navetta {#memoria}
 
-Il Relitto Mois è una navetta precipitata sei anni fa mentre scendeva verso la colonia {{colonia}}, per un guasto ai motori di frenata. L'aria densa del pianeta ne rallentò la caduta, e lo scafo arrivò al suolo spezzato in due ma intero nelle sue parti. Riportarla in orbita costerebbe troppo: per farlo bisognerebbe superare la velocità di fuga del pianeta, quasi quindici chilometri al secondo. La memoria di volo, però, è stata recuperata. Nazzareno Pagliarani ne ha estratto un blocco di dati degli ultimi secondi della discesa, e lo porta in classe perché sei anni di aria salata hanno danneggiato alcuni bit.
+Il Naufragium Mois è una navetta precipitata sei anni fa mentre scendeva verso la colonia {{colonia}}, per un guasto ai motori di frenata. L'aria densa del pianeta ne rallentò la caduta, e lo scafo arrivò al suolo spezzato in due ma intero nelle sue parti. Riportarla in orbita costerebbe troppo: per farlo bisognerebbe superare la velocità di fuga del pianeta, quasi quindici chilometri al secondo. La memoria di volo, però, è stata recuperata. Nazzareno Pagliarani ne ha estratto un blocco di dati degli ultimi secondi della discesa, e lo porta in classe perché sei anni di aria salata hanno danneggiato alcuni bit.
 
 Ogni riga del blocco descrive lo stato di sette sensori dei motori di frenata in un istante: 1 se il sensore segnala un motore funzionante, 0 se segnala un guasto. All'ottavo posto c'è un bit di parità, scelto in modo che ogni riga contenga un numero pari di 1. Alla fine del blocco c'è una riga di controllo: il suo bit in ogni colonna è scelto in modo che anche ogni colonna contenga un numero pari di 1.
 

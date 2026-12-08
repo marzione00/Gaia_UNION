@@ -14,7 +14,7 @@ c-lb: 12-2*xb
 ---
 ## Lamiere da recuperare {#lamiere}
 
-La Miniera Veris fu abbandonata dodici anni fa, quando il filone di minerale dei fondali costieri si esaurì. Portare il minerale in orbita richiedeva di superare la velocità di fuga del pianeta, {{vesc|1}} km/s, e il costo superava ormai il valore del carico. Restano i serbatoi, i container e le macchine ferme. Gianmaria Tavernari, il magazziniere di {{colonia}}, ha un'idea: le pareti dei container sono lamiere d'acciaio inossidabile in ottimo stato, e le serre hanno bisogno di vassoi per la coltura delle piantine. Le lamiere tagliate in quadrati di 12 decimetri di lato potrebbero diventare vassoi senza coperchio: si ritaglia un quadratino uguale in ogni angolo e si piegano i lembi verso l'alto.
+La Fodina Veris fu abbandonata dodici anni fa, quando il filone di minerale dei fondali costieri si esaurì. Portare il minerale in orbita richiedeva di superare la velocità di fuga del pianeta, {{vesc|1}} km/s, e il costo superava ormai il valore del carico. Restano i serbatoi, i container e le macchine ferme. Gianmaria Tavernari, il magazziniere di {{colonia}}, ha un'idea: le pareti dei container sono lamiere d'acciaio inossidabile in ottimo stato, e le serre hanno bisogno di vassoi per la coltura delle piantine. Le lamiere tagliate in quadrati di 12 decimetri di lato potrebbero diventare vassoi senza coperchio: si ritaglia un quadratino uguale in ogni angolo e si piegano i lembi verso l'alto.
 
 Ermanno Castelvetro e Lucilla Arcangeli lo raggiungono alla miniera per studiare il progetto. La domanda di Gianmaria è precisa: le serre chiedono vassoi da 100 litri. Quanto devono essere grandi i quadratini da ritagliare?
 

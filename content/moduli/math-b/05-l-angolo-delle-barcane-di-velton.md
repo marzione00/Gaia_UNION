@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## Le dune e il loro fianco ripido {#dune}
 
-Le Barcane di Velton sono quattro dune a mezzaluna, alte da 2,9 a 8,8 m, con le corna rivolte verso sud: il vento dominante soffia da nord. Il fianco esposto al vento è dolce, quello opposto è ripido, vicino all'angolo di riposo della sabbia, l'inclinazione massima a cui un mucchio di sabbia asciutta resta fermo. Baldassarre Spadoni vuole conoscere quell'angolo per la sabbia di queste dune, perché ne dipende la stabilità dei pendii su cui la colonia {{colonia}} ha in progetto una strada. Nerina Orlandini propone alla classe di misurarlo con una tavola, un goniometro e un metodo già noto.
+Le Arenae Velton sono quattro dune a mezzaluna, alte da 2,9 a 8,8 m, con le corna rivolte verso sud: il vento dominante soffia da nord. Il fianco esposto al vento è dolce, quello opposto è ripido, vicino all'angolo di riposo della sabbia, l'inclinazione massima a cui un mucchio di sabbia asciutta resta fermo. Baldassarre Spadoni vuole conoscere quell'angolo per la sabbia di queste dune, perché ne dipende la stabilità dei pendii su cui la colonia {{colonia}} ha in progetto una strada. Nerina Orlandini propone alla classe di misurarlo con una tavola, un goniometro e un metodo già noto.
 
 ## La prova e la sua risposta {#prova}
 

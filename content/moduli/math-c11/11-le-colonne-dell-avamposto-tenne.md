@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## La scena {#scena}
 
-L'Avamposto Tenne sorge a 1,9 km dalla base di {{colonia}}, sul margine di un'antica colata di basalto. Otto ricercatori vi studiano le colate, e il loro sito di lavoro preferito è una parete dove la lava, raffreddandosi, si è spaccata in colonne verticali a sezione poligonale, accostate come le celle di un alveare. Ottorino Pagliarini deve scegliere la forma delle piastrelle per il pavimento del nuovo modulo della scuola, e ha chiesto di vedere le colonne. Lo accompagnano Ersilia Mancuso e Damiano Casadei. Sotto la parete, nella luce radente, comincia una conversazione.
+L'Excubitorium Tenne sorge a 1,9 km dalla base di {{colonia}}, sul margine di un'antica colata di basalto. Otto ricercatori vi studiano le colate, e il loro sito di lavoro preferito è una parete dove la lava, raffreddandosi, si è spaccata in colonne verticali a sezione poligonale, accostate come le celle di un alveare. Ottorino Pagliarini deve scegliere la forma delle piastrelle per il pavimento del nuovo modulo della scuola, e ha chiesto di vedere le colonne. Lo accompagnano Ersilia Mancuso e Damiano Casadei. Sotto la parete, nella luce radente, comincia una conversazione.
 
 ## Il dialogo {#dialogo}
 

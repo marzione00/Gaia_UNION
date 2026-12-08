@@ -12,9 +12,9 @@ c-fl: flux
 ---
 ## La scena {#scena}
 
-Le Serre di Arne sono state abbandonate sei anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. Il flusso della stella, {{fl|2}} volte quello che la Terra riceve dal Sole, obbligava a illuminare le colture con lampade, e l'energia costava più del raccolto. I telai sono rotti, e qualche pianta delle vecchie colture è tornata selvatica.
+Le Domus vitreae Arne sono state abbandonate sei anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. Il flusso della stella, {{fl|2}} volte quello che la Terra riceve dal Sole, obbligava a illuminare le colture con lampade, e l'energia costava più del raccolto. I telai sono rotti, e qualche pianta delle vecchie colture è tornata selvatica.
 
-Isotta Vannucci, la coltivatrice delle Serre di Orara, vuole recuperare i riflettori delle lampade per le serre di {{colonia}}. Sono gusci metallici lucidi, larghi 40 centimetri e profondi 10. Con lei ci sono Ludmilla Ghislieri e Fulvio Gherardesca, che porta un metro e un quaderno.
+Isotta Vannucci, la coltivatrice delle Domus vitreae Orara, vuole recuperare i riflettori delle lampade per le serre di {{colonia}}. Sono gusci metallici lucidi, larghi 40 centimetri e profondi 10. Con lei ci sono Ludmilla Ghislieri e Fulvio Gherardesca, che porta un metro e un quaderno.
 
 ## Il dialogo {#dialogo}
 

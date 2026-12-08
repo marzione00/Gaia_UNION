@@ -12,7 +12,7 @@ c-xf: 26*(sqrt(1.5)-1)
 ---
 ## I dati {#dati}
 
-Una parte dei problemi si basa sui dati raccolti intorno a {{colonia}}. La Miniera Tenli è a 1,6 km dalla colonia, la Miniera Lora a 1,0 km. Il Lago di lava Coros è largo 52 m, sul fondo di un cratere a pozzo profondo 13 m. L'Arco di Lerton è largo 45 m e alto 31 m. La gravità del pianeta è {{g|2}} m/s² e la pressione al suolo {{pBar|1}} bar. Per gli altri problemi bastano i numeri del testo.
+Una parte dei problemi si basa sui dati raccolti intorno a {{colonia}}. La Fodina Tenli è a 1,6 km dalla colonia, la Fodina Lora a 1,0 km. Il Lacus ignis Coros è largo 52 m, sul fondo di un cratere a pozzo profondo 13 m. L'Arcus Lerton è largo 45 m e alto 31 m. La gravità del pianeta è {{g|2}} m/s² e la pressione al suolo {{pBar|1}} bar. Per gli altri problemi bastano i numeri del testo.
 
 ## Come verificare un risultato {#verifica}
 
@@ -45,7 +45,7 @@ $\Delta=9+16=25$, quindi $x=(3\pm5)/4$, cioè 2 e $-\tfrac12$. Somma $\tfrac32=-
 :::
 
 ::: esercizio I viaggi dei rover [base]
-In una settimana un rover compie 12 viaggi di andata e ritorno, alcuni alla Miniera Tenli e altri alla Miniera Lora, percorrendo in tutto 30 km. Quanti viaggi ha fatto verso ciascuna miniera?
+In una settimana un rover compie 12 viaggi di andata e ritorno, alcuni alla Fodina Tenli e altri alla Fodina Lora, percorrendo in tutto 30 km. Quanti viaggi ha fatto verso ciascuna miniera?
 >>> soluzione
 Un viaggio di andata e ritorno è lungo 3,2 km verso Tenli e 2,0 km verso Lora. Con $x$ e $y$ viaggi: $x+y=12$ e $3{,}2x+2y=30$. Sostituendo $y=12-x$: $1{,}2x+24=30$, quindi $x=5$ e $y=7$. Verifica: $16+14=30$.
 :::
@@ -77,7 +77,7 @@ Il prodotto delle radici vale 12, quindi l'altra radice è 4. La somma vale $k$,
 :::
 
 ::: esercizio Metà del lago [medio]
-Intorno al Lago di lava Coros si vuole una fascia di larghezza costante con area pari a metà dell'area del lago. Quanto deve essere larga?
+Intorno al Lacus ignis Coros si vuole una fascia di larghezza costante con area pari a metà dell'area del lago. Quanto deve essere larga?
 >>> soluzione
 Con raggio 26 m e larghezza $x$: $\pi(26+x)^2-\pi\cdot26^2=\tfrac12\pi\cdot26^2$, cioè $(26+x)^2=1{,}5\cdot26^2$. La soluzione positiva è $x=26(\sqrt{1{,}5}-1)\approx{{xf|2}}$ m; quella negativa è esclusa dal significato del problema.
 :::
@@ -97,13 +97,13 @@ $D=k^2-4$, $D_x=k-2$, $D_y=k-2$. Per $k\neq\pm2$ la soluzione è unica: $x=y=(k-
 :::
 
 ::: esercizio Il rettangolo dell'arco [avanzato]
-Un rettangolo ha perimetro 152 m e area 1395 m². Trova i lati, e confrontali con le misure dell'Arco di Lerton.
+Un rettangolo ha perimetro 152 m e area 1395 m². Trova i lati, e confrontali con le misure dell'Arcus Lerton.
 >>> soluzione
 Con lati $x$ e $y$: $x+y=76$ e $xy=1395$. I lati sono le radici di $t^2-76t+1395=0$, con $\Delta=5776-5580=196$: $t=(76\pm14)/2$, cioè 45 e 31. Sono la larghezza e l'altezza dell'arco: il rettangolo è quello che lo contiene.
 :::
 
 ::: esercizio Il sorpasso che non avviene [avanzato]
-Un rover parte dalla colonia verso la Miniera Tenli a 4 m/s; dieci minuti dopo ne parte un secondo, sulla stessa pista, a 6 m/s. Dopo quanto tempo il secondo raggiunge il primo? Il sorpasso avviene prima della miniera?
+Un rover parte dalla colonia verso la Fodina Tenli a 4 m/s; dieci minuti dopo ne parte un secondo, sulla stessa pista, a 6 m/s. Dopo quanto tempo il secondo raggiunge il primo? Il sorpasso avviene prima della miniera?
 >>> soluzione
 Con $t$ i secondi dalla partenza del primo: $4t=6(t-600)$, quindi $t=1800$ s, a una distanza di 7,2 km. La miniera è a 1,6 km: il primo rover vi arriva dopo 400 s e il secondo dopo $600+267\approx867$ s. Il sorpasso calcolato cade fuori dal dominio del problema, e sulla pista reale non avviene.
 :::

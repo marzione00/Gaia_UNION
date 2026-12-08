@@ -12,7 +12,7 @@ c-x: 26*(sqrt(2)-1)
 ---
 ## Il lago di lava {#lago}
 
-Il Lago di lava Coros occupa il fondo di un cratere a pozzo profondo 13 metri, ed è largo 52 metri. La superficie si raffredda in placche di crosta scura; la convezione della lava sottostante le spinge, le spezza e le fa sprofondare, e nelle fratture la lava resta incandescente. A circa 1130 gradi un metro quadrato di lava scoperta irradia circa 218 chilowatt, diciannove volte la luce che la stella porta su un metro quadrato del pianeta. Un lago come questo resta liquido per anni soltanto se il magma continua a salire e a ridiscendere nel condotto.
+Il Lacus ignis Coros occupa il fondo di un cratere a pozzo profondo 13 metri, ed è largo 52 metri. La superficie si raffredda in placche di crosta scura; la convezione della lava sottostante le spinge, le spezza e le fa sprofondare, e nelle fratture la lava resta incandescente. A circa 1130 gradi un metro quadrato di lava scoperta irradia circa 218 chilowatt, diciannove volte la luce che la stella porta su un metro quadrato del pianeta. Un lago come questo resta liquido per anni soltanto se il magma continua a salire e a ridiscendere nel condotto.
 
 Arrigo Sacchetti, il vulcanologo dell'avamposto di {{colonia}} che studia il raffreddamento delle colate, deve preparare il bordo del pozzo per una campagna di misure. Porta con sé Livia Righini, e le affida i conti. Sono tre problemi semplici da enunciare, e tutti e tre portano a un'equazione di secondo grado.
 

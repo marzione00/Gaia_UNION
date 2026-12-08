@@ -12,7 +12,7 @@ c-exc: 433000/(R*R)*180/3.14159265
 ---
 ## Le macchine ferme {#miniera}
 
-La Miniera Rais fu abbandonata sei anni fa, quando il filone di minerale dei fondali costieri si esaurì. Portare il minerale in orbita richiedeva di raggiungere la velocità di fuga del pianeta, circa {{vesc|1}} km/s, e il costo aveva ormai superato il valore del carico. Restano i serbatoi, i container e le macchine ferme, e in un container l'archivio della miniera.
+La Fodina Rais fu abbandonata sei anni fa, quando il filone di minerale dei fondali costieri si esaurì. Portare il minerale in orbita richiedeva di raggiungere la velocità di fuga del pianeta, circa {{vesc|1}} km/s, e il costo aveva ormai superato il valore del carico. Restano i serbatoi, i container e le macchine ferme, e in un container l'archivio della miniera.
 
 Corrado Pallavicini vi ha trovato le tavole delle maree usate dai minatori, e un registro dei guasti: due volte, in pochi anni, la marea aveva sommerso i rover sui fondali in un momento in cui le tavole la davano bassa. Ottavia Lanzoni porta la classe a capire che cosa fosse andato storto, e la ricerca diventa una rassegna dei limiti degli strumenti studiati.
 
@@ -50,7 +50,7 @@ L'ultimo limite riguarda la luce stessa. La trigonometria dei rilievi suppone ch
 
 ## Che cosa resta {#bilancio}
 
-La trigonometria è uno strumento preciso dentro i suoi limiti. Una sinusoide sola descrive un fenomeno con un solo periodo, e due sinusoidi con periodi vicini producono battimenti che nessuna delle due prevede da sola. La trigonometria piana vale sulle piccole distanze, e su scala planetaria servono i triangoli sferici. Le misure vicino a novanta gradi e i triangoli con un angolo piccolo amplificano gli errori. Tavole con due componenti prevedono anche le maree vive e quelle morte. Corrado ricalcola le tavole della Rais con due componenti, e le consegna alla Miniera Paca, che lavora sugli stessi fondali.
+La trigonometria è uno strumento preciso dentro i suoi limiti. Una sinusoide sola descrive un fenomeno con un solo periodo, e due sinusoidi con periodi vicini producono battimenti che nessuna delle due prevede da sola. La trigonometria piana vale sulle piccole distanze, e su scala planetaria servono i triangoli sferici. Le misure vicino a novanta gradi e i triangoli con un angolo piccolo amplificano gli errori. Tavole con due componenti prevedono anche le maree vive e quelle morte. Corrado ricalcola le tavole della Rais con due componenti, e le consegna alla Fodina Paca, che lavora sugli stessi fondali.
 
 ## Domande di controllo {#controllo}
 

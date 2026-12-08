@@ -12,7 +12,7 @@ c-ve: vesc
 ---
 ## Il relitto e il ricevitore {#relitto}
 
-Il Relitto Tenri è un corriere della stessa classe di quelli che servono ancora il sistema. È precipitato venticinque anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata; l'aria densa, {{pBar|2}} bar al suolo, ha frenato la caduta, e lo scafo è arrivato a terra spezzato in due ma riconoscibile. Per riportarlo in orbita bisognerebbe superare la velocità di fuga del pianeta, {{ve|1}} km/s, e nessuno lo ha mai tentato.
+Il Naufragium Tenri è un corriere della stessa classe di quelli che servono ancora il sistema. È precipitato venticinque anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata; l'aria densa, {{pBar|2}} bar al suolo, ha frenato la caduta, e lo scafo è arrivato a terra spezzato in due ma riconoscibile. Per riportarlo in orbita bisognerebbe superare la velocità di fuga del pianeta, {{ve|1}} km/s, e nessuno lo ha mai tentato.
 
 Ercole Canossa e Fulvio Gherardesca visitano il relitto per recuperare il ricevitore di navigazione, che il museo della colonia vuole esporre. È una scatola con uno schermo su cui compaiono famiglie di curve, e Fulvio le riconosce: sono rami di iperbole. Ercole spiega che il ricevitore usava due coppie di fari radio a terra, e che ogni coppia collocava la nave su una curva.
 

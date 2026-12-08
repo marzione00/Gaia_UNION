@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## I ragni e i loro sensori {#ragni}
 
-I Ragni di Osrin sono tre ragnatele di canali scuri, larghe fino a 23 m, che si diramano a raggiera da un punto centrale. In primavera la luce della stella passa attraverso una lastra limpida di ghiaccio di anidride carbonica e riscalda il terreno sottostante; il ghiaccio evapora dal basso, e il gas, compresso sotto la lastra, la spacca e sfugge in getti carichi di polvere scura. Baldassarre Spadoni, il ricercatore che studia l'alterazione delle rocce nude, ha posato sui canali alcuni sensori per osservare i getti, collegati alla colonia {{colonia}} da un cavo lungo 1600 m, steso sul terreno.
+Gli Aranei Osrin sono tre ragnatele di canali scuri, larghe fino a 23 m, che si diramano a raggiera da un punto centrale. In primavera la luce della stella passa attraverso una lastra limpida di ghiaccio di anidride carbonica e riscalda il terreno sottostante; il ghiaccio evapora dal basso, e il gas, compresso sotto la lastra, la spacca e sfugge in getti carichi di polvere scura. Baldassarre Spadoni, il ricercatore che studia l'alterazione delle rocce nude, ha posato sui canali alcuni sensori per osservare i getti, collegati alla colonia {{colonia}} da un cavo lungo 1600 m, steso sul terreno.
 
 Un mattino i sensori tacciono. Il cavo si è interrotto da qualche parte, forse per il gelo, forse per un sasso caduto. Nerina Orlandini accompagna la classe con i tecnici, perché il modo in cui cercheranno il guasto è la migliore immagine di un metodo che la classe ha appena studiato.
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## Una miniera chiusa {#miniera}
 
-La Miniera Neri fu abbandonata diciassette anni fa, quando il filone di minerale e terre rare si esaurì. Ogni carico spedito in orbita doveva superare la velocità di fuga del pianeta, e alla fine la spedizione costava più di quanto valesse il minerale. Sul piazzale sono rimasti container, macchine ferme e serbatoi. Agostina Ferrante, che ha lavorato qui prima di passare alla Miniera Neel, conosce i serbatoi: tre cilindri d'acciaio coricati, ciascuno con raggio interno 1,5 m e lunghezza 7,0 m.
+La Fodina Neri fu abbandonata diciassette anni fa, quando il filone di minerale e terre rare si esaurì. Ogni carico spedito in orbita doveva superare la velocità di fuga del pianeta, e alla fine la spedizione costava più di quanto valesse il minerale. Sul piazzale sono rimasti container, macchine ferme e serbatoi. Agostina Ferrante, che ha lavorato qui prima di passare alla Fodina Neel, conosce i serbatoi: tre cilindri d'acciaio coricati, ciascuno con raggio interno 1,5 m e lunghezza 7,0 m.
 
 La colonia {{colonia}} ha bisogno di una riserva d'acqua di 100 m³ per il nuovo modulo della scuola. Ottorino Pagliarini deve decidere se riusare due dei vecchi serbatoi o costruirne di nuovi, e chiede alla classe di Ersilia Mancuso di preparare il confronto. All'esterno la temperatura media è di {{Tc|0}} gradi, e l'acqua va tenuta liquida: il calore disperso attraverso le pareti dovrà essere reintegrato, ed è proporzionale, a parità di isolante, alla superficie del serbatoio.
 
@@ -34,7 +34,7 @@ La sfera vince, con circa il 18% di superficie in meno del vecchio serbatoio. Il
 
 ## Il vincolo del rover {#rover}
 
-Agostina introduce un dato che il confronto ignorava. Il serbatoio deve viaggiare dalla Miniera Neri alla colonia sul pianale di un rover, largo 3,2 m e lungo 8,0 m, e i corridoi della colonia non lasciano passare carichi più larghi. La sfera da 50 m³ ha un diametro di 4,57 m, il cilindro con $h=2r$ un diametro di 4,0 m: nessuno dei due passa. Una sfera da 25 m³, la metà, avrebbe diametro 3,63 m, e neppure lei passa.
+Agostina introduce un dato che il confronto ignorava. Il serbatoio deve viaggiare dalla Fodina Neri alla colonia sul pianale di un rover, largo 3,2 m e lungo 8,0 m, e i corridoi della colonia non lasciano passare carichi più larghi. La sfera da 50 m³ ha un diametro di 4,57 m, il cilindro con $h=2r$ un diametro di 4,0 m: nessuno dei due passa. Una sfera da 25 m³, la metà, avrebbe diametro 3,63 m, e neppure lei passa.
 
 La sfera più grande che sta sul pianale ha diametro 3,0 m, lasciando un margine per gli ancoraggi: contiene $\tfrac43\pi\cdot1{,}5^3\approx14{,}1$ m³, e per 100 m³ ne servirebbero otto, con una superficie complessiva di $8\cdot4\pi\cdot1{,}5^2\approx226$ m². Molte sfere piccole disperdono più di due cilindri grandi, perché la superficie per unità di volume cresce quando le dimensioni diminuiscono: per una sfera è $3/r$.
 

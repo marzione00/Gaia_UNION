@@ -65,7 +65,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.102.0-porto';
+const VERSION = '1.103.0-nomi';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -737,7 +737,7 @@ function notebookUI(x, by, ww, hh) {
     const docks = [...store.data.attracchi.map(id => CRAFT_BY_ID.get(id)).filter(Boolean).map(e => ({ name: e.name, sub: AREAS[e.system]?.name || '' })),
         ...store.data.porti.map(i => ({ name: portName(i), sub: `Unità ${i + 1}, ${data.modules.find(u => u.planetIndex === i)?.title || ''}` }))];
     head(`Registro degli attracchi · ${docks.length} ${docks.length === 1 ? 'attracco' : 'attracchi'}`);
-    if (!docks.length) note('Le stazioni e i porti polari dove l’Airone attracca, dalla vista di un sistema, entrano qui.');
+    if (!docks.length) note('Le stazioni e i porti dove il Viator attracca, dalla vista di un sistema, entrano qui.');
     else grid(docks, 236, 62, (e, cx, y) => { R.roundRect(cx, y + 4, 224, 50, 10, color(T.raised, .7), color(T.line, 1)); U.text(fit(e.name, 200, 'mini'), cx + 12, y + 11, 'mini', C.pale); U.text(fit(e.sub, 200, 'micro'), cx + 12, y + 32, 'micro', C.muted); });
     const plates = [];
     for (const [k, rec] of Object.entries(store.data.explore)) { const i = Number(k); for (const sp of [...(species[i] || []), ...(endemics[i] || [])]) if (rec.s?.includes(sp.id)) plates.push({ sp, i }); }
@@ -1215,8 +1215,8 @@ function systemUI() {
     }
     U.button('back-galaxy',mobile&&w<360?'MAPPA':'TORNA ALLA MAPPA',mobile?18:35,h-88,mobile?Math.min(180,w-154-26):220,39,()=>route('galaxy'));
     // The cruiser of the explorer (1.100.0): on wide screens beside the way back to the map, on phones on the unit panel.
-    if(!mobile)U.button('cruise',`PILOTA L’${CRUISER_NAME.toUpperCase()}`,263,h-88,220,39,startCruise,{disabled:W.cameraProgress<1||!!S.follow});
-    else if(!S.follow)U.button('cruise','INCROCIATORE',w-18-16-70-8-112,(h-(short?176:222)-100)+12,112,28,startCruise,{small:true,disabled:W.cameraProgress<1});
+    if(!mobile)U.button('cruise',`FLY ${CRUISER_NAME}`,263,h-88,220,39,startCruise,{disabled:W.cameraProgress<1||!!S.follow});
+    else if(!S.follow)U.button('cruise','CRUISER',w-18-16-70-8-112,(h-(short?176:222)-100)+12,112,28,startCruise,{small:true,disabled:W.cameraProgress<1});
     U.buttons.at(-1).label=`Pilota l’incrociatore ${CRUISER_NAME} nel sistema`;
     U.button('system-zoom-in','+',mobile?w-154:w/2-66,h-77,34,30,()=>changeZoom(.86));U.button('system-zoom-out','−',mobile?w-112:w/2-26,h-77,34,30,()=>changeZoom(1/.86));
     if(!mobile)U.button('system-reset','CENTRA',w/2+14,h-77,80,30,()=>{stopFollow();S.yaw=0;S.pitch=.48;S.distance=34;},{small:true});
@@ -1435,11 +1435,11 @@ function orbitUI() {
     const bw = mobile ? (w - 60) / 3 : 0;
     U.button('surface', mobile?'SUPERFICIE':'SCENDI IN SUPERFICIE', mobile?18:35, h-88, mobile?bw:230,39,()=>descend(),{small:mobile,disabled:!!S.dive});
     // The flight over the whole planet (1.96.0): the ship comes in high over the base, with the pilot at the controls.
-    U.button('fly', mobile?'VOLA':'VOLA SUL PIANETA', mobile?w-18-104:35, mobile?h-372-46:h-134, mobile?104:230, mobile?36:39, flyFromOrbit, {small:mobile,disabled:!!S.dive}); U.buttons.at(-1).label='Vola sul pianeta con la nave, dalla quota della base';
+    U.button('fly', mobile?'FLY':'FLY OVER PLANET', mobile?w-18-104:35, mobile?h-372-46:h-134, mobile?104:230, mobile?36:39, flyFromOrbit, {small:mobile,disabled:!!S.dive}); U.buttons.at(-1).label='Vola sul pianeta con la nave, dalla quota della base';
     // The hangar (1.99.0): the ships of the explorer, one to choose.
-    U.button('hangar', mobile ? 'NAVE' : 'NAVE · ' + SHIP_NAME.toUpperCase(), mobile ? w - 18 - 104 - 8 - 104 : 273, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, toggleHangar, { small: mobile, active: !!S.hangar, disabled: !!S.dive }); U.buttons.at(-1).label = 'Hangar: scegli la nave dell’esploratore';
+    U.button('hangar', mobile ? 'SHIP' : 'SHIP · ' + SHIP_NAME, mobile ? w - 18 - 104 - 8 - 104 : 273, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, toggleHangar, { small: mobile, active: !!S.hangar, disabled: !!S.dive }); U.buttons.at(-1).label = 'Hangar: scegli la nave dell’esploratore';
     // The cruiser waiting at the port of this planet (1.102.0): the shuttle goes back up to it.
-    if (mothershipHere()) { U.button('mothership', mobile ? 'AIRONE' : 'RIENTRA ALL’AIRONE', mobile ? w - 18 - 3 * 104 - 16 : 511, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, returnToCruiser, { small: mobile, active: true, disabled: !!S.dive }); U.buttons.at(-1).label = `La nave risale all’${CRUISER_NAME}, al ${S.mothership.name}`; }
+    if (mothershipHere()) { U.button('mothership', mobile ? CRUISER_NAME : 'RETURN TO ' + CRUISER_NAME, mobile ? w - 18 - 3 * 104 - 16 : 511, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, returnToCruiser, { small: mobile, active: true, disabled: !!S.dive }); U.buttons.at(-1).label = `La nave risale al ${CRUISER_NAME}, al ${S.mothership.name}`; }
     U.button('back-system',mobile?'ALL’AREA':'TORNA ALL’AREA',mobile?30+bw:277,h-88,mobile?bw:220,39,()=>route('system',{system:S.system}),{small:mobile});
     U.button('physics', physicsOpen() ? (mobile ? 'CHIUDI' : 'CHIUDI LA SCHEDA') : 'DATI FISICI', mobile?42+2*bw:509,h-88,mobile?bw:200,39,toggle,{small:mobile,active:physicsOpen()});
 }
@@ -1447,7 +1447,7 @@ function orbitUI() {
  * leaves near the planet of the unit and flies through the open system on its impulse and cruise drives, with an
  * autopilot towards a target chosen among the star, the planets and the stations; near a planet with units it can
  * stop in orbit. */
-const CRUISER_NAME = 'Airone', CRUISE_PH = 222;
+const CRUISER_NAME = 'Viator', CRUISE_PH = 222;
 function startCruise() {
     const system = W.systems[S.system]; if (!system || W.cameraProgress < 1) return;
     if (S.follow) stopFollow();
@@ -1457,7 +1457,7 @@ function startCruise() {
     const out = Math.hypot(p[0], p[2]) > 1e-6 ? [p[0] / Math.hypot(p[0], p[2]), 0, p[2] / Math.hypot(p[0], p[2])] : [1, 0, 0], d = r * CRUISE.drop + .5;
     const start = [p[0] + out[0] * d, p[1] + .18, p[2] + out[2] * d], h = Math.atan2(-out[0], -out[2]) + .55;
     S.cruise = { C: newCruise(start, h), target: body.explorable ? 'pianeta:' + body.slot : null, auto: false, marks: [] };
-    say(`${CRUISER_NAME} ai tuoi comandi vicino a ${body.profile?.name || 'questo pianeta'}. Le distanze della mappa del sistema sono ridotte, così il volo dura secondi; CROCIERA serve per i tratti lunghi.`);
+    say(`Il ${CRUISER_NAME} è ai tuoi comandi vicino a ${body.profile?.name || 'questo pianeta'}. Le distanze della mappa del sistema sono ridotte, così il volo dura secondi; CRUISE serve per i tratti lunghi.`);
 }
 const targetKey = t => t.kind === 'stella' ? 'stella' : t.kind === 'pianeta' ? 'pianeta:' + t.slot : t.kind === 'porto' ? 'porto:' + t.port : 'stazione:' + t.station;
 const cruiseTarget = () => (W.cruiseTargets || []).find(t => targetKey(t) === S.cruise?.target) || null;
@@ -1474,17 +1474,17 @@ function cruiseTick() {
         boost: key('shift') || S.boostHeld != null, brake: key(' ') || S.brakeHeld != null
     };
     const T = cruiseTarget(), manual = Math.abs(input.turn) > .05 || Math.abs(input.climb) > .05 || input.boost || input.brake || key('w') || key('s');
-    if (CR.auto && (!T || manual)) { CR.auto = false; if (manual) say('Autopilota disinserito: la nave è tua.'); }
+    if (CR.auto && (!T || manual)) { CR.auto = false; if (manual) say('Autopilot disinserito: la nave è tua.'); }
     // Towards a port with a dock to follow, the autopilot flies to the point in front of its pier.
     const aim = T && CR.dockAfter && T.kind === 'porto' ? { ...T, position: W.portApproach(S, W.systems[S.system], T.port) || T.position, radius: .02 } : T;
-    if (CR.auto && T) { const a = autopilot(C, aim, W.cruiseTargets || []); input = a; if (a.arrived) { CR.auto = false; if (CR.dockAfter && (T.kind === 'stazione' || T.kind === 'porto')) { CR.dockAfter = false; if (T.kind === 'stazione' || dockable() === T) { beginDock(T); return; } } say(`${CRUISER_NAME} fermo vicino a ${T.name}.${T.kind === 'pianeta' && T.index != null ? ' IN ORBITA ti porta intorno al pianeta.' : T.kind === 'stazione' ? ' ATTRACCA lo porta di fianco alla stazione.' : T.kind === 'porto' ? ' ATTRACCA lo porta al molo, davanti al porto.' : ''}`); } }
+    if (CR.auto && T) { const a = autopilot(C, aim, W.cruiseTargets || []); input = a; if (a.arrived) { CR.auto = false; if (CR.dockAfter && (T.kind === 'stazione' || T.kind === 'porto')) { CR.dockAfter = false; if (T.kind === 'stazione' || dockable() === T) { beginDock(T); return; } } say(`Il ${CRUISER_NAME} è fermo vicino a ${T.name}.${T.kind === 'pianeta' && T.index != null ? ' ORBIT ti porta intorno al pianeta.' : T.kind === 'stazione' ? ' DOCK lo porta di fianco alla stazione.' : T.kind === 'porto' ? ' DOCK lo porta al molo, davanti al porto.' : ''}`); } }
     if (!CR.auto) CR.dockAfter = false;
     if (CR.wantCruise !== undefined) { input.cruise = CR.wantCruise; CR.wantCruise = undefined; }
     const ev = stepCruise(C, input, dt, W.cruiseTargets || []);
-    if (ev.includes('carica')) say(`Motore di crociera in carica: ${CRUISE.charge} secondi.`);
-    if (ev.includes('crociera')) say('Crociera: la nave corre e vira lenta; si torna all’impulso vicino a pianeti, stazioni e stella.');
-    if (ev.includes('uscita')) say(`Fuori dalla crociera vicino a ${C.near?.name || 'un corpo del sistema'}.`);
-    if (ev.includes('vicino') && !CR.auto) say(`Troppo vicino a ${C.near?.name || 'un corpo del sistema'} per la crociera: allontanati un poco.`);
+    if (ev.includes('carica')) say(`Cruise in carica: ${CRUISE.charge} secondi.`);
+    if (ev.includes('crociera')) say('Cruise: la nave corre e vira lenta; vicino a pianeti, stazioni e stella torna all’Impulse.');
+    if (ev.includes('uscita')) say(`Fuori dal Cruise vicino a ${C.near?.name || 'un corpo del sistema'}.`);
+    if (ev.includes('vicino') && !CR.auto) say(`Troppo vicino a ${C.near?.name || 'un corpo del sistema'} per il Cruise: allontanati un poco.`);
 }
 /** CROCIERA, C: the cruise drive on, or off. */
 function toggleCruiseDrive() { const CR = S.cruise; if (CR) CR.wantCruise = CR.C.drive === 'impulso'; }
@@ -1494,8 +1494,8 @@ function nextTarget() {
     const p = CR.C.p, sorted = [...list].sort((a, b) => Math.hypot(...a.position.map((v, i) => v - p[i])) - Math.hypot(...b.position.map((v, i) => v - p[i])));
     const k = sorted.findIndex(t => targetKey(t) === CR.target); CR.target = targetKey(sorted[(k + 1) % sorted.length]); CR.auto = false;
 }
-/** AUTOPILOTA, G: towards the target, and off again. */
-function toggleAutopilot() { const CR = S.cruise; if (!CR) return; if (!cruiseTarget()) { say('Scegli prima un bersaglio con BERSAGLIO o toccandolo nella vista.'); return; } CR.auto = !CR.auto; if (CR.auto) say(`Autopilota verso ${cruiseTarget().name}.`); }
+/** AUTOPILOT, G: towards the target, and off again. */
+function toggleAutopilot() { const CR = S.cruise; if (!CR) return; if (!cruiseTarget()) { say('Scegli prima un target con TARGET o toccandolo nella vista.'); return; } CR.auto = !CR.auto; if (CR.auto) say(`Autopilot verso ${cruiseTarget().name}.`); }
 /** The planet with units the cruiser is stopped near, if any: within twice the drop distance, slow. */
 function orbitNear() { const CR = S.cruise; if (!CR) return null; const n = nearest((W.cruiseTargets || []).filter(t => t.kind === 'pianeta' && t.index != null), CR.C.p); return n && n.radii < CRUISE.drop * 2 && CR.C.speed < .4 ? n.body : null; }
 /** IN ORBITA, O: the cruiser stops round the planet and the view goes to its orbit, without a cut (1.98.0). */
@@ -1522,17 +1522,17 @@ function dockable() {
 function beginDock(t) {
     const CR = S.cruise, site = t && targetSite(t); if (!CR || !site) return;
     CR.dock = { ...startDock(CR.C, site), station: t.station, port: t.port, index: t.index, name: t.name }; CR.target = targetKey(t); CR.auto = false; CR.dockAfter = false; S.dockInfo = t.kind !== 'porto';
-    say(t.kind === 'porto' ? `Attracco al ${t.name}: l’${CRUISER_NAME} si mette di traverso in testa al molo e il tubo d’attracco lo aggancia.` : `Attracco a ${t.name}: l’${CRUISER_NAME} si porta di fianco alla stazione e il tubo d’attracco lo aggancia.`);
+    say(t.kind === 'porto' ? `Attracco al ${t.name}: il ${CRUISER_NAME} si mette di traverso in testa al molo e il tubo d’attracco lo aggancia.` : `Attracco a ${t.name}: il ${CRUISER_NAME} si porta di fianco alla stazione e il tubo d’attracco lo aggancia.`);
 }
 function attracca() {
     const CR = S.cruise; if (!CR) return;
     if (CR.dock) { if (CR.dock.phase === 'attraccato' || CR.dock.phase === 'aggancio') leaveDock(); return; }
     const t = dockable(); if (t) { beginDock(t); return; }
     const T = cruiseTarget();
-    if (dockKind(T)) { CR.auto = true; CR.dockAfter = true; say(T.kind === 'porto' ? `Autopilota verso il molo del ${T.name}, poi l’attracco.` : `Autopilota verso ${T.name}, poi l’attracco.`); }
-    else say('Scegli una stazione o un porto come bersaglio, con BERSAGLIO o toccandone il segno: l’Airone ci arriva e attracca.');
+    if (dockKind(T)) { CR.auto = true; CR.dockAfter = true; say(T.kind === 'porto' ? `Autopilot verso il molo del ${T.name}, poi l’attracco.` : `Autopilot verso ${T.name}, poi l’attracco.`); }
+    else say('Scegli una stazione o un porto come target, con TARGET o toccandone il segno: il Viator ci arriva e attracca.');
 }
-function leaveDock() { const CR = S.cruise; if (!CR?.dock) return; undock(CR.dock); say(`Sgancio da ${CR.dock.name}: il tubo rientra e l’${CRUISER_NAME} si allontana di fianco.`); }
+function leaveDock() { const CR = S.cruise; if (!CR?.dock) return; undock(CR.dock); say(`Sgancio da ${CR.dock.name}: il tubo rientra e il ${CRUISER_NAME} si allontana di fianco.`); }
 /** One step of a dock; a command of flight before the contact gives the ship back to the pilot. */
 function dockTick(CR, dt, key, steer) {
     const D = CR.dock, site = siteOf(D); if (!site) { CR.dock = null; return; }
@@ -1540,13 +1540,13 @@ function dockTick(CR, dt, key, steer) {
     if (manual && (D.phase === 'avvicinamento' || D.phase === 'accosto')) { CR.dock = null; say('Attracco interrotto: la nave è tua.'); return; }
     const ev = stepDock(D, CR.C, dt, site);
     if (ev.includes('attraccato')) recordDock(D);
-    if (ev.includes('libero')) { CR.dock = null; S.dockInfo = false; say(`L’${CRUISER_NAME} è libero: la nave è di nuovo tua.`); }
+    if (ev.includes('libero')) { CR.dock = null; S.dockInfo = false; say(`Il ${CRUISER_NAME} è libero: la nave è di nuovo tua.`); }
 }
 /** The stations where the cruiser has docked, in the diary: the first dock at each is announced. */
 function recordDock(D) {
     if (D.port != null) {
         const ports = store.data.porti, first = !ports.includes(D.index); if (first) { ports.push(D.index); store.save(); }
-        say(first ? `Attraccato al ${D.name}: il porto entra nel registro degli attracchi del taccuino. NAVETTA porta sul pianeta la nave ${currentShip().name}.` : `Attraccato al ${D.name}. NAVETTA porta sul pianeta la nave ${currentShip().name}.`); return;
+        say(first ? `Attraccato al ${D.name}: il porto entra nel registro degli attracchi del taccuino. SHUTTLE porta sul pianeta la nave ${currentShip().name}.` : `Attraccato al ${D.name}. SHUTTLE porta sul pianeta la nave ${currentShip().name}.`); return;
     }
     const id = W.craft?.list?.[D.station]?.entry?.id, list = store.data.attracchi; if (!id) return;
     const first = !list.includes(id); if (first) { list.push(id); store.save(); }
@@ -1558,14 +1558,14 @@ function recordDock(D) {
 function launchShuttle() {
     const CR = S.cruise, D = CR?.dock; if (!D || D.port == null || D.phase !== 'attraccato' || CR.shuttle) return;
     const ship = currentShip(); CR.shuttle = { mode: 'discesa', u: 0, key: ship.key, slot: D.port, index: D.index }; S.dockInfo = false;
-    say(`La nave ${ship.name} esce dalla baia dell’${CRUISER_NAME} e scende verso il pianeta.`);
+    say(`La nave ${ship.name} esce dalla baia del ${CRUISER_NAME} e scende verso il pianeta.`);
 }
 function shuttleTick(CR, dt) {
     const sh = CR.shuttle; sh.u += (sh.mode === 'discesa' ? 1 : -1) * dt / SHUTTLE.seconds;
     if (sh.mode === 'discesa' && sh.u >= 1) {
         S.mothership = { system: S.system, port: sh.slot, index: sh.index, name: CR.dock.name, ship: sh.key };
         crossfade(); S.cruise = null; S.steer = null; selectIndex(sh.index); flyNow();
-    } else if (sh.mode === 'risalita' && sh.u <= 0) { CR.shuttle = null; S.mothership = null; say(`La nave ${shipOf(sh.key).name} è di nuovo nella baia dell’${CRUISER_NAME}, attraccato al ${CR.dock.name}.`); }
+    } else if (sh.mode === 'risalita' && sh.u <= 0) { CR.shuttle = null; S.mothership = null; say(`La nave ${shipOf(sh.key).name} è di nuovo nella baia del ${CRUISER_NAME}, attraccato al ${CR.dock.name}.`); }
 }
 /** The next ship of the hangar for the shuttle. */
 function nextShuttle() { const k = SHIPS.findIndex(x => x.key === currentShip().key); useShip(SHIPS[(k + 1) % SHIPS.length].key); }
@@ -1580,7 +1580,7 @@ function resumeAtPort() {
     const C = newCruise(site.position, 0), D = { ...startDock(C, site), station: undefined, port: M.port, index: M.index, name: M.name };
     Object.assign(D, { phase: 'attraccato', t: 0, tube: 1 }); stepDock(D, C, 0, site);
     S.cruise = { C, target: null, auto: false, marks: [], dock: D, shuttle: { mode: 'risalita', u: 1, key: M.ship, slot: M.port, index: M.index } };
-    say(`La nave ${shipOf(M.ship).name} risale dal pianeta verso la baia dell’${CRUISER_NAME}, al ${M.name}.`);
+    say(`La nave ${shipOf(M.ship).name} risale dal pianeta verso la baia del ${CRUISER_NAME}, al ${M.name}.`);
 }
 
 /** The view of the cruiser: marks on the star, the planets and the stations in view (the target ringed, with an
@@ -1590,7 +1590,7 @@ function cruiseUI(mobile, system, tint) {
     // The title stays legible over a bright star or planet.
     titleShade(); titleFade();
     if (moored()) { dockUI(mobile, tint, D); return; }
-    title(levelTrail(selected(), [['INCROCIATORE', null]]), `${CRUISER_NAME} nel sistema ${system.name}`, mobile ? '' : 'Trascina sulla vista per virare e salire; Esc torna alla vista del sistema.');
+    title(levelTrail(selected(), [['CRUISER', null]]), `${CRUISER_NAME} nel sistema ${system.name}`, mobile ? '' : 'Trascina sulla vista per virare e salire; Esc torna alla vista del sistema.');
     const dist = t => Math.hypot(...t.position.map((v, i) => v - K.p[i]));
     const shown = [...list].sort((a, b) => dist(a) - dist(b)).slice(0, mobile ? 5 : 9), labels = []; if (G) { if (shown.includes(G)) shown.splice(shown.indexOf(G), 1); shown.unshift(G); }
     for (const t of shown) {
@@ -1606,43 +1606,43 @@ function cruiseUI(mobile, system, tint) {
         if ((on || !mobile) && (on || free)) { labels.push(box); R.roundRect(box[0], box[1], tw, 20, 10, color(T.bg, .78)); U.text(label, xy[0] - tw / 2 + 7, xy[1] + r + 7, 'micro', on ? C.pale : C.muted); }
         CR.marks.push({ x: xy[0], y: xy[1], r: Math.max(22, r + 8), key: targetKey(t) });
     }
-    const drive = D ? (D.phase === 'partenza' ? 'sgancio, uscita di fianco' : D.phase === 'accosto' ? 'attracco, accosto di fianco' : 'attracco, avvicinamento') : K.drive === 'crociera' ? 'crociera' : K.drive === 'carica' ? `crociera in carica, ${num(Math.max(0, CRUISE.charge - K.charge), 1)} s` : K.boost ? 'impulso con postbruciatore' : 'impulso', near = orbitNear();
-    const speed = `Velocità ${num(K.speed, 2)} unità/s · manetta ${Math.round(K.throttle * 100)} %${CR.auto ? ' · autopilota' : ''}`;
-    const aim = G ? `Bersaglio: ${G.name}, ${G.kind}, a ${num(dist(G), 1)} unità · ${K.speed > .02 ? 'arrivo in circa ' + Math.round(dist(G) / Math.max(K.speed, .02)) + ' s' : 'fermo'}` : 'Nessun bersaglio: BERSAGLIO sceglie il più vicino, o tocca un segno nella vista.';
+    const drive = D ? (D.phase === 'partenza' ? 'undocking' : D.phase === 'accosto' ? 'docking, alongside' : 'docking, approach') : K.drive === 'crociera' ? 'cruise' : K.drive === 'carica' ? `cruise charging, ${num(Math.max(0, CRUISE.charge - K.charge), 1)} s` : K.boost ? 'impulse + afterburner' : 'impulse', near = orbitNear();
+    const speed = `Velocità ${num(K.speed, 2)} unità/s · motore ${Math.round(K.throttle * 100)} %${CR.auto ? ' · autopilot' : ''}`;
+    const aim = G ? `Target: ${G.name}, ${G.kind}, a ${num(dist(G), 1)} unità · ${K.speed > .02 ? 'arrivo in circa ' + Math.round(dist(G) / Math.max(K.speed, .02)) + ' s' : 'fermo'}` : 'Nessun target: TARGET sceglie il più vicino, o tocca un segno nella vista.';
     const tune = d => () => { K.throttle = Math.max(0, Math.min(1, Math.round((K.throttle + d) * 4) / 4)); };
     const B = (id, label, x, y, bw, bh, act, hint, o = {}) => { U.button(id, label, x, y, bw, bh, act, { small: true, ...o }); U.buttons.at(-1).label = hint; };
     // The fourth command (1.101.0): ATTRACCA when the target is a station, or a station is within reach and the
     // target is not a planet; else IN ORBITA near a planet with units; else ATTRACCA, waiting for a station.
     const dk = dockable(), orbit = near && !dockKind(G) && !(dk && G?.kind !== 'pianeta'), fourth = (label, x, y, bw) => orbit ? B('cruise-orbit', label[0], x, y, bw, 34, cruiseToOrbit, `Entra nell’orbita di ${near.name}`, { active: true })
-        : B('cruise-dock', label[1], x, y, bw, 34, attracca, dk ? `Attracca a ${dk.name}` : dockKind(G) ? `Vola a ${G.name} e attracca` : 'Scegli prima una stazione o un porto come bersaglio', { active: !!dk, disabled: !!D || !dk && !dockKind(G) });
+        : B('cruise-dock', label[1], x, y, bw, 34, attracca, dk ? `Attracca a ${dk.name}` : dockKind(G) ? `Vola a ${G.name} e attracca` : 'Scegli prima una stazione o un porto come target', { active: !!dk, disabled: !!D || !dk && !dockKind(G) });
     if (!mobile) {
         const x = 35, hw = Math.min(560, w - 35 - 24), y = h - 60 - CRUISE_PH;
         U.panel(x, y, hw, CRUISE_PH, tint, .86); U.tag(`${CRUISER_NAME} · ${drive}`, x + 18, y + 14, C.lime);
-        B('cruise-exit', 'ESCI', x + hw - 16 - 64, y + 8, 64, 26, stopCruise, 'Torna alla vista del sistema');
-        [speed, aim, 'Trascina o A D e frecce per virare · W e S manetta · Maiuscolo postbruciatore · Spazio freno · C crociera · T bersaglio · G autopilota · O orbita · P attracca · Esc esci'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, i === 2 ? 2 : 1));
+        B('cruise-exit', 'EXIT', x + hw - 16 - 64, y + 8, 64, 26, stopCruise, 'Torna alla vista del sistema');
+        [speed, aim, 'Trascina o A D e frecce per virare · W S motore · Maiuscolo afterburner · Spazio brake · C cruise · T target · G autopilot · O orbit · P dock · N shuttle · Esc exit'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, i === 2 ? 2 : 1));
         const bx = x + 18, by = y + 122, bw = hw - 36; R.rect(bx, by, bw, 5, color(T.ink, .25)); R.rect(bx, by, bw * Math.min(1, K.speed / CRUISE.cruise), 5, K.drive === 'impulso' ? C.lime : C.cyan);
         const c4 = (hw - 32 - 18) / 4, at = i => x + 16 + i * (c4 + 6), r1 = y + 134, r2 = y + 176;
-        B('cruise-drive', 'CROCIERA', at(0), r1, c4, 34, toggleCruiseDrive, 'Motore di crociera per i tratti lunghi', { active: K.drive !== 'impulso', disabled: !!D });
-        B('cruise-auto', 'AUTOPILOTA', at(1), r1, c4, 34, toggleAutopilot, 'Autopilota verso il bersaglio', { active: CR.auto, disabled: !G || !!D });
-        B('cruise-target', 'BERSAGLIO', at(2), r1, c4, 34, nextTarget, 'Il bersaglio seguente, dal più vicino', { disabled: !!D });
-        fourth(['IN ORBITA', 'ATTRACCA'], at(3), r1, c4);
-        B('cruise-slow', 'MANETTA −', at(0), r2, c4, 34, tune(-.25), 'Riduci la manetta di un quarto');
-        B('cruise-fast', 'MANETTA +', at(1), r2, c4, 34, tune(.25), 'Aumenta la manetta di un quarto');
-        B('fly-boost', 'POSTBRUCIATORE', at(2), r2, c4, 34, () => {}, 'Tieni premuto per il postbruciatore', { active: S.boostHeld != null || K.boost });
-        B('fly-brake', 'FRENO', at(3), r2, c4, 34, () => {}, 'Tieni premuto per frenare', { active: S.brakeHeld != null });
+        B('cruise-drive', 'CRUISE', at(0), r1, c4, 34, toggleCruiseDrive, 'Cruise per i tratti lunghi', { active: K.drive !== 'impulso', disabled: !!D });
+        B('cruise-auto', 'AUTOPILOT', at(1), r1, c4, 34, toggleAutopilot, 'Autopilot verso il target', { active: CR.auto, disabled: !G || !!D });
+        B('cruise-target', 'TARGET', at(2), r1, c4, 34, nextTarget, 'Il target seguente, dal più vicino', { disabled: !!D });
+        fourth(['ORBIT', 'DOCK'], at(3), r1, c4);
+        B('cruise-slow', 'MOTORE −', at(0), r2, c4, 34, tune(-.25), 'Riduci il motore di un quarto');
+        B('cruise-fast', 'MOTORE +', at(1), r2, c4, 34, tune(.25), 'Aumenta il motore di un quarto');
+        B('fly-boost', 'AFTERBURNER', at(2), r2, c4, 34, () => {}, 'Tieni premuto per l’afterburner', { active: S.boostHeld != null || K.boost });
+        B('fly-brake', 'BRAKE', at(3), r2, c4, 34, () => {}, 'Tieni premuto per frenare', { active: S.brakeHeld != null });
     } else {
-        const y = 196; U.panel(18, y, w - 36, 74, tint, .84); U.tag(`${CRUISER_NAME} · ${drive.replace('impulso con postbruciatore', 'postbruciatore').replace(', uscita di fianco', '').replace('attracco, ', '')}`, 36, y + 14, C.lime);
-        B('cruise-exit', 'ESCI', w - 18 - 12 - 58, y + 8, 58, 24, stopCruise, 'Torna alla vista del sistema');
-        wrapClipText(speed, 36, y + 32, w - 72, 'micro', C.pale, 1); wrapClipText(G ? `${G.name} · ${num(dist(G), 1)} unità` : 'Nessun bersaglio', 36, y + 51, w - 72, 'micro', C.muted, 1);
+        const y = 196; U.panel(18, y, w - 36, 74, tint, .84); U.tag(`${CRUISER_NAME} · ${drive.replace('impulse + afterburner', 'afterburner').replace('docking, ', '')}`, 36, y + 14, C.lime);
+        B('cruise-exit', 'EXIT', w - 18 - 12 - 58, y + 8, 58, 24, stopCruise, 'Torna alla vista del sistema');
+        wrapClipText(speed, 36, y + 32, w - 72, 'micro', C.pale, 1); wrapClipText(G ? `${G.name} · ${num(dist(G), 1)} unità` : 'Nessun target', 36, y + 51, w - 72, 'micro', C.muted, 1);
         const sw = (w - 36 - 12) / 4;
-        B('cruise-drive', 'CROCIERA', 18, y + 80, sw, 34, toggleCruiseDrive, 'Motore di crociera per i tratti lunghi', { active: K.drive !== 'impulso', disabled: !!D });
-        B('cruise-auto', 'AUTO', 22 + sw, y + 80, sw, 34, toggleAutopilot, 'Autopilota verso il bersaglio', { active: CR.auto, disabled: !G || !!D });
-        B('cruise-target', 'BERSAGLIO', 26 + 2 * sw, y + 80, sw, 34, nextTarget, 'Il bersaglio seguente, dal più vicino', { disabled: !!D });
-        fourth(['ORBITA', 'ATTRACCA'], 30 + 3 * sw, y + 80, sw);
+        B('cruise-drive', 'CRUISE', 18, y + 80, sw, 34, toggleCruiseDrive, 'Cruise per i tratti lunghi', { active: K.drive !== 'impulso', disabled: !!D });
+        B('cruise-auto', 'AUTO', 22 + sw, y + 80, sw, 34, toggleAutopilot, 'Autopilot verso il target', { active: CR.auto, disabled: !G || !!D });
+        B('cruise-target', 'TARGET', 26 + 2 * sw, y + 80, sw, 34, nextTarget, 'Il target seguente, dal più vicino', { disabled: !!D });
+        fourth(['ORBIT', 'DOCK'], 30 + 3 * sw, y + 80, sw);
         const bx = w - 134, sy = h - 130, ry = sy - 50, ty = ry - 44;
-        B('cruise-slow', '−', bx, ty, 56, 36, tune(-.25), 'Riduci la manetta di un quarto'); B('cruise-fast', '+', bx + 60, ty, 56, 36, tune(.25), 'Aumenta la manetta di un quarto');
-        B('fly-boost', 'POSTBRUC.', bx, ry, 116, 44, () => {}, 'Tieni premuto per il postbruciatore', { active: S.boostHeld != null || K.boost, small: false });
-        B('fly-brake', 'FRENO', bx, sy, 116, 36, () => {}, 'Tieni premuto per frenare', { active: S.brakeHeld != null });
+        B('cruise-slow', '−', bx, ty, 56, 36, tune(-.25), 'Riduci il motore di un quarto'); B('cruise-fast', '+', bx + 60, ty, 56, 36, tune(.25), 'Aumenta il motore di un quarto');
+        B('fly-boost', 'AFTERBURNER', bx, ry, 116, 44, () => {}, 'Tieni premuto per l’afterburner', { active: S.boostHeld != null || K.boost, small: false });
+        B('fly-brake', 'BRAKE', bx, sy, 116, 36, () => {}, 'Tieni premuto per frenare', { active: S.brakeHeld != null });
         R.rect(bx, ty - 12, 116, 5, color(T.ink, .25)); R.rect(bx, ty - 12, 116 * K.throttle, 5, K.boost ? C.amber : C.lime);
     }
     const z = stickZone();
@@ -1655,12 +1655,12 @@ const moored = () => ['aggancio', 'attraccato', 'sgancio'].includes(S.cruise?.do
 function dockUI(mobile, tint, D) {
     if (D.port != null) { portDockUI(mobile, tint, D); return; }
     const w = R.w, h = R.h, CR = S.cruise, item = W.craft?.list?.[D.station], e = item ? CRAFT_BY_ID.get(item.entry.id) || item.entry : null, life = W.craft?.life?.stations?.[D.station];
-    const state = D.phase === 'attraccato' ? 'attraccato' : D.phase === 'aggancio' ? 'aggancio del tubo' : 'sgancio del tubo', report = life ? stationReport(life) : [], n = store.data.attracchi.length;
-    title(levelTrail(selected(), [['INCROCIATORE', null], ['ATTRACCO', null]]), `${CRUISER_NAME} attraccato a ${D.name}`, mobile ? '' : 'La camera gira intorno alla stazione; SGANCIA o Esc per ripartire.');
+    const state = D.phase === 'attraccato' ? 'docked' : D.phase === 'aggancio' ? 'clamping' : 'releasing', report = life ? stationReport(life) : [], n = store.data.attracchi.length;
+    title(levelTrail(selected(), [['CRUISER', null], ['DOCK', null]]), `${CRUISER_NAME} attraccato a ${D.name}`, mobile ? '' : 'La camera gira intorno alla stazione; UNDOCK o Esc per ripartire.');
     const B = (id, label, x, y, bw, bh, act, hint, o = {}) => { U.button(id, label, x, y, bw, bh, act, { small: true, ...o }); U.buttons.at(-1).label = hint; };
     const info = S.dockInfo && D.phase === 'attraccato', drill = e && chainable(e), register = `Registro degli attracchi del taccuino: ${n} ${n === 1 ? 'stazione' : 'stazioni'}.`;
-    const cmds = [['dock-leave', 'SGANCIA', leaveDock, 'Il tubo rientra e la nave si allontana di fianco', { active: true, disabled: D.phase === 'sgancio' }],
-        ['dock-info', 'SCHEDA', () => { S.dockInfo = !S.dockInfo; }, 'Il pannello di quello che succede nella stazione', { active: info, disabled: D.phase !== 'attraccato' }],
+    const cmds = [['dock-leave', 'UNDOCK', leaveDock, 'Il tubo rientra e la nave si allontana di fianco', { active: true, disabled: D.phase === 'sgancio' }],
+        ['dock-info', 'INFO', () => { S.dockInfo = !S.dockInfo; }, 'Il pannello di quello che succede nella stazione', { active: info, disabled: D.phase !== 'attraccato' }],
         drill ? ['dock-drill', 'ESERCIZI', () => { openCraft(e.id); S.craftModel = e.id; openStationDrill(e); }, 'Esercizi sulla ricetta di ' + e.name, {}] : e ? ['dock-catalog', 'CATALOGO', () => openCraft(e.id), 'Apri ' + e.name + ' nel catalogo 3D', {}] : null].filter(Boolean);
     if (!mobile) {
         const x = 35, hw = Math.min(560, w - 35 - 24 - (info ? 337 : 0)), ph = 182, y = h - 60 - ph;
@@ -1682,15 +1682,15 @@ function dockUI(mobile, tint, D) {
 function portDockUI(mobile, tint, D) {
     const w = R.w, h = R.h, CR = S.cruise, sh = CR.shuttle, ship = currentShip(), system = W.systems[S.system], port = system && W.portsFor(system).find(p => p.slot === D.port);
     const unit = data.modules.find(u => u.planetIndex === D.index), ships = port ? portTraffic(port, S.time) : [], moored = ships.filter(v => v.phase === 'ormeggio').length, planet = ships.filter(v => v.kind === 'navetta' && v.moving).length, moving = ships.filter(v => v.moving && v.kind !== 'navetta').length;
-    const state = sh ? (sh.mode === 'discesa' ? 'navetta in discesa' : 'navetta in risalita') : D.phase === 'attraccato' ? 'attraccato' : D.phase === 'aggancio' ? 'aggancio del tubo' : 'sgancio del tubo', n = store.data.attracchi.length + store.data.porti.length;
-    title(levelTrail(selected(), [['INCROCIATORE', null], ['PORTO', null]]), `${CRUISER_NAME} al ${D.name}`, mobile ? '' : sh ? 'La camera segue la navetta.' : 'NAVETTA porta la nave dell’hangar sul pianeta; SGANCIA o Esc per ripartire.');
+    const state = sh ? (sh.mode === 'discesa' ? 'shuttle descending' : 'shuttle ascending') : D.phase === 'attraccato' ? 'docked' : D.phase === 'aggancio' ? 'clamping' : 'releasing', n = store.data.attracchi.length + store.data.porti.length;
+    title(levelTrail(selected(), [['CRUISER', null], ['PORT', null]]), `${CRUISER_NAME} al ${D.name}`, mobile ? '' : sh ? 'La camera segue lo shuttle.' : 'SHUTTLE porta la nave dell’hangar sul pianeta; UNDOCK o Esc per ripartire.');
     const B = (id, label, x, y, bw, bh, act, hint, o = {}) => { U.button(id, label, x, y, bw, bh, act, { small: true, ...o }); U.buttons.at(-1).label = hint; };
     const ready = D.phase === 'attraccato' && !sh, info = S.dockInfo && ready;
-    const lines = [`Sopra il polo nord del pianeta dell’unità ${D.index + 1}${unit ? ', ' + unit.title : ''}`, `${moored} navi all’ormeggio · ${moving} in arrivo o in partenza · ${planet} ${planet === 1 ? 'navetta' : 'navette'} verso il pianeta`, `Navetta: la nave ${ship.name} · registro degli attracchi del taccuino: ${n}`];
-    const cmds = [['dock-leave', 'SGANCIA', leaveDock, 'Il tubo rientra e la nave si allontana di fianco', { active: ready, disabled: !ready && D.phase !== 'aggancio' }],
-        ['dock-shuttle', 'NAVETTA', launchShuttle, `La nave ${ship.name} scende sul pianeta dalla baia dell’${CRUISER_NAME}`, { active: ready, disabled: !ready }],
-        ['dock-ship', mobile ? 'NAVE' : 'NAVE · ' + ship.name.toUpperCase(), nextShuttle, 'La nave seguente dell’hangar per la navetta', { disabled: !ready }],
-        ['dock-info', 'SCHEDA', () => { S.dockInfo = !S.dockInfo; }, 'La scheda del porto', { active: info, disabled: !ready }]];
+    const lines = [`Sopra il polo nord del pianeta dell’unità ${D.index + 1}${unit ? ', ' + unit.title : ''}`, `${moored} navi all’ormeggio · ${moving} in arrivo o in partenza · ${planet} ${planet === 1 ? 'navetta' : 'navette'} verso il pianeta`, `Shuttle: ${ship.name} · registro degli attracchi del taccuino: ${n}`];
+    const cmds = [['dock-leave', 'UNDOCK', leaveDock, 'Il tubo rientra e la nave si allontana di fianco', { active: ready, disabled: !ready && D.phase !== 'aggancio' }],
+        ['dock-shuttle', 'SHUTTLE', launchShuttle, `La nave ${ship.name} scende sul pianeta dalla baia del ${CRUISER_NAME}`, { active: ready, disabled: !ready }],
+        ['dock-ship', mobile ? 'SHIP' : 'SHIP · ' + ship.name, nextShuttle, 'La nave seguente dell’hangar per lo shuttle', { disabled: !ready }],
+        ['dock-info', 'INFO', () => { S.dockInfo = !S.dockInfo; }, 'La scheda del porto', { active: info, disabled: !ready }]];
     if (!mobile) {
         const x = 35, hw = Math.min(560, w - 35 - 24 - (info ? 337 : 0)), ph = 182, y = h - 60 - ph;
         U.panel(x, y, hw, ph, tint, .86); U.tag(`${CRUISER_NAME} · ${state}`, x + 18, y + 14, C.lime);
@@ -1699,7 +1699,7 @@ function portDockUI(mobile, tint, D) {
         cmds.forEach(([id, label, act, hint, o], i) => B(id, label, x + 16 + i * (cw + 6), y + ph - 50, cw, 36, act, hint, o));
     } else {
         const y = 196; U.panel(18, y, w - 36, 74, tint, .84); U.tag(`${CRUISER_NAME} · ${state}`, 36, y + 14, C.lime);
-        wrapClipText(`${moored} all’ormeggio · ${moving} in transito · ${planet} verso il pianeta`, 36, y + 32, w - 72, 'micro', C.pale, 1); wrapClipText(`Navetta: la nave ${ship.name}`, 36, y + 51, w - 72, 'micro', C.muted, 1);
+        wrapClipText(`${moored} all’ormeggio · ${moving} in transito · ${planet} verso il pianeta`, 36, y + 32, w - 72, 'micro', C.pale, 1); wrapClipText(`Shuttle: ${ship.name}`, 36, y + 51, w - 72, 'micro', C.muted, 1);
         const cw = (w - 36 - 4 * (cmds.length - 1)) / cmds.length;
         cmds.forEach(([id, label, act, hint, o], i) => B(id, label, 18 + i * (cw + 4), y + 80, cw, 34, act, hint, o));
     }
@@ -1708,10 +1708,10 @@ function portDockUI(mobile, tint, D) {
 /** The card of a polar port: its numbers and why it stands over the pole. */
 function portCard(mobile, tint, D, port, unit, moored) {
     const w = R.w, h = R.h, pw = mobile ? w - 36 : 320, px = mobile ? 18 : w - 24 - pw, py = mobile ? 320 : 110, ph = mobile ? h - 320 - 40 : h - 110 - 60;
-    U.panel(px, py, pw, ph, tint, .92); U.tag('Porto polare', px + 18, py + 19, tint);
+    U.panel(px, py, pw, ph, tint, .92); U.tag('Portus Polaris', px + 18, py + 19, tint);
     U.button('port-close', 'CHIUDI', px + pw - 16 - 78, py + 11, 78, 28, () => { S.dockInfo = false; }, { small: true }); U.buttons.at(-1).label = 'Chiudi la scheda del porto';
     let y = py + 50; U.text(fit(D.name, pw - 36, 'sub'), px + 18, y, 'sub', C.pale); y += 34;
-    for (const [l, v] of [['Pianeta', unit ? `Unità ${D.index + 1}, ${unit.title}` : `Unità ${D.index + 1}`], ['Altezza sul centro', `${num(port.height, 1)} unità, ${num(port.height / port.planetRadius, 1)} raggi`], ['Ormeggi', `10 e il molo dell’${CRUISER_NAME}`], ['All’ormeggio', `${moored} ${moored === 1 ? 'nave' : 'navi'}`]]) {
+    for (const [l, v] of [['Pianeta', unit ? `Unità ${D.index + 1}, ${unit.title}` : `Unità ${D.index + 1}`], ['Altezza sul centro', `${num(port.height, 1)} unità, ${num(port.height / port.planetRadius, 1)} raggi`], ['Ormeggi', `10 e il molo del ${CRUISER_NAME}`], ['All’ormeggio', `${moored} ${moored === 1 ? 'nave' : 'navi'}`]]) {
         U.text(l, px + 18, y, 'micro', C.muted); wrapClipText(v, px + 18 + (pw - 36) * .42, y, (pw - 36) * .58, 'micro', C.pale, 2); y += 34;
     }
     U.tag('Perché sopra il polo', px + 18, y + 6, C.lime); y += 32;
@@ -1738,12 +1738,12 @@ function hangarPanel(m, mobile) {
     wrapClipText(ship.text, px + 20, y, pw - 40, 'micro', C.pale, lines); y += lines * 18 + 10;
     // How it would fly on this planet: the model of the planet times the handling of the ship.
     const M = modelOf(S.selected, ship), km = (scanReach(1000, ship.handling.scan) / 1000).toFixed(1).replace('.', ',');
-    const rows = [['Velocità massima', `${Math.round(M.top)} m/s`], ['Postbruciatore', `${Math.round(M.boost)} m/s`], ['Virate', `${num(M.yaw, 2)} rad/s`], ['Motori di sostegno', `${Math.round(M.hover)} m/s`], ['Scanner da 1 km di quota', `${km} km`]];
+    const rows = [['Velocità massima', `${Math.round(M.top)} m/s`], ['Afterburner', `${Math.round(M.boost)} m/s`], ['Virate', `${num(M.yaw, 2)} rad/s`], ['Motori di sostegno', `${Math.round(M.hover)} m/s`], ['Scanner da 1 km di quota', `${km} km`]];
     if (!mobile) { U.text('Su questo pianeta', px + 20, y, 'micro', C.amber); y += 22; }
     const shown = mobile ? rows.filter((_, k) => k !== 1 && k !== 3) : rows, room = py + ph - (mobile ? 50 : 56) - y, n = Math.max(0, Math.min(shown.length, Math.floor(room / 20)));
     shown.slice(0, n).forEach(([a, b], k) => { U.text(a, px + 20, y + k * 20, 'micro', C.muted); U.text(b, px + pw - 20, y + k * 20, 'micro', C.pale, { align: 'right' }); });
     const cw = (pw - 40 - 8) / 2, by = py + ph - (mobile ? 44 : 50);
-    U.button('hangar-use', inUse ? 'IN USO ✓' : 'USA QUESTA NAVE', px + 20, by, cw, 36, () => useShip(ship.key), { small: mobile, active: !inUse, disabled: inUse || !!S.flight }); U.buttons.at(-1).label = `Usa ${ship.name} per volare sui pianeti`;
+    U.button('hangar-use', inUse ? 'IN USE ✓' : 'USE THIS SHIP', px + 20, by, cw, 36, () => useShip(ship.key), { small: mobile, active: !inUse, disabled: inUse || !!S.flight }); U.buttons.at(-1).label = `Usa ${ship.name} per volare sui pianeti`;
     U.button('hangar-close', 'CHIUDI', px + 28 + cw, by, cw, 36, () => { S.hangar = null; }, { small: mobile }); U.buttons.at(-1).label = 'Chiudi l’hangar';
 }
 function orbitPanel(m, mobile) {
@@ -1950,7 +1950,7 @@ function shipAction() {
     if (gap < BOARD) { board('orbit'); say(`Decollo: i motori danno una spinta doppia del peso e la ${SHIP_NAME} sale verso l’orbita.`); return; }
     if (travelTo(A, L.pose.end[0], L.pose.end[2], env, 3)) { S.exploreGoal = null; S.chaseYaw = S.yaw; say('Di ritorno alla nave.'); }
 }
-const shipLabel = () => { const g = shipGap(); return g !== null && g < BOARD ? 'DECOLLA' : 'NAVE'; };
+const shipLabel = () => { const g = shipGap(); return g !== null && g < BOARD ? 'TAKE OFF' : 'SHIP'; };
 /** The flight of the ship over the whole planet (1.96.0, src/worlds/flight.js, src/worlds/globe.js). PILOTA takes off
  * with the pilot at the controls; VOLA, from the orbit, brings the ship in high over the base. The ship flies over the
  * region whose plane draws the ground: when it passes into the next region, the zone and the ground of that region
@@ -1974,7 +1974,7 @@ const num = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('it
 function flightText(i) {
     const M = modelOf(i), hover = `motori di sostegno fino a ${Math.round(M.hover)} m/s con gravità ${num(M.gravity, 2)} g.`;
     if (!M.rho) return `Senz’aria la nave vira con i soli propulsori di assetto, più lenta e senza inclinarsi; velocità massima ${Math.round(M.top)} m/s, ${hover}`;
-    return `Aria di ${num(M.rho, M.rho < .1 ? 3 : 2)} kg/m³, ${num(M.rho / RHO_EARTH, M.rho < .1 ? 2 : 1)} volte quella della Terra: velocità massima ${Math.round(M.top)} m/s, ${Math.round(M.boost)} con il postbruciatore; ${hover}`;
+    return `Aria di ${num(M.rho, M.rho < .1 ? 3 : 2)} kg/m³, ${num(M.rho / RHO_EARTH, M.rho < .1 ? 2 : 1)} volte quella della Terra: velocità massima ${Math.round(M.top)} m/s, ${Math.round(M.boost)} con l’afterburner; ${hover}`;
 }
 /** A ship that takes off (board 'pilot') hands its controls to the pilot at the end of its climb. */
 function startFlight(L) {
@@ -2074,7 +2074,7 @@ function switchRegion(from, to) {
  * region that holds the ship; the ship flies there and comes down braking uniformly from its height. */
 function requestLanding() {
     const FL = S.flight, L = S.lander, s = W.surface; if (!FL || !L || !s?.heightAt) return;
-    if (FL.entry) { say('Il rientro è ancora in corso: un comando di volo ti passa la nave, poi ATTERRA.'); return; }
+    if (FL.entry) { say('Il rientro è ancora in corso: un comando di volo ti passa la nave, poi LAND.'); return; }
     const F = FL.F, here = globeRegion(S.selected, S.region || 'base'), own = globe(S.selected).owner(offPlane(here, F.x, F.z));
     if (own.id !== here.id) { if (!FL.wantLand) say('Preparo la zona di atterraggio sotto la nave.'); FL.wantLand = true; return; }
     FL.wantLand = false;
@@ -2087,7 +2087,7 @@ function requestLanding() {
     say(`Atterraggio a ${distanceText(Math.hypot(P.x - F.x, P.z - F.z))}${b ? ', ' + b.toLowerCase() : ''}: la nave frena da ${Math.round(D.H / METRE)} m di quota.`);
 }
 /** ORBITA, ← or Esc in flight: the ship climbs to the ceiling with the afterburner and leaves for the orbit. */
-function leaveFlight() { const FL = S.flight; if (!FL || FL.leaving) return; FL.leaving = true; say('La nave sale verso l’orbita con il postbruciatore.'); }
+function leaveFlight() { const FL = S.flight; if (!FL || FL.leaving) return; FL.leaving = true; say('La nave sale verso l’orbita con l’afterburner.'); }
 function leaveForOrbit() { S.orbitAsk = { planet: S.lander?.planet ?? S.selected, flight: true }; }
 /** The orbit after a climb (1.98.0), at the start of the next frame, while the image of the climb is still there to
  * keep: the camera starts near the planet and pulls back (S.rise) under that image; with the motion reduced, or
@@ -2097,7 +2097,7 @@ function toOrbit(now) {
     const kept = crossfade(); if (S.avatar) S.avatar.aboard = false;
     Object.assign(S, { lander: null, landerPose: null, landerView: null, flight: null, steer: null, region: 'base', chart: null, flightBeacons: null });
     route('orbit');
-    if (mothershipHere()) say(`L’${CRUISER_NAME} ti aspetta al ${S.mothership.name}: RIENTRA ALL’AIRONE riporta la nave nella sua baia.`);
+    if (mothershipHere()) say(`Il ${CRUISER_NAME} ti aspetta al ${S.mothership.name}: RETURN TO ${CRUISER_NAME.toUpperCase()} riporta la nave nella sua baia.`);
     if (motionReduced()) return;
     if (kept) { S.rise = { t0: now }; S.diveU = 1; } else S.arrive = { t0: now, color: skyOf(A.planet) };
 }
@@ -2111,7 +2111,7 @@ function pilotAction() {
     const A = S.avatar, L = S.lander, gap = shipGap(), env = W.explorerEnv?.(); if (!A || !L || A.aboard || !env) return;
     if (L.phase !== 'parked') { say('La nave sta ancora atterrando.'); return; }
     if (gap < BOARD) { board('pilot'); say(`Decollo: la ${SHIP_NAME} sale e passa ai tuoi comandi.`); return; }
-    if (travelTo(A, L.pose.end[0], L.pose.end[2], env, 3)) { S.exploreGoal = null; S.chaseYaw = S.yaw; say('Di ritorno alla nave: premi di nuovo PILOTA per decollare.'); }
+    if (travelTo(A, L.pose.end[0], L.pose.end[2], env, 3)) { S.exploreGoal = null; S.chaseYaw = S.yaw; say('Di ritorno alla nave: premi di nuovo PILOT per decollare.'); }
 }
 /** Lines of the panel of the flight: speed, height, heading and the region below, the throttle, the base. */
 function pilotLines(mobile) {
@@ -2119,14 +2119,14 @@ function pilotLines(mobile) {
     const axes = S.compassAxes?.key === s.key ? S.compassAxes.axes : (S.compassAxes = { key: s.key, axes: axesOf(s) }).axes, deg = bearingOf(axes, Math.sin(F.h), Math.cos(F.h));
     const b = baseOf(), home = s.region ? s.fromBase(F.x, F.z) : Math.hypot(F.x - b[0], F.z - b[1]), km = (home / METRE / 1000).toFixed(1).replace('.', ',');
     const biome = s.field?.biomeAt?.(F.x, F.z)?.name || '', g = s.genome.gravity.toFixed(2).replace('.', ',');
-    const state = S.flight.entry ? 'autopilota del rientro' : F.boost ? 'postbruciatore' : F.speed < FLY.slow ? 'in volo stazionario' : `manetta ${Math.round(F.throttle * 100)} %`;
+    const state = S.flight.entry ? 'autopilot di rientro' : F.boost ? 'afterburner' : F.speed < FLY.slow ? 'in volo stazionario' : `motore ${Math.round(F.throttle * 100)} %`;
     // The air of the planet (1.98.0) and how much of the turn it gives at this speed.
     const M = env.model, air = !M.rho ? (mobile ? 'senz’aria' : 'senz’aria, solo propulsori') : `aria ${num(M.rho, M.rho < .1 ? 3 : 2)} kg/m³${mobile ? '' : `, comandi aerodinamici ${Math.round((F.aero ?? 0) * 100)} %`}`;
     return {
         tag: `${SHIP_NAME} · ${S.flight.leaving ? 'verso l’orbita' : S.flight.entry ? 'rientro' : S.flight.travel ? 'viaggio rapido' : 'in volo'} · ${mobile ? regionName(S.region).replace('Regione della base', 'Base').replace('Regione', 'Reg.') : regionName(S.region)}${biome && !mobile ? ' · ' + biome : ''}`,
         speed: `${one(v)} m/s (${one(v * 3.6)} km/h) · quota ${one(over)} m · rotta ${Math.round(deg)}° ${pointOf(deg)}`,
         state: `${state[0].toUpperCase() + state.slice(1)} · gravità ${g} g · ${air} · base a ${km} km`,
-        warn: S.flight.entry ? (mobile ? 'Autopilota: un comando ti passa la nave.' : 'Rientro con l’autopilota: un comando di volo qualsiasi ti passa la nave.') : F.warn ? 'Terreno davanti: tira su il muso o rallenta.' : F.high ? 'Quota massima vicina: per salire oltre usa ORBITA.' : S.flight.wantLand ? 'Preparo la zona di atterraggio.' : S.flight.travel ? `Preparo ${regionName(S.flight.travel.id).replace('Regione', 'la regione')}.` : ''
+        warn: S.flight.entry ? (mobile ? 'Autopilot: un comando ti passa la nave.' : 'Rientro con l’autopilot: un comando di volo qualsiasi ti passa la nave.') : F.warn ? 'Terreno davanti: tira su il muso o rallenta.' : F.high ? 'Quota massima vicina: per salire oltre usa ORBIT.' : S.flight.wantLand ? 'Preparo la zona di atterraggio.' : S.flight.travel ? `Preparo ${regionName(S.flight.travel.id).replace('Regione', 'la regione')}.` : ''
     };
 }
 /** The attitude of the ship at the middle of the view: the horizon line turned with the bank and moved with the
@@ -2147,32 +2147,32 @@ function pilotHUD(mobile, tint) {
     if (!mobile) {
         const x = 35, hw = Math.min(560, w - 35 - 24), y = h - 126 - PLANCIA_H;
         U.panel(x, y, hw, PLANCIA_H, tint, .86); U.tag(L.tag, x + 18, y + 14, C.lime);
-        [L.speed, L.state, 'Trascina sulla vista per virare e salire · W e S manetta · Maiuscolo postbruciatore · Spazio freno · L atterra · O orbita · F scanner · M carta · C camera'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, 1));
+        [L.speed, L.state, 'Trascina sulla vista per virare e salire · W S motore · Maiuscolo afterburner · Spazio brake · L land · O orbit · F scanner · M map · C camera'].forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 20, hw - 36, i === 2 ? 'micro' : 'mini', i === 2 ? C.muted : C.pale, 1));
         // The throttle as a bar, with the afterburner in amber.
         const bx = x + 18, by = y + 106, bw = hw - 36; R.rect(bx, by, bw, 5, color(T.ink, .25)); R.rect(bx, by, bw * F.throttle, 5, F.boost ? C.amber : C.lime);
         const c4 = (hw - 32 - 18) / 4, at = i => x + 16 + i * (c4 + 6), r1 = y + 122, r2 = y + 162;
-        B('fly-land', 'ATTERRA', at(0), r1, c4, 34, requestLanding, 'Atterra nel punto adatto più vicino davanti alla nave', { active: true });
-        B('fly-orbit', 'ORBITA', at(1), r1, c4, 34, leaveFlight, 'Sali con il postbruciatore e lascia il pianeta per l’orbita', { active: FL.leaving });
+        B('fly-land', 'LAND', at(0), r1, c4, 34, requestLanding, 'Atterra nel punto adatto più vicino davanti alla nave', { active: true });
+        B('fly-orbit', 'ORBIT', at(1), r1, c4, 34, leaveFlight, 'Sali con l’afterburner e lascia il pianeta per l’orbita', { active: FL.leaving });
         B('fly-scan', 'SCANNER', at(2), r1, c4, 34, flightScan, 'Scanner di bordo: siti e luoghi rari fino all’orizzonte');
-        B('fly-chart', 'CARTA', at(3), r1, c4, 34, toggleChart, 'Carta del pianeta: regioni sorvolate e viaggio rapido', { active: !!S.chart });
-        B('fly-camera', S.chaseFar ? 'CAMERA VICINA' : 'CAMERA LONTANA', x + hw - 16 - 132, y + 10, 132, 26, () => { S.chaseFar = !S.chaseFar; }, 'Camera più vicina o più lontana dalla nave');
-        B('fly-slow', 'MANETTA −', at(0), r2, c4, 34, tune(-.25), 'Riduci la manetta di un quarto');
-        B('fly-fast', 'MANETTA +', at(1), r2, c4, 34, tune(.25), 'Aumenta la manetta di un quarto');
-        B('fly-boost', 'POSTBRUCIATORE', at(2), r2, c4, 34, () => {}, 'Tieni premuto per il postbruciatore', { active: S.boostHeld != null || F.boost });
-        B('fly-brake', 'FRENO', at(3), r2, c4, 34, () => {}, 'Tieni premuto per frenare fino al volo stazionario', { active: S.brakeHeld != null });
+        B('fly-chart', 'MAP', at(3), r1, c4, 34, toggleChart, 'Carta del pianeta: regioni sorvolate e viaggio rapido', { active: !!S.chart });
+        B('fly-camera', S.chaseFar ? 'NEAR CAMERA' : 'FAR CAMERA', x + hw - 16 - 132, y + 10, 132, 26, () => { S.chaseFar = !S.chaseFar; }, 'Camera più vicina o più lontana dalla nave');
+        B('fly-slow', 'MOTORE −', at(0), r2, c4, 34, tune(-.25), 'Riduci il motore di un quarto');
+        B('fly-fast', 'MOTORE +', at(1), r2, c4, 34, tune(.25), 'Aumenta il motore di un quarto');
+        B('fly-boost', 'AFTERBURNER', at(2), r2, c4, 34, () => {}, 'Tieni premuto per l’afterburner', { active: S.boostHeld != null || F.boost });
+        B('fly-brake', 'BRAKE', at(3), r2, c4, 34, () => {}, 'Tieni premuto per frenare fino al volo stazionario', { active: S.brakeHeld != null });
     } else {
         const y = 196; U.panel(18, y, w - 36, 74, tint, .84); U.tag(L.tag, 36, y + 14, C.lime);
         wrapClipText(L.speed, 36, y + 32, w - 72, 'micro', C.pale, 1); wrapClipText(L.state, 36, y + 51, w - 72, 'micro', C.muted, 1);
         const sw = (w - 36 - 12) / 4;
-        B('fly-land', 'ATTERRA', 18, y + 80, sw, 34, requestLanding, 'Atterra nel punto adatto più vicino davanti alla nave', { active: true });
-        B('fly-orbit', 'ORBITA', 22 + sw, y + 80, sw, 34, leaveFlight, 'Sali con il postbruciatore e lascia il pianeta per l’orbita', { active: FL.leaving });
+        B('fly-land', 'LAND', 18, y + 80, sw, 34, requestLanding, 'Atterra nel punto adatto più vicino davanti alla nave', { active: true });
+        B('fly-orbit', 'ORBIT', 22 + sw, y + 80, sw, 34, leaveFlight, 'Sali con l’afterburner e lascia il pianeta per l’orbita', { active: FL.leaving });
         B('fly-scan', 'SCANNER', 26 + 2 * sw, y + 80, sw, 34, flightScan, 'Scanner di bordo: siti e luoghi rari fino all’orizzonte');
-        B('fly-chart', 'CARTA', 30 + 3 * sw, y + 80, sw, 34, toggleChart, 'Carta del pianeta: regioni sorvolate e viaggio rapido', { active: !!S.chart });
-        B('fly-camera', S.chaseFar ? 'VICINA' : 'LONTANA', w - 18 - 16 - 84, y + 8, 84, 26, () => { S.chaseFar = !S.chaseFar; }, 'Camera più vicina o più lontana dalla nave');
+        B('fly-chart', 'MAP', 30 + 3 * sw, y + 80, sw, 34, toggleChart, 'Carta del pianeta: regioni sorvolate e viaggio rapido', { active: !!S.chart });
+        B('fly-camera', S.chaseFar ? 'NEAR' : 'FAR', w - 18 - 16 - 84, y + 8, 84, 26, () => { S.chaseFar = !S.chaseFar; }, 'Camera più vicina o più lontana dalla nave');
         const bx = w - 134, sy = h - 130, ry = sy - 50, ty = ry - 44;
-        B('fly-slow', '−', bx, ty, 56, 36, tune(-.25), 'Riduci la manetta di un quarto'); B('fly-fast', '+', bx + 60, ty, 56, 36, tune(.25), 'Aumenta la manetta di un quarto');
-        B('fly-boost', 'POSTBRUC.', bx, ry, 116, 44, () => {}, 'Tieni premuto per il postbruciatore', { active: S.boostHeld != null || F.boost, small: false });
-        B('fly-brake', 'FRENO', bx, sy, 116, 36, () => {}, 'Tieni premuto per frenare fino al volo stazionario', { active: S.brakeHeld != null });
+        B('fly-slow', '−', bx, ty, 56, 36, tune(-.25), 'Riduci il motore di un quarto'); B('fly-fast', '+', bx + 60, ty, 56, 36, tune(.25), 'Aumenta il motore di un quarto');
+        B('fly-boost', 'AFTERBURNER', bx, ry, 116, 44, () => {}, 'Tieni premuto per l’afterburner', { active: S.boostHeld != null || F.boost, small: false });
+        B('fly-brake', 'BRAKE', bx, sy, 116, 36, () => {}, 'Tieni premuto per frenare fino al volo stazionario', { active: S.brakeHeld != null });
         R.rect(bx, ty - 12, 116, 5, color(T.ink, .25)); R.rect(bx, ty - 12, 116 * F.throttle, 5, F.boost ? C.amber : C.lime);
     }
     const z = stickZone();
@@ -2485,7 +2485,7 @@ function zoneMapUI(mobile) {
     const go = { active: !!Z.dest && !S.avatar?.aboard, disabled: !Z.dest || !!S.avatar?.aboard || Z.dest.kind === 'nave' && !L0 };
     if (mobile) {
         const bw = (size - 8) / 2;
-        U.button('zone-land', 'ATTERRA QUI', mx, by, bw, 36, landHere, { active: !!Z.spot, disabled: !Z.spot || L0?.phase !== 'parked' }); U.buttons.at(-1).label = 'Vola fino al punto scelto e atterra';
+        U.button('zone-land', 'LAND HERE', mx, by, bw, 36, landHere, { active: !!Z.spot, disabled: !Z.spot || L0?.phase !== 'parked' }); U.buttons.at(-1).label = 'Vola fino al punto scelto e atterra';
         U.button('zone-travel', 'VIAGGIO RAPIDO', mx + bw + 8, by, bw, 36, quickTravel, go); U.buttons.at(-1).label = 'Viaggio rapido fino al luogo scelto';
         const cw = (size - 24 - 88) / 2;
         U.button('zone-dest-prev', '◂', mx, by + 44, 44, 36, () => step(-1)); U.buttons.at(-1).label = 'Luogo scoperto precedente';
@@ -2496,7 +2496,7 @@ function zoneMapUI(mobile) {
         // Without the list the arrows at the ends of the row go through the known places.
         const arrows = list ? 0 : 52, bw = (size - 24 - 2 * arrows) / 4, x0 = mx + arrows;
         if (!list) { U.button('zone-dest-prev', '◂', mx, by, 44, 36, () => step(-1)); U.buttons.at(-1).label = 'Luogo scoperto precedente'; U.button('zone-dest-next', '▸', mx + size - 44, by, 44, 36, () => step(1)); U.buttons.at(-1).label = 'Luogo scoperto successivo'; }
-        U.button('zone-land', 'ATTERRA QUI', x0, by, bw, 36, landHere, { active: !!Z.spot, disabled: !Z.spot || L0?.phase !== 'parked' }); U.buttons.at(-1).label = 'Vola fino al punto scelto e atterra';
+        U.button('zone-land', 'LAND HERE', x0, by, bw, 36, landHere, { active: !!Z.spot, disabled: !Z.spot || L0?.phase !== 'parked' }); U.buttons.at(-1).label = 'Vola fino al punto scelto e atterra';
         U.button('zone-travel', 'VIAGGIO RAPIDO', x0 + bw + 8, by, bw, 36, quickTravel, go); U.buttons.at(-1).label = 'Viaggio rapido fino al luogo scelto';
         U.button('zone-pad', 'PIAZZOLA', x0 + 2 * (bw + 8), by, bw, 36, padPick); U.buttons.at(-1).label = 'Scegli la piazzola della base';
         U.button('zone-close', 'CHIUDI', x0 + 3 * (bw + 8), by, bw, 36, () => { S.zoneMap = null; }); U.buttons.at(-1).label = 'Chiudi la mappa della zona';
@@ -2559,7 +2559,7 @@ function dockButton(id, label, kind, x, y, bw, bh, action, { tint = C.pale, acti
 }
 /** Height of the dashboard of the explorer on wide screens (1.93.0). */
 const PLANCIA_H = 214;
-const KEY_LINES = ['W A S D per camminare · Maiuscolo per correre · Spazio per saltare, tenuto per lo zaino', 'R rover · F scanner · Q impulso · B base · N nave · V pilota · M mappa della zona', 'Clic sul terreno per andarci · trascina per ruotare · / cerca nel sito'];
+const KEY_LINES = ['W A S D per camminare · Maiuscolo per correre · Spazio per saltare, tenuto per lo zaino', 'R rover · F scanner · Q impulso · B base · N ship · V pilot · M mappa della zona', 'Clic sul terreno per andarci · trascina per ruotare · / cerca nel sito'];
 /** The tab DIARIO of the dashboard: what the diary holds of this planet. */
 function diaryLines() {
     const rec = exploreRecord(S.selected), list = exploreEntries(), ns = list.filter(e => e.type === 'species').length, np = list.filter(e => e.type !== 'species' && e.type !== 'ship').length;
@@ -2577,14 +2577,14 @@ function explorerHUD(mobile, card, tint) {
     const G = { moto: C.lime, strumenti: C.cyan, viaggio: C.purple, studio: MODULE_TINT };
     const fuel = (x, y, bw, bh) => { if (rover) return; const f = Math.max(0, Math.min(1, (A.fuel ?? PACK.burn) / PACK.burn)); R.rect(x + 8, y + bh - 6, bw - 16, 3, color(T.ink, .35)); R.rect(x + 8, y + bh - 6, (bw - 16) * f, 3, A.boosting ? C.amber : color(T.ink, .85)); };
     const jumpHint = 'Salta con la gravità del pianeta; tieni premuto per accendere lo zaino a reazione';
-    const shipHint = ship === 'DECOLLA' ? 'Sali a bordo e decolla verso l’orbita' : 'Torna alla nave con un viaggio rapido';
+    const shipHint = ship === 'TAKE OFF' ? 'Sali a bordo e decolla verso l’orbita' : 'Torna alla nave con un viaggio rapido';
     const tools = [
         ['explore-pulse', 'IMPULSO', 'impulso', impulse, 'strumenti', 'Impulso dello scanner: rileva siti e luoghi rari entro 1,3 km'],
         ['explore-weather', 'METEO', 'meteo', () => followGround('meteo'), 'strumenti', 'Il meteo della zona e la sua fisica'],
         ['explore-physics', 'FISICA', 'fisica', () => followGround('salto'), 'strumenti', 'La fisica del salto su questo pianeta'],
         ['explore-base', 'BASE', 'base', goBase, 'viaggio', 'Torna alla base con un viaggio rapido'],
-        ['explore-ship', ship === 'DECOLLA' ? 'DECOLLA' : 'NAVE', 'nave', shipAction, 'viaggio', shipHint],
-        ['explore-fly', 'PILOTA', 'volo', pilotAction, 'viaggio', 'Sali a bordo e pilota la nave sopra tutto il pianeta'],
+        ['explore-ship', ship === 'TAKE OFF' ? 'TAKE OFF' : 'SHIP', 'nave', shipAction, 'viaggio', shipHint],
+        ['explore-fly', 'PILOT', 'volo', pilotAction, 'viaggio', 'Sali a bordo e pilota la nave sopra tutto il pianeta'],
         ['zone-map', 'MAPPA', 'mappa', openZoneMap, 'viaggio', 'Apri la mappa della zona e scegli dove atterrare'],
         ...(shelf ? [['explore-modules', 'MODULI', 'moduli', () => moduleShelf.showList(selected().id), 'studio', `Apri l’elenco dei ${shelf.moduli.length} moduli didattici del pianeta`]] : [])
     ];
@@ -2599,14 +2599,14 @@ function explorerHUD(mobile, card, tint) {
         dockButton('explore-jump', 'SALTA', 'salta', at(0), r1, bw, bh, () => { S.jumpAsk = true; }, { tint: G.moto, active: !rover, disabled: rover, hint: jumpHint }); fuel(at(0), r1, bw, bh);
         dockButton('explore-rover', rover ? 'SCENDI' : 'ROVER', 'rover', at(1), r1, bw, bh, roverToggle, { tint: G.moto, hint: rover ? 'Scendi dal rover' : 'Sali sul rover' });
         dockButton('explore-scan', 'SCANNER', 'scanner', at(2), r1, bw, bh, scan, { tint: G.strumenti, hint: 'Scanner: registra nel diario la specie o il luogo più vicino' });
-        tools.forEach(([id, label, kind, act, group, hint], i) => { const k = i + 3; dockButton(id, label, kind, at(k % 6), k < 6 ? r1 : r2, bw, bh, act, { tint: G[group], hint, active: id === 'explore-ship' && ship === 'DECOLLA' }); });
+        tools.forEach(([id, label, kind, act, group, hint], i) => { const k = i + 3; dockButton(id, label, kind, at(k % 6), k < 6 ? r1 : r2, bw, bh, act, { tint: G[group], hint, active: id === 'explore-ship' && ship === 'TAKE OFF' }); });
     } else if (!card) {
         const y = 196; U.panel(18, y, w - 36, 74, tint, .84); U.tag(L.tag, 36, y + 14, C.lime);
         wrapClipText(L.motion, 36, y + 32, w - 72, 'micro', C.pale, 1); wrapClipText(S.scanInfo || !L.goal ? L.scanner : L.goal, 36, y + 51, w - 72, 'micro', S.scanInfo?.name ? C.lime : C.muted, 1);
         // The other instruments in two rows of icons below the panel, the card of the entry first.
         // On short phones the icons share one row, without their words.
         const items = [['explore-card', 'SCHEDA', 'scheda', () => { S.exploreCard = true; }, 'studio', 'Apri la scheda della voce scelta'], ...tools], per = h < 700 ? items.length : Math.ceil(items.length / 2), sw = (w - 36 - (per - 1) * 4) / per;
-        items.forEach(([id, label, kind, act, group, hint], i) => dockButton(id, label, kind, 18 + (i % per) * (sw + 4), y + 80 + Math.floor(i / per) * 38, sw, 34, act, { tint: G[group], hint, active: id === 'explore-ship' && ship === 'DECOLLA' }));
+        items.forEach(([id, label, kind, act, group, hint], i) => dockButton(id, label, kind, 18 + (i % per) * (sw + 4), y + 80 + Math.floor(i / per) * 38, sw, 34, act, { tint: G[group], hint, active: id === 'explore-ship' && ship === 'TAKE OFF' }));
         // The jump, the rover and the scanner at the right, under the thumb, above the buttons at the bottom.
         const bx = w - 134, jh = h < 700 ? 40 : 48, sy = h - 130, ry = sy - 42, jy = ry - 6 - jh;
         U.button('explore-jump', 'SALTA', bx, jy, 116, jh, () => { S.jumpAsk = true; }, { active: !rover, disabled: rover }); U.buttons.at(-1).label = jumpHint; fuel(bx, jy, 116, jh);
@@ -2667,7 +2667,7 @@ function exploreUI(m, mobile) {
         U.button('explore-next', '▸', px + 66, by + 20, 44, 36, () => selectEntry(S.exploreEntry + 1)); U.buttons.at(-1).label = 'Voce successiva';
         // The model of the species or of the settlement in the 3D catalogue (1.69.0).
         const model = entryModel(e);
-        if (ship) { const label = shipLabel(); U.button('explore-register', label === 'DECOLLA' ? 'DECOLLA PER L’ORBITA' : 'TORNA ALLA NAVE', px + 118, by + 20, pw - 134, 36, shipAction, { active: true }); U.buttons.at(-1).label = label === 'DECOLLA' ? 'Sali a bordo e decolla verso l’orbita' : 'Torna alla nave con un viaggio rapido'; }
+        if (ship) { const label = shipLabel(); U.button('explore-register', label === 'TAKE OFF' ? 'DECOLLA PER L’ORBITA' : 'TORNA ALLA NAVE', px + 118, by + 20, pw - 134, 36, shipAction, { active: true }); U.buttons.at(-1).label = label === 'TAKE OFF' ? 'Sali a bordo e decolla verso l’orbita' : 'Torna alla nave con un viaggio rapido'; }
         else U.button('explore-register', done ? 'NEL DIARIO ✓' : 'REGISTRA NEL DIARIO', px + 118, by + 20, pw - 134 - (model ? 50 : 0), 36, () => register(e), { active: !done, disabled: done });
         if (model) { U.button('explore-model', '3D', px + pw - 60, by + 20, 44, 36, () => openCraft(model)); U.buttons.at(-1).label = 'Apri il modello 3D di ' + e.data.name + ' nel catalogo'; }
     } else wrapClipText(lifelessReason(W.surface.genome), px + 18, py + 52, pw - 36, 'body', C.pale, 6);

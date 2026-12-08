@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Un corriere precipitato {#corriere}
 
-Il Relitto Caora è ciò che resta di un corriere precipitato trentatré anni fa mentre scendeva verso la colonia {{colonia}}. In un'aria così sottile soltanto i motori potevano rallentare la discesa, e quando si guastarono lo scafo colpì il suolo a grande velocità e si spezzò in due. Riportarlo in orbita richiederebbe di superare la velocità di fuga del pianeta, quasi dodici chilometri al secondo, e nessuno lo ha mai tentato. Attorno alle due metà dello scafo sono sparsi i frammenti, e Agenore Mancinelli, che deve tracciare una nuova pista per i rover della miniera, vuole sapere in quale direzione si allunga la zona dei detriti.
+Il Naufragium Caora è ciò che resta di un corriere precipitato trentatré anni fa mentre scendeva verso la colonia {{colonia}}. In un'aria così sottile soltanto i motori potevano rallentare la discesa, e quando si guastarono lo scafo colpì il suolo a grande velocità e si spezzò in due. Riportarlo in orbita richiederebbe di superare la velocità di fuga del pianeta, quasi dodici chilometri al secondo, e nessuno lo ha mai tentato. Attorno alle due metà dello scafo sono sparsi i frammenti, e Agenore Mancinelli, che deve tracciare una nuova pista per i rover della miniera, vuole sapere in quale direzione si allunga la zona dei detriti.
 
 ## I dati {#dati}
 

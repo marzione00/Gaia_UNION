@@ -23,18 +23,18 @@ La sonda Raver fu lanciata da {{colonia}} per studiare l'atmosfera del pianeta. 
 | colonia | raggio dell'orbita (UA) | periodo (giorni) | flusso (Terra = 1) |
 |---|---|---|---|
 | {{colonia}} | 0,504 | 120,2 | 7,689 |
-| Porto Ararel | 0,944 | 308,4 | 2,188 |
-| Rada Oratenca | 1,471 | 600,1 | 0,901 |
-| Nuova Ravadu | 1,628 | 698,4 | 0,736 |
-| Porto Sepa | 1,819 | 824,8 | 0,589 |
+| Portus Ararel | 0,944 | 308,4 | 2,188 |
+| Statio Oratenca | 1,471 | 600,1 | 0,901 |
+| Nova Ravadu | 1,628 | 698,4 | 0,736 |
+| Portus Sepa | 1,819 | 824,8 | 0,589 |
 
 ## La legge dell'inverso del quadrato {#quadrato}
 
-Il primo controllo riguarda il flusso. Se la stella emette in tutte le direzioni e lo spazio fra i pianeti non assorbe la luce, il flusso diminuisce come l'inverso del quadrato della distanza, e il prodotto del flusso per il quadrato del raggio deve essere lo stesso per tutti. Albertina lo calcola: 1,953 per {{colonia}}, 1,950 per Porto Ararel, 1,950 per Rada Oratenca, 1,951 per Nuova Ravadu, 1,949 per Porto Sepa. Le differenze sono di due parti su mille, comparabili con gli errori dei radiometri. Con il flusso misurato in unità terrestri e la distanza in unità astronomiche, quel prodotto è proprio la luminosità della stella in luminosità solari: {{l|2}}.
+Il primo controllo riguarda il flusso. Se la stella emette in tutte le direzioni e lo spazio fra i pianeti non assorbe la luce, il flusso diminuisce come l'inverso del quadrato della distanza, e il prodotto del flusso per il quadrato del raggio deve essere lo stesso per tutti. Albertina lo calcola: 1,953 per {{colonia}}, 1,950 per Portus Ararel, 1,950 per Statio Oratenca, 1,951 per Nova Ravadu, 1,949 per Portus Sepa. Le differenze sono di due parti su mille, comparabili con gli errori dei radiometri. Con il flusso misurato in unità terrestri e la distanza in unità astronomiche, quel prodotto è proprio la luminosità della stella in luminosità solari: {{l|2}}.
 
 ## La massa della stella {#massa}
 
-Il secondo controllo usa la terza legge di Keplero. Per un pianeta che orbita attorno a una stella molto più massiccia di lui, con il raggio dell'orbita $a$ in unità astronomiche e il periodo $P$ in anni, la massa della stella in masse solari vale $M=a^3/P^2$. Albertina converte i periodi in anni dividendo per 365,25 e calcola: 1,182 per {{colonia}}, 1,180 per Porto Ararel, 1,179 per Rada Oratenca, 1,180 per Nuova Ravadu e per Porto Sepa. Cinque pianeti, cinque orbite diverse, la stessa massa: circa 1,18 masse solari. Eleonora osserva che le piccole differenze vengono dagli arrotondamenti dei periodi e dalla massa dei pianeti stessi, trascurata nella formula.
+Il secondo controllo usa la terza legge di Keplero. Per un pianeta che orbita attorno a una stella molto più massiccia di lui, con il raggio dell'orbita $a$ in unità astronomiche e il periodo $P$ in anni, la massa della stella in masse solari vale $M=a^3/P^2$. Albertina converte i periodi in anni dividendo per 365,25 e calcola: 1,182 per {{colonia}}, 1,180 per Portus Ararel, 1,179 per Statio Oratenca, 1,180 per Nova Ravadu e per Portus Sepa. Cinque pianeti, cinque orbite diverse, la stessa massa: circa 1,18 masse solari. Eleonora osserva che le piccole differenze vengono dagli arrotondamenti dei periodi e dalla massa dei pianeti stessi, trascurata nella formula.
 
 ## Massa e luminosità {#relazione}
 
@@ -44,7 +44,7 @@ Il terzo passo mette alla prova la relazione fra massa e luminosità. Se $L\prop
 
 Dalla luminosità e dalla temperatura superficiale, misurata dallo spettro, 6180 kelvin, si ricava il raggio con la legge di Stefan e Boltzmann. In unità solari, con il Sole a 5772 kelvin,
 $$\frac{R}{R_\odot}=\sqrt{\frac{L}{L_\odot}}\left(\frac{T_\odot}{T}\right)^2\approx{{rs|2}}.$$
-La stella è un quinto più grande del Sole e quasi due volte più luminosa. La sua durata sulla sequenza principale, stimata come dieci miliardi di anni per il rapporto fra massa e luminosità, vale circa {{t|1}} miliardi di anni. Albertina ricorda che un meteorite caduto su Porto Ararel, datato con il renio e l'osmio, ha dato al sistema circa tre miliardi e duecento milioni di anni: la stella ha percorso poco più di metà della sua vita tranquilla.
+La stella è un quinto più grande del Sole e quasi due volte più luminosa. La sua durata sulla sequenza principale, stimata come dieci miliardi di anni per il rapporto fra massa e luminosità, vale circa {{t|1}} miliardi di anni. Albertina ricorda che un meteorite caduto su Portus Ararel, datato con il renio e l'osmio, ha dato al sistema circa tre miliardi e duecento milioni di anni: la stella ha percorso poco più di metà della sua vita tranquilla.
 
 ## Che cosa dice la sonda {#sonda}
 
@@ -63,7 +63,7 @@ Albertina chiede se si possa misurare l'età della stella senza meteoriti. Eleon
 ## Domande di controllo {#controllo}
 
 ::: esercizio La luminosità [base]
-Calcolate il prodotto del flusso per il quadrato del raggio dell'orbita per Rada Oratenca e per Porto Sepa.
+Calcolate il prodotto del flusso per il quadrato del raggio dell'orbita per Statio Oratenca e per Portus Sepa.
 >>> soluzione
 $0{,}901\times1{,}471^2\approx1{,}950$; $0{,}589\times1{,}819^2\approx1{,}949$.
 :::

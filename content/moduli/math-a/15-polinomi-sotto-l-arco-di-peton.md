@@ -14,7 +14,7 @@ c-tn: (5-sqrt(25+60*g))/g
 ---
 ## L'arco e le sue spinte {#arco}
 
-L'Arco di Peton è largo 43 m e alto 30 m, scavato dall'acqua e dal vento in uno strato di roccia tenera sotto uno più resistente. Il peso della roccia comprime l'arco lungo la sua curva, come accade ai conci di un arco murato, e la struttura resiste finché la forma accompagna la linea delle spinte. Graziella Ingrassia porta la classe di {{colonia}} sotto l'arco per mostrare che molti polinomi della fisica si leggono dai loro zeri, come quelli del porto e del fiume.
+L'Arcus Peton è largo 43 m e alto 30 m, scavato dall'acqua e dal vento in uno strato di roccia tenera sotto uno più resistente. Il peso della roccia comprime l'arco lungo la sua curva, come accade ai conci di un arco murato, e la struttura resiste finché la forma accompagna la linea delle spinte. Graziella Ingrassia porta la classe di {{colonia}} sotto l'arco per mostrare che molti polinomi della fisica si leggono dai loro zeri, come quelli del porto e del fiume.
 
 ## La parabola delle spinte {#parabola}
 

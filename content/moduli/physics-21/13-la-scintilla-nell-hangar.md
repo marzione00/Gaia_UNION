@@ -13,7 +13,7 @@ c-rr: 0.5*150e-12*(1e4)^2*1000/0.28
 ---
 ## L'incendio {#incendio}
 
-L'Avamposto Loar era la base dei rover da esplorazione, sulla piana a monte del fiordo, a mezza giornata da {{colonia}}. Aveva un grande hangar pressurizzato, pieno dell'aria respirabile dei moduli, dove i rover venivano riparati e riforniti del loro combustibile, metano liquefatto prodotto dalla colonia. Un pomeriggio, durante un rifornimento, una fiammata partì dal bocchettone di un serbatoio e incendiò il metano che usciva da una giunzione allentata. Il tecnico riuscì a mettersi in salvo; l'impianto antincendio riempì l'hangar d'anidride carbonica presa dall'aria esterna, e il fuoco si spense in pochi secondi. Ma i danni alla struttura di legno coltivato furono gravi, e la colonia decise di chiudere l'avamposto e di spostare i rifornimenti all'aperto.
+L'Excubitorium Loar era la base dei rover da esplorazione, sulla piana a monte del fiordo, a mezza giornata da {{colonia}}. Aveva un grande hangar pressurizzato, pieno dell'aria respirabile dei moduli, dove i rover venivano riparati e riforniti del loro combustibile, metano liquefatto prodotto dalla colonia. Un pomeriggio, durante un rifornimento, una fiammata partì dal bocchettone di un serbatoio e incendiò il metano che usciva da una giunzione allentata. Il tecnico riuscì a mettersi in salvo; l'impianto antincendio riempì l'hangar d'anidride carbonica presa dall'aria esterna, e il fuoco si spense in pochi secondi. Ma i danni alla struttura di legno coltivato furono gravi, e la colonia decise di chiudere l'avamposto e di spostare i rifornimenti all'aperto.
 
 Fuori, nell'aria del pianeta, il metano non può bruciare, perché manca l'ossigeno. L'incendio fu possibile soltanto dentro l'hangar. Akosua Boateng, che guidò l'indagine, ricostruisce il caso con Nicola Barbieri.
 
@@ -57,7 +57,7 @@ L'analisi successiva mostrò che le nubi da sole non erano abbastanza cariche da
 
 ## Riassunto {#riassunto}
 
-L'incendio dell'Avamposto Loar nacque da una scintilla fra un bocchettone metallico, caricato dal flusso del metano in un tubo isolante, e il serbatoio di un rover isolato da terra. La minima energia di accensione del metano nell'aria è di pochi decimi di millijoule, molto meno di quanto liberi una scintilla elettrostatica. Le regole che evitano questi incidenti sono il collegamento equipotenziale e la messa a terra, l'uso di tubi e pavimenti conduttivi e la riduzione della velocità dei flussi. Nel 1969 l'Apollo 12 e nel 1987 un Atlas-Centaur innescarono fulmini attraversando il campo elettrico delle nubi, perché un lungo conduttore concentra il campo alle sue estremità; da allora i lanci si decidono anche guardando i mulini di campo.
+L'incendio dell'Excubitorium Loar nacque da una scintilla fra un bocchettone metallico, caricato dal flusso del metano in un tubo isolante, e il serbatoio di un rover isolato da terra. La minima energia di accensione del metano nell'aria è di pochi decimi di millijoule, molto meno di quanto liberi una scintilla elettrostatica. Le regole che evitano questi incidenti sono il collegamento equipotenziale e la messa a terra, l'uso di tubi e pavimenti conduttivi e la riduzione della velocità dei flussi. Nel 1969 l'Apollo 12 e nel 1987 un Atlas-Centaur innescarono fulmini attraversando il campo elettrico delle nubi, perché un lungo conduttore concentra il campo alle sue estremità; da allora i lanci si decidono anche guardando i mulini di campo.
 
 ## Domande di controllo {#controllo}
 

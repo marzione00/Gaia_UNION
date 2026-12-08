@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Funzioni», paragrafi 
 ---
 ## Le cupole della riva {#cupole}
 
-Le Stromatoliti di Ulza sono trentatré cupole stratificate, alte fino a 2,1 metri, lungo la riva e in parte sommerse. Le costruiscono tappeti di microrganismi che crescono verso la luce, intrappolano granuli di sedimento e fanno precipitare carbonato, uno strato sottile dopo l'altro. Negli ultimi mesi alcuni animali pascolatori hanno cominciato a salire sulle cupole emerse, e Ruggero Tassinari ha chiesto al consiglio di {{colonia}} di recintare la zona.
+Le Crustae Ulza sono trentatré cupole stratificate, alte fino a 2,1 metri, lungo la riva e in parte sommerse. Le costruiscono tappeti di microrganismi che crescono verso la luce, intrappolano granuli di sedimento e fanno precipitare carbonato, uno strato sottile dopo l'altro. Negli ultimi mesi alcuni animali pascolatori hanno cominciato a salire sulle cupole emerse, e Ruggero Tassinari ha chiesto al consiglio di {{colonia}} di recintare la zona.
 
 Il magazzino della colonia ha 120 metri di pannelli per recinzione, in moduli da 5 metri. La riva farà da quarto lato: gli animali arrivano dalla terraferma, e verso l'acqua la recinzione è inutile. Il consiglio affida il progetto a Ruggero, e Benedetta Marangoni segue il lavoro con la classe.
 

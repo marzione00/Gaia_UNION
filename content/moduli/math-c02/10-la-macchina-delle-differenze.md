@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Algebra», paragrafo �
 ---
 ## Una tabella con un errore {#tabella}
 
-La Sonda Oraar fu lanciata da {{colonia}} per studiare l'atmosfera. Ventisei anni fa perse il contatto e scese con il paracadute, misurando pressione e temperatura fino al suolo, dove registrò {{pBar|2}} bar e {{Tc|0}} °C. Nella memoria di bordo, recuperata dai tecnici, c'è anche la tabella di taratura del sensore di pressione: una colonna di numeri che convertiva il segnale elettrico in bar, calcolata prima del lancio con un polinomio. Ermanno Castelvetro la ricopia per Lucilla Arcangeli, e le chiede di cercare un errore che, secondo lui, qualcuno ha introdotto trascrivendo i valori.
+La Bolis Oraar fu lanciata da {{colonia}} per studiare l'atmosfera. Ventisei anni fa perse il contatto e scese con il paracadute, misurando pressione e temperatura fino al suolo, dove registrò {{pBar|2}} bar e {{Tc|0}} °C. Nella memoria di bordo, recuperata dai tecnici, c'è anche la tabella di taratura del sensore di pressione: una colonna di numeri che convertiva il segnale elettrico in bar, calcolata prima del lancio con un polinomio. Ermanno Castelvetro la ricopia per Lucilla Arcangeli, e le chiede di cercare un errore che, secondo lui, qualcuno ha introdotto trascrivendo i valori.
 
 Lucilla non conosce il polinomio. Ermanno le insegna un metodo che non lo richiede, lo stesso con cui, duecento anni fa, un matematico inglese voleva costruire una macchina.
 

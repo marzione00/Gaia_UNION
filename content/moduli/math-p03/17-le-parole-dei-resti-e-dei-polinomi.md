@@ -27,13 +27,13 @@ Le voci seguono l'ordine del percorso. Il primo gruppo riguarda i resti e il mas
 
 **Identità di Bézout.** La scrittura del massimo comun divisore $g$ di $a$ e $b$ come $ua+vb$ con $u$ e $v$ interi, ottenuta risalendo l'algoritmo di Euclide. Da 160 e 7 si ricava $1=23\cdot7-160$. Uno dei due coefficienti è di solito negativo.
 
-**Equazione diofantea lineare.** Un'equazione $ax+by=c$ di cui si cercano le soluzioni intere. Ne ha esattamente quando il massimo comun divisore di $a$ e $b$ divide $c$, e allora le soluzioni formano una successione di punti equidistanti su una retta. Il carico di 21 kg della Miniera Oraver ammetteva una sola soluzione con casse in numero positivo o nullo.
+**Equazione diofantea lineare.** Un'equazione $ax+by=c$ di cui si cercano le soluzioni intere. Ne ha esattamente quando il massimo comun divisore di $a$ e $b$ divide $c$, e allora le soluzioni formano una successione di punti equidistanti su una retta. Il carico di 21 kg della Fodina Oraver ammetteva una sola soluzione con casse in numero positivo o nullo.
 
 ## Inversi e potenze {#potenze}
 
 **Inverso modulare.** Una classe $[u]$ tale che $au\equiv1 \pmod n$. Esiste esattamente quando $a$ e $n$ sono primi fra loro, e si trova con Bézout. L'inverso di 7 modulo 160 è 23; l'equivoco frequente è scriverlo come la frazione $1/7$.
 
-**Divisore dello zero.** Una classe diversa da zero che, moltiplicata per un'altra classe diversa da zero, dà zero, come $[2]\cdot[3]=[0]$ modulo 6. Con un divisore dello zero la cancellazione fallisce, come mostrava il contatore del registro dell'Avamposto Toar.
+**Divisore dello zero.** Una classe diversa da zero che, moltiplicata per un'altra classe diversa da zero, dà zero, come $[2]\cdot[3]=[0]$ modulo 6. Con un divisore dello zero la cancellazione fallisce, come mostrava il contatore del registro dell'Excubitorium Toar.
 
 **Campo.** Un anello in cui ogni elemento diverso da zero ha un inverso. Sono campi i razionali, i reali, i complessi, le classi modulo un primo e il campo di quattro elementi costruito con $x^2+x+1$. Nei campi si possono usare l'interpolazione e i determinanti.
 
@@ -47,7 +47,7 @@ Le voci seguono l'ordine del percorso. Il primo gruppo riguarda i resti e il mas
 
 **Potenza per quadrati successivi.** Il calcolo di $a^k$ modulo $n$ che scrive $k$ in base 2, quadra ripetutamente e moltiplica le potenze scelte, riducendo dopo ogni passo. Per $42^7$ bastarono due quadrati e due prodotti, e il numero intero non fu mai scritto.
 
-**Chiave pubblica.** In RSA, la coppia $(n;e)$ con cui chiunque può cifrare: per il laboratorio dell'Avamposto Dumar era $(187;7)$. Pubblicarla è sicuro finché nessuno sa fattorizzare $n$.
+**Chiave pubblica.** In RSA, la coppia $(n;e)$ con cui chiunque può cifrare: per il laboratorio dell'Excubitorium Dumar era $(187;7)$. Pubblicarla è sicuro finché nessuno sa fattorizzare $n$.
 
 **Esponente privato.** L'inverso $d$ dell'esponente pubblico modulo $(p-1)(q-1)$, con cui il destinatario decifra: $d=23$ nel laboratorio. Si cerca modulo $\varphi(n)$, e il messaggio si tratta modulo $n$; scambiare i due moduli è un errore frequente.
 
@@ -55,11 +55,11 @@ Le voci seguono l'ordine del percorso. Il primo gruppo riguarda i resti e il mas
 
 **Cifratura deterministica.** Un metodo in cui lo stesso messaggio dà sempre lo stesso cifrato. Il RSA elementare lo è, e per questo i cifrati di «sì» e «no» si riconoscono senza decifrare. Gli schemi usati in pratica aggiungono una parte casuale.
 
-**Cifra di controllo.** Un simbolo aggiunto a un codice per rivelare gli errori di trascrizione. Con pesi da 10 a 1 e modulo 11, come nelle etichette della Miniera Casol, rivela ogni cifra sbagliata e ogni scambio di due cifre; modulo 10 alcuni errori sfuggono.
+**Cifra di controllo.** Un simbolo aggiunto a un codice per rivelare gli errori di trascrizione. Con pesi da 10 a 1 e modulo 11, come nelle etichette della Fodina Casol, rivela ogni cifra sbagliata e ogni scambio di due cifre; modulo 10 alcuni errori sfuggono.
 
 ## Il piano complesso {#complessi}
 
-**Numero complesso.** Un'espressione $a+ib$ con $a$ e $b$ reali e $i^2=-1$, rappresentata dal punto $(a;b)$ del piano. Le stelle dell'archivio dell'Osservatorio Mopa diventavano numeri complessi. Nel prodotto, il termine con $i^2$ cambia segno.
+**Numero complesso.** Un'espressione $a+ib$ con $a$ e $b$ reali e $i^2=-1$, rappresentata dal punto $(a;b)$ del piano. Le stelle dell'archivio dell'Observatorium Mopa diventavano numeri complessi. Nel prodotto, il termine con $i^2$ cambia segno.
 
 **Modulo.** La distanza $|z|=\sqrt{a^2+b^2}$ del punto dall'origine. Il modulo di un prodotto è il prodotto dei moduli, e questo offre un controllo rapido dei calcoli. Fra i complessi manca un ordine compatibile con le operazioni, e si confrontano i moduli.
 
@@ -77,13 +77,13 @@ Le voci seguono l'ordine del percorso. Il primo gruppo riguarda i resti e il mas
 
 **Interpolazione di Lagrange.** La costruzione dell'unico polinomio di grado al più $d$ che assume valori dati in $d+1$ ascisse distinte, come somma dei valori per polinomi che valgono 1 in un'ascissa e 0 nelle altre. Vale in ogni campo. Fuori dai punti dati il polinomio scelto è un'ipotesi.
 
-**Polinomi di Chebyshev.** I polinomi $T_n$ con $T_n(\cos\theta)=\cos(n\theta)$, definiti da $T_{n+1}=2xT_n-T_{n-1}$. I loro zeri, coseni di angoli equidistanti, sono buoni nodi di interpolazione: sui banconi delle Serre di Isto II ridussero l'errore di otto volte.
+**Polinomi di Chebyshev.** I polinomi $T_n$ con $T_n(\cos\theta)=\cos(n\theta)$, definiti da $T_{n+1}=2xT_n-T_{n-1}$. I loro zeri, coseni di angoli equidistanti, sono buoni nodi di interpolazione: sui banconi delle Domus vitreae Isto II ridussero l'errore di otto volte.
 
-**Condivisione a soglia.** La divisione di un segreto in $n$ parti, valori di un polinomio casuale con termine noto uguale al segreto, in modo che $k$ parti lo ricostruiscano e $k-1$ non diano alcuna informazione. Il codice della Miniera Elto fu diviso fra sette custodi con soglia 4.
+**Condivisione a soglia.** La divisione di un segreto in $n$ parti, valori di un polinomio casuale con termine noto uguale al segreto, in modo che $k$ parti lo ricostruiscano e $k-1$ non diano alcuna informazione. Il codice della Fodina Elto fu diviso fra sette custodi con soglia 4.
 
 **Distanza di Hamming.** Il numero di posizioni in cui due parole della stessa lunghezza differiscono. Un codice con distanza minima $d$ fra parole valide corregge fino a $\lfloor(d-1)/2\rfloor$ errori in posizioni ignote, e recupera fino a $d-1$ simboli perduti in posizioni note.
 
-**Codice di Reed–Solomon.** Un codice che trasmette i valori di un polinomio di grado minore di $k$ in $n$ ascisse di un campo finito, con distanza minima $n-k+1$. Il pacchetto della Sonda Ridu, con sette valori di un polinomio di grado 2, poteva correggere due errori. Oltre la soglia la correzione può scegliere la parola sbagliata.
+**Codice di Reed–Solomon.** Un codice che trasmette i valori di un polinomio di grado minore di $k$ in $n$ ascisse di un campo finito, con distanza minima $n-k+1$. Il pacchetto della Bolis Ridu, con sette valori di un polinomio di grado 2, poteva correggere due errori. Oltre la soglia la correzione può scegliere la parola sbagliata.
 
 ## Per verificare le voci {#verifica}
 

@@ -1,6 +1,6 @@
 ---
 id: m07
-titolo: Tre prove davanti al Monolite Quada
+titolo: Tre prove davanti al Monolithus Quada
 sottotitolo: Tre dimostrazioni complete; il teorema degli zeri ottenuto con la bisezione e la completezza dei reali, il teorema del valor medio ricavato da quello di Rolle con la conseguenza che una derivata nulla dà una funzione costante, e il teorema fondamentale del calcolo nelle sue due parti
 tipo: dimostrazione
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Una parete da leggere {#monolite}
 
-Il Monolite Quada è un blocco di granito alto una cinquantina di metri e lungo più di centotrenta, rimasto in piedi mentre l'erosione portava via le rocce più fratturate attorno. Alla base la roccia regge il peso di tutta la colonna sovrastante, con una pressione di poco più di un milione di pascal. Alleggerito dal carico delle rocce scomparse, il granito si è dilatato di pochissimo, e dalla superficie si staccano lastre curve, come gli strati di una cipolla. Gilberta Mazzocchi porta la classe della colonia {{colonia}} ai piedi del monolite e propone tre dimostrazioni. Ninfa Bellagamba chiede perché siano necessarie, visto che i teoremi sembrano evidenti guardando un grafico. Gilberta risponde che un grafico mostra un numero finito di punti disegnati con una certa precisione, mentre i teoremi parlano di tutti i punti di un intervallo: proprio le funzioni che il disegno non distingue sono quelle per cui il teorema può fallire.
+Il Monolithus Quada è un blocco di granito alto una cinquantina di metri e lungo più di centotrenta, rimasto in piedi mentre l'erosione portava via le rocce più fratturate attorno. Alla base la roccia regge il peso di tutta la colonna sovrastante, con una pressione di poco più di un milione di pascal. Alleggerito dal carico delle rocce scomparse, il granito si è dilatato di pochissimo, e dalla superficie si staccano lastre curve, come gli strati di una cipolla. Gilberta Mazzocchi porta la classe della colonia {{colonia}} ai piedi del monolite e propone tre dimostrazioni. Ninfa Bellagamba chiede perché siano necessarie, visto che i teoremi sembrano evidenti guardando un grafico. Gilberta risponde che un grafico mostra un numero finito di punti disegnati con una certa precisione, mentre i teoremi parlano di tutti i punti di un intervallo: proprio le funzioni che il disegno non distingue sono quelle per cui il teorema può fallire.
 
 ## Prima prova: il teorema degli zeri {#zeri}
 

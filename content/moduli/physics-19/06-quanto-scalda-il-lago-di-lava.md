@@ -22,7 +22,7 @@ c-fcv: 20*(1450-T)/(0.9*5.67e-8*1450^4)*100
 ---
 ## Il bagliore sulla caldera {#bagliore}
 
-Il Lago di lava Silza si apre sul fondo di una caldera, a un'ora di rover dall'altopiano di {{colonia}}. Di notte il suo bagliore rosso illumina le nubi basse, e da lontano sembra un'alba ferma. Itzel Ramírez lo studia da anni con una stazione automatica sul bordo della caldera, e ha chiesto a Wanjiru Kamau di progettare una tuta con cui scendere fino a qualche centinaio di metri dalla riva, per prendere campioni di gas.
+Il Lacus ignis Silza si apre sul fondo di una caldera, a un'ora di rover dall'altopiano di {{colonia}}. Di notte il suo bagliore rosso illumina le nubi basse, e da lontano sembra un'alba ferma. Itzel Ramírez lo studia da anni con una stazione automatica sul bordo della caldera, e ha chiesto a Wanjiru Kamau di progettare una tuta con cui scendere fino a qualche centinaio di metri dalla riva, per prendere campioni di gas.
 
 Wanjiru comincia con una stima. La domanda è semplice: quanta energia irraggia il lago, e quanta ne arriva a chi gli si avvicina?
 

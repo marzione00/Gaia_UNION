@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria analitica»,
 ---
 ## Un fronte dal mare {#fronte}
 
-La Stazione meteorologica Isca registra una temperatura media al suolo di {{Tc|0}} gradi e una pressione di {{pBar|2}} bar; l'effetto serra dell'atmosfera, densa e ricca di anidride carbonica, alza la temperatura di 71 gradi rispetto a quella di equilibrio radiativo, circa $-61$. Le tempeste arrivano dal mare come fronti allungati, lunghi decine di chilometri, che avanzano quasi dritti. Quando un fronte si avvicina, la colonia ritira le piattaforme a foglia e chiude le serre a membrana.
+La Statio tempestatum Isca registra una temperatura media al suolo di {{Tc|0}} gradi e una pressione di {{pBar|2}} bar; l'effetto serra dell'atmosfera, densa e ricca di anidride carbonica, alza la temperatura di 71 gradi rispetto a quella di equilibrio radiativo, circa $-61$. Le tempeste arrivano dal mare come fronti allungati, lunghi decine di chilometri, che avanzano quasi dritti. Quando un fronte si avvicina, la colonia ritira le piattaforme a foglia e chiude le serre a membrana.
 
 Un pomeriggio Ercole Canossa e Fulvio Gherardesca sono alla stazione per la visita mensile, quando il barometro precipita. Alle 14 il fronte passa sopra la stazione e, nello stesso istante, sopra una boa meteorologica al largo. Ercole chiede a Fulvio di stimare quando la tempesta arriverà a {{colonia}}, usando soltanto la mappa e due misure.
 

@@ -41,7 +41,7 @@ L'ordine è quello in cui i termini compaiono nei capitoli. Il primo gruppo racc
 
 **Derivata.** Il limite dei rapporti incrementali, la velocità istantanea di variazione: per la piastra della stazione Lomar, $-0{,}3$ gradi al minuto all'inizio dell'eclissi. È la parte lineare della variazione, e la tangente è la migliore retta vicino al punto di contatto.
 
-**Regola della catena.** La derivata di una funzione composta è il prodotto delle derivate: $(f\circ g)'=f'(g)\cdot g'$. Dimenticare il fattore interno, come nel quaderno dell'Avamposto Elli, dimezzava il risultato.
+**Regola della catena.** La derivata di una funzione composta è il prodotto delle derivate: $(f\circ g)'=f'(g)\cdot g'$. Dimenticare il fattore interno, come nel quaderno dell'Excubitorium Elli, dimezzava il risultato.
 
 ## Stime e approssimazioni {#stime}
 
@@ -59,7 +59,7 @@ L'ordine è quello in cui i termini compaiono nei capitoli. Il primo gruppo racc
 
 ## Accumulazione {#integrale}
 
-**Somma di Riemann.** La somma dei prodotti fra i valori di una funzione in punti scelti e le lunghezze dei sottointervalli corrispondenti. Le vasche delle Terrazze di Danor, in sezione, ne sono un'immagine.
+**Somma di Riemann.** La somma dei prodotti fra i valori di una funzione in punti scelti e le lunghezze dei sottointervalli corrispondenti. Le vasche delle Scalae Danor, in sezione, ne sono un'immagine.
 
 **Integrale definito.** Il numero a cui tendono le somme di Riemann quando la partizione diventa sempre più fine, comunque si scelgano i punti. Tiene conto del segno: l'integrale della velocità è lo spostamento, e la distanza percorsa richiede il valore assoluto.
 

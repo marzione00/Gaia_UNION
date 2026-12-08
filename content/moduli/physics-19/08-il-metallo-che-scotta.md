@@ -14,7 +14,7 @@ c-ta: (1100*34+24000*Tc)/(1100+24000)
 ---
 ## La maniglia e la panca {#relitto}
 
-Il Relitto Orane è un vecchio trasporto a ruote, abbandonato in una piana di ghiaia a qualche chilometro da {{colonia}} dopo che un guasto ai motori lo lasciò senza raffreddamento. Lukas Steiner vi entra con Wanjiru Kamau per recuperare una pompa ancora utilizzabile. Dentro, la cabina è alla temperatura dell'aria esterna, {{Tc|0}} gradi; i due indossano la tuta, ma hanno tolto i guanti spessi per lavorare con le mani, con guanti sottili da officina.
+Il Naufragium Orane è un vecchio trasporto a ruote, abbandonato in una piana di ghiaia a qualche chilometro da {{colonia}} dopo che un guasto ai motori lo lasciò senza raffreddamento. Lukas Steiner vi entra con Wanjiru Kamau per recuperare una pompa ancora utilizzabile. Dentro, la cabina è alla temperatura dell'aria esterna, {{Tc|0}} gradi; i due indossano la tuta, ma hanno tolto i guanti spessi per lavorare con le mani, con guanti sottili da officina.
 
 Lukas si appoggia alla panca di legno della cabina e la sente calda, sopportabile. Poi afferra la maniglia d'acciaio della porta e la lascia subito, con un grido: scotta. Il suo primo pensiero è che la maniglia sia più calda della panca, scaldata forse da un motore rimasto acceso. Wanjiru misura con il termometro a contatto: entrambe sono a {{Tc|0}} gradi.
 

@@ -1,6 +1,6 @@
 ---
 id: m14
-titolo: Sei limiti fra i Camini di Ulter
+titolo: Sei limiti fra gli Obelisci Ulter
 sottotitolo: Sei punti in cui gli strumenti del calcolo smettono di funzionare o richiedono cautela; una tangente usata troppo lontano, un salto che cancella la derivata, un collo di roccia che si spezza in un tempo finito, derivate parziali che non bastano, una risonanza ideale che cresce senza fine e una funzione che i rettangoli non riescono a misurare
 tipo: limiti
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Pinnacoli con il cappello {#camini}
 
-I Camini di Ulter sono nove pinnacoli di roccia tenera, alti fino a ventiquattro metri, ciascuno protetto da un cappello di roccia più dura. Finché il cappello tiene, la colonna sottostante è al riparo; quando il cappello cade, la roccia tenera si sgretola rapidamente fino a ridursi a un cumulo conico di frammenti. La sabbia sollevata dal vento colpisce più spesso vicino al suolo, dove i granelli saltellano, e per questo diversi pinnacoli sono più stretti in basso che in alto. Gilberta Mazzocchi porta qui la classe della colonia {{colonia}} per discutere ciò che il calcolo non garantisce. Olimpia Sbaraglia, che ha misurato i pinnacoli per anni, fornisce gli esempi.
+Gli Obelisci Ulter sono nove pinnacoli di roccia tenera, alti fino a ventiquattro metri, ciascuno protetto da un cappello di roccia più dura. Finché il cappello tiene, la colonna sottostante è al riparo; quando il cappello cade, la roccia tenera si sgretola rapidamente fino a ridursi a un cumulo conico di frammenti. La sabbia sollevata dal vento colpisce più spesso vicino al suolo, dove i granelli saltellano, e per questo diversi pinnacoli sono più stretti in basso che in alto. Gilberta Mazzocchi porta qui la classe della colonia {{colonia}} per discutere ciò che il calcolo non garantisce. Olimpia Sbaraglia, che ha misurato i pinnacoli per anni, fornisce gli esempi.
 
 ## Primo limite: una tangente troppo lunga {#tangente}
 

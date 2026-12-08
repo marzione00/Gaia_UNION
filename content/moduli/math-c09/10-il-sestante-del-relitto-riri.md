@@ -14,7 +14,7 @@ c-dip: sqrt(2*0.003/R)*180/3.14159265*60
 ---
 ## Il corriere e lo strumento {#relitto}
 
-Il Relitto Riri è un corriere precipitato ventitré anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Con {{pBar|2}} bar al suolo l'aria ha frenato la caduta, e lo scafo è arrivato a terra spezzato in due ma riconoscibile. Per riportarlo in orbita bisognerebbe superare la velocità di fuga del pianeta, circa {{vesc|1}} km/s.
+Il Naufragium Riri è un corriere precipitato ventitré anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Con {{pBar|2}} bar al suolo l'aria ha frenato la caduta, e lo scafo è arrivato a terra spezzato in due ma riconoscibile. Per riportarlo in orbita bisognerebbe superare la velocità di fuga del pianeta, circa {{vesc|1}} km/s.
 
 Nella cabina di comando Corrado Pallavicini ha trovato una cassetta con un sestante di riserva, previsto dai regolamenti per il caso in cui tutti i sistemi elettronici di navigazione si guastino. Lo porta alla scuola, e Ottavia Lanzoni ne fa il tema della lezione: uno strumento di ottone e specchi che trasforma un angolo nel cielo in una posizione sul pianeta.
 
@@ -56,7 +56,7 @@ Ottavia chiede perché un corriere moderno portasse ancora uno strumento così a
 
 ## Che cosa resta {#bilancio}
 
-Il sestante misura l'altezza di un astro sull'orizzonte con due specchi, e la riflessione raddoppia l'angolo di rotazione dello specchio mobile. A mezzogiorno l'altezza della stella e la sua declinazione danno la latitudine con la formula $\varphi=90°-h+\delta$, conseguenza dei raggi paralleli e della verticale diretta verso il centro del pianeta. La depressione dell'orizzonte si ricava da un triangolo rettangolo con il coseno, e per angoli piccoli con una radice. Una prova sul molo dà la latitudine della colonia con un errore di pochi primi. Sul pianeta un primo di latitudine vale più di due chilometri. Il sestante del Relitto Riri è ora nella vetrina della scuola, con il foglio dei calcoli di Ottavia accanto.
+Il sestante misura l'altezza di un astro sull'orizzonte con due specchi, e la riflessione raddoppia l'angolo di rotazione dello specchio mobile. A mezzogiorno l'altezza della stella e la sua declinazione danno la latitudine con la formula $\varphi=90°-h+\delta$, conseguenza dei raggi paralleli e della verticale diretta verso il centro del pianeta. La depressione dell'orizzonte si ricava da un triangolo rettangolo con il coseno, e per angoli piccoli con una radice. Una prova sul molo dà la latitudine della colonia con un errore di pochi primi. Sul pianeta un primo di latitudine vale più di due chilometri. Il sestante del Naufragium Riri è ora nella vetrina della scuola, con il foglio dei calcoli di Ottavia accanto.
 
 ## Domande di controllo {#controllo}
 

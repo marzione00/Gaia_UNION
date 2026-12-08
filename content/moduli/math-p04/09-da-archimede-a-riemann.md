@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Gli scafi del primo campo {#campo}
 
-Ventinove anni fa otto persone vissero per alcuni mesi in un campo di moduli prefabbricati, a qualche chilometro dal luogo dove sorge la colonia {{colonia}}. Misurarono il suolo, l'acqua e la radiazione, e scelsero il sito della città. Del campo restano gli scafi dei moduli, contorti e mezzo sepolti dalla polvere. Gilberta Mazzocchi porta la classe al Campo della prima spedizione per raccontare un'altra lunga preparazione: quella delle idee che oggi si usano per calcolare velocità e aree. Ninfa Bellagamba prende appunti, e accanto a ogni idea segna la domanda che l'ha fatta nascere.
+Ventinove anni fa otto persone vissero per alcuni mesi in un campo di moduli prefabbricati, a qualche chilometro dal luogo dove sorge la colonia {{colonia}}. Misurarono il suolo, l'acqua e la radiazione, e scelsero il sito della città. Del campo restano gli scafi dei moduli, contorti e mezzo sepolti dalla polvere. Gilberta Mazzocchi porta la classe al Castrum primae expeditionis per raccontare un'altra lunga preparazione: quella delle idee che oggi si usano per calcolare velocità e aree. Ninfa Bellagamba prende appunti, e accanto a ogni idea segna la domanda che l'ha fatta nascere.
 
 ## Triangoli sotto una parabola {#archimede}
 
@@ -21,7 +21,7 @@ dove $T$ è l'area del primo triangolo. Archimede evitava le somme infinite. Dim
 
 ## Indivisibili e tangenti {#seicento}
 
-Quasi diciannove secoli dopo, nel 1635, Bonaventura Cavalieri, professore a Bologna, pubblicò la Geometria indivisibilibus continuorum, in cui confrontava aree e volumi attraverso le loro sezioni. Due solidi con sezioni di uguale area a ogni altezza hanno lo stesso volume: il principio che porta il suo nome e che la classe ha usato per il cratere del Lago di lava Terpe. Il metodo era potente, ma le sue basi apparivano fragili: che cosa voleva dire sommare infinite sezioni prive di spessore?
+Quasi diciannove secoli dopo, nel 1635, Bonaventura Cavalieri, professore a Bologna, pubblicò la Geometria indivisibilibus continuorum, in cui confrontava aree e volumi attraverso le loro sezioni. Due solidi con sezioni di uguale area a ogni altezza hanno lo stesso volume: il principio che porta il suo nome e che la classe ha usato per il cratere del Lacus ignis Terpe. Il metodo era potente, ma le sue basi apparivano fragili: che cosa voleva dire sommare infinite sezioni prive di spessore?
 
 Nella seconda metà del secolo due matematici trovarono, in modo indipendente, i procedimenti generali per calcolare tangenti e aree e il legame fra le due operazioni. Isaac Newton scrisse nell'ottobre del 1666 un trattato sulle flussioni, le velocità con cui scorrono le grandezze, e nel 1671 un trattato più ampio, pubblicato soltanto nel 1736. Gottfried Wilhelm Leibniz cominciò a lavorare al suo calcolo nel 1674 e pubblicò il primo articolo nell'ottobre del 1684, sulla rivista Acta Eruditorum, con il titolo «Nova methodus pro maximis et minimis». Le notazioni $dx$ e $\int$, che si usano ancora, sono sue. Fra i sostenitori dei due nacque presto una lunga disputa sulla priorità, che esplose nel 1711.
 

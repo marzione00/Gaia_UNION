@@ -1,6 +1,6 @@
 ---
 id: m03
-titolo: La miscela della Miniera Lora
+titolo: La miscela della Fodina Lora
 sottotitolo: Capitolo di campo in una miniera di zolfo, dove due minerali di tenore diverso vanno miscelati per ottenere il carico richiesto dalla fonderia, per imparare i sistemi lineari, i metodi di sostituzione, confronto, riduzione e Cramer, la discussione con un parametro e i sistemi non lineari
 tipo: capitolo
 livello: approfondisci
@@ -12,7 +12,7 @@ c-p10: 10*gRel
 ---
 ## Due minerali, un carico {#carico}
 
-Nella Miniera Lora quattro persone estraggono minerale ricco di zolfo, e un rover lo porta a {{colonia}}, a 1,0 chilometri. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di minerale pesano quanto {{p10|1}} tonnellate sulla Terra, e il rover non può caricarne più di venti per viaggio. La miniera ha due fronti di scavo. Il minerale del fronte nord contiene il 40% di zolfo in massa; quello del fronte sud, più povero, il 15%. La fonderia della colonia chiede un carico di 20 tonnellate con un tenore del 30%: abbastanza ricco da rendere la fusione conveniente, abbastanza povero da non saturare i forni.
+Nella Fodina Lora quattro persone estraggono minerale ricco di zolfo, e un rover lo porta a {{colonia}}, a 1,0 chilometri. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di minerale pesano quanto {{p10|1}} tonnellate sulla Terra, e il rover non può caricarne più di venti per viaggio. La miniera ha due fronti di scavo. Il minerale del fronte nord contiene il 40% di zolfo in massa; quello del fronte sud, più povero, il 15%. La fonderia della colonia chiede un carico di 20 tonnellate con un tenore del 30%: abbastanza ricco da rendere la fusione conveniente, abbastanza povero da non saturare i forni.
 
 Clelia Tornabuoni, l'ingegnera della miniera, mostra a Livia Righini come impostare il problema. Le incognite sono due: $x$, le tonnellate del fronte nord, e $y$, quelle del fronte sud. Le condizioni sono due, e devono valere insieme. La massa totale è 20 tonnellate; lo zolfo contenuto è il 30% di 20, cioè 6 tonnellate:
 $$\begin{cases}x+y=20\\0{,}40\,x+0{,}15\,y=6.\end{cases}$$

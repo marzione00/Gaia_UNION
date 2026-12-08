@@ -12,7 +12,7 @@ c-p10: 10*gRel
 ---
 ## La pista interrotta {#pista}
 
-Nella Miniera Pamo cinque persone estraggono minerale di rame e di ferro, e un rover lo porta a {{colonia}}, a 0,7 chilometri. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di minerale pesano quanto {{p10|1}} tonnellate sulla Terra. La pista era un rettilineo, fino a una notte di pioggia: a metà strada il terreno è sprofondato, e si è aperta una dolina, una voragine circolare larga 240 metri. I geologi temono che i bordi cedano ancora, e chiedono che ogni nuova strada resti ad almeno 30 metri dal bordo attuale.
+Nella Fodina Pamo cinque persone estraggono minerale di rame e di ferro, e un rover lo porta a {{colonia}}, a 0,7 chilometri. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di minerale pesano quanto {{p10|1}} tonnellate sulla Terra. La pista era un rettilineo, fino a una notte di pioggia: a metà strada il terreno è sprofondato, e si è aperta una dolina, una voragine circolare larga 240 metri. I geologi temono che i bordi cedano ancora, e chiedono che ogni nuova strada resti ad almeno 30 metri dal bordo attuale.
 
 Il consiglio affida il nuovo tracciato a Ercole Canossa. Ludmilla Ghislieri e la classe seguono il lavoro, e Fulvio Gherardesca tiene i conti.
 

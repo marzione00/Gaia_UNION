@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## Il corriere e i suoi pezzi {#relitto}
 
-Il Relitto Toora è un corriere precipitato trentun anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Senza un'atmosfera che lo rallentasse, la discesa dipendeva tutta dai motori, e allo schianto lo scafo si è spezzato in due. Ottorino Pagliarini vuole recuperare i pannelli ancora utilizzabili, e prima di mandare i rover chiede di delimitare la zona dei frammenti, che resta pericolosa per le lamiere taglienti. Ersilia Mancuso affida alla classe il rilievo già fatto dai tecnici e chiede di trarne tutto ciò che si può.
+Il Naufragium Toora è un corriere precipitato trentun anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Senza un'atmosfera che lo rallentasse, la discesa dipendeva tutta dai motori, e allo schianto lo scafo si è spezzato in due. Ottorino Pagliarini vuole recuperare i pannelli ancora utilizzabili, e prima di mandare i rover chiede di delimitare la zona dei frammenti, che resta pericolosa per le lamiere taglienti. Ersilia Mancuso affida alla classe il rilievo già fatto dai tecnici e chiede di trarne tutto ciò che si può.
 
 ## I dati {#dati}
 

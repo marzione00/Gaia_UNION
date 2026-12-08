@@ -1,6 +1,6 @@
 ---
 id: m12
-titolo: La luce sui banconi delle Serre di Isto II
+titolo: La luce sui banconi delle Domus vitreae Isto II
 sottotitolo: Dati sull'illuminazione di un bancone di coltivazione; nove misure interpolate da un polinomio che diventa negativo verso i bordi, i nodi scelti come proiezioni di angoli equidistanti, i polinomi di Chebyshev che li producono, e il confronto con la legge fisica della lampada
 tipo: dati
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Lampade sopra i banconi {#lampade}
 
-Nelle Serre di Isto II otto coltivatori producono cibo per la colonia {{colonia}}. La stella, bianco-gialla e molto luminosa, è però così lontana che al pianeta arriva poco più di due quinti dell'energia che la Terra riceve dal Sole, e lampade a luce rossa e blu integrano la luce che manca. Un anno del pianeta dura {{year|0}} giorni terrestri, e le serre seguono stagioni tutte loro. I coltivatori vogliono sapere quanta luce arriva in ogni punto di un bancone largo 2 m, sotto una lampada appesa a 40 cm di altezza sopra il centro, per disporre le piantine che ne richiedono di più vicino al centro. Hanno misurato l'illuminamento in nove punti equidistanti, e Smeralda Ricciotti porta i dati in classe. Le posizioni $x$ sono in metri dal centro, da $-1$ a $1$, e i valori sono in proporzione all'illuminamento al centro; il profilo è simmetrico, e la tabella riporta la metà destra.
+Nelle Domus vitreae Isto II otto coltivatori producono cibo per la colonia {{colonia}}. La stella, bianco-gialla e molto luminosa, è però così lontana che al pianeta arriva poco più di due quinti dell'energia che la Terra riceve dal Sole, e lampade a luce rossa e blu integrano la luce che manca. Un anno del pianeta dura {{year|0}} giorni terrestri, e le serre seguono stagioni tutte loro. I coltivatori vogliono sapere quanta luce arriva in ogni punto di un bancone largo 2 m, sotto una lampada appesa a 40 cm di altezza sopra il centro, per disporre le piantine che ne richiedono di più vicino al centro. Hanno misurato l'illuminamento in nove punti equidistanti, e Smeralda Ricciotti porta i dati in classe. Le posizioni $x$ sono in metri dal centro, da $-1$ a $1$, e i valori sono in proporzione all'illuminamento al centro; il profilo è simmetrico, e la tabella riporta la metà destra.
 
 | posizione $x$ (m) | 0 | 0,25 | 0,50 | 0,75 | 1,00 |
 |---|---|---|---|---|---|

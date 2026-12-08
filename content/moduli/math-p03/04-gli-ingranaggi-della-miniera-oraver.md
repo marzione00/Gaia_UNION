@@ -1,6 +1,6 @@
 ---
 id: m04
-titolo: Gli ingranaggi della Miniera Oraver
+titolo: Gli ingranaggi della Fodina Oraver
 sottotitolo: Un'analogia per l'aritmetica dei resti; i tamburi di un vaglio che avanzano insieme, le ruote dentate che si incontrano ogni tanto, il massimo comun divisore che decide quali vani un dente può toccare, il teorema cinese del resto e i punti in cui l'immagine meccanica smette di funzionare
 tipo: analogia
 livello: base
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Un vaglio con due tamburi {#tamburi}
 
-Nella Miniera Oraver lavorano quattro persone, che estraggono minerale e terre rare per la colonia {{colonia}}. Il minerale frantumato viene caricato in casse, e un rover porta le casse alla colonia, a meno di un chilometro. Prima del carico ogni cassa passa per un vaglio, una macchina che separa i frammenti per grandezza. Il vaglio ha due tamburi rotanti, segnati a settori: il primo ha 3 settori, il secondo 5. Ogni volta che una cassa passa, entrambi i tamburi avanzano di un settore.
+Nella Fodina Oraver lavorano quattro persone, che estraggono minerale e terre rare per la colonia {{colonia}}. Il minerale frantumato viene caricato in casse, e un rover porta le casse alla colonia, a meno di un chilometro. Prima del carico ogni cassa passa per un vaglio, una macchina che separa i frammenti per grandezza. Il vaglio ha due tamburi rotanti, segnati a settori: il primo ha 3 settori, il secondo 5. Ogni volta che una cassa passa, entrambi i tamburi avanzano di un settore.
 
 Gaudenzio Spadavecchia, il responsabile della miniera, spiega alla classe di Smeralda Ricciotti che il regolamento impone un'ispezione ogni volta che entrambi i tamburi mostrano il settore 0 nello stesso momento. Dalila Giacomazzi vuole sapere ogni quante casse capita, e se prima o poi compaiano tutte le combinazioni di settori.
 

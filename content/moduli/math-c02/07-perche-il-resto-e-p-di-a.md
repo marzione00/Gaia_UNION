@@ -10,9 +10,9 @@ concetti: teorema del resto; divisione fra polinomi; radici razionali di un poli
 fonti: Matematica di base, dispensa del corso, capitolo «Algebra», paragrafi «Divisione tra polinomi e significato del resto» e «Zeri e molteplicità»
 c-wt: 10*gRel
 ---
-## La bilancia della Miniera Vaar {#bilancia}
+## La bilancia della Fodina Vaar {#bilancia}
 
-Alla Miniera Vaar nove persone estraggono il minerale dei fondali costieri, e un rover lo porta a {{colonia}}, a settecento metri. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di minerale pesano quanto {{wt|1}} tonnellate sulla Terra: la massa è la stessa, il peso cambia con la gravità. La bilancia del molo misura il peso, e un piccolo calcolatore lo converte in massa con una curva di taratura, che corregge anche la deformazione non lineare della piattaforma sotto carico. Ermanno Castelvetro sa che la curva è un polinomio di secondo grado, e ne ha controllato il valore in tre punti con pesi campione. Lucilla Arcangeli gli chiede se tre controlli bastino. Nel capitolo sui prodotti aveva imparato che verificare un'uguaglianza con qualche numero non la dimostra.
+Alla Fodina Vaar nove persone estraggono il minerale dei fondali costieri, e un rover lo porta a {{colonia}}, a settecento metri. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di minerale pesano quanto {{wt|1}} tonnellate sulla Terra: la massa è la stessa, il peso cambia con la gravità. La bilancia del molo misura il peso, e un piccolo calcolatore lo converte in massa con una curva di taratura, che corregge anche la deformazione non lineare della piattaforma sotto carico. Ermanno Castelvetro sa che la curva è un polinomio di secondo grado, e ne ha controllato il valore in tre punti con pesi campione. Lucilla Arcangeli gli chiede se tre controlli bastino. Nel capitolo sui prodotti aveva imparato che verificare un'uguaglianza con qualche numero non la dimostra.
 
 La risposta di Ermanno è sorprendente: per un polinomio di secondo grado, tre controlli bastano davvero. Per capirne la ragione bisogna dimostrare alcuni teoremi sulla divisione fra polinomi.
 

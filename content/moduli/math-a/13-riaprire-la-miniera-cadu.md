@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## Una miniera da riaprire {#miniera}
 
-La Miniera Cadu fu chiusa sette anni fa, quando il filone di rame e di ferro si esaurì. Spedire il minerale in orbita significava vincere la velocità di fuga del pianeta, e l'operazione era diventata più costosa del carico. Negli scarti accumulati attorno ai pozzi resta però una quantità apprezzabile di rame, che la colonia {{colonia}} potrebbe usare per i propri cavi, senza spedirlo da nessuna parte. Orsola Zanetti propone di riaprire la miniera con una squadra ridotta, e l'ufficio di pianificazione le consegna un modello del bilancio giornaliero. Graziella Ingrassia ne fa un caso per la classe.
+La Fodina Cadu fu chiusa sette anni fa, quando il filone di rame e di ferro si esaurì. Spedire il minerale in orbita significava vincere la velocità di fuga del pianeta, e l'operazione era diventata più costosa del carico. Negli scarti accumulati attorno ai pozzi resta però una quantità apprezzabile di rame, che la colonia {{colonia}} potrebbe usare per i propri cavi, senza spedirlo da nessuna parte. Orsola Zanetti propone di riaprire la miniera con una squadra ridotta, e l'ufficio di pianificazione le consegna un modello del bilancio giornaliero. Graziella Ingrassia ne fa un caso per la classe.
 
 ## Il modello {#modello}
 

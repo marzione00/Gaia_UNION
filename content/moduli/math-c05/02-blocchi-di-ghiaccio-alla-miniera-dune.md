@@ -1,6 +1,6 @@
 ---
 id: m02
-titolo: Blocchi di ghiaccio alla Miniera Dune
+titolo: Blocchi di ghiaccio alla Fodina Dune
 sottotitolo: Capitolo di campo in una miniera di ghiaccio d'acqua, dove la forma dei blocchi tagliati e il numero dei minatori per turno portano allo studio del segno di un prodotto, alla tabella dei segni, agli zeri doppi e alle disequazioni di secondo grado lette con il discriminante e con la parabola
 tipo: capitolo
 livello: applica
@@ -12,7 +12,7 @@ c-p10: 10*gRel
 ---
 ## La miniera di ghiaccio {#miniera}
 
-Nella Miniera Dune otto persone estraggono ghiaccio d'acqua, la risorsa più preziosa di {{colonia}}: fuso, dà acqua da bere e da irrigare, e scomposto con l'elettricità dà l'ossigeno dei moduli. Un rover porta i blocchi alla colonia, a un chilometro di distanza. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di ghiaccio pesano quanto {{p10|1}} tonnellate sulla Terra, e i bracci delle gru sono dimensionati per quel peso.
+Nella Fodina Dune otto persone estraggono ghiaccio d'acqua, la risorsa più preziosa di {{colonia}}: fuso, dà acqua da bere e da irrigare, e scomposto con l'elettricità dà l'ossigeno dei moduli. Un rover porta i blocchi alla colonia, a un chilometro di distanza. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di ghiaccio pesano quanto {{p10|1}} tonnellate sulla Terra, e i bracci delle gru sono dimensionati per quel peso.
 
 Fiammetta Folengo, l'ingegnera della miniera, accoglie Galeazzo Malaspina per uno stage. Il primo giorno gli mostra la sega a filo che taglia i blocchi dalla parete: un cavo diamantato teso su un telaio, che segue un contorno rettangolare. La lunghezza del cavo fissa il perimetro della faccia del blocco, 2 metri; il regolamento del trasporto chiede che la faccia abbia un'area di almeno 0,21 metri quadrati, perché blocchi più piccoli si spezzano nel carico. Galeazzo deve trovare quali larghezze del blocco sono ammesse.
 

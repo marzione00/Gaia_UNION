@@ -1,6 +1,6 @@
 ---
 id: m11
-titolo: L'ultima trasmissione della Sonda Ridu
+titolo: L'ultima trasmissione della Bolis Ridu
 sottotitolo: Un dialogo sui valori perduti e su quelli alterati in un pacchetto protetto con un polinomio; perché una perdita in una posizione nota costa la metà di un errore in una posizione ignota, come si ricostruisce il messaggio contando le concordanze e quando la garanzia smette di valere
 tipo: dialogo
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## La scena {#scena}
 
-La Sonda Ridu fu lanciata dalla colonia {{colonia}} per studiare il suolo e il vento della stella. Venticinque anni fa perse il contatto e scese con i soli retrorazzi, perché il pianeta non ha un'atmosfera capace di frenarla. Dal suolo continuò per qualche tempo a trasmettere misure, fra cui una temperatura media di {{Tc|0}} gradi, prima di tacere del tutto. Nell'archivio della colonia Remigio Castagnoli ha ritrovato l'ultimo pacchetto ricevuto, danneggiato. Ne discute nella sala comune con Ottavina Bartolozzi, Smeralda Ricciotti e Dalila Giacomazzi. Il pacchetto contiene sette simboli, i valori in $x=1,\dots,7$ di un polinomio di grado al più 2 con coefficienti in $\mathbb F_{17}$; i tre coefficienti sono il messaggio.
+La Bolis Ridu fu lanciata dalla colonia {{colonia}} per studiare il suolo e il vento della stella. Venticinque anni fa perse il contatto e scese con i soli retrorazzi, perché il pianeta non ha un'atmosfera capace di frenarla. Dal suolo continuò per qualche tempo a trasmettere misure, fra cui una temperatura media di {{Tc|0}} gradi, prima di tacere del tutto. Nell'archivio della colonia Remigio Castagnoli ha ritrovato l'ultimo pacchetto ricevuto, danneggiato. Ne discute nella sala comune con Ottavina Bartolozzi, Smeralda Ricciotti e Dalila Giacomazzi. Il pacchetto contiene sette simboli, i valori in $x=1,\dots,7$ di un polinomio di grado al più 2 con coefficienti in $\mathbb F_{17}$; i tre coefficienti sono il messaggio.
 
 ## Il dialogo {#dialogo}
 

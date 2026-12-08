@@ -11,9 +11,9 @@ fonti: Matematica di base, dispensa del corso, capitolo «Funzioni», paragrafi 
 ---
 ## La sorgente {#sorgente}
 
-La Sorgente Daul è una pozza d'acqua calda larga 31 metri, al centro di una conca di depositi minerali. Con una pressione di {{pBar|2}} bar l'acqua bolle a circa 130 gradi, perché la temperatura di ebollizione cresce con la pressione, e al centro della pozza l'acqua arriva vicina a quel valore. Verso il bordo si raffredda, fino quasi alla temperatura dell'aria. Intorno al centro azzurro si dispongono anelli colorati: sono tappeti di microrganismi diversi, ciascuno adatto a un intervallo di temperatura. Gli organismi fotosintetici conosciuti sulla Terra si fermano intorno ai 73 gradi.
+La Scaturigo Daul è una pozza d'acqua calda larga 31 metri, al centro di una conca di depositi minerali. Con una pressione di {{pBar|2}} bar l'acqua bolle a circa 130 gradi, perché la temperatura di ebollizione cresce con la pressione, e al centro della pozza l'acqua arriva vicina a quel valore. Verso il bordo si raffredda, fino quasi alla temperatura dell'aria. Intorno al centro azzurro si dispongono anelli colorati: sono tappeti di microrganismi diversi, ciascuno adatto a un intervallo di temperatura. Gli organismi fotosintetici conosciuti sulla Terra si fermano intorno ai 73 gradi.
 
-Ruggero Tassinari, il ricercatore dell'Avamposto Tova di {{colonia}}, vuole sapere fin dove arriva il centro privo di organismi fotosintetici, e Benedetta Marangoni trasforma la domanda in un laboratorio per la classe.
+Ruggero Tassinari, il ricercatore dell'Excubitorium Tova di {{colonia}}, vuole sapere fin dove arriva il centro privo di organismi fotosintetici, e Benedetta Marangoni trasforma la domanda in un laboratorio per la classe.
 
 ## Le misure {#misure}
 

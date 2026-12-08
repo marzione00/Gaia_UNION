@@ -1,6 +1,6 @@
 ---
 id: m06
-titolo: La corsa delle Barcane di Saza
+titolo: La corsa delle Arenae Saza
 sottotitolo: Stime sulla migrazione delle dune a mezzaluna; una velocità inversamente proporzionale all'altezza, la derivata che misura quanto la velocità dipende da un errore sull'altezza, lo spostamento di una duna che si abbassa calcolato come integrale e confrontato con una stima rapida, e il tempo in cui una duna piccola raggiunge una grande
 tipo: stima
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Sei mezzelune nel vento {#dune}
 
-Le Barcane di Saza sono sei dune a mezzaluna, alte da meno di tre a più di sei metri, con le corna rivolte a ovest: il vento dominante soffia da est. Dune di questo tipo si formano dove il vento soffia quasi sempre dalla stessa direzione e la sabbia è poca. Il fianco esposto al vento sale dolcemente, quello opposto è ripido, vicino all'angolo di riposo della sabbia, circa 33 gradi, oltre il quale la sabbia frana. Le dune avanzano: il vento sposta la sabbia su per il fianco dolce, e la sabbia ricade oltre la cresta sul fianco ripido.
+Le Arenae Saza sono sei dune a mezzaluna, alte da meno di tre a più di sei metri, con le corna rivolte a ovest: il vento dominante soffia da est. Dune di questo tipo si formano dove il vento soffia quasi sempre dalla stessa direzione e la sabbia è poca. Il fianco esposto al vento sale dolcemente, quello opposto è ripido, vicino all'angolo di riposo della sabbia, circa 33 gradi, oltre il quale la sabbia frana. Le dune avanzano: il vento sposta la sabbia su per il fianco dolce, e la sabbia ricade oltre la cresta sul fianco ripido.
 
 Olimpia Sbaraglia ha seguito le dune per qualche anno con le immagini dell'avamposto e porta i dati alla classe di Gilberta Mazzocchi. La duna più bassa, alta 2,8 m, corre circa 2,3 volte più in fretta della più alta, alta 6,5 m. Ninfa Bellagamba chiede perché le dune piccole siano più veloci.
 

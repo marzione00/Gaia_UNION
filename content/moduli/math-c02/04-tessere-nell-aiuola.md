@@ -9,9 +9,9 @@ luogo: sito:serre
 concetti: proprietà distributiva; trinomio di secondo grado; raccoglimento totale e parziale; identità e verifica per sviluppo
 fonti: Matematica di base, dispensa del corso, capitolo «Algebra», paragrafi «La distributività genera i prodotti» e «Scomporre: leggere la distributività al contrario»; unità «Algebra» del percorso guidato
 ---
-## Le aiuole delle Serre di Tento {#aiuole}
+## Le aiuole delle Domus vitreae Tento {#aiuole}
 
-Nelle Serre di Tento sette coltivatori producono il cibo di {{colonia}}. La stella, di tipo F, dà a questa distanza un po' più energia di quella che la Terra riceve dal Sole, e le serre lavorano senza lampade; un anno del pianeta dura più di tre anni terrestri, e le colture seguono stagioni lunghissime. Marisa Odescalchi, che coordina le serre, sta rifacendo i camminamenti fra le aiuole con tessere di pietra ricavate dai depositi della laguna. Le tessere hanno tre forme: grandi quadrate di lato $x$, che chiama «quadroni»; lunghe rettangolari di lati $x$ e 1, che chiama «listelli»; piccole quadrate di lato 1, che chiama «quadretti». Il lato $x$ corrisponde a un numero non intero di quadretti; le tessere sono state tagliate dalla stessa lastra, e Marisa ha scelto $x$ in modo che i listelli si incastrino lungo i quadroni.
+Nelle Domus vitreae Tento sette coltivatori producono il cibo di {{colonia}}. La stella, di tipo F, dà a questa distanza un po' più energia di quella che la Terra riceve dal Sole, e le serre lavorano senza lampade; un anno del pianeta dura più di tre anni terrestri, e le colture seguono stagioni lunghissime. Marisa Odescalchi, che coordina le serre, sta rifacendo i camminamenti fra le aiuole con tessere di pietra ricavate dai depositi della laguna. Le tessere hanno tre forme: grandi quadrate di lato $x$, che chiama «quadroni»; lunghe rettangolari di lati $x$ e 1, che chiama «listelli»; piccole quadrate di lato 1, che chiama «quadretti». Il lato $x$ corrisponde a un numero non intero di quadretti; le tessere sono state tagliate dalla stessa lastra, e Marisa ha scelto $x$ in modo che i listelli si incastrino lungo i quadroni.
 
 Ludovica Braghieri porta lì la classe, perché quelle tessere sono un modello perfetto per l'algebra. L'area di un quadrone è $x^2$, quella di un listello $x$, quella di un quadretto 1.
 

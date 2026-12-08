@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## La sera dello spoglio {#spoglio}
 
-Le Serre di Liora furono chiuse otto anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di seguito. Il problema era l'acqua, portata da una condotta della colonia {{colonia}}: dopo tre raccolti perduti, quella spesa sembrava a molti ingiustificata. Oggi, in mezzo ai vetri caduti, qualche ortaggio inselvatichito continua a spuntare ogni stagione. Elvira Montanaro, che allora sedeva nel consiglio della colonia, accompagna la classe di Cesira Bellincioni e racconta come fu presa la decisione.
+Le Domus vitreae Liora furono chiuse otto anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di seguito. Il problema era l'acqua, portata da una condotta della colonia {{colonia}}: dopo tre raccolti perduti, quella spesa sembrava a molti ingiustificata. Oggi, in mezzo ai vetri caduti, qualche ortaggio inselvatichito continua a spuntare ogni stagione. Elvira Montanaro, che allora sedeva nel consiglio della colonia, accompagna la classe di Cesira Bellincioni e racconta come fu presa la decisione.
 
 Venticinque persone, i coltivatori delle serre e i membri del consiglio, votarono a scrutinio segreto se chiudere le serre o tentare un quarto raccolto. Lo spoglio si fece in pubblico, nella sala comune, leggendo le schede una alla volta ad alta voce e segnando i voti su una lavagna. Finì quindici a dieci per la chiusura. Elvira ricorda un dettaglio: la chiusura fu in testa dalla prima scheda all'ultima, senza mai essere raggiunta. Alcuni, quella sera, dissero che il risultato era chiaro fin dall'inizio.
 

@@ -12,7 +12,7 @@ c-ve: vesc
 ---
 ## Tre distanze da controllare {#distanze}
 
-Il Relitto Tenmo è una nave scientifica della stessa classe di quelle che servono ancora il sistema. Quindici anni fa, mentre scendeva verso {{colonia}}, i suoi motori di frenata si guastarono, e la nave cadde. Con un'aria di appena {{pBar|3}} bar la discesa dipendeva tutta dai motori, e allo schianto lo scafo si è spezzato in due. Recuperarlo richiederebbe di riportarlo oltre la velocità di fuga del pianeta, {{ve|1}} km/s.
+Il Naufragium Tenmo è una nave scientifica della stessa classe di quelle che servono ancora il sistema. Quindici anni fa, mentre scendeva verso {{colonia}}, i suoi motori di frenata si guastarono, e la nave cadde. Con un'aria di appena {{pBar|3}} bar la discesa dipendeva tutta dai motori, e allo schianto lo scafo si è spezzato in due. Recuperarlo richiederebbe di riportarlo oltre la velocità di fuga del pianeta, {{ve|1}} km/s.
 
 Vanni Brancaleoni deve posizionare tre riflettori intorno ai tronconi per un rilievo, e Galeazzo Malaspina lo aiuta con il telemetro. Le distanze misurate fra i tre riflettori sono 120, 85 e 40 metri. Vanni controlla subito che $85+40=125$ sia almeno 120: le tre misure possono essere i lati di un triangolo. Galeazzo chiede da dove venga quella regola, e Vanni promette una dimostrazione per la sera, alla scuola della colonia, insieme a due altre che servono di continuo con le disequazioni.
 

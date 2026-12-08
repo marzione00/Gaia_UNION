@@ -1,6 +1,6 @@
 ---
 id: m06
-titolo: I numeri del Faro Loca
+titolo: I numeri del Pharus Loca
 sottotitolo: Stima degli ordini di grandezza in una chiave RSA vera; quanti primi esistono con trecento cifre, quanto costerebbe cercare un divisore provandoli tutti, quanto poco costa invece cifrare e decifrare con le potenze per quadrati, e perché la distanza fra queste due fatiche sostiene il metodo
 tipo: stima
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Un faro che dovrà firmare {#faro}
 
-Il Faro Loca guidava con un segnale radio le navi della prima spedizione verso il luogo dove sarebbe nata la colonia {{colonia}}. È crollato ventinove anni fa, dopo che la colonia aveva acceso il proprio faro, e nessuno lo ha più riparato. Dalle sue rovine alla colonia c'è poco più di un chilometro, che le onde radio percorrono in meno di quattro milionesimi di secondo. Remigio Castagnoli propone di installare sulle vecchie fondamenta un ripetitore, e vorrebbe che i suoi messaggi alle navi fossero firmati: una nave deve poter verificare che il segnale viene davvero dalla colonia. La firma si costruisce con la stessa aritmetica di RSA, e Remigio chiede alla classe di Smeralda Ricciotti di stimare la grandezza dei numeri in gioco.
+Il Pharus Loca guidava con un segnale radio le navi della prima spedizione verso il luogo dove sarebbe nata la colonia {{colonia}}. È crollato ventinove anni fa, dopo che la colonia aveva acceso il proprio faro, e nessuno lo ha più riparato. Dalle sue rovine alla colonia c'è poco più di un chilometro, che le onde radio percorrono in meno di quattro milionesimi di secondo. Remigio Castagnoli propone di installare sulle vecchie fondamenta un ripetitore, e vorrebbe che i suoi messaggi alle navi fossero firmati: una nave deve poter verificare che il segnale viene davvero dalla colonia. La firma si costruisce con la stessa aritmetica di RSA, e Remigio chiede alla classe di Smeralda Ricciotti di stimare la grandezza dei numeri in gioco.
 
 Le chiavi usate oggi hanno di solito un modulo di 2048 cifre binarie, cioè circa 617 cifre decimali, prodotto di due primi di circa 309 cifre ciascuno. Le stime che seguono hanno un solo scopo: capire gli ordini di grandezza, cioè il numero di cifre dei risultati.
 

@@ -21,7 +21,7 @@ c-sout: 4/3*flux*1361*(1-albedo)/4/((flux*1361*(1-albedo)/(4*5.67e-8))^0.25)
 ---
 ## Una domanda alla stazione {#stazione}
 
-La Stazione meteorologica Tomar sorge su una dorsale di roccia rossa, a qualche chilometro da {{colonia}}, dove i venti del pomeriggio sollevano veli di sabbia dalle dune. Paloma Reyes, la chimica della colonia, vi sale con Fatou Ndiaye per leggere gli strumenti che misurano la radiazione della stella e quella che il suolo rimanda verso il cielo. Fatou ha una domanda rimasta in sospeso dalla visita alla centrale: perché il calore va sempre dal caldo al freddo, e mai al contrario, se il primo principio permetterebbe entrambe le cose?
+La Statio tempestatum Tomar sorge su una dorsale di roccia rossa, a qualche chilometro da {{colonia}}, dove i venti del pomeriggio sollevano veli di sabbia dalle dune. Paloma Reyes, la chimica della colonia, vi sale con Fatou Ndiaye per leggere gli strumenti che misurano la radiazione della stella e quella che il suolo rimanda verso il cielo. Fatou ha una domanda rimasta in sospeso dalla visita alla centrale: perché il calore va sempre dal caldo al freddo, e mai al contrario, se il primo principio permetterebbe entrambe le cose?
 
 Paloma risponde che il primo principio dice soltanto che l'energia si conserva. Per capire il verso dei processi serve un secondo principio, e una nuova grandezza: l'entropia.
 

@@ -27,7 +27,7 @@ c-t30: Tc+0.035*400-(Tc+0.035*400-10)*exp(-30/(0.3*4180/(10*0.03)/60))
 ---
 ## La galleria calda {#galleria}
 
-La Miniera Lito scava un filone di rame nel basalto, sotto l'altopiano di {{colonia}}. Wanjiru Kamau vi scende con Lukas Steiner per controllare l'impianto di raffreddamento della galleria più profonda, a quattrocento metri. Lassù l'aria del pianeta è a {{Tc|0}} gradi; quaggiù la roccia è ancora più calda, perché la temperatura cresce di circa 35 gradi per ogni chilometro di profondità, e le pareti della galleria sono intorno ai {{tr|0}} gradi.
+La Fodina Lito scava un filone di rame nel basalto, sotto l'altopiano di {{colonia}}. Wanjiru Kamau vi scende con Lukas Steiner per controllare l'impianto di raffreddamento della galleria più profonda, a quattrocento metri. Lassù l'aria del pianeta è a {{Tc|0}} gradi; quaggiù la roccia è ancora più calda, perché la temperatura cresce di circa 35 gradi per ogni chilometro di profondità, e le pareti della galleria sono intorno ai {{tr|0}} gradi.
 
 I minatori lavorano in tute refrigerate, con un circuito d'acqua fresca che corre in una rete di tubicini cuciti nella sottotuta. Wanjiru deve stabilire quanta potenza frigorifera serve a ogni tuta, e per farlo deve sommare il calore che arriva al corpo del minatore per tre vie diverse: la conduzione, la convezione e l'irraggiamento.
 

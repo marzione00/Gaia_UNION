@@ -12,7 +12,7 @@ c-hm: sqrt(2*R*1000*44)/1000
 ---
 ## I dati {#dati}
 
-I problemi riguardano {{colonia}} e i suoi dintorni. Il pianeta è una sfera di raggio {{R|0}} km. L'Avamposto Dune dista 1,5 km dalla base, l'Avamposto Tenne 1,9 km. Il Monolite Rinbe è alto 44 m e lungo 182 m; il Cratere Ulmi è largo 81 m e profondo 8 m. Il binario della cupola dell'Osservatorio Ramar ha un diametro di 8 m. Gli altri dati sono nei testi.
+I problemi riguardano {{colonia}} e i suoi dintorni. Il pianeta è una sfera di raggio {{R|0}} km. L'Excubitorium Dune dista 1,5 km dalla base, l'Excubitorium Tenne 1,9 km. Il Monolithus Rinbe è alto 44 m e lungo 182 m; il Crater Ulmi è largo 81 m e profondo 8 m. Il binario della cupola dell'Observatorium Ramar ha un diametro di 8 m. Gli altri dati sono nei testi.
 
 ## Come verificare un risultato {#verifica}
 
@@ -65,7 +65,7 @@ Rapporto lineare $3/12=1/4$: raggio 1 cm. Rapporto delle aree $1/16$.
 :::
 
 ::: esercizio La colonia e i due avamposti [medio]
-La colonia, l'Avamposto Dune e l'Avamposto Tenne formano un triangolo; i due avamposti distano fra loro 2,6 km. Verifica che il triangolo esiste e calcolane l'area.
+La colonia, l'Excubitorium Dune e l'Excubitorium Tenne formano un triangolo; i due avamposti distano fra loro 2,6 km. Verifica che il triangolo esiste e calcolane l'area.
 >>> soluzione
 $1{,}5+1{,}9=3{,}4>2{,}6$, e le altre due disuguaglianze valgono. Semiperimetro $s=3{,}0$ km; $K=\sqrt{3{,}0\cdot1{,}5\cdot1{,}1\cdot0{,}4}=\sqrt{1{,}98}\approx1{,}41$ km².
 :::
@@ -103,13 +103,13 @@ $K=24$ m², $s=12$ m, $r=2$ m; l'incentro è equidistante dai cateti, quindi $I(
 :::
 
 ::: esercizio L'orizzonte dal monolite [avanzato]
-Una persona sale sulla cima del Monolite Rinbe, 44 m sopra la pianura. Quanto dista il suo orizzonte, trascurando la sua statura? Per quale fattore cambierebbe la distanza su un pianeta di raggio doppio?
+Una persona sale sulla cima del Monolithus Rinbe, 44 m sopra la pianura. Quanto dista il suo orizzonte, trascurando la sua statura? Per quale fattore cambierebbe la distanza su un pianeta di raggio doppio?
 >>> soluzione
 $d\approx\sqrt{2Rh}\approx{{hm|1}}$ km. Con raggio doppio la distanza cresce di $\sqrt2\approx1{,}41$ volte.
 :::
 
 ::: esercizio Un cratere due volte più grande [avanzato]
-Un cratere simile al Cratere Ulmi è largo 162 m. Quale profondità ha? Se il volume del Cratere Ulmi è circa 20 900 m³, quale volume ha il nuovo cratere? Quanta superficie della parete interna in più, in proporzione?
+Un cratere simile al Crater Ulmi è largo 162 m. Quale profondità ha? Se il volume del Crater Ulmi è circa 20 900 m³, quale volume ha il nuovo cratere? Quanta superficie della parete interna in più, in proporzione?
 >>> soluzione
 Rapporto lineare 2: profondità 16 m, volume circa $8\cdot20\,900\approx167\,000$ m³, superficie della parete quattro volte più grande.
 :::

@@ -1,6 +1,6 @@
 ---
 id: m04
-titolo: Lo specchio dell'Avamposto Paora
+titolo: Lo specchio dell'Excubitorium Paora
 sottotitolo: Un glaciologo che misura quanta luce la neve rimanda indietro usa uno specchio per spiegare perché moltiplicare per un numero negativo inverte il verso di una disuguaglianza, e dove l'immagine dello specchio smette di aiutare
 tipo: analogia
 livello: base
@@ -12,7 +12,7 @@ c-alb: albedo
 ---
 ## La luce che torna indietro {#albedo}
 
-L'Avamposto Paora, a un chilometro e mezzo da {{colonia}}, ospita sei ricercatori che studiano l'albedo della neve e il bilancio dell'energia, e la specie endemica Hexapolulia nivalis. L'albedo è la frazione della luce ricevuta che una superficie rimanda indietro: per il pianeta nel suo insieme vale circa {{alb|2}}, per la neve fresca molto di più, per la roccia scura molto meno. Vanni Brancaleoni, il glaciologo dell'avamposto, passa le giornate fra radiometri puntati verso il cielo e verso il suolo, e confronta la luce che arriva con quella che riparte.
+L'Excubitorium Paora, a un chilometro e mezzo da {{colonia}}, ospita sei ricercatori che studiano l'albedo della neve e il bilancio dell'energia, e la specie endemica Hexapolulia nivalis. L'albedo è la frazione della luce ricevuta che una superficie rimanda indietro: per il pianeta nel suo insieme vale circa {{alb|2}}, per la neve fresca molto di più, per la roccia scura molto meno. Vanni Brancaleoni, il glaciologo dell'avamposto, passa le giornate fra radiometri puntati verso il cielo e verso il suolo, e confronta la luce che arriva con quella che riparte.
 
 Sveva Chiaramonti porta la classe all'avamposto. Galeazzo Malaspina racconta a Vanni che in classe si è perso su una regola: perché, dividendo per un numero negativo, il verso di una disuguaglianza si inverte? Vanni prende uno specchio da laboratorio e lo appoggia in piedi sul tavolo, perpendicolare a un righello graduato.
 

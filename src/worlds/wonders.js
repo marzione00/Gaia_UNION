@@ -44,7 +44,7 @@ export const RARE_KINDS = Object.freeze({
     seracchi: { label: 'seracchi di ghiaccio azzurro', biomes: ['ghiacciaio', 'crepacci', 'ghiaccio-azzurro', 'morene', 'nevaio', 'banchisa'], when: p => p.ts < 273, r: 26, rise: 6 },
     barcane: { label: 'campo di barcane', biomes: ['erg', 'dune-costiere', 'reg', 'cenere', 'salina', 'regolite', 'nevaio'], when: p => p.pressure >= .005, r: 64, rise: 3, relief: true }
 });
-const NAMES = { arco: 'Arco di', camini: 'Camini di', sorgente: 'Sorgente', travertino: 'Terrazze di', cratere: 'Cratere', cristalli: 'Cristalli di', penitenti: 'Penitenti di', ragni: 'Ragni di', stromatoliti: 'Stromatoliti di', poligoni: 'Poligoni di', inselberg: 'Monolite', masso: 'Masso di', fossili: 'Foresta pietrificata di', lava: 'Lago di lava', seracchi: 'Seracchi di', barcane: 'Barcane di' };
+const NAMES = { arco: 'Arcus', camini: 'Obelisci', sorgente: 'Scaturigo', travertino: 'Scalae', cratere: 'Crater', cristalli: 'Crystalli', penitenti: 'Paenitentes', ragni: 'Aranei', stromatoliti: 'Crustae', poligoni: 'Polygona', inselberg: 'Monolithus', masso: 'Saxum', fossili: 'Silva lapidea', lava: 'Lacus ignis', seracchi: 'Scopuli', barcane: 'Arenae' };
 const SYL = ['al', 'be', 'cor', 'da', 'fen', 'gi', 'ler', 'mi', 'nor', 'os', 'pe', 'qua', 'sil', 'ter', 'ul', 'vel', 'za', 'rin', 'sa', 'ton'];
 const WIND = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest'];
 const windName = b => WIND[Math.round(((b % 360) + 360) % 360 / 45) % 8];

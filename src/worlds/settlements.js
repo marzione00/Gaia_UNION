@@ -139,7 +139,7 @@ const ROLES = ROLE_COLORS;
  * along the streets by zone, services at the edge, inhabitants walking along the streets. */
 export function colonyPlan(s, ops = [], reserve = null) {
     const g = s.genome, d = dice(g.terrain.seed ^ 0xC0105), P = colonyParams(g, s.species?.length ?? 0), typ = P.typology, sea = s.seaY;
-    const target = colonyTarget(g, d.next()), name = d.pick(['Porto', 'Nuova', 'Base', 'Rada', 'Borgo', 'Approdo']) + ' ' + word(d, SYL, d.int(2, 3));
+    const target = colonyTarget(g, d.next()), name = d.pick(['Portus', 'Nova', 'Colonia', 'Statio', 'Vicus', 'Appulsus']) + ' ' + word(d, SYL, d.int(2, 3));
     const C0 = siteChecks(s, [], [], reserve), stilts = g.family === 'oceanic' && sea !== null;
     const wetAt = (x, z) => sea !== null && C0.ground(x, z) < sea + .3;
     const smooth = (x, z) => (C0.ground(x, z) * 2 + C0.ground(x + 2, z) + C0.ground(x - 2, z) + C0.ground(x, z + 2) + C0.ground(x, z - 2)) / 6;
@@ -351,7 +351,7 @@ export function villagePlan(s, colony, ops = [], site = villageSite(s)) {
         walkers.push({ x: (p[0] + q[0]) / 2, y: (p[1] + q[1]) / 2, z: (p[2] + q[2]) / 2, h: heading(q[0] - p[0], q[2] - p[2]), slope: (q[1] - p[1]) / L, s: k % 4 === 3 ? .62 : .92 + d.next() * .16, figure: 0, tint: d.pick(skins) });
     }
     const counts = {}; for (const b of placed) counts[b.type] = (counts[b.type] || 0) + 1;
-    const village = { id: VILLAGE_ID, kind: 'villaggio', name: 'Villaggio di ' + word(d, NATIVE_SYL, 3), people, body, types, buildings: placed, streets, walkers, figures: [body], counts, position: [cx, C.ground(cx, cz), cz], water: centre[2] < 99 ? centre[2] : null };
+    const village = { id: VILLAGE_ID, kind: 'villaggio', name: 'Pagus ' + word(d, NATIVE_SYL, 3), people, body, types, buildings: placed, streets, walkers, figures: [body], counts, position: [cx, C.ground(cx, cz), cz], water: centre[2] < 99 ? centre[2] : null };
     village.traits = villageText(g, village, s.species); village.text = village.traits.join(' ');
     return village;
 }

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## Una nota a margine {#nota}
 
-Dell'Osservatorio Tois restano le pareti e un armadio metallico, sopravvissuto al crollo della cupola. Quirino Lazzarini vi ha trovato le stampe dei programmi con cui la prima spedizione ricavò l'orbita del pianeta, prima che il telescopio fosse trasferito nella colonia {{colonia}}. Una delle procedure si chiama BISEZ e accanto c'è una nota a matita: «converge sempre, se agli estremi i segni sono opposti». Iacopo Testoni chiede che cosa voglia dire «sempre», e Nerina Orlandini propone di dimostrarlo per gradi.
+Dell'Observatorium Tois restano le pareti e un armadio metallico, sopravvissuto al crollo della cupola. Quirino Lazzarini vi ha trovato le stampe dei programmi con cui la prima spedizione ricavò l'orbita del pianeta, prima che il telescopio fosse trasferito nella colonia {{colonia}}. Una delle procedure si chiama BISEZ e accanto c'è una nota a matita: «converge sempre, se agli estremi i segni sono opposti». Iacopo Testoni chiede che cosa voglia dire «sempre», e Nerina Orlandini propone di dimostrarlo per gradi.
 
 La procedura riceve una funzione $f$ continua su $[a;b]$, con $f(a)$ e $f(b)$ di segno opposto. Pone $a_0=a$ e $b_0=b$. A ogni passo calcola il punto medio $m=(a_k+b_k)/2$; se $f(m)=0$ si ferma, se $f(a_k)$ e $f(m)$ hanno segno opposto conserva la metà sinistra, $a_{k+1}=a_k$ e $b_{k+1}=m$, altrimenti conserva la metà destra, $a_{k+1}=m$ e $b_{k+1}=b_k$.
 

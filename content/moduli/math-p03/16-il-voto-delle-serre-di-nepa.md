@@ -1,6 +1,6 @@
 ---
 id: m16
-titolo: Il voto delle Serre di Nepa
+titolo: Il voto delle Domus vitreae Nepa
 sottotitolo: Una decisione comune presa con il voto segreto; ogni scheda divisa in tre parti casuali modulo 11, tre scrutatori che sommano senza poter leggere nessun voto, il totale ricostruito dai tre resti, e ciò che il metodo garantisce e ciò che lascia alla fiducia fra le persone
 tipo: societa
 livello: base
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Una decisione da prendere {#decisione}
 
-Nelle Serre di Nepa nove coltivatori producono cibo per la colonia {{colonia}}, sotto lampade a luce rossa e blu che integrano la luce debole della stella. Poco lontano sorgono le Serre di Isto, abbandonate quindici anni fa dopo che un fungo parassita aveva distrutto tre raccolti di fila. Il consiglio della colonia propone di riaprirle con varietà più resistenti, ma la decisione spetta ai coltivatori, che dovrebbero dividersi fra due serre. Si vota: «sì» per riaprire, «no» per aspettare.
+Nelle Domus vitreae Nepa nove coltivatori producono cibo per la colonia {{colonia}}, sotto lampade a luce rossa e blu che integrano la luce debole della stella. Poco lontano sorgono le Domus vitreae Isto, abbandonate quindici anni fa dopo che un fungo parassita aveva distrutto tre raccolti di fila. Il consiglio della colonia propone di riaprirle con varietà più resistenti, ma la decisione spetta ai coltivatori, che dovrebbero dividersi fra due serre. Si vota: «sì» per riaprire, «no» per aspettare.
 
 I coltivatori vogliono un voto segreto. In una colonia piccola tutti si conoscono, e una scheda riconoscibile, o uno scrutatore che vede i voti, potrebbe pesare sulle scelte e sui rapporti di lavoro per anni. Smeralda Ricciotti propone alla classe di progettare un metodo in cui nessuno, nemmeno chi conta i voti, possa leggere il voto di un altro.
 
@@ -25,7 +25,7 @@ Il primo coltivatore vota «sì». Estrae i numeri 5 e 2, e a C consegna 5, perc
 
 Ogni scrutatore somma i numeri ricevuti dai nove coltivatori e annuncia soltanto il resto della somma diviso 11. Nel voto della classe, A ha ricevuto numeri che sommano a 34, B a 38 e C a 44; gli scrutatori annunciano quindi 1, 5 e 0. Il totale dei voti favorevoli è
 $$1+5+0=6 \pmod{11}.$$
-Poiché i coltivatori sono nove, il numero dei «sì» è compreso fra 0 e 9, e il resto modulo 11 lo individua senza ambiguità: sei voti favorevoli e tre contrari. Le Serre di Isto saranno riaperte.
+Poiché i coltivatori sono nove, il numero dei «sì» è compreso fra 0 e 9, e il resto modulo 11 lo individua senza ambiguità: sei voti favorevoli e tre contrari. Le Domus vitreae Isto saranno riaperte.
 
 Smeralda spiega perché il conto funziona. Ogni voto è la somma dei suoi tre pezzi modulo 11, e la somma rispetta le congruenze: la somma di tutti i pezzi, raggruppati per scrutatore o per coltivatore, dà lo stesso resto. Gli scrutatori sommano senza sapere che cosa stanno sommando, e il risultato è la somma dei voti.
 

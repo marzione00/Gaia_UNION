@@ -40,7 +40,7 @@ test('schede: tipo, sistema, lavoro nell\'economia o forza contro lo Sciame, nel
   else if(e.defence)assert.ok(c.lines.includes('Forza contro i droni dello Sciame: '+POWER[e.type]));
   else assert.ok(c.lines.some(l=>l.startsWith('Trasporta ')));
  }
- const t=craftText(CRAFT_BY_ID.get('s00-70'),{full:4000,low:1200});style(t,600);assert.ok(t.startsWith('Nave di difesa Caccia '));assert.ok(t.endsWith('Modello di 4000 triangoli, 1200 nella versione semplificata.'));
+ const t=craftText(CRAFT_BY_ID.get('s00-70'),{full:4000,low:1200});style(t,600);assert.ok(t.startsWith('Nave di difesa Venator '));assert.ok(t.endsWith('Modello di 4000 triangoli, 1200 nella versione semplificata.'));
 });
 test('indirizzo: il catalogo si apre su un modello nominato dal suo identificativo',()=>{
  let r=resolveRoute('#/craft?model=s05-12',modules,[]);assert.equal(r.scene,'craft');assert.equal(r.craftModel,'s05-12');

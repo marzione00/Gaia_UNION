@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## La scena {#scena}
 
-All'Avamposto Maris, a meno di due chilometri dalla colonia {{colonia}}, undici ricercatori studiano l'età delle lave dell'altopiano. Ogni campione di roccia riceve un'etichetta con un codice di lettere e cifre, e finisce in un cassetto di un grande archivio metallico. Nazzareno Pagliarani è venuto ad aggiornare il programma che gestisce l'archivio; Cesira Bellincioni e Taoni lo hanno accompagnato, ed Elvira Montanaro è passata a prendere un campione per la miniera. Mentre aspettano che il programma si aggiorni, Taoni guarda le file di cassetti e chiede che cosa succederebbe se fossero infiniti.
+All'Excubitorium Maris, a meno di due chilometri dalla colonia {{colonia}}, undici ricercatori studiano l'età delle lave dell'altopiano. Ogni campione di roccia riceve un'etichetta con un codice di lettere e cifre, e finisce in un cassetto di un grande archivio metallico. Nazzareno Pagliarani è venuto ad aggiornare il programma che gestisce l'archivio; Cesira Bellincioni e Taoni lo hanno accompagnato, ed Elvira Montanaro è passata a prendere un campione per la miniera. Mentre aspettano che il programma si aggiorni, Taoni guarda le file di cassetti e chiede che cosa succederebbe se fossero infiniti.
 
 ## Il dialogo {#dialogo}
 

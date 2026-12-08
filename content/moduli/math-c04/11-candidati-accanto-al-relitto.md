@@ -12,7 +12,7 @@ c-ve: vesc
 ---
 ## La scena {#scena}
 
-Il Relitto Verver è una nave da esplorazione della stessa classe di quelle che servono ancora il sistema. È precipitata quindici anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. L'aria densa, {{pBar|1}} bar al suolo, ha frenato la caduta, e lo scafo è arrivato a terra spezzato in due, ma riconoscibile. Recuperarlo richiederebbe di riportarlo oltre la velocità di fuga del pianeta, {{ve|1}} km/s, e nessuno ci ha mai provato. Le due metà giacciono lungo una linea quasi retta: la prua a un capo, la poppa dodici metri più in là.
+Il Naufragium Verver è una nave da esplorazione della stessa classe di quelle che servono ancora il sistema. È precipitata quindici anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. L'aria densa, {{pBar|1}} bar al suolo, ha frenato la caduta, e lo scafo è arrivato a terra spezzato in due, ma riconoscibile. Recuperarlo richiederebbe di riportarlo oltre la velocità di fuga del pianeta, {{ve|1}} km/s, e nessuno ci ha mai provato. Le due metà giacciono lungo una linea quasi retta: la prua a un capo, la poppa dodici metri più in là.
 
 Arrigo Sacchetti deve installare un radiofaro e una telecamera per un rilievo, e ha chiesto aiuto a Livia Righini. Ortensia Balestrieri le ha raggiunte con il quaderno della lezione.
 

@@ -13,7 +13,7 @@ c-qc: 28+24+30+45
 ---
 ## La tempesta lunga {#tempesta}
 
-Le Serre di Lolo sono tre cupole ormai vuote, con le vasche secche e i ventilatori fermi, a un chilometro dall'altopiano di {{colonia}}. Erano le serre in cui si coltivavano ortaggi terrestri, in un'aria raffreddata e arricchita d'ossigeno, e furono abbandonate durante la tempesta lunga di tre anni fa. Per nove giorni la polvere sollevata dal vento oscurò i pannelli solari, la centrale lavorò a metà della sua potenza, e Wanjiru Kamau dovette decidere ogni giorno dove mandare il raffreddamento che restava.
+Le Domus vitreae Lolo sono tre cupole ormai vuote, con le vasche secche e i ventilatori fermi, a un chilometro dall'altopiano di {{colonia}}. Erano le serre in cui si coltivavano ortaggi terrestri, in un'aria raffreddata e arricchita d'ossigeno, e furono abbandonate durante la tempesta lunga di tre anni fa. Per nove giorni la polvere sollevata dal vento oscurò i pannelli solari, la centrale lavorò a metà della sua potenza, e Wanjiru Kamau dovette decidere ogni giorno dove mandare il raffreddamento che restava.
 
 Lukas Steiner la accompagna fra le cupole vuote, e Wanjiru gli racconta quei giorni. Il raffreddamento della colonia, in tempi normali, deve portare fuori circa {{qp|0}} kilowatt di calore dai moduli abitati, fra quello che entra dalle pareti, quello delle cucine e quello delle persone e delle macchine; con le serre di Lolo si arrivava a circa {{qc|0}}. Con la centrale a metà potenza, il fresco bastava soltanto per una parte della colonia.
 

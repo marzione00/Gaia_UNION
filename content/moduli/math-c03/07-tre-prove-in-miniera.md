@@ -1,7 +1,7 @@
 ---
 id: m07
 titolo: Tre prove in miniera
-sottotitolo: Nella sala di controllo della Miniera Cari un'ingegnera del vetro dimostra la proprietà del prodotto dei radicali, la disuguaglianza fra media aritmetica e media geometrica e l'irrazionalità di una somma di radici
+sottotitolo: Nella sala di controllo della Fodina Cari un'ingegnera del vetro dimostra la proprietà del prodotto dei radicali, la disuguaglianza fra media aritmetica e media geometrica e l'irrazionalità di una somma di radici
 tipo: dimostrazione
 livello: approfondisci
 minuti: 40
@@ -12,7 +12,7 @@ c-w10: 10*gRel
 ---
 ## La sala di controllo {#sala}
 
-Nella Miniera Cari dieci persone estraggono silicati destinati al vetro e ai semiconduttori di {{colonia}}, e un rover porta il carico alla base, a 0,7 chilometri. Agata Morosini progetta i pannelli di vetro per le serre e per le cupole. Durante un turno di manutenzione, nella sala di controllo, Nora Buscaglia le chiede perché nei suoi fogli di calcolo compaiano tante radici, e Agata risponde con tre dimostrazioni, una per ogni domanda che un progettista dovrebbe porsi: che cosa si può fare con le radici, quale forma conviene, e quanto ci si può fidare delle cifre.
+Nella Fodina Cari dieci persone estraggono silicati destinati al vetro e ai semiconduttori di {{colonia}}, e un rover porta il carico alla base, a 0,7 chilometri. Agata Morosini progetta i pannelli di vetro per le serre e per le cupole. Durante un turno di manutenzione, nella sala di controllo, Nora Buscaglia le chiede perché nei suoi fogli di calcolo compaiano tante radici, e Agata risponde con tre dimostrazioni, una per ogni domanda che un progettista dovrebbe porsi: che cosa si può fare con le radici, quale forma conviene, e quanto ci si può fidare delle cifre.
 
 Una dimostrazione parte da fatti già accettati e arriva all'enunciato con passaggi che chiunque può controllare. Le tre che seguono usano soltanto due fatti: per ogni numero $c\ge0$ esiste un solo numero positivo o nullo il cui quadrato è $c$, e lo si indica con $\sqrt c$; il quadrato di un numero reale è sempre positivo o nullo.
 

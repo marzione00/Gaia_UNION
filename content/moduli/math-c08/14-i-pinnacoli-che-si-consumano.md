@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Funzioni», paragrafi 
 ---
 ## I camini {#camini}
 
-I Camini di Silfen sono dieci pinnacoli di roccia tenera, alti fino a 25 metri, ciascuno coperto da un cappello di roccia più dura. Finché il cappello resiste, la colonna sottostante resta in piedi; quando cade, la colonna si consuma in fretta e diventa un cono di detriti. Con una temperatura media di {{Tc|0}} gradi l'acqua nelle fessure gela e disgela molte volte, e ogni volta che gela aumenta di volume di circa il 9%, allargando le fratture.
+Gli Obelisci Silfen sono dieci pinnacoli di roccia tenera, alti fino a 25 metri, ciascuno coperto da un cappello di roccia più dura. Finché il cappello resiste, la colonna sottostante resta in piedi; quando cade, la colonna si consuma in fretta e diventa un cono di detriti. Con una temperatura media di {{Tc|0}} gradi l'acqua nelle fessure gela e disgela molte volte, e ogni volta che gela aumenta di volume di circa il 9%, allargando le fratture.
 
 Tobia Ranuzzi vuole sapere quanto resteranno in piedi i camini, e Benedetta Marangoni gli propone di cercare una funzione che dia l'altezza in funzione del tempo. La ricerca diventa una rassegna dei limiti delle funzioni come modelli.
 

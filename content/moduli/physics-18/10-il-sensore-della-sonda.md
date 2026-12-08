@@ -16,7 +16,7 @@ c-dw: 0.5*flux*1361/(pi*0.5*0.011/25e-6)
 ---
 ## Il braccio della sonda {#sonda}
 
-La Sonda Toto è un lander automatico arrivato sul pianeta prima dei coloni, per studiarne l'aria e il suolo. Il suo paracadute si aprì male, e la sonda si posò inclinata in una conca di ghiaccio, dove funzionò per qualche mese prima di spegnersi. Il suo braccio meteorologico, un'asta sottile alta un metro, è ancora in piedi. Mateo Iturriaga vi porta Oluwaseun Adeyemi per mostrargli i sensori di temperatura: tre fili sottilissimi, tesi fra due supporti a quote diverse.
+La Bolis Toto è un lander automatico arrivato sul pianeta prima dei coloni, per studiarne l'aria e il suolo. Il suo paracadute si aprì male, e la sonda si posò inclinata in una conca di ghiaccio, dove funzionò per qualche mese prima di spegnersi. Il suo braccio meteorologico, un'asta sottile alta un metro, è ancora in piedi. Mateo Iturriaga vi porta Oluwaseun Adeyemi per mostrargli i sensori di temperatura: tre fili sottilissimi, tesi fra due supporti a quote diverse.
 
 Oluwaseun si aspettava un termometro con un bulbo e una colonnina. Mateo gli racconta allora come il termometro è arrivato a essere un filo, e perché un filo sottile è la scelta giusta per l'aria di questo pianeta.
 
@@ -36,7 +36,7 @@ Nel 1742 l'astronomo svedese Anders Celsius propose una scala centigrada con cen
 
 Nell'Ottocento si scoprì che la resistenza elettrica dei metalli cresce con la temperatura in modo regolare. Nel 1871 l'industriale tedesco William Siemens propose di usare un filo di platino come termometro, e verso il 1887 il fisico inglese Hugh Longbourne Callendar ne fece uno strumento di precisione. Il platino è stabile, resiste alla corrosione e si purifica bene; un termometro a resistenza di platino, oggi, misura la temperatura con un'incertezza di qualche millesimo di grado, ed è lo strumento di riferimento della scala internazionale fra le temperature dell'idrogeno liquido e il punto di fusione dell'argento.
 
-I fili della Sonda Toto sono termocoppie: due fili di metalli diversi saldati in un punto, dove nasce una piccola tensione elettrica che dipende dalla temperatura della saldatura. Una termocoppia di filo sottile ha una massa minuscola, e segue in pochi istanti le variazioni dell'aria. Le sonde inviate su Marte, a partire dai lander Viking, hanno usato termocoppie di questo tipo.
+I fili della Bolis Toto sono termocoppie: due fili di metalli diversi saldati in un punto, dove nasce una piccola tensione elettrica che dipende dalla temperatura della saldatura. Una termocoppia di filo sottile ha una massa minuscola, e segue in pochi istanti le variazioni dell'aria. Le sonde inviate su Marte, a partire dai lander Viking, hanno usato termocoppie di questo tipo.
 
 ## Il problema della luce {#luce}
 

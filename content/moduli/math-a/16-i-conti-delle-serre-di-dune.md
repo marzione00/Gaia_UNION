@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## Due progetti per una serra {#progetti}
 
-Le Serre di Dune furono abbandonate ventinove anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. Con un flusso della stella pari a {{flux|2}} volte quello terrestre, le colture dovevano essere illuminate con lampade, e l'energia costava più del raccolto. Oggi le lampade sono più efficienti, e il consiglio di {{colonia}} discute se riaprirle. L'ufficio di pianificazione ha preparato due progetti, con i flussi espressi in migliaia di ore di lavoro: negativi quando la colonia spende lavoro, positivi quando il raccolto glielo restituisce.
+Le Domus vitreae Dune furono abbandonate ventinove anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. Con un flusso della stella pari a {{flux|2}} volte quello terrestre, le colture dovevano essere illuminate con lampade, e l'energia costava più del raccolto. Oggi le lampade sono più efficienti, e il consiglio di {{colonia}} discute se riaprirle. L'ufficio di pianificazione ha preparato due progetti, con i flussi espressi in migliaia di ore di lavoro: negativi quando la colonia spende lavoro, positivi quando il raccolto glielo restituisce.
 
 Il progetto A prevede una riparazione semplice: costa 100 subito, e restituisce 60 alla fine del primo anno e 60 alla fine del secondo. Il progetto B prevede una coltura più redditizia, ma il fungo potrebbe tornare: costa 100 subito, restituisce 230 alla fine del primo anno, e alla fine del secondo richiede 132 per smantellare e bonificare la serra. Graziella Ingrassia porta in classe i due progetti, e Ilde Vaccari chiede come confrontarli.
 

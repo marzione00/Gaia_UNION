@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## Un campione da ritagliare {#campione}
 
-Ai Cristalli di Alter l'erosione ha scoperchiato una cavità, e alla luce sono comparsi prismi di gesso che arrivano a dieci metri. Si sono formati in un tempo lunghissimo, immersi in acqua ricca di solfato di calcio. Baldassarre Spadoni vuole studiare come il gesso si altera esposto all'aria rada e al freddo del pianeta, e gli serve un campione: un cubo di 50 kg, da ritagliare dalla punta spezzata di un cristallo e da portare alla colonia {{colonia}}. Quanto deve essere lungo lo spigolo?
+Ai Crystalli Alter l'erosione ha scoperchiato una cavità, e alla luce sono comparsi prismi di gesso che arrivano a dieci metri. Si sono formati in un tempo lunghissimo, immersi in acqua ricca di solfato di calcio. Baldassarre Spadoni vuole studiare come il gesso si altera esposto all'aria rada e al freddo del pianeta, e gli serve un campione: un cubo di 50 kg, da ritagliare dalla punta spezzata di un cristallo e da portare alla colonia {{colonia}}. Quanto deve essere lungo lo spigolo?
 
 Nerina Orlandini chiede alla classe di stimarlo senza calcolatrice, con un errore inferiore al centimetro, e di dire quanto ci si può fidare della risposta.
 

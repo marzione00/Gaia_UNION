@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria analitica»,
 ---
 ## L'arco di Saton {#arco}
 
-L'Arco di Saton misura 37 metri di luce e 23 di altezza. L'acqua e il vento hanno asportato uno strato tenero, lasciando sospesa la roccia più dura che lo copriva. Il peso comprime l'arco lungo la sua curva, e la struttura regge finché la curva accompagna il percorso delle spinte interne. Poiché lo sforzo cresce con la gravità, che qui vale {{gRel|2}} volte quella terrestre, la dimensione massima di un arco simile supera di circa il 10% quella di un suo gemello sulla Terra.
+L'Arcus Saton misura 37 metri di luce e 23 di altezza. L'acqua e il vento hanno asportato uno strato tenero, lasciando sospesa la roccia più dura che lo copriva. Il peso comprime l'arco lungo la sua curva, e la struttura regge finché la curva accompagna il percorso delle spinte interne. Poiché lo sforzo cresce con la gravità, che qui vale {{gRel|2}} volte quella terrestre, la dimensione massima di un arco simile supera di circa il 10% quella di un suo gemello sulla Terra.
 
 Ercole Canossa deve inserire l'arco nella mappa di {{colonia}}, e Fulvio Gherardesca propone di descriverne il profilo con un'equazione. Una parabola? Una mezza ellisse? Ercole risponde che la domanda è buona, e che la risposta mostra alcuni limiti degli strumenti studiati.
 

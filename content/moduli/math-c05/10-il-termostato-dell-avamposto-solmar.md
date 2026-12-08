@@ -1,6 +1,6 @@
 ---
 id: m10
-titolo: Il termostato dell'Avamposto Solmar
+titolo: Il termostato dell'Excubitorium Solmar
 sottotitolo: Nell'avamposto abbandonato dopo uno sciame di meteoroidi resta un termostato a lamina bimetallica, uno strumento che risolve da solo una disequazione; come funziona, perché usa due soglie invece di una e come le sue regole si scrivono con intervalli e condizioni
 tipo: strumento
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Disequazioni», paragr
 ---
 ## L'avamposto forato {#solmar}
 
-L'Avamposto Solmar è stato abbandonato venticinque anni fa. Uno sciame di meteoroidi forò due moduli: l'aria del pianeta, a {{pBar|3}} bar, frena pochissimo anche i corpi piccoli, e la riparazione sarebbe costata più di un avamposto nuovo. Gli strumenti sono ancora al loro posto, coperti dalla polvere del ghiaccio azzurro. Vanni Brancaleoni deve recuperare per {{colonia}} alcuni pezzi del sistema di riscaldamento, e Galeazzo Malaspina lo accompagna.
+L'Excubitorium Solmar è stato abbandonato venticinque anni fa. Uno sciame di meteoroidi forò due moduli: l'aria del pianeta, a {{pBar|3}} bar, frena pochissimo anche i corpi piccoli, e la riparazione sarebbe costata più di un avamposto nuovo. Gli strumenti sono ancora al loro posto, coperti dalla polvere del ghiaccio azzurro. Vanni Brancaleoni deve recuperare per {{colonia}} alcuni pezzi del sistema di riscaldamento, e Galeazzo Malaspina lo accompagna.
 
 Nel modulo rimasto integro, accanto al riscaldatore, c'è una scatola grigia con una manopola e una finestrella. Vanni la apre: dentro c'è una lamina metallica arrotolata a spirale, un contatto elettrico e una piccola vite di regolazione. È un termostato meccanico, il dispositivo più semplice che esista per tenere una temperatura entro una fascia. Vanni spiega a Galeazzo che, a modo suo, risolve una disequazione cento volte al giorno.
 

@@ -13,7 +13,7 @@ c-dm2: 1-pow(35/36,24)
 ---
 ## L'osservatorio crollato {#osservatorio}
 
-L'Osservatorio Paora fu costruito dalla prima spedizione, e venne lasciato quando la colonia {{colonia}} ebbe il proprio. Da qui si misurarono la durata dell'anno, {{year|0}} giorni terrestri, e la distanza dalla stella. La cupola è crollata e il telescopio è stato portato alla colonia; restano i pilastri e un tavolo di pietra. Leopoldo Cicognani, che alla sala radio tiene le statistiche delle comunicazioni, porta qui la classe di Annunziata Varchi per raccontare come è nato il calcolo delle probabilità. Sceglie l'osservatorio per una ragione precisa: gli astronomi furono fra i primi a chiedersi come combinare molte misure imperfette della stessa grandezza.
+L'Observatorium Paora fu costruito dalla prima spedizione, e venne lasciato quando la colonia {{colonia}} ebbe il proprio. Da qui si misurarono la durata dell'anno, {{year|0}} giorni terrestri, e la distanza dalla stella. La cupola è crollata e il telescopio è stato portato alla colonia; restano i pilastri e un tavolo di pietra. Leopoldo Cicognani, che alla sala radio tiene le statistiche delle comunicazioni, porta qui la classe di Annunziata Varchi per raccontare come è nato il calcolo delle probabilità. Sceglie l'osservatorio per una ragione precisa: gli astronomi furono fra i primi a chiedersi come combinare molte misure imperfette della stessa grandezza.
 
 ## Una partita interrotta {#posta}
 
@@ -23,7 +23,7 @@ Leopoldo propone un esempio. La serie si vince con tre vittorie; Selma ne ha due
 
 ## Galileo e i tre dadi {#galileo}
 
-Fra Cardano e Pascal si colloca un breve scritto di Galileo Galilei, Sopra le scoperte dei dadi, composto probabilmente intorno al 1620 e pubblicato soltanto nel Settecento. I giocatori avevano notato che, lanciando tre dadi, la somma 10 usciva un po' più spesso della somma 9, benché entrambe si ottengano con sei modi di scrivere il numero come somma di tre facce. Galileo mostrò che i modi vanno contati sulle terne ordinate: le terne equiprobabili sono 216, e la somma 10 ne raccoglie 27, la somma 9 soltanto 25. Una scomposizione come $3+3+3$ corrisponde a una sola terna, mentre $1+2+6$ ne produce sei. È lo stesso errore che Ippolito ha trovato nel registro dell'Avamposto Ismar, dove le somme di due dadi venivano trattate come equiprobabili.
+Fra Cardano e Pascal si colloca un breve scritto di Galileo Galilei, Sopra le scoperte dei dadi, composto probabilmente intorno al 1620 e pubblicato soltanto nel Settecento. I giocatori avevano notato che, lanciando tre dadi, la somma 10 usciva un po' più spesso della somma 9, benché entrambe si ottengano con sei modi di scrivere il numero come somma di tre facce. Galileo mostrò che i modi vanno contati sulle terne ordinate: le terne equiprobabili sono 216, e la somma 10 ne raccoglie 27, la somma 9 soltanto 25. Una scomposizione come $3+3+3$ corrisponde a una sola terna, mentre $1+2+6$ ne produce sei. È lo stesso errore che Ippolito ha trovato nel registro dell'Excubitorium Ismar, dove le somme di due dadi venivano trattate come equiprobabili.
 
 ## Pascal e Fermat {#lettere}
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Equazioni e sistemi»,
 ---
 ## Il problema {#problema}
 
-I Cristalli di Noros sono cristalli di gesso lunghi fino a 14 metri, affiorati quando l'erosione ha aperto la cavità in cui erano cresciuti. Si sono formati per centinaia di migliaia di anni in acqua satura di solfato di calcio, a temperatura quasi costante: sotto i 58 gradi circa il gesso è più stabile dell'anidrite, che si scioglie lentamente e cede il solfato ai cristalli. Le facce piane seguono i piani del reticolo degli atomi. All'aperto la pioggia li consuma, perché il gesso si scioglie in acqua, fino a circa 2,4 grammi per litro.
+I Crystalli Noros sono cristalli di gesso lunghi fino a 14 metri, affiorati quando l'erosione ha aperto la cavità in cui erano cresciuti. Si sono formati per centinaia di migliaia di anni in acqua satura di solfato di calcio, a temperatura quasi costante: sotto i 58 gradi circa il gesso è più stabile dell'anidrite, che si scioglie lentamente e cede il solfato ai cristalli. Le facce piane seguono i piani del reticolo degli atomi. All'aperto la pioggia li consuma, perché il gesso si scioglie in acqua, fino a circa 2,4 grammi per litro.
 
 Il consiglio di {{colonia}} vuole proteggerli, per la ricerca e perché sono il luogo più visitato della zona. Clelia Tornabuoni, che conosce i minerali della miniera, riceve l'incarico di preparare il confronto fra le proposte, e coinvolge la classe di Ortensia Balestrieri. Livia Righini tiene i conti.
 

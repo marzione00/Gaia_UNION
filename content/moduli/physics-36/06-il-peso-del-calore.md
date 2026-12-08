@@ -14,7 +14,7 @@ c-fr4: lw/299792458^2*3.156e16/(1.2*1.989e30)*1e4
 ---
 ## Una sorgente sotto pressione {#sorgente}
 
-La Sorgente Zavel sgorga da una fenditura di roccia ai piedi delle colline orientali, in una conca piena di vapore e di felci. Sulla Terra un'acqua così calda bollirebbe; sul pianeta, sotto più di sette bar d'aria, l'acqua resta liquida fino a circa 165 gradi, e la sorgente versa ogni secondo circa dieci litri d'acqua a 120 gradi. Una condotta isolata la porta a uno scambiatore di calore che riscalda le serre e le case di {{colonia}}, e l'acqua ne esce a 20 gradi, prima di tornare al torrente.
+La Scaturigo Zavel sgorga da una fenditura di roccia ai piedi delle colline orientali, in una conca piena di vapore e di felci. Sulla Terra un'acqua così calda bollirebbe; sul pianeta, sotto più di sette bar d'aria, l'acqua resta liquida fino a circa 165 gradi, e la sorgente versa ogni secondo circa dieci litri d'acqua a 120 gradi. Una condotta isolata la porta a uno scambiatore di calore che riscalda le serre e le case di {{colonia}}, e l'acqua ne esce a 20 gradi, prima di tornare al torrente.
 
 Ivano Calamai ha visitato lo scambiatore con Velio Gherardini, e sulla via del ritorno ha posto una domanda nata dalla lezione sull'energia relativistica. Se l'energia ha una massa, l'acqua calda pesa più di quella fredda? E di quanto?
 

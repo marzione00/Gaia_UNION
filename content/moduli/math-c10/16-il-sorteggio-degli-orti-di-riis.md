@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## Le serre da riaprire {#serre}
 
-Le Serre di Riis furono abbandonate cinque anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. Nei telai sfondati sopravvivono, inselvatichite, alcune delle colture di allora. Il consiglio di {{colonia}} ha deciso di ripararle e di dividerle in dodici orti familiari, ciascuno coltivato da una famiglia per una stagione. Le famiglie che hanno chiesto un orto sono quaranta. Il consiglio propone di assegnarli per sorteggio, e chiede alla classe di Annunziata Varchi di preparare una nota che spieghi il metodo all'assemblea della colonia.
+Le Domus vitreae Riis furono abbandonate cinque anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. Nei telai sfondati sopravvivono, inselvatichite, alcune delle colture di allora. Il consiglio di {{colonia}} ha deciso di ripararle e di dividerle in dodici orti familiari, ciascuno coltivato da una famiglia per una stagione. Le famiglie che hanno chiesto un orto sono quaranta. Il consiglio propone di assegnarli per sorteggio, e chiede alla classe di Annunziata Varchi di preparare una nota che spieghi il metodo all'assemblea della colonia.
 
 ## Le stesse possibilità per tutti {#equita}
 

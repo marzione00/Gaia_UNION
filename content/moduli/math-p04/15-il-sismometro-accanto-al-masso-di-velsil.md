@@ -1,6 +1,6 @@
 ---
 id: m15
-titolo: Il sismometro accanto al Masso di Velsil
+titolo: Il sismometro accanto al Saxum Velsil
 sottotitolo: Un ponte fra le equazioni differenziali e la geofisica; un masso in bilico che registra i terremoti del passato, la soglia di accelerazione che lo farebbe cadere, il sismometro come oscillatore smorzato, l'equazione caratteristica con le sue tre famiglie di soluzioni e la scelta dello smorzamento
 tipo: ponte
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Un masso che ricorda {#masso}
 
-Il Masso di Velsil pesa circa 490 tonnellate e sta in bilico su un piedistallo di roccia più stretto, consumato in basso dalla sabbia che il vento fa rimbalzare vicino al suolo. Resta in equilibrio finché la verticale che passa per il suo baricentro cade dentro la base d'appoggio. La gravità del pianeta, {{gRel|2}} volte quella terrestre, ne fissa il peso, circa 3800 kilonewton, mentre la condizione di equilibrio dipende soltanto dalla geometria. Un terremoto con accelerazioni pari a una frazione apprezzabile della gravità lo farebbe cadere. Per questo i geologi usano le rocce in bilico come testimoni: se un masso così è ancora in piedi, il suolo non ha mai tremato abbastanza da rovesciarlo da quando ha assunto quella forma.
+Il Saxum Velsil pesa circa 490 tonnellate e sta in bilico su un piedistallo di roccia più stretto, consumato in basso dalla sabbia che il vento fa rimbalzare vicino al suolo. Resta in equilibrio finché la verticale che passa per il suo baricentro cade dentro la base d'appoggio. La gravità del pianeta, {{gRel|2}} volte quella terrestre, ne fissa il peso, circa 3800 kilonewton, mentre la condizione di equilibrio dipende soltanto dalla geometria. Un terremoto con accelerazioni pari a una frazione apprezzabile della gravità lo farebbe cadere. Per questo i geologi usano le rocce in bilico come testimoni: se un masso così è ancora in piedi, il suolo non ha mai tremato abbastanza da rovesciarlo da quando ha assunto quella forma.
 
 Olimpia Sbaraglia ha installato accanto al masso un sismometro, e porta i suoi dati alla classe di Gilberta Mazzocchi. Ninfa Bellagamba chiede due cose: quanto deve tremare il suolo per far cadere il masso, e come fa lo strumento a misurare il tremore.
 

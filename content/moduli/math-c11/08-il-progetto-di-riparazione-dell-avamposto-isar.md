@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## L'avamposto forato {#avamposto}
 
-L'Avamposto Isar fu abbandonato trentun anni fa. Uno sciame di meteoroidi forò due moduli: senza un'atmosfera che frenasse i frammenti, ogni granello arrivava alla velocità con cui viaggiava nello spazio, e la riparazione costava più di un avamposto nuovo. Sui banchi gli strumenti sono rimasti dove erano, sotto uno strato di polvere arrivata dal bacino da impatto. Nel cassetto dell'ufficio Ottorino Pagliarini ha trovato il progetto di riparazione, scritto a mano dall'ingegnere dell'avamposto, e lo ha portato alla scuola di {{colonia}}.
+L'Excubitorium Isar fu abbandonato trentun anni fa. Uno sciame di meteoroidi forò due moduli: senza un'atmosfera che frenasse i frammenti, ogni granello arrivava alla velocità con cui viaggiava nello spazio, e la riparazione costava più di un avamposto nuovo. Sui banchi gli strumenti sono rimasti dove erano, sotto uno strato di polvere arrivata dal bacino da impatto. Nel cassetto dell'ufficio Ottorino Pagliarini ha trovato il progetto di riparazione, scritto a mano dall'ingegnere dell'avamposto, e lo ha portato alla scuola di {{colonia}}.
 
 Il progetto rimase sulla carta, e forse è meglio così: contiene sei errori. Ersilia Mancuso chiede alla classe di trovarli, di spiegarli e di indicare il controllo che li avrebbe rivelati.
 

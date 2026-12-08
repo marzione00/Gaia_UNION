@@ -16,7 +16,7 @@ c-nd: (3.14159265+0.823)*year/(2*3.14159265)
 ---
 ## Le serre e le stagioni {#serre}
 
-Nelle Serre di Solsol cinque coltivatori producono una parte del cibo di {{colonia}}. La stella, una nana gialla, dà alle serre {{flux|2}} volte la luce che la Terra riceve dal Sole, e un anno del pianeta dura {{year|0}} giorni terrestri: le serre seguono stagioni proprie. Le colture più esigenti richiedono almeno 18 ore di luce in ogni giorno del pianeta, che dura circa {{dayH|1}} ore, e quando la luce naturale non basta i coltivatori accendono le lampade. Ottavia Lanzoni porta la classe nelle serre per rispondere a una domanda dei coltivatori: per quanti giorni dell'anno le lampade servono?
+Nelle Domus vitreae Solsol cinque coltivatori producono una parte del cibo di {{colonia}}. La stella, una nana gialla, dà alle serre {{flux|2}} volte la luce che la Terra riceve dal Sole, e un anno del pianeta dura {{year|0}} giorni terrestri: le serre seguono stagioni proprie. Le colture più esigenti richiedono almeno 18 ore di luce in ogni giorno del pianeta, che dura circa {{dayH|1}} ore, e quando la luce naturale non basta i coltivatori accendono le lampade. Ottavia Lanzoni porta la classe nelle serre per rispondere a una domanda dei coltivatori: per quanti giorni dell'anno le lampade servono?
 
 ## I dati {#dati}
 

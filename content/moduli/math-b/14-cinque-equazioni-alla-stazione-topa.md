@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## La stazione {#stazione}
 
-La Stazione meteorologica Topa lavora da sola. Registra temperatura, pressione e vento, e i tecnici della colonia {{colonia}} la visitano una volta al mese per pulire i sensori dalla polvere. La media annua al suolo è di {{Tc|0}} °C, la pressione di {{pBar|3}} bar. Durante l'ultima visita Nerina Orlandini ha portato la classe, con l'idea di cercare i casi in cui il metodo studiato nelle settimane precedenti smette di funzionare. Iacopo Testoni ne trova cinque.
+La Statio tempestatum Topa lavora da sola. Registra temperatura, pressione e vento, e i tecnici della colonia {{colonia}} la visitano una volta al mese per pulire i sensori dalla polvere. La media annua al suolo è di {{Tc|0}} °C, la pressione di {{pBar|3}} bar. Durante l'ultima visita Nerina Orlandini ha portato la classe, con l'idea di cercare i casi in cui il metodo studiato nelle settimane precedenti smette di funzionare. Iacopo Testoni ne trova cinque.
 
 ## Primo limite: il rumore {#rumore}
 

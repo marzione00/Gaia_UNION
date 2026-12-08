@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Funzioni», paragrafi 
 ---
 ## L'arco e la gravità {#arco}
 
-L'Arco di Osfen è largo 29 metri e alto 17. Il peso della roccia comprime l'arco lungo la sua curva, e lo sforzo cresce con la densità della roccia, con la gravità e con le dimensioni. Per questo, su un pianeta con una gravità di {{gRel|2}} volte quella terrestre, un arco della stessa roccia e della stessa forma regge soltanto se è circa {{gRel|2}} volte più piccolo del suo gemello terrestre più grande possibile.
+L'Arcus Osfen è largo 29 metri e alto 17. Il peso della roccia comprime l'arco lungo la sua curva, e lo sforzo cresce con la densità della roccia, con la gravità e con le dimensioni. Per questo, su un pianeta con una gravità di {{gRel|2}} volte quella terrestre, un arco della stessa roccia e della stessa forma regge soltanto se è circa {{gRel|2}} volte più piccolo del suo gemello terrestre più grande possibile.
 
 Benedetta Marangoni porta la classe sotto l'arco e scrive sulla lavagna portatile una funzione: la dimensione massima di un arco in funzione della gravità, $L(g)=L_0\,g_0/g$, dove $L_0$ è la dimensione massima sulla Terra e $g_0$ la gravità terrestre. Tobia Ranuzzi osserva che la funzione è strettamente decrescente: più gravità, archi più piccoli. Benedetta chiede se due pianeti con gravità diverse possano avere lo stesso limite per gli archi, e da qui partono le tre prove della giornata.
 

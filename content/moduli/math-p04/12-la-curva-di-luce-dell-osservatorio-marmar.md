@@ -1,6 +1,6 @@
 ---
 id: m12
-titolo: La curva di luce dell'Osservatorio Marmar
+titolo: La curva di luce dell'Observatorium Marmar
 sottotitolo: Dati di un'eclissi parziale registrata minuto per minuto; la luminosità della stella in una tabella, la rapidità dell'oscuramento stimata con i rapporti incrementali, il minimo, l'energia mancante calcolata con i rettangoli, i trapezi e la regola di Simpson, e ciò che i dati lasciano indeterminato fra un campione e l'altro
 tipo: dati
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Un archivio fra le rovine {#archivio}
 
-L'Osservatorio Marmar fu costruito dalla prima spedizione e lasciato quando la colonia {{colonia}} costruì il proprio. Da lì si misurarono la durata dell'anno, {{year|0}} giorni terrestri, e la distanza del pianeta dalla stella, due grandezze che la terza legge di Keplero lega fra loro. La cupola è crollata e il telescopio è stato portato nella colonia, ma nel calcolatore dell'osservatorio sono rimaste le registrazioni di molte eclissi della luna. Gilberta Mazzocchi ne sceglie una, un'eclissi parziale durata venti minuti, e la porta in classe con Olimpia Sbaraglia, che studia come le eclissi raffreddano il suolo.
+L'Observatorium Marmar fu costruito dalla prima spedizione e lasciato quando la colonia {{colonia}} costruì il proprio. Da lì si misurarono la durata dell'anno, {{year|0}} giorni terrestri, e la distanza del pianeta dalla stella, due grandezze che la terza legge di Keplero lega fra loro. La cupola è crollata e il telescopio è stato portato nella colonia, ma nel calcolatore dell'osservatorio sono rimaste le registrazioni di molte eclissi della luna. Gilberta Mazzocchi ne sceglie una, un'eclissi parziale durata venti minuti, e la porta in classe con Olimpia Sbaraglia, che studia come le eclissi raffreddano il suolo.
 
 Il fotometro misurava la luminosità della stella ogni minuto; la tabella riporta un valore ogni due minuti, come frazione della luminosità normale. La seconda riga è la frazione di luce mancante.
 

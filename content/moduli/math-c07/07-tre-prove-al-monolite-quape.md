@@ -1,6 +1,6 @@
 ---
 id: m07
-titolo: Tre prove al Monolite Quape
+titolo: Tre prove al Monolithus Quape
 sottotitolo: Durante il rilievo di un monolite di granito, tre dimostrazioni che sostengono la geometria analitica: perché due rette perpendicolari hanno pendenze con prodotto meno uno, da dove viene la formula della distanza di un punto da una retta e come la definizione dell'ellisse diventa la sua equazione, controllata nei due versi
 tipo: dimostrazione
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria analitica»,
 ---
 ## Il rilievo del monolite {#rilievo}
 
-Il Monolite Quape è un blocco di granito alto 59 metri e lungo 147, rimasto in piedi mentre l'erosione asportava le rocce intorno, più fratturate. Alla base la roccia sostiene il peso della colonna sovrastante, con una pressione di circa 1,4 megapascal, e il granito, liberato dal peso delle rocce erose, si stacca in lastre curve, come gli strati di una cipolla. Il consiglio di {{colonia}} vuole una pianta precisa del monolite e dei suoi dintorni, per decidere dove far passare un sentiero.
+Il Monolithus Quape è un blocco di granito alto 59 metri e lungo 147, rimasto in piedi mentre l'erosione asportava le rocce intorno, più fratturate. Alla base la roccia sostiene il peso della colonna sovrastante, con una pressione di circa 1,4 megapascal, e il granito, liberato dal peso delle rocce erose, si stacca in lastre curve, come gli strati di una cipolla. Il consiglio di {{colonia}} vuole una pianta precisa del monolite e dei suoi dintorni, per decidere dove far passare un sentiero.
 
 Ercole Canossa lavora al rilievo con Fulvio Gherardesca, e ogni volta che usa una formula Fulvio chiede da dove venga. Ercole decide di rispondere con tre dimostrazioni, da scrivere la sera sul quaderno del rilievo. Ludmilla Ghislieri le userà poi in classe.
 

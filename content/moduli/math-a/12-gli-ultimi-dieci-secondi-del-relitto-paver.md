@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## Il rimorchiatore e il suo registratore {#relitto}
 
-Il Relitto Paver è un rimorchiatore minerario precipitato nove anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. L'aria, a {{pBar|2}} bar, rallentò la caduta, e lo scafo arrivò al suolo spezzato in due ma riconoscibile. Il registratore di volo fu recuperato subito; la commissione d'inchiesta ne ha da poco reso pubblici i dati, e Graziella Ingrassia ne ha avuto una copia per la scuola. Nelle ultime righe c'è la quota del rimorchiatore sopra il terreno negli ultimi dieci secondi, ogni due secondi.
+Il Naufragium Paver è un rimorchiatore minerario precipitato nove anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. L'aria, a {{pBar|2}} bar, rallentò la caduta, e lo scafo arrivò al suolo spezzato in due ma riconoscibile. Il registratore di volo fu recuperato subito; la commissione d'inchiesta ne ha da poco reso pubblici i dati, e Graziella Ingrassia ne ha avuto una copia per la scuola. Nelle ultime righe c'è la quota del rimorchiatore sopra il terreno negli ultimi dieci secondi, ogni due secondi.
 
 ## I dati {#dati}
 

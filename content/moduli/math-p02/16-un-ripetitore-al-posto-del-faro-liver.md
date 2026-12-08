@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Le rovine del faro {#faro}
 
-Il Faro Liver guidava le navi della prima spedizione verso il luogo dove sarebbe sorta la colonia {{colonia}}. È crollato sei anni fa: la colonia aveva acceso il proprio faro, e nessuno lo ha più riparato. Dalla sua base alla colonia ci sono 1,5 km, che le onde radio percorrono in circa cinque milionesimi di secondo. Ora il consiglio della colonia deve decidere dove installare un ripetitore radio che colleghi i luoghi abitati della valle, e qualcuno propone di usare proprio le fondamenta del vecchio faro. Romilda Ferracuti porta la discussione in classe, con una cartina.
+Il Pharus Liver guidava le navi della prima spedizione verso il luogo dove sarebbe sorta la colonia {{colonia}}. È crollato sei anni fa: la colonia aveva acceso il proprio faro, e nessuno lo ha più riparato. Dalla sua base alla colonia ci sono 1,5 km, che le onde radio percorrono in circa cinque milionesimi di secondo. Ora il consiglio della colonia deve decidere dove installare un ripetitore radio che colleghi i luoghi abitati della valle, e qualcuno propone di usare proprio le fondamenta del vecchio faro. Romilda Ferracuti porta la discussione in classe, con una cartina.
 
 ## I luoghi da collegare {#luoghi}
 

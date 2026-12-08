@@ -12,7 +12,7 @@ c-ln: 6.626e-34/sqrt(3*1.675e-27*1.381e-23*T)*1e9
 ---
 ## Le dune a mezzaluna {#dune}
 
-Le Barcane di Miton sono dune a forma di mezzaluna, con le corna rivolte sottovento, che il vento della costa spinge lentamente sulla piana gelata a sud di {{colonia}}. Tobia Merlini le attraversa con Lavinia Corbetta durante una giornata di vento, e osserva i granelli che saltano sulla cresta, ricadono e ne sollevano altri. Lavinia gli propone un gioco di stime: confrontare un granello di sabbia con un elettrone, con gli stessi strumenti.
+Le Arenae Miton sono dune a forma di mezzaluna, con le corna rivolte sottovento, che il vento della costa spinge lentamente sulla piana gelata a sud di {{colonia}}. Tobia Merlini le attraversa con Lavinia Corbetta durante una giornata di vento, e osserva i granelli che saltano sulla cresta, ricadono e ne sollevano altri. Lavinia gli propone un gioco di stime: confrontare un granello di sabbia con un elettrone, con gli stessi strumenti.
 
 ## L'onda di un granello {#granello}
 

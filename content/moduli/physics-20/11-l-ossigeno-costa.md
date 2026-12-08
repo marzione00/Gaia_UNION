@@ -12,7 +12,7 @@ c-ed: 1000/32*2*257/1000
 ---
 ## La scena {#scena}
 
-Le Serre di Raver sono quattro cupole pressurizzate accanto ai moduli di {{colonia}}, dove crescono ortaggi, cereali e alghe in vasche illuminate. Fatou Ndiaye vi incontra Paloma Reyes, che controlla i sensori d'ossigeno. Accanto alle serre, in un capannone, ronzano le macchine di Paloma: un elettrolizzatore che separa l'acqua, un reattore che trasforma l'anidride carbonica dell'aria in metano e una cella ceramica sperimentale che ne estrae ossigeno direttamente. Fatou ha letto che quelle macchine consumano un terzo dell'energia della colonia, e la cosa le sembra incomprensibile.
+Le Domus vitreae Raver sono quattro cupole pressurizzate accanto ai moduli di {{colonia}}, dove crescono ortaggi, cereali e alghe in vasche illuminate. Fatou Ndiaye vi incontra Paloma Reyes, che controlla i sensori d'ossigeno. Accanto alle serre, in un capannone, ronzano le macchine di Paloma: un elettrolizzatore che separa l'acqua, un reattore che trasforma l'anidride carbonica dell'aria in metano e una cella ceramica sperimentale che ne estrae ossigeno direttamente. Fatou ha letto che quelle macchine consumano un terzo dell'energia della colonia, e la cosa le sembra incomprensibile.
 
 ## Il dialogo {#dialogo}
 

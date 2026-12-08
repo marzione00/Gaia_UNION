@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Quanti visitatori per i penitenti
-sottotitolo: Le lame di neve dei Penitenti di Veller sono fragili e attirano visitatori e ricercatori; la colonia scrive le regole di accesso come disequazioni, scopre che ogni soglia ha un costo per chi resta escluso e che la scelta dei numeri è una decisione condivisa
+sottotitolo: Le lame di neve dei Paenitentes Veller sono fragili e attirano visitatori e ricercatori; la colonia scrive le regole di accesso come disequazioni, scopre che ogni soglia ha un costo per chi resta escluso e che la scelta dei numeri è una decisione condivisa
 tipo: societa
 livello: base
 minuti: 25
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Disequazioni», paragr
 ---
 ## Le lame di neve {#lame}
 
-I Penitenti di Veller sono lame di neve e ghiaccio alte fino a 4,5 metri, disposte in file da est a ovest e inclinate verso la stella di mezzogiorno, alta 68 gradi sull'orizzonte verso nord. Si formano dove l'aria è fredda e secca, qui in media {{Tc|0}} gradi: il ghiaccio passa direttamente a vapore, e nelle cavità fra le lame la luce riflessa si concentra e scava più in fretta che sulle creste. Sulla Terra i penitenti crescono sulle Ande sopra i 4000 metri; le immagini della sonda New Horizons fanno pensare a lame simili, alte centinaia di metri, su Plutone.
+I Paenitentes Veller sono lame di neve e ghiaccio alte fino a 4,5 metri, disposte in file da est a ovest e inclinate verso la stella di mezzogiorno, alta 68 gradi sull'orizzonte verso nord. Si formano dove l'aria è fredda e secca, qui in media {{Tc|0}} gradi: il ghiaccio passa direttamente a vapore, e nelle cavità fra le lame la luce riflessa si concentra e scava più in fretta che sulle creste. Sulla Terra i penitenti crescono sulle Ande sopra i 4000 metri; le immagini della sonda New Horizons fanno pensare a lame simili, alte centinaia di metri, su Plutone.
 
 A {{colonia}} i penitenti sono la meta preferita delle uscite, e il luogo di studio dei glaciologi. Ma ogni visita lascia tracce: le tute scaldano l'aria, i passi rompono le lame più sottili, i rover sollevano polvere scura che assorbe luce e accelera la sublimazione. Il consiglio della colonia ha chiesto alla scuola di aiutare a scrivere un regolamento, e Sveva Chiaramonti ne fa una lezione con Galeazzo Malaspina e la classe.
 

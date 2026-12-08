@@ -22,7 +22,7 @@ export const LANDER = CATALOG.find(e => e.id === 's06-6');
 /** The ship of the explorer since 1.96.0: the Rondine, with the length of the shuttle of the catalogue and a model of
  * its own (src/craft/rondine.js). Since 1.99.0 it is the ship chosen in the hangar (src/craft/hangar.js, setShip):
  * SHIP_NAME follows it. */
-export let SHIP_NAME = 'Rondine';
+export let SHIP_NAME = 'Hirundo';
 let shipKey = 'rondine';
 /** The ship chosen in the hangar, and the choice of another one. */
 export const currentShip = () => shipOf(shipKey);

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Funzioni», paragrafi 
 ---
 ## L'avamposto e la frana {#frana}
 
-L'Avamposto Mova fu abbandonato diciassette anni fa, dopo una stagione di piogge intense: una frana coprì la strada e i moduli più bassi. Gli strumenti sono rimasti al loro posto, sotto uno strato di polvere. Nel modulo più alto, ancora accessibile, Ruggero Tassinari ha trovato il quaderno di calcolo dei ricercatori, che studiavano la relazione fra la pioggia caduta e la portata dei torrenti, e lo ha portato a Benedetta Marangoni.
+L'Excubitorium Mova fu abbandonato diciassette anni fa, dopo una stagione di piogge intense: una frana coprì la strada e i moduli più bassi. Gli strumenti sono rimasti al loro posto, sotto uno strato di polvere. Nel modulo più alto, ancora accessibile, Ruggero Tassinari ha trovato il quaderno di calcolo dei ricercatori, che studiavano la relazione fra la pioggia caduta e la portata dei torrenti, e lo ha portato a Benedetta Marangoni.
 
 Il quaderno è ordinato, e contiene alcuni errori. Benedetta lo consegna alla classe con una richiesta: trovare ogni errore, spiegarlo e indicare il controllo che l'avrebbe rivelato. Tobia Ranuzzi ne trova sei.
 

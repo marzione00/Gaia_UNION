@@ -27,7 +27,7 @@ c-rco: vesc/(vco/1000)
 ---
 ## Una membrana che trema {#membrana}
 
-L'Avamposto Marca è un modulo isolato sulla banchisa, a qualche chilometro dalla zona dei geyser, dove la colonia tiene una piccola stazione di misura. Defne Kaya vi porta Oluwaseun Adeyemi per una verifica di routine: controllare che il manometro della camera stagna segni la pressione giusta. Il manometro è una scatoletta metallica con una membrana sottile, che si flette sotto la spinta del gas e muove un indice.
+L'Excubitorium Marca è un modulo isolato sulla banchisa, a qualche chilometro dalla zona dei geyser, dove la colonia tiene una piccola stazione di misura. Defne Kaya vi porta Oluwaseun Adeyemi per una verifica di routine: controllare che il manometro della camera stagna segni la pressione giusta. Il manometro è una scatoletta metallica con una membrana sottile, che si flette sotto la spinta del gas e muove un indice.
 
 Oluwaseun chiede che cosa spinga davvero la membrana. Il gas è privo di una superficie e di una forma propria, eppure preme. La risposta che la fisica ha trovato nell'Ottocento è che il gas è fatto di un numero enorme di molecole in moto disordinato, e che la pressione è l'effetto medio dei loro urti contro le pareti. Ogni urto è una spinta minuscola; miliardi di miliardi di urti al secondo, su ogni centimetro quadrato, sommano una forza che si misura.
 

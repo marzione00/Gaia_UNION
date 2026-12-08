@@ -17,7 +17,7 @@ c-f3: (1320/300)^2*exp(1320/300)/(exp(1320/300)-1)^2*3*8.314
 ---
 ## La grotta {#grotta}
 
-I Cristalli di Alza riempiono una grotta nel basalto, scoperta dai minatori durante uno scavo: prismi trasparenti lunghi fino a un metro, cresciuti in migliaia d'anni dall'acqua calda che circolava nella roccia. Itzel Ramírez vi porta Lukas Steiner per raccogliere un frammento, e Lukas, che ha appena misurato il calore specifico del travertino, chiede come si possa prevedere il calore specifico di un cristallo senza misurarlo.
+I Crystalli Alza riempiono una grotta nel basalto, scoperta dai minatori durante uno scavo: prismi trasparenti lunghi fino a un metro, cresciuti in migliaia d'anni dall'acqua calda che circolava nella roccia. Itzel Ramírez vi porta Lukas Steiner per raccogliere un frammento, e Lukas, che ha appena misurato il calore specifico del travertino, chiede come si possa prevedere il calore specifico di un cristallo senza misurarlo.
 
 Itzel risponde che la fisica ha due risposte, una classica e una quantistica, e che la seconda è nata proprio dal fallimento della prima. Le ricava una dopo l'altra su un taccuino, appoggiata a un prisma.
 

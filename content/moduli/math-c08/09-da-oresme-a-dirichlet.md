@@ -14,7 +14,7 @@ c-a2: cbrt(4*pow(a,3)/pow(year/365.25,2))
 ---
 ## Un osservatorio e una legge {#osservatorio}
 
-La prima spedizione arrivò ventidue anni fa per preparare la fondazione di {{colonia}}, e costruì l'Osservatorio Mardu su un rilievo. Dopo la nascita della colonia, che ebbe un osservatorio proprio, il telescopio fu trasferito, e la cupola in seguito crollò. Da qui gli astronomi della spedizione misurarono la durata dell'anno, circa {{year|0}} giorni terrestri, e la distanza dalla stella, circa {{a|2}} unità astronomiche, due numeri che la terza legge di Keplero lega fra loro.
+La prima spedizione arrivò ventidue anni fa per preparare la fondazione di {{colonia}}, e costruì l'Observatorium Mardu su un rilievo. Dopo la nascita della colonia, che ebbe un osservatorio proprio, il telescopio fu trasferito, e la cupola in seguito crollò. Da qui gli astronomi della spedizione misurarono la durata dell'anno, circa {{year|0}} giorni terrestri, e la distanza dalla stella, circa {{a|2}} unità astronomiche, due numeri che la terza legge di Keplero lega fra loro.
 
 Benedetta Marangoni porta la classe fra le pareti dell'osservatorio. La legge di Keplero, spiega, è una funzione: a ogni distanza dalla stella corrisponde un solo periodo orbitale. Eppure, quando Kepler la pubblicò nel 1619, la parola «funzione» non esisteva ancora in matematica. Tobia Ranuzzi chiede quando sia nata, e Benedetta racconta una storia lunga quasi due millenni.
 

@@ -15,7 +15,7 @@ c-ear: 101325/9.81/1000
 ---
 ## La proposta {#proposta}
 
-Alla Miniera Pali tre persone estraggono il minerale dei fondali costieri, e un rover porta il carico a {{colonia}}, a 1,3 chilometri. Prospero Zanotelli e Gualberto Tagliabue vi arrivano con una domanda per la caposquadra, Ermenegilda Pastorino: la miniera possiede le gru e le capsule stagne con cui cala gli strumenti sul fondo del fiordo, e Prospero vorrebbe usarle per un esperimento. La colonia ha già visto la materia oscura indirettamente, nelle curve di rotazione e nelle lenti gravitazionali delle galassie lontane; un giorno potrebbe tentare di vederne le particelle passare nella materia ordinaria. Il primo passo, spiega Prospero, è capire quanto è rumoroso il fondo del fiordo, perché i rivelatori di materia oscura vivono o muoiono per il rumore.
+Alla Fodina Pali tre persone estraggono il minerale dei fondali costieri, e un rover porta il carico a {{colonia}}, a 1,3 chilometri. Prospero Zanotelli e Gualberto Tagliabue vi arrivano con una domanda per la caposquadra, Ermenegilda Pastorino: la miniera possiede le gru e le capsule stagne con cui cala gli strumenti sul fondo del fiordo, e Prospero vorrebbe usarle per un esperimento. La colonia ha già visto la materia oscura indirettamente, nelle curve di rotazione e nelle lenti gravitazionali delle galassie lontane; un giorno potrebbe tentare di vederne le particelle passare nella materia ordinaria. Il primo passo, spiega Prospero, è capire quanto è rumoroso il fondo del fiordo, perché i rivelatori di materia oscura vivono o muoiono per il rumore.
 
 ## Che cosa si cerca {#wimp}
 

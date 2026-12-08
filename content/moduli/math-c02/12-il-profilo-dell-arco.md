@@ -16,7 +16,7 @@ c-sd: -2*k*16
 ---
 ## L'arco di Lernor {#arco}
 
-A sud della laguna l'Arco di Lernor scavalca un avvallamento con una campata di 32 metri, alto 19 metri nel punto più alto. Lo hanno scavato l'acqua e il vento in uno strato di roccia tenera che sta sotto uno più resistente. Sotto il proprio peso la roccia dell'arco è compressa lungo la curva, come i conci di un arco di pietra, e l'arco resiste finché la sua forma segue la linea delle spinte. Ermanno Castelvetro vuole tenerlo sotto controllo, perché un sentiero di {{colonia}} passa sotto la campata, e ha chiesto a Lucilla Arcangeli di misurarne il profilo dell'intradosso, cioè della superficie inferiore, ogni quattro metri.
+A sud della laguna l'Arcus Lernor scavalca un avvallamento con una campata di 32 metri, alto 19 metri nel punto più alto. Lo hanno scavato l'acqua e il vento in uno strato di roccia tenera che sta sotto uno più resistente. Sotto il proprio peso la roccia dell'arco è compressa lungo la curva, come i conci di un arco di pietra, e l'arco resiste finché la sua forma segue la linea delle spinte. Ermanno Castelvetro vuole tenerlo sotto controllo, perché un sentiero di {{colonia}} passa sotto la campata, e ha chiesto a Lucilla Arcangeli di misurarne il profilo dell'intradosso, cioè della superficie inferiore, ogni quattro metri.
 
 ## I dati {#tabella}
 

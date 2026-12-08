@@ -15,7 +15,7 @@ c-we: 0.622*5.63/(101.3-5.63)*1000
 ---
 ## Le croste della sorgente {#sorgente}
 
-La Sorgente Osvel sgorga da una spaccatura del basalto a circa 140 °C, liquida grazie alla pressione dell'atmosfera, e scende in un ruscello fumante che si allarga in una pozza. Lungo le rive l'acqua si raffredda, e la roccia è coperta da croste colorate, gialle, arancioni e verdi, disposte a fasce secondo la temperatura: sono comunità di organismi microscopici che i biologi di {{colonia}} studiano da anni. Itzel Ramírez vi porta Lukas Steiner a prendere campioni d'acqua, e Lukas, sudando nella tuta refrigerata, fa una domanda che lega quella sorgente al suo corpo: come fa un organismo a vivere al caldo?
+La Scaturigo Osvel sgorga da una spaccatura del basalto a circa 140 °C, liquida grazie alla pressione dell'atmosfera, e scende in un ruscello fumante che si allarga in una pozza. Lungo le rive l'acqua si raffredda, e la roccia è coperta da croste colorate, gialle, arancioni e verdi, disposte a fasce secondo la temperatura: sono comunità di organismi microscopici che i biologi di {{colonia}} studiano da anni. Itzel Ramírez vi porta Lukas Steiner a prendere campioni d'acqua, e Lukas, sudando nella tuta refrigerata, fa una domanda che lega quella sorgente al suo corpo: come fa un organismo a vivere al caldo?
 
 Itzel risponde che la domanda ha due metà. La prima è chimica: le molecole di un organismo devono restare stabili alla temperatura in cui vive. La seconda è fisica: un organismo che produce calore deve riuscire a smaltirlo. Per gli esseri umani la seconda è la più stretta.
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## Il binario senza centro {#binario}
 
-L'Osservatorio Ramar fu costruito dalla prima spedizione e lasciato quando la colonia {{colonia}} costruì il proprio. Da qui si misurarono l'anno del pianeta, {{year|0}} giorni terrestri, e la distanza dalla stella. La cupola è crollata e il telescopio è stato portato alla colonia; resta, incassato nel pavimento, il binario circolare su cui ruotava la cupola, largo 8 m. Ottorino Pagliarini vuole riutilizzare la base per un piccolo radiotelescopio, che va montato esattamente al centro del binario. Il perno centrale, però, è sparito sotto i detriti.
+L'Observatorium Ramar fu costruito dalla prima spedizione e lasciato quando la colonia {{colonia}} costruì il proprio. Da qui si misurarono l'anno del pianeta, {{year|0}} giorni terrestri, e la distanza dalla stella. La cupola è crollata e il telescopio è stato portato alla colonia; resta, incassato nel pavimento, il binario circolare su cui ruotava la cupola, largo 8 m. Ottorino Pagliarini vuole riutilizzare la base per un piccolo radiotelescopio, che va montato esattamente al centro del binario. Il perno centrale, però, è sparito sotto i detriti.
 
 Ersilia Mancuso propone di ritrovare il centro con la geometria, e di dimostrare prima le proprietà che si useranno. Damiano Casadei, come sempre, vuole sapere perché funzionano.
 

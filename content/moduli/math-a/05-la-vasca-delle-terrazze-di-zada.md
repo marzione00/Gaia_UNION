@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## Una vasca da misurare {#vasca}
 
-Le Terrazze di Zada sono sette vasche di travertino a gradini, scese l'una dall'altra lungo il pendio. L'acqua che sgorga dal sottosuolo, carica di anidride carbonica, ha sciolto il calcare lungo il cammino, e lo restituisce quando perde il gas, depositandolo soprattutto sui bordi. Tiberio Sangalli vuole usare la vasca più alta come serbatoio di riserva per l'avamposto, e chiede alla classe di {{colonia}} quanta acqua contiene e come il volume dipende dal livello. Graziella Ingrassia arriva con una pompa a mano tarata, che solleva esattamente mezzo metro cubo ogni cento colpi, e con un'asta graduata.
+Le Scalae Zada sono sette vasche di travertino a gradini, scese l'una dall'altra lungo il pendio. L'acqua che sgorga dal sottosuolo, carica di anidride carbonica, ha sciolto il calcare lungo il cammino, e lo restituisce quando perde il gas, depositandolo soprattutto sui bordi. Tiberio Sangalli vuole usare la vasca più alta come serbatoio di riserva per l'avamposto, e chiede alla classe di {{colonia}} quanta acqua contiene e come il volume dipende dal livello. Graziella Ingrassia arriva con una pompa a mano tarata, che solleva esattamente mezzo metro cubo ogni cento colpi, e con un'asta graduata.
 
 ## Primo passo: la forma {#forma}
 

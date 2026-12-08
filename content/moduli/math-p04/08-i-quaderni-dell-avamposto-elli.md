@@ -1,6 +1,6 @@
 ---
 id: m08
-titolo: I quaderni dell'Avamposto Elli
+titolo: I quaderni dell'Excubitorium Elli
 sottotitolo: Sei errori trovati nei quaderni di un avamposto abbandonato dopo una colata; un indice scelto prima della tolleranza, un limite dichiarato inesistente, una regola della catena dimenticata, uno spostamento scambiato per una distanza, due soluzioni perdute dividendo e gli angoli misurati in gradi dentro una derivata
 tipo: errore
 livello: base
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Una strada tagliata dalla lava {#avamposto}
 
-L'Avamposto Elli fu abbandonato ventinove anni fa. Una colata di lava tagliò la strada che lo collegava alla colonia {{colonia}}, e le scosse che accompagnarono l'eruzione incrinarono le fondamenta dei moduli. Gli strumenti sono rimasti al loro posto, sepolti dalla polvere delle colate. Venanzio Ruggerini, che da giovane vi ha lavorato prima di passare alla miniera, ha recuperato una cassetta di quaderni di calcolo. Gilberta Mazzocchi ne ha scelti sei calcoli, ciascuno con un errore, e li propone alla classe con la solita consegna: trovare l'errore, correggerlo e dire quale regola lo avrebbe evitato.
+L'Excubitorium Elli fu abbandonato ventinove anni fa. Una colata di lava tagliò la strada che lo collegava alla colonia {{colonia}}, e le scosse che accompagnarono l'eruzione incrinarono le fondamenta dei moduli. Gli strumenti sono rimasti al loro posto, sepolti dalla polvere delle colate. Venanzio Ruggerini, che da giovane vi ha lavorato prima di passare alla miniera, ha recuperato una cassetta di quaderni di calcolo. Gilberta Mazzocchi ne ha scelti sei calcoli, ciascuno con un errore, e li propone alla classe con la solita consegna: trovare l'errore, correggerlo e dire quale regola lo avrebbe evitato.
 
 ## Primo calcolo: un indice per tutte le tolleranze {#indice}
 

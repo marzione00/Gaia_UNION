@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## I registri dell'acqua {#registri}
 
-Le Serre di Vaca furono abbandonate ventinove anni fa, dopo che un fungo parassita distrusse tre raccolti consecutivi. La luce della stella sarebbe bastata alle colture; l'acqua invece arrivava dalla colonia {{colonia}}, attraverso una condotta e un contatore. Fra i telai spezzati qualche pianta coltivata è sopravvissuta ed è tornata selvatica. Nerina Orlandini porta la classe qui per un motivo diverso dalla botanica: nell'archivio della colonia si conservano i registri dell'acqua consegnata alle serre, mese per mese, e ogni numero di quei registri era una misura con un errore.
+Le Domus vitreae Vaca furono abbandonate ventinove anni fa, dopo che un fungo parassita distrusse tre raccolti consecutivi. La luce della stella sarebbe bastata alle colture; l'acqua invece arrivava dalla colonia {{colonia}}, attraverso una condotta e un contatore. Fra i telai spezzati qualche pianta coltivata è sopravvissuta ed è tornata selvatica. Nerina Orlandini porta la classe qui per un motivo diverso dalla botanica: nell'archivio della colonia si conservano i registri dell'acqua consegnata alle serre, mese per mese, e ogni numero di quei registri era una misura con un errore.
 
 Iacopo Testoni ha passato settimane a calcolare radici con un errore garantito. Ora la domanda è come una comunità garantisca l'errore delle quantità che si scambia: l'acqua consegnata, il cibo confezionato, l'energia. Per rispondere la classe guarda come lo hanno risolto le norme terrestri da cui la colonia ha copiato le proprie.
 
