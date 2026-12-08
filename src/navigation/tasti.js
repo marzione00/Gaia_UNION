@@ -63,7 +63,7 @@ export const KEYS = Object.freeze({
         [['Esc'], 'sgancia e riparte', 'dock-leave']
     ],
     shuttle: [[['Esc'], 'aspetta: lo shuttle vola da solo', null]],
-    pagina: [[['↑', '↓'], 'scorrono la pagina', null], [['PagSu', 'PagGiù'], 'scorrono di una schermata', null], [['Esc'], 'torna indietro, o all’incrociatore se viene da lì', 'cruise-back']]
+    pagina: [[['↑', '↓'], 'scorrono la pagina', null], [['PagSu', 'PagGiù'], 'scorrono di una schermata', null], [['Esc'], 'torna alla vista da cui è stata aperta la pagina', 'back-page']]
 });
 
 /** The keys valid everywhere, listed at the end of every part of the guide. */

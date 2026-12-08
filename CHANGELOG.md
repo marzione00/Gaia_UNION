@@ -1,3 +1,10 @@
+# 1.104.2: il ritorno indietro da ogni pagina
+
+- Ogni pagina ricorda la vista da cui è stata aperta. Il pulsante nella barra in alto, al posto di «Riprendi» (sui telefoni nella barra in basso), Esc, Backspace e ← riportano lì. Prima le pagine senza un livello superiore (Argomenti, Scheda dell'unità, Diario, Laboratori, Percorsi, Fonti, Ricerca) non avevano un modo per tornare indietro, e dall'unità Esc portava alla scheda dell'unità, dove si fermava.
+- Il ritorno ripercorre le pagine aperte una dopo l'altra fino alla vista della mappa da cui si era partiti. Una vista della mappa raggiunta in altro modo, dal menu o dal percorso dei livelli, apre una storia nuova.
+- La camminata e il volo riprendono dove erano: tornando da una pagina, per esempio dalla biblioteca dei moduli, l'esploratore è nello stesso punto e la nave nello stesso volo. Prima si tornava alla vista delle stazioni della superficie e il volo andava perso.
+- L'orbita raggiunta dall'incrociatore con ORBIT, o con la nave dello shuttle, riporta all'incrociatore con Esc e ←. L'incrociatore resta dov'era e nell'orbita c'è RETURN TO VIATOR; prima ORBIT lo lasciava indietro.
+
 # 1.104.1: dalle pagine si torna all'incrociatore
 
 - Una pagina aperta dall'incrociatore, attraccato o in volo, riporta all'incrociatore dove era rimasto: l'unità o il capitolo aperti dalla scheda di una stazione, gli esercizi, il catalogo e le altre pagine del sito. Prima il cambio di vista toglieva il comando e la pagina portava altrove, per esempio alla scheda dell'unità, senza una strada per tornare a navigare.

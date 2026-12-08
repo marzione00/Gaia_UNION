@@ -1,22 +1,23 @@
-# Collaudo GAIA 1.104.1
+# Collaudo GAIA 1.104.2
 
-Eseguito l'8 dicembre 2026 sul ramo `fix/attracco-ritorno-20261208`, con Node.js 22.
+Eseguito l'8 dicembre 2026 sul ramo `fix/indietro-20261208`, con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 872 / 872 |
-| Ritorno all'incrociatore: conservato per le pagine, dimenticato in un altro sistema, ripreso al ritorno; pulsante, Esc, Backspace e ←; a bordo ← come Esc | `node --test tests/ritorno.test.mjs tests/livelli.test.mjs` | tutti superati |
-| Tasti | `node --test tests/tasti.test.mjs` | 4 / 4 |
+| Ritorno: storia delle pagine, esploratore, nave e regione conservati, incrociatore dall'orbita e dallo shuttle, pulsante, Esc, Backspace e ← | `node --test tests/ritorno.test.mjs tests/livelli.test.mjs tests/tasti.test.mjs` | tutti superati |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4354 / 4354 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 349 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Ritorno in Chromium | 1280 × 800 e 390 × 844: incrociatore attraccato a un porto polare, pagina «Argomenti», Esc; sgancio, pagina di un'unità, RETURN TO VIATOR | l'incrociatore torna attraccato o in volo dov'era; pulsante nella barra in alto sullo schermo largo e in basso sul telefono; ← a bordo sgancia la nave; nessun errore della pagina |
+| Ritorno in Chromium | 1280 × 800: Argomenti dalla galassia; unità e scheda dall'orbita, dal sistema e dalle stazioni; biblioteca dei moduli durante la camminata e il volo; Argomenti e Diario uno dopo l'altro; capitolo del libro; orbita dall'incrociatore. 390 × 844: pulsante nella barra in basso | ogni pagina torna alla vista da cui è stata aperta; esploratore nello stesso punto e volo ripreso; Esc nell'orbita torna all'incrociatore; nessun errore della pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione riporta all'incrociatore dalle pagine aperte mentre era attraccato o in volo. I contenuti didattici restano quelli della 1.103.0. La prova su una scheda grafica vera resta da fare a mano: il collaudo automatico usa un rendering software.
+La versione dà a ogni pagina il ritorno alla vista da cui è stata aperta, con la camminata, il volo e l'incrociatore dove erano. I contenuti didattici restano quelli della 1.103.0. La prova su una scheda grafica vera resta da fare a mano: il collaudo automatico usa un rendering software.
+
+Collaudo precedente, 1.104.1 (8 dicembre 2026, ramo `fix/attracco-ritorno-20261208`): 872 test Node, 4354 controlli di riferimenti e risorse, 349 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; ritorno all'incrociatore attraccato o in volo in Chromium senza errori.
 
 Collaudo precedente, 1.104.0 (8 dicembre 2026, ramo `feat/tasti-1-20261208`): 870 test Node, 4354 controlli di riferimenti e risorse, 349 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; tasti sui pulsanti, guida e percorsi da tastiera in Chromium senza errori; prova di navigazione come nuovo utente con un agente separato.
 
