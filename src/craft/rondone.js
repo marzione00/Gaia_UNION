@@ -14,7 +14,7 @@ const L = 50 * METRE, HALF = L / 2;
 export const RONDONE_LIVERY = Object.freeze({ hull: [.095, .088, .082, 1], plate: [.068, .063, .058, 1], belly: [.032, .03, .028, 1], edge: [.38, .36, .33, 1], line: [.016, .015, .014, 1], glow: [1, .48, .1, 1], core: [1, .82, .5, 1], glass: [.05, .04, .03, 1], steel: [.28, .27, .26, 1], mark: [.56, .53, .49, 1], red: [1, .18, .14, 1], green: [.2, 1, .4, 1], white: [1, 1, 1, 1], intake: [.02, .02, .02, 1] });
 const V = RONDONE_LIVERY;
 /** A style for the kit of src/craft/kit.js (legs, ramp and pad). */
-export const RONDONE_STYLE = Object.freeze({ key: 'rondone', name: 'Rondone', hull: V.hull, dark: V.belly, steel: V.steel, trim: V.edge, accent: V.glow, glass: V.glass, window: [1, .8, .5, 1], panel: [.1, .06, .03, 1] });
+export const RONDONE_STYLE = Object.freeze({ key: 'rondone', name: 'Apus', hull: V.hull, dark: V.belly, steel: V.steel, trim: V.edge, accent: V.glow, glass: V.glass, window: [1, .8, .5, 1], panel: [.1, .06, .03, 1] });
 // The fuselage at its key stations, as the table of the Rondine: z; spine r, yT; shoulder xS, yS; chine xC, yC and
 // its glowing strip bh; lower shoulder xL, yL; belly xB, yB.
 const FUS = [

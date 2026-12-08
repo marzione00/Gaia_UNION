@@ -16,7 +16,7 @@ import { PIER_TIP, BERTHS, PORT_LIGHTS, RING_R, RING_Y, along } from '../craft/p
 export const PORT = Object.freeze({ size: .9, turn: .012, spin: .06, height: 2.6, overPlanet: 1.8, overStations: 1.4, body: .64, berth: .07 });
 /** Names of the ports: polar explorers, one for each planet of a system. */
 export const PORT_NAMES = Object.freeze(['Amundsen', 'Nansen', 'Nobile', 'Shackleton', 'Henson', 'Mawson', 'Byrd', 'Bancroft', 'Arnesen', 'Ousland', 'Nordenskiöld', 'Barents', 'Bering', 'Ross', 'Wilkins', 'Peary']);
-export const portName = index => `Porto polare ${PORT_NAMES[index % PORT_NAMES.length]}`;
+export const portName = index => `Portus Polaris ${PORT_NAMES[index % PORT_NAMES.length]}`;
 /** The kinds of the ships moored at the ten berths (the service craft of src/craft/servizio.js); the shuttles fly
  * between the port and the planet, the others come from space and leave for it. */
 export const BERTH_KINDS = Object.freeze(['navetta', 'chiatta', 'cisterna', 'navetta', 'rimorchiatore', 'navetta', 'chiatta', 'navetta', 'cisterna', 'manutenzione']);

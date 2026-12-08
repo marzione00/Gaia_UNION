@@ -14,7 +14,7 @@ const L = 50 * METRE, HALF = L / 2;
 export const ALBATRO_LIVERY = Object.freeze({ hull: [.075, .088, .088, 1], plate: [.055, .064, .064, 1], belly: [.028, .032, .032, 1], edge: [.33, .38, .37, 1], line: [.014, .017, .017, 1], glow: [.3, 1, .45, 1], core: [.72, 1, .8, 1], glass: [.03, .06, .06, 1], steel: [.26, .29, .29, 1], mark: [.5, .57, .55, 1], red: [1, .18, .14, 1], green: [.2, 1, .4, 1], white: [1, 1, 1, 1], intake: [.018, .022, .022, 1] });
 const V = ALBATRO_LIVERY;
 /** A style for the kit of src/craft/kit.js (legs, ramp and pad). */
-export const ALBATRO_STYLE = Object.freeze({ key: 'albatro', name: 'Albatro', hull: V.hull, dark: V.belly, steel: V.steel, trim: V.edge, accent: V.glow, glass: V.glass, window: [.6, 1, .75, 1], panel: [.03, .1, .06, 1] });
+export const ALBATRO_STYLE = Object.freeze({ key: 'albatro', name: 'Diomedea', hull: V.hull, dark: V.belly, steel: V.steel, trim: V.edge, accent: V.glow, glass: V.glass, window: [.6, 1, .75, 1], panel: [.03, .1, .06, 1] });
 // The hull at its key stations, as the table of the Rondine; the last station is a blunt nose, closed by a plate.
 const FUS = [
     [-14.2, .7, 2.9, 2.6, 2.75, 4.1, 1.75, .09, 3.6, .55, 2.6, .05],

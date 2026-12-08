@@ -1,3 +1,14 @@
+# 1.103.0: nomi latini per le navi, nomi inglesi per i comandi
+
+- Le navi dell'esploratore hanno nomi latini. L'incrociatore si chiama Viator, il viaggiatore. Le tre navi dell'hangar prendono il nome latino degli uccelli da cui erano partite: Hirundo (la rondine), Apus (il rondone) e Diomedea (il genere dei grandi albatri). I porti polari si chiamano Portus Polaris, seguiti dal nome del loro esploratore.
+- I comandi di volo hanno nomi inglesi, come nei videogiochi:
+  - per la nave sul pianeta LAND, ORBIT, MAP, NEAR CAMERA e FAR CAMERA;
+  - per l'incrociatore CRUISE, AUTOPILOT, TARGET, DOCK, UNDOCK, SHUTTLE, SHIP, INFO, EXIT e RETURN TO VIATOR;
+  - per entrambi AFTERBURNER e BRAKE, e nell'orbita FLY OVER PLANET;
+  - sulla superficie SHIP, TAKE OFF, PILOT e LAND HERE.
+- I motori sono Impulse e Cruise e la nave ha l'Autopilot. La manetta si chiama motore: MOTORE − e MOTORE + la regolano, e il pannello ne mostra la percentuale. Le frasi dei messaggi restano in italiano e chiamano i comandi con il loro nome.
+- I salvataggi restano validi: la nave scelta nell'hangar è registrata con la sua chiave interna, che non cambia.
+
 # 1.102.0: i porti polari e la navetta
 
 - Sopra il polo nord di ognuno dei 125 pianeti con unità c'è un porto polare, che porta il nome di un esploratore delle regioni polari. Ha un fuso verticale con il ponte di comando in cima, un mozzo d'attracco con file di finestre accese e una colonna del reattore con quattro radiatori. Intorno ci sono un anello abitato con otto moduli su quattro raggi, che gira da solo, un anello merci, due ali di celle solari, cinque bracci con due ormeggi ciascuno e un molo più lungo con una culla a croce per l'Airone. Il disegno è originale, a facce piane come le navi dell'esploratore: 2616 triangoli da vicino e 1296 da lontano.

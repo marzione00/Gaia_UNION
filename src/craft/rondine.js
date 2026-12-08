@@ -21,7 +21,7 @@ const L = 50 * METRE, HALF = L / 2;
 /** Colours of the livery and of the parts (linear values for the vertex colour). */
 export const LIVERY = Object.freeze({ hull: [.085, .09, .1, 1], plate: [.06, .064, .072, 1], belly: [.03, .032, .036, 1], edge: [.34, .36, .39, 1], line: [.015, .016, .02, 1], glow: [.14, .48, 1, 1], core: [.62, .86, 1, 1], glass: [.025, .05, .09, 1], steel: [.26, .27, .3, 1], mark: [.5, .52, .55, 1], red: [1, .18, .14, 1], green: [.2, 1, .4, 1], white: [1, 1, 1, 1], intake: [.018, .02, .024, 1] });
 /** A style for the kit of src/craft/kit.js, so legs, ramp and housings wear the livery. */
-export const RONDINE_STYLE = Object.freeze({ key: 'rondine', name: 'Rondine', hull: LIVERY.hull, dark: LIVERY.belly, steel: LIVERY.steel, trim: LIVERY.edge, accent: LIVERY.glow, glass: LIVERY.glass, window: [.45, .75, 1, 1], panel: [.03, .06, .12, 1] });
+export const RONDINE_STYLE = Object.freeze({ key: 'rondine', name: 'Hirundo', hull: LIVERY.hull, dark: LIVERY.belly, steel: LIVERY.steel, trim: LIVERY.edge, accent: LIVERY.glow, glass: LIVERY.glass, window: [.45, .75, 1, 1], panel: [.03, .06, .12, 1] });
 
 // The fuselage at its key stations: z; half width r and height yT of the flat spine; shoulder (xS, yS); chine
 // (xC, yC) with its glowing strip of half height bh; lower shoulder (xL, yL); half width xB and height yB of the

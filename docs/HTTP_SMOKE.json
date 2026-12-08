@@ -1,5 +1,5 @@
 {
-  "version": "1.102.0",
+  "version": "1.103.0",
   "passed": 348,
   "checks": [
     {
@@ -1697,7 +1697,7 @@
     {
       "path": "src/navigation/taccuino.js",
       "status": 200,
-      "bytes": 3873,
+      "bytes": 3872,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1751,19 +1751,19 @@
     {
       "path": "src/craft/rondone.js",
       "status": 200,
-      "bytes": 5817,
+      "bytes": 5814,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/craft/albatro.js",
       "status": 200,
-      "bytes": 6537,
+      "bytes": 6538,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/craft/hangar.js",
       "status": 200,
-      "bytes": 2130,
+      "bytes": 2128,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1787,7 +1787,7 @@
     {
       "path": "src/scene/porto.js",
       "status": 200,
-      "bytes": 11316,
+      "bytes": 11318,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1907,7 +1907,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 426274,
+      "bytes": 425838,
       "type": "text/javascript; charset=utf-8"
     },
     {
