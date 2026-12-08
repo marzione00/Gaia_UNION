@@ -95,6 +95,9 @@ export function cleanState(value) {
     if (value.preferences?.tourDone === true) o.preferences.tourDone = true;
     // The ship chosen in the hangar (1.99.0, src/craft/hangar.js); the Rondine when none.
     if (['rondone', 'albatro'].includes(value.preferences?.ship)) o.preferences.ship = value.preferences.ship;
+    // The parts of the guide of the keys that already opened by themselves on a first visit (1.104.0).
+    const seen = Array.isArray(value.preferences?.keysSeen) ? [...new Set(value.preferences.keysSeen.filter(k => typeof k === 'string' && /^[a-z]{3,14}$/.test(k)))].slice(0, 20) : [];
+    if (seen.length) o.preferences.keysSeen = seen;
     o.missions = cleanMissionRecords(value.missions);
     o.courses = cleanCourseRecords(value.courses);
     o.atlas = cleanAtlas(value.atlas);

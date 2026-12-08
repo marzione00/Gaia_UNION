@@ -69,7 +69,7 @@ test('hangar: ogni nave vola a modo suo',()=>{
 
 test('hangar: pannello, anteprima e testi',()=>{
  const app=read('src/app.js'),w=read('src/scene/world.js');
- for(const s of ["function hangarPanel(m, mobile)","function useShip(key)","U.button('hangar', mobile ? 'SHIP' : 'SHIP · ' + SHIP_NAME","setShip(store.data.preferences.ship);"])assert.ok(app.includes(s),s);
+ for(const s of ["function hangarPanel(m, mobile)","function useShip(key)","U.button('hangar', mobile ? 'HANGAR' : 'HANGAR · ' + SHIP_NAME","setShip(store.data.preferences.ship);"])assert.ok(app.includes(s),s);
  assert.ok(w.includes("if(scene==='orbit'&&s.hangar)this.drawHangar(s.hangar.pick);")&&w.includes('if (this.landerReady !== currentShip().key)'));
  for(const s of SHIPS)for(const r of STYLE)assert.ok(!r.test(s.text)&&!r.test(s.role),s.key);
  for(const t of [...app.matchAll(/`(Nave \$\{ship\.name\}[^`]*)`/g)].map(m=>m[1]))for(const r of STYLE)assert.ok(!r.test(t),t);

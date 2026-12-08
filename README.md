@@ -62,6 +62,7 @@ L'interfaccia conserva navigazione, pannelli, controlli e tipografia della versi
 - Dalla 1.101.0 l'Airone attracca di fianco alle stazioni con un tubo d'attracco; da attraccati si leggono il lavoro della stazione, la sua scheda e i suoi esercizi, e il taccuino tiene il registro degli attracchi.
 - Dalla 1.102.0 sopra il polo di ogni pianeta con unità c'è un porto polare pieno di luci e di navi che vanno e vengono: l'Airone vi attracca e fa scendere sul pianeta la nave dell'hangar, che poi risale nella sua baia.
 - Dalla 1.103.0 le navi hanno nomi latini (l'incrociatore Viator, le navi Hirundo, Apus e Diomedea, i porti Portus Polaris), come le stazioni e le navi del catalogo, le colonie, i villaggi e i luoghi dei pianeti, e i comandi di volo nomi inglesi (CRUISE, AUTOPILOT, DOCK, SHUTTLE, LAND, ORBIT e gli altri); la manetta si chiama motore.
+- Dalla 1.104.0 ogni pulsante mostra il tasto che lo esegue, H apre la guida dei tasti della vista e Invio scende di un livello, dalla galassia fino all'esplorazione a piedi.
 - Dalla 1.21.0 i pianeti diventano i capitoli di un libro: «Leggi il capitolo» apre sopra la galassia una pagina con testo, formule, figure ed esercizi risolti. Il primo capitolo, pilota, è «Forze e leggi di Newton». Formato e regole in `docs/LIBRO.md`.
 - Dalla 1.22.0 il volume di fisica è completo: 25 capitoli, uno per pianeta, con il testo, i diagrammi e gli esercizi della dispensa di fisica del corso.
 - Dalla 1.23.0 comincia il volume di chimica, con il capitolo pilota «Mole e quantità di sostanza», scritto per il sito.

@@ -39,19 +39,36 @@ export class UI {
         R.roundRect(x, y, w, h, 14, color(T.surface, R.highContrast ? 1 : Math.max(.94, alpha)), color(T.line, .9));
         R.line([x + 16, y + .5], [x + Math.min(w * .3, 120), y + .5], [...c.slice(0, 3), .9], 2);
     }
-    button(id, label, x, y, w, h, action, { active = false, disabled = false, small = false } = {}) {
+    button(id, label, x, y, w, h, action, { active = false, disabled = false, small = false, key = null } = {}) {
         const R = this.R, hover = this.hover === id && !disabled, focus = this.focus === id;
+        // Without an explicit key the button takes the one of its id (this.keyOf, set by the app); '' means none.
+        key ??= this.keyOf?.(id) || '';
         const fill = active ? C.cyan : color(disabled ? '#111a2c' : hover ? T.hover : T.raised, 1);
         R.roundRect(x, y, w, h, Math.min(10, h / 2), fill);
         if (focus) R.roundRect(x - 3, y - 3, w + 6, h + 6, Math.min(12, h / 2 + 3), color('#000000', 0), color('#ffffff', .85), 0);
         const text = caseLabel(label), ink = active ? color(T.ink) : disabled ? C.dim : C.pale;
+        // The key of the keyboard (1.104.0) sits at the right end, when the label still fits whole beside it.
+        let cap = this.capWidth(key);
+        if (cap && R.textWidth(text, 'micro') > w - cap - 18) cap = 0;
+        const room = cap ? w - cap - 10 : w;
         // 14 px labels; 13 px when the button is too narrow; an ellipsis only as a last resort.
-        const style = R.textWidth(text, 'mini') <= w - 12 ? 'mini' : 'micro', size = style === 'mini' ? 14 : 13;
+        const style = R.textWidth(text, 'mini') <= room - 12 ? 'mini' : 'micro', size = style === 'mini' ? 14 : 13;
         let shown = text;
-        while (shown.length > 1 && R.textWidth(shown, style) > w - 8) shown = shown.slice(0, -1);
+        while (shown.length > 1 && R.textWidth(shown, style) > room - 8) shown = shown.slice(0, -1);
         if (shown !== text && shown.length > 1) shown = shown.slice(0, -1) + '…';
-        this.text(shown, x + w / 2, y + (h - size) / 2 - 1, style, ink, { align: 'center' });
-        this.buttons.push({ id, label, x, y, w, h, action, disabled });
+        this.text(shown, x + room / 2 + (cap ? 4 : 0), y + (h - size) / 2 - 1, style, ink, { align: 'center' });
+        if (cap) this.keycap(key, x + w - cap - 7, y + h / 2, { active, disabled });
+        this.buttons.push({ id, label, x, y, w, h, action, disabled, key });
+    }
+    /** Width of the keycap of a key, 0 when the keys are hidden (touch screens, narrow layouts) or there is none. */
+    capWidth(key) { return key && this.keys !== false ? Math.max(20, this.R.textWidth(key, 'micro') + 10) : 0; }
+    /** A keycap centred vertically on cy, from x: the key that runs the same command from the keyboard (1.104.0). */
+    keycap(key, x, cy, { active = false, disabled = false, tint = null } = {}) {
+        const R = this.R, w = this.capWidth(key) || Math.max(20, R.textWidth(key, 'micro') + 10), ink = active ? color(T.ink) : disabled ? C.dim : C.pale;
+        const edge = active ? color(T.ink, .55) : tint && !disabled ? [...tint.slice(0, 3), .85] : color(T.line, 1);
+        R.roundRect(x, cy - 10, w, 20, 5, color(active ? '#ffffff' : T.ink, active ? .35 : .55), edge);
+        this.text(key, x + w / 2, cy - 8, 'micro', ink, { align: 'center' });
+        return w;
     }
     slider(id, label, x, y, w, value, min, max, step, onChange, format = String) { this.tag(label, x, y); this.text(format(value), x + w, y, 'mini', C.lime, { align: 'right' }); let t = clamp((value - min) / (max - min), 0, 1); this.R.roundRect(x, y + 29, w, 6, 3, color(T.raised, 1)); this.R.roundRect(x, y + 29, w * t, 6, 3, C.cyan); this.R.roundRect(x + w * t - 9, y + 23, 18, 18, 9, C.pale); this.buttons.push({ id, label, x, y: y + 19, w, h: 28, slider: true, min, max, step, value, action: onChange }); }
     metric(label, value, x, y, c = C.lime) { this.tag(label, x, y, C.muted); this.text(value, x, y + 23, 'number', c); }

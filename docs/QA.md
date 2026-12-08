@@ -1,22 +1,25 @@
-# Collaudo GAIA 1.103.0
+# Collaudo GAIA 1.104.0
 
-Eseguito l'8 dicembre 2026 sul ramo `feat/nomi-1-20261208`, con Node.js 22.
+Eseguito l'8 dicembre 2026 sul ramo `feat/tasti-1-20261208`, con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 866 / 866 |
-| Nomi: le navi Hirundo, Apus e Diomedea, l'incrociatore Viator, i comandi di volo in inglese e il motore al posto della manetta | `node --test tests/hangar.test.mjs tests/rondine.test.mjs tests/incrociatore.test.mjs tests/volo.test.mjs tests/nave.test.mjs tests/regioni.test.mjs` | tutti superati |
-| Nomi latini nel sito: tipi di stazione e classi di nave concordati, catalogo, flotta di difesa, siti, luoghi rari e minori, colonne dei moduli | `node --test tests/grammar.test.mjs tests/shipclasses.test.mjs tests/catalogo.test.mjs tests/difesa.test.mjs tests/siti.test.mjs tests/rari.test.mjs tests/minori.test.mjs tests/biblioteca.test.mjs` | tutti superati |
-| Indici e documenti aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check` e i test che confrontano `CATALOGO.md`, `SITI.md`, `LUOGHI_RARI.md`, `LUOGHI_MINORI.md`, `CATALOGO_MONDI.md` ed `ESERCIZI_SISTEMI.md` con il codice | i file corrispondono al codice |
-| Riferimenti e risorse | `node scripts/check.mjs` | 4351 / 4351 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 348 controlli |
+| Test Node | `node --test tests/*.test.mjs` | 870 / 870 |
+| Tasti: tabella unica, pulsanti nominati presenti, tasti ascoltati dal gestore, luoghi, guida scritta con l'atlante, prime aperture salvate | `node --test tests/tasti.test.mjs` | 4 / 4 |
+| Testi del volo, dell'incrociatore e dell'hangar | `node --test tests/volo.test.mjs tests/incrociatore.test.mjs tests/hangar.test.mjs` | tutti superati |
+| Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4354 / 4354 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 349 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Nomi in Chromium | 1280 × 800 e 390 × 844: orbita, vista del sistema, pannello del Viator, volo della Hirundo, esplorazione a piedi, ricerca «Pharus», scheda del Venator Kuipers nel catalogo | etichette dentro i pulsanti, nomi latini nella ricerca e nel catalogo, nessun errore della pagina |
+| Tasti in Chromium | 1280 × 800 e 390 × 844: orbita, guida (H), volo, sistema, incrociatore, stazione, esplorazione a piedi e in rover, pausa | tasti sui pulsanti solo sullo schermo largo; Invio scende dall'orbita alla stazione e all'esplorazione; Esc nell'incrociatore torna alla vista del sistema; il messaggio della pausa sale sopra i pulsanti; nessun errore della pagina |
+| Prova di navigazione come nuovo utente | un agente separato sul sito pubblicato (1280 × 800 e 390 × 844) e sulla copia locale | sette percorsi, dall'apertura allo shuttle; le correzioni sono elencate nel CHANGELOG |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione cambia i nomi delle navi, delle stazioni, dei luoghi dei pianeti e dei comandi di volo; i file dei modelli e le chiavi interne conservano i nomi di prima (`src/craft/rondine.js`, `airone.js` e gli altri), così i salvataggi restano validi. Nei testi dei moduli cambiano soltanto i nomi dei luoghi. La prova su una scheda grafica vera resta da fare a mano: il collaudo automatico usa un rendering software.
+La versione aggiunge i tasti ai pulsanti e la guida dei tasti, e corregge i punti della navigazione emersi dalla prova. I contenuti didattici restano quelli della 1.103.0. La prova su una scheda grafica vera resta da fare a mano: il collaudo automatico usa un rendering software.
+
+Collaudo precedente, 1.103.0 (8 dicembre 2026, ramo `feat/nomi-1-20261208`): 866 test Node, 4351 controlli di riferimenti e risorse, 348 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; nomi latini nella ricerca e nel catalogo in Chromium senza errori.
 
 Collaudo precedente, 1.102.0 (8 dicembre 2026, ramo `feat/sbarco-1-20261208`): 866 test Node, 4351 controlli di riferimenti e risorse, 348 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; porto e navetta in Chromium senza errori.
 
