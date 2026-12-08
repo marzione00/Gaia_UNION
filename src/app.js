@@ -29,7 +29,7 @@ import { RARE_KINDS, rareList } from './worlds/wonders.js';
 import { FIND_KINDS, FIND_SCAN } from './worlds/finds.js';
 import { WEATHER_KINDS, strengthWord } from './worlds/weather.js';
 import { axesOf, bearingOf, pointOf, compassMarks, detect, distanceText, SCAN_RANGE, SCAN_COOLDOWN, COMPASS_FIELD } from './worlds/compass.js';
-import { LANDER, SHIP_NAME, LANDER_METRES, BOARD, DESCENT, prepareZone, landingSpot, landerPose, landerState, landerStory, cruiseAt, cruiseSeconds, descentSpeed, landingDrop } from './worlds/lander.js';
+import { LANDER, SHIP_NAME, LANDER_METRES, BOARD, DESCENT, setShip, currentShip, prepareZone, landingSpot, landerPose, landerState, landerStory, cruiseAt, cruiseSeconds, descentSpeed, landingDrop } from './worlds/lander.js';
 import { lifelessReason } from './worlds/species.js';
 import { planetPhysics, physicsRows, physicsText, speciesCount, it as italian } from './worlds/planet-physics.js';
 import { cleanPassages, exploration, linkOpen } from './navigation/passages.js';
@@ -57,11 +57,12 @@ import { openStore, grade } from './store.js';
 import { newFlight, stepFlight, chaseView, heightOver, dipOf, flightModel, airDensity, entryPath, plasmaOf, FLY, CEILING, SPACE, RHO_EARTH } from './worlds/flight.js';
 import { bendStrength } from './scene/bend.js';
 import { globe, regionOf as globeRegion, regionsOf as globeRegions, offPlane, onPlane, changePlane, RADIUS as GLOBE_RADIUS } from './worlds/globe.js';
+import { SHIPS, shipOf } from './craft/hangar.js';
 import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, regionName, regionCount, toChart, fromChart, ownerIndex, groundMetres, arrival as travelArrival, scanReach, CHART_W, CHART_H, ARRIVE_OVER } from './worlds/regioni.js';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.98.0-orbita';
+const VERSION = '1.99.0-hangar';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -73,6 +74,8 @@ async function json(path) {
 }
 function image(path) { return new Promise((yes, no) => { const i = new Image(); i.onload = () => yes(i); i.onerror = () => no(Error('Texture mancante: ' + path)); i.src = asset(path); }); }
 const store = openStore();
+// The ship of the hangar chosen before (1.99.0).
+setShip(store.data.preferences.ship);
 const S = { scene: 'galaxy', selected: 7, system: systemForPlanet(7), hoveredTarget: null, observedBody: null, sector: -1, node: 0, station: 0, quality: MIN_STARS, graphics: startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet, matchMedia('(pointer: coarse)').matches, Math.min(globalThis.innerWidth || 1280, globalThis.innerHeight || 800)), yaw: 0, pitch: .45, distance: 60, time: 0, paused: !store.data.preferences.motion || matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: 0, maxScroll: 0, reader: 'math-c08', section: 0, light: false, pdfPage: 245, pdfZoom: 1, lab: 'daisyworld', lum: 1, death: .3, sim: null, sweep: null, labValues: { p: 80, x: 13, base: 'quadratic', a: 1, b: 1, h: 0, k: 0, index: 2, mode: 'root', m1: 1, q1: 0, m2: -1, q2: 5, initial: 100, loss: .1, t: 10, zeroA: -2, zeroB: 1, pole: 3 }, labCompare: null, quizIndex: 0, quizFilter: null, quizMode: 'training', examSubmitted: false, exam: {}, quizSolution: false, catalogPage: 0, query: '', editing: null, journalTab: 'general', menu: false, settings: false, popup: null, loaded: false, contextLost: false, lastFrameMs: 0, toast: '', toastUntil: 0, focusId: null, explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreTarget: null, exploreBlend: 0 };
 let education, pilotEducation, atlas;
 /** State of the graphics that adapt to the device (1.77.0). */
@@ -143,7 +146,7 @@ function route(scene, extra = {}) {
 function leaveView(moved, extra = {}) {
     if (moved.from !== moved.to && !extra.explore) { saveExplorer(); Object.assign(S, { explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreBlend: 0, avatar: null, scanTarget: null, scanInfo: null }); held.clear(); stick = null; }
     if (moved.from !== moved.to) moduleShelf?.close();
-    if (moved.from !== moved.to) Object.assign(S, { physicsFor: null, physicsPage: 0, follow: null, followZoom: null, zoneMap: null, chart: null, landerView: null, pull: 0, pullAt: null, groundFollow: null });
+    if (moved.from !== moved.to) Object.assign(S, { physicsFor: null, physicsPage: 0, follow: null, followZoom: null, zoneMap: null, chart: null, hangar: null, landerView: null, pull: 0, pullAt: null, groundFollow: null });
     if (moved.from !== moved.to && /^(orbit|system|galaxy)/.test(moved.to)) Object.assign(S, { lander: null, flight: null, steer: null, region: 'base' });
 }
 function enterSystem(id=S.system) { route('system',{system:id}); }
@@ -1408,15 +1411,46 @@ function orbitUI() {
     // On short phones the subtitle gives its room to the unit panel.
     if (!(mobile && (physicsOpen() || expeditionsOpen()))) { titleFade(); title(levelTrail(m), m.title, mobile && h < 700 ? '' : 'Unità '+unitPlace(S.selected).position+' di '+unitPlace(S.selected).count+' dell’area '+areaOf(S.selected).name+'.'); }
     const toggle = () => Object.assign(S, physicsOpen() ? { physicsFor: null } : { physicsFor: S.selected, physicsPage: 0, expeditionsFor: null });
-    if (physicsOpen()) physicsPanel(m, mobile);
+    if (S.hangar) hangarPanel(m, mobile);
+    else if (physicsOpen()) physicsPanel(m, mobile);
     else if (expeditionsOpen()) expeditionsPanel(m, mobile);
     else orbitPanel(m, mobile);
     const bw = mobile ? (w - 60) / 3 : 0;
     U.button('surface', mobile?'SUPERFICIE':'SCENDI IN SUPERFICIE', mobile?18:35, h-88, mobile?bw:230,39,()=>descend(),{small:mobile,disabled:!!S.dive});
     // The flight over the whole planet (1.96.0): the ship comes in high over the base, with the pilot at the controls.
     U.button('fly', mobile?'VOLA':'VOLA SUL PIANETA', mobile?w-18-104:35, mobile?h-372-46:h-134, mobile?104:230, mobile?36:39, flyFromOrbit, {small:mobile,disabled:!!S.dive}); U.buttons.at(-1).label='Vola sul pianeta con la nave, dalla quota della base';
+    // The hangar (1.99.0): the ships of the explorer, one to choose.
+    U.button('hangar', mobile ? 'NAVE' : 'NAVE · ' + SHIP_NAME.toUpperCase(), mobile ? w - 18 - 104 - 8 - 104 : 273, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, toggleHangar, { small: mobile, active: !!S.hangar, disabled: !!S.dive }); U.buttons.at(-1).label = 'Hangar: scegli la nave dell’esploratore';
     U.button('back-system',mobile?'ALL’AREA':'TORNA ALL’AREA',mobile?30+bw:277,h-88,mobile?bw:220,39,()=>route('system',{system:S.system}),{small:mobile});
     U.button('physics', physicsOpen() ? (mobile ? 'CHIUDI' : 'CHIUDI LA SCHEDA') : 'DATI FISICI', mobile?42+2*bw:509,h-88,mobile?bw:200,39,toggle,{small:mobile,active:physicsOpen()});
+}
+/** The hangar (1.99.0, src/craft/hangar.js): the three ships of the explorer, the one chosen turning in front of the
+ * planet (src/scene/world.js, drawHangar), with what it is and how it would fly on this planet. */
+function toggleHangar() { S.hangar = S.hangar ? null : { pick: currentShip().key }; if (S.hangar) Object.assign(S, { physicsFor: null, expeditionsFor: null }); }
+function useShip(key) {
+    const ship = setShip(key); store.data.preferences.ship = ship.key; store.save();
+    // A ship left on this planet stays in the hangar: the new one comes down to the pad at the next landing.
+    if (S.lander && !S.flight) { S.lander = null; S.landerPose = null; }
+    say(`Nave ${ship.name} pronta, ${ship.role}. ${ship.text}`);
+}
+function hangarPanel(m, mobile) {
+    const w = R.w, h = R.h, px = mobile ? 18 : w - 370, pw = mobile ? w - 36 : 334, py = mobile ? h - 372 : 247, ph = mobile ? 276 : h - 337, H = S.hangar, ship = shipOf(H.pick), inUse = currentShip().key === ship.key;
+    U.panel(px, py, pw, ph, C.cyan, .92);
+    U.tag(`Hangar · ${SHIPS.length} navi dell’esploratore`, px + 20, py + 19, C.cyan);
+    const bw = (pw - 40 - 16) / 3;
+    SHIPS.forEach((s, k) => { U.button('hangar-' + s.key, s.name.toUpperCase(), px + 20 + k * (bw + 8), py + 40, bw, 32, () => { H.pick = s.key; }, { small: true, active: H.pick === s.key }); U.buttons.at(-1).label = `${s.name}, ${s.role}`; });
+    U.text(`${ship.name} · ${ship.role}${inUse ? ' · in uso' : ''}`, px + 20, py + 84, 'mini', C.lime);
+    let y = py + 106; const lines = mobile ? 2 : 4;
+    wrapClipText(ship.text, px + 20, y, pw - 40, 'micro', C.pale, lines); y += lines * 18 + 10;
+    // How it would fly on this planet: the model of the planet times the handling of the ship.
+    const M = modelOf(S.selected, ship), km = (scanReach(1000, ship.handling.scan) / 1000).toFixed(1).replace('.', ',');
+    const rows = [['Velocità massima', `${Math.round(M.top)} m/s`], ['Postbruciatore', `${Math.round(M.boost)} m/s`], ['Virate', `${num(M.yaw, 2)} rad/s`], ['Motori di sostegno', `${Math.round(M.hover)} m/s`], ['Scanner da 1 km di quota', `${km} km`]];
+    if (!mobile) { U.text('Su questo pianeta', px + 20, y, 'micro', C.amber); y += 22; }
+    const shown = mobile ? rows.filter((_, k) => k !== 1 && k !== 3) : rows, room = py + ph - (mobile ? 50 : 56) - y, n = Math.max(0, Math.min(shown.length, Math.floor(room / 20)));
+    shown.slice(0, n).forEach(([a, b], k) => { U.text(a, px + 20, y + k * 20, 'micro', C.muted); U.text(b, px + pw - 20, y + k * 20, 'micro', C.pale, { align: 'right' }); });
+    const cw = (pw - 40 - 8) / 2, by = py + ph - (mobile ? 44 : 50);
+    U.button('hangar-use', inUse ? 'IN USO ✓' : 'USA QUESTA NAVE', px + 20, by, cw, 36, () => useShip(ship.key), { small: mobile, active: !inUse, disabled: inUse || !!S.flight }); U.buttons.at(-1).label = `Usa ${ship.name} per volare sui pianeti`;
+    U.button('hangar-close', 'CHIUDI', px + 28 + cw, by, cw, 36, () => { S.hangar = null; }, { small: mobile }); U.buttons.at(-1).label = 'Chiudi l’hangar';
 }
 function orbitPanel(m, mobile) {
     const w = R.w, h = R.h;
@@ -1632,10 +1666,11 @@ const flightEnv = s => ({ ground: (x, z) => s.heightAt(x, z), sea: s.seaY, gravi
  * the temperature and the carbon dioxide of the card of the planet (src/worlds/planet-physics.js), and the model of
  * the flight from it and from the gravity; made once a planet. */
 const models = new Map();
-function modelOf(i) {
-    if (models.has(i)) return models.get(i);
-    const p = planetPhysics()[i], g = planetGenomes()[i], rho = p && !p.exosphere ? airDensity(p.pressure, p.ts, p.co2Share) : 0, M = flightModel(g.gravity, rho);
-    models.set(i, M); return M;
+function modelOf(i, ship = currentShip()) {
+    const key = i + ':' + ship.key; if (models.has(key)) return models.get(key);
+    // Since 1.99.0 the handling of the ship of the hangar (src/craft/hangar.js) multiplies the model of the planet.
+    const p = planetPhysics()[i], g = planetGenomes()[i], rho = p && !p.exosphere ? airDensity(p.pressure, p.ts, p.co2Share) : 0, M = flightModel(g.gravity, rho, ship.handling);
+    models.set(key, M); return M;
 }
 /** One number in Italian with `d` decimals at most. */
 const num = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toLocaleString('it-IT');
@@ -1864,7 +1899,7 @@ function noteRegion(id, key = 'o') {
 function flightScan() {
     const FL = S.flight, s = W.surface; if (!FL || !s?.heightAt || FL.travel) return;
     const now = Date.now(); if (now - (S.pulseAt || 0) < SCAN_COOLDOWN) { say('Scanner di bordo in ricarica.'); return; }
-    const F = FL.F, ground = Math.max(s.heightAt(F.x, F.z), s.seaY ?? -99), over = Math.max(0, F.y - ground) / METRE, reach = scanReach(over) * METRE;
+    const F = FL.F, ground = Math.max(s.heightAt(F.x, F.z), s.seaY ?? -99), over = Math.max(0, F.y - ground) / METRE, reach = scanReach(over, currentShip().handling.scan) * METRE;
     S.pulseAt = now; S.scanPulse = { x: F.x, y: ground, z: F.z, t: now, r: reach };
     const wide = detect([...(s.sites || []).map(o => ({ ...o, type: 'site' })), ...(s.rares || []).map(o => ({ ...o, type: 'rare' }))], F.x, F.z, reach), small = detect((s.finds || []).map(o => ({ ...o, type: 'find' })), F.x, F.z, FIND_SCAN), found = [...wide, ...small];
     const rec = store.data.explore[String(S.selected)] ||= { s: [], l: [] }, k = (zoneStore().k ||= []), away = o => Math.hypot(o.x - F.x, o.z - F.z), fresh = found.filter(o => !k.includes(o.id)).sort((a, b) => away(a) - away(b));
@@ -3693,6 +3728,7 @@ function events() {
         if (e.key === 'Escape') {
             if(S.zoneMap){S.zoneMap=null;return;}
             if(S.chart){S.chart=null;return;}
+            if(S.hangar){S.hangar=null;return;}
             if(S.scene==='system'&&S.follow&&!S.menu&&!S.settings&&!S.editing){stopFollow();return;}
             if(!S.menu&&!S.settings&&!S.editing)backToParent();
             S.menu = false;

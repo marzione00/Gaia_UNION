@@ -1,3 +1,9 @@
+# 1.99.0: l'hangar dell'esploratore
+
+- Accanto alla Rondine ci sono due navi nuove, disegnate da capo con le stesse facce piane e lunghe 50 m come lei. Il Rondone è un esploratore leggero con ali a freccia negativa, alette canard, coda a V e un solo grande motore, scuro con cuciture ambra. L'Albatro è un esploratore pesante a corpo portante largo, con due gondole motore sulle ali corte, un disco radar sul dorso e una cupola di sensori sotto il muso, color ardesia con cuciture verdi.
+- Ogni nave vola a modo suo sul modello del pianeta. Il Rondone ha la velocità massima più alta del 20 %, virate più rapide del 30 % e accelerazione più alta del 35 %, con motori di sostegno più deboli e uno scanner più corto del 20 %. L'Albatro è più lento del 20 % e vira al 70 %, con motori di sostegno più forti del 30 % e uno scanner che arriva il 50 % più lontano, fino a 4,5 km.
+- NAVE, nella vista dell'orbita, apre l'hangar: la nave scelta gira davanti al pianeta e la scheda mostra che cosa è e come volerebbe su quel pianeta, con velocità massima, postbruciatore, virate, motori di sostegno e portata dello scanner. USA QUESTA NAVE la sceglie per i voli e gli atterraggi, e la scelta resta nelle preferenze.
+
 # 1.98.0: dall'orbita al suolo senza stacchi e il volo secondo il pianeta
 
 - VOLA SUL PIANETA parte dall'orbita: la camera scende verso il pianeta e l'ultima immagine dell'orbita si dissolve nella vista della nave, che entra nell'aria a circa 8,9 km di quota e a 1100 m/s. L'autopilota la porta in 15 secondi sopra la base, a circa 1 km di quota e a 160 m/s; un comando di volo qualsiasi la passa subito al pilota. Dove c'è aria, l'aria scaldata davanti al muso brilla, tanto più quanto è densa e quanto la nave è veloce.

@@ -39,7 +39,7 @@ import { siteModel } from '../worlds/sites.js';
 import { rareModel } from '../worlds/wonders.js';
 import { findModel } from '../worlds/finds.js';
 import { ZoneFactory } from '../worlds/zone-factory.js';
-import { prepareZone, adoptZone, landerMeshes, landerLegs, landerMatrix, landerBlocks, padMesh, LEG, LENGTH, RAMP, LANDER, SHIP_NAME } from '../worlds/lander.js';
+import { prepareZone, adoptZone, landerMeshes, landerLegs, landerMatrix, landerBlocks, padMesh, currentShip, LEG, LENGTH, RAMP, LANDER, SHIP_NAME } from '../worlds/lander.js';
 import { SCAN_RANGE, axesOf, pointOf } from '../worlds/compass.js';
 import { climateOf, weatherAt, WEATHER_KINDS, EARTH as EARTH_AIR } from '../worlds/weather.js';
 import { bodyMesh } from '../worlds/bodyplan.js';
@@ -398,7 +398,8 @@ export class World {
                 const J = jetMeshes(em); R.makeMesh('jet-flame', J.flame); R.makeMesh('jet-plume', J.plume); this.jetAt = J.at;
                 R.makeMesh('planet-rover', made.get('planet-rover') || roverMesh(archPalette(s.genome, typ0), typ0, 0));
                 // The ship of the explorer and the pad of the base (1.75.0); the legs follow the ground of each landing.
-                if (!this.landerReady) { const L = landerMeshes(); L.hulls.forEach((m, l) => R.makeMesh('lander-hull-' + l, m)); R.makeMesh('lander-ramp', L.ramp); R.makeMesh('lander-plume', L.plume); R.makeMesh('lander-flame', L.flame); R.makeMesh('lander-exhaust', L.exhaust); R.makeMesh('lander-pad', padMesh()); this.landerReady = true; }
+                // The meshes of the ship of the hangar (1.99.0), made again when another ship is chosen.
+                if (this.landerReady !== currentShip().key) { const L = landerMeshes(); L.hulls.forEach((m, l) => R.makeMesh('lander-hull-' + l, m)); R.makeMesh('lander-ramp', L.ramp); R.makeMesh('lander-plume', L.plume); R.makeMesh('lander-flame', L.flame); R.makeMesh('lander-exhaust', L.exhaust); if (!this.landerReady) R.makeMesh('lander-pad', padMesh()); this.landerReady = L.key; }
                 this.legKey = null; this.dustKey = null; R.deleteInstances?.('lander-dust');
                 R.deleteInstances?.('planet-geyser');
                 const geyser = s.places.find(p => p.event === 'eruzione di geyser');
@@ -1322,7 +1323,7 @@ export class World {
                 const xy=project(system.position,this.vp,R.w,R.h);
                 this.projections.push({type:'system',index:system.id,...xyToObj(xy),r:14,starIndex:system.starIndex});
             }
-        }else if(scene==='system'||scene==='orbit')this.drawSystem(s);
+        }else if(scene==='system'||scene==='orbit'){this.drawSystem(s);if(scene==='orbit'&&s.hangar)this.drawHangar(s.hangar.pick);}
         else if(scene==='craft')this.drawViewer(s);
         else if (scene === 'surface') {
             const S0=this.surface,ortho=new Float32Array([1/60,0,0,0,0,1/60,0,0,0,0,-2/180,0,0,0,-1,1]);
@@ -1512,7 +1513,7 @@ export class World {
         // In the flight of the ship (1.96.0) the hull turns with the heading, the pitch and the bank of the pose.
         const L=landerMeshes(),d=far([P.x,0,P.z]),m=P.flight?flightMatrix(P):landerMatrix(P.x,P.y,P.z,P.h),draw={eye:this.eye,light,lightColor,material:10};if(d>1500)return;
         R.drawMesh('lander-hull-'+(d<320?0:1),this.vp,m,draw);
-        const key=P.drop.map(v=>v.toFixed(2)).join(',');if(key!==this.legKey){R.deleteMesh?.('lander-legs');R.makeMesh('lander-legs',landerLegs(P.drop));this.legKey=key;}
+        const key=currentShip().key+':'+P.drop.map(v=>v.toFixed(2)).join(',');if(key!==this.legKey){R.deleteMesh?.('lander-legs');R.makeMesh('lander-legs',landerLegs(P.drop));this.legKey=key;}
         if(P.legs>.02)R.drawMesh('lander-legs',this.vp,landerMatrix(P.x,P.y+(1-P.legs)*4.6,P.z,P.h),draw);
         // In flight the hatch is shut and the ramp lies inside the hull (1.96.0).
         if(d<700&&!P.flight&&(P.open>.01||P.legs>.5))R.drawMesh('lander-ramp',this.vp,landerMatrix(P.x,P.y,P.z,P.h,L.hinge,P.ramp*P.open),draw);
@@ -1571,6 +1572,15 @@ export class World {
         if(nf)R.drawMesh('module-column',this.vp,id,{eye:this.eye,material:16,tint:[1,.8,.36,1],opacity:.5,instances:'module-columns-new',instanceMode:5,count:nf});
         if(ns)R.drawMesh('lowSphere',this.vp,id,{eye:this.eye,material:16,tint:[1,.88,.55,1],opacity:.85,instances:'module-sparks',instanceMode:2,motion:[.2,40,.9,0],count:ns});
         if(s.explore)sig.forEach((g,k)=>{if(!g.done&&g.type!=='base')this.projections.push({type:'module',index:k,...xyToObj(this.proj([g.x,g.y+22,g.z])),r:22,position:[g.x,g.y,g.z]});});
+    }
+    /** The hangar (1.99.0, src/craft/hangar.js): the ship `key` in front of the planet, turning slowly about its
+     * vertical, to the left of the panel on wide screens and above it on phones, about half as long as the view is high. */
+    drawHangar(key){
+        const R=this.R,id='hangar-'+key,L=landerMeshes(key);if(!R.meshes.has(id))R.makeMesh(id,L.hulls[0]);
+        const e=this.eye,t=this.target,f=normal(t.map((v,i)=>v-e[i])),r=normal(cross(f,[0,1,0])),u=cross(r,f),phone=R.w<850,d=Math.hypot(...t.map((v,i)=>v-e[i]))*.4,half=d*Math.tan(this.fov/2),aspect=R.w/R.h;
+        const nx=phone?0:-.32,ny=phone?.3:-.02,k=(phone?.8:1.05)*half/LENGTH,a=performance.now()/1000*.35,tilt=.28,y0=LEG+L.height/2;
+        const p=e.map((v,i)=>v+f[i]*d+r[i]*nx*half*aspect+u[i]*ny*half),c=Math.cos(tilt),sn=Math.sin(tilt);
+        R.drawMesh(id,this.vp,transform(p[0],p[1]-k*c*y0,p[2]-k*sn*y0,k,a,tilt),{eye:this.eye,light:normal([.45,.8,.4]),lightColor:[1,1,1],material:10});
     }
     /** The columns of the places of the region in flight (1.97.0): in the colour of the sites and of the rare places
      * when they are in the diary, pale and fainter while still to find; three draw calls, rebuilt when the key of

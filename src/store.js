@@ -93,6 +93,8 @@ export function cleanState(value) {
     // The first visit (1.93.0, src/navigation/visita.js): the profile chosen and whether the visit was seen.
     if (['studente', 'docente', 'curioso'].includes(value.preferences?.profile)) o.preferences.profile = value.preferences.profile;
     if (value.preferences?.tourDone === true) o.preferences.tourDone = true;
+    // The ship chosen in the hangar (1.99.0, src/craft/hangar.js); the Rondine when none.
+    if (['rondone', 'albatro'].includes(value.preferences?.ship)) o.preferences.ship = value.preferences.ship;
     o.missions = cleanMissionRecords(value.missions);
     o.courses = cleanCourseRecords(value.courses);
     o.atlas = cleanAtlas(value.atlas);

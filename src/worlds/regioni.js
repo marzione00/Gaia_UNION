@@ -22,8 +22,9 @@ export const ARRIVE_OVER = 640, BASE_AWAY = 950;
  * r · arccos(r / (r + h)), close to √(2 r h) when h is small against r. */
 export const horizonDistance = (h, r) => h > 0 ? r * Math.acos(r / (r + h)) : 0;
 /** Reach of the scanner of the ship at a height of `metres` over the ground: the horizon of the planet in the scale
- * of the scene (GLOBE radius), between SCAN_MIN and SCAN_MAX metres. */
-export const scanReach = metres => Math.max(SCAN_MIN, Math.min(SCAN_MAX, horizonDistance(metres, RADIUS / METRE)));
+ * of the scene (GLOBE radius), between SCAN_MIN and SCAN_MAX metres; since 1.99.0 times the `factor` of the scanner of
+ * the ship of the hangar (src/craft/hangar.js). */
+export const scanReach = (metres, factor = 1) => Math.max(SCAN_MIN, Math.min(SCAN_MAX, horizonDistance(metres, RADIUS / METRE))) * factor;
 
 /** Name of a region: the region of the base, or the number of its cell. */
 export const regionName = id => !id || id === 'base' ? 'Regione della base' : 'Regione ' + id.slice(1);
