@@ -64,6 +64,7 @@ L'interfaccia conserva navigazione, pannelli, controlli e tipografia della versi
 - Dalla 1.103.0 le navi hanno nomi latini (l'incrociatore Viator, le navi Hirundo, Apus e Diomedea, i porti Portus Polaris), come le stazioni e le navi del catalogo, le colonie, i villaggi e i luoghi dei pianeti, e i comandi di volo nomi inglesi (CRUISE, AUTOPILOT, DOCK, SHUTTLE, LAND, ORBIT e gli altri); la manetta si chiama motore.
 - Dalla 1.104.0 ogni pulsante mostra il tasto che lo esegue, H apre la guida dei tasti della vista e Invio scende di un livello, dalla galassia fino all'esplorazione a piedi.
 - Dalla 1.104.1 le pagine aperte dall'incrociatore, attraccato o in volo, riportano all'incrociatore dove era rimasto, con il pulsante RETURN TO VIATOR, Esc o ←.
+- Dalla 1.104.2 ogni pagina torna alla vista da cui è stata aperta, con il pulsante nella barra in alto, Esc, Backspace o ←; la camminata e il volo riprendono dove erano.
 - Dalla 1.21.0 i pianeti diventano i capitoli di un libro: «Leggi il capitolo» apre sopra la galassia una pagina con testo, formule, figure ed esercizi risolti. Il primo capitolo, pilota, è «Forze e leggi di Newton». Formato e regole in `docs/LIBRO.md`.
 - Dalla 1.22.0 il volume di fisica è completo: 25 capitoli, uno per pianeta, con il testo, i diagrammi e gli esercizi della dispensa di fisica del corso.
 - Dalla 1.23.0 comincia il volume di chimica, con il capitolo pilota «Mole e quantità di sostanza», scritto per il sito.

@@ -66,7 +66,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.104.1-ritorno';
+const VERSION = '1.104.2-indietro';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -130,6 +130,10 @@ function route(scene, extra = {}) {
         return;
     }
     if (scene === 'moduli' && S.scene !== 'moduli') S.libraryFrom = S.scene;
+    // The history of the pages (1.104.2): a page remembers the view it is opened from; a view of the map reached
+    // without going back starts a new one.
+    S.back ||= [];
+    if (!S.backing) { if (WORLD_SCENES.includes(scene)) S.back = []; else if (scene !== S.scene) { S.back.push(backEntry()); if (S.back.length > 20) S.back.shift(); } }
     // A new view closes the search of the site (1.92.0).
     siteSearch?.hide();
     const moved = navigation.move(S, scene, extra);
@@ -166,15 +170,17 @@ function enterPlanet(index=S.selected) { route('orbit',{selected:index}); }
 function parentView() {
     // In flight (1.96.0) one level up is the orbit of the planet: the ship climbs there.
     if (S.scene === 'surface' && S.flight) return { kind: 'orbit', scene: 'orbit', name: selected().title };
-    // A page opened from the cruiser (1.104.1) leads back to it; on board, one level up is the undock, or the view of
-    // the system, as Esc does, where before the button led to the galaxy and left the cruiser behind.
-    if (awayPage()) return { kind: 'cruiser', scene: 'system', name: CRUISER_NAME };
+    // A page leads back to the view it was opened from (1.104.2), the cruiser included (1.104.1); on board, one level
+    // up is the undock, or the view of the system, as Esc does, where before the button led to the galaxy.
+    if (pageBack()) { const e = S.back.at(-1); return { kind: 'back', scene: e.scene, name: backName(e) }; }
+    // The orbit reached from the cruiser, or by the ship of the shuttle (1.104.2), leads back to the cruiser.
+    if (orbitFromCruiser()) return { kind: 'cruiser', scene: 'system', name: CRUISER_NAME };
     if (S.scene === 'system' && S.cruise) return { kind: 'cruise-exit', scene: 'system', name: moored() ? 'Undock' : AREAS[S.system].name };
     const p = parentOf(S); if (!p) return null;
     const name = { galaxy: 'Galassia', system: AREAS[S.system].name, orbit: selected().title, stations: 'Stazioni', ship: 'Nave', briefing: 'Scheda dell’unità' }[p.kind];
     return { ...p, name };
 }
-function backToParent() { if (S.scene === 'surface' && S.flight) { leaveFlight(); return; } if (awayPage()) { returnToCruise(); return; } if (S.scene === 'system' && S.cruise) { if (!S.cruise.shuttle) { if (moored()) leaveDock(); else stopCruise(); } return; } const p = parentOf(S); if (!p) return; if (p.kind === 'stations') stopExplore(); else if (p.scene === 'system') route('system', { system: S.system }); else route(p.scene); }
+function backToParent() { if (S.scene === 'surface' && S.flight) { leaveFlight(); return; } if (pageBack()) { goBack(); return; } if (orbitFromCruiser()) { if (mothershipHere()) returnToCruiser(); else returnToCruise(); return; } if (S.scene === 'system' && S.cruise) { if (!S.cruise.shuttle) { if (moored()) leaveDock(); else stopCruise(); } return; } const p = parentOf(S); if (!p) return; if (p.kind === 'stations') stopExplore(); else if (p.scene === 'system') route('system', { system: S.system }); else route(p.scene); }
 /** Zoom of the camera; zooming out at the farthest distance pulls towards the view one level up and, past
  * PULL_FULL, goes there (1.80.0); the first pull of a visit explains how. */
 function changeZoom(factor) {
@@ -208,7 +214,7 @@ function updateHash(mode = 'replace') {
     if (location.hash !== hash)
         history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', hash);
 }
-function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} }
+function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (WORLD_SCENES.includes(p.scene)) S.back = []; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} }
 function openTheory(id = 'math-c08', section = 0) {
     const m = moduleById(id);
     if (m)
@@ -362,8 +368,9 @@ function common() {
             if (w >= 1000 && note && R.textWidth(note, 'micro') <= ww + 6) U.text(note, x + ww / 2, 63, 'micro', on ? C.lime : C.dim, { align: 'center' });
             x += ww + 8;
         }
-        // On a page opened from the cruiser (1.104.1) the way back to it takes the place of «Riprendi».
-        if (awayPage() && sx - 8 - (x + 8) >= 200) { const bw = Math.min(sx - 16 - x, 280); U.button('cruise-back', '← RETURN TO ' + CRUISER_NAME, sx - 8 - bw, 23, bw, 36, returnToCruise, { active: true }); U.buttons.at(-1).label = `Torna al ${CRUISER_NAME}, dove l’hai lasciato`; }
+        // On a page the way back to the view it was opened from (1.104.2), the cruiser included (1.104.1), takes the
+        // place of «Riprendi».
+        if (backBar() && sx - 8 - (x + 8) >= 200) { const bw = Math.min(sx - 16 - x, 280); U.button('back-page', backLabel(), sx - 8 - bw, 23, bw, 36, goBack, { active: true }); U.buttons.at(-1).label = backHint(); }
         else resumeButton(x + 8, sx - 8);
         U.button('site-search', w >= 1100 ? 'CERCA' : '', sx, 23, sw, 36, () => openSearch(), { active: !!siteSearch?.visible }); U.buttons.at(-1).label = 'Cerca in tutto il sito (tasto / oppure Ctrl+K)';
         lens(w >= 1100 ? sx + 17 : sx + sw / 2, 41, siteSearch?.visible ? color(T.ink) : C.pale);
@@ -376,9 +383,9 @@ function common() {
     const lead = 'GAIA · Atlante scientifico', both = R.textWidth(lead, 'micro') + R.textWidth(CREDIT.long, 'micro') + 100 <= w, credit = both ? CREDIT.long : CREDIT.short, cw = R.textWidth(credit, 'micro'), cx = both ? w - 26 - cw : 26;
     if (both) U.text(lead, 26, h - 26, 'micro', C.dim);
     U.text(credit, cx, h - 26, 'micro', U.hover === 'credits' ? C.pale : C.dim);
-    // Where the top bar has no room, the way back to the cruiser (1.104.1) sits in the bottom bar: at the right on
-    // phones, beside the button of the keys elsewhere.
-    if (awayPage() && !U.buttons.some(b => b.id === 'cruise-back')) { const bw = 128; U.button('cruise-back', '← ' + CRUISER_NAME, mobile ? w - 12 - bw : w / 2 - 74 - bw, h - 33, bw, 30, returnToCruise, { small: true, active: true }); U.buttons.at(-1).label = `Torna al ${CRUISER_NAME}, dove l’hai lasciato`; }
+    // Where the top bar has no room, the way back of the pages sits in the bottom bar: at the right on phones, beside
+    // the button of the keys elsewhere.
+    if (backBar() && !U.buttons.some(b => b.id === 'back-page')) { const bw = mobile ? Math.min(170, w - 250) : 170; U.button('back-page', '← ' + backName(S.back.at(-1)), mobile ? w - 12 - bw : w / 2 - 74 - bw, h - 33, bw, 30, goBack, { small: true, active: true }); U.buttons.at(-1).label = backHint(); }
     // The guide of the keys (1.104.0), in the middle of the bar, where a keyboard is used.
     const gw = 132, gx = w / 2 - gw / 2;
     if (U.keys && gx > (both ? 26 + R.textWidth(lead, 'micro') + 16 : 26) && gx + gw < cx - 16) { U.button('key-guide', 'TASTI', gx, h - 33, gw, 30, toggleKeyGuide, { small: true, active: !!S.keyGuide }); U.buttons.at(-1).label = 'Guida dei tasti di questa vista (tasto H)'; }
@@ -1524,7 +1531,7 @@ function toggleAutopilot() { const CR = S.cruise; if (!CR) return; if (!cruiseTa
 /** The planet with units the cruiser is stopped near, if any: within twice the drop distance, slow. */
 function orbitNear() { const CR = S.cruise; if (!CR) return null; const n = nearest((W.cruiseTargets || []).filter(t => t.kind === 'pianeta' && t.index != null), CR.C.p); return n && n.radii < CRUISE.drop * 2 && CR.C.speed < .4 ? n.body : null; }
 /** IN ORBITA, O: the cruiser stops round the planet and the view goes to its orbit, without a cut (1.98.0). */
-function cruiseToOrbit() { if (S.cruise?.dock) return; const t = orbitNear(); if (!t) return; crossfade(); S.cruise = null; selectIndex(t.index); route('orbit', { selected: t.index }); }
+function cruiseToOrbit() { if (S.cruise?.dock) return; const t = orbitNear(); if (!t) return; crossfade(); S.cruiseAway = { cruise: S.cruise, system: S.system, orbit: t.index }; S.cruise = null; selectIndex(t.index); route('orbit', { selected: t.index }); }
 function stopCruise() { S.cruise = null; S.steer = null; }
 function cruiseTap(x, y) { const m = S.cruise?.marks?.find(q => Math.abs(x - q.x) < q.r && Math.abs(y - q.y) < q.r); if (m) { S.cruise.target = m.key; S.cruise.auto = false; } }
 /** Docking at the stations (1.101.0, src/scene/cruise.js): ATTRACCA, P, brings the cruiser alongside the station
@@ -1602,8 +1609,51 @@ function returnToCruiser() { const M = mothershipHere(); if (!M) return; crossfa
  * from which the cruiser is taken back (1.104.1). */
 const WORLD_SCENES = ['galaxy', 'region', 'system', 'orbit', 'surface'];
 /** Whether the reader is on a page opened from the cruiser, or in the orbit of a planet of its system. */
-const awayPage = () => !!S.cruiseAway && !WORLD_SCENES.includes(S.scene);
+/** The history of the pages (1.104.2): each page remembers the view it was opened from, a page or a view of the map,
+ * and the back of the page (the button in the top bar, Esc, Backspace, ←) leads there. A view of the map reached
+ * without going back starts a new history. For a walk or a flight the explorer, the ship and the region are kept,
+ * so that they go on where they were; for the cruiser, its own memory (S.cruiseAway) is used. */
+const pageBack = () => !WORLD_SCENES.includes(S.scene) && !!S.back?.length;
+/** Pages that draw their own button ← in the row of levels; the others show the way back in the top bar. */
+const OWN_BACK = ['craft', 'ship', 'gaia', 'outpost'];
+const backBar = () => pageBack() && !OWN_BACK.includes(S.scene);
+function backEntry() {
+    const e = { scene: S.scene, system: S.system, selected: S.selected };
+    if (S.scene === 'surface') Object.assign(e, { explore: !!S.explore && !!S.avatar, avatar: S.avatar, lander: S.lander, flight: S.flight, region: S.region, focus: S.exploreFocus, yaw: S.yaw, chaseYaw: S.chaseYaw });
+    if (S.scene === 'system' && S.cruise) e.cruise = true;
+    if (!WORLD_SCENES.includes(S.scene)) e.extra = { reader: S.reader, section: S.section, pdfDoc: S.pdfDoc, pdfPage: S.pdfPage, journalTab: S.journalTab, craftModel: S.craftModel, bookSection: S.bookSection, selected: S.selected, unit: education?.id };
+    return e;
+}
+function backName(e) {
+    if (!e) return '';
+    if (e.cruise) return CRUISER_NAME;
+    const m = data.modules[e.selected];
+    if (e.scene === 'surface') return e.flight ? 'Volo' : e.explore ? 'Esplorazione' : 'Stazioni';
+    return { galaxy: 'Galassia', region: 'Mappa', system: AREAS[e.system]?.name, orbit: m?.title, catalogue: 'Argomenti', briefing: 'Scheda dell’unità', mission: m?.title, pilot: 'Unità pilota', theory: 'Teoria', pdf: 'Fonte', sources: 'Fonti', research: 'Ricerca', lab: 'Laboratori', paths: 'Percorsi', journal: 'Diario', moduli: 'Moduli', libro: 'Capitolo', craft: 'Catalogo dei modelli', ship: 'Nave', gaia: 'Nucleo di Gaia', outpost: 'Avamposto' }[e.scene] || 'Indietro';
+}
+const backLabel = () => { const e = S.back.at(-1); return e.cruise ? '← RETURN TO ' + CRUISER_NAME : '← ' + backName(e); };
+const backHint = () => { const e = S.back.at(-1); return e.cruise ? `Torna al ${CRUISER_NAME}, dove l’hai lasciato` : `Torna a ${backName(e)} (Esc)`; };
+/** Back to the view the page was opened from. */
+function goBack() {
+    const e = S.back?.pop(); if (!e) return false;
+    if (e.cruise && S.cruiseAway) { S.back = []; returnToCruise(); return true; }
+    siteSearch?.hide(); S.menu = false; S.backing = true;
+    try {
+        if (WORLD_SCENES.includes(e.scene)) {
+            const walk = e.scene === 'surface' && e.explore;
+            S.back = []; crossfade(); route(e.scene, { system: e.system, selected: e.selected, ...(walk ? { explore: true } : {}) });
+            if (walk) Object.assign(S, { explore: true, avatar: e.avatar, lander: e.lander, flight: e.flight, region: e.region, exploreGoal: null, exploreFocus: e.focus ? [...e.focus] : [e.avatar.x, e.avatar.z], yaw: e.yaw ?? S.yaw, chaseYaw: e.chaseYaw ?? S.yaw });
+        } else {
+            if (e.extra?.unit && education && e.scene === 'mission') education.select(e.extra.unit);
+            const { unit, ...extra } = e.extra || {};
+            route(e.scene, extra);
+        }
+    } finally { S.backing = false; }
+    return true;
+}
 const awayOrbit = () => !!S.cruiseAway && S.scene === 'orbit' && S.system === S.cruiseAway.system;
+/** The orbit entered from the cruiser (ORBIT) or reached by the ship of the shuttle: there one level up is the cruiser. */
+const orbitFromCruiser = () => S.scene === 'orbit' && (!!mothershipHere() || (awayOrbit() && S.cruiseAway.orbit === S.selected));
 /** Back to the cruiser from a page or from the orbit: the view of its system opens, then the cruiser is where it was. */
 function returnToCruise() { const A = S.cruiseAway; if (!A) return; crossfade(); S.resumeAway = true; siteSearch?.hide(); S.menu = false; route('system', { system: A.system }); }
 function resumeAway() {
@@ -3914,7 +3964,7 @@ function syncLibrary() {
     library.show(); library.setVisible(!S.menu && !S.settings);
 }
 /** Closing the library goes back to the view it was opened from. */
-function leaveLibrary() { const back = S.libraryFrom && !['moduli', 'libro'].includes(S.libraryFrom) ? S.libraryFrom : 'galaxy'; route(back); }
+function leaveLibrary() { if (goBack()) return; const back = S.libraryFrom && !['moduli', 'libro'].includes(S.libraryFrom) ? S.libraryFrom : 'galaxy'; route(back); }
 /** The book page is HTML over the canvas: shown in the 'libro' scene, hidden while a canvas menu is open. */
 function syncBook() {
     if (!book) return;
@@ -4123,7 +4173,7 @@ function events() {
         // command for the view of the system; before, the climb of one level took them to the galaxy.
         if ((e.key === 'Escape' || e.key === 'Backspace') && S.scene === 'system' && S.cruise && !S.menu && !S.settings && !S.editing) { e.preventDefault(); if (!S.cruise.shuttle) { if (moored()) leaveDock(); else stopCruise(); } return; }
         // Backspace climbs one level, like Esc and the button ← (1.80.0).
-        if (e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && (parentOf(S) || awayPage())) { e.preventDefault(); if (S.zoneMap) S.zoneMap = null; else if (S.chart) S.chart = null; else backToParent(); return; }
+        if (e.key === 'Backspace' && !S.menu && !S.settings && !S.editing && (parentOf(S) || pageBack())) { e.preventDefault(); if (S.zoneMap) S.zoneMap = null; else if (S.chart) S.chart = null; else backToParent(); return; }
         if (e.key === 'Escape') {
             if(S.zoneMap){S.zoneMap=null;return;}
             if(S.chart){S.chart=null;return;}
