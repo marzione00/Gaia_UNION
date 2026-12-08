@@ -100,6 +100,6 @@ test('incrociatore: comandi, pannello e testi nell’applicazione',()=>{
  // The texts of the cruiser follow the style of the site.
  const part=app.slice(app.indexOf('const CRUISER_NAME'),app.indexOf('function toggleHangar'));assert.ok(part.length>3000);
  for(const r of STYLE)assert.ok(!r.test(part),String(r));
- for(const s of ['Autopilota disinserito: la nave è tua.','Motore di crociera in carica','IN ORBITA ti porta intorno al pianeta','C crociera · T bersaglio · G autopilota · O orbita · Esc esci'])assert.ok(part.includes(s),s);
+ for(const s of ['Autopilota disinserito: la nave è tua.','Motore di crociera in carica','IN ORBITA ti porta intorno al pianeta','C crociera · T bersaglio · G autopilota · O orbita · P attracca · Esc esci'])assert.ok(part.includes(s),s);
  for(const r of STYLE)assert.ok(!r.test(read('src/scene/cruise.js'))&&!r.test(read('src/craft/airone.js')));
 });

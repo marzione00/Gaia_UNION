@@ -16,7 +16,10 @@ export const MILESTONES = Object.freeze([
     { id: 'atterraggio', title: 'Primo atterraggio', text: 'Una discesa su un pianeta', stat: 'landings', goal: 1, mark: '1' },
     { id: 'naturalista', title: 'Naturalista', text: 'Dieci specie nel diario', stat: 'species', goal: 10, mark: '10' },
     { id: 'biomi', title: 'Cinque biomi', text: 'Cinque biomi attraversati', stat: 'biomes', goal: 5, mark: '5' },
-    { id: 'cammino', title: 'Dieci chilometri', text: 'Dieci chilometri a piedi', stat: 'walked', goal: 10000, mark: 'km' }
+    { id: 'cammino', title: 'Dieci chilometri', text: 'Dieci chilometri a piedi', stat: 'walked', goal: 10000, mark: 'km' },
+    // The docks of the cruiser at the stations of the systems (1.101.0).
+    { id: 'attracco', title: 'Primo attracco', text: 'L’Airone attraccato a una stazione', stat: 'docks', goal: 1, mark: '1' },
+    { id: 'stazioni', title: 'Dieci stazioni', text: 'Dieci stazioni diverse visitate', stat: 'docks', goal: 10, mark: '10' }
 ]);
 /** The milestones with the value reached, the share of the goal and whether the goal is reached. */
 export function milestones(stats = {}) {

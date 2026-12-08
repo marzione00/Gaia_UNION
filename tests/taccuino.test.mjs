@@ -12,9 +12,9 @@ import { catalogueOf, readPaths } from '../src/moduli/biblioteca.js';
 const read = p => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8'), json = p => JSON.parse(read(p));
 const FORBIDDEN = [/—/, /\bnon (solo|soltanto)\b/i, /\bnon\b[^.;:\n]{0,80}\bma\b/i, /\bnon\b[^.;\n]{0,70}:/i, /, e non /i, /, non /i];
 
-test('taccuino: dodici traguardi, raggiunti al loro obiettivo e con la parte fatta', () => {
-    assert.equal(MILESTONES.length, 12);
-    assert.equal(new Set(MILESTONES.map(m => m.id)).size, 12);
+test('taccuino: quattordici traguardi, raggiunti al loro obiettivo e con la parte fatta', () => {
+    assert.equal(MILESTONES.length, 14);
+    assert.equal(new Set(MILESTONES.map(m => m.id)).size, 14);
     for (const m of MILESTONES) { assert.ok(m.goal > 0 && m.mark && m.title && m.text.length <= 40, m.id); for (const rx of FORBIDDEN) assert.doesNotMatch(m.title + ' ' + m.text, rx); }
     const none = milestones({});
     assert.ok(none.every(m => !m.done && m.share === 0 && m.value === 0));

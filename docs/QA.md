@@ -1,21 +1,23 @@
-# Collaudo GAIA 1.100.0
+# Collaudo GAIA 1.101.0
 
-Eseguito l'8 dicembre 2026 sul ramo `feat/incrociatore-1-20261208`, costruito sopra il ramo `feat/hangar-1-20261207` della versione 1.99.0 (pull request #105, ancora da unire), con Node.js 22.
+Eseguito l'8 dicembre 2026 sul ramo `feat/attracco-1-20261208`, con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 850 / 850 |
-| Incrociatore: modello a facce piane con tre ugelli e due livelli di dettaglio, impulso, postbruciatore, freno e virate, carica e uscita della crociera, scudo, autopilota verso bersagli fermi e in moto, camera alle spalle, matrice del modello, comandi e testi | `node --test tests/incrociatore.test.mjs` | 7 / 7 |
+| Test Node | `node --test tests/*.test.mjs` | 858 / 858 |
+| Attracco: riferimento che gira con la stazione e larghezza della nave, condizioni per attraccare, avvicinamento, accosto e aggancio del tubo, nave che segue una stazione in moto, sgancio e uscita fuori dallo scudo, vista da fuori su un arco lontano dallo scafo, tubo, registro e traguardi, comandi e testi | `node --test tests/attracco.test.mjs` | 8 / 8 |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
-| Riferimenti e risorse | `node scripts/check.mjs` | 4341 / 4341 |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4342 / 4342 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 346 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Incrociatore in Chromium | 1280 × 800 sul pianeta 7 e 390 × 844 sul pianeta 36: partenza, impulso, autopilota fino a una stazione, crociera, sosta vicino al pianeta e passaggio all'orbita con la dissolvenza | nessun errore della pagina |
+| Attracco in Chromium | 1280 × 800 sul pianeta 7 e 390 × 844 sul pianeta 36: attracco a una stazione vicina, scheda della stazione, sgancio, ritorno al pilota, autopilota verso una stazione lontana con attracco all'arrivo, registro nel taccuino | nessun errore della pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione aggiunge l'incrociatore pilotabile nella vista dei sistemi; è descritta nella sezione «L'incrociatore nei sistemi (1.100.0)» di `docs/GRAPHICS.md`. I contenuti didattici restano quelli della 1.91.0. La prova su una scheda grafica vera resta da fare a mano: il collaudo automatico usa un rendering software.
+La versione aggiunge l'attracco dell'incrociatore alle stazioni; è descritta nella sezione «L'attracco alle stazioni (1.101.0)» di `docs/GRAPHICS.md`. I contenuti didattici restano quelli della 1.91.0. La prova su una scheda grafica vera resta da fare a mano: il collaudo automatico usa un rendering software.
+
+Collaudo precedente, 1.100.0 (8 dicembre 2026, ramo `feat/incrociatore-1-20261208`): 850 test Node, 4341 controlli di riferimenti e risorse, 346 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; incrociatore in Chromium senza errori.
 
 Collaudo precedente, 1.99.0 (7 dicembre 2026, ramo `feat/hangar-1-20261207`): 843 test Node, 4331 controlli di riferimenti e risorse, 344 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; hangar e scelta delle navi in Chromium senza errori.
 
@@ -35,8 +37,8 @@ Il workflow `.github/workflows/pages.yml` esegue su `main` test, controllo delle
 
 ## Controllo del repository
 
-- `main` ha un solo commit radice. Dei 109 rami presenti su GitHub con quello di questo collaudo, 107 sono interamente contenuti in `main`; hanno commit propri il ramo della pull request #105 e quello di questo collaudo, che lo contiene. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
-- Una pull request aperta, la #105 della versione 1.99.0, in attesa di approvazione; nessuna segnalazione aperta.
+- `main` ha un solo commit radice. Dei 110 rami presenti su GitHub con quello di questo collaudo, 109 sono interamente contenuti in `main`; l'unico con commit propri è il ramo di questo collaudo. Due rami senza pull request (`feat/accessible-atlas-20261115` e `feat/atlas-accessible-navigation-20261115`) puntano allo stesso commit, l’unione della pull request #3.
+- Nessuna pull request o segnalazione aperta.
 - Gli autori dei commit usano indirizzi noreply, di GitHub e di Anthropic.
 - Due esecuzioni fallite nella storia di `main`, entrambe superate dai commit successivi: il primo tentativo di pubblicazione (`bacea5c`, errore in `configure-pages`) e l’unione della pull request #5 (`1d6c911`, verifica del sito pubblicato con un numero di versione fisso, corretta in `b7dc1e8`).
 - Avvisi dell’integrazione continua sulla 1.20.0: quattro azioni giravano ancora su Node.js 20, deprecato. Nella 1.20.1 usano versioni su Node.js 24 (`configure-pages@v6`, `deploy-pages@v5`, `upload-artifact@v7`, `upload-pages-artifact@v5`).

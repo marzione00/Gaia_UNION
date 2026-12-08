@@ -89,3 +89,11 @@ export function aironeModel(level = 0) {
 function sectionAt(z) { let k = 0; while (k + 2 < FUS.length && z > FUS[k + 1][0]) k++; const a = FUS[k], b = FUS[k + 1], t = Math.max(0, Math.min(1, (z - a[0]) / (b[0] - a[0]))); return a[5] + (b[5] - a[5]) * t; }
 /** The exhaust of the Airone: pale blue glow round a white core, as wide as its central nozzle. */
 export const aironeExhaust = (level = 0) => exhaust(level, .86 / .5, [.45, .8, 1, 1], [.9, .97, 1, 1], .5);
+/** The docking tube of the stations (1.101.0, src/scene/cruise.js, tubeEnds): an octagonal sleeve of radius 1 from
+ * z = 0, at the station, to z = 1, at the flank of the cruiser, steel collars at the ends and a band of light
+ * before the hatch of the cruiser. Scaled and turned in the scene of the system. */
+export function dockTubeModel() {
+    const S = new Facets(), ring = z => Array.from({ length: 8 }, (_, k) => { const a = (k + .5) * Math.PI / 4; return [Math.cos(a), Math.sin(a), z]; });
+    S.loft([ring(0), ring(1)], [0, 1], { cuts: [.06, .86, .93], inside: (k, t) => [0, 0, t], paint: (k, z0, z1) => { const m = (z0 + z1) / 2; return m < .06 || m > .93 ? [V.steel, STEEL] : m > .86 ? [V.glow, GLOW] : [shade(V.plate, 80 + k % 2, 0), PLATE]; } });
+    return S.mesh();
+}
