@@ -59,12 +59,13 @@ import { bendStrength } from './scene/bend.js';
 import { globe, regionOf as globeRegion, regionsOf as globeRegions, offPlane, onPlane, changePlane, RADIUS as GLOBE_RADIUS } from './worlds/globe.js';
 import { SHIPS, shipOf } from './craft/hangar.js';
 import { newCruise, stepCruise, autopilot, nearest, CRUISE, canDock, startDock, stepDock, undock } from './scene/cruise.js';
+import { portTraffic, portName, SHUTTLE } from './scene/porto.js';
 import { stationReport } from './craft/economy.js';
 import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, regionName, regionCount, toChart, fromChart, ownerIndex, groundMetres, arrival as travelArrival, scanReach, CHART_W, CHART_H, ARRIVE_OVER } from './worlds/regioni.js';
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.101.0-attracco';
+const VERSION = '1.102.0-porto';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -702,7 +703,7 @@ function notebookStats() {
     const paths = (library?.paths || []).filter(p => pathProgress(p, e => library.state(e) === 'letto').next === null).length;
     return { modules: P.reduce((a, p) => a + p.read, 0), planets: P.filter(p => p.total && p.read === p.total).length, paths, disciplines: new Set(P.filter(p => p.read).map(p => p.discipline)).size,
         book: store.data.read.filter(k => k.startsWith('libro:')).length, solved: store.data.solved.length, landings: recs.filter(r => r.v === 1 || r.t > 0 || r.s?.length).length,
-        species: recs.reduce((a, r) => a + (r.s?.length || 0), 0), biomes: recs.reduce((a, r) => a + (r.b?.length || 0), 0), walked: recs.reduce((a, r) => a + (r.p?.w || 0), 0), docks: store.data.attracchi.length };
+        species: recs.reduce((a, r) => a + (r.s?.length || 0), 0), biomes: recs.reduce((a, r) => a + (r.b?.length || 0), 0), walked: recs.reduce((a, r) => a + (r.p?.w || 0), 0), docks: store.data.attracchi.length + store.data.porti.length };
 }
 /** A living thing drawn as on a plate of a naturalist (1.94.0): a plant, an animal or a fungus in its colour. */
 function lifeGlyph(kind, cx, cy, c) {
@@ -732,10 +733,12 @@ function notebookUI(x, by, ww, hh) {
     if (!pass.length) note('Ogni pianeta di cui leggi un modulo, completi l’unità o esplori la superficie riceve qui il suo timbro.');
     else grid(pass, 70, 86, (s, cx, y) => { const m = data.modules.find(u => u.planetIndex === s.index); stamp(cx + 28, y + 30, 24, String(s.index + 1), sectorColors[m?.sector ?? 0], s.light >= .5, s.light); U.text(fit(m?.title || '', 60, 'micro'), cx + 28, y + 60, 'micro', C.muted, { align: 'center' }); });
     // The register of the docks (1.101.0): the stations where the Airone has docked, with their system.
-    const docks = store.data.attracchi.map(id => CRAFT_BY_ID.get(id)).filter(Boolean);
-    head(`Registro degli attracchi · ${docks.length} ${docks.length === 1 ? 'stazione' : 'stazioni'}`);
-    if (!docks.length) note('Le stazioni dove l’Airone attracca, dalla vista di un sistema, entrano qui con il loro sistema.');
-    else grid(docks, 236, 62, (e, cx, y) => { R.roundRect(cx, y + 4, 224, 50, 10, color(T.raised, .7), color(T.line, 1)); U.text(fit(e.name, 200, 'mini'), cx + 12, y + 11, 'mini', C.pale); U.text(fit(AREAS[e.system]?.name || '', 200, 'micro'), cx + 12, y + 32, 'micro', C.muted); });
+    // The polar ports (1.102.0) follow, with the unit of their planet.
+    const docks = [...store.data.attracchi.map(id => CRAFT_BY_ID.get(id)).filter(Boolean).map(e => ({ name: e.name, sub: AREAS[e.system]?.name || '' })),
+        ...store.data.porti.map(i => ({ name: portName(i), sub: `Unità ${i + 1}, ${data.modules.find(u => u.planetIndex === i)?.title || ''}` }))];
+    head(`Registro degli attracchi · ${docks.length} ${docks.length === 1 ? 'attracco' : 'attracchi'}`);
+    if (!docks.length) note('Le stazioni e i porti polari dove l’Airone attracca, dalla vista di un sistema, entrano qui.');
+    else grid(docks, 236, 62, (e, cx, y) => { R.roundRect(cx, y + 4, 224, 50, 10, color(T.raised, .7), color(T.line, 1)); U.text(fit(e.name, 200, 'mini'), cx + 12, y + 11, 'mini', C.pale); U.text(fit(e.sub, 200, 'micro'), cx + 12, y + 32, 'micro', C.muted); });
     const plates = [];
     for (const [k, rec] of Object.entries(store.data.explore)) { const i = Number(k); for (const sp of [...(species[i] || []), ...(endemics[i] || [])]) if (rec.s?.includes(sp.id)) plates.push({ sp, i }); }
     head(`Tavole naturalistiche · ${plates.length} specie`);
@@ -1435,6 +1438,8 @@ function orbitUI() {
     U.button('fly', mobile?'VOLA':'VOLA SUL PIANETA', mobile?w-18-104:35, mobile?h-372-46:h-134, mobile?104:230, mobile?36:39, flyFromOrbit, {small:mobile,disabled:!!S.dive}); U.buttons.at(-1).label='Vola sul pianeta con la nave, dalla quota della base';
     // The hangar (1.99.0): the ships of the explorer, one to choose.
     U.button('hangar', mobile ? 'NAVE' : 'NAVE · ' + SHIP_NAME.toUpperCase(), mobile ? w - 18 - 104 - 8 - 104 : 273, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, toggleHangar, { small: mobile, active: !!S.hangar, disabled: !!S.dive }); U.buttons.at(-1).label = 'Hangar: scegli la nave dell’esploratore';
+    // The cruiser waiting at the port of this planet (1.102.0): the shuttle goes back up to it.
+    if (mothershipHere()) { U.button('mothership', mobile ? 'AIRONE' : 'RIENTRA ALL’AIRONE', mobile ? w - 18 - 3 * 104 - 16 : 511, mobile ? h - 372 - 46 : h - 134, mobile ? 104 : 220, mobile ? 36 : 39, returnToCruiser, { small: mobile, active: true, disabled: !!S.dive }); U.buttons.at(-1).label = `La nave risale all’${CRUISER_NAME}, al ${S.mothership.name}`; }
     U.button('back-system',mobile?'ALL’AREA':'TORNA ALL’AREA',mobile?30+bw:277,h-88,mobile?bw:220,39,()=>route('system',{system:S.system}),{small:mobile});
     U.button('physics', physicsOpen() ? (mobile ? 'CHIUDI' : 'CHIUDI LA SCHEDA') : 'DATI FISICI', mobile?42+2*bw:509,h-88,mobile?bw:200,39,toggle,{small:mobile,active:physicsOpen()});
 }
@@ -1446,18 +1451,22 @@ const CRUISER_NAME = 'Airone', CRUISE_PH = 222;
 function startCruise() {
     const system = W.systems[S.system]; if (!system || W.cameraProgress < 1) return;
     if (S.follow) stopFollow();
+    // The cruiser left at a port with the shuttle on the planet (1.102.0) is found there, and the shuttle comes back.
+    if (S.mothership?.system === S.system) { resumeAtPort(); return; }
     const body = system.bodies.find(b => b.index === S.selected) || system.bodies[0], at = bodyAtTime(body, S.time), p = at.position, r = displayRadius(at);
     const out = Math.hypot(p[0], p[2]) > 1e-6 ? [p[0] / Math.hypot(p[0], p[2]), 0, p[2] / Math.hypot(p[0], p[2])] : [1, 0, 0], d = r * CRUISE.drop + .5;
     const start = [p[0] + out[0] * d, p[1] + .18, p[2] + out[2] * d], h = Math.atan2(-out[0], -out[2]) + .55;
     S.cruise = { C: newCruise(start, h), target: body.explorable ? 'pianeta:' + body.slot : null, auto: false, marks: [] };
     say(`${CRUISER_NAME} ai tuoi comandi vicino a ${body.profile?.name || 'questo pianeta'}. Le distanze della mappa del sistema sono ridotte, così il volo dura secondi; CROCIERA serve per i tratti lunghi.`);
 }
-const targetKey = t => t.kind === 'stella' ? 'stella' : t.kind === 'pianeta' ? 'pianeta:' + t.slot : 'stazione:' + t.station;
+const targetKey = t => t.kind === 'stella' ? 'stella' : t.kind === 'pianeta' ? 'pianeta:' + t.slot : t.kind === 'porto' ? 'porto:' + t.port : 'stazione:' + t.station;
 const cruiseTarget = () => (W.cruiseTargets || []).find(t => targetKey(t) === S.cruise?.target) || null;
 function cruiseTick() {
+    // Back from the planet (1.102.0): once the view of the system has opened, the cruiser waits at the port.
+    if (S.resumeCruise && S.scene === 'system' && W.cameraProgress === 1 && !S.cruise) resumeAtPort();
     const CR = S.cruise; if (!CR || S.scene !== 'system') { if (CR && S.scene !== 'system') S.cruise = null; return; }
     const C = CR.C, dt = Math.min(.05, (S.lastFrameMs || 16) / 1000), key = c => held.has(c), steer = S.steer || (stick && stick.push > .08 ? stick.v : [0, 0]);
-    if (CR.dock) { dockTick(CR, dt, key, steer); return; }
+    if (CR.dock) { if (CR.shuttle) shuttleTick(CR, dt); if (S.cruise === CR) dockTick(CR, dt, key, steer); return; }
     let input = {
         turn: (key('a') || key('arrowleft') ? 1 : 0) - (key('d') || key('arrowright') ? 1 : 0) - steer[0],
         climb: (key('arrowup') ? 1 : 0) - (key('arrowdown') ? 1 : 0) - steer[1],
@@ -1466,7 +1475,9 @@ function cruiseTick() {
     };
     const T = cruiseTarget(), manual = Math.abs(input.turn) > .05 || Math.abs(input.climb) > .05 || input.boost || input.brake || key('w') || key('s');
     if (CR.auto && (!T || manual)) { CR.auto = false; if (manual) say('Autopilota disinserito: la nave è tua.'); }
-    if (CR.auto && T) { const a = autopilot(C, T, W.cruiseTargets || []); input = a; if (a.arrived) { CR.auto = false; if (CR.dockAfter && T.kind === 'stazione') { CR.dockAfter = false; beginDock(T); return; } say(`${CRUISER_NAME} fermo vicino a ${T.name}.${T.kind === 'pianeta' && T.index != null ? ' IN ORBITA ti porta intorno al pianeta.' : T.kind === 'stazione' ? ' ATTRACCA lo porta di fianco alla stazione.' : ''}`); } }
+    // Towards a port with a dock to follow, the autopilot flies to the point in front of its pier.
+    const aim = T && CR.dockAfter && T.kind === 'porto' ? { ...T, position: W.portApproach(S, W.systems[S.system], T.port) || T.position, radius: .02 } : T;
+    if (CR.auto && T) { const a = autopilot(C, aim, W.cruiseTargets || []); input = a; if (a.arrived) { CR.auto = false; if (CR.dockAfter && (T.kind === 'stazione' || T.kind === 'porto')) { CR.dockAfter = false; if (T.kind === 'stazione' || dockable() === T) { beginDock(T); return; } } say(`${CRUISER_NAME} fermo vicino a ${T.name}.${T.kind === 'pianeta' && T.index != null ? ' IN ORBITA ti porta intorno al pianeta.' : T.kind === 'stazione' ? ' ATTRACCA lo porta di fianco alla stazione.' : T.kind === 'porto' ? ' ATTRACCA lo porta al molo, davanti al porto.' : ''}`); } }
     if (!CR.auto) CR.dockAfter = false;
     if (CR.wantCruise !== undefined) { input.cruise = CR.wantCruise; CR.wantCruise = undefined; }
     const ev = stepCruise(C, input, dt, W.cruiseTargets || []);
@@ -1488,39 +1499,43 @@ function toggleAutopilot() { const CR = S.cruise; if (!CR) return; if (!cruiseTa
 /** The planet with units the cruiser is stopped near, if any: within twice the drop distance, slow. */
 function orbitNear() { const CR = S.cruise; if (!CR) return null; const n = nearest((W.cruiseTargets || []).filter(t => t.kind === 'pianeta' && t.index != null), CR.C.p); return n && n.radii < CRUISE.drop * 2 && CR.C.speed < .4 ? n.body : null; }
 /** IN ORBITA, O: the cruiser stops round the planet and the view goes to its orbit, without a cut (1.98.0). */
-function cruiseToOrbit() { const t = orbitNear(); if (!t) return; crossfade(); S.cruise = null; selectIndex(t.index); route('orbit', { selected: t.index }); }
+function cruiseToOrbit() { if (S.cruise?.dock) return; const t = orbitNear(); if (!t) return; crossfade(); S.cruise = null; selectIndex(t.index); route('orbit', { selected: t.index }); }
 function stopCruise() { S.cruise = null; S.steer = null; }
 function cruiseTap(x, y) { const m = S.cruise?.marks?.find(q => Math.abs(x - q.x) < q.r && Math.abs(y - q.y) < q.r); if (m) { S.cruise.target = m.key; S.cruise.auto = false; } }
 /** Docking at the stations (1.101.0, src/scene/cruise.js): ATTRACCA, P, brings the cruiser alongside the station
  * chosen as target, or the nearest one within reach; from afar the autopilot flies there first. Docked, the panel
  * of the station shows what it does, and SGANCIA lets the cruiser go. */
 const dockSite = k => W.dockSite(S, W.systems[S.system], k);
+/** The site of a dock at a target, a station or the pier of a port (1.102.0), and that of a dock under way. */
+const targetSite = t => t.kind === 'porto' ? W.portSite(S, W.systems[S.system], t.port) : dockSite(t.station);
+const siteOf = D => W.siteOfDock(S, W.systems[S.system], D);
+const dockKind = t => t?.kind === 'stazione' || t?.kind === 'porto';
 /** The station to dock at now: the target when it is a station within reach; with no station as target, the
  * nearest station within reach. A station chosen as target farther away is flown to first (attracca). */
 function dockable() {
     const CR = S.cruise; if (!CR || CR.dock) return null;
-    const T = cruiseTarget(), ok = t => { const site = dockSite(t.station); return site && canDock(CR.C, site); };
-    if (T?.kind === 'stazione') return ok(T) ? T : null;
-    const n = nearest((W.cruiseTargets || []).filter(t => t.kind === 'stazione'), CR.C.p);
+    const T = cruiseTarget(), ok = t => { const site = targetSite(t); return site && canDock(CR.C, site); };
+    if (dockKind(T)) return ok(T) ? T : null;
+    const n = nearest((W.cruiseTargets || []).filter(dockKind), CR.C.p);
     return n && ok(n.body) ? n.body : null;
 }
 function beginDock(t) {
-    const CR = S.cruise, site = t && dockSite(t.station); if (!CR || !site) return;
-    CR.dock = { ...startDock(CR.C, site), station: t.station, name: t.name }; CR.target = targetKey(t); CR.auto = false; CR.dockAfter = false; S.dockInfo = true;
-    say(`Attracco a ${t.name}: l’${CRUISER_NAME} si porta di fianco alla stazione e il tubo d’attracco lo aggancia.`);
+    const CR = S.cruise, site = t && targetSite(t); if (!CR || !site) return;
+    CR.dock = { ...startDock(CR.C, site), station: t.station, port: t.port, index: t.index, name: t.name }; CR.target = targetKey(t); CR.auto = false; CR.dockAfter = false; S.dockInfo = t.kind !== 'porto';
+    say(t.kind === 'porto' ? `Attracco al ${t.name}: l’${CRUISER_NAME} si mette di traverso in testa al molo e il tubo d’attracco lo aggancia.` : `Attracco a ${t.name}: l’${CRUISER_NAME} si porta di fianco alla stazione e il tubo d’attracco lo aggancia.`);
 }
 function attracca() {
     const CR = S.cruise; if (!CR) return;
     if (CR.dock) { if (CR.dock.phase === 'attraccato' || CR.dock.phase === 'aggancio') leaveDock(); return; }
     const t = dockable(); if (t) { beginDock(t); return; }
     const T = cruiseTarget();
-    if (T?.kind === 'stazione') { CR.auto = true; CR.dockAfter = true; say(`Autopilota verso ${T.name}, poi l’attracco.`); }
-    else say('Scegli una stazione come bersaglio, con BERSAGLIO o toccandone il segno: l’Airone ci arriva e attracca.');
+    if (dockKind(T)) { CR.auto = true; CR.dockAfter = true; say(T.kind === 'porto' ? `Autopilota verso il molo del ${T.name}, poi l’attracco.` : `Autopilota verso ${T.name}, poi l’attracco.`); }
+    else say('Scegli una stazione o un porto come bersaglio, con BERSAGLIO o toccandone il segno: l’Airone ci arriva e attracca.');
 }
 function leaveDock() { const CR = S.cruise; if (!CR?.dock) return; undock(CR.dock); say(`Sgancio da ${CR.dock.name}: il tubo rientra e l’${CRUISER_NAME} si allontana di fianco.`); }
 /** One step of a dock; a command of flight before the contact gives the ship back to the pilot. */
 function dockTick(CR, dt, key, steer) {
-    const D = CR.dock, site = dockSite(D.station); if (!site) { CR.dock = null; return; }
+    const D = CR.dock, site = siteOf(D); if (!site) { CR.dock = null; return; }
     const manual = Math.abs(steer[0]) > .05 || Math.abs(steer[1]) > .05 || ['w', 's', 'a', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' ', 'shift'].some(key) || S.brakeHeld != null || S.boostHeld != null;
     if (manual && (D.phase === 'avvicinamento' || D.phase === 'accosto')) { CR.dock = null; say('Attracco interrotto: la nave è tua.'); return; }
     const ev = stepDock(D, CR.C, dt, site);
@@ -1529,10 +1544,45 @@ function dockTick(CR, dt, key, steer) {
 }
 /** The stations where the cruiser has docked, in the diary: the first dock at each is announced. */
 function recordDock(D) {
+    if (D.port != null) {
+        const ports = store.data.porti, first = !ports.includes(D.index); if (first) { ports.push(D.index); store.save(); }
+        say(first ? `Attraccato al ${D.name}: il porto entra nel registro degli attracchi del taccuino. NAVETTA porta sul pianeta la nave ${currentShip().name}.` : `Attraccato al ${D.name}. NAVETTA porta sul pianeta la nave ${currentShip().name}.`); return;
+    }
     const id = W.craft?.list?.[D.station]?.entry?.id, list = store.data.attracchi; if (!id) return;
     const first = !list.includes(id); if (first) { list.push(id); store.save(); }
     say(first ? `Attraccato a ${D.name}: la stazione entra nel registro degli attracchi del taccuino, ${list.length} in tutto.` : `Attraccato a ${D.name}.`);
 }
+/** The shuttle (1.102.0): docked at a port, the ship chosen in the hangar leaves the bay of the cruiser and goes
+ * down to the planet (src/scene/porto.js, shuttleFlight); at the top of its air the view passes to the flight over
+ * the base. The cruiser waits at the port (S.mothership) and the shuttle comes back up to the bay from the orbit. */
+function launchShuttle() {
+    const CR = S.cruise, D = CR?.dock; if (!D || D.port == null || D.phase !== 'attraccato' || CR.shuttle) return;
+    const ship = currentShip(); CR.shuttle = { mode: 'discesa', u: 0, key: ship.key, slot: D.port, index: D.index }; S.dockInfo = false;
+    say(`La nave ${ship.name} esce dalla baia dell’${CRUISER_NAME} e scende verso il pianeta.`);
+}
+function shuttleTick(CR, dt) {
+    const sh = CR.shuttle; sh.u += (sh.mode === 'discesa' ? 1 : -1) * dt / SHUTTLE.seconds;
+    if (sh.mode === 'discesa' && sh.u >= 1) {
+        S.mothership = { system: S.system, port: sh.slot, index: sh.index, name: CR.dock.name, ship: sh.key };
+        crossfade(); S.cruise = null; S.steer = null; selectIndex(sh.index); flyNow();
+    } else if (sh.mode === 'risalita' && sh.u <= 0) { CR.shuttle = null; S.mothership = null; say(`La nave ${shipOf(sh.key).name} è di nuovo nella baia dell’${CRUISER_NAME}, attraccato al ${CR.dock.name}.`); }
+}
+/** The next ship of the hangar for the shuttle. */
+function nextShuttle() { const k = SHIPS.findIndex(x => x.key === currentShip().key); useShip(SHIPS[(k + 1) % SHIPS.length].key); }
+/** RIENTRA ALL’AIRONE, from the orbit of the planet where the shuttle went down: the view of the system opens and the
+ * shuttle climbs back to the bay of the cruiser, still docked at the port. */
+const mothershipHere = () => { const M = S.mothership; return M && M.system === S.system && M.index === S.selected ? M : null; };
+function returnToCruiser() { const M = mothershipHere(); if (!M) return; crossfade(); S.resumeCruise = { port: M.port }; route('system', { system: M.system }); }
+/** The cruiser docked at the port of the mothership, with the shuttle on its way up from the planet. */
+function resumeAtPort() {
+    const M = S.mothership; S.resumeCruise = null; if (!M || M.system !== S.system) return;
+    const system = W.systems[S.system], site = W.portSite(S, system, M.port); if (!site) return;
+    const C = newCruise(site.position, 0), D = { ...startDock(C, site), station: undefined, port: M.port, index: M.index, name: M.name };
+    Object.assign(D, { phase: 'attraccato', t: 0, tube: 1 }); stepDock(D, C, 0, site);
+    S.cruise = { C, target: null, auto: false, marks: [], dock: D, shuttle: { mode: 'risalita', u: 1, key: M.ship, slot: M.port, index: M.index } };
+    say(`La nave ${shipOf(M.ship).name} risale dal pianeta verso la baia dell’${CRUISER_NAME}, al ${M.name}.`);
+}
+
 /** The view of the cruiser: marks on the star, the planets and the stations in view (the target ringed, with an
  * arrow at the edge when it is out of view), and the panel with the drive, the target and the controls. */
 function cruiseUI(mobile, system, tint) {
@@ -1542,7 +1592,7 @@ function cruiseUI(mobile, system, tint) {
     if (moored()) { dockUI(mobile, tint, D); return; }
     title(levelTrail(selected(), [['INCROCIATORE', null]]), `${CRUISER_NAME} nel sistema ${system.name}`, mobile ? '' : 'Trascina sulla vista per virare e salire; Esc torna alla vista del sistema.');
     const dist = t => Math.hypot(...t.position.map((v, i) => v - K.p[i]));
-    const shown = [...list].sort((a, b) => dist(a) - dist(b)).slice(0, mobile ? 5 : 9); if (G && !shown.includes(G)) shown.push(G);
+    const shown = [...list].sort((a, b) => dist(a) - dist(b)).slice(0, mobile ? 5 : 9), labels = []; if (G) { if (shown.includes(G)) shown.splice(shown.indexOf(G), 1); shown.unshift(G); }
     for (const t of shown) {
         const xy = W.proj?.(t.position), on = targetKey(t) === CR.target, colorOf = t.kind === 'stazione' ? C.cyan : t.kind === 'stella' ? C.amber : C.lime;
         if (!xy || xy[2] <= 0 || xy[0] < 8 || xy[0] > w - 8 || xy[1] < 80 || xy[1] > h - 60) {
@@ -1551,7 +1601,9 @@ function cruiseUI(mobile, system, tint) {
             continue;
         }
         const r = on ? 18 : 12; R.roundRect(xy[0] - r, xy[1] - r, 2 * r, 2 * r, on ? 4 : r, color('#000000', 0), colorOf, on ? 2 : 1);
-        const label = `${t.name} · ${num(dist(t), 1)}`; if (on || !mobile) { const tw = R.textWidth(label, 'micro') + 14; R.roundRect(xy[0] - tw / 2, xy[1] + r + 4, tw, 20, 10, color(T.bg, .78)); U.text(label, xy[0] - tw / 2 + 7, xy[1] + r + 7, 'micro', on ? C.pale : C.muted); }
+        // A label over the label of a nearer mark is left out (1.102.0): a far port can lie behind a near one.
+        const label = `${t.name} · ${num(dist(t), 1)}`, tw = R.textWidth(label, 'micro') + 14, box = [xy[0] - tw / 2, xy[1] + r + 4, tw, 20], free = !labels.some(b => box[0] < b[0] + b[2] && b[0] < box[0] + box[2] && box[1] < b[1] + b[3] && b[1] < box[1] + box[3]);
+        if ((on || !mobile) && (on || free)) { labels.push(box); R.roundRect(box[0], box[1], tw, 20, 10, color(T.bg, .78)); U.text(label, xy[0] - tw / 2 + 7, xy[1] + r + 7, 'micro', on ? C.pale : C.muted); }
         CR.marks.push({ x: xy[0], y: xy[1], r: Math.max(22, r + 8), key: targetKey(t) });
     }
     const drive = D ? (D.phase === 'partenza' ? 'sgancio, uscita di fianco' : D.phase === 'accosto' ? 'attracco, accosto di fianco' : 'attracco, avvicinamento') : K.drive === 'crociera' ? 'crociera' : K.drive === 'carica' ? `crociera in carica, ${num(Math.max(0, CRUISE.charge - K.charge), 1)} s` : K.boost ? 'impulso con postbruciatore' : 'impulso', near = orbitNear();
@@ -1561,8 +1613,8 @@ function cruiseUI(mobile, system, tint) {
     const B = (id, label, x, y, bw, bh, act, hint, o = {}) => { U.button(id, label, x, y, bw, bh, act, { small: true, ...o }); U.buttons.at(-1).label = hint; };
     // The fourth command (1.101.0): ATTRACCA when the target is a station, or a station is within reach and the
     // target is not a planet; else IN ORBITA near a planet with units; else ATTRACCA, waiting for a station.
-    const dk = dockable(), orbit = near && G?.kind !== 'stazione' && !(dk && G?.kind !== 'pianeta'), fourth = (label, x, y, bw) => orbit ? B('cruise-orbit', label[0], x, y, bw, 34, cruiseToOrbit, `Entra nell’orbita di ${near.name}`, { active: true })
-        : B('cruise-dock', label[1], x, y, bw, 34, attracca, dk ? `Attracca a ${dk.name}` : G?.kind === 'stazione' ? `Vola a ${G.name} e attracca` : 'Scegli prima una stazione come bersaglio', { active: !!dk, disabled: !!D || !dk && G?.kind !== 'stazione' });
+    const dk = dockable(), orbit = near && !dockKind(G) && !(dk && G?.kind !== 'pianeta'), fourth = (label, x, y, bw) => orbit ? B('cruise-orbit', label[0], x, y, bw, 34, cruiseToOrbit, `Entra nell’orbita di ${near.name}`, { active: true })
+        : B('cruise-dock', label[1], x, y, bw, 34, attracca, dk ? `Attracca a ${dk.name}` : dockKind(G) ? `Vola a ${G.name} e attracca` : 'Scegli prima una stazione o un porto come bersaglio', { active: !!dk, disabled: !!D || !dk && !dockKind(G) });
     if (!mobile) {
         const x = 35, hw = Math.min(560, w - 35 - 24), y = h - 60 - CRUISE_PH;
         U.panel(x, y, hw, CRUISE_PH, tint, .86); U.tag(`${CRUISER_NAME} · ${drive}`, x + 18, y + 14, C.lime);
@@ -1601,6 +1653,7 @@ const moored = () => ['aggancio', 'attraccato', 'sgancio'].includes(S.cruise?.do
 /** The view of a dock (1.101.0): the panel of the cruiser with the station, what it does now and the commands,
  * and the panel «Che cosa succede» of the station, with its numbers, its concept and its exercises. */
 function dockUI(mobile, tint, D) {
+    if (D.port != null) { portDockUI(mobile, tint, D); return; }
     const w = R.w, h = R.h, CR = S.cruise, item = W.craft?.list?.[D.station], e = item ? CRAFT_BY_ID.get(item.entry.id) || item.entry : null, life = W.craft?.life?.stations?.[D.station];
     const state = D.phase === 'attraccato' ? 'attraccato' : D.phase === 'aggancio' ? 'aggancio del tubo' : 'sgancio del tubo', report = life ? stationReport(life) : [], n = store.data.attracchi.length;
     title(levelTrail(selected(), [['INCROCIATORE', null], ['ATTRACCO', null]]), `${CRUISER_NAME} attraccato a ${D.name}`, mobile ? '' : 'La camera gira intorno alla stazione; SGANCIA o Esc per ripartire.');
@@ -1624,6 +1677,47 @@ function dockUI(mobile, tint, D) {
     }
     if (info) { const F = W.followSubject({ ...S, follow: { kind: 'station', k: D.station } }); if (F) followPanel(F, tint, () => { S.dockInfo = false; }, 'Chiudi il pannello della stazione'); }
 }
+/** The view of a dock at a polar port (1.102.0): the panel of the cruiser with what the port does now and the
+ * commands of the shuttle, and the card of the port, with why it stands over the pole. */
+function portDockUI(mobile, tint, D) {
+    const w = R.w, h = R.h, CR = S.cruise, sh = CR.shuttle, ship = currentShip(), system = W.systems[S.system], port = system && W.portsFor(system).find(p => p.slot === D.port);
+    const unit = data.modules.find(u => u.planetIndex === D.index), ships = port ? portTraffic(port, S.time) : [], moored = ships.filter(v => v.phase === 'ormeggio').length, planet = ships.filter(v => v.kind === 'navetta' && v.moving).length, moving = ships.filter(v => v.moving && v.kind !== 'navetta').length;
+    const state = sh ? (sh.mode === 'discesa' ? 'navetta in discesa' : 'navetta in risalita') : D.phase === 'attraccato' ? 'attraccato' : D.phase === 'aggancio' ? 'aggancio del tubo' : 'sgancio del tubo', n = store.data.attracchi.length + store.data.porti.length;
+    title(levelTrail(selected(), [['INCROCIATORE', null], ['PORTO', null]]), `${CRUISER_NAME} al ${D.name}`, mobile ? '' : sh ? 'La camera segue la navetta.' : 'NAVETTA porta la nave dell’hangar sul pianeta; SGANCIA o Esc per ripartire.');
+    const B = (id, label, x, y, bw, bh, act, hint, o = {}) => { U.button(id, label, x, y, bw, bh, act, { small: true, ...o }); U.buttons.at(-1).label = hint; };
+    const ready = D.phase === 'attraccato' && !sh, info = S.dockInfo && ready;
+    const lines = [`Sopra il polo nord del pianeta dell’unità ${D.index + 1}${unit ? ', ' + unit.title : ''}`, `${moored} navi all’ormeggio · ${moving} in arrivo o in partenza · ${planet} ${planet === 1 ? 'navetta' : 'navette'} verso il pianeta`, `Navetta: la nave ${ship.name} · registro degli attracchi del taccuino: ${n}`];
+    const cmds = [['dock-leave', 'SGANCIA', leaveDock, 'Il tubo rientra e la nave si allontana di fianco', { active: ready, disabled: !ready && D.phase !== 'aggancio' }],
+        ['dock-shuttle', 'NAVETTA', launchShuttle, `La nave ${ship.name} scende sul pianeta dalla baia dell’${CRUISER_NAME}`, { active: ready, disabled: !ready }],
+        ['dock-ship', mobile ? 'NAVE' : 'NAVE · ' + ship.name.toUpperCase(), nextShuttle, 'La nave seguente dell’hangar per la navetta', { disabled: !ready }],
+        ['dock-info', 'SCHEDA', () => { S.dockInfo = !S.dockInfo; }, 'La scheda del porto', { active: info, disabled: !ready }]];
+    if (!mobile) {
+        const x = 35, hw = Math.min(560, w - 35 - 24 - (info ? 337 : 0)), ph = 182, y = h - 60 - ph;
+        U.panel(x, y, hw, ph, tint, .86); U.tag(`${CRUISER_NAME} · ${state}`, x + 18, y + 14, C.lime);
+        lines.forEach((t, i) => wrapClipText(t, x + 18, y + 40 + i * 22, hw - 36, i < 2 ? 'mini' : 'micro', i < 2 ? C.pale : C.muted, 1));
+        const cw = (hw - 32 - 6 * (cmds.length - 1)) / cmds.length;
+        cmds.forEach(([id, label, act, hint, o], i) => B(id, label, x + 16 + i * (cw + 6), y + ph - 50, cw, 36, act, hint, o));
+    } else {
+        const y = 196; U.panel(18, y, w - 36, 74, tint, .84); U.tag(`${CRUISER_NAME} · ${state}`, 36, y + 14, C.lime);
+        wrapClipText(`${moored} all’ormeggio · ${moving} in transito · ${planet} verso il pianeta`, 36, y + 32, w - 72, 'micro', C.pale, 1); wrapClipText(`Navetta: la nave ${ship.name}`, 36, y + 51, w - 72, 'micro', C.muted, 1);
+        const cw = (w - 36 - 4 * (cmds.length - 1)) / cmds.length;
+        cmds.forEach(([id, label, act, hint, o], i) => B(id, label, 18 + i * (cw + 4), y + 80, cw, 34, act, hint, o));
+    }
+    if (info && port) portCard(mobile, tint, D, port, unit, moored);
+}
+/** The card of a polar port: its numbers and why it stands over the pole. */
+function portCard(mobile, tint, D, port, unit, moored) {
+    const w = R.w, h = R.h, pw = mobile ? w - 36 : 320, px = mobile ? 18 : w - 24 - pw, py = mobile ? 320 : 110, ph = mobile ? h - 320 - 40 : h - 110 - 60;
+    U.panel(px, py, pw, ph, tint, .92); U.tag('Porto polare', px + 18, py + 19, tint);
+    U.button('port-close', 'CHIUDI', px + pw - 16 - 78, py + 11, 78, 28, () => { S.dockInfo = false; }, { small: true }); U.buttons.at(-1).label = 'Chiudi la scheda del porto';
+    let y = py + 50; U.text(fit(D.name, pw - 36, 'sub'), px + 18, y, 'sub', C.pale); y += 34;
+    for (const [l, v] of [['Pianeta', unit ? `Unità ${D.index + 1}, ${unit.title}` : `Unità ${D.index + 1}`], ['Altezza sul centro', `${num(port.height, 1)} unità, ${num(port.height / port.planetRadius, 1)} raggi`], ['Ormeggi', `10 e il molo dell’${CRUISER_NAME}`], ['All’ormeggio', `${moored} ${moored === 1 ? 'nave' : 'navi'}`]]) {
+        U.text(l, px + 18, y, 'micro', C.muted); wrapClipText(v, px + 18 + (pw - 36) * .42, y, (pw - 36) * .58, 'micro', C.pale, 2); y += 34;
+    }
+    U.tag('Perché sopra il polo', px + 18, y + 6, C.lime); y += 32;
+    U.wrap('Un corpo in orbita gira in un piano che passa per il centro del pianeta, e così taglia due volte a ogni giro il piano dell’equatore, dove girano le stazioni del pianeta. Il porto resta invece sopra il polo nord: la spinta continua dei suoi motori bilancia l’attrazione del pianeta.', px + 18, y, pw - 36, C.muted, 21, 9, 'mini');
+}
+
 /** The hangar (1.99.0, src/craft/hangar.js): the three ships of the explorer, the one chosen turning in front of the
  * planet (src/scene/world.js, drawHangar), with what it is and how it would fly on this planet. */
 function toggleHangar() { S.hangar = S.hangar ? null : { pick: currentShip().key }; if (S.hangar) Object.assign(S, { physicsFor: null, expeditionsFor: null }); }
@@ -2003,6 +2097,7 @@ function toOrbit(now) {
     const kept = crossfade(); if (S.avatar) S.avatar.aboard = false;
     Object.assign(S, { lander: null, landerPose: null, landerView: null, flight: null, steer: null, region: 'base', chart: null, flightBeacons: null });
     route('orbit');
+    if (mothershipHere()) say(`L’${CRUISER_NAME} ti aspetta al ${S.mothership.name}: RIENTRA ALL’AIRONE riporta la nave nella sua baia.`);
     if (motionReduced()) return;
     if (kept) { S.rise = { t0: now }; S.diveU = 1; } else S.arrive = { t0: now, color: skyOf(A.planet) };
 }
@@ -3971,11 +4066,15 @@ function events() {
         if (S.scene === 'system' && S.cruise && !e.ctrlKey && !e.metaKey && !e.altKey) {
             const c = e.key.toLowerCase();
             if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' '].includes(c)) { held.add(c); e.preventDefault(); return; }
+            // While the shuttle flies (1.102.0) the keys wait; docked, the commands of flight wait for the undock.
+            if (S.cruise.shuttle) { if (e.key === 'Escape' || e.key === 'Backspace') e.preventDefault(); return; }
+            if (S.cruise.dock && ['c', 't', 'g', 'o'].includes(c)) return;
             if (c === 'c' && !e.repeat) { toggleCruiseDrive(); return; }
             if (c === 't' && !e.repeat) { nextTarget(); return; }
             if (c === 'g' && !e.repeat) { toggleAutopilot(); return; }
             if (c === 'o' && !e.repeat) { cruiseToOrbit(); return; }
             if (c === 'p' && !e.repeat) { attracca(); return; }
+            if (c === 'n' && !e.repeat) { launchShuttle(); return; }
             if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); if (moored()) leaveDock(); else stopCruise(); return; }
             return;
         }
@@ -4170,7 +4269,7 @@ async function init() {
         computeLab();
         events();
         S.loaded = true;
-        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, get siteSearch() { return siteSearch; }, sounds, descend, flyFromOrbit, requestLanding, leaveFlight, pilotAction, flightScan, toggleChart, regionTravel, startCruise, stopCruise, toggleCruiseDrive, nextTarget, toggleAutopilot, cruiseToOrbit, attracca, leaveDock, speak, searchEntries: () => searchEntries(), openSearch, resumeLast, openTour, endTour, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : (W.surface.mesh?.i.length||0)/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
+        window.GAIA = { version: VERSION, state: S, get atlas() { return atlas; }, get book() { return book; }, get education() { return education; }, get catalogue() { return data; }, get buttons() { return U?.buttons || []; }, get store() { return store; }, get world() { return W; }, get renderer() { return R; }, get library() { return library; }, get moduleShelf() { return moduleShelf; }, get siteSearch() { return siteSearch; }, sounds, descend, flyFromOrbit, requestLanding, leaveFlight, pilotAction, flightScan, toggleChart, regionTravel, startCruise, stopCruise, toggleCruiseDrive, nextTarget, toggleAutopilot, cruiseToOrbit, attracca, leaveDock, launchShuttle, returnToCruiser, nextShuttle, speak, searchEntries: () => searchEntries(), openSearch, resumeLast, openTour, endTour, route, openCourse, openTheory, openPDF, computeLab, enterSystem, enterPlanet, backToParent, diagnostics() { const gl = R.gl, ext = gl.getExtension('WEBGL_debug_renderer_info'); return { webgl: gl.getParameter(gl.VERSION), renderer: ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), starsGenerated: R.starCount, starsDrawn: R.frameStats.stars, starDrawCalls:R.frameStats.starDrawCalls, navigableSystems:W.systems.length, atlasMarkers:R.frameStats.atlasMarkers||0, systemStarIndices:W.systems.map(s=>s.starIndex), activeSystem:S.system, cosmicRegion:W.cosmos?.systems[S.system]?.region, cosmicVolumes:R.frameStats.cosmicVolumes||0, volumeSteps:R.frameStats.volumeSteps||0, cameraProgress:W.cameraProgress, biome: W.biome, sceneTriangles: W.surface.meshes ? W.surface.meshes.reduce((n,m)=>n+m.indexCount/3,0) : (W.surface.mesh?.i.length||0)/3, planets: data.modules.length, mathModules: data.modules.filter(m => m.sector === 0).length, planned: data.modules.filter(m => m.status === 'planned').length, lessonSections: Object.values(lessons).reduce((a, l) => a + l.sections.length, 0), questions: questions.length, guidedModules:education.bundle.courses.length, guidedQuestions:education.bundle.courses.reduce((n,d)=>n+d.questions.length,0),courseTriangles:R.frameStats.courseTriangles||0, sourcePages: pdfIndexes.mat.length, physicsSourcePages: DOCUMENTS.fis.pages, terrainCells: W.terrain.height.size, webglError: gl.getError(), textureErrors: [...cache.errors,...W.planetTextures.errors], planetCounts:W.systems.map(s=>s.count),totalPlanetBodies:W.systems.reduce((n,s)=>n+s.count,0),explorablePlanets:UNIT_COUNT, persistent: store.persistent, performance: performanceReport(), frontier: W.frontier?.summary() || null, allVisiblePixelsWebGL: true, graphicsBackend: 'WebGL 2 (API browser, non OpenGL desktop)', timeUnit: 'tempo del modello', frameCount }; }, saveScenario, exportLab };
         U = new UI(R);
         // A soft tick for every button, when the sounds are on (1.95.0).
         U.onActivate = () => sounds.play('click');

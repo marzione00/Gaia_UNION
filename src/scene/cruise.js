@@ -90,6 +90,9 @@ export function cruiseMatrix(C, length = 31.43, height = 4) {
     const r = r0.map((v, i) => v * cr + u0[i] * sr), u = u0.map((v, i) => v * cr - r0[i] * sr), o = C.p.map((v, i) => v - u[i] * height * .5 * s);
     return new Float32Array([...r.map(v => v * s), 0, ...u.map(v => v * s), 0, ...f.map(v => v * s), 0, ...o, 1]);
 }
+/** The bay of the landing modules under the belly of the cruiser (src/craft/airone.js, between z = -9 and -3 of
+ * the model), in the scene: where the shuttle leaves and comes back (1.102.0). */
+export function bayPoint(C) { const M = cruiseMatrix(C), q = [0, -.4, -6]; return [0, 1, 2].map(i => M[i] * q[0] + M[4 + i] * q[1] + M[8 + i] * q[2] + M[12 + i]); }
 
 /** Docking at the stations (1.101.0). The cruiser comes to a station on the side it is on: first along the line
  * from the station to it, to DOCK.out beyond its safety sphere, turning broadside; then sideways to DOCK.gap from
@@ -97,7 +100,7 @@ export function cruiseMatrix(C, length = 31.43, height = 4) {
  * and travels with the station. Leaving, the tube draws back and the cruiser slides out to where it began the
  * side step. The frame of a dock turns with the station: axis `ax` from the station to the cruiser, `t` along the
  * hull of the cruiser, at the angle `phi` from the heading of the station. Times in seconds, lengths in units. */
-export const DOCK = Object.freeze({ reach: 6, slow: .45, approach: .22, out: .2, gap: .05, side: 3, clamp: 1.2, release: 1, leave: 2.5, minTime: 2.5, maxTime: 9 });
+export const DOCK = Object.freeze({ reach: 6, slow: .45, approach: .22, out: .2, gap: .05, side: 3, clamp: 1.2, release: 1, leave: 2.5, minTime: 2.5, maxTime: 9, pier: 2.6 });
 const smooth = u => u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u);
 const mixv = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
 const heading = a => [Math.sin(a), 0, Math.cos(a)];
@@ -108,14 +111,18 @@ export function dockFrame(site, phi) {
 }
 const toWorld = (F, r) => F.o.map((v, i) => v + F.ax[i] * r[0] + F.up[i] * r[1] + F.t[i] * r[2]);
 const toLocal = (F, p) => { const d = p.map((v, i) => v - F.o[i]); return [d[0] * F.ax[0] + d[2] * F.ax[2], d[1], d[0] * F.t[0] + d[2] * F.t[2]]; };
-/** Whether the cruiser can dock at `site` now: slow, in impulse, within DOCK.reach radii and a length. */
+/** Whether the cruiser can dock at `site` now: slow, in impulse, within DOCK.reach radii and four lengths. A site
+ * with a fixed side (`phi`, the pier of a port, 1.102.0) also wants the cruiser in front of it, within DOCK.pier,
+ * so the way in never crosses the port. */
 export function canDock(C, site) {
-    const d = Math.hypot(...C.p.map((v, i) => v - site.position[i]));
-    return C.drive === 'impulso' && C.speed <= DOCK.slow && d <= site.radius * DOCK.reach + CRUISER * 4;
+    if (C.drive !== 'impulso' || C.speed > DOCK.slow) return false;
+    if (site.phi != null) { const rel = toLocal(dockFrame(site, site.phi), C.p); return rel[0] > site.radius + CRUISER && Math.hypot(...rel) <= DOCK.pier; }
+    return Math.hypot(...C.p.map((v, i) => v - site.position[i])) <= site.radius * DOCK.reach + CRUISER * 4;
 }
-/** A dock begun at `site` by the cruiser C. */
+/** A dock begun at `site` by the cruiser C, on the side of the station where the cruiser is, or on the fixed side
+ * `site.phi`. */
 export function startDock(C, site) {
-    const d = C.p.map((v, i) => v - site.position[i]), phi = Math.atan2(d[0], d[2]) - site.yaw, F = dockFrame(site, phi), rel = toLocal(F, C.p);
+    const d = C.p.map((v, i) => v - site.position[i]), phi = site.phi ?? Math.atan2(d[0], d[2]) - site.yaw, F = dockFrame(site, phi), rel = toLocal(F, C.p);
     const far = [site.radius * CRUISE.clear + CRUISER + DOCK.out, 0, 0], near = [site.radius + DOCK.gap, 0, 0];
     const T = clamp(Math.hypot(rel[0] - far[0], rel[1], rel[2]) / DOCK.approach, DOCK.minTime, DOCK.maxTime);
     return { phase: 'avvicinamento', t: 0, phi, rel0: rel, turn0: wrap(C.h - F.heading), pitch0: C.pitch, roll0: C.roll, far, near, T, tube: 0 };
@@ -149,7 +156,8 @@ export function tubeEnds(D, site, half) {
 /** The view of a dock: from the chase view to a view from outside, a little above, of the station and the cruiser
  * side by side, slowly swinging; `share` goes from 0 (chase) to 1. */
 export function dockView(C, D, site, time, share) {
-    const F = dockFrame(site, D.phi), mid = C.p.map((v, i) => (v + site.position[i]) / 2), R = (site.radius + CRUISER) * 2.6;
+    // A site may give the centre to look at and the radius to frame, as the berth of a port (1.102.0).
+    const F = dockFrame(site, D.phi), centre = site.centre ?? site.position, mid = C.p.map((v, i) => (v + centre[i]) / 2), R = ((site.view ?? site.radius) + CRUISER) * 2.6;
     const a = F.heading - Math.PI / 2 + .75 + .3 * Math.sin(time * .08), eye = mid.map((v, i) => v + heading(a)[i] * R + (i === 1 ? R * .42 : 0));
     const chase = chaseCruise(C), u = smooth(share);
     // The eye swings round the cruiser on an arc, keeping its distance: a straight line between the two eyes would
