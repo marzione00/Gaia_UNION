@@ -1,5 +1,5 @@
 {
-  "version": "1.104.0",
+  "version": "1.104.1",
   "passed": 349,
   "checks": [
     {
@@ -1703,7 +1703,7 @@
     {
       "path": "src/navigation/tasti.js",
       "status": 200,
-      "bytes": 8173,
+      "bytes": 8220,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1913,7 +1913,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 432682,
+      "bytes": 436407,
       "type": "text/javascript; charset=utf-8"
     },
     {
