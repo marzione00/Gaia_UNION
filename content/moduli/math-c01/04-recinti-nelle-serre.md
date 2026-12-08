@@ -9,9 +9,9 @@ luogo: sito:serre
 concetti: insiemi e intervalli; unione, intersezione e differenza; condizioni necessarie e sufficienti
 fonti: Matematica di base, dispensa del corso, capitolo «Linguaggio e ragionamento matematico», paragrafi «Insiemi e intervalli» e «Una conclusione deve seguire dalle ipotesi»; J. Venn, On the Diagrammatic and Mechanical Representation of Propositions and Reasonings, Philosophical Magazine 10, 1880
 ---
-## I bancali delle Serre di Verri {#bancali}
+## I bancali delle Domus vitreae Verri {#bancali}
 
-Nelle Serre di Verri quattro coltivatori producono una parte del cibo di {{colonia}}. La stella, di tipo K, dà a questa distanza circa la metà dell'energia che la Terra riceve dal Sole, e file di lampade rosse e blu integrano la luce che manca. Cristoforo Zanardi, il più anziano dei coltivatori, organizza i bancali con cordini colorati tesi fra paletti: un cordino rosso delimita le piante che hanno bisogno di luce supplementare, un cordino blu quelle che ricevono acqua arricchita di sali. I due recinti si sovrappongono in un angolo della serra.
+Nelle Domus vitreae Verri quattro coltivatori producono una parte del cibo di {{colonia}}. La stella, di tipo K, dà a questa distanza circa la metà dell'energia che la Terra riceve dal Sole, e file di lampade rosse e blu integrano la luce che manca. Cristoforo Zanardi, il più anziano dei coltivatori, organizza i bancali con cordini colorati tesi fra paletti: un cordino rosso delimita le piante che hanno bisogno di luce supplementare, un cordino blu quelle che ricevono acqua arricchita di sali. I due recinti si sovrappongono in un angolo della serra.
 
 Matilde Ferrabosco porta lì la classe per una lezione sugli insiemi, e Cristoforo si presta volentieri. «Il recinto rosso è un insieme», dice Matilde, «e ogni pianta dentro il cordino ne è un elemento». Per un'ora la serra diventa un diagramma.
 

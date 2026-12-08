@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## Il registratore dei sedimenti {#registratore}
 
-L'Avamposto Mois sorge a 1,9 km dalla base di {{colonia}}, e i sei ricercatori che vi lavorano studiano l'erosione dei versanti, il trasporto dei sedimenti e la specie endemica Hexaponeella collina. Nel torrente che scende dalle colline Tiberio Sangalli ha installato una sonda che misura la torbidità dell'acqua, cioè quanto l'acqua diffonde la luce, dieci volte al secondo. La grandezza che interessa è un'altra: la concentrazione dei sedimenti sospesi, in grammi per litro. In laboratorio Tiberio ha tarato la sonda, e ha trovato che una buona relazione fra la lettura $T$ della sonda e la concentrazione $C$ è un polinomio di quarto grado:
+L'Excubitorium Mois sorge a 1,9 km dalla base di {{colonia}}, e i sei ricercatori che vi lavorano studiano l'erosione dei versanti, il trasporto dei sedimenti e la specie endemica Hexaponeella collina. Nel torrente che scende dalle colline Tiberio Sangalli ha installato una sonda che misura la torbidità dell'acqua, cioè quanto l'acqua diffonde la luce, dieci volte al secondo. La grandezza che interessa è un'altra: la concentrazione dei sedimenti sospesi, in grammi per litro. In laboratorio Tiberio ha tarato la sonda, e ha trovato che una buona relazione fra la lettura $T$ della sonda e la concentrazione $C$ è un polinomio di quarto grado:
 $$C(T)=0{,}002\,T^4-0{,}05\,T^3+0{,}4\,T^2+1{,}2\,T+0{,}5.$$
 Il registratore dell'avamposto è vecchio e lento, e deve convertire ogni lettura prima che arrivi la successiva. Ilde Vaccari, in visita con Graziella Ingrassia, chiede come faccia a starci dentro.
 

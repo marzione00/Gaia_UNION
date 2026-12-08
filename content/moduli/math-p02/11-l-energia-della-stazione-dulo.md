@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## La scena {#scena}
 
-La Stazione meteorologica Dulo vive di una batteria che ogni giorno può cedere al più 10 kWh. L'energia serve soprattutto a due cose: il riscaldatore che tiene in temperatura gli strumenti e la trasmissione dei dati verso la colonia {{colonia}}. Lamberto Lucchesini deve programmare la stazione per il prossimo inverno e ha portato i numeri nella sala della scuola, dove lo aspettano Romilda Ferracuti, Fosca Benvenuti e Agenore Mancinelli, che dalla miniera usa i dati della stazione per pianificare i turni all'aperto.
+La Statio tempestatum Dulo vive di una batteria che ogni giorno può cedere al più 10 kWh. L'energia serve soprattutto a due cose: il riscaldatore che tiene in temperatura gli strumenti e la trasmissione dei dati verso la colonia {{colonia}}. Lamberto Lucchesini deve programmare la stazione per il prossimo inverno e ha portato i numeri nella sala della scuola, dove lo aspettano Romilda Ferracuti, Fosca Benvenuti e Agenore Mancinelli, che dalla miniera usa i dati della stazione per pianificare i turni all'aperto.
 
 ## Il dialogo {#dialogo}
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Le tracce di una spedizione {#campo}
 
-Sedici anni fa nove persone vissero per alcuni mesi in un campo di moduli, a qualche distanza dal luogo dove oggi sorge la colonia {{colonia}}. Misurarono il suolo, l'acqua e la radiazione, e scelsero il sito della colonia. Del campo sopravvivono soltanto gli scafi dei moduli, deformati e sepolti a metà dalla polvere. Smeralda Ricciotti porta la classe al Campo della prima spedizione e propone un paragone: anche le idee hanno avuto le loro prime spedizioni, e di alcune restano soltanto poche tracce scritte. Dalila Giacomazzi annota le date, e a ogni data chiede da quale documento provenga.
+Sedici anni fa nove persone vissero per alcuni mesi in un campo di moduli, a qualche distanza dal luogo dove oggi sorge la colonia {{colonia}}. Misurarono il suolo, l'acqua e la radiazione, e scelsero il sito della colonia. Del campo sopravvivono soltanto gli scafi dei moduli, deformati e sepolti a metà dalla polvere. Smeralda Ricciotti porta la classe al Castrum primae expeditionis e propone un paragone: anche le idee hanno avuto le loro prime spedizioni, e di alcune restano soltanto poche tracce scritte. Dalila Giacomazzi annota le date, e a ogni data chiede da quale documento provenga.
 
 ## Una catena di divisioni {#euclide}
 
@@ -27,7 +27,7 @@ Dalila riconosce i selettori della decifratura RSA attraverso due resti: ciascun
 
 Il 18 ottobre 1640 Pierre de Fermat scrisse all'amico Bernard Frénicle de Bessy una lettera con un'affermazione sui numeri primi, equivalente a quella che oggi si chiama piccolo teorema di Fermat. Come accadeva spesso, Fermat non mandò la dimostrazione. La prima dimostrazione pubblicata fu di Leonhard Euler, nel 1736, anche se una prova quasi uguale si trova in un manoscritto inedito di Gottfried Wilhelm Leibniz, di qualche decennio prima. Nel 1763 Euler estese il risultato ai moduli composti, con il teorema che porta il suo nome.
 
-Fu Carl Friedrich Gauss a dare a queste idee una forma sistematica, nelle Disquisitiones arithmeticae del 1801. Vi definì la congruenza fra due numeri rispetto a un modulo e introdusse il simbolo $\equiv$, scelto, come spiegò in una nota, per la grande analogia fra uguaglianza e congruenza. Nella stessa opera compare anche la lettera $\varphi$ per il numero dei numeri minori di un modulo e primi con esso, la funzione che oggi porta il nome di Euler. Smeralda osserva che un simbolo ben scelto permette di trattare le congruenze quasi come equazioni, e Dalila aggiunge che proprio quel «quasi» ha prodotto gli errori del registro dell'Avamposto Toar.
+Fu Carl Friedrich Gauss a dare a queste idee una forma sistematica, nelle Disquisitiones arithmeticae del 1801. Vi definì la congruenza fra due numeri rispetto a un modulo e introdusse il simbolo $\equiv$, scelto, come spiegò in una nota, per la grande analogia fra uguaglianza e congruenza. Nella stessa opera compare anche la lettera $\varphi$ per il numero dei numeri minori di un modulo e primi con esso, la funzione che oggi porta il nome di Euler. Smeralda osserva che un simbolo ben scelto permette di trattare le congruenze quasi come equazioni, e Dalila aggiunge che proprio quel «quasi» ha prodotto gli errori del registro dell'Excubitorium Toar.
 
 ## La radice di un numero negativo {#bombelli}
 
@@ -35,7 +35,7 @@ Le radici quadrate dei numeri negativi comparvero nel Cinquecento, nelle formule
 
 Per più di due secoli questi numeri restarono strumenti di calcolo senza un'immagine. Il norvegese Caspar Wessel presentò nel 1797 una memoria, pubblicata nel 1799, in cui i numeri complessi diventavano segmenti orientati del piano, con il prodotto che compone le rotazioni. La memoria passò quasi inosservata, e la stessa idea fu proposta di nuovo da Jean-Robert Argand in un opuscolo del 1806 e poi da Gauss nel 1831.
 
-Fra le due tappe si colloca Leonhard Euler. Nell'Introductio in analysin infinitorum del 1748 pubblicò la relazione fra l'esponenziale, il coseno e il seno che oggi porta il suo nome, e con essa i numeri complessi entrarono stabilmente nei calcoli dell'analisi, ancora prima di avere un'immagine geometrica. Dalila nota che l'ordine storico è l'inverso di quello seguito in classe all'Osservatorio Mopa, dove le rotazioni del piano erano venute prima e la formula dopo.
+Fra le due tappe si colloca Leonhard Euler. Nell'Introductio in analysin infinitorum del 1748 pubblicò la relazione fra l'esponenziale, il coseno e il seno che oggi porta il suo nome, e con essa i numeri complessi entrarono stabilmente nei calcoli dell'analisi, ancora prima di avere un'immagine geometrica. Dalila nota che l'ordine storico è l'inverso di quello seguito in classe all'Observatorium Mopa, dove le rotazioni del piano erano venute prima e la formula dopo.
 
 ## Chiavi pubbliche e codici polinomiali {#novecento}
 

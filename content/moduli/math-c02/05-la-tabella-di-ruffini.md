@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Algebra», paragrafo �
 ---
 ## Il cervello del faro {#faro}
 
-Il Faro Solpa guidava le navi della prima spedizione verso il luogo dove oggi sorge {{colonia}}. È crollato ventiquattro anni fa, quando la colonia ha acceso il proprio faro, e nessuno lo ha più riparato; i suoi impulsi radio raggiungevano la base, a seicento metri, in due microsecondi. Ermanno Castelvetro e Lucilla Arcangeli vi recuperano la scheda di controllo, che contiene un oscillatore al quarzo. La frequenza di un cristallo di quarzo tagliato nel modo usato per gli oscillatori cambia leggermente con la temperatura, secondo una curva che i costruttori descrivono con un polinomio di terzo grado. Il piccolo processore del faro calcolava quel polinomio più volte al secondo per correggere la frequenza, e doveva farlo con pochissime operazioni.
+Il Pharus Solpa guidava le navi della prima spedizione verso il luogo dove oggi sorge {{colonia}}. È crollato ventiquattro anni fa, quando la colonia ha acceso il proprio faro, e nessuno lo ha più riparato; i suoi impulsi radio raggiungevano la base, a seicento metri, in due microsecondi. Ermanno Castelvetro e Lucilla Arcangeli vi recuperano la scheda di controllo, che contiene un oscillatore al quarzo. La frequenza di un cristallo di quarzo tagliato nel modo usato per gli oscillatori cambia leggermente con la temperatura, secondo una curva che i costruttori descrivono con un polinomio di terzo grado. Il piccolo processore del faro calcolava quel polinomio più volte al secondo per correggere la frequenza, e doveva farlo con pochissime operazioni.
 
 Ermanno propone a Lucilla di rifare a mano il lavoro del processore, con un metodo che porta il nome di un matematico modenese.
 

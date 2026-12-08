@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## Anelli di colore {#anelli}
 
-La Sorgente Tonsa è una pozza d'acqua calda larga una trentina di metri, in una conca di depositi minerali. L'aria densa del pianeta alza il punto di ebollizione dell'acqua ben oltre i cento gradi, e al centro della pozza l'acqua è vicina a bollire; verso il bordo si raffredda, fino alla temperatura dell'aria. Lungo questo cammino di temperature, tappeti di microrganismi diversi formano anelli di colore, ciascuno abitato da organismi adatti a un intervallo di temperatura. Il centro, troppo caldo per qualunque organismo che usa la luce, resta azzurro.
+La Scaturigo Tonsa è una pozza d'acqua calda larga una trentina di metri, in una conca di depositi minerali. L'aria densa del pianeta alza il punto di ebollizione dell'acqua ben oltre i cento gradi, e al centro della pozza l'acqua è vicina a bollire; verso il bordo si raffredda, fino alla temperatura dell'aria. Lungo questo cammino di temperature, tappeti di microrganismi diversi formano anelli di colore, ciascuno abitato da organismi adatti a un intervallo di temperatura. Il centro, troppo caldo per qualunque organismo che usa la luce, resta azzurro.
 
 Adelmo Sabbatini preleva campioni dagli anelli per l'avamposto della colonia {{colonia}}. Vuole capire come le molecole di questi organismi resistano al calore. Fra le molecole che studia ci sono gli RNA, catene di basi che si ripiegano su sé stesse, e Taoni gli chiede in quanti modi una catena possa ripiegarsi.
 

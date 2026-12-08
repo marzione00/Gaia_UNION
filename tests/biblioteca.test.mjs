@@ -111,7 +111,7 @@ test('segnali: una colonna per ogni luogo dei moduli della zona, nessuna alla ba
     assert.equal(sig.reduce((a, g) => a + g.modules.length, 0), 18);
     const base = sig.find(g => g.type === 'base'); assert.ok(base && base.modules.length >= 1);
     for (const g of sig) { assert.ok(Number.isFinite(g.x + g.y + g.z)); assert.deepEqual(placePoint(s, g.type, g.index).map(Math.round), [g.x, g.y, g.z].map(Math.round)); }
-    const riis = sig.find(g => g.modules.some(m => m.id === 'm02')); assert.equal(riis.done, true); assert.equal(riis.name, 'Faro Riis');
+    const riis = sig.find(g => g.modules.some(m => m.id === 'm02')); assert.equal(riis.done, true); assert.equal(riis.name, 'Pharus Riis');
     const fresh0 = signalInstances(sig, false), done = signalInstances(sig, true), sparks = sparkInstances(sig, 10);
     assert.equal(fresh0.count + done.count, sig.length - 1);
     assert.equal(done.count, 1); assert.equal(fresh0.data[3], SIGNAL_HEIGHT.nuovo); assert.deepEqual([...fresh0.data.slice(4, 7)], [0, 1, 0]);

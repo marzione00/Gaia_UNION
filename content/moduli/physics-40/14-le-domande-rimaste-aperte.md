@@ -18,7 +18,7 @@ c-rr: ra/rl
 ---
 ## Un avamposto costruito per il mare ordinario {#avamposto}
 
-L'Avamposto Paora fu abbandonato undici anni fa. Una mareggiata allagò i piani bassi, e la salsedine corrose gli impianti; gli strumenti sono rimasti dove erano, sotto la polvere dell'altopiano vulcanico. Teodolinda Sanseverino vi accompagna Prospero Zanotelli, Mirko Bellotti e Kesaru. L'avamposto, spiega, era stato progettato per le maree e le tempeste registrate negli anni precedenti, e per quelle funzionava. La mareggiata uscì dall'intervallo dei dati, e l'edificio cedette proprio dove nessuno aveva guardato.
+L'Excubitorium Paora fu abbandonato undici anni fa. Una mareggiata allagò i piani bassi, e la salsedine corrose gli impianti; gli strumenti sono rimasti dove erano, sotto la polvere dell'altopiano vulcanico. Teodolinda Sanseverino vi accompagna Prospero Zanotelli, Mirko Bellotti e Kesaru. L'avamposto, spiega, era stato progettato per le maree e le tempeste registrate negli anni precedenti, e per quelle funzionava. La mareggiata uscì dall'intervallo dei dati, e l'edificio cedette proprio dove nessuno aveva guardato.
 
 Le teorie fisiche hanno lo stesso carattere. Il modello standard delle particelle prevede con precisione straordinaria gli esiti di miliardi di urti negli acceleratori, e il modello cosmologico riproduce le fluttuazioni della radiazione di fondo e la disposizione delle galassie. Eppure entrambi lasciano aperte domande precise, e conoscerle è parte della fisica quanto conoscere le risposte.
 

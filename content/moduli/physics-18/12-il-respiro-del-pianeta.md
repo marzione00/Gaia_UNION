@@ -33,7 +33,7 @@ c-co2p: 100*co2
 ---
 ## Il registratore del faro {#faro}
 
-Il Faro Neel è una torre di metallo sulla punta di un promontorio, costruita dalla prima spedizione per guidare le navette verso la costa e abbandonata quando la colonia installò i radiofari. Alla base della torre la spedizione aveva lasciato un piccolo registratore meteorologico, alimentato da un pannello solare, che ha continuato a misurare la pressione dell'aria ogni ora per anni. Mateo Iturriaga ne ha recuperato la memoria e ne ha estratto le medie giornaliere di tre anni del pianeta.
+Il Pharus Neel è una torre di metallo sulla punta di un promontorio, costruita dalla prima spedizione per guidare le navette verso la costa e abbandonata quando la colonia installò i radiofari. Alla base della torre la spedizione aveva lasciato un piccolo registratore meteorologico, alimentato da un pannello solare, che ha continuato a misurare la pressione dell'aria ogni ora per anni. Mateo Iturriaga ne ha recuperato la memoria e ne ha estratto le medie giornaliere di tre anni del pianeta.
 
 Un anno del pianeta dura {{year|0}} giorni terrestri, circa {{sol|0}} giorni locali. Mateo ha mediato i tre anni, giorno per giorno, e ha ottenuto la curva tipica di un anno. La tabella ne riporta un valore ogni quattro giorni terrestri.
 
@@ -76,7 +76,7 @@ $$M_\text{atm} = \frac{pA}{g} \approx {{Ma|2}} \times 10^{17}\ \text{kg}.$$
 
 Una variazione di pressione del 17 per cento, circa {{dpp|0}} pascal, corrisponde a una massa di $\Delta p\,A/g \approx {{dm|1}} \times 10^{16}$ kg d'anidride carbonica, circa un sesto dell'atmosfera, che ogni anno passa dall'aria alla calotta e ritorna.
 
-Distribuita su tutto il pianeta, quella massa sarebbe di circa {{sg|0}} chilogrammi per metro quadrato. Se si concentra su una calotta che copre un decimo della superficie, con una densità del ghiaccio d'anidride carbonica di circa 1600 kg/m³, la calotta ha uno spessore medio di circa {{th|2}} metri. È lo spessore della lastra che, in primavera, i getti dei Ragni di Fenter spaccano.
+Distribuita su tutto il pianeta, quella massa sarebbe di circa {{sg|0}} chilogrammi per metro quadrato. Se si concentra su una calotta che copre un decimo della superficie, con una densità del ghiaccio d'anidride carbonica di circa 1600 kg/m³, la calotta ha uno spessore medio di circa {{th|2}} metri. È lo spessore della lastra che, in primavera, i getti degli Aranei Fenter spaccano.
 
 ## Il confronto con Marte {#marte}
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## I dati {#dati}
 
-Una parte dei problemi è ambientata nella colonia {{colonia}} e nei luoghi vicini. Alle Stromatoliti di Ulcor le cupole sono 28. Il contatore dei carichi della Miniera Ismo ha un registro di otto cifre binarie. Le schede, le monete e le scacchiere dei problemi sono inventate per gli esercizi, così come i risultati delle votazioni.
+Una parte dei problemi è ambientata nella colonia {{colonia}} e nei luoghi vicini. Alle Crustae Ulcor le cupole sono 28. Il contatore dei carichi della Fodina Ismo ha un registro di otto cifre binarie. Le schede, le monete e le scacchiere dei problemi sono inventate per gli esercizi, così come i risultati delle votazioni.
 
 ## Come verificare un risultato {#verifica}
 
@@ -38,7 +38,7 @@ $2^6-1=63$ mosse. Il disco più piccolo si muove $2^5=32$ volte, una mossa sì e
 :::
 
 ::: esercizio Le cupole delle stromatoliti [base]
-Taoni pensa a una delle 28 cupole delle Stromatoliti di Ulcor. Quante domande con risposta sì o no servono, nel caso peggiore, per individuarla?
+Taoni pensa a una delle 28 cupole delle Crustae Ulcor. Quante domande con risposta sì o no servono, nel caso peggiore, per individuarla?
 >>> soluzione
 $2^4=16<28\le32=2^5$: servono 5 domande.
 :::

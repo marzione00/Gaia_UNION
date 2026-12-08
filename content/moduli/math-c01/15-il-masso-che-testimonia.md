@@ -13,7 +13,7 @@ c-wt: 535*9.80665
 ---
 ## Un masso in bilico {#masso}
 
-Il Masso di Tonbe pesa circa 535 tonnellate. Un ghiacciaio lo trasportò fin qui e, ritirandosi, lo lasciò appoggiato su una roccia più piccola, in un equilibrio che sembra precario. Con la gravità del pianeta il suo peso vale circa {{wk|0}} kN, contro i {{wt|0}} kN che avrebbe sulla Terra; la condizione di equilibrio però è indipendente dal peso: il masso resta in piedi finché la verticale del suo baricentro cade dentro l'appoggio. Tobia Venturelli vi porta Dario Pescarolo per mostrargli che un sasso può testimoniare in tribunale, se si sa ragionare.
+Il Saxum Tonbe pesa circa 535 tonnellate. Un ghiacciaio lo trasportò fin qui e, ritirandosi, lo lasciò appoggiato su una roccia più piccola, in un equilibrio che sembra precario. Con la gravità del pianeta il suo peso vale circa {{wk|0}} kN, contro i {{wt|0}} kN che avrebbe sulla Terra; la condizione di equilibrio però è indipendente dal peso: il masso resta in piedi finché la verticale del suo baricentro cade dentro l'appoggio. Tobia Venturelli vi porta Dario Pescarolo per mostrargli che un sasso può testimoniare in tribunale, se si sa ragionare.
 
 Il ragionamento è questo. Un terremoto con accelerazioni del suolo pari a una frazione apprezzabile della gravità farebbe cadere il masso. Il masso è in piedi. Dunque, da quando il ghiacciaio lo ha lasciato, nessun terremoto così forte ha scosso questa valle.
 

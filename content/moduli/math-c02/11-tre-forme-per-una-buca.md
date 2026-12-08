@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Algebra», paragrafi �
 ---
 ## La scena {#scena}
 
-Il Relitto Dumar è ciò che resta di una nave scientifica precipitata tredici anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Con un'aria di {{pBar|2}} bar l'atmosfera frenò molto la caduta, e lo scafo arrivò al suolo spezzato in due ma riconoscibile; recuperarlo richiederebbe di riportarlo oltre la velocità di fuga del pianeta, {{vesc|1}} km/s. Accanto ai due tronconi l'impatto ha scavato una buca allungata. Ermanno Castelvetro ne ha misurato il profilo lungo l'asse con un'asta e un livello, e ha trovato che, prendendo l'origine a un estremo e misurando in metri, la quota del fondo rispetto al terreno circostante è descritta bene da
+Il Naufragium Dumar è ciò che resta di una nave scientifica precipitata tredici anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Con un'aria di {{pBar|2}} bar l'atmosfera frenò molto la caduta, e lo scafo arrivò al suolo spezzato in due ma riconoscibile; recuperarlo richiederebbe di riportarlo oltre la velocità di fuga del pianeta, {{vesc|1}} km/s. Accanto ai due tronconi l'impatto ha scavato una buca allungata. Ermanno Castelvetro ne ha misurato il profilo lungo l'asse con un'asta e un livello, e ha trovato che, prendendo l'origine a un estremo e misurando in metri, la quota del fondo rispetto al terreno circostante è descritta bene da
 $$h(x)=x^2-6x+5$$
 nel tratto in cui la buca esiste. Ludovica Braghieri e Lucilla Arcangeli lo raggiungono con il quaderno.
 

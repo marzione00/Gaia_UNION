@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Tre persone e molte misure {#campo}
 
-Ventotto anni fa tre persone vissero per alcuni mesi nei moduli del Campo della prima spedizione, di cui oggi restano gli scafi piegati e coperti di polvere. Dovevano scegliere il luogo della colonia {{colonia}}, e per farlo raccolsero misure di ogni tipo: la composizione del suolo, la quantità d'acqua nel ghiaccio, la radiazione che arriva al suolo attraverso un'aria quasi assente. Lamberto Lucchesini ha ritrovato le loro tabelle, con colonne di numeri di grandezze diverse, e le porta alla classe. Romilda Ferracuti le usa come pretesto per raccontare come la matematica abbia imparato a lavorare con molte grandezze insieme.
+Ventotto anni fa tre persone vissero per alcuni mesi nei moduli del Castrum primae expeditionis, di cui oggi restano gli scafi piegati e coperti di polvere. Dovevano scegliere il luogo della colonia {{colonia}}, e per farlo raccolsero misure di ogni tipo: la composizione del suolo, la quantità d'acqua nel ghiaccio, la radiazione che arriva al suolo attraverso un'aria quasi assente. Lamberto Lucchesini ha ritrovato le loro tabelle, con colonne di numeri di grandezze diverse, e le porta alla classe. Romilda Ferracuti le usa come pretesto per raccontare come la matematica abbia imparato a lavorare con molte grandezze insieme.
 
 ## Le bacchette dei Nove capitoli {#fangcheng}
 

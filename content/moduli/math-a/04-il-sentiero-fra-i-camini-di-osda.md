@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## I camini e il torrente {#camini}
 
-I Camini di Osda sono dodici pinnacoli di roccia tenera, alti fino a 21 m, ciascuno protetto da un cappello di roccia più dura. Dove il cappello resiste la colonna resta in piedi; dove è caduto, la colonna si è consumata ed è diventata un cono di detriti. Con la temperatura media di questo pianeta, l'acqua che gela nelle fessure le allarga ogni inverno. Fra i camini scorre un torrente tortuoso, e un sentiero segnato dai ricercatori dell'avamposto lo incontra più volte.
+Gli Obelisci Osda sono dodici pinnacoli di roccia tenera, alti fino a 21 m, ciascuno protetto da un cappello di roccia più dura. Dove il cappello resiste la colonna resta in piedi; dove è caduto, la colonna si è consumata ed è diventata un cono di detriti. Con la temperatura media di questo pianeta, l'acqua che gela nelle fessure le allarga ogni inverno. Fra i camini scorre un torrente tortuoso, e un sentiero segnato dai ricercatori dell'avamposto lo incontra più volte.
 
 Graziella Ingrassia porta qui la classe di {{colonia}} per un motivo preciso. Ilde Vaccari, alla lezione sul fondale del porto, ha capito la regola della molteplicità e fatica a ricordarla: quando il grafico attraversa l'asse e quando lo tocca soltanto? Graziella propone di legarla a qualcosa che si possa percorrere a piedi.
 

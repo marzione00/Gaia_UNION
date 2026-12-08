@@ -1,6 +1,6 @@
 ---
 id: m12
-titolo: Gli ultimi anni della Miniera Rine
+titolo: Gli ultimi anni della Fodina Rine
 sottotitolo: Otto anni di produzione di una miniera di ghiaccio ormai chiusa; un modello lineare e uno di secondo grado, ciascuno con la sua disequazione, dicono fino a quando l'estrazione ha coperto i costi, e la richiesta di un anno intero trasforma un intervallo in un numero
 tipo: dati
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Disequazioni», paragr
 ---
 ## La miniera chiusa {#miniera}
 
-La Miniera Rine è stata abbandonata trentadue anni fa, quando il filone di ghiaccio d'acqua si è esaurito. Portare il ghiaccio in orbita richiedeva di raggiungere la velocità di fuga del pianeta, {{vesc|1}} km/s, e la miniera vendeva soltanto alla colonia; quando la produzione calò, il costo superò il valore del carico. Nel piazzale sono rimasti serbatoi vuoti, container impilati e scavatrici spente da tre decenni.
+La Fodina Rine è stata abbandonata trentadue anni fa, quando il filone di ghiaccio d'acqua si è esaurito. Portare il ghiaccio in orbita richiedeva di raggiungere la velocità di fuga del pianeta, {{vesc|1}} km/s, e la miniera vendeva soltanto alla colonia; quando la produzione calò, il costo superò il valore del carico. Nel piazzale sono rimasti serbatoi vuoti, container impilati e scavatrici spente da tre decenni.
 
 Fiammetta Folengo ha ritrovato nell'archivio di {{colonia}} il registro della produzione degli ultimi otto anni di attività, e lo porta a Galeazzo Malaspina per un esercizio. La miniera copriva i costi se estraeva almeno 280 tonnellate di ghiaccio all'anno, tra stipendi, energia e manutenzione dei rover. Galeazzo deve capire fino a quale anno la miniera è rimasta in pareggio, e se la chiusura era prevedibile.
 
@@ -55,9 +55,9 @@ Galeazzo osserva anche che la scelta della soglia di pareggio è a sua volta una
 
 ## Quanto anticipo serviva {#anticipo}
 
-Fiammetta aggiunge un dato che rende il problema più interessante. Aprire una nuova miniera, con le gallerie, le gru e le piste, richiedeva circa due anni di lavori. Per evitare un periodo senza ghiaccio, il consiglio avrebbe dovuto avviare i lavori almeno due anni prima che la Miniera Rine scendesse sotto la soglia. Con il modello lineare la soglia si attraversa a $n\approx8{,}64$, quindi i lavori andavano avviati entro $n\le8{,}64-2=6{,}64$, cioè entro la fine dell'anno 6.
+Fiammetta aggiunge un dato che rende il problema più interessante. Aprire una nuova miniera, con le gallerie, le gru e le piste, richiedeva circa due anni di lavori. Per evitare un periodo senza ghiaccio, il consiglio avrebbe dovuto avviare i lavori almeno due anni prima che la Fodina Rine scendesse sotto la soglia. Con il modello lineare la soglia si attraversa a $n\approx8{,}64$, quindi i lavori andavano avviati entro $n\le8{,}64-2=6{,}64$, cioè entro la fine dell'anno 6.
 
-Galeazzo nota che nell'anno 6 la produzione era ancora 370 tonnellate, ben sopra la soglia di 280: un consiglio che guardasse soltanto il dato dell'anno avrebbe pensato che non ci fosse fretta. La decisione giusta richiedeva di guardare la tendenza e di risolvere una disequazione sul futuro. Fiammetta conferma che la nuova miniera, la Miniera Dune, fu aperta con un anno di ritardo, e che per qualche mese la colonia dovette razionare l'acqua.
+Galeazzo nota che nell'anno 6 la produzione era ancora 370 tonnellate, ben sopra la soglia di 280: un consiglio che guardasse soltanto il dato dell'anno avrebbe pensato che non ci fosse fretta. La decisione giusta richiedeva di guardare la tendenza e di risolvere una disequazione sul futuro. Fiammetta conferma che la nuova miniera, la Fodina Dune, fu aperta con un anno di ritardo, e che per qualche mese la colonia dovette razionare l'acqua.
 
 ## Che cosa dicono i dati {#bilancio}
 

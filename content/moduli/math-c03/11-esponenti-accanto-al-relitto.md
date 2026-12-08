@@ -16,7 +16,7 @@ c-v2k: sqrt(2*g*2000)
 ---
 ## La scena {#scena}
 
-Il Relitto Vaora è un rimorchiatore minerario della stessa classe di quelli che servono ancora il sistema. È precipitato quattordici anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Con un'aria di {{pBar|3}} bar l'atmosfera frena pochissimo, la discesa dipendeva tutta dai motori, e allo schianto lo scafo si è spezzato in due. Le due metà giacciono a qualche decina di metri l'una dall'altra.
+Il Naufragium Vaora è un rimorchiatore minerario della stessa classe di quelli che servono ancora il sistema. È precipitato quattordici anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Con un'aria di {{pBar|3}} bar l'atmosfera frena pochissimo, la discesa dipendeva tutta dai motori, e allo schianto lo scafo si è spezzato in due. Le due metà giacciono a qualche decina di metri l'una dall'altra.
 
 Tiziano Ravizza sta misurando la distanza fra i due tronconi per la carta dei siti. Elena Castagnola e Nora Buscaglia lo raggiungono, e Nora legge ad alta voce il cartello della colonia: recuperare lo scafo richiederebbe di portarlo oltre la velocità di fuga del pianeta, {{vesc|1}} km/s.
 

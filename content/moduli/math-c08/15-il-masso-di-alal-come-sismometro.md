@@ -13,7 +13,7 @@ c-ac: 0.25*g
 ---
 ## Il masso in bilico {#masso}
 
-Il Masso di Alal pesa circa 384 tonnellate e sta in equilibrio su un piedistallo di roccia, che il vento carico di sabbia ha consumato più in basso, dove i granelli rimbalzano più spesso. Con la gravità del pianeta il suo peso è di circa {{W|0}} kilonewton. Il masso resta in equilibrio finché la verticale che passa per il suo baricentro cade dentro la superficie d'appoggio, e questa condizione è la stessa con qualunque gravità: la gravità decide quanto pesa il masso, e lascia invariato il punto in cui cadrebbe.
+Il Saxum Alal pesa circa 384 tonnellate e sta in equilibrio su un piedistallo di roccia, che il vento carico di sabbia ha consumato più in basso, dove i granelli rimbalzano più spesso. Con la gravità del pianeta il suo peso è di circa {{W|0}} kilonewton. Il masso resta in equilibrio finché la verticale che passa per il suo baricentro cade dentro la superficie d'appoggio, e questa condizione è la stessa con qualunque gravità: la gravità decide quanto pesa il masso, e lascia invariato il punto in cui cadrebbe.
 
 Ruggero Tassinari racconta a Benedetta Marangoni e alla classe che sulla Terra i geologi usano le rocce in bilico come sismometri naturali. Un terremoto abbastanza forte le avrebbe fatte cadere; se sono ancora in piedi da migliaia di anni, nessun terremoto di quella forza le ha raggiunte. Per trasformare l'idea in un numero serve una funzione.
 
@@ -52,12 +52,12 @@ La soglia efficace è una funzione delle quattro distanze, il loro minimo diviso
 
 ## Che cosa resta {#bilancio}
 
-La condizione di equilibrio di un masso in bilico è un confronto fra due momenti, e la soglia di accelerazione che lo farebbe cadere è il rapporto $b/h$, indipendente dalla massa e dalla gravità come frazione di $g$. La soglia cresce con la larghezza dell'appoggio e decresce con l'altezza del baricentro, come una funzione lineare e un ramo del reciproco. Con un appoggio irregolare la soglia efficace è la più piccola fra quelle delle varie direzioni. Letta al contrario, la soglia di un masso ancora in piedi limita i terremoti passati; composta con l'erosione, prevede quando il masso diventerà fragile. Ruggero aggiunge il Masso di Alal alla mappa dei sismometri naturali della regione.
+La condizione di equilibrio di un masso in bilico è un confronto fra due momenti, e la soglia di accelerazione che lo farebbe cadere è il rapporto $b/h$, indipendente dalla massa e dalla gravità come frazione di $g$. La soglia cresce con la larghezza dell'appoggio e decresce con l'altezza del baricentro, come una funzione lineare e un ramo del reciproco. Con un appoggio irregolare la soglia efficace è la più piccola fra quelle delle varie direzioni. Letta al contrario, la soglia di un masso ancora in piedi limita i terremoti passati; composta con l'erosione, prevede quando il masso diventerà fragile. Ruggero aggiunge il Saxum Alal alla mappa dei sismometri naturali della regione.
 
 ## Domande di controllo {#controllo}
 
 ::: esercizio Un masso più alto [medio]
-Un masso ha il baricentro a 3 metri sopra l'appoggio e lo spigolo a 0,45 metri dalla verticale. Calcola la soglia e confrontala con quella del Masso di Alal.
+Un masso ha il baricentro a 3 metri sopra l'appoggio e lo spigolo a 0,45 metri dalla verticale. Calcola la soglia e confrontala con quella del Saxum Alal.
 >>> soluzione
 $\alpha=0{,}45/3=0{,}15$, più bassa di 0,25: il masso è più fragile, e cadrebbe con un'accelerazione pari al 15% di $g$.
 :::
@@ -69,7 +69,7 @@ Sul pianeta $0{,}15\cdot{{g|2}}\approx1{,}78$ m/s²; sulla Terra $0{,}15\cdot9{,
 :::
 
 ::: esercizio Il crollo spontaneo [medio]
-Con l'erosione ipotizzata, dopo quanti secoli la soglia del Masso di Alal scende a 0,2?
+Con l'erosione ipotizzata, dopo quanti secoli la soglia del Saxum Alal scende a 0,2?
 >>> soluzione
 $(0{,}6-0{,}002\,t)/2{,}4=0{,}2$ dà $0{,}6-0{,}002\,t=0{,}48$, quindi $t=60$ secoli.
 :::

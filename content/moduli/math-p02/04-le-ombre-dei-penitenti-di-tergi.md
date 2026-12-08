@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Lame inclinate verso la stella {#lame}
 
-Ai Penitenti di Tergi file di lame di neve e ghiaccio, alte fino a 4,7 m, corrono da est a ovest. Tutte pendono nella stessa direzione, verso il punto in cui la stella si trova a mezzogiorno, 39° sopra l'orizzonte verso nord. Nell'aria gelida e asciutta il ghiaccio sublima senza fondere, e la luce che rimbalza dentro gli avvallamenti li approfondisce più rapidamente di quanto consumi le punte. Romilda Ferracuti ha portato la classe della colonia {{colonia}} a mezzogiorno, quando le lame quasi non fanno ombra, e propone di usare le ombre per capire che cosa sia una proiezione.
+Ai Paenitentes Tergi file di lame di neve e ghiaccio, alte fino a 4,7 m, corrono da est a ovest. Tutte pendono nella stessa direzione, verso il punto in cui la stella si trova a mezzogiorno, 39° sopra l'orizzonte verso nord. Nell'aria gelida e asciutta il ghiaccio sublima senza fondere, e la luce che rimbalza dentro gli avvallamenti li approfondisce più rapidamente di quanto consumi le punte. Romilda Ferracuti ha portato la classe della colonia {{colonia}} a mezzogiorno, quando le lame quasi non fanno ombra, e propone di usare le ombre per capire che cosa sia una proiezione.
 
 ## L'ombra di un bastone {#ombra}
 

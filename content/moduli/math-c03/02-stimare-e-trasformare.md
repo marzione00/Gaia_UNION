@@ -17,7 +17,7 @@ c-pd: pa*365.25
 ---
 ## La terza legge sotto la cupola crollata {#osservatorio}
 
-L'Osservatorio Verpa fu costruito dalla prima spedizione e abbandonato quando {{colonia}} costruì il proprio. Da qui si misurarono l'anno del pianeta, circa {{year|0}} giorni terrestri, e la sua distanza dalla stella, circa {{a|2}} unità astronomiche, due grandezze che la terza legge di Keplero lega fra loro. La cupola è crollata e il telescopio è stato portato alla colonia; resta il basamento, con le coordinate incise. Elena Castagnola vi porta Nora Buscaglia e due compagni per una lezione sui radicali, perché la legge di Keplero, scritta nella forma giusta, contiene una radice cubica.
+L'Observatorium Verpa fu costruito dalla prima spedizione e abbandonato quando {{colonia}} costruì il proprio. Da qui si misurarono l'anno del pianeta, circa {{year|0}} giorni terrestri, e la sua distanza dalla stella, circa {{a|2}} unità astronomiche, due grandezze che la terza legge di Keplero lega fra loro. La cupola è crollata e il telescopio è stato portato alla colonia; resta il basamento, con le coordinate incise. Elena Castagnola vi porta Nora Buscaglia e due compagni per una lezione sui radicali, perché la legge di Keplero, scritta nella forma giusta, contiene una radice cubica.
 
 Johannes Kepler pubblicò la legge nel 1619: per i pianeti di uno stesso sistema, il cubo della distanza media dalla stella è proporzionale al quadrato del periodo. Misurando la distanza in unità astronomiche, il periodo in anni terrestri e la massa della stella in masse solari, si scrive $a^3=M\,P^2$. Per ricavare la distanza dal periodo bisogna estrarre una radice cubica:
 $$a=\sqrt[3]{M\,P^2}.$$

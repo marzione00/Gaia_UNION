@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Le analisi rimaste {#analisi}
 
-L'Avamposto Vali fu abbandonato quattordici anni fa, quando uno sciame di meteoroidi forò due dei suoi moduli. Con un'aria così sottile i piccoli corpi arrivano al suolo quasi senza rallentare, e riparare l'avamposto sarebbe costato più che costruirne uno nuovo. Gli strumenti sono rimasti al loro posto, coperti dalla polvere fine dei criovulcani. Lamberto Lucchesini ha recuperato il calcolatore principale e vi ha trovato le analisi che il personale aveva preparato negli ultimi mesi. Romilda Ferracuti ne ha scelte sei, ciascuna con un errore, e le propone alla classe della colonia {{colonia}}.
+L'Excubitorium Vali fu abbandonato quattordici anni fa, quando uno sciame di meteoroidi forò due dei suoi moduli. Con un'aria così sottile i piccoli corpi arrivano al suolo quasi senza rallentare, e riparare l'avamposto sarebbe costato più che costruirne uno nuovo. Gli strumenti sono rimasti al loro posto, coperti dalla polvere fine dei criovulcani. Lamberto Lucchesini ha recuperato il calcolatore principale e vi ha trovato le analisi che il personale aveva preparato negli ultimi mesi. Romilda Ferracuti ne ha scelte sei, ciascuna con un errore, e le propone alla classe della colonia {{colonia}}.
 
 ## Prima analisi: la stazione più vicina {#unita}
 

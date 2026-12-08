@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## La scena {#scena}
 
-L'Avamposto Riva sorge a 2,3 km dalla base di {{colonia}}, sul bordo della laguna. Undici ricercatori vi studiano la crescita degli atolli, il livello del mare e la specie endemica Pteriluria anularis. Il mareografo automatico si è guastato all'inizio della stagione, e per qualche settimana il livello è stato letto a mano su un'asta graduata fissata alla scogliera. Fiorenza Malatesta ha portato il quaderno delle letture nella sala comune, dove Leopoldo Cicognani e Ippolito Gualandi la aspettano per discuterne.
+L'Excubitorium Riva sorge a 2,3 km dalla base di {{colonia}}, sul bordo della laguna. Undici ricercatori vi studiano la crescita degli atolli, il livello del mare e la specie endemica Pteriluria anularis. Il mareografo automatico si è guastato all'inizio della stagione, e per qualche settimana il livello è stato letto a mano su un'asta graduata fissata alla scogliera. Fiorenza Malatesta ha portato il quaderno delle letture nella sala comune, dove Leopoldo Cicognani e Ippolito Gualandi la aspettano per discuterne.
 
 ## Il dialogo {#dialogo}
 

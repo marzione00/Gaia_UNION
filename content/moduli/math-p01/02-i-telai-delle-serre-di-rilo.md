@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## Telai da irrigidire {#telai}
 
-Le Serre di Rilo producono parte del cibo della colonia {{colonia}}, e ci lavorano cinque coltivatori. Il tetto è fatto di telai metallici esagonali che reggono pannelli trasparenti. Le tempeste che arrivano dal mare spingono contro il tetto un'aria circa dodici volte più densa di quella terrestre, e un telaio esagonale con i soli sei lati, imperniati agli angoli, si deforma: i suoi angoli possono cambiare senza che i lati si allunghino. Per renderlo rigido i coltivatori lo dividono in triangoli con aste diagonali, che vanno da un vertice all'altro senza incrociarsi. Un triangolo con i lati fissi ha anche gli angoli fissi, e un telaio diviso in triangoli non si deforma.
+Le Domus vitreae Rilo producono parte del cibo della colonia {{colonia}}, e ci lavorano cinque coltivatori. Il tetto è fatto di telai metallici esagonali che reggono pannelli trasparenti. Le tempeste che arrivano dal mare spingono contro il tetto un'aria circa dodici volte più densa di quella terrestre, e un telaio esagonale con i soli sei lati, imperniati agli angoli, si deforma: i suoi angoli possono cambiare senza che i lati si allunghino. Per renderlo rigido i coltivatori lo dividono in triangoli con aste diagonali, che vanno da un vertice all'altro senza incrociarsi. Un triangolo con i lati fissi ha anche gli angoli fissi, e un telaio diviso in triangoli non si deforma.
 
 Nazzareno Pagliarani, che progetta i telai di ricambio, chiede quante disposizioni diverse delle aste siano possibili, perché ognuna scarica il vento in modo diverso. Cesira Bellincioni porta la domanda in classe.
 

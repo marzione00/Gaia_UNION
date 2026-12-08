@@ -12,7 +12,7 @@ c-hl: 334/4.184
 ---
 ## La ghiacciaia {#ghiacciaia}
 
-Nel Campo della prima spedizione, fra i moduli smontati, resta in piedi una costruzione curiosa: un cilindro basso, interrato per metà, con le pareti spesse un metro di schiuma isolante e una porta doppia. Era la ghiacciaia della spedizione, dove i primi arrivati conservavano il ghiaccio prodotto di notte dai pannelli frigoriferi, per avere acqua fresca durante il giorno. Arjun Pillai vi porta Lukas Steiner, perché vuole ricostruirne una simile accanto alla cucina di {{colonia}}.
+Nel Castrum primae expeditionis, fra i moduli smontati, resta in piedi una costruzione curiosa: un cilindro basso, interrato per metà, con le pareti spesse un metro di schiuma isolante e una porta doppia. Era la ghiacciaia della spedizione, dove i primi arrivati conservavano il ghiaccio prodotto di notte dai pannelli frigoriferi, per avere acqua fresca durante il giorno. Arjun Pillai vi porta Lukas Steiner, perché vuole ricostruirne una simile accanto alla cucina di {{colonia}}.
 
 Dentro, su una mensola, c'è ancora un quaderno della spedizione, con una pagina di appunti su un medico scozzese del Settecento. I fondatori avevano preso l'idea della ghiacciaia da lui, e prima ancora dalle ghiacciaie che in Europa, per secoli, avevano conservato la neve dell'inverno fino all'estate.
 

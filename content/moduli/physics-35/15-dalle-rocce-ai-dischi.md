@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Equazioni di Maxwell e magnetismo della 
 ---
 ## Un archivio fra i cristalli {#archivio}
 
-I Cristalli di Zater sono un affioramento di grandi cristalli trasparenti, alcuni lunghi più di un metro, cresciuti in una cavità che l'erosione ha aperto sul fianco di una collina. Costanza Scalzi ci viene per i basalti che li circondano, ricchi di granuli di magnetite, e porta con sé Gioele Albertini. Mentre il trapano raffredda, Gioele le chiede dove finiscano le migliaia di misure del suo laboratorio. In un disco rigido, risponde Costanza, con una copia su nastro nell'archivio di {{colonia}}. Poi aggiunge che il disco e il basalto, a guardarli bene, fanno lo stesso lavoro.
+I Crystalli Zater sono un affioramento di grandi cristalli trasparenti, alcuni lunghi più di un metro, cresciuti in una cavità che l'erosione ha aperto sul fianco di una collina. Costanza Scalzi ci viene per i basalti che li circondano, ricchi di granuli di magnetite, e porta con sé Gioele Albertini. Mentre il trapano raffredda, Gioele le chiede dove finiscano le migliaia di misure del suo laboratorio. In un disco rigido, risponde Costanza, con una copia su nastro nell'archivio di {{colonia}}. Poi aggiunge che il disco e il basalto, a guardarli bene, fanno lo stesso lavoro.
 
 ## Bit magnetici {#bit}
 

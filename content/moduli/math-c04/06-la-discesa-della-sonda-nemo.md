@@ -1,6 +1,6 @@
 ---
 id: m06
-titolo: La discesa della Sonda Nemo
+titolo: La discesa della Bolis Nemo
 sottotitolo: Stima di Fermi della velocità con cui una sonda è scesa al suolo appesa al paracadute, ricavando la densità dell'aria da un'equazione lineare e la velocità da un'equazione di secondo grado pura, con le ipotesi dichiarate e l'incertezza che ne deriva
 tipo: stima
 livello: applica
@@ -17,7 +17,7 @@ c-tk: 1000/sqrt(2*50*g/((pPa*(co2*0.044+(1-co2)*0.028)/(8.314*T))*1.4*12.566))/6
 ---
 ## La sonda nella pianura {#sonda}
 
-La Sonda Nemo era stata lanciata da {{colonia}} per studiare l'atmosfera. Sei anni fa ha perso il contatto ed è scesa con il paracadute; durante la discesa ha misurato pressione e temperatura fino al suolo, dove ha registrato {{pBar|2}} bar e {{Tc|0}} gradi. Oggi giace in una pianura di cenere, con il paracadute ancora steso accanto. Arrigo Sacchetti e Livia Righini la raggiungono per recuperare la memoria degli strumenti, e Livia si chiede a che velocità la sonda abbia toccato il suolo.
+La Bolis Nemo era stata lanciata da {{colonia}} per studiare l'atmosfera. Sei anni fa ha perso il contatto ed è scesa con il paracadute; durante la discesa ha misurato pressione e temperatura fino al suolo, dove ha registrato {{pBar|2}} bar e {{Tc|0}} gradi. Oggi giace in una pianura di cenere, con il paracadute ancora steso accanto. Arrigo Sacchetti e Livia Righini la raggiungono per recuperare la memoria degli strumenti, e Livia si chiede a che velocità la sonda abbia toccato il suolo.
 
 Arrigo propone una stima alla Fermi. I dati esatti della sonda sono nell'archivio della colonia, ma prima di consultarli vuole vedere quanto si può capire con un modello semplice, ipotesi dichiarate e un paio di equazioni.
 

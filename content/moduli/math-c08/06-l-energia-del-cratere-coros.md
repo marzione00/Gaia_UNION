@@ -18,7 +18,7 @@ c-E2: 7800*3.14159265/6*pow(30/20,3)*vesc*vesc*1e6/2/4.184e12
 ---
 ## Un cratere giovane {#cratere}
 
-Il Cratere Coros è largo 61 metri e profondo 6, con il bordo ancora netto: l'erosione non ha avuto il tempo di arrotondarlo, e il cratere è recente. Sul bordo sono sparsi frammenti di ferro e nichel, resti del corpo che lo ha scavato. Tobia Ranuzzi chiede a Benedetta Marangoni quanta energia sia servita, e Benedetta propone di stimarla con una catena di funzioni, ciascuna semplice, in cui l'uscita di un anello diventa l'ingresso del successivo.
+Il Crater Coros è largo 61 metri e profondo 6, con il bordo ancora netto: l'erosione non ha avuto il tempo di arrotondarlo, e il cratere è recente. Sul bordo sono sparsi frammenti di ferro e nichel, resti del corpo che lo ha scavato. Tobia Ranuzzi chiede a Benedetta Marangoni quanta energia sia servita, e Benedetta propone di stimarla con una catena di funzioni, ciascuna semplice, in cui l'uscita di un anello diventa l'ingresso del successivo.
 
 ## Le ipotesi {#ipotesi}
 

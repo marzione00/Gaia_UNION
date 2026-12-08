@@ -13,7 +13,7 @@ c-pmax: 917*g*12.5/1000
 ---
 ## I seracchi di Gisil {#seracchi}
 
-I Seracchi di Gisil sono nove torri e blocchi di ghiaccio, alti fino a 12 metri, staccati dove il ghiacciaio scende su un gradino della roccia e si frattura. Il ghiaccio compatto e senza bolle è azzurro: l'acqua assorbe un poco la luce rossa, e attraverso qualche metro di ghiaccio resta soprattutto la luce blu. Con una temperatura media di {{Tc|0}} gradi il ghiaccio scorre lentamente sotto il proprio peso, come un fluido molto viscoso, e i seracchi crollano e si riformano.
+Gli Scopuli Gisil sono nove torri e blocchi di ghiaccio, alti fino a 12 metri, staccati dove il ghiacciaio scende su un gradino della roccia e si frattura. Il ghiaccio compatto e senza bolle è azzurro: l'acqua assorbe un poco la luce rossa, e attraverso qualche metro di ghiaccio resta soprattutto la luce blu. Con una temperatura media di {{Tc|0}} gradi il ghiaccio scorre lentamente sotto il proprio peso, come un fluido molto viscoso, e i seracchi crollano e si riformano.
 
 Vanni Brancaleoni deve stabilire per {{colonia}} una distanza di sicurezza dai seracchi, e porta con sé Galeazzo Malaspina. Galeazzo propone di scrivere una disequazione: un serracco crolla quando lo sforzo alla base supera la resistenza del ghiaccio. Vanni approva l'idea e gli mostra, uno dopo l'altro, i motivi per cui la disequazione da sola non basta.
 

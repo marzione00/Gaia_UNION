@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## Un catalogo con un numero per ogni stella {#catalogo}
 
-All'Osservatorio Vato la prima spedizione misurò l'anno del pianeta, {{year|0}} giorni terrestri, e la sua distanza dalla stella, poi lasciò la cupola quando la colonia {{colonia}} costruì il proprio osservatorio. Nell'archivio, che Nazzareno Pagliarani ha digitalizzato, resta il catalogo stellare della spedizione: ogni stella osservata ha ricevuto un numero, 1, 2, 3 e così via, nell'ordine in cui era stata misurata. Il catalogo si ferma a qualche migliaio di voci, ma la regola potrebbe continuare senza fine: a ogni nuova stella, il numero successivo.
+All'Observatorium Vato la prima spedizione misurò l'anno del pianeta, {{year|0}} giorni terrestri, e la sua distanza dalla stella, poi lasciò la cupola quando la colonia {{colonia}} costruì il proprio osservatorio. Nell'archivio, che Nazzareno Pagliarani ha digitalizzato, resta il catalogo stellare della spedizione: ogni stella osservata ha ricevuto un numero, 1, 2, 3 e così via, nell'ordine in cui era stata misurata. Il catalogo si ferma a qualche migliaio di voci, ma la regola potrebbe continuare senza fine: a ogni nuova stella, il numero successivo.
 
 Taoni chiede se un catalogo del genere potrebbe contenere, in linea di principio, ogni direzione del cielo, cioè ogni punto in cui un osservatore può puntare il telescopio. Cesira Bellincioni risponde che la domanda è più profonda di quanto sembri, e che per rispondere bisogna confrontare fra loro insiemi infiniti.
 

@@ -24,7 +24,7 @@ c-F7: (70000-pPa)*2/1000
 ---
 ## La galleria sigillata {#galleria}
 
-La Miniera Neten scava una vena di minerali metallici sotto la costa, a qualche chilometro da {{colonia}}. Il tratto in cui lavorano i minatori è una galleria rivestita e sigillata, lunga duecento metri, con una sezione di circa tre metri per tre; alle due estremità, camere stagne la separano dal resto della miniera, che resta alla pressione dell'aria del pianeta. Nella galleria i minatori lavorano senza tuta, nell'aria dei moduli.
+La Fodina Neten scava una vena di minerali metallici sotto la costa, a qualche chilometro da {{colonia}}. Il tratto in cui lavorano i minatori è una galleria rivestita e sigillata, lunga duecento metri, con una sezione di circa tre metri per tre; alle due estremità, camere stagne la separano dal resto della miniera, che resta alla pressione dell'aria del pianeta. Nella galleria i minatori lavorano senza tuta, nell'aria dei moduli.
 
 Defne Kaya deve preparare il piano di sicurezza per un turno di dieci minatori, e lo fa come fa sempre: contando le moli. Il metodo è una stima, con numeri arrotondati e ipotesi dichiarate, e il suo scopo è capire quale limite arriva per primo.
 

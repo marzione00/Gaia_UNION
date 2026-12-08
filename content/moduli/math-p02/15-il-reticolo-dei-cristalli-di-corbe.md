@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Prismi in una cavità aperta {#prismi}
 
-Ai Cristalli di Corbe l'erosione ha tagliato il fianco di una collina e ha esposto una cavità tappezzata di prismi di gesso, i più lunghi dei quali raggiungono i dieci metri. Sono cresciuti in un tempo lunghissimo, immersi in acqua ricca di solfato di calcio a temperatura quasi costante. Ora, all'aperto, nell'aria gelida e quasi assente, si consumano molto lentamente. Le loro facce sono piane, e ogni cristallo è più lungo in una direzione che nelle altre. Brunella Zanardelli spiega alla classe della colonia {{colonia}} che la forma esterna rivela un ordine interno: gli atomi del gesso sono disposti in un reticolo che si ripete identico in tre direzioni.
+Ai Crystalli Corbe l'erosione ha tagliato il fianco di una collina e ha esposto una cavità tappezzata di prismi di gesso, i più lunghi dei quali raggiungono i dieci metri. Sono cresciuti in un tempo lunghissimo, immersi in acqua ricca di solfato di calcio a temperatura quasi costante. Ora, all'aperto, nell'aria gelida e quasi assente, si consumano molto lentamente. Le loro facce sono piane, e ogni cristallo è più lungo in una direzione che nelle altre. Brunella Zanardelli spiega alla classe della colonia {{colonia}} che la forma esterna rivela un ordine interno: gli atomi del gesso sono disposti in un reticolo che si ripete identico in tre direzioni.
 
 ## Un reticolo di combinazioni intere {#reticolo}
 

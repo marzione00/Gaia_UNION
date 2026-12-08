@@ -12,7 +12,7 @@ c-fl: flux
 ---
 ## Le file delle serre {#file}
 
-Nelle Serre di Orara otto coltivatori producono cibo per {{colonia}}. La stella, una nana gialla, dà a questa distanza un flusso di energia pari a {{fl|2}} volte quello che la Terra riceve dal Sole, e lampade a luce rossa e blu integrano quella che manca. Le serre sono grandi membrane tese su un'intelaiatura leggera, e dentro le piante crescono in file ordinate.
+Nelle Domus vitreae Orara otto coltivatori producono cibo per {{colonia}}. La stella, una nana gialla, dà a questa distanza un flusso di energia pari a {{fl|2}} volte quello che la Terra riceve dal Sole, e lampade a luce rossa e blu integrano quella che manca. Le serre sono grandi membrane tese su un'intelaiatura leggera, e dentro le piante crescono in file ordinate.
 
 Isotta Vannucci, la coltivatrice responsabile, tiene un registro in cui ogni pianta ha un indirizzo: il numero della fila, contato dall'ingresso, e il numero del posto lungo la fila, contato dal corridoio di sinistra. Il pomodoro che le dà più problemi è in fila 7, posto 12. Ludmilla Ghislieri porta qui la classe per spiegare le coordinate, e Fulvio Gherardesca osserva che il registro di Isotta è già un piano cartesiano.
 

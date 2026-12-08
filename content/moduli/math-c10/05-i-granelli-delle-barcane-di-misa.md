@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## Le dune a mezzaluna {#dune}
 
-Le Barcane di Misa sono quattro dune a mezzaluna, alte da 3,1 a 6,9 metri, con le corna rivolte verso nord-ovest: il vento dominante soffia da sud-est. Le barcane si formano dove il vento soffia quasi sempre dalla stessa direzione e la sabbia è poca; il fianco esposto al vento è dolce, quello opposto ripido, vicino all'angolo di riposo della sabbia. Annunziata Varchi porta qui la classe per un laboratorio di statistica, con un microscopio portatile, un righello e il registro del vento della stazione più vicina a {{colonia}}.
+Le Arenae Misa sono quattro dune a mezzaluna, alte da 3,1 a 6,9 metri, con le corna rivolte verso nord-ovest: il vento dominante soffia da sud-est. Le barcane si formano dove il vento soffia quasi sempre dalla stessa direzione e la sabbia è poca; il fianco esposto al vento è dolce, quello opposto ripido, vicino all'angolo di riposo della sabbia. Annunziata Varchi porta qui la classe per un laboratorio di statistica, con un microscopio portatile, un righello e il registro del vento della stazione più vicina a {{colonia}}.
 
 ## Le misure {#misure}
 

@@ -15,7 +15,7 @@ c-fr2: 4*1.2*0.1+4*0.1^2
 ---
 ## Una calcolatrice guasta {#stazione}
 
-La Stazione meteorologica Paar lavora da sola su un isolotto a nord della laguna, e i tecnici di {{colonia}} la visitano una volta al mese. Registra una temperatura media al suolo di {{Tc|0}} °C e una pressione di {{pBar|2}} bar; l'effetto serra di un'atmosfera così densa alza la temperatura di circa {{gh|0}} gradi rispetto a quella di equilibrio radiativo, che sarebbe intorno a {{te|0}} °C. Questa volta Ermanno Castelvetro vi accompagna Lucilla Arcangeli, che deve scrivere una relazione per la scuola. Il compito è sostituire i pannelli solari danneggiati dall'ultima tempesta e rifare le cornici di protezione.
+La Statio tempestatum Paar lavora da sola su un isolotto a nord della laguna, e i tecnici di {{colonia}} la visitano una volta al mese. Registra una temperatura media al suolo di {{Tc|0}} °C e una pressione di {{pBar|2}} bar; l'effetto serra di un'atmosfera così densa alza la temperatura di circa {{gh|0}} gradi rispetto a quella di equilibrio radiativo, che sarebbe intorno a {{te|0}} °C. Questa volta Ermanno Castelvetro vi accompagna Lucilla Arcangeli, che deve scrivere una relazione per la scuola. Il compito è sostituire i pannelli solari danneggiati dall'ultima tempesta e rifare le cornici di protezione.
 
 La calcolatrice del kit di manutenzione ha preso acqua e non si accende. Ermanno resta tranquillo: per i conti della giornata bastano carta, matita e una proprietà che Lucilla conosce dalle elementari.
 

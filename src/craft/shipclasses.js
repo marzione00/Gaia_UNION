@@ -220,34 +220,34 @@ function sfere({ d, st, liv, sh }) {
 export const HULL_BUILDERS = { affusolato, cuneo, fuso, telaio, capsula, doppioScafo, treScafi, anello, disco, modulare, ala, sfere };
 /** Names of the hull families, with the agreement of the adjective, and how they change speed and hold. */
 export const HULLS = {
-    affusolato: { m: 'affusolato', f: 'affusolata', speed: 1.25, hold: .8, about: 'Scafo lungo e sottile con ali a freccia.' },
-    cuneo: { m: 'a cuneo', f: 'a cuneo', speed: 1.1, hold: .9, about: 'Scafo a cuneo, basso a prua e largo a poppa.' },
-    fuso: { m: 'a fuso', f: 'a fuso', speed: 1, hold: 1, about: 'Asse sottile con moduli a raggiera fra la prua e il blocco motori.' },
-    telaio: { m: 'a telaio', f: 'a telaio', speed: .85, hold: 1.3, about: 'Trave reticolare aperta con i carichi agganciati sopra, sotto e ai lati.' },
-    capsula: { m: 'a capsula', f: 'a capsula', speed: .9, hold: .9, about: 'Scafo corto e arrotondato.' },
-    doppioScafo: { m: 'a doppio scafo', f: 'a doppio scafo', speed: .95, hold: 1.2, about: 'Due scafi paralleli uniti da un ponte.' },
-    treScafi: { m: 'a tre scafi', f: 'a tre scafi', speed: 1, hold: 1.1, about: 'Scafo centrale con due scafi minori sui bracci.' },
-    anello: { m: 'ad anello', f: 'ad anello', speed: .9, hold: 1.1, about: 'Scafo sottile con un anello rotante a metà lunghezza.' },
-    disco: { m: 'a disco', f: 'a disco', speed: 1, hold: 1, about: 'Disco piatto con una prua sporgente.' },
-    modulare: { m: 'modulare', f: 'modulare', speed: .8, hold: 1.35, about: 'Blocchi squadrati in fila dietro la cabina.' },
-    ala: { m: 'ad ala', f: 'ad ala', speed: 1.2, hold: .85, about: 'Ala a delta larga attorno a uno scafo corto.' },
-    sfere: { m: 'a sfere', f: 'a sfere', speed: .9, hold: 1.2, about: 'Fila di sfere unite da tubi, con la cabina nella prima.' },
+    affusolato: { m: 'teres', f: 'teres', n: 'teres', speed: 1.25, hold: .8, about: 'Scafo lungo e sottile con ali a freccia.' },
+    cuneo: { m: 'cuneatus', f: 'cuneata', n: 'cuneatum', speed: 1.1, hold: .9, about: 'Scafo a cuneo, basso a prua e largo a poppa.' },
+    fuso: { m: 'fusiformis', f: 'fusiformis', n: 'fusiforme', speed: 1, hold: 1, about: 'Asse sottile con moduli a raggiera fra la prua e il blocco motori.' },
+    telaio: { m: 'trabeatus', f: 'trabeata', n: 'trabeatum', speed: .85, hold: 1.3, about: 'Trave reticolare aperta con i carichi agganciati sopra, sotto e ai lati.' },
+    capsula: { m: 'capsularis', f: 'capsularis', n: 'capsulare', speed: .9, hold: .9, about: 'Scafo corto e arrotondato.' },
+    doppioScafo: { m: 'duplex', f: 'duplex', n: 'duplex', speed: .95, hold: 1.2, about: 'Due scafi paralleli uniti da un ponte.' },
+    treScafi: { m: 'triplex', f: 'triplex', n: 'triplex', speed: 1, hold: 1.1, about: 'Scafo centrale con due scafi minori sui bracci.' },
+    anello: { m: 'anularis', f: 'anularis', n: 'anulare', speed: .9, hold: 1.1, about: 'Scafo sottile con un anello rotante a metà lunghezza.' },
+    disco: { m: 'orbicularis', f: 'orbicularis', n: 'orbiculare', speed: 1, hold: 1, about: 'Disco piatto con una prua sporgente.' },
+    modulare: { m: 'modularis', f: 'modularis', n: 'modulare', speed: .8, hold: 1.35, about: 'Blocchi squadrati in fila dietro la cabina.' },
+    ala: { m: 'alatus', f: 'alata', n: 'alatum', speed: 1.2, hold: .85, about: 'Ala a delta larga attorno a uno scafo corto.' },
+    sfere: { m: 'globosus', f: 'globosa', n: 'globosum', speed: .9, hold: 1.2, about: 'Fila di sfere unite da tubi, con la cabina nella prima.' },
 };
 export const HULL_KEYS = Object.keys(HULL_BUILDERS);
 /** Roles of the ship classes: hull proportions (length and width factors), module proportions, noun and
  * gender, modules, the classic class whose trade they follow, drawn radius in system units and length.
  * Mining ships carry only raw goods from rocks and ice. */
 export const SHIP_ROLES = {
-    cargo: { hull: [1.15, 1.1], scale: [1.15, 1.2, 1.1], dense: true, noun: 'Cargo', gender: 'm', modules: ['fila di container', 'blocco di container', 'stiva', 'pianale'], fleet: 'cargo', drawn: .1, length: 'circa 140 m', about: 'Trasporta in container minerale, parti, cibo e celle di energia.' },
+    cargo: { hull: [1.15, 1.1], scale: [1.15, 1.2, 1.1], dense: true, noun: 'Oneraria', gender: 'f', modules: ['fila di container', 'blocco di container', 'stiva', 'pianale'], fleet: 'cargo', drawn: .1, length: 'circa 140 m', about: 'Trasporta in container minerale, parti, cibo e celle di energia.' },
     cisterna: { hull: [1.1, 1.05], scale: [1.1, 1.15, 1.1], dense: true, noun: 'Cisterna', gender: 'f', modules: ['serbatoio lungo', 'sfere in fila', 'fascio di serbatoi', 'sfera di carico'], fleet: 'cisterna', drawn: .1, length: 'circa 130 m', about: 'Trasporta carburante nei serbatoi.' },
-    passeggeri: { hull: [1.05, 1.1], scale: [1, 1.1, 1], noun: 'Nave passeggeri', gender: 'f', modules: ['ponte passeggeri', 'cupola panoramica', 'veranda', 'modulo cabine'], fleet: 'passeggeri', drawn: .1, length: 'circa 120 m', about: 'Porta passeggeri ed equipaggi fra le stazioni.' },
-    corriere: { hull: [1, .8], scale: [.8, .8, .9], noun: 'Corriere', gender: 'm', modules: ['capsula postale', 'propulsore ausiliario', 'antenna veloce', 'vano dati'], fleet: 'corriere', drawn: .07, length: 'circa 70 m', about: 'Porta dati e passeggeri urgenti alla massima velocità.' },
-    minerario: { hull: [.9, 1.2], scale: [1.1, 1.25, 1], dense: true, noun: 'Nave mineraria', gender: 'f', modules: ['tramoggia di bordo', 'frantoio di bordo', 'cassoni', 'braccio laser'], fleet: 'rimorchiatore', carries: ['minerale', 'silicati', 'ghiaccio', 'terre'], drawn: .09, length: 'circa 90 m', about: 'Raccoglie e porta il minerale.' },
-    scientifica: { hull: [1.05, .9], scale: [1.45, .9, 1], noun: 'Nave scientifica', gender: 'f', modules: ['braccio sensore', 'parabola', 'capsula strumenti', 'magnetometro'], fleet: 'scientifica', drawn: .08, length: 'circa 80 m', about: 'Osserva i pianeti e porta i dati alle stazioni.' },
-    rimorchiatore: { hull: [.8, 1.25], scale: [1, 1.3, .9], noun: 'Rimorchiatore', gender: 'm', modules: ['artigli', 'argano', 'motore di spinta', 'paraurti'], fleet: 'rimorchiatore', drawn: .07, length: 'circa 50 m', about: 'Traina carichi pesanti di minerale e parti.' },
-    soccorso: { hull: [.95, 1], scale: [1, 1, 1], noun: 'Nave di soccorso', gender: 'f', modules: ['modulo medico', 'faro', 'capsula di salvataggio', 'segnalatore'], fleet: 'soccorso', drawn: .07, length: 'circa 60 m', about: 'Pattuglia le stazioni e porta energia, cibo e carburante dove mancano.' },
-    costruzione: { hull: [1, 1.15], scale: [1.4, 1.2, 1], dense: true, noun: 'Nave officina', gender: 'f', modules: ['gru di bordo', 'telaio', 'portaparti', 'braccio saldatore'], fleet: 'gru', drawn: .08, length: 'circa 75 m', about: 'Lavora nei cantieri e sposta parti di nave.' },
-    navetta: { hull: [.8, .9], scale: [.85, .9, .9], noun: 'Navetta', gender: 'f', modules: ['cabina', 'bagagliaio', 'sensore', 'oblò'], fleet: 'navetta', drawn: .06, length: 'circa 45 m', about: 'Porta piccoli equipaggi fra le stazioni.' },
+    passeggeri: { hull: [1.05, 1.1], scale: [1, 1.1, 1], noun: 'Vectoria', gender: 'f', modules: ['ponte passeggeri', 'cupola panoramica', 'veranda', 'modulo cabine'], fleet: 'passeggeri', drawn: .1, length: 'circa 120 m', about: 'Porta passeggeri ed equipaggi fra le stazioni.' },
+    corriere: { hull: [1, .8], scale: [.8, .8, .9], noun: 'Tabellarius', gender: 'm', modules: ['capsula postale', 'propulsore ausiliario', 'antenna veloce', 'vano dati'], fleet: 'corriere', drawn: .07, length: 'circa 70 m', about: 'Porta dati e passeggeri urgenti alla massima velocità.' },
+    minerario: { hull: [.9, 1.2], scale: [1.1, 1.25, 1], dense: true, noun: 'Metallaria', gender: 'f', modules: ['tramoggia di bordo', 'frantoio di bordo', 'cassoni', 'braccio laser'], fleet: 'rimorchiatore', carries: ['minerale', 'silicati', 'ghiaccio', 'terre'], drawn: .09, length: 'circa 90 m', about: 'Raccoglie e porta il minerale.' },
+    scientifica: { hull: [1.05, .9], scale: [1.45, .9, 1], noun: 'Speculatrix', gender: 'f', modules: ['braccio sensore', 'parabola', 'capsula strumenti', 'magnetometro'], fleet: 'scientifica', drawn: .08, length: 'circa 80 m', about: 'Osserva i pianeti e porta i dati alle stazioni.' },
+    rimorchiatore: { hull: [.8, 1.25], scale: [1, 1.3, .9], noun: 'Tractor', gender: 'm', modules: ['artigli', 'argano', 'motore di spinta', 'paraurti'], fleet: 'rimorchiatore', drawn: .07, length: 'circa 50 m', about: 'Traina carichi pesanti di minerale e parti.' },
+    soccorso: { hull: [.95, 1], scale: [1, 1, 1], noun: 'Auxiliatrix', gender: 'f', modules: ['modulo medico', 'faro', 'capsula di salvataggio', 'segnalatore'], fleet: 'soccorso', drawn: .07, length: 'circa 60 m', about: 'Pattuglia le stazioni e porta energia, cibo e carburante dove mancano.' },
+    costruzione: { hull: [1, 1.15], scale: [1.4, 1.2, 1], dense: true, noun: 'Fabrica', gender: 'f', modules: ['gru di bordo', 'telaio', 'portaparti', 'braccio saldatore'], fleet: 'gru', drawn: .08, length: 'circa 75 m', about: 'Lavora nei cantieri e sposta parti di nave.' },
+    navetta: { hull: [.8, .9], scale: [.85, .9, .9], noun: 'Navicula', gender: 'f', modules: ['cabina', 'bagagliaio', 'sensore', 'oblò'], fleet: 'navetta', drawn: .06, length: 'circa 45 m', about: 'Porta piccoli equipaggi fra le stazioni.' },
 };
 export const SHIP_ROLE_KEYS = Object.keys(SHIP_ROLES);
 

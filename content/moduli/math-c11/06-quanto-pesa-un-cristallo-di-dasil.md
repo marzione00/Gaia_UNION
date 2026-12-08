@@ -13,7 +13,7 @@ c-wf: 0.072*2300*g/1000
 ---
 ## I cristalli all'aperto {#cristalli}
 
-I Cristalli di Dasil sono cristalli di gesso lunghi fino a 11 m, affiorati quando l'erosione ha aperto la cavità dove erano cresciuti. La loro crescita è durata centinaia di migliaia di anni, in un'acqua carica di solfato di calcio e a una temperatura che cambiava pochissimo. Ogni faccia piana corrisponde a un piano di atomi del reticolo, e la direzione di crescita più rapida dà al cristallo la sua forma allungata. Sulla Terra cristalli di gesso di dimensioni simili si trovano nella grotta di Naica, in Messico.
+I Crystalli Dasil sono cristalli di gesso lunghi fino a 11 m, affiorati quando l'erosione ha aperto la cavità dove erano cresciuti. La loro crescita è durata centinaia di migliaia di anni, in un'acqua carica di solfato di calcio e a una temperatura che cambiava pochissimo. Ogni faccia piana corrisponde a un piano di atomi del reticolo, e la direzione di crescita più rapida dà al cristallo la sua forma allungata. Sulla Terra cristalli di gesso di dimensioni simili si trovano nella grotta di Naica, in Messico.
 
 Cornelio Biffi vuole portare alla colonia {{colonia}} un frammento del cristallo più grande per studiarlo, e prima di organizzare il trasporto chiede quanto pesa il cristallo intero. Ersilia Mancuso propone alla classe di stimarlo senza toccarlo.
 

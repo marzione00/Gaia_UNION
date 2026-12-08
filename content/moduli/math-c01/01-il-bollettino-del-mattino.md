@@ -13,7 +13,7 @@ c-gh: Tc-te
 ---
 ## La sala radio di {{colonia}} {#sala}
 
-Ogni mattina, poco dopo l'alba, la sala radio di {{colonia}} riceve il bollettino della Stazione meteorologica Solten, una stazione automatica che i tecnici visitano una volta al mese. Il bollettino è una riga di numeri: la temperatura dell'aria, la pressione, la velocità del vento, il numero di geyser freddi entrati in eruzione nella notte, la quota di neve caduta. Ginevra Altobelli, che dirige la sala radio, lo legge ad alta voce alla scuola della colonia, dove l'insegnante Matilde Ferrabosco lo usa come materiale per le lezioni.
+Ogni mattina, poco dopo l'alba, la sala radio di {{colonia}} riceve il bollettino della Statio tempestatum Solten, una stazione automatica che i tecnici visitano una volta al mese. Il bollettino è una riga di numeri: la temperatura dell'aria, la pressione, la velocità del vento, il numero di geyser freddi entrati in eruzione nella notte, la quota di neve caduta. Ginevra Altobelli, che dirige la sala radio, lo legge ad alta voce alla scuola della colonia, dove l'insegnante Matilde Ferrabosco lo usa come materiale per le lezioni.
 
 Quel mattino la riga dice: temperatura −46 °C, pressione 0,11 bar, vento 7,5 m/s, eruzioni 3, neve 2/5 di centimetro. Matilde chiede alla classe che cosa abbiano in comune questi numeri, e la risposta più onesta è che hanno in comune pochissimo. Il numero delle eruzioni si ottiene contando; la temperatura è negativa; la neve è scritta come una frazione; la velocità del vento è una misura con una virgola. In matematica questa differenza ha un nome preciso, perché ciascun tipo di numero nasce per rispondere a una domanda diversa.
 

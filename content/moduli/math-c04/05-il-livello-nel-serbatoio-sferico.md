@@ -1,7 +1,7 @@
 ---
 id: m05
 titolo: Il livello nel serbatoio sferico
-sottotitolo: Laboratorio nella Miniera Duar, dove un serbatoio sferico da riusare richiede di passare dal volume al livello del liquido, risolvendo un'equazione di terzo grado con il metodo di bisezione e controllando il risultato con la simmetria della sfera
+sottotitolo: Laboratorio nella Fodina Duar, dove un serbatoio sferico da riusare richiede di passare dal volume al livello del liquido, risolvendo un'equazione di terzo grado con il metodo di bisezione e controllando il risultato con la simmetria della sfera
 tipo: laboratorio
 livello: applica
 minuti: 40
@@ -12,7 +12,7 @@ c-vt: 4/3*3.14159265*8
 ---
 ## Serbatoi da riusare {#serbatoi}
 
-La Miniera Duar è stata abbandonata quattordici anni fa, quando il filone di minerale ricco di zolfo si è esaurito. Portare il minerale in orbita richiedeva di raggiungere la velocità di fuga del pianeta, 14,4 chilometri al secondo, e il costo superava ormai il valore del carico. Sono rimasti i container, le macchine ferme e una fila di serbatoi sferici d'acciaio, dello stesso tipo che si vede sui gradoni di {{colonia}}.
+La Fodina Duar è stata abbandonata quattordici anni fa, quando il filone di minerale ricco di zolfo si è esaurito. Portare il minerale in orbita richiedeva di raggiungere la velocità di fuga del pianeta, 14,4 chilometri al secondo, e il costo superava ormai il valore del carico. Sono rimasti i container, le macchine ferme e una fila di serbatoi sferici d'acciaio, dello stesso tipo che si vede sui gradoni di {{colonia}}.
 
 Il consiglio vuole riusare i serbatoi come riserve d'acqua per le serre. Clelia Tornabuoni, l'ingegnera della miniera di zolfo ancora attiva, porta Livia Righini a ispezionarli. Ogni serbatoio è una sfera con un raggio interno di 2 metri e un volume di circa {{vt|1}} metri cubi. Un sensore sul fondo misura il livello dell'acqua, cioè l'altezza $h$ della superficie sopra il punto più basso; ai coltivatori serve invece il volume. Il laboratorio consiste nel costruire la tabella che converte l'uno nell'altro, e nel segnare sul tubo di livello le tacche corrispondenti a 5, 10, 20 e 30 metri cubi.
 

@@ -25,13 +25,13 @@ const it = (x, d = 1) => x.toFixed(d).replace('.', ',').replace(/^-(?=[\d,]*[1-9
 const big = x => Math.round(x).toLocaleString('it-IT'), m = (units, d = 1) => it(units / METRE, d);
 /** Kinds of minor place: label, first word of the name, radius of its ground (units), what the planet needs. */
 export const FIND_KINDS = Object.freeze({
-    affioramento: { label: 'vena di minerale', name: 'Vena di', r: 6, when: () => true },
-    grotta: { label: 'ingresso di grotta', name: 'Grotta di', r: 18, when: () => true },
-    meteorite: { label: 'meteorite ferroso', name: 'Meteorite di', r: 6, when: () => true },
-    faro: { label: 'faro di navigazione', name: 'Faro di', r: 6, when: () => true },
-    attrezzatura: { label: 'trivella abbandonata', name: 'Trivella di', r: 7, when: () => true },
-    cippo: { label: 'cippo della prima spedizione', name: 'Cippo di', r: 3, when: () => true },
-    ossa: { label: 'scheletro di un grande animale', name: 'Scheletro di', r: 8, when: s => s.species.some(boned) }
+    affioramento: { label: 'vena di minerale', name: 'Vena', r: 6, when: () => true },
+    grotta: { label: 'ingresso di grotta', name: 'Spelunca', r: 18, when: () => true },
+    meteorite: { label: 'meteorite ferroso', name: 'Lapis', r: 6, when: () => true },
+    faro: { label: 'faro di navigazione', name: 'Pharus', r: 6, when: () => true },
+    attrezzatura: { label: 'trivella abbandonata', name: 'Terebra', r: 7, when: () => true },
+    cippo: { label: 'cippo della prima spedizione', name: 'Cippus', r: 3, when: () => true },
+    ossa: { label: 'scheletro di un grande animale', name: 'Sceletus', r: 8, when: s => s.species.some(boned) }
 });
 /** Animals with bones: every form but the floating medusae. */
 const boned = sp => sp.kind === 'animal' && sp.form !== 'medusa';

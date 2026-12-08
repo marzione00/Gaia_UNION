@@ -1,6 +1,6 @@
 ---
 id: m15
-titolo: Le orbite dell'Osservatorio Pamo
+titolo: Le orbite dell'Observatorium Pamo
 sottotitolo: Fra le pareti dell'osservatorio della prima spedizione, le coniche diventano traiettorie; la terza legge di Keplero dà la massa della stella, l'ellisse di una cometa si scrive con la stella in un fuoco, e la velocità di lancio decide se una sonda descrive un'ellisse, una parabola o un'iperbole
 tipo: ponte
 livello: applica
@@ -18,7 +18,7 @@ c-vaf: 2*3.14159265*3*sqrt(2.75)/sqrt(27/(pow(a,3)/pow(year/365.25,2)))/5.5*4.74
 ---
 ## Un osservatorio senza cupola {#osservatorio}
 
-La prima spedizione costruì l'Osservatorio Pamo su un rilievo lontano dalle luci del campo base. Quando {{colonia}} ebbe un osservatorio proprio, il telescopio fu smontato e trasferito; più tardi la cupola crollò, e oggi il cielo si vede direttamente dal pavimento circolare. In questo luogo furono misurate le due grandezze che fissano l'orbita del pianeta: la durata dell'anno, circa {{year|0}} giorni terrestri, e la distanza media dalla stella, circa {{a|2}} unità astronomiche.
+La prima spedizione costruì l'Observatorium Pamo su un rilievo lontano dalle luci del campo base. Quando {{colonia}} ebbe un osservatorio proprio, il telescopio fu smontato e trasferito; più tardi la cupola crollò, e oggi il cielo si vede direttamente dal pavimento circolare. In questo luogo furono misurate le due grandezze che fissano l'orbita del pianeta: la durata dell'anno, circa {{year|0}} giorni terrestri, e la distanza media dalla stella, circa {{a|2}} unità astronomiche.
 
 Ludmilla Ghislieri porta qui la classe per collegare le coniche alla fisica. Le curve studiate finora come luoghi di punti, spiega, descrivono anche il moto dei corpi sotto la gravità, e i loro parametri hanno un significato fisico preciso: il semiasse maggiore fissa il periodo, l'eccentricità misura quanto l'orbita si allontana dal cerchio, il tipo di conica dipende dall'energia.
 

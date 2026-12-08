@@ -12,9 +12,9 @@ c-fl: flux
 ---
 ## La scena {#scena}
 
-Le Serre di Arva sono state abbandonate ventuno anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. La luce era sufficiente, perché il flusso della stella, {{fl|2}} volte quello che la Terra riceve dal Sole, bastava alle colture con l'aiuto delle lampade, ma l'acqua per irrigarle arrivava da {{colonia}}, e dopo il terzo raccolto perduto il consiglio decise di concentrare le risorse altrove. Sotto le lastre infrante, qualche pianta delle vecchie colture si è propagata da sola ed è tornata selvatica.
+Le Domus vitreae Arva sono state abbandonate ventuno anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. La luce era sufficiente, perché il flusso della stella, {{fl|2}} volte quello che la Terra riceve dal Sole, bastava alle colture con l'aiuto delle lampade, ma l'acqua per irrigarle arrivava da {{colonia}}, e dopo il terzo raccolto perduto il consiglio decise di concentrare le risorse altrove. Sotto le lastre infrante, qualche pianta delle vecchie colture si è propagata da sola ed è tornata selvatica.
 
-Mirella Scarabelli, che da apprendista aveva lavorato qui, accompagna Sveva Chiaramonti e Galeazzo Malaspina a recuperare il vecchio calcolatore di controllo. Nella memoria ci sono le regole del programma, e Mirella vuole capire se qualcuna si possa riusare nelle Serre di Liva.
+Mirella Scarabelli, che da apprendista aveva lavorato qui, accompagna Sveva Chiaramonti e Galeazzo Malaspina a recuperare il vecchio calcolatore di controllo. Nella memoria ci sono le regole del programma, e Mirella vuole capire se qualcuna si possa riusare nelle Domus vitreae Liva.
 
 ## Il dialogo {#dialogo}
 
@@ -82,7 +82,7 @@ Sveva fa notare che, al variare di $a$, lo zero del numeratore scorre lungo l'as
 
 ## Che cosa resta {#bilancio}
 
-Una disequazione con un parametro è una famiglia di disequazioni, e la sua discussione elenca come cambia l'insieme soluzione al variare del parametro. Il caso in cui si annulla il coefficiente dell'incognita, o in cui due punti speciali coincidono, si tratta per primo. Una domanda diversa chiede per quali valori del parametro la disequazione vale per ogni $x$: per un trinomio la risposta viene dal segno del coefficiente principale e dal discriminante. Mirella ricopia le tre regole sul suo quaderno, con le discussioni accanto, per il programma delle Serre di Liva.
+Una disequazione con un parametro è una famiglia di disequazioni, e la sua discussione elenca come cambia l'insieme soluzione al variare del parametro. Il caso in cui si annulla il coefficiente dell'incognita, o in cui due punti speciali coincidono, si tratta per primo. Una domanda diversa chiede per quali valori del parametro la disequazione vale per ogni $x$: per un trinomio la risposta viene dal segno del coefficiente principale e dal discriminante. Mirella ricopia le tre regole sul suo quaderno, con le discussioni accanto, per il programma delle Domus vitreae Liva.
 
 ## Domande di controllo {#controllo}
 

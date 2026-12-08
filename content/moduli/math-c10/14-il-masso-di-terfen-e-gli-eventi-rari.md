@@ -14,7 +14,7 @@ c-thr: 0.2*g
 ---
 ## Un masso che non è caduto {#masso}
 
-Il Masso di Terfen pesa circa 358 t e sta in bilico su un piedistallo che il vento carico di sabbia ha consumato più in basso, dove i granelli rimbalzano più spesso. Resta in equilibrio finché la verticale del baricentro cade dentro l'appoggio. Un'accelerazione orizzontale del terreno pari a una frazione apprezzabile di g basterebbe a rovesciarlo, e quella frazione dipende soltanto dalla forma del masso. Per un blocco rigido la soglia è circa $g\,b/h$, dove $b$ è la distanza orizzontale fra il baricentro e il bordo dell'appoggio e $h$ l'altezza del baricentro sopra quel bordo.
+Il Saxum Terfen pesa circa 358 t e sta in bilico su un piedistallo che il vento carico di sabbia ha consumato più in basso, dove i granelli rimbalzano più spesso. Resta in equilibrio finché la verticale del baricentro cade dentro l'appoggio. Un'accelerazione orizzontale del terreno pari a una frazione apprezzabile di g basterebbe a rovesciarlo, e quella frazione dipende soltanto dalla forma del masso. Per un blocco rigido la soglia è circa $g\,b/h$, dove $b$ è la distanza orizzontale fra il baricentro e il bordo dell'appoggio e $h$ l'altezza del baricentro sopra quel bordo.
 
 I geologi di {{colonia}} hanno misurato la forma del masso e stimano che un terremoto con accelerazione superiore a circa un quinto di g lo farebbe cadere. Con metodi di datazione delle superfici esposte stimano anche che il masso sia in bilico da circa quattromila anni. Sulla Terra le rocce in bilico sono usate proprio così, nelle regioni sismiche, per dire quanto forte ha tremato il terreno nelle ultime migliaia di anni. Annunziata Varchi porta qui la classe per discutere che cosa si può ricavare da un evento che non è mai accaduto, e dove il calcolo delle probabilità comincia a perdere presa.
 
@@ -34,7 +34,7 @@ Qui entra il primo limite serio. Il piedistallo si è consumato nel tempo, e qua
 
 La regola del tre e la distribuzione binomiale assumono anni indipendenti, con la stessa probabilità. I terremoti violano questa ipotesi: una scossa forte è spesso seguita da repliche nelle settimane successive, e le faglie accumulano tensione per secoli prima di liberarla. Un registro può mostrare decenni tranquilli e poi tre scosse in un mese. Per eventi raggruppati il numero di eventi per anno ha una dispersione molto più grande di quella binomiale, e la frequenza osservata si avvicina alla probabilità molto più lentamente di quanto prometta la legge dei grandi numeri per prove indipendenti.
 
-Lo stesso accade con le tempeste: Annunziata ricorda il quaderno dell'Avamposto Ismar, dove l'autore attribuiva ai giorni una memoria che non avevano. Qui il rischio è opposto: trattare come indipendenti eventi che una memoria ce l'hanno.
+Lo stesso accade con le tempeste: Annunziata ricorda il quaderno dell'Excubitorium Ismar, dove l'autore attribuiva ai giorni una memoria che non avevano. Qui il rischio è opposto: trattare come indipendenti eventi che una memoria ce l'hanno.
 
 ## I massi che mancano {#mancanti}
 

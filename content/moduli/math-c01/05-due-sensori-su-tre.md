@@ -13,7 +13,7 @@ c-rig4: 2^4
 ---
 ## Un allarme di troppo {#allarme}
 
-All'Avamposto Mosol nove ricercatori studiano le tracce dei ghiacciai del passato e una specie che cresce soltanto sulle morene della zona, Pulvinessa morenica. Sul pendio sopra l'avamposto tre inclinometri, chiamati $A$, $B$ e $C$, sorvegliano un lembo di ghiaccio che potrebbe scivolare. Finora l'allarme suonava appena uno dei tre segnalava un movimento. In una settimana è suonato quattro volte, e quattro volte era colpa di un solo sensore, il $B$, con un cavo danneggiato dal gelo.
+All'Excubitorium Mosol nove ricercatori studiano le tracce dei ghiacciai del passato e una specie che cresce soltanto sulle morene della zona, Pulvinessa morenica. Sul pendio sopra l'avamposto tre inclinometri, chiamati $A$, $B$ e $C$, sorvegliano un lembo di ghiaccio che potrebbe scivolare. Finora l'allarme suonava appena uno dei tre segnalava un movimento. In una settimana è suonato quattro volte, e quattro volte era colpa di un solo sensore, il $B$, con un cavo danneggiato dal gelo.
 
 Agnese Montanari, tecnica dell'avamposto, propone una regola diversa: l'allarme deve suonare quando almeno due sensori su tre segnalano movimento. Prima di riprogrammare la centralina vuole essere certa che la nuova regola faccia ciò che dice. Il laboratorio ripercorre il suo lavoro, con carta, matita e una tavola di verità.
 

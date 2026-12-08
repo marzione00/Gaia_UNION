@@ -18,7 +18,7 @@ c-cn: sqrt(8.314*T/(co2*0.044+(1-co2)*0.028))
 ---
 ## La damigiana {#damigiana}
 
-L'Osservatorio Tomar è una cupola su un colle di roccia rossa, abbandonata dalla prima spedizione e in parte restaurata dalla colonia. Una delle sue stanze, risigillata e pressurizzata, è diventata il laboratorio della scuola. Lì Fatou Ndiaye e Paloma Reyes preparano un esperimento che ha più di duecento anni: misurare il rapporto $\gamma = C_P/C_V$ dei calori specifici di un gas con una damigiana di vetro.
+L'Observatorium Tomar è una cupola su un colle di roccia rossa, abbandonata dalla prima spedizione e in parte restaurata dalla colonia. Una delle sue stanze, risigillata e pressurizzata, è diventata il laboratorio della scuola. Lì Fatou Ndiaye e Paloma Reyes preparano un esperimento che ha più di duecento anni: misurare il rapporto $\gamma = C_P/C_V$ dei calori specifici di un gas con una damigiana di vetro.
 
 La damigiana ha un volume di venti litri ed è chiusa da un tappo con tre fori. Nel primo passa un tubo collegato a una pompetta a mano; nel secondo, un tubo collegato a un manometro ad acqua, un tubo a U che misura la differenza fra la pressione interna e quella del laboratorio; il terzo è chiuso da un rubinetto largo, che si apre e si chiude con un colpo di polso.
 

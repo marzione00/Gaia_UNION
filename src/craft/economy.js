@@ -467,7 +467,7 @@ export function shipReport(ship, time, placeName) {
     if (ship.cls.idle === 'guard') {
         if (ship.phase === 'travel') return [`In pattuglia, arrivo fra ${left} s`, `Verso ${placeName(ship.to)}`];
         const where = placeName(ship.at);
-        return [where.startsWith('Base della flotta') ? 'Rifornimento alla base' : 'Di guardia', `${where}, ${departure(left)}`];
+        return [where.startsWith('Statio classis') ? 'Rifornimento alla base' : 'Di guardia', `${where}, ${departure(left)}`];
     }
     if (ship.task === 'varo') return ['Appena varata', `${placeName(ship.at)}, ${departure(left)}`];
     if (ship.phase === 'travel') {

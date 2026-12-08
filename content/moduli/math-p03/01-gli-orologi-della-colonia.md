@@ -21,7 +21,7 @@ La congruenza afferma che 38 e 3 appartengono alla stessa classe. La classe di 3
 
 ## Calcolare con i soli resti {#operazioni}
 
-Il calendario della colonia divide il tempo in settimane di sette giorni, numerati da 0 a 6. Il rover della Miniera Oraver ha consegnato un carico di terre rare nel giorno 3, e Gaudenzio Spadavecchia, il responsabile della miniera, chiede in quale giorno della settimana cadrà la consegna fissata cento giorni dopo. Dalila calcola $3+100=103$ e divide per 7: $103=14\cdot7+5$, quindi il giorno 5. Smeralda propone una strada più breve: $100=98+2\equiv2 \pmod 7$, e $3+2=5$. Si può ridurre ciascun addendo prima di sommare.
+Il calendario della colonia divide il tempo in settimane di sette giorni, numerati da 0 a 6. Il rover della Fodina Oraver ha consegnato un carico di terre rare nel giorno 3, e Gaudenzio Spadavecchia, il responsabile della miniera, chiede in quale giorno della settimana cadrà la consegna fissata cento giorni dopo. Dalila calcola $3+100=103$ e divide per 7: $103=14\cdot7+5$, quindi il giorno 5. Smeralda propone una strada più breve: $100=98+2\equiv2 \pmod 7$, e $3+2=5$. Si può ridurre ciascun addendo prima di sommare.
 
 La ragione è semplice. Se $a\equiv b$ e $c\equiv d$ modulo $n$, si scrive $a=b+kn$ e $c=d+hn$. Allora $a+c=b+d+(k+h)n$, e anche il prodotto differisce da $bd$ per un multiplo di $n$:
 $$ac=bd+n\,(bh+dk+khn).$$

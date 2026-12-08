@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## La stazione e il suo programma {#stazione}
 
-La Stazione meteorologica Capa lavora da sola: registra temperatura, pressione e vento, e una volta al mese i tecnici della colonia {{colonia}} passano a controllarla. Qui la temperatura media al suolo è di {{Tc|0}} °C, e l'aria densa, con un forte effetto serra, la tiene circa cinquanta gradi sopra quella che il pianeta avrebbe senza atmosfera. Nazzareno Pagliarani è venuto ad aggiornare il programma che decide quando la stazione trasmette, quando si protegge dalle tempeste e quando riduce i consumi. Il programma deve funzionare in ogni situazione, e Nazzareno vorrebbe dimostrarlo. Cesira Bellincioni porta la classe con sé: è l'occasione per vedere dove gli strumenti del percorso smettono di bastare.
+La Statio tempestatum Capa lavora da sola: registra temperatura, pressione e vento, e una volta al mese i tecnici della colonia {{colonia}} passano a controllarla. Qui la temperatura media al suolo è di {{Tc|0}} °C, e l'aria densa, con un forte effetto serra, la tiene circa cinquanta gradi sopra quella che il pianeta avrebbe senza atmosfera. Nazzareno Pagliarani è venuto ad aggiornare il programma che decide quando la stazione trasmette, quando si protegge dalle tempeste e quando riduce i consumi. Il programma deve funzionare in ogni situazione, e Nazzareno vorrebbe dimostrarlo. Cesira Bellincioni porta la classe con sé: è l'occasione per vedere dove gli strumenti del percorso smettono di bastare.
 
 ## Primo limite: troppi casi {#esaustivo}
 

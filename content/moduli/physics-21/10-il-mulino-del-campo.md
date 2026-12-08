@@ -13,7 +13,7 @@ c-ip: 8.854e-12*120*0.01*2*pi*50*1e9
 ---
 ## La sonda Tova {#sonda}
 
-La Sonda Tova scese sul pianeta molti anni prima della colonia, per studiare l'atmosfera e il suolo vicino al fiordo. Il suo paracadute si aprì bene, ma un colpo di vento la spinse contro una parete di roccia, e la sonda si spense dopo pochi giorni. Il suo braccio meteorologico è ancora in piedi, e in cima porta una scatoletta con un coperchio a spicchi, simile al sensore della stazione meteorologica. Dariusz Wrona vi porta Nicola Barbieri perché è il modo migliore di vedere come è fatto quello strumento: smontandone uno rotto.
+La Bolis Tova scese sul pianeta molti anni prima della colonia, per studiare l'atmosfera e il suolo vicino al fiordo. Il suo paracadute si aprì bene, ma un colpo di vento la spinse contro una parete di roccia, e la sonda si spense dopo pochi giorni. Il suo braccio meteorologico è ancora in piedi, e in cima porta una scatoletta con un coperchio a spicchi, simile al sensore della stazione meteorologica. Dariusz Wrona vi porta Nicola Barbieri perché è il modo migliore di vedere come è fatto quello strumento: smontandone uno rotto.
 
 Prima di aprire la scatoletta, però, Dariusz tira fuori dallo zaino uno strumento molto più antico, che Nicola ha costruito con un barattolo di vetro e un po' di carta stagnola.
 

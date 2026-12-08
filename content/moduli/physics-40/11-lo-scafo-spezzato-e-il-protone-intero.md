@@ -16,7 +16,7 @@ c-wp: 80.369/0.93827
 ---
 ## La scena {#scena}
 
-Il Relitto Solmo giace a qualche ora di cammino da {{colonia}}. Diciotto anni fa la sonda precipitò durante la discesa per un guasto ai motori di frenata; l'aria densa del pianeta ne rallentò la caduta, e lo scafo toccò il suolo in due tronconi, ancora riconoscibili. Prospero Zanotelli vi porta Mirko Bellotti e Kesaru, del {{villaggio}}, per una lezione all'aperto. Kesaru, seduto sul bordo di uno dei due tronconi, comincia con una domanda che sembra semplice.
+Il Naufragium Solmo giace a qualche ora di cammino da {{colonia}}. Diciotto anni fa la sonda precipitò durante la discesa per un guasto ai motori di frenata; l'aria densa del pianeta ne rallentò la caduta, e lo scafo toccò il suolo in due tronconi, ancora riconoscibili. Prospero Zanotelli vi porta Mirko Bellotti e Kesaru, del {{villaggio}}, per una lezione all'aperto. Kesaru, seduto sul bordo di uno dei due tronconi, comincia con una domanda che sembra semplice.
 
 ## Il dialogo {#dialogo}
 

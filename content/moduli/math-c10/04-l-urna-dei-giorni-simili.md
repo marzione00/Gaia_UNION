@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## Una previsione da capire {#previsione}
 
-La Stazione meteorologica Risol lavora da sola, e i tecnici di {{colonia}} la visitano una volta al mese. Al suolo registra in media {{Tc|0}} gradi e {{pBar|2}} bar. Ogni sera, sul suo schermo, compare la previsione per il giorno dopo, e stasera dice: «pioggia, settanta per cento». Ippolito Gualandi, che accompagna il tecnico con Annunziata Varchi, chiede che cosa significhi. Domani pioverà o non pioverà, dice, e il settanta per cento non si vedrà da nessuna parte.
+La Statio tempestatum Risol lavora da sola, e i tecnici di {{colonia}} la visitano una volta al mese. Al suolo registra in media {{Tc|0}} gradi e {{pBar|2}} bar. Ogni sera, sul suo schermo, compare la previsione per il giorno dopo, e stasera dice: «pioggia, settanta per cento». Ippolito Gualandi, che accompagna il tecnico con Annunziata Varchi, chiede che cosa significhi. Domani pioverà o non pioverà, dice, e il settanta per cento non si vedrà da nessuna parte.
 
 Annunziata risponde con un'immagine.
 

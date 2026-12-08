@@ -1,6 +1,6 @@
 ---
 id: m13
-titolo: Il codice della Miniera Elto
+titolo: Il codice della Fodina Elto
 sottotitolo: Un caso di decisione sulla condivisione di un segreto; il codice che riattiva gli impianti di una miniera abbandonata, diviso con un polinomio fra più persone, la scelta della soglia fra il rischio di non poter aprire e il rischio che apra chi non deve, il campo in cui lavorare e il controllo delle parti false
 tipo: caso
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Impianti fermi e pronti a ripartire {#impianti}
 
-La Miniera Elto fu abbandonata otto anni fa, quando il filone di minerale e terre rare si esaurì. Il minerale avrebbe dovuto essere portato in orbita superando la velocità di fuga del pianeta, oltre quattordici chilometri al secondo, e la spesa aveva ormai superato il valore del carico. Sono rimasti i serbatoi, i container e le macchine ferme, ma il sistema di controllo degli impianti funziona ancora: con un codice di sei cifre si possono riavviare le pompe e i riscaldatori dei serbatoi. Un riavvio sbagliato potrebbe danneggiarli, e la colonia {{colonia}} vuole che il codice resti protetto, senza rischiare di perderlo.
+La Fodina Elto fu abbandonata otto anni fa, quando il filone di minerale e terre rare si esaurì. Il minerale avrebbe dovuto essere portato in orbita superando la velocità di fuga del pianeta, oltre quattordici chilometri al secondo, e la spesa aveva ormai superato il valore del carico. Sono rimasti i serbatoi, i container e le macchine ferme, ma il sistema di controllo degli impianti funziona ancora: con un codice di sei cifre si possono riavviare le pompe e i riscaldatori dei serbatoi. Un riavvio sbagliato potrebbe danneggiarli, e la colonia {{colonia}} vuole che il codice resti protetto, senza rischiare di perderlo.
 
 Gaudenzio Spadavecchia, che ha lavorato a Elto prima della chiusura, porta il caso al consiglio della colonia e alla classe di Smeralda Ricciotti. Propone di dividere il codice con il metodo di Shamir: un polinomio di grado $k-1$ con termine noto uguale al codice, coefficienti scelti a caso e una parte per ciascuno degli $n$ custodi. Qualunque gruppo di $k$ custodi ricostruisce il codice; $k-1$ custodi non imparano nulla. Restano da decidere $n$ e $k$.
 

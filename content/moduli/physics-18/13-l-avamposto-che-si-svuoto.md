@@ -17,9 +17,9 @@ c-tf: tau*ln(100/(1.893*pPa/1000))/3600
 c-taur: round(tau/100)*100
 c-tau10: 40/(cst*pi*(0.01)^2/4)/60
 ---
-## Il registratore dell'Avamposto Nemo {#nemo}
+## Il registratore dell'Excubitorium Nemo {#nemo}
 
-L'Avamposto Nemo era un modulo abitativo isolato, con un volume interno di circa 40 metri cubi, installato su una dorsale a mezza giornata di rover da {{colonia}} per sorvegliare un campo di geyser. Una notte, tre anni fa, il modulo perse la sua aria. I due occupanti se ne accorsero dall'allarme di pressione, indossarono le tute e raggiunsero il rover; nessuno si fece male. L'avamposto fu abbandonato, e la sua indagine fu affidata a Defne Kaya.
+L'Excubitorium Nemo era un modulo abitativo isolato, con un volume interno di circa 40 metri cubi, installato su una dorsale a mezza giornata di rover da {{colonia}} per sorvegliare un campo di geyser. Una notte, tre anni fa, il modulo perse la sua aria. I due occupanti se ne accorsero dall'allarme di pressione, indossarono le tute e raggiunsero il rover; nessuno si fece male. L'avamposto fu abbandonato, e la sua indagine fu affidata a Defne Kaya.
 
 Il modulo è ancora lì, aperto sull'aria del pianeta. Defne vi torna con Oluwaseun Adeyemi per recuperare il registratore di pressione e trovare la falla. La memoria del registratore contiene la curva completa di quella notte: la pressione parte da 100 kPa, scende in modo regolare e dopo circa tre ore è dimezzata. Al mattino il modulo è alla pressione esterna.
 
@@ -53,7 +53,7 @@ Dopo l'incidente, i cosmonauti sovietici indossarono sempre una tuta pressurizza
 
 ## Riassunto {#riassunto}
 
-La curva di pressione di un modulo che perde aria da un piccolo foro è esponenziale, perché il flusso attraverso il foro è critico e proporzionale alla pressione interna. Il tempo caratteristico vale $\tau = V/(Ac^*)$, con $c^*$ circa metà della velocità del suono. Dal tempo di dimezzamento si ricava l'area della falla: per l'Avamposto Nemo, un foro di pochi millimetri quadrati, compatibile con la guarnizione staccata di un passacavo. Un tempo caratteristico di ore lascia tempo di reagire; nella Soyuz 11, con un volume piccolo e un'apertura grande, la pressione cadde quasi a zero in meno di due minuti, e la tragedia portò all'uso obbligatorio delle tute pressurizzate.
+La curva di pressione di un modulo che perde aria da un piccolo foro è esponenziale, perché il flusso attraverso il foro è critico e proporzionale alla pressione interna. Il tempo caratteristico vale $\tau = V/(Ac^*)$, con $c^*$ circa metà della velocità del suono. Dal tempo di dimezzamento si ricava l'area della falla: per l'Excubitorium Nemo, un foro di pochi millimetri quadrati, compatibile con la guarnizione staccata di un passacavo. Un tempo caratteristico di ore lascia tempo di reagire; nella Soyuz 11, con un volume piccolo e un'apertura grande, la pressione cadde quasi a zero in meno di due minuti, e la tragedia portò all'uso obbligatorio delle tute pressurizzate.
 
 ## Domande di controllo {#controllo}
 
@@ -64,13 +64,13 @@ Il tempo caratteristico è inversamente proporzionale all'area: si dimezza, e il
 :::
 
 ::: esercizio Il modulo più grande [medio]
-Un modulo di 400 metri cubi ha una falla uguale a quella dell'Avamposto Nemo. Dopo quanto tempo la sua pressione si dimezza?
+Un modulo di 400 metri cubi ha una falla uguale a quella dell'Excubitorium Nemo. Dopo quanto tempo la sua pressione si dimezza?
 >>> soluzione
 Il tempo caratteristico è proporzionale al volume: dieci volte più grande. Il tempo di dimezzamento sale a circa trenta ore.
 :::
 
 ::: esercizio Un foro di un centimetro [medio]
-Nell'Avamposto Nemo, con un foro circolare di un centimetro di diametro, quanto varrebbe il tempo caratteristico?
+Nell'Excubitorium Nemo, con un foro circolare di un centimetro di diametro, quanto varrebbe il tempo caratteristico?
 >>> soluzione
 $\tau = V/(Ac^*) = 40/({{cst|0}} \times \pi \times 0{,}01^2/4)$ secondi, circa {{tau10|0}} minuti.
 :::

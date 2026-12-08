@@ -1,6 +1,6 @@
 ---
 id: m10
-titolo: L'accelerometro del rover della Miniera Lose
+titolo: L'accelerometro del rover della Fodina Lose
 sottotitolo: Uno strumento che integra due volte; l'accelerometro di un rover che ricostruisce velocità e posizione sommando campioni, i rettangoli e i trapezi, l'errore che cresce con il quadrato del tempo quando la misura ha uno scarto costante, la gravità che si confonde con l'accelerazione e le correzioni che tengono la posizione sotto controllo
 tipo: strumento
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Un rover che deve sapere dove si trova {#rover}
 
-Nella Miniera Lose dodici persone estraggono minerale ricco di zolfo, e un rover porta il carico alla colonia {{colonia}}, a poco meno di due chilometri. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di minerale pesano come meno di otto tonnellate sulla Terra, mentre la massa resta la stessa. Il rover segue una pista fra le colate e i campi di geyser, e il pianeta non ha satelliti artificiali che gli indichino la posizione. Venanzio Ruggerini, il responsabile della miniera, mostra alla classe di Gilberta Mazzocchi lo strumento con cui il rover ricostruisce il proprio percorso: un accelerometro, che misura dieci volte al secondo l'accelerazione lungo la direzione di marcia.
+Nella Fodina Lose dodici persone estraggono minerale ricco di zolfo, e un rover porta il carico alla colonia {{colonia}}, a poco meno di due chilometri. Con una gravità di {{gRel|2}} volte quella terrestre, dieci tonnellate di minerale pesano come meno di otto tonnellate sulla Terra, mentre la massa resta la stessa. Il rover segue una pista fra le colate e i campi di geyser, e il pianeta non ha satelliti artificiali che gli indichino la posizione. Venanzio Ruggerini, il responsabile della miniera, mostra alla classe di Gilberta Mazzocchi lo strumento con cui il rover ricostruisce il proprio percorso: un accelerometro, che misura dieci volte al secondo l'accelerazione lungo la direzione di marcia.
 
 Ninfa Bellagamba chiede come si passi dall'accelerazione alla posizione. Gilberta risponde con il teorema fondamentale del calcolo. La velocità è la funzione la cui derivata è l'accelerazione, e quindi $v(t)=v(0)+\int_0^t a(s)\,ds$; la posizione è la funzione la cui derivata è la velocità, e quindi $x(t)=x(0)+\int_0^t v(s)\,ds$. L'accelerometro misura, il calcolatore integra due volte.
 

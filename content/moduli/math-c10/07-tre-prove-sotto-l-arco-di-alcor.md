@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## Sassi sotto l'arco {#sassi}
 
-L'Arco di Alcor è largo 34 metri e alto 20, scavato dall'acqua e dal vento in uno strato tenero sotto uno più resistente. Annunziata Varchi vi porta la classe di {{colonia}} in una giornata di vento, e all'ombra dell'arco distribuisce un sacchetto di sassi colorati. Le formule della combinatoria, dice, si possono dimostrare in due modi: con l'algebra, manipolando i fattoriali, oppure contando la stessa cosa in due modi diversi. Il secondo metodo spiega anche perché le formule sono vere.
+L'Arcus Alcor è largo 34 metri e alto 20, scavato dall'acqua e dal vento in uno strato tenero sotto uno più resistente. Annunziata Varchi vi porta la classe di {{colonia}} in una giornata di vento, e all'ombra dell'arco distribuisce un sacchetto di sassi colorati. Le formule della combinatoria, dice, si possono dimostrare in due modi: con l'algebra, manipolando i fattoriali, oppure contando la stessa cosa in due modi diversi. Il secondo metodo spiega anche perché le formule sono vere.
 
 ## Prima prova: simmetria e regola di Tartaglia {#tartaglia}
 

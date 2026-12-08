@@ -12,7 +12,7 @@ c-pt: pPa/611.657
 ---
 ## Un programma fatto di frasi {#programma}
 
-La Stazione meteorologica Solten lavora da sola per settimane. Registra una temperatura media al suolo di {{Tc|0}} °C e una pressione di {{pBar|2}} bar, e un piccolo calcolatore decide che cosa trasmettere alla colonia. Quando Ginevra Altobelli sale alla stazione per la visita mensile, porta con sé il listato del programma, che i tecnici hanno scritto in forma leggibile come un elenco di regole. Ne copia tre sul quaderno:
+La Statio tempestatum Solten lavora da sola per settimane. Registra una temperatura media al suolo di {{Tc|0}} °C e una pressione di {{pBar|2}} bar, e un piccolo calcolatore decide che cosa trasmettere alla colonia. Quando Ginevra Altobelli sale alla stazione per la visita mensile, porta con sé il listato del programma, che i tecnici hanno scritto in forma leggibile come un elenco di regole. Ne copia tre sul quaderno:
 
 1. Se la pressione scende sotto 0,10 bar, la stazione invia un allarme.
 2. La stazione invia il bollettino completo se e solo se la batteria è carica oltre il 40%.

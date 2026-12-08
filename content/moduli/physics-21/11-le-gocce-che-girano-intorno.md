@@ -15,7 +15,7 @@ c-w: 1000*4/3*pi*(25e-6)^3*g*1e10
 ---
 ## La scena {#scena}
 
-Le Serre di Pasol sono tre lunghe cupole di vetro e legno sulla riva del fiordo, a poca distanza da {{colonia}}, dove crescono pomodori, fagioli e piante del pianeta che i botanici stanno studiando. Akosua Boateng vi accompagna Nicola Barbieri per controllare un apparecchio nuovo: un nebulizzatore che spruzza sulle piante una soluzione nutritiva in goccioline finissime, caricate elettricamente da un anello metallico all'uscita dell'ugello. Nicola guarda la nuvola di goccioline avvicinarsi a una foglia e la vede piegarsi intorno al bordo, fino a bagnare la pagina inferiore.
+Le Domus vitreae Pasol sono tre lunghe cupole di vetro e legno sulla riva del fiordo, a poca distanza da {{colonia}}, dove crescono pomodori, fagioli e piante del pianeta che i botanici stanno studiando. Akosua Boateng vi accompagna Nicola Barbieri per controllare un apparecchio nuovo: un nebulizzatore che spruzza sulle piante una soluzione nutritiva in goccioline finissime, caricate elettricamente da un anello metallico all'uscita dell'ugello. Nicola guarda la nuvola di goccioline avvicinarsi a una foglia e la vede piegarsi intorno al bordo, fino a bagnare la pagina inferiore.
 
 ## Il dialogo {#dialogo}
 

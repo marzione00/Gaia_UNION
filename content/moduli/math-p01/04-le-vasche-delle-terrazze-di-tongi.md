@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## Sei vasche sul pendio {#vasche}
 
-Alle Terrazze di Tongi l'acqua di una sorgente scende lungo il pendio attraverso sei vasche di travertino, disposte a gradini. L'acqua sotterranea, carica di anidride carbonica, ha sciolto il calcare delle rocce; quando affiora libera il gas, e il carbonato di calcio si deposita. Sui bordi, dove l'acqua scorre più veloce, il deposito cresce più in fretta, e così ogni vasca alza da sé il proprio argine. Cesira Bellincioni porta qui la classe della colonia {{colonia}} per una lezione che non ha niente a che fare con la chimica.
+Alle Scalae Tongi l'acqua di una sorgente scende lungo il pendio attraverso sei vasche di travertino, disposte a gradini. L'acqua sotterranea, carica di anidride carbonica, ha sciolto il calcare delle rocce; quando affiora libera il gas, e il carbonato di calcio si deposita. Sui bordi, dove l'acqua scorre più veloce, il deposito cresce più in fretta, e così ogni vasca alza da sé il proprio argine. Cesira Bellincioni porta qui la classe della colonia {{colonia}} per una lezione che non ha niente a che fare con la chimica.
 
 Quando la sorgente riprende a scorrere dopo una stagione asciutta, la prima vasca si riempie. Quando è piena, l'acqua supera il bordo e scende nella seconda, che a sua volta si riempie e trabocca nella terza. Taoni osserva che basta guardare due cose per sapere che tutte le vasche si riempiranno: che l'acqua arrivi nella prima, e che ogni vasca piena trabocchi nella successiva.
 

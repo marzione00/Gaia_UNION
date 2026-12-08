@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Trigonometria», parag
 ---
 ## L'osservatorio {#osservatorio}
 
-L'Osservatorio Tenmar fu costruito dalla prima spedizione, arrivata ventisette anni fa per preparare la fondazione di {{colonia}}. Da qui gli astronomi misurarono la durata dell'anno, circa {{year|0}} giorni terrestri, e la distanza dalla stella, circa {{a|2}} unità astronomiche. Quando la colonia ebbe un osservatorio proprio, il telescopio fu trasferito, e in seguito la cupola crollò. Sul pavimento resta inciso il cerchio graduato su cui ruotava lo strumento.
+L'Observatorium Tenmar fu costruito dalla prima spedizione, arrivata ventisette anni fa per preparare la fondazione di {{colonia}}. Da qui gli astronomi misurarono la durata dell'anno, circa {{year|0}} giorni terrestri, e la distanza dalla stella, circa {{a|2}} unità astronomiche. Quando la colonia ebbe un osservatorio proprio, il telescopio fu trasferito, e in seguito la cupola crollò. Sul pavimento resta inciso il cerchio graduato su cui ruotava lo strumento.
 
 Ottavia Lanzoni porta la classe dentro il cerchio. Gli astronomi della spedizione, spiega, usavano ogni giorno formule che a scuola si imparano a memoria: oggi la classe le dimostrerà, una per una, partendo dalle definizioni.
 

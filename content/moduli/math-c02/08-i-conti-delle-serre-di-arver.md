@@ -1,6 +1,6 @@
 ---
 id: m08
-titolo: I conti delle Serre di Arver
+titolo: I conti delle Domus vitreae Arver
 sottotitolo: Errore del colono ricostruito sul quaderno di calcolo di una serra abbandonata, dove cinque passaggi algebrici sbagliati avevano prodotto ordini d'acqua e di materiali sbagliati, per riconoscere il doppio prodotto dimenticato, la semplificazione degli addendi, il dominio perduto, il segno davanti alla parentesi e gli esponenti moltiplicati
 tipo: errore
 livello: base
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Algebra», paragrafi �
 ---
 ## Il quaderno di Gustavo {#quaderno}
 
-Le Serre di Arver furono abbandonate diciassette anni fa. Un fungo parassita aveva rovinato tre raccolti consecutivi, e il costo dell'acqua, che arrivava con una conduttura lunga e fragile da {{colonia}}, superava ormai il valore del raccolto, anche se la luce della stella bastava alle colture. Fra i bancali vuoti Marisa Odescalchi ha ritrovato il quaderno di calcolo di Gustavo Fioravanti, l'ultimo responsabile, che oggi lavora all'officina del porto. Lo porta a Ludovica Braghieri, perché alcuni conti le sembrano strani, e con Lucilla Arcangeli i tre lo rileggono pagina per pagina.
+Le Domus vitreae Arver furono abbandonate diciassette anni fa. Un fungo parassita aveva rovinato tre raccolti consecutivi, e il costo dell'acqua, che arrivava con una conduttura lunga e fragile da {{colonia}}, superava ormai il valore del raccolto, anche se la luce della stella bastava alle colture. Fra i bancali vuoti Marisa Odescalchi ha ritrovato il quaderno di calcolo di Gustavo Fioravanti, l'ultimo responsabile, che oggi lavora all'officina del porto. Lo porta a Ludovica Braghieri, perché alcuni conti le sembrano strani, e con Lucilla Arcangeli i tre lo rileggono pagina per pagina.
 
 Il quaderno contiene cinque errori di algebra. Nessuno è grave preso da solo, e ciascuno ha prodotto un ordine sbagliato al magazzino. Gustavo, interpellato via radio, ne ride: «Li facevo di sera, stanco».
 

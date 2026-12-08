@@ -1,6 +1,6 @@
 ---
 id: m02
-titolo: Le stelle ruotate dell'Osservatorio Mopa
+titolo: Le stelle ruotate dell'Observatorium Mopa
 sottotitolo: Capitolo applicativo sui numeri complessi, a partire dalle immagini di un vecchio archivio astronomico; i numeri con due coordinate, il modulo e il coniugato, la divisione, il prodotto che ruota e dilata, la forma polare, l'esponenziale complesso, le radici di un numero e i vertici dei poligoni regolari
 tipo: capitolo
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Un archivio da confrontare {#archivio}
 
-L'Osservatorio Mopa fu costruito dalla prima spedizione e abbandonato quando la colonia {{colonia}} costruì il proprio. La cupola è crollata, e il telescopio è stato portato nella colonia, ma il calcolatore dell'osservatorio conserva ancora migliaia di immagini del cielo. Da quelle misure si ricavarono la durata dell'anno del pianeta, {{year|0}} giorni terrestri, e la sua distanza dalla stella. Ottavina Bartolozzi, l'astronoma della colonia, vuole confrontare le vecchie immagini con quelle del telescopio nuovo, per cercare le stelle che in tanti anni si sono spostate. Porta la classe di Smeralda Ricciotti fra le rovine, davanti al basamento della vecchia montatura.
+L'Observatorium Mopa fu costruito dalla prima spedizione e abbandonato quando la colonia {{colonia}} costruì il proprio. La cupola è crollata, e il telescopio è stato portato nella colonia, ma il calcolatore dell'osservatorio conserva ancora migliaia di immagini del cielo. Da quelle misure si ricavarono la durata dell'anno del pianeta, {{year|0}} giorni terrestri, e la sua distanza dalla stella. Ottavina Bartolozzi, l'astronoma della colonia, vuole confrontare le vecchie immagini con quelle del telescopio nuovo, per cercare le stelle che in tanti anni si sono spostate. Porta la classe di Smeralda Ricciotti fra le rovine, davanti al basamento della vecchia montatura.
 
 Il problema è che le due camere vedono lo stesso campo di stelle in modo diverso. Rispetto al centro dell'immagine, le posizioni registrate dalla camera nuova sono ruotate e ingrandite rispetto a quelle dell'archivio. Ottavina ha individuato una stella in entrambe le immagini: nell'archivio era nel punto $(2;-1)$, nella camera nuova è in $(3;1)$, con le distanze misurate in millimetri sul sensore. Quale trasformazione porta le vecchie posizioni nelle nuove? Smeralda propone di rispondere con un nuovo tipo di numero.
 

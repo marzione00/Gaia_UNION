@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## Un silo da sessanta metri cubi {#silo}
 
-Nella Miniera Versol quattro persone estraggono minerale di rame e di ferro, e un rover porta il carico alla colonia {{colonia}}, a 1,3 km. Orsola Zanetti, la responsabile, deve costruire un nuovo silo per il minerale frantumato, a forma di parallelepipedo, con le tre dimensioni in metri che differiscono di uno: $x$, $x+1$ e $x+2$, perché le lamiere disponibili hanno quei formati. Il silo deve contenere 60 m³. Graziella Ingrassia porta la classe in miniera e scrive l'equazione:
+Nella Fodina Versol quattro persone estraggono minerale di rame e di ferro, e un rover porta il carico alla colonia {{colonia}}, a 1,3 km. Orsola Zanetti, la responsabile, deve costruire un nuovo silo per il minerale frantumato, a forma di parallelepipedo, con le tre dimensioni in metri che differiscono di uno: $x$, $x+1$ e $x+2$, perché le lamiere disponibili hanno quei formati. Il silo deve contenere 60 m³. Graziella Ingrassia porta la classe in miniera e scrive l'equazione:
 $$x(x+1)(x+2)=60,\qquad x^3+3x^2+2x-60=0.$$
 Ilde Vaccari chiede subito se la soluzione esista e se sia una sola: per Orsola la domanda è pratica, perché due soluzioni diverse significherebbero due silos possibili da confrontare.
 

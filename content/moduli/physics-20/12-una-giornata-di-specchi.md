@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Termodinamica e rendimento», paragrafo 
 ---
 ## Lo specchio sul cratere {#cratere}
 
-Il Cratere Mida è una conca circolare larga due chilometri, scavata da un meteorite in un'epoca antica e riempita a metà di sabbia. Sul suo bordo, dove il vento è debole e il cielo sempre limpido, Tendai Moyo ha installato uno specchio di prova: una parabola di dieci metri di diametro, con un motore Stirling di nuova generazione nel fuoco e un radiatore più grande del solito. Prima di costruirne altri per la centrale, vuole sapere come si comporta in una giornata intera.
+Il Crater Mida è una conca circolare larga due chilometri, scavata da un meteorite in un'epoca antica e riempita a metà di sabbia. Sul suo bordo, dove il vento è debole e il cielo sempre limpido, Tendai Moyo ha installato uno specchio di prova: una parabola di dieci metri di diametro, con un motore Stirling di nuova generazione nel fuoco e un radiatore più grande del solito. Prima di costruirne altri per la centrale, vuole sapere come si comporta in una giornata intera.
 
 Lo specchio ha un'area di raccolta di circa 78,5 metri quadrati, e le sue perdite ottiche, fra la riflessione imperfetta e il ricevitore, sono di circa il 15 per cento: il motore riceve l'85 per cento della luce che colpisce la parabola. Il registro di una giornata limpida, con una media per ogni ora, è il seguente.
 

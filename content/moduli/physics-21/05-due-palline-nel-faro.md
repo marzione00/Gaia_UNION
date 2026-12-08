@@ -17,7 +17,7 @@ c-fr: 0.040/(2*0.50)*100
 ---
 ## La stanza della lanterna {#stanza}
 
-Il Faro Orato è una torre di pietra sulla punta del fiordo, costruita dalla prima spedizione per guidare le barche fra gli scogli e abbandonata quando la colonia installò i radiofari. In cima, la stanza della lanterna ha perso la grande lente, ma ha ancora le finestre chiuse e un pavimento piano: è uno dei pochi luoghi riparati dal vento fra {{colonia}} e il mare aperto. Nicola Barbieri vi sale con Akosua Boateng per un esperimento che richiede aria immobile.
+Il Pharus Orato è una torre di pietra sulla punta del fiordo, costruita dalla prima spedizione per guidare le barche fra gli scogli e abbandonata quando la colonia installò i radiofari. In cima, la stanza della lanterna ha perso la grande lente, ma ha ancora le finestre chiuse e un pavimento piano: è uno dei pochi luoghi riparati dal vento fra {{colonia}} e il mare aperto. Nicola Barbieri vi sale con Akosua Boateng per un esperimento che richiede aria immobile.
 
 Il materiale è semplice. Due palline di polistirolo, del diametro di un centimetro e della massa di un decimo di grammo ciascuna, sono rivestite di una vernice conduttrice e appese allo stesso gancio con due fili di seta lunghi mezzo metro. Un righello fissato dietro le palline e una macchina fotografica permettono di misurare la loro distanza. Una bacchetta di plastica, strofinata con un panno di lana, serve a caricarle.
 

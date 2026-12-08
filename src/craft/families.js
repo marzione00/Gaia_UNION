@@ -197,17 +197,17 @@ function asteroide({ d, st, band }) {
 export const FAMILY_BUILDERS = { spina, ruota, disco, grappolo, traliccio, sfera, poliedro, torre, croce, piattaforma, tamburo, asteroide };
 /** Names and descriptions of the families; the adjective agrees with the gender of the role noun. */
 export const FAMILIES = {
-    spina: { m: 'a spina', f: 'a spina', about: 'Asse di sezioni impilate con moduli a raggiera.' },
-    ruota: { m: 'a ruota', f: 'a ruota', about: 'Anello che ruota attorno a un mozzo, con i moduli sul bordo.' },
-    disco: { m: 'a disco', f: 'a disco', about: 'Disco largo e basso con i moduli sul ponte superiore.' },
-    grappolo: { m: 'a grappolo', f: 'a grappolo', about: 'Nodo centrale da cui partono bracci con un modulo ciascuno.' },
-    traliccio: { m: 'a traliccio', f: 'a traliccio', about: 'Lunga trave reticolare con nodi e moduli sopra e sotto.' },
-    sfera: { m: 'sferico', f: 'sferica', about: 'Grande sfera con una cintura di moduli e due poli attrezzati.' },
-    poliedro: { m: 'poliedrico', f: 'poliedrica', about: 'Nucleo a forma di solido regolare con moduli sui vertici.' },
-    torre: { m: 'a torre', f: 'a torre', about: 'Torre di ponti che si restringono su una base larga.' },
-    croce: { m: 'a croce', f: 'a croce', about: 'Quattro bracci in croce attorno a un mozzo.' },
-    piattaforma: { m: 'a piattaforma', f: 'a piattaforma', about: 'Piattaforma piatta con i moduli in griglia sul ponte.' },
-    tamburo: { m: 'a tamburo', f: 'a tamburo', about: 'Lungo cilindro che ruota sul proprio asse, con specchi e moduli alle estremità.' },
-    asteroide: { m: 'su asteroide', f: 'su asteroide', about: 'Asteroide scavato, cinto da un anello di ormeggio, con moduli sulla roccia.' },
+    spina: { m: 'spinosus', f: 'spinosa', n: 'spinosum', about: 'Asse di sezioni impilate con moduli a raggiera.' },
+    ruota: { m: 'rotatus', f: 'rotata', n: 'rotatum', about: 'Anello che ruota attorno a un mozzo, con i moduli sul bordo.' },
+    disco: { m: 'orbicularis', f: 'orbicularis', n: 'orbiculare', about: 'Disco largo e basso con i moduli sul ponte superiore.' },
+    grappolo: { m: 'racemosus', f: 'racemosa', n: 'racemosum', about: 'Nodo centrale da cui partono bracci con un modulo ciascuno.' },
+    traliccio: { m: 'cancellatus', f: 'cancellata', n: 'cancellatum', about: 'Lunga trave reticolare con nodi e moduli sopra e sotto.' },
+    sfera: { m: 'sphaericus', f: 'sphaerica', n: 'sphaericum', about: 'Grande sfera con una cintura di moduli e due poli attrezzati.' },
+    poliedro: { m: 'polyhedrus', f: 'polyhedra', n: 'polyhedrum', about: 'Nucleo a forma di solido regolare con moduli sui vertici.' },
+    torre: { m: 'turritus', f: 'turrita', n: 'turritum', about: 'Torre di ponti che si restringono su una base larga.' },
+    croce: { m: 'cruciformis', f: 'cruciformis', n: 'cruciforme', about: 'Quattro bracci in croce attorno a un mozzo.' },
+    piattaforma: { m: 'tabulatus', f: 'tabulata', n: 'tabulatum', about: 'Piattaforma piatta con i moduli in griglia sul ponte.' },
+    tamburo: { m: 'cylindricus', f: 'cylindrica', n: 'cylindricum', about: 'Lungo cilindro che ruota sul proprio asse, con specchi e moduli alle estremità.' },
+    asteroide: { m: 'in asteroide', f: 'in asteroide', n: 'in asteroide', about: 'Asteroide scavato, cinto da un anello di ormeggio, con moduli sulla roccia.' },
 };
 export const FAMILY_KEYS = Object.keys(FAMILY_BUILDERS);

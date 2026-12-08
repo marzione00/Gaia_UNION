@@ -21,7 +21,7 @@ c-ec2: (1-320/993)*100
 ---
 ## La centrale di Else {#centrale}
 
-L'Avamposto Else è la centrale elettrica di {{colonia}}: una spianata di sabbia compatta, a due chilometri dai moduli, dove venti specchi a parabola seguono la stella da un orizzonte all'altro. Ogni specchio, largo dieci metri, concentra la luce su un piccolo ricevitore sospeso nel suo fuoco, e il ricevitore scalda la testa di un motore Stirling fino a circa 720 °C. Il motore fa girare un alternatore. Con un'aria così sottile e una stella che in cima all'atmosfera porta circa {{sun|0}} watt per metro quadrato, quasi tutta la luce arriva al suolo, e gli specchi lavorano molto bene.
+L'Excubitorium Else è la centrale elettrica di {{colonia}}: una spianata di sabbia compatta, a due chilometri dai moduli, dove venti specchi a parabola seguono la stella da un orizzonte all'altro. Ogni specchio, largo dieci metri, concentra la luce su un piccolo ricevitore sospeso nel suo fuoco, e il ricevitore scalda la testa di un motore Stirling fino a circa 720 °C. Il motore fa girare un alternatore. Con un'aria così sottile e una stella che in cima all'atmosfera porta circa {{sun|0}} watt per metro quadrato, quasi tutta la luce arriva al suolo, e gli specchi lavorano molto bene.
 
 Tendai Moyo, l'ingegnere della centrale, accompagna Fatou Ndiaye in un giro fra le parabole. Fatou ha costruito un piccolo motore Stirling da tavolo, con una lattina scaldata da una candela, e vuole sapere perché i motori di Tendai, pur così caldi, trasformano in elettricità meno della metà del calore che ricevono.
 

@@ -1,6 +1,6 @@
 ---
 id: m08
-titolo: Il quaderno delle Serre di Tense
+titolo: Il quaderno delle Domus vitreae Tense
 sottotitolo: Fra i telai rotti di una serra abbandonata, il quaderno di calcolo di un tecnico dell'irrigazione mostra sei errori frequenti con i radicali, ciascuno con la sua causa e il controllo che l'avrebbe scoperto
 tipo: errore
 livello: base
@@ -12,7 +12,7 @@ c-fl: flux
 ---
 ## Il quaderno di Bergonzi {#quaderno}
 
-Le Serre di Tense sono state abbandonate sei anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. La luce non mancava, perché la stella fornisce circa {{fl|2}} volte il flusso che la Terra riceve dal Sole; l'acqua invece arrivava da {{colonia}} attraverso una lunga condotta, e ogni litro andava calcolato. Fra i telai rotti crescono ancora alcune piante coltivate, tornate selvatiche.
+Le Domus vitreae Tense sono state abbandonate sei anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. La luce non mancava, perché la stella fornisce circa {{fl|2}} volte il flusso che la Terra riceve dal Sole; l'acqua invece arrivava da {{colonia}} attraverso una lunga condotta, e ogni litro andava calcolato. Fra i telai rotti crescono ancora alcune piante coltivate, tornate selvatiche.
 
 In un armadietto Nora Buscaglia trova il quaderno di Ottavio Bergonzi, il tecnico che progettava l'irrigazione. Lo porta a Elena Castagnola, che lo usa per una lezione: le pagine contengono calcoli corretti e alcuni errori, sempre gli stessi che compaiono nei compiti. Bergonzi ne aveva scoperti molti da solo, e accanto a ogni errore aveva annotato il controllo che lo aveva smascherato.
 

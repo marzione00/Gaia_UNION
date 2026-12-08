@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Trigonometria», parag
 ---
 ## Il lavoro con la marea {#marea}
 
-Nella Miniera Paca dodici persone estraggono minerale dai fondali costieri vicino a {{colonia}}. I fondali emergono soltanto con la bassa marea, e i rover possono lavorarci quando l'acqua sopra il punto di scavo scende sotto un metro. Il capo della miniera vuole sapere in anticipo quando si aprono le finestre di lavoro, e chiede aiuto a Corrado Pallavicini, che gestisce il mareografo del porto. Ottavia Lanzoni porta la classe alla miniera, perché la risposta richiede quasi tutta la trigonometria.
+Nella Fodina Paca dodici persone estraggono minerale dai fondali costieri vicino a {{colonia}}. I fondali emergono soltanto con la bassa marea, e i rover possono lavorarci quando l'acqua sopra il punto di scavo scende sotto un metro. Il capo della miniera vuole sapere in anticipo quando si aprono le finestre di lavoro, e chiede aiuto a Corrado Pallavicini, che gestisce il mareografo del porto. Ottavia Lanzoni porta la classe alla miniera, perché la risposta richiede quasi tutta la trigonometria.
 
 Il mareografo registra l'altezza dell'acqua sul punto di scavo. Le registrazioni mostrano un ciclo che si ripete ogni 17,4 ore circa: poco più di metà del giorno del pianeta, che dura {{dayH|1}} ore, perché mentre il pianeta ruota anche la luna si sposta lungo la sua orbita. Con il tempo $t$ in ore e la pulsazione $\omega=2\pi/17{,}4\approx0{,}361$ radianti all'ora, Corrado ha adattato ai dati la funzione
 $$h(t)=2+0{,}9\cos(\omega t)+1{,}2\sin(\omega t),$$

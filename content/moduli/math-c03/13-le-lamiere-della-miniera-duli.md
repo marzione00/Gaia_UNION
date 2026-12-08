@@ -1,6 +1,6 @@
 ---
 id: m13
-titolo: Le lamiere della Miniera Duli
+titolo: Le lamiere della Fodina Duli
 sottotitolo: La colonia vuole costruire depositi con le lamiere dei container rimasti in una miniera chiusa; una formula con un radicale dice quanto può essere grande un deposito quadrato, e un vincolo sulla copertura cambia la decisione finale
 tipo: caso
 livello: approfondisci
@@ -12,7 +12,7 @@ c-ve: vesc
 ---
 ## Il problema {#problema}
 
-La Miniera Duli è stata abbandonata ventisette anni fa, quando il filone di silicati si è esaurito. Portare il minerale in orbita richiedeva di raggiungere la velocità di fuga del pianeta, {{ve|1}} km/s, e il costo aveva superato il valore del carico. Sono rimasti i serbatoi, i container e le macchine ferme. Per la stessa ragione, spedire in orbita quelle lamiere d'acciaio non conviene; riusarle sul pianeta sì.
+La Fodina Duli è stata abbandonata ventisette anni fa, quando il filone di silicati si è esaurito. Portare il minerale in orbita richiedeva di raggiungere la velocità di fuga del pianeta, {{ve|1}} km/s, e il costo aveva superato il valore del carico. Sono rimasti i serbatoi, i container e le macchine ferme. Per la stessa ragione, spedire in orbita quelle lamiere d'acciaio non conviene; riusarle sul pianeta sì.
 
 Il consiglio di {{colonia}} vuole ricavarne depositi per le attrezzature delle spedizioni. Corrado Bentivoglio, il geologo che conosce la miniera, ha fatto l'inventario: smontando i container e scartando le lamiere corrose restano circa 300 metri quadrati di superficie utile. Le pareti dei depositi devono essere alte 2,5 metri. Il pavimento è la roccia stessa, livellata, senza lamiere. Elena Castagnola e la sua classe ricevono il compito di preparare i calcoli per il consiglio.
 

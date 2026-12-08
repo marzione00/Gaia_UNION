@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## Serre da riempire d'aria {#serre}
 
-Nelle Serre di Orato otto coltivatori producono una parte del cibo di {{colonia}}. La stella dà a questa distanza un flusso pari a {{flux|2}} volte quello che la Terra riceve dal Sole, e lampade a luce rossa e blu integrano quella che manca. Un anno dura {{year|0}} giorni terrestri, e le serre seguono stagioni proprie. Fuori manca l'aria, e ogni serra è un involucro sigillato, riempito d'aria alla pressione dei moduli abitati.
+Nelle Domus vitreae Orato otto coltivatori producono una parte del cibo di {{colonia}}. La stella dà a questa distanza un flusso pari a {{flux|2}} volte quello che la Terra riceve dal Sole, e lampade a luce rossa e blu integrano quella che manca. Un anno dura {{year|0}} giorni terrestri, e le serre seguono stagioni proprie. Fuori manca l'aria, e ogni serra è un involucro sigillato, riempito d'aria alla pressione dei moduli abitati.
 
 Ottorino Pagliarini sta preparando l'ampliamento delle serre, e due grandezze decidono il costo di ogni struttura. La superficie dell'involucro decide quanto vetro e quanti pannelli servono, e quanta aria può sfuggire dalle giunzioni. Il volume interno decide quanta aria bisogna produrre per riempirla. Ersilia Mancuso porta la classe a calcolare l'una e l'altro per le forme che Ottorino sta considerando.
 

@@ -12,7 +12,7 @@ c-rel: 100*(3-2)/2
 ---
 ## Un avviso in bacheca {#avviso}
 
-All'Avamposto Duca, a due chilometri dalla base, quattro ricercatori studiano le tensioni nel ghiaccio e una crosta biologica che cresce soltanto su queste lastre, Crustilaina cryophila. Una mattina nella bacheca di {{colonia}} compare un avviso scritto a mano: «Le fratture nel ghiaccio vicino all'Avamposto Duca sono aumentate del 50%. Non tutti i sensori funzionano. L'avamposto va chiuso». In poche ore la mensa ne parla, e il consiglio convoca un'assemblea per la sera.
+All'Excubitorium Duca, a due chilometri dalla base, quattro ricercatori studiano le tensioni nel ghiaccio e una crosta biologica che cresce soltanto su queste lastre, Crustilaina cryophila. Una mattina nella bacheca di {{colonia}} compare un avviso scritto a mano: «Le fratture nel ghiaccio vicino all'Excubitorium Duca sono aumentate del 50%. Non tutti i sensori funzionano. L'avamposto va chiuso». In poche ore la mensa ne parla, e il consiglio convoca un'assemblea per la sera.
 
 Severina Locatelli presiede. Ottavio Brunetti, il ricercatore più anziano dell'avamposto, porta i dati; Ginevra Altobelli porta il registro dei sensori dalla sala radio. Dario Pescarolo, in fondo alla sala, prende appunti per il giornale della scuola. L'assemblea dura due ore, e quasi tutto il tempo serve a capire che cosa dice davvero l'avviso.
 
@@ -50,7 +50,7 @@ Prima di chiudere, Ottavio corregge un dettaglio del proprio grafico. Aveva scri
 
 ## Che cosa resta {#bilancio}
 
-L'assemblea decide di lasciare aperto l'Avamposto Duca, di sostituire i tre sensori guasti e di pubblicare ogni mese un bollettino delle fratture con i valori assoluti, la media annuale e il numero di sensori attivi. L'autore dell'avviso, un tecnico preoccupato per i colleghi, si offre di scrivere il primo bollettino con Ottavio. Dario chiude il suo articolo con una frase: le parole «tutti», «nessuno», «se» e «solo se» e i numeri con il simbolo di percentuale meritano la stessa cura delle misure.
+L'assemblea decide di lasciare aperto l'Excubitorium Duca, di sostituire i tre sensori guasti e di pubblicare ogni mese un bollettino delle fratture con i valori assoluti, la media annuale e il numero di sensori attivi. L'autore dell'avviso, un tecnico preoccupato per i colleghi, si offre di scrivere il primo bollettino con Ottavio. Dario chiude il suo articolo con una frase: le parole «tutti», «nessuno», «se» e «solo se» e i numeri con il simbolo di percentuale meritano la stessa cura delle misure.
 
 ## Domande di controllo {#controllo}
 

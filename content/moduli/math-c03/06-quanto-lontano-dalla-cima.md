@@ -17,7 +17,7 @@ c-hx: 52^2/(2*R*1000)
 ---
 ## In cima al monolite {#cima}
 
-Il Monolite Mifen è un blocco di granito alto 52 metri e lungo 161, rimasto in piedi mentre l'erosione asportava le rocce intorno, più fratturate. Alla base la roccia sostiene il peso dell'intera colonna sovrastante, con una pressione di circa 1,3 megapascal, e il granito, liberato dal peso delle rocce erose, si espande appena e si stacca in lastre curve, come gli strati di una cipolla. Una scala di servizio, installata dai topografi di {{colonia}}, porta in cima. Tiziano Ravizza vi sale con Nora Buscaglia per installare un riflettore per il telemetro, e Nora, guardando la pianura, chiede quanto sia lontano l'orizzonte.
+Il Monolithus Mifen è un blocco di granito alto 52 metri e lungo 161, rimasto in piedi mentre l'erosione asportava le rocce intorno, più fratturate. Alla base la roccia sostiene il peso dell'intera colonna sovrastante, con una pressione di circa 1,3 megapascal, e il granito, liberato dal peso delle rocce erose, si espande appena e si stacca in lastre curve, come gli strati di una cipolla. Una scala di servizio, installata dai topografi di {{colonia}}, porta in cima. Tiziano Ravizza vi sale con Nora Buscaglia per installare un riflettore per il telemetro, e Nora, guardando la pianura, chiede quanto sia lontano l'orizzonte.
 
 Tiziano propone di stimarlo prima di misurarlo, con una stima alla Fermi: ipotesi dichiarate, un modello semplice, un numero con la sua incertezza.
 

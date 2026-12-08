@@ -12,7 +12,7 @@ c-wk: 306*g
 ---
 ## Un masso e un principio {#masso}
 
-Il Masso di Peler pesa circa 306 tonnellate, cioè circa {{wk|0}} kN su questo pianeta, e sta in bilico su un piedistallo che il vento carico di sabbia ha consumato più in basso, dove i granelli rimbalzano più spesso. Lucilla Arcangeli e Ludovica Braghieri vi si fermano durante un'escursione, e Lucilla ne disegna il profilo sul quaderno. Per tracciare la curva del piedistallo le bastano pochi punti misurati e un'idea dei capitoli precedenti: un polinomio di grado al più $n$ è determinato da $n+1$ suoi valori. Due punti determinano una retta, tre punti con ascisse diverse una parabola, quattro un polinomio di terzo grado.
+Il Saxum Peler pesa circa 306 tonnellate, cioè circa {{wk|0}} kN su questo pianeta, e sta in bilico su un piedistallo che il vento carico di sabbia ha consumato più in basso, dove i granelli rimbalzano più spesso. Lucilla Arcangeli e Ludovica Braghieri vi si fermano durante un'escursione, e Lucilla ne disegna il profilo sul quaderno. Per tracciare la curva del piedistallo le bastano pochi punti misurati e un'idea dei capitoli precedenti: un polinomio di grado al più $n$ è determinato da $n+1$ suoi valori. Due punti determinano una retta, tre punti con ascisse diverse una parabola, quattro un polinomio di terzo grado.
 
 Ludovica osserva che questo principio, dimostrato con il teorema di Ruffini, lavora ogni giorno lontano dai quaderni di scuola: nei lettori di dischi, nelle casseforti digitali e nei programmi di disegno. Il ponte di questo modulo attraversa tre di questi territori.
 

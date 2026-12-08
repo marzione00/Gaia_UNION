@@ -1,6 +1,6 @@
 ---
 id: m04
-titolo: Le vasche delle Terrazze di Danor
+titolo: Le vasche delle Scalae Danor
 sottotitolo: Un'analogia per l'integrale e il teorema fondamentale; le vasche di travertino come gradini che approssimano un pendio, la somma dei salti che ricostruisce il dislivello, il bordo che cresce sommando velocità di deposito, e i punti in cui l'immagine smette di funzionare
 tipo: analogia
 livello: base
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Nove vasche sul pendio {#vasche}
 
-Le Terrazze di Danor sono nove vasche di travertino disposte a gradini lungo un pendio, ciascuna più bassa della precedente. L'acqua sotterranea che le alimenta è ricca di anidride carbonica e scioglie il calcare delle rocce che attraversa. Quando sgorga, perde parte del gas, e il carbonato di calcio disciolto si deposita. Il deposito cresce più in fretta sui bordi, dove l'acqua scorre veloce e perde più gas, e così i bordi si alzano e le vasche restano piene. Gilberta Mazzocchi porta la classe della colonia {{colonia}} sulle terrazze, con la maschera e una stadia, e propone di usarle come immagine di due idee del calcolo.
+Le Scalae Danor sono nove vasche di travertino disposte a gradini lungo un pendio, ciascuna più bassa della precedente. L'acqua sotterranea che le alimenta è ricca di anidride carbonica e scioglie il calcare delle rocce che attraversa. Quando sgorga, perde parte del gas, e il carbonato di calcio disciolto si deposita. Il deposito cresce più in fretta sui bordi, dove l'acqua scorre veloce e perde più gas, e così i bordi si alzano e le vasche restano piene. Gilberta Mazzocchi porta la classe della colonia {{colonia}} sulle terrazze, con la maschera e una stadia, e propone di usarle come immagine di due idee del calcolo.
 
 Ninfa Bellagamba e i compagni misurano ogni vasca: la larghezza lungo il pendio e il salto fra la sua superficie e quella della vasca successiva. Le vasche sono larghe circa 3 m ciascuna, e i nove salti, dall'alto in basso, valgono 0,9, 0,8, 0,8, 0,7, 0,7, 0,6, 0,6, 0,5 e 0,4 m.
 

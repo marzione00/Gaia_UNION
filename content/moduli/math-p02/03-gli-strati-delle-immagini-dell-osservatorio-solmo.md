@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Un archivio da alleggerire {#archivio}
 
-All'Osservatorio Solmo la prima spedizione misurò l'anno del pianeta, {{year|0}} giorni terrestri, e la sua distanza dalla stella. La cupola è crollata, e il telescopio è stato portato nella colonia {{colonia}}. Restano gli archivi: migliaia di immagini del cielo e delle aurore, ciascuna una griglia di numeri che indicano la luminosità dei pixel. Lamberto Lucchesini deve trasferirle nella memoria della colonia, che in un insediamento sigillato è preziosa come l'aria, e vorrebbe conservarne l'essenziale occupando meno spazio. Romilda Ferracuti propone di partire da una domanda più semplice: quali direzioni una trasformazione lascia invariate?
+All'Observatorium Solmo la prima spedizione misurò l'anno del pianeta, {{year|0}} giorni terrestri, e la sua distanza dalla stella. La cupola è crollata, e il telescopio è stato portato nella colonia {{colonia}}. Restano gli archivi: migliaia di immagini del cielo e delle aurore, ciascuna una griglia di numeri che indicano la luminosità dei pixel. Lamberto Lucchesini deve trasferirle nella memoria della colonia, che in un insediamento sigillato è preziosa come l'aria, e vorrebbe conservarne l'essenziale occupando meno spazio. Romilda Ferracuti propone di partire da una domanda più semplice: quali direzioni una trasformazione lascia invariate?
 
 ## Direzioni che una trasformazione riconosce {#autovettori}
 

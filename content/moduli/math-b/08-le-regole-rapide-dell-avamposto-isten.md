@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## Il foglio sulla parete {#foglio}
 
-All'Avamposto Isten il personale ha lavorato fino a ventitré anni fa, quando un brillamento della stella ha colpito il suolo con particelle cariche e la colonia {{colonia}} ha richiamato tutti. Il pianeta è privo di un campo magnetico capace di deviarle. Baldassarre Spadoni torna nell'avamposto a recuperare due spettrometri, e Nerina Orlandini lo accompagna con alcuni studenti. Nel modulo principale, accanto alla console, c'è un foglio plastificato intitolato «Regole rapide per le equazioni», scritto da qualcuno del personale. Contiene sei regole. Nerina chiede agli studenti di trovare, per ciascuna, un caso in cui sbaglia.
+All'Excubitorium Isten il personale ha lavorato fino a ventitré anni fa, quando un brillamento della stella ha colpito il suolo con particelle cariche e la colonia {{colonia}} ha richiamato tutti. Il pianeta è privo di un campo magnetico capace di deviarle. Baldassarre Spadoni torna nell'avamposto a recuperare due spettrometri, e Nerina Orlandini lo accompagna con alcuni studenti. Nel modulo principale, accanto alla console, c'è un foglio plastificato intitolato «Regole rapide per le equazioni», scritto da qualcuno del personale. Contiene sei regole. Nerina chiede agli studenti di trovare, per ciascuna, un caso in cui sbaglia.
 
 ## Prima regola: segni uguali, nessuna radice {#uguali}
 

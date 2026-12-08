@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## Un granello fra tutti {#domanda}
 
-Alle Barcane di Saqua sei dune a forma di mezzaluna, alte da 2,8 a 6,5 m, avanzano lentamente spinte dal vento, che qui soffia quasi sempre da sud. Taoni gioca con la sabbia della duna più alta e propone alla classe un indovinello: se lei sceglie in segreto un granello della duna, quante domande con risposta sì o no servono, al più, per trovarlo?
+Alle Arenae Saqua sei dune a forma di mezzaluna, alte da 2,8 a 6,5 m, avanzano lentamente spinte dal vento, che qui soffia quasi sempre da sud. Taoni gioca con la sabbia della duna più alta e propone alla classe un indovinello: se lei sceglie in segreto un granello della duna, quante domande con risposta sì o no servono, al più, per trovarlo?
 
 Cesira Bellincioni ricorda il risultato dell'avamposto Vaten: con $k$ domande si distinguono al più $2^k$ possibilità, e dividendo a metà a ogni domanda si raggiunge questo limite. Il numero di domande è quindi il più piccolo $k$ con $2^k$ almeno uguale al numero di granelli. Resta da stimare quanti granelli contenga una duna.
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## La scena {#scena}
 
-L'Avamposto Marar sta a 1,6 km dalla colonia {{colonia}}, e i suoi dati arrivano alla base attraverso un ponte radio. Quirino Lazzarini è salito sul tetto per riallineare l'antenna, e ha portato con sé il terminale con le effemeridi delle due lune. Domani una delle lune passerà davanti alla stella, vista dall'avamposto, e i ricercatori vogliono sapere se i pannelli solari resteranno in ombra e per quanto. Nerina Orlandini e Iacopo Testoni lo aspettano sotto il traliccio.
+L'Excubitorium Marar sta a 1,6 km dalla colonia {{colonia}}, e i suoi dati arrivano alla base attraverso un ponte radio. Quirino Lazzarini è salito sul tetto per riallineare l'antenna, e ha portato con sé il terminale con le effemeridi delle due lune. Domani una delle lune passerà davanti alla stella, vista dall'avamposto, e i ricercatori vogliono sapere se i pannelli solari resteranno in ombra e per quanto. Nerina Orlandini e Iacopo Testoni lo aspettano sotto il traliccio.
 
 Per decidere se c'è eclissi, il programma di Quirino calcola una funzione $g(t)$: il quadrato della distanza apparente fra i centri della luna e della stella, meno il quadrato della somma dei raggi apparenti. Quando $g$ è negativa i dischi si sovrappongono; gli istanti di contatto sono gli zeri di $g$. Vicino al momento di massimo avvicinamento il programma usa l'approssimazione $g(t)=(t-t_0)^2-\delta$, con il tempo misurato in ore e $\delta$ uguale alla differenza fra il quadrato della somma dei raggi e il quadrato della distanza minima.
 

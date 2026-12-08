@@ -12,7 +12,7 @@ c-pb: 2700*g*44/1000000
 ---
 ## Il monolite {#monolite}
 
-Il Monolite Rinbe, un blocco di granito alto 44 m e lungo 182 m, ha resistito all'erosione che ha portato via le rocce più fratturate dei dintorni. Sulla roccia della base grava tutta la colonna che le sta sopra, e con una densità di 2700 kg/m³ e la gravità del pianeta la pressione vale $\rho gh\approx{{pb|2}}$ MPa. Quando le rocce che lo coprivano sono state erose, il granito si è dilatato di pochissimo, e si è sfogliato in lastre curve che seguono la superficie, simili alle tuniche di una cipolla. Ai piedi del monolite giacciono lastre spesse da pochi centimetri a mezzo metro.
+Il Monolithus Rinbe, un blocco di granito alto 44 m e lungo 182 m, ha resistito all'erosione che ha portato via le rocce più fratturate dei dintorni. Sulla roccia della base grava tutta la colonna che le sta sopra, e con una densità di 2700 kg/m³ e la gravità del pianeta la pressione vale $\rho gh\approx{{pb|2}}$ MPa. Quando le rocce che lo coprivano sono state erose, il granito si è dilatato di pochissimo, e si è sfogliato in lastre curve che seguono la superficie, simili alle tuniche di una cipolla. Ai piedi del monolite giacciono lastre spesse da pochi centimetri a mezzo metro.
 
 Ersilia Mancuso porta qui la classe di {{colonia}} per discutere un principio che Damiano Casadei ha trovato difficile: il principio di Cavalieri. Raccoglie da terra alcune scaglie sottili di granito, tutte della stessa forma, e le impila.
 

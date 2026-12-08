@@ -1,7 +1,7 @@
 ---
 id: m07
 titolo: La pressione dagli urti
-sottotitolo: Dimostrazione della relazione fra la pressione di un gas e il moto delle sue molecole, ricavata con una scatola cubica e un conto di quantità di moto, e applicata al gas che si accumula sotto il ghiaccio stagionale e scava i canali ramificati dei Ragni di Fenter
+sottotitolo: Dimostrazione della relazione fra la pressione di un gas e il moto delle sue molecole, ricavata con una scatola cubica e un conto di quantità di moto, e applicata al gas che si accumula sotto il ghiaccio stagionale e scava i canali ramificati degli Aranei Fenter
 tipo: dimostrazione
 livello: approfondisci
 minuti: 40
@@ -19,7 +19,7 @@ c-fr: (pPa+1600*0.5*g)/pPa
 ---
 ## I ragni {#ragni}
 
-A una giornata di rover dalla colonia, verso il polo, il suolo scuro è inciso da migliaia di canali sottili che si diramano da un centro, come le zampe di un ragno. I coloni li chiamano Ragni di Fenter. Si formano in primavera, quando sul suolo c'è ancora uno strato di ghiaccio d'anidride carbonica deposto durante l'inverno, spesso qualche decina di centimetri e trasparente come un vetro.
+A una giornata di rover dalla colonia, verso il polo, il suolo scuro è inciso da migliaia di canali sottili che si diramano da un centro, come le zampe di un ragno. I coloni li chiamano Aranei Fenter. Si formano in primavera, quando sul suolo c'è ancora uno strato di ghiaccio d'anidride carbonica deposto durante l'inverno, spesso qualche decina di centimetri e trasparente come un vetro.
 
 La debole luce della stella attraversa il ghiaccio e scalda il suolo scuro sotto di esso. Il ghiaccio sublima dal basso, e il gas che si forma resta intrappolato fra il suolo e la lastra. La pressione sale finché il gas trova una crepa e ne esce con un getto, trascinando la polvere; correndo verso la crepa, il gas scava nel suolo i canali ramificati. È il meccanismo che Hugh Kieffer, Philip Christensen e Timothy Titus proposero nel 2006 per spiegare strutture simili, osservate ogni primavera nella calotta polare sud di Marte.
 

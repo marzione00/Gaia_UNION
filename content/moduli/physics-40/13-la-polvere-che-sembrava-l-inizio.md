@@ -13,7 +13,7 @@ c-du: (353/150)^3.6
 ---
 ## Una decisione presa con i numeri {#miniera}
 
-La Miniera Vamar fu chiusa trent'anni fa, quando il filone di minerale dei fondali costieri si esaurì. Fra i serbatoi e le macchine ferme, Gualberto Tagliabue mostra a Teodolinda Sanseverino e a Mirko Bellotti il conto che decise la chiusura: per portare un chilogrammo di minerale oltre la velocità di fuga di {{vesc|1}} chilometri al secondo servono almeno {{ek|0}} megajoule, e con un filone impoverito quell'energia costava più del carico. Gualberto osserva che una miniera si apre e si chiude sulla base di misure, e che una misura letta in fretta può costare molto. Teodolinda risponde con un caso in cui la fretta costò a un gruppo di cosmologi un anno di imbarazzo, e alla scienza un insegnamento prezioso.
+La Fodina Vamar fu chiusa trent'anni fa, quando il filone di minerale dei fondali costieri si esaurì. Fra i serbatoi e le macchine ferme, Gualberto Tagliabue mostra a Teodolinda Sanseverino e a Mirko Bellotti il conto che decise la chiusura: per portare un chilogrammo di minerale oltre la velocità di fuga di {{vesc|1}} chilometri al secondo servono almeno {{ek|0}} megajoule, e con un filone impoverito quell'energia costava più del carico. Gualberto osserva che una miniera si apre e si chiude sulla base di misure, e che una misura letta in fretta può costare molto. Teodolinda risponde con un caso in cui la fretta costò a un gruppo di cosmologi un anno di imbarazzo, e alla scienza un insegnamento prezioso.
 
 ## Che cosa si cercava {#inflazione}
 
@@ -47,7 +47,7 @@ Le onde dell'inflazione avrebbero lunghezze paragonabili all'universo osservabil
 
 Il caso viene spesso raccontato come un fallimento, ed è anche un esempio di scienza che si corregge. Nessun dato era inventato, e lo strumento funzionava bene: la mappa dei modi B era reale, e i dati di BICEP2 hanno contribuito al limite di oggi. L'errore stava nell'interpretazione di un segnale con una sola frequenza, e nella scelta di annunciarlo in una conferenza stampa prima della revisione degli altri. Il disaccordo fu risolto in meno di un anno, con dati nuovi e un lavoro comune fra i gruppi che si erano contraddetti.
 
-Mirko chiede che cosa avrebbe dovuto fare il gruppo. Teodolinda indica tre regole che i cosmologi applicano oggi con più rigore: misurare a più frequenze per separare i contaminanti, confrontarsi con gruppi indipendenti prima di annunciare, e dichiarare come cambia il risultato se il contaminante è più grande del previsto. Gualberto aggiunge che alla Miniera Vamar valeva una regola simile: prima di dichiarare ricco un filone si prelevavano campioni in punti diversi, perché un solo campione poteva venire da una sacca anomala.
+Mirko chiede che cosa avrebbe dovuto fare il gruppo. Teodolinda indica tre regole che i cosmologi applicano oggi con più rigore: misurare a più frequenze per separare i contaminanti, confrontarsi con gruppi indipendenti prima di annunciare, e dichiarare come cambia il risultato se il contaminante è più grande del previsto. Gualberto aggiunge che alla Fodina Vamar valeva una regola simile: prima di dichiarare ricco un filone si prelevavano campioni in punti diversi, perché un solo campione poteva venire da una sacca anomala.
 
 ## Domande di controllo {#controllo}
 

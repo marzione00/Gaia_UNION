@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## Una serra da riusare {#serra}
 
-Le Serre di Lilo furono abbandonate sedici anni fa, quando un fungo parassita distrusse tre raccolti di fila. La stella, con un flusso pari a {{flux|2}} volte quello terrestre, obbligava a illuminare le colture con lampade, e l'energia costava più del raccolto. Fra i telai sfondati qualche pianta sopravvive, inselvatichita. La struttura, però, è ancora sana, e il consiglio di {{colonia}} vuole sigillarla di nuovo e dividerne il pavimento fra quattro laboratori: la falegnameria, la riparazione delle tute, l'officina elettrica e il laboratorio della scuola.
+Le Domus vitreae Lilo furono abbandonate sedici anni fa, quando un fungo parassita distrusse tre raccolti di fila. La stella, con un flusso pari a {{flux|2}} volte quello terrestre, obbligava a illuminare le colture con lampade, e l'energia costava più del raccolto. Fra i telai sfondati qualche pianta sopravvive, inselvatichita. La struttura, però, è ancora sana, e il consiglio di {{colonia}} vuole sigillarla di nuovo e dividerne il pavimento fra quattro laboratori: la falegnameria, la riparazione delle tute, l'officina elettrica e il laboratorio della scuola.
 
 Ersilia Mancuso chiede alla classe di proporre una divisione «giusta», e di spiegare all'assemblea che cosa la geometria può garantire e che cosa no.
 

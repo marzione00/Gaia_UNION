@@ -14,7 +14,7 @@ c-veq: 2*3.14159265*R/dayH
 ---
 ## I dati {#dati}
 
-Diversi problemi riguardano i dintorni di {{colonia}}. Il pianeta ha un raggio di {{R|0}} km e ruota su se stesso in circa {{dayH|1}} ore. Il rover della Miniera Paca percorre 1,9 km fino alla colonia; l'Avamposto Solten, dove si studia l'età delle lave, dista 1,3 km dalla base. Le Stromatoliti di Corcor sono trentasette cupole alte fino a 1,5 m lungo la riva. Gli altri dati si trovano nei testi.
+Diversi problemi riguardano i dintorni di {{colonia}}. Il pianeta ha un raggio di {{R|0}} km e ruota su se stesso in circa {{dayH|1}} ore. Il rover della Fodina Paca percorre 1,9 km fino alla colonia; l'Excubitorium Solten, dove si studia l'età delle lave, dista 1,3 km dalla base. Le Crustae Corcor sono trentasette cupole alte fino a 1,5 m lungo la riva. Gli altri dati si trovano nei testi.
 
 ## Come verificare un risultato {#verifica}
 
@@ -41,7 +41,7 @@ $\sin^2\theta=1-0{,}0784=0{,}9216$, e nel terzo quadrante il seno è negativo: $
 :::
 
 ::: esercizio L'antenna dell'avamposto [base]
-Dalla colonia, l'antenna dell'Avamposto Solten, a 1,3 km di distanza orizzontale, si vede $2{,}2°$ sopra l'orizzonte. Di quanto è più alta la cima dell'antenna rispetto all'occhio dell'osservatore?
+Dalla colonia, l'antenna dell'Excubitorium Solten, a 1,3 km di distanza orizzontale, si vede $2{,}2°$ sopra l'orizzonte. Di quanto è più alta la cima dell'antenna rispetto all'occhio dell'osservatore?
 >>> soluzione
 $1300\tan2{,}2°\approx1300\cdot0{,}0384\approx50$ metri. L'approssimazione degli angoli piccoli dà lo stesso risultato: $1300\cdot2{,}2\cdot\pi/180\approx49{,}9$ metri.
 :::
@@ -61,7 +61,7 @@ $C=65°$. $a=50\sin40°/\sin65°\approx35{,}5$; $b=50\sin75°/\sin65°\approx53{
 :::
 
 ::: esercizio La distanza fra la miniera e l'avamposto [medio]
-Dalla colonia, la Miniera Paca dista 1,9 km e l'Avamposto Solten 1,3 km, e le due direzioni formano un angolo di $70°$. Quanto distano fra loro la miniera e l'avamposto?
+Dalla colonia, la Fodina Paca dista 1,9 km e l'Excubitorium Solten 1,3 km, e le due direzioni formano un angolo di $70°$. Quanto distano fra loro la miniera e l'avamposto?
 >>> soluzione
 $d^2=1{,}9^2+1{,}3^2-2\cdot1{,}9\cdot1{,}3\cos70°\approx3{,}61+1{,}69-1{,}69=3{,}61$, quindi $d\approx1{,}9$ km.
 :::

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## Una riva costruita a strati {#riva}
 
-Lungo la riva, alle Stromatoliti di Ulcor, si allineano ventotto cupole di roccia stratificata, la più alta di 1,6 m, alcune in parte sotto l'acqua. Le hanno costruite, in tempi lunghissimi, tappeti di microrganismi che crescono verso la luce, trattengono i granelli di sedimento e fanno depositare carbonato, uno strato sottilissimo dopo l'altro. Adelmo Sabbatini, che all'avamposto studia gli organismi capaci di vivere nell'acqua salata, sorveglia queste cupole: sulla Terra le stromatoliti più vistose che crescono ancora oggi si trovano in lagune molto salate, dove pochi animali le disturbano.
+Lungo la riva, alle Crustae Ulcor, si allineano ventotto cupole di roccia stratificata, la più alta di 1,6 m, alcune in parte sotto l'acqua. Le hanno costruite, in tempi lunghissimi, tappeti di microrganismi che crescono verso la luce, trattengono i granelli di sedimento e fanno depositare carbonato, uno strato sottilissimo dopo l'altro. Adelmo Sabbatini, che all'avamposto studia gli organismi capaci di vivere nell'acqua salata, sorveglia queste cupole: sulla Terra le stromatoliti più vistose che crescono ancora oggi si trovano in lagune molto salate, dove pochi animali le disturbano.
 
 Cesira Bellincioni ha portato qui la classe della colonia {{colonia}} per tre dimostrazioni. Taoni osserva che le cupole crescono come una dimostrazione per induzione, uno strato sopra il precedente. Cesira risponde che oggi le servirà un'altra idea: dimostrare che una procedura è la migliore possibile, cioè che nessuna altra procedura può fare meglio.
 

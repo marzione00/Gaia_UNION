@@ -23,7 +23,7 @@ c-ab: 100*(1-0.65*1.2)
 ---
 ## La miniera e l'inverno {#miniera}
 
-Alla Miniera Marse sei persone estraggono ghiaccio d'acqua, e un rover porta il carico a {{colonia}}, a un chilometro e mezzo. Con una gravità di {{g|2}} m/s² il rover trasporta senza fatica carichi che sulla Terra peserebbero un terzo di più, ma l'inverno pone un altro problema: con il freddo le frese si bloccano più spesso, i turni si accorciano e la produzione cala. Severina Locatelli deve preparare il piano delle scorte d'acqua per il prossimo inverno, e lo discute con Cristoforo Zanardi, oggi coltivatore alle serre, che ha guidato la miniera per dieci anni, e con Dario Pescarolo, che fa da segretario.
+Alla Fodina Marse sei persone estraggono ghiaccio d'acqua, e un rover porta il carico a {{colonia}}, a un chilometro e mezzo. Con una gravità di {{g|2}} m/s² il rover trasporta senza fatica carichi che sulla Terra peserebbero un terzo di più, ma l'inverno pone un altro problema: con il freddo le frese si bloccano più spesso, i turni si accorciano e la produzione cala. Severina Locatelli deve preparare il piano delle scorte d'acqua per il prossimo inverno, e lo discute con Cristoforo Zanardi, oggi coltivatore alle serre, che ha guidato la miniera per dieci anni, e con Dario Pescarolo, che fa da segretario.
 
 I dati che Severina porta sono semplici e arrotondati. In condizioni normali la miniera produce 12 tonnellate d'acqua al giorno. La colonia ne consuma 10. L'inverno dura circa un quarto dell'anno del pianeta, cioè circa {{inv|0}} giorni terrestri, e in inverno la produzione cala del 35%.
 

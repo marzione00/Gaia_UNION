@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## Le fratture ad arco {#fratture}
 
-L'Avamposto Dune sta a 1,5 km dalla base di {{colonia}}, e i sette ricercatori che vi lavorano studiano le fratture della crosta. Cornelio Biffi ha notato che a sud dell'avamposto alcune fratture curvano e descrivono archi lunghi centinaia di metri, che sembrano appartenere a una stessa circonferenza. Fratture concentriche di questo tipo circondano spesso i grandi bacini da impatto, dove la crosta si è assestata dopo l'urto. Se gli archi appartengono a una circonferenza, il suo centro indica dove cadde il corpo, e il raggio dà un'idea delle dimensioni del bacino.
+L'Excubitorium Dune sta a 1,5 km dalla base di {{colonia}}, e i sette ricercatori che vi lavorano studiano le fratture della crosta. Cornelio Biffi ha notato che a sud dell'avamposto alcune fratture curvano e descrivono archi lunghi centinaia di metri, che sembrano appartenere a una stessa circonferenza. Fratture concentriche di questo tipo circondano spesso i grandi bacini da impatto, dove la crosta si è assestata dopo l'urto. Se gli archi appartengono a una circonferenza, il suo centro indica dove cadde il corpo, e il raggio dà un'idea delle dimensioni del bacino.
 
 Gli strumenti dell'avamposto sono semplici: una rotella metrica da cento metri, picchetti, un ricevitore di posizione che sulle brevi distanze sbaglia di qualche metro, e una corda divisa da nodi in dodici tratti uguali. Ersilia Mancuso porta la classe a imparare a usarli.
 

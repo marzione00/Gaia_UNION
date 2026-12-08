@@ -1,6 +1,6 @@
 ---
 id: m12
-titolo: Il profilo della Sorgente Silcor
+titolo: Il profilo della Scaturigo Silcor
 sottotitolo: Sette temperature misurate lungo un raggio di una sorgente calda; un sistema di due equazioni dà un modello lineare, i residui mostrano che non basta, un sistema di tre equazioni dà un modello di secondo grado, e un'equazione di secondo grado dice dove passa il confine fra due anelli di colore
 tipo: dati
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Equazioni e sistemi»,
 ---
 ## La sorgente {#sorgente}
 
-La Sorgente Silcor è una vasca d'acqua calda larga 37 metri, al centro di una conca di depositi minerali. Con una pressione di {{pBar|1}} bar l'acqua bolle a 212 gradi: la temperatura di ebollizione cresce con la pressione, secondo la relazione di Clausius e Clapeyron. Al centro l'acqua arriva vicina all'ebollizione e si raffredda verso il bordo, dove l'aria ha in media {{Tc|0}} gradi. Gli anelli di colore sono tappeti di microrganismi diversi, ciascuno adatto a un intervallo di temperatura, e il centro resta azzurro.
+La Scaturigo Silcor è una vasca d'acqua calda larga 37 metri, al centro di una conca di depositi minerali. Con una pressione di {{pBar|1}} bar l'acqua bolle a 212 gradi: la temperatura di ebollizione cresce con la pressione, secondo la relazione di Clausius e Clapeyron. Al centro l'acqua arriva vicina all'ebollizione e si raffredda verso il bordo, dove l'aria ha in media {{Tc|0}} gradi. Gli anelli di colore sono tappeti di microrganismi diversi, ciascuno adatto a un intervallo di temperatura, e il centro resta azzurro.
 
 Arrigo Sacchetti e Livia Righini misurano il profilo della temperatura per i biologi di {{colonia}}, che vogliono sapere dove passano i confini fra gli anelli. Un braccio telescopico, appoggiato sul bordo, porta una sonda termica lungo un raggio, dal centro verso la riva.
 

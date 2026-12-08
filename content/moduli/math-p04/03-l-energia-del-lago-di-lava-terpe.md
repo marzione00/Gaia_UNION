@@ -1,6 +1,6 @@
 ---
 id: m03
-titolo: L'energia del Lago di lava Terpe
+titolo: L'energia del Lacus ignis Terpe
 sottotitolo: Capitolo di approfondimento sull'accumulazione, a partire da un lago di lava che irradia e si ricopre di crosta; le somme di rettangoli e l'integrale di Riemann, i volumi calcolati per sezioni, il teorema fondamentale del calcolo, la sostituzione e l'integrazione per parti, e le equazioni differenziali che descrivono una crosta che si ispessisce e una superficie che si raffredda
 tipo: capitolo
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Un lago che irradia {#lago}
 
-Il Lago di lava Terpe occupa il fondo di un cratere a pozzo profondo una decina di metri, ed è largo poco più di cinquanta. La sua superficie si raffredda in placche di crosta scura, che la convezione della lava sottostante spinge, spezza e fa sprofondare; nelle fratture fra una placca e l'altra la lava resta incandescente. Un lago così resta liquido per anni soltanto se il magma continua a salire e a ridiscendere nel condotto che lo alimenta. Olimpia Sbaraglia, la vulcanologa dell'Avamposto Lolo, lo osserva da anni, e porta alla classe di Gilberta Mazzocchi una domanda: quanta energia perde il lago, e come cambia questa perdita quando una frattura si apre e poi si richiude?
+Il Lacus ignis Terpe occupa il fondo di un cratere a pozzo profondo una decina di metri, ed è largo poco più di cinquanta. La sua superficie si raffredda in placche di crosta scura, che la convezione della lava sottostante spinge, spezza e fa sprofondare; nelle fratture fra una placca e l'altra la lava resta incandescente. Un lago così resta liquido per anni soltanto se il magma continua a salire e a ridiscendere nel condotto che lo alimenta. Olimpia Sbaraglia, la vulcanologa dell'Excubitorium Lolo, lo osserva da anni, e porta alla classe di Gilberta Mazzocchi una domanda: quanta energia perde il lago, e come cambia questa perdita quando una frattura si apre e poi si richiude?
 
 A circa 1130 gradi, cioè circa 1403 kelvin, un metro quadrato di lava scoperta irradia, per la legge di Stefan–Boltzmann, circa 218 kW, quasi venticinque volte la potenza che la luce della stella porta su un metro quadrato del pianeta. Se la potenza restasse costante, l'energia irradiata sarebbe il prodotto della potenza per il tempo. Ma una frattura appena aperta si ricopre presto di crosta, e la sua potenza cala minuto dopo minuto. Per sommare una grandezza che varia serve un'operazione nuova.
 

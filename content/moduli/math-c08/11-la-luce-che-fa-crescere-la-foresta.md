@@ -12,7 +12,7 @@ c-co2p: co2*100
 ---
 ## La scena {#scena}
 
-L'Avamposto Tova sta nella foresta, a 2,3 chilometri dalla base di {{colonia}}. Nove ricercatori vi studiano la produzione della foresta e l'anidride carbonica che assorbe, insieme alla specie endemica Dendroluella silvatica, un albero a ombrello. Ruggero Tassinari ha montato una camera trasparente intorno a una foglia, con una lampada regolabile, e misura quanta anidride carbonica la foglia assorbe a ogni intensità di luce. Tobia Ranuzzi e Benedetta Marangoni sono venuti a vedere le misure.
+L'Excubitorium Tova sta nella foresta, a 2,3 chilometri dalla base di {{colonia}}. Nove ricercatori vi studiano la produzione della foresta e l'anidride carbonica che assorbe, insieme alla specie endemica Dendroluella silvatica, un albero a ombrello. Ruggero Tassinari ha montato una camera trasparente intorno a una foglia, con una lampada regolabile, e misura quanta anidride carbonica la foglia assorbe a ogni intensità di luce. Tobia Ranuzzi e Benedetta Marangoni sono venuti a vedere le misure.
 
 ## Il dialogo {#dialogo}
 

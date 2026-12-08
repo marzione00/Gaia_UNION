@@ -13,7 +13,7 @@ c-p1: 100*(1-f1)
 ---
 ## Un registro lasciato sul bancale {#registro}
 
-Le Serre di Vadu sono chiuse da cinque anni. Tre raccolti consecutivi andarono perduti per un fungo parassita, e l'energia delle lampade, indispensabile con una stella che dà circa metà della luce terrestre, costava ormai più del cibo prodotto. Tra le intelaiature rotte crescono ancora, inselvatichite, alcune delle colture di un tempo. Sul bancale dell'ingresso è rimasto il registro di Rodolfo Ferretti, l'ultimo responsabile delle serre, oggi addetto agli impianti di {{colonia}}.
+Le Domus vitreae Vadu sono chiuse da cinque anni. Tre raccolti consecutivi andarono perduti per un fungo parassita, e l'energia delle lampade, indispensabile con una stella che dà circa metà della luce terrestre, costava ormai più del cibo prodotto. Tra le intelaiature rotte crescono ancora, inselvatichite, alcune delle colture di un tempo. Sul bancale dell'ingresso è rimasto il registro di Rodolfo Ferretti, l'ultimo responsabile delle serre, oggi addetto agli impianti di {{colonia}}.
 
 Severina Locatelli lo ha recuperato per decidere se riaprire le serre, e lo legge con Rodolfo e con Dario Pescarolo. Il registro contiene cinque conclusioni che, rilette oggi, contengono un errore di ragionamento. Ciascuna sembrava ragionevole quando fu scritta, e ciascuna ha avuto conseguenze. Vale la pena di guardarle una per una.
 

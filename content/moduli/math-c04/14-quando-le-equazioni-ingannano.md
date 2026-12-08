@@ -10,9 +10,9 @@ concetti: sistemi lineari e posizione delle rette; metodo di Cramer; formula ris
 fonti: Matematica di base, dispensa del corso, capitolo «Equazioni e sistemi», paragrafi «Proporzioni e sistemi», «Relazioni tra coefficienti e radici» e «Ripasso e collegamenti»; norma IEEE 754 per l'aritmetica in virgola mobile
 c-fl: flux
 ---
-## I contatori delle Serre di Rane {#contatori}
+## I contatori delle Domus vitreae Rane {#contatori}
 
-Le Serre di Rane sono state abbandonate trent'anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. La luce era sufficiente, perché il flusso della stella, {{fl|2}} volte quello che la Terra riceve dal Sole, bastava alle colture. L'acqua invece arrivava da {{colonia}}, e ogni litro era contato. Nei vialetti, fra i vetri caduti, le specie coltivate un tempo si sono riprodotte da sole e sono tornate selvatiche.
+Le Domus vitreae Rane sono state abbandonate trent'anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di fila. La luce era sufficiente, perché il flusso della stella, {{fl|2}} volte quello che la Terra riceve dal Sole, bastava alle colture. L'acqua invece arrivava da {{colonia}}, e ogni litro era contato. Nei vialetti, fra i vetri caduti, le specie coltivate un tempo si sono riprodotte da sole e sono tornate selvatiche.
 
 Romolo Bevilacqua, che da giovane aveva lavorato qui, accompagna Livia Righini fra le rovine e le mostra due contatori d'acqua montati su due tubazioni miste. Ogni tubazione serviva sia il settore dei legumi sia quello dei cereali, in proporzioni quasi uguali. I tecnici di allora volevano ricavare il consumo di ciascun settore dalle due letture, e scrivevano un sistema. Con le proporzioni dell'impianto, indicando con $x$ e $y$ i consumi giornalieri in metri cubi, le letture di un giorno davano
 $$\begin{cases}x+y=2\\x+1{,}001\,y=2{,}001,\end{cases}$$
@@ -22,7 +22,7 @@ con soluzione $x=1$, $y=1$. Il giorno dopo il secondo contatore segnò 2,002, un
 
 Le due equazioni descrivono due rette quasi parallele: la prima ha pendenza $-1$, la seconda $-1/1{,}001$. Il punto in cui si incontrano è definito con grande incertezza, perché basta spostare di poco una delle due rette per far scorrere l'intersezione lontano. Il determinante lo segnala: $D=1\cdot1{,}001-1\cdot1=0{,}001$, un numero molto piccolo rispetto ai coefficienti, vicini a 1. Nella regola di Cramer il determinante sta al denominatore, e un denominatore piccolo amplifica ogni errore dei numeratori. In questo caso un errore di un millesimo sui dati produce un errore di un'unità sulla soluzione: un fattore mille.
 
-Un sistema così si dice mal condizionato. Il problema è nella domanda, e nessun metodo di risoluzione lo cura: due contatori che misurano quasi la stessa miscela danno quasi la stessa informazione. La soluzione pratica è cambiare le misure, per esempio montando un contatore su un tubo che serve un solo settore. Romolo racconta che nelle Serre di Orasol, costruite dopo, i contatori sono stati montati proprio così.
+Un sistema così si dice mal condizionato. Il problema è nella domanda, e nessun metodo di risoluzione lo cura: due contatori che misurano quasi la stessa miscela danno quasi la stessa informazione. La soluzione pratica è cambiare le misure, per esempio montando un contatore su un tubo che serve un solo settore. Romolo racconta che nelle Domus vitreae Orasol, costruite dopo, i contatori sono stati montati proprio così.
 
 ## Riconoscere un sistema fragile {#riconoscere}
 

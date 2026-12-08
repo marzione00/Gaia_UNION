@@ -12,7 +12,7 @@ c-ek: (vesc*1000)^2/2/1e6
 ---
 ## La scena {#scena}
 
-Il Relitto Semo è ciò che resta di un corriere precipitato tredici anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Con un'aria di appena {{pBar|2}} bar l'atmosfera frenò poco la caduta, ma abbastanza perché lo scafo arrivasse al suolo spezzato in due e ancora riconoscibile. Recuperarlo richiederebbe di riportarlo oltre la velocità di fuga del pianeta, {{vesc|1}} km/s, e nessuno lo ha mai fatto. Ginevra Altobelli, Tobia Venturelli e Dario Pescarolo sono seduti su una lamiera, con la copia del rapporto d'inchiesta che Dario ha trovato nell'archivio della sala radio.
+Il Naufragium Semo è ciò che resta di un corriere precipitato tredici anni fa durante la discesa verso {{colonia}}, per un guasto ai motori di frenata. Con un'aria di appena {{pBar|2}} bar l'atmosfera frenò poco la caduta, ma abbastanza perché lo scafo arrivasse al suolo spezzato in due e ancora riconoscibile. Recuperarlo richiederebbe di riportarlo oltre la velocità di fuga del pianeta, {{vesc|1}} km/s, e nessuno lo ha mai fatto. Ginevra Altobelli, Tobia Venturelli e Dario Pescarolo sono seduti su una lamiera, con la copia del rapporto d'inchiesta che Dario ha trovato nell'archivio della sala radio.
 
 ## Il dialogo {#dialogo}
 

@@ -1,7 +1,7 @@
 ---
 id: m08
 titolo: Il registro dell'evacuazione
-sottotitolo: Nell'Avamposto Arne, abbandonato dopo una colata e una serie di scosse, il registro dei conti fatti in fretta durante l'evacuazione mostra sei errori frequenti nelle equazioni, ciascuno corretto in rosso da un collega con il controllo che lo scopre
+sottotitolo: Nell'Excubitorium Arne, abbandonato dopo una colata e una serie di scosse, il registro dei conti fatti in fretta durante l'evacuazione mostra sei errori frequenti nelle equazioni, ciascuno corretto in rosso da un collega con il controllo che lo scopre
 tipo: errore
 livello: base
 minuti: 25
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Equazioni e sistemi»,
 ---
 ## Il registro {#registro}
 
-L'Avamposto Arne è stato abbandonato ventidue anni fa. Una colata di lava tagliò la strada verso {{colonia}}, e una serie di scosse incrinò le fondamenta. Gli strumenti sono ancora al loro posto, coperti dalla polvere dei coni vulcanici. In un armadio blindato Livia Righini trova il registro dell'ultima settimana: pagine di conti scritti in fretta, mentre i ricercatori decidevano quanta acqua portare, quanti viaggi fare con l'unico rover rimasto e quando partire.
+L'Excubitorium Arne è stato abbandonato ventidue anni fa. Una colata di lava tagliò la strada verso {{colonia}}, e una serie di scosse incrinò le fondamenta. Gli strumenti sono ancora al loro posto, coperti dalla polvere dei coni vulcanici. In un armadio blindato Livia Righini trova il registro dell'ultima settimana: pagine di conti scritti in fretta, mentre i ricercatori decidevano quanta acqua portare, quanti viaggi fare con l'unico rover rimasto e quando partire.
 
 Il registro ha una particolarità. Accanto ai conti di chi aveva fretta compaiono correzioni in inchiostro rosso, scritte da una ricercatrice che rileggeva ogni pagina prima che la decisione diventasse un ordine. Ortensia Balestrieri usa il registro per una lezione: gli errori sono quelli di sempre, e le correzioni mostrano quale controllo li avrebbe evitati.
 
@@ -51,7 +51,7 @@ L'errore è parente del primo, perché divide per una quantità che può annulla
 
 Ortensia raggruppa i sei errori. Il primo e il secondo nascono da trasformazioni usate fuori dalle loro condizioni: dividere per una quantità che può essere zero, moltiplicare senza ricordare il dominio. Il terzo è un errore di calcolo, scoperto soltanto dalla verifica. Il quarto e il quinto confondono un'operazione con la sua inversa: la radice con la ricerca dei numeri che hanno un certo quadrato, il valore assoluto con un'espressione che può essere negativa. Il sesto è una verifica incompleta, che dà una falsa sicurezza.
 
-La correttrice dell'Avamposto Arne usava sempre gli stessi tre controlli: separare i casi prima di dividere, confrontare i risultati con il dominio, sostituire nell'equazione di partenza. Nessuno dei tre richiede più di un minuto.
+La correttrice dell'Excubitorium Arne usava sempre gli stessi tre controlli: separare i casi prima di dividere, confrontare i risultati con il dominio, sostituire nell'equazione di partenza. Nessuno dei tre richiede più di un minuto.
 
 ## Che cosa resta {#bilancio}
 

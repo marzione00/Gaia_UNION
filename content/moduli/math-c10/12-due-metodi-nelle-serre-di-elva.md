@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## Le serre e la prova {#serre}
 
-Nelle Serre di Elva nove coltivatori producono una parte del cibo di {{colonia}}. La stella, di tipo F2V, dà a questa distanza un flusso pari a {{flux|2}} volte quello che la Terra riceve dal Sole, e un anno del pianeta dura {{year|0}} giorni terrestri, con stagioni proprie. L'acqua arriva dalla colonia, e i coltivatori vorrebbero ridurne il consumo. Nell'ultima stagione hanno messo a confronto due metodi per la stessa varietà di ortaggio: la coltivazione in terra, usata finora, e l'idroponica a circuito chiuso, che ricicla la soluzione nutritiva e consuma circa un terzo dell'acqua.
+Nelle Domus vitreae Elva nove coltivatori producono una parte del cibo di {{colonia}}. La stella, di tipo F2V, dà a questa distanza un flusso pari a {{flux|2}} volte quello che la Terra riceve dal Sole, e un anno del pianeta dura {{year|0}} giorni terrestri, con stagioni proprie. L'acqua arriva dalla colonia, e i coltivatori vorrebbero ridurne il consumo. Nell'ultima stagione hanno messo a confronto due metodi per la stessa varietà di ortaggio: la coltivazione in terra, usata finora, e l'idroponica a circuito chiuso, che ricicla la soluzione nutritiva e consuma circa un terzo dell'acqua.
 
 I bancali vicini alle pareti di vetro ricevono più luce di quelli centrali. Per evitare che la posizione favorisse un metodo, i venti bancali sono stati assegnati per sorteggio: dieci alla terra, dieci all'idroponica. Annunziata Varchi ha ottenuto i dati del raccolto, e la classe deve dire al consiglio della colonia che cosa mostrano.
 

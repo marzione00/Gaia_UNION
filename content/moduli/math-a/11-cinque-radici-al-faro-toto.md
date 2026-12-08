@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## La scena {#scena}
 
-Il Faro Toto guidava le navi della prima spedizione verso il sito di {{colonia}}, a 1,7 km dalla base attuale. Crollò ventisette anni fa, quando la colonia accese il proprio faro, e nessuno lo ha più rimesso in piedi. Fra le lamiere del traliccio sono rimaste bobine di rame, e Tiberio Sangalli è salito a recuperarne alcune per l'avamposto. Con lui sono venuti Graziella Ingrassia, Ilde Vaccari e Tamaru, che doveva consegnare a Tiberio le misure del fiume. Seduti sul basamento del faro, mentre aspettano che il rover torni a prenderli, Graziella scrive un'equazione sul taccuino.
+Il Pharus Toto guidava le navi della prima spedizione verso il sito di {{colonia}}, a 1,7 km dalla base attuale. Crollò ventisette anni fa, quando la colonia accese il proprio faro, e nessuno lo ha più rimesso in piedi. Fra le lamiere del traliccio sono rimaste bobine di rame, e Tiberio Sangalli è salito a recuperarne alcune per l'avamposto. Con lui sono venuti Graziella Ingrassia, Ilde Vaccari e Tamaru, che doveva consegnare a Tiberio le misure del fiume. Seduti sul basamento del faro, mentre aspettano che il rover torni a prenderli, Graziella scrive un'equazione sul taccuino.
 
 ## Il dialogo {#dialogo}
 

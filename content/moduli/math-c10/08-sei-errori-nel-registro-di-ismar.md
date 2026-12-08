@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## L'avamposto e la mareggiata {#mareggiata}
 
-L'Avamposto Ismar fu abbandonato ventiquattro anni fa, dopo che una mareggiata aveva allagato i piani bassi; la salsedine corrose gli impianti, e gli strumenti rimasti sono coperti di polvere. Fiorenza Malatesta, la ricercatrice dell'Avamposto Riva, ha recuperato al piano alto il quaderno dei ricercatori, che studiavano le mareggiate e la frequenza delle tempeste sulla costa di {{colonia}}, e lo ha affidato ad Annunziata Varchi.
+L'Excubitorium Ismar fu abbandonato ventiquattro anni fa, dopo che una mareggiata aveva allagato i piani bassi; la salsedine corrose gli impianti, e gli strumenti rimasti sono coperti di polvere. Fiorenza Malatesta, la ricercatrice dell'Excubitorium Riva, ha recuperato al piano alto il quaderno dei ricercatori, che studiavano le mareggiate e la frequenza delle tempeste sulla costa di {{colonia}}, e lo ha affidato ad Annunziata Varchi.
 
 Le pagine sono scritte con cura, eppure vi si nascondono sei errori. Annunziata chiede alla classe di trovarli, spiegarli e indicare per ciascuno il controllo che li avrebbe rivelati. Ippolito Gualandi prende appunti.
 

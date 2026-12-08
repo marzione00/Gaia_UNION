@@ -12,7 +12,7 @@ c-gs: g*0.13917
 ---
 ## Le vasche e i carrelli {#vasche}
 
-Le Terrazze di Tersil sono sei vasche di travertino a gradini, scese una dall'altra lungo un pendio. L'acqua sotterranea, ricca di anidride carbonica, scioglie il calcare in profondità; quando sgorga perde il gas, e il carbonato di calcio si deposita, più in fretta sui bordi, dove l'acqua scorre veloce. I ricercatori di {{colonia}} risalgono il pendio ogni settimana con carrelli carichi di strumenti, e il sentiero attuale, ripido e scivoloso, mette a rischio i carrelli e i bordi delle vasche.
+Le Scalae Tersil sono sei vasche di travertino a gradini, scese una dall'altra lungo un pendio. L'acqua sotterranea, ricca di anidride carbonica, scioglie il calcare in profondità; quando sgorga perde il gas, e il carbonato di calcio si deposita, più in fretta sui bordi, dove l'acqua scorre veloce. I ricercatori di {{colonia}} risalgono il pendio ogni settimana con carrelli carichi di strumenti, e il sentiero attuale, ripido e scivoloso, mette a rischio i carrelli e i bordi delle vasche.
 
 Il consiglio ha deciso di costruire una rampa, e Corrado Pallavicini deve progettarla. Ottavia Lanzoni segue il lavoro con la classe.
 

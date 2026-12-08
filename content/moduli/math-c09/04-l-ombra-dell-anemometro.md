@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Trigonometria», parag
 ---
 ## Le coppette {#coppette}
 
-La Stazione meteorologica Marra lavora da sola, e i tecnici di {{colonia}} la visitano una volta al mese. Registra al suolo una temperatura media di {{Tc|0}} gradi e una pressione di {{pBar|2}} bar. Sul palo più alto gira un anemometro a coppette: tre piccole semisfere montate su bracci, che il vento fa ruotare tanto più in fretta quanto più è forte. Questo mese Ottavia Lanzoni e Nicolò Fabbriani accompagnano il tecnico, e arrivano nel tardo pomeriggio, con la stella bassa sull'orizzonte.
+La Statio tempestatum Marra lavora da sola, e i tecnici di {{colonia}} la visitano una volta al mese. Registra al suolo una temperatura media di {{Tc|0}} gradi e una pressione di {{pBar|2}} bar. Sul palo più alto gira un anemometro a coppette: tre piccole semisfere montate su bracci, che il vento fa ruotare tanto più in fretta quanto più è forte. Questo mese Ottavia Lanzoni e Nicolò Fabbriani accompagnano il tecnico, e arrivano nel tardo pomeriggio, con la stella bassa sull'orizzonte.
 
 La luce radente proietta sul muro bianco della cabina l'ombra dell'anemometro. Nicolò nota che l'ombra di una coppetta va avanti e indietro lungo una linea orizzontale, rallenta agli estremi e corre al centro. Ottavia risponde che quell'ombra è il disegno più semplice di un coseno.
 

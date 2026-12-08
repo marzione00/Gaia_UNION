@@ -1,6 +1,6 @@
 ---
 id: m05
-titolo: Un campione di basalto all'Avamposto Lolo
+titolo: Un campione di basalto all'Excubitorium Lolo
 sottotitolo: Laboratorio sul raffreddamento di un campione di roccia vulcanica; le misure di temperatura, i rapporti costanti fra intervalli uguali, la legge di composizione che determina un esponenziale, il logaritmo che raddrizza i dati, la stima della costante e il tempo di dimezzamento della differenza
 tipo: laboratorio
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Una roccia appena uscita dal forno {#campione}
 
-L'Avamposto Lolo sorge a un chilometro e mezzo dalla colonia {{colonia}}. Undici ricercatori vi studiano l'attività dei coni vulcanici e una specie che vive soltanto su questo pianeta, e i loro dati arrivano alla colonia attraverso l'antenna dell'avamposto e un ponte radio. Olimpia Sbaraglia, che lavora all'avamposto, studia come si raffredda la lava appena emessa, e per capirlo usa campioni di basalto riscaldati in un forno di laboratorio. Invita la classe di Gilberta Mazzocchi a ripetere una delle sue prove.
+L'Excubitorium Lolo sorge a un chilometro e mezzo dalla colonia {{colonia}}. Undici ricercatori vi studiano l'attività dei coni vulcanici e una specie che vive soltanto su questo pianeta, e i loro dati arrivano alla colonia attraverso l'antenna dell'avamposto e un ponte radio. Olimpia Sbaraglia, che lavora all'avamposto, studia come si raffredda la lava appena emessa, e per capirlo usa campioni di basalto riscaldati in un forno di laboratorio. Invita la classe di Gilberta Mazzocchi a ripetere una delle sue prove.
 
 Il materiale è semplice: un campione di basalto di qualche centinaio di grammi, un forno, una termocoppia infilata in un foro al centro del campione, un cronometro e un foglio di calcolo. La stanza del laboratorio è tenuta a 25 gradi. Il campione viene portato a 400 gradi, tolto dal forno e appoggiato su un supporto di ceramica; da quel momento si legge la temperatura ogni cinque minuti.
 

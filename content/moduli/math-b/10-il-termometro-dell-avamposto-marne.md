@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## Un filo di platino {#strumento}
 
-All'Avamposto Marne, a meno di un chilometro dalla colonia {{colonia}}, undici ricercatori studiano come si alterano le rocce esposte. Baldassarre Spadoni ha fissato sulla superficie di un affioramento di arenaria un sensore che registra la temperatura ogni dieci minuti: le escursioni fra il giorno e la notte, che dilatano e contraggono i granuli, sono una delle cause dello sgretolamento. Il sensore è un termometro a resistenza: un sottile filo di platino la cui resistenza elettrica cresce con la temperatura. Il modello più diffuso, chiamato Pt100, ha una resistenza di 100 Ω a 0 °C.
+All'Excubitorium Marne, a meno di un chilometro dalla colonia {{colonia}}, undici ricercatori studiano come si alterano le rocce esposte. Baldassarre Spadoni ha fissato sulla superficie di un affioramento di arenaria un sensore che registra la temperatura ogni dieci minuti: le escursioni fra il giorno e la notte, che dilatano e contraggono i granuli, sono una delle cause dello sgretolamento. Il sensore è un termometro a resistenza: un sottile filo di platino la cui resistenza elettrica cresce con la temperatura. Il modello più diffuso, chiamato Pt100, ha una resistenza di 100 Ω a 0 °C.
 
 Lo strumento misura una resistenza, e la temperatura va ricavata. La norma internazionale IEC 60751 fissa la relazione fra le due grandezze con l'equazione di Callendar e Van Dusen. Per una temperatura $t$ in gradi Celsius compresa fra $-200$ e $0$ °C,
 $$R(t)=100\,\Omega\cdot\left[1+A\,t+B\,t^2+C\,(t-100)\,t^3\right],$$
@@ -51,7 +51,7 @@ Prima di installare il sensore, Baldassarre lo ha controllato in laboratorio, im
 
 Iacopo propone due scorciatoie. La prima trascura $B$ e $C$ e risolve un'equazione di primo grado: $t\approx(0{,}85-1)/A\approx-38{,}38$ °C, con un errore di 0,22 °C, pari all'intera tolleranza del sensore. La seconda trascura soltanto $C$ e risolve un'equazione di secondo grado: $t\approx-38{,}165$ °C, con un errore di 0,008 °C, del tutto accettabile. Alle temperature del pianeta il termine di quarto grado pesa poco: a $-32$ °C sposta la resistenza di appena 0,0018 Ω.
 
-La scorciatoia di secondo grado peggiora a temperature più basse. Vicino ai Ragni di Osrin, dove il ghiaccio di anidride carbonica si forma intorno a $-111$ °C, trascurare $C$ porta a un errore di 0,30 °C; a $-150$ °C l'errore sale a 0,86 °C, e a $-200$ °C supera i due gradi. Baldassarre lascia nel registratore la bisezione sull'equazione completa: dodici passi a ogni lettura costano al processore una frazione di millisecondo, e la stessa procedura vale in tutto l'intervallo della norma.
+La scorciatoia di secondo grado peggiora a temperature più basse. Vicino agli Aranei Osrin, dove il ghiaccio di anidride carbonica si forma intorno a $-111$ °C, trascurare $C$ porta a un errore di 0,30 °C; a $-150$ °C l'errore sale a 0,86 °C, e a $-200$ °C supera i due gradi. Baldassarre lascia nel registratore la bisezione sull'equazione completa: dodici passi a ogni lettura costano al processore una frazione di millisecondo, e la stessa procedura vale in tutto l'intervallo della norma.
 
 ## Domande di controllo {#controllo}
 

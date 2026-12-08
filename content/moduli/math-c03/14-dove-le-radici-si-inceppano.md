@@ -12,7 +12,7 @@ c-gh: (R/(R+100))^2
 ---
 ## Il registratore dell'avamposto {#rira}
 
-L'Avamposto Rira è stato abbandonato ventotto anni fa. Il ghiaccio sotto il suolo, l'unica riserva d'acqua del sito, si è esaurito, e da allora l'acqua avrebbe dovuto arrivare da {{colonia}}. Gli strumenti sono ancora al loro posto, coperti dalla polvere dell'hamada, la distesa pietrosa che circonda il sito.
+L'Excubitorium Rira è stato abbandonato ventotto anni fa. Il ghiaccio sotto il suolo, l'unica riserva d'acqua del sito, si è esaurito, e da allora l'acqua avrebbe dovuto arrivare da {{colonia}}. Gli strumenti sono ancora al loro posto, coperti dalla polvere dell'hamada, la distesa pietrosa che circonda il sito.
 
 Elena Castagnola e Nora Buscaglia recuperano il registratore di dati della stazione, un modello vecchio che lavora con numeri a sette cifre significative. Nelle ultime settimane di attività l'apparecchio calcolava una correzione di taratura come differenza fra due radici, $\sqrt{x+1}-\sqrt x$, con $x$ uguale a una lettura grezza del sensore. Nel registro compaiono valori ragionevoli per le letture piccole e una lunga colonna di zeri per quelle grandi. I tecnici dell'epoca avevano annotato «sensore guasto», ma il sensore funzionava: a guastarsi era l'aritmetica.
 

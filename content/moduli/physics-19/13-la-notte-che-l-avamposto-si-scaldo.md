@@ -22,7 +22,7 @@ c-t50: tau*ln((teq-30)/(teq-50))
 ---
 ## Il guasto {#guasto}
 
-L'Avamposto Orari era un modulo di sessanta metri cubi, costruito con pannelli di micelio come le case di {{colonia}}, su un pianoro accanto ai camini di roccia, dove due ricercatori studiavano le correnti d'aria calda che salgono dalle fessure. Una notte la pompa di calore che lo raffreddava si fermò, per un guasto al compressore. Il modulo era a 30 °C, l'aria esterna a {{Tc|0}}.
+L'Excubitorium Orari era un modulo di sessanta metri cubi, costruito con pannelli di micelio come le case di {{colonia}}, su un pianoro accanto ai camini di roccia, dove due ricercatori studiavano le correnti d'aria calda che salgono dalle fessure. Una notte la pompa di calore che lo raffreddava si fermò, per un guasto al compressore. Il modulo era a 30 °C, l'aria esterna a {{Tc|0}}.
 
 I due ricercatori se ne accorsero dopo poco più di un'ora, quando l'allarme scattò a 35 °C. Provarono a riparare il compressore per due ore, poi indossarono le tute refrigerate e raggiunsero il rover. Nessuno si fece male. L'avamposto restò chiuso da allora: l'indagine mostrò che il compressore aveva un difetto di progetto, e la colonia decise di non ricostruirlo lì. Wanjiru Kamau, che guidò l'indagine, ne fece poi un caso di studio per i nuovi tecnici, e lo ripercorre con Lukas Steiner.
 
@@ -70,7 +70,7 @@ Mentre gli ingegneri facevano ruotare la stazione per ridurre l'esposizione al s
 
 ## Riassunto {#riassunto}
 
-Dopo il guasto della pompa di calore, l'Avamposto Orari riceveva calore dalle pareti per conduzione e lo produceva al suo interno. La sua capacità termica, dominata dal gas denso e dagli oggetti, rendeva lento il riscaldamento: qualche grado l'ora. La temperatura seguiva un andamento esponenziale verso un equilibrio più alto dell'esterno, perché il calore prodotto dentro doveva uscire attraverso pareti isolanti; il tempo caratteristico era di molte ore. La ricostruzione confermò i tempi registrati, e portò alla regola delle due pompe e della riserva di ghiaccio. Nel 1973 Skylab, senza il suo scudo, si surriscaldò oltre i 50 °C finché il primo equipaggio non aprì un ombrello riflettente.
+Dopo il guasto della pompa di calore, l'Excubitorium Orari riceveva calore dalle pareti per conduzione e lo produceva al suo interno. La sua capacità termica, dominata dal gas denso e dagli oggetti, rendeva lento il riscaldamento: qualche grado l'ora. La temperatura seguiva un andamento esponenziale verso un equilibrio più alto dell'esterno, perché il calore prodotto dentro doveva uscire attraverso pareti isolanti; il tempo caratteristico era di molte ore. La ricostruzione confermò i tempi registrati, e portò alla regola delle due pompe e della riserva di ghiaccio. Nel 1973 Skylab, senza il suo scudo, si surriscaldò oltre i 50 °C finché il primo equipaggio non aprì un ombrello riflettente.
 
 ## Domande di controllo {#controllo}
 

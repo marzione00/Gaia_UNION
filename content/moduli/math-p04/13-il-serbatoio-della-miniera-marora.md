@@ -1,6 +1,6 @@
 ---
 id: m13
-titolo: Il serbatoio della Miniera Marora
+titolo: Il serbatoio della Fodina Marora
 sottotitolo: Un caso di decisione su come svuotare un serbatoio di acqua acida; la legge di Torricelli come equazione differenziale separabile, il livello che scende fino a zero in un tempo finito, il confronto fra due valvole, una pompa e una soluzione in due fasi con un limite di portata, e ciò che l'equazione non può dire sul passato
 tipo: caso
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## Un serbatoio da svuotare {#serbatoio}
 
-La Miniera Marora fu abbandonata trentadue anni fa, quando il filone di minerale ricco di zolfo si esaurì. Portare il minerale in orbita avrebbe richiesto di superare la velocità di fuga del pianeta, quasi nove chilometri al secondo, e la spesa aveva superato il valore del carico. Del cantiere restano serbatoi, container e macchinari immobili. In uno dei serbatoi si è raccolta in questi anni acqua piovana che ha attraversato i detriti di minerale: l'acqua a contatto con i solfuri diventa acida, e il serbatoio, corroso, comincia a perdere. Venanzio Ruggerini porta il caso alla classe di Gilberta Mazzocchi: il serbatoio va svuotato nel bacino di neutralizzazione della colonia {{colonia}}, che però può trattare al più 5 litri al secondo.
+La Fodina Marora fu abbandonata trentadue anni fa, quando il filone di minerale ricco di zolfo si esaurì. Portare il minerale in orbita avrebbe richiesto di superare la velocità di fuga del pianeta, quasi nove chilometri al secondo, e la spesa aveva superato il valore del carico. Del cantiere restano serbatoi, container e macchinari immobili. In uno dei serbatoi si è raccolta in questi anni acqua piovana che ha attraversato i detriti di minerale: l'acqua a contatto con i solfuri diventa acida, e il serbatoio, corroso, comincia a perdere. Venanzio Ruggerini porta il caso alla classe di Gilberta Mazzocchi: il serbatoio va svuotato nel bacino di neutralizzazione della colonia {{colonia}}, che però può trattare al più 5 litri al secondo.
 
 Il serbatoio è un cilindro verticale con un raggio di 2 m, pieno fino a un'altezza di 4 m: contiene circa 50 m³ d'acqua. Sul fondo c'è un raccordo a cui si può montare una valvola da 5 cm di diametro oppure una da 3,5 cm. Nella miniera c'è anche una vecchia pompa, che potrebbe estrarre l'acqua a portata costante, se funzionasse ancora.
 

@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## I numeri dei campioni {#campioni}
 
-Ventitré anni fa dodici persone abitarono per alcuni mesi i moduli di cui oggi restano soltanto gli scafi, piegati e impolverati, al Campo della prima spedizione. Il loro compito era scegliere il luogo della colonia {{colonia}}, e per sceglierlo raccolsero e analizzarono centinaia di campioni di suolo e d'acqua. Nazzareno Pagliarani ha ritrovato nell'archivio il registro dei campioni: a ognuno un numero, nell'ordine di raccolta, 1, 2, 3, fino all'ultimo.
+Ventitré anni fa dodici persone abitarono per alcuni mesi i moduli di cui oggi restano soltanto gli scafi, piegati e impolverati, al Castrum primae expeditionis. Il loro compito era scegliere il luogo della colonia {{colonia}}, e per sceglierlo raccolsero e analizzarono centinaia di campioni di suolo e d'acqua. Nazzareno Pagliarani ha ritrovato nell'archivio il registro dei campioni: a ognuno un numero, nell'ordine di raccolta, 1, 2, 3, fino all'ultimo.
 
 Taoni osserva che il registro avrebbe potuto continuare senza fine, se la spedizione fosse rimasta. Cesira Bellincioni coglie l'occasione per raccontare come la matematica ha imparato a ragionare su collezioni senza fine, cioè elenchi infiniti, affermazioni vere per tutti i numeri, oggetti da contare senza elencarli.
 

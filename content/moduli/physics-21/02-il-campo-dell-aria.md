@@ -17,7 +17,7 @@ c-fe: 1.602e-19*120*1e17
 ---
 ## Il sensore che gira {#sensore}
 
-La Stazione meteorologica Oralo è una piattaforma di legno coltivato su un promontorio sopra il fiordo, a qualche chilometro da {{colonia}}. Fra i suoi strumenti c'è una scatola metallica con un coperchio a spicchi che gira continuamente, come un ventilatore piatto rivolto verso il cielo. Dariusz Wrona, il meteorologo, spiega a Nicola Barbieri che quel sensore misura una cosa che nessuno vede né sente: il campo elettrico dell'aria. Nelle giornate limpide segna circa 120 volt per metro, diretto verso il basso, e cambia di poco da un'ora all'altra.
+La Statio tempestatum Oralo è una piattaforma di legno coltivato su un promontorio sopra il fiordo, a qualche chilometro da {{colonia}}. Fra i suoi strumenti c'è una scatola metallica con un coperchio a spicchi che gira continuamente, come un ventilatore piatto rivolto verso il cielo. Dariusz Wrona, il meteorologo, spiega a Nicola Barbieri che quel sensore misura una cosa che nessuno vede né sente: il campo elettrico dell'aria. Nelle giornate limpide segna circa 120 volt per metro, diretto verso il basso, e cambia di poco da un'ora all'altra.
 
 Nicola non capisce che cosa significhi un campo elettrico, se intorno non c'è nessuna carica visibile. Dariusz gli propone di cominciare dalle cariche che si vedono, e di arrivare al cielo alla fine.
 

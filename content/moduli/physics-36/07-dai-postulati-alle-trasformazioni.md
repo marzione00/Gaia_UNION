@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Relatività ristretta», paragrafi «I p
 ---
 ## Sopra le chiome {#monolite}
 
-Il Monolite Lerbe è una cupola di granito che sporge di duecento metri sopra la foresta, a sud di {{colonia}}. Dalla cima si vedono il fiume, la piana e, nelle giornate limpide, il {{villaggio}}. Settimia Gualdoni vi sale con Ivano Calamai per osservare un'eclissi di una delle due lune, e nell'attesa propone un esercizio che si può fare con carta e matita: ricavare le trasformazioni di Lorentz dai soli postulati, senza prenderle da un libro.
+Il Monolithus Lerbe è una cupola di granito che sporge di duecento metri sopra la foresta, a sud di {{colonia}}. Dalla cima si vedono il fiume, la piana e, nelle giornate limpide, il {{villaggio}}. Settimia Gualdoni vi sale con Ivano Calamai per osservare un'eclissi di una delle due lune, e nell'attesa propone un esercizio che si può fare con carta e matita: ricavare le trasformazioni di Lorentz dai soli postulati, senza prenderle da un libro.
 
 ## Le ipotesi {#ipotesi}
 

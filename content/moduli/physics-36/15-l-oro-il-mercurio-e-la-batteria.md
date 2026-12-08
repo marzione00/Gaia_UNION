@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Relatività ristretta», paragrafi «I p
 ---
 ## Le vene di Terqua {#vene}
 
-I Cristalli di Terqua sono un affioramento di quarzo bianco, a qualche ora di cammino da {{colonia}}, dove l'erosione ha messo a nudo cristalli lunghi come un braccio. In alcuni il quarzo è attraversato da sottili vene giallo brillante. Ivano Calamai, che vi accompagna Settimia Gualdoni, ne stacca un frammento: è oro, depositato miliardi di anni fa dalle acque calde che circolavano nelle fratture della roccia. Guardandolo al sole, Ivano si pone per la prima volta una domanda semplice. Perché l'oro è giallo, mentre l'argento, che nella tavola periodica gli sta proprio sopra, è bianco?
+I Crystalli Terqua sono un affioramento di quarzo bianco, a qualche ora di cammino da {{colonia}}, dove l'erosione ha messo a nudo cristalli lunghi come un braccio. In alcuni il quarzo è attraversato da sottili vene giallo brillante. Ivano Calamai, che vi accompagna Settimia Gualdoni, ne stacca un frammento: è oro, depositato miliardi di anni fa dalle acque calde che circolavano nelle fratture della roccia. Guardandolo al sole, Ivano si pone per la prima volta una domanda semplice. Perché l'oro è giallo, mentre l'argento, che nella tavola periodica gli sta proprio sopra, è bianco?
 
 Settimia risponde che la risposta è la relatività ristretta, e che è uno dei ponti più sorprendenti fra la fisica e la chimica.
 

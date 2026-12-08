@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## Una coltura contaminata {#coltura}
 
-All'Avamposto Vaten, a poco più di un chilometro dalla colonia {{colonia}}, dieci ricercatori studiano gli organismi che tollerano il sale. Adelmo Sabbatini conserva in laboratorio mille provette, numerate da 1 a 1000, ciascuna con una coltura diversa raccolta lungo la costa. Un controllo di routine ha rivelato che in una delle provette è entrato un fungo, e Adelmo deve trovarla prima che il fungo si diffonda nell'incubatore.
+All'Excubitorium Vaten, a poco più di un chilometro dalla colonia {{colonia}}, dieci ricercatori studiano gli organismi che tollerano il sale. Adelmo Sabbatini conserva in laboratorio mille provette, numerate da 1 a 1000, ciascuna con una coltura diversa raccolta lungo la costa. Un controllo di routine ha rivelato che in una delle provette è entrato un fungo, e Adelmo deve trovarla prima che il fungo si diffonda nell'incubatore.
 
 Il laboratorio ha un test a striscia che cambia colore in presenza di un enzima prodotto dal fungo, anche molto diluito: la striscia reagisce fino a una diluizione di uno su mille. Ogni test richiede venti minuti. Provare le provette una alla volta richiederebbe, nel caso peggiore, 999 test: l'ultima si può dedurre senza provarla. Adelmo invita la classe di Cesira Bellincioni a progettare una procedura più rapida.
 

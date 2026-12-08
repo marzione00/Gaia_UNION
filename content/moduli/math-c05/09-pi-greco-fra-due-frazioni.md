@@ -12,7 +12,7 @@ c-us: 2200/299792458*1e6
 ---
 ## Un faro e una forchetta {#faro}
 
-Il Faro Isri guidava le navi della prima spedizione verso il sito di {{colonia}}. È crollato trentadue anni fa, quando la colonia ha acceso il proprio faro e nessuno lo ha più riparato. Le onde radio percorrono i 2,2 chilometri fra il faro e la base in circa {{us|1}} microsecondi. Sveva Chiaramonti racconta alla classe che i piloti della spedizione conoscevano la loro distanza dal faro soltanto in modo approssimato, perché il ricevitore dava un valore con un'incertezza, e la posizione della nave stava dentro un intervallo. Con due fari, la nave stava nell'intersezione di due fasce.
+Il Pharus Isri guidava le navi della prima spedizione verso il sito di {{colonia}}. È crollato trentadue anni fa, quando la colonia ha acceso il proprio faro e nessuno lo ha più riparato. Le onde radio percorrono i 2,2 chilometri fra il faro e la base in circa {{us|1}} microsecondi. Sveva Chiaramonti racconta alla classe che i piloti della spedizione conoscevano la loro distanza dal faro soltanto in modo approssimato, perché il ricevitore dava un valore con un'incertezza, e la posizione della nave stava dentro un intervallo. Con due fari, la nave stava nell'intersezione di due fasce.
 
 Galeazzo Malaspina osserva che un intervallo è un modo onesto di dire quello che si sa: un numero sta fra un minimo e un massimo. Sveva risponde che l'idea è antica, e che il suo esempio più celebre riguarda il numero più famoso della geometria.
 

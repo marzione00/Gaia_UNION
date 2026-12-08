@@ -13,7 +13,7 @@ c-cd: 285/(374-285)
 ---
 ## La tempesta {#tempesta}
 
-L'Avamposto Tomar era un laboratorio di geologia in mezzo alle dune, a una giornata di rover da {{colonia}}, abitato da tre ricercatori. Come ogni modulo del pianeta, era raffreddato da una pompa di calore: un circuito che toglieva calore all'aria interna e lo cedeva a una fila di radiatori posati sulla sabbia, quaranta metri quadrati di pannelli neri che irraggiavano verso il cielo.
+L'Excubitorium Tomar era un laboratorio di geologia in mezzo alle dune, a una giornata di rover da {{colonia}}, abitato da tre ricercatori. Come ogni modulo del pianeta, era raffreddato da una pompa di calore: un circuito che toglieva calore all'aria interna e lo cedeva a una fila di radiatori posati sulla sabbia, quaranta metri quadrati di pannelli neri che irraggiavano verso il cielo.
 
 Una tempesta di vento durò due giorni. Quando finì, le dune si erano spostate, e tre quinti dei radiatori erano coperti di sabbia. Nelle ore successive la temperatura interna cominciò a salire, prima lentamente, poi più in fretta; la sera il compressore si fermò, bloccato dalla protezione termica. I ricercatori raggiunsero la colonia con il rover, e l'avamposto non fu più riaperto. Hamid Rahimi, che curò l'indagine, ricostruisce il caso con Fatou Ndiaye.
 
@@ -55,7 +55,7 @@ Gli equipaggi spensero gli strumenti non essenziali per ridurre il calore da sma
 
 ## Riassunto {#riassunto}
 
-Una pompa di calore deve cedere ai radiatori il calore tolto al modulo più il lavoro del compressore. Quando una tempesta seppellì tre quinti dei radiatori dell'Avamposto Tomar, i pannelli rimasti dovettero scaldarsi molto per irraggiare lo stesso calore; il salto di temperatura che la pompa doveva superare crebbe, il suo coefficiente di prestazione crollò, e il compressore, al limite della sua potenza, riusciva a togliere soltanto una parte del calore, finché si fermò. La lezione è che il coefficiente di prestazione dipende dalla temperatura della sorgente calda, e che la superficie dei radiatori va progettata con un ampio margine. Nel 2010 la Stazione spaziale internazionale perse metà del suo raffreddamento per il guasto di una pompa, e lo recuperò con tre uscite extraveicolari.
+Una pompa di calore deve cedere ai radiatori il calore tolto al modulo più il lavoro del compressore. Quando una tempesta seppellì tre quinti dei radiatori dell'Excubitorium Tomar, i pannelli rimasti dovettero scaldarsi molto per irraggiare lo stesso calore; il salto di temperatura che la pompa doveva superare crebbe, il suo coefficiente di prestazione crollò, e il compressore, al limite della sua potenza, riusciva a togliere soltanto una parte del calore, finché si fermò. La lezione è che il coefficiente di prestazione dipende dalla temperatura della sorgente calda, e che la superficie dei radiatori va progettata con un ampio margine. Nel 2010 la Stazione spaziale internazionale perse metà del suo raffreddamento per il guasto di una pompa, e lo recuperò con tre uscite extraveicolari.
 
 ## Domande di controllo {#controllo}
 

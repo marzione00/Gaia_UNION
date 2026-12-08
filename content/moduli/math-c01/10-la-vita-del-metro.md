@@ -14,7 +14,7 @@ c-vt: 7.5*3.6
 ---
 ## Un faro che misurava il tempo {#faro}
 
-Il Faro Cava guidava le navi della prima spedizione verso il luogo dove oggi sorge {{colonia}}. È crollato sei anni fa, quando la colonia ha acceso il proprio faro e nessuno lo ha più riparato. Ginevra Altobelli vi accompagna Dario Pescarolo per recuperare la targa dell'antenna, e gli mostra un dettaglio inciso sul basamento: «Base a 1,6 km: 5,4 µs». È il tempo che le onde radio impiegavano per raggiungere la base, viaggiando alla velocità della luce.
+Il Pharus Cava guidava le navi della prima spedizione verso il luogo dove oggi sorge {{colonia}}. È crollato sei anni fa, quando la colonia ha acceso il proprio faro e nessuno lo ha più riparato. Ginevra Altobelli vi accompagna Dario Pescarolo per recuperare la targa dell'antenna, e gli mostra un dettaglio inciso sul basamento: «Base a 1,6 km: 5,4 µs». È il tempo che le onde radio impiegavano per raggiungere la base, viaggiando alla velocità della luce.
 
 Ginevra osserva che la targa contiene, in piccolo, la definizione moderna del metro. Per capirlo bisogna seguire la vita di questa unità, che nel corso di due secoli è passata da un pezzo di metallo conservato in un archivio a una costante della natura.
 
@@ -40,7 +40,7 @@ Il 20 maggio 2019 è entrata in vigore una revisione del Sistema internazionale 
 
 ## La targa del faro {#targa}
 
-La targa del Faro Cava applica proprio questa idea. La distanza è il prodotto della velocità per il tempo, $d=c\,t$: una dipendenza proporzionale, il cui grafico è una retta per l'origine. Con $t=5{,}4\ \mu\text{s}$,
+La targa del Pharus Cava applica proprio questa idea. La distanza è il prodotto della velocità per il tempo, $d=c\,t$: una dipendenza proporzionale, il cui grafico è una retta per l'origine. Con $t=5{,}4\ \mu\text{s}$,
 $$d=299\,792\,458\ \tfrac{\text{m}}{\text{s}}\cdot5{,}4\cdot10^{-6}\ \text{s}\approx{{dist|0}}\ \text{m}.$$
 I secondi si semplificano, e restano i metri. Il risultato, circa 1,6 km, coincide con la distanza incisa. I radar, i telemetri laser con cui Tobia Venturelli misura i ghiacciai e i sistemi di navigazione satellitare funzionano con lo stesso principio, misurando tempi di volo e moltiplicandoli per $c$.
 

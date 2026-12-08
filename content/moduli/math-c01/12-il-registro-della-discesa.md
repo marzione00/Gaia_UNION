@@ -27,7 +27,7 @@ c-e10: 100*0.005/p10
 ---
 ## Una sonda nel ghiaccio {#sonda}
 
-La Sonda Rili fu lanciata da {{colonia}} per studiare l'atmosfera. Dodici anni fa perse il contatto con la colonia e scese con il paracadute, misurando pressione e temperatura fino al suolo, dove registrò {{pBar|2}} bar e {{Tc|0}} °C. Il guscio è ancora qui, mezzo sepolto nella neve; la memoria di bordo è stata recuperata e i dati sono archiviati alla sala radio. Severina Locatelli, che per formazione è chimica, li usa per una lezione con Dario Pescarolo e due compagni sulla lettura dei dati.
+La Bolis Rili fu lanciata da {{colonia}} per studiare l'atmosfera. Dodici anni fa perse il contatto con la colonia e scese con il paracadute, misurando pressione e temperatura fino al suolo, dove registrò {{pBar|2}} bar e {{Tc|0}} °C. Il guscio è ancora qui, mezzo sepolto nella neve; la memoria di bordo è stata recuperata e i dati sono archiviati alla sala radio. Severina Locatelli, che per formazione è chimica, li usa per una lezione con Dario Pescarolo e due compagni sulla lettura dei dati.
 
 ## Le unità della pressione {#unita}
 
@@ -72,7 +72,7 @@ Il sensore aggiunge il proprio errore. Il manuale della sonda dichiara un'accura
 
 ## La verifica con la stazione {#verifica}
 
-L'ultima misura della sonda, al suolo, coincide con la pressione registrata dalla Stazione meteorologica Solten, {{pBar|2}} bar. Due strumenti diversi, tarati in modo indipendente, danno lo stesso valore entro le cifre riportate: è il controllo più convincente che un dato possa ricevere. Severina conclude la lezione chiedendo a ciascuno di scrivere il dato al suolo nelle quattro unità, con il numero di cifre giustificato dall'accuratezza del sensore.
+L'ultima misura della sonda, al suolo, coincide con la pressione registrata dalla Statio tempestatum Solten, {{pBar|2}} bar. Due strumenti diversi, tarati in modo indipendente, danno lo stesso valore entro le cifre riportate: è il controllo più convincente che un dato possa ricevere. Severina conclude la lezione chiedendo a ciascuno di scrivere il dato al suolo nelle quattro unità, con il numero di cifre giustificato dall'accuratezza del sensore.
 
 ## Domande di controllo {#controllo}
 

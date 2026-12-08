@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Torri di ghiaccio {#torri}
 
-Ai Seracchi di Tervel il ghiacciaio, scendendo su un gradino della roccia, si spacca in sette torri, la più alta delle quali arriva a 17 m. Il colore azzurro viene dal ghiaccio stesso: in uno spessore di qualche metro l'acqua trattiene un poco del rosso, e la luce che ne esce è soprattutto blu. A {{Tc|0}} °C il ghiacciaio avanza lentissimo, deformandosi come un fluido molto denso, e nel giro di anni alcune torri cadono e altre si formano. Agenore Mancinelli, il responsabile della miniera di ghiaccio della colonia {{colonia}}, vuole sapere quanto pesa il seracco più alto, per decidere se valga la pena di estrarlo e a quale distanza tenere il cantiere.
+Agli Scopuli Tervel il ghiacciaio, scendendo su un gradino della roccia, si spacca in sette torri, la più alta delle quali arriva a 17 m. Il colore azzurro viene dal ghiaccio stesso: in uno spessore di qualche metro l'acqua trattiene un poco del rosso, e la luce che ne esce è soprattutto blu. A {{Tc|0}} °C il ghiacciaio avanza lentissimo, deformandosi come un fluido molto denso, e nel giro di anni alcune torri cadono e altre si formano. Agenore Mancinelli, il responsabile della miniera di ghiaccio della colonia {{colonia}}, vuole sapere quanto pesa il seracco più alto, per decidere se valga la pena di estrarlo e a quale distanza tenere il cantiere.
 
 Nessuno può misurare un seracco con un metro a nastro. Fosca Benvenuti e i compagni lo stimano da lontano, con un telemetro e qualche fotografia, e Romilda Ferracuti chiede di scrivere ogni misura come un intervallo che contiene sicuramente il valore vero.
 

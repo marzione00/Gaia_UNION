@@ -20,7 +20,7 @@ c-h1q: h1^2
 ---
 ## Il suono nell'aria rarefatta {#suono}
 
-La Stazione meteorologica Marsol registra una temperatura media al suolo di {{Tc|0}} °C e una pressione di appena {{pBar|3}} bar; l'effetto serra dell'aria rarefatta alza la temperatura di pochi gradi rispetto a quella di equilibrio radiativo, che sarebbe intorno a {{te|0}} °C. Tiziano Ravizza vi sale con Nora Buscaglia per tarare un anemometro a ultrasuoni, che misura il vento dal tempo che impulsi sonori impiegano a percorrere pochi centimetri. Per la taratura serve la velocità del suono nell'aria del pianeta, e la batteria della calcolatrice è scarica.
+La Statio tempestatum Marsol registra una temperatura media al suolo di {{Tc|0}} °C e una pressione di appena {{pBar|3}} bar; l'effetto serra dell'aria rarefatta alza la temperatura di pochi gradi rispetto a quella di equilibrio radiativo, che sarebbe intorno a {{te|0}} °C. Tiziano Ravizza vi sale con Nora Buscaglia per tarare un anemometro a ultrasuoni, che misura il vento dal tempo che impulsi sonori impiegano a percorrere pochi centimetri. Per la taratura serve la velocità del suono nell'aria del pianeta, e la batteria della calcolatrice è scarica.
 
 La velocità del suono in un gas dipende dalla temperatura e dalla composizione, secondo la formula
 $$c=\sqrt{\frac{\gamma\,R\,T}{M}},$$

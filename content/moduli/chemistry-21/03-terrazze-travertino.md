@@ -45,7 +45,7 @@ c-psat: 6-log10(om6)
 ---
 ## Un archivio di pietra {#archivio}
 
-A est di {{colonia}} il terreno scende verso una valle in una serie di gradini bianchi e color crema, ciascuno orlato da un bordo sottile da cui l'acqua trabocca in piccole cascate. Le Terrazze di Qualer sono fatte di travertino, una roccia di carbonato di calcio che si deposita dalle acque calde. Selin Arıkan, la geologa che le studia, le chiama un archivio: ogni strato è stato deposto da un'acqua precisa, in un tempo preciso, e la sua composizione registra la temperatura e la chimica di quel momento.
+A est di {{colonia}} il terreno scende verso una valle in una serie di gradini bianchi e color crema, ciascuno orlato da un bordo sottile da cui l'acqua trabocca in piccole cascate. Le Scalae Qualer sono fatte di travertino, una roccia di carbonato di calcio che si deposita dalle acque calde. Selin Arıkan, la geologa che le studia, le chiama un archivio: ogni strato è stato deposto da un'acqua precisa, in un tempo preciso, e la sua composizione registra la temperatura e la chimica di quel momento.
 
 Sulla Terra le terrazze più famose sono quelle di Mammoth Hot Springs, nel parco di Yellowstone. L'acqua vi esce a circa 73 gradi, dopo aver attraversato in profondità rocce calcaree, e deposita il travertino con una rapidità sorprendente: secondo il Servizio geologico degli Stati Uniti, circa tre millimetri al giorno, più di quanto cresca un corallo. A Qualer l'acqua sgorga a una temperatura vicina a quella della superficie, {{Tc|0}} gradi, e il meccanismo è lo stesso. Per capirlo serve il sistema dei carbonati, cioè l'insieme degli equilibri acido-base dell'anidride carbonica disciolta, incontrato nel modulo sull'acqua della stazione meteorologica.
 

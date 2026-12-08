@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Chi paga l'antenna
-sottotitolo: L'antenna dell'Avamposto Lidu va sostituita e serve tre utenti diversi; quattro criteri di divisione delle spese diventano quattro equazioni, tutte corrette e tutte diverse, e la scelta fra loro è una questione di giustizia che la matematica chiarisce senza decidere
+sottotitolo: L'antenna dell'Excubitorium Lidu va sostituita e serve tre utenti diversi; quattro criteri di divisione delle spese diventano quattro equazioni, tutte corrette e tutte diverse, e la scelta fra loro è una questione di giustizia che la matematica chiarisce senza decidere
 tipo: societa
 livello: base
 minuti: 25
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Equazioni e sistemi»,
 ---
 ## Un'antenna per tre {#antenna}
 
-L'Avamposto Lidu, a 2,3 chilometri da {{colonia}}, ospita dodici ricercatori che studiano il raffreddamento delle colate di lava e la specie endemica Crustiveina lavicola. I dati arrivano alla colonia per ponte radio, attraverso l'antenna dell'avamposto. La stessa antenna, però, serve anche la Miniera Tenli, dove lavorano dieci persone, e la Stazione meteorologica Camo, che non ha personale e trasmette da sola le sue misure.
+L'Excubitorium Lidu, a 2,3 chilometri da {{colonia}}, ospita dodici ricercatori che studiano il raffreddamento delle colate di lava e la specie endemica Crustiveina lavicola. I dati arrivano alla colonia per ponte radio, attraverso l'antenna dell'avamposto. La stessa antenna, però, serve anche la Fodina Tenli, dove lavorano dieci persone, e la Statio tempestatum Camo, che non ha personale e trasmette da sola le sue misure.
 
 Dopo una tempesta l'antenna va sostituita, e il lavoro costa 600 ore. Il consiglio della colonia deve decidere come dividere le ore fra i tre utenti. Arrigo Sacchetti, che rappresenta l'avamposto, porta la questione alla scuola, e Ortensia Balestrieri ne fa una lezione: Livia Righini e i compagni devono tradurre in equazioni le proposte arrivate al consiglio.
 

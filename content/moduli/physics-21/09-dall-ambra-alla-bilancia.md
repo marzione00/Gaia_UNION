@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Cariche e campo elettrico», paragrafo �
 ---
 ## La resina del fiordo {#resina}
 
-L'Osservatorio Marca è una cupola sventrata sulla collina più alta sopra {{colonia}}, abbandonata dopo che una frana ne spostò le fondamenta. Fra le sue rovine Nicola Barbieri ha trovato un astuccio con un pezzo di resina dorata, levigata a mano, che i ricercatori della prima spedizione avevano avuto in dono dal villaggio sull'altra riva del fiordo. Strofinata con un lembo di pelliccia, la resina attira briciole e capelli, e al buio fa sentire un leggero crepitio.
+L'Observatorium Marca è una cupola sventrata sulla collina più alta sopra {{colonia}}, abbandonata dopo che una frana ne spostò le fondamenta. Fra le sue rovine Nicola Barbieri ha trovato un astuccio con un pezzo di resina dorata, levigata a mano, che i ricercatori della prima spedizione avevano avuto in dono dal villaggio sull'altra riva del fiordo. Strofinata con un lembo di pelliccia, la resina attira briciole e capelli, e al buio fa sentire un leggero crepitio.
 
 Akosua Boateng gli racconta che sulla Terra la storia dell'elettricità comincia proprio con una resina: l'ambra, resina fossile di alberi antichissimi, che i Greci chiamavano elektron.
 

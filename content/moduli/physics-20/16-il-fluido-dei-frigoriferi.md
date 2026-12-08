@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Termodinamica e rendimento», paragrafo 
 ---
 ## La perdita {#perdita}
 
-Le Serre di Vadu sono due cupole vuote ai margini dell'altopiano di {{colonia}}. Furono le prime serre della colonia, raffreddate da una grande pompa di calore ad ammoniaca, un fluido refrigerante efficiente ed economico, usato sulla Terra da più di un secolo negli impianti industriali. Una notte una valvola cedette, e l'ammoniaca si diffuse nella serra. Nessuno era dentro, ma le piante morirono, e l'assemblea della colonia decise di chiudere le cupole e di ripensare la scelta dei fluidi refrigeranti.
+Le Domus vitreae Vadu sono due cupole vuote ai margini dell'altopiano di {{colonia}}. Furono le prime serre della colonia, raffreddate da una grande pompa di calore ad ammoniaca, un fluido refrigerante efficiente ed economico, usato sulla Terra da più di un secolo negli impianti industriali. Una notte una valvola cedette, e l'ammoniaca si diffuse nella serra. Nessuno era dentro, ma le piante morirono, e l'assemblea della colonia decise di chiudere le cupole e di ripensare la scelta dei fluidi refrigeranti.
 
 Hamid Rahimi, che fa parte del gruppo incaricato della scelta, accompagna Fatou Ndiaye fra le vasche secche. Le spiega che il fluido di una macchina frigorifera è una scelta decisiva: stabilisce quanto lavoro serve per spostare il calore, quanto è pericolosa una perdita e che cosa accade all'ambiente quando il fluido sfugge.
 
@@ -47,7 +47,7 @@ Il gruppo di lavoro ha messo a confronto quattro possibilità, e l'assemblea dis
 
 L'anidride carbonica è a portata di mano: le macchine di Paloma Reyes la estraggono dall'aria esterna. È innocua alle concentrazioni di una piccola perdita, è ininfiammabile, e se sfugge torna semplicemente nell'aria da cui viene. Il suo difetto è termodinamico. La sua temperatura critica è di circa 31 °C, e con l'aria esterna oltre i quaranta gradi resta gassosa anche sotto forte pressione: il ciclo diventa transcritico, lavora a pressioni molto alte e, nelle ore calde, ha un coefficiente di prestazione più basso degli altri fluidi. Usarla significa spendere più energia per lo stesso fresco.
 
-L'ammoniaca è efficiente e si produce nella colonia dall'azoto dell'aria. Ma la perdita delle Serre di Vadu ha mostrato che cosa accade quando sfugge in un ambiente chiuso. I suoi sostenitori propongono di usarla soltanto nei circuiti esterni, separati dai moduli da uno scambiatore, come si fa negli impianti industriali terrestri.
+L'ammoniaca è efficiente e si produce nella colonia dall'azoto dell'aria. Ma la perdita delle Domus vitreae Vadu ha mostrato che cosa accade quando sfugge in un ambiente chiuso. I suoi sostenitori propongono di usarla soltanto nei circuiti esterni, separati dai moduli da uno scambiatore, come si fa negli impianti industriali terrestri.
 
 Il propano è efficiente e poco tossico, ma brucia. In un ambiente sigillato, dove l'ossigeno è prezioso e un incendio sarebbe una catastrofe, molti coloni lo considerano inaccettabile; altri osservano che le quantità in gioco, in piccoli circuiti ben chiusi, sono minime.
 

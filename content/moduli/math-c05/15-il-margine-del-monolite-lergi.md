@@ -1,6 +1,6 @@
 ---
 id: m15
-titolo: Il margine del Monolite Lergi
+titolo: Il margine del Monolithus Lergi
 sottotitolo: Un monolite di granito sostiene il proprio peso con un margine enorme; il ponte verso l'ingegneria passa dal coefficiente di sicurezza, che trasforma ogni progetto in una disequazione, e arriva a un traliccio d'antenna per il quale il limite di lunghezza è una disequazione con una radice
 tipo: ponte
 livello: applica
@@ -17,7 +17,7 @@ c-mk: 20e3/g
 ---
 ## Il monolite {#monolite}
 
-Il Monolite Lergi è un blocco di granito alto 58 metri e lungo 186, rimasto in piedi mentre l'erosione asportava le rocce intorno, più fratturate. Alla base la roccia sostiene il peso della colonna sovrastante: con una densità di 2700 kg/m³ e una gravità di {{gRel|2}} volte quella terrestre, la pressione è $\rho gh\approx{{pb|1}}$ megapascal. Liberato dal peso delle rocce erose, il granito si espande appena e si stacca in lastre curve parallele alla superficie, come gli strati di una cipolla.
+Il Monolithus Lergi è un blocco di granito alto 58 metri e lungo 186, rimasto in piedi mentre l'erosione asportava le rocce intorno, più fratturate. Alla base la roccia sostiene il peso della colonna sovrastante: con una densità di 2700 kg/m³ e una gravità di {{gRel|2}} volte quella terrestre, la pressione è $\rho gh\approx{{pb|1}}$ megapascal. Liberato dal peso delle rocce erose, il granito si espande appena e si stacca in lastre curve parallele alla superficie, come gli strati di una cipolla.
 
 Fiammetta Folengo porta Galeazzo Malaspina ai piedi del monolite. Deve progettare per {{colonia}} un traliccio d'antenna da installare in cima a un'altura vicina, e vuole mostrargli come gli ingegneri trasformano ogni progetto in una serie di disequazioni. Il monolite è un buon punto di partenza, perché è una struttura che regge da sola da molto tempo.
 

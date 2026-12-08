@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Trigonometria», parag
 ---
 ## L'avamposto e la mareggiata {#mareggiata}
 
-L'Avamposto Isto fu abbandonato sette anni fa, dopo che una mareggiata aveva allagato i piani bassi; la salsedine corrose gli impianti, e gli strumenti rimasti sono coperti dalla polvere dell'altopiano. Elisabetta Tornielli, la vulcanologa dell'Avamposto Solten, ha recuperato dal piano alto il quaderno dei ricercatori, che studiavano le onde e le maree della costa, e lo ha affidato a Ottavia Lanzoni.
+L'Excubitorium Isto fu abbandonato sette anni fa, dopo che una mareggiata aveva allagato i piani bassi; la salsedine corrose gli impianti, e gli strumenti rimasti sono coperti dalla polvere dell'altopiano. Elisabetta Tornielli, la vulcanologa dell'Excubitorium Solten, ha recuperato dal piano alto il quaderno dei ricercatori, che studiavano le onde e le maree della costa, e lo ha affidato a Ottavia Lanzoni.
 
 Il quaderno è ordinato, e contiene sei errori. Ottavia chiede alla classe di trovarli, spiegarli e indicare per ciascuno il controllo che li avrebbe scoperti. Nicolò Fabbriani prende appunti.
 

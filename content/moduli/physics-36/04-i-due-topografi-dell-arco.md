@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Relatività ristretta», paragrafi «La 
 ---
 ## Due carte per la stessa piana {#carte}
 
-L'Arco di Termi è un ponte di roccia rossa alto una trentina di metri, scavato dal vento delle tempeste in una cresta a ovest di {{colonia}}. Due squadre di topografi lo usano come punto di partenza per tracciare le carte della piana, e un giorno Ivano Calamai scopre che le loro carte non coincidono.
+L'Arcus Termi è un ponte di roccia rossa alto una trentina di metri, scavato dal vento delle tempeste in una cresta a ovest di {{colonia}}. Due squadre di topografi lo usano come punto di partenza per tracciare le carte della piana, e un giorno Ivano Calamai scopre che le loro carte non coincidono.
 
 La prima squadra orienta gli assi della sua carta lungo la direzione dell'arco: l'asse che chiama «avanti» punta attraverso l'apertura della roccia, quello che chiama «lato» è perpendicolare. La seconda squadra orienta i suoi assi verso il punto in cui sorge la luna più grande, una direzione che forma un piccolo angolo con quella dell'arco. Per la stessa sorgente, la prima carta dice «3 chilometri avanti e 4 di lato», la seconda «3,8 avanti e 3,2 di lato». Ivano pensa che una delle due squadre sbagli.
 

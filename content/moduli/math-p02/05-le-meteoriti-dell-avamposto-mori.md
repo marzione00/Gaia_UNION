@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P02 «Vettori,
 ---
 ## Sassi scuri sul ghiaccio azzurro {#ghiaccio}
 
-All'Avamposto Mori, a 1,7 km dalla colonia {{colonia}}, sette ricercatori studiano le meteoriti che il vento porta allo scoperto sul ghiaccio azzurro. Il vento consuma lentamente la superficie del ghiaccio, e le pietre cadute dal cielo in tempi lunghissimi, prima disperse nello spessore, restano in superficie, scure sul fondo chiaro. Sulla Terra la stessa cosa accade in alcune zone dell'Antartide, dove si raccoglie gran parte delle meteoriti conosciute. Brunella Zanardelli ha portato in laboratorio sei frammenti, e la classe di Romilda Ferracuti deve stimarne la densità, uno dei primi dati con cui si classifica una meteorite.
+All'Excubitorium Mori, a 1,7 km dalla colonia {{colonia}}, sette ricercatori studiano le meteoriti che il vento porta allo scoperto sul ghiaccio azzurro. Il vento consuma lentamente la superficie del ghiaccio, e le pietre cadute dal cielo in tempi lunghissimi, prima disperse nello spessore, restano in superficie, scure sul fondo chiaro. Sulla Terra la stessa cosa accade in alcune zone dell'Antartide, dove si raccoglie gran parte delle meteoriti conosciute. Brunella Zanardelli ha portato in laboratorio sei frammenti, e la classe di Romilda Ferracuti deve stimarne la densità, uno dei primi dati con cui si classifica una meteorite.
 
 ## Le misure {#misure}
 

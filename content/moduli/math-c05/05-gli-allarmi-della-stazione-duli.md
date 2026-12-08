@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Disequazioni», paragr
 ---
 ## Il programma degli allarmi {#programma}
 
-La Stazione meteorologica Duli lavora da sola e viene visitata dai tecnici di {{colonia}} una volta al mese. Registra una temperatura media al suolo di {{Tc|0}} gradi e una pressione di {{pBar|3}} bar, cioè circa 3,3 chilopascal; l'effetto serra dell'atmosfera alza la temperatura di 13 gradi rispetto a quella di equilibrio radiativo, circa $-60$. Il calcolatore della stazione invia un allarme alla colonia quando le misure escono dai limiti previsti.
+La Statio tempestatum Duli lavora da sola e viene visitata dai tecnici di {{colonia}} una volta al mese. Registra una temperatura media al suolo di {{Tc|0}} gradi e una pressione di {{pBar|3}} bar, cioè circa 3,3 chilopascal; l'effetto serra dell'atmosfera alza la temperatura di 13 gradi rispetto a quella di equilibrio radiativo, circa $-60$. Il calcolatore della stazione invia un allarme alla colonia quando le misure escono dai limiti previsti.
 
 Sveva Chiaramonti e Galeazzo Malaspina accompagnano la visita di dicembre. Il tecnico ha un compito per loro: il programma degli allarmi va riscritto, e prima di caricarlo bisogna provarlo sulle misure di una giornata. Il laboratorio consiste in tre passi: tradurre le regole in disequazioni, applicarle alla tabella delle misure, discutere i casi al confine.
 

@@ -12,7 +12,7 @@ c-dom: (3.14159265-1.414)*year/(2*3.14159265)
 ---
 ## Le serre di Solse {#solse}
 
-Le Serre di Solse furono abbandonate quindici anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di seguito. La luce della stella, {{flux|2}} volte quella che la Terra riceve dal Sole, bastava alle colture; l'acqua, invece, arrivava dalla colonia, e il trasporto costava molto. Fra i telai rotti alcune piante coltivate crescono ancora, inselvatichite.
+Le Domus vitreae Solse furono abbandonate quindici anni fa, dopo che un fungo parassita aveva distrutto tre raccolti di seguito. La luce della stella, {{flux|2}} volte quella che la Terra riceve dal Sole, bastava alle colture; l'acqua, invece, arrivava dalla colonia, e il trasporto costava molto. Fra i telai rotti alcune piante coltivate crescono ancora, inselvatichite.
 
 Ora {{colonia}} vuole usare il terreno per una torre di bioreattori alta 24 metri, che produrrebbe energia per tutta la colonia. A 30 metri dal punto scelto, verso il polo, si trova il cortile della scuola, dove i bambini giocano a metà giornata. Alcuni genitori temono che la torre tolga il sole al cortile, e l'assemblea chiede a Corrado Pallavicini di fare i conti. Ottavia Lanzoni e la classe partecipano, perché il cortile è il loro.
 

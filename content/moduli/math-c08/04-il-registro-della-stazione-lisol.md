@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Funzioni», paragrafi 
 ---
 ## Il registro {#registro}
 
-La Stazione meteorologica Lisol lavora da sola, e i tecnici di {{colonia}} la visitano una volta al mese per scaricare i dati e pulire i sensori. Al suolo misura in media {{Tc|0}} gradi e {{pBar|2}} bar. Questo mese Benedetta Marangoni e Tobia Ranuzzi accompagnano il tecnico di turno, e Benedetta usa il registro della stazione per spiegare che cos'è una funzione senza scrivere formule.
+La Statio tempestatum Lisol lavora da sola, e i tecnici di {{colonia}} la visitano una volta al mese per scaricare i dati e pulire i sensori. Al suolo misura in media {{Tc|0}} gradi e {{pBar|2}} bar. Questo mese Benedetta Marangoni e Tobia Ranuzzi accompagnano il tecnico di turno, e Benedetta usa il registro della stazione per spiegare che cos'è una funzione senza scrivere formule.
 
 Il registro di una giornata riporta una temperatura ogni due ore dell'orologio della colonia:
 

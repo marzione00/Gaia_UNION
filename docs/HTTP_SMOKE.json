@@ -1799,19 +1799,19 @@
     {
       "path": "content/ricerca/indice.json",
       "status": 200,
-      "bytes": 350573,
+      "bytes": 350244,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/moduli/index.json",
       "status": 200,
-      "bytes": 1146496,
+      "bytes": 1146363,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/moduli/ricerca.json",
       "status": 200,
-      "bytes": 370106,
+      "bytes": 370110,
       "type": "application/json; charset=utf-8"
     },
     {

@@ -1,6 +1,6 @@
 ---
 id: m10
-titolo: Le etichette della Miniera Casol
+titolo: Le etichette della Fodina Casol
 sottotitolo: Uno strumento costruito con i resti; la cifra di controllo modulo 11 che accompagna il codice dei campioni, perché rivela ogni cifra sbagliata e ogni scambio fra due cifre, il confronto con i controlli modulo 10 e gli errori che nessuna cifra di controllo può rivelare
 tipo: strumento
 livello: applica
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P03 «Compless
 ---
 ## Un codice che si copia a mano {#codici}
 
-Nella Miniera Casol cinque persone estraggono minerale e terre rare, e un rover porta il carico alla colonia {{colonia}}, a due chilometri e mezzo di distanza. Ogni sacco di campioni porta un codice di nove cifre, che indica il punto di prelievo, la profondità e il giorno, e i minatori lo trascrivono a mano sul registro con i guanti della tuta. Gaudenzio Spadavecchia racconta alla classe di Smeralda Ricciotti che gli errori di trascrizione sono frequenti, e che un codice sbagliato attribuisce un campione al punto sbagliato della miniera. Per questo ogni codice è seguito da una decima cifra, la cifra di controllo.
+Nella Fodina Casol cinque persone estraggono minerale e terre rare, e un rover porta il carico alla colonia {{colonia}}, a due chilometri e mezzo di distanza. Ogni sacco di campioni porta un codice di nove cifre, che indica il punto di prelievo, la profondità e il giorno, e i minatori lo trascrivono a mano sul registro con i guanti della tuta. Gaudenzio Spadavecchia racconta alla classe di Smeralda Ricciotti che gli errori di trascrizione sono frequenti, e che un codice sbagliato attribuisce un campione al punto sbagliato della miniera. Per questo ogni codice è seguito da una decima cifra, la cifra di controllo.
 
 Lo strumento è semplice. Le nove cifre $d_1,\dots,d_9$ si moltiplicano per i pesi 10, 9, 8 e così via fino a 2, si sommano, e la cifra di controllo $d_{10}$ si sceglie in modo che la somma pesata di tutte e dieci, con peso 1 per l'ultima, sia divisibile per 11:
 $$10d_1+9d_2+8d_3+\dots+2d_9+d_{10}\equiv0 \pmod{11}.$$

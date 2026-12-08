@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## La bacheca dei problemi {#bacheca}
 
-L'Avamposto Verva fu abbandonato ventun anni fa, dopo che una mareggiata ne allagò i piani bassi e il sale corrose gli impianti. Ai piani alti gli strumenti sono rimasti al loro posto, sotto la polvere scura dell'altopiano vulcanico. In un corridoio c'è ancora una bacheca: ogni mese qualcuno del personale vi appendeva un problema di matematica, e chi voleva aggiungeva la propria soluzione su un foglietto. Cesira Bellincioni ha fotografato sei soluzioni rimaste appese e le porta alla classe della colonia {{colonia}}, con una domanda per ciascuna: dove sta l'errore?
+L'Excubitorium Verva fu abbandonato ventun anni fa, dopo che una mareggiata ne allagò i piani bassi e il sale corrose gli impianti. Ai piani alti gli strumenti sono rimasti al loro posto, sotto la polvere scura dell'altopiano vulcanico. In un corridoio c'è ancora una bacheca: ogni mese qualcuno del personale vi appendeva un problema di matematica, e chi voleva aggiungeva la propria soluzione su un foglietto. Cesira Bellincioni ha fotografato sei soluzioni rimaste appese e le porta alla classe della colonia {{colonia}}, con una domanda per ciascuna: dove sta l'errore?
 
 ## Prima soluzione: la regola dei cerchi {#cerchi}
 

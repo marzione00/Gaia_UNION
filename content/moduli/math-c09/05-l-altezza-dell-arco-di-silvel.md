@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Trigonometria», parag
 ---
 ## L'arco {#arco}
 
-L'Arco di Silvel è una grande arcata di roccia, scavata dall'acqua e dal vento in uno strato tenero sotto uno più resistente. Il peso della roccia comprime l'arco lungo la sua curva, e con una gravità di {{gRel|2}} volte quella terrestre un arco della stessa roccia e della stessa forma deve essere più piccolo del suo gemello terrestre più grande. Le guide della colonia dicono che è alto 32 metri e largo 43. Ottavia Lanzoni chiede alla classe di verificarlo con un clinometro, un metro a nastro e un telemetro laser, senza salire sull'arco.
+L'Arcus Silvel è una grande arcata di roccia, scavata dall'acqua e dal vento in uno strato tenero sotto uno più resistente. Il peso della roccia comprime l'arco lungo la sua curva, e con una gravità di {{gRel|2}} volte quella terrestre un arco della stessa roccia e della stessa forma deve essere più piccolo del suo gemello terrestre più grande. Le guide della colonia dicono che è alto 32 metri e largo 43. Ottavia Lanzoni chiede alla classe di verificarlo con un clinometro, un metro a nastro e un telemetro laser, senza salire sull'arco.
 
 ## La prima misura: l'altezza {#altezza}
 

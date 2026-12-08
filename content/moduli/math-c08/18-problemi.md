@@ -13,7 +13,7 @@ c-vf: sqrt(2*g*57)
 ---
 ## I dati {#dati}
 
-Molti problemi si svolgono nei dintorni di {{colonia}}. La gravità del pianeta vale {{g|2}} m/s². Il Faro Elpa, un faro radio crollato, dista 2,0 km dalla base, e le onde radio, alla velocità della luce, percorrono quella distanza in circa 6,7 microsecondi. Il rover della Miniera Cari copre 1,8 km fino alla colonia. I Cristalli di Dater, lunghi fino a 10 m, stanno in una cavità aperta dall'erosione; le Terrazze di Silbe sono otto vasche di travertino a gradini; il Monolite Silsil è alto 57 m e lungo 211. I problemi che non citano un luogo contengono nel testo tutto ciò che serve.
+Molti problemi si svolgono nei dintorni di {{colonia}}. La gravità del pianeta vale {{g|2}} m/s². Il Pharus Elpa, un faro radio crollato, dista 2,0 km dalla base, e le onde radio, alla velocità della luce, percorrono quella distanza in circa 6,7 microsecondi. Il rover della Fodina Cari copre 1,8 km fino alla colonia. I Crystalli Dater, lunghi fino a 10 m, stanno in una cavità aperta dall'erosione; le Scalae Silbe sono otto vasche di travertino a gradini; il Monolithus Silsil è alto 57 m e lungo 211. I problemi che non citano un luogo contengono nel testo tutto ciò che serve.
 
 ## Come verificare un risultato {#verifica}
 
@@ -40,13 +40,13 @@ $f(-x)=-x^3+2x=-f(x)$: dispari. $g(-x)=g(x)$: pari. $h(-x)=-x^3+1$, diversa da $
 :::
 
 ::: esercizio Il segnale del faro [base]
-Il tempo impiegato da un segnale radio per percorrere $d$ chilometri è $t(d)=d/0{,}3$ microsecondi. Verifica il dato del Faro Elpa, scrivi l'inversa e calcola a quale distanza corrisponde un ritardo di 10 microsecondi.
+Il tempo impiegato da un segnale radio per percorrere $d$ chilometri è $t(d)=d/0{,}3$ microsecondi. Verifica il dato del Pharus Elpa, scrivi l'inversa e calcola a quale distanza corrisponde un ritardo di 10 microsecondi.
 >>> soluzione
 $t(2{,}0)=2{,}0/0{,}3\approx6{,}7$ microsecondi, come nei dati. L'inversa è $d(t)=0{,}3\,t$, e $d(10)=3$ km. Controllo: $t(3)=10$.
 :::
 
 ::: esercizio Il rover della miniera [base]
-Il rover della Miniera Cari viaggia verso la colonia a velocità costante di 12 km/h. Scrivi la distanza percorsa in funzione del tempo in minuti, con dominio e immagine, e trova quando il rover ha percorso 1 km.
+Il rover della Fodina Cari viaggia verso la colonia a velocità costante di 12 km/h. Scrivi la distanza percorsa in funzione del tempo in minuti, con dominio e immagine, e trova quando il rover ha percorso 1 km.
 >>> soluzione
 12 km/h sono 0,2 km al minuto: $d(t)=0{,}2\,t$. Il viaggio dura $1{,}8/0{,}2=9$ minuti, quindi il dominio è $[0;9]$ e l'immagine $[0;1{,}8]$. Da $0{,}2\,t=1$ si ottiene $t=5$ minuti.
 :::
@@ -78,7 +78,7 @@ $f(x)=4-(x-3)^2$. Il vertice $x=3$ sta nell'intervallo e dà il massimo 4. Negli
 :::
 
 ::: esercizio Le guide dei cristalli [medio]
-Nella cavità dei Cristalli di Dater ogni guida accompagna al massimo 6 visitatori. Scrivi il numero di guide necessarie in funzione del numero $n$ di visitatori, da 1 a 24, e calcolalo per 13 visitatori. La funzione è iniettiva?
+Nella cavità dei Crystalli Dater ogni guida accompagna al massimo 6 visitatori. Scrivi il numero di guide necessarie in funzione del numero $n$ di visitatori, da 1 a 24, e calcolalo per 13 visitatori. La funzione è iniettiva?
 >>> soluzione
 Servono 1 guida per $1\le n\le6$, 2 per $7\le n\le12$, 3 per $13\le n\le18$, 4 per $19\le n\le24$: una funzione a gradini. Per 13 visitatori servono 3 guide. La funzione manca di iniettività, perché tutti i valori di uno stesso gradino hanno la stessa uscita.
 :::
@@ -86,13 +86,13 @@ Servono 1 guida per $1\le n\le6$, 2 per $7\le n\le12$, 3 per $13\le n\le18$, 4 p
 ## Livello avanzato {#avanzato}
 
 ::: esercizio Il recinto ai piedi del monolite [avanzato]
-Con 160 metri di recinzione si delimita un'area rettangolare appoggiata alla parete del Monolite Silsil, che fa da quarto lato. Quale rettangolo ha l'area massima? E se, per la caduta di lastre dalla parete, i lati perpendicolari devono misurare almeno 50 metri?
+Con 160 metri di recinzione si delimita un'area rettangolare appoggiata alla parete del Monolithus Silsil, che fa da quarto lato. Quale rettangolo ha l'area massima? E se, per la caduta di lastre dalla parete, i lati perpendicolari devono misurare almeno 50 metri?
 >>> soluzione
 Con lati perpendicolari $x$, $A(x)=x(160-2x)=3200-2(x-40)^2$: massimo 3200 metri quadrati per $x=40$, un rettangolo di 40 per 80 metri, con il lato lungo ben dentro i 211 metri della parete. Con $x\ge50$ il vertice è escluso; $A$ decresce per $x\ge40$, e il massimo è in $x=50$: $50\cdot60=3000$ metri quadrati.
 :::
 
 ::: esercizio Il bordo di una vasca [avanzato]
-Il bordo di una vasca delle Terrazze di Silbe, misurato a 0, 4 e 10 anni dall'inizio delle osservazioni, è alto 12,0, 13,6 e 16,0 centimetri. Ricostruisci una legge affine con le prime due misure e controllala con la terza. Spiega perché la legge $g(t)=f(t)+0{,}01\,t(t-4)(t-10)$ è compatibile con gli stessi dati, e confronta le due leggi a 6 anni.
+Il bordo di una vasca delle Scalae Silbe, misurato a 0, 4 e 10 anni dall'inizio delle osservazioni, è alto 12,0, 13,6 e 16,0 centimetri. Ricostruisci una legge affine con le prime due misure e controllala con la terza. Spiega perché la legge $g(t)=f(t)+0{,}01\,t(t-4)(t-10)$ è compatibile con gli stessi dati, e confronta le due leggi a 6 anni.
 >>> soluzione
 $f(t)=12+0{,}4\,t$; con $t=10$ dà 16,0, come la terza misura. Il termine aggiunto in $g$ si annulla in 0, 4 e 10, quindi $g$ riproduce i tre dati. A 6 anni $f(6)=14{,}4$, mentre il termine aggiunto vale $0{,}01\cdot6\cdot2\cdot(-4)=-0{,}48$, e $g(6)\approx13{,}9$. La scelta della legge affine è un'ipotesi, che una misura a 6 anni potrebbe controllare.
 :::
@@ -104,7 +104,7 @@ Su $[2;+\infty)$ la funzione è strettamente crescente, con immagine $[1;+\infty
 :::
 
 ::: esercizio Il sasso dal monolite [avanzato]
-Un sasso cade da fermo dalla cima del Monolite Silsil, alta 57 m. Trascurando l'aria, il tempo di caduta da un'altezza $h$ è $t(h)=\sqrt{2h/g}$ e la velocità dopo un tempo $t$ è $v(t)=gt$. Scrivi la velocità all'arrivo in funzione dell'altezza come composizione, e calcolala.
+Un sasso cade da fermo dalla cima del Monolithus Silsil, alta 57 m. Trascurando l'aria, il tempo di caduta da un'altezza $h$ è $t(h)=\sqrt{2h/g}$ e la velocità dopo un tempo $t$ è $v(t)=gt$. Scrivi la velocità all'arrivo in funzione dell'altezza come composizione, e calcolala.
 >>> soluzione
 $v(t(h))=g\sqrt{2h/g}=\sqrt{2gh}$. Con $h=57$ m il tempo è circa {{tf|2}} s e la velocità circa {{vf|1}} m/s. La velocità cresce con la radice dell'altezza: per arrivare al doppio della velocità bisogna cadere da quattro volte più in alto.
 :::

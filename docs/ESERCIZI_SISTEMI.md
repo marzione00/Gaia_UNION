@@ -114,13 +114,13 @@ Svolgimento:
 
 Versione 1.53.0; unità chemistry-14 e chemistry-17. Si apre nel catalogo 3D, pulsante «Esercizi sulla stazione» di una stazione che trasforma almeno due merci.
 
-### Fonderia a spina Tramontana
+### Conflatorium spinosum Septentrio
 
 #### Merce limitante
 
 Unità chemistry-14.
 
-Fonderia a spina Tramontana lavora con il processo «Riduzione del minerale». A pieno ritmo consuma ogni secondo minerale 1,00, energia 0,30. Il magazzino contiene minerale 237, energia 81. Senza nuove consegne, quale merce finisce per prima, e dopo quanti secondi?
+Conflatorium spinosum Septentrio lavora con il processo «Riduzione del minerale». A pieno ritmo consuma ogni secondo minerale 1,00, energia 0,30. Il magazzino contiene minerale 237, energia 81. Senza nuove consegne, quale merce finisce per prima, e dopo quanti secondi?
 
 A. energia, 81 s
 
@@ -140,7 +140,7 @@ Svolgimento:
 
 Unità chemistry-14.
 
-Fonderia a spina Tramontana consuma ogni secondo minerale 1,00, energia 0,30. Il magazzino contiene minerale 237, energia 81, e la merce minerale finisce per prima dopo circa 237 s. In quel momento quale quantità di energia resta in magazzino?
+Conflatorium spinosum Septentrio consuma ogni secondo minerale 1,00, energia 0,30. Il magazzino contiene minerale 237, energia 81, e la merce minerale finisce per prima dopo circa 237 s. In quel momento quale quantità di energia resta in magazzino?
 
 A. 45,5
 
@@ -152,7 +152,7 @@ D. 71,1
 
 Svolgimento:
 
-- In 237 s Fonderia a spina Tramontana consuma 0,30 · 237 = 71,1 di energia.
+- In 237 s Conflatorium spinosum Septentrio consuma 0,30 · 237 = 71,1 di energia.
 - Resta 81 − 71,1 = 9,9.
 - La merce energia è in eccesso: la produzione si ferma per mancanza di minerale, e il resto aspetta in magazzino.
 
@@ -160,7 +160,7 @@ Svolgimento:
 
 Unità chemistry-14.
 
-Fonderia a spina Tramontana produce 0,60 di metalli al secondo consumando, fra l'altro, 1,00 di minerale al secondo. Quale quantità di minerale serve per produrre 400 di metalli?
+Conflatorium spinosum Septentrio produce 0,60 di metalli al secondo consumando, fra l'altro, 1,00 di minerale al secondo. Quale quantità di minerale serve per produrre 400 di metalli?
 
 A. -160,0
 
@@ -180,7 +180,7 @@ Svolgimento:
 
 Unità chemistry-17.
 
-Durante 60 s di lavoro a pieno ritmo il magazzino di metalli di Fonderia a spina Tramontana passa da 54 a 90,0. Qual è la velocità media di produzione, in unità al secondo?
+Durante 60 s di lavoro a pieno ritmo il magazzino di metalli di Conflatorium spinosum Septentrio passa da 54 a 90,0. Qual è la velocità media di produzione, in unità al secondo?
 
 A. 1,50
 
@@ -200,7 +200,7 @@ Svolgimento:
 
 Unità chemistry-17.
 
-Fonderia a spina Tramontana produce 0,60 di metalli al secondo. Un brillamento della stella dimezza il ritmo, e un danno del 40 % lo rallenta di 0,75 · 0,4, cioè del 30 %. Con entrambi, a quale velocità produce?
+Conflatorium spinosum Septentrio produce 0,60 di metalli al secondo. Un brillamento della stella dimezza il ritmo, e un danno del 40 % lo rallenta di 0,75 · 0,4, cioè del 30 %. Con entrambi, a quale velocità produce?
 
 A. 0,12
 
@@ -216,13 +216,13 @@ Svolgimento:
 - I fattori si moltiplicano: 0,60 · 0,5 · 0,70 = 0,21 unità al secondo.
 - Come temperatura e catalizzatori in una reazione, le condizioni cambiano la velocità senza cambiare la ricetta.
 
-### Serra Nernst
+### Viridarium Nernst
 
 #### Merce limitante
 
 Unità chemistry-14.
 
-Serra Nernst lavora con il processo «Fotosintesi». A pieno ritmo consuma ogni secondo acqua 0,30, fertilizzanti 0,08, energia 0,08. Il magazzino contiene acqua 66, fertilizzanti 7, energia 15. Senza nuove consegne, quale merce finisce per prima, e dopo quanti secondi?
+Viridarium Nernst lavora con il processo «Fotosintesi». A pieno ritmo consuma ogni secondo acqua 0,30, fertilizzanti 0,08, energia 0,08. Il magazzino contiene acqua 66, fertilizzanti 7, energia 15. Senza nuove consegne, quale merce finisce per prima, e dopo quanti secondi?
 
 A. acqua, 220 s
 
@@ -242,7 +242,7 @@ Svolgimento:
 
 Unità chemistry-14.
 
-Serra Nernst consuma ogni secondo acqua 0,30, fertilizzanti 0,08, energia 0,08. Il magazzino contiene acqua 66, fertilizzanti 7, energia 15, e la merce fertilizzanti finisce per prima dopo circa 88 s. In quel momento quale quantità di acqua resta in magazzino?
+Viridarium Nernst consuma ogni secondo acqua 0,30, fertilizzanti 0,08, energia 0,08. Il magazzino contiene acqua 66, fertilizzanti 7, energia 15, e la merce fertilizzanti finisce per prima dopo circa 88 s. In quel momento quale quantità di acqua resta in magazzino?
 
 A. 26,4
 
@@ -254,7 +254,7 @@ D. 59,0
 
 Svolgimento:
 
-- In 88 s Serra Nernst consuma 0,30 · 88 = 26,4 di acqua.
+- In 88 s Viridarium Nernst consuma 0,30 · 88 = 26,4 di acqua.
 - Resta 66 − 26,4 = 39,6.
 - La merce acqua è in eccesso. Senza fertilizzanti questa stazione lavora a metà ritmo e continua a consumare le altre merci.
 
@@ -262,7 +262,7 @@ Svolgimento:
 
 Unità chemistry-14.
 
-Serra Nernst produce 0,80 di cibo al secondo consumando, fra l'altro, 0,08 di energia al secondo. Quale quantità di energia serve per produrre 50 di cibo?
+Viridarium Nernst produce 0,80 di cibo al secondo consumando, fra l'altro, 0,08 di energia al secondo. Quale quantità di energia serve per produrre 50 di cibo?
 
 A. 625,0
 
@@ -282,7 +282,7 @@ Svolgimento:
 
 Unità chemistry-17.
 
-Durante 60 s di lavoro a pieno ritmo il magazzino di cibo di Serra Nernst passa da 79 a 127,0. Qual è la velocità media di produzione, in unità al secondo?
+Durante 60 s di lavoro a pieno ritmo il magazzino di cibo di Viridarium Nernst passa da 79 a 127,0. Qual è la velocità media di produzione, in unità al secondo?
 
 A. 1,317
 
@@ -302,7 +302,7 @@ Svolgimento:
 
 Unità chemistry-17.
 
-Serra Nernst produce 0,80 di cibo al secondo. Un brillamento della stella dimezza il ritmo, e un danno del 60 % lo rallenta di 0,75 · 0,6, cioè del 45 %. Con entrambi, a quale velocità produce?
+Viridarium Nernst produce 0,80 di cibo al secondo. Un brillamento della stella dimezza il ritmo, e un danno del 60 % lo rallenta di 0,75 · 0,6, cioè del 45 %. Con entrambi, a quale velocità produce?
 
 A. 0,16
 
@@ -368,7 +368,7 @@ Svolgimento:
 
 Unità physics-20.
 
-Centrale Dedekind, la centrale a fusione del sistema Matematica per le scienze, trasforma in lavoro il calore di una camera a 1000 K e cede il resto con radiatori alla temperatura di equilibrio della sua orbita, circa 323 K. Qual è il rendimento massimo possibile, quello di una macchina di Carnot fra queste due temperature?
+Generator Dedekind, la centrale a fusione del sistema Matematica per le scienze, trasforma in lavoro il calore di una camera a 1000 K e cede il resto con radiatori alla temperatura di equilibrio della sua orbita, circa 323 K. Qual è il rendimento massimo possibile, quello di una macchina di Carnot fra queste due temperature?
 
 A. 89,6 %
 

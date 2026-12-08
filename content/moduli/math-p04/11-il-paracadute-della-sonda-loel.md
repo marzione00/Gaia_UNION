@@ -1,6 +1,6 @@
 ---
 id: m11
-titolo: Il paracadute della Sonda Loel
+titolo: Il paracadute della Bolis Loel
 sottotitolo: Un dialogo sulla discesa di una sonda appesa a un paracadute; due modelli di resistenza dell'aria e le loro equazioni differenziali, la velocità limite come limite per un tempo che cresce, la tolleranza che decide quando la si può considerare raggiunta, e un integrale per il tempo di discesa in un'aria che si fa più densa verso il suolo
 tipo: dialogo
 livello: approfondisci
@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P04 «Limiti, 
 ---
 ## La scena {#scena}
 
-La Sonda Loel fu lanciata dalla colonia {{colonia}} per studiare l'atmosfera. Perse il contatto trent'anni fa e scese al suolo appesa al suo paracadute, misurando la pressione e la temperatura per tutta la discesa: al suolo registrò {{pBar|2}} bar e circa 86 gradi. L'archivio conserva le sue ultime trasmissioni, con l'altitudine ricavata dalla pressione. Nella sala comune Tarcisio Pignatelli, che deve progettare una nuova sonda, ne discute con Gilberta Mazzocchi, Olimpia Sbaraglia e Ninfa Bellagamba.
+La Bolis Loel fu lanciata dalla colonia {{colonia}} per studiare l'atmosfera. Perse il contatto trent'anni fa e scese al suolo appesa al suo paracadute, misurando la pressione e la temperatura per tutta la discesa: al suolo registrò {{pBar|2}} bar e circa 86 gradi. L'archivio conserva le sue ultime trasmissioni, con l'altitudine ricavata dalla pressione. Nella sala comune Tarcisio Pignatelli, che deve progettare una nuova sonda, ne discute con Gilberta Mazzocchi, Olimpia Sbaraglia e Ninfa Bellagamba.
 
 ## Il dialogo {#dialogo}
 

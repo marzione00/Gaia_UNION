@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria analitica»,
 ---
 ## Le cupole della riva {#cupole}
 
-Le Stromatoliti di Velul sono trentaquattro cupole stratificate, alte fino a 1,8 metri, lungo la riva e in parte sommerse. Le costruiscono tappeti di microrganismi fotosintetici: crescono verso la luce, intrappolano granuli di sedimento e fanno precipitare carbonato, uno strato sottile sopra l'altro. Sulla Terra le stromatoliti più antiche hanno circa 3,4 miliardi di anni e sono fra le prime tracce della vita; i cianobatteri che le costruiscono liberano ossigeno, e organismi simili hanno riempito di ossigeno l'atmosfera terrestre circa 2,4 miliardi di anni fa.
+Le Crustae Velul sono trentaquattro cupole stratificate, alte fino a 1,8 metri, lungo la riva e in parte sommerse. Le costruiscono tappeti di microrganismi fotosintetici: crescono verso la luce, intrappolano granuli di sedimento e fanno precipitare carbonato, uno strato sottile sopra l'altro. Sulla Terra le stromatoliti più antiche hanno circa 3,4 miliardi di anni e sono fra le prime tracce della vita; i cianobatteri che le costruiscono liberano ossigeno, e organismi simili hanno riempito di ossigeno l'atmosfera terrestre circa 2,4 miliardi di anni fa.
 
 Saverio Lambertini, il botanico dell'avamposto di {{colonia}}, vuole confrontare la forma delle cupole con quella di stromatoliti di altri luoghi, e chiede a Fulvio Gherardesca di misurare il profilo di una cupola emersa. Fulvio tende un filo orizzontale sopra la cupola, da un lato all'altro della base, e con un'asta graduata misura l'altezza della superficie ogni 30 centimetri.
 

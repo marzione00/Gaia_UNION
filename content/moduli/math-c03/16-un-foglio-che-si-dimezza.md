@@ -1,7 +1,7 @@
 ---
 id: m16
 titolo: Un foglio che si dimezza
-sottotitolo: All'Avamposto Elver i ricercatori stampano carte dei crateri in formati diversi, e la scelta di un formato comune con la colonia porta alla storia del rapporto radice di due, dei formati A e di come una proprietà matematica diventa una norma condivisa
+sottotitolo: All'Excubitorium Elver i ricercatori stampano carte dei crateri in formati diversi, e la scelta di un formato comune con la colonia porta alla storia del rapporto radice di due, dei formati A e di come una proprietà matematica diventa una norma condivisa
 tipo: societa
 livello: base
 minuti: 25
@@ -13,7 +13,7 @@ c-a0l: pow(2,0.25)*1000
 ---
 ## Le carte dei crateri {#carte}
 
-All'Avamposto Elver, a 0,9 chilometri dalla base di {{colonia}}, lavorano dieci ricercatori che studiano gli impatti, l'età della superficie e la specie endemica Crusticalia craterica. I dati arrivano alla colonia per ponte radio, attraverso l'antenna dell'avamposto, e ogni settimana i ricercatori stampano carte dei crateri da appendere nella sala comune e da allegare ai rapporti.
+All'Excubitorium Elver, a 0,9 chilometri dalla base di {{colonia}}, lavorano dieci ricercatori che studiano gli impatti, l'età della superficie e la specie endemica Crusticalia craterica. I dati arrivano alla colonia per ponte radio, attraverso l'antenna dell'avamposto, e ogni settimana i ricercatori stampano carte dei crateri da appendere nella sala comune e da allegare ai rapporti.
 
 Settimio Lanfranchi, il ricercatore che cura le carte, ha un problema pratico. Le stampanti dell'avamposto e quelle della colonia usano formati diversi, ereditati da navi e fornitori diversi, e una carta ridotta da un formato all'altro perde i margini o lascia bande bianche. Il consiglio della colonia ha chiesto di proporre un formato comune. Elena Castagnola porta la classe all'avamposto per discutere la proposta.
 
@@ -43,7 +43,7 @@ Il vantaggio più visibile è nelle fotocopiatrici. Passare da un formato A al s
 
 ## Le scale delle carte {#scale}
 
-Settimio mostra alla classe come il formato cambia le scale delle sue carte. Il Cratere Osbe, largo 82 metri, disegnato sul lato lungo di un foglio A4, cioè su circa 297 mm con i margini ridotti al minimo, entra con una scala di circa 1 a 300. Portando la carta in A3 con la fotocopiatrice al 141%, ogni lunghezza si moltiplica per $\sqrt2$ e la scala diventa circa 1 a 212. Il numero della scala si divide per $\sqrt2$ a ogni passaggio verso il formato più grande, e si moltiplica per $\sqrt2$ a ogni passaggio verso quello più piccolo. Per questo Settimio scrive sulle carte una barra graduata invece del solo rapporto numerico: la barra si ingrandisce insieme al disegno, e resta corretta in qualunque formato.
+Settimio mostra alla classe come il formato cambia le scale delle sue carte. Il Crater Osbe, largo 82 metri, disegnato sul lato lungo di un foglio A4, cioè su circa 297 mm con i margini ridotti al minimo, entra con una scala di circa 1 a 300. Portando la carta in A3 con la fotocopiatrice al 141%, ogni lunghezza si moltiplica per $\sqrt2$ e la scala diventa circa 1 a 212. Il numero della scala si divide per $\sqrt2$ a ogni passaggio verso il formato più grande, e si moltiplica per $\sqrt2$ a ogni passaggio verso quello più piccolo. Per questo Settimio scrive sulle carte una barra graduata invece del solo rapporto numerico: la barra si ingrandisce insieme al disegno, e resta corretta in qualunque formato.
 
 ## Una norma è un accordo {#accordo}
 

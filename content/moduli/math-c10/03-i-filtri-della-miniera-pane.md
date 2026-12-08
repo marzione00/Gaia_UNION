@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Combinatoria, probabil
 ---
 ## I filtri delle pompe {#filtri}
 
-Nella Miniera Pane cinque persone estraggono minerale dai fondali costieri, e un rover lo porta a {{colonia}}, a 1,3 chilometri. Le pompe che tengono asciutti i pozzi di scavo hanno filtri che si sostituiscono ogni settimana. I filtri arrivano da due fornitori: l'officina della colonia, che ne produce il 70%, e le spedizioni dall'orbita, che forniscono il restante 30%. Dalle prove di collaudo risulta che il 3% dei filtri dell'officina è difettoso, contro il 6% di quelli spediti.
+Nella Fodina Pane cinque persone estraggono minerale dai fondali costieri, e un rover lo porta a {{colonia}}, a 1,3 chilometri. Le pompe che tengono asciutti i pozzi di scavo hanno filtri che si sostituiscono ogni settimana. I filtri arrivano da due fornitori: l'officina della colonia, che ne produce il 70%, e le spedizioni dall'orbita, che forniscono il restante 30%. Dalle prove di collaudo risulta che il 3% dei filtri dell'officina è difettoso, contro il 6% di quelli spediti.
 
 Una mattina una pompa si ferma per un filtro difettoso. Il capo della miniera chiede a Leopoldo Cicognani da dove venga probabilmente il filtro, e se valga la pena di rivedere gli ordini. Annunziata Varchi porta la classe alla miniera, perché la domanda richiede di rovesciare una probabilità condizionata.
 

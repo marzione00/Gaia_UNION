@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Dagli zeri alla
 ---
 ## L'avamposto sepolto {#avamposto}
 
-L'Avamposto Lone fu abbandonato ventisette anni fa. Dopo una stagione di piogge intense una frana coprì la strada e i moduli più bassi, e la colonia {{colonia}} decise di non riaprirlo. Nei moduli alti, ancora accessibili, gli strumenti sono rimasti dove erano, sotto uno strato di polvere scesa dalle colline. Tiberio Sangalli, che studia l'erosione dei versanti, vi ha recuperato il quaderno di calcolo dei ricercatori, pieno dei modelli con cui tentavano di prevedere le frane. Lo porta alla scuola, perché Graziella Ingrassia gli ha chiesto materiale per una lezione sugli errori.
+L'Excubitorium Lone fu abbandonato ventisette anni fa. Dopo una stagione di piogge intense una frana coprì la strada e i moduli più bassi, e la colonia {{colonia}} decise di non riaprirlo. Nei moduli alti, ancora accessibili, gli strumenti sono rimasti dove erano, sotto uno strato di polvere scesa dalle colline. Tiberio Sangalli, che studia l'erosione dei versanti, vi ha recuperato il quaderno di calcolo dei ricercatori, pieno dei modelli con cui tentavano di prevedere le frane. Lo porta alla scuola, perché Graziella Ingrassia gli ha chiesto materiale per una lezione sugli errori.
 
 Il quaderno è scritto con cura, e contiene sei errori. La classe deve trovarli, spiegarli e indicare per ciascuno il controllo che li avrebbe rivelati.
 

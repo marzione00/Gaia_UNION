@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## La memoria del corriere {#memoria}
 
-Il Relitto Eldu è ciò che resta di un corriere precipitato sette anni fa mentre scendeva verso la colonia {{colonia}}. Con un'aria così rada la frenata dipendeva tutta dai motori, e i motori si guastarono. La commissione d'inchiesta recuperò la memoria del computer di guida, che conserva i registri di ogni calcolo dell'ultima discesa. Quirino Lazzarini ne porta una copia a scuola, perché uno di quei registri contiene un errore che il computer stesso scoprì e corresse, pochi secondi prima di accendere i motori.
+Il Naufragium Eldu è ciò che resta di un corriere precipitato sette anni fa mentre scendeva verso la colonia {{colonia}}. Con un'aria così rada la frenata dipendeva tutta dai motori, e i motori si guastarono. La commissione d'inchiesta recuperò la memoria del computer di guida, che conserva i registri di ogni calcolo dell'ultima discesa. Quirino Lazzarini ne porta una copia a scuola, perché uno di quei registri contiene un errore che il computer stesso scoprì e corresse, pochi secondi prima di accendere i motori.
 
 Il calcolo riguardava l'istante di accensione. Il corriere scendeva in caduta libera, a 3000 m di quota e a 100 m/s verso il basso nell'istante preso come zero; acceso il motore, avrebbe frenato con una decelerazione netta di 12 m/s². L'accensione all'istante $t$ è corretta se la quota a quel momento è uguale allo spazio necessario per fermarsi:
 $$F(t)=3000-100\,t-\frac{g\,t^2}{2}-\frac{(100+g\,t)^2}{2\cdot12}=0,$$

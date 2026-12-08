@@ -14,7 +14,7 @@ c-lr: 1/gRel
 ---
 ## L'arco {#arco}
 
-L'Arco di Dasil è largo 44 m e alto 25 m. Le escursioni di temperatura fra il giorno e la notte, che su un pianeta senz'aria sono violente, hanno spaccato la roccia di uno strato tenero sotto uno più resistente, fino ad aprire il varco. Il peso dell'arco comprime la roccia lungo la curva, come accade ai conci di un arco murato, e la struttura regge finché la sua forma accompagna la linea delle spinte. Ersilia Mancuso porta la classe di {{colonia}} sotto l'arco con una domanda che sembra di fisica e che invece comincia dalla geometria: perché non esistono archi di roccia larghi un chilometro?
+L'Arcus Dasil è largo 44 m e alto 25 m. Le escursioni di temperatura fra il giorno e la notte, che su un pianeta senz'aria sono violente, hanno spaccato la roccia di uno strato tenero sotto uno più resistente, fino ad aprire il varco. Il peso dell'arco comprime la roccia lungo la curva, come accade ai conci di un arco murato, e la struttura regge finché la sua forma accompagna la linea delle spinte. Ersilia Mancuso porta la classe di {{colonia}} sotto l'arco con una domanda che sembra di fisica e che invece comincia dalla geometria: perché non esistono archi di roccia larghi un chilometro?
 
 ## Il quadrato e il cubo {#legge}
 

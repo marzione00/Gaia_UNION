@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Linguaggio e ragioname
 ---
 ## Un avamposto oltre la soglia {#avamposto}
 
-L'Avamposto Nelo fu abbandonato ventidue anni fa. Il fronte del ghiacciaio avanzò più del previsto e schiacciò i moduli più esposti; gli strumenti sono ancora al loro posto, coperti dalla polvere del campo di neve. Tobia Venturelli vi porta Matilde Ferrabosco e Dario Pescarolo, e mostra il registro dei progettisti. Una riga dice: «Il fronte resta a più di 400 metri dai moduli». Per anni la frase fu vera; un inverno divenne falsa, e nessuno se ne accorse in tempo perché il fronte non ha un bordo netto. Dove finisce il ghiacciaio e comincia la neve sciolta?
+L'Excubitorium Nelo fu abbandonato ventidue anni fa. Il fronte del ghiacciaio avanzò più del previsto e schiacciò i moduli più esposti; gli strumenti sono ancora al loro posto, coperti dalla polvere del campo di neve. Tobia Venturelli vi porta Matilde Ferrabosco e Dario Pescarolo, e mostra il registro dei progettisti. Una riga dice: «Il fronte resta a più di 400 metri dai moduli». Per anni la frase fu vera; un inverno divenne falsa, e nessuno se ne accorse in tempo perché il fronte non ha un bordo netto. Dove finisce il ghiacciaio e comincia la neve sciolta?
 
 La domanda introduce un tema che attraversa la logica: le proposizioni con due soli valori, vero e falso, funzionano benissimo per i numeri, e incontrano limiti precisi quando le parole sono sfumate, quando gli insiemi parlano di sé stessi, quando un sistema prova a dimostrare tutte le verità che contiene. Matilde propone di esaminarli uno alla volta.
 
@@ -21,7 +21,7 @@ Un granello di neve non è un nevaio. Aggiungere un granello a qualcosa che non 
 
 Il paradosso nasce da una parola sfumata. «Nevaio», «vicino», «freddo», «fronte del ghiacciaio» descrivono proprietà che crescono per gradi, e per esse la domanda «vero o falso?» non ha una risposta naturale vicino alla soglia. La matematica ha due strategie. La prima è fissare una soglia per convenzione, come fa la dispensa con gli intervalli: «il fronte è il punto dove lo spessore del ghiaccio supera un metro», e da quel momento la proposizione ha un valore di verità preciso, anche se la scelta del metro è arbitraria. La seconda è ammettere gradi di verità. Nel 1965 Lotfi Zadeh propose gli insiemi sfumati, in cui un elemento appartiene a un insieme con un grado compreso fra 0 e 1. La logica sfumata che ne deriva si usa nel controllo automatico di molti dispositivi, e conserva la logica a due valori come caso particolare.
 
-All'Avamposto Nelo mancava la prima strategia. Il registro diceva «il fronte», senza definirlo, e i tecnici misuravano ciascuno a modo proprio.
+All'Excubitorium Nelo mancava la prima strategia. Il registro diceva «il fronte», senza definirlo, e i tecnici misuravano ciascuno a modo proprio.
 
 ## Secondo limite: l'insieme di tutti gli insiemi {#russell}
 

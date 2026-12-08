@@ -13,7 +13,7 @@ c-wej: 20240*2500*g
 ---
 ## Un cratere recente {#cratere}
 
-Il Cratere Ulmi è largo 81 m e profondo 8 m, con il bordo ancora netto, segno che è recente. Qui manca l'aria che altrove brucia e frena i frammenti minori, e un corpo venuto da lontano tocca il suolo almeno alla velocità di fuga, con un'energia cinetica di circa {{ek|0}} MJ per ogni chilogrammo. Sul bordo sono sparsi frammenti di ferro e nichel. Cornelio Biffi, il ricercatore che studia le fratture della crosta, vuole sapere quanta roccia l'impatto ha spostato, e affida la misura alla classe di Ersilia Mancuso, che arriva con le tute, due rotelle metriche, un cavo d'acciaio e un livello laser.
+Il Crater Ulmi è largo 81 m e profondo 8 m, con il bordo ancora netto, segno che è recente. Qui manca l'aria che altrove brucia e frena i frammenti minori, e un corpo venuto da lontano tocca il suolo almeno alla velocità di fuga, con un'energia cinetica di circa {{ek|0}} MJ per ogni chilogrammo. Sul bordo sono sparsi frammenti di ferro e nichel. Cornelio Biffi, il ricercatore che studia le fratture della crosta, vuole sapere quanta roccia l'impatto ha spostato, e affida la misura alla classe di Ersilia Mancuso, che arriva con le tute, due rotelle metriche, un cavo d'acciaio e un livello laser.
 
 ## Primo passo: il diametro {#diametro}
 

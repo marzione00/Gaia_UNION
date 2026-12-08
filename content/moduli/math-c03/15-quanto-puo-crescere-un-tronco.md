@@ -1,7 +1,7 @@
 ---
 id: m15
 titolo: Quanto può crescere un tronco
-sottotitolo: Davanti ai tronchi della Foresta pietrificata di Dabe un geologo e una studentessa usano esponenti frazionari per capire quanto alto poteva essere un albero di quel diametro, perché la gravità del pianeta conta poco, e come la biologia misura il consumo di energia degli animali con una radice quarta
+sottotitolo: Davanti ai tronchi della Silva lapidea Dabe un geologo e una studentessa usano esponenti frazionari per capire quanto alto poteva essere un albero di quel diametro, perché la gravità del pianeta conta poco, e come la biologia misura il consumo di energia degli animali con una radice quarta
 tipo: ponte
 livello: applica
 minuti: 35
@@ -14,7 +14,7 @@ c-hk: 0.79*cbrt(1e10/(800*g))*pow(0.4,2/3)
 ---
 ## I tronchi di pietra {#tronchi}
 
-La Foresta pietrificata di Dabe conserva otto tronchi, il più lungo di 15 metri, spezzati in sezioni dalle fratture della pietra. Il legno, sepolto in fretta dal fango, è stato attraversato da acqua ricca di silice, che ha sostituito la materia organica cellula per cellula: la forma degli anelli è rimasta, il materiale è diventato quarzo. Il rosso e il giallo vengono dagli ossidi di ferro, il viola e il nero da quelli di manganese. Quegli alberi erano forse antenati di Stylonoella campestris, che cresce ancora sul pianeta.
+La Silva lapidea Dabe conserva otto tronchi, il più lungo di 15 metri, spezzati in sezioni dalle fratture della pietra. Il legno, sepolto in fretta dal fango, è stato attraversato da acqua ricca di silice, che ha sostituito la materia organica cellula per cellula: la forma degli anelli è rimasta, il materiale è diventato quarzo. Il rosso e il giallo vengono dagli ossidi di ferro, il viola e il nero da quelli di manganese. Quegli alberi erano forse antenati di Stylonoella campestris, che cresce ancora sul pianeta.
 
 Corrado Bentivoglio, il geologo di {{colonia}}, misura il diametro alla base del tronco più lungo: circa 40 centimetri. Nora Buscaglia chiede quanto potesse essere alto l'albero da vivo. Il tronco fossile è incompleto, e la chioma è andata perduta; ma la meccanica pone un limite all'altezza di un fusto di quel diametro, e il limite si scrive con un esponente frazionario.
 

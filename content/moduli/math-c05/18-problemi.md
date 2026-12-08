@@ -12,7 +12,7 @@ c-ag: 0.25*g
 ---
 ## I dati {#dati}
 
-Diversi problemi partono da luoghi vicini a {{colonia}}. La gravità del pianeta è {{g|2}} m/s². Le Barcane di Ginor sono cinque dune alte da 2,7 a 7,0 m, e la loro velocità di avanzamento è inversamente proporzionale all'altezza. Il Cratere Ulnor è largo 73 m, e un cratere da impatto è circa venti volte più largo del corpo che lo scava. Il Masso di Pecor, di circa 489 t, è in bilico su una roccia più piccola. Gli altri problemi contengono tutti i dati necessari.
+Diversi problemi partono da luoghi vicini a {{colonia}}. La gravità del pianeta è {{g|2}} m/s². Le Arenae Ginor sono cinque dune alte da 2,7 a 7,0 m, e la loro velocità di avanzamento è inversamente proporzionale all'altezza. Il Crater Ulnor è largo 73 m, e un cratere da impatto è circa venti volte più largo del corpo che lo scava. Il Saxum Pecor, di circa 489 t, è in bilico su una roccia più piccola. Gli altri problemi contengono tutti i dati necessari.
 
 ## Come verificare un risultato {#verifica}
 
@@ -71,9 +71,9 @@ Per $m>2$ si divide per un positivo: $x>1$. Per $m<2$ si divide per un negativo 
 :::
 
 ::: esercizio Il corpo del cratere [medio]
-Quale diametro deve avere almeno un corpo che cade sul pianeta per scavare un cratere largo almeno 50 m? Il corpo che ha scavato il Cratere Ulnor rispetta la condizione?
+Quale diametro deve avere almeno un corpo che cade sul pianeta per scavare un cratere largo almeno 50 m? Il corpo che ha scavato il Crater Ulnor rispetta la condizione?
 >>> soluzione
-Con un cratere largo circa $20D$, la condizione $20D\ge50$ dà $D\ge2{,}5$ m. Il corpo del Cratere Ulnor misurava circa $73/20\approx3{,}6$ m, e rispetta la condizione.
+Con un cratere largo circa $20D$, la condizione $20D\ge50$ dà $D\ge2{,}5$ m. Il corpo del Crater Ulnor misurava circa $73/20\approx3{,}6$ m, e rispetta la condizione.
 :::
 
 ::: esercizio Contare le soluzioni intere [medio]
@@ -103,7 +103,7 @@ Serve $k/h\ge1{,}5\,k/7$. Dividendo per $k>0$ e moltiplicando per $7h>0$: $7\ge1
 :::
 
 ::: esercizio Il masso in bilico [avanzato]
-Un masso in bilico si ribalta se una scossa orizzontale gli impone un'accelerazione $a$ tale che $a/g$ superi il rapporto fra la mezza larghezza dell'appoggio e l'altezza del baricentro. Per il Masso di Pecor supponi una mezza larghezza di 0,6 m e un baricentro a 2,4 m. Per quali accelerazioni resta in piedi? La massa conta?
+Un masso in bilico si ribalta se una scossa orizzontale gli impone un'accelerazione $a$ tale che $a/g$ superi il rapporto fra la mezza larghezza dell'appoggio e l'altezza del baricentro. Per il Saxum Pecor supponi una mezza larghezza di 0,6 m e un baricentro a 2,4 m. Per quali accelerazioni resta in piedi? La massa conta?
 >>> soluzione
 Resta in piedi se $a/g<0{,}6/2{,}4=0{,}25$, cioè $a<0{,}25\,g\approx{{ag|1}}$ m/s². La massa è assente dalla condizione, che dipende soltanto dalla forma; la gravità fissa il valore in m/s² della soglia, che resta un quarto di $g$.
 :::

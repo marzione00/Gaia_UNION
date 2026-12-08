@@ -1,7 +1,7 @@
 ---
 id: m10
 titolo: Il compasso di proporzione
-sottotitolo: Fra le rovine del Faro Tone un topografo usa la copia di uno strumento di Galileo, due aste incernierate con scale divise secondo le radici quadrate, per ingrandire una pianta, estrarre radici e trovare medie proporzionali senza fare un solo calcolo
+sottotitolo: Fra le rovine del Pharus Tone un topografo usa la copia di uno strumento di Galileo, due aste incernierate con scale divise secondo le radici quadrate, per ingrandire una pianta, estrarre radici e trovare medie proporzionali senza fare un solo calcolo
 tipo: strumento
 livello: applica
 minuti: 30
@@ -12,7 +12,7 @@ c-us: 1400/299792458*1e6
 ---
 ## Le rovine del faro {#faro}
 
-Il Faro Tone guidava le navi della prima spedizione verso il sito della colonia. È crollato vent'anni fa, quando {{colonia}} ha acceso il proprio faro e nessuno lo ha più riparato. Le onde radio percorrono i 1,4 chilometri fra il faro e la base in circa {{us|1}} microsecondi, e per anni quel ritardo è stato il primo numero che gli allievi della colonia calcolavano.
+Il Pharus Tone guidava le navi della prima spedizione verso il sito della colonia. È crollato vent'anni fa, quando {{colonia}} ha acceso il proprio faro e nessuno lo ha più riparato. Le onde radio percorrono i 1,4 chilometri fra il faro e la base in circa {{us|1}} microsecondi, e per anni quel ritardo è stato il primo numero che gli allievi della colonia calcolavano.
 
 Tiziano Ravizza deve preparare la pianta delle rovine per l'archivio. Ha un rilievo laser, preciso al centimetro, ma porta con sé anche uno strumento di ottone fabbricato nell'officina della colonia, copia di un oggetto del Seicento: due aste lunghe una trentina di centimetri, unite da una cerniera, con scale incise lungo ciascuna asta. È il compasso geometrico e militare di Galileo Galilei, e Tiziano lo usa per mostrare a Nora Buscaglia che le radici si possono calcolare anche con un righello.
 

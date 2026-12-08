@@ -20,7 +20,7 @@ c-we: 5.97e24*9.81/1e25
 ---
 ## Il nastro della miniera {#nastro}
 
-La Miniera Solsol estrae un minerale di rame da una collina a monte del fiordo, a qualche chilometro da {{colonia}}. Il minerale frantumato scende verso la riva su un lungo nastro trasportatore di gomma, che scorre a due metri al secondo su rulli metallici. Un giorno un minatore, sfiorando il telaio del nastro, prende una scossa così forte da fargli cadere la torcia, e chiede ad Akosua Boateng di capire che cosa succede.
+La Fodina Solsol estrae un minerale di rame da una collina a monte del fiordo, a qualche chilometro da {{colonia}}. Il minerale frantumato scende verso la riva su un lungo nastro trasportatore di gomma, che scorre a due metri al secondo su rulli metallici. Un giorno un minatore, sfiorando il telaio del nastro, prende una scossa così forte da fargli cadere la torcia, e chiede ad Akosua Boateng di capire che cosa succede.
 
 Akosua scende con Nicola Barbieri, e gli propone di fare una stima prima di toccare qualunque cosa. Il nastro di gomma, strofinando contro i rulli, si carica come una bacchetta strofinata con la lana; ma il nastro non si ferma mai, e la carica viene trasportata di continuo verso il basso. È lo stesso principio del generatore che Robert Van de Graaff costruì nel 1929 per produrre tensioni di milioni di volt.
 

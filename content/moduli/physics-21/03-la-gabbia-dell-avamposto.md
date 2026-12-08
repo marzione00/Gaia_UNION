@@ -15,7 +15,7 @@ c-ec: 1e-6/8.854e-12
 ---
 ## La gabbia {#gabbia}
 
-L'Avamposto Pamo sorge in fondo al fiordo, a mezza giornata di barca da {{colonia}}, dove la colonia studia le correnti marine e le aurore. I suoi strumenti più delicati, i rivelatori e i registratori, stanno dentro una specie di armadio fatto di rete metallica a maglie fitte, collegato a terra con un cavo di rame. Akosua Boateng vi porta Nicola Barbieri per un controllo, e gli spiega che la rete è una gabbia di Faraday: dentro, i campi elettrici dell'esterno non arrivano.
+L'Excubitorium Pamo sorge in fondo al fiordo, a mezza giornata di barca da {{colonia}}, dove la colonia studia le correnti marine e le aurore. I suoi strumenti più delicati, i rivelatori e i registratori, stanno dentro una specie di armadio fatto di rete metallica a maglie fitte, collegato a terra con un cavo di rame. Akosua Boateng vi porta Nicola Barbieri per un controllo, e gli spiega che la rete è una gabbia di Faraday: dentro, i campi elettrici dell'esterno non arrivano.
 
 Nicola trova la cosa incredibile: una rete piena di buchi che ferma il campo? Per capirla bisogna introdurre il flusso e la legge che, più di ogni altra, descrive la geometria del campo elettrico.
 

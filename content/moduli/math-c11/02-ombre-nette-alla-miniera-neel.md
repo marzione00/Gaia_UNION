@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Geometria elementare»
 ---
 ## Il castelletto e la sua ombra {#ombra}
 
-Nella Miniera Neel dieci persone estraggono minerale e terre rare, e un rover porta il carico alla colonia {{colonia}}, a 1,1 km. Sopra il pozzo principale si alza il castelletto, la torre di acciaio che regge le pulegge dell'ascensore. Agostina Ferrante, la responsabile della miniera, deve sostituire i cavi e vuole conoscere l'altezza della torre, ma i disegni originali sono andati persi. Ersilia Mancuso propone alla classe di misurarla con un'ombra.
+Nella Fodina Neel dieci persone estraggono minerale e terre rare, e un rover porta il carico alla colonia {{colonia}}, a 1,1 km. Sopra il pozzo principale si alza il castelletto, la torre di acciaio che regge le pulegge dell'ascensore. Agostina Ferrante, la responsabile della miniera, deve sostituire i cavi e vuole conoscere l'altezza della torre, ma i disegni originali sono andati persi. Ersilia Mancuso propone alla classe di misurarla con un'ombra.
 
 Su un pianeta senz'aria le ombre sono quasi nere, perché manca il cielo luminoso che sulla Terra le rischiara, e il loro bordo è netto: vista da qui la stella ha un diametro apparente di circa metà di quello del Sole visto dalla Terra, e la penombra è sottile. Damiano Casadei pianta verticalmente un'asta di 1,50 m e ne misura l'ombra: 2,10 m. Nello stesso momento l'ombra del castelletto misura 25,2 m.
 

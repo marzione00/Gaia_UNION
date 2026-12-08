@@ -11,7 +11,7 @@ fonti: Libro della galassia, capitolo «Cariche e campo elettrico», paragrafi �
 ---
 ## L'arco {#arco}
 
-L'Arco di Dada è una volta di travertino che scavalca un ruscello, a un'ora di cammino da {{colonia}}, costruita in millenni dall'acqua calda che vi gocciola e lascia il suo calcare. Akosua Boateng vi si siede con Nicola Barbieri, che vuole vedere come si passa dalla legge di Coulomb alla legge di Gauss. Akosua procede in quattro passi sul taccuino.
+L'Arcus Dada è una volta di travertino che scavalca un ruscello, a un'ora di cammino da {{colonia}}, costruita in millenni dall'acqua calda che vi gocciola e lascia il suo calcare. Akosua Boateng vi si siede con Nicola Barbieri, che vuole vedere come si passa dalla legge di Coulomb alla legge di Gauss. Akosua procede in quattro passi sul taccuino.
 
 ## Primo passo: l'angolo solido {#angolo}
 

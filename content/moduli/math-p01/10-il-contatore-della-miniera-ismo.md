@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, argomento avanzato P01 «Ragionam
 ---
 ## Un contatore che torna a zero {#contatore}
 
-Alla Miniera Ismo dieci persone estraggono minerale dai fondali costieri, e un rover lo porta alla colonia {{colonia}}, un chilometro e mezzo più in là. Sulla banchina di carico un sensore manda un impulso ogni volta che il rover parte pieno, e un piccolo circuito conta gli impulsi. Elvira Montanaro, la responsabile della miniera, ha notato una stranezza: ogni tre settimane circa il contatore sembra ripartire da zero, anche se nessuno lo azzera. Chiede a Nazzareno Pagliarani di capire perché, e Nazzareno porta il circuito a scuola.
+Alla Fodina Ismo dieci persone estraggono minerale dai fondali costieri, e un rover lo porta alla colonia {{colonia}}, un chilometro e mezzo più in là. Sulla banchina di carico un sensore manda un impulso ogni volta che il rover parte pieno, e un piccolo circuito conta gli impulsi. Elvira Montanaro, la responsabile della miniera, ha notato una stranezza: ogni tre settimane circa il contatore sembra ripartire da zero, anche se nessuno lo azzera. Chiede a Nazzareno Pagliarani di capire perché, e Nazzareno porta il circuito a scuola.
 
 ## Otto cifre binarie {#registro}
 

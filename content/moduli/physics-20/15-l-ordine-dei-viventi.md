@@ -14,7 +14,7 @@ c-atpk: 10e6*0.4/50000*0.507
 ---
 ## I tronchi di pietra {#foresta}
 
-La Foresta pietrificata di Ringi è una distesa di tronchi abbattuti, a mezza giornata di rover da {{colonia}}, mezzo sepolti nella sabbia. Sono i resti di grandi piante a colonna vissute in un'epoca in cui il pianeta era più umido: l'acqua ricca di silice ne ha sostituito, molecola dopo molecola, i tessuti, e oggi ogni tronco è una pietra che conserva la forma delle cellule. Paloma Reyes vi porta Fatou Ndiaye a raccogliere un frammento per la scuola.
+La Silva lapidea Ringi è una distesa di tronchi abbattuti, a mezza giornata di rover da {{colonia}}, mezzo sepolti nella sabbia. Sono i resti di grandi piante a colonna vissute in un'epoca in cui il pianeta era più umido: l'acqua ricca di silice ne ha sostituito, molecola dopo molecola, i tessuti, e oggi ogni tronco è una pietra che conserva la forma delle cellule. Paloma Reyes vi porta Fatou Ndiaye a raccogliere un frammento per la scuola.
 
 Fatou, accarezzando gli anelli di pietra, fa una domanda che i fisici si sono posti a lungo: se l'entropia cresce sempre, come hanno fatto quelle piante a costruire strutture così ordinate? Un essere vivente non è una violazione del secondo principio?
 

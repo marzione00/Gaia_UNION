@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, capitolo «Funzioni», paragrafi 
 ---
 ## La miniera e il rover {#miniera}
 
-Nella Miniera Versol nove persone estraggono minerale di rame e di ferro, e un rover lo porta a {{colonia}}, a 0,7 chilometri. Con una gravità di {{gRel|2}} volte quella terrestre, il carico pesa di più che sulla Terra a parità di massa, e il rover consuma di più. Ginevra Salimbeni vuole una legge che dia l'energia di un viaggio in funzione del carico, per programmare le ricariche delle batterie.
+Nella Fodina Versol nove persone estraggono minerale di rame e di ferro, e un rover lo porta a {{colonia}}, a 0,7 chilometri. Con una gravità di {{gRel|2}} volte quella terrestre, il carico pesa di più che sulla Terra a parità di massa, e il rover consuma di più. Ginevra Salimbeni vuole una legge che dia l'energia di un viaggio in funzione del carico, per programmare le ricariche delle batterie.
 
 ## I dati {#dati}
 

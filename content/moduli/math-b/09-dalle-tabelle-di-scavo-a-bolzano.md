@@ -11,7 +11,7 @@ fonti: Matematica di base, dispensa del corso, approfondimento «Esistenza, unic
 ---
 ## Restringere la zona {#zona}
 
-Del Campo della prima spedizione restano gli scafi dei moduli, deformati e sepolti a metà dalla polvere. Trentanove anni fa undici persone vissero qui per alcuni mesi con un compito preciso: scegliere dove costruire la colonia {{colonia}}. Nerina Orlandini racconta alla classe come procedettero. Le prime ricognizioni esclusero intere regioni, troppo esposte o troppo lontane dall'acqua; ogni campagna di misure restringeva la zona candidata, finché ne rimase una abbastanza piccola da poterci tracciare i moduli. Iacopo Testoni riconosce il procedimento: è lo stesso con cui si chiude una radice in un intervallo sempre più corto. Nerina propone di vedere da dove viene.
+Del Castrum primae expeditionis restano gli scafi dei moduli, deformati e sepolti a metà dalla polvere. Trentanove anni fa undici persone vissero qui per alcuni mesi con un compito preciso: scegliere dove costruire la colonia {{colonia}}. Nerina Orlandini racconta alla classe come procedettero. Le prime ricognizioni esclusero intere regioni, troppo esposte o troppo lontane dall'acqua; ogni campagna di misure restringeva la zona candidata, finché ne rimase una abbastanza piccola da poterci tracciare i moduli. Iacopo Testoni riconosce il procedimento: è lo stesso con cui si chiude una radice in un intervallo sempre più corto. Nerina propone di vedere da dove viene.
 
 ## Le tabelle di scavo {#tabelle}
 

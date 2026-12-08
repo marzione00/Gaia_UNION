@@ -16,7 +16,7 @@ c-it: round(1.5e-14*(118+121+126+131+135+138+137+133+128+122+117+113+111+112+115
 ---
 ## Il registratore della spedizione {#registratore}
 
-Al Campo della prima spedizione, su una spianata d'erba sopra il fiordo, è ancora in funzione un mulino di campo installato dai primi esploratori, alimentato da un pannello solare. Registra il campo elettrico dell'aria ogni dieci minuti, e Dariusz Wrona ne scarica i dati ogni mese. Questa volta porta Nicola Barbieri con sé e gli affida l'analisi di un giorno intero del pianeta, che dura {{dayH|1}} ore, scelto perché il cielo era limpido. Ecco le medie orarie, con l'ora zero a mezzanotte.
+Al Castrum primae expeditionis, su una spianata d'erba sopra il fiordo, è ancora in funzione un mulino di campo installato dai primi esploratori, alimentato da un pannello solare. Registra il campo elettrico dell'aria ogni dieci minuti, e Dariusz Wrona ne scarica i dati ogni mese. Questa volta porta Nicola Barbieri con sé e gli affida l'analisi di un giorno intero del pianeta, che dura {{dayH|1}} ore, scelto perché il cielo era limpido. Ecco le medie orarie, con l'ora zero a mezzanotte.
 
 | ora | campo (V/m) | ora | campo (V/m) |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Nicola nota subito che il campo oscilla in modo regolare nel corso del giorno, f
 
 Dariusz gli racconta che sulla Terra il campo dell'aria limpida ha un'oscillazione simile, scoperta negli anni Venti del Novecento dalle misure della nave Carnegie, che lo registrò sugli oceani lontano dalle città. La sorpresa fu che sulla Terra l'oscillazione segue l'ora di Greenwich ovunque ci si trovi, con un massimo intorno alle 19 del tempo universale: è l'ora in cui, in media, sono attivi più temporali su tutto il pianeta, soprattutto sui continenti tropicali nel pomeriggio. I temporali sono i generatori di un circuito elettrico che abbraccia tutta la Terra.
 
-Per sapere se anche qui l'oscillazione è la stessa in tutto il pianeta, servirebbe un secondo mulino lontano. Dariusz ne ha chiesto uno per l'Avamposto Pamo, in fondo al fiordo, ma i due siti sono troppo vicini: ne servirebbe uno sull'altro emisfero.
+Per sapere se anche qui l'oscillazione è la stessa in tutto il pianeta, servirebbe un secondo mulino lontano. Dariusz ne ha chiesto uno per l'Excubitorium Pamo, in fondo al fiordo, ma i due siti sono troppo vicini: ne servirebbe uno sull'altro emisfero.
 
 ## La carica del suolo {#carica}
 
