@@ -99,7 +99,10 @@ export const GUIDE = [
     { title:'2 / Scegli una disciplina', text:'Questi quattro pulsanti evidenziano un braccio, ne mostrano i nomi delle aree e limitano la ricerca a quella disciplina. Toccalo di nuovo per vederle tutte.', target:'legend' },
     { title:'3 / Apri un\u2019unità', text:'La scheda elenca le unità dell\u2019area selezionata. Scegline una e premi \u00abApri l\u2019unità\u00bb, oppure \u00abSistema 3D\u00bb per visitare i pianeti.', target:'card' },
     { title:'4 / Trova sulla mappa', text:'\u00abTrova sulla mappa\u00bb cerca un argomento per nome, per esempio \u00abgas\u00bb o \u00abgenetica\u00bb, e porta la mappa sulla sua area. Il pulsante CERCA della barra in alto cerca in tutto il sito.', target:'list' },
-    { title:'5 / Rotte e cronologia', text:'Le linee sottili sono i passaggi scoperti leggendo. \u00abRotte\u00bb disegna i percorsi delle unità e, in oro, quelli tematici dei moduli; \u00abCronologia\u00bb elenca le ultime unità studiate. La guida si riapre da \u00abGuida\u00bb.', target:'routes' }
+    { title:'5 / Rotte e cronologia', text:'Le linee sottili sono i passaggi scoperti leggendo. \u00abRotte\u00bb disegna i percorsi delle unità e, in oro, quelli tematici dei moduli; \u00abCronologia\u00bb elenca le ultime unità studiate. La guida si riapre da \u00abGuida\u00bb.', target:'routes' },
+    // 1.106.0: the words of the game on the map, and the names of the parts of the site.
+    { title:'6 / Luce, passaggi e Sciame', text:'LUCE misura quanto hai fatto sui pianeti: unità completate, moduli letti, esplorazioni a piedi. I PASSAGGI fra i sistemi si aprono leggendo le sezioni del libro che collegano due aree. Lo Sciame è l\u2019avversario del gioco: le sue incursioni, i droni e le chiavi cambiano le stazioni di frontiera, mai i tuoi progressi di studio.', target:'map' },
+    { title:'7 / Le parole del sito', text:'Un\u2019unità è un argomento e abita un pianeta. La missione è la sua lezione guidata, in sei tappe con laboratorio, verifica e diario. Il capitolo è il testo del libro sullo stesso argomento. I moduli sono letture e problemi ambientati sul pianeta; i laboratori sono modelli da provare cambiando i parametri.', target:'map' }
 ];
 /** Frame the galaxy inside the usable map rectangle, without moving any star. */
 export function galaxyCamera(s,w,h) {

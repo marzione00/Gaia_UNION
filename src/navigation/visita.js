@@ -5,9 +5,10 @@
 export const PROFILES = Object.freeze({ studente: 'Studente', docente: 'Docente', curioso: 'Curioso' });
 export const TOURS = Object.freeze({
     studente: [
-        { title: 'Cerca e riprendi', text: 'CERCA trova unità, capitoli, moduli, luoghi e specie scrivendone il nome. RIPRENDI riapre l’ultima cosa che stavi studiando, alla sezione dove eri arrivato.', target: 'site-search', phone: 'site-search' },
-        { title: 'Studia in ordine', text: 'In PERCORSI le unità di ogni disciplina sono messe in fila, ciascuna con lezione, laboratorio e verifica. I percorsi tematici legano moduli di pianeti diversi sulla stessa idea.', target: 'nav-paths', phone: 'menu' },
-        { title: 'Leggi sui pianeti', text: 'Ogni pianeta ospita moduli ambientati nei suoi luoghi. La biblioteca li elenca tutti; sulla superficie colonne di luce dorata segnano i luoghi dei moduli ancora da leggere.', target: 'nav-moduli', phone: 'menu' }
+        // 1.106.0: the student learns how a unit opens and where the quiz is; RIPRENDI appears only after a first visit.
+        { title: 'Apri un’unità', text: 'In ARGOMENTI, o sulla MAPPA, scegli un’unità e premi «Apri l’unità». La missione ha sei tappe, da Scopri a Collega: lezione, laboratorio, verifica e diario. Il capitolo del libro ha un pulsante a parte.', target: 'nav-catalogue', phone: 'menu' },
+        { title: 'Studia in ordine', text: 'PERCORSI mette in fila le unità di ogni disciplina. Ogni pianeta ospita anche moduli ambientati nei suoi luoghi: la biblioteca dei MODULI li elenca, e sulla superficie colonne di luce dorata li segnano.', target: 'nav-paths', phone: 'menu' },
+        { title: 'Cerca e riprendi', text: 'CERCA trova unità, lezioni, capitoli, moduli, luoghi e specie. Dopo la prima visita compare RIPRENDI, che riapre l’ultima cosa studiata; LABORATORI e DIARIO sono nella barra in alto.', target: 'site-search', phone: 'site-search' }
     ],
     docente: [
         { title: 'Il programma', text: 'ARGOMENTI elenca le 125 unità per disciplina. Ogni unità rimanda al capitolo del libro o alle pagine della dispensa originale da cui nasce.', target: 'nav-catalogue', phone: 'menu' },

@@ -30,7 +30,7 @@ export class ModuleView {
             onSolved: onSolved && ((key, exercise, value) => onSolved(key, exercise, value)), isSolved: (key, exercise) => isSolved(key, exercise),
             onReview: onReview && ((key, exercise, title, value) => onReview(key, exercise, title, value)), isReview: (key, exercise) => isReview(key, exercise), after: key => this.relatedHtml(key),
             unitInfo: key => { const m = this.entry(key); return m ? { title: m.titolo, area: this.planet(splitKey(key).unit)?.area } : null; },
-            top, labels: { close: 'Elenco dei moduli', closeShort: 'Elenco', region: 'Modulo didattico' }
+            top, labels: { close: 'Elenco dei moduli', closeShort: 'Elenco', region: 'Modulo didattico', toc: 'Indice del modulo' }
         });
     }
     planet(unit) { return this.index?.pianeti?.[unit] || null; }

@@ -42,5 +42,7 @@ export function resolveRoute(hash, modules, lessonIds) {
     // also the models of the living worlds: species, buildings and natives of a planet, colonists and rovers.
     const craftModel = scene === 'craft' && (/^s\d{2}-\d{1,3}$/.test(q.get('model') || '') || /^(m\d{1,3}-(s\d{1,2}|[cv]-[a-z]{2,12}|n)|colono-(tuta|maschera|leggero)-(adulto|zaino|bambino)-[0-3]|rover-(sigillato|simbiotico|adattato))$/.test(q.get('model') || '')) ? q.get('model') : null;
     if(scene==='system' && q.has('system')){system=integer('system',system,0,SYSTEM_COUNT-1);if(systemForPlanet(selected)!==system)selected=indicesForSystem(system)[0];}
-    return { scene, selected, system, reader, section: integer('section', 0, 0, 100), pdfDoc, pdfPage, lab, courseStage, explore: scene === 'surface' && q.get('mode') === 'esplora', bookSection: scene === 'libro' && /^[\w-]{1,80}$/.test(q.get('sezione') || '') ? q.get('sezione') : null, craftModel };
+    // An open teaching module (1.106.0): its key in the address, so that it can be saved, shared and reloaded.
+    const modulo = /^[a-z]+-[a-z0-9]{1,4}\/m\d{2}$/.test(q.get('modulo') || '') ? q.get('modulo') : null;
+    return { modulo, scene, selected, system, reader, section: integer('section', 0, 0, 100), pdfDoc, pdfPage, lab, courseStage, explore: scene === 'surface' && q.get('mode') === 'esplora', bookSection: scene === 'libro' && /^[\w-]{1,80}$/.test(q.get('sezione') || '') ? q.get('sezione') : null, craftModel };
 }

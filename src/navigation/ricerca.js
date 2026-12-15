@@ -22,7 +22,9 @@ export const KINDS = Object.freeze({
     specie: { name: 'Specie dei pianeti', weight: .9 }
 });
 const ORDER = Object.keys(KINDS);
-const entry = (kind, key, title, sub, words, go) => ({ kind, key, title, sub, norm: normalize(title), hay: normalize([title, sub, ...words].join(' ')), go });
+// keys (1.106.0): the words that name what the entry is about, as the terms of the glossary of a unit; a query word
+// found there weighs almost as much as one in the title.
+const entry = (kind, key, title, sub, words, go, keys = []) => ({ kind, key, title, sub, norm: normalize(title), hay: normalize([title, sub, ...words].join(' ')), keys: normalize(keys.join(' · ')), go });
 
 /** The pages of the site, with the words by which they are also sought. */
 export const PAGES = Object.freeze([
@@ -37,6 +39,7 @@ export const PAGES = Object.freeze([
     ['ship', 'Nave', 'Gli strumenti di bordo', 'nave strumenti bordo', { to: 'route', scene: 'ship' }],
     ['gaia', 'Nucleo di Gaia', 'I mondi di sintesi', 'nucleo gaia sintesi mondi', { to: 'route', scene: 'gaia' }],
     ['craft', 'Catalogo dei modelli 3D', 'Stazioni, navi e mondi', 'catalogo modelli stazioni navi', { to: 'route', scene: 'craft' }],
+    ['research', 'Rete della ricerca', 'Sedici concetti che collegano le discipline', 'rete ricerca collegamenti concetti nodi legami', { to: 'route', scene: 'research' }],
     ['sources', 'Fonti, materiali e licenza', 'Da dove vengono i contenuti e come si possono usare', 'fonti licenza autore materiali limiti', { to: 'route', scene: 'sources' }],
     ['taccuino', 'Taccuino dell’esploratore', 'Traguardi, passaporto dei pianeti e tavole delle specie', 'taccuino traguardi passaporto tavole specie diario', { to: 'notebook' }],
     ['tour', 'Prima visita guidata', 'Tre passi per studenti, docenti e curiosi', 'visita guida aiuto tour introduzione', { to: 'tour' }],
@@ -46,7 +49,9 @@ export const PAGES = Object.freeze([
 export const pageEntries = () => PAGES.map(([id, title, sub, words, go]) => entry('pagina', 'pagina:' + id, title, sub, [words], go));
 
 /** The units of the catalogue (content/catalogue.json): `areaName(m)` names the area of the map of each. */
-export const unitEntries = (modules, areaName = () => '') => modules.map(m => entry('unita', 'unita:' + m.id, m.title, `${m.code} · ${DISCIPLINES[m.sector] || ''} · pianeta ${m.planetName} · ${areaName(m)}`, [m.id, m.description, ...(m.tags || [])], { to: 'unit', id: m.id }));
+/** `content(m)` (1.106.0) gives the text of the guided course and of the lesson of unit m, so that a unit is found
+ * by what it teaches, and its key words, as the terms of its glossary. */
+export const unitEntries = (modules, areaName = () => '', content = () => ({ words: [], keys: [] })) => modules.map(m => { const c = content(m) || {}; return entry('unita', 'unita:' + m.id, m.title, `${m.code} · ${DISCIPLINES[m.sector] || ''} · pianeta ${m.planetName} · ${areaName(m)}`, [m.id, m.description, ...(m.tags || []), ...(c.words || [])], { to: 'unit', id: m.id }, [...(m.tags || []), ...(c.keys || [])]); });
 /** The thirty areas of the map (src/scene/layout.js). */
 export const areaEntries = areas => areas.map((a, i) => entry('area', 'area:' + i, a.name, `Area della mappa · ${DISCIPLINES[a.sector] || ''} · ${a.units.length} pianeti`, [], { to: 'system', index: i }));
 /** The chapters of the book (content/libro/index.json) and, when known, the titles of their sections. */
@@ -59,7 +64,8 @@ export function chapterEntries(chapters, sections = {}) {
     return out;
 }
 /** The teaching modules, as listed by catalogueOf (src/moduli/biblioteca.js), with their subtitles when known. */
-export const moduleEntries = (list, subtitles = {}) => list.map(e => entry('modulo', 'modulo:' + e.key, e.title, `Modulo · ${DISCIPLINES[e.discipline] || ''} · ${e.typeName} · pianeta ${e.indice + 1}, ${e.planet}${e.place?.name ? ' · ' + e.place.name : ''}`, [subtitles[e.key] || '', ...e.concepts], { to: 'module', key: e.key }));
+// The line of a module names first the unit it belongs to (1.106.0): its title is a story, the unit says the topic.
+export const moduleEntries = (list, subtitles = {}) => list.map(e => entry('modulo', 'modulo:' + e.key, e.title, `${DISCIPLINES[e.discipline] || ''} · unità «${e.planet}» · ${e.typeName}${e.place?.name ? ' · ' + e.place.name : ''}`, [subtitles[e.key] || '', ...e.concepts, `pianeta ${e.indice + 1}`], { to: 'module', key: e.key }, e.concepts));
 /** The paths: those of the units (content/curriculum/paths.json) and the thematic ones of the modules. */
 export function pathEntries(unitPaths = [], thematic = []) {
     return [...unitPaths.map((p, i) => entry('percorso', 'percorso:' + p.id, p.title, `Percorso delle unità · ${p.units.length} unità`, [], { to: 'paths', kind: 'unita', index: i })),
@@ -81,13 +87,29 @@ export function worldEntries(planets = [], planet = () => '') {
     return out;
 }
 
+/** Words of a query that every text contains, left out of the search (1.106.0). */
+const STOP = new Set('a ad al alla alle ai agli che con da dal dalla dalle dei degli del della delle dello di e ed fra gli i il in la le lo nei nel nella nelle o per su sul sulla tra un una uno'.split(' '));
+const matchers = new Map();
+/** How a query word is sought (1.106.0): a word of four letters or fewer as a whole word, so that «mole» no longer
+ * finds «molecole»; a longer word at the start of a word, without its last vowel, so that «cellula» finds
+ * «cellule». */
+export function matcher(w) {
+    if (!matchers.has(w)) {
+        if (matchers.size > 500) matchers.clear();
+        const stem = w.length >= 5 ? w.replace(/[aeiou]$/, '') : w, re = new RegExp(`(?:^|[^a-z0-9])${stem.replace(/[^a-z0-9]/g, '')}${w.length >= 5 ? '' : '(?![a-z0-9])'}`);
+        matchers.set(w, { re, stem });
+    }
+    return matchers.get(w);
+}
 /** The score of an entry for the words of a query, 0 when a word is missing. Words at the start of the title
- * weigh most, then words at the start of a word of the title, then anywhere in the title, then elsewhere. */
+ * weigh most, then words at the start of a word of the title, then key words, then anywhere in the title, then
+ * elsewhere. */
 export function score(e, words, whole = '') {
     let s = 0;
     for (const w of words) {
-        if (!e.hay.includes(w)) return 0;
-        s += e.norm.startsWith(w) ? 5 : e.norm.includes(' ' + w) ? 4 : e.norm.includes(w) ? 2.5 : 1;
+        const { re, stem } = matcher(w);
+        if (!re.test(e.hay)) return 0;
+        s += e.norm.startsWith(stem) ? 5 : re.test(e.norm) ? 4 : e.keys && re.test(e.keys) ? 3.5 : e.norm.includes(stem) ? 2.5 : 1;
     }
     if (whole && e.norm === whole) s += 10;
     return s * (KINDS[e.kind]?.weight || 1);
@@ -95,7 +117,7 @@ export function score(e, words, whole = '') {
 /** The entries that answer `query`, in groups by kind: each group with its name, the number of entries found and
  * the best `limit`, groups ordered by their best score. A query shorter than two letters finds nothing. */
 export function searchAll(entries, query, { limit = 5 } = {}) {
-    const whole = normalize(query).replace(/\s+/g, ' ').trim(), words = whole.match(/[a-z0-9]+/g) || [];
+    const whole = normalize(query).replace(/\s+/g, ' ').trim(), all = whole.match(/[a-z0-9]+/g) || [], content = all.filter(w => !STOP.has(w)), words = content.length ? content : all;
     if (whole.length < 2 || !words.length) return [];
     const groups = new Map();
     entries.forEach((e, i) => { const s = score(e, words, whole); if (s > 0) { if (!groups.has(e.kind)) groups.set(e.kind, []); groups.get(e.kind).push({ e, s, i }); } });

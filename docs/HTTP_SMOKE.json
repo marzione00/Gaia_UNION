@@ -1,5 +1,5 @@
 {
-  "version": "1.105.0",
+  "version": "1.106.0",
   "passed": 350,
   "checks": [
     {
@@ -881,7 +881,7 @@
     {
       "path": "src/education/course-ui.js",
       "status": 200,
-      "bytes": 31309,
+      "bytes": 32175,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1637,13 +1637,13 @@
     {
       "path": "src/book/reader.js",
       "status": 200,
-      "bytes": 17133,
+      "bytes": 18144,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/book/reader.css",
       "status": 200,
-      "bytes": 15530,
+      "bytes": 16364,
       "type": "text/css; charset=utf-8"
     },
     {
@@ -1655,7 +1655,7 @@
     {
       "path": "src/moduli/vista.js",
       "status": 200,
-      "bytes": 11749,
+      "bytes": 11775,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1667,7 +1667,7 @@
     {
       "path": "src/moduli/biblioteca-vista.js",
       "status": 200,
-      "bytes": 18251,
+      "bytes": 18264,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1679,7 +1679,7 @@
     {
       "path": "src/navigation/ricerca.js",
       "status": 200,
-      "bytes": 9329,
+      "bytes": 11283,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1691,7 +1691,7 @@
     {
       "path": "src/navigation/visita.js",
       "status": 200,
-      "bytes": 2962,
+      "bytes": 3175,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1883,7 +1883,7 @@
     {
       "path": "src/navigation/atlas-model.js",
       "status": 200,
-      "bytes": 9132,
+      "bytes": 9999,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1895,7 +1895,7 @@
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 48870,
+      "bytes": 49683,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1913,7 +1913,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 448395,
+      "bytes": 450235,
       "type": "text/javascript; charset=utf-8"
     },
     {

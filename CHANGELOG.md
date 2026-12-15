@@ -1,3 +1,27 @@
+# 1.106.0: revisione, fase 2
+
+Seconda fase della revisione: trovare un argomento, raggiungere la missione di ogni unità, orientarsi e leggere con le impostazioni di accessibilità.
+
+- La missione si raggiunge da ogni disciplina. Sulla mappa la scheda dell'area ha tre pulsanti per le unità con un capitolo: 3D, «Apri l'unità», che apre la missione con lezione, laboratorio e verifica, e «Capitolo». Anche Argomenti, la vista del sistema, gli esercizi e le stazioni aprono la missione; ogni capitolo del libro ha in testa il pulsante «Apri la missione dell'unità». Prima, per fisica, chimica e biologia, il pulsante principale apriva solo il capitolo.
+- Ricerca:
+  - le unità si trovano per ciò che insegnano: il testo del corso, il glossario e le lezioni di matematica entrano nella ricerca, così «equazioni di secondo grado» e «discriminante» portano a «Equazioni e sistemi»;
+  - le parole lunghe si trovano anche al plurale («cellula» trova «Cellule, scala e superficie») e quelle brevi solo intere («mole» non trova più ogni «molecole»);
+  - le parole del glossario pesano quasi quanto il titolo e gli articoli della domanda non contano;
+  - i moduli nei risultati e nella biblioteca dicono prima l'unità a cui appartengono;
+  - la rete della ricerca è fra le pagine della ricerca e nella pagina Fonti.
+- Un modulo aperto ha il suo indirizzo, che si può salvare, condividere e ricaricare; il suo indice si chiama «Indice del modulo».
+- Orientamento:
+  - la visita guidata per lo studente spiega come si apre un'unità e dove sono quiz, laboratori e diario;
+  - due pagine nuove della guida della mappa spiegano Luce, passaggi e Sciame e le parole del sito (unità, missione, capitolo, moduli, laboratori);
+  - l'esito della missione è una lista di controllo con ✓ e ×, e i pulsanti per scaricare rapporto e dati dicono a che cosa servono;
+  - sui telefoni le tappe della missione mostrano l'inizio del nome;
+  - negli esercizi della mappa la risposta scelta e quella giusta hanno un segno;
+  - la scheda della mappa resta sull'area selezionata quando il puntatore passa sulle altre;
+  - Argomenti dice nel titolo quante unità mostra il filtro e scrive M01 per le unità di matematica; Percorsi conta le unità completate; il diario ha un titolo per scheda con il nome intero dell'unità;
+  - la pagina dello studente non mostra più lo stato redazionale dell'unità.
+- Libro: una sezione conta come letta quando la sua fine resta sullo schermo per un secondo e mezzo; il salto dall'indice non segna più come lette le sezioni attraversate.
+- Accessibilità: dimensione del testo e contrasto alto valgono anche per le pagine in HTML (libro, moduli, biblioteca e ricerca).
+
 # 1.105.0: revisione, fase 1
 
 Prima fase delle correzioni trovate dalla verifica sistematica del 15 dicembre 2026, svolta con agenti che hanno usato il sito come uno studente e letto tutte le unità.

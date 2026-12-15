@@ -88,7 +88,7 @@ export class ModuleLibrary {
         const state = st === 'letto' ? 'Letto ✓' : st === 'iniziato' ? `Sezioni lette: ${r} di ${n}` : 'Da leggere';
         const place = e.place?.type === 'base' ? 'Alla base delle stazioni' : 'Luogo: ' + (e.place?.name || '');
         const go = this.goTo && e.place ? `<button class="moduli-vai" data-vai="${e.key}">Vai al luogo</button>` : '';
-        return `<li class="moduli-voce" data-stato="${st}"><button class="moduli-apri" data-modulo="${e.key}"><span class="moduli-tipo">${escapeHtml(DISCIPLINES[e.discipline] || '')} · ${escapeHtml(e.typeName)} · ${LEVELS[e.level]} · ${e.minutes} min</span><span class="moduli-titolo">${escapeHtml(e.title)}</span><span class="moduli-luogo">Pianeta ${e.indice + 1}, ${escapeHtml(e.planet)} · ${escapeHtml(place)}</span>${extra}<span class="moduli-stato">${state}</span></button>${go}</li>`;
+        return `<li class="moduli-voce" data-stato="${st}"><button class="moduli-apri" data-modulo="${e.key}"><span class="moduli-tipo">${escapeHtml(DISCIPLINES[e.discipline] || '')} · ${escapeHtml(e.typeName)} · ${LEVELS[e.level]} · ${e.minutes} min</span><span class="moduli-titolo">${escapeHtml(e.title)}</span><span class="moduli-luogo">Unità «${escapeHtml(e.planet)}» · pianeta ${e.indice + 1} · ${escapeHtml(place)}</span>${extra}<span class="moduli-stato">${state}</span></button>${go}</li>`;
     }
     /** The results of the search, the first `limit` of them. */
     results() {

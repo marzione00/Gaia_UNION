@@ -1,23 +1,24 @@
-# Collaudo GAIA 1.105.0
+# Collaudo GAIA 1.106.0
 
-Eseguito il 15 dicembre 2026 sul ramo `fix/1.105.0-fase1`, con Node.js 22.
+Eseguito il 15 dicembre 2026 sul ramo `fix/1.106.0-fase2`, con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 884 / 884 |
-| Ordine delle opzioni: nessuna lettera sopra il 35% nei quiz di una disciplina, risposta giusta prima in meno della metà dei passi | `node --test tests/ordine.test.mjs` | tutti superati |
-| Moduli resi su ogni pianeta: nessuna notazione JavaScript, nessuno zero scientifico, nessuna «colonia Colonia», massa del pianeta mai moltiplicata due volte | `node --test tests/moduli.test.mjs` | tutti superati |
-| Testi: apostrofi del libro, parole spezzate, etichette in maiuscolo | `node --test tests/testi.test.mjs` | tutti superati |
+| Test Node | `node --test tests/*.test.mjs` | 886 / 886 |
+| Ricerca per contenuto: «equazioni di secondo grado», «discriminante», «cellula», «mole»; parole brevi intere | `node --test tests/ricerca.test.mjs` | tutti superati |
+| Indirizzo del modulo aperto e pulsante della missione nei capitoli | `node --test tests/book.test.mjs` | tutti superati |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Laboratori in Chromium | 1280 × 800: segni, Daisyworld, funzioni | formule con la virgola e i segni giusti, entrambi i rami della funzione razionale, pannello di Daisyworld dentro la cornice; nessun errore della pagina |
+| Navigazione in Chromium | 1280 × 800: scheda della mappa di physics-06, capitolo, modulo aperto e pagina ricaricata | tre pulsanti 3D, «Apri l'unità» e «Capitolo»; il pulsante del capitolo apre `#/mission?unit=physics-06`; il modulo resta aperto dopo il ricaricamento; nessun errore della pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione è la prima fase della revisione nata dalla verifica sistematica del 15 dicembre 2026: calcoli dei moduli, ordine delle opzioni, errori di testo e di numero, laboratori e interfaccia. Le lezioni e il dossier corretti sono stati rigenerati con `scripts/render_reader.py` (sezioni math-c01-s07 e gaia-01…gaia-06).
+La versione è la seconda fase della revisione nata dalla verifica sistematica del 15 dicembre 2026: missione raggiungibile da ogni disciplina, ricerca per contenuto, orientamento e accessibilità delle pagine in HTML.
+
+Collaudo precedente, 1.105.0 (15 dicembre 2026, ramo `fix/1.105.0-fase1`): 884 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; laboratori dei segni, di Daisyworld e delle funzioni provati in Chromium.
 
 Collaudo precedente, 1.104.3 (15 dicembre 2026, ramo `fix/dispositivi-20261215`): 875 test Node, 4356 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; prove su un computer vero, su WebKit e con i profili di dispositivi di Chrome.
 
