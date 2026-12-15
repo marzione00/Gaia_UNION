@@ -28,7 +28,7 @@
 .libro-dati{font:13px/1.5 Inter,system-ui,sans-serif;color:#8592a8}
 .libro h2{font:600 27px/1.25 Inter,system-ui,sans-serif;color:#eef2f8;margin:54px 0 16px;scroll-margin-top:16px}
 .libro h3{font:600 20px/1.3 Inter,system-ui,sans-serif;color:#cfe0ff;margin:34px 0 10px;scroll-margin-top:16px}
-.libro p{margin:0 0 17px;hyphens:auto}
+.libro p{margin:0 0 17px;-webkit-hyphens:auto;hyphens:auto}
 .libro ul,.libro ol{margin:0 0 18px;padding-left:26px}
 .libro li{margin:0 0 7px}
 .libro strong{color:#f4f7fc}
@@ -142,7 +142,11 @@
 .libro .biblioteca-schede button[aria-selected="true"]{background:#24406a;border-color:#8ab8ff}
 .biblioteca-cerca{margin:0 0 12px}
 .biblioteca-campo{display:grid;gap:5px;font:600 12px/1.3 Inter,system-ui,sans-serif;color:#9aa6ba;letter-spacing:.03em}
-.biblioteca-campo input,.biblioteca-campo select{font:400 15px/1.3 Inter,system-ui,sans-serif;color:#eef2f8;background:#0d1526;border:1px solid #273754;border-radius:9px;padding:9px 11px;min-width:0;width:100%}
+.biblioteca-campo input,.biblioteca-campo select{font:400 16px/1.3 Inter,system-ui,sans-serif;color:#eef2f8;background:#0d1526;border:1px solid #273754;border-radius:9px;padding:9px 11px;min-width:0;width:100%;color-scheme:dark}
+/* Selects drawn by the page in every browser (1.104.3): Safari drew a light native box under light text. 16 px
+ * keeps iOS from zooming on the field. */
+.biblioteca-campo select{-webkit-appearance:none;appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa6ba' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+.biblioteca-campo select option{background:#0d1526;color:#eef2f8}
 .biblioteca-campo input:focus-visible,.biblioteca-campo select:focus-visible{outline:2px solid #9fe0bf;outline-offset:2px}
 .biblioteca-testo input{font-size:17px;padding:11px 13px}
 .biblioteca-selezioni{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}

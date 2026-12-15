@@ -1,6 +1,7 @@
 // Module worker of src/worlds/zone-factory.js (1.81.0): runs one job of the zone per message (the surface of a
 // planet, or the model of one of its places) and sends the result back with its buffers transferred, so the
 // drawing loop only takes finished data.
+import '../compat.js';
 import { runJob, movable } from './zone-jobs.js';
 
 self.onmessage = ({ data }) => {

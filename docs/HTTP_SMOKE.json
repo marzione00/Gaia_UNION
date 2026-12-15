@@ -1,6 +1,6 @@
 {
-  "version": "1.104.2",
-  "passed": 349,
+  "version": "1.104.3",
+  "passed": 350,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1643,7 +1643,7 @@
     {
       "path": "src/book/reader.css",
       "status": 200,
-      "bytes": 14879,
+      "bytes": 15530,
       "type": "text/css; charset=utf-8"
     },
     {
@@ -1895,7 +1895,7 @@
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 48715,
+      "bytes": 48870,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1907,25 +1907,31 @@
     {
       "path": "index.html",
       "status": 200,
-      "bytes": 1915,
+      "bytes": 2114,
       "type": "text/html; charset=utf-8"
     },
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 440796,
+      "bytes": 446094,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/compat.js",
+      "status": 200,
+      "bytes": 1110,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/scene/worker.js",
       "status": 200,
-      "bytes": 265,
+      "bytes": 288,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/worlds/zone-worker.js",
       "status": 200,
-      "bytes": 628,
+      "bytes": 651,
       "type": "text/javascript; charset=utf-8"
     },
     {

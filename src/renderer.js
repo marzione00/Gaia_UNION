@@ -509,22 +509,21 @@ export class GPU {
     }
     multiline(s, x, y, maxW, style = 'body', c = color('#d2dfdf'), lh = 26, maxLines = 99) {
         let words = String(s).split(/\s+/), line = '', n = 0;
+        // The last line allowed ends with an ellipsis when words are left out (1.104.3), so a cut text says so.
+        const put = (t, more) => { if (more) { let e = t + '…'; while (e.length > 1 && this.textWidth(e, style) > maxW) e = e.slice(0, -2) + '…'; t = e; } this.text(t, x, y + n * lh, style, c); n++; };
         for (let w of words) {
             let cand = line ? line + ' ' + w : w;
             if (this.textWidth(cand, style) > maxW && line) {
-                this.text(line, x, y + n * lh, style, c);
-                n++;
+                put(line, n === maxLines - 1);
                 line = w;
                 if (n >= maxLines)
-                    break;
+                    return n;
             }
             else
                 line = cand;
         }
-        if (line && n < maxLines) {
-            this.text(line, x, y + n * lh, style, c);
-            n++;
-        }
+        if (line && n < maxLines)
+            put(line, false);
         return n;
     }
     /** Number of lines multiline() would draw, without drawing them. */

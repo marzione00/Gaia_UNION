@@ -1,3 +1,4 @@
+import './compat.js';
 import { AtlasUI } from './navigation/atlas-ui.js';
 import { CourseUI } from './education/course-ui.js';
 import { loadCurriculum } from './education/curriculum-loader.js';
@@ -66,7 +67,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.104.2-indietro';
+const VERSION = '1.104.3-dispositivi';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -328,6 +329,8 @@ function levelTrail(m, extra = [], system = true) {
     return [['GALASSIA', () => route('galaxy')], [sectors[a.sector].toUpperCase(), () => { route('galaxy'); S.sector = a.sector; }], [a.name.toUpperCase(), system ? () => enterSystem(systemForPlanet(m.planetIndex)) : null], ...extra];
 }
 function wrapClipText(s, x, y, w, style = 'body', c = C.muted, max = 3) { return U.wrap(s, x, y, w, c, style === 'body' ? 25 : 19, max, style); }
+/** A line cut to a width, with an ellipsis when something is left out (1.104.3); `track` is the letter spacing. */
+function fitText(s, w, style = 'micro', track = 0) { const width = t => R.textWidth(t, style, track); let t = String(s); if (width(t) <= w) return t; while (t.length > 1 && width(t + '…') > w) t = t.slice(0, -1); return t.trimEnd() + '…'; }
 function coverage(m) { if(m.curriculum)return m.source?'PERCORSO GUIDATO + FONTE PDF':'PERCORSO GUIDATO 3D';return m.status === 'planned' ? 'IN PREPARAZIONE' : m.lesson ? (['theory-complete', 'full-theory'].includes(m.coverage) ? 'TEORIA WEB' : 'LEZIONE WEB + FONTE') : 'DISPENSA COMPLETA'; }
 /** Opens the book chapter of a unit, or flies to its planet when the chapter is not written yet. */
 function openChapter(id, section = null) { const m = moduleById(id); if (!m) return; if (book?.has(id)) route('libro', { selected: m.planetIndex, bookSection: section }); else { route('orbit', { selected: m.planetIndex }); say('Capitolo in preparazione: ecco il pianeta di «' + m.title + '».'); } }
@@ -383,12 +386,16 @@ function common() {
     const lead = 'GAIA · Atlante scientifico', both = R.textWidth(lead, 'micro') + R.textWidth(CREDIT.long, 'micro') + 100 <= w, credit = both ? CREDIT.long : CREDIT.short, cw = R.textWidth(credit, 'micro'), cx = both ? w - 26 - cw : 26;
     if (both) U.text(lead, 26, h - 26, 'micro', C.dim);
     U.text(credit, cx, h - 26, 'micro', U.hover === 'credits' ? C.pale : C.dim);
-    // Where the top bar has no room, the way back of the pages sits in the bottom bar: at the right on phones, beside
-    // the button of the keys elsewhere.
-    if (backBar() && !U.buttons.some(b => b.id === 'back-page')) { const bw = mobile ? Math.min(170, w - 250) : 170; U.button('back-page', '← ' + backName(S.back.at(-1)), mobile ? w - 12 - bw : w / 2 - 74 - bw, h - 33, bw, 30, goBack, { small: true, active: true }); U.buttons.at(-1).label = backHint(); }
     // The guide of the keys (1.104.0), in the middle of the bar, where a keyboard is used.
-    const gw = 132, gx = w / 2 - gw / 2;
-    if (U.keys && gx > (both ? 26 + R.textWidth(lead, 'micro') + 16 : 26) && gx + gw < cx - 16) { U.button('key-guide', 'TASTI', gx, h - 33, gw, 30, toggleKeyGuide, { small: true, active: !!S.keyGuide }); U.buttons.at(-1).label = 'Guida dei tasti di questa vista (tasto H)'; }
+    const gw = 132, gx = w / 2 - gw / 2, keysButton = U.keys && gx > (both ? 26 + R.textWidth(lead, 'micro') + 16 : 26) && gx + gw < cx - 16;
+    if (keysButton) { U.button('key-guide', 'TASTI', gx, h - 33, gw, 30, toggleKeyGuide, { small: true, active: !!S.keyGuide }); U.buttons.at(-1).label = 'Guida dei tasti di questa vista (tasto H)'; }
+    // Where the top bar has no room, the way back of the pages sits in the bottom bar, in the widest free stretch
+    // between the texts of the bar and the button of the keys (1.104.3: on tablets it covered the credits).
+    if (backBar() && !U.buttons.some(b => b.id === 'back-page')) {
+        const from = 26 + (both ? R.textWidth(lead, 'micro') : cw) + 16, to = both ? cx - 16 : w - 12;
+        const gaps = (keysButton ? [[from, gx - 8], [gx + gw + 8, to]] : [[from, to]]).sort((p, q) => (q[1] - q[0]) - (p[1] - p[0])), [g0, g1] = gaps[0], bw = Math.min(170, g1 - g0);
+        if (bw >= 96) { U.button('back-page', fitText('← ' + backName(S.back.at(-1)), bw - 20, 'mini'), g1 - bw, h - 33, bw, 30, goBack, { small: true, active: true }); U.buttons.at(-1).label = backHint(); }
+    }
     if (U.focus === 'credits') R.roundRect(cx - 8, h - 33, cw + 16, 30, 8, color('#000000', 0), color('#ffffff', .85), 0);
     U.buttons.push({ id: 'credits', label: `Autore e licenza: ${AUTHOR}, ${LICENCE.short}`, x: cx - 8, y: h - 36, w: cw + 16, h: 36, action: () => route('sources') });
 }
@@ -1102,7 +1109,7 @@ function worldPanel(m, mobile) {
 // Desktop surfaces can have pale skies: a soft corner shade keeps the title readable.
 function titleShade(x1 = 760, y0 = 82, y1 = 262) { if (R.w >= 850) R.shadeRect(0, y0, x1, y1 - y0, color(T.bg, .64), (u, v) => (1 - v ** 3) * (1 - u ** 3), 10); }
 /** Dark band fading downwards behind the screen title on phones, where it overlaps the 3D scene. */
-function titleFade(y0 = 90, y1 = 290) { if (R.w >= 850) return; const n = 22; for (let i = 0; i < n; i++) R.rect(0, y0 + (y1 - y0) * i / n, R.w, (y1 - y0) / n + 1, color(T.bg, .88 * (1 - (i / n) ** 2))); }
+function titleFade(y0 = 90, y1 = 290) { if (R.w >= 850) return; const n = 40, at = i => Math.round(y0 + (y1 - y0) * i / n); /* bands that touch without overlapping (1.104.3): the overlaps drew lines across the view */ for (let i = 0; i < n; i++) R.rect(0, at(i), R.w, at(i + 1) - at(i), color(T.bg, .88 * (1 - (i / n) ** 2))); }
 /** Small diamond on each station of the open system while it is still small on screen, in the colour of
  * its construction style, with a slow pulse while it produces; ships are lights in the scene and get a ring
  * only when hovered. The hovered station or ship shows its name. */
@@ -1243,8 +1250,10 @@ function systemUI() {
     if(!mobile)U.button('cruise',`FLY ${CRUISER_NAME}`,263,h-88,220,39,startCruise,{disabled:W.cameraProgress<1||!!S.follow});
     else if(!S.follow)U.button('cruise','CRUISER',w-18-16-70-8-112,(h-(short?176:222)-100)+12,112,28,startCruise,{small:true,disabled:W.cameraProgress<1});
     U.buttons.at(-1).label=`Pilota l’incrociatore ${CRUISER_NAME} nel sistema`;
-    U.button('system-zoom-in','+',mobile?w-154:w/2-66,h-77,34,30,()=>changeZoom(.86));U.button('system-zoom-out','−',mobile?w-112:w/2-26,h-77,34,30,()=>changeZoom(1/.86));
-    if(!mobile)U.button('system-reset','CENTRA',w/2+14,h-77,80,30,()=>{stopFollow();S.yaw=0;S.pitch=.48;S.distance=34;},{small:true});
+    // The zoom keeps clear of FLY VIATOR on screens about 1000 pixels wide (1.104.3).
+    const zx=Math.max(w/2-66,263+220+12);
+    U.button('system-zoom-in','+',mobile?w-154:zx,h-77,34,30,()=>changeZoom(.86));U.button('system-zoom-out','−',mobile?w-112:zx+40,h-77,34,30,()=>changeZoom(1/.86));
+    if(!mobile)U.button('system-reset','CENTRA',zx+80,h-77,80,30,()=>{stopFollow();S.yaw=0;S.pitch=.48;S.distance=34;},{small:true});
     else{U.button('system-craft','NAVI',w-70,h-77,52,30,()=>openCraft(),{small:true});U.buttons.at(-1).label='Apri il catalogo 3D delle stazioni e delle navi del sistema';}
     if(!F)newsTicker();
 }
@@ -2651,6 +2660,14 @@ function dockButton(id, label, kind, x, y, bw, bh, action, { tint = C.pale, acti
     if (tw + 34 > bw) { icon(kind, x + bw / 2, y + bh / 2, ic); return; }
     const gx = x + (bw - tw - 26) / 2; icon(kind, gx + 9, y + bh / 2, ic); U.text(word, gx + 24, y + bh / 2 - 8, 'micro', ink);
 }
+/** A phone held sideways (1.104.3): the views of the map are laid out for a phone held upright, so a small note
+ * suggests turning it, without covering the commands. */
+function sidewaysHint() {
+    const w = R.w, h = R.h;
+    if (!(S.touch || w < 850) || h >= 460 || w <= h || !WORLD_SCENES.includes(S.scene) || S.menu || S.settings) return;
+    const t = 'Meglio in verticale: ruota il telefono', tw = R.textWidth(t, 'micro') + 28, x = Math.round(w / 2 - tw / 2);
+    R.roundRect(x, 100, tw, 26, 13, color(T.bg, .9), color(T.line, 1)); U.text(t, w / 2, 106, 'micro', C.pale, { align: 'center' });
+}
 /** The guide of the keys (1.104.0), opened and closed by H, by ? and by the button TASTI of the bottom bar. */
 function toggleKeyGuide() { S.keyGuide = !S.keyGuide; }
 /** The first time the reader walks, flies the ship or commands the cruiser with a keyboard, the guide opens by itself. */
@@ -2658,16 +2675,27 @@ function keyGuideTick() {
     const place = keyPlace(S); if (place === S.keyPlace) return;
     S.keyPlace = place;
     const seen = store.data.preferences.keysSeen || [];
-    if (U.keys && ['piedi', 'volo', 'incrociatore'].includes(place) && !seen.includes(place)) { store.data.preferences.keysSeen = [...seen, place]; store.save(); S.keyGuide = true; }
+    if (U.keys && ['piedi', 'volo', 'incrociatore'].includes(place) && !seen.includes(place)) {
+        store.data.preferences.keysSeen = [...seen, place]; store.save();
+        // Where the guide would cover buttons of the view (screens about 1000 pixels wide, 1.104.3) a message
+        // points to it instead of opening it.
+        const L = guideLayout(), covers = U.buttons.some(b => b.y > 84 && b.y < R.h - 40 && b.x < L.x + L.pw && b.x + b.w > L.x && b.y < L.y + L.ph && b.y + b.h > L.y);
+        if (covers) sayAfter('H, o il pulsante TASTI in basso, apre l’elenco dei tasti di questa vista.'); else S.keyGuide = true;
+    }
+}
+/** Where the guide stands and what it lists: the keys of the place, then the global ones. */
+function guideLayout() {
+    const w = R.w, mobile = w < 850, G = keyGuideLines(keyPlace(S)), pw = Math.min(470, w - 32), x = mobile ? 16 : w - 24 - pw, y = mobile ? 106 : 96, col = x + 18 + (w < 600 ? 96 : 118);
+    const capW = k => Math.max(20, R.textWidth(k, 'micro') + 10), lay = ([keys, what]) => { const tx = Math.max(col, x + 18 + keys.reduce((a, k) => a + capW(k) + 4, 0) + 6), n = Math.max(1, R.multilineCount(what, x + pw - 16 - tx, 'micro', 2)); return { keys, what, tx, h: 7 + 19 * n }; };
+    const own = G.own.map(lay), all = G.all.map(lay), sum = list => list.reduce((a, r) => a + r.h, 0);
+    return { G, x, y, pw, ph: 50 + sum(own) + 30 + sum(all) + 12, own, all };
 }
 /** The panel of the guide: the keys of the place where the reader is, then those valid everywhere. On narrow
  * screens a line can take two rows. */
 function keyGuideUI() {
     keyGuideTick();
     if (!S.keyGuide) return;
-    const w = R.w, mobile = w < 850, G = keyGuideLines(keyPlace(S)), pw = Math.min(470, w - 32), x = mobile ? 16 : w - 24 - pw, y = mobile ? 106 : 96, col = x + 18 + (w < 600 ? 96 : 118);
-    const capW = k => Math.max(20, R.textWidth(k, 'micro') + 10), lay = ([keys, what]) => { const tx = Math.max(col, x + 18 + keys.reduce((a, k) => a + capW(k) + 4, 0) + 6), n = Math.max(1, R.multilineCount(what, x + pw - 16 - tx, 'micro', 2)); return { keys, what, tx, h: 7 + 19 * n }; };
-    const own = G.own.map(lay), all = G.all.map(lay), sum = list => list.reduce((a, r) => a + r.h, 0), ph = 50 + sum(own) + 30 + sum(all) + 12;
+    const { G, x, y, pw, ph, own, all } = guideLayout();
     U.panel(x, y, pw, ph, C.cyan, .97); U.tag('Tasti · ' + G.title, x + 18, y + 14, C.lime);
     U.button('key-guide-close', 'CHIUDI', x + pw - 16 - 104, y + 8, 104, 26, () => { S.keyGuide = false; }, { small: true, key: U.keys ? 'H' : '' }); U.buttons.at(-1).label = 'Chiudi la guida dei tasti';
     let yy = y + 46;
@@ -2878,10 +2906,11 @@ function catalogueUI() {
     const cols = mobile ? 1 : w > 1400 ? 3 : 2, rows = Math.max(1, Math.floor((h - 449) / 94)), per = cols * rows, pages = Math.max(1, Math.ceil(items.length / per));
     S.catalogPage = clamp(S.catalogPage, 0, pages - 1);
     const tileW = (ww - (cols - 1) * 12) / cols;
-    items.slice(S.catalogPage * per, (S.catalogPage + 1) * per).forEach((m, i) => { const xx = x + (i % cols) * (tileW + 12), yy = 348 + Math.floor(i / cols) * 94; U.panel(xx, yy, tileW, 82, sectorColors[m.sector], m.planetIndex === S.selected ? .82 : .55); U.text(m.code, xx + 14, yy + 14, 'sub', sectorColors[m.sector]); wrapClipText(m.title, xx + 66, yy + 13, tileW - 120, 'body', C.pale, 1); U.text((sectors[m.sector] + ' · ' + areaOf(m.planetIndex).name).toUpperCase(), xx + 66, yy + 50, 'micro', C.muted, { track: .4 }); const chapter = !!book?.has(m.id), go = () => { if (chapter) openChapter(m.id); else if (m.curriculum) openCourse(m.id); else { selectIndex(m.planetIndex); route('briefing'); } }; U.button('catalog-unit-' + m.id, '▸', xx + tileW - 44, yy + 24, 32, 32, go, { small: true }); U.buttons.at(-1).label = (chapter ? 'Leggi il capitolo ' : 'Apri l’unità ') + m.title; U.buttons.push({ id: 'catalog-row-' + m.id, label: m.title + ', ' + sectors[m.sector] + ', area ' + areaOf(m.planetIndex).name, x: xx, y: yy, w: tileW - 50, h: 82, action: go }); });
+    items.slice(S.catalogPage * per, (S.catalogPage + 1) * per).forEach((m, i) => { const xx = x + (i % cols) * (tileW + 12), yy = 348 + Math.floor(i / cols) * 94; U.panel(xx, yy, tileW, 82, sectorColors[m.sector], m.planetIndex === S.selected ? .82 : .55); U.text(m.code, xx + 14, yy + 14, 'sub', sectorColors[m.sector]); const tx = mobile ? xx + 56 : xx + 66, tw = tileW - (tx - xx) - 54; if (mobile) wrapClipText(m.title, tx, yy + 10, tw, 'mini', C.pale, 2); else wrapClipText(m.title, tx, yy + 13, tw, 'body', C.pale, 1); U.text(fitText((sectors[m.sector] + ' · ' + areaOf(m.planetIndex).name).toUpperCase(), tw, 'micro', mobile ? 0 : .4), tx, mobile ? yy + 56 : yy + 50, 'micro', C.muted, { track: mobile ? 0 : .4 }); const chapter = !!book?.has(m.id), go = () => { if (chapter) openChapter(m.id); else if (m.curriculum) openCourse(m.id); else { selectIndex(m.planetIndex); route('briefing'); } }; U.button('catalog-unit-' + m.id, '▸', xx + tileW - 44, yy + 24, 32, 32, go, { small: true }); U.buttons.at(-1).label = (chapter ? 'Leggi il capitolo ' : 'Apri l’unità ') + m.title; U.buttons.push({ id: 'catalog-row-' + m.id, label: m.title + ', ' + sectors[m.sector] + ', area ' + areaOf(m.planetIndex).name, x: xx, y: yy, w: tileW - 50, h: 82, action: go }); });
     U.button('catalog-prev', 'PRECEDENTI', x, h - 85, 126, 36, () => S.catalogPage--, { disabled: S.catalogPage === 0 });
     U.button('catalog-next', 'SUCCESSIVE', w - 160, h - 85, 126, 36, () => S.catalogPage++, { disabled: S.catalogPage >= pages - 1 });
-    U.text(`${items.length} RISULTATI · ${S.catalogPage + 1}/${pages}`, w / 2, h - 72, 'micro', C.muted, { align: 'center' });
+    // On phones the count stands above the two buttons, which it covered (1.104.3).
+    U.text(`${items.length} RISULTATI · ${S.catalogPage + 1}/${pages}`, w / 2, mobile ? h - 106 : h - 72, 'micro', C.muted, { align: 'center' });
 }
 function briefingUI() {
     const m=selected(),w=R.w,h=R.h,mobile=w<850;
@@ -3878,16 +3907,23 @@ function overlay() {
         const pw = side ? Math.min(w - side - 24, 850) : Math.min(w - 30, 850), x = side || (w - pw) / 2, n = Math.max(2, Math.min(4, R.multilineCount(S.toast, S.toastVoice ? pw - 62 : pw - 28, 'mini'))), up = (n - 2) * 22;
         // The voice of the ship (1.95.0) speaks with a mark of its own: a small antenna and the word BORDO.
         const voice = S.toastVoice, tx = voice ? x + 48 : x + 14, tw = voice ? pw - 62 : pw - 28;
-        // On wide screens (1.104.0) a message over buttons rises above them, one row at a time, while it stays in the
-        // lower part of the view; where no free place is found it keeps its place at the bottom.
+        // A message over buttons rises above them, one row at a time, while it stays in the lower part of the view
+        // (1.104.0). Where no free place is found there (1.104.3), it goes to the middle of the view or under the
+        // top bar, whichever leaves the buttons and the joystick in view; else it keeps its place at the bottom.
+        const ph = 62 + up, stick = stickZone(), blocks = [...U.buttons.filter(b => b.y > 84 && b.y < h - 40), ...(stick ? [{ x: stick.x - stick.r - 10, y: stick.y - stick.r - 10, w: 2 * stick.r + 20, h: 2 * stick.r + 20 }] : [])];
+        const free = top => !blocks.some(b => b.y < top + ph && b.y + b.h > top && b.x < x + pw && b.x + b.w > x);
         let rise = 0;
-        for (let k = 0; w >= 850 && k < 8; k++) {
-            const top = h - 115 - up - rise, hit = U.buttons.filter(b => b.y > h * .4 && b.y < h - 53 - rise && b.y + b.h > top && b.x < x + pw && b.x + b.w > x);
+        for (let k = 0; k < 8; k++) {
+            const top = h - 115 - up - rise, hit = blocks.filter(b => b.y > h * .4 && b.y < top + ph && b.y + b.h > top && b.x < x + pw && b.x + b.w > x);
             if (!hit.length) break;
             const next = h - 45 - Math.min(...hit.map(b => b.y));
             if (h - 115 - up - next < h * .4) { rise = 0; break; }
             rise = next;
         }
+        // On phones the middle of the view comes before the rise, which would cover the text of the panels.
+        const bottom = h - 115 - up, middle = Math.round(h * .42 - ph / 2), topBar = w < 850 ? 104 : 92;
+        const order = w < 850 ? [bottom, middle, topBar, bottom - rise] : [bottom, bottom - rise, middle, topBar], at = order.find(free);
+        if (at !== undefined) rise = bottom - at; else if (!free(bottom - rise)) rise = 0;
         U.panel(x, h - 47 - 68 - up - rise, pw, 62 + up, voice ? C.cyan : C.lime, .96);
         if (voice) { const cx = x + 24, cy = h - 82 - up - rise; R.roundRect(cx - 2.5, cy - 2.5, 5, 5, 2.5, C.cyan); for (const r of [7, 12]) { const p = []; for (let i = 0; i <= 8; i++) { const a = -2.2 + 1.4 * i / 8; p.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); } R.polyline(p, C.cyan, 1.5); } U.text('BORDO', cx, cy + 10, 'micro', C.cyan, { align: 'center' }); }
         U.wrap(S.toast, tx, h - 103 - up - rise, tw, C.pale, 22, n, 'mini');
@@ -3942,6 +3978,7 @@ function draw() {
     syncLibrary();
     const screens = { libro: () => {}, moduli: () => {}, ship: shipUI, gaia: gaiaUI, outpost: outpostUI, region: regionUI, craft: craftUI, galaxy: galaxyUI, system: systemUI, orbit: orbitUI, surface: surfaceUI, research: researchUI, catalogue: catalogueUI, briefing: briefingUI, theory: theoryUI, pdf: pdfUI, lab: labUI, quiz: quizUI, journal: journalUI, sources: sourcesUI, mission: () => education.drawUI(U, S), pilot: () => pilotEducation.drawUI(U,S), paths: pathsUI };
     (screens[S.scene] || galaxyUI)();
+    sidewaysHint();
     keyGuideUI();
     drawHover();
     overlay();
@@ -4031,7 +4068,10 @@ function syncSemantic() {
 function pointerXY(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
 function events() {
     // Sounds chosen in an earlier visit start with the first gesture, as the browsers require (1.95.0).
-    window.addEventListener('pointerdown', () => { if (store.data.preferences.sound === true && !sounds.on) sounds.enable(); }, { capture: true });
+    // The remembered sounds start with a gesture of the reader. On iPhone and iPad a touch counts only at its end
+    // (1.104.3), so pointerup, touchend, click and keys try again while the context is not running.
+    const unlockSound = () => { if (store.data.preferences.sound === true && (!sounds.on || sounds.ctx?.state !== 'running')) sounds.enable(); };
+    for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(type, unlockSound, { capture: true, passive: true });
     canvas.addEventListener('pointerdown', e => {
         const [x, y] = pointerXY(e), b = U.hit(x, y);
         if (e.pointerType === 'touch') S.touch = true;
@@ -4139,6 +4179,13 @@ function events() {
         else if (['theory', 'pdf', 'quiz', 'sources', 'journal'].includes(S.scene))
             S.scroll = clamp(S.scroll + e.deltaY * .7, 0, S.maxScroll);
     }, { passive: false });
+    // Safari on the Mac (1.104.3): the pinch of the trackpad arrives as gesture events, without the ctrl+wheel
+    // of the other browsers. On iPhone and iPad the two fingers already zoom through the pointers, so the gesture
+    // zooms only when no pinch of pointers is under way.
+    let gestureScale = 1;
+    canvas.addEventListener('gesturestart', e => { e.preventDefault(); gestureScale = e.scale || 1; });
+    canvas.addEventListener('gesturechange', e => { e.preventDefault(); const sc = e.scale || 1, k = sc / gestureScale; gestureScale = sc; if (!pinch && k > 0 && ['galaxy', 'system', 'orbit'].includes(S.scene) && !S.menu && !S.settings) changeZoom(1 / k); });
+    canvas.addEventListener('gestureend', e => e.preventDefault());
     window.addEventListener('keydown', e => {
         // The first visit (1.93.0): Esc closes it, the arrows and Enter move between its steps.
         if (S.tour) { if (e.key === 'Escape') { e.preventDefault(); endTour(); } else if (S.tour.profile && ['ArrowRight', 'Enter'].includes(e.key)) { e.preventDefault(); tourStep(1); } else if (S.tour.profile && e.key === 'ArrowLeft') { e.preventDefault(); tourStep(-1); } return; }
@@ -4313,8 +4360,11 @@ function events() {
         }
         e.target.value = '';
     });
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); S.contextLost = true; cancelAnimationFrame(raf); failure('Il contesto WebGL è stato perso. I contenuti e gli appunti non sono stati cancellati. Ricarica per ricreare le risorse.'); });
-    canvas.addEventListener('webglcontextrestored', () => failure('WebGL ripristinato. Ricarica la pagina per ricostruire tutte le risorse.'));
+    // A lost context (1.104.3), frequent on iPhone and iPad when memory runs short: the page reloads by itself as
+    // soon as the browser gives the context back, in the same place (the address keeps the view) and with the
+    // saved progress.
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); S.contextLost = true; cancelAnimationFrame(raf); store.save?.(); failure('Il contesto grafico è stato perso. I contenuti e gli appunti non sono stati cancellati: la pagina si ricarica da sola appena il browser lo restituisce, oppure con il pulsante.'); });
+    canvas.addEventListener('webglcontextrestored', () => { failure('Contesto grafico ripristinato: ricarico la pagina nello stesso punto.'); setTimeout(() => location.reload(), 600); });
     window.addEventListener('hashchange', () => { parseHash(); S.scroll = 0; computeLab(); });
     document.addEventListener('visibilitychange', () => { prevTime = performance.now(); });
 }
@@ -4453,7 +4503,8 @@ async function init() {
                 draw();
                 meter.add(S.lastFrameMs, performance.now() - start);
                 // Graphics that adapt to the device (1.77.0, src/ui/adaptive.js) until the reader chooses them.
-                if (!store.data.preferences.graphicsSet && !document.hidden) { const q = adaptStep(adaptive, S.graphics, S.lastFrameMs, now, S.scene); if (q) { S.graphics = q; sayAfter(`Grafica alleggerita a «${GRAPHICS_NAMES[q]}» per tenere fluide le immagini; si sceglie nelle impostazioni.`); } }
+                // Only while the page has the focus (1.104.3): a page out of sight can be slowed by the browser.
+                if (!store.data.preferences.graphicsSet && !document.hidden && document.hasFocus?.() !== false) { const q = adaptStep(adaptive, S.graphics, S.lastFrameMs, now, S.scene), lighter = q && ['high', 'balanced', 'low'].indexOf(q) > ['high', 'balanced', 'low'].indexOf(S.graphics); if (q) { S.graphics = q; sayAfter(lighter ? `Grafica alleggerita a «${GRAPHICS_NAMES[q]}» per tenere fluide le immagini; si sceglie nelle impostazioni.` : `Grafica riportata a «${GRAPHICS_NAMES[q]}»: le immagini restano fluide.`); } }
                 if (diagnosticPanel && now - diagnosticTime > 500) { diagnosticTime = now; diagnosticPanel.textContent = diagnosticLines(performanceReport()).join('\n'); }
             }
             catch (err) {

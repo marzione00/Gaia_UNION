@@ -1,3 +1,4 @@
+import '../compat.js';
 import { stars } from './data.js';
 self.onmessage = ({ data }) => {
     try {
