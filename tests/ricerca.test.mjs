@@ -79,3 +79,21 @@ test('ricerca: l\'app apre la ricerca, riprende l\'ultima attività e unisce i p
     assert.ok(css.includes('.libro.cerca-sito'));
     assert.ok(!atlas.includes("e.key.toLowerCase()==='k'&&this.S.scene==='galaxy'"));
 });
+
+// 1.106.0: units found by the text of their course and lesson, words found in their inflected forms.
+test('ricerca: le unità si trovano per ciò che insegnano, e le parole anche al plurale', () => {
+    const bundle = json('content/curriculum/bundle.json'), lessons = {};
+    for (const m of catalogue) if (m.lesson) lessons[m.id] = json(m.lesson);
+    const content = m => { const d = bundle.courses.find(c => c.id === m.id), l = lessons[m.id];
+        return { words: [...(d ? [d.scope, ...d.objectives, ...d.glossary.map(g => g.definition), ...d.steps.flatMap(st => [st.title, ...(st.text?.base || [])])] : []), ...(l ? l.sections.flatMap(x => [x.title, x.lead, String(x.html || '').replace(/<[^>]+>/g, ' ')]) : [])].filter(Boolean),
+            keys: [...(d ? d.glossary.map(g => g.term) : []), ...(l ? l.sections.map(x => x.title) : [])] }; };
+    const units = unitEntries(catalogue, () => '', content), first = q => searchAll(units, q).find(g => g.kind === 'unita')?.items[0]?.go.id;
+    assert.equal(first('equazioni di secondo grado'), 'math-c04');
+    assert.equal(first('discriminante'), 'math-c04');
+    assert.equal(first('cellula'), 'biology-02');
+    assert.equal(first('mole'), 'chemistry-03');
+    // A short word is sought as a whole word: «mole» no longer finds every «molecole».
+    const mole = searchAll(entries, 'mole').reduce((a, g) => a + g.total, 0), molecole = searchAll(entries, 'molecole').reduce((a, g) => a + g.total, 0);
+    assert.ok(mole < molecole, `${mole} ${molecole}`);
+    assert.ok(PAGES.some(p => p[0] === 'research'));
+});

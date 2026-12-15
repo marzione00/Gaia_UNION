@@ -29,12 +29,13 @@ function loadMathJax(base = 'vendor/mathjax/') {
  * «p–V» (1.92.0). */
 export const plainTitle = s => String(s).replace(/\$([^$]*)\$/g, '$1');
 export class BookReader {
-    constructor({ index, fetchText, onClose, onUnit, onRead, isRead = () => false, onSolved = null, isSolved = () => false, onReview = null, isReview = () => false, after = () => '', expeditionNote = () => '', unitInfo = () => null, top = () => 82, labels = {} }) {
+    constructor({ index, fetchText, onClose, onUnit, onRead, onMission = null, isRead = () => false, onSolved = null, isSolved = () => false, onReview = null, isReview = () => false, after = () => '', expeditionNote = () => '', unitInfo = () => null, top = () => 82, labels = {} }) {
         // onReview and isReview (1.91.0): the button «Da rivedere» of each exercise; after(unit): HTML shown after the
         // text, before the links to the previous and next chapter, as the links of a module to other planets.
-        Object.assign(this, { index, fetchText, onClose, onUnit, onRead, isRead, onSolved, isSolved, onReview, isReview, after, expeditionNote, unitInfo, top });
+        // onMission(unit) (1.106.0): the button that opens the guided mission of the unit, with lab and quiz.
+        Object.assign(this, { index, fetchText, onClose, onUnit, onRead, onMission, isRead, onSolved, isSolved, onReview, isReview, after, expeditionNote, unitInfo, top });
         // Words of the buttons and of the region; the teaching modules of the planets (1.82.0) use their own.
-        this.labels = { close: 'Torna al pianeta', closeShort: 'Pianeta', region: 'Libro della galassia', ...labels };
+        this.labels = { close: 'Torna al pianeta', closeShort: 'Pianeta', region: 'Libro della galassia', toc: 'Indice del capitolo', ...labels };
         this.cache = new Map(); this.unit = null; this.visible = false;
         // Minimal DOMs (the Node application checks) may lack head, body or window events: the reader then stays inert.
         const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'src/book/reader.css'; (document.head || document.body)?.append?.(css);
@@ -79,24 +80,28 @@ export class BookReader {
         const toc = ch.toc.map(t => `<li><a href="#" data-anchor="${t.id}" class="${t.level === 3 ? 'sotto' : ''}${this.isRead(unit, t.id) ? ' letta' : ''}">${escapeHtml(plainTitle(t.title))}</a></li>`).join('');
         const prev = this.index[this.index.indexOf(entry) - 1], next = this.index[this.index.indexOf(entry) + 1];
         this.root.innerHTML = `
-<nav class="libro-indice" aria-label="Indice del capitolo"><h2>Indice del capitolo</h2><ol>${toc}</ol>
+<nav class="libro-indice" aria-label="${escapeHtml(this.labels.toc)}"><h2>${escapeHtml(this.labels.toc)}</h2><ol>${toc}</ol>
  <div class="libro-avanzamento"><span data-avanzamento></span><div class="libro-barra-progresso"><span data-barra></span></div></div>
  <div class="libro-azioni"><button data-azione="chiudi">${escapeHtml(this.labels.close)}</button><button data-azione="stampa">Stampa</button></div></nav>
 <main class="libro-pagina" tabindex="-1"><div class="libro-colonna">
  <div class="libro-strumenti-mobile"><button class="libro-indice-mobile" data-azione="indice">Indice</button><button class="libro-chiudi-mobile" data-azione="chiudi">${escapeHtml(this.labels.closeShort)}</button></div>
  <header class="libro-testata"><p class="libro-occhiello">${escapeHtml(ch.meta.volume || 'Il libro della galassia')}${info.area ? ' · ' + escapeHtml(info.area) : ''}</p><h1>${escapeHtml(ch.meta.titolo || info.title || unit)}</h1>${ch.meta.sottotitolo ? `<p class="libro-sottotitolo">${escapeHtml(ch.meta.sottotitolo)}</p>` : ''}
+ ${this.onMission ? `<p class="libro-missione"><button data-azione="missione">Apri la missione dell’unità: lezione guidata, laboratorio e verifica</button></p>` : ''}
  <p class="libro-dati">${sections.length} sezioni · ${ch.figures.length} figure · ${ch.exercises.length} esercizi · circa ${ch.words.toLocaleString('it-IT')} parole, ${minutes} minuti di lettura${ch.meta.fonte ? ' · ' + escapeHtml(ch.meta.fonte) : ''}</p></header>
  <article class="libro-capitolo">${ch.html}</article>
  ${this.after(unit) || ''}
  <footer class="libro-piede"><div class="libro-navigazione">${prev ? `<a href="#" data-unit="${prev.unit}">◂ ${escapeHtml(prev.titolo)}</a>` : '<span></span>'}${next ? `<a href="#" data-unit="${next.unit}">${escapeHtml(next.titolo)} ▸</a>` : '<span></span>'}</div></footer>
 </div></main>`;
         this.page = this.root.querySelector('.libro-pagina'); this.exercises(unit); this.updateProgress();
-        // A section counts as read once its end has been on screen.
-        this.observer?.disconnect();
+        // A section counts as read once its end has stayed on screen for a second and a half (1.106.0): a jump from
+        // the table of contents scrolls past the ends of the sections between, which before counted as read.
+        this.observer?.disconnect(); for (const t of (this.dwell || new Map()).values()) clearTimeout(t); this.dwell = new Map();
+        const mark = id => { this.dwell.delete(id); if (!this.visible || this.unit !== unit) return; this.onRead?.(unit, id); this.root.querySelector(`.libro-indice a[data-anchor="${id}"]`)?.classList.add('letta'); this.updateProgress(); };
         this.observer = new IntersectionObserver(entries => {
             for (const e of entries) {
-                const id = e.target.dataset.fine; if (!e.isIntersecting || !id) continue;
-                this.onRead?.(unit, id); this.root.querySelector(`.libro-indice a[data-anchor="${id}"]`)?.classList.add('letta'); this.updateProgress();
+                const id = e.target.dataset.fine; if (!id) continue;
+                if (e.isIntersecting) { if (!this.dwell.has(id)) this.dwell.set(id, setTimeout(() => mark(id), 1500)); }
+                else if (this.dwell.has(id)) { clearTimeout(this.dwell.get(id)); this.dwell.delete(id); }
             }
         }, { root: this.page, threshold: .1 });
         for (const s of this.root.querySelectorAll('.libro-sezione')) { const end = document.createElement('div'); end.dataset.fine = s.id; s.append(end); this.observer.observe(end); }
@@ -168,6 +173,7 @@ export class BookReader {
     click(e) {
         const a = e.target.closest('a,button,[data-azione]'); if (!a || !this.root.contains(a)) return;
         if (a.dataset.azione === 'chiudi') { e.preventDefault(); this.onClose?.(); return; }
+        if (a.dataset.azione === 'missione') { e.preventDefault(); this.onMission?.(this.unit); return; }
         if (a.dataset.azione === 'stampa') { e.preventDefault(); Promise.resolve(this.loadAllFigures?.()).finally(() => print()); return; }
         if (a.dataset.azione === 'indice') { e.preventDefault(); this.root.classList.toggle('indice-aperto'); return; }
         if (a.dataset.azione === 'risolto') {

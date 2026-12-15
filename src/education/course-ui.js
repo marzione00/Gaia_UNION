@@ -69,7 +69,7 @@ export class CourseUI{
   const gap=n.stacked?4:6;
   if(!n.stacked){const sw=(w-gap*5)/6;d.steps.forEach((s,i)=>{U.button('course-stage-'+i,`${i+1}  ${caseLabel(s.label)}`,pad+i*(sw+gap),n.stepY,sw,n.rh,()=>this.setStage(i),{active:r.stage===i});U.buttons.at(-1).label=`${i+1}. ${caseLabel(s.label)}`;});}
   else{const act=`${r.stage+1} · ${caseLabel(d.steps[r.stage].label)}`,aw=Math.min(w*.42,R.textWidth(act,'mini')+28),ow=(w-aw-gap*5)/5;let x=pad;
-   d.steps.forEach((s,i)=>{const bw=i===r.stage?aw:ow;U.button('course-stage-'+i,i===r.stage?act:String(i+1),x,n.stepY,bw,n.rh,()=>this.setStage(i),{active:r.stage===i});U.buttons.at(-1).label=`${i+1}. ${caseLabel(s.label)}`;x+=bw+gap;});}
+   d.steps.forEach((s,i)=>{const bw=i===r.stage?aw:ow;U.button('course-stage-'+i,i===r.stage?act:ow>=58?`${i+1} ${caseLabel(s.label).slice(0,3)}.`:String(i+1),x,n.stepY,bw,n.rh,()=>this.setStage(i),{active:r.stage===i});U.buttons.at(-1).label=`${i+1}. ${caseLabel(s.label)}`;x+=bw+gap;});}
   const levels=['Base','Applica','Approfondisci'];
   if(!n.stacked){
    levels.forEach((t,i)=>U.button('course-level-'+i,t,pad+i*156,n.rowY,150,36,()=>this.setLevel(LEVELS[i]),{active:r.level===LEVELS[i]}));
@@ -146,11 +146,13 @@ export class CourseUI{
   shown.forEach((o,i)=>{U.button('course-answer-'+o.id,o.letter,x+i*(bw+6),ay,bw,bh,()=>this.answer(q.id,o.id),{active:choice===o.id});U.buttons.at(-1).label=o.letter+'. '+o.text;});
  }
  completionUI(U,rect){U.panel(rect.x,rect.y,rect.w,rect.h,DISCIPLINE[this.definition.sector],.97);const x=rect.x+14,w=rect.w-28,y=rect.y+12,r=this.record,s=this.summary,bw=(w-6)/2,bh=32;
-  this.txt(U,this.short(`Esito · attività ${s.activity.solved}/${s.activity.goal} · quiz ${s.correct}/${s.total}, al primo tentativo ${s.firstTry} · diario ${s.reflectionRecorded?'sì':'no'}`,w,'micro'),x,y,'micro',C.lime);
+  // 1.106.0: what is still missing, as a list of checks with ✓ and ×.
+  const ok=v=>v?'✓':'×',act=s.activity.solved>=s.activity.goal;
+  this.txt(U,this.short(`Per concludere: ${ok(act)} attività ${s.activity.solved}/${s.activity.goal} · ${ok(s.correct===s.total)} quiz ${s.correct}/${s.total} · ${ok(s.reflectionRecorded)} diario · ${ok(r.acknowledgedLimits)} limiti`,w,'micro'),x,y,'micro',s.eligible?C.lime:C.amber);
   U.button('course-ack',r.acknowledgedLimits?'✓ Limiti riconosciuti':'Riconosco i limiti',x,y+22,bw,bh,()=>{r.acknowledgedLimits=!r.acknowledgedLimits;r.completedAt=null;this.save();},{active:r.acknowledgedLimits});
   U.button('course-complete',s.completed?'Percorso registrato':'Concludi il percorso',x+bw+6,y+22,bw,bh,()=>{try{completeCourse(this.definition,r,this.reflection);this.save();this.api.say('Percorso registrato: attività e autoverifica, non certificazione.');}catch(e){this.api.say(e.message);}},{disabled:!s.eligible,active:s.completed});
-  U.button('course-report','Rapporto JSON',x,y+60,bw,bh,()=>this.exportReport());U.button('course-csv','Dati CSV',x+bw+6,y+60,bw,bh,()=>this.exportCSV());
-  if(rect.h>=124)this.txt(U,this.short('Per concludere: attività completata, tutte le risposte giuste, diario di almeno 60 caratteri.',w,'micro'),x,y+100,'micro',C.muted);
+  U.button('course-report','Scarica il rapporto',x,y+60,bw,bh,()=>this.exportReport());U.buttons.at(-1).label='Scarica il rapporto della missione in JSON, per il docente';U.button('course-csv','Scarica i dati',x+bw+6,y+60,bw,bh,()=>this.exportCSV());U.buttons.at(-1).label='Scarica le risposte e le misure in CSV, per il docente';
+  if(rect.h>=124)this.txt(U,this.short('Limiti: leggi nella tappa Interpreta che cosa il modello lascia fuori, poi premi «Riconosco i limiti». Diario: almeno 60 caratteri.',w,'micro'),x,y+100,'micro',C.muted);
  }
  graphUI(U,l,state){
   const r=l.plot,m=descriptor(this.id),y=value(this.id,this.time,this.record.parameters),hasSchema=SCHEMATIC_KINDS.has(m.kind),u=x=>x==='1'?'':' '+x;
@@ -191,16 +193,17 @@ export class CourseUI{
    if(rect.h>=232){const results=['A','B'].map(s=>{const q=experimentResult(this.id,r.snapshots[s]);return q?`${s}: ${q.points.map(p=>num(p.y)).join(' → ')}; previsione ${q.predictionCorrect?'giusta':'da rivedere'}`:`${s}: da registrare`;});results.forEach((t,i)=>this.txt(U,this.short(t,w,'micro'),x,y+194+i*18,'micro',C.muted));}
   }else{
    const s=this.summary,bw=(w-6)/2;
-   this.txt(U,this.short(`Quiz ${s.correct}/${s.total} · A/B ${s.experiments?'sì':'no'} · Diario ${s.reflectionRecorded?'sì':'no'}`,w,'micro'),x,y+50,'micro',C.lime);
+   const ok=v=>v?'✓':'×';this.txt(U,this.short(`Per concludere: ${ok(s.experiments)} A e B · ${ok(s.correct===s.total)} quiz ${s.correct}/${s.total} · ${ok(s.reflectionRecorded)} diario · ${ok(r.acknowledgedLimits)} limiti`,w,'micro'),x,y+50,'micro',s.eligible?C.lime:C.amber);
    U.button('course-ack',r.acknowledgedLimits?'✓ Limiti riconosciuti':'Riconosco i limiti',x,y+72,w,34,()=>{r.acknowledgedLimits=!r.acknowledgedLimits;r.completedAt=null;this.save();},{active:r.acknowledgedLimits});
    U.button('course-complete',s.completed?'Percorso registrato':'Concludi il percorso',x,y+112,w,34,()=>{try{completeCourse(this.definition,r,this.reflection);this.save();this.api.say('Percorso registrato: attività e autoverifica, non certificazione.');}catch(e){this.api.say(e.message);}},{disabled:!s.eligible,active:s.completed});
-   U.button('course-report','Rapporto JSON',x,y+154,bw,bh,()=>this.exportReport());U.button('course-csv','Dati CSV',x+bw+6,y+154,bw,bh,()=>this.exportCSV());
-   if(rect.h>=216)this.rows(['Diario: almeno 60 caratteri, senza valutazione automatica.'],w,'micro').filter(Boolean).slice(0,rect.h>=236?2:1).forEach((t,i)=>this.txt(U,t,x,y+196+i*18,'micro',C.muted));
+   U.button('course-report','Scarica il rapporto',x,y+154,bw,bh,()=>this.exportReport());U.buttons.at(-1).label='Scarica il rapporto della missione in JSON, per il docente';U.button('course-csv','Scarica i dati',x+bw+6,y+154,bw,bh,()=>this.exportCSV());U.buttons.at(-1).label='Scarica le risposte e le misure in CSV, per il docente';
+   if(rect.h>=216)this.rows(['Limiti: leggi nella tappa Interpreta che cosa il modello lascia fuori. Diario: almeno 60 caratteri, senza valutazione automatica.'],w,'micro').filter(Boolean).slice(0,rect.h>=236?2:1).forEach((t,i)=>this.txt(U,t,x,y+196+i*18,'micro',C.muted));
   }
  }
  sourcesUI(U,rect){
   const d=this.definition,list=[...d.sources.map(id=>this.bundle.sources.find(s=>s.id===id)),...(this.id==='math-c08'?[{id:'pilot',title:'Missione pilota: Il segnale di Simbiosi',route:'pilot'}]:[])];this.sourceIndex=clamp(this.sourceIndex,0,list.length-1);const s=list[this.sourceIndex];
-  const paragraphs=[d.editorialStatus==='hand-written-draft'?`Copertura: ${d.scope}. Unità scritta per intero, in bozza da rivedere.`:`Copertura: ${d.scope}. Nucleo guidato, non manuale integrale. Testi originali: revisione scientifico-didattica umana non certificata.`,...d.objectives,...d.glossary.map(g=>g.term+': '+g.definition),`Riferimento di approfondimento ${this.sourceIndex+1}/${list.length}: ${s.title}. ${s.route?'Il collegamento apre la missione pilota locale.':'Il collegamento apre un sito esterno; nessun testo o immagine è scaricato durante l’uso del laboratorio.'}`,`Prerequisiti consigliati: ${d.prerequisites.join(', ')||'nessuno'}. Collegamento: ${d.connections.join(', ')}.`,...(d.originalSource?[`Dispensa originale: ${DOCUMENTS[docOf(d.originalSource)].title}${d.originalSource.sections?', sezioni '+d.originalSource.sections:''}, pagine stampate ${d.originalSource.printedPages[0]}-${d.originalSource.printedPages[1]}. Il pulsante «Dispensa PDF» la apre alla prima pagina.`]:[])];
+  // 1.106.0: the editorial state of the text is for the teacher's documents, not for the student's page.
+  const paragraphs=[d.editorialStatus==='hand-written-draft'?`Copertura: ${d.scope}.`:`Copertura: ${d.scope}. È un nucleo guidato: per lo studio completo usa anche il capitolo del libro o la dispensa.`,...d.objectives,...d.glossary.map(g=>g.term+': '+g.definition),`Riferimento di approfondimento ${this.sourceIndex+1}/${list.length}: ${s.title}. ${s.route?'Il collegamento apre la missione pilota locale.':'Il collegamento apre un sito esterno; nessun testo o immagine è scaricato durante l’uso del laboratorio.'}`,`Prerequisiti consigliati: ${d.prerequisites.join(', ')||'nessuno'}. Collegamento: ${d.connections.join(', ')}.`,...(d.originalSource?[`Dispensa originale: ${DOCUMENTS[docOf(d.originalSource)].title}${d.originalSource.sections?', sezioni '+d.originalSource.sections:''}, pagine stampate ${d.originalSource.printedPages[0]}-${d.originalSource.printedPages[1]}. Il pulsante «Dispensa PDF» la apre alla prima pagina.`]:[])];
   this.readingUI(U,paragraphs,rect,'Fonti, obiettivi e glossario',84);
   const x=rect.x+16,w=rect.w-32,y=rect.y+rect.h-84,bw=(w-6)/2,bh=32;
   U.button('course-source-prev','◂ Fonte',x,y,84,bh,()=>{this.sourceIndex--;this.page=0;},{disabled:this.sourceIndex===0});
@@ -220,7 +223,7 @@ export class CourseUI{
   const cw=one?(ww-30)/7:(ww-15)/4;['MATEMATICA','FISICA','CHIMICA','BIOLOGIA'].forEach((name,i)=>U.button('path-select-'+i,R.w<400||one?['MAT','FIS','CHI','BIO'][i]:name,pad+i*(cw+5),ys,cw,34,()=>{this.pathIndex=i;this.pathPage=0;},{active:this.pathIndex===i}));
   const tw=one?cw:(ww-10)/3,tx=one?pad+4*(cw+5):pad;['CLIMA','MATERIA','POPOLAZIONI'].forEach((name,j)=>{const i=j+4;U.button('path-select-'+i,name,tx+j*(tw+5),yc,tw,34,()=>{this.pathIndex=i;this.pathPage=0;},{active:this.pathIndex===i});});
   const complete=path.units.filter(id=>{const r=this.store.data.courses?.[id];return r&&courseProgress(this.byId.get(id),r,this.store.data.notes['course:'+id]||'').completed;}).length;
-  this.txt(U,this.short(path.title+' · '+complete+'/'+path.units.length+' percorsi registrati',ww,'mini'),pad,yl,'mini',C.lime);
+  this.txt(U,this.short(path.title+' · '+complete+' di '+path.units.length+' unità completate',ww,'mini'),pad,yl,'mini',C.lime);
   const rows=Math.max(1,Math.floor((R.h-106-y0)/68)),pages=Math.max(1,Math.ceil(path.units.length/rows));this.pathPage=clamp(this.pathPage,0,pages-1);
   path.units.slice(this.pathPage*rows,(this.pathPage+1)*rows).forEach((id,i)=>{
    const d=this.byId.get(id),r=this.store.data.courses?.[id],y=y0+i*68,s=r?courseProgress(d,r,this.store.data.notes['course:'+id]||''):null;

@@ -67,7 +67,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.105.0-revisione';
+const VERSION = '1.106.0-revisione';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -211,11 +211,15 @@ function updateHash(mode = 'replace') {
         if (S.pdfDoc === 'fis') q.set('doc', 'fis');
         q.set('page', String(S.pdfPage));
     }
+    if (moduleShelf?.open && moduleShelf.moduleId) q.set('modulo', moduleKey(moduleShelf.unit, moduleShelf.moduleId));
     const hash = `#/${S.scene}?${q}`;
     if (location.hash !== hash)
         history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', hash);
 }
-function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (WORLD_SCENES.includes(p.scene)) S.back = []; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} }
+function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (WORLD_SCENES.includes(p.scene)) S.back = []; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} openModuleOfHash(p.modulo); }
+/** The module named by the address (1.106.0), opened once the shelf of the modules exists. */
+let pendingModule = null;
+function openModuleOfHash(key) { if (!key) return; if (!moduleShelf) { pendingModule = key; return; } if (moduleShelf.open && moduleKey(moduleShelf.unit, moduleShelf.moduleId) === key) return; moduleShelf.openModule(key, { from: 'ricerca' }); }
 function openTheory(id = 'math-c08', section = 0) {
     const m = moduleById(id);
     if (m)
@@ -305,7 +309,7 @@ function levelRow(trail) {
     let x = 34;
     if (up) {
         const label = '← ' + up.name, bw = Math.min(mobile ? R.w - 68 : 280, R.textWidth(caseLabel(label), 'mini') + 30), f = pullShown(S, performance.now());
-        U.button('level-up', label, x, y, bw, 30, backToParent, { small: true }); U.buttons.at(-1).label = up.kind === 'cruise-exit' && up.name === 'Undock' ? 'Sgancia la nave e riparti (Esc)' : 'Torna a ' + up.name + ' (Esc)';
+        U.button('level-up', label, x, y, bw, 30, backToParent, { small: true }); U.buttons.at(-1).label = up.kind === 'cruise-exit' && up.name === 'Undock' ? 'Sgancia la nave e riparti (Esc)' : 'Torna ' + (/^[AaÀà]/.test(up.name) ? 'ad ' : 'a ') + up.name + ' (Esc)';
         if (f > 0) R.roundRect(x + 4, y + 25, (bw - 8) * f, 3, 1.5, C.cyan);
         x += bw + 14;
     }
@@ -636,7 +640,12 @@ let searchData = { index: null, subtitles: null }, searchCache = null;
 function searchEntries() {
     if (searchCache) return searchCache;
     const byPlanet = modulesByPlanet();
-    searchCache = [...pageEntries(), ...unitEntries(data.modules, m => areaOf(m.planetIndex).name), ...chapterEntries(book?.index || [], searchData.index?.capitoli || {}),
+    // 1.106.0: units are found by the text of their course and lesson, and by the terms of their glossary.
+    const strip = t => String(t || '').replace(/<[^>]+>/g, ' ').replace(/\\[()[\]]/g, ' ');
+    const unitContent = m => { const d = education?.bundle?.courses?.find(c => c.id === m.id), l = lessons?.[m.id];
+        return { words: [...(d ? [d.scope, ...d.objectives, ...d.glossary.map(g => g.definition), ...d.steps.flatMap(st => [st.title, ...(st.text?.base || [])])] : []), ...(l ? l.sections.flatMap(x => [x.title, x.lead, strip(x.html)]) : [])].filter(Boolean),
+            keys: [...(d ? d.glossary.map(g => g.term) : []), ...(l ? l.sections.map(x => x.title) : [])] }; };
+    searchCache = [...pageEntries(), ...unitEntries(data.modules, m => areaOf(m.planetIndex).name, unitContent), ...chapterEntries(book?.index || [], searchData.index?.capitoli || {}),
         ...pathEntries(education?.bundle?.paths || [], library?.paths || []), ...labEntries(labNames), ...(library ? moduleEntries(library.list, searchData.subtitles || {}) : []),
         ...areaEntries(AREAS), ...worldEntries(searchData.index?.pianeti || [], i => byPlanet[i]?.title || '')];
     return searchCache;
@@ -654,7 +663,8 @@ function recentEntries() {
     return [...store.data.moduli.recenti.slice(0, 4).map(k => byKey.get('modulo:' + k)), ...(store.data.atlas?.recent || []).slice(0, 3).map(id => byKey.get('unita:' + id))].filter(Boolean);
 }
 /** A unit opened as from the list of the topics: its chapter, its guided path or its card. */
-function openUnit(id) { const m = moduleById(id); if (!m) return; if (book?.has(m.id)) openChapter(m.id); else if (m.curriculum) openCourse(m.id); else { selectIndex(m.planetIndex); route('briefing'); } }
+// 1.106.0: a unit opens its guided mission first in every discipline; the chapter of the book has its own buttons.
+function openUnit(id) { const m = moduleById(id); if (!m) return; if (m.curriculum) openCourse(m.id); else if (book?.has(m.id)) openChapter(m.id); else { selectIndex(m.planetIndex); route('briefing'); } }
 /** A thematic path in the library of the modules, or the tab of the paths when `id` is null. */
 function openThematic(id) { S.pathsKind = 'tematici'; route('moduli'); library?.show('percorsi', id); }
 /** Where a result of the search leads. */
@@ -1201,7 +1211,7 @@ function followPanel(F,areaTint,close=stopFollow,closeLabel=null){
     }
     // The unit of the concept, then the exercises of a station, the catalogue or the planet of a unit.
     const bw=(pw-38)/2,unit=moduleById(tab.concept.unit),chapter=!!unit&&!!book?.has(unit.id);
-    U.button('follow-unit',chapter?'LEGGI IL CAPITOLO':'APRI L’UNITÀ',x+16,y+ph-52,bw,38,()=>chapter?openChapter(unit.id):openCourse(unit.id),{active:true,small:mobile,disabled:!unit});U.buttons.at(-1).label='Apri l’unità «'+tab.concept.title+'»';
+    U.button('follow-unit','APRI L’UNITÀ',x+16,y+ph-52,bw,38,()=>openCourse(unit.id),{active:true,small:mobile,disabled:!unit});U.buttons.at(-1).label='Apri l’unità «'+tab.concept.title+'»';
     const e=v.catalog?CRAFT_BY_ID.get(v.catalog):null;
     if(v.drill&&e){U.button('follow-drill','ESERCIZI',x+22+bw,y+ph-52,bw,38,()=>{openCraft(e.id);S.craftModel=e.id;openStationDrill(e);},{small:mobile});U.buttons.at(-1).label='Esercizi sulla ricetta di '+e.name;}
     else if(e){U.button('follow-catalog','CATALOGO',x+22+bw,y+ph-52,bw,38,()=>openCraft(e.id),{small:mobile});U.buttons.at(-1).label='Apri '+e.name+' nel catalogo 3D';}
@@ -1228,7 +1238,7 @@ function systemUI() {
         else if(!short)wrapClipText(observed?'Pianeta senza unità di studio.':m.description,px+18,py+124,pw-36,'mini',C.muted,2);
         const bw=(pw-38)/2;
         U.button('orbit-unit','PIANETA 3D',px+16,py+ph-56,bw,40,()=>enterPlanet(),{disabled:!!observed||W.cameraProgress<1});
-        const chapter=!observed&&!!book?.has(m.id);U.button('system-open-unit',chapter?'LEGGI IL CAPITOLO':'APRI L’UNITÀ',px+22+bw,py+ph-56,bw,40,()=>chapter?openChapter(m.id):openCourse(m.id),{active:!observed,disabled:!!observed});
+        U.button('system-open-unit','APRI L’UNITÀ',px+22+bw,py+ph-56,bw,40,()=>openCourse(m.id),{active:!observed,disabled:!!observed});
         // The planet of the unit can be followed too (1.58.0).
         const body=system.bodies.find(b=>b.index===S.selected);if(body&&!observed){U.button('system-follow-planet','SEGUI',px+pw-16-70,py+12,70,28,()=>startFollow({kind:'planet',slot:body.slot}),{small:true,disabled:W.cameraProgress<1});U.buttons.at(-1).label='Segui il pianeta da vicino, con i numeri della sua orbita';}
     }
@@ -2864,7 +2874,7 @@ function exploreUI(m, mobile) {
 }
 function researchUI() {
     const w = R.w, h = R.h, n = RESEARCH[S.node], mobile = w < 850;
-    title('04 / RETE DELLA RICERCA', 'LE CONOSCENZE SI COLLEGANO', 'I legami descrivono connessioni concettuali, non prerequisiti completati o blocchi di accesso.');
+    title('RETE DELLA RICERCA', 'LE CONOSCENZE SI COLLEGANO', 'I legami descrivono connessioni concettuali, non prerequisiti completati o blocchi di accesso.');
     const px = mobile ? 18 : w - 350, pw = mobile ? w - 36 : 316, py = mobile ? h - 295 : 250, ph = mobile ? 211 : 365;
     U.panel(px, py, pw, ph, C.cyan, .78);
     U.tag('NODO ' + String(S.node + 1).padStart(2, '0'), px + 18, py + 20);
@@ -2895,7 +2905,6 @@ function researchUI() {
 }
 function catalogueUI() {
     const w = R.w, h = R.h, mobile = w < 850;
-    title('ARGOMENTI', 'Tutte le ' + UNIT_COUNT + ' unità', 'Cerca per nome o filtra per disciplina. Ogni scheda indica l’area della mappa a cui appartiene.');
     const x = 34, ww = w - 68;
     const pathsW=mobile?96:150,searchW=ww-pathsW-8;
     U.button('search',education.short('CERCA: '+(S.query||'argomento o codice'),searchW-18,'mini'),x,245,searchW,42,()=>startEdit('search'),{active:S.editing==='search'});
@@ -2903,10 +2912,12 @@ function catalogueUI() {
     let bw = (ww - 20) / 5;
     ['TUTTE', 'MATEMATICA', 'FISICA', 'CHIMICA', 'BIOLOGIA'].forEach((t, i) => U.button('filter-' + i, mobile ? ['TUTTE', 'MAT', 'FIS', 'CHI', 'BIO'][i] : t, x + i * (bw + 5), 298, bw, 32, () => { S.sector = i - 1; S.catalogPage = 0; }, { active: S.sector === i - 1, small: mobile }));
     const items = data.modules.filter(m => (S.sector < 0 || m.sector === S.sector) && (m.title + ' ' + m.code + ' ' + sectors[m.sector] + ' ' + m.description).toLocaleLowerCase('it').includes(S.query.toLocaleLowerCase('it')));
+    // 1.106.0: the title says what the filter and the search show.
+    title('ARGOMENTI', S.sector < 0 && !S.query ? 'Tutte le ' + UNIT_COUNT + ' unità' : `${S.sector < 0 ? 'Tutte le discipline' : sectors[S.sector]}: ${items.length} unità${S.query ? ' per «' + S.query + '»' : ''}`, 'Cerca per nome o filtra per disciplina. Ogni scheda indica l’area della mappa a cui appartiene.');
     const cols = mobile ? 1 : w > 1400 ? 3 : 2, rows = Math.max(1, Math.floor((h - 449) / 94)), per = cols * rows, pages = Math.max(1, Math.ceil(items.length / per));
     S.catalogPage = clamp(S.catalogPage, 0, pages - 1);
     const tileW = (ww - (cols - 1) * 12) / cols;
-    items.slice(S.catalogPage * per, (S.catalogPage + 1) * per).forEach((m, i) => { const xx = x + (i % cols) * (tileW + 12), yy = 348 + Math.floor(i / cols) * 94; U.panel(xx, yy, tileW, 82, sectorColors[m.sector], m.planetIndex === S.selected ? .82 : .55); U.text(m.code, xx + 14, yy + 14, 'sub', sectorColors[m.sector]); const tx = mobile ? xx + 56 : xx + 66, tw = tileW - (tx - xx) - 54; if (mobile) wrapClipText(m.title, tx, yy + 10, tw, 'mini', C.pale, 2); else wrapClipText(m.title, tx, yy + 13, tw, 'body', C.pale, 1); U.text(fitText((sectors[m.sector] + ' · ' + areaOf(m.planetIndex).name).toUpperCase(), tw, 'micro', mobile ? 0 : .4), tx, mobile ? yy + 56 : yy + 50, 'micro', C.muted, { track: mobile ? 0 : .4 }); const chapter = !!book?.has(m.id), go = () => { if (chapter) openChapter(m.id); else if (m.curriculum) openCourse(m.id); else { selectIndex(m.planetIndex); route('briefing'); } }; U.button('catalog-unit-' + m.id, '▸', xx + tileW - 44, yy + 24, 32, 32, go, { small: true }); U.buttons.at(-1).label = (chapter ? 'Leggi il capitolo ' : 'Apri l’unità ') + m.title; U.buttons.push({ id: 'catalog-row-' + m.id, label: m.title + ', ' + sectors[m.sector] + ', area ' + areaOf(m.planetIndex).name, x: xx, y: yy, w: tileW - 50, h: 82, action: go }); });
+    items.slice(S.catalogPage * per, (S.catalogPage + 1) * per).forEach((m, i) => { const xx = x + (i % cols) * (tileW + 12), yy = 348 + Math.floor(i / cols) * 94; U.panel(xx, yy, tileW, 82, sectorColors[m.sector], m.planetIndex === S.selected ? .82 : .55); U.text(/^\d/.test(m.code) ? 'M' + m.code : m.code, xx + 14, yy + 14, 'sub', sectorColors[m.sector]); const tx = mobile ? xx + 56 : xx + 66, tw = tileW - (tx - xx) - 54; if (mobile) wrapClipText(m.title, tx, yy + 10, tw, 'mini', C.pale, 2); else wrapClipText(m.title, tx, yy + 13, tw, 'body', C.pale, 1); U.text(fitText((sectors[m.sector] + ' · ' + areaOf(m.planetIndex).name).toUpperCase(), tw, 'micro', mobile ? 0 : .4), tx, mobile ? yy + 56 : yy + 50, 'micro', C.muted, { track: mobile ? 0 : .4 }); const chapter = !!book?.has(m.id), go = () => { if (chapter) openChapter(m.id); else if (m.curriculum) openCourse(m.id); else { selectIndex(m.planetIndex); route('briefing'); } }; U.button('catalog-unit-' + m.id, '▸', xx + tileW - 44, yy + 24, 32, 32, go, { small: true }); U.buttons.at(-1).label = (chapter ? 'Leggi il capitolo ' : 'Apri l’unità ') + m.title; U.buttons.push({ id: 'catalog-row-' + m.id, label: m.title + ', ' + sectors[m.sector] + ', area ' + areaOf(m.planetIndex).name, x: xx, y: yy, w: tileW - 50, h: 82, action: go }); });
     U.button('catalog-prev', 'PRECEDENTI', x, h - 85, 126, 36, () => S.catalogPage--, { disabled: S.catalogPage === 0 });
     U.button('catalog-next', 'SUCCESSIVE', w - 160, h - 85, 126, 36, () => S.catalogPage++, { disabled: S.catalogPage >= pages - 1 });
     // On phones the count stands above the two buttons, which it covered (1.104.3).
@@ -3512,7 +3523,7 @@ function drillPanel(D, x, y, w, h, tint, compact) {
     const bw = 44, mw = (w - 36 - 2 * bw - 12) / 2, by = y + h - 52, chapter = book?.has(e.unit);
     U.button('drill-prev', '◂', x + 18, by, bw, 38, () => D.i--, { disabled: D.i <= 0 }); U.buttons.at(-1).label = 'Esercizio precedente';
     U.button('drill-card', 'Scheda', x + 24 + bw, by, mw, 38, () => S.craftDrill = null, { small: true }); U.buttons.at(-1).label = 'Torna alla scheda del modello';
-    U.button('drill-unit', 'Unità', x + 30 + bw + mw, by, mw, 38, () => chapter ? openChapter(e.unit) : openCourse(e.unit), { active: true, small: true }); U.buttons.at(-1).label = 'Apri l’unità ' + (moduleById(e.unit)?.title || e.unit);
+    U.button('drill-unit', 'Unità', x + 30 + bw + mw, by, mw, 38, () => openCourse(e.unit), { active: true, small: true }); U.buttons.at(-1).label = 'Apri l’unità ' + (moduleById(e.unit)?.title || e.unit);
     U.button('drill-next', '▸', x + w - 18 - bw, by, bw, 38, () => D.i++, { disabled: D.i >= D.list.length - 1 }); U.buttons.at(-1).label = 'Esercizio successivo';
 }
 /** Accessible description of the catalogue page: the model, its card and the size of its mesh. */
@@ -3745,7 +3756,8 @@ function gaiaText() {
 }
 function journalUI() {
     const w = R.w, h = R.h, mobile = w < 850;
-    title('DIARIO / IPOTESI, ESPERIMENTI E CONCLUSIONI', S.journalTab.startsWith('course:') ? 'DIARIO: '+(moduleById(S.journalTab.slice(7))?.code||'UNITÀ') : S.journalTab === 'mission:echo08-signal' ? 'DIARIO DELLA MISSIONE ECHO-08' : S.journalTab === 'explore' ? 'DIARIO DI ESPLORAZIONE' : S.journalTab === 'taccuino' ? 'TACCUINO DELL’ESPLORATORE' : 'LA MEMORIA DELLA SPEDIZIONE', store.persistent ? 'Salvataggio locale attivo. Esporta una copia per trasferire il lavoro fra dispositivi.' : 'Persistenza non disponibile: esporta il diario prima di chiudere.');
+    // 1.106.0: one eyebrow for every tab and a heading that names the tab, with the full title of the unit.
+    title('DIARIO', S.journalTab.startsWith('course:') ? 'Unità: ' + (moduleById(S.journalTab.slice(7))?.title || 'unità') : S.journalTab === 'mission:echo08-signal' ? 'Missione Echo-08' : S.journalTab === 'explore' ? 'Esplorazione' : S.journalTab === 'taccuino' ? 'Taccuino dell’esploratore' : 'Diario generale', store.persistent ? 'Salvataggio locale attivo. Esporta una copia per trasferire il lavoro fra dispositivi.' : 'Persistenza non disponibile: esporta il diario prima di chiudere.');
     const x = mobile ? 20 : 40, ww = mobile ? w - 40 : w - 80;
     // Four tabs since 1.94.0: the notebook of the explorer joins the general diary, the unit and the exploration.
     const tw = Math.min(220, (ww - 24) / 4);
@@ -3865,9 +3877,10 @@ function sourcesUI() {
         yy += height; total += height;
     });
     S.maxScroll = Math.max(0, total - (h - y - 145));
-    // Where the three buttons do not fit side by side (1.61.2), they share the width of the panel with short names.
-    const links = [['source-pdf', 'DISPENSA DI MATEMATICA', 'MATEMATICA', 230, () => openPDF(1)], ['source-pdf-fis', 'DISPENSA DI FISICA', 'FISICA', 210, () => openPDF(1, 'fis')], ['source-model', 'DOSSIER GAIA', 'DOSSIER', 180, () => openTheory('gaia')]];
-    if (x + 636 <= w - 36) links.reduce((at, [id, label, , bw, action]) => { U.button(id, label, at, h - 88, bw, 39, action); return at + bw + 8; }, x);
+    // Where the four buttons do not fit side by side (1.61.2), they share the width of the panel with short names;
+    // the network of the research (1.106.0) is reached from here too.
+    const links = [['source-pdf', 'DISPENSA DI MATEMATICA', 'MATEMATICA', 230, () => openPDF(1)], ['source-pdf-fis', 'DISPENSA DI FISICA', 'FISICA', 210, () => openPDF(1, 'fis')], ['source-model', 'DOSSIER GAIA', 'DOSSIER', 180, () => openTheory('gaia')], ['source-research', 'RETE DELLA RICERCA', 'RETE', 200, () => route('research')]];
+    if (x + 844 <= w - 36) links.reduce((at, [id, label, , bw, action]) => { U.button(id, label, at, h - 88, bw, 39, action); return at + bw + 8; }, x);
     else { const need = links.map(l => R.textWidth(caseLabel(l[2]), 'mini') + 24), k = (ww - 16) / need.reduce((a, b) => a + b, 0); let at = x;
         links.forEach(([id, label, short, , action], i) => { const bw = need[i] * k; U.button(id, short, at, h - 88, bw, 44, action); U.buttons.at(-1).label = caseLabel(label); at += bw + 8; }); }
 }
@@ -4422,7 +4435,7 @@ async function init() {
         worldIndex = await json('content/worlds/modelli.json').catch(() => null);
         book = new BookReader({
             index: bookIndex.capitoli, fetchText: async path => { const r = await fetch(asset(path)); if (!r.ok) throw Error('Capitolo mancante: ' + path); return r.text(); },
-            onClose: () => backToParent(), onUnit: (unit, anchor) => openChapter(unit, anchor),
+            onClose: () => backToParent(), onUnit: (unit, anchor) => openChapter(unit, anchor), onMission: unit => { if (moduleById(unit)?.curriculum) openCourse(unit); },
             onRead: (unit, id) => { const key = 'libro:' + unit + '#' + id; if (!store.data.read.includes(key)) { store.data.read.push(key); store.save(); } },
             isRead: (unit, id) => store.data.read.includes('libro:' + unit + '#' + id),
             onSolved: (unit, id, value) => { if (setSolved(store.data, unit, id, value)) { store.save(); say(value ? 'Esercizio segnato come risolto.' : 'Esercizio di nuovo da risolvere.'); } },
@@ -4434,7 +4447,7 @@ async function init() {
         moduleShelf = new ModuleView({
             index: await json('content/moduli/index.json').catch(() => null),
             fetchText: async path => { const r = await fetch(asset(path)); if (!r.ok) throw Error('Modulo mancante: ' + path); return r.text(); },
-            onClose: () => { semanticSignature = ''; },
+            onClose: () => { semanticSignature = ''; updateHash(); },
             canGo: unit => S.scene === 'surface' && S.explore && exploreReady() && selected().id === unit,
             onGo: (unit, m) => { const k = exploreEntries().findIndex(e => e.type === m.luogo.type && e.index === m.luogo.index); if (k >= 0) { selectEntry(k); S.exploreCard = true; } },
             onChapter: (unit, anchor) => { moduleShelf.close(); openChapter(unit, anchor); },
@@ -4445,10 +4458,11 @@ async function init() {
             // The library of the modules (1.91.0): exercises to review, modules opened last, the way back to it.
             onReview: (key, id, title, value) => { if (setReview(store.data.moduli, key + '#' + id, title, value)) { store.save(); say(value ? 'Esercizio aggiunto agli esercizi da rivedere della biblioteca dei moduli.' : 'Esercizio tolto dagli esercizi da rivedere.'); } },
             isReview: (key, id) => store.data.moduli.rivedere.some(x => x.k === key + '#' + id),
-            onOpen: key => { touchRecent(store.data.moduli, key); store.save(); },
+            onOpen: key => { touchRecent(store.data.moduli, key); store.save(); updateHash(); },
             onLibrary: () => { if (S.scene === 'moduli') library?.show(); else route('moduli'); },
             top: () => R.w < 850 ? 98 : 82
         });
+        if (pendingModule) { const k = pendingModule; pendingModule = null; openModuleOfHash(k); }
         // The library of the modules (1.91.0): every module of every planet, the thematic paths and the progress.
         if (moduleShelf.index) library = new ModuleLibrary({
             index: moduleShelf.index, fetchJson: path => json(path),

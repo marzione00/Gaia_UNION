@@ -67,6 +67,7 @@ L'interfaccia conserva navigazione, pannelli, controlli e tipografia della versi
 - Dalla 1.104.2 ogni pagina torna alla vista da cui è stata aperta, con il pulsante nella barra in alto, Esc, Backspace o ←; la camminata e il volo riprendono dove erano.
 - Dalla 1.104.3 il sito è provato anche con WebKit, il motore di Safari, e alle misure di tablet e telefoni, con i ripieghi per Safari dalla versione 15.
 - Dalla 1.105.0 le opzioni dei quiz e delle attività a passi compaiono in un ordine che non rivela la risposta giusta, e un test controlla i numeri di tutti i moduli resi con i dati del proprio pianeta.
+- Dalla 1.106.0 «Apri l'unità» apre la missione in ogni disciplina, la ricerca trova le unità per ciò che insegnano e le pagine in HTML seguono testo ingrandito e contrasto alto.
 - Dalla 1.21.0 i pianeti diventano i capitoli di un libro: «Leggi il capitolo» apre sopra la galassia una pagina con testo, formule, figure ed esercizi risolti. Il primo capitolo, pilota, è «Forze e leggi di Newton». Formato e regole in `docs/LIBRO.md`.
 - Dalla 1.22.0 il volume di fisica è completo: 25 capitoli, uno per pianeta, con il testo, i diagrammi e gli esercizi della dispensa di fisica del corso.
 - Dalla 1.23.0 comincia il volume di chimica, con il capitolo pilota «Mole e quantità di sostanza», scritto per il sito.

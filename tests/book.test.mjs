@@ -108,3 +108,11 @@ test('Libro: il capitolo pilota di chimica «Mole e quantità di sostanza» è c
  assert.equal(r(8.314462618*273.15/101325*1000,3),22.414);assert.equal(r(8.314462618*273.15/1e5*1000,3),22.711);assert.equal(r(1.25*22.414,1),28.0);
  assert.equal(r(12.0000000126/12,9),1.000000001);assert.equal(r(0.6915*62.930+0.3085*64.928,3),63.546);assert.equal(r((0.528-35.45/74.548)/(35.45/58.44-35.45/74.548),3),0.4);
 });
+
+// 1.106.0: the open module in the address, and the button of the chapter that opens the mission of its unit.
+test('indirizzo del modulo aperto e pulsante della missione nel capitolo', async () => {
+    assert.equal(resolveRoute('#/moduli?unit=physics-21&modulo=physics-21/m06', catalogue.modules, []).modulo, 'physics-21/m06');
+    assert.equal(resolveRoute('#/moduli?unit=physics-21&modulo=../x', catalogue.modules, []).modulo, null);
+    const reader = await read('src/book/reader.js'), app = await read('src/app.js');
+    assert.ok(reader.includes('data-azione="missione"') && app.includes('onMission: unit =>'));
+});
