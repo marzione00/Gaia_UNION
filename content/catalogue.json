@@ -796,7 +796,7 @@
       "level": "advanced",
       "status": "source",
       "coverage": "pdf",
-      "description": "Circuiti, invarianti, strutture combinatorie e diversi modi di contare.",
+      "description": "Il percorso guidato tratta progressioni e serie geometriche; il capitolo della dispensa aggiunge circuiti, invarianti, strutture combinatorie e diversi modi di contare.",
       "prerequisites": [
         "math-c01",
         "math-c10"
@@ -1025,7 +1025,8 @@
       "description": "Ampliare i sistemi numerici per comprendere radici, simmetrie e distanze.",
       "prerequisites": [
         "math-c03",
-        "math-p03"
+        "math-p03",
+        "math-b"
       ],
       "lesson": null,
       "quiz": null,

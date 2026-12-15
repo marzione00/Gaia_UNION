@@ -16,7 +16,8 @@
     "Eseguire il metodo di bisezione e stimare l’errore dopo n passi."
   ],
   "prerequisites": [
-    "math-p01"
+    "math-c04",
+    "math-c08"
   ],
   "connections": [
     "math-p05"

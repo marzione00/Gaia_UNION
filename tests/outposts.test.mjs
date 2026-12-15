@@ -14,7 +14,7 @@ const report = (area, data) => outpostReport(area, modules, data, { lists, secti
 test('Avamposti: il file delle sezioni è aggiornato e coincide con quello degli strumenti', () => {
     assert.deepEqual(chapters, buildChapters());
     assert.equal(Object.keys(sections).length, 100);
-    assert.equal(Object.values(sections).reduce((s, x) => s + x.length, 0), 1554);
+    assert.equal(Object.values(sections).reduce((s, x) => s + x.length, 0), 1555);
     for (const i of json('content/atlas/instruments.json').instruments) if (i.sections.length) assert.deepEqual(sections[i.unit], i.sections, i.unit);
     assert.deepEqual(cleanChapterSections({ schemaVersion: 2, units: chapters.units }), {});
     assert.equal(PATH_STEPS, 6); assert.equal(LAB_STAGE, 2);
@@ -25,7 +25,7 @@ test('Avamposti: i trenta avamposti coprono tutte le unità, le sezioni e le spe
     assert.equal(all.length, 30);
     assert.equal(all.reduce((s, r) => s + r.units.length, 0), 125);
     const sum = key => all.reduce((s, r) => s + r.totals[key], 0);
-    assert.deepEqual([sum('chapters'), sum('sections'), sum('available'), sum('exercises'), sum('done'), sum('solved')], [100, 1554, 325, 2078, 0, 0]);
+    assert.deepEqual([sum('chapters'), sum('sections'), sum('available'), sum('exercises'), sum('done'), sum('solved')], [100, 1555, 325, 2078, 0, 0]);
     assert.ok(all.every(r => !r.built && r.routes.length === 0 && r.units.every(u => u.path.stage === 0 && !u.path.completed)));
     // Every passage has two ends, so the closed passages seen from the outposts are twice the passages.
     assert.equal(all.reduce((s, r) => s + r.closed, 0), 2 * passages.length);

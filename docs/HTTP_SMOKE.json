@@ -1,5 +1,5 @@
 {
-  "version": "1.107.0",
+  "version": "1.108.0",
   "passed": 350,
   "checks": [
     {
@@ -77,13 +77,13 @@
     {
       "path": "content/curriculum/math-b.json",
       "status": 200,
-      "bytes": 29224,
+      "bytes": 29240,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/math-p01.json",
       "status": 200,
-      "bytes": 27823,
+      "bytes": 27839,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -107,7 +107,7 @@
     {
       "path": "content/curriculum/math-p05.json",
       "status": 200,
-      "bytes": 36978,
+      "bytes": 37022,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -209,7 +209,7 @@
     {
       "path": "content/curriculum/physics-10.json",
       "status": 200,
-      "bytes": 21085,
+      "bytes": 21265,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -761,13 +761,13 @@
     {
       "path": "content/curriculum/bundle.json",
       "status": 200,
-      "bytes": 3547522,
+      "bytes": 3547794,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/atlas/passages.json",
       "status": 200,
-      "bytes": 82141,
+      "bytes": 82557,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -815,7 +815,7 @@
     {
       "path": "content/atlas/chapters.json",
       "status": 200,
-      "bytes": 18219,
+      "bytes": 18231,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1013,7 +1013,7 @@
     {
       "path": "content/libro/physics-01.md",
       "status": 200,
-      "bytes": 43997,
+      "bytes": 44265,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1085,13 +1085,13 @@
     {
       "path": "content/libro/physics-13.md",
       "status": 200,
-      "bytes": 39346,
+      "bytes": 39944,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/libro/physics-14.md",
       "status": 200,
-      "bytes": 19770,
+      "bytes": 19733,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1109,55 +1109,55 @@
     {
       "path": "content/libro/physics-17.md",
       "status": 200,
-      "bytes": 27059,
+      "bytes": 28412,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/libro/physics-18.md",
       "status": 200,
-      "bytes": 24316,
+      "bytes": 25953,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/libro/physics-19.md",
       "status": 200,
-      "bytes": 30884,
+      "bytes": 31152,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/libro/physics-20.md",
       "status": 200,
-      "bytes": 40670,
+      "bytes": 40887,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/libro/physics-21.md",
       "status": 200,
-      "bytes": 20831,
+      "bytes": 23395,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/libro/physics-22.md",
       "status": 200,
-      "bytes": 19340,
+      "bytes": 21238,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/libro/physics-23.md",
       "status": 200,
-      "bytes": 21919,
+      "bytes": 23719,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/libro/physics-24.md",
       "status": 200,
-      "bytes": 43959,
+      "bytes": 46390,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/libro/physics-25.md",
       "status": 200,
-      "bytes": 116554,
+      "bytes": 117313,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1805,7 +1805,7 @@
     {
       "path": "content/ricerca/indice.json",
       "status": 200,
-      "bytes": 350244,
+      "bytes": 348750,
       "type": "application/json; charset=utf-8"
     },
     {

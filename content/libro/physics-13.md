@@ -71,6 +71,14 @@ Per $e=0$ l'ellisse diventa una circonferenza.
 
 ### Seconda legge: aree uguali in tempi uguali
 
+Il segmento che unisce il Sole al pianeta spazza aree uguali in intervalli di tempo uguali. Vicino al perielio il segmento è corto, e per spazzare la stessa area il pianeta deve correre di più; vicino all'afelio il segmento è lungo e il pianeta rallenta. La Terra, per esempio, va a circa 30,3 km/s all'inizio di gennaio e a circa 29,3 km/s all'inizio di luglio.
+
+La legge è una conseguenza della conservazione del momento angolare: la forza di gravità è diretta verso il Sole e non ha momento rispetto al Sole. Al perielio e all'afelio la velocità è perpendicolare al raggio, quindi
+
+$$r_p\,v_p=r_a\,v_a.$$
+
+Un'orbita con eccentricità $e$ ha perciò $v_p/v_a=r_a/r_p=(1+e)/(1-e)$.
+
 ### Terza legge: periodo e semiasse maggiore
 
 Per corpi che orbitano attorno alla stessa massa dominante $M$,
@@ -178,10 +186,6 @@ Poiché $L=mvr$, segue $v^2=GM/r$.
 :::
 
 ![I punti di inversione radiale sono le intersezioni fra l'energia totale e il potenziale efficace.](fig/physics-13-02.svg "355x366")
-
-### Gravità all'interno di una sfera uniforme
-
-### Masse astronomiche ricavate dalle orbite
 
 ## Satelliti artificiali e missioni spaziali {#s-4-10}
 

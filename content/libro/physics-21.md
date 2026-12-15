@@ -49,6 +49,23 @@ $$\vect F_{1\to2}=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{R^2}\vers R
 
 ### Dal principio di sovrapposizione al campo
 
+Un corpo si carica per strofinio, quando due materiali diversi si scambiano elettroni; per contatto, toccando un corpo già carico; per induzione, quando un corpo carico avvicinato a un conduttore sposta le sue cariche libere senza toccarlo. Nei conduttori, come i metalli, una parte degli elettroni si muove liberamente; negli isolanti, come vetro e plastica, le cariche restano dove sono state messe.
+
+Con più cariche, la forza su una carica è la somma vettoriale delle forze che ciascuna delle altre eserciterebbe da sola: è il principio di sovrapposizione, confermato dall'esperienza. Per descrivere l'azione di un insieme di cariche senza riferirsi a chi la subisce si usa una carica di prova $q$ positiva e piccola, che non sposti le altre.
+
+::: definizione Campo elettrico
+Il campo elettrico in un punto è la forza su una carica di prova positiva divisa per la carica:
+$$\vect E=\frac{\vect F}{q}.$$
+Si misura in newton al coulomb, $\un{N/C}$, che equivale a volt al metro, $\un{V/m}$.
+:::
+
+Una carica puntiforme $Q$ produce a distanza $r$ un campo di modulo $E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{|Q|}{r^2}$, diretto lontano dalla carica se $Q>0$ e verso la carica se $Q<0$. Il campo di più cariche è la somma vettoriale dei loro campi. Le linee di campo rendono visibile questa somma: in ogni punto sono tangenti a $\vect E$, partono dalle cariche positive e arrivano alle negative, e sono più fitte dove il campo è più intenso. Due linee non si incrociano mai, perché in ogni punto il campo ha una sola direzione.
+
+::: esempio Due cariche sullo stesso asse
+Due cariche $q_1=+2{,}0\un{\mu C}$ e $q_2=+2{,}0\un{\mu C}$ stanno a $0{,}20\un{m}$ l'una dall'altra. Nel punto medio i due campi hanno lo stesso modulo e verso opposto, e il campo totale è nullo. In un punto dell'asse a $0{,}10\un{m}$ da $q_2$, dalla parte opposta a $q_1$, i campi hanno lo stesso verso:
+$$E=8{,}99\times10^9\left(\frac{2{,}0\times10^{-6}}{0{,}30^2}+\frac{2{,}0\times10^{-6}}{0{,}10^2}\right)\approx2{,}0\times10^{6}\un{N/C}.$$
+:::
+
 ### Derivazione della legge di Gauss da Coulomb
 
 Consideriamo una carica puntiforme $Q$ e un elemento di superficie $\dd A$ a distanza $r$.
@@ -113,6 +130,10 @@ Il campo è continuo alla superficie se non è presente una carica superficiale 
 
 ## Più variabili: derivate parziali, gradiente, divergenza e rotore {#s-0-31}
 
+::: nota Per chi prosegue all'università
+Questa sezione usa strumenti dei corsi universitari, come derivate parziali, operatori e integrali su linee e superfici. Il corso dell'unità e le sue verifiche ne fanno a meno: la si può leggere più avanti, o saltare.
+:::
+
 Una grandezza fisica può dipendere da più variabili. La temperatura in una stanza è un campo scalare $T(x,y,z,t)$; la pressione atmosferica dipende da posizione e tempo; l'energia interna può dipendere da volume, temperatura e numero di particelle.
 
 La derivata parziale misura la variazione rispetto a una variabile mantenendo ferme le altre:
@@ -160,6 +181,10 @@ Gradiente, divergenza e rotore possono quindi essere calcolati senza supporre ch
 :::
 
 ## Integrali di linea, flussi e teoremi integrali {#s-0-32}
+
+::: nota Per chi prosegue all'università
+Questa sezione usa strumenti dei corsi universitari, come derivate parziali, operatori e integrali su linee e superfici. Il corso dell'unità e le sue verifiche ne fanno a meno: la si può leggere più avanti, o saltare.
+:::
 
 Un integrale ordinario accumula una funzione lungo un intervallo. Nei campi vettoriali occorre specificare anche il percorso o la superficie su cui avviene l'accumulo. L'**integrale di linea** di un campo lungo una curva orientata $C$ è
 

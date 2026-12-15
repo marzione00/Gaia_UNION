@@ -69,6 +69,10 @@ la legge di Ampère nei materiali può essere espressa in termini delle sole cor
 
 ## Induzione ed equazioni di Maxwell {#s-7-6}
 
+::: nota Per chi prosegue all'università
+Alcune parti di questa sezione usano strumenti dei corsi universitari, come derivate parziali e operatori differenziali. Per il liceo bastano le leggi, gli esempi e i loro significati; le derivazioni con questi strumenti si possono saltare.
+:::
+
 ::: storia Da Œ rsted a Maxwell: mezzo secolo decisivo
 Nell'aprile del 1820 Œ rsted mostrò che una corrente devia un ago magnetico: elettricità e magnetismo non erano fenomeni separati. Il 29 agosto 1831 Faraday osservò che una corrente variabile in un avvolgimento ne induce una in un secondo avvolgimento sullo stesso anello di ferro, e nelle settimane successive ottenne correnti muovendo un magnete: nasceva l'induzione elettromagnetica. Nel 1865 Maxwell riorganizzò questi risultati in un sistema di equazioni di campo e ne dedusse onde elettromagnetiche con la velocità della luce, identificando la luce stessa come fenomeno elettromagnetico.
 :::
@@ -158,8 +162,6 @@ $$\nabla\times\vect E=-\frac{\partial\vect B}{\partial t},
 \mu_0\varepsilon_0\frac{\partial\vect E}{\partial t}.$$
 :::
 
-### Condizioni al contorno derivate dalle forme integrali
-
 ### Potenziali, gauge e causalità
 
 Poiché $\nabla\cdot\vect B=0$, localmente esiste un potenziale vettore $\vect A$ tale che
@@ -204,6 +206,10 @@ La propagazione ritardata sostituisce l'idea di un'azione istantanea a distanza.
 
 ## Onde elettromagnetiche, energia e quantità di moto {#s-7-7}
 
+::: nota Per chi prosegue all'università
+Alcune parti di questa sezione usano strumenti dei corsi universitari, come derivate parziali e operatori differenziali. Per il liceo bastano le leggi, gli esempi e i loro significati; le derivazioni con questi strumenti si possono saltare.
+:::
+
 ### Derivazione dell'equazione delle onde
 
 In una regione priva di cariche e correnti,
@@ -241,8 +247,6 @@ Confrontando con l'equazione generale $\nabla^2\psi-v^{-2}\partial_t^2\psi=0$,
 $$c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}.$$
 :::
 
-### Onda piana, trasversalità e relazione fra i campi
-
 ### Teorema di Poynting: derivazione
 
 Partiamo da Ampère–Maxwell e facciamo il prodotto scalare con $\vect E$:
@@ -279,8 +283,6 @@ $$u=\frac12\varepsilon_0E^2+\frac{B^2}{2\mu_0},
 $$\frac{\partial u}{\partial t}+\nabla\cdot\vect S=-\vect J\cdot\vect E.$$
 :::
 
-### Polarizzazione, dispersione e velocità di gruppo
-
 ### Radiazione di dipolo
 
 Una carica con velocità costante non irradia nel vuoto; una carica accelerata produce campi radiativi che decadono come $1/r$. Per un dipolo armonico $\vect p(t)=p_0\cos\omega t\,\vers z$, nel campo lontano
@@ -293,6 +295,10 @@ B_\phi=\frac{E_\theta}{c}.$$
 La potenza irradiata per angolo solido è proporzionale a $\sin^2\theta$: è nulla lungo l'asse del dipolo e massima nel piano equatoriale. Una piccola antenna lineare è una realizzazione approssimata di questo sistema.
 
 ## Ottica geometrica: fase, eiconale e principio di Fermat {#s-7-8}
+
+::: nota Per chi prosegue all'università
+Alcune parti di questa sezione usano strumenti dei corsi universitari, come derivate parziali e operatori differenziali. Per il liceo bastano le leggi, gli esempi e i loro significati; le derivazioni con questi strumenti si possono saltare.
+:::
 
 L'ottica geometrica non è una teoria separata: è il limite ad alta frequenza dell'equazione delle onde. Consideriamo, per semplicità, un campo scalare monocromatico $\psi$ in un mezzo isotropo non assorbente:
 
@@ -343,7 +349,17 @@ cioè
 $$n_1\sin\theta_1=n_2\sin\theta_2.$$
 :::
 
-### Lenti sottili: derivazione paraassiale
+### Lenti sottili
+
+Una lente sottile convergente porta i raggi paralleli al suo asse in un punto, il fuoco, a distanza $f$ dalla lente; per una lente divergente i raggi sembrano provenire da un fuoco dalla parte della sorgente, e si pone $f<0$. Per un oggetto a distanza $p$ dalla lente, l'immagine si forma a distanza $q$ data da
+
+::: legge Equazione delle lenti sottili
+$$\frac1p+\frac1q=\frac1f,
+\qquad
+G=-\frac qp.$$
+:::
+
+Con $q>0$ l'immagine è reale, dall'altra parte della lente, e si può raccogliere su uno schermo; con $q<0$ è virtuale. L'ingrandimento $G$ negativo indica un'immagine capovolta. Per esempio, un oggetto a $30\un{cm}$ da una lente con $f=10\un{cm}$ dà un'immagine reale a $q=15\un{cm}$, capovolta e grande la metà. La relazione vale per raggi vicini all'asse e poco inclinati, l'approssimazione parassiale.
 
 ## Ottica fisica: interferenza, coerenza e diffrazione {#s-7-9}
 
@@ -372,6 +388,14 @@ $$I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi.$$
 
 ### Doppia fenditura
 
+Nell'esperimento di Young la luce di una sorgente coerente passa per due fenditure strette a distanza $d$. Su uno schermo lontano le due onde arrivano con una differenza di cammino $d\sin\theta$: dove è un numero intero di lunghezze d'onda si sommano, dove è un numero semintero si annullano.
+
+::: legge Frange di interferenza
+$$d\sin\theta=m\lambda,\qquad m=0,\pm1,\pm2,\dots\quad\text{(frange chiare)}$$
+:::
+
+Su uno schermo a distanza $L$, per angoli piccoli, le frange chiare distano $\Delta y=\lambda L/d$. Con luce rossa di $650\un{nm}$, fenditure a $0{,}25\un{mm}$ e schermo a $2{,}0\un{m}$ le frange distano circa $5{,}2\un{mm}$. L'esperimento, del 1801, fu una delle prove decisive della natura ondulatoria della luce.
+
 ### Diffrazione di Fraunhofer da una fenditura
 
 Secondo Huygens–Fresnel, ogni punto dell'apertura contribuisce con una fase dipendente dalla posizione. Per una fenditura uniforme $-a/2<x<a/2$, l'ampiezza lontana è proporzionale a
@@ -393,8 +417,6 @@ si ottiene
 ::: legge Fenditura singola
 $$I(\theta)=I(0)\left(\frac{\sin\beta}{\beta}\right)^2.$$
 :::
-
-### Fresnel a incidenza normale e angolo di Brewster
 
 ### Ottica di Fourier
 
@@ -527,6 +549,10 @@ L'ottica geometrica emerge quando la fase varia rapidamente rispetto all'ampiezz
 :::
 
 ## Formulario ragionato {#formulario}
+
+::: nota Per chi prosegue all'università
+Questa sezione usa strumenti dei corsi universitari, come derivate parziali, operatori e integrali su linee e superfici. Il corso dell'unità e le sue verifiche ne fanno a meno: la si può leggere più avanti, o saltare.
+:::
 
 ::: legge Elettrostatica
 $$\vect F=\frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^2}\vers r,

@@ -103,8 +103,6 @@ Su un intervallo temporale che tende a zero, l'integrale tende a zero se la corr
 
 ![Crescita e decadimento condividono la stessa scala esponenziale; il parametro $\tau$ fissa la rapidità del transitorio.](fig/physics-23-01.svg "398x227")
 
-### RLC serie, impedenza e risonanza
-
 ## Risposta elettromagnetica dei solidi: Drude e Sommerfeld {#s-7-10}
 
 ### Drude in corrente continua
@@ -180,7 +178,25 @@ $$\delta=\sqrt{\frac{2}{\mu\sigma\omega}}.$$
 
 ### Effetto Hall
 
+Una lamina conduttrice di spessore $t$, percorsa da una corrente $I$, è immersa in un campo magnetico $B$ perpendicolare alla lamina. Su ogni portatore di carica che si muove con velocità di deriva $v_d$ agisce la forza di Lorentz $q v_d B$, che spinge i portatori verso un bordo. Lì si accumula carica, e nasce un campo trasversale che cresce finché la sua forza bilancia quella magnetica. La differenza di potenziale fra i due bordi è la tensione di Hall.
+
+Con $n$ portatori per unità di volume, di carica $e$, la corrente è $I=n e v_d\,w t$, dove $w$ è la larghezza della lamina; dall'equilibrio $eE=e v_d B$ e da $V_H=E w$ si ricava
+
+::: legge Tensione di Hall
+$$V_H=\frac{IB}{n e t}.$$
+:::
+
+Il segno di $V_H$ dice se i portatori sono negativi o positivi, e il suo valore dà la loro densità $n$. Nei metalli $n$ è grande e $V_H$ è di frazioni di microvolt; nei semiconduttori è molto più grande, e su questo funzionano i sensori di campo magnetico di telefoni e automobili.
+
 ### Sommerfeld: il gas di Fermi
+
+Nel modello di Sommerfeld gli elettroni liberi di un metallo sono un gas che obbedisce al principio di esclusione di Pauli: due elettroni non possono occupare lo stesso stato. A temperatura zero gli elettroni riempiono gli stati a partire dall'energia più bassa, e l'energia dell'ultimo stato occupato si chiama energia di Fermi. Per $n$ elettroni per unità di volume, di massa $m$,
+
+::: legge Energia di Fermi
+$$E_F=\frac{\hbar^2}{2m}\left(3\pi^2n\right)^{2/3}.$$
+:::
+
+Per il rame, con $n\approx8{,}5\times10^{28}\un{m^{-3}}$, $E_F\approx7\un{eV}$: un'energia molto maggiore dell'energia termica $kT\approx0{,}025\un{eV}$ a temperatura ambiente. Per questo soltanto gli elettroni vicini all'energia di Fermi partecipano alla conduzione e al calore specifico, che nei metalli risulta molto più piccolo della previsione classica.
 
 ### Limiti dei modelli quasi liberi
 
@@ -310,7 +326,7 @@ Gli esercizi riprendono quelli della dispensa. Ogni soluzione è nascosta finch�
 
 ### Drude, Sommerfeld e risposta ottica dei solidi
 
-::: esercizio Conducibilità di Drude [base]
+::: esercizio Conducibilità di Drude [avanzato]
 Un metallo ha densità elettronica $n_e=8{,}5\times10^{28}\un{m^{-3}}$ e tempo di rilassamento $\tau=2{,}5\times10^{-14}\un{s}$. Assumendo $m^*=m_e$, calcolare la conducibilità continua.
 
 ![](fig/physics-23-02.svg "214x122")
@@ -320,7 +336,7 @@ Un metallo ha densità elettronica $n_e=8{,}5\times10^{28}\un{m^{-3}}$ e tempo d
 **Calcolo.**  $\sigma_0\simeq8{,}5\times10^{28}(1{,}602\times10^{-19})^2(2{,}5\times10^{-14})/(9{,}109\times10^{-31})\simeq5{,}99\times10^{7}\un{S/m}$.
 :::
 
-::: esercizio Mobilità e cammino libero [base]
+::: esercizio Mobilità e cammino libero [avanzato]
 Per lo stesso metallo, calcolare la mobilità $\mu_e=e\tau/m_e$ e il cammino libero medio assumendo $v_F=1{,}6\times10^{6}\un{m/s}$.
 
 ![](fig/physics-23-03.svg "198x90")
@@ -354,7 +370,7 @@ Nel modello di Drude, esprimere parte reale, parte immaginaria, modulo e fase di
 **Modulo e fase.**  $|\sigma|=\sigma_0/\sqrt2$ e la fase è $+45^\circ$ nella convenzione scelta.
 :::
 
-::: esercizio Profondità di pelle nel rame [base]
+::: esercizio Profondità di pelle nel rame [avanzato]
 Per rame con $\sigma=5{,}8\times10^{7}\un{S/m}$ a $f=1{,}0\un{MHz}$, stimare la profondità di pelle assumendo $\mu=\mu_0$.
 
 ![](fig/physics-23-06.svg "149x148")

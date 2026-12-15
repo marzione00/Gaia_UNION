@@ -11,7 +11,7 @@ test('Spedizioni: il file è aggiornato e copre i 125 pianeti', () => {
     assert.deepEqual(file, buildExpeditions());
     const units = Object.values(lists), book = units.filter(u => !u.questions), paths = units.filter(u => u.questions);
     assert.equal(units.length, 125); assert.equal(book.length, 100); assert.equal(paths.length, 25);
-    assert.deepEqual(EXPEDITIONS.map(x => book.reduce((s, u) => s + u[x.level].length, 0)), [680, 684, 564]);
+    assert.deepEqual(EXPEDITIONS.map(x => book.reduce((s, u) => s + u[x.level].length, 0)), [677, 684, 567]);
     assert.ok(paths.every(u => u.questions.length === 6));
     // Every exercise of a chapter is in exactly one expedition, at its own level.
     for (const c of JSON.parse(read('content/libro/index.json')).capitoli) {

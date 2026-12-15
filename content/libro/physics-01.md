@@ -307,6 +307,10 @@ Rispondere prima di consultare le soluzioni. I primi due quesiti appartengono al
 
 ## Formulario ragionato {#formulario}
 
+::: nota Per chi prosegue all'università
+Questa sezione usa strumenti dei corsi universitari, come derivate parziali, operatori e integrali su linee e superfici. Il corso dell'unità e le sue verifiche ne fanno a meno: la si può leggere più avanti, o saltare.
+:::
+
 Le relazioni raccolte qui servono come orientamento rapido. Prima di usarle occorre identificare variabili, unità, dominio di validità e approssimazioni. Una formula dimensionalmente corretta può comunque essere fisicamente inadeguata; il controllo delle unità è necessario, non sufficiente.
 
 ::: legge Notazione scientifica, ordini di grandezza e conversioni

@@ -144,6 +144,18 @@ Pareti, direzionalità, assorbimento atmosferico e rumore di fondo possono rende
 
 ### Colonne d'aria e armoniche
 
+In un tubo l'aria vibra come una corda, con onde stazionarie di pressione. A un'estremità aperta la pressione resta quella esterna e c'è un ventre dello spostamento; a un'estremità chiusa l'aria non può muoversi e c'è un nodo dello spostamento. Le lunghezze d'onda ammesse sono quelle che rispettano queste condizioni.
+
+Un tubo aperto alle due estremità contiene mezza lunghezza d'onda, una lunghezza d'onda, tre mezze lunghezze d'onda e così via; un tubo chiuso a un'estremità contiene un quarto di lunghezza d'onda, tre quarti, cinque quarti. Con $c$ la velocità del suono e $L$ la lunghezza del tubo,
+
+::: legge Armoniche di un tubo
+$$\text{aperto: } f_n=\frac{nc}{2L},\quad n=1,2,3,\dots
+\qquad
+\text{chiuso a un'estremità: } f_n=\frac{nc}{4L},\quad n=1,3,5,\dots$$
+:::
+
+Il tubo chiuso ha soltanto le armoniche dispari, e la sua fondamentale è un'ottava sotto quella di un tubo aperto lungo uguale. Per questo un clarinetto, che si comporta come un tubo chiuso, suona più grave di un flauto della stessa lunghezza. Nell'aria a 20 °C la velocità del suono vale circa $343\un{m/s}$.
+
 ### Effetto Doppler nel mezzo
 
 Per sorgente e rivelatore che si muovono lungo la linea che li unisce rispetto al mezzo,
@@ -188,8 +200,6 @@ $$v_g=\left.\frac{\dd\omega}{\dd k}\right|_{k_0}.$$
 
 ![Pacchetto schematico: inviluppo e creste possono avanzare con velocità differenti.](fig/physics-17-01.svg "357x181")
 
-### Fattore di qualità e risonanza
-
 ### Onde d'urto e numero di Mach
 
 Se una sorgente supera la velocità del suono, i fronti emessi in istanti successivi si accumulano su un cono. La geometria fornisce
@@ -201,6 +211,10 @@ Il cono di Mach descrive l'orientamento del fronte; lo spessore e la dissipazion
 ![Sezione del cono di Mach per $M=2{,}5$. Ogni fronte ha raggio $c\Delta t$ e centro a distanza $v\Delta t$ dalla sorgente attuale: le rette sono tangenti a tutti i fronti, con $\sin\theta=c/v$.](fig/physics-17-02.svg "618x239")
 
 ## Equazioni alle derivate parziali e condizioni al contorno {#s-0-33}
+
+::: nota Per chi prosegue all'università
+Questa sezione usa strumenti dei corsi universitari, come derivate parziali, operatori e integrali su linee e superfici. Il corso dell'unità e le sue verifiche ne fanno a meno: la si può leggere più avanti, o saltare.
+:::
 
 Quando una grandezza dipende sia dalla posizione sia dal tempo, la sua evoluzione è spesso descritta da un'equazione alle derivate parziali. Il **laplaciano** di un campo scalare è
 
@@ -444,7 +458,7 @@ Una corda lunga $1{,}2\un{m}$ è fissata alle estremità e le onde viaggiano a $
 :::
 
 ::: esercizio Tubo chiuso a un'estremità [medio]
-Un tubo lungo $0{,}75\un{m}$ è chiuso a un'estremità. Calcolare fondamentale e prima armonica successiva, trascurando correzioni di estremità.
+Un tubo lungo $0{,}75\un{m}$ è chiuso a un'estremità. Calcolare fondamentale e prima armonica successiva, con $c=343\un{m/s}$ e trascurando correzioni di estremità.
 >>> soluzione
 **Serie dispari.**  $f_1=c/(4L)=114\un{Hz}$.
 
