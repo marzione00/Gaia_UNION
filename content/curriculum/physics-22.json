@@ -49,7 +49,7 @@
     },
     {
       "term": "Potenziale V",
-      "definition": "Parametro a, unità V; intervallo [-200; 200]."
+      "definition": "Parametro a, unità V; intervallo [−200; 200]."
     }
   ],
   "steps": [
@@ -152,7 +152,7 @@
         ],
         "intermediate": [
           "Nel laboratorio q è in microcoulomb e V in volt; il prodotto è in microjoule. Il potenziale zero è una scelta di riferimento, mentre le differenze di energia per uno stesso spostamento restano fisicamente significative.",
-          "La variabile Carica è espressa in μC; Energia potenziale in μJ. Il dominio dello strumento è [0; 10]. La relazione implementata è: U = qV."
+          "La variabile Carica è espressa in μC; Energia potenziale è espressa in μJ. Il dominio dello strumento è [0; 10]. La relazione implementata è: U = qV."
         ],
         "advanced": [
           "Collega il campo al gradiente del potenziale in una dimensione. Confronta il segno del lavoro del campo con quello della variazione di energia potenziale.",
@@ -205,22 +205,22 @@
     },
     {
       "id": "physics-22-calculation",
-      "prompt": "Calcolo: Potenziale V (a)=100 V. Per Carica=2 μC, quanto vale Energia potenziale?",
+      "prompt": "Quanto vale la grandezza «energia potenziale» con potenziale V = 100 V e carica = 2 μC?",
       "options": [
         {
           "id": "A",
           "text": "100 μJ",
-          "feedback": "Controlla sostituzione, segno e unità. U = qV. Con Potenziale V (a)=100 V e Carica=2 μC, il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. U = qV. Con potenziale V = 100 V e carica = 2 μC il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "200 μJ",
-          "feedback": "U = qV. Con Potenziale V (a)=100 V e Carica=2 μC, il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "U = qV. Con potenziale V = 100 V e carica = 2 μC il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "300 μJ",
-          "feedback": "Questo valore non soddisfa la relazione. U = qV. Con Potenziale V (a)=100 V e Carica=2 μC, il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. U = qV. Con potenziale V = 100 V e carica = 2 μC il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",
@@ -235,22 +235,22 @@
     },
     {
       "id": "physics-22-transfer",
-      "prompt": "Trasferimento: Potenziale V (a)=125 V. Per Carica=2 μC, quanto vale Energia potenziale?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «energia potenziale» con potenziale V = 125 V e carica = 2 μC?",
       "options": [
         {
           "id": "A",
           "text": "250 μJ",
-          "feedback": "U = qV. Con Potenziale V (a)=125 V e Carica=2 μC, il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "U = qV. Con potenziale V = 125 V e carica = 2 μC il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "375 μJ",
-          "feedback": "Questo valore non soddisfa la relazione. U = qV. Con Potenziale V (a)=125 V e Carica=2 μC, il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. U = qV. Con potenziale V = 125 V e carica = 2 μC il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "125 μJ",
-          "feedback": "Controlla sostituzione, segno e unità. U = qV. Con Potenziale V (a)=125 V e Carica=2 μC, il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. U = qV. Con potenziale V = 125 V e carica = 2 μC il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",

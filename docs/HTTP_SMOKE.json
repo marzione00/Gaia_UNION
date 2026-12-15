@@ -1,5 +1,5 @@
 {
-  "version": "1.104.3",
+  "version": "1.105.0",
   "passed": 350,
   "checks": [
     {
@@ -47,7 +47,7 @@
     {
       "path": "content/curriculum/math-c08.json",
       "status": 200,
-      "bytes": 29591,
+      "bytes": 29643,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -65,7 +65,7 @@
     {
       "path": "content/curriculum/math-c11.json",
       "status": 200,
-      "bytes": 34563,
+      "bytes": 34562,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -77,7 +77,7 @@
     {
       "path": "content/curriculum/math-b.json",
       "status": 200,
-      "bytes": 29213,
+      "bytes": 29224,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -155,151 +155,151 @@
     {
       "path": "content/curriculum/physics-01.json",
       "status": 200,
-      "bytes": 22984,
+      "bytes": 23031,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-02.json",
       "status": 200,
-      "bytes": 22344,
+      "bytes": 22368,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-03.json",
       "status": 200,
-      "bytes": 21735,
+      "bytes": 21764,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-04.json",
       "status": 200,
-      "bytes": 21554,
+      "bytes": 21582,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-05.json",
       "status": 200,
-      "bytes": 22528,
+      "bytes": 22522,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-06.json",
       "status": 200,
-      "bytes": 21329,
+      "bytes": 21356,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-07.json",
       "status": 200,
-      "bytes": 22225,
+      "bytes": 22272,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-08.json",
       "status": 200,
-      "bytes": 20936,
+      "bytes": 20977,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-09.json",
       "status": 200,
-      "bytes": 21797,
+      "bytes": 21883,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-10.json",
       "status": 200,
-      "bytes": 20965,
+      "bytes": 21007,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-11.json",
       "status": 200,
-      "bytes": 21913,
+      "bytes": 22127,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-12.json",
       "status": 200,
-      "bytes": 22054,
+      "bytes": 22094,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-13.json",
       "status": 200,
-      "bytes": 21759,
+      "bytes": 21783,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-14.json",
       "status": 200,
-      "bytes": 21368,
+      "bytes": 21410,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-15.json",
       "status": 200,
-      "bytes": 21665,
+      "bytes": 21690,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-16.json",
       "status": 200,
-      "bytes": 21777,
+      "bytes": 21803,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-17.json",
       "status": 200,
-      "bytes": 22343,
+      "bytes": 22369,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-18.json",
       "status": 200,
-      "bytes": 21716,
+      "bytes": 21741,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-19.json",
       "status": 200,
-      "bytes": 22332,
+      "bytes": 22358,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-20.json",
       "status": 200,
-      "bytes": 22498,
+      "bytes": 22531,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-21.json",
       "status": 200,
-      "bytes": 21602,
+      "bytes": 21598,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-22.json",
       "status": 200,
-      "bytes": 21354,
+      "bytes": 21398,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-23.json",
       "status": 200,
-      "bytes": 21129,
+      "bytes": 21153,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-24.json",
       "status": 200,
-      "bytes": 22803,
+      "bytes": 22849,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/physics-25.json",
       "status": 200,
-      "bytes": 22116,
+      "bytes": 22127,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -329,7 +329,7 @@
     {
       "path": "content/curriculum/physics-30.json",
       "status": 200,
-      "bytes": 28463,
+      "bytes": 28464,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -761,7 +761,7 @@
     {
       "path": "content/curriculum/bundle.json",
       "status": 200,
-      "bytes": 3543683,
+      "bytes": 3544713,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -881,7 +881,7 @@
     {
       "path": "src/education/course-ui.js",
       "status": 200,
-      "bytes": 31096,
+      "bytes": 31309,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -893,7 +893,7 @@
     {
       "path": "src/models/curriculum.js",
       "status": 200,
-      "bytes": 30272,
+      "bytes": 30285,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1169,7 +1169,7 @@
     {
       "path": "content/libro/physics-27.md",
       "status": 200,
-      "bytes": 48351,
+      "bytes": 48350,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1649,7 +1649,7 @@
     {
       "path": "src/moduli/moduli.js",
       "status": 200,
-      "bytes": 17172,
+      "bytes": 18049,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1811,7 +1811,7 @@
     {
       "path": "content/moduli/index.json",
       "status": 200,
-      "bytes": 1146363,
+      "bytes": 1146291,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1913,7 +1913,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 446094,
+      "bytes": 448395,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2027,7 +2027,7 @@
     {
       "path": "assets/reader/index.json",
       "status": 200,
-      "bytes": 333844,
+      "bytes": 333832,
       "type": "application/json; charset=utf-8"
     },
     {

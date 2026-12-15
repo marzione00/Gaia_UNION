@@ -8,7 +8,7 @@ minuti: 50
 luogo: colonia
 concetti: scoperta del nucleo e diffusione di Rutherford; raggio e densità dei nuclei; isotopi e valle di stabilità; energia di legame e curva per nucleone
 fonti: Libro della galassia, capitolo «Nuclei, decadimenti e datazioni», paragrafi «Prima di cominciare», «La scoperta del nucleo», «Le proprietà dei nuclei» e «L'energia di legame»
-c-mk: M*5.972e24
+c-mk: M
 c-rn: (3*mk/(4*pi*2.3e17))^(1/3)
 ---
 ## Un contatore in classe {#classe}

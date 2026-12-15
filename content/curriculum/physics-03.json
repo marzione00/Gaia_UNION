@@ -49,11 +49,11 @@
     },
     {
       "term": "Velocità",
-      "definition": "Parametro a, unità m/s; intervallo [-3; 5]."
+      "definition": "Parametro a, unità m/s; intervallo [−3; 5]."
     },
     {
       "term": "Posizione iniziale",
-      "definition": "Parametro b, unità m; intervallo [-5; 5]."
+      "definition": "Parametro b, unità m; intervallo [−5; 5]."
     }
   ],
   "steps": [
@@ -155,7 +155,7 @@
         ],
         "intermediate": [
           "Lo spostamento in un intervallo Δt è vΔt. Se v è negativo, la posizione diminuisce rispetto all’asse scelto: ciò non significa che il tempo scorra all’indietro. Per ricavare l’istante di passaggio risolvi t=(s-s₀)/v quando v≠0.",
-          "La variabile Tempo è espressa in s; Posizione in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: s(t) = at+b."
+          "La variabile Tempo è espressa in s; Posizione è espressa in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: s(t) = at+b."
         ],
         "advanced": [
           "Calcola il tempo di incontro fra due navette con velocità e posizioni iniziali diverse. Tratta separatamente il caso di velocità uguali.",
@@ -208,22 +208,22 @@
     },
     {
       "id": "physics-03-calculation",
-      "prompt": "Calcolo: Velocità (a)=2 m/s; Posizione iniziale (b)=1 m. Per Tempo=3 s, quanto vale Posizione?",
+      "prompt": "Quanto vale la grandezza «posizione» con velocità = 2 m/s, posizione iniziale = 1 m e tempo = 3 s?",
       "options": [
         {
           "id": "A",
           "text": "10,5 m",
-          "feedback": "Questo valore non soddisfa la relazione. s(t) = at+b. Con Velocità (a)=2 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. s(t) = at+b. Con velocità = 2 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "3,5 m",
-          "feedback": "Controlla sostituzione, segno e unità. s(t) = at+b. Con Velocità (a)=2 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. s(t) = at+b. Con velocità = 2 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "7 m",
-          "feedback": "s(t) = at+b. Con Velocità (a)=2 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "s(t) = at+b. Con velocità = 2 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",
@@ -239,22 +239,22 @@
     },
     {
       "id": "physics-03-transfer",
-      "prompt": "Trasferimento: Velocità (a)=2,5 m/s; Posizione iniziale (b)=1 m. Per Tempo=3 s, quanto vale Posizione?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «posizione» con velocità = 2,5 m/s, posizione iniziale = 1 m e tempo = 3 s?",
       "options": [
         {
           "id": "A",
           "text": "4,25 m",
-          "feedback": "Controlla sostituzione, segno e unità. s(t) = at+b. Con Velocità (a)=2,5 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. s(t) = at+b. Con velocità = 2,5 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "8,5 m",
-          "feedback": "s(t) = at+b. Con Velocità (a)=2,5 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "s(t) = at+b. Con velocità = 2,5 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "12,75 m",
-          "feedback": "Questo valore non soddisfa la relazione. s(t) = at+b. Con Velocità (a)=2,5 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
+          "text": "12,8 m",
+          "feedback": "Questo valore non soddisfa la relazione. s(t) = at+b. Con velocità = 2,5 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",

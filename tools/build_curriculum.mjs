@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {MODELS,MODEL_IDS,defaults,value,probePoints} from '../src/models/curriculum.js';
+import {formatNumber} from '../src/moduli/moduli.js';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const load=p=>JSON.parse(fs.readFileSync(root+p,'utf8'));
 const write=(p,v)=>fs.writeFileSync(root+p,JSON.stringify(v,null,2)+'\n');
@@ -22,7 +23,12 @@ const sources=[
  {id:'daisyworld',title:'Watson e Lovelock (1983) — The parable of Daisyworld',url:'https://www.jameslovelock.org/biological-homeostasis-of-the-global-environment-the-parable-of-daisyworld/'}
 ];
 const u=unit=>unit==='1'?' (adimensionale)':' '+unit;
-const numeric=x=>x===0?'0':Math.abs(x)<1e-4||Math.abs(x)>=1e6?x.toExponential(5).replace('.',','):Number(x.toPrecision(6)).toLocaleString('it-IT',{maximumSignificantDigits:6});
+// 1.105.0: three significant digits, powers of ten written as · 10ⁿ and groups of three digits separated by a space,
+// as in the rest of the site (F-009, F-010, F-018).
+const numeric=x=>formatNumber(x).replace(/\u202f/g,' ');
+const lower=s=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+const unitWord=unit=>unit==='1'?'adimensionale':'in '+unit;
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a.at(-1);
 function options(texts,correctIndex,feedbacks,seed){
  const shift=seed%texts.length;
  const arr=texts.map((text,i)=>({text,feedback:feedbacks[i],ok:i===correctIndex}));
@@ -33,9 +39,10 @@ function q(id,prompt,texts,feedbacks,seed){return {id,prompt,...options(texts,0,
 function numericQ(id,m,x,p,y,seed,changed=false){
  const delta=Math.max(Math.abs(y)*.5,Math.abs(y)<.01?Math.max(1e-8,Math.abs(y)*2):1);
  const texts=[y,y+delta,y-delta].map(z=>numeric(z)+u(m.yUnit));
- const assignment=m.controls.map(c=>`${c.label} (${c.key})=${numeric(p[c.key])}${u(c.unit)}`).join('; ');
- const explanation=`${m.formula}. Con ${assignment} e ${m.xLabel}=${numeric(x)}${u(m.xUnit)}, il risultato è ${numeric(y)}${u(m.yUnit)}. Conserva le unità e arrotonda solo alla fine.`;
- return {...q(id,`${changed?'Trasferimento':'Calcolo'}: ${assignment}. Per ${m.xLabel}=${numeric(x)}${u(m.xUnit)}, quanto vale ${m.yLabel}?`,texts,[explanation,'Questo valore non soddisfa la relazione. '+explanation,'Controlla sostituzione, segno e unità. '+explanation],seed),numeric:{x,parameters:p,expected:y,unit:m.yUnit}};
+ // A sentence with the names of the quantities, without the internal keys of the parameters (F-008).
+ const given=[...m.controls.map(c=>`${lower(c.label)} = ${numeric(p[c.key])}${u(c.unit)}`),`${lower(m.xLabel)} = ${numeric(x)}${u(m.xUnit)}`];
+ const explanation=`${m.formula}. Con ${list(given)} il risultato è ${numeric(y)}${u(m.yUnit)}. Conserva le unità e arrotonda solo alla fine.`;
+ return {...q(id,`${changed?'Con i parametri cambiati: q':'Q'}uanto vale la grandezza «${lower(m.yLabel)}» con ${list(given)}?`,texts,[explanation,'Questo valore non soddisfa la relazione. '+explanation,'Controlla sostituzione, segno e unità. '+explanation],seed),numeric:{x,parameters:p,expected:y,unit:m.yUnit}};
 }
 const levels=(base,intermediate,advanced)=>({base,intermediate,advanced});
 const titles=['SCOPRI','CAPISCI','SPERIMENTA','INTERPRETA','VERIFICA','COLLEGA'];
@@ -43,7 +50,7 @@ const definitions=[];
 for(const [i,a] of authored.courses.entries()){
  const m=MODELS[a.unitId],unit=catalogue.modules.find(u=>u.id===a.unitId);if(!m||!unit)throw Error('Identificativo mancante '+a.unitId);
  const p=defaults(a.unitId),probes=probePoints(a.unitId),assignment=m.controls.map(c=>`${c.label} (${c.key}): ${numeric(p[c.key])}${u(c.unit)}`).join('; ');
- const measure=`La variabile ${m.xLabel} è espressa in ${m.xUnit}; ${m.yLabel} in ${m.yUnit}. Il dominio dello strumento è [${numeric(m.domain[0])}; ${numeric(m.domain[1])}]${m.discrete?', con soli valori interi':''}. La relazione implementata è: ${m.formula}.`;
+ const measure=`La variabile ${m.xLabel} è ${m.xUnit==='1'?'adimensionale':'espressa in '+m.xUnit}; ${m.yLabel} è ${m.yUnit==='1'?'adimensionale':'espressa in '+m.yUnit}. Il dominio dello strumento è [${numeric(m.domain[0])}; ${numeric(m.domain[1])}]${m.discrete?', con soli valori interi':''}. La relazione implementata è: ${m.formula}.`;
  const protocol=`Nel laboratorio imposta ${assignment}. Prima di salvare A, prevedi come cambia ${m.yLabel} fra ${m.xLabel}=${numeric(probes[0])} e ${numeric(probes[1])} ${m.xUnit}. Registra A. Cambia un parametro, formula una nuova previsione e salva B. Le due configurazioni restano indipendenti.`;
  const compare=`Il confronto usa due punti del dominio, non dimostra monotonia sull'intero intervallo. «Non definito» significa che almeno un punto è escluso dal modello. Nel grafico i vuoti non vengono uniti; gli indici interi sono visualizzati come campioni discreti.`;
  const view=`Il grafico è costruito da mesh 3D: profondità, spessore dei tubi e colori servono alla leggibilità e non rappresentano una grandezza aggiuntiva. Le scale si adattano ai valori e al confronto A. ${m.discrete?'Quando gli indici sono numerosi, è mostrato un campionamento dichiarato; il cursore calcola ogni indice richiesto.':'La curva collega un numero finito di campioni calcolati; non è una prova del comportamento tra tutti i punti.'}`;
@@ -66,7 +73,7 @@ for(const [i,a] of authored.courses.entries()){
   narrativeStatus:'Scenario di fantasia e dati sintetici calcolati. Nessuna osservazione del pianeta immaginario è dichiarata reale.',
   objectives:[`Spiegare: ${a.bound.toLowerCase()}.`,`Applicare ${m.formula}, dichiarando variabili e unità.`,`Confrontare due configurazioni e discutere i limiti del modello.`],
   prerequisites:unit.sector===0?unit.prerequisites:(i>0&&catalogue.modules.find(u=>u.id===authored.courses[i-1].unitId)?.sector===unit.sector?[authored.courses[i-1].unitId]:[]),connections:[a.connection],sources:src,originalSource:unit.source||null,
-  glossary:[{term:m.xLabel,definition:`Variabile indipendente, unità ${m.xUnit}; intervallo [${numeric(m.domain[0])}; ${numeric(m.domain[1])}].`},{term:m.yLabel,definition:`Risultato calcolato dal modello, unità ${m.yUnit}.`},...m.controls.map(c=>({term:c.label,definition:`Parametro ${c.key}, unità ${c.unit}; intervallo [${numeric(c.min)}; ${numeric(c.max)}].`}))],
+  glossary:[{term:m.xLabel,definition:`Variabile indipendente, ${m.xUnit==='1'?'adimensionale':'unità '+m.xUnit}; intervallo [${numeric(m.domain[0])}; ${numeric(m.domain[1])}].`},{term:m.yLabel,definition:`Risultato calcolato dal modello, ${m.yUnit==='1'?'adimensionale':'unità '+m.yUnit}.`},...m.controls.map(c=>({term:c.label,definition:`Parametro ${c.key}, ${c.unit==='1'?'adimensionale':'unità '+c.unit}; intervallo [${numeric(c.min)}; ${numeric(c.max)}].`}))],
   steps:[
    {label:titles[0],title:'La domanda della spedizione',text:levels([a.story,a.concept],[a.story,a.derivation],[a.story,a.extension,a.limit])},
    {label:titles[1],title:'Dall’intuizione alla relazione',text:levels([a.concept,a.example],[a.derivation,measure,a.example],[a.derivation,a.extension,a.misconception])},

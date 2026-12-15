@@ -117,12 +117,16 @@ export function planetVars(index, names = {}) {
     };
     return { num, text: { pianeta: names.pianeta || '', colonia: names.colonia || '', villaggio: names.villaggio || '', stella: p.star.spt, area: p.area } };
 }
+/** Names of the planet used in the texts (planetVars().text): a calculation with one of these names would be
+ * shown as the name, never as its number (1.105.0). */
+export const TEXT_NAMES = Object.freeze(['pianeta', 'colonia', 'villaggio', 'stella', 'area']);
 /** The calculations of a module, in order: each may use the variables of the planet and the ones above it. */
 export function calculate(calc, vars) {
     const out = { ...vars };
     for (const [name, expr] of calc) {
         if (!/^[A-Za-z_]\w*$/.test(name)) throw Error(`Nome di calcolo non valido «${name}»`);
         if (name in vars) throw Error(`Il calcolo «${name}» ha il nome di una variabile del pianeta`);
+        if (TEXT_NAMES.includes(name)) throw Error(`Il calcolo «${name}» ha il nome di un testo del pianeta`);
         const v = evaluate(expr, out); if (!Number.isFinite(v)) throw Error(`Calcolo «${name}» non finito: ${expr}`);
         out[name] = v;
     }
@@ -135,7 +139,9 @@ export function formatNumber(v, digits = null, tex = false) {
     let s;
     // Very small and very large numbers in scientific notation, with three significant digits.
     const a0 = Math.abs(v);
-    if (digits === null && a0 !== 0 && (a0 < 1e-3 || a0 >= 1e7)) {
+    // From 10^21 toFixed writes JavaScript's exponent notation: such numbers go to scientific notation even with
+    // a given number of decimals (1.105.0).
+    if (a0 !== 0 && ((digits === null && (a0 < 1e-3 || a0 >= 1e7)) || a0 >= 1e21)) {
         const e = Math.floor(Math.log10(a0)), m = formatNumber(v / 10 ** e, null, tex), sup = String(e).replace(/-/g, '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
         return tex ? `${m}\\cdot 10^{${e}}` : `${m} · 10${sup}`;
     }
@@ -156,7 +162,9 @@ export function fill(body, values, text = {}) {
         return formatNumber(values[name], d === undefined ? null : Number(d), k % 2 === 1);
     })).join('');
     if (missing) throw Error(`Segnaposto sconosciuto «${missing}»`);
-    return out;
+    // A colony whose name begins with «Colonia» is not called «la colonia Colonia …» (1.105.0).
+    const colony = typeof text.colonia === 'string' && /^Colonia\s/.test(text.colonia) ? text.colonia : '';
+    return colony ? out.replace(new RegExp(`\\b[Cc]olonia (?=${colony.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'g'), '') : out;
 }
 /** Words of a text without its formulas, as the book counts them. */
 export const wordsOf = s => (String(s).replace(/\$\$[\s\S]*?\$\$|\$[^$]+\$/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length;

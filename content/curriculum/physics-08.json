@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "Il teorema dell’energia cinetica collega il lavoro della forza risultante alla variazione di K. Raddoppiare v, a massa costante, moltiplica K per quattro; raddoppiare m, a velocità costante, la raddoppia.",
-          "La variabile Velocità è espressa in m/s; Energia cinetica in J. Il dominio dello strumento è [0; 10]. La relazione implementata è: K = mv²/2."
+          "La variabile Velocità è espressa in m/s; Energia cinetica è espressa in J. Il dominio dello strumento è [0; 10]. La relazione implementata è: K = mv²/2."
         ],
         "advanced": [
           "Confronta energia cinetica e quantità di moto per due oggetti. Cerca coppie con stessa quantità di moto ma diversa energia cinetica.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-08-calculation",
-      "prompt": "Calcolo: Massa (a)=2 kg. Per Velocità=3 m/s, quanto vale Energia cinetica?",
+      "prompt": "Quanto vale la grandezza «energia cinetica» con massa = 2 kg e velocità = 3 m/s?",
       "options": [
         {
           "id": "A",
           "text": "9 J",
-          "feedback": "K = mv²/2. Con Massa (a)=2 kg e Velocità=3 m/s, il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "K = mv²/2. Con massa = 2 kg e velocità = 3 m/s il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "13,5 J",
-          "feedback": "Questo valore non soddisfa la relazione. K = mv²/2. Con Massa (a)=2 kg e Velocità=3 m/s, il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. K = mv²/2. Con massa = 2 kg e velocità = 3 m/s il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "4,5 J",
-          "feedback": "Controlla sostituzione, segno e unità. K = mv²/2. Con Massa (a)=2 kg e Velocità=3 m/s, il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. K = mv²/2. Con massa = 2 kg e velocità = 3 m/s il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-08-transfer",
-      "prompt": "Trasferimento: Massa (a)=3 kg. Per Velocità=3 m/s, quanto vale Energia cinetica?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «energia cinetica» con massa = 3 kg e velocità = 3 m/s?",
       "options": [
         {
           "id": "A",
-          "text": "20,25 J",
-          "feedback": "Questo valore non soddisfa la relazione. K = mv²/2. Con Massa (a)=3 kg e Velocità=3 m/s, il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
+          "text": "20,3 J",
+          "feedback": "Questo valore non soddisfa la relazione. K = mv²/2. Con massa = 3 kg e velocità = 3 m/s il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "6,75 J",
-          "feedback": "Controlla sostituzione, segno e unità. K = mv²/2. Con Massa (a)=3 kg e Velocità=3 m/s, il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. K = mv²/2. Con massa = 3 kg e velocità = 3 m/s il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "13,5 J",
-          "feedback": "K = mv²/2. Con Massa (a)=3 kg e Velocità=3 m/s, il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "K = mv²/2. Con massa = 3 kg e velocità = 3 m/s il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",

@@ -11,8 +11,8 @@ fonti: NASA, Human Integration Design Handbook (2014), consumo medio di ossigeno
 c-col: 120
 c-o2: 0.84
 c-prod: 28
-c-area: o2*1000/prod
-c-atot: col*area
+c-sup: o2*1000/prod
+c-atot: col*sup
 c-dens: 300
 c-mtot: atot*dens/1000
 c-m0: 0.001
@@ -41,7 +41,7 @@ Seduto sulla cresta di una duna da cui si vedono le cupole della colonia, un gio
 
 ## Il calcolo {#calcolo}
 
-Ogni abitante ha bisogno di ${{o2|2}}\un{kg} \div {{prod}}\un{g/m^2}$ al giorno, cioè di circa {{area|0}} metri quadrati di vasche. Per tutta la colonia servono circa {{atot|0}} metri quadrati, che a regime contengono circa {{mtot|0}} chilogrammi di alghe.
+Ogni abitante ha bisogno di ${{o2|2}}\un{kg} \div {{prod}}\un{g/m^2}$ al giorno, cioè di circa {{sup|0}} metri quadrati di vasche. Per tutta la colonia servono circa {{atot|0}} metri quadrati, che a regime contengono circa {{mtot|0}} chilogrammi di alghe.
 
 Dalla provetta di un grammo si deve arrivare a circa {{mtot|0}} chilogrammi, cioè a un fattore di circa {{ratio}}. Quanti raddoppi servono? Il numero di raddoppi è il logaritmo in base 2 del fattore:
 

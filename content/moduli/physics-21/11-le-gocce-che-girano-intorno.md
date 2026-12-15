@@ -8,7 +8,7 @@ minuti: 30
 luogo: sito:serre
 concetti: elettrizzazione per strofinio e per induzione; legge di Coulomb; campo elettrico; linee di campo; conduttori e isolanti
 fonti: Libro della galassia, capitolo «Cariche e campo elettrico», paragrafo «Carica elettrica, forza e campo»; D. Clarke, H. Whitney, G. Sutton e D. Robert, «Detection and learning of floral electric fields by bumblebees», Science 340 (2013); il dialogo è di fantasia
-c-mg: 1000*4/3*pi*(25e-6)^3
+c-mg: 1000*4/3*pi*(25e-6)^3/1e-11
 c-q: 5e-3*1000*4/3*pi*(25e-6)^3*1e13
 c-fi: (5e-3*1000*4/3*pi*(25e-6)^3)^2/(16*pi*8.854e-12*(1e-3)^2)*1e10
 c-w: 1000*4/3*pi*(25e-6)^3*g*1e10
@@ -33,7 +33,7 @@ Le Domus vitreae Pasol sono tre lunghe cupole di vetro e legno sulla riva del fi
 
 **Nicola.** Ma la forza è abbastanza grande da piegare la traiettoria di una goccia?
 
-**Akosua.** Facciamo un conto. Una goccia di cinquanta micrometri di diametro ha una massa di circa {{mg|1}} × 10⁻¹¹ chili. L'ugello la carica con circa cinque millicoulomb per ogni chilo di liquido, e quindi la goccia porta circa {{q|1}} × 10⁻¹³ coulomb. Vicino a una superficie conduttrice collegata a terra, a un millimetro di distanza, una carica così è attratta con una forza di circa {{fi|1}} × 10⁻¹⁰ newton.
+**Akosua.** Facciamo un conto. Una goccia di cinquanta micrometri di diametro ha una massa di circa {{mg|1}} × 10⁻¹¹ kg. L'ugello la carica con circa cinque millicoulomb per ogni chilo di liquido, e quindi la goccia porta circa {{q|1}} × 10⁻¹³ coulomb. Vicino a una superficie conduttrice collegata a terra, a un millimetro di distanza, una carica così è attratta con una forza di circa {{fi|1}} × 10⁻¹⁰ newton.
 
 **Nicola.** E il peso della goccia?
 

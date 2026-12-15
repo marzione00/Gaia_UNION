@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "La dipendenza quadratica da r rende molto importante la distribuzione. Per un asse fisso, la relazione dinamica τ=Iα ha un ruolo analogo a F=ma, ma non rende intercambiabili moto traslazionale e rotazionale.",
-          "La variabile Distanza asse è espressa in m; Momento di inerzia in kg m². Il dominio dello strumento è [0,1; 4]. La relazione implementata è: I = mr²."
+          "La variabile Distanza asse è espressa in m; Momento di inerzia è espressa in kg m². Il dominio dello strumento è [0,1; 4]. La relazione implementata è: I = mr²."
         ],
         "advanced": [
           "Costruisci un sistema di due masse e somma i contributi. Confronta la distribuzione vicino all’asse con quella lontano, mantenendo la massa totale costante.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-10-calculation",
-      "prompt": "Calcolo: Massa puntiforme (a)=2 kg. Per Distanza asse=2 m, quanto vale Momento di inerzia?",
+      "prompt": "Quanto vale la grandezza «momento di inerzia» con massa puntiforme = 2 kg e distanza asse = 2 m?",
       "options": [
         {
           "id": "A",
           "text": "4 kg m²",
-          "feedback": "Controlla sostituzione, segno e unità. I = mr². Con Massa puntiforme (a)=2 kg e Distanza asse=2 m, il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. I = mr². Con massa puntiforme = 2 kg e distanza asse = 2 m il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "8 kg m²",
-          "feedback": "I = mr². Con Massa puntiforme (a)=2 kg e Distanza asse=2 m, il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "I = mr². Con massa puntiforme = 2 kg e distanza asse = 2 m il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "12 kg m²",
-          "feedback": "Questo valore non soddisfa la relazione. I = mr². Con Massa puntiforme (a)=2 kg e Distanza asse=2 m, il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. I = mr². Con massa puntiforme = 2 kg e distanza asse = 2 m il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-10-transfer",
-      "prompt": "Trasferimento: Massa puntiforme (a)=3 kg. Per Distanza asse=2 m, quanto vale Momento di inerzia?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «momento di inerzia» con massa puntiforme = 3 kg e distanza asse = 2 m?",
       "options": [
         {
           "id": "A",
           "text": "12 kg m²",
-          "feedback": "I = mr². Con Massa puntiforme (a)=3 kg e Distanza asse=2 m, il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "I = mr². Con massa puntiforme = 3 kg e distanza asse = 2 m il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "18 kg m²",
-          "feedback": "Questo valore non soddisfa la relazione. I = mr². Con Massa puntiforme (a)=3 kg e Distanza asse=2 m, il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. I = mr². Con massa puntiforme = 3 kg e distanza asse = 2 m il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "6 kg m²",
-          "feedback": "Controlla sostituzione, segno e unità. I = mr². Con Massa puntiforme (a)=3 kg e Distanza asse=2 m, il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. I = mr². Con massa puntiforme = 3 kg e distanza asse = 2 m il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",

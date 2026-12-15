@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "La pendenza del grafico corrente-tensione è 1/R, chiamata conduttanza. La potenza dissipata è P=VI=V²/R=I²R, ma il valore di R può cambiare in un componente reale quando si riscalda.",
-          "La variabile Tensione è espressa in V; Corrente in A. Il dominio dello strumento è [0; 24]. La relazione implementata è: I = V/R."
+          "La variabile Tensione è espressa in V; Corrente è espressa in A. Il dominio dello strumento è [0; 24]. La relazione implementata è: I = V/R."
         ],
         "advanced": [
           "Combina resistori in serie e parallelo, poi verifica le correnti con le leggi di Kirchhoff. Distingui sempre il componente dal generatore.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-23-calculation",
-      "prompt": "Calcolo: Resistenza R (a)=10 Ω. Per Tensione=12 V, quanto vale Corrente?",
+      "prompt": "Quanto vale la grandezza «corrente» con resistenza R = 10 Ω e tensione = 12 V?",
       "options": [
         {
           "id": "A",
           "text": "1,2 A",
-          "feedback": "I = V/R. Con Resistenza R (a)=10 Ω e Tensione=12 V, il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "I = V/R. Con resistenza R = 10 Ω e tensione = 12 V il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "2,2 A",
-          "feedback": "Questo valore non soddisfa la relazione. I = V/R. Con Resistenza R (a)=10 Ω e Tensione=12 V, il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. I = V/R. Con resistenza R = 10 Ω e tensione = 12 V il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "0,2 A",
-          "feedback": "Controlla sostituzione, segno e unità. I = V/R. Con Resistenza R (a)=10 Ω e Tensione=12 V, il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. I = V/R. Con resistenza R = 10 Ω e tensione = 12 V il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-23-transfer",
-      "prompt": "Trasferimento: Resistenza R (a)=11 Ω. Per Tensione=12 V, quanto vale Corrente?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «corrente» con resistenza R = 11 Ω e tensione = 12 V?",
       "options": [
         {
           "id": "A",
-          "text": "2,09091 A",
-          "feedback": "Questo valore non soddisfa la relazione. I = V/R. Con Resistenza R (a)=11 Ω e Tensione=12 V, il risultato è 1,09091 A. Conserva le unità e arrotonda solo alla fine."
+          "text": "2,09 A",
+          "feedback": "Questo valore non soddisfa la relazione. I = V/R. Con resistenza R = 11 Ω e tensione = 12 V il risultato è 1,09 A. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "0,0909091 A",
-          "feedback": "Controlla sostituzione, segno e unità. I = V/R. Con Resistenza R (a)=11 Ω e Tensione=12 V, il risultato è 1,09091 A. Conserva le unità e arrotonda solo alla fine."
+          "text": "0,0909 A",
+          "feedback": "Controlla sostituzione, segno e unità. I = V/R. Con resistenza R = 11 Ω e tensione = 12 V il risultato è 1,09 A. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "1,09091 A",
-          "feedback": "I = V/R. Con Resistenza R (a)=11 Ω e Tensione=12 V, il risultato è 1,09091 A. Conserva le unità e arrotonda solo alla fine."
+          "text": "1,09 A",
+          "feedback": "I = V/R. Con resistenza R = 11 Ω e tensione = 12 V il risultato è 1,09 A. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",

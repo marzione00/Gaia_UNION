@@ -1,24 +1,25 @@
-# Collaudo GAIA 1.104.3
+# Collaudo GAIA 1.105.0
 
-Eseguito il 15 dicembre 2026 sul ramo `fix/dispositivi-20261215`, con Node.js 22.
+Eseguito il 15 dicembre 2026 sul ramo `fix/1.105.0-fase1`, con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 875 / 875 |
-| Safari e dispositivi: ripieghi per Safari 15.0-15.3 caricati per primi, menu a tendina, campi di 16 pixel, suoni, pizzico del trackpad, contesto grafico ripristinato, impaginazione | `node --test tests/compat.test.mjs` | 3 / 3 |
-| Grafica che si adatta e risale | `node --test tests/collaudo-mondi.test.mjs` | tutti superati |
+| Test Node | `node --test tests/*.test.mjs` | 884 / 884 |
+| Ordine delle opzioni: nessuna lettera sopra il 35% nei quiz di una disciplina, risposta giusta prima in meno della metà dei passi | `node --test tests/ordine.test.mjs` | tutti superati |
+| Moduli resi su ogni pianeta: nessuna notazione JavaScript, nessuno zero scientifico, nessuna «colonia Colonia», massa del pianeta mai moltiplicata due volte | `node --test tests/moduli.test.mjs` | tutti superati |
+| Testi: apostrofi del libro, parole spezzate, etichette in maiuscolo | `node --test tests/testi.test.mjs` | tutti superati |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
-| Riferimenti e risorse | `node scripts/check.mjs` | 4356 / 4356 |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Sito pubblicato su un computer vero (agente) | pannello del browser dell'app Claude: Windows, Chromium 156, NVIDIA RTX 4080 con WebGL 2; 1920 × 1080, 1180 × 820, 820 × 1180, 390 × 844 | da 234 a 240 fotogrammi al secondo in ogni vista; un fotogramma lungo da 92 a 105 ms all'arrivo sulla superficie; nessun errore della console |
-| WebKit, il motore di Safari (agente) | WebKitGTK 2.52 sotto Xvfb: 1440 × 900, 1024 × 768, 1180 × 820, 820 × 1180, 390 × 844 | tutte le viste e le pagine funzionano, worker compresi; nessun errore JavaScript; dopo la correzione i menu a tendina sono scuri e leggibili |
-| Chrome con profili di dispositivi | 390 × 844 e 844 × 390 con il tocco, 820 × 1180 con il tocco, 1024 × 768 | Argomenti, vista del sistema, volo, camminata e incrociatore senza sovrapposizioni dei pulsanti; il telefono in orizzontale mostra l'invito a ruotarlo |
+| Laboratori in Chromium | 1280 × 800: segni, Daisyworld, funzioni | formule con la virgola e i segni giusti, entrambi i rami della funzione razionale, pannello di Daisyworld dentro la cornice; nessun errore della pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione corregge i problemi trovati sui browser e sui dispositivi. I contenuti didattici restano quelli della 1.103.0. Restano da provare a mano Firefox, che qui non si può scaricare, e un iPhone o un iPad veri, perché WebKit sotto Linux non simula il tocco. Il telefono tenuto in orizzontale avrebbe bisogno di un'impaginazione propria.
+La versione è la prima fase della revisione nata dalla verifica sistematica del 15 dicembre 2026: calcoli dei moduli, ordine delle opzioni, errori di testo e di numero, laboratori e interfaccia. Le lezioni e il dossier corretti sono stati rigenerati con `scripts/render_reader.py` (sezioni math-c01-s07 e gaia-01…gaia-06).
+
+Collaudo precedente, 1.104.3 (15 dicembre 2026, ramo `fix/dispositivi-20261215`): 875 test Node, 4356 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; prove su un computer vero, su WebKit e con i profili di dispositivi di Chrome.
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 

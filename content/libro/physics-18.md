@@ -243,7 +243,7 @@ Un sensore segue $R=R_0[1+\alpha(\vartheta-\vartheta_0)]$, con $R_0=100\un{\Omeg
 :::
 
 ::: esercizio Dilatazione di una rotaia [base]
-Una rotaia dácciaio lunga $12{,}0\un{m}$ subisce un aumento di temperatura di $45\un{K}$. Con $\alpha=12\times10^{-6}\un{K^{-1}}$, stimare lállungamento.
+Una rotaia d'acciaio lunga $12{,}0\un{m}$ subisce un aumento di temperatura di $45\un{K}$. Con $\alpha=12\times10^{-6}\un{K^{-1}}$, stimare l'allungamento.
 
 ![](fig/physics-18-05.svg "216x108")
 >>> soluzione
@@ -263,7 +263,7 @@ Un serbatoio contiene $40{,}0\un{L}$ di un liquido con coefficiente volumico $\b
 :::
 
 ::: esercizio Termometro e perturbazione della misura [medio]
-Un piccolo termometro a $20\,{}^\circ\mathrm{C}$ con capacità termica $12\un{J/K}$ viene immerso in $0{,}100\un{kg}$ dácqua a $60\,{}^\circ\mathrm{C}$. Trascurando dispersioni e usando $c_{\mathrm{acqua}}=4180\un{J/(kg\,K)}$, trovare la temperatura finale.
+Un piccolo termometro a $20\,{}^\circ\mathrm{C}$ con capacità termica $12\un{J/K}$ viene immerso in $0{,}100\un{kg}$ d'acqua a $60\,{}^\circ\mathrm{C}$. Trascurando dispersioni e usando $c_{\mathrm{acqua}}=4180\un{J/(kg\,K)}$, trovare la temperatura finale.
 
 ![](fig/physics-18-07.svg "160x127")
 >>> soluzione

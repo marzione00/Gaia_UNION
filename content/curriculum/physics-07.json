@@ -49,7 +49,7 @@
     },
     {
       "term": "Coefficiente μ_s",
-      "definition": "Parametro a, unità 1; intervallo [0; 1]."
+      "definition": "Parametro a, adimensionale; intervallo [0; 1]."
     }
   ],
   "steps": [
@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "Nel laboratorio F_s,max=μ_sN. Per una spinta tangenziale inferiore al limite, una cassa in equilibrio può avere un attrito uguale e contrario alla spinta. Dopo l’avvio dello scorrimento serve un modello di attrito dinamico distinto.",
-          "La variabile Forza normale è espressa in N; Attrito statico massimo in N. Il dominio dello strumento è [0; 100]. La relazione implementata è: F_s,max = μ_s N."
+          "La variabile Forza normale è espressa in N; Attrito statico massimo è espressa in N. Il dominio dello strumento è [0; 100]. La relazione implementata è: F_s,max = μ_s N."
         ],
         "advanced": [
           "Analizza una superficie inclinata e ricava la condizione di equilibrio. Distingui componente del peso parallela e perpendicolare al piano.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-07-calculation",
-      "prompt": "Calcolo: Coefficiente μ_s (a)=0,3 (adimensionale). Per Forza normale=20 N, quanto vale Attrito statico massimo?",
+      "prompt": "Quanto vale la grandezza «attrito statico massimo» con coefficiente μ_s = 0,3 (adimensionale) e forza normale = 20 N?",
       "options": [
         {
           "id": "A",
           "text": "3 N",
-          "feedback": "Controlla sostituzione, segno e unità. F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,3 (adimensionale) e Forza normale=20 N, il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. F_s,max = μ_s N. Con coefficiente μ_s = 0,3 (adimensionale) e forza normale = 20 N il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "6 N",
-          "feedback": "F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,3 (adimensionale) e Forza normale=20 N, il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "F_s,max = μ_s N. Con coefficiente μ_s = 0,3 (adimensionale) e forza normale = 20 N il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "9 N",
-          "feedback": "Questo valore non soddisfa la relazione. F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,3 (adimensionale) e Forza normale=20 N, il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. F_s,max = μ_s N. Con coefficiente μ_s = 0,3 (adimensionale) e forza normale = 20 N il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-07-transfer",
-      "prompt": "Trasferimento: Coefficiente μ_s (a)=0,4 (adimensionale). Per Forza normale=20 N, quanto vale Attrito statico massimo?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «attrito statico massimo» con coefficiente μ_s = 0,4 (adimensionale) e forza normale = 20 N?",
       "options": [
         {
           "id": "A",
           "text": "8 N",
-          "feedback": "F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,4 (adimensionale) e Forza normale=20 N, il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "F_s,max = μ_s N. Con coefficiente μ_s = 0,4 (adimensionale) e forza normale = 20 N il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "12 N",
-          "feedback": "Questo valore non soddisfa la relazione. F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,4 (adimensionale) e Forza normale=20 N, il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. F_s,max = μ_s N. Con coefficiente μ_s = 0,4 (adimensionale) e forza normale = 20 N il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "4 N",
-          "feedback": "Controlla sostituzione, segno e unità. F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,4 (adimensionale) e Forza normale=20 N, il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. F_s,max = μ_s N. Con coefficiente μ_s = 0,4 (adimensionale) e forza normale = 20 N il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",

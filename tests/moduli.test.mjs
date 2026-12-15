@@ -172,3 +172,30 @@ test('moduli: la vista dell\'app usa l\'indice e i suoi pulsanti', () => {
     for (const s of ['.libro.moduli', '.moduli-elenco', '.moduli-voce', '.moduli-filtri']) assert.ok(css.includes(s), s);
     assert.ok(store.includes('.slice(0, 20000)'));
 });
+
+// 1.105.0: numbers and names as the student reads them, on every planet.
+test('i calcoli non usano i nomi dei testi del pianeta e i numeri enormi restano leggibili', () => {
+    assert.throws(() => calculate([['area', '2']], {}), /testo del pianeta/);
+    assert.throws(() => calculate([['colonia', '2']], {}), /testo del pianeta/);
+    assert.equal(formatNumber(3.834e25, 1), '3,83 · 10²⁵');
+    assert.ok(!/e\+/.test(formatNumber(6.4e24 * 1e3, 2)));
+    assert.equal(fill('Nella colonia {{colonia}}. La colonia {{colonia}} cresce.', {}, { colonia: 'Colonia Casol' }), 'Nella Colonia Casol. La Colonia Casol cresce.');
+    assert.equal(fill('la colonia {{colonia}}', {}, { colonia: 'Portus Sepa' }), 'la colonia Portus Sepa');
+});
+test('nessun modulo mostra notazione JavaScript, numeri nulli in notazione scientifica o la colonia ripetuta', () => {
+    const bad = [];
+    for (const P of planets) for (const m of P.modules) {
+        const t = m.text.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g, ' ');
+        for (const [why, re] of [['notazione JavaScript', /\d[eE][+-]\d/], ['NaN', /\bNaN\b/], ['undefined', /\bundefined\b/], ['zero scientifico', /(^|[^\d,])0(,0+)? (·|×) 10/], ['colonia ripetuta', /colonia Colonia/i]])
+            if (re.test(t)) bad.push(`${P.unit}/${m.id}: ${why}`);
+    }
+    assert.deepEqual(bad, []);
+});
+test('la massa del pianeta M è già in chilogrammi: nessun calcolo la moltiplica per la massa terrestre', () => {
+    const bad = [];
+    for (const unit of UNITS) for (const f of readdirSync(new URL(`../content/moduli/${unit}/`, import.meta.url)).filter(f => /^\d{2}-.*\.md$/.test(f))) {
+        const { calc } = splitModule(read(`content/moduli/${unit}/${f}`));
+        for (const [name, expr] of calc) if (/\bM\s*\*\s*(5\.97|3\.003e-6)/.test(expr)) bad.push(`${unit}/${f}: c-${name}`);
+    }
+    assert.deepEqual(bad, []);
+});

@@ -155,7 +155,7 @@
         ],
         "intermediate": [
           "Assumendo Φ(t)=Φ₀sin(ωt), si ottiene ε=-Φ₀ωcos(ωt). Un flusso momentaneamente nullo può avere derivata massima; un flusso al massimo ha derivata nulla.",
-          "La variabile Tempo è espressa in s; Forza elettromotrice in V. Il dominio dello strumento è [0; 10]. La relazione implementata è: ε(t) = -Φ₀ω cos(ωt)."
+          "La variabile Tempo è espressa in s; Forza elettromotrice è espressa in V. Il dominio dello strumento è [0; 10]. La relazione implementata è: ε(t) = -Φ₀ω cos(ωt)."
         ],
         "advanced": [
           "Estendi la formula a N spire con lo stesso flusso per spira. Collega lo sfasamento fra seno e coseno al concetto di derivata.",
@@ -208,22 +208,22 @@
     },
     {
       "id": "physics-24-calculation",
-      "prompt": "Calcolo: Ampiezza flusso Φ₀ (a)=0,1 Wb; Pulsazione ω (b)=2 rad/s. Per Tempo=0 s, quanto vale Forza elettromotrice?",
+      "prompt": "Quanto vale la grandezza «forza elettromotrice» con ampiezza flusso Φ₀ = 0,1 Wb, pulsazione ω = 2 rad/s e tempo = 0 s?",
       "options": [
         {
           "id": "A",
           "text": "0,8 V",
-          "feedback": "Questo valore non soddisfa la relazione. ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,1 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,2 V. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,1 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,2 V. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "-1,2 V",
-          "feedback": "Controlla sostituzione, segno e unità. ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,1 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,2 V. Conserva le unità e arrotonda solo alla fine."
+          "text": "−1,2 V",
+          "feedback": "Controlla sostituzione, segno e unità. ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,1 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,2 V. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "-0,2 V",
-          "feedback": "ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,1 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,2 V. Conserva le unità e arrotonda solo alla fine."
+          "text": "−0,2 V",
+          "feedback": "ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,1 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,2 V. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",
@@ -239,22 +239,22 @@
     },
     {
       "id": "physics-24-transfer",
-      "prompt": "Trasferimento: Ampiezza flusso Φ₀ (a)=0,15 Wb; Pulsazione ω (b)=2 rad/s. Per Tempo=0 s, quanto vale Forza elettromotrice?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «forza elettromotrice» con ampiezza flusso Φ₀ = 0,15 Wb, pulsazione ω = 2 rad/s e tempo = 0 s?",
       "options": [
         {
           "id": "A",
-          "text": "-1,3 V",
-          "feedback": "Controlla sostituzione, segno e unità. ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,15 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,3 V. Conserva le unità e arrotonda solo alla fine."
+          "text": "−1,3 V",
+          "feedback": "Controlla sostituzione, segno e unità. ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,15 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,3 V. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "-0,3 V",
-          "feedback": "ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,15 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,3 V. Conserva le unità e arrotonda solo alla fine."
+          "text": "−0,3 V",
+          "feedback": "ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,15 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,3 V. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "0,7 V",
-          "feedback": "Questo valore non soddisfa la relazione. ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,15 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,3 V. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,15 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,3 V. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",

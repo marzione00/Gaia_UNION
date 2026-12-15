@@ -41,7 +41,7 @@
   "glossary": [
     {
       "term": "Velocità orientata",
-      "definition": "Variabile indipendente, unità m/s; intervallo [-5; 5]."
+      "definition": "Variabile indipendente, unità m/s; intervallo [−5; 5]."
     },
     {
       "term": "Quantità di moto",
@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "L’impulso della forza risultante è la variazione di p. Per una forza costante, Δp=FΔt. Nel laboratorio massa e velocità determinano la quantità di moto di un singolo corpo, non l’esito automatico di un urto.",
-          "La variabile Velocità orientata è espressa in m/s; Quantità di moto in kg m/s. Il dominio dello strumento è [-5; 5]. La relazione implementata è: p = mv."
+          "La variabile Velocità orientata è espressa in m/s; Quantità di moto è espressa in kg m/s. Il dominio dello strumento è [−5; 5]. La relazione implementata è: p = mv."
         ],
         "advanced": [
           "Imposta un urto completamente anelastico di due corpi che restano uniti. Ricava la velocità finale dal bilancio di p e calcola l’energia cinetica trasformata.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-09-calculation",
-      "prompt": "Calcolo: Massa (a)=2 kg. Per Velocità orientata=-3 m/s, quanto vale Quantità di moto?",
+      "prompt": "Quanto vale la grandezza «quantità di moto» con massa = 2 kg e velocità orientata = −3 m/s?",
       "options": [
         {
           "id": "A",
-          "text": "-3 kg m/s",
-          "feedback": "Questo valore non soddisfa la relazione. p = mv. Con Massa (a)=2 kg e Velocità orientata=-3 m/s, il risultato è -6 kg m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "−3 kg m/s",
+          "feedback": "Questo valore non soddisfa la relazione. p = mv. Con massa = 2 kg e velocità orientata = −3 m/s il risultato è −6 kg m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "-9 kg m/s",
-          "feedback": "Controlla sostituzione, segno e unità. p = mv. Con Massa (a)=2 kg e Velocità orientata=-3 m/s, il risultato è -6 kg m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "−9 kg m/s",
+          "feedback": "Controlla sostituzione, segno e unità. p = mv. Con massa = 2 kg e velocità orientata = −3 m/s il risultato è −6 kg m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "-6 kg m/s",
-          "feedback": "p = mv. Con Massa (a)=2 kg e Velocità orientata=-3 m/s, il risultato è -6 kg m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "−6 kg m/s",
+          "feedback": "p = mv. Con massa = 2 kg e velocità orientata = −3 m/s il risultato è −6 kg m/s. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-09-transfer",
-      "prompt": "Trasferimento: Massa (a)=3 kg. Per Velocità orientata=-3 m/s, quanto vale Quantità di moto?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «quantità di moto» con massa = 3 kg e velocità orientata = −3 m/s?",
       "options": [
         {
           "id": "A",
-          "text": "-13,5 kg m/s",
-          "feedback": "Controlla sostituzione, segno e unità. p = mv. Con Massa (a)=3 kg e Velocità orientata=-3 m/s, il risultato è -9 kg m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "−13,5 kg m/s",
+          "feedback": "Controlla sostituzione, segno e unità. p = mv. Con massa = 3 kg e velocità orientata = −3 m/s il risultato è −9 kg m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "-9 kg m/s",
-          "feedback": "p = mv. Con Massa (a)=3 kg e Velocità orientata=-3 m/s, il risultato è -9 kg m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "−9 kg m/s",
+          "feedback": "p = mv. Con massa = 3 kg e velocità orientata = −3 m/s il risultato è −9 kg m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "-4,5 kg m/s",
-          "feedback": "Questo valore non soddisfa la relazione. p = mv. Con Massa (a)=3 kg e Velocità orientata=-3 m/s, il risultato è -9 kg m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "−4,5 kg m/s",
+          "feedback": "Questo valore non soddisfa la relazione. p = mv. Con massa = 3 kg e velocità orientata = −3 m/s il risultato è −9 kg m/s. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",

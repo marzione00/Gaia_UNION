@@ -50,7 +50,7 @@ add('physics-07','F_s,max = μ_s N','Forza normale','N','Attrito statico massimo
 add('physics-08','K = mv²/2','Velocità','m/s','Energia cinetica','J',[0,10],[A('Massa','kg',1,10,1,2)],(x,p)=>.5*p.a*x*x,[3,9]);
 add('physics-09','p = mv','Velocità orientata','m/s','Quantità di moto','kg m/s',[-5,5],[A('Massa','kg',1,10,1,2)],(x,p)=>p.a*x,[-3,-6],{kind:'vector'});
 add('physics-10','I = mr²','Distanza asse','m','Momento di inerzia','kg m²',[.1,4],[A('Massa puntiforme','kg',1,8,1,2)],(x,p)=>p.a*x*x,[2,8],{kind:'orbit'});
-add('physics-11','τ = rF sin(θ)','Angolo','rad','Momento torcente','N m',[0,pi],[A('Forza','N',1,20,1,10),B('Braccio r','m',.5,4,.5,2)],(x,p)=>p.a*p.b*Math.sin(x),[pi/2,20],{kind:'rotation'});
+add('physics-11','τ = rF sin(θ)','Angolo','rad','Momento torcente','N m',[0,pi],[A('Forza','N',1,20,1,10),B('Distanza r dall’asse','m',.5,4,.5,2)],(x,p)=>p.a*p.b*Math.sin(x),[pi/2,20],{kind:'rotation'});
 add('physics-12','g(r) = μ/r²','Distanza dal centro','m','Campo gravitazionale','m/s²',[.5,5],[A('Parametro μ = GM','m³/s²',1,20,1,10)],(x,p)=>p.a/(x*x),[2,2.5],{kind:'orbit'});
 add('physics-13','v_c = √(μ/r)','Raggio orbitale','m','Velocità circolare','m/s',[1,20],[A('Parametro μ = GM','m³/s²',20,200,20,100)],(x,p)=>Math.sqrt(p.a/x),[4,5],{kind:'orbit'});
 add('physics-14','Δp = ρ g h','Profondità','m','Pressione relativa','Pa',[0,10],[A('Densità fluido','kg/m³',500,1500,100,1000)],(x,p)=>p.a*9.81*x,[2,19620]);

@@ -156,7 +156,7 @@
         ],
         "intermediate": [
           "Da x=v₀cosθ·t e y=v₀sinθ·t-gt²/2 elimini t. Ottieni y=x tanθ-gx²/(2v₀²cos²θ). Il laboratorio usa g=9,81 m/s² e interrompe la curva dopo il ritorno alla quota del suolo.",
-          "La variabile Distanza orizzontale è espressa in m; Quota in m. Il dominio dello strumento è [0; 40]. La relazione implementata è: y = x tan(θ)-g x²/(2v₀² cos²θ)."
+          "La variabile Distanza orizzontale è espressa in m; Quota è espressa in m. Il dominio dello strumento è [0; 40]. La relazione implementata è: y = x tan(θ)-g x²/(2v₀² cos²θ)."
         ],
         "advanced": [
           "Ricava gittata e altezza massima. Spiega perché l’angolo di massima gittata cambia quando partenza e arrivo hanno quote diverse o quando interviene la resistenza.",
@@ -209,22 +209,22 @@
     },
     {
       "id": "physics-05-calculation",
-      "prompt": "Calcolo: Angolo θ (a)=45 °; Velocità iniziale (b)=20 m/s. Per Distanza orizzontale=10 m, quanto vale Quota?",
+      "prompt": "Quanto vale la grandezza «quota» con angolo θ = 45 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m?",
       "options": [
         {
           "id": "A",
-          "text": "7,5475 m",
-          "feedback": "y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=45 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 7,5475 m. Conserva le unità e arrotonda solo alla fine."
+          "text": "7,55 m",
+          "feedback": "y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 45 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 7,55 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "11,3213 m",
-          "feedback": "Questo valore non soddisfa la relazione. y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=45 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 7,5475 m. Conserva le unità e arrotonda solo alla fine."
+          "text": "11,3 m",
+          "feedback": "Questo valore non soddisfa la relazione. y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 45 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 7,55 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "3,77375 m",
-          "feedback": "Controlla sostituzione, segno e unità. y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=45 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 7,5475 m. Conserva le unità e arrotonda solo alla fine."
+          "text": "3,77 m",
+          "feedback": "Controlla sostituzione, segno e unità. y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 45 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 7,55 m. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",
@@ -240,22 +240,22 @@
     },
     {
       "id": "physics-05-transfer",
-      "prompt": "Trasferimento: Angolo θ (a)=50 °; Velocità iniziale (b)=20 m/s. Per Distanza orizzontale=10 m, quanto vale Quota?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «quota» con angolo θ = 50 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m?",
       "options": [
         {
           "id": "A",
-          "text": "13,4245 m",
-          "feedback": "Questo valore non soddisfa la relazione. y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=50 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 8,94967 m. Conserva le unità e arrotonda solo alla fine."
+          "text": "13,4 m",
+          "feedback": "Questo valore non soddisfa la relazione. y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 50 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 8,95 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "4,47484 m",
-          "feedback": "Controlla sostituzione, segno e unità. y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=50 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 8,94967 m. Conserva le unità e arrotonda solo alla fine."
+          "text": "4,47 m",
+          "feedback": "Controlla sostituzione, segno e unità. y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 50 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 8,95 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "8,94967 m",
-          "feedback": "y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=50 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 8,94967 m. Conserva le unità e arrotonda solo alla fine."
+          "text": "8,95 m",
+          "feedback": "y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 50 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 8,95 m. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",

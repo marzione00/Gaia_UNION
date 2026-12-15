@@ -49,7 +49,7 @@
     },
     {
       "term": "Numero fotoni n",
-      "definition": "Parametro a, unità 1; intervallo [1; 5]."
+      "definition": "Parametro a, adimensionale; intervallo [1; 5]."
     }
   ],
   "steps": [
@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "Usando λ in nanometri ed E in elettronvolt, hc≈1239,842 eV nm. Il parametro n è intero e conta fotoni, non modifica la loro frequenza.",
-          "La variabile Lunghezza d’onda è espressa in nm; Energia n fotoni in eV. Il dominio dello strumento è [200; 1000]. La relazione implementata è: E_tot = n hc/λ; hc ≈ 1239,842 eV nm."
+          "La variabile Lunghezza d’onda è espressa in nm; Energia n fotoni è espressa in eV. Il dominio dello strumento è [200; 1000]. La relazione implementata è: E_tot = n hc/λ; hc ≈ 1239,842 eV nm."
         ],
         "advanced": [
           "Confronta questa relazione con una soglia di transizione atomica. Spiega perché una grande quantità di fotoni a energia insufficiente non equivale automaticamente a un singolo fotone sopra soglia in un processo lineare.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-25-calculation",
-      "prompt": "Calcolo: Numero fotoni n (a)=1 (adimensionale). Per Lunghezza d’onda=500 nm, quanto vale Energia n fotoni?",
+      "prompt": "Quanto vale la grandezza «energia n fotoni» con numero fotoni n = 1 (adimensionale) e lunghezza d’onda = 500 nm?",
       "options": [
         {
           "id": "A",
-          "text": "1,23984 eV",
-          "feedback": "Controlla sostituzione, segno e unità. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=1 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 2,47968 eV. Conserva le unità e arrotonda solo alla fine."
+          "text": "1,24 eV",
+          "feedback": "Controlla sostituzione, segno e unità. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 1 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 2,48 eV. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "2,47968 eV",
-          "feedback": "E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=1 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 2,47968 eV. Conserva le unità e arrotonda solo alla fine."
+          "text": "2,48 eV",
+          "feedback": "E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 1 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 2,48 eV. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "3,71953 eV",
-          "feedback": "Questo valore non soddisfa la relazione. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=1 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 2,47968 eV. Conserva le unità e arrotonda solo alla fine."
+          "text": "3,72 eV",
+          "feedback": "Questo valore non soddisfa la relazione. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 1 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 2,48 eV. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-25-transfer",
-      "prompt": "Trasferimento: Numero fotoni n (a)=2 (adimensionale). Per Lunghezza d’onda=500 nm, quanto vale Energia n fotoni?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «energia n fotoni» con numero fotoni n = 2 (adimensionale) e lunghezza d’onda = 500 nm?",
       "options": [
         {
           "id": "A",
-          "text": "4,95937 eV",
-          "feedback": "E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=2 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 4,95937 eV. Conserva le unità e arrotonda solo alla fine."
+          "text": "4,96 eV",
+          "feedback": "E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 2 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 4,96 eV. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "7,43905 eV",
-          "feedback": "Questo valore non soddisfa la relazione. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=2 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 4,95937 eV. Conserva le unità e arrotonda solo alla fine."
+          "text": "7,44 eV",
+          "feedback": "Questo valore non soddisfa la relazione. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 2 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 4,96 eV. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "2,47968 eV",
-          "feedback": "Controlla sostituzione, segno e unità. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=2 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 4,95937 eV. Conserva le unità e arrotonda solo alla fine."
+          "text": "2,48 eV",
+          "feedback": "Controlla sostituzione, segno e unità. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 2 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 4,96 eV. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",

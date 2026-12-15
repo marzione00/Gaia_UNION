@@ -10,7 +10,7 @@ def documents():
  for l in lessons:
   for s in l['sections']:
    intro=f'<div class="eyebrow">{html.escape(l["title"])} / {html.escape(s.get("sourceSection",""))}</div><h1>{html.escape(s["title"])}</h1><p class="lead">{html.escape(s.get("lead",""))}</p>'
-   source=f'<p class="source">'+(f'Dispensa · sezione {s["sourceSection"]} · pagina stampata {s.get("printedPage","—")}. Cornice narrativa adattata per GAIA; la fonte originale resta disponibile.' if l['id']!='gaia' else 'Dossier originale GAIA. Fonti e assunzioni: docs/SCIENTIFIC_MODEL.md.')+'</p>'
+   source=f'<p class="source">'+(f'Dispensa · sezione {s["sourceSection"]} · pagina stampata {s.get("printedPage","—")}. Cornice narrativa adattata per GAIA; la fonte originale resta disponibile.' if l['id']!='gaia' else 'Dossier originale GAIA. Fonti e assunzioni nella pagina Fonti del sito.')+'</p>'
    out.append({'key':s['id'],'title':s['title'],'html':intro+s['html']+source,'moduleId':l['id'],'type':'lesson'})
  q=json.loads((root/'content/quizzes/math-c08.json').read_text())
  for v in q['questions']:

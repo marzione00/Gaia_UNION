@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "Con componenti perpendicolari v_x e v_y, il teorema di Pitagora dà |v|=√(v_x²+v_y²). Le componenti possono essere negative; i quadrati assicurano un modulo non negativo.",
-          "La variabile Componente v_x è espressa in m/s; Modulo velocità in m/s. Il dominio dello strumento è [0; 10]. La relazione implementata è: |v| = √(v_x²+v_y²)."
+          "La variabile Componente v_x è espressa in m/s; Modulo velocità è espressa in m/s. Il dominio dello strumento è [0; 10]. La relazione implementata è: |v| = √(v_x²+v_y²)."
         ],
         "advanced": [
           "Ruota gli assi di 90° e verifica che il modulo resti uguale. Confronta poi due velocità relative usando la composizione galileiana, dichiarando i riferimenti.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-02-calculation",
-      "prompt": "Calcolo: Componente v_y (a)=3 m/s. Per Componente v_x=4 m/s, quanto vale Modulo velocità?",
+      "prompt": "Quanto vale la grandezza «modulo velocità» con componente v_y = 3 m/s e componente v_x = 4 m/s?",
       "options": [
         {
           "id": "A",
           "text": "5 m/s",
-          "feedback": "|v| = √(v_x²+v_y²). Con Componente v_y (a)=3 m/s e Componente v_x=4 m/s, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "|v| = √(v_x²+v_y²). Con componente v_y = 3 m/s e componente v_x = 4 m/s il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "7,5 m/s",
-          "feedback": "Questo valore non soddisfa la relazione. |v| = √(v_x²+v_y²). Con Componente v_y (a)=3 m/s e Componente v_x=4 m/s, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. |v| = √(v_x²+v_y²). Con componente v_y = 3 m/s e componente v_x = 4 m/s il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "2,5 m/s",
-          "feedback": "Controlla sostituzione, segno e unità. |v| = √(v_x²+v_y²). Con Componente v_y (a)=3 m/s e Componente v_x=4 m/s, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. |v| = √(v_x²+v_y²). Con componente v_y = 3 m/s e componente v_x = 4 m/s il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-02-transfer",
-      "prompt": "Trasferimento: Componente v_y (a)=4 m/s. Per Componente v_x=4 m/s, quanto vale Modulo velocità?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «modulo velocità» con componente v_y = 4 m/s e componente v_x = 4 m/s?",
       "options": [
         {
           "id": "A",
-          "text": "8,48528 m/s",
-          "feedback": "Questo valore non soddisfa la relazione. |v| = √(v_x²+v_y²). Con Componente v_y (a)=4 m/s e Componente v_x=4 m/s, il risultato è 5,65685 m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "8,49 m/s",
+          "feedback": "Questo valore non soddisfa la relazione. |v| = √(v_x²+v_y²). Con componente v_y = 4 m/s e componente v_x = 4 m/s il risultato è 5,66 m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "2,82843 m/s",
-          "feedback": "Controlla sostituzione, segno e unità. |v| = √(v_x²+v_y²). Con Componente v_y (a)=4 m/s e Componente v_x=4 m/s, il risultato è 5,65685 m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "2,83 m/s",
+          "feedback": "Controlla sostituzione, segno e unità. |v| = √(v_x²+v_y²). Con componente v_y = 4 m/s e componente v_x = 4 m/s il risultato è 5,66 m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "5,65685 m/s",
-          "feedback": "|v| = √(v_x²+v_y²). Con Componente v_y (a)=4 m/s e Componente v_x=4 m/s, il risultato è 5,65685 m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "5,66 m/s",
+          "feedback": "|v| = √(v_x²+v_y²). Con componente v_y = 4 m/s e componente v_x = 4 m/s il risultato è 5,66 m/s. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",

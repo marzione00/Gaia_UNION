@@ -49,7 +49,7 @@
     },
     {
       "term": "Accelerazione",
-      "definition": "Parametro a, unità m/s²; intervallo [-2; 3]."
+      "definition": "Parametro a, unità m/s²; intervallo [−2; 3]."
     },
     {
       "term": "Velocità iniziale",
@@ -156,7 +156,7 @@
         ],
         "intermediate": [
           "L’area sotto il grafico velocità-tempo è un rettangolo v₀t più un triangolo at²/2. La derivata dello spostamento restituisce v₀+at e una seconda derivata restituisce a.",
-          "La variabile Tempo è espressa in s; Spostamento in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: s(t) = bt+at²/2."
+          "La variabile Tempo è espressa in s; Spostamento è espressa in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: s(t) = bt+at²/2."
         ],
         "advanced": [
           "Ricava la relazione v²-v₀²=2aΔs eliminando il tempo. Verifica le dimensioni di ogni termine e confronta frenata e accelerazione.",
@@ -209,22 +209,22 @@
     },
     {
       "id": "physics-04-calculation",
-      "prompt": "Calcolo: Accelerazione (a)=1 m/s²; Velocità iniziale (b)=0 m/s. Per Tempo=2 s, quanto vale Spostamento?",
+      "prompt": "Quanto vale la grandezza «spostamento» con accelerazione = 1 m/s², velocità iniziale = 0 m/s e tempo = 2 s?",
       "options": [
         {
           "id": "A",
           "text": "1 m",
-          "feedback": "Controlla sostituzione, segno e unità. s(t) = bt+at²/2. Con Accelerazione (a)=1 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. s(t) = bt+at²/2. Con accelerazione = 1 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "2 m",
-          "feedback": "s(t) = bt+at²/2. Con Accelerazione (a)=1 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "s(t) = bt+at²/2. Con accelerazione = 1 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "3 m",
-          "feedback": "Questo valore non soddisfa la relazione. s(t) = bt+at²/2. Con Accelerazione (a)=1 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. s(t) = bt+at²/2. Con accelerazione = 1 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",
@@ -240,22 +240,22 @@
     },
     {
       "id": "physics-04-transfer",
-      "prompt": "Trasferimento: Accelerazione (a)=1,5 m/s²; Velocità iniziale (b)=0 m/s. Per Tempo=2 s, quanto vale Spostamento?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «spostamento» con accelerazione = 1,5 m/s², velocità iniziale = 0 m/s e tempo = 2 s?",
       "options": [
         {
           "id": "A",
           "text": "3 m",
-          "feedback": "s(t) = bt+at²/2. Con Accelerazione (a)=1,5 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "s(t) = bt+at²/2. Con accelerazione = 1,5 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "4,5 m",
-          "feedback": "Questo valore non soddisfa la relazione. s(t) = bt+at²/2. Con Accelerazione (a)=1,5 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. s(t) = bt+at²/2. Con accelerazione = 1,5 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "1,5 m",
-          "feedback": "Controlla sostituzione, segno e unità. s(t) = bt+at²/2. Con Accelerazione (a)=1,5 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. s(t) = bt+at²/2. Con accelerazione = 1,5 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",

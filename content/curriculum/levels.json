@@ -956,7 +956,7 @@
       "Esempio svolto: la trave su due appoggi. Una trave di 10 kg lunga 3 m poggia su due supporti alle estremità A e B, e porta un carico di 30 kg a 1 m da A. Con i momenti rispetto ad A, il peso della trave agisce a 1,5 m e il carico a 1 m: R_B · 3 = 98,1 · 1,5 + 294,3 · 1, quindi R_B ≈ 147 N. Dall’equilibrio delle forze, R_A = 392,4 − 147,2 ≈ 245 N. Un controllo con i momenti rispetto a B dà lo stesso valore.",
       "Esempio svolto: l’avambraccio. Il bicipite si attacca all’avambraccio a circa 4 cm dal gomito, e la mano regge un peso di 5 kg a circa 35 cm. Con l’avambraccio orizzontale, l’equilibrio dei momenti rispetto al gomito richiede una forza muscolare di circa 49 · 35/4 ≈ 430 N, quasi nove volte il peso. La leva di terzo genere perde in forza e guadagna in velocità della mano.",
       "Esempio svolto: la porta. Per aprire una porta serve un momento di 5 N m. Spingendo sulla maniglia, a 0,8 m dai cardini, basta una forza di circa 6 N; spingendo a 10 cm dai cardini ne servono 50.",
-      "Il modello del laboratorio calcola τ = r F sin θ per un angolo da 0 a π rad, con la forza fra 1 e 20 N e il braccio fra 0,5 e 4 m a passi di 0,5.",
+      "Il modello del laboratorio calcola τ = r F sin θ per un angolo da 0 a π rad, con la forza fra 1 e 20 N e la distanza r dall’asse fra 0,5 e 4 m a passi di 0,5.",
       "Prova tu: nella trave su due appoggi, dove dovrebbe stare il carico di 30 kg perché i due supporti sostengano la stessa forza?"
      ],
      "advanced": [
@@ -968,18 +968,18 @@
     },
     "2": {
      "base": [
-      "Il grafico mostra il momento τ = r F sin θ al variare dell’angolo θ fra la forza e la chiave, da 0 a π radianti, cioè da 0° a 180°. Nella scheda «Regola» scegli la forza F, da 1 a 20 N, e il braccio r, da 0,5 a 4 m.",
-      "Protocollo. La previsione riguarda il passaggio da θ = π/4, cioè 45°, a θ = π/2, cioè 90°. Con F = 10 N e r = 2 m scegli nella scheda «A / B» una previsione fra «Cresce», «Diminuisce», «Uguale» e «Non definito» e premi «Salva A». Poi porta la forza a 20 N e il braccio a 1 m, rifai la previsione e premi «Salva B». Il programma confronta ogni previsione con i valori calcolati.",
+      "Il grafico mostra il momento τ = r F sin θ al variare dell’angolo θ fra la forza e la chiave, da 0 a π radianti, cioè da 0° a 180°. Nella scheda «Regola» scegli la forza F, da 1 a 20 N, e la distanza r dall’asse, da 0,5 a 4 m.",
+      "Protocollo. La previsione riguarda il passaggio da θ = π/4, cioè 45°, a θ = π/2, cioè 90°. Con F = 10 N e r = 2 m scegli nella scheda «A / B» una previsione fra «Cresce», «Diminuisce», «Uguale» e «Non definito» e premi «Salva A». Poi porta la forza a 20 N e la distanza r a 1 m, rifai la previsione e premi «Salva B». Il programma confronta ogni previsione con i valori calcolati.",
       "Prima di salvare B, confronta il prodotto r F nelle due configurazioni."
      ],
      "intermediate": [
-      "Il programma calcola il momento τ = r F sin θ per un angolo fra 0 e π rad; nella scheda «Regola» la forza si regola a passi di 1 N e il braccio a passi di 0,5 m.",
+      "Il programma calcola il momento τ = r F sin θ per un angolo fra 0 e π rad; nella scheda «Regola» la forza si regola a passi di 1 N e la distanza r a passi di 0,5 m.",
       "Protocollo. Configurazione A: F = 10 N, r = 2 m, confronto fra θ = π/4 e θ = π/2, previsione nella scheda «A / B» e «Salva A». Configurazione B: F = 20 N, r = 1 m, nuova previsione e «Salva B». Le previsioni possibili sono «Cresce», «Diminuisce», «Uguale» e «Non definito».",
-      "Che cosa osservare. In A il momento passa da circa 14,1 N m a 20 N m. In B i valori sono identici, perché il prodotto r F vale 20 N m in entrambe le configurazioni: una forza doppia con braccio dimezzato fa girare la chiave esattamente come prima."
+      "Che cosa osservare. In A il momento passa da circa 14,1 N m a 20 N m. In B i valori sono identici, perché il prodotto r F vale 20 N m in entrambe le configurazioni: una forza doppia a distanza dimezzata fa girare la chiave esattamente come prima."
      ],
      "advanced": [
       "Il laboratorio rappresenta τ(θ) = r F sin θ su θ fra 0 e π. La derivata, r F cos θ, è positiva fino a π/2 e negativa dopo: il momento cresce fino al massimo r F, raggiunto con la forza perpendicolare, e poi diminuisce in modo simmetrico.",
-      "Protocollo. Con F = 10 N e r = 2 m scegli nella scheda «A / B», fra «Cresce», «Diminuisce», «Uguale» e «Non definito», la previsione per il passaggio da θ = π/4 a θ = π/2 e premi «Salva A»; poi porta la forza a 20 N e il braccio a 1 m e, dopo la nuova previsione, premi «Salva B». Il programma confronta le previsioni con i valori calcolati.",
+      "Protocollo. Con F = 10 N e r = 2 m scegli nella scheda «A / B», fra «Cresce», «Diminuisce», «Uguale» e «Non definito», la previsione per il passaggio da θ = π/4 a θ = π/2 e premi «Salva A»; poi porta la forza a 20 N e la distanza r a 1 m e, dopo la nuova previsione, premi «Salva B». Il programma confronta le previsioni con i valori calcolati.",
       "Il confronto fra A e B mostra che il modello dipende da r e F soltanto attraverso il loro prodotto. Il rapporto τ(π/2)/τ(π/4) = 1/sin 45° = √2 ≈ 1,41 vale per qualunque coppia di parametri; fra π/2 e 3π/4 la previsione corretta sarebbe invece «Diminuisce»."
      ]
     },

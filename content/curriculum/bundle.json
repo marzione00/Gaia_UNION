@@ -3635,7 +3635,7 @@
             "base": [
               "Un’antenna parabolica della stazione deve concentrare in un solo punto il segnale che arriva da lontano. Il suo profilo è una parabola, e per costruirla bisogna sapere come i numeri della formula ne cambiano la forma: dove sta il vertice, quanto è aperta, se è rivolta in alto o in basso. La formula è una regola che a ogni posizione x lungo il diametro associa un’altezza y, cioè una funzione.",
               "Una funzione associa a ogni numero di ingresso un solo numero di uscita. Si scrive y = f(x), dove x è la variabile indipendente e y la variabile dipendente. Per l’antenna, per esempio, f(x) = 0,5(x − 1)² dà l’altezza del profilo nella posizione x: in x = 1 l’altezza è 0, il punto più basso, e in x = 3 è 0,5 · 4 = 2. Il grafico della funzione è il disegno di tutte le coppie (x; f(x)) nel piano.",
-              "La parola funzione comparve nel 1692, in un articolo attribuito a Gottfried Wilhelm Leibniz, con un significato geometrico legato alle tangenti delle curve. Il significato moderno arrivò più tardi: nel 1749 Leonhard Euler definì una funzione come una quantità che dipende da un’altra, e nel 1837 Peter Gustav Lejeune Dirichlet come una corrispondenza qualsiasi che assegna a ogni valore ammesso un solo valore."
+              "La parola funzione comparve nel 1692, in un articolo attribuito a Gottfried Wilhelm Leibniz, con un significato geometrico legato alle tangenti delle curve. Il significato moderno arrivò più tardi: Leonhard Euler definì una funzione come un’espressione analitica nel 1748 e come una quantità che dipende da un’altra nel 1755; nel 1837 Peter Gustav Lejeune Dirichlet la definì come una corrispondenza qualsiasi che assegna a ogni valore ammesso un solo valore."
             ],
             "intermediate": [
               "Una funzione f associa a ogni x del dominio un solo valore y = f(x). Il dominio è l’insieme degli x ammessi, l’immagine l’insieme dei valori effettivamente ottenuti. Il grafico è l’insieme dei punti (x; f(x)) del piano, e una retta verticale lo incontra al massimo una volta, perché a ogni x corrisponde un solo y. Una circonferenza, per esempio, è priva di questa proprietà, ed è il grafico di una relazione più generale.",
@@ -5797,7 +5797,7 @@
                   },
                   {
                     "text": "9 m²",
-                    "feedback": "25 è r²: per l’area manca il fattore π."
+                    "feedback": "9 è r²: per l’area manca il fattore π."
                   }
                 ],
                 "correct": 0,
@@ -6325,7 +6325,7 @@
               "Esempio svolto: la velocità della bisezione. Ogni passo guadagna una cifra binaria; per guadagnare una cifra decimale servono in media circa 3,3 passi, perché 2³ = 8 e 2⁴ = 16 stanno a cavallo di 10. Per sei cifre decimali servono quindi una ventina di passi, come confermato dal calcolo con 2²⁰.",
               "Esempio svolto: la ricerca binaria. In un elenco ordinato di un milione di nomi si confronta il nome cercato con quello centrale, si tiene la metà giusta e si ripete. Bastano al massimo 20 confronti, perché 2²⁰ supera un milione: è la bisezione applicata a un elenco. In informatica si chiama ricerca binaria. Anche i vocabolari si consultano così.",
               "Prova tu: in un elenco ordinato di mille parole, quanti confronti servono al massimo con la ricerca binaria?",
-              "Esempio svolto: l’ordine di grandezza. Per un intervallo iniziale ampio 100 e un errore di un centesimo servono 2ⁿ⁺¹ ≥ 10 000, cioè n + 1 = 14 passi, perché 2¹⁴ = 16 384. Ogni fattore dieci di precisione in più costa circa 3,3 passi."
+              "Esempio svolto: l’ordine di grandezza. Per un intervallo iniziale ampio 100 e un errore di un centesimo servono 2ⁿ⁺¹ ≥ 10 000, cioè n + 1 = 14, quindi 13 passi, perché 2¹⁴ = 16 384. Ogni fattore dieci di precisione in più costa circa 3,3 passi."
             ],
             "advanced": [
               "Il metodo di Newton, che l’unità «Radici, campi e nuovi sistemi numerici» presenta per le radici quadrate, raddoppia circa le cifre corrette a ogni passo vicino a una soluzione semplice, a patto di partire abbastanza vicino. La bisezione è più lenta e molto più sicura: converge sempre, purché le ipotesi siano soddisfatte. Molti programmi moderni combinano i due metodi, usando la bisezione finché la stima di Newton esce dall’intervallo garantito.",
@@ -12369,7 +12369,7 @@
       "glossary": [
         {
           "term": "Ripetizioni n",
-          "definition": "Variabile indipendente, unità 1; intervallo [1; 100]."
+          "definition": "Variabile indipendente, adimensionale; intervallo [1; 100]."
         },
         {
           "term": "Errore standard",
@@ -12480,7 +12480,7 @@
             ],
             "intermediate": [
               "Se ogni lettura ha deviazione standard σ, la varianza della media di n letture indipendenti è σ²/n. La deviazione standard della media è quindi σ/√n. Il divisore è la radice del numero di prove, non il numero stesso.",
-              "La variabile Ripetizioni n è espressa in 1; Errore standard in mm. Il dominio dello strumento è [1; 100], con soli valori interi. La relazione implementata è: σ_media = a / √n."
+              "La variabile Ripetizioni n è adimensionale; Errore standard è espressa in mm. Il dominio dello strumento è [1; 100], con soli valori interi. La relazione implementata è: σ_media = a / √n."
             ],
             "advanced": [
               "Progetta un controllo con un riferimento noto per cercare un bias. Confronta l’errore standard con la deviazione delle singole letture e spiega quale descrive la variabilità di una nuova osservazione.",
@@ -12533,22 +12533,22 @@
         },
         {
           "id": "physics-01-calculation",
-          "prompt": "Calcolo: Deviazione σ (a)=2 mm. Per Ripetizioni n=4 (adimensionale), quanto vale Errore standard?",
+          "prompt": "Quanto vale la grandezza «errore standard» con deviazione σ = 2 mm e ripetizioni n = 4 (adimensionale)?",
           "options": [
             {
               "id": "A",
               "text": "0 mm",
-              "feedback": "Controlla sostituzione, segno e unità. σ_media = a / √n. Con Deviazione σ (a)=2 mm e Ripetizioni n=4 (adimensionale), il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. σ_media = a / √n. Con deviazione σ = 2 mm e ripetizioni n = 4 (adimensionale) il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "1 mm",
-              "feedback": "σ_media = a / √n. Con Deviazione σ (a)=2 mm e Ripetizioni n=4 (adimensionale), il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "σ_media = a / √n. Con deviazione σ = 2 mm e ripetizioni n = 4 (adimensionale) il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "2 mm",
-              "feedback": "Questo valore non soddisfa la relazione. σ_media = a / √n. Con Deviazione σ (a)=2 mm e Ripetizioni n=4 (adimensionale), il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. σ_media = a / √n. Con deviazione σ = 2 mm e ripetizioni n = 4 (adimensionale) il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -12563,22 +12563,22 @@
         },
         {
           "id": "physics-01-transfer",
-          "prompt": "Trasferimento: Deviazione σ (a)=2,5 mm. Per Ripetizioni n=4 (adimensionale), quanto vale Errore standard?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «errore standard» con deviazione σ = 2,5 mm e ripetizioni n = 4 (adimensionale)?",
           "options": [
             {
               "id": "A",
               "text": "1,25 mm",
-              "feedback": "σ_media = a / √n. Con Deviazione σ (a)=2,5 mm e Ripetizioni n=4 (adimensionale), il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "σ_media = a / √n. Con deviazione σ = 2,5 mm e ripetizioni n = 4 (adimensionale) il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "2,25 mm",
-              "feedback": "Questo valore non soddisfa la relazione. σ_media = a / √n. Con Deviazione σ (a)=2,5 mm e Ripetizioni n=4 (adimensionale), il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. σ_media = a / √n. Con deviazione σ = 2,5 mm e ripetizioni n = 4 (adimensionale) il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "0,25 mm",
-              "feedback": "Controlla sostituzione, segno e unità. σ_media = a / √n. Con Deviazione σ (a)=2,5 mm e Ripetizioni n=4 (adimensionale), il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. σ_media = a / √n. Con deviazione σ = 2,5 mm e ripetizioni n = 4 (adimensionale) il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -12768,7 +12768,7 @@
             ],
             "intermediate": [
               "Con componenti perpendicolari v_x e v_y, il teorema di Pitagora dà |v|=√(v_x²+v_y²). Le componenti possono essere negative; i quadrati assicurano un modulo non negativo.",
-              "La variabile Componente v_x è espressa in m/s; Modulo velocità in m/s. Il dominio dello strumento è [0; 10]. La relazione implementata è: |v| = √(v_x²+v_y²)."
+              "La variabile Componente v_x è espressa in m/s; Modulo velocità è espressa in m/s. Il dominio dello strumento è [0; 10]. La relazione implementata è: |v| = √(v_x²+v_y²)."
             ],
             "advanced": [
               "Ruota gli assi di 90° e verifica che il modulo resti uguale. Confronta poi due velocità relative usando la composizione galileiana, dichiarando i riferimenti.",
@@ -12821,22 +12821,22 @@
         },
         {
           "id": "physics-02-calculation",
-          "prompt": "Calcolo: Componente v_y (a)=3 m/s. Per Componente v_x=4 m/s, quanto vale Modulo velocità?",
+          "prompt": "Quanto vale la grandezza «modulo velocità» con componente v_y = 3 m/s e componente v_x = 4 m/s?",
           "options": [
             {
               "id": "A",
               "text": "5 m/s",
-              "feedback": "|v| = √(v_x²+v_y²). Con Componente v_y (a)=3 m/s e Componente v_x=4 m/s, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "|v| = √(v_x²+v_y²). Con componente v_y = 3 m/s e componente v_x = 4 m/s il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "7,5 m/s",
-              "feedback": "Questo valore non soddisfa la relazione. |v| = √(v_x²+v_y²). Con Componente v_y (a)=3 m/s e Componente v_x=4 m/s, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. |v| = √(v_x²+v_y²). Con componente v_y = 3 m/s e componente v_x = 4 m/s il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "2,5 m/s",
-              "feedback": "Controlla sostituzione, segno e unità. |v| = √(v_x²+v_y²). Con Componente v_y (a)=3 m/s e Componente v_x=4 m/s, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. |v| = √(v_x²+v_y²). Con componente v_y = 3 m/s e componente v_x = 4 m/s il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -12851,22 +12851,22 @@
         },
         {
           "id": "physics-02-transfer",
-          "prompt": "Trasferimento: Componente v_y (a)=4 m/s. Per Componente v_x=4 m/s, quanto vale Modulo velocità?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «modulo velocità» con componente v_y = 4 m/s e componente v_x = 4 m/s?",
           "options": [
             {
               "id": "A",
-              "text": "8,48528 m/s",
-              "feedback": "Questo valore non soddisfa la relazione. |v| = √(v_x²+v_y²). Con Componente v_y (a)=4 m/s e Componente v_x=4 m/s, il risultato è 5,65685 m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "8,49 m/s",
+              "feedback": "Questo valore non soddisfa la relazione. |v| = √(v_x²+v_y²). Con componente v_y = 4 m/s e componente v_x = 4 m/s il risultato è 5,66 m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "2,82843 m/s",
-              "feedback": "Controlla sostituzione, segno e unità. |v| = √(v_x²+v_y²). Con Componente v_y (a)=4 m/s e Componente v_x=4 m/s, il risultato è 5,65685 m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "2,83 m/s",
+              "feedback": "Controlla sostituzione, segno e unità. |v| = √(v_x²+v_y²). Con componente v_y = 4 m/s e componente v_x = 4 m/s il risultato è 5,66 m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "5,65685 m/s",
-              "feedback": "|v| = √(v_x²+v_y²). Con Componente v_y (a)=4 m/s e Componente v_x=4 m/s, il risultato è 5,65685 m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "5,66 m/s",
+              "feedback": "|v| = √(v_x²+v_y²). Con componente v_y = 4 m/s e componente v_x = 4 m/s il risultato è 5,66 m/s. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -12954,11 +12954,11 @@
         },
         {
           "term": "Velocità",
-          "definition": "Parametro a, unità m/s; intervallo [-3; 5]."
+          "definition": "Parametro a, unità m/s; intervallo [−3; 5]."
         },
         {
           "term": "Posizione iniziale",
-          "definition": "Parametro b, unità m; intervallo [-5; 5]."
+          "definition": "Parametro b, unità m; intervallo [−5; 5]."
         }
       ],
       "steps": [
@@ -13060,7 +13060,7 @@
             ],
             "intermediate": [
               "Lo spostamento in un intervallo Δt è vΔt. Se v è negativo, la posizione diminuisce rispetto all’asse scelto: ciò non significa che il tempo scorra all’indietro. Per ricavare l’istante di passaggio risolvi t=(s-s₀)/v quando v≠0.",
-              "La variabile Tempo è espressa in s; Posizione in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: s(t) = at+b."
+              "La variabile Tempo è espressa in s; Posizione è espressa in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: s(t) = at+b."
             ],
             "advanced": [
               "Calcola il tempo di incontro fra due navette con velocità e posizioni iniziali diverse. Tratta separatamente il caso di velocità uguali.",
@@ -13113,22 +13113,22 @@
         },
         {
           "id": "physics-03-calculation",
-          "prompt": "Calcolo: Velocità (a)=2 m/s; Posizione iniziale (b)=1 m. Per Tempo=3 s, quanto vale Posizione?",
+          "prompt": "Quanto vale la grandezza «posizione» con velocità = 2 m/s, posizione iniziale = 1 m e tempo = 3 s?",
           "options": [
             {
               "id": "A",
               "text": "10,5 m",
-              "feedback": "Questo valore non soddisfa la relazione. s(t) = at+b. Con Velocità (a)=2 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. s(t) = at+b. Con velocità = 2 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "3,5 m",
-              "feedback": "Controlla sostituzione, segno e unità. s(t) = at+b. Con Velocità (a)=2 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. s(t) = at+b. Con velocità = 2 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "7 m",
-              "feedback": "s(t) = at+b. Con Velocità (a)=2 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "s(t) = at+b. Con velocità = 2 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 7 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -13144,22 +13144,22 @@
         },
         {
           "id": "physics-03-transfer",
-          "prompt": "Trasferimento: Velocità (a)=2,5 m/s; Posizione iniziale (b)=1 m. Per Tempo=3 s, quanto vale Posizione?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «posizione» con velocità = 2,5 m/s, posizione iniziale = 1 m e tempo = 3 s?",
           "options": [
             {
               "id": "A",
               "text": "4,25 m",
-              "feedback": "Controlla sostituzione, segno e unità. s(t) = at+b. Con Velocità (a)=2,5 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. s(t) = at+b. Con velocità = 2,5 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "8,5 m",
-              "feedback": "s(t) = at+b. Con Velocità (a)=2,5 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "s(t) = at+b. Con velocità = 2,5 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "12,75 m",
-              "feedback": "Questo valore non soddisfa la relazione. s(t) = at+b. Con Velocità (a)=2,5 m/s; Posizione iniziale (b)=1 m e Tempo=3 s, il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
+              "text": "12,8 m",
+              "feedback": "Questo valore non soddisfa la relazione. s(t) = at+b. Con velocità = 2,5 m/s, posizione iniziale = 1 m e tempo = 3 s il risultato è 8,5 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -13248,7 +13248,7 @@
         },
         {
           "term": "Accelerazione",
-          "definition": "Parametro a, unità m/s²; intervallo [-2; 3]."
+          "definition": "Parametro a, unità m/s²; intervallo [−2; 3]."
         },
         {
           "term": "Velocità iniziale",
@@ -13355,7 +13355,7 @@
             ],
             "intermediate": [
               "L’area sotto il grafico velocità-tempo è un rettangolo v₀t più un triangolo at²/2. La derivata dello spostamento restituisce v₀+at e una seconda derivata restituisce a.",
-              "La variabile Tempo è espressa in s; Spostamento in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: s(t) = bt+at²/2."
+              "La variabile Tempo è espressa in s; Spostamento è espressa in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: s(t) = bt+at²/2."
             ],
             "advanced": [
               "Ricava la relazione v²-v₀²=2aΔs eliminando il tempo. Verifica le dimensioni di ogni termine e confronta frenata e accelerazione.",
@@ -13408,22 +13408,22 @@
         },
         {
           "id": "physics-04-calculation",
-          "prompt": "Calcolo: Accelerazione (a)=1 m/s²; Velocità iniziale (b)=0 m/s. Per Tempo=2 s, quanto vale Spostamento?",
+          "prompt": "Quanto vale la grandezza «spostamento» con accelerazione = 1 m/s², velocità iniziale = 0 m/s e tempo = 2 s?",
           "options": [
             {
               "id": "A",
               "text": "1 m",
-              "feedback": "Controlla sostituzione, segno e unità. s(t) = bt+at²/2. Con Accelerazione (a)=1 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. s(t) = bt+at²/2. Con accelerazione = 1 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "2 m",
-              "feedback": "s(t) = bt+at²/2. Con Accelerazione (a)=1 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "s(t) = bt+at²/2. Con accelerazione = 1 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "3 m",
-              "feedback": "Questo valore non soddisfa la relazione. s(t) = bt+at²/2. Con Accelerazione (a)=1 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. s(t) = bt+at²/2. Con accelerazione = 1 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 2 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -13439,22 +13439,22 @@
         },
         {
           "id": "physics-04-transfer",
-          "prompt": "Trasferimento: Accelerazione (a)=1,5 m/s²; Velocità iniziale (b)=0 m/s. Per Tempo=2 s, quanto vale Spostamento?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «spostamento» con accelerazione = 1,5 m/s², velocità iniziale = 0 m/s e tempo = 2 s?",
           "options": [
             {
               "id": "A",
               "text": "3 m",
-              "feedback": "s(t) = bt+at²/2. Con Accelerazione (a)=1,5 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "s(t) = bt+at²/2. Con accelerazione = 1,5 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "4,5 m",
-              "feedback": "Questo valore non soddisfa la relazione. s(t) = bt+at²/2. Con Accelerazione (a)=1,5 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. s(t) = bt+at²/2. Con accelerazione = 1,5 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "1,5 m",
-              "feedback": "Controlla sostituzione, segno e unità. s(t) = bt+at²/2. Con Accelerazione (a)=1,5 m/s²; Velocità iniziale (b)=0 m/s e Tempo=2 s, il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. s(t) = bt+at²/2. Con accelerazione = 1,5 m/s², velocità iniziale = 0 m/s e tempo = 2 s il risultato è 3 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -13650,7 +13650,7 @@
             ],
             "intermediate": [
               "Da x=v₀cosθ·t e y=v₀sinθ·t-gt²/2 elimini t. Ottieni y=x tanθ-gx²/(2v₀²cos²θ). Il laboratorio usa g=9,81 m/s² e interrompe la curva dopo il ritorno alla quota del suolo.",
-              "La variabile Distanza orizzontale è espressa in m; Quota in m. Il dominio dello strumento è [0; 40]. La relazione implementata è: y = x tan(θ)-g x²/(2v₀² cos²θ)."
+              "La variabile Distanza orizzontale è espressa in m; Quota è espressa in m. Il dominio dello strumento è [0; 40]. La relazione implementata è: y = x tan(θ)-g x²/(2v₀² cos²θ)."
             ],
             "advanced": [
               "Ricava gittata e altezza massima. Spiega perché l’angolo di massima gittata cambia quando partenza e arrivo hanno quote diverse o quando interviene la resistenza.",
@@ -13703,22 +13703,22 @@
         },
         {
           "id": "physics-05-calculation",
-          "prompt": "Calcolo: Angolo θ (a)=45 °; Velocità iniziale (b)=20 m/s. Per Distanza orizzontale=10 m, quanto vale Quota?",
+          "prompt": "Quanto vale la grandezza «quota» con angolo θ = 45 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m?",
           "options": [
             {
               "id": "A",
-              "text": "7,5475 m",
-              "feedback": "y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=45 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 7,5475 m. Conserva le unità e arrotonda solo alla fine."
+              "text": "7,55 m",
+              "feedback": "y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 45 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 7,55 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "11,3213 m",
-              "feedback": "Questo valore non soddisfa la relazione. y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=45 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 7,5475 m. Conserva le unità e arrotonda solo alla fine."
+              "text": "11,3 m",
+              "feedback": "Questo valore non soddisfa la relazione. y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 45 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 7,55 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "3,77375 m",
-              "feedback": "Controlla sostituzione, segno e unità. y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=45 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 7,5475 m. Conserva le unità e arrotonda solo alla fine."
+              "text": "3,77 m",
+              "feedback": "Controlla sostituzione, segno e unità. y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 45 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 7,55 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -13734,22 +13734,22 @@
         },
         {
           "id": "physics-05-transfer",
-          "prompt": "Trasferimento: Angolo θ (a)=50 °; Velocità iniziale (b)=20 m/s. Per Distanza orizzontale=10 m, quanto vale Quota?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «quota» con angolo θ = 50 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m?",
           "options": [
             {
               "id": "A",
-              "text": "13,4245 m",
-              "feedback": "Questo valore non soddisfa la relazione. y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=50 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 8,94967 m. Conserva le unità e arrotonda solo alla fine."
+              "text": "13,4 m",
+              "feedback": "Questo valore non soddisfa la relazione. y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 50 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 8,95 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "4,47484 m",
-              "feedback": "Controlla sostituzione, segno e unità. y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=50 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 8,94967 m. Conserva le unità e arrotonda solo alla fine."
+              "text": "4,47 m",
+              "feedback": "Controlla sostituzione, segno e unità. y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 50 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 8,95 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "8,94967 m",
-              "feedback": "y = x tan(θ)-g x²/(2v₀² cos²θ). Con Angolo θ (a)=50 °; Velocità iniziale (b)=20 m/s e Distanza orizzontale=10 m, il risultato è 8,94967 m. Conserva le unità e arrotonda solo alla fine."
+              "text": "8,95 m",
+              "feedback": "y = x tan(θ)-g x²/(2v₀² cos²θ). Con angolo θ = 50 °, velocità iniziale = 20 m/s e distanza orizzontale = 10 m il risultato è 8,95 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -13940,7 +13940,7 @@
             ],
             "intermediate": [
               "Il modello usa a=F/m. A massa fissata l’accelerazione è proporzionale alla forza; a forza fissata è inversamente proporzionale alla massa. Il rapporto N/kg equivale a m/s².",
-              "La variabile Forza risultante è espressa in N; Accelerazione in m/s². Il dominio dello strumento è [0; 20]. La relazione implementata è: a = F/m."
+              "La variabile Forza risultante è espressa in N; Accelerazione è espressa in m/s². Il dominio dello strumento è [0; 20]. La relazione implementata è: a = F/m."
             ],
             "advanced": [
               "Disegna un diagramma delle forze prima di inserire la risultante. Confronta una situazione in cui forze grandi si compensano con una in cui una sola forza è piccola ma non bilanciata.",
@@ -13993,22 +13993,22 @@
         },
         {
           "id": "physics-06-calculation",
-          "prompt": "Calcolo: Massa (a)=2 kg. Per Forza risultante=10 N, quanto vale Accelerazione?",
+          "prompt": "Quanto vale la grandezza «accelerazione» con massa = 2 kg e forza risultante = 10 N?",
           "options": [
             {
               "id": "A",
               "text": "7,5 m/s²",
-              "feedback": "Questo valore non soddisfa la relazione. a = F/m. Con Massa (a)=2 kg e Forza risultante=10 N, il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. a = F/m. Con massa = 2 kg e forza risultante = 10 N il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "2,5 m/s²",
-              "feedback": "Controlla sostituzione, segno e unità. a = F/m. Con Massa (a)=2 kg e Forza risultante=10 N, il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. a = F/m. Con massa = 2 kg e forza risultante = 10 N il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "5 m/s²",
-              "feedback": "a = F/m. Con Massa (a)=2 kg e Forza risultante=10 N, il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "a = F/m. Con massa = 2 kg e forza risultante = 10 N il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -14023,22 +14023,22 @@
         },
         {
           "id": "physics-06-transfer",
-          "prompt": "Trasferimento: Massa (a)=3 kg. Per Forza risultante=10 N, quanto vale Accelerazione?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «accelerazione» con massa = 3 kg e forza risultante = 10 N?",
           "options": [
             {
               "id": "A",
-              "text": "1,66667 m/s²",
-              "feedback": "Controlla sostituzione, segno e unità. a = F/m. Con Massa (a)=3 kg e Forza risultante=10 N, il risultato è 3,33333 m/s². Conserva le unità e arrotonda solo alla fine."
+              "text": "1,67 m/s²",
+              "feedback": "Controlla sostituzione, segno e unità. a = F/m. Con massa = 3 kg e forza risultante = 10 N il risultato è 3,33 m/s². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "3,33333 m/s²",
-              "feedback": "a = F/m. Con Massa (a)=3 kg e Forza risultante=10 N, il risultato è 3,33333 m/s². Conserva le unità e arrotonda solo alla fine."
+              "text": "3,33 m/s²",
+              "feedback": "a = F/m. Con massa = 3 kg e forza risultante = 10 N il risultato è 3,33 m/s². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "5 m/s²",
-              "feedback": "Questo valore non soddisfa la relazione. a = F/m. Con Massa (a)=3 kg e Forza risultante=10 N, il risultato è 3,33333 m/s². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. a = F/m. Con massa = 3 kg e forza risultante = 10 N il risultato è 3,33 m/s². Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -14126,7 +14126,7 @@
         },
         {
           "term": "Coefficiente μ_s",
-          "definition": "Parametro a, unità 1; intervallo [0; 1]."
+          "definition": "Parametro a, adimensionale; intervallo [0; 1]."
         }
       ],
       "steps": [
@@ -14228,7 +14228,7 @@
             ],
             "intermediate": [
               "Nel laboratorio F_s,max=μ_sN. Per una spinta tangenziale inferiore al limite, una cassa in equilibrio può avere un attrito uguale e contrario alla spinta. Dopo l’avvio dello scorrimento serve un modello di attrito dinamico distinto.",
-              "La variabile Forza normale è espressa in N; Attrito statico massimo in N. Il dominio dello strumento è [0; 100]. La relazione implementata è: F_s,max = μ_s N."
+              "La variabile Forza normale è espressa in N; Attrito statico massimo è espressa in N. Il dominio dello strumento è [0; 100]. La relazione implementata è: F_s,max = μ_s N."
             ],
             "advanced": [
               "Analizza una superficie inclinata e ricava la condizione di equilibrio. Distingui componente del peso parallela e perpendicolare al piano.",
@@ -14281,22 +14281,22 @@
         },
         {
           "id": "physics-07-calculation",
-          "prompt": "Calcolo: Coefficiente μ_s (a)=0,3 (adimensionale). Per Forza normale=20 N, quanto vale Attrito statico massimo?",
+          "prompt": "Quanto vale la grandezza «attrito statico massimo» con coefficiente μ_s = 0,3 (adimensionale) e forza normale = 20 N?",
           "options": [
             {
               "id": "A",
               "text": "3 N",
-              "feedback": "Controlla sostituzione, segno e unità. F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,3 (adimensionale) e Forza normale=20 N, il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. F_s,max = μ_s N. Con coefficiente μ_s = 0,3 (adimensionale) e forza normale = 20 N il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "6 N",
-              "feedback": "F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,3 (adimensionale) e Forza normale=20 N, il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "F_s,max = μ_s N. Con coefficiente μ_s = 0,3 (adimensionale) e forza normale = 20 N il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "9 N",
-              "feedback": "Questo valore non soddisfa la relazione. F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,3 (adimensionale) e Forza normale=20 N, il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. F_s,max = μ_s N. Con coefficiente μ_s = 0,3 (adimensionale) e forza normale = 20 N il risultato è 6 N. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -14311,22 +14311,22 @@
         },
         {
           "id": "physics-07-transfer",
-          "prompt": "Trasferimento: Coefficiente μ_s (a)=0,4 (adimensionale). Per Forza normale=20 N, quanto vale Attrito statico massimo?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «attrito statico massimo» con coefficiente μ_s = 0,4 (adimensionale) e forza normale = 20 N?",
           "options": [
             {
               "id": "A",
               "text": "8 N",
-              "feedback": "F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,4 (adimensionale) e Forza normale=20 N, il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "F_s,max = μ_s N. Con coefficiente μ_s = 0,4 (adimensionale) e forza normale = 20 N il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "12 N",
-              "feedback": "Questo valore non soddisfa la relazione. F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,4 (adimensionale) e Forza normale=20 N, il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. F_s,max = μ_s N. Con coefficiente μ_s = 0,4 (adimensionale) e forza normale = 20 N il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "4 N",
-              "feedback": "Controlla sostituzione, segno e unità. F_s,max = μ_s N. Con Coefficiente μ_s (a)=0,4 (adimensionale) e Forza normale=20 N, il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. F_s,max = μ_s N. Con coefficiente μ_s = 0,4 (adimensionale) e forza normale = 20 N il risultato è 8 N. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -14516,7 +14516,7 @@
             ],
             "intermediate": [
               "Il teorema dell’energia cinetica collega il lavoro della forza risultante alla variazione di K. Raddoppiare v, a massa costante, moltiplica K per quattro; raddoppiare m, a velocità costante, la raddoppia.",
-              "La variabile Velocità è espressa in m/s; Energia cinetica in J. Il dominio dello strumento è [0; 10]. La relazione implementata è: K = mv²/2."
+              "La variabile Velocità è espressa in m/s; Energia cinetica è espressa in J. Il dominio dello strumento è [0; 10]. La relazione implementata è: K = mv²/2."
             ],
             "advanced": [
               "Confronta energia cinetica e quantità di moto per due oggetti. Cerca coppie con stessa quantità di moto ma diversa energia cinetica.",
@@ -14569,22 +14569,22 @@
         },
         {
           "id": "physics-08-calculation",
-          "prompt": "Calcolo: Massa (a)=2 kg. Per Velocità=3 m/s, quanto vale Energia cinetica?",
+          "prompt": "Quanto vale la grandezza «energia cinetica» con massa = 2 kg e velocità = 3 m/s?",
           "options": [
             {
               "id": "A",
               "text": "9 J",
-              "feedback": "K = mv²/2. Con Massa (a)=2 kg e Velocità=3 m/s, il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "K = mv²/2. Con massa = 2 kg e velocità = 3 m/s il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "13,5 J",
-              "feedback": "Questo valore non soddisfa la relazione. K = mv²/2. Con Massa (a)=2 kg e Velocità=3 m/s, il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. K = mv²/2. Con massa = 2 kg e velocità = 3 m/s il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "4,5 J",
-              "feedback": "Controlla sostituzione, segno e unità. K = mv²/2. Con Massa (a)=2 kg e Velocità=3 m/s, il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. K = mv²/2. Con massa = 2 kg e velocità = 3 m/s il risultato è 9 J. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -14599,22 +14599,22 @@
         },
         {
           "id": "physics-08-transfer",
-          "prompt": "Trasferimento: Massa (a)=3 kg. Per Velocità=3 m/s, quanto vale Energia cinetica?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «energia cinetica» con massa = 3 kg e velocità = 3 m/s?",
           "options": [
             {
               "id": "A",
-              "text": "20,25 J",
-              "feedback": "Questo valore non soddisfa la relazione. K = mv²/2. Con Massa (a)=3 kg e Velocità=3 m/s, il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
+              "text": "20,3 J",
+              "feedback": "Questo valore non soddisfa la relazione. K = mv²/2. Con massa = 3 kg e velocità = 3 m/s il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "6,75 J",
-              "feedback": "Controlla sostituzione, segno e unità. K = mv²/2. Con Massa (a)=3 kg e Velocità=3 m/s, il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. K = mv²/2. Con massa = 3 kg e velocità = 3 m/s il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "13,5 J",
-              "feedback": "K = mv²/2. Con Massa (a)=3 kg e Velocità=3 m/s, il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "K = mv²/2. Con massa = 3 kg e velocità = 3 m/s il risultato è 13,5 J. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -14694,7 +14694,7 @@
       "glossary": [
         {
           "term": "Velocità orientata",
-          "definition": "Variabile indipendente, unità m/s; intervallo [-5; 5]."
+          "definition": "Variabile indipendente, unità m/s; intervallo [−5; 5]."
         },
         {
           "term": "Quantità di moto",
@@ -14804,7 +14804,7 @@
             ],
             "intermediate": [
               "L’impulso della forza risultante è la variazione di p. Per una forza costante, Δp=FΔt. Nel laboratorio massa e velocità determinano la quantità di moto di un singolo corpo, non l’esito automatico di un urto.",
-              "La variabile Velocità orientata è espressa in m/s; Quantità di moto in kg m/s. Il dominio dello strumento è [-5; 5]. La relazione implementata è: p = mv."
+              "La variabile Velocità orientata è espressa in m/s; Quantità di moto è espressa in kg m/s. Il dominio dello strumento è [−5; 5]. La relazione implementata è: p = mv."
             ],
             "advanced": [
               "Imposta un urto completamente anelastico di due corpi che restano uniti. Ricava la velocità finale dal bilancio di p e calcola l’energia cinetica trasformata.",
@@ -14857,22 +14857,22 @@
         },
         {
           "id": "physics-09-calculation",
-          "prompt": "Calcolo: Massa (a)=2 kg. Per Velocità orientata=-3 m/s, quanto vale Quantità di moto?",
+          "prompt": "Quanto vale la grandezza «quantità di moto» con massa = 2 kg e velocità orientata = −3 m/s?",
           "options": [
             {
               "id": "A",
-              "text": "-3 kg m/s",
-              "feedback": "Questo valore non soddisfa la relazione. p = mv. Con Massa (a)=2 kg e Velocità orientata=-3 m/s, il risultato è -6 kg m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "−3 kg m/s",
+              "feedback": "Questo valore non soddisfa la relazione. p = mv. Con massa = 2 kg e velocità orientata = −3 m/s il risultato è −6 kg m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "-9 kg m/s",
-              "feedback": "Controlla sostituzione, segno e unità. p = mv. Con Massa (a)=2 kg e Velocità orientata=-3 m/s, il risultato è -6 kg m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "−9 kg m/s",
+              "feedback": "Controlla sostituzione, segno e unità. p = mv. Con massa = 2 kg e velocità orientata = −3 m/s il risultato è −6 kg m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "-6 kg m/s",
-              "feedback": "p = mv. Con Massa (a)=2 kg e Velocità orientata=-3 m/s, il risultato è -6 kg m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "−6 kg m/s",
+              "feedback": "p = mv. Con massa = 2 kg e velocità orientata = −3 m/s il risultato è −6 kg m/s. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -14887,22 +14887,22 @@
         },
         {
           "id": "physics-09-transfer",
-          "prompt": "Trasferimento: Massa (a)=3 kg. Per Velocità orientata=-3 m/s, quanto vale Quantità di moto?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «quantità di moto» con massa = 3 kg e velocità orientata = −3 m/s?",
           "options": [
             {
               "id": "A",
-              "text": "-13,5 kg m/s",
-              "feedback": "Controlla sostituzione, segno e unità. p = mv. Con Massa (a)=3 kg e Velocità orientata=-3 m/s, il risultato è -9 kg m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "−13,5 kg m/s",
+              "feedback": "Controlla sostituzione, segno e unità. p = mv. Con massa = 3 kg e velocità orientata = −3 m/s il risultato è −9 kg m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "-9 kg m/s",
-              "feedback": "p = mv. Con Massa (a)=3 kg e Velocità orientata=-3 m/s, il risultato è -9 kg m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "−9 kg m/s",
+              "feedback": "p = mv. Con massa = 3 kg e velocità orientata = −3 m/s il risultato è −9 kg m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "-4,5 kg m/s",
-              "feedback": "Questo valore non soddisfa la relazione. p = mv. Con Massa (a)=3 kg e Velocità orientata=-3 m/s, il risultato è -9 kg m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "−4,5 kg m/s",
+              "feedback": "Questo valore non soddisfa la relazione. p = mv. Con massa = 3 kg e velocità orientata = −3 m/s il risultato è −9 kg m/s. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -15092,7 +15092,7 @@
             ],
             "intermediate": [
               "La dipendenza quadratica da r rende molto importante la distribuzione. Per un asse fisso, la relazione dinamica τ=Iα ha un ruolo analogo a F=ma, ma non rende intercambiabili moto traslazionale e rotazionale.",
-              "La variabile Distanza asse è espressa in m; Momento di inerzia in kg m². Il dominio dello strumento è [0,1; 4]. La relazione implementata è: I = mr²."
+              "La variabile Distanza asse è espressa in m; Momento di inerzia è espressa in kg m². Il dominio dello strumento è [0,1; 4]. La relazione implementata è: I = mr²."
             ],
             "advanced": [
               "Costruisci un sistema di due masse e somma i contributi. Confronta la distribuzione vicino all’asse con quella lontano, mantenendo la massa totale costante.",
@@ -15145,22 +15145,22 @@
         },
         {
           "id": "physics-10-calculation",
-          "prompt": "Calcolo: Massa puntiforme (a)=2 kg. Per Distanza asse=2 m, quanto vale Momento di inerzia?",
+          "prompt": "Quanto vale la grandezza «momento di inerzia» con massa puntiforme = 2 kg e distanza asse = 2 m?",
           "options": [
             {
               "id": "A",
               "text": "4 kg m²",
-              "feedback": "Controlla sostituzione, segno e unità. I = mr². Con Massa puntiforme (a)=2 kg e Distanza asse=2 m, il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. I = mr². Con massa puntiforme = 2 kg e distanza asse = 2 m il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "8 kg m²",
-              "feedback": "I = mr². Con Massa puntiforme (a)=2 kg e Distanza asse=2 m, il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "I = mr². Con massa puntiforme = 2 kg e distanza asse = 2 m il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "12 kg m²",
-              "feedback": "Questo valore non soddisfa la relazione. I = mr². Con Massa puntiforme (a)=2 kg e Distanza asse=2 m, il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. I = mr². Con massa puntiforme = 2 kg e distanza asse = 2 m il risultato è 8 kg m². Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -15175,22 +15175,22 @@
         },
         {
           "id": "physics-10-transfer",
-          "prompt": "Trasferimento: Massa puntiforme (a)=3 kg. Per Distanza asse=2 m, quanto vale Momento di inerzia?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «momento di inerzia» con massa puntiforme = 3 kg e distanza asse = 2 m?",
           "options": [
             {
               "id": "A",
               "text": "12 kg m²",
-              "feedback": "I = mr². Con Massa puntiforme (a)=3 kg e Distanza asse=2 m, il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "I = mr². Con massa puntiforme = 3 kg e distanza asse = 2 m il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "18 kg m²",
-              "feedback": "Questo valore non soddisfa la relazione. I = mr². Con Massa puntiforme (a)=3 kg e Distanza asse=2 m, il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. I = mr². Con massa puntiforme = 3 kg e distanza asse = 2 m il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "6 kg m²",
-              "feedback": "Controlla sostituzione, segno e unità. I = mr². Con Massa puntiforme (a)=3 kg e Distanza asse=2 m, il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. I = mr². Con massa puntiforme = 3 kg e distanza asse = 2 m il risultato è 12 kg m². Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -15270,7 +15270,7 @@
       "glossary": [
         {
           "term": "Angolo",
-          "definition": "Variabile indipendente, unità rad; intervallo [0; 3,14159]."
+          "definition": "Variabile indipendente, unità rad; intervallo [0; 3,14]."
         },
         {
           "term": "Momento torcente",
@@ -15281,7 +15281,7 @@
           "definition": "Parametro a, unità N; intervallo [1; 20]."
         },
         {
-          "term": "Braccio r",
+          "term": "Distanza r dall’asse",
           "definition": "Parametro b, unità m; intervallo [0,5; 4]."
         }
       ],
@@ -15321,7 +15321,7 @@
               "Esempio svolto: la trave su due appoggi. Una trave di 10 kg lunga 3 m poggia su due supporti alle estremità A e B, e porta un carico di 30 kg a 1 m da A. Con i momenti rispetto ad A, il peso della trave agisce a 1,5 m e il carico a 1 m: R_B · 3 = 98,1 · 1,5 + 294,3 · 1, quindi R_B ≈ 147 N. Dall’equilibrio delle forze, R_A = 392,4 − 147,2 ≈ 245 N. Un controllo con i momenti rispetto a B dà lo stesso valore.",
               "Esempio svolto: l’avambraccio. Il bicipite si attacca all’avambraccio a circa 4 cm dal gomito, e la mano regge un peso di 5 kg a circa 35 cm. Con l’avambraccio orizzontale, l’equilibrio dei momenti rispetto al gomito richiede una forza muscolare di circa 49 · 35/4 ≈ 430 N, quasi nove volte il peso. La leva di terzo genere perde in forza e guadagna in velocità della mano.",
               "Esempio svolto: la porta. Per aprire una porta serve un momento di 5 N m. Spingendo sulla maniglia, a 0,8 m dai cardini, basta una forza di circa 6 N; spingendo a 10 cm dai cardini ne servono 50.",
-              "Il modello del laboratorio calcola τ = r F sin θ per un angolo da 0 a π rad, con la forza fra 1 e 20 N e il braccio fra 0,5 e 4 m a passi di 0,5.",
+              "Il modello del laboratorio calcola τ = r F sin θ per un angolo da 0 a π rad, con la forza fra 1 e 20 N e la distanza r dall’asse fra 0,5 e 4 m a passi di 0,5.",
               "Prova tu: nella trave su due appoggi, dove dovrebbe stare il carico di 30 kg perché i due supporti sostengano la stessa forza?"
             ],
             "advanced": [
@@ -15337,18 +15337,18 @@
           "title": "Prevedi, modifica, confronta",
           "text": {
             "base": [
-              "Il grafico mostra il momento τ = r F sin θ al variare dell’angolo θ fra la forza e la chiave, da 0 a π radianti, cioè da 0° a 180°. Nella scheda «Regola» scegli la forza F, da 1 a 20 N, e il braccio r, da 0,5 a 4 m.",
-              "Protocollo. La previsione riguarda il passaggio da θ = π/4, cioè 45°, a θ = π/2, cioè 90°. Con F = 10 N e r = 2 m scegli nella scheda «A / B» una previsione fra «Cresce», «Diminuisce», «Uguale» e «Non definito» e premi «Salva A». Poi porta la forza a 20 N e il braccio a 1 m, rifai la previsione e premi «Salva B». Il programma confronta ogni previsione con i valori calcolati.",
+              "Il grafico mostra il momento τ = r F sin θ al variare dell’angolo θ fra la forza e la chiave, da 0 a π radianti, cioè da 0° a 180°. Nella scheda «Regola» scegli la forza F, da 1 a 20 N, e la distanza r dall’asse, da 0,5 a 4 m.",
+              "Protocollo. La previsione riguarda il passaggio da θ = π/4, cioè 45°, a θ = π/2, cioè 90°. Con F = 10 N e r = 2 m scegli nella scheda «A / B» una previsione fra «Cresce», «Diminuisce», «Uguale» e «Non definito» e premi «Salva A». Poi porta la forza a 20 N e la distanza r a 1 m, rifai la previsione e premi «Salva B». Il programma confronta ogni previsione con i valori calcolati.",
               "Prima di salvare B, confronta il prodotto r F nelle due configurazioni."
             ],
             "intermediate": [
-              "Il programma calcola il momento τ = r F sin θ per un angolo fra 0 e π rad; nella scheda «Regola» la forza si regola a passi di 1 N e il braccio a passi di 0,5 m.",
+              "Il programma calcola il momento τ = r F sin θ per un angolo fra 0 e π rad; nella scheda «Regola» la forza si regola a passi di 1 N e la distanza r a passi di 0,5 m.",
               "Protocollo. Configurazione A: F = 10 N, r = 2 m, confronto fra θ = π/4 e θ = π/2, previsione nella scheda «A / B» e «Salva A». Configurazione B: F = 20 N, r = 1 m, nuova previsione e «Salva B». Le previsioni possibili sono «Cresce», «Diminuisce», «Uguale» e «Non definito».",
-              "Che cosa osservare. In A il momento passa da circa 14,1 N m a 20 N m. In B i valori sono identici, perché il prodotto r F vale 20 N m in entrambe le configurazioni: una forza doppia con braccio dimezzato fa girare la chiave esattamente come prima."
+              "Che cosa osservare. In A il momento passa da circa 14,1 N m a 20 N m. In B i valori sono identici, perché il prodotto r F vale 20 N m in entrambe le configurazioni: una forza doppia a distanza dimezzata fa girare la chiave esattamente come prima."
             ],
             "advanced": [
               "Il laboratorio rappresenta τ(θ) = r F sin θ su θ fra 0 e π. La derivata, r F cos θ, è positiva fino a π/2 e negativa dopo: il momento cresce fino al massimo r F, raggiunto con la forza perpendicolare, e poi diminuisce in modo simmetrico.",
-              "Protocollo. Con F = 10 N e r = 2 m scegli nella scheda «A / B», fra «Cresce», «Diminuisce», «Uguale» e «Non definito», la previsione per il passaggio da θ = π/4 a θ = π/2 e premi «Salva A»; poi porta la forza a 20 N e il braccio a 1 m e, dopo la nuova previsione, premi «Salva B». Il programma confronta le previsioni con i valori calcolati.",
+              "Protocollo. Con F = 10 N e r = 2 m scegli nella scheda «A / B», fra «Cresce», «Diminuisce», «Uguale» e «Non definito», la previsione per il passaggio da θ = π/4 a θ = π/2 e premi «Salva A»; poi porta la forza a 20 N e la distanza r a 1 m e, dopo la nuova previsione, premi «Salva B». Il programma confronta le previsioni con i valori calcolati.",
               "Il confronto fra A e B mostra che il modello dipende da r e F soltanto attraverso il loro prodotto. Il rapporto τ(π/2)/τ(π/4) = 1/sin 45° = √2 ≈ 1,41 vale per qualunque coppia di parametri; fra π/2 e 3π/4 la previsione corretta sarebbe invece «Diminuisce»."
             ]
           }
@@ -15380,11 +15380,11 @@
           "text": {
             "base": [
               "Il momento torcente misura l’effetto rotazionale di una forza rispetto a un asse. Il modulo è τ=rF sinθ, dove θ è l’angolo fra vettore posizione e forza. Conta la componente perpendicolare.",
-              "Con r=2 m, F=10 N e θ=π/2, il momento è 20 N m. Con la stessa forza diretta lungo il braccio, il momento è zero."
+              "Con r=2 m, F=10 N e θ=π/2, il momento è 20 N m. Con la stessa forza diretta lungo il segmento r, il momento è zero."
             ],
             "intermediate": [
-              "Quando la forza è parallela al braccio, sinθ=0 e il momento è nullo. A 90° il modulo è massimo e vale rF. Il segno del momento richiede una convenzione di orientazione, qui non rappresentata dalla sola formula del modulo.",
-              "La variabile Angolo è espressa in rad; Momento torcente in N m. Il dominio dello strumento è [0; 3,14159]. La relazione implementata è: τ = rF sin(θ)."
+              "Quando la forza è parallela al segmento r, sinθ=0 e il momento è nullo. A 90° il modulo è massimo e vale rF. Il segno del momento richiede una convenzione di orientazione, qui non rappresentata dalla sola formula del modulo.",
+              "La variabile Angolo è espressa in rad; Momento torcente è espressa in N m. Il dominio dello strumento è [0; 3,14]. La relazione implementata è: τ = rF sin(θ)."
             ],
             "advanced": [
               "Imponi sia somma delle forze nulla sia somma dei momenti nulla per un oggetto in equilibrio statico. Mostra perché una sola delle due condizioni non basta.",
@@ -15415,12 +15415,12 @@
       "questions": [
         {
           "id": "physics-11-concept",
-          "prompt": "Il momento di una forza è massimo quando forza e braccio sono:",
+          "prompt": "Il momento di una forza è massimo quando la forza e il segmento r, dall’asse al punto di applicazione, sono:",
           "options": [
             {
               "id": "A",
               "text": "Sempre allineati con l’asse",
-              "feedback": "Quando la forza è parallela al braccio, sinθ=0 e il momento è nullo. A 90° il modulo è massimo e vale rF. Il segno del momento richiede una convenzione di orientazione, qui non rappresentata dalla sola formula del modulo."
+              "feedback": "Quando la forza è parallela al segmento r, sinθ=0 e il momento è nullo. A 90° il modulo è massimo e vale rF. Il segno del momento richiede una convenzione di orientazione, qui non rappresentata dalla sola formula del modulo."
             },
             {
               "id": "B",
@@ -15437,22 +15437,22 @@
         },
         {
           "id": "physics-11-calculation",
-          "prompt": "Calcolo: Forza (a)=10 N; Braccio r (b)=2 m. Per Angolo=1,5708 rad, quanto vale Momento torcente?",
+          "prompt": "Quanto vale la grandezza «momento torcente» con forza = 10 N, distanza r dall’asse = 2 m e angolo = 1,57 rad?",
           "options": [
             {
               "id": "A",
               "text": "20 N m",
-              "feedback": "τ = rF sin(θ). Con Forza (a)=10 N; Braccio r (b)=2 m e Angolo=1,5708 rad, il risultato è 20 N m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "τ = rF sin(θ). Con forza = 10 N, distanza r dall’asse = 2 m e angolo = 1,57 rad il risultato è 20 N m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "30 N m",
-              "feedback": "Questo valore non soddisfa la relazione. τ = rF sin(θ). Con Forza (a)=10 N; Braccio r (b)=2 m e Angolo=1,5708 rad, il risultato è 20 N m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. τ = rF sin(θ). Con forza = 10 N, distanza r dall’asse = 2 m e angolo = 1,57 rad il risultato è 20 N m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "10 N m",
-              "feedback": "Controlla sostituzione, segno e unità. τ = rF sin(θ). Con Forza (a)=10 N; Braccio r (b)=2 m e Angolo=1,5708 rad, il risultato è 20 N m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. τ = rF sin(θ). Con forza = 10 N, distanza r dall’asse = 2 m e angolo = 1,57 rad il risultato è 20 N m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -15468,22 +15468,22 @@
         },
         {
           "id": "physics-11-transfer",
-          "prompt": "Trasferimento: Forza (a)=11 N; Braccio r (b)=2 m. Per Angolo=1,5708 rad, quanto vale Momento torcente?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «momento torcente» con forza = 11 N, distanza r dall’asse = 2 m e angolo = 1,57 rad?",
           "options": [
             {
               "id": "A",
               "text": "33 N m",
-              "feedback": "Questo valore non soddisfa la relazione. τ = rF sin(θ). Con Forza (a)=11 N; Braccio r (b)=2 m e Angolo=1,5708 rad, il risultato è 22 N m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. τ = rF sin(θ). Con forza = 11 N, distanza r dall’asse = 2 m e angolo = 1,57 rad il risultato è 22 N m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "11 N m",
-              "feedback": "Controlla sostituzione, segno e unità. τ = rF sin(θ). Con Forza (a)=11 N; Braccio r (b)=2 m e Angolo=1,5708 rad, il risultato è 22 N m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. τ = rF sin(θ). Con forza = 11 N, distanza r dall’asse = 2 m e angolo = 1,57 rad il risultato è 22 N m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "22 N m",
-              "feedback": "τ = rF sin(θ). Con Forza (a)=11 N; Braccio r (b)=2 m e Angolo=1,5708 rad, il risultato è 22 N m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "τ = rF sin(θ). Con forza = 11 N, distanza r dall’asse = 2 m e angolo = 1,57 rad il risultato è 22 N m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -15676,7 +15676,7 @@
             ],
             "intermediate": [
               "Raddoppiare r riduce g a un quarto. La distanza va misurata dal centro della sorgente, non dalla sua superficie. Nel laboratorio μ è un parametro di un sistema ideale, non il valore di un pianeta reale.",
-              "La variabile Distanza dal centro è espressa in m; Campo gravitazionale in m/s². Il dominio dello strumento è [0,5; 5]. La relazione implementata è: g(r) = μ/r²."
+              "La variabile Distanza dal centro è espressa in m; Campo gravitazionale è espressa in m/s². Il dominio dello strumento è [0,5; 5]. La relazione implementata è: g(r) = μ/r²."
             ],
             "advanced": [
               "Integra il campo radiale per ricavare il potenziale con riferimento all’infinito. Distingui il modulo del campo dal segno dell’energia potenziale.",
@@ -15729,22 +15729,22 @@
         },
         {
           "id": "physics-12-calculation",
-          "prompt": "Calcolo: Parametro μ = GM (a)=10 m³/s². Per Distanza dal centro=2 m, quanto vale Campo gravitazionale?",
+          "prompt": "Quanto vale la grandezza «campo gravitazionale» con parametro μ = GM = 10 m³/s² e distanza dal centro = 2 m?",
           "options": [
             {
               "id": "A",
               "text": "3,75 m/s²",
-              "feedback": "Questo valore non soddisfa la relazione. g(r) = μ/r². Con Parametro μ = GM (a)=10 m³/s² e Distanza dal centro=2 m, il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. g(r) = μ/r². Con parametro μ = GM = 10 m³/s² e distanza dal centro = 2 m il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "1,25 m/s²",
-              "feedback": "Controlla sostituzione, segno e unità. g(r) = μ/r². Con Parametro μ = GM (a)=10 m³/s² e Distanza dal centro=2 m, il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. g(r) = μ/r². Con parametro μ = GM = 10 m³/s² e distanza dal centro = 2 m il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "2,5 m/s²",
-              "feedback": "g(r) = μ/r². Con Parametro μ = GM (a)=10 m³/s² e Distanza dal centro=2 m, il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "g(r) = μ/r². Con parametro μ = GM = 10 m³/s² e distanza dal centro = 2 m il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -15759,22 +15759,22 @@
         },
         {
           "id": "physics-12-transfer",
-          "prompt": "Trasferimento: Parametro μ = GM (a)=11 m³/s². Per Distanza dal centro=2 m, quanto vale Campo gravitazionale?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «campo gravitazionale» con parametro μ = GM = 11 m³/s² e distanza dal centro = 2 m?",
           "options": [
             {
               "id": "A",
-              "text": "1,375 m/s²",
-              "feedback": "Controlla sostituzione, segno e unità. g(r) = μ/r². Con Parametro μ = GM (a)=11 m³/s² e Distanza dal centro=2 m, il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
+              "text": "1,38 m/s²",
+              "feedback": "Controlla sostituzione, segno e unità. g(r) = μ/r². Con parametro μ = GM = 11 m³/s² e distanza dal centro = 2 m il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "2,75 m/s²",
-              "feedback": "g(r) = μ/r². Con Parametro μ = GM (a)=11 m³/s² e Distanza dal centro=2 m, il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
+              "feedback": "g(r) = μ/r². Con parametro μ = GM = 11 m³/s² e distanza dal centro = 2 m il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "4,125 m/s²",
-              "feedback": "Questo valore non soddisfa la relazione. g(r) = μ/r². Con Parametro μ = GM (a)=11 m³/s² e Distanza dal centro=2 m, il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
+              "text": "4,13 m/s²",
+              "feedback": "Questo valore non soddisfa la relazione. g(r) = μ/r². Con parametro μ = GM = 11 m³/s² e distanza dal centro = 2 m il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -15964,7 +15964,7 @@
             ],
             "intermediate": [
               "Il periodo orbitale è T=2πr/v, quindi T²=4π²r³/μ. Un raggio maggiore richiede una velocità circolare minore ma un periodo più lungo.",
-              "La variabile Raggio orbitale è espressa in m; Velocità circolare in m/s. Il dominio dello strumento è [1; 20]. La relazione implementata è: v_c = √(μ/r)."
+              "La variabile Raggio orbitale è espressa in m; Velocità circolare è espressa in m/s. Il dominio dello strumento è [1; 20]. La relazione implementata è: v_c = √(μ/r)."
             ],
             "advanced": [
               "Confronta la velocità circolare con quella di fuga √(2μ/r). Spiega quale scelta del riferimento dell’energia permette di ottenere la seconda relazione.",
@@ -16017,22 +16017,22 @@
         },
         {
           "id": "physics-13-calculation",
-          "prompt": "Calcolo: Parametro μ = GM (a)=100 m³/s². Per Raggio orbitale=4 m, quanto vale Velocità circolare?",
+          "prompt": "Quanto vale la grandezza «velocità circolare» con parametro μ = GM = 100 m³/s² e raggio orbitale = 4 m?",
           "options": [
             {
               "id": "A",
               "text": "2,5 m/s",
-              "feedback": "Controlla sostituzione, segno e unità. v_c = √(μ/r). Con Parametro μ = GM (a)=100 m³/s² e Raggio orbitale=4 m, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. v_c = √(μ/r). Con parametro μ = GM = 100 m³/s² e raggio orbitale = 4 m il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "5 m/s",
-              "feedback": "v_c = √(μ/r). Con Parametro μ = GM (a)=100 m³/s² e Raggio orbitale=4 m, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "v_c = √(μ/r). Con parametro μ = GM = 100 m³/s² e raggio orbitale = 4 m il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "7,5 m/s",
-              "feedback": "Questo valore non soddisfa la relazione. v_c = √(μ/r). Con Parametro μ = GM (a)=100 m³/s² e Raggio orbitale=4 m, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. v_c = √(μ/r). Con parametro μ = GM = 100 m³/s² e raggio orbitale = 4 m il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -16047,22 +16047,22 @@
         },
         {
           "id": "physics-13-transfer",
-          "prompt": "Trasferimento: Parametro μ = GM (a)=120 m³/s². Per Raggio orbitale=4 m, quanto vale Velocità circolare?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «velocità circolare» con parametro μ = GM = 120 m³/s² e raggio orbitale = 4 m?",
           "options": [
             {
               "id": "A",
-              "text": "5,47723 m/s",
-              "feedback": "v_c = √(μ/r). Con Parametro μ = GM (a)=120 m³/s² e Raggio orbitale=4 m, il risultato è 5,47723 m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "5,48 m/s",
+              "feedback": "v_c = √(μ/r). Con parametro μ = GM = 120 m³/s² e raggio orbitale = 4 m il risultato è 5,48 m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "8,21584 m/s",
-              "feedback": "Questo valore non soddisfa la relazione. v_c = √(μ/r). Con Parametro μ = GM (a)=120 m³/s² e Raggio orbitale=4 m, il risultato è 5,47723 m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "8,22 m/s",
+              "feedback": "Questo valore non soddisfa la relazione. v_c = √(μ/r). Con parametro μ = GM = 120 m³/s² e raggio orbitale = 4 m il risultato è 5,48 m/s. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "2,73861 m/s",
-              "feedback": "Controlla sostituzione, segno e unità. v_c = √(μ/r). Con Parametro μ = GM (a)=120 m³/s² e Raggio orbitale=4 m, il risultato è 5,47723 m/s. Conserva le unità e arrotonda solo alla fine."
+              "text": "2,74 m/s",
+              "feedback": "Controlla sostituzione, segno e unità. v_c = √(μ/r). Con parametro μ = GM = 120 m³/s² e raggio orbitale = 4 m il risultato è 5,48 m/s. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -16252,7 +16252,7 @@
             ],
             "intermediate": [
               "Una colonna di fluido di sezione A e altezza h pesa ρAhg. Dividendo la forza per l’area A ottieni ρgh: la sezione si semplifica. La pressione assoluta richiede di aggiungere quella alla superficie.",
-              "La variabile Profondità è espressa in m; Pressione relativa in Pa. Il dominio dello strumento è [0; 10]. La relazione implementata è: Δp = ρ g h."
+              "La variabile Profondità è espressa in m; Pressione relativa è espressa in Pa. Il dominio dello strumento è [0; 10]. La relazione implementata è: Δp = ρ g h."
             ],
             "advanced": [
               "Confronta due liquidi alla stessa profondità. Studia il caso di densità variabile come integrale di ρ(h)g.",
@@ -16305,22 +16305,22 @@
         },
         {
           "id": "physics-14-calculation",
-          "prompt": "Calcolo: Densità fluido (a)=1000 kg/m³. Per Profondità=2 m, quanto vale Pressione relativa?",
+          "prompt": "Quanto vale la grandezza «pressione relativa» con densità fluido = 1000 kg/m³ e profondità = 2 m?",
           "options": [
             {
               "id": "A",
-              "text": "19.620 Pa",
-              "feedback": "Δp = ρ g h. Con Densità fluido (a)=1000 kg/m³ e Profondità=2 m, il risultato è 19.620 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "19 620 Pa",
+              "feedback": "Δp = ρ g h. Con densità fluido = 1000 kg/m³ e profondità = 2 m il risultato è 19 620 Pa. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "29.430 Pa",
-              "feedback": "Questo valore non soddisfa la relazione. Δp = ρ g h. Con Densità fluido (a)=1000 kg/m³ e Profondità=2 m, il risultato è 19.620 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "29 430 Pa",
+              "feedback": "Questo valore non soddisfa la relazione. Δp = ρ g h. Con densità fluido = 1000 kg/m³ e profondità = 2 m il risultato è 19 620 Pa. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "9810 Pa",
-              "feedback": "Controlla sostituzione, segno e unità. Δp = ρ g h. Con Densità fluido (a)=1000 kg/m³ e Profondità=2 m, il risultato è 19.620 Pa. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. Δp = ρ g h. Con densità fluido = 1000 kg/m³ e profondità = 2 m il risultato è 19 620 Pa. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -16335,22 +16335,22 @@
         },
         {
           "id": "physics-14-transfer",
-          "prompt": "Trasferimento: Densità fluido (a)=1100 kg/m³. Per Profondità=2 m, quanto vale Pressione relativa?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «pressione relativa» con densità fluido = 1100 kg/m³ e profondità = 2 m?",
           "options": [
             {
               "id": "A",
-              "text": "32.373 Pa",
-              "feedback": "Questo valore non soddisfa la relazione. Δp = ρ g h. Con Densità fluido (a)=1100 kg/m³ e Profondità=2 m, il risultato è 21.582 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "32 373 Pa",
+              "feedback": "Questo valore non soddisfa la relazione. Δp = ρ g h. Con densità fluido = 1100 kg/m³ e profondità = 2 m il risultato è 21 582 Pa. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "10.791 Pa",
-              "feedback": "Controlla sostituzione, segno e unità. Δp = ρ g h. Con Densità fluido (a)=1100 kg/m³ e Profondità=2 m, il risultato è 21.582 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "10 791 Pa",
+              "feedback": "Controlla sostituzione, segno e unità. Δp = ρ g h. Con densità fluido = 1100 kg/m³ e profondità = 2 m il risultato è 21 582 Pa. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "21.582 Pa",
-              "feedback": "Δp = ρ g h. Con Densità fluido (a)=1100 kg/m³ e Profondità=2 m, il risultato è 21.582 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "21 582 Pa",
+              "feedback": "Δp = ρ g h. Con densità fluido = 1100 kg/m³ e profondità = 2 m il risultato è 21 582 Pa. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -16540,7 +16540,7 @@
             ],
             "intermediate": [
               "La differenza di pressione fra le parti basse e alte di un corpo produce una risultante verso l’alto. Nel galleggiamento statico, questa risultante bilancia il peso del corpo.",
-              "La variabile Volume immerso è espressa in m³; Spinta di Archimede in N. Il dominio dello strumento è [0; 0,02]. La relazione implementata è: F_A = ρ g V."
+              "La variabile Volume immerso è espressa in m³; Spinta di Archimede è espressa in N. Il dominio dello strumento è [0; 0,02]. La relazione implementata è: F_A = ρ g V."
             ],
             "advanced": [
               "Per un corpo uniforme che galleggia, ricava la frazione immersa come rapporto fra densità media del corpo e densità del fluido.",
@@ -16593,22 +16593,22 @@
         },
         {
           "id": "physics-15-calculation",
-          "prompt": "Calcolo: Densità fluido (a)=1000 kg/m³. Per Volume immerso=0,001 m³, quanto vale Spinta di Archimede?",
+          "prompt": "Quanto vale la grandezza «spinta di Archimede» con densità fluido = 1000 kg/m³ e volume immerso = 0,001 m³?",
           "options": [
             {
               "id": "A",
-              "text": "14,715 N",
-              "feedback": "Questo valore non soddisfa la relazione. F_A = ρ g V. Con Densità fluido (a)=1000 kg/m³ e Volume immerso=0,001 m³, il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
+              "text": "14,7 N",
+              "feedback": "Questo valore non soddisfa la relazione. F_A = ρ g V. Con densità fluido = 1000 kg/m³ e volume immerso = 0,001 m³ il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "4,905 N",
-              "feedback": "Controlla sostituzione, segno e unità. F_A = ρ g V. Con Densità fluido (a)=1000 kg/m³ e Volume immerso=0,001 m³, il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
+              "text": "4,91 N",
+              "feedback": "Controlla sostituzione, segno e unità. F_A = ρ g V. Con densità fluido = 1000 kg/m³ e volume immerso = 0,001 m³ il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "9,81 N",
-              "feedback": "F_A = ρ g V. Con Densità fluido (a)=1000 kg/m³ e Volume immerso=0,001 m³, il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "F_A = ρ g V. Con densità fluido = 1000 kg/m³ e volume immerso = 0,001 m³ il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -16623,22 +16623,22 @@
         },
         {
           "id": "physics-15-transfer",
-          "prompt": "Trasferimento: Densità fluido (a)=1100 kg/m³. Per Volume immerso=0,001 m³, quanto vale Spinta di Archimede?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «spinta di Archimede» con densità fluido = 1100 kg/m³ e volume immerso = 0,001 m³?",
           "options": [
             {
               "id": "A",
-              "text": "5,3955 N",
-              "feedback": "Controlla sostituzione, segno e unità. F_A = ρ g V. Con Densità fluido (a)=1100 kg/m³ e Volume immerso=0,001 m³, il risultato è 10,791 N. Conserva le unità e arrotonda solo alla fine."
+              "text": "5,4 N",
+              "feedback": "Controlla sostituzione, segno e unità. F_A = ρ g V. Con densità fluido = 1100 kg/m³ e volume immerso = 0,001 m³ il risultato è 10,8 N. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "10,791 N",
-              "feedback": "F_A = ρ g V. Con Densità fluido (a)=1100 kg/m³ e Volume immerso=0,001 m³, il risultato è 10,791 N. Conserva le unità e arrotonda solo alla fine."
+              "text": "10,8 N",
+              "feedback": "F_A = ρ g V. Con densità fluido = 1100 kg/m³ e volume immerso = 0,001 m³ il risultato è 10,8 N. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "16,1865 N",
-              "feedback": "Questo valore non soddisfa la relazione. F_A = ρ g V. Con Densità fluido (a)=1100 kg/m³ e Volume immerso=0,001 m³, il risultato è 10,791 N. Conserva le unità e arrotonda solo alla fine."
+              "text": "16,2 N",
+              "feedback": "Questo valore non soddisfa la relazione. F_A = ρ g V. Con densità fluido = 1100 kg/m³ e volume immerso = 0,001 m³ il risultato è 10,8 N. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -16832,7 +16832,7 @@
             ],
             "intermediate": [
               "Il periodo è T=2π/ω. Derivando ottieni v=-Aω sin(ωt) e a=-Aω² cos(ωt)=-ω²x. L’accelerazione è sempre diretta verso l’equilibrio.",
-              "La variabile Tempo è espressa in s; Spostamento in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: x(t) = A cos(ωt)."
+              "La variabile Tempo è espressa in s; Spostamento è espressa in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: x(t) = A cos(ωt)."
             ],
             "advanced": [
               "Ricava l’energia cinetica e potenziale per una molla ideale e verifica che la somma sia costante. Collega ω a massa e costante elastica.",
@@ -16885,22 +16885,22 @@
         },
         {
           "id": "physics-16-calculation",
-          "prompt": "Calcolo: Ampiezza A (a)=1 m; Pulsazione ω (b)=2 rad/s. Per Tempo=0 s, quanto vale Spostamento?",
+          "prompt": "Quanto vale la grandezza «spostamento» con ampiezza A = 1 m, pulsazione ω = 2 rad/s e tempo = 0 s?",
           "options": [
             {
               "id": "A",
               "text": "0 m",
-              "feedback": "Controlla sostituzione, segno e unità. x(t) = A cos(ωt). Con Ampiezza A (a)=1 m; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. x(t) = A cos(ωt). Con ampiezza A = 1 m, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "1 m",
-              "feedback": "x(t) = A cos(ωt). Con Ampiezza A (a)=1 m; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "x(t) = A cos(ωt). Con ampiezza A = 1 m, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "2 m",
-              "feedback": "Questo valore non soddisfa la relazione. x(t) = A cos(ωt). Con Ampiezza A (a)=1 m; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. x(t) = A cos(ωt). Con ampiezza A = 1 m, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -16916,22 +16916,22 @@
         },
         {
           "id": "physics-16-transfer",
-          "prompt": "Trasferimento: Ampiezza A (a)=1,5 m; Pulsazione ω (b)=2 rad/s. Per Tempo=0 s, quanto vale Spostamento?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «spostamento» con ampiezza A = 1,5 m, pulsazione ω = 2 rad/s e tempo = 0 s?",
           "options": [
             {
               "id": "A",
               "text": "1,5 m",
-              "feedback": "x(t) = A cos(ωt). Con Ampiezza A (a)=1,5 m; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "x(t) = A cos(ωt). Con ampiezza A = 1,5 m, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "2,5 m",
-              "feedback": "Questo valore non soddisfa la relazione. x(t) = A cos(ωt). Con Ampiezza A (a)=1,5 m; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. x(t) = A cos(ωt). Con ampiezza A = 1,5 m, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "0,5 m",
-              "feedback": "Controlla sostituzione, segno e unità. x(t) = A cos(ωt). Con Ampiezza A (a)=1,5 m; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. x(t) = A cos(ωt). Con ampiezza A = 1,5 m, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -17126,7 +17126,7 @@
             ],
             "intermediate": [
               "Il laboratorio mostra l’istantanea a t=0 di y(x,t)=A sin(2πx/λ-ωt). Qui il controllo della posizione cambia il punto osservato, non il tempo. Per una propagazione con frequenza f, la velocità di fase è v=fλ.",
-              "La variabile Posizione è espressa in m; Spostamento in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: y(x) = A sin(2πx/λ), t=0."
+              "La variabile Posizione è espressa in m; Spostamento è espressa in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: y(x) = A sin(2πx/λ), t=0."
             ],
             "advanced": [
               "Somma due profili e osserva interferenza costruttiva e distruttiva. Distingui interferenza permanente e coincidenza momentanea delle creste.",
@@ -17179,22 +17179,22 @@
         },
         {
           "id": "physics-17-calculation",
-          "prompt": "Calcolo: Ampiezza A (a)=1 m; Lunghezza λ (b)=4 m. Per Posizione=1 m, quanto vale Spostamento?",
+          "prompt": "Quanto vale la grandezza «spostamento» con ampiezza A = 1 m, lunghezza λ = 4 m e posizione = 1 m?",
           "options": [
             {
               "id": "A",
               "text": "1 m",
-              "feedback": "y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "2 m",
-              "feedback": "Questo valore non soddisfa la relazione. y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "0 m",
-              "feedback": "Controlla sostituzione, segno e unità. y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -17210,22 +17210,22 @@
         },
         {
           "id": "physics-17-transfer",
-          "prompt": "Trasferimento: Ampiezza A (a)=1,5 m; Lunghezza λ (b)=4 m. Per Posizione=1 m, quanto vale Spostamento?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «spostamento» con ampiezza A = 1,5 m, lunghezza λ = 4 m e posizione = 1 m?",
           "options": [
             {
               "id": "A",
               "text": "2,5 m",
-              "feedback": "Questo valore non soddisfa la relazione. y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1,5 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1,5 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "0,5 m",
-              "feedback": "Controlla sostituzione, segno e unità. y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1,5 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1,5 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "1,5 m",
-              "feedback": "y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1,5 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1,5 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -17420,7 +17420,7 @@
             ],
             "intermediate": [
               "A n e T costanti, p=nRT/V e il prodotto pV resta costante. Raddoppiare il volume dimezza la pressione. Il valore di R usato è circa 8,314462618 J/(mol K).",
-              "La variabile Volume è espressa in L; Pressione in Pa. Il dominio dello strumento è [1; 10]. La relazione implementata è: p = nRT/V."
+              "La variabile Volume è espressa in L; Pressione è espressa in Pa. Il dominio dello strumento è [1; 10]. La relazione implementata è: p = nRT/V."
             ],
             "advanced": [
               "Confronta trasformazioni isoterme e isobare. Indica quali variabili devono restare fissate prima di affermare una proporzionalità.",
@@ -17473,22 +17473,22 @@
         },
         {
           "id": "physics-18-calculation",
-          "prompt": "Calcolo: Quantità n (a)=1 mol; Temperatura T (b)=300 K. Per Volume=5 L, quanto vale Pressione?",
+          "prompt": "Quanto vale la grandezza «pressione» con quantità n = 1 mol, temperatura T = 300 K e volume = 5 L?",
           "options": [
             {
               "id": "A",
-              "text": "748.302 Pa",
-              "feedback": "Questo valore non soddisfa la relazione. p = nRT/V. Con Quantità n (a)=1 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 498.868 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "748 302 Pa",
+              "feedback": "Questo valore non soddisfa la relazione. p = nRT/V. Con quantità n = 1 mol, temperatura T = 300 K e volume = 5 L il risultato è 498 868 Pa. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "249.434 Pa",
-              "feedback": "Controlla sostituzione, segno e unità. p = nRT/V. Con Quantità n (a)=1 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 498.868 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "249 434 Pa",
+              "feedback": "Controlla sostituzione, segno e unità. p = nRT/V. Con quantità n = 1 mol, temperatura T = 300 K e volume = 5 L il risultato è 498 868 Pa. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "498.868 Pa",
-              "feedback": "p = nRT/V. Con Quantità n (a)=1 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 498.868 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "498 868 Pa",
+              "feedback": "p = nRT/V. Con quantità n = 1 mol, temperatura T = 300 K e volume = 5 L il risultato è 498 868 Pa. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -17504,22 +17504,22 @@
         },
         {
           "id": "physics-18-transfer",
-          "prompt": "Trasferimento: Quantità n (a)=1,5 mol; Temperatura T (b)=300 K. Per Volume=5 L, quanto vale Pressione?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «pressione» con quantità n = 1,5 mol, temperatura T = 300 K e volume = 5 L?",
           "options": [
             {
               "id": "A",
-              "text": "374.151 Pa",
-              "feedback": "Controlla sostituzione, segno e unità. p = nRT/V. Con Quantità n (a)=1,5 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 748.302 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "374 151 Pa",
+              "feedback": "Controlla sostituzione, segno e unità. p = nRT/V. Con quantità n = 1,5 mol, temperatura T = 300 K e volume = 5 L il risultato è 748 302 Pa. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "748.302 Pa",
-              "feedback": "p = nRT/V. Con Quantità n (a)=1,5 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 748.302 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "748 302 Pa",
+              "feedback": "p = nRT/V. Con quantità n = 1,5 mol, temperatura T = 300 K e volume = 5 L il risultato è 748 302 Pa. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "1,12245e+6 Pa",
-              "feedback": "Questo valore non soddisfa la relazione. p = nRT/V. Con Quantità n (a)=1,5 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 748.302 Pa. Conserva le unità e arrotonda solo alla fine."
+              "text": "1 122 452 Pa",
+              "feedback": "Questo valore non soddisfa la relazione. p = nRT/V. Con quantità n = 1,5 mol, temperatura T = 300 K e volume = 5 L il risultato è 748 302 Pa. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -17714,7 +17714,7 @@
             ],
             "intermediate": [
               "La capacità termica del corpo è mc. La variazione di un kelvin equivale a una variazione di un grado Celsius, ma ciò non rende uguali le due scale assolute.",
-              "La variabile Variazione termica è espressa in K; Calore assorbito in J. Il dominio dello strumento è [0; 50]. La relazione implementata è: Q = mc ΔT."
+              "La variabile Variazione termica è espressa in K; Calore assorbito è espressa in J. Il dominio dello strumento è [0; 50]. La relazione implementata è: Q = mc ΔT."
             ],
             "advanced": [
               "Costruisci un bilancio energetico fra due corpi isolati. Verifica che il calore ceduto da uno sia uguale in modulo a quello assorbito dall’altro.",
@@ -17767,22 +17767,22 @@
         },
         {
           "id": "physics-19-calculation",
-          "prompt": "Calcolo: Massa (a)=0,2 kg; Calore specifico (b)=4184 J/(kg K). Per Variazione termica=10 K, quanto vale Calore assorbito?",
+          "prompt": "Quanto vale la grandezza «calore assorbito» con massa = 0,2 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K?",
           "options": [
             {
               "id": "A",
               "text": "4184 J",
-              "feedback": "Controlla sostituzione, segno e unità. Q = mc ΔT. Con Massa (a)=0,2 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. Q = mc ΔT. Con massa = 0,2 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "8368 J",
-              "feedback": "Q = mc ΔT. Con Massa (a)=0,2 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Q = mc ΔT. Con massa = 0,2 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "12.552 J",
-              "feedback": "Questo valore non soddisfa la relazione. Q = mc ΔT. Con Massa (a)=0,2 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
+              "text": "12 552 J",
+              "feedback": "Questo valore non soddisfa la relazione. Q = mc ΔT. Con massa = 0,2 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -17798,22 +17798,22 @@
         },
         {
           "id": "physics-19-transfer",
-          "prompt": "Trasferimento: Massa (a)=0,3 kg; Calore specifico (b)=4184 J/(kg K). Per Variazione termica=10 K, quanto vale Calore assorbito?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «calore assorbito» con massa = 0,3 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K?",
           "options": [
             {
               "id": "A",
-              "text": "12.552 J",
-              "feedback": "Q = mc ΔT. Con Massa (a)=0,3 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 12.552 J. Conserva le unità e arrotonda solo alla fine."
+              "text": "12 552 J",
+              "feedback": "Q = mc ΔT. Con massa = 0,3 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 12 552 J. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "18.828 J",
-              "feedback": "Questo valore non soddisfa la relazione. Q = mc ΔT. Con Massa (a)=0,3 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 12.552 J. Conserva le unità e arrotonda solo alla fine."
+              "text": "18 828 J",
+              "feedback": "Questo valore non soddisfa la relazione. Q = mc ΔT. Con massa = 0,3 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 12 552 J. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "6276 J",
-              "feedback": "Controlla sostituzione, segno e unità. Q = mc ΔT. Con Massa (a)=0,3 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 12.552 J. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. Q = mc ΔT. Con massa = 0,3 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 12 552 J. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -17898,7 +17898,7 @@
         },
         {
           "term": "Rendimento limite",
-          "definition": "Risultato calcolato dal modello, unità 1."
+          "definition": "Risultato calcolato dal modello, adimensionale."
         },
         {
           "term": "Sorgente fredda",
@@ -18004,7 +18004,7 @@
             ],
             "intermediate": [
               "La relazione è η_C=1-T_fredda/T_calda, con temperature in kelvin. Abbassare la temperatura fredda o alzare quella calda aumenta il limite, ma non garantisce che una macchina reale lo raggiunga.",
-              "La variabile Sorgente calda T_c è espressa in K; Rendimento limite in 1. Il dominio dello strumento è [400; 1000]. La relazione implementata è: η_C = 1-T_f/T_c."
+              "La variabile Sorgente calda T_c è espressa in K; Rendimento limite è adimensionale. Il dominio dello strumento è [400; 1000]. La relazione implementata è: η_C = 1-T_f/T_c."
             ],
             "advanced": [
               "Spiega perché avvicinare le temperature delle sorgenti riduce il lavoro teoricamente estraibile. Collega il risultato al bilancio di entropia di un ciclo reversibile.",
@@ -18057,22 +18057,22 @@
         },
         {
           "id": "physics-20-calculation",
-          "prompt": "Calcolo: Sorgente fredda (a)=300 K. Per Sorgente calda T_c=600 K, quanto vale Rendimento limite?",
+          "prompt": "Quanto vale la grandezza «rendimento limite» con sorgente fredda = 300 K e sorgente calda T_c = 600 K?",
           "options": [
             {
               "id": "A",
               "text": "0,5 (adimensionale)",
-              "feedback": "η_C = 1-T_f/T_c. Con Sorgente fredda (a)=300 K e Sorgente calda T_c=600 K, il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+              "feedback": "η_C = 1-T_f/T_c. Con sorgente fredda = 300 K e sorgente calda T_c = 600 K il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "1,5 (adimensionale)",
-              "feedback": "Questo valore non soddisfa la relazione. η_C = 1-T_f/T_c. Con Sorgente fredda (a)=300 K e Sorgente calda T_c=600 K, il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. η_C = 1-T_f/T_c. Con sorgente fredda = 300 K e sorgente calda T_c = 600 K il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "-0,5 (adimensionale)",
-              "feedback": "Controlla sostituzione, segno e unità. η_C = 1-T_f/T_c. Con Sorgente fredda (a)=300 K e Sorgente calda T_c=600 K, il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+              "text": "−0,5 (adimensionale)",
+              "feedback": "Controlla sostituzione, segno e unità. η_C = 1-T_f/T_c. Con sorgente fredda = 300 K e sorgente calda T_c = 600 K il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -18087,22 +18087,22 @@
         },
         {
           "id": "physics-20-transfer",
-          "prompt": "Trasferimento: Sorgente fredda (a)=325 K. Per Sorgente calda T_c=600 K, quanto vale Rendimento limite?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «rendimento limite» con sorgente fredda = 325 K e sorgente calda T_c = 600 K?",
           "options": [
             {
               "id": "A",
-              "text": "1,45833 (adimensionale)",
-              "feedback": "Questo valore non soddisfa la relazione. η_C = 1-T_f/T_c. Con Sorgente fredda (a)=325 K e Sorgente calda T_c=600 K, il risultato è 0,458333 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+              "text": "1,46 (adimensionale)",
+              "feedback": "Questo valore non soddisfa la relazione. η_C = 1-T_f/T_c. Con sorgente fredda = 325 K e sorgente calda T_c = 600 K il risultato è 0,458 (adimensionale). Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "-0,541667 (adimensionale)",
-              "feedback": "Controlla sostituzione, segno e unità. η_C = 1-T_f/T_c. Con Sorgente fredda (a)=325 K e Sorgente calda T_c=600 K, il risultato è 0,458333 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+              "text": "−0,542 (adimensionale)",
+              "feedback": "Controlla sostituzione, segno e unità. η_C = 1-T_f/T_c. Con sorgente fredda = 325 K e sorgente calda T_c = 600 K il risultato è 0,458 (adimensionale). Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "0,458333 (adimensionale)",
-              "feedback": "η_C = 1-T_f/T_c. Con Sorgente fredda (a)=325 K e Sorgente calda T_c=600 K, il risultato è 0,458333 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+              "text": "0,458 (adimensionale)",
+              "feedback": "η_C = 1-T_f/T_c. Con sorgente fredda = 325 K e sorgente calda T_c = 600 K il risultato è 0,458 (adimensionale). Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -18293,7 +18293,7 @@
             ],
             "intermediate": [
               "Il controllo esprime la carica sorgente in nanocoulomb. La conversione 1 nC=10⁻⁹ C trasforma k≈8,98755×10⁹ nel fattore numerico 8,98755 del calcolo visualizzato.",
-              "La variabile Distanza è espressa in m; Campo elettrico in N/C. Il dominio dello strumento è [0,1; 3]. La relazione implementata è: E = k q/r²."
+              "La variabile Distanza è espressa in m; Campo elettrico è espressa in N/C. Il dominio dello strumento è [0,1; 3]. La relazione implementata è: E = k q/r²."
             ],
             "advanced": [
               "Confronta la legge con quella gravitazionale, evidenziando che le cariche possono avere segni opposti. Somma vettorialmente i campi di due sorgenti.",
@@ -18346,22 +18346,22 @@
         },
         {
           "id": "physics-21-calculation",
-          "prompt": "Calcolo: Carica sorgente (a)=1 nC. Per Distanza=1 m, quanto vale Campo elettrico?",
+          "prompt": "Quanto vale la grandezza «campo elettrico» con carica sorgente = 1 nC e distanza = 1 m?",
           "options": [
             {
               "id": "A",
-              "text": "13,4813 N/C",
-              "feedback": "Questo valore non soddisfa la relazione. E = k q/r². Con Carica sorgente (a)=1 nC e Distanza=1 m, il risultato è 8,98755 N/C. Conserva le unità e arrotonda solo alla fine."
+              "text": "13,5 N/C",
+              "feedback": "Questo valore non soddisfa la relazione. E = k q/r². Con carica sorgente = 1 nC e distanza = 1 m il risultato è 8,99 N/C. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "4,49378 N/C",
-              "feedback": "Controlla sostituzione, segno e unità. E = k q/r². Con Carica sorgente (a)=1 nC e Distanza=1 m, il risultato è 8,98755 N/C. Conserva le unità e arrotonda solo alla fine."
+              "text": "4,49 N/C",
+              "feedback": "Controlla sostituzione, segno e unità. E = k q/r². Con carica sorgente = 1 nC e distanza = 1 m il risultato è 8,99 N/C. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "8,98755 N/C",
-              "feedback": "E = k q/r². Con Carica sorgente (a)=1 nC e Distanza=1 m, il risultato è 8,98755 N/C. Conserva le unità e arrotonda solo alla fine."
+              "text": "8,99 N/C",
+              "feedback": "E = k q/r². Con carica sorgente = 1 nC e distanza = 1 m il risultato è 8,99 N/C. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -18376,22 +18376,22 @@
         },
         {
           "id": "physics-21-transfer",
-          "prompt": "Trasferimento: Carica sorgente (a)=2 nC. Per Distanza=1 m, quanto vale Campo elettrico?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «campo elettrico» con carica sorgente = 2 nC e distanza = 1 m?",
           "options": [
             {
               "id": "A",
-              "text": "8,98755 N/C",
-              "feedback": "Controlla sostituzione, segno e unità. E = k q/r². Con Carica sorgente (a)=2 nC e Distanza=1 m, il risultato è 17,9751 N/C. Conserva le unità e arrotonda solo alla fine."
+              "text": "8,99 N/C",
+              "feedback": "Controlla sostituzione, segno e unità. E = k q/r². Con carica sorgente = 2 nC e distanza = 1 m il risultato è 18 N/C. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "17,9751 N/C",
-              "feedback": "E = k q/r². Con Carica sorgente (a)=2 nC e Distanza=1 m, il risultato è 17,9751 N/C. Conserva le unità e arrotonda solo alla fine."
+              "text": "18 N/C",
+              "feedback": "E = k q/r². Con carica sorgente = 2 nC e distanza = 1 m il risultato è 18 N/C. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "26,9627 N/C",
-              "feedback": "Questo valore non soddisfa la relazione. E = k q/r². Con Carica sorgente (a)=2 nC e Distanza=1 m, il risultato è 17,9751 N/C. Conserva le unità e arrotonda solo alla fine."
+              "text": "27 N/C",
+              "feedback": "Questo valore non soddisfa la relazione. E = k q/r². Con carica sorgente = 2 nC e distanza = 1 m il risultato è 18 N/C. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -18479,7 +18479,7 @@
         },
         {
           "term": "Potenziale V",
-          "definition": "Parametro a, unità V; intervallo [-200; 200]."
+          "definition": "Parametro a, unità V; intervallo [−200; 200]."
         }
       ],
       "steps": [
@@ -18582,7 +18582,7 @@
             ],
             "intermediate": [
               "Nel laboratorio q è in microcoulomb e V in volt; il prodotto è in microjoule. Il potenziale zero è una scelta di riferimento, mentre le differenze di energia per uno stesso spostamento restano fisicamente significative.",
-              "La variabile Carica è espressa in μC; Energia potenziale in μJ. Il dominio dello strumento è [0; 10]. La relazione implementata è: U = qV."
+              "La variabile Carica è espressa in μC; Energia potenziale è espressa in μJ. Il dominio dello strumento è [0; 10]. La relazione implementata è: U = qV."
             ],
             "advanced": [
               "Collega il campo al gradiente del potenziale in una dimensione. Confronta il segno del lavoro del campo con quello della variazione di energia potenziale.",
@@ -18635,22 +18635,22 @@
         },
         {
           "id": "physics-22-calculation",
-          "prompt": "Calcolo: Potenziale V (a)=100 V. Per Carica=2 μC, quanto vale Energia potenziale?",
+          "prompt": "Quanto vale la grandezza «energia potenziale» con potenziale V = 100 V e carica = 2 μC?",
           "options": [
             {
               "id": "A",
               "text": "100 μJ",
-              "feedback": "Controlla sostituzione, segno e unità. U = qV. Con Potenziale V (a)=100 V e Carica=2 μC, il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. U = qV. Con potenziale V = 100 V e carica = 2 μC il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "200 μJ",
-              "feedback": "U = qV. Con Potenziale V (a)=100 V e Carica=2 μC, il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "U = qV. Con potenziale V = 100 V e carica = 2 μC il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "300 μJ",
-              "feedback": "Questo valore non soddisfa la relazione. U = qV. Con Potenziale V (a)=100 V e Carica=2 μC, il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. U = qV. Con potenziale V = 100 V e carica = 2 μC il risultato è 200 μJ. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -18665,22 +18665,22 @@
         },
         {
           "id": "physics-22-transfer",
-          "prompt": "Trasferimento: Potenziale V (a)=125 V. Per Carica=2 μC, quanto vale Energia potenziale?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «energia potenziale» con potenziale V = 125 V e carica = 2 μC?",
           "options": [
             {
               "id": "A",
               "text": "250 μJ",
-              "feedback": "U = qV. Con Potenziale V (a)=125 V e Carica=2 μC, il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "U = qV. Con potenziale V = 125 V e carica = 2 μC il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "375 μJ",
-              "feedback": "Questo valore non soddisfa la relazione. U = qV. Con Potenziale V (a)=125 V e Carica=2 μC, il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. U = qV. Con potenziale V = 125 V e carica = 2 μC il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "125 μJ",
-              "feedback": "Controlla sostituzione, segno e unità. U = qV. Con Potenziale V (a)=125 V e Carica=2 μC, il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. U = qV. Con potenziale V = 125 V e carica = 2 μC il risultato è 250 μJ. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -18870,7 +18870,7 @@
             ],
             "intermediate": [
               "La pendenza del grafico corrente-tensione è 1/R, chiamata conduttanza. La potenza dissipata è P=VI=V²/R=I²R, ma il valore di R può cambiare in un componente reale quando si riscalda.",
-              "La variabile Tensione è espressa in V; Corrente in A. Il dominio dello strumento è [0; 24]. La relazione implementata è: I = V/R."
+              "La variabile Tensione è espressa in V; Corrente è espressa in A. Il dominio dello strumento è [0; 24]. La relazione implementata è: I = V/R."
             ],
             "advanced": [
               "Combina resistori in serie e parallelo, poi verifica le correnti con le leggi di Kirchhoff. Distingui sempre il componente dal generatore.",
@@ -18923,22 +18923,22 @@
         },
         {
           "id": "physics-23-calculation",
-          "prompt": "Calcolo: Resistenza R (a)=10 Ω. Per Tensione=12 V, quanto vale Corrente?",
+          "prompt": "Quanto vale la grandezza «corrente» con resistenza R = 10 Ω e tensione = 12 V?",
           "options": [
             {
               "id": "A",
               "text": "1,2 A",
-              "feedback": "I = V/R. Con Resistenza R (a)=10 Ω e Tensione=12 V, il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "I = V/R. Con resistenza R = 10 Ω e tensione = 12 V il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
               "text": "2,2 A",
-              "feedback": "Questo valore non soddisfa la relazione. I = V/R. Con Resistenza R (a)=10 Ω e Tensione=12 V, il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. I = V/R. Con resistenza R = 10 Ω e tensione = 12 V il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "0,2 A",
-              "feedback": "Controlla sostituzione, segno e unità. I = V/R. Con Resistenza R (a)=10 Ω e Tensione=12 V, il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Controlla sostituzione, segno e unità. I = V/R. Con resistenza R = 10 Ω e tensione = 12 V il risultato è 1,2 A. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -18953,22 +18953,22 @@
         },
         {
           "id": "physics-23-transfer",
-          "prompt": "Trasferimento: Resistenza R (a)=11 Ω. Per Tensione=12 V, quanto vale Corrente?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «corrente» con resistenza R = 11 Ω e tensione = 12 V?",
           "options": [
             {
               "id": "A",
-              "text": "2,09091 A",
-              "feedback": "Questo valore non soddisfa la relazione. I = V/R. Con Resistenza R (a)=11 Ω e Tensione=12 V, il risultato è 1,09091 A. Conserva le unità e arrotonda solo alla fine."
+              "text": "2,09 A",
+              "feedback": "Questo valore non soddisfa la relazione. I = V/R. Con resistenza R = 11 Ω e tensione = 12 V il risultato è 1,09 A. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "0,0909091 A",
-              "feedback": "Controlla sostituzione, segno e unità. I = V/R. Con Resistenza R (a)=11 Ω e Tensione=12 V, il risultato è 1,09091 A. Conserva le unità e arrotonda solo alla fine."
+              "text": "0,0909 A",
+              "feedback": "Controlla sostituzione, segno e unità. I = V/R. Con resistenza R = 11 Ω e tensione = 12 V il risultato è 1,09 A. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "1,09091 A",
-              "feedback": "I = V/R. Con Resistenza R (a)=11 Ω e Tensione=12 V, il risultato è 1,09091 A. Conserva le unità e arrotonda solo alla fine."
+              "text": "1,09 A",
+              "feedback": "I = V/R. Con resistenza R = 11 Ω e tensione = 12 V il risultato è 1,09 A. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -19162,7 +19162,7 @@
             ],
             "intermediate": [
               "Assumendo Φ(t)=Φ₀sin(ωt), si ottiene ε=-Φ₀ωcos(ωt). Un flusso momentaneamente nullo può avere derivata massima; un flusso al massimo ha derivata nulla.",
-              "La variabile Tempo è espressa in s; Forza elettromotrice in V. Il dominio dello strumento è [0; 10]. La relazione implementata è: ε(t) = -Φ₀ω cos(ωt)."
+              "La variabile Tempo è espressa in s; Forza elettromotrice è espressa in V. Il dominio dello strumento è [0; 10]. La relazione implementata è: ε(t) = -Φ₀ω cos(ωt)."
             ],
             "advanced": [
               "Estendi la formula a N spire con lo stesso flusso per spira. Collega lo sfasamento fra seno e coseno al concetto di derivata.",
@@ -19215,22 +19215,22 @@
         },
         {
           "id": "physics-24-calculation",
-          "prompt": "Calcolo: Ampiezza flusso Φ₀ (a)=0,1 Wb; Pulsazione ω (b)=2 rad/s. Per Tempo=0 s, quanto vale Forza elettromotrice?",
+          "prompt": "Quanto vale la grandezza «forza elettromotrice» con ampiezza flusso Φ₀ = 0,1 Wb, pulsazione ω = 2 rad/s e tempo = 0 s?",
           "options": [
             {
               "id": "A",
               "text": "0,8 V",
-              "feedback": "Questo valore non soddisfa la relazione. ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,1 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,2 V. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,1 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,2 V. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "-1,2 V",
-              "feedback": "Controlla sostituzione, segno e unità. ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,1 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,2 V. Conserva le unità e arrotonda solo alla fine."
+              "text": "−1,2 V",
+              "feedback": "Controlla sostituzione, segno e unità. ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,1 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,2 V. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "-0,2 V",
-              "feedback": "ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,1 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,2 V. Conserva le unità e arrotonda solo alla fine."
+              "text": "−0,2 V",
+              "feedback": "ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,1 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,2 V. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "C",
@@ -19246,22 +19246,22 @@
         },
         {
           "id": "physics-24-transfer",
-          "prompt": "Trasferimento: Ampiezza flusso Φ₀ (a)=0,15 Wb; Pulsazione ω (b)=2 rad/s. Per Tempo=0 s, quanto vale Forza elettromotrice?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «forza elettromotrice» con ampiezza flusso Φ₀ = 0,15 Wb, pulsazione ω = 2 rad/s e tempo = 0 s?",
           "options": [
             {
               "id": "A",
-              "text": "-1,3 V",
-              "feedback": "Controlla sostituzione, segno e unità. ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,15 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,3 V. Conserva le unità e arrotonda solo alla fine."
+              "text": "−1,3 V",
+              "feedback": "Controlla sostituzione, segno e unità. ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,15 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,3 V. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "-0,3 V",
-              "feedback": "ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,15 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,3 V. Conserva le unità e arrotonda solo alla fine."
+              "text": "−0,3 V",
+              "feedback": "ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,15 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,3 V. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
               "text": "0,7 V",
-              "feedback": "Questo valore non soddisfa la relazione. ε(t) = -Φ₀ω cos(ωt). Con Ampiezza flusso Φ₀ (a)=0,15 Wb; Pulsazione ω (b)=2 rad/s e Tempo=0 s, il risultato è -0,3 V. Conserva le unità e arrotonda solo alla fine."
+              "feedback": "Questo valore non soddisfa la relazione. ε(t) = -Φ₀ω cos(ωt). Con ampiezza flusso Φ₀ = 0,15 Wb, pulsazione ω = 2 rad/s e tempo = 0 s il risultato è −0,3 V. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -19350,7 +19350,7 @@
         },
         {
           "term": "Numero fotoni n",
-          "definition": "Parametro a, unità 1; intervallo [1; 5]."
+          "definition": "Parametro a, adimensionale; intervallo [1; 5]."
         }
       ],
       "steps": [
@@ -19452,7 +19452,7 @@
             ],
             "intermediate": [
               "Usando λ in nanometri ed E in elettronvolt, hc≈1239,842 eV nm. Il parametro n è intero e conta fotoni, non modifica la loro frequenza.",
-              "La variabile Lunghezza d’onda è espressa in nm; Energia n fotoni in eV. Il dominio dello strumento è [200; 1000]. La relazione implementata è: E_tot = n hc/λ; hc ≈ 1239,842 eV nm."
+              "La variabile Lunghezza d’onda è espressa in nm; Energia n fotoni è espressa in eV. Il dominio dello strumento è [200; 1000]. La relazione implementata è: E_tot = n hc/λ; hc ≈ 1239,842 eV nm."
             ],
             "advanced": [
               "Confronta questa relazione con una soglia di transizione atomica. Spiega perché una grande quantità di fotoni a energia insufficiente non equivale automaticamente a un singolo fotone sopra soglia in un processo lineare.",
@@ -19505,22 +19505,22 @@
         },
         {
           "id": "physics-25-calculation",
-          "prompt": "Calcolo: Numero fotoni n (a)=1 (adimensionale). Per Lunghezza d’onda=500 nm, quanto vale Energia n fotoni?",
+          "prompt": "Quanto vale la grandezza «energia n fotoni» con numero fotoni n = 1 (adimensionale) e lunghezza d’onda = 500 nm?",
           "options": [
             {
               "id": "A",
-              "text": "1,23984 eV",
-              "feedback": "Controlla sostituzione, segno e unità. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=1 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 2,47968 eV. Conserva le unità e arrotonda solo alla fine."
+              "text": "1,24 eV",
+              "feedback": "Controlla sostituzione, segno e unità. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 1 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 2,48 eV. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "2,47968 eV",
-              "feedback": "E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=1 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 2,47968 eV. Conserva le unità e arrotonda solo alla fine."
+              "text": "2,48 eV",
+              "feedback": "E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 1 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 2,48 eV. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "3,71953 eV",
-              "feedback": "Questo valore non soddisfa la relazione. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=1 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 2,47968 eV. Conserva le unità e arrotonda solo alla fine."
+              "text": "3,72 eV",
+              "feedback": "Questo valore non soddisfa la relazione. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 1 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 2,48 eV. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "B",
@@ -19535,22 +19535,22 @@
         },
         {
           "id": "physics-25-transfer",
-          "prompt": "Trasferimento: Numero fotoni n (a)=2 (adimensionale). Per Lunghezza d’onda=500 nm, quanto vale Energia n fotoni?",
+          "prompt": "Con i parametri cambiati: quanto vale la grandezza «energia n fotoni» con numero fotoni n = 2 (adimensionale) e lunghezza d’onda = 500 nm?",
           "options": [
             {
               "id": "A",
-              "text": "4,95937 eV",
-              "feedback": "E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=2 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 4,95937 eV. Conserva le unità e arrotonda solo alla fine."
+              "text": "4,96 eV",
+              "feedback": "E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 2 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 4,96 eV. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "B",
-              "text": "7,43905 eV",
-              "feedback": "Questo valore non soddisfa la relazione. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=2 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 4,95937 eV. Conserva le unità e arrotonda solo alla fine."
+              "text": "7,44 eV",
+              "feedback": "Questo valore non soddisfa la relazione. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 2 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 4,96 eV. Conserva le unità e arrotonda solo alla fine."
             },
             {
               "id": "C",
-              "text": "2,47968 eV",
-              "feedback": "Controlla sostituzione, segno e unità. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con Numero fotoni n (a)=2 (adimensionale) e Lunghezza d’onda=500 nm, il risultato è 4,95937 eV. Conserva le unità e arrotonda solo alla fine."
+              "text": "2,48 eV",
+              "feedback": "Controlla sostituzione, segno e unità. E_tot = n hc/λ; hc ≈ 1239,842 eV nm. Con numero fotoni n = 2 (adimensionale) e lunghezza d’onda = 500 nm il risultato è 4,96 eV. Conserva le unità e arrotonda solo alla fine."
             }
           ],
           "correct": "A",
@@ -21122,7 +21122,7 @@
             "advanced": [
               "Il laboratorio rappresenta L(T)/L_S = (R/R_S)² (T/5772)⁴ su T fra 2500 e 40 000 K: una potenza quarta che, in un grafico doppio logaritmico, diventa una retta di pendenza 4. Le stelle di raggio diverso danno rette parallele, ed è proprio così che compaiono nel diagramma di Hertzsprung e Russell.",
               "Protocollo. Con il raggio di 1 raggio solare scegli nella scheda «A / B», fra «Cresce», «Diminuisce», «Uguale» e «Non definito», la previsione per il passaggio da T = 11 875 K a T = 21 250 K e premi «Salva A»; poi porta il raggio a 10 raggi solari e, dopo la nuova previsione, premi «Salva B». Il programma confronta le previsioni con i valori calcolati.",
-              "Il rapporto L(21 250)/L(11 875) = (21 250/11 875)⁴ ≈ 10,3 non dipende dal raggio. Nell’intervallo del laboratorio la luminosità varia di (40 000/2500)⁴ = 65 536 volte a raggio fisso, e di altri diecimila volte cambiando il raggio da 0,1 a 100: le stelle reali coprono un intervallo ancora più ampio, dalle nane brune alle supergiganti blu.",
+              "Il rapporto L(21 250)/L(11 875) = (21 250/11 875)⁴ ≈ 10,3 non dipende dal raggio. Nell’intervallo del laboratorio la luminosità varia di (40 000/2500)⁴ = 65 536 volte a raggio fisso, e di altri milioni di volte cambiando il raggio da 0,1 a 100: le stelle reali coprono un intervallo ancora più ampio, dalle nane brune alle supergiganti blu.",
               "Una prova a casa: una piastra di alluminio di 0,10 kg, annerita su una faccia e isolata sul retro, esposta perpendicolare al Sole in una giornata limpida si scalda di circa 6 gradi nel primo minuto. La potenza assorbita vale m c ΔT/Δt, circa 9 watt, e il flusso al suolo circa 950 watt per metro quadrato. Il Sole non va mai guardato, neppure per orientare la piastra."
             ]
           }
