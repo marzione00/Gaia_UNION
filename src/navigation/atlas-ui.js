@@ -100,7 +100,8 @@ export class AtlasUI {
         return false;
     }
     text(t,x,y,width,style='body',tint=C.pale,scale=this.prefs.textScale){
-        let text=displayText(t);while(text.length&&this.R.textWidth(text,style)*scale>width)text=text.slice(0,-1);scaledText(this.R,text,x,y,style,tint,scale);
+        // A cut text ends with an ellipsis (1.104.3).
+        const full=displayText(t);let text=full;while(text.length&&this.R.textWidth(text,style)*scale>width)text=text.slice(0,-1);if(text!==full&&text.length>1)text=text.slice(0,-1).trimEnd()+'…';scaledText(this.R,text,x,y,style,tint,scale);
     }
     button(U,id,label,x,y,w,action,options={}){
         U.button('atlas-'+id,'',x,y,w,44,action,options);U.buttons.at(-1).label=label;
@@ -120,7 +121,7 @@ export class AtlasUI {
         const area=AREAS[systemForPlanet(S.selected)];
         // One row: the trail on the left (wide screens), the sheets on the right.
         // Names of the map (1.92.0): the search and «Riprendi» of the whole site are in the bar at the top.
-        const tabs=[['list',l.compact?'Trova':'Trova sulla mappa'],['routes','Rotte'],['history','Cronologia'],['guide','Guida'],['access',l.compact?'Aa':'Accessibilità']];
+        const tabs=[['list',l.compact?'Trova':'Trova sulla mappa'],['routes','Rotte'],['history',l.compact?'Storia':'Cronologia'],['guide','Guida'],['access',l.compact?'Aa':'Accessibilità']];
         const widths=l.compact?null:[190,110,110,96,130],gap=6,total=widths?widths.reduce((a,b)=>a+b,0)+gap*4:t.w,accessW=48;
         let x=t.x+t.w-total;const y=t.y;
         if(widths&&x-t.x>160){let trail=`Galassia ▸ ${DISCIPLINES[area.sector]} ▸ ${area.name}`;while(trail.includes(' ▸ ')&&R.textWidth(trail.toUpperCase(),'micro',.7)>x-t.x-16)trail=trail.slice(trail.indexOf(' ▸ ')+3);U.tag(trail,t.x,y+15,SECTOR_COLORS[area.sector]);}
@@ -190,7 +191,7 @@ export class AtlasUI {
             this.text(area.name,c.x+14,c.y+34,c.w-28,'mini',C.pale,1);
             this.text(`${k+1}/${n} · ${m.title}`,c.x+14,c.y+56,c.w-28,'body',C.pale,Math.min(1.2,this.prefs.textScale));
             if(c.h>=186){const y=c.y+88;this.button(U,'unit-prev','◂',c.x+14,y,48,()=>pick(k-1));U.buttons.at(-1).label='Unità precedente dell’area';this.button(U,'unit-next','▸',c.x+68,y,48,()=>pick(k+1));U.buttons.at(-1).label='Unità successiva dell’area';
-                const ps=this.passagesFrom(id);this.text(unitStatus(m,this.store.data).label+` · passaggi ${ps.open.length} di ${ps.total}`,c.x+128,y+14,c.w-142,'mini',C.lime,1);}
+                const ps=this.passagesFrom(id);this.text(unitStatus(m,this.store.data).label+` · passaggi ${ps.open.length}/${ps.total}`,c.x+128,y+14,c.w-142,'mini',C.lime,1);}
             actions(c.y+c.h-56,(c.w-34)/2);return;
         }
         this.text(area.name,c.x+14,c.y+36,c.w-28,'body',C.pale,Math.min(1.2,this.prefs.textScale));

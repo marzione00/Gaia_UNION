@@ -1,3 +1,23 @@
+# 1.104.3: browser e dispositivi
+
+- Prova su browser e dispositivi diversi, con tre agenti: il sito pubblicato su un computer vero (Windows, Chromium, scheda grafica NVIDIA RTX 4080); WebKit, il motore di Safari, alle misure di Mac, iPad e iPhone; Chrome con i profili di PC, tablet e telefoni. Sul computer vero ogni vista va a circa 240 fotogrammi al secondo, il limite dello schermo. Le correzioni seguono.
+- Grafica: la qualità si adatta solo quando la pagina ha il fuoco e, se le immagini tornano fluide, risale di un livello. Prima una pagina rallentata dal browser mentre era nascosta scendeva a «Leggero» e ci restava, anche con una scheda grafica potente.
+- Safari:
+  - i menu a tendina della biblioteca dei moduli sono disegnati dalla pagina, dove Safari li mostrava chiari con il testo chiaro;
+  - Safari da 15.0 a 15.3 ha WebGL 2 senza Array.prototype.at, Object.hasOwn e structuredClone: un piccolo file li aggiunge prima di tutto il resto, anche nei worker;
+  - il pizzico del trackpad sul Mac avvicina e allontana la vista;
+  - i campi di testo hanno caratteri di 16 pixel, così iPhone e iPad non ingrandiscono la pagina quando si scrive, e la sillabazione ha anche il prefisso di Safari.
+- iPhone e iPad: i suoni ricordati partono anche alla fine di un tocco. Se il browser toglie il contesto grafico per mancanza di memoria, la pagina si ricarica da sola nello stesso punto appena lo restituisce, e il pulsante «Ricarica» è leggibile.
+- Impaginazione:
+  - Argomenti sul telefono: titoli su due righe, sottotitoli accorciati con i puntini e il numero dei risultati sopra i pulsanti, che prima si sovrapponevano;
+  - i testi tagliati finiscono con i puntini, nelle schede e nella mappa della galassia, dove sui telefoni si legge «passaggi 0/16» e «Storia»;
+  - nella vista del sistema, sugli schermi larghi circa 1000 pixel, i pulsanti dello zoom non coprono più FLY VIATOR;
+  - i messaggi evitano i pulsanti e il joystick: salgono sopra i pulsanti, oppure vanno al centro della vista o sotto la barra in alto, e sui telefoni il centro viene prima;
+  - la guida dei tasti si apre da sola solo dove non copre pulsanti, altrimenti un messaggio indica H e il pulsante TASTI;
+  - il pulsante per tornare indietro nella barra in basso sta nello spazio libero e non copre più i crediti sui tablet;
+  - sotto la barra in alto dei telefoni non compaiono più righe orizzontali sulla scena;
+  - un telefono tenuto in orizzontale mostra l'invito a ruotarlo, perché le viste della mappa sono impaginate per il telefono in verticale.
+
 # 1.104.2: il ritorno indietro da ogni pagina
 
 - Ogni pagina ricorda la vista da cui è stata aperta. Il pulsante nella barra in alto, al posto di «Riprendi» (sui telefoni nella barra in basso), Esc, Backspace e ← riportano lì. Prima le pagine senza un livello superiore (Argomenti, Scheda dell'unità, Diario, Laboratori, Percorsi, Fonti, Ricerca) non avevano un modo per tornare indietro, e dall'unità Esc portava alla scheda dell'unità, dove si fermava.

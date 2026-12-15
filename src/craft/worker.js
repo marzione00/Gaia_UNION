@@ -1,5 +1,6 @@
 // Module worker of src/craft/factory.js: builds one craft model per message and sends it back with its
 // buffers transferred, so the drawing loop only uploads finished meshes.
+import '../compat.js';
 import { make, buffers } from './factory.js';
 
 self.onmessage = ({ data }) => {

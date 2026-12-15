@@ -1,21 +1,30 @@
-# Collaudo GAIA 1.104.2
+# Collaudo GAIA 1.104.3
 
-Eseguito l'8 dicembre 2026 sul ramo `fix/indietro-20261208`, con Node.js 22.
+Eseguito il 15 dicembre 2026 sul ramo `fix/dispositivi-20261215`, con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 872 / 872 |
-| Ritorno: storia delle pagine, esploratore, nave e regione conservati, incrociatore dall'orbita e dallo shuttle, pulsante, Esc, Backspace e ← | `node --test tests/ritorno.test.mjs tests/livelli.test.mjs tests/tasti.test.mjs` | tutti superati |
+| Test Node | `node --test tests/*.test.mjs` | 875 / 875 |
+| Safari e dispositivi: ripieghi per Safari 15.0-15.3 caricati per primi, menu a tendina, campi di 16 pixel, suoni, pizzico del trackpad, contesto grafico ripristinato, impaginazione | `node --test tests/compat.test.mjs` | 3 / 3 |
+| Grafica che si adatta e risale | `node --test tests/collaudo-mondi.test.mjs` | tutti superati |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
-| Riferimenti e risorse | `node scripts/check.mjs` | 4354 / 4354 |
-| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 349 controlli |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4356 / 4356 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli, 125 pianeti esplorabili, nessun errore WebGL |
-| Ritorno in Chromium | 1280 × 800: Argomenti dalla galassia; unità e scheda dall'orbita, dal sistema e dalle stazioni; biblioteca dei moduli durante la camminata e il volo; Argomenti e Diario uno dopo l'altro; capitolo del libro; orbita dall'incrociatore. 390 × 844: pulsante nella barra in basso | ogni pagina torna alla vista da cui è stata aperta; esploratore nello stesso punto e volo ripreso; Esc nell'orbita torna all'incrociatore; nessun errore della pagina |
+| Sito pubblicato su un computer vero (agente) | pannello del browser dell'app Claude: Windows, Chromium 156, NVIDIA RTX 4080 con WebGL 2; 1920 × 1080, 1180 × 820, 820 × 1180, 390 × 844 | da 234 a 240 fotogrammi al secondo in ogni vista; un fotogramma lungo da 92 a 105 ms all'arrivo sulla superficie; nessun errore della console |
+| WebKit, il motore di Safari (agente) | WebKitGTK 2.52 sotto Xvfb: 1440 × 900, 1024 × 768, 1180 × 820, 820 × 1180, 390 × 844 | tutte le viste e le pagine funzionano, worker compresi; nessun errore JavaScript; dopo la correzione i menu a tendina sono scuri e leggibili |
+| Chrome con profili di dispositivi | 390 × 844 e 844 × 390 con il tocco, 820 × 1180 con il tocco, 1024 × 768 | Argomenti, vista del sistema, volo, camminata e incrociatore senza sovrapposizioni dei pulsanti; il telefono in orizzontale mostra l'invito a ruotarlo |
+
+Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
+
+La versione corregge i problemi trovati sui browser e sui dispositivi. I contenuti didattici restano quelli della 1.103.0. Restano da provare a mano Firefox, che qui non si può scaricare, e un iPhone o un iPad veri, perché WebKit sotto Linux non simula il tocco. Il telefono tenuto in orizzontale avrebbe bisogno di un'impaginazione propria.
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
 La versione dà a ogni pagina il ritorno alla vista da cui è stata aperta, con la camminata, il volo e l'incrociatore dove erano. I contenuti didattici restano quelli della 1.103.0. La prova su una scheda grafica vera resta da fare a mano: il collaudo automatico usa un rendering software.
+
+Collaudo precedente, 1.104.2 (8 dicembre 2026, ramo `fix/indietro-20261208`): 872 test Node, 4354 controlli di riferimenti e risorse, 349 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; ritorno da ogni pagina alla vista di partenza in Chromium senza errori.
 
 Collaudo precedente, 1.104.1 (8 dicembre 2026, ramo `fix/attracco-ritorno-20261208`): 872 test Node, 4354 controlli di riferimenti e risorse, 349 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; ritorno all'incrociatore attraccato o in volo in Chromium senza errori.
 

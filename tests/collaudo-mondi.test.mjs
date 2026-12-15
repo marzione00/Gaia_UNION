@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import fs f
 import { planetSurface } from '../src/worlds/surface.js';
 import { GroundClipmap, LEVELS, CELLS, half } from '../src/worlds/clipmap.js';
 import { GROUND_EAGER, GROUND_MS } from '../src/scene/world.js';
-import { adaptStep, startGraphics, ORDER, NAMES, WINDOW, SLOW, SKIP, SETTLE } from '../src/ui/adaptive.js';
+import { adaptStep, startGraphics, ORDER, NAMES, WINDOW, SLOW, SKIP, SETTLE, FAST, RISE } from '../src/ui/adaptive.js';
 import { cleanState, fresh } from '../src/store.js';
 import { varietyOf, varietyRow, similarity, GRID, NEAR } from '../scripts/varieta.mjs';
 const { world, buildCost, measureSurface } = await import('../scripts/prestazioni-mondi.mjs');
@@ -47,8 +47,12 @@ test('grafica che si adatta al dispositivo finché non la si sceglie',()=>{
  A={};assert.equal(run(A,'high',16,0,20000),null);A={};assert.equal(run(A,'high',SKIP+50,0,20000),null);
  A={};run(A,'high',50,0,SETTLE+WINDOW-500);assert.equal(adaptStep(A,'high',50,SETTLE+WINDOW+10,'system'),null);assert.equal(A.n,0);
  assert.ok(SLOW>33&&SLOW<40);
+ // Back up (1.104.3): fast frames at a lighter setting bring back the richer one; a setting left twice stays left.
+ A={};assert.equal(run(A,'low',5,0,SETTLE+RISE-WINDOW),null);A={};assert.equal(run(A,'low',5,0,SETTLE+RISE+WINDOW),'balanced');assert.equal(run(A,'balanced',20,0,60000),null);
+ A={fails:{balanced:2}};assert.equal(run(A,'low',5,0,60000),null);A={fails:{balanced:1}};assert.equal(run(A,'low',5,0,60000),'balanced');
+ A={};run(A,'high',50,0,SETTLE+WINDOW+100);assert.equal(A.fails.high,1);assert.ok(FAST<17&&RISE>WINDOW);
  const c=cleanState({...fresh(),preferences:{...fresh().preferences,graphicsSet:true}});assert.equal(c.preferences.graphicsSet,true);assert.equal(cleanState(fresh()).preferences.graphicsSet,false);
- const app=read('src/app.js');for(const t of ['startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet','adaptStep(adaptive, S.graphics, S.lastFrameMs, now, S.scene)','store.data.preferences.graphicsSet=true','Grafica alleggerita a «'])assert.ok(app.includes(t),t);
+ const app=read('src/app.js');for(const t of ['startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet','adaptStep(adaptive, S.graphics, S.lastFrameMs, now, S.scene)','store.data.preferences.graphicsSet=true','Grafica alleggerita a «','Grafica riportata a «','document.hasFocus?.() !== false'])assert.ok(app.includes(t),t);
 });
 
 test('varietà: il documento corrisponde al codice, una novità ogni poche centinaia di metri, zone tutte diverse',()=>{

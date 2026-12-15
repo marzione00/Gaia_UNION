@@ -38,7 +38,7 @@ test('ritorno: ogni pagina torna alla vista da cui è stata aperta, la nave e la
     assert.match(app, /function backToParent\(\) \{[^\n]*if \(pageBack\(\)\) \{ goBack\(\); return; \} if \(orbitFromCruiser\(\)\) \{[^}]*\} if \(S\.scene === 'system' && S\.cruise\) \{ if \(!S\.cruise\.shuttle\) \{ if \(moored\(\)\) leaveDock\(\); else stopCruise\(\); \} return; \}/);
     assert.match(app, /e\.key === 'Backspace' && !S\.menu && !S\.settings && !S\.editing && \(parentOf\(S\) \|\| pageBack\(\)\)/);
     assert.ok(app.includes("U.button('back-page', backLabel()"), 'nella barra in alto');
-    assert.ok(app.includes("U.button('back-page', '← ' + backName(S.back.at(-1))"), 'nella barra in basso');
+    assert.ok(app.includes("U.button('back-page', fitText('← ' + backName(S.back.at(-1))"), 'nella barra in basso');
     assert.match(app, /function leaveLibrary\(\) \{ if \(goBack\(\)\) return;/);
     assert.match(app, /onClose: \(\) => backToParent\(\)/);
     assert.match(app, /const back = mothershipHere\(\) \? returnToCruiser : awayOrbit\(\) \? returnToCruise : null;/);
