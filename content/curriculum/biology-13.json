@@ -147,17 +147,17 @@
       "title": "Verifica",
       "text": {
         "base": [
-          "Ripasso: leggi della segregazione e dell’assortimento indipendente; quadrato di Punnett; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
+          "Ripasso: legge della segregazione; probabilità dei genotipi in un incrocio Rr × Rr; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
           "Mini esercizio: in una coltura la frequenza di una variante passa da 0,4 a 0,5 in una generazione; il rapporto p/(1 − p) passa da 0,667 a 1, cioè aumenta di 1,5 volte, e quindi s = 0,5.",
           "Nelle domande ricorda che con s = 0 la frequenza resta uguale e che il rapporto p/(1 − p) cresce di 1 + s a ogni generazione."
         ],
         "intermediate": [
-          "Ripasso: leggi della segregazione e dell’assortimento indipendente; quadrato di Punnett; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
+          "Ripasso: legge della segregazione; probabilità dei genotipi in un incrocio Rr × Rr; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
           "Mini esercizio: in una coltura la frequenza di una variante passa da 0,4 a 0,5 in una generazione; il rapporto p/(1 − p) passa da 0,667 a 1, cioè aumenta di 1,5 volte, e quindi s = 0,5.",
           "Nelle domande ricorda che con s = 0 la frequenza resta uguale e che il rapporto p/(1 − p) cresce di 1 + s a ogni generazione."
         ],
         "advanced": [
-          "Ripasso: leggi della segregazione e dell’assortimento indipendente; quadrato di Punnett; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
+          "Ripasso: legge della segregazione; probabilità dei genotipi in un incrocio Rr × Rr; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
           "Mini esercizio: in una coltura la frequenza di una variante passa da 0,4 a 0,5 in una generazione; il rapporto p/(1 − p) passa da 0,667 a 1, cioè aumenta di 1,5 volte, e quindi s = 0,5.",
           "Nelle domande ricorda che con s = 0 la frequenza resta uguale e che il rapporto p/(1 − p) cresce di 1 + s a ogni generazione."
         ]

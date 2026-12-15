@@ -107,7 +107,7 @@
         "intermediate": [
           "Per la serie sulle quantità di energia usa Q = mL e Q = mcΔT con i dati dell’acqua. Mezzo chilogrammo di ghiaccio richiede 167 kJ per fondere, la stessa massa d’acqua circa 1130 kJ per vaporizzare.",
           "Esempio di ordinamento: fondere 100 g di ghiaccio richiede 33,4 kJ, scaldare 100 g d’acqua da 0 a 100 °C 41,8 kJ, vaporizzarli 225,7 kJ. Il riscaldamento dell’acqua liquida costa più della fusione, e la vaporizzazione più di tutto.",
-          "Per la curva di riscaldamento ricorda l’ordine dei tratti: riscaldamento del ghiaccio, fusione, riscaldamento dell’acqua, ebollizione, riscaldamento del vapore. Il modello del programma calcola Q = mL con L regolabile da 100 a 500 kJ/kg."
+          "Per la curva di riscaldamento ricorda l’ordine dei tratti: riscaldamento del ghiaccio, fusione, riscaldamento dell’acqua, ebollizione, riscaldamento del vapore. Nei tratti piatti il calore vale Q = mL: per fondere 1 kg di ghiaccio servono circa 334 kJ, per vaporizzare 1 kg d’acqua circa 2260 kJ."
         ],
         "advanced": [
           "Alcune carte di fenomeni quotidiani nascondono una trappola. La nuvoletta sopra una pentola è fatta di goccioline già condensate, e la brina su un vetro freddo nasce dal brinamento del vapore. Le bollicine che compaiono sul fondo della pentola molto prima dell’ebollizione contengono aria disciolta, meno solubile a caldo.",

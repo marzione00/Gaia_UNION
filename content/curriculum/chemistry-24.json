@@ -84,7 +84,7 @@
           "Esempio svolto: dare un nome. Una catena di cinque carboni con un gruppo metile sul secondo carbonio si chiama 2-metilpentano: si sceglie la catena più lunga, si numera dalla parte più vicina al ramo e si indica la posizione. Una catena di tre carboni con due metili sul secondo è il 2,2-dimetilpropano.",
           "Esempio svolto: contare gli isomeri. La formula C₅H₁₂ ha tre isomeri di struttura: il pentano lineare, il 2-metilbutano e il 2,2-dimetilpropano. La formula C₆H₁₄ ne ha cinque. Il numero cresce rapidamente con la lunghezza della catena, ed è una delle ragioni dell’enorme varietà dei composti organici.",
           "Esempio svolto: riconoscere un gruppo funzionale. Nella molecola CH₃COOCH₂CH₃ il gruppo −COO− unisce due catene, ed è quindi un estere, l’acetato di etile, il solvente di alcuni smalti per unghie. Nella molecola CH₃COCH₃ il gruppo C=O sta fra due carboni, ed è un chetone, l’acetone.",
-          "Esempio svolto: l’ossigeno della combustione. Un alcano brucia secondo CₙH₂ₙ₊₂ + (3n + 1)/2 O₂ → n CO₂ + (n + 1) H₂O. Per il metano servono 2 mol di ossigeno per mole, per il propano 5, per l’ottano 12,5. Il modello del programma calcola l’ossigeno richiesto in funzione del numero di carboni.",
+          "Esempio svolto: l’ossigeno della combustione. Un alcano brucia secondo CₙH₂ₙ₊₂ + (3n + 1)/2 O₂ → n CO₂ + (n + 1) H₂O. Per il metano servono 2 mol di ossigeno per mole, per il propano 5, per l’ottano 12,5. L’ossigeno richiesto cresce di 1,5 mol per ogni carbonio in più nella catena.",
           "Prova tu: quante moli di ossigeno servono per bruciare una mole di butano, e quante moli di anidride carbonica si formano?"
         ],
         "advanced": [

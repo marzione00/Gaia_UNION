@@ -67,7 +67,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.108.0-revisione';
+const VERSION = '1.109.0-revisione';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -351,7 +351,8 @@ function wrapClipText(s, x, y, w, style = 'body', c = C.muted, max = 3) { return
 function fitText(s, w, style = 'micro', track = 0) { const width = t => R.textWidth(t, style, track); let t = String(s); if (width(t) <= w) return t; while (t.length > 1 && width(t + '…') > w) t = t.slice(0, -1); return t.trimEnd() + '…'; }
 function coverage(m) { if(m.curriculum)return m.source?'PERCORSO GUIDATO + FONTE PDF':'PERCORSO GUIDATO 3D';return m.status === 'planned' ? 'IN PREPARAZIONE' : m.lesson ? (['theory-complete', 'full-theory'].includes(m.coverage) ? 'TEORIA WEB' : 'LEZIONE WEB + FONTE') : 'DISPENSA COMPLETA'; }
 /** Opens the book chapter of a unit, or flies to its planet when the chapter is not written yet. */
-function openChapter(id, section = null) { const m = moduleById(id); if (!m) return; if (book?.has(id)) route('libro', { selected: m.planetIndex, bookSection: section }); else { route('orbit', { selected: m.planetIndex }); say('Capitolo in preparazione: ecco il pianeta di «' + m.title + '».'); } }
+// Without its chapter a unit of the curriculum opens its course, where the theory is (1.109.0).
+function openChapter(id, section = null) { const m = moduleById(id); if (!m) return; if (book?.has(id)) route('libro', { selected: m.planetIndex, bookSection: section }); else if (m.curriculum) { openCourse(m.id); say('Capitolo in preparazione: ecco l’unità «' + m.title + '».'); } else { route('orbit', { selected: m.planetIndex }); say('Capitolo in preparazione: ecco il pianeta di «' + m.title + '».'); } }
 function buttonsModule(m, x, y, w) {
     // Units with a book chapter: the chapter comes first, unit and card share the second row.
     if (book?.has(m.id)) { U.button('read-chapter', 'LEGGI IL CAPITOLO', x, y, w, 42, () => openChapter(m.id), { active: true }); U.button('read-unit', 'APRI L’UNITÀ', x, y + 51, (w - 8) / 2, 42, () => m.curriculum ? openCourse(m.id) : openTheory(m.id), { disabled: m.status === 'planned' }); U.button('briefing', 'SCHEDA', x + (w + 8) / 2, y + 51, (w - 8) / 2, 42, () => route('briefing')); return; }
@@ -821,7 +822,7 @@ function pathsUI() {
 function thematicUI(x, ww, top) {
     const w = R.w, h = R.h, compact = h < 600, paths = library.paths;
     if (!paths) { library.loadPaths().then(() => { semanticSignature = ''; }); U.text(library.pathError ? 'I percorsi tematici non sono disponibili.' : 'Caricamento dei percorsi tematici…', x, top + 10, 'mini', C.muted); return; }
-    if (!compact) { U.tag('Moduli di pianeti diversi in un ordine pensato', x, top, C.lime); U.text('Percorsi tematici dei moduli', x, top + 24, w < 500 ? 'sub' : 'head', C.pale); }
+    if (!compact) { U.tag('Itinerari di matematica e di fisica fra pianeti diversi', x, top, C.lime); U.text('Percorsi tematici dei moduli', x, top + 24, w < 500 ? 'sub' : 'head', C.pale); }
     const y0 = compact ? top : top + 76, rows = Math.max(1, Math.floor((h - 106 - y0) / 74)), pages = Math.max(1, Math.ceil(paths.length / rows));
     S.pathsPage = clamp(S.pathsPage || 0, 0, pages - 1);
     // Beside each path, the button of its route on the map (1.94.0).
@@ -841,7 +842,7 @@ function thematicUI(x, ww, top) {
     U.button('thematic-library', w < 600 ? 'Biblioteca' : 'Biblioteca dei moduli', x + bw + 6, by, bw, 40, () => openThematic(null));
     U.button('thematic-next', '▸', x + 2 * (bw + 6), by, bw, 40, () => S.pathsPage++, { disabled: S.pathsPage === pages - 1 }); U.buttons.at(-1).label = 'Pagina successiva';
 }
-function thematicText() { return ['Percorsi tematici dei moduli.', ...(library?.paths || []).map(p => `${p.title}: ${p.about} ${p.stages.length} tappe.`)].join('\n\n'); }
+function thematicText() { return ['Percorsi tematici dei moduli: itinerari di matematica e di fisica.', ...(library?.paths || []).map(p => `${p.title}: ${p.about} ${p.stages.length} tappe.`)].join('\n\n'); }
 function exploreEntries() {
     if (!exploreReady()) return [];
     // The endemic species of the biomes (1.72.0) follow those of the planet; each is sought where it is nearest.
@@ -2940,7 +2941,7 @@ function catalogueUI() {
     ['TUTTE', 'MATEMATICA', 'FISICA', 'CHIMICA', 'BIOLOGIA'].forEach((t, i) => U.button('filter-' + i, mobile ? ['TUTTE', 'MAT', 'FIS', 'CHI', 'BIO'][i] : t, x + i * (bw + 5), 298, bw, 32, () => { S.sector = i - 1; S.catalogPage = 0; }, { active: S.sector === i - 1, small: mobile }));
     const items = data.modules.filter(m => (S.sector < 0 || m.sector === S.sector) && (m.title + ' ' + m.code + ' ' + sectors[m.sector] + ' ' + m.description).toLocaleLowerCase('it').includes(S.query.toLocaleLowerCase('it')));
     // 1.106.0: the title says what the filter and the search show.
-    title('ARGOMENTI', S.sector < 0 && !S.query ? 'Tutte le ' + UNIT_COUNT + ' unità' : `${S.sector < 0 ? 'Tutte le discipline' : sectors[S.sector]}: ${items.length} unità${S.query ? ' per «' + S.query + '»' : ''}`, 'Cerca per nome o filtra per disciplina. Ogni scheda indica l’area della mappa a cui appartiene.');
+    title('ARGOMENTI', S.sector < 0 && !S.query ? 'Tutte le ' + UNIT_COUNT + ' unità' : `${S.sector < 0 ? 'Tutte le discipline' : sectors[S.sector]}: ${items.length} unità${S.query ? ' per «' + S.query + '»' : ''}`, S.sector === 3 ? 'Il settore di biologia è un percorso di astrobiologia: completa il programma di scienze naturali e ne tratta soltanto una parte.' : 'Cerca per nome o filtra per disciplina. Ogni scheda indica l’area della mappa a cui appartiene.');
     const cols = mobile ? 1 : w > 1400 ? 3 : 2, rows = Math.max(1, Math.floor((h - 449) / 94)), per = cols * rows, pages = Math.max(1, Math.ceil(items.length / per));
     S.catalogPage = clamp(S.catalogPage, 0, pages - 1);
     const tileW = (ww - (cols - 1) * 12) / cols;

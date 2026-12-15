@@ -8,7 +8,7 @@ minuti: 70
 luogo: base
 concetti: pressione di vapore ed ebollizione; punto triplo; sublimazione; attività dell'acqua; ambiente abitabile e ambiente abitato; datazione con il conteggio dei crateri; ghiaccio nelle trappole fredde; perdita dell'atmosfera; zona abitabile; rocce sedimentarie e minerali dell'acqua
 fonti: Libro della galassia, capitoli «Marte: acqua e abitabilità passata» e «Cercare la vita su Marte»; problemi originali scritti per questo pianeta
-c-seff: Lstar/a^2
+c-seff: (round(Lstar*100)/100)/(round(a*100)/100)^2
 c-xh: (4.18*30+334)/(2450+4.18*30+334)
 c-t2: 1/(1/373.15-8.314/42000*ln(70/101.3))-273.15
 c-vn: sqrt(2*1.380649e-23*1000/(44*1.6605e-27))

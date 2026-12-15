@@ -99,7 +99,7 @@
       "text": {
         "base": [
           "L’attività propone quattro problemi guidati: la molarità di una soluzione di sale; una diluizione da preparare in laboratorio; la fisiologica; la percentuale in massa di una soluzione di zucchero. Per completare l’attività risolvi tre problemi, con al massimo un errore ciascuno.",
-          "Converti sempre i volumi in litri prima di calcolare la molarità: 250 mL sono 0,250 L. Nelle diluizioni chiediti che cosa resta costante, cioè le moli di soluto. Il modello del programma calcola c_f = c_i V_i/V_f: con 100 mL di soluzione 1 M portati a 500 mL la concentrazione scende a 0,2 M. Raddoppiando il volume finale la concentrazione si dimezza."
+          "Converti sempre i volumi in litri prima di calcolare la molarità: 250 mL sono 0,250 L. Nelle diluizioni chiediti che cosa resta costante, cioè le moli di soluto. La concentrazione finale vale c_f = c_i V_i/V_f: con 100 mL di soluzione 1 M portati a 500 mL la concentrazione scende a 0,2 M. Raddoppiando il volume finale la concentrazione si dimezza."
         ],
         "intermediate": [
           "Ogni problema segue la stessa traccia: scrivi i dati con le unità, individua la grandezza richiesta, scegli la relazione e controlla il risultato con il calcolo inverso. Se il risultato del controllo differisce dal dato, cerca l’errore nelle unità.",

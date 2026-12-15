@@ -110,7 +110,7 @@
         ],
         "advanced": [
           "Le carte sulle cause separano tre categorie, e un caso reale le mescola. Nella sintesi dell’aspirina una parte dell’acido salicilico può restare non convertita, una parte formare sottoprodotti, e una parte del prodotto perdersi nella ricristallizzazione usata per purificarlo.",
-          "Distinguere le tre cause richiede misure diverse: la quantità di reagente rimasto per la conversione, l’analisi dei sottoprodotti per la selettività, il bilancio delle acque di lavaggio per le perdite. Il modello del programma riassume tutto in una sola resa percentuale.",
+          "Distinguere le tre cause richiede misure diverse: la quantità di reagente rimasto per la conversione, l’analisi dei sottoprodotti per la selettività, il bilancio delle acque di lavaggio per le perdite. La resa percentuale riassume tutto in un solo numero; per sapere quale causa abbia pesato di più servono le tre misure.",
           "Nella serie da ordinare per resa complessiva, inoltre, conta il numero di passaggi del percorso più lungo, come nelle sintesi convergenti."
         ]
       }
@@ -467,7 +467,7 @@
           },
           {
             "id": "alta",
-            "label": "PIÙ DEL 90%"
+            "label": "TRA 90% E 100%"
           },
           {
             "id": "oltre",

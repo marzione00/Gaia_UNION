@@ -125,7 +125,7 @@
       "title": "Errori e cellule ai limiti",
       "text": {
         "base": [
-          "Errore frequente: pensare che i tempi di diffusione crescano come la distanza. Crescono con il quadrato: una molecola che attraversa un batterio in un centesimo di secondo impiega quasi tre ore a percorrere un millimetro.",
+          "Errore frequente: pensare che i tempi di diffusione crescano come la distanza. Crescono con il quadrato: una molecola che attraversa un batterio in due centesimi di secondo impiega quasi sei ore a percorrere un millimetro.",
           "Secondo errore: riconoscere la vita dalla forma. Strutture rotonde o allungate di dimensioni cellulari si formano anche nei minerali. Nel caso di ALH84001 i carbonati, le molecole organiche e la magnetite si sono rivelati spiegabili senza la vita, e le strutture di venti-cento nanometri sono troppo piccole: una membrana spessa 4,5 nm occuperebbe quasi metà del volume di una sfera di 50 nm.",
           "Un terzo errore è credere che una cellula più grande sia più efficiente. Il volume cresce più in fretta della superficie, e senza strutture speciali una cellula grande si nutre peggio di una piccola."
         ],
@@ -135,7 +135,7 @@
           "Esempio svolto: i nanobatteri. Negli anni Novanta alcuni ricercatori sostennero di aver trovato nel sangue umano batteri di poche decine di nanometri che si moltiplicavano in coltura. Studi pubblicati nel 2008 mostrarono che si trattava di granuli minerali di fosfato di calcio rivestiti di proteine, che crescono per precipitazione chimica: crescere e avere una forma regolare non basta a essere vivi."
         ],
         "advanced": [
-          "Terzo errore: credere che i procarioti siano sempre più piccoli degli eucarioti. Thiomargarita magnifica, un batterio, forma cellule lunghe quasi un centimetro; ci riesce con un grande vacuolo centrale e con il DNA distribuito in tanti piccoli compartimenti, in modo che ogni regione del citoplasma abbia istruzioni vicine. Le cellule giganti aggirano il vincolo geometrico senza eliminarlo.",
+          "Un altro errore frequente: credere che i procarioti siano sempre più piccoli degli eucarioti. Thiomargarita magnifica, un batterio, forma cellule lunghe quasi un centimetro; ci riesce con un grande vacuolo centrale e con il DNA distribuito in tanti piccoli compartimenti, in modo che ogni regione del citoplasma abbia istruzioni vicine. Le cellule giganti aggirano il vincolo geometrico senza eliminarlo.",
           "Le cellule più piccole conosciute raggiungono il limite rinunciando in parte all’autosufficienza: i batteri ultrapiccoli dell’acqua di falda e l’archeo Nanoarchaeum equitans dipendono da altri microrganismi per molte molecole.",
           "Il dibattito su ALH84001 ebbe un effetto duraturo sull’astrobiologia. Mostrò che una prova di vita deve essere composta da più indizi indipendenti, ciascuno con le sue spiegazioni non biologiche escluse, e contribuì alla nascita dell’istituto di astrobiologia della NASA nel 1998. Il meteorite resta un campione prezioso: i suoi carbonati, formati circa quattro miliardi di anni fa, testimoniano acqua liquida sul Marte antico."
         ]

@@ -270,7 +270,7 @@
     },
     {
       "id": "chemistry-06-q4",
-      "prompt": "Quale composto ha l’energia reticolare maggiore?",
+      "prompt": "Quale ha l’energia reticolare maggiore, NaCl o MgO?",
       "options": [
         {
           "id": "A",

@@ -17,7 +17,7 @@ Ogni voce dà il significato del termine, il modo in cui si usa nei moduli di qu
 
 ## Le definizioni {#definizioni}
 
-**Acido di Arrhenius.** Sostanza che in acqua libera ioni idrogeno. È la prima definizione moderna, del 1887. *Equivoco:* pensarla sbagliata. È corretta entro il suo campo, le soluzioni acquose di acidi e basi che contengono idrogeno e ossidrili, ed è un caso particolare delle definizioni successive.
+**Acido di Arrhenius.** Sostanza che in acqua libera ioni idrogeno. È la prima definizione moderna, proposta nella tesi del 1884 e sviluppata nel 1887. *Equivoco:* pensarla sbagliata. È corretta entro il suo campo, le soluzioni acquose di acidi e basi che contengono idrogeno e ossidrili, ed è un caso particolare delle definizioni successive.
 
 **Acido e base di Brønsted e Lowry.** Un acido cede un protone, una base lo accetta. Una reazione acido-base è un trasferimento di protone e coinvolge sempre un acido e una base insieme. *Equivoco:* credere che una sostanza sia acida o basica in assoluto. L'acqua è acida rispetto all'ammoniaca e basica rispetto all'acido cloridrico.
 

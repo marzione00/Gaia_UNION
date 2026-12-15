@@ -102,7 +102,7 @@
       "text": {
         "base": [
           "L’attività propone quattro problemi guidati: il fattore di accelerazione da 25 a 35 °C; il rallentamento in frigorifero; l’energia di attivazione di una reazione che raddoppia la velocità fra 300 e 310 K; l’effetto di un catalizzatore. Per completare l’attività risolvi tre problemi, con al massimo un errore ciascuno.",
-          "Converti sempre le temperature in kelvin ed esprimi E_a in J/mol: con R = 8,314 J/(mol K) le unità devono tornare. Il modello del programma calcola k(T) = A e^(−E_a/RT) fra 250 e 800 K.",
+          "Converti sempre le temperature in kelvin ed esprimi E_a in J/mol: con R = 8,314 J/(mol K) le unità devono tornare. Con queste unità l’esponente −E_a/RT è un numero puro, come deve essere l’argomento di un’esponenziale.",
           "In ogni problema scrivi prima la formula con i simboli, poi sostituisci i numeri con le unità. Se il risultato non torna, controlla per prima cosa le temperature in kelvin e l’energia in joule."
         ],
         "intermediate": [
@@ -112,7 +112,7 @@
         ],
         "advanced": [
           "I problemi usano l’equazione di Arrhenius con un valore di A costante, e nella realtà A dipende un poco dalla temperatura. Su intervalli di qualche decina di gradi l’effetto è trascurabile rispetto all’esponenziale.",
-          "Il modello del programma dà un ordine di grandezza utile: con A = 10⁶ s⁻¹ ed E_a = 50 kJ/mol, a 500 K vale e^(−50 000/(8,314 · 500)) · 10⁶ ≈ 6,0 s⁻¹. Prova a stimare a mente come cambia k raddoppiando E_a alla stessa temperatura.",
+          "Un esempio dà un ordine di grandezza utile: con A = 10⁶ s⁻¹ ed E_a = 50 kJ/mol, a 500 K la costante vale e^(−50 000/(8,314 · 500)) · 10⁶ ≈ 6,0 s⁻¹. Prova a stimare a mente come cambia k raddoppiando E_a alla stessa temperatura.",
           "Raddoppiando E_a a 100 kJ/mol, l’esponenziale a 500 K diventa e^(−24,05), e k scende a circa 3,6 · 10⁻⁵ s⁻¹: un fattore di circa centosessantamila."
         ]
       }
