@@ -40,7 +40,7 @@ Nel sacchetto il conteggio diretto e la pesata sono due modi alternativi per con
 
 ## Terzo limite: gli isotopi non sono del tutto uguali {#limite3}
 
-Le biglie leggere e quelle pesanti sono uguali in tutto tranne il peso, e si comportano allo stesso modo in ogni circostanza. Gli isotopi di un elemento hanno quasi le stesse proprietà chimiche, ma non proprio identiche. Le molecole con isotopi più leggeri vibrano più in fretta, evaporano un po' più facilmente, diffondono più rapidamente e reagiscono con velocità leggermente diverse. Per questo i processi naturali, come l'evaporazione dell'acqua o la crescita di un organismo, separano parzialmente gli isotopi: è il frazionamento isotopico, un fenomeno che nelle biglie non ha equivalente. Per gli elementi leggeri come l'idrogeno, dove il deuterio pesa il doppio del prozio, l'effetto è grande; per gli elementi pesanti è quasi impercettibile.
+Le biglie leggere e quelle pesanti sono uguali in tutto tranne il peso, e si comportano allo stesso modo in ogni circostanza. Gli isotopi di un elemento hanno proprietà chimiche quasi identiche, con piccole differenze. Le molecole con isotopi più leggeri vibrano più in fretta, evaporano un po' più facilmente, diffondono più rapidamente e reagiscono con velocità leggermente diverse. Per questo i processi naturali, come l'evaporazione dell'acqua o la crescita di un organismo, separano parzialmente gli isotopi: è il frazionamento isotopico, un fenomeno che nelle biglie non ha equivalente. Per gli elementi leggeri come l'idrogeno, dove il deuterio pesa il doppio del prozio, l'effetto è grande; per gli elementi pesanti è quasi impercettibile.
 
 ## L'uso giusto dell'analogia {#uso}
 

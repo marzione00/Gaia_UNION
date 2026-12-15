@@ -55,7 +55,7 @@ La regola della leva ha un'applicazione pratica che il laboratorio di {{colonia}
 
 $$\frac{n_x}{n_s} = \frac{b - c}{c - a} .$$
 
-Il metodo ha un vantaggio decisivo. Una volta mescolati campione e spike, le perdite successive durante la preparazione, una goccia rimasta in un recipiente o una parte del rame non ionizzata nello strumento, non cambiano il risultato, perché colpiscono allo stesso modo gli atomi del campione e quelli dello spike e lasciano invariata l'abbondanza della miscela. Per questo la diluizione isotopica è considerata uno dei metodi di riferimento per la misura delle quantità di sostanza.
+Il metodo ha un vantaggio decisivo. Una volta mescolati campione e spike, le perdite successive durante la preparazione, una goccia rimasta in un recipiente o una parte del rame sfuggita alla ionizzazione, lasciano invariato il risultato, perché colpiscono allo stesso modo gli atomi del campione e quelli dello spike e lasciano invariata l'abbondanza della miscela. Per questo la diluizione isotopica è considerata uno dei metodi di riferimento per la misura delle quantità di sostanza.
 
 ## La legge delle proporzioni multiple {#multiple}
 
@@ -67,7 +67,7 @@ e nel secondo $r_2 = b_2 M_B/(a_2 M_A)$. Il rapporto fra le due vale
 
 $$\frac{r_1}{r_2} = \frac{b_1\, a_2}{a_1\, b_2} .$$
 
-Le masse atomiche si semplificano, e resta un rapporto fra prodotti di numeri interi piccoli. È esattamente l'enunciato della legge: le masse di B che si combinano con una massa fissa di A stanno in rapporti di numeri interi piccoli. La dimostrazione mostra anche il limite della legge come strumento per trovare le formule. Le masse atomiche si semplificano, e con esse ogni informazione sulle masse assolute degli atomi: la legge dice che i rapporti sono interi, ma non quali formule li producano. Per decidere fra $\mathrm{NO}$ e $\mathrm{N_2O_2}$ servì, mezzo secolo dopo Dalton, l'ipotesi di Avogadro sui volumi dei gas, rilanciata da Stanislao Cannizzaro al congresso di Karlsruhe del 1860.
+Le masse atomiche si semplificano, e resta un rapporto fra prodotti di numeri interi piccoli. È esattamente l'enunciato della legge: le masse di B che si combinano con una massa fissa di A stanno in rapporti di numeri interi piccoli. La dimostrazione mostra anche il limite della legge come strumento per trovare le formule. Le masse atomiche si semplificano, e con esse ogni informazione sulle masse assolute degli atomi: la legge dice che i rapporti sono interi e tace su quali formule li producano. Per decidere fra $\mathrm{NO}$ e $\mathrm{N_2O_2}$ servì, mezzo secolo dopo Dalton, l'ipotesi di Avogadro sui volumi dei gas, rilanciata da Stanislao Cannizzaro al congresso di Karlsruhe del 1860.
 
 ## Domande di controllo {#controllo}
 

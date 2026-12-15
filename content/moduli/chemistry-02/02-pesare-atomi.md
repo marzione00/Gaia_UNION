@@ -29,7 +29,7 @@ Per le masse degli atomi si usa un'unità comoda, l'unità di massa atomica, sim
 
 $$1\,u = \frac{m(^{12}\mathrm{C})}{12} \approx 1{,}66054\cdot10^{-27}\un{kg} .$$
 
-Con questa definizione il carbonio 12 ha per costruzione una massa di esattamente 12 unità, e gli altri nuclidi hanno masse vicine, ma non uguali, al loro numero di massa. Il neon 20 ha una massa di 19,99244 unità, il magnesio 24 di 23,98504, il cloro 35 di 34,96885. Le piccole differenze hanno due origini. La prima è che protoni e neutroni hanno masse leggermente superiori a un'unità. La seconda, più interessante, è che un nucleo pesa un po' meno della somma dei suoi nucleoni separati: una parte della massa corrisponde all'energia che li tiene insieme. Il capitolo di approfondimento di questo pianeta spiega come calcolarla.
+Con questa definizione il carbonio 12 ha per costruzione una massa di esattamente 12 unità, e gli altri nuclidi hanno masse vicine al loro numero di massa, senza coincidere con esso. Il neon 20 ha una massa di 19,99244 unità, il magnesio 24 di 23,98504, il cloro 35 di 34,96885. Le piccole differenze hanno due origini. La prima è che protoni e neutroni hanno masse leggermente superiori a un'unità. La seconda, più interessante, è che un nucleo pesa un po' meno della somma dei suoi nucleoni separati: una parte della massa corrisponde all'energia che li tiene insieme. Il capitolo di approfondimento di questo pianeta spiega come calcolarla.
 
 ## Dalle masse dei composti alle masse degli atomi {#storia}
 

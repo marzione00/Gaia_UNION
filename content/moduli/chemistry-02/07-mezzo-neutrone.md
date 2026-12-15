@@ -52,7 +52,7 @@ Ingrid suggerisce due regole. La prima: prima di usare un numero preso dalla tav
 ::: esercizio Il boro [base]
 Il boro ha numero atomico 5 e massa atomica 10,81. Quanti neutroni ha un atomo di boro? Rispondi distinguendo i casi.
 >>> soluzione
-Dipende dall'isotopo: il boro 10 ha 5 neutroni, il boro 11 ne ha 6. Circa l'80% degli atomi è boro 11, e il numero medio di neutroni, circa 5,8, non corrisponde a nessun atomo. Rispondere «5,81» ripete l'errore di Matteo.
+Dipende dall'isotopo: il boro 10 ha 5 neutroni, il boro 11 ne ha 6. Circa l'80% degli atomi è boro 11, e il numero medio di neutroni, circa 5,8, è estraneo a ogni singolo atomo. Rispondere «5,81» ripete l'errore di Matteo.
 :::
 
 ::: esercizio Il fluoro [medio]

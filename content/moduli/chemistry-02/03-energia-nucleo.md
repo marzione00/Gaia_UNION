@@ -50,7 +50,7 @@ Le energie in gioco sono milioni di volte maggiori di quelle delle reazioni chim
 
 Un nucleo con troppi o troppo pochi neutroni rispetto ai protoni è instabile e si trasforma spontaneamente in un nucleo più stabile, emettendo radiazioni. I decadimenti più comuni sono tre. Nel decadimento alfa il nucleo emette una particella alfa, cioè un nucleo di elio 4: il numero atomico diminuisce di due e il numero di massa di quattro. Nel decadimento beta meno un neutrone si trasforma in un protone emettendo un elettrone e un antineutrino: il numero atomico aumenta di uno e il numero di massa resta lo stesso. Nel decadimento beta più, o nella cattura elettronica, un protone diventa un neutrone: il numero atomico diminuisce di uno. Dopo un decadimento il nucleo figlio resta spesso in uno stato eccitato e si diseccita emettendo un fotone gamma.
 
-Il potassio 40, presente in tutte le rocce con potassio, decade nei due modi beta. Nell'89% circa dei casi diventa calcio 40 per decadimento beta meno; nell'11% circa diventa argon 40 per cattura elettronica. L'argon è un gas nobile, che non partecipa ai legami del minerale: quando una lava fonde, l'argon accumulato sfugge; quando la lava si solidifica, il cristallo comincia a trattenere l'argon prodotto da quel momento in poi.
+Il potassio 40, presente in tutte le rocce con potassio, decade nei due modi beta. Nell'89% circa dei casi diventa calcio 40 per decadimento beta meno; nell'11% circa diventa argon 40 per cattura elettronica. L'argon è un gas nobile, estraneo ai legami del minerale: quando una lava fonde, l'argon accumulato sfugge; quando la lava si solidifica, il cristallo comincia a trattenere l'argon prodotto da quel momento in poi.
 
 ## La legge del decadimento {#legge}
 
