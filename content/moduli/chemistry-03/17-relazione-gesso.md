@@ -49,7 +49,7 @@ La decisione di escludere il terzo campione dalla media va giustificata con ques
 
 ## La consegna {#consegna}
 
-Scrivi una relazione di circa tre pagine che contenga:
+La relazione, lunga circa tre pagine, deve contenere:
 
 - uno scopo, formulato come domanda verificabile;
 - il principio del metodo e la formula usata, con il significato dei simboli;

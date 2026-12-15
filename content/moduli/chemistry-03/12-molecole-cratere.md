@@ -53,6 +53,10 @@ Anche nell'ipotesi più prudente il cratere contiene acqua per oltre duemila ann
 
 La seconda conclusione riguarda la mole. Le tre grandezze calcolate, la massa in chilogrammi, la quantità in moli e il numero di molecole, descrivono la stessa acqua con tre scale diverse. La massa è quella che interessa a chi la scava, la quantità in moli a chi la elettrolizza, il numero di molecole a chi vuole immaginare la grandezza del numero di Avogadro. In un calcolo pratico si usano soltanto le prime due; il numero di molecole è il ponte fra i due mondi, e serve a ricordare che dietro ogni chilogrammo ci sono decine di milioni di miliardi di miliardi di particelle.
 
+## Perché il ghiaccio resta soltanto in ombra {#ombra}
+
+La stima presuppone che il ghiaccio resti dov'è, e su {{pianeta}} questo vale soltanto nei crateri in ombra perenne. Alla temperatura media del suolo illuminato, circa {{T|0}} kelvin, il ghiaccio esposto nel vuoto sublima: le molecole della superficie sfuggono una a una, e senza un'atmosfera che le respinga non tornano indietro. Il numero di molecole che lasciano ogni metro quadrato al secondo dipende dalla pressione di vapore del ghiaccio, che cresce rapidissimamente con la temperatura. A circa duecento kelvin uno strato di ghiaccio esposto perderebbe in un anno uno spessore di metri; a cento kelvin, la temperatura dei fondi in ombra, la perdita scende a frazioni di millimetro in milioni di anni. È la ragione per cui la colonia scava soltanto nei crateri: lo stesso conto in molecole che dice quanta acqua c'è dice anche dove può essersi conservata.
+
 ## Un controllo di plausibilità {#plausibilita}
 
 Elio chiede agli studenti di confrontare il risultato con qualcosa di noto. Una piscina olimpionica contiene circa 2500 metri cubi d'acqua, cioè 2500 tonnellate. Il ghiaccio stimato del cratere equivale a circa centosettanta piscine. Il confronto rende il numero più concreto e permette di scoprire errori grossolani: se la stima avesse dato una sola piscina, o centomila, sarebbe stato il caso di ricontrollare le ipotesi.
