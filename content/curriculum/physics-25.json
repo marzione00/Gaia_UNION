@@ -187,12 +187,12 @@
         {
           "id": "A",
           "text": "Dimezza l’energia totale",
-          "feedback": "Aumentare il numero di fotoni non rende ciascun fotone più energetico. La luminosità totale non determina da sola la lunghezza d’onda."
+          "feedback": "La risposta giusta è «Raddoppia l’energia totale». Aumentare il numero di fotoni non rende ciascun fotone più energetico. La luminosità totale non determina da sola la lunghezza d’onda."
         },
         {
           "id": "B",
           "text": "Non cambia l’energia",
-          "feedback": "Usando λ in nanometri ed E in elettronvolt, hc≈1239,842 eV nm. Il parametro n è intero e conta fotoni, non modifica la loro frequenza."
+          "feedback": "La risposta giusta è «Raddoppia l’energia totale». Usando λ in nanometri ed E in elettronvolt, hc≈1239,842 eV nm. Il parametro n è intero e conta fotoni, non modifica la loro frequenza."
         },
         {
           "id": "C",

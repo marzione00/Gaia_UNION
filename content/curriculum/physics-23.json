@@ -187,7 +187,7 @@
         {
           "id": "A",
           "text": "V+R",
-          "feedback": "La pendenza del grafico corrente-tensione è 1/R, chiamata conduttanza. La potenza dissipata è P=VI=V²/R=I²R, ma il valore di R può cambiare in un componente reale quando si riscalda."
+          "feedback": "La risposta giusta è «1/R». La pendenza del grafico corrente-tensione è 1/R, chiamata conduttanza. La potenza dissipata è P=VI=V²/R=I²R, ma il valore di R può cambiare in un componente reale quando si riscalda."
         },
         {
           "id": "B",
@@ -197,7 +197,7 @@
         {
           "id": "C",
           "text": "R",
-          "feedback": "La legge di Ohm non è universale per ogni componente: un diodo non si comporta come una resistenza costante. Mantenere costante la tensione è diverso dal mantenere costante la corrente."
+          "feedback": "La risposta giusta è «1/R». La legge di Ohm non è universale per ogni componente: un diodo non si comporta come una resistenza costante. Mantenere costante la tensione è diverso dal mantenere costante la corrente."
         }
       ],
       "correct": "B"

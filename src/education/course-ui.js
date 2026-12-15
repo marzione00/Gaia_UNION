@@ -31,14 +31,19 @@ export class CourseUI{
  setStage(n){this.focusReading=false;this.record.stage=clamp(n,0,5);this.page=0;this.feedback=false;this.view='lesson';this.save();}
  setLevel(l){if(LEVELS.includes(l)){this.record.level=l;this.page=0;this.save();}}
  setParameters(patch){changeCourseParameters(this.id,this.record,patch);this.save();}
- capture(slot){try{const r=captureCourse(this.id,this.record,slot);this.save();this.api.say(`${slot} registrato. Previsione ${r.predictionCorrect?'confermata':'da rivedere'} nei due punti scelti.`);}catch(e){this.api.say(e.message);}}
+ capture(slot){try{const r=captureCourse(this.id,this.record,slot);this.save();const s=this.record.snapshots,same=s.A&&s.B&&parameterKey(this.id,s.A.parameters)===parameterKey(this.id,s.B.parameters);
+  // 1.107.0: A and B with the same parameters do not count as two experiments: the message says what to change.
+  this.api.say(`${slot} registrato. Previsione ${r.predictionCorrect?'confermata':'da rivedere'} nei due punti scelti.${same?' A e B hanno gli stessi parametri: cambia un parametro in «Regola» e salva di nuovo B.':''}`);}catch(e){this.api.say(e.message);}}
  answer(id,choice){answerCourse(this.definition,this.record,id,choice);this.feedback=true;this.page=0;this.save();}
  openJournal(){this.api.route('journal',{journalTab:this.noteKey});this.api.say('Scrivi previsione, parametri, risultati e limiti: almeno 60 caratteri per registrare la riflessione.');}
  goUnit(id){this.api.openCourse(id);}
  exportReport(){const r=this.record,d=this.definition;this.api.download('GAIA_'+this.id+'_rapporto.json',{schemaVersion:1,unitId:this.id,version:d.version,modelId:d.modelId,exportedAt:new Date().toISOString(),formula:descriptor(this.id).formula,parameters:{...r.parameters},...(d.activity?{activity:{kind:d.activity.kind,solved:[...(r.activity?.solved||[])]}}:{experiments:Object.fromEntries(['A','B'].map(s=>[s,experimentResult(this.id,r.snapshots[s])]))}),answers:{...r.answers},attempts:{...r.attempts},reflection:this.reflection,progress:this.summary,scope:d.scope,editorialStatus:d.editorialStatus,narrativeStatus:d.narrativeStatus});}
  exportCSV(){if(this.definition.activity){const a=this.activityState;this.api.download('GAIA_'+this.id+'_attivita.csv',['attività,elemento risolto',...a.solved.map(id=>`${a.kind},${id}`)].join('\n'),'text/csv;charset=utf-8');return;}const m=descriptor(this.id),rows=[`x [${m.xUnit}],y [${m.yUnit}]`,...samples(this.id,this.record.parameters,401).map(p=>`${p.x},${p.y===null?'':p.y}`)];this.api.download('GAIA_'+this.id+'_campioni.csv',rows.join('\n'),'text/csv;charset=utf-8');}
  /** Vertical rhythm of the unit screen: desktop, stacked (narrow or short) and compact (height under 700). */
- navMetrics(){const R=this.R,stacked=R.w<1050||R.h<820,compact=R.h<700,pad=R.w<500?14:24,rh=compact?32:stacked?38:40,gap=compact?5:8;
+ // 1.107.0: from 760 pixels of height a unit with a model keeps graph and controls side by side (laptops of 768 and
+ // 800 pixels used to get tabs, with the controls in one and the graph in another). A unit with an activity keeps
+ // the tabs below 820 pixels, where the activity has the whole height.
+ navMetrics(){const R=this.R,stacked=R.w<1050||R.h<(this.definition?.activity?820:760),compact=R.h<700,pad=R.w<500?14:24,rh=compact?32:stacked?38:40,gap=compact?5:8;
   if(!stacked)return {stacked,compact,pad,rh,gap,stepY:168,rowY:168+rh+gap,top:168+rh+gap+36+14,nav:R.h-82,navH:40};
   const stepY=compact?166:176,levelY=stepY+rh+gap,viewY=levelY+rh+gap;return {stacked,compact,pad,rh,gap,stepY,levelY,viewY,top:viewY+rh+(compact?8:12),nav:compact?R.h-78:R.h-82,navH:compact?34:40};}
  layout(){const R=this.R,nav=this.navMetrics(),stacked=nav.stacked,pad=nav.pad,top=nav.top,bottom=R.h-100,body={x:pad,y:top,w:R.w-pad*2,h:Math.max(130,bottom-top)};
@@ -152,7 +157,7 @@ export class CourseUI{
   U.button('course-ack',r.acknowledgedLimits?'✓ Limiti riconosciuti':'Riconosco i limiti',x,y+22,bw,bh,()=>{r.acknowledgedLimits=!r.acknowledgedLimits;r.completedAt=null;this.save();},{active:r.acknowledgedLimits});
   U.button('course-complete',s.completed?'Percorso registrato':'Concludi il percorso',x+bw+6,y+22,bw,bh,()=>{try{completeCourse(this.definition,r,this.reflection);this.save();this.api.say('Percorso registrato: attività e autoverifica, non certificazione.');}catch(e){this.api.say(e.message);}},{disabled:!s.eligible,active:s.completed});
   U.button('course-report','Scarica il rapporto',x,y+60,bw,bh,()=>this.exportReport());U.buttons.at(-1).label='Scarica il rapporto della missione in JSON, per il docente';U.button('course-csv','Scarica i dati',x+bw+6,y+60,bw,bh,()=>this.exportCSV());U.buttons.at(-1).label='Scarica le risposte e le misure in CSV, per il docente';
-  if(rect.h>=124)this.txt(U,this.short('Limiti: leggi nella tappa Interpreta che cosa il modello lascia fuori, poi premi «Riconosco i limiti». Diario: almeno 60 caratteri.',w,'micro'),x,y+100,'micro',C.muted);
+  if(rect.h>=124)this.txt(U,this.short('Limiti: leggili nella tappa Interpreta. Diario: almeno 60 caratteri.',w,'micro'),x,y+100,'micro',C.muted);
  }
  graphUI(U,l,state){
   const r=l.plot,m=descriptor(this.id),y=value(this.id,this.time,this.record.parameters),hasSchema=SCHEMATIC_KINDS.has(m.kind),u=x=>x==='1'?'':' '+x;
@@ -187,7 +192,9 @@ export class CourseUI{
    });
    if(rect.h>=235){this.txt(U,this.short(m.formula,w-130,'micro'),x,rect.y+rect.h-34,'micro',C.lime);U.button('course-reset','Ripristina',x+w-116,rect.y+rect.h-42,116,bh,()=>{this.setParameters(defaults(this.id));this.time=m.fixture[0];state.yaw=0;state.pitch=.45;});}
   }else if(this.controlTab===1){
-   const probes=probePoints(this.id);this.txt(U,this.short(`Prevedi come cambia y da x = ${num(probes[0])} a x = ${num(probes[1])}`,w,'micro'),x,y+50,'micro',C.pale);
+   // 1.107.0: the prompt names the quantities of the model and says that B needs a parameter changed in «Regola».
+   const probes=probePoints(this.id),m=descriptor(this.id),xu=m.xUnit==='1'?'':' '+m.xUnit,low=t=>/^[A-ZÀ-Ý][a-zà-ÿ]/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+   this.rows([`Prevedi come cambia ${low(m.yLabel)} quando ${low(m.xLabel)} passa da ${num(probes[0])}${xu} a ${num(probes[1])}${xu}. Salva A; poi cambia un parametro in «Regola», prevedi di nuovo e salva B.`],w,'micro').filter(Boolean).slice(0,2).forEach((t,i)=>this.txt(U,t,x,y+37+i*16,'micro',C.pale));
    const bw=(w-6)/2;PREDICTIONS.forEach((p,i)=>U.button('course-predict-'+p,names[p],x+(i%2)*(bw+6),y+72+Math.floor(i/2)*38,bw,bh,()=>{predictCourse(this.id,r,p);this.save();},{active:r.prediction?.choice===p}));
    ['A','B'].forEach((s,i)=>U.button('course-capture-'+s,`Salva ${s}${r.snapshots[s]?' ✓':''}`,x+i*(bw+6),y+150,bw,34,()=>this.capture(s),{disabled:!r.prediction}));
    if(rect.h>=232){const results=['A','B'].map(s=>{const q=experimentResult(this.id,r.snapshots[s]);return q?`${s}: ${q.points.map(p=>num(p.y)).join(' → ')}; previsione ${q.predictionCorrect?'giusta':'da rivedere'}`:`${s}: da registrare`;});results.forEach((t,i)=>this.txt(U,this.short(t,w,'micro'),x,y+194+i*18,'micro',C.muted));}
@@ -204,13 +211,16 @@ export class CourseUI{
   const d=this.definition,list=[...d.sources.map(id=>this.bundle.sources.find(s=>s.id===id)),...(this.id==='math-c08'?[{id:'pilot',title:'Missione pilota: Il segnale di Simbiosi',route:'pilot'}]:[])];this.sourceIndex=clamp(this.sourceIndex,0,list.length-1);const s=list[this.sourceIndex];
   // 1.106.0: the editorial state of the text is for the teacher's documents, not for the student's page.
   const paragraphs=[d.editorialStatus==='hand-written-draft'?`Copertura: ${d.scope}.`:`Copertura: ${d.scope}. È un nucleo guidato: per lo studio completo usa anche il capitolo del libro o la dispensa.`,...d.objectives,...d.glossary.map(g=>g.term+': '+g.definition),`Riferimento di approfondimento ${this.sourceIndex+1}/${list.length}: ${s.title}. ${s.route?'Il collegamento apre la missione pilota locale.':'Il collegamento apre un sito esterno; nessun testo o immagine è scaricato durante l’uso del laboratorio.'}`,`Prerequisiti consigliati: ${d.prerequisites.join(', ')||'nessuno'}. Collegamento: ${d.connections.join(', ')}.`,...(d.originalSource?[`Dispensa originale: ${DOCUMENTS[docOf(d.originalSource)].title}${d.originalSource.sections?', sezioni '+d.originalSource.sections:''}, pagine stampate ${d.originalSource.printedPages[0]}-${d.originalSource.printedPages[1]}. Il pulsante «Dispensa PDF» la apre alla prima pagina.`]:[])];
-  this.readingUI(U,paragraphs,rect,'Fonti, obiettivi e glossario',84);
-  const x=rect.x+16,w=rect.w-32,y=rect.y+rect.h-84,bw=(w-6)/2,bh=32;
+  // 1.107.0: a unit with a laboratory of the site (labIds of the catalogue) leads to it.
+  const labs=this.api.labsOf?.(this.id)||[],reserve=labs.length?124:84;
+  this.readingUI(U,paragraphs,rect,'Fonti, obiettivi e glossario',reserve);
+  const x=rect.x+16,w=rect.w-32,y=rect.y+rect.h-reserve,bw=(w-6)/2,bh=32;
   U.button('course-source-prev','◂ Fonte',x,y,84,bh,()=>{this.sourceIndex--;this.page=0;},{disabled:this.sourceIndex===0});
   U.button('course-source-open','Apri',x+90,y,w-180,bh,()=>s.route?this.api.route(s.route):this.api.openExternal(s.url));
   U.button('course-source-next','Fonte ▸',x+w-84,y,84,bh,()=>{this.sourceIndex++;this.page=0;},{disabled:this.sourceIndex===list.length-1});
   U.button('course-original',d.originalSource?'Dispensa PDF':'Testo locale',x,y+40,bw,bh,()=>d.originalSource?this.api.openPDF(d.originalSource.pdfPages[0],docOf(d.originalSource)):this.api.download('GAIA_'+this.id+'_testo.txt',d.steps.map(s=>s.title+'\n'+s.text[rLevel(this.record)].join('\n\n')).join('\n\n'),'text/plain;charset=utf-8'));
   U.button('course-connection','Unità collegata',x+bw+6,y+40,bw,bh,()=>this.goUnit(d.connections[0]));
+  labs.forEach((id,i)=>{const lw=(w-6*(labs.length-1))/labs.length;U.button('course-lab-'+id,labs.length>1?this.api.labName(id):'Apri il laboratorio «'+this.api.labName(id)+'»',x+i*(lw+6),y+80,lw,bh,()=>this.api.openLab(id));U.buttons.at(-1).label='Apri il laboratorio '+this.api.labName(id);});
  }
  /** The paths of the units (page PERCORSI): below the choice between the paths of the units and the thematic ones
   * (src/app.js, 1.92.0), from `top`; on short screens without the heading. */

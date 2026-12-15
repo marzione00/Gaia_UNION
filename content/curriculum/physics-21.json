@@ -193,12 +193,12 @@
         {
           "id": "B",
           "text": "E/q_t",
-          "feedback": "Campo elettrico e forza non sono sinonimi. Cambiare la carica di prova non cambia automaticamente il campo della sorgente ideale."
+          "feedback": "La risposta giusta è «q_t E». Campo elettrico e forza non sono sinonimi. Cambiare la carica di prova non cambia automaticamente il campo della sorgente ideale."
         },
         {
           "id": "C",
           "text": "Sempre E",
-          "feedback": "Il controllo esprime la carica sorgente in nanocoulomb. La conversione 1 nC=10⁻⁹ C trasforma k≈8,98755×10⁹ nel fattore numerico 8,98755 del calcolo visualizzato."
+          "feedback": "La risposta giusta è «q_t E». Il controllo esprime la carica sorgente in nanocoulomb. La conversione 1 nC=10⁻⁹ C trasforma k≈8,98755×10⁹ nel fattore numerico 8,98755 del calcolo visualizzato."
         }
       ],
       "correct": "A"

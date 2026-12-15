@@ -192,12 +192,12 @@
         {
           "id": "A",
           "text": "Lo spostamento è sempre costante",
-          "feedback": "Accelerazione positiva non significa sempre aumento del modulo della velocità: conta anche il segno della velocità iniziale. Il parametro è costante solo nell’intervallo in cui l’ipotesi è ragionevole."
+          "feedback": "La risposta giusta è «Lo spostamento cresce come t²». Accelerazione positiva non significa sempre aumento del modulo della velocità: conta anche il segno della velocità iniziale. Il parametro è costante solo nell’intervallo in cui l’ipotesi è ragionevole."
         },
         {
           "id": "B",
           "text": "La velocità cresce come t²",
-          "feedback": "L’area sotto il grafico velocità-tempo è un rettangolo v₀t più un triangolo at²/2. La derivata dello spostamento restituisce v₀+at e una seconda derivata restituisce a."
+          "feedback": "La risposta giusta è «Lo spostamento cresce come t²». L’area sotto il grafico velocità-tempo è un rettangolo v₀t più un triangolo at²/2. La derivata dello spostamento restituisce v₀+at e una seconda derivata restituisce a."
         },
         {
           "id": "C",

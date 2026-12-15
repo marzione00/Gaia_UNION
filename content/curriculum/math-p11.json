@@ -101,7 +101,7 @@
           "Esempio svolto: quando si può bere? Per sapere quando il tè scende a 50 °C si risolve 20 + 60e^(−0,2t) = 50, cioè e^(−0,2t) = 0,5, quindi t = ln 2/0,2 ≈ 3,47 minuti. Per scendere a 30 °C serve e^(−0,2t) = 1/6, cioè t = ln 6/0,2 ≈ 9 minuti.",
           "Un modo pratico di stimare a dai dati consiste nel calcolare ln(T − b). Se la legge vale, questi valori stanno su una retta di pendenza −a in funzione del tempo. Con le misure 80, 53 e 38 °C a 0, 2 e 4 minuti, e l’ambiente a 20 °C, si ha ln 60 ≈ 4,09, ln 33 ≈ 3,50 e ln 18 ≈ 2,89: la pendenza è circa −0,30 al minuto, quindi a ≈ 0,3.",
           "Esempio storico: il calore latente. Nel Settecento lo scozzese Joseph Black osservò che il ghiaccio che fonde resta a 0 °C fino alla fusione completa, pur assorbendo calore, perché il calore serve a cambiare stato invece di alzare la temperatura. In quelle condizioni la legge di Newton smette di descrivere il fenomeno.",
-          "Il modello del programma traccia T = b + (80 − b)e^(−at) per t da 0 a 20 minuti, con a da 0,05 a 0,5 al minuto e b da 0 a 40 °C a passi di 5. Con a = 0,2 e b = 20 la curva parte da 80 °C e dopo 20 minuti arriva a circa 21,1 °C.",
+          "Il modello di questa unità è T = b + (80 − b)e^(−at): b è la temperatura dell’ambiente, a la rapidità del raffreddamento al minuto. All’inizio T vale 80 °C, e col passare dei minuti si avvicina a b. Con a = 0,2 e b = 20 la curva parte da 80 °C e dopo 20 minuti arriva a circa 21,1 °C.",
           "Prova tu: con a = 0,1 al minuto e ambiente a 20 °C, calcola dopo quanto tempo la differenza iniziale di 60 °C si dimezza, e dopo quanto si riduce a un quarto. Confronta i risultati con quelli per a = 0,2."
         ],
         "advanced": [
@@ -189,7 +189,7 @@
         "intermediate": [
           "La funzione esponenziale e il tempo di dimezzamento vengono dall’unità «Esponenziali e logaritmi», e la retta dei logaritmi è la scala semilogaritmica descritta in quella unità. L’adattamento dei parametri ai dati usa lo stesso criterio dello scarto minimo dell’unità «Funzioni».",
           "Il punto d’equilibrio T = b, che il sistema raggiunge senza oscillare, è un punto fisso stabile come quelli dell’unità «Iterazioni, stabilità e precisione numerica». Il fattore k³ per i volumi e k² per le superfici è quello delle figure simili dell’unità «Geometria elementare».",
-          "Nel diario calcola la temperatura del tè dopo 10 minuti con a = 0,15 e ambiente a 20 °C, controlla il risultato con il modello del programma e spiega perché la tazza grande resta calda più a lungo."
+          "Nel diario calcola la temperatura del tè dopo 10 minuti con a = 0,15 e ambiente a 20 °C, e spiega perché la tazza grande resta calda più a lungo."
         ],
         "advanced": [
           "L’equazione dD/dt = −aD è il prototipo delle equazioni differenziali dell’unità «Limiti, variazione e accumulazione», e la sua generalizzazione con una forza di richiamo dà l’oscillatore dell’unità «Oscillazioni, molecole e quantizzazione», dove il sistema torna verso l’equilibrio oscillando invece di avvicinarsi in modo monotono.",

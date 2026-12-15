@@ -758,8 +758,8 @@
       "question": "La spinta dipende direttamente da:",
       "answer": "Il volume di fluido spostato",
       "wrong": [
-        "Il colore dell’oggetto",
-        "La sola massa del recipiente"
+        "La massa del corpo immerso",
+        "La profondità a cui si trova il corpo"
       ],
       "bound": "Volume immerso noto e fluido statico",
       "connection": "biology-01"
@@ -930,7 +930,7 @@
       "answer": "La variazione temporale del flusso",
       "wrong": [
         "Il solo valore del flusso",
-        "Il colore del magnete"
+        "La resistenza della spira, anche a flusso costante"
       ],
       "bound": "Flusso sinusoidale imposto in una spira ideale",
       "connection": "math-p04"

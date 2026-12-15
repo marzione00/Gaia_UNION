@@ -187,7 +187,7 @@
         {
           "id": "A",
           "text": "Resta uguale",
-          "feedback": "Il teorema dell’energia cinetica collega il lavoro della forza risultante alla variazione di K. Raddoppiare v, a massa costante, moltiplica K per quattro; raddoppiare m, a velocità costante, la raddoppia."
+          "feedback": "La risposta giusta è «Quadruplica». Il teorema dell’energia cinetica collega il lavoro della forza risultante alla variazione di K. Raddoppiare v, a massa costante, moltiplica K per quattro; raddoppiare m, a velocità costante, la raddoppia."
         },
         {
           "id": "B",
@@ -197,7 +197,7 @@
         {
           "id": "C",
           "text": "Raddoppia",
-          "feedback": "L’energia cinetica finale non è sempre il lavoro totale richiesto da un motore: possono esserci energia iniziale, variazioni di quota e dissipazioni. L’energia è uno scalare, non una forza."
+          "feedback": "La risposta giusta è «Quadruplica». L’energia cinetica finale non è sempre il lavoro totale richiesto da un motore: possono esserci energia iniziale, variazioni di quota e dissipazioni. L’energia è uno scalare, non una forza."
         }
       ],
       "correct": "B"

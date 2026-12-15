@@ -4242,7 +4242,7 @@
        "Esempio svolto: coefficienti da preparare. Nel sistema 2x + 3y = 12 e 3x − 2y = 5 nessuna incognita ha coefficienti opposti. Si moltiplica la prima equazione per 2 e la seconda per 3, ottenendo 4x + 6y = 24 e 9x − 6y = 15. Sommando si ottiene 13x = 39, cioè x = 3, e dalla prima 6 + 3y = 12, quindi y = 2. Controllo nella seconda: 9 − 4 = 5.",
        "Esempio storico: i covoni dei «Nove capitoli». Il trattato cinese «Nove capitoli sull’arte matematica», composto fra il II secolo a.C. e il I secolo d.C., apre l’ottavo capitolo con un problema di raccolto. Tre covoni di grano buono, due di medio e uno di scarso danno 39 misure; due buoni, tre medi e uno scarso ne danno 34; uno buono, due medi e tre scarsi ne danno 26. I calcolatori disponevano i coefficienti con bastoncini su una tavola, nella stessa disposizione di una tabella moderna, e sottraevano le righe fra loro, come nella riduzione.",
        "La soluzione cinese è 9 e 1/4 misure per un covone buono, 4 e 1/4 per un medio e 2 e 3/4 per uno scarso. Il controllo nella prima equazione: 3 · 9,25 + 2 · 4,25 + 2,75 = 27,75 + 8,5 + 2,75 = 39. Nella terza: 9,25 + 2 · 4,25 + 3 · 2,75 = 9,25 + 8,5 + 8,25 = 26.",
-       "Il modello del programma tratta il sistema come l’incontro fra la retta y = ax + b e la retta fissa y = −x + 4, e disegna la differenza r(x) = (ax + b) − (−x + 4). Le rette si incontrano dove r vale zero. Con a = 1 e b = 0, r(x) = 2x − 4 si annulla in x = 2, e il punto d’incontro è (2, 2).",
+       "Il sistema si può leggere come l’incontro fra la retta y = ax + b e la retta fissa y = −x + 4, cioè come lo zero della differenza r(x) = (ax + b) − (−x + 4). Le rette si incontrano dove r vale zero. Con a = 1 e b = 0, r(x) = 2x − 4 si annulla in x = 2, e il punto d’incontro è (2, 2).",
        "Prova tu: risolvi per riduzione 4x + 3y = 18 e 2x − 3y = 0, poi controlla la coppia trovata in entrambe le equazioni."
       ],
       "advanced": [
@@ -4904,7 +4904,7 @@
        "Esempio svolto: scomporre prima di risolvere. x² − 3x − 10 > 0 si scompone in (x + 2)(x − 5) > 0, e un prodotto è positivo quando i fattori hanno lo stesso segno: entrambi positivi per x > 5, entrambi negativi per x < −2. Le soluzioni sono x < −2 oppure x > 5, come conferma la parabola rivolta verso l’alto con radici −2 e 5.",
        "Esempio svolto: una parabola rivolta verso il basso. In −x² + 9 > 0 il coefficiente di x² è negativo; la parabola ha radici −3 e 3 ed è positiva fra le radici, quindi −3 < x < 3. In alternativa si moltiplica per −1 capovolgendo il verso, x² − 9 < 0, e si arriva allo stesso intervallo.",
        "Esempio svolto: un valore assoluto. |x − 3| < 2 dice che la distanza fra x e 3 è minore di 2, cioè che x sta fra 1 e 5: 1 < x < 5. Al contrario |x − 3| ≥ 2 vale fuori da quell’intervallo, per x ≤ 1 oppure x ≥ 5. Leggere il valore assoluto come una distanza evita di distinguere i casi.",
-       "Il modello del programma usa un margine lineare m(x) = ax + b, e una situazione è ammissibile quando m(x) ≥ 0. Con a = 1 e b = −2 il margine si annulla in x = 2 ed è positivo per x > 2. Con a negativo la retta scende, e l’insieme ammissibile diventa x ≤ −b/a: per a = −3 e b = 6, per esempio, x ≤ 2.",
+       "Un modello semplice usa un margine lineare m(x) = ax + b: una situazione è ammissibile quando m(x) ≥ 0. Con a = 1 e b = −2 il margine si annulla in x = 2 ed è positivo per x > 2. Con a negativo la retta scende, e l’insieme ammissibile diventa x ≤ −b/a: per a = −3 e b = 6, per esempio, x ≤ 2.",
        "Prova tu: risolvi (x + 1)/(x − 4) < 0 con la tabella dei segni e controlla un valore scelto in ciascuno dei tre intervalli."
       ],
       "advanced": [
@@ -5801,7 +5801,7 @@
        "Esempio svolto: la verifica di Bombelli. Per controllare che (2 + i)³ = 2 + 11i si calcola prima (2 + i)² = 4 + 4i + i² = 3 + 4i, poi (3 + 4i)(2 + i) = 6 + 3i + 8i + 4i² = 2 + 11i. Allo stesso modo (2 − i)³ = 2 − 11i, e la somma (2 + i) + (2 − i) = 4 è la soluzione reale di x³ = 15x + 4.",
        "Esempio svolto: le radici dell’unità. Le soluzioni di z⁴ = 1 hanno modulo 1 e argomenti multipli di 2π/4 = π/2: sono 1, i, −1 e −i, i vertici di un quadrato. Per z³ = 1 gli argomenti sono 0, 2π/3 e 4π/3, e i tre punti formano un triangolo equilatero; oltre a 1, le soluzioni sono −1/2 ± i√3/2.",
        "Esempio svolto: somma e prodotto. Per x² + 2x + 5 = 0 le soluzioni −1 + 2i e −1 − 2i hanno somma −2 e prodotto (−1)² + 2² = 5, proprio −b e c come nelle relazioni di Viète. Due coniugati hanno sempre somma e prodotto reali, e per questo compaiono insieme nei polinomi a coefficienti reali. Per lo stesso motivo un polinomio come x² + 1, irriducibile fra i reali, si scompone fra i complessi in (x + i)(x − i), e x² + 2x + 5 in (x + 1 − 2i)(x + 1 + 2i).",
-       "Il modello del programma segue la parte reale delle potenze di un numero z di modulo a e argomento b: Re(zⁿ) = aⁿ cos(nb). Se a < 1 i punti si avvicinano a zero ruotando, se a > 1 si allontanano, se a = 1 restano sulla circonferenza e la parte reale oscilla come un segnale. Con a = 0,9 e b = π/6, per esempio, la dodicesima potenza ha argomento 2π e modulo 0,9¹² ≈ 0,28.",
+       "La parte reale delle potenze di un numero z di modulo a e argomento b vale Re(zⁿ) = aⁿ cos(nb). Se a < 1 i punti si avvicinano a zero ruotando, se a > 1 si allontanano, se a = 1 restano sulla circonferenza e la parte reale oscilla come un segnale. Con a = 0,9 e b = π/6, per esempio, la dodicesima potenza ha argomento 2π e modulo 0,9¹² ≈ 0,28.",
        "Prova tu: calcola (1 + i)⁴ con De Moivre e controlla il risultato moltiplicando (1 + i)² per sé stesso."
       ],
       "advanced": [
@@ -5821,7 +5821,7 @@
        "L’attività propone quattro problemi guidati: un prodotto, una divisione con il coniugato, una potenza con la formula di De Moivre e un’equazione di secondo grado con discriminante negativo. A ogni passaggio scegli il risultato corretto fra tre possibilità, e il commento spiega gli errori tipici.",
        "Per completare l’attività risolvi tre problemi su quattro, con al massimo un errore ciascuno. Se superi la soglia, rileggi i commenti e ricomincia quel problema.",
        "Nei prodotti scrivi sempre i² e sostituiscilo con −1 soltanto alla fine del passaggio: è il punto in cui si sbagliano più spesso i segni. Nel problema della divisione ricorda che il coniugato cambia soltanto il segno della parte immaginaria.",
-       "Dopo il problema sulla potenza, rileggi come il modello del programma segue le potenze di un numero complesso che ruotano nel piano."
+       "Dopo il problema sulla potenza, rileggi come le potenze di un numero complesso ruotano nel piano: a ogni moltiplicazione l’argomento cresce di b e il modulo viene moltiplicato per a."
       ],
       "intermediate": [
        "Nel problema del prodotto, (2 + 3i)(1 − i), lo sviluppo dà quattro termini, 2 − 2i + 3i − 3i². Il termine −3i² vale +3, e il risultato è 5 + i. Chi sceglie −1 + i ha trattato −3i² come −3.",
@@ -6394,6 +6394,7 @@
        "Nella forma y = a(x − b)² i due numeri hanno un significato geometrico preciso. Il numero b è l’ascissa del vertice, e la parabola è simmetrica rispetto alla retta verticale x = b. Il numero a decide il verso e l’apertura: se a > 0 la parabola è rivolta verso l’alto e il vertice è un minimo; se a < 0 è rivolta verso il basso e il vertice è un massimo; più |a| è grande, più la parabola è stretta.",
        "Esempio: con a = 1 e b = 2 la parabola y = (x − 2)² ha il vertice in (2; 0) e passa per (0; 4) e (4; 4), simmetrici rispetto alla retta x = 2. Con a = 3 gli stessi punti salgono a 12, e la parabola si stringe; con a = −1 la parabola si ribalta e il vertice diventa il punto più alto.",
        "Ogni parabola di questo tipo si ottiene da y = x² con trasformazioni. Sostituire x con x − b sposta il grafico di b verso destra; moltiplicare per a lo dilata in verticale e, se a è negativo, lo ribalta. Aggiungere una costante c lo sposta in verticale: y = a(x − b)² + c ha il vertice in (b; c).",
+       "Una parabola scritta come y = x² + px + q si riporta alla forma y = (x − b)² + c completando il quadrato: x² − 4x + 7 = (x² − 4x + 4) + 3 = (x − 2)² + 3. È la parabola y = (x − 2)² spostata in alto di 3, con il vertice in (2; 3); l’ascissa del vertice vale −p/2.",
        "Il grafico di una funzione è un’idea relativamente moderna. René Descartes e Pierre de Fermat, nel Seicento, introdussero le coordinate per tradurre le curve in equazioni, e da allora una formula e un disegno sono due modi di descrivere lo stesso oggetto."
       ],
       "intermediate": [
@@ -6401,7 +6402,7 @@
        "Esempio svolto: un secondo completamento. y = 2x² + 12x + 13 = 2(x² + 6x) + 13 = 2(x² + 6x + 9) − 18 + 13 = 2(x + 3)² − 5. Il vertice è (−3; −5). Il controllo con la formula: −p/(2a) = −12/4 = −3, e y(−3) = 18 − 36 + 13 = −5.",
        "Esempio svolto: crescenza in un intervallo. Per y = (x − 2)² fra x = 0 e x = 4 la funzione vale 4 in 0, scende a 0 nel vertice e risale a 4 in 4. Gli estremi hanno lo stesso valore, eppure la funzione decresce fino a 2 e cresce dopo: nell’intervallo intero la funzione cambia comportamento, e la previsione dipende dal tratto che si guarda.",
        "Le stesse regole valgono per qualunque funzione. Il grafico di f(x − b) è quello di f spostato a destra di b, quello di f(x) + c è spostato in alto di c, quello di −f(x) è ribaltato rispetto all’asse x. Per esempio y = √(x − 1) + 2 è il grafico di √x spostato di 1 a destra e di 2 in alto.",
-       "Il modello del programma usa proprio y = a(x − b)², con a regolabile da −2 a 2 a passi di 0,25 e b da −2 a 4 a passi di 0,5. Con a = 0,5 e b = 1 la parabola ha il vertice in (1; 0) e vale 2 in x = −1 e in x = 3.",
+       "Il modello di questa unità è proprio y = a(x − b)²: a decide apertura e verso della parabola, b la posizione del vertice. Con a = 0,5 e b = 1 la parabola ha il vertice in (1; 0) e vale 2 in x = −1 e in x = 3.",
        "Prova tu: completa il quadrato in y = x² + 6x + 5 e trova il vertice e gli zeri."
       ],
       "advanced": [
@@ -6857,7 +6858,7 @@
        "Esempio svolto: il tempo di dimezzamento. Per un decadimento N = N₀e^(−kt) il tempo T dopo il quale resta metà si trova imponendo e^(−kT) = 1/2, cioè −kT = −ln 2, quindi T = ln 2/k ≈ 0,693/k. Con k = 0,1 all’anno, T ≈ 6,93 anni. Il risultato è indipendente da N₀: ogni T anni la quantità si dimezza, qualunque sia. Per la crescita, il tempo di raddoppio vale ln 2/b.",
        "Esempio svolto: cambiare base. Per calcolare log₂ 10 con una calcolatrice che ha soltanto ln si usa log_b x = ln x/ln b: log₂ 10 = ln 10/ln 2 ≈ 2,303/0,693 ≈ 3,32. Infatti 2³ = 8 e 2⁴ = 16, e 10 sta fra i due.",
        "Esempio storico: il radiocarbonio. Nel 1949 Willard Libby propose di datare i resti organici con il carbonio 14, che ha un tempo di dimezzamento di circa 5730 anni. Un legno che conserva un quarto del carbonio 14 iniziale ha attraversato due dimezzamenti, e ha circa 11 460 anni; uno che ne conserva il 30% ha un’età di 5730 · ln(1/0,3)/ln 2 ≈ 9950 anni.",
-       "Il modello del programma usa y = a · e^(bx) per x da 0 a 10, con a da 1 a 10 e b da −0,5 a 0,5 a passi di 0,05. Con a = 2 e b = 0,2 il valore in x = 0 è 2, e in x = 10 è 2e² ≈ 14,8.",
+       "Il modello di questa unità è y = a · e^(bx): a è il valore iniziale, b decide crescita (b > 0) o decadimento (b < 0). Con a = 2 e b = 0,2 il valore in x = 0 è 2, e in x = 10 è 2e² ≈ 14,8.",
        "Prova tu: trova dopo quante ore una coltura che segue 3e^(0,1t) raggiunge 12."
       ],
       "advanced": [
@@ -7441,7 +7442,7 @@
        "Esempio svolto: la derivata di s(t) = t³. Il rapporto incrementale vale [(t + h)³ − t³]/h = (3t²h + 3th² + h³)/h = 3t² + 3th + h², che per h che tende a zero tende a 3t². In t = 2 la velocità è 12. In generale la derivata di tⁿ è n tⁿ⁻¹, una regola che Newton e Leibniz conoscevano.",
        "Esempio svolto: un limite all’infinito. Per (2x + 1)/(x + 3) con x molto grande si dividono numeratore e denominatore per x: (2 + 1/x)/(1 + 3/x). I termini 1/x e 3/x tendono a zero, e il limite vale 2. In generale, per un rapporto fra polinomi dello stesso grado il limite all’infinito è il rapporto dei coefficienti principali.",
        "Esempio svolto: limiti laterali. Per 1/x, avvicinandosi a 0 da destra i valori crescono senza limite, da sinistra diventano negativi senza limite: i due limiti laterali sono diversi, e il limite in 0 manca. Una cosa simile accade a sin x per x che tende all’infinito, perché continua a oscillare fra −1 e 1.",
-       "Il teorema fondamentale del calcolo collega derivata e integrale: la funzione A(x) che misura l’area sotto f fra 0 e x ha come derivata f(x). Il modello del programma usa A(x) = a x³/3, l’area sotto a t² fra 0 e x, e la sua pendenza in ogni punto è a x², proprio la funzione integrata. Con a = 1, A(3) = 9.",
+       "Il teorema fondamentale del calcolo collega derivata e integrale: la funzione A(x) che misura l’area sotto f fra 0 e x ha come derivata f(x). Un esempio è A(x) = a x³/3, l’area sotto a t² fra 0 e x: la sua pendenza in ogni punto è a x², proprio la funzione integrata. Con a = 1, A(3) = 9.",
        "Esempio svolto: un’area con il teorema fondamentale. L’area sotto y = 2t fra 0 e 3 si trova cercando una funzione con derivata 2t, cioè t²: l’area vale 3² − 0² = 9, la stessa del triangolo calcolato con la geometria.",
        "Esempio storico: le botti di Keplero. Nel 1615 Johannes Kepler, dopo aver comprato vino per le sue nozze, contestò il modo in cui i mercanti misuravano il volume delle botti con un’asta, e scrisse un trattato in cui calcolava volumi scomponendo i solidi in strati sottilissimi. È uno dei primi esempi europei di calcolo integrale applicato.",
        "Prova tu: usa la definizione per calcolare la derivata di s(t) = 5t² in t = 1, e controlla il risultato con la regola."
@@ -8299,7 +8300,7 @@
        "Esempio svolto: l’area di un trapezio. Un’aiuola a forma di trapezio ha basi di 8 m e 5 m e altezza 3 m. Due copie dello stesso trapezio, una capovolta, formano un parallelogramma con base 8 + 5 = 13 m e altezza 3 m, e quindi l’area del trapezio è 13 · 3/2 = 19,5 m².",
        "Esempio svolto: la diagonale di un rettangolo. Un pannello di 1,2 m per 0,9 m ha diagonale √(1,44 + 0,81) = √2,25 = 1,5 m: è la terna 3, 4, 5 moltiplicata per 0,3.",
        "Esempio storico: il cerchio degli egizi. Il papiro di Rhind, intorno al 1650 a.C., calcola l’area di un cerchio di diametro 9 come quella di un quadrato di lato 8, cioè 64. Il confronto con πr² = π · 4,5² dà π ≈ 64/20,25 = 256/81 ≈ 3,1605, un valore sbagliato di meno dell’1%.",
-       "Il modello del programma calcola l’area di un triangolo al variare della base, con l’altezza regolabile da 1 a 8: con altezza 4 e base 3 l’area è 6. L’area cresce in proporzione diretta con la base, e raddoppiando la base raddoppia.",
+       "L’area di un triangolo con altezza fissa cresce in proporzione alla base: con altezza 4 e base 3 l’area è 6. L’area cresce in proporzione diretta con la base, e raddoppiando la base raddoppia.",
        "Prova tu: calcola l’altezza e l’area di un triangolo isoscele con lati 10, 10 e 12, e controlla il risultato con la formula di Erone."
       ],
       "advanced": [
@@ -8331,7 +8332,7 @@
       "advanced": [
        "Per ogni problema cerca un controllo indipendente. L’altezza della scala si controlla con la terna 3, 4, 5; l’albero con un secondo rapporto, altezza diviso ombra, che deve valere 2/3 per entrambi gli oggetti: 8/12 = 2/3. Il cerchio si controlla con una stima, perché l’area di un cerchio di raggio 3 sta fra quella del quadrato inscritto, 18 m², e quella del quadrato circoscritto, 36 m².",
        "Prova anche a generalizzare. Se il piede della scala si allontana dal muro, l’altezza raggiunta scende, e con il piede a 4 m la scala arriva a 3 m. La funzione h(d) = √(25 − d²) descrive tutte le posizioni.",
-       "Il modello del programma, infine, mostra che l’area del triangolo è proporzionale alla base quando l’altezza è fissa; con base e altezza raddoppiate insieme l’area quadruplicherebbe."
+       "L’area del triangolo, infine, è proporzionale alla base quando l’altezza è fissa: raddoppiando la base raddoppia anche l’area. Con base e altezza raddoppiate insieme l’area quadruplicherebbe."
       ]
      }
     },
@@ -9228,7 +9229,7 @@
        "Per i triangoli qualsiasi valgono il teorema dei seni, a/sin α = b/sin β = c/sin γ, e il teorema del coseno, c² = a² + b² − 2ab cos γ, che per γ = 90 gradi si riduce al teorema di Pitagora.",
        "Esempio svolto: la larghezza di un fiume. Da due punti A e B sulla stessa riva, distanti 100 m, si vede un albero sull’altra riva con angoli di 60 e di 70 gradi rispetto alla riva. Il terzo angolo del triangolo vale 50 gradi, e per il teorema dei seni la distanza da A all’albero è 100 · sin 70°/sin 50° ≈ 122,7 m. La larghezza del fiume è 122,7 · sin 60° ≈ 106 m.",
        "Esempio svolto: il terzo lato. Con due lati di 3 e 5 e l’angolo compreso di 120 gradi, il teorema del coseno dà c² = 9 + 25 − 30 cos 120° = 34 + 15 = 49, quindi c = 7.",
-       "Il modello del programma traccia y = a sin(x + b) per x da 0 a 2π, con l’ampiezza a da 0,5 a 3 a passi di 0,5 e la fase b da 0 a π a passi di π/8. Con a = 1 e b = 0 è il seno puro, che vale 1 in x = π/2.",
+       "Il modello di questa unità è y = a sin(x + b): a è l’ampiezza, b la fase, che sposta la curva lungo l’asse x. Con a = 1 e b = 0 è il seno puro, che vale 1 in x = π/2.",
        "Prova tu: calcola il terzo lato di un triangolo con due lati di 6 e 10 cm e l’angolo compreso di 60 gradi."
       ],
       "advanced": [
@@ -9698,7 +9699,7 @@
        "Applicare due trasformazioni una dopo l’altra corrisponde al prodotto delle matrici, e l’ordine conta. Ruotare di 90 gradi e poi riflettere rispetto all’asse x manda (1; 0) in (0; 1) e poi in (0; −1); riflettere e poi ruotare lo manda prima in (1; 0) e poi in (0; 1). I due risultati sono diversi.",
        "Anche un sistema lineare si scrive come matrice per vettore. Il sistema 2x + y = 5 e x − y = 1 diventa (2 1; 1 −1) · (x; y) = (5; 1), e risolverlo significa invertire la trasformazione, cosa possibile perché il determinante vale −2 − 1 = −3. La soluzione è x = 2 e y = 1.",
        "Iterare una matrice descrive sistemi che evolvono a passi: popolazioni divise per età, catene di Markov, algoritmi di ricerca. Dopo molti passi domina l’autovalore più grande in valore assoluto: se supera 1 la norma cresce, se tutti sono minori di 1 la norma tende a zero. Con autovalori 0,8 e 0,6, dopo 10 passi la norma è circa 0,108.",
-       "Il modello del programma calcola la norma di (aⁿ; bⁿ) per n da 0 a 10, con gli autovalori a e b regolabili da 0 a 2 a passi di 0,1.",
+       "Applicando n volte la matrice diagonale con autovalori a e b al vettore (1; 1) si ottiene (aⁿ; bⁿ): la sua norma cresce se un autovalore supera 1 e si spegne se entrambi sono minori di 1.",
        "Prova tu: calcola il determinante di (3 1; 2 4) e l’area dell’immagine di un quadrato di lato 2."
       ],
       "advanced": [
@@ -10601,7 +10602,7 @@
        "Esempio svolto: la deviazione standard. La dispersione si misura con la varianza, la media dei quadrati degli scarti dalla media, e con la sua radice, la deviazione standard, che ha la stessa unità dei dati. I dati 1, 5 e 9 hanno media 5 e scarti −4, 0 e 4; la varianza è (16 + 0 + 16)/3 ≈ 10,7 e la deviazione standard circa 3,3. I dati 5, 5 e 5 hanno la stessa media e deviazione standard zero.",
        "Esempio svolto: un test diagnostico. Un test segnala un guasto raro, presente nell’1% degli strumenti; riconosce il 90% dei guasti e dà un falso allarme nel 5% degli strumenti sani. Su 10 000 strumenti, 100 sono guasti e il test ne segnala 90; dei 9900 sani ne segnala 495. Se il test suona, la probabilità di guasto è 90/(90 + 495) ≈ 15%, molto meno del 90% che l’intuizione suggerisce.",
        "Esempio svolto: i compleanni. In una classe di 23 studenti, la probabilità che due abbiano lo stesso compleanno supera la metà. Il contrario, compleanni tutti diversi, ha probabilità (365/365) · (364/365) · … · (343/365) ≈ 0,493, e quindi la probabilità di almeno una coincidenza è circa 0,507.",
-       "Il modello del programma traccia le probabilità binomiali P(k) per k da 0 a 10, con il numero di prove n da 1 a 10 e la probabilità p da 0 a 1 a passi di 0,1. Con n = 4 e p = 0,5 le probabilità di 0, 1, 2, 3 e 4 teste sono 1/16, 4/16, 6/16, 4/16 e 1/16.",
+       "Le probabilità binomiali P(k) dipendono da due numeri: il numero di prove n e la probabilità p di successo in ogni prova. Con n = 10 e p = 0,5 il valore più probabile è k = 5, al centro della distribuzione. Con n = 4 e p = 0,5 le probabilità di 0, 1, 2, 3 e 4 teste sono 1/16, 4/16, 6/16, 4/16 e 1/16.",
        "Prova tu: calcola la probabilità di esattamente 3 teste in 5 lanci di una moneta equa."
       ],
       "advanced": [
@@ -10632,7 +10633,7 @@
       ],
       "advanced": [
        "Cerca in ogni problema una verifica indipendente. Per la squadra, la probabilità che Anna sia esclusa è C(9, 3)/C(10, 3) = 84/120 = 0,7, e infatti 0,3 + 0,7 = 1. Per il sei, la somma delle probabilità di 0, 1, 2, 3 e 4 sei deve dare 1.",
-       "Nel problema binomiale controlla che le cinque probabilità 1/16, 4/16, 6/16, 4/16 e 1/16 sommino a 1, e nota la simmetria: con p = 0,5 avere k teste o k croci è la stessa cosa. Con p diverso da 0,5 la simmetria si rompe, come mostra il modello del programma.",
+       "Nel problema binomiale controlla che le cinque probabilità 1/16, 4/16, 6/16, 4/16 e 1/16 sommino a 1, e nota la simmetria: con p = 0,5 avere k teste o k croci è la stessa cosa. Con p diverso da 0,5 la simmetria si rompe: i valori di k più probabili si spostano verso np.",
        "Nel problema dei tempi calcola anche la deviazione standard dei cinque valori: la media dei quadrati degli scarti è (25 + 9 + 9 + 4 + 169)/5 = 43,2, e la deviazione standard circa 6,6, quasi tutta dovuta al valore 21."
       ]
      }
@@ -10691,7 +10692,7 @@
       "intermediate": [
        "Le operazioni sugli eventi, unione, intersezione e complementare, sono quelle dei connettivi «oppure», «e» e «non» dell’unità «Linguaggio e ragionamento matematico». Il coefficiente C(n, k) è il numero del triangolo di Tartaglia dell’unità «Algebra», dove compare nello sviluppo di (a + b)ⁿ. Il principio di moltiplicazione delle scelte spiega anche perché una tabella di verità con n proposizioni ha 2ⁿ righe.",
        "La media e la deviazione standard servono anche all’unità «Funzioni», dove lo scarto quadratico medio misura quanto un modello si allontana dai dati. Lo stesso scarto, applicato alla media, è la deviazione standard.",
-       "Nel diario calcola con il modello del programma la probabilità di almeno 3 successi in 4 prove con p = 0,7, e confronta il risultato con quello per p = 0,5."
+       "Nel diario calcola la probabilità di almeno 3 successi in 4 prove con p = 0,7, e confronta il risultato con quello per p = 0,5."
       ],
       "advanced": [
        "La legge dei grandi numeri e la curva normale tornano nell’unità «Probabilità, informazione e fenomeni collettivi», dove spiegano perché un gas formato da miliardi di molecole ha una temperatura stabile. Il teorema di Bayes è oggi alla base di molti sistemi di classificazione automatica, dai filtri per la posta indesiderata alla diagnosi medica assistita.",
@@ -11623,7 +11624,7 @@
        "Esempio svolto: il dilemma del prigioniero. Due complici, interrogati separatamente, possono tacere o confessare. Se tacciono entrambi, prendono 1 anno ciascuno; se confessano entrambi, 5 anni; se uno confessa e l’altro tace, chi confessa è libero e l’altro prende 10 anni. Qualunque cosa faccia l’altro, confessare conviene: 0 anni invece di 1, oppure 5 invece di 10. L’equilibrio è la doppia confessione, con 5 anni a testa, peggiore del silenzio comune.",
        "Esempio svolto: un percorso di Euler. Una casa ha quattro stanze con porte che danno gradi 2, 3, 3 e 2. I nodi dispari sono due, quindi esiste un percorso che passa una volta da ogni porta, e deve cominciare in una delle due stanze di grado 3 e finire nell’altra.",
        "Sui grafi si cercano anche i percorsi più brevi. L’algoritmo di Edsger Dijkstra, pubblicato nel 1959, esplora i nodi in ordine di distanza crescente dalla partenza, e su di esso si basano i navigatori stradali. Dijkstra raccontò di averlo ideato in una ventina di minuti, seduto al tavolino di un caffè di Amsterdam.",
-       "Il modello del programma calcola R = R₁R₂/(R₁ + R₂) al variare di R₁ da 0,1 a 10 Ω, con R₂ regolabile da 1 a 10 Ω. Con R₂ = 4 Ω e R₁ = 4 Ω la resistenza equivalente è 2 Ω, metà di ciascuna; per R₁ molto grande si avvicina a R₂.",
+       "Per due resistenze in parallelo R = R₁R₂/(R₁ + R₂): al crescere di R₁ l’equivalente si avvicina a R₂ senza mai superarla. Con R₂ = 4 Ω e R₁ = 4 Ω la resistenza equivalente è 2 Ω, metà di ciascuna; per R₁ molto grande si avvicina a R₂.",
        "Prova tu: calcola la resistenza equivalente di 2 Ω e 8 Ω in parallelo, e poi quella di tre resistenze da 9 Ω in parallelo. Controlla che il secondo risultato sia un terzo di 9 Ω."
       ],
       "advanced": [
@@ -12516,7 +12517,7 @@
        "Esempio svolto: quando si può bere? Per sapere quando il tè scende a 50 °C si risolve 20 + 60e^(−0,2t) = 50, cioè e^(−0,2t) = 0,5, quindi t = ln 2/0,2 ≈ 3,47 minuti. Per scendere a 30 °C serve e^(−0,2t) = 1/6, cioè t = ln 6/0,2 ≈ 9 minuti.",
        "Un modo pratico di stimare a dai dati consiste nel calcolare ln(T − b). Se la legge vale, questi valori stanno su una retta di pendenza −a in funzione del tempo. Con le misure 80, 53 e 38 °C a 0, 2 e 4 minuti, e l’ambiente a 20 °C, si ha ln 60 ≈ 4,09, ln 33 ≈ 3,50 e ln 18 ≈ 2,89: la pendenza è circa −0,30 al minuto, quindi a ≈ 0,3.",
        "Esempio storico: il calore latente. Nel Settecento lo scozzese Joseph Black osservò che il ghiaccio che fonde resta a 0 °C fino alla fusione completa, pur assorbendo calore, perché il calore serve a cambiare stato invece di alzare la temperatura. In quelle condizioni la legge di Newton smette di descrivere il fenomeno.",
-       "Il modello del programma traccia T = b + (80 − b)e^(−at) per t da 0 a 20 minuti, con a da 0,05 a 0,5 al minuto e b da 0 a 40 °C a passi di 5. Con a = 0,2 e b = 20 la curva parte da 80 °C e dopo 20 minuti arriva a circa 21,1 °C.",
+       "Il modello di questa unità è T = b + (80 − b)e^(−at): b è la temperatura dell’ambiente, a la rapidità del raffreddamento al minuto. All’inizio T vale 80 °C, e col passare dei minuti si avvicina a b. Con a = 0,2 e b = 20 la curva parte da 80 °C e dopo 20 minuti arriva a circa 21,1 °C.",
        "Prova tu: con a = 0,1 al minuto e ambiente a 20 °C, calcola dopo quanto tempo la differenza iniziale di 60 °C si dimezza, e dopo quanto si riduce a un quarto. Confronta i risultati con quelli per a = 0,2."
       ],
       "advanced": [
@@ -12604,7 +12605,7 @@
       "intermediate": [
        "La funzione esponenziale e il tempo di dimezzamento vengono dall’unità «Esponenziali e logaritmi», e la retta dei logaritmi è la scala semilogaritmica descritta in quella unità. L’adattamento dei parametri ai dati usa lo stesso criterio dello scarto minimo dell’unità «Funzioni».",
        "Il punto d’equilibrio T = b, che il sistema raggiunge senza oscillare, è un punto fisso stabile come quelli dell’unità «Iterazioni, stabilità e precisione numerica». Il fattore k³ per i volumi e k² per le superfici è quello delle figure simili dell’unità «Geometria elementare».",
-       "Nel diario calcola la temperatura del tè dopo 10 minuti con a = 0,15 e ambiente a 20 °C, controlla il risultato con il modello del programma e spiega perché la tazza grande resta calda più a lungo."
+       "Nel diario calcola la temperatura del tè dopo 10 minuti con a = 0,15 e ambiente a 20 °C, e spiega perché la tazza grande resta calda più a lungo."
       ],
       "advanced": [
        "L’equazione dD/dt = −aD è il prototipo delle equazioni differenziali dell’unità «Limiti, variazione e accumulazione», e la sua generalizzazione con una forza di richiamo dà l’oscillatore dell’unità «Oscillazioni, molecole e quantizzazione», dove il sistema torna verso l’equilibrio oscillando invece di avvicinarsi in modo monotono.",
@@ -12990,7 +12991,7 @@
        "Perché la quantizzazione si nota in una molecola e resta invisibile in una molla da laboratorio? Con ω = 10 rad/s, ħω vale circa 10⁻³³ J, mentre una molla con k = 50 N/m che oscilla con un centimetro di ampiezza ha un’energia di circa 2,5 · 10⁻³ J, circa 10³⁰ volte più grande: i gradini sono troppo piccoli per essere percepiti. In una molecola, con masse atomiche e legami rigidi, i gradini sono confrontabili con le energie in gioco.",
        "Esempio svolto: la molecola di acido cloridrico. Il legame fra idrogeno e cloro assorbe luce infrarossa con frequenza di circa 8,7 · 10¹³ hertz, e quindi la distanza fra i livelli vale ħω = hf ≈ 6,63 · 10⁻³⁴ · 8,7 · 10¹³ ≈ 5,8 · 10⁻²⁰ J. È circa 14 volte l’energia termica tipica a temperatura ambiente, kT ≈ 4,1 · 10⁻²¹ J, e per questo a temperatura ambiente quasi tutte le molecole stanno nel livello più basso.",
        "Esempio svolto: l’effetto della massa. Sostituendo l’idrogeno con il deuterio, che ha massa circa doppia, la massa efficace della vibrazione cresce quasi del doppio e la frequenza scende di un fattore vicino a √2: la riga dell’acido cloridrico passa da circa 2886 a circa 2091 nell’unità usata dagli spettroscopisti, il numero d’onda in cm⁻¹.",
-       "Il modello del programma traccia E_n = a(n + 1/2) per n da 0 a 10, con a regolabile da 0,5 a 3. I punti stanno su una retta di pendenza a che parte da a/2: i livelli sono equispaziati, e il primo è alto metà del gradino.",
+       "I livelli dell’oscillatore sono E_n = a(n + 1/2), con n = 0, 1, 2, …: sono equidistanti, a distanza a l’uno dall’altro. I punti stanno su una retta di pendenza a che parte da a/2: i livelli sono equispaziati, e il primo è alto metà del gradino.",
        "Prova tu: con a = 1,5 calcola l’energia dei livelli 0, 1 e 4, e quella del fotone emesso nel passaggio da 4 a 1."
       ],
       "advanced": [
@@ -13043,7 +13044,7 @@
       "advanced": [
        "Il modello armonico ha limiti precisi. Per vibrazioni grandi il potenziale reale si allontana dalla parabola, i livelli si avvicinano salendo, e a un certo punto il legame si spezza: un oscillatore armonico, con livelli equispaziati all’infinito, sarebbe un legame impossibile da rompere. Il potenziale di Morse corregge proprio questo difetto.",
        "Anche la meccanica classica dell’oscillatore ha un limite: in ogni sistema reale c’è attrito, e l’ampiezza delle oscillazioni decresce in modo esponenziale, come la differenza di temperatura nell’unità «Scala, energia, equilibrio e trasformazioni». Un’altalena si ferma se nessuno la spinge, e un orologio a pendolo ha bisogno di un meccanismo che restituisca l’energia persa a ogni oscillazione. Nei pendoli antichi era un peso che scendeva lentamente.",
-       "Quando una forza esterna periodica ha la stessa frequenza dell’oscillatore, l’ampiezza cresce a ogni ciclo: è la risonanza, che le radio sfruttano per selezionare una stazione e che gli ingegneri temono nella progettazione di ponti e grattacieli. Il modello del programma, infine, mostra soltanto i livelli, senza le probabilità di occuparli, che dipendono dalla temperatura secondo la distribuzione di Boltzmann."
+       "Quando una forza esterna periodica ha la stessa frequenza dell’oscillatore, l’ampiezza cresce a ogni ciclo: è la risonanza, che le radio sfruttano per selezionare una stazione e che gli ingegneri temono nella progettazione di ponti e grattacieli. I livelli, infine, dicono quali energie sono possibili; le probabilità di occuparli dipendono dalla temperatura secondo la distribuzione di Boltzmann."
       ]
      }
     },

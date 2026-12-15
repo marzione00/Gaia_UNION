@@ -187,7 +187,7 @@
         {
           "id": "A",
           "text": "La forza totale su qualunque parete",
-          "feedback": "Una colonna di fluido di sezione A e altezza h pesa ρAhg. Dividendo la forza per l’area A ottieni ρgh: la sezione si semplifica. La pressione assoluta richiede di aggiungere quella alla superficie."
+          "feedback": "La risposta giusta è «L’incremento rispetto alla superficie». Una colonna di fluido di sezione A e altezza h pesa ρAhg. Dividendo la forza per l’area A ottieni ρgh: la sezione si semplifica. La pressione assoluta richiede di aggiungere quella alla superficie."
         },
         {
           "id": "B",
@@ -197,7 +197,7 @@
         {
           "id": "C",
           "text": "Sempre la pressione assoluta",
-          "feedback": "La pressione non è una forza: per ottenere la forza su una superficie devi considerare area e direzione. La densità non è necessariamente costante in ogni fluido reale."
+          "feedback": "La risposta giusta è «L’incremento rispetto alla superficie». La pressione non è una forza: per ottenere la forza su una superficie devi considerare area e direzione. La densità non è necessariamente costante in ogni fluido reale."
         }
       ],
       "correct": "B"

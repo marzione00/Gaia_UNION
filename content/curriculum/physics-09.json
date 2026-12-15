@@ -192,12 +192,12 @@
         {
           "id": "B",
           "text": "Implica che tutti i corpi siano fermi",
-          "feedback": "Quantità di moto totale nulla non significa assenza di movimento. Negli urti anelastici può conservarsi la quantità di moto senza conservarsi l’energia cinetica."
+          "feedback": "La risposta giusta è «Può includere corpi in moto opposto». Quantità di moto totale nulla non significa assenza di movimento. Negli urti anelastici può conservarsi la quantità di moto senza conservarsi l’energia cinetica."
         },
         {
           "id": "C",
           "text": "Implica energia cinetica totale nulla",
-          "feedback": "L’impulso della forza risultante è la variazione di p. Per una forza costante, Δp=FΔt. Nel laboratorio massa e velocità determinano la quantità di moto di un singolo corpo, non l’esito automatico di un urto."
+          "feedback": "La risposta giusta è «Può includere corpi in moto opposto». L’impulso della forza risultante è la variazione di p. Per una forza costante, Δp=FΔt. Nel laboratorio massa e velocità determinano la quantità di moto di un singolo corpo, non l’esito automatico di un urto."
         }
       ],
       "correct": "A"

@@ -187,12 +187,12 @@
         {
           "id": "A",
           "text": "Sempre l’attrito effettivo",
-          "feedback": "Confondere μ_sN con l’attrito effettivo porta a prevedere movimenti o accelerazioni inesistenti. La normale non coincide sempre con il peso: dipende dai vincoli e dalle altre forze."
+          "feedback": "La risposta giusta è «Il massimo attrito statico». Confondere μ_sN con l’attrito effettivo porta a prevedere movimenti o accelerazioni inesistenti. La normale non coincide sempre con il peso: dipende dai vincoli e dalle altre forze."
         },
         {
           "id": "B",
           "text": "La massa della cassa",
-          "feedback": "Nel laboratorio F_s,max=μ_sN. Per una spinta tangenziale inferiore al limite, una cassa in equilibrio può avere un attrito uguale e contrario alla spinta. Dopo l’avvio dello scorrimento serve un modello di attrito dinamico distinto."
+          "feedback": "La risposta giusta è «Il massimo attrito statico». Nel laboratorio F_s,max=μ_sN. Per una spinta tangenziale inferiore al limite, una cassa in equilibrio può avere un attrito uguale e contrario alla spinta. Dopo l’avvio dello scorrimento serve un modello di attrito dinamico distinto."
         },
         {
           "id": "C",

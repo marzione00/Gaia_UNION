@@ -186,12 +186,12 @@
         {
           "id": "A",
           "text": "Raddoppiare n",
-          "feedback": "Più cifre sul display non implicano più accuratezza. Precisione, accuratezza e risoluzione sono concetti distinti; ripetere una misura correlata non dà lo stesso beneficio di nuove osservazioni indipendenti."
+          "feedback": "La risposta giusta è «Quadruplicare n». Più cifre sul display non implicano più accuratezza. Precisione, accuratezza e risoluzione sono concetti distinti; ripetere una misura correlata non dà lo stesso beneficio di nuove osservazioni indipendenti."
         },
         {
           "id": "B",
           "text": "Dimezzare n",
-          "feedback": "Se ogni lettura ha deviazione standard σ, la varianza della media di n letture indipendenti è σ²/n. La deviazione standard della media è quindi σ/√n. Il divisore è la radice del numero di prove, non il numero stesso."
+          "feedback": "La risposta giusta è «Quadruplicare n». Se ogni lettura ha deviazione standard σ, la varianza della media di n letture indipendenti è σ²/n. La deviazione standard della media è quindi σ/√n. Il divisore è la radice del numero di prove, non il numero stesso."
         },
         {
           "id": "C",

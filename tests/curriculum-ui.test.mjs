@@ -19,9 +19,9 @@ function solveActivity(f,kind){const A=f.E.activity;
   if(r.type==='classify')for(const it of r.items){f.click('act-cat-'+r.categories.findIndex(c=>c.id===it.category));f.click('act-card-next');}
   else{A.orders[r.id]=r.items.map(it=>it.id);f.click('act-check');}}}
  assert.ok(f.E.summary.activity.done,kind);}import {cleanState} from '../src/store.js';import {validateBundle} from '../src/education/course-engine.js';
-const sizes=[[1600,1000],[1280,820],[1280,720],[390,844],[320,568]];
-test('curriculum UI: 5.000 combinazioni moduli/stati/finestre senza comandi sovrapposti o fuori finestra',()=>{
- let count=0;for(const [w,h]of sizes){const f=fixture(w,h);for(const d of bundle.courses){f.state.unit=d.id;f.E.select(d.id);for(const [stage,view,tab]of [[0,'lesson',0],[1,'lesson',0],[4,'lesson',0],[2,'lab',0],[2,'controls',0],[2,'controls',1],[5,'controls',2],[0,'sources',0]]){Object.assign(f.E,{view,controlTab:tab,focusReading:false,page:0});f.E.record.stage=stage;f.draw();assert.deepEqual(layoutErrors(f),[],d.id+'/'+w+'/'+view+'/'+stage);count++;}}}assert.equal(count,5000);
+const sizes=[[1600,1000],[1280,820],[1280,800],[1366,768],[1280,720],[390,844],[320,568]];
+test('curriculum UI: 7.000 combinazioni moduli/stati/finestre senza comandi sovrapposti o fuori finestra',()=>{
+ let count=0;for(const [w,h]of sizes){const f=fixture(w,h);for(const d of bundle.courses){f.state.unit=d.id;f.E.select(d.id);for(const [stage,view,tab]of [[0,'lesson',0],[1,'lesson',0],[4,'lesson',0],[2,'lab',0],[2,'controls',0],[2,'controls',1],[5,'controls',2],[0,'sources',0]]){Object.assign(f.E,{view,controlTab:tab,focusReading:false,page:0});f.E.record.stage=stage;f.draw();assert.deepEqual(layoutErrors(f),[],d.id+'/'+w+'/'+view+'/'+stage);count++;}}}assert.equal(count,7000);
 });
 test('curriculum UI: tutti i quesiti e feedback in lettura espansa su 320x568',()=>{
  const f=fixture(320,568);for(const d of bundle.courses){f.state.unit=d.id;f.E.select(d.id);f.E.record.stage=4;f.E.focusReading=true;for(let i=0;i<4;i++){f.E.question=i;f.E.feedback=false;f.draw();assert.deepEqual(layoutErrors(f),[],d.id+'/'+i);const q=d.questions[i];f.click('course-answer-'+q.correct);assert.equal(f.E.summary.correct,i+1);f.draw();assert.deepEqual(layoutErrors(f),[]);assert.ok(f.E.semanticText().includes(q.options.find(o=>o.id===q.correct).feedback));}}

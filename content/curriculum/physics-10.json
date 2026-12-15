@@ -187,12 +187,12 @@
         {
           "id": "A",
           "text": "Raddoppia",
-          "feedback": "Il momento d’inerzia non è una proprietà del corpo senza specificare l’asse. Una sfera e un anello con la stessa massa e dimensione possono avere valori differenti."
+          "feedback": "La risposta giusta è «Quadruplica». Il momento d’inerzia non è una proprietà del corpo senza specificare l’asse. Una sfera e un anello con la stessa massa e dimensione possono avere valori differenti."
         },
         {
           "id": "B",
           "text": "Si dimezza",
-          "feedback": "La dipendenza quadratica da r rende molto importante la distribuzione. Per un asse fisso, la relazione dinamica τ=Iα ha un ruolo analogo a F=ma, ma non rende intercambiabili moto traslazionale e rotazionale."
+          "feedback": "La risposta giusta è «Quadruplica». La dipendenza quadratica da r rende molto importante la distribuzione. Per un asse fisso, la relazione dinamica τ=Iα ha un ruolo analogo a F=ma, ma non rende intercambiabili moto traslazionale e rotazionale."
         },
         {
           "id": "C",

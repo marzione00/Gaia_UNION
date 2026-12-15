@@ -61,7 +61,8 @@ for(const [i,a] of authored.courses.entries()){
  if(ty===null){tx=probes.find(x=>value(m.id,x,changed)!==null)??m.domain[0];ty=value(m.id,tx,changed);}
  if(ty===null)throw Error('Trasferimento non finito '+m.id);
  const questions=[
-  q(a.unitId+'-concept',a.question,[a.answer,...a.wrong],[a.concept,a.misconception,a.derivation],i),
+  // 1.107.0: a wrong option names the right answer before its explanation (F-007).
+  q(a.unitId+'-concept',a.question,[a.answer,...a.wrong],[a.concept,`La risposta giusta è «${a.answer}». ${a.misconception}`,`La risposta giusta è «${a.answer}». ${a.derivation}`],i),
   numericQ(a.unitId+'-calculation',m,m.fixture[0],p,m.fixture[1],i+1),
   numericQ(a.unitId+'-transfer',m,tx,changed,ty,i+2,true),
   q(a.unitId+'-limits','Quale affermazione descrive correttamente l’ambito di questo esperimento?',

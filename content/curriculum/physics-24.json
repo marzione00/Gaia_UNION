@@ -196,12 +196,12 @@
         {
           "id": "B",
           "text": "Il solo valore del flusso",
-          "feedback": "Campo magnetico grande ma costante non produce necessariamente induzione in una spira ferma. La forza elettromotrice non è una forza meccanica misurata in newton."
+          "feedback": "La risposta giusta è «La variazione temporale del flusso». Campo magnetico grande ma costante non produce necessariamente induzione in una spira ferma. La forza elettromotrice non è una forza meccanica misurata in newton."
         },
         {
           "id": "C",
-          "text": "Il colore del magnete",
-          "feedback": "Assumendo Φ(t)=Φ₀sin(ωt), si ottiene ε=-Φ₀ωcos(ωt). Un flusso momentaneamente nullo può avere derivata massima; un flusso al massimo ha derivata nulla."
+          "text": "La resistenza della spira, anche a flusso costante",
+          "feedback": "La risposta giusta è «La variazione temporale del flusso». Assumendo Φ(t)=Φ₀sin(ωt), si ottiene ε=-Φ₀ωcos(ωt). Un flusso momentaneamente nullo può avere derivata massima; un flusso al massimo ha derivata nulla."
         }
       ],
       "correct": "A"

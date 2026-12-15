@@ -62,7 +62,9 @@ export class ActivityUI{
  draw(U,rect,state,paused,def=state.kind){
   this.def=def;this.focusToken=undefined;U.panel(rect.x,rect.y,rect.w,rect.h,C.lime,.96);
   const f=new Flow(this,U,rect),p=activityProgress(def,state);
-  f.text(`Attività · ${p.solved}/${p.goal}${p.done?' · completata':''}`,'mini',p.done?C.lime:C.amber);
+  // 1.107.0: how many items the goal asks among how many there are («2 serie su 3»).
+  const items=typeof def==='object'?(def.kind==='steps'?def.problems:def.rounds):null,of=Array.isArray(items)&&items.length>p.goal?` · ne bastano ${p.goal} su ${items.length}`:'';
+  f.text(`Attività · risolti ${p.solved} di ${p.goal}${of}${p.done?' · completata':''}`,'mini',p.done?C.lime:C.amber);
   const kind=state.kind;
   if(kind==='vsepr')this.vsepr(f,state,paused);else if(kind==='punnett')this.punnett(f,state);else if(kind==='cards')this.cards(f,state,def);
   else if(kind==='fit')this.fit(f,state,def);else if(kind==='steps')this.steps(f,state,def);
@@ -127,7 +129,10 @@ export class ActivityUI{
   if(m.discrete)for(const q of curve)R.roundRect(X(q.x)-3,Y(q.y)-3,6,6,3,C.cyan);
   else for(let i=1;i<curve.length;i++)R.line([X(curve[i-1].x),Y(curve[i-1].y)],[X(curve[i].x),Y(curve[i].y)],C.cyan,2);
   for(const q of data)R.roundRect(X(q.x)-5,Y(q.y)-5,10,10,2,color('#e4c18b',.9),C.amber);
-  this.R.text(m.xLabel+unit(m.xUnit),x0+w-pad,y0+h-14,'micro',C.muted,{align:'right'});this.R.text(m.yLabel+unit(m.yUnit),x0+pad,y0+3,'micro',C.muted);}
+  this.R.text(m.xLabel+unit(m.xUnit),x0+w-pad,y0+h-14,'micro',C.muted,{align:'right'});this.R.text(m.yLabel+unit(m.yUnit),x0+pad,y0+3,'micro',C.muted);
+  // 1.107.0: values at the ends of the axes, so that the points can be read and not only matched by trying.
+  const t=v=>formatNumber(v,3);this.R.text(t(lo),x0+pad,y0+h-14,'micro',C.dim);this.R.text(t((lo+hi)/2),X((lo+hi)/2),y0+h-14,'micro',C.dim,{align:'center'});
+  this.R.text(t(yhi),x0+w-pad,y0+3,'micro',C.dim,{align:'right'});this.R.text(t(ylo),x0+w-pad,Y(ylo)-15,'micro',C.dim,{align:'right'});}
  // ---------- Steps: guided problems ----------
  steps(f,state,def){
   const n=def.problems.length,pr=def.problems[this.round%n],go=k=>{this.round=(this.round+k+n)%n;this.resetRound();},total=pr.steps.length;

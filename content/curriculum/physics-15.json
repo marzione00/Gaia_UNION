@@ -191,13 +191,13 @@
         },
         {
           "id": "B",
-          "text": "Il colore dell’oggetto",
-          "feedback": "Galleggiare non significa avere massa nulla. Un oggetto cavo può avere densità media inferiore al fluido anche se il materiale della parete è più denso."
+          "text": "La massa del corpo immerso",
+          "feedback": "La risposta giusta è «Il volume di fluido spostato». Galleggiare non significa avere massa nulla. Un oggetto cavo può avere densità media inferiore al fluido anche se il materiale della parete è più denso."
         },
         {
           "id": "C",
-          "text": "La sola massa del recipiente",
-          "feedback": "La differenza di pressione fra le parti basse e alte di un corpo produce una risultante verso l’alto. Nel galleggiamento statico, questa risultante bilancia il peso del corpo."
+          "text": "La profondità a cui si trova il corpo",
+          "feedback": "La risposta giusta è «Il volume di fluido spostato». La differenza di pressione fra le parti basse e alte di un corpo produce una risultante verso l’alto. Nel galleggiamento statico, questa risultante bilancia il peso del corpo."
         }
       ],
       "correct": "A"

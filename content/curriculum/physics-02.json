@@ -187,7 +187,7 @@
         {
           "id": "A",
           "text": "1 m/s",
-          "feedback": "Con componenti perpendicolari v_x e v_y, il teorema di Pitagora dà |v|=√(v_x²+v_y²). Le componenti possono essere negative; i quadrati assicurano un modulo non negativo."
+          "feedback": "La risposta giusta è «5 m/s». Con componenti perpendicolari v_x e v_y, il teorema di Pitagora dà |v|=√(v_x²+v_y²). Le componenti possono essere negative; i quadrati assicurano un modulo non negativo."
         },
         {
           "id": "B",
@@ -197,7 +197,7 @@
         {
           "id": "C",
           "text": "7 m/s",
-          "feedback": "La somma dei moduli coincide con il modulo della somma solo in casi particolari. Una rotazione degli assi non va confusa con un cambio di osservatore in moto rispetto al primo."
+          "feedback": "La risposta giusta è «5 m/s». La somma dei moduli coincide con il modulo della somma solo in casi particolari. Una rotazione degli assi non va confusa con un cambio di osservatore in moto rispetto al primo."
         }
       ],
       "correct": "B"

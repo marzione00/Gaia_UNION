@@ -91,6 +91,7 @@
           "Nella forma y = a(x − b)² i due numeri hanno un significato geometrico preciso. Il numero b è l’ascissa del vertice, e la parabola è simmetrica rispetto alla retta verticale x = b. Il numero a decide il verso e l’apertura: se a > 0 la parabola è rivolta verso l’alto e il vertice è un minimo; se a < 0 è rivolta verso il basso e il vertice è un massimo; più |a| è grande, più la parabola è stretta.",
           "Esempio: con a = 1 e b = 2 la parabola y = (x − 2)² ha il vertice in (2; 0) e passa per (0; 4) e (4; 4), simmetrici rispetto alla retta x = 2. Con a = 3 gli stessi punti salgono a 12, e la parabola si stringe; con a = −1 la parabola si ribalta e il vertice diventa il punto più alto.",
           "Ogni parabola di questo tipo si ottiene da y = x² con trasformazioni. Sostituire x con x − b sposta il grafico di b verso destra; moltiplicare per a lo dilata in verticale e, se a è negativo, lo ribalta. Aggiungere una costante c lo sposta in verticale: y = a(x − b)² + c ha il vertice in (b; c).",
+          "Una parabola scritta come y = x² + px + q si riporta alla forma y = (x − b)² + c completando il quadrato: x² − 4x + 7 = (x² − 4x + 4) + 3 = (x − 2)² + 3. È la parabola y = (x − 2)² spostata in alto di 3, con il vertice in (2; 3); l’ascissa del vertice vale −p/2.",
           "Il grafico di una funzione è un’idea relativamente moderna. René Descartes e Pierre de Fermat, nel Seicento, introdussero le coordinate per tradurre le curve in equazioni, e da allora una formula e un disegno sono due modi di descrivere lo stesso oggetto."
         ],
         "intermediate": [
@@ -98,7 +99,7 @@
           "Esempio svolto: un secondo completamento. y = 2x² + 12x + 13 = 2(x² + 6x) + 13 = 2(x² + 6x + 9) − 18 + 13 = 2(x + 3)² − 5. Il vertice è (−3; −5). Il controllo con la formula: −p/(2a) = −12/4 = −3, e y(−3) = 18 − 36 + 13 = −5.",
           "Esempio svolto: crescenza in un intervallo. Per y = (x − 2)² fra x = 0 e x = 4 la funzione vale 4 in 0, scende a 0 nel vertice e risale a 4 in 4. Gli estremi hanno lo stesso valore, eppure la funzione decresce fino a 2 e cresce dopo: nell’intervallo intero la funzione cambia comportamento, e la previsione dipende dal tratto che si guarda.",
           "Le stesse regole valgono per qualunque funzione. Il grafico di f(x − b) è quello di f spostato a destra di b, quello di f(x) + c è spostato in alto di c, quello di −f(x) è ribaltato rispetto all’asse x. Per esempio y = √(x − 1) + 2 è il grafico di √x spostato di 1 a destra e di 2 in alto.",
-          "Il modello del programma usa proprio y = a(x − b)², con a regolabile da −2 a 2 a passi di 0,25 e b da −2 a 4 a passi di 0,5. Con a = 0,5 e b = 1 la parabola ha il vertice in (1; 0) e vale 2 in x = −1 e in x = 3.",
+          "Il modello di questa unità è proprio y = a(x − b)²: a decide apertura e verso della parabola, b la posizione del vertice. Con a = 0,5 e b = 1 la parabola ha il vertice in (1; 0) e vale 2 in x = −1 e in x = 3.",
           "Prova tu: completa il quadrato in y = x² + 6x + 5 e trova il vertice e gli zeri."
         ],
         "advanced": [

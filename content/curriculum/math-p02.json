@@ -101,7 +101,7 @@
           "Applicare due trasformazioni una dopo l’altra corrisponde al prodotto delle matrici, e l’ordine conta. Ruotare di 90 gradi e poi riflettere rispetto all’asse x manda (1; 0) in (0; 1) e poi in (0; −1); riflettere e poi ruotare lo manda prima in (1; 0) e poi in (0; 1). I due risultati sono diversi.",
           "Anche un sistema lineare si scrive come matrice per vettore. Il sistema 2x + y = 5 e x − y = 1 diventa (2 1; 1 −1) · (x; y) = (5; 1), e risolverlo significa invertire la trasformazione, cosa possibile perché il determinante vale −2 − 1 = −3. La soluzione è x = 2 e y = 1.",
           "Iterare una matrice descrive sistemi che evolvono a passi: popolazioni divise per età, catene di Markov, algoritmi di ricerca. Dopo molti passi domina l’autovalore più grande in valore assoluto: se supera 1 la norma cresce, se tutti sono minori di 1 la norma tende a zero. Con autovalori 0,8 e 0,6, dopo 10 passi la norma è circa 0,108.",
-          "Il modello del programma calcola la norma di (aⁿ; bⁿ) per n da 0 a 10, con gli autovalori a e b regolabili da 0 a 2 a passi di 0,1.",
+          "Applicando n volte la matrice diagonale con autovalori a e b al vettore (1; 1) si ottiene (aⁿ; bⁿ): la sua norma cresce se un autovalore supera 1 e si spegne se entrambi sono minori di 1.",
           "Prova tu: calcola il determinante di (3 1; 2 4) e l’area dell’immagine di un quadrato di lato 2."
         ],
         "advanced": [
