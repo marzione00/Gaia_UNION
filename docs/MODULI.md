@@ -2,11 +2,19 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 67 pianeti hanno i loro moduli: 1206 moduli di 24 tipi, 1.494.071 parole, di cui 209.334 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 75 pianeti hanno i loro moduli: 1365 moduli di 24 tipi, 1.673.494 parole, di cui 234.149 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
+| 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
+| 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
+| 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
+| 54. Livelli atomici e spettri | 20 | 18 | 6 | 23.374 | 13% | 58 | 905 |
+| 55. Periodicità e carica efficace | 20 | 18 | 6 | 22.219 | 13% | 56 | 910 |
+| 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.139 | 13% | 56 | 905 |
+| 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.211 | 14% | 57 | 910 |
+| 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.307 | 13% | 58 | 880 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.723 | 17% | 61 | 700 |
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.122 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.103 | 13% | 66 | 705 |
@@ -100,6 +108,237 @@ Concetti: diagramma di fase dell'acqua; punto triplo; pressione di vapore ed ebo
 | 16 | Sintesi di acqua e abitabilità | Sintesi | Base | 20 | 817 | 60 | base delle stazioni |
 | 17 | Le rocce come pagine di un libro | Analogia guidata | Base | 25 | 1053 | 162 | Monolithus Rinsa |
 | 18 | Banca di problemi su acqua e abitabilità | Banca di problemi | Applica | 70 | 873 | 814 | base delle stazioni |
+
+## 51. Materia, proprietà e densità
+
+*Su un pianeta dove l'aria ha una pressione di 0,65 bar e contiene il 39% di anidride carbonica, ogni sostanza si riconosce da quanto spazio occupa la sua massa, e la densità diventa lo strumento più semplice per sapere che cosa si ha in mano.* Pianeta C-01, area «Materia e atomi». Voci: Tomás Echeverría, metrologo della colonia, che non scrive mai un numero senza la sua incertezza; Wanjiru Kamau, responsabile delle serre, che controlla le soluzioni nutritive con l'areometro; Pietro Lanzi, minatore e cercatore, che giudica i sassi dal peso che sente in mano; Agnese Corvino, insegnante della scuola della colonia, che prepara esperienze con quello che trova in magazzino; il registro della stazione di misura, che annota ogni giorno pressione, temperatura e composizione dell'aria.
+
+Concetti: materia, massa e peso; stati di aggregazione; proprietà intensive ed estensive; proprietà fisiche e chimiche; definizione di densità; unità di misura e conversioni; densità e temperatura; anomalia dell'acqua; densità dei gas; misura della densità di solidi e liquidi; principio di Archimede; galleggiamento e densità relativa; incertezza e cifre significative; propagazione dell'incertezza in un rapporto; sostanze pure e miscugli; miscugli omogenei ed eterogenei; tecniche di separazione; densità dei miscugli; trasformazioni fisiche e chimiche; conservazione della massa.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Massa, volume e densità a Colonia Ramarsol | Capitolo di campo | Base | 45 | 1831 | 322 | Colonia Ramarsol |
+| 02 | Pesare sott'acqua | Capitolo di campo | Applica | 50 | 1625 | 275 | Scaturigo Fenmi |
+| 03 | L'aria leggera e il gas che scende | Capitolo di campo | Approfondisci | 55 | 1690 | 241 | Pharus Tenri |
+| 04 | Tre metodi per un sasso | Laboratorio rapido | Applica | 40 | 1168 | 225 | Vena Tonqua |
+| 05 | Il registro delle soluzioni di riferimento | Lettura di dati | Applica | 35 | 1130 | 166 | Domus vitreae Verpa |
+| 06 | La folla nella piazza | Analogia guidata | Base | 25 | 1115 | 145 | Cippus Alrin |
+| 07 | L'oro del relitto | Errore del colono | Base | 25 | 1104 | 162 | Naufragium Verca |
+| 08 | Il ghiaccio nella vasca | Dialogo | Applica | 30 | 1161 | 174 | Arcus Qualer |
+| 09 | La densità di una miscela | Dimostrazione | Approfondisci | 40 | 930 | 150 | Statio tempestatum Orara |
+| 10 | La sabbia del pozzo | Caso della colonia | Applica | 40 | 1233 | 122 | Fodina Raca |
+| 11 | Biografia di un galleggiante graduato | Biografia di uno strumento | Base | 30 | 1040 | 160 | Excubitorium Moto |
+| 12 | Quanto pesa l'aria di una serra | Stima di Fermi | Base | 25 | 1120 | 167 | Domus vitreae Tenri |
+| 13 | La corona di Gerone e la bilancetta di Galileo | Storia di una scoperta | Base | 30 | 1036 | 128 | Ruinae Urokno |
+| 14 | Dal sasso al pianeta | Ponte fra discipline | Approfondisci | 35 | 1036 | 147 | Lapis Rinsa |
+| 15 | I fusti dell'alluvione | Cronaca della colonia | Applica | 30 | 1072 | 114 | Castrum Shaqe |
+| 16 | Le parole della materia | Glossario ragionato | Base | 25 | 1144 | 76 | base delle stazioni |
+| 17 | Relazione di campo sul travertino | Relazione di campo | Approfondisci | 90 | 948 | 90 | Scalae Darin |
+| 18 | Sintesi della materia e della densità | Sintesi | Base | 25 | 953 | 80 | Castrum primae expeditionis |
+| 19 | Problemi | Banca di problemi | Applica | 80 | 966 | 676 | base delle stazioni |
+
+## 52. Atomi, isotopi e massa media
+
+*Su un pianeta senz'aria, dove il vento della stella arriva fino al suolo e vi lascia i suoi atomi, ogni granello di regolito porta scritta la storia della propria origine nelle proporzioni dei suoi isotopi.* Pianeta C-02, area «Materia e atomi». Voci: Ingrid Solheim, responsabile dello spettrometro di massa della colonia, che vuole sempre vedere lo spettro prima di fidarsi di un numero; Kofi Mensah, geologo, che data le colate di lava e i crateri e ragiona in milioni di anni; Lucía Ferraro, tecnica della radioprotezione, che conta i decadimenti con un rivelatore portatile; Matteo Brizzi, studente al primo anno di lavoro nel laboratorio, che fa le domande che gli altri non fanno più; il diario del laboratorio di analisi, che registra campioni, spettri e misure.
+
+Concetti: leggi ponderali; legge delle proporzioni multiple; teoria atomica di Dalton; scoperta dell'elettrone; modello nucleare; protoni, neutroni ed elettroni; numero atomico e numero di massa; notazione dei nuclidi; isotopi; ioni; dimensioni dell'atomo e del nucleo; unità di massa atomica; spettrometria di massa; abbondanza isotopica; massa atomica media; difetto di massa ed energia di legame; radioattività e decadimenti; tempo di dimezzamento; frazionamento isotopico; isotopi come traccianti.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Dentro l'atomo | Capitolo di campo | Base | 45 | 1642 | 126 | Portus Lora |
+| 02 | Pesare gli atomi uno per uno | Capitolo di campo | Applica | 50 | 1550 | 115 | Observatorium Isri |
+| 03 | La massa che manca e gli orologi delle rocce | Capitolo di campo | Approfondisci | 55 | 1591 | 101 | Statio tempestatum Elto |
+| 04 | Il rapporto fra carica e massa nel vuoto di C-02 | Esperimento sul campo | Applica | 45 | 1186 | 117 | Excubitorium Neli |
+| 05 | Il neon del regolito | Lettura di dati | Applica | 40 | 1022 | 103 | Bolis Risol |
+| 06 | Il sacchetto di biglie | Analogia guidata | Base | 25 | 1066 | 158 | Cippus Oston |
+| 07 | Mezzo neutrone | Errore del colono | Base | 25 | 1071 | 176 | Vena Mipe |
+| 08 | Che cosa resta di Dalton | Dialogo | Applica | 30 | 1138 | 178 | Crater Quagi |
+| 09 | La regola della leva per gli isotopi | Dimostrazione | Approfondisci | 40 | 1081 | 118 | Observatorium Lone |
+| 10 | Una perdita sotto la cupola | Caso della colonia | Applica | 40 | 1088 | 144 | Domus vitreae Pava |
+| 11 | Biografia di uno spettrometro di massa | Biografia di uno strumento | Base | 30 | 1092 | 156 | Pharus Moto |
+| 12 | Quanti atomi in un granello di polvere | Stima di Fermi | Base | 25 | 945 | 142 | Lapis Ulsil |
+| 13 | Una lamina d'oro e una particella senza carica | Storia di una scoperta | Base | 30 | 1130 | 159 | Castrum primae expeditionis |
+| 14 | Gli isotopi come lingua comune | Ponte fra discipline | Approfondisci | 35 | 1160 | 166 | Silva lapidea Tonos |
+| 15 | L'allarme del fertilizzante | Cronaca della colonia | Applica | 30 | 1058 | 129 | Domus vitreae Tenri |
+| 16 | Le parole dell'atomo | Glossario ragionato | Base | 25 | 1021 | 78 | base delle stazioni |
+| 17 | Relazione sulla massa atomica del magnesio | Relazione di campo | Approfondisci | 90 | 1009 | 89 | Excubitorium Vermar |
+| 18 | Il litio che manca | Questione aperta | Approfondisci | 35 | 1147 | 170 | Crystalli Misa |
+| 19 | Sintesi dell'atomo e dei suoi isotopi | Sintesi | Base | 25 | 710 | 79 | Naufragium Elmo |
+| 20 | Problemi | Banca di problemi | Applica | 80 | 897 | 634 | base delle stazioni |
+
+## 53. Mole e quantità di sostanza
+
+*Su un pianeta freddo e senz'aria, dove tutto ciò che si respira e si brucia nasce dal ghiaccio scavato nel suolo, ogni chilogrammo va tradotto in moli per sapere quanto ossigeno, quanto idrogeno e quanta acqua ne usciranno.* Pianeta C-03, area «Materia e atomi». Voci: Amara Okonkwo, responsabile dell'impianto di elettrolisi, che tiene il conto di ogni mole di ossigeno prodotta; Bastien Leclerc, chimico analitico della colonia, che non accetta una formula senza averne verificato la composizione; Yuki Takahashi, ingegnera della navetta, che ragiona in chilogrammi di propellente e rapporti di miscela; Elio Sartori, insegnante della scuola, che ama i numeri enormi e i modi per immaginarli; il registro dell'impianto di estrazione del ghiaccio.
+
+Concetti: contare pesando; costante di Avogadro; la mole come unità del Sistema internazionale; quantità di sostanza; massa molare; conversioni fra massa, moli e particelle; volume molare dei gas; legge di Avogadro; composizione percentuale; formula minima; formula molecolare; analisi elementare per combustione; idrati e acqua di cristallizzazione; rapporti molari nelle reazioni; moli di elettroni e costante di Faraday; ridefinizione del 2019; cifre significative nei calcoli molari; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Contare pesando | Capitolo di campo | Base | 45 | 1552 | 109 | Colonia Line |
+| 02 | Dal ghiaccio all'ossigeno | Capitolo di campo | Applica | 50 | 1532 | 123 | Statio tempestatum Pato |
+| 03 | Formule dalle analisi | Capitolo di campo | Approfondisci | 55 | 1538 | 134 | Observatorium Arten |
+| 04 | Il sale blu che diventa bianco | Laboratorio rapido | Applica | 40 | 1136 | 140 | Vena Velvel |
+| 05 | Sei settimane di registro | Lettura di dati | Applica | 40 | 1119 | 156 | Fodina Never |
+| 06 | La dozzina dei chimici | Analogia guidata | Base | 25 | 1079 | 126 | Cippus Rinqua |
+| 07 | Due a uno, ma in che cosa | Errore del colono | Base | 25 | 1114 | 122 | Domus vitreae Tenca |
+| 08 | Come si conta ciò che non si vede | Dialogo | Applica | 30 | 1156 | 177 | Crater Fenrin |
+| 09 | Volumi uguali, numeri uguali | Dimostrazione | Approfondisci | 40 | 1126 | 132 | Observatorium Lois |
+| 10 | Il propellente della navetta | Caso della colonia | Applica | 45 | 1080 | 120 | Castrum primae expeditionis |
+| 11 | Biografia di una sfera di silicio | Biografia di uno strumento | Base | 30 | 1130 | 130 | Bolis Loel |
+| 12 | Quante molecole in un cratere | Stima di Fermi | Base | 25 | 1009 | 112 | Lapis Rinmi |
+| 13 | Cinquant'anni per un'ipotesi | Storia di una scoperta | Base | 30 | 1081 | 126 | Excubitorium Rili |
+| 14 | La mole fuori dal laboratorio | Ponte fra discipline | Approfondisci | 35 | 971 | 107 | Monolithus Ulgi |
+| 15 | Il sacco di sale delle serre | Cronaca della colonia | Applica | 30 | 1008 | 134 | Domus vitreae Elne |
+| 16 | Le parole della mole | Glossario ragionato | Base | 25 | 876 | 66 | base delle stazioni |
+| 17 | Relazione sull'acqua del gesso | Relazione di campo | Approfondisci | 90 | 850 | 80 | Fodina Cais |
+| 18 | Dove contare pesando smette di bastare | Modello e limiti | Approfondisci | 40 | 1031 | 127 | Domus vitreae Caten |
+| 19 | Sintesi della mole | Sintesi | Base | 25 | 858 | 32 | Pharus Tora |
+| 20 | Problemi | Banca di problemi | Applica | 85 | 1021 | 745 | base delle stazioni |
+
+## 54. Livelli atomici e spettri
+
+*Su un pianeta dall'aria densa e ricca di anidride carbonica, sotto una stella un poco più fredda del Sole, la luce è lo strumento con cui la colonia riconosce i metalli della miniera, controlla i gas delle camere stagne e sceglie i colori delle lampade delle serre.* Pianeta C-04, area «Materia e atomi». Voci: Marisol Valdés, astronoma dell'osservatorio, che legge la composizione della stella nelle righe scure del suo spettro; Andoni Iturbe, tecnico dell'illuminazione delle serre, che conta la luce in moli di fotoni; Hanne Sørli, geochimica della miniera, che riconosce i metalli dal colore della fiamma e dall'assorbimento della luce; Raffaele Gentile, insegnante della scuola, che diffida di ogni figura con le orbite disegnate; il quaderno dell'osservatorio.
+
+Concetti: luce come onda elettromagnetica; lunghezza d'onda, frequenza e numero d'onda; spettro elettromagnetico; spettri continui, di emissione e di assorbimento; formula di Rydberg e serie dell'idrogeno; radiazione del corpo nero e legge di Wien; fotoni ed energia di Planck; effetto fotoelettrico; energia di una mole di fotoni; modello di Bohr; livelli energetici e transizioni; energia di ionizzazione; lunghezza d'onda di de Broglie; principio di indeterminazione; funzione d'onda e densità di probabilità; particella in una scatola; numeri quantici; forma e nodi degli orbitali; spin e principio di esclusione; livelli vibrazionali e spettroscopia infrarossa; spettroscopia di assorbimento e legge di Lambert-Beer; saggi alla fiamma; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Colori, onde e righe | Capitolo di campo | Base | 60 | 1948 | 155 | Portus Mopa |
+| 02 | Fotoni e livelli | Capitolo di campo | Applica | 65 | 1835 | 140 | Castrum Yasha |
+| 03 | Dall'orbita all'orbitale | Capitolo di campo | Approfondisci | 70 | 1910 | 150 | Statio tempestatum Pari |
+| 04 | I colori della fiamma | Esperimento sul campo | Base | 50 | 1104 | 161 | Fodina Orato |
+| 05 | Le righe della stella | Lettura di dati | Applica | 45 | 1059 | 152 | Observatorium Liora |
+| 06 | Le note della grotta | Analogia guidata | Base | 30 | 1080 | 127 | Spelunca Quagi |
+| 07 | Basta più luce? | Errore del colono | Base | 30 | 1057 | 155 | Excubitorium Dumar |
+| 08 | Come passa da un lobo all'altro? | Dialogo | Applica | 35 | 1117 | 171 | Castrum primae expeditionis |
+| 09 | Dalla corda all'atomo | Dimostrazione | Approfondisci | 50 | 1057 | 131 | Excubitorium Tolo |
+| 10 | Le lampade delle serre | Caso della colonia | Applica | 45 | 1189 | 125 | Domus vitreae Tenpa |
+| 11 | Il sensore delle camere stagne | Biografia di uno strumento | Applica | 40 | 1168 | 128 | Excubitorium Neva |
+| 12 | Quanti fotoni cadono dal cielo? | Stima di Fermi | Applica | 35 | 952 | 112 | Monolithus Rinter |
+| 13 | Due righe azzurre | Storia di una scoperta | Base | 35 | 1069 | 135 | Scaturigo Terter |
+| 14 | Le vibrazioni che scaldano un pianeta | Ponte fra discipline | Approfondisci | 45 | 1191 | 129 | Obelisci Tergi |
+| 15 | La luce verde sul porto | Cronaca della colonia | Base | 35 | 1052 | 122 | Pharus Siller |
+| 16 | Le parole della luce e dei livelli | Glossario ragionato | Base | 25 | 806 | 74 | base delle stazioni |
+| 17 | Il rame nell'acqua della miniera | Relazione di campo | Applica | 60 | 1160 | 117 | Fodina Toli |
+| 18 | Quando nessuno guarda | Questione aperta | Approfondisci | 40 | 1018 | 140 | Ruinae Tiqeqe |
+| 19 | Sintesi della luce e dei livelli | Sintesi | Base | 25 | 717 | 49 | Vena Rinal |
+| 20 | Problemi | Banca di problemi | Applica | 85 | 885 | 647 | base delle stazioni |
+
+## 55. Periodicità e carica efficace
+
+*Su un pianeta freddo, con un'aria sottile di anidride carbonica e una miniera che restituisce ogni mese minerali nuovi, la tavola periodica è lo strumento con cui la stazione prevede come si comporterà un elemento prima ancora di averlo in mano.* Pianeta C-05, area «Materia e atomi». Voci: Ayşe Yıldız, responsabile del laboratorio di analisi della miniera, che riconosce gli elementi dai loro raggi X; Niamh Gallagher, ingegnera dei materiali, che sceglie metalli e leghe pensando al freddo e all'anidride carbonica; Olga Sverdrup, custode dell'archivio della stazione, dove è conservata una copia della tavola di Mendeleev; Matías Lagos, insegnante della scuola, che fa costruire la tavola agli studenti casella per casella; il registro del laboratorio.
+
+Concetti: legge periodica e storia della tavola; numero atomico e legge di Moseley; periodi, gruppi e blocchi; approssimazione orbitale; schermo e penetrazione; carica nucleare efficace e regole di Slater; principio di Aufbau e regola di Madelung; regola di Hund; configurazioni elettroniche degli atomi; configurazioni degli ioni; paramagnetismo e diamagnetismo; raggio atomico; raggio ionico e serie isoelettroniche; contrazione dei lantanoidi; energia di ionizzazione; energie di ionizzazione successive; affinità elettronica; elettronegatività; carattere metallico e ossidi; relazione diagonale; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una tavola che prevede | Capitolo di campo | Base | 60 | 1591 | 130 | Statio Orapa |
+| 02 | Schermo, penetrazione e carica efficace | Capitolo di campo | Applica | 65 | 1521 | 132 | Statio tempestatum Rael |
+| 03 | Dalle configurazioni alle proprietà | Capitolo di campo | Approfondisci | 75 | 1503 | 99 | Observatorium Lica |
+| 04 | Metalli che cedono elettroni | Esperimento sul campo | Base | 45 | 1041 | 104 | Statio tempestatum Solse |
+| 05 | I raggi X della vecchia sonda | Lettura di dati | Applica | 45 | 1076 | 100 | Bolis Isora |
+| 06 | Attorno alla stufa | Analogia guidata | Base | 30 | 1095 | 150 | Spelunca Silal |
+| 07 | L'ultimo entrato esce per primo? | Errore del colono | Base | 30 | 1014 | 124 | Excubitorium Semo |
+| 08 | Un numero che nessuno misura | Dialogo | Applica | 35 | 1039 | 151 | Castrum primae expeditionis |
+| 09 | Il calcolo dell'elio | Dimostrazione | Approfondisci | 50 | 1115 | 90 | Excubitorium Cane |
+| 10 | Un incendio che l'aria alimenta | Caso della colonia | Applica | 45 | 1046 | 122 | Naufragium Rava |
+| 11 | La bilancia magnetica e il separatore | Biografia di uno strumento | Applica | 40 | 1082 | 94 | Fodina Lito |
+| 12 | Quanto corrono gli elettroni interni? | Stima di Fermi | Approfondisci | 40 | 1022 | 99 | Crystalli Norbe |
+| 13 | L'afnio nascosto | Storia di una scoperta | Base | 35 | 1170 | 128 | Monolithus Ossa |
+| 14 | Due ioni quasi uguali | Ponte fra discipline | Approfondisci | 45 | 1097 | 150 | Domus vitreae Lisol |
+| 15 | La vena delle terre rare | Cronaca della colonia | Base | 35 | 1063 | 91 | Fodina Loca |
+| 16 | Le parole della tavola | Glossario ragionato | Base | 25 | 784 | 79 | base delle stazioni |
+| 17 | Il grafico di Lothar Meyer | Relazione di campo | Applica | 60 | 1090 | 130 | Fodina Orase |
+| 18 | Le caselle contese | Questione aperta | Approfondisci | 40 | 1078 | 157 | Cippus Osza |
+| 19 | Sintesi della tavola | Sintesi | Base | 25 | 867 | 114 | Vena Dater |
+| 20 | Problemi | Banca di problemi | Applica | 85 | 925 | 685 | base delle stazioni |
+
+## 56. Legame ionico e interazioni elettrostatiche
+
+*Sulla riva di un mare prosciugato da milioni di anni, sotto una nana rossa, una colonia vive dei sali lasciati dall'acqua evaporata, e ogni sua attività, dall'estrazione all'elettrolisi, si regge sull'attrazione fra ioni di carica opposta.* Pianeta C-06, area «Legami e molecole». Voci: Zainab Mansour, chimica delle saline, che controlla la purezza dei sali estratti dal fondo del mare prosciugato; Pedro Valença, ingegnere dell'impianto di elettrolisi, che ricava metalli e cloro dai sali fusi; Ilinca Dobre, cristallografa dell'osservatorio, che riconosce i cristalli dai loro raggi X; Kenji Moriyama, insegnante della scuola, che usa il sale come esempio per quasi tutto; il quaderno delle saline.
+
+Concetti: elettroni di valenza e simboli di Lewis; regola dell'ottetto; ioni degli elementi rappresentativi; ioni poliatomici; formule e nomi dei composti ionici; legge di Coulomb; reticolo cristallino e cella elementare; numero di coordinazione; densità dalla cella elementare; energia reticolare; ciclo di Born e Haber; costante di Madelung ed equazione di Born e Landé; carica e raggio degli ioni; stechiometria dei composti ionici; proprietà dei composti ionici; conducibilità di sali fusi e soluzioni; carattere ionico e differenza di elettronegatività; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il sale della pianura | Capitolo di campo | Base | 60 | 1506 | 121 | Colonia Maris |
+| 02 | Il cristallo e la sua energia | Capitolo di campo | Applica | 65 | 1520 | 157 | Statio tempestatum Mora |
+| 03 | Cariche, raggi e proprietà | Capitolo di campo | Approfondisci | 70 | 1519 | 177 | Fodina Isri |
+| 04 | Conducono o no? | Esperimento sul campo | Base | 45 | 1095 | 126 | Excubitorium Riri |
+| 05 | Quattordici sali in una tabella | Lettura di dati | Applica | 45 | 1035 | 118 | Observatorium Isne |
+| 06 | Calamite su una lavagna | Analogia guidata | Base | 30 | 1022 | 162 | Spelunca Fenfen |
+| 07 | Il sodio vuole l'ottetto? | Errore del colono | Base | 30 | 1019 | 120 | Naufragium Seli |
+| 08 | Esiste la molecola di sale? | Dialogo | Applica | 35 | 1049 | 104 | Castrum primae expeditionis |
+| 09 | La costante di Madelung | Dimostrazione | Approfondisci | 55 | 1082 | 138 | Excubitorium Caar |
+| 10 | Separare la silvite | Caso della colonia | Applica | 45 | 1091 | 113 | Fodina Islo |
+| 11 | Il diffrattometro | Biografia di uno strumento | Applica | 40 | 1085 | 99 | Observatorium Vasol |
+| 12 | Dentro un granello di sale | Stima di Fermi | Applica | 35 | 1104 | 84 | Crystalli Velul |
+| 13 | I metalli nascosti nei sali | Storia di una scoperta | Base | 35 | 1099 | 105 | Pharus Vaver |
+| 14 | La storia scritta nel sale | Ponte fra discipline | Approfondisci | 45 | 1111 | 143 | Polygona Giler |
+| 15 | La cella del sodio | Cronaca della colonia | Base | 35 | 1106 | 100 | Excubitorium Rica |
+| 16 | Le parole del sale | Glossario ragionato | Base | 25 | 840 | 81 | base delle stazioni |
+| 17 | Il numero di Avogadro dal salgemma | Relazione di campo | Applica | 60 | 1103 | 99 | Fodina Maris |
+| 18 | Dove finisce il modello ionico | Modello e limiti | Approfondisci | 40 | 1062 | 106 | Excubitorium Rilo |
+| 19 | Sintesi del legame ionico | Sintesi | Base | 25 | 750 | 83 | Vena Miter |
+| 20 | Problemi | Banca di problemi | Applica | 85 | 941 | 731 | base delle stazioni |
+
+## 57. Legame covalente ed energia di legame
+
+*Su un pianeta senz'aria, gelido e scuro, l'ossigeno da respirare e il propellente delle navette si ricavano dalle rocce, e ogni chilogrammo prodotto è un conto di legami rotti e legami formati.* Pianeta C-07, area «Legami e molecole». Voci: Selam Abebe, chimica dell'impianto dell'ossigeno, che estrae ossigeno dai minerali e tiene il conto dell'energia spesa; Lautaro Salgado, ingegnere dei propellenti del porto, che ragiona in legami e in megajoule per chilogrammo; Kaisa Lindholm, spettroscopista dell'osservatorio, che riconosce i legami dalle loro vibrazioni; Bernardo Riva, insegnante della scuola, che disegna strutture di Lewis su ogni superficie disponibile; il diario dell'impianto dell'ossigeno.
+
+Concetti: legame covalente e condivisione di elettroni; curva di energia potenziale e lunghezza di legame; energia di dissociazione ed energia di punto zero; strutture di Lewis; legami multipli e ordine di legame; carica formale; risonanza e delocalizzazione; eccezioni alla regola dell'ottetto; legame covalente polare e momento dipolare; funzione di Morse e vibrazione molecolare; entalpie di legame ed entalpie di reazione; teoria del legame di valenza; legami sigma e pi greco; orbitali molecolari e ordine di legame; paramagnetismo dell'ossigeno; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una coppia condivisa | Capitolo di campo | Base | 60 | 1504 | 141 | Vicus Elcais |
+| 02 | Cariche formali, risonanza e polarità | Capitolo di campo | Applica | 65 | 1511 | 116 | Statio tempestatum Sese |
+| 03 | Dalle coppie agli orbitali | Capitolo di campo | Approfondisci | 75 | 1511 | 131 | Pharus Duora |
+| 04 | L'ossigeno liquido e la calamita | Esperimento sul campo | Base | 40 | 1067 | 109 | Excubitorium Rali |
+| 05 | Quindici legami in una tabella | Lettura di dati | Applica | 45 | 1031 | 119 | Observatorium Lodu |
+| 06 | La coperta condivisa | Analogia guidata | Base | 30 | 1069 | 145 | Spelunca Norda |
+| 07 | Rompere un legame libera energia? | Errore del colono | Base | 30 | 1038 | 138 | Pharus Cael |
+| 08 | La risonanza è un'altalena? | Dialogo | Applica | 35 | 1061 | 85 | Castrum primae expeditionis |
+| 09 | La molla della molecola | Dimostrazione | Approfondisci | 55 | 974 | 77 | Excubitorium Semo |
+| 10 | Ossigeno dalle rocce | Caso della colonia | Applica | 45 | 1090 | 104 | Fodina Raora |
+| 11 | Lo spettrometro infrarosso | Biografia di uno strumento | Applica | 40 | 1066 | 109 | Observatorium Elis |
+| 12 | Idrogeno o metano | Stima di Fermi | Applica | 40 | 1062 | 106 | Crater Davel |
+| 13 | Dal cubo di Lewis all'equazione di Schrödinger | Storia di una scoperta | Base | 35 | 1019 | 108 | Crystalli Zavel |
+| 14 | Un doppio legame che vede | Ponte fra discipline | Approfondisci | 45 | 965 | 125 | Arcus Cornor |
+| 15 | I pannelli dopo il brillamento | Cronaca della colonia | Applica | 40 | 992 | 139 | Domus vitreae Ispa |
+| 16 | Le parole del legame | Glossario ragionato | Base | 25 | 944 | 125 | base delle stazioni |
+| 17 | Quanto calore dà l'etanolo | Relazione di campo | Applica | 45 | 997 | 103 | Domus vitreae Pael |
+| 18 | Dove si ferma la struttura di Lewis | Modello e limiti | Approfondisci | 45 | 1017 | 128 | Naufragium Mois |
+| 19 | Sintesi del legame covalente | Sintesi | Base | 25 | 987 | 126 | Vena Osrin |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 1306 | 909 | base delle stazioni |
+
+## 58. Geometria molecolare e VSEPR
+
+*Su un pianeta caldo e vulcanico, sotto una nana rossa, fumarole e piogge acide decidono dove si può vivere, e la forma delle molecole che escono dal suolo decide quali gas restano nell'aria e quali scendono con la pioggia.* Pianeta C-08, area «Legami e molecole». Voci: Obiageli Ezeh, chimica della stazione delle fumarole, che misura i gas vulcanici e ne prevede il destino; Íñigo Arriaga, tecnico dei processori atmosferici della colonia, che separa i gas dell'aria sfruttandone la forma e la polarità; Lin Yuhan, spettroscopista dell'osservatorio, che misura lunghezze e angoli di legame con le microonde; Tuulikki Saarinen, insegnante della scuola, che costruisce molecole con palloncini e stecchini; il registro della stazione delle fumarole.
+
+Concetti: gruppi di elettroni e notazione AXE; modello VSEPR; disposizioni lineare, triangolare e tetraedrica; angolo del tetraedro; coppie solitarie e angoli di legame; bipiramide trigonale e ottaedro; posizioni assiali ed equatoriali; legami multipli ed elettroni spaiati; molecole con più atomi centrali; forma e polarità; somma vettoriale dei dipoli; orbitali ibridi; carattere s e relazione di Coulson; limiti del modello VSEPR; misura della forma molecolare; carbonio tetraedrico e chiralità; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Contare i gruppi di elettroni | Capitolo di campo | Base | 60 | 1561 | 93 | Portus Lipa |
+| 02 | Coppie solitarie, legami multipli, cinque e sei gruppi | Capitolo di campo | Applica | 65 | 1606 | 93 | Statio tempestatum Isra |
+| 03 | Forma, polarità e orbitali ibridi | Capitolo di campo | Approfondisci | 70 | 1545 | 62 | Excubitorium Vermar |
+| 04 | Il getto e la bacchetta | Esperimento sul campo | Base | 35 | 1053 | 108 | Excubitorium Arto |
+| 05 | La tabella degli angoli | Lettura di dati | Applica | 40 | 1001 | 94 | Pharus Rais |
+| 06 | I sacchi a pelo attorno alla stufa | Analogia guidata | Base | 25 | 965 | 113 | Spelunca Rinpe |
+| 07 | La formula scritta su una riga | Errore del colono | Base | 30 | 945 | 130 | Pharus Sever |
+| 08 | Tre forme per il trifluoruro di cloro | Dialogo | Applica | 35 | 1017 | 106 | Castrum primae expeditionis |
+| 09 | Perché gli ibridi si allargano oltre novanta gradi | Dimostrazione | Approfondisci | 45 | 1044 | 71 | Excubitorium Lise |
+| 10 | Il gas della miniera di zolfo | Caso della colonia | Applica | 45 | 1006 | 112 | Fodina Isra |
+| 11 | Lo spettrometro a microonde | Biografia di uno strumento | Applica | 40 | 1075 | 63 | Observatorium Nese |
+| 12 | Quanto è acida la pioggia sotto il pennacchio | Stima di Fermi | Applica | 40 | 1019 | 89 | Lacus ignis Pemi |
+| 13 | Il carbonio tetraedrico | Storia di una scoperta | Base | 35 | 1145 | 196 | Silva lapidea Noros |
+| 14 | Un gas apolare che scalda il pianeta | Ponte fra discipline | Approfondisci | 45 | 1035 | 131 | Monolithus Silul |
+| 15 | Le serre durante l'eruzione | Cronaca della colonia | Applica | 40 | 1107 | 114 | Domus vitreae Vari |
+| 16 | Le parole della forma | Glossario ragionato | Base | 25 | 1019 | 171 | base delle stazioni |
+| 17 | Due gas in una siringa | Relazione di campo | Applica | 45 | 1012 | 90 | Domus vitreae Case |
+| 18 | Dove il modello VSEPR si ferma | Modello e limiti | Approfondisci | 45 | 1016 | 123 | Naufragium Elar |
+| 19 | Sintesi della geometria molecolare | Sintesi | Base | 25 | 953 | 78 | Vena Peton |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 1183 | 863 | base delle stazioni |
 
 ## 71. Acidi, basi e pH
 
