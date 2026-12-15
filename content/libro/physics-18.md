@@ -88,6 +88,28 @@ I coefficienti $\alpha$ e $\beta$ dipendono dal materiale e dalla temperatura. L
 
 Un termometro reale possiede capacità termica e tempo di risposta. Quando viene posto a contatto con un campione piccolo, assorbe o cede energia e può modificare la temperatura che intende misurare. Una buona misura richiede quindi equilibrio sufficiente, contatto controllato e una perturbazione strumentale piccola rispetto al sistema osservato.
 
+## Le leggi dei gas {#leggi-gas}
+
+Prima della teoria delle molecole, le proprietà dei gas furono trovate con misure. Per una quantità fissa di gas valgono tre leggi, ciascuna con una grandezza tenuta costante.
+
+::: legge Leggi di Boyle e di Gay-Lussac
+A temperatura costante (Boyle, 1662): $pV=\text{costante}$.
+
+A pressione costante (prima legge di Gay-Lussac): $V=V_0\left(1+\dfrac{t}{273{,}15\un{°C}}\right)$.
+
+A volume costante (seconda legge di Gay-Lussac): $p=p_0\left(1+\dfrac{t}{273{,}15\un{°C}}\right)$.
+
+Qui $t$ è la temperatura in gradi Celsius e $V_0$, $p_0$ sono volume e pressione a $0\un{°C}$.
+:::
+
+Nel piano $p$-$V$ la legge di Boyle è un'iperbole: dimezzando il volume la pressione raddoppia. Nel piano $V$-$t$ le leggi di Gay-Lussac sono rette. Prolungate verso le temperature basse, le rette di tutti i gas incontrano l'asse delle temperature nello stesso punto, $t=-273{,}15\un{°C}$, dove volume e pressione si annullerebbero. È lo zero assoluto, l'origine della scala Kelvin: con $T=t+273{,}15$ le due leggi diventano semplicemente $V/T=\text{costante}$ e $p/T=\text{costante}$. Un gas reale si liquefa prima di arrivarci, e il prolungamento resta un'estrapolazione.
+
+Riunendo le tre leggi, per una quantità fissa di gas $pV/T$ è costante: è l'equazione di stato che la teoria cinetica spiega nella sezione seguente.
+
+::: esempio Una siringa chiusa
+Una siringa chiusa contiene $40\un{cm^3}$ d'aria a $1{,}0\un{bar}$. Spingendo lentamente lo stantuffo, a temperatura costante, fino a $25\un{cm^3}$, la pressione diventa $p=1{,}0\times40/25=1{,}6\un{bar}$.
+:::
+
 ## Teoria cinetica dei gas {#s-6-6}
 
 Un gas ideale è un modello nel quale le molecole occupano volume trascurabile rispetto al recipiente e interagiscono soltanto durante urti elastici. L'equazione di stato è
@@ -277,9 +299,9 @@ Tre corpi hanno temperature $T_A=300\un{K}$, $T_B=26{,}85\,{}^\circ\mathrm{C}$ e
 
 ![](fig/physics-18-08.svg "261x83")
 >>> soluzione
-**Conversione.**  $27\,{}^\circ\mathrm{C}=300{,}15\un{K}$.
+**Conversione.**  $26{,}85\,{}^\circ\mathrm{C}=26{,}85+273{,}15=300{,}00\un{K}$.
 
-**Confronto.**  $A$ e $B$ sono alla stessa temperatura entro l'arrotondamento dei dati; $C$ no.
+**Confronto.**  $A$ e $B$ sono alla stessa temperatura, quindi in equilibrio termico; $C$ è più caldo.
 :::
 
 ::: esercizio Ordine di grandezza di una dilatazione [medio]
@@ -387,7 +409,7 @@ Per un oscillatore con $\Theta_E=\hbar\omega/k_B=300\un{K}$ alla temperatura $T=
 ### Problemi di sintesi: termodinamica
 
 ::: esercizio Giunto termico per una rotaia [medio]
-Una rotaia d'acciaio lunga $2{,}5\un{m}$ ha coefficiente lineare $\alpha=17\times10^{-6}\,\mathrm{K^{-1}}$. Calcolare l'allungamento per un aumento di $80\un{K}$.
+Una rotaia d'acciaio inossidabile lunga $2{,}5\un{m}$ ha coefficiente lineare $\alpha=17\times10^{-6}\,\mathrm{K^{-1}}$. Calcolare l'allungamento per un aumento di $80\un{K}$.
 >>> soluzione
 **Legge lineare.**  $\Delta L=\alpha L\Delta T=0{,}00340\un{m}=3{,}40\un{mm}$.
 :::

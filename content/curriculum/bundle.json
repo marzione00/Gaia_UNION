@@ -6192,7 +6192,8 @@
         "Eseguire il metodo di bisezione e stimare l’errore dopo n passi."
       ],
       "prerequisites": [
-        "math-p01"
+        "math-c04",
+        "math-c08"
       ],
       "connections": [
         "math-p05"
@@ -6564,7 +6565,8 @@
         "Spiegare con un controesempio perché termini che tendono a zero non bastano."
       ],
       "prerequisites": [
-        "math-c01"
+        "math-c01",
+        "math-c10"
       ],
       "connections": [
         "math-b"
@@ -8642,6 +8644,8 @@
         "Approssimare una radice quadrata con il metodo babilonese."
       ],
       "prerequisites": [
+        "math-c03",
+        "math-p03",
         "math-b"
       ],
       "connections": [
@@ -8812,7 +8816,7 @@
           "title": "Collegamenti",
           "text": {
             "base": [
-              "L’unità precedente, «Esistenza, unicità e approssimazione», ha approssimato √2 con la bisezione; qui il metodo babilonese ottiene la stessa precisione in molti meno passi. La dimostrazione per assurdo dell’irrazionalità di √2 usa gli strumenti dell’unità «Linguaggio e ragionamento matematico». Le due unità si leggono bene insieme, una dopo l’altra.",
+              "L’unità «Esistenza, unicità e approssimazione», prerequisito di questa, ha approssimato √2 con la bisezione; qui il metodo babilonese ottiene la stessa precisione in molti meno passi. La dimostrazione per assurdo dell’irrazionalità di √2 usa gli strumenti dell’unità «Linguaggio e ragionamento matematico». Le due unità si leggono bene insieme, una dopo l’altra.",
               "Riepilogo: ogni ampliamento dei numeri, da ℕ a ℂ, aggiunge le soluzioni di equazioni prima impossibili; ℚ, ℝ e ℂ sono campi; √2 è irrazionale; il metodo babilonese approssima le radici raddoppiando le cifre corrette a ogni passo.",
               "Nel diario racconta con parole tue la storia della diagonale del quadrato, dai babilonesi ai pitagorici. Aggiungi il valore della tavoletta YBC 7289."
             ],
@@ -15027,7 +15031,7 @@
               "Per corpi estesi si sommano tutti i contributi. Un anello sottile di massa M e raggio R ha tutta la massa alla stessa distanza, e I = M R²; un disco pieno ha I = M R²/2, perché molta massa sta vicino al centro; una sfera piena ha I = 2 M R²/5."
             ],
             "intermediate": [
-              "Esempio svolto: la seconda legge della rotazione. Il momento di una forza, τ, produce un’accelerazione angolare α secondo τ = I α, l’analogo di F = m a. Per dare un’accelerazione angolare di 2 rad/s² all’asta con I = 8 kg m² serve un momento di 16 N m: per esempio una forza di 8 N applicata a 2 m dall’asse.",
+              "Esempio svolto: la seconda legge della rotazione. Il momento di una forza misura quanto la forza fa girare: per una forza F perpendicolare al segmento lungo r che la congiunge all’asse vale τ = r F, e la prossima unità lo tratta per intero. Il momento τ produce un’accelerazione angolare α secondo τ = I α, l’analogo di F = m a. Per dare un’accelerazione angolare di 2 rad/s² all’asta con I = 8 kg m² serve un momento di 16 N m: per esempio una forza di 8 N applicata a 2 m dall’asse.",
               "Esempio svolto: la gara di rotolamento. Una sfera piena, un cilindro pieno e un anello rotolano senza strisciare lungo un piano inclinato da un dislivello di 2 m. L’energia m g h si divide fra traslazione e rotazione, e con I = k M R² la velocità finale è √(2 g h/(1 + k)). Si ottengono circa 5,3 m/s per la sfera, 5,1 m/s per il cilindro e 4,4 m/s per l’anello; un blocco che scivolasse senza attrito arriverebbe a 6,3 m/s. La massa e il raggio si semplificano.",
               "Esempio svolto: il volano. Un volano con I = 8 kg m² che gira a 100 rad/s immagazzina 8 · 10 000/2 = 40 000 J. Per fermarlo in 20 s serve un momento frenante medio di I ω/t = 800/20 = 40 N m.",
               "Il modello del laboratorio calcola I = m r² per una massa puntiforme a una distanza dall’asse fra 0,1 e 4 m, con la massa regolabile da 1 a 8 kg.",

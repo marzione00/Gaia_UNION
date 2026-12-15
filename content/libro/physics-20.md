@@ -209,8 +209,6 @@ Per una distribuzione di probabilità discreta $\{P_i\}$,
 $$S=-k_{\mathrm B}\sum_i P_i\ln P_i.$$
 :::
 
-### Entropia di mescolamento e indistinguibilità
-
 ### Produzione di entropia e qualità dell'energia
 
 Per un processo reale,
@@ -235,6 +233,10 @@ $$\Delta S_{\mathrm{tot}}=-\frac{Q}{T_h}+\frac{Q}{T_c}
 :::
 
 ## Potenziali termodinamici ed energie libere {#s-6-10}
+
+::: nota Per chi prosegue all'università
+Questa sezione usa strumenti dei corsi universitari, come derivate parziali, operatori e integrali su linee e superfici. Il corso dell'unità e le sue verifiche ne fanno a meno: la si può leggere più avanti, o saltare.
+:::
 
 L'energia interna $U(S,V,N)$ è la funzione fondamentale naturale per un sistema isolato, ma in laboratorio è spesso più semplice controllare temperatura o pressione anziché entropia. I potenziali termodinamici sostituiscono alcune variabili mediante trasformazioni di Legendre, conservando la stessa informazione di equilibrio in una forma adatta ai vincoli sperimentali.
 

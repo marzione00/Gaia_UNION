@@ -129,8 +129,6 @@ De Broglie propose di associare a una particella di quantità di moto $p$ una lu
 $$\lambda=\frac{h}{p},\qquad k=\frac{p}{\hbar},\qquad \omega=\frac{E}{\hbar}.$$
 :::
 
-### Onde piane, pacchetti e velocità di gruppo
-
 ### Indeterminazione come proprietà delle trasformate
 
 Una funzione molto localizzata richiede molte componenti di Fourier. Poiché $p=\hbar k$, la larghezza spaziale e quella in quantità di moto soddisfano
@@ -158,6 +156,10 @@ Stringere la gaussiana nello spazio la allarga in proporzione esattamente invers
 La relazione energia–tempo richiede più cautela, perché nella meccanica quantistica ordinaria il tempo è un parametro e non un operatore come la posizione. Formule del tipo $\Delta E\,\Delta t\gtrsim\hbar/2$ dipendono dal significato operativo attribuito a $\Delta t$, per esempio durata di un processo o tempo di evoluzione apprezzabile.
 
 ## La funzione d'onda e l'equazione di Schrödinger {#s-8-3}
+
+::: nota Per chi prosegue all'università
+Alcune parti di questa sezione usano strumenti dei corsi universitari, come derivate parziali e operatori differenziali. Per il liceo bastano le leggi, gli esempi e i loro significati; le derivazioni con questi strumenti si possono saltare.
+:::
 
 ![](fig/physics-25-03.svg "242x145")
 
@@ -235,8 +237,6 @@ $$\widehat H\phi=E\phi,
 -\frac{\hbar^2}{2m}\nabla^2\phi+V\phi=E\phi.$$
 :::
 
-### Osservabili, operatori e valori medi
-
 ### Conservazione della probabilità
 
 Dall'equazione di Schrödinger e dalla sua complessa coniugata si ricava
@@ -262,8 +262,6 @@ $$\psi^*\partial_x^2\psi-\psi\,\partial_x^2\psi^*
 
 e raccogliendo si ottiene $\partial_t\rho+\partial_x j=0$ con $j=(\hbar/m)\operatorname{Im}(\psi^*\partial_x\psi)$. La cancellazione dei termini di potenziale è il punto della dimostrazione: la probabilità si conserva perché $V$ è reale, cioè perché l'hamiltoniana è autoaggiunta.
 :::
-
-### Misura e sovrapposizione
 
 ### La notazione di Dirac
 
@@ -354,8 +352,6 @@ Negli anni Trenta dell'Ottocento Hamilton mostrò che ottica geometrica e meccan
 
 Schrödinger prese sul serio questo parallelo nel 1926: cercò una teoria ondulatoria il cui limite semiclassico riproducesse Hamilton–Jacobi e ottenne, per gli stati stazionari non relativistici, un'equazione di forma analoga a Helmholtz con $\sqrt{2m(E-V)}$ nel ruolo del numero d'onda locale  [6](#fonti). I problemi che seguono mostrano la corrispondenza all'opera caso per caso, entro le ipotesi dichiarate.
 :::
-
-### Particella libera e propagazione
 
 ### Gradino di potenziale
 
@@ -463,6 +459,10 @@ Per potenziali finiti a tratti, $\psi$ e $\partial_x\psi$ sono continue. Se il p
 5. controllare normalizzazione, dimensioni e limiti.
 
 ## Confinamento e oscillatore armonico {#s-8-5}
+
+::: nota Per chi prosegue all'università
+Alcune parti di questa sezione usano strumenti dei corsi universitari, come derivate parziali e operatori differenziali. Per il liceo bastano le leggi, gli esempi e i loro significati; le derivazioni con questi strumenti si possono saltare.
+:::
 
 ![](fig/physics-25-06.svg "320x222")
 
@@ -609,8 +609,6 @@ $$E_n=-\frac{\mu e^4}{2(4\pi\varepsilon_0)^2\hbar^2}\frac{1}{n^2}
 \simeq-\frac{13{,}6\ \mathrm{eV}}{n^2}.$$
 :::
 
-### Transizioni e regole di selezione
-
 ### Spin e principio di esclusione
 
 Lo spin è un momento angolare intrinseco, non la rotazione classica di una sfera carica. Per l'elettrone $s=1/2$ e, scelta una direzione di quantizzazione, la componente $S_z$ può assumere i valori $m_s\hbar$, con $m_s=\pm1/2$. L'esperimento di Stern–Gerlach rende visibile la quantizzazione delle componenti del momento magnetico.
@@ -623,15 +621,11 @@ Un'orbita è una traiettoria classica $\vect r(t)$. Un orbitale è una funzione 
 
 ## Molecole, solidi, tecnologie e limite classico {#s-8-7}
 
+::: nota Per chi prosegue all'università
+Alcune parti di questa sezione usano strumenti dei corsi universitari, come derivate parziali e operatori differenziali. Per il liceo bastano le leggi, gli esempi e i loro significati; le derivazioni con questi strumenti si possono saltare.
+:::
+
 ![](fig/physics-25-07.svg "310x177")
-
-### Legami molecolari come interferenza di ampiezze
-
-### Dagli atomi alle bande nei solidi
-
-### Applicazioni della meccanica ondulatoria
-
-### Entanglement e sistemi composti
 
 ### Decoerenza e apparenza classica
 
@@ -972,6 +966,10 @@ La quantizzazione della radiazione risolve corpo nero, fotoelettrico e Compton. 
 :::
 
 ## Formulario ragionato {#formulario}
+
+::: nota Per chi prosegue all'università
+Questa sezione usa strumenti dei corsi universitari, come derivate parziali, operatori e integrali su linee e superfici. Il corso dell'unità e le sue verifiche ne fanno a meno: la si può leggere più avanti, o saltare.
+:::
 
 ::: legge Radiazione termica
 $$u_\nu=\frac{8\pi h\nu^3}{c^3}\frac{1}{e^{h\nu/(k_BT)}-1},

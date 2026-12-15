@@ -14,6 +14,10 @@ Il capitolo tratta il potenziale elettrico e l'energia potenziale, i conduttori 
 
 ## Potenziale, conduttori, capacità e dielettrici {#s-7-3}
 
+::: nota Per chi prosegue all'università
+Alcune parti di questa sezione usano strumenti dei corsi universitari, come derivate parziali e operatori differenziali. Per il liceo bastano le leggi, gli esempi e i loro significati; le derivazioni con questi strumenti si possono saltare.
+:::
+
 In elettrostatica il lavoro del campo lungo un percorso chiuso è nullo. Per una carica puntiforme si verifica direttamente che
 
 $$\int_A^B\vect E\cdot\dd\vect l$$
@@ -45,6 +49,28 @@ $$\nabla^2V=-\frac{\rho}{\varepsilon_0},
 :::
 
 ### Conduttori in equilibrio elettrostatico
+
+In un conduttore le cariche libere si spostano finché la forza su di esse si annulla. All'equilibrio, quindi, il campo elettrico dentro il materiale è nullo e tutto il conduttore ha lo stesso potenziale. Ne seguono tre fatti utili.
+
+- La carica in eccesso sta sulla superficie esterna: dentro, una carica netta produrrebbe un campo.
+- Appena fuori dalla superficie il campo è perpendicolare a essa e vale $E=\sigma/\varepsilon_0$, dove $\sigma$ è la carica per unità di area; sulle punte, dove la superficie è più curva, $\sigma$ e il campo crescono, ed è lì che scoccano le scintille.
+- Una cavità vuota dentro un conduttore ha campo nullo qualunque cosa accada fuori: è la gabbia di Faraday, che protegge i passeggeri di un'auto colpita da un fulmine.
+
+### Condensatori in serie e in parallelo, dielettrici
+
+Due condensatori in parallelo hanno la stessa tensione e le cariche si sommano; in serie hanno la stessa carica e le tensioni si sommano. Ne seguono le capacità equivalenti
+
+::: legge Capacità equivalenti
+$$\text{parallelo: } C=C_1+C_2,
+\qquad
+\text{serie: } \frac1C=\frac1{C_1}+\frac1{C_2}.$$
+:::
+
+Un isolante inserito fra le armature si polarizza e riduce il campo fra di esse a parità di carica: la capacità cresce di un fattore $\kappa$, la costante dielettrica relativa del materiale, indicata anche con $\varepsilon_r$. Per un condensatore piano riempito di dielettrico
+
+$$C=\kappa\,\varepsilon_0\frac{A}{d}.$$
+
+Per esempio, $\kappa$ vale circa 2,1 per il teflon e circa 80 per l'acqua; con il teflon fra le armature un condensatore da $10\un{pF}$ diventa da circa $21\un{pF}$.
 
 ### Capacità ed energia: derivazione
 

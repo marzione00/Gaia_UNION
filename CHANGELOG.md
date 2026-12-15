@@ -1,3 +1,21 @@
+# 1.108.0: revisione, fase 4
+
+Quarta fase della revisione: il libro di fisica e i prerequisiti.
+
+- Sezioni scritte dove c'era solo il titolo:
+  - la seconda legge di Keplero, con la conservazione del momento angolare (capitolo 13);
+  - le colonne d'aria e le armoniche dei tubi aperti e chiusi, con la velocità del suono nell'esercizio sul tubo chiuso (17);
+  - l'elettrizzazione, il principio di sovrapposizione, la definizione E = F/q e le linee di campo (21);
+  - i conduttori in equilibrio, i condensatori in serie e in parallelo e i dielettrici (22);
+  - l'effetto Hall e il gas di Fermi, con le formule usate negli esercizi (23);
+  - le lenti sottili e la doppia fenditura (24).
+- Una sezione nuova sulle leggi di Boyle e di Gay-Lussac e sullo zero assoluto apre il capitolo sui gas ideali (18).
+- 18 titoli vuoti dei capitoli 13, 17, 20, 23, 24 e 25 sono stati tolti; un test rifiuta i titoli senza testo.
+- Le sezioni di livello universitario dei capitoli 1, 17, 19-22, 24 e 25 hanno in testa una nota: si possono saltare, oppure basta leggerne le leggi e gli esempi. Tre esercizi universitari del capitolo 23 passano da base ad avanzato.
+- Correzioni puntuali: conversione 26,85 °C = 300,00 K, rotaia d'acciaio inossidabile, una frase ripetuta sul numero di Bernoulli.
+- physics-10 definisce il momento di una forza dove lo usa per la prima volta.
+- Matematica: prerequisiti di math-b, math-p01 e math-p05 uguali nel catalogo e nel percorso guidato; la scheda di math-p01 dice che il percorso tratta le serie geometriche; math-p05 cita per titolo l'unità che chiamava «precedente».
+
 # 1.107.0: revisione, fase 3
 
 Terza fase della revisione: missioni, laboratori e verifiche generate.

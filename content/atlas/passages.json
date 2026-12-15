@@ -16,8 +16,23 @@
      "via": "percorso"
     },
     {
+     "from": "math-b",
+     "to": "math-c04",
+     "via": "percorso"
+    },
+    {
      "from": "math-p03",
      "to": "math-p05",
+     "via": "percorso"
+    },
+    {
+     "from": "math-p05",
+     "to": "math-c03",
+     "via": "percorso"
+    },
+    {
+     "from": "math-p05",
+     "to": "math-p03",
      "via": "percorso"
     }
    ]
@@ -30,6 +45,11 @@
    ],
    "kind": "corsia",
    "links": [
+    {
+     "from": "math-b",
+     "to": "math-c08",
+     "via": "percorso"
+    },
     {
      "from": "math-p08",
      "to": "math-b",
@@ -48,6 +68,11 @@
     {
      "from": "math-c10",
      "to": "math-c01",
+     "via": "percorso"
+    },
+    {
+     "from": "math-p01",
+     "to": "math-c10",
      "via": "percorso"
     }
    ]

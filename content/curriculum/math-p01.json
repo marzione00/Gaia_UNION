@@ -16,7 +16,8 @@
     "Spiegare con un controesempio perché termini che tendono a zero non bastano."
   ],
   "prerequisites": [
-    "math-c01"
+    "math-c01",
+    "math-c10"
   ],
   "connections": [
     "math-b"

@@ -54,6 +54,10 @@ L'acqua possiede un calore specifico elevato rispetto a molti materiali comuni. 
 
 ## Oscillatori, microstati e proprietà termiche dei solidi {#s-6-5}
 
+::: nota Per chi prosegue all'università
+Questa sezione usa strumenti dei corsi universitari, come derivate parziali, operatori e integrali su linee e superfici. Il corso dell'unità e le sue verifiche ne fanno a meno: la si può leggere più avanti, o saltare.
+:::
+
 Il [capitolo «Oscillazioni armoniche»](unit:physics-16) ha mostrato che un sistema lineare di masse accoppiate può essere descritto come sovrapposizione di modi normali. In un cristallo gli atomi oscillano attorno a posizioni di equilibrio e le forze fra atomi vicini accoppiano i loro spostamenti. Per piccole ampiezze, l'espansione locale dell'energia potenziale è dominata dai termini quadratici: ogni modo si comporta quindi, in prima approssimazione, come un oscillatore armonico.
 
 ::: nota Dal reticolo ai modi normali

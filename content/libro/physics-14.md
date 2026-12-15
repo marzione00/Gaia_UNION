@@ -210,7 +210,7 @@ Il liquido più alto nel ramo aperto indica che il gas è a pressione maggiore d
 ::: esercizio Getto da una botte [medio]
 Una botte aperta contiene vino ($\rho\simeq990\un{kg/m^3}$) fino a $1{,}25\un{m}$ sopra un rubinetto. Con il modello di Torricelli calcolare la velocità di uscita. Dire poi se il risultato dipende dalla densità del liquido.
 >>> soluzione
-La velocità vale $v=\sqrt{2gh}=\sqrt{2\cdot9{,}81\cdot1{,}25}\un{m/s}\simeq4{,}95\un{m/s}$. La densità si semplifica, perché nell'equazione di Bernoulli sia l'energia cinetica per unità di volume sia l'energia potenziale per unità di volume sono proporzionali a $\rho$, che si semplifica.
+La velocità vale $v=\sqrt{2gh}=\sqrt{2\cdot9{,}81\cdot1{,}25}\un{m/s}\simeq4{,}95\un{m/s}$. La densità si semplifica, perché nell'equazione di Bernoulli l'energia cinetica e l'energia potenziale per unità di volume sono entrambe proporzionali a $\rho$.
 :::
 
 ::: esercizio Sollevatore e lavoro [medio]

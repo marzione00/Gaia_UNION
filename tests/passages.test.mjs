@@ -16,7 +16,7 @@ test('Passaggi: il file è aggiornato rispetto ai capitoli e ai percorsi guidati
     assert.equal(passages.filter(p => p.kind === 'corsia').length, 78);
     assert.equal(passages.filter(p => p.kind === 'salto').length, 69);
     const links = passages.flatMap(p => p.links);
-    assert.deepEqual([links.length, links.filter(l => l.via === 'capitolo').length, links.filter(l => l.via === 'percorso').length], [624, 426, 198]);
+    assert.deepEqual([links.length, links.filter(l => l.via === 'capitolo').length, links.filter(l => l.via === 'percorso').length], [629, 426, 203]);
     const degree = Array.from({ length: SYSTEM_COUNT }, (_, id) => passagesOf(passages, id).length);
     assert.deepEqual([Math.min(...degree), Math.max(...degree)], [3, 16]);
 });

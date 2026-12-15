@@ -28,3 +28,9 @@ test('le etichette in maiuscolo diventano frasi con le parole brevi in minuscolo
     assert.equal(caseLabel('PDF E FONTI'), 'PDF e fonti');
     assert.equal(caseLabel('Atmosfere degli esopianeti e JWST'), 'Atmosfere degli esopianeti e JWST');
 });
+test('nel libro nessun titolo di sezione resta senza testo', () => {
+    const bad = [];
+    for (const f of chapters) { const L = read('content/libro/' + f).split('\n');
+        L.forEach((l, i) => { const m = l.match(/^(#{2,3}) /); if (!m) return; let j = i + 1; while (j < L.length && !L[j].trim()) j++; const n = L[j]?.match(/^(#{2,3}) /); if (n && n[1].length <= m[1].length) bad.push(`${f}:${i + 1} ${l}`); }); }
+    assert.deepEqual(bad, []);
+});
