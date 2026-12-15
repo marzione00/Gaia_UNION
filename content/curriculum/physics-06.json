@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "Il modello usa a=F/m. A massa fissata l’accelerazione è proporzionale alla forza; a forza fissata è inversamente proporzionale alla massa. Il rapporto N/kg equivale a m/s².",
-          "La variabile Forza risultante è espressa in N; Accelerazione in m/s². Il dominio dello strumento è [0; 20]. La relazione implementata è: a = F/m."
+          "La variabile Forza risultante è espressa in N; Accelerazione è espressa in m/s². Il dominio dello strumento è [0; 20]. La relazione implementata è: a = F/m."
         ],
         "advanced": [
           "Disegna un diagramma delle forze prima di inserire la risultante. Confronta una situazione in cui forze grandi si compensano con una in cui una sola forza è piccola ma non bilanciata.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-06-calculation",
-      "prompt": "Calcolo: Massa (a)=2 kg. Per Forza risultante=10 N, quanto vale Accelerazione?",
+      "prompt": "Quanto vale la grandezza «accelerazione» con massa = 2 kg e forza risultante = 10 N?",
       "options": [
         {
           "id": "A",
           "text": "7,5 m/s²",
-          "feedback": "Questo valore non soddisfa la relazione. a = F/m. Con Massa (a)=2 kg e Forza risultante=10 N, il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. a = F/m. Con massa = 2 kg e forza risultante = 10 N il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "2,5 m/s²",
-          "feedback": "Controlla sostituzione, segno e unità. a = F/m. Con Massa (a)=2 kg e Forza risultante=10 N, il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. a = F/m. Con massa = 2 kg e forza risultante = 10 N il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "5 m/s²",
-          "feedback": "a = F/m. Con Massa (a)=2 kg e Forza risultante=10 N, il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "a = F/m. Con massa = 2 kg e forza risultante = 10 N il risultato è 5 m/s². Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-06-transfer",
-      "prompt": "Trasferimento: Massa (a)=3 kg. Per Forza risultante=10 N, quanto vale Accelerazione?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «accelerazione» con massa = 3 kg e forza risultante = 10 N?",
       "options": [
         {
           "id": "A",
-          "text": "1,66667 m/s²",
-          "feedback": "Controlla sostituzione, segno e unità. a = F/m. Con Massa (a)=3 kg e Forza risultante=10 N, il risultato è 3,33333 m/s². Conserva le unità e arrotonda solo alla fine."
+          "text": "1,67 m/s²",
+          "feedback": "Controlla sostituzione, segno e unità. a = F/m. Con massa = 3 kg e forza risultante = 10 N il risultato è 3,33 m/s². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "3,33333 m/s²",
-          "feedback": "a = F/m. Con Massa (a)=3 kg e Forza risultante=10 N, il risultato è 3,33333 m/s². Conserva le unità e arrotonda solo alla fine."
+          "text": "3,33 m/s²",
+          "feedback": "a = F/m. Con massa = 3 kg e forza risultante = 10 N il risultato è 3,33 m/s². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "5 m/s²",
-          "feedback": "Questo valore non soddisfa la relazione. a = F/m. Con Massa (a)=3 kg e Forza risultante=10 N, il risultato è 3,33333 m/s². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. a = F/m. Con massa = 3 kg e forza risultante = 10 N il risultato è 3,33 m/s². Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",

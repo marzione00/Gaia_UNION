@@ -45,7 +45,7 @@
     },
     {
       "term": "Rendimento limite",
-      "definition": "Risultato calcolato dal modello, unità 1."
+      "definition": "Risultato calcolato dal modello, adimensionale."
     },
     {
       "term": "Sorgente fredda",
@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "La relazione è η_C=1-T_fredda/T_calda, con temperature in kelvin. Abbassare la temperatura fredda o alzare quella calda aumenta il limite, ma non garantisce che una macchina reale lo raggiunga.",
-          "La variabile Sorgente calda T_c è espressa in K; Rendimento limite in 1. Il dominio dello strumento è [400; 1000]. La relazione implementata è: η_C = 1-T_f/T_c."
+          "La variabile Sorgente calda T_c è espressa in K; Rendimento limite è adimensionale. Il dominio dello strumento è [400; 1000]. La relazione implementata è: η_C = 1-T_f/T_c."
         ],
         "advanced": [
           "Spiega perché avvicinare le temperature delle sorgenti riduce il lavoro teoricamente estraibile. Collega il risultato al bilancio di entropia di un ciclo reversibile.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-20-calculation",
-      "prompt": "Calcolo: Sorgente fredda (a)=300 K. Per Sorgente calda T_c=600 K, quanto vale Rendimento limite?",
+      "prompt": "Quanto vale la grandezza «rendimento limite» con sorgente fredda = 300 K e sorgente calda T_c = 600 K?",
       "options": [
         {
           "id": "A",
           "text": "0,5 (adimensionale)",
-          "feedback": "η_C = 1-T_f/T_c. Con Sorgente fredda (a)=300 K e Sorgente calda T_c=600 K, il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+          "feedback": "η_C = 1-T_f/T_c. Con sorgente fredda = 300 K e sorgente calda T_c = 600 K il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "1,5 (adimensionale)",
-          "feedback": "Questo valore non soddisfa la relazione. η_C = 1-T_f/T_c. Con Sorgente fredda (a)=300 K e Sorgente calda T_c=600 K, il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. η_C = 1-T_f/T_c. Con sorgente fredda = 300 K e sorgente calda T_c = 600 K il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "-0,5 (adimensionale)",
-          "feedback": "Controlla sostituzione, segno e unità. η_C = 1-T_f/T_c. Con Sorgente fredda (a)=300 K e Sorgente calda T_c=600 K, il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+          "text": "−0,5 (adimensionale)",
+          "feedback": "Controlla sostituzione, segno e unità. η_C = 1-T_f/T_c. Con sorgente fredda = 300 K e sorgente calda T_c = 600 K il risultato è 0,5 (adimensionale). Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-20-transfer",
-      "prompt": "Trasferimento: Sorgente fredda (a)=325 K. Per Sorgente calda T_c=600 K, quanto vale Rendimento limite?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «rendimento limite» con sorgente fredda = 325 K e sorgente calda T_c = 600 K?",
       "options": [
         {
           "id": "A",
-          "text": "1,45833 (adimensionale)",
-          "feedback": "Questo valore non soddisfa la relazione. η_C = 1-T_f/T_c. Con Sorgente fredda (a)=325 K e Sorgente calda T_c=600 K, il risultato è 0,458333 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+          "text": "1,46 (adimensionale)",
+          "feedback": "Questo valore non soddisfa la relazione. η_C = 1-T_f/T_c. Con sorgente fredda = 325 K e sorgente calda T_c = 600 K il risultato è 0,458 (adimensionale). Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "-0,541667 (adimensionale)",
-          "feedback": "Controlla sostituzione, segno e unità. η_C = 1-T_f/T_c. Con Sorgente fredda (a)=325 K e Sorgente calda T_c=600 K, il risultato è 0,458333 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+          "text": "−0,542 (adimensionale)",
+          "feedback": "Controlla sostituzione, segno e unità. η_C = 1-T_f/T_c. Con sorgente fredda = 325 K e sorgente calda T_c = 600 K il risultato è 0,458 (adimensionale). Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "0,458333 (adimensionale)",
-          "feedback": "η_C = 1-T_f/T_c. Con Sorgente fredda (a)=325 K e Sorgente calda T_c=600 K, il risultato è 0,458333 (adimensionale). Conserva le unità e arrotonda solo alla fine."
+          "text": "0,458 (adimensionale)",
+          "feedback": "η_C = 1-T_f/T_c. Con sorgente fredda = 325 K e sorgente calda T_c = 600 K il risultato è 0,458 (adimensionale). Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",

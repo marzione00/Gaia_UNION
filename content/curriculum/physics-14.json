@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "Una colonna di fluido di sezione A e altezza h pesa ρAhg. Dividendo la forza per l’area A ottieni ρgh: la sezione si semplifica. La pressione assoluta richiede di aggiungere quella alla superficie.",
-          "La variabile Profondità è espressa in m; Pressione relativa in Pa. Il dominio dello strumento è [0; 10]. La relazione implementata è: Δp = ρ g h."
+          "La variabile Profondità è espressa in m; Pressione relativa è espressa in Pa. Il dominio dello strumento è [0; 10]. La relazione implementata è: Δp = ρ g h."
         ],
         "advanced": [
           "Confronta due liquidi alla stessa profondità. Studia il caso di densità variabile come integrale di ρ(h)g.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-14-calculation",
-      "prompt": "Calcolo: Densità fluido (a)=1000 kg/m³. Per Profondità=2 m, quanto vale Pressione relativa?",
+      "prompt": "Quanto vale la grandezza «pressione relativa» con densità fluido = 1000 kg/m³ e profondità = 2 m?",
       "options": [
         {
           "id": "A",
-          "text": "19.620 Pa",
-          "feedback": "Δp = ρ g h. Con Densità fluido (a)=1000 kg/m³ e Profondità=2 m, il risultato è 19.620 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "19 620 Pa",
+          "feedback": "Δp = ρ g h. Con densità fluido = 1000 kg/m³ e profondità = 2 m il risultato è 19 620 Pa. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "29.430 Pa",
-          "feedback": "Questo valore non soddisfa la relazione. Δp = ρ g h. Con Densità fluido (a)=1000 kg/m³ e Profondità=2 m, il risultato è 19.620 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "29 430 Pa",
+          "feedback": "Questo valore non soddisfa la relazione. Δp = ρ g h. Con densità fluido = 1000 kg/m³ e profondità = 2 m il risultato è 19 620 Pa. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "9810 Pa",
-          "feedback": "Controlla sostituzione, segno e unità. Δp = ρ g h. Con Densità fluido (a)=1000 kg/m³ e Profondità=2 m, il risultato è 19.620 Pa. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. Δp = ρ g h. Con densità fluido = 1000 kg/m³ e profondità = 2 m il risultato è 19 620 Pa. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-14-transfer",
-      "prompt": "Trasferimento: Densità fluido (a)=1100 kg/m³. Per Profondità=2 m, quanto vale Pressione relativa?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «pressione relativa» con densità fluido = 1100 kg/m³ e profondità = 2 m?",
       "options": [
         {
           "id": "A",
-          "text": "32.373 Pa",
-          "feedback": "Questo valore non soddisfa la relazione. Δp = ρ g h. Con Densità fluido (a)=1100 kg/m³ e Profondità=2 m, il risultato è 21.582 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "32 373 Pa",
+          "feedback": "Questo valore non soddisfa la relazione. Δp = ρ g h. Con densità fluido = 1100 kg/m³ e profondità = 2 m il risultato è 21 582 Pa. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "10.791 Pa",
-          "feedback": "Controlla sostituzione, segno e unità. Δp = ρ g h. Con Densità fluido (a)=1100 kg/m³ e Profondità=2 m, il risultato è 21.582 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "10 791 Pa",
+          "feedback": "Controlla sostituzione, segno e unità. Δp = ρ g h. Con densità fluido = 1100 kg/m³ e profondità = 2 m il risultato è 21 582 Pa. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "21.582 Pa",
-          "feedback": "Δp = ρ g h. Con Densità fluido (a)=1100 kg/m³ e Profondità=2 m, il risultato è 21.582 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "21 582 Pa",
+          "feedback": "Δp = ρ g h. Con densità fluido = 1100 kg/m³ e profondità = 2 m il risultato è 21 582 Pa. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",

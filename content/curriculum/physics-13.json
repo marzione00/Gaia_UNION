@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "Il periodo orbitale è T=2πr/v, quindi T²=4π²r³/μ. Un raggio maggiore richiede una velocità circolare minore ma un periodo più lungo.",
-          "La variabile Raggio orbitale è espressa in m; Velocità circolare in m/s. Il dominio dello strumento è [1; 20]. La relazione implementata è: v_c = √(μ/r)."
+          "La variabile Raggio orbitale è espressa in m; Velocità circolare è espressa in m/s. Il dominio dello strumento è [1; 20]. La relazione implementata è: v_c = √(μ/r)."
         ],
         "advanced": [
           "Confronta la velocità circolare con quella di fuga √(2μ/r). Spiega quale scelta del riferimento dell’energia permette di ottenere la seconda relazione.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-13-calculation",
-      "prompt": "Calcolo: Parametro μ = GM (a)=100 m³/s². Per Raggio orbitale=4 m, quanto vale Velocità circolare?",
+      "prompt": "Quanto vale la grandezza «velocità circolare» con parametro μ = GM = 100 m³/s² e raggio orbitale = 4 m?",
       "options": [
         {
           "id": "A",
           "text": "2,5 m/s",
-          "feedback": "Controlla sostituzione, segno e unità. v_c = √(μ/r). Con Parametro μ = GM (a)=100 m³/s² e Raggio orbitale=4 m, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. v_c = √(μ/r). Con parametro μ = GM = 100 m³/s² e raggio orbitale = 4 m il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "5 m/s",
-          "feedback": "v_c = √(μ/r). Con Parametro μ = GM (a)=100 m³/s² e Raggio orbitale=4 m, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "v_c = √(μ/r). Con parametro μ = GM = 100 m³/s² e raggio orbitale = 4 m il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "7,5 m/s",
-          "feedback": "Questo valore non soddisfa la relazione. v_c = √(μ/r). Con Parametro μ = GM (a)=100 m³/s² e Raggio orbitale=4 m, il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. v_c = √(μ/r). Con parametro μ = GM = 100 m³/s² e raggio orbitale = 4 m il risultato è 5 m/s. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-13-transfer",
-      "prompt": "Trasferimento: Parametro μ = GM (a)=120 m³/s². Per Raggio orbitale=4 m, quanto vale Velocità circolare?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «velocità circolare» con parametro μ = GM = 120 m³/s² e raggio orbitale = 4 m?",
       "options": [
         {
           "id": "A",
-          "text": "5,47723 m/s",
-          "feedback": "v_c = √(μ/r). Con Parametro μ = GM (a)=120 m³/s² e Raggio orbitale=4 m, il risultato è 5,47723 m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "5,48 m/s",
+          "feedback": "v_c = √(μ/r). Con parametro μ = GM = 120 m³/s² e raggio orbitale = 4 m il risultato è 5,48 m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "8,21584 m/s",
-          "feedback": "Questo valore non soddisfa la relazione. v_c = √(μ/r). Con Parametro μ = GM (a)=120 m³/s² e Raggio orbitale=4 m, il risultato è 5,47723 m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "8,22 m/s",
+          "feedback": "Questo valore non soddisfa la relazione. v_c = √(μ/r). Con parametro μ = GM = 120 m³/s² e raggio orbitale = 4 m il risultato è 5,48 m/s. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "2,73861 m/s",
-          "feedback": "Controlla sostituzione, segno e unità. v_c = √(μ/r). Con Parametro μ = GM (a)=120 m³/s² e Raggio orbitale=4 m, il risultato è 5,47723 m/s. Conserva le unità e arrotonda solo alla fine."
+          "text": "2,74 m/s",
+          "feedback": "Controlla sostituzione, segno e unità. v_c = √(μ/r). Con parametro μ = GM = 120 m³/s² e raggio orbitale = 4 m il risultato è 5,48 m/s. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",

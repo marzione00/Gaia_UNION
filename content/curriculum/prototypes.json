@@ -853,7 +853,7 @@
        "Esempio svolto: la velocità della bisezione. Ogni passo guadagna una cifra binaria; per guadagnare una cifra decimale servono in media circa 3,3 passi, perché 2³ = 8 e 2⁴ = 16 stanno a cavallo di 10. Per sei cifre decimali servono quindi una ventina di passi, come confermato dal calcolo con 2²⁰.",
        "Esempio svolto: la ricerca binaria. In un elenco ordinato di un milione di nomi si confronta il nome cercato con quello centrale, si tiene la metà giusta e si ripete. Bastano al massimo 20 confronti, perché 2²⁰ supera un milione: è la bisezione applicata a un elenco. In informatica si chiama ricerca binaria. Anche i vocabolari si consultano così.",
        "Prova tu: in un elenco ordinato di mille parole, quanti confronti servono al massimo con la ricerca binaria?",
-       "Esempio svolto: l’ordine di grandezza. Per un intervallo iniziale ampio 100 e un errore di un centesimo servono 2ⁿ⁺¹ ≥ 10 000, cioè n + 1 = 14 passi, perché 2¹⁴ = 16 384. Ogni fattore dieci di precisione in più costa circa 3,3 passi."
+       "Esempio svolto: l’ordine di grandezza. Per un intervallo iniziale ampio 100 e un errore di un centesimo servono 2ⁿ⁺¹ ≥ 10 000, cioè n + 1 = 14, quindi 13 passi, perché 2¹⁴ = 16 384. Ogni fattore dieci di precisione in più costa circa 3,3 passi."
       ],
       "advanced": [
        "Il metodo di Newton, che l’unità «Radici, campi e nuovi sistemi numerici» presenta per le radici quadrate, raddoppia circa le cifre corrette a ogni passo vicino a una soluzione semplice, a patto di partire abbastanza vicino. La bisezione è più lenta e molto più sicura: converge sempre, purché le ipotesi siano soddisfatte. Molti programmi moderni combinano i due metodi, usando la bisezione finché la stima di Newton esce dall’intervallo garantito.",
@@ -6370,7 +6370,7 @@
       "base": [
        "Un’antenna parabolica della stazione deve concentrare in un solo punto il segnale che arriva da lontano. Il suo profilo è una parabola, e per costruirla bisogna sapere come i numeri della formula ne cambiano la forma: dove sta il vertice, quanto è aperta, se è rivolta in alto o in basso. La formula è una regola che a ogni posizione x lungo il diametro associa un’altezza y, cioè una funzione.",
        "Una funzione associa a ogni numero di ingresso un solo numero di uscita. Si scrive y = f(x), dove x è la variabile indipendente e y la variabile dipendente. Per l’antenna, per esempio, f(x) = 0,5(x − 1)² dà l’altezza del profilo nella posizione x: in x = 1 l’altezza è 0, il punto più basso, e in x = 3 è 0,5 · 4 = 2. Il grafico della funzione è il disegno di tutte le coppie (x; f(x)) nel piano.",
-       "La parola funzione comparve nel 1692, in un articolo attribuito a Gottfried Wilhelm Leibniz, con un significato geometrico legato alle tangenti delle curve. Il significato moderno arrivò più tardi: nel 1749 Leonhard Euler definì una funzione come una quantità che dipende da un’altra, e nel 1837 Peter Gustav Lejeune Dirichlet come una corrispondenza qualsiasi che assegna a ogni valore ammesso un solo valore."
+       "La parola funzione comparve nel 1692, in un articolo attribuito a Gottfried Wilhelm Leibniz, con un significato geometrico legato alle tangenti delle curve. Il significato moderno arrivò più tardi: Leonhard Euler definì una funzione come un’espressione analitica nel 1748 e come una quantità che dipende da un’altra nel 1755; nel 1837 Peter Gustav Lejeune Dirichlet la definì come una corrispondenza qualsiasi che assegna a ogni valore ammesso un solo valore."
       ],
       "intermediate": [
        "Una funzione f associa a ogni x del dominio un solo valore y = f(x). Il dominio è l’insieme degli x ammessi, l’immagine l’insieme dei valori effettivamente ottenuti. Il grafico è l’insieme dei punti (x; f(x)) del piano, e una retta verticale lo incontra al massimo una volta, perché a ogni x corrisponde un solo y. Una circonferenza, per esempio, è priva di questa proprietà, ed è il grafico di una relazione più generale.",
@@ -8785,7 +8785,7 @@
          },
          {
           "text": "9 m²",
-          "feedback": "25 è r²: per l’area manca il fattore π."
+          "feedback": "9 è r²: per l’area manca il fattore π."
          }
         ],
         "correct": 0,
@@ -37202,7 +37202,7 @@
       "advanced": [
        "Il laboratorio rappresenta L(T)/L_S = (R/R_S)² (T/5772)⁴ su T fra 2500 e 40 000 K: una potenza quarta che, in un grafico doppio logaritmico, diventa una retta di pendenza 4. Le stelle di raggio diverso danno rette parallele, ed è proprio così che compaiono nel diagramma di Hertzsprung e Russell.",
        "Protocollo. Con il raggio di 1 raggio solare scegli nella scheda «A / B», fra «Cresce», «Diminuisce», «Uguale» e «Non definito», la previsione per il passaggio da T = 11 875 K a T = 21 250 K e premi «Salva A»; poi porta il raggio a 10 raggi solari e, dopo la nuova previsione, premi «Salva B». Il programma confronta le previsioni con i valori calcolati.",
-       "Il rapporto L(21 250)/L(11 875) = (21 250/11 875)⁴ ≈ 10,3 non dipende dal raggio. Nell’intervallo del laboratorio la luminosità varia di (40 000/2500)⁴ = 65 536 volte a raggio fisso, e di altri diecimila volte cambiando il raggio da 0,1 a 100: le stelle reali coprono un intervallo ancora più ampio, dalle nane brune alle supergiganti blu.",
+       "Il rapporto L(21 250)/L(11 875) = (21 250/11 875)⁴ ≈ 10,3 non dipende dal raggio. Nell’intervallo del laboratorio la luminosità varia di (40 000/2500)⁴ = 65 536 volte a raggio fisso, e di altri milioni di volte cambiando il raggio da 0,1 a 100: le stelle reali coprono un intervallo ancora più ampio, dalle nane brune alle supergiganti blu.",
        "Una prova a casa: una piastra di alluminio di 0,10 kg, annerita su una faccia e isolata sul retro, esposta perpendicolare al Sole in una giornata limpida si scalda di circa 6 gradi nel primo minuto. La potenza assorbita vale m c ΔT/Δt, circa 9 watt, e il flusso al suolo circa 950 watt per metro quadrato. Il Sole non va mai guardato, neppure per orientare la piastra."
       ]
      }

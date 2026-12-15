@@ -654,7 +654,7 @@ Una macchina opera fra $600\un{K}$ e $300\un{K}$. Calcolare il massimo rendiment
 :::
 
 ::: esercizio Frigorifero domestico [base]
-Un frigorifero sottrae $900\un{kJ}$ al vano freddo consumando $300\un{kJ}$ di lavoro elettrico. Calcolare il COP e lénergia ceduta alla cucina.
+Un frigorifero sottrae $900\un{kJ}$ al vano freddo consumando $300\un{kJ}$ di lavoro elettrico. Calcolare il COP e l'energia ceduta alla cucina.
 
 ![](fig/physics-20-12.svg "216x105")
 >>> soluzione
@@ -664,7 +664,7 @@ Un frigorifero sottrae $900\un{kJ}$ al vano freddo consumando $300\un{kJ}$ di la
 :::
 
 ::: esercizio Pompa di calore [base]
-Una pompa di calore ha $\mathrm{COP}_{pompa}=4{,}2$ e assorbe potenza elettrica $2{,}0\un{kW}$. Quale potenza termica fornisce allédificio e quanta ne preleva dallésterno?
+Una pompa di calore ha $\mathrm{COP}_{pompa}=4{,}2$ e assorbe potenza elettrica $2{,}0\un{kW}$. Quale potenza termica fornisce all'edificio e quanta ne preleva dall'esterno?
 
 ![](fig/physics-20-13.svg "282x114")
 >>> soluzione
@@ -686,7 +686,7 @@ Un inventore dichiara un motore che assorbe $100\un{kJ}$ da una sorgente a $500\
 :::
 
 ::: esercizio Potenza meccanica di un motore [base]
-Un motore assorbe energia termica con potenza $80\un{kW}$ e ha rendimento 28%. Calcolare potenza meccanica e potenza ceduta allámbiente.
+Un motore assorbe energia termica con potenza $80\un{kW}$ e ha rendimento 28%. Calcolare potenza meccanica e potenza ceduta all'ambiente.
 
 ![](fig/physics-20-15.svg "215x95")
 >>> soluzione
@@ -706,7 +706,7 @@ Un frigorifero ideale opera fra $270\un{K}$ e $300\un{K}$. Calcolare il massimo 
 :::
 
 ::: esercizio Energia annua di una pompa di calore [base]
-Un edificio richiede in media $6{,}0\un{kW}$ termici per $1200\un{h}$ annue. Con COP medio 3.0, stimare lénergia elettrica consumata.
+Un edificio richiede in media $6{,}0\un{kW}$ termici per $1200\un{h}$ annue. Con COP medio 3.0, stimare l'energia elettrica consumata.
 
 ![](fig/physics-20-17.svg "265x114")
 >>> soluzione

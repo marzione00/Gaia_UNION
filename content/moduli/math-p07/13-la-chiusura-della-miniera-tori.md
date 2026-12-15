@@ -30,7 +30,7 @@ Una garanzia così debole lascia la questione aperta. Con 40 carote la media è 
 Il consiglio della miniera ragionò in modo diverso, e Vitaliano ne ricorda il verbale. I geologi avevano formulato due ipotesi: il filone poteva essere ancora sfruttabile, con un tenore medio di 0,26 nella zona di scavo, oppure esaurito, con un tenore di 0,16. Prima dei sondaggi giudicavano la prima ipotesi più probabile, con probabilità 0,7. Il dato da valutare era la media osservata di 0,19.
 
 Con la curva normale e la deviazione standard di 0,019, il rapporto fra le verosimiglianze delle due ipotesi è
-$$\frac{\exp\!\big(-(0{,}19-0{,}16)^2/(2\cdot0{,}019^2)\big)}{\exp\!\big(-(0{,}19-0{,}26)^2/(2\cdot0{,}019^2)\big)}\approx260$$
+$$\frac{\exp\!\big(-(0{,}19-0{,}16)^2/(2\cdot0{,}019^2)\big)}{\exp\!\big(-(0{,}19-0{,}26)^2/(2\cdot0{,}019^2)\big)}\approx255$$
 a favore dell'esaurimento. Moltiplicato per le quote iniziali, $0{,}3/0{,}7$, dà quote di circa 110 a 1, cioè una probabilità del filone sfruttabile inferiore all'uno per cento. Il consiglio aveva stimato che un altro anno di scavo sarebbe costato una unità di bilancio e, con un filone ancora sfruttabile, ne avrebbe rese tre; conveniva continuare soltanto con una probabilità del filone sfruttabile superiore a un terzo. Con meno dell'uno per cento la chiusura era la scelta ovvia.
 
 ## Carote troppo vicine {#correlazione}

@@ -7,6 +7,7 @@ import {LEVELS,PREDICTIONS,freshCourse,validateBundle,changeCourseParameters,pre
 import {CourseScene,formatNumber as num,SCHEMATIC_KINDS} from './course-scene.js';
 import {ActivityUI} from './activity-ui.js';
 import {freshActivity} from './activities.js';
+import {orderedOptions} from './order.js';
 const names={increases:'CRESCE',decreases:'DIMINUISCE',constant:'UGUALE',undefined:'NON DEFINITO'};
 /** Existing glyph atlas only: explicit fallbacks for the few characters it lacks, never missing squares.
  * Superscripts ⁰ to ⁹ with ⁺ and ⁻, σ, ′ and ⇌ are in the atlas since 1.9.0. */
@@ -101,9 +102,11 @@ export class CourseUI{
   if(!this.store.persistent)this.txt(U,'Solo sessione: esporta il diario prima di chiudere.',pad,fY-17,'micro',C.amber);
  }
  readingUI(U,paragraphs,rect,heading,reserve=0){
-  const accent=DISCIPLINE[this.definition.sector],scale=this.R.readingScale||1,x=rect.x+16,w=rect.w-32,top=rect.y+14,rows=this.rows(paragraphs,w/scale),line=25*scale;
+  const accent=DISCIPLINE[this.definition.sector],scale=this.R.readingScale||1,x=rect.x+16,w=rect.w-32,top=rect.y+14,rows=this.rows(paragraphs,w/scale).slice(),line=25*scale;
   const hh=this.rows([heading],w,'mini').filter(Boolean).slice(0,2);hh.forEach((s,i)=>this.txt(U,s,x,top+i*20,'mini',accent));
   const y=top+hh.length*20+12,bh=32,by=rect.y+rect.h-bh-10-reserve,cap=Math.max(1,Math.floor((by-6-y)/line));
+  // Blank rows at the end never make a page of their own (1.105.0).
+  while(rows.length&&!rows.at(-1))rows.pop();
   const pages=Math.max(1,Math.ceil(rows.length/cap));this.page=clamp(this.page,0,pages-1);
   rows.slice(this.page*cap,(this.page+1)*cap).forEach((t,i)=>scaledText(this.R,displayText(t),x,y+i*line,'body',C.pale,scale));
   U.button('course-focus',this.focusReading?'Riduci':'Espandi',x,by,96,bh,()=>{this.focusReading=!this.focusReading;this.page=0;});
@@ -115,32 +118,32 @@ export class CourseUI{
  }
  quizUI(U,rect){
   const d=this.definition,r=this.record,total=d.questions.length;this.question=clamp(this.question,0,total-1);
-  const q=d.questions[this.question],choice=r.answers[q.id],fb=q.options.find(o=>o.id===choice),accent=DISCIPLINE[d.sector],R=this.R;
+  const q=d.questions[this.question],choice=r.answers[q.id],shown=orderedOptions(q),fb=shown.find(o=>o.id===choice),accent=DISCIPLINE[d.sector],R=this.R;
   const x=rect.x+16,w=rect.w-32,bh=32,ny=rect.y+rect.h-bh-10,heading=`Domanda ${this.question+1}/${total} · corrette ${this.summary.correct}`;
   U.button('course-question-prev','◂',x,ny,44,bh,()=>{this.question--;this.feedback=false;this.page=0;},{disabled:this.question===0});U.buttons.at(-1).label='Domanda precedente';
   U.button('course-feedback',this.feedback?'Rivedi le risposte':'Spiegazione',x+50,ny,w-100,bh,()=>{this.feedback=!this.feedback;this.page=0;},{disabled:!choice});
   U.button('course-question-next','▸',x+w-44,ny,44,bh,()=>{this.question++;this.feedback=false;this.page=0;},{disabled:this.question===total-1});U.buttons.at(-1).label='Domanda successiva';
-  if(this.feedback&&fb){const ok=choice===q.correct;this.readingUI(U,[q.prompt,`Risposta ${choice}: ${fb.text}`,(ok?'Corretta. ':'Da rivedere. ')+fb.feedback],rect,heading,bh+8);return;}
+  if(this.feedback&&fb){const ok=choice===q.correct;this.readingUI(U,[q.prompt,`Risposta ${fb.letter}: ${fb.text}`,(ok?'Corretta. ':'Da rivedere. ')+fb.feedback],rect,heading,bh+8);return;}
   const top=rect.y+14,hh=this.rows([heading],w,'mini').filter(Boolean).slice(0,2),prompt=this.rows([q.prompt],w,'body').filter(Boolean);
-  const opt=q.options.map(o=>this.rows([o.text],w-58,'body').filter(Boolean)),optH=opt.map(rows=>Math.max(46,rows.length*23+22));
+  const opt=shown.map(o=>this.rows([o.text],w-58,'body').filter(Boolean)),optH=opt.map(rows=>Math.max(46,rows.length*23+22));
   let y=top+hh.length*20+12;const need=prompt.length*25+14+optH.reduce((a,h)=>a+h+8,0);
   if(need<=ny-10-y){
    hh.forEach((t,i)=>this.txt(U,t,x,top+i*20,'mini',accent));
    prompt.forEach((t,i)=>this.txt(U,t,x,y+i*25,'body',C.pale));y+=prompt.length*25+14;
-   q.options.forEach((o,i)=>{const h=optH[i],id='course-answer-'+o.id,sel=choice===o.id,right=o.id===q.correct,hover=U.hover===id,focus=U.focus===id;
+   shown.forEach((o,i)=>{const h=optH[i],id='course-answer-'+o.id,sel=choice===o.id,right=o.id===q.correct,hover=U.hover===id,focus=U.focus===id;
     const mark=sel?(right?C.lime:C.red):null;
     R.roundRect(x,y,w,h,10,sel?color(right?'#16382c':'#3d1f22'):color(hover?T.hover:T.raised),mark);
     if(focus)R.roundRect(x-3,y-3,w+6,h+6,12,color('#000000',0),color('#ffffff',.85));
     R.roundRect(x+10,y+(h-28)/2,28,28,14,mark||color(T.surface));
-    this.txt(U,o.id,x+24,y+(h-28)/2+6,'mini',sel?color(T.ink):C.pale,{align:'center'});
+    this.txt(U,o.letter,x+24,y+(h-28)/2+6,'mini',sel?color(T.ink):C.pale,{align:'center'});
     opt[i].forEach((t,k)=>this.txt(U,t,x+48,y+11+k*23,'body',C.pale));
-    U.buttons.push({id,label:o.id+'. '+o.text,x,y,w,h,action:()=>this.answer(q.id,o.id),disabled:false});
+    U.buttons.push({id,label:o.letter+'. '+o.text,x,y,w,h,action:()=>this.answer(q.id,o.id),disabled:false});
     y+=h+8;});
    return;
   }
-  this.readingUI(U,[q.prompt,...q.options.map(o=>`${o.id}. ${o.text}`)],rect,heading,bh*2+16);
-  const n=q.options.length,bw=(w-6*(n-1))/n,ay=ny-bh-8;
-  q.options.forEach((o,i)=>{U.button('course-answer-'+o.id,o.id,x+i*(bw+6),ay,bw,bh,()=>this.answer(q.id,o.id),{active:choice===o.id});U.buttons.at(-1).label=o.id+'. '+o.text;});
+  this.readingUI(U,[q.prompt,...shown.map(o=>`${o.letter}. ${o.text}`)],rect,heading,bh*2+16);
+  const n=shown.length,bw=(w-6*(n-1))/n,ay=ny-bh-8;
+  shown.forEach((o,i)=>{U.button('course-answer-'+o.id,o.letter,x+i*(bw+6),ay,bw,bh,()=>this.answer(q.id,o.id),{active:choice===o.id});U.buttons.at(-1).label=o.letter+'. '+o.text;});
  }
  completionUI(U,rect){U.panel(rect.x,rect.y,rect.w,rect.h,DISCIPLINE[this.definition.sector],.97);const x=rect.x+14,w=rect.w-28,y=rect.y+12,r=this.record,s=this.summary,bw=(w-6)/2,bh=32;
   this.txt(U,this.short(`Esito · attività ${s.activity.solved}/${s.activity.goal} · quiz ${s.correct}/${s.total}, al primo tentativo ${s.firstTry} · diario ${s.reflectionRecorded?'sì':'no'}`,w,'micro'),x,y,'micro',C.lime);
@@ -234,7 +237,7 @@ export class CourseUI{
  semanticPathsText(){const path=this.bundle.paths[this.pathIndex];return ['Percorsi delle unità. La navigazione non è bloccata dai prerequisiti.',path.title,...path.units.map(id=>this.byId.get(id).title),'Il completamento registra attività e autoverifica, non certifica competenze.'].join('\n\n');}
  semanticKey(){return [this.activity.key(),JSON.stringify(this.record.activity),this.id,this.record.stage,this.record.level,this.page,this.question,this.feedback,this.view,this.controlTab,this.sourceIndex,this.time,this.mode,this.focusReading,parameterKey(this.id,this.record.parameters),JSON.stringify(this.record.answers),JSON.stringify(this.record.snapshots),this.record.completedAt,this.record.acknowledgedLimits,this.reflection].join('|');}
  semanticText(){const d=this.definition,r=this.record,m=descriptor(this.id),q=d.questions[clamp(this.question,0,d.questions.length-1)];
-  if(d.activity)return [d.title,d.narrativeStatus,...d.objectives,d.steps[r.stage].title,...d.steps[r.stage].text[r.level],this.activity.semanticText(this.activityState,d.activity),...(r.stage===4?[q.prompt,...q.options.map(o=>o.id+'. '+o.text),q.options.find(o=>o.id===r.answers[q.id])?.feedback||'']:[]),...d.glossary.map(g=>g.term+': '+g.definition),...d.sources.map(id=>this.bundle.sources.find(s=>s.id===id).title),`Autoverifica ${this.summary.correct}/${this.summary.total}.`].join('\n\n');
-  return [d.title,d.narrativeStatus,...d.objectives,d.steps[r.stage].title,...d.steps[r.stage].text[r.level],m.formula,`${m.xLabel}: ${num(this.time)} ${m.xUnit}. ${m.yLabel}: ${num(value(this.id,this.time,r.parameters))} ${m.yUnit}.`,...['A','B'].map(s=>{const e=experimentResult(this.id,r.snapshots[s]);return e?`${s}: `+JSON.stringify(e):`${s} non registrato.`;}),...(r.stage===4?[q.prompt,...q.options.map(o=>o.id+'. '+o.text),q.options.find(o=>o.id===r.answers[q.id])?.feedback||'']:[]),...d.glossary.map(g=>g.term+': '+g.definition),...d.sources.map(id=>this.bundle.sources.find(s=>s.id===id).title),`Autoverifica ${this.summary.correct}/${this.summary.total}. Il completamento non certifica competenze.`,this.mode==='schema'?this.scene.schematic?.caption||'':'Grafico con scale adattive; la profondità non è una variabile scientifica.'].join('\n\n');}
+  if(d.activity)return [d.title,d.narrativeStatus,...d.objectives,d.steps[r.stage].title,...d.steps[r.stage].text[r.level],this.activity.semanticText(this.activityState,d.activity),...(r.stage===4?[q.prompt,...orderedOptions(q).map(o=>o.letter+'. '+o.text),q.options.find(o=>o.id===r.answers[q.id])?.feedback||'']:[]),...d.glossary.map(g=>g.term+': '+g.definition),...d.sources.map(id=>this.bundle.sources.find(s=>s.id===id).title),`Autoverifica ${this.summary.correct}/${this.summary.total}.`].join('\n\n');
+  return [d.title,d.narrativeStatus,...d.objectives,d.steps[r.stage].title,...d.steps[r.stage].text[r.level],m.formula,`${m.xLabel}: ${num(this.time)} ${m.xUnit}. ${m.yLabel}: ${num(value(this.id,this.time,r.parameters))} ${m.yUnit}.`,...['A','B'].map(s=>{const e=experimentResult(this.id,r.snapshots[s]);return e?`${s}: `+JSON.stringify(e):`${s} non registrato.`;}),...(r.stage===4?[q.prompt,...orderedOptions(q).map(o=>o.letter+'. '+o.text),q.options.find(o=>o.id===r.answers[q.id])?.feedback||'']:[]),...d.glossary.map(g=>g.term+': '+g.definition),...d.sources.map(id=>this.bundle.sources.find(s=>s.id===id).title),`Autoverifica ${this.summary.correct}/${this.summary.total}. Il completamento non certifica competenze.`,this.mode==='schema'?this.scene.schematic?.caption||'':'Grafico con scale adattive; la profondità non è una variabile scientifica.'].join('\n\n');}
 }
 const rLevel=r=>LEVELS.includes(r.level)?r.level:'base';

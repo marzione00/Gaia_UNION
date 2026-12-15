@@ -25,7 +25,7 @@ c-l2: 656.46*(1+(12+vo)/299792.458)
 c-l3: 656.46*(1+(12+vo*0.70711)/299792.458)
 c-l5: 656.46*(1+(12-vo*0.70711)/299792.458)
 c-l6: 656.46*(1+(12-vo)/299792.458)
-c-vs: vo*1000*M*3.003e-6/ms
+c-vs: vo*1000*MRel*3.003e-6/ms
 c-yr: year/365.25
 ---
 ## Lo spettrometro della sonda {#sonda}
@@ -71,7 +71,7 @@ Lavinia indica a Tobia tre cautele. La prima: la sonda misurava nel vuoto, e il 
 
 ## La risposta della stella {#risposta}
 
-Tobia chiede se anche il pianeta faccia muovere la sua stella. Lavinia risponde che sì: stella e pianeta girano attorno al centro di massa comune, e la velocità della stella sta a quella del pianeta come la massa del pianeta sta a quella della stella. Con una massa di {{M|2}} masse terrestri e una stella di {{ms|2}} masse solari, la stella di {{colonia}} oscilla di circa {{vs|2}} metri al secondo, qualche centimetro al secondo, con un periodo di {{yr|1}} anni terrestri. Un astronomo di un altro sistema che volesse scoprire il pianeta da quelle righe dovrebbe misurare spostamenti di qualche decimiliardesimo della lunghezza d'onda.
+Tobia chiede se anche il pianeta faccia muovere la sua stella. Lavinia risponde che sì: stella e pianeta girano attorno al centro di massa comune, e la velocità della stella sta a quella del pianeta come la massa del pianeta sta a quella della stella. Con una massa di {{MRel|2}} masse terrestri e una stella di {{ms|2}} masse solari, la stella di {{colonia}} oscilla di circa {{vs|2}} metri al secondo, qualche centimetro al secondo, con un periodo di {{yr|1}} anni terrestri. Un astronomo di un altro sistema che volesse scoprire il pianeta da quelle righe dovrebbe misurare spostamenti di qualche decimiliardesimo della lunghezza d'onda.
 
 Sulla Terra questa misura, fatta nel verso opposto, ha rivelato centinaia di pianeti. Nel 1995 Michel Mayor e Didier Queloz trovarono il primo attorno a una stella simile al Sole, 51 Pegasi b, da un'oscillazione di circa 59 metri al secondo che si ripeteva ogni quattro giorni e un quarto. Giove fa oscillare il Sole di circa 12 metri al secondo in dodici anni, la Terra di circa nove centimetri al secondo in un anno. Lo spettrografo ESPRESSO, al Very Large Telescope, è stato costruito per arrivare a una precisione di una decina di centimetri al secondo, vicina a quella necessaria per un pianeta come quello di {{colonia}}.
 

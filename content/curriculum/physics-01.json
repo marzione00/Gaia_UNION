@@ -39,7 +39,7 @@
   "glossary": [
     {
       "term": "Ripetizioni n",
-      "definition": "Variabile indipendente, unità 1; intervallo [1; 100]."
+      "definition": "Variabile indipendente, adimensionale; intervallo [1; 100]."
     },
     {
       "term": "Errore standard",
@@ -150,7 +150,7 @@
         ],
         "intermediate": [
           "Se ogni lettura ha deviazione standard σ, la varianza della media di n letture indipendenti è σ²/n. La deviazione standard della media è quindi σ/√n. Il divisore è la radice del numero di prove, non il numero stesso.",
-          "La variabile Ripetizioni n è espressa in 1; Errore standard in mm. Il dominio dello strumento è [1; 100], con soli valori interi. La relazione implementata è: σ_media = a / √n."
+          "La variabile Ripetizioni n è adimensionale; Errore standard è espressa in mm. Il dominio dello strumento è [1; 100], con soli valori interi. La relazione implementata è: σ_media = a / √n."
         ],
         "advanced": [
           "Progetta un controllo con un riferimento noto per cercare un bias. Confronta l’errore standard con la deviazione delle singole letture e spiega quale descrive la variabilità di una nuova osservazione.",
@@ -203,22 +203,22 @@
     },
     {
       "id": "physics-01-calculation",
-      "prompt": "Calcolo: Deviazione σ (a)=2 mm. Per Ripetizioni n=4 (adimensionale), quanto vale Errore standard?",
+      "prompt": "Quanto vale la grandezza «errore standard» con deviazione σ = 2 mm e ripetizioni n = 4 (adimensionale)?",
       "options": [
         {
           "id": "A",
           "text": "0 mm",
-          "feedback": "Controlla sostituzione, segno e unità. σ_media = a / √n. Con Deviazione σ (a)=2 mm e Ripetizioni n=4 (adimensionale), il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. σ_media = a / √n. Con deviazione σ = 2 mm e ripetizioni n = 4 (adimensionale) il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "1 mm",
-          "feedback": "σ_media = a / √n. Con Deviazione σ (a)=2 mm e Ripetizioni n=4 (adimensionale), il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "σ_media = a / √n. Con deviazione σ = 2 mm e ripetizioni n = 4 (adimensionale) il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "2 mm",
-          "feedback": "Questo valore non soddisfa la relazione. σ_media = a / √n. Con Deviazione σ (a)=2 mm e Ripetizioni n=4 (adimensionale), il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. σ_media = a / √n. Con deviazione σ = 2 mm e ripetizioni n = 4 (adimensionale) il risultato è 1 mm. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",
@@ -233,22 +233,22 @@
     },
     {
       "id": "physics-01-transfer",
-      "prompt": "Trasferimento: Deviazione σ (a)=2,5 mm. Per Ripetizioni n=4 (adimensionale), quanto vale Errore standard?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «errore standard» con deviazione σ = 2,5 mm e ripetizioni n = 4 (adimensionale)?",
       "options": [
         {
           "id": "A",
           "text": "1,25 mm",
-          "feedback": "σ_media = a / √n. Con Deviazione σ (a)=2,5 mm e Ripetizioni n=4 (adimensionale), il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "σ_media = a / √n. Con deviazione σ = 2,5 mm e ripetizioni n = 4 (adimensionale) il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "2,25 mm",
-          "feedback": "Questo valore non soddisfa la relazione. σ_media = a / √n. Con Deviazione σ (a)=2,5 mm e Ripetizioni n=4 (adimensionale), il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. σ_media = a / √n. Con deviazione σ = 2,5 mm e ripetizioni n = 4 (adimensionale) il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "0,25 mm",
-          "feedback": "Controlla sostituzione, segno e unità. σ_media = a / √n. Con Deviazione σ (a)=2,5 mm e Ripetizioni n=4 (adimensionale), il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. σ_media = a / √n. Con deviazione σ = 2,5 mm e ripetizioni n = 4 (adimensionale) il risultato è 1,25 mm. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",

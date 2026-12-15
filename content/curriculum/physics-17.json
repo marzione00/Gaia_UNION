@@ -155,7 +155,7 @@
         ],
         "intermediate": [
           "Il laboratorio mostra l’istantanea a t=0 di y(x,t)=A sin(2πx/λ-ωt). Qui il controllo della posizione cambia il punto osservato, non il tempo. Per una propagazione con frequenza f, la velocità di fase è v=fλ.",
-          "La variabile Posizione è espressa in m; Spostamento in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: y(x) = A sin(2πx/λ), t=0."
+          "La variabile Posizione è espressa in m; Spostamento è espressa in m. Il dominio dello strumento è [0; 10]. La relazione implementata è: y(x) = A sin(2πx/λ), t=0."
         ],
         "advanced": [
           "Somma due profili e osserva interferenza costruttiva e distruttiva. Distingui interferenza permanente e coincidenza momentanea delle creste.",
@@ -208,22 +208,22 @@
     },
     {
       "id": "physics-17-calculation",
-      "prompt": "Calcolo: Ampiezza A (a)=1 m; Lunghezza λ (b)=4 m. Per Posizione=1 m, quanto vale Spostamento?",
+      "prompt": "Quanto vale la grandezza «spostamento» con ampiezza A = 1 m, lunghezza λ = 4 m e posizione = 1 m?",
       "options": [
         {
           "id": "A",
           "text": "1 m",
-          "feedback": "y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "2 m",
-          "feedback": "Questo valore non soddisfa la relazione. y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "0 m",
-          "feedback": "Controlla sostituzione, segno e unità. y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1 m. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",
@@ -239,22 +239,22 @@
     },
     {
       "id": "physics-17-transfer",
-      "prompt": "Trasferimento: Ampiezza A (a)=1,5 m; Lunghezza λ (b)=4 m. Per Posizione=1 m, quanto vale Spostamento?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «spostamento» con ampiezza A = 1,5 m, lunghezza λ = 4 m e posizione = 1 m?",
       "options": [
         {
           "id": "A",
           "text": "2,5 m",
-          "feedback": "Questo valore non soddisfa la relazione. y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1,5 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1,5 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "0,5 m",
-          "feedback": "Controlla sostituzione, segno e unità. y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1,5 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1,5 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "1,5 m",
-          "feedback": "y(x) = A sin(2πx/λ), t=0. Con Ampiezza A (a)=1,5 m; Lunghezza λ (b)=4 m e Posizione=1 m, il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "y(x) = A sin(2πx/λ), t=0. Con ampiezza A = 1,5 m, lunghezza λ = 4 m e posizione = 1 m il risultato è 1,5 m. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",

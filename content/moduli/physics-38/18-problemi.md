@@ -10,13 +10,13 @@ concetti: scoperta del nucleo e diffusione di Rutherford; raggio e densità dei 
 fonti: Libro della galassia, capitolo «Nuclei, decadimenti e datazioni», paragrafo «Esercizi»; problemi originali scritti per questo pianeta
 c-py: 50000*365.25/year
 c-rp: 12.7*24/dayH
-c-msi: 0.67*M*5.972e24
+c-msi: 0.67*M
 c-qt: msi*6e-12/1e12
 c-qf: msi*6e-12/(4*pi*(R*1000)^2)*1000
 ---
 ## I dati {#dati}
 
-I problemi usano $1\ \mathrm{u}=931{,}5$ MeV$/c^2$, $1\ \mathrm{MeV}=1{,}602\times10^{-13}$ J, $e^2/(4\pi\varepsilon_0)=1{,}44$ MeV fm, $R_0=1{,}2$ fm, il numero di Avogadro $6{,}022\times10^{23}$ e un anno di $3{,}156\times10^7$ s. I tempi di dimezzamento sono: uranio-238, 4,47 miliardi di anni; uranio-235, 704 milioni di anni; radio-226, 1600 anni; radon-222, 3,82 giorni; carbonio-14, 5700 anni; plutonio-238, 87,7 anni; berillio-10, 1,39 milioni di anni. Il pianeta di {{colonia}} ha un raggio di {{R|0}} km, una massa di circa {{M|2}} masse terrestri, un giorno di {{dayH|1}} ore e un anno di {{year|0}} giorni terrestri.
+I problemi usano $1\ \mathrm{u}=931{,}5$ MeV$/c^2$, $1\ \mathrm{MeV}=1{,}602\times10^{-13}$ J, $e^2/(4\pi\varepsilon_0)=1{,}44$ MeV fm, $R_0=1{,}2$ fm, il numero di Avogadro $6{,}022\times10^{23}$ e un anno di $3{,}156\times10^7$ s. I tempi di dimezzamento sono: uranio-238, 4,47 miliardi di anni; uranio-235, 704 milioni di anni; radio-226, 1600 anni; radon-222, 3,82 giorni; carbonio-14, 5700 anni; plutonio-238, 87,7 anni; berillio-10, 1,39 milioni di anni. Il pianeta di {{colonia}} ha un raggio di {{R|0}} km, una massa di circa {{MRel|2}} masse terrestri, un giorno di {{dayH|1}} ore e un anno di {{year|0}} giorni terrestri.
 
 ## Come verificare un risultato {#verifica}
 

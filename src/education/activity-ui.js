@@ -10,6 +10,9 @@ import {VSEPR_CHALLENGES,vseprInfo,vseprValid,vseprPositions,shapeOptions,checkV
  IONIC_CHALLENGES,ion,ionLabel,signed,checkIonic,checkCard,checkOrder,scrambled,
  fitData,fitError,fitStart,fitStep,checkFit,checkStep} from './activities.js';
 import {descriptor,samples} from '../models/curriculum.js';
+import {optionOrder} from './order.js';
+/** The options of step `k` of a problem in the order shown. */
+const stepOrder=(pr,k,st)=>optionOrder(pr.id+':'+k,st.options.length,st.correct);
 const LINE={body:25,mini:20,micro:18};
 const pct=x=>(Math.round(x*1000)/10).toLocaleString('it-IT')+'%';
 const fmt=x=>String(x).replace('.',',').replace('-','−');
@@ -67,7 +70,7 @@ export class ActivityUI{
   f.render(kind+':'+(['cards','fit','steps'].includes(kind)?this.round:kind==='bisection'?this.task:kind==='ionic'?this.compound:this.mode),this.focusToken);
  }
  /** Three-button header to move between the items of an activity. */
- pager(f,prefix,label,index,n,done,go,what){f.buttons([{id:`act-${prefix}-prev`,label:'◂',action:()=>go(-1),aria:what+' precedente'},{id:`act-${prefix}-index`,label:`${label} ${index+1} / ${n}${done?' ✓':''}`,action:()=>{},aria:`${what} ${index+1} di ${n}${done?', risolta':''}`},{id:`act-${prefix}-next`,label:'▸',action:()=>go(1),aria:what+' successiva'}],40);}
+ pager(f,prefix,label,index,n,done,go,what){const m=/^(Problema|Composto)/.test(what),end=m?'o':'a';f.buttons([{id:`act-${prefix}-prev`,label:'◂',action:()=>go(-1),aria:what+' precedente'},{id:`act-${prefix}-index`,label:`${label} ${index+1} / ${n}${done?' ✓':''}`,action:()=>{},aria:`${what} ${index+1} di ${n}${done?', risolt'+end:''}`},{id:`act-${prefix}-next`,label:'▸',action:()=>go(1),aria:what+' successiv'+end}],40);}
  // ---------- Cards: classify or order ----------
  cards(f,state,def){
   const n=def.rounds.length,r=def.rounds[this.round%n],go=k=>{this.round=(this.round+k+n)%n;this.resetRound();};
@@ -103,7 +106,9 @@ export class ActivityUI{
   this.pager(f,'round','SERIE',this.round%n,n,state.solved.includes(r.id),go,'Serie di dati');
   f.text(r.title,'body',C.pale);f.text(r.prompt,'mini',C.muted);
   this.focusToken='fit:'+r.id;f.mark().begin();
-  f.canvas(clamp(f.rect.h*.28,100,220),(x,y,w,h)=>this.fitPlot(x,y,w,h,r,p,m));
+  // The graph gives up the rows of the message, so the group never grows past the page after VERIFICA (1.105.0).
+  const msgRows=this.message?fittedRows(this.R,[this.message],f.w,'mini').filter(Boolean).length:0;
+  f.canvas(clamp(f.rect.h*.28-msgRows*LINE.mini,90,220),(x,y,w,h)=>this.fitPlot(x,y,w,h,r,p,m));
   for(const key of r.fit){const c=m.controls.find(c=>c.key===key),unit=c.unit==='1'?'':' '+c.unit,set=d=>{this.fits[r.id]=fitStep(r,p,key,d);this.message='';this.revealed=false;};
    f.row(`${c.label}: ${num(p[key])}${unit}`,[{id:`act-fit-${key}-minus`,label:'−',disabled:p[key]<=c.min,action:()=>set(-1),aria:c.label+': diminuisci'},{id:`act-fit-${key}-plus`,label:'+',disabled:p[key]>=c.max,action:()=>set(1),aria:c.label+': aumenta'}]);}
   f.text(`Scarto quadratico medio: ${formatNumber(fitError(r,p),3)} ${m.yUnit==='1'?'':m.yUnit}`,'mini',C.pale);
@@ -138,8 +143,10 @@ export class ActivityUI{
   // Feedback and the next step come before the options, so they stay on the page the student is reading.
   if(this.message)f.text(this.message,'mini',this.revealed?C.lime:C.amber);
   if(this.cardDone)f.buttons([{id:'act-step-next',label:this.card+1<total?'PASSO SUCCESSIVO':'CONCLUDI IL PROBLEMA',action:()=>{this.card++;this.cardDone=false;this.choice=null;this.message='';this.revealed=false;if(this.card>=total&&this.errors<=pr.maxErrors)this.solved(state,pr.id);}}],150);
-  st.options.forEach((o,i)=>f.row(`${'ABCD'[i]}. ${o.text}`,[{id:'act-option-'+i,label:'ABCD'[i],active:this.choice===i,disabled:this.cardDone,aria:`Risposta ${'ABCD'[i]}: ${o.text}`,
-   action:()=>{const res=checkStep(pr,this.card,i);this.choice=i;this.message=res.message;this.revealed=res.ok;if(res.ok)this.cardDone=true;else this.errors++;}}]));
+  // The options in the order shown (src/education/order.js); the buttons keep the index of the file. Once the step
+  // is solved only the right option stays, so the button of the next step never pushes an option to the next page.
+  stepOrder(pr,this.card,st).forEach((i,j)=>{if(this.cardDone&&i!==this.choice)return;const o=st.options[i],L='ABCD'[j];f.row(`${L}. ${o.text}`,[{id:'act-option-'+i,label:L,active:this.choice===i,disabled:this.cardDone,aria:`Risposta ${L}: ${o.text}`,
+   action:()=>{const res=checkStep(pr,this.card,i);this.choice=i;this.message=res.message;this.revealed=res.ok;if(res.ok)this.cardDone=true;else this.errors++;}}]);});
  }
  // ---------- Bisection ----------
  bisection(f,state){
@@ -274,7 +281,7 @@ export class ActivityUI{
   if(state.kind==='cards'){const r=def.rounds[this.round%def.rounds.length];if(r.type==='classify'){const it=r.items[this.card];return `${head} Serie: ${r.title}. ${r.prompt} ${it?`Carta ${this.card+1} di ${r.items.length}: ${it.text}. Categorie: ${r.categories.map(c=>c.label).join(', ')}.`:''} Errori: ${this.errors}. ${this.message}`;}
    const byId=new Map(r.items.map(it=>[it.id,it.text]));return `${head} Serie: ${r.title}. ${r.prompt} Ordine attuale: ${this.orderFor(r).map((id,i)=>`${i+1}. ${byId.get(id)}`).join('; ')}. ${this.message}`;}
   if(state.kind==='fit'){const r=def.rounds[this.round%def.rounds.length],p=this.fitParams(r),m=descriptor(r.model);return `${head} Serie: ${r.title}. ${r.prompt} Punti misurati: ${fitData(r).map(q=>`(${num(q.x)}; ${num(q.y)})`).join(', ')}. Parametri: ${m.controls.map(c=>`${c.label} ${num(p[c.key])}`).join(', ')}. Scarto quadratico medio ${num(fitError(r,p))}. ${this.message}`;}
-  if(state.kind==='steps'){const pr=def.problems[this.round%def.problems.length],st=pr.steps[this.card];return `${head} Problema: ${pr.title}. ${pr.text} ${pr.steps.slice(0,this.card).map(s=>s.result).join(' ')} ${st?`Passo ${this.card+1}: ${st.prompt} ${st.options.map((o,i)=>'ABCD'[i]+'. '+o.text).join(' ')}`:''} ${this.message}`;}
+  if(state.kind==='steps'){const pr=def.problems[this.round%def.problems.length],st=pr.steps[this.card];return `${head} Problema: ${pr.title}. ${pr.text} ${pr.steps.slice(0,this.card).map(s=>s.result).join(' ')} ${st?`Passo ${this.card+1}: ${st.prompt} ${stepOrder(pr,this.card,st).map((i,j)=>'ABCD'[j]+'. '+st.options[i].text).join(' ')}`:''} ${this.message}`;}
   if(state.kind==='bisection'){const t=BISECTION_TASKS[this.task%BISECTION_TASKS.length];return `${head} ${t.label} su [${num(t.a)}; ${num(t.b)}]. ${this.phase==='halve'?`Intervallo attuale [${num(this.ba)}; ${num(this.bb)}], punto medio ${num((this.ba+this.bb)/2)}, f del punto medio ${num(t.f((this.ba+this.bb)/2))}.`:''} ${this.message}`;}
   if(state.kind==='ionic'){const c=IONIC_CHALLENGES[this.compound%IONIC_CHALLENGES.length];return `${head} Composto: ${c.name}. Cariche scelte: catione ${this.qc?signed(this.qc):'nessuna'}, anione ${this.qa?signed(this.qa):'nessuna'}. Cationi ${this.n}, anioni ${this.m}. ${this.message}`;}
   if(state.kind==='vsepr'){const i=vseprInfo(this.x,this.e);if(this.mode===0)return `${head} Esplora: ${i.notation}, geometria elettronica ${i.electron}, forma ${i.shape}, angolo ${i.angle}.`;const c=VSEPR_CHALLENGES[this.challenge%VSEPR_CHALLENGES.length];return `${head} Sfida: ${c.formula}. ${c.hint} Domini impostati: ${i.notation}. Forma scelta: ${this.shape||'nessuna'}. ${this.message}`;}

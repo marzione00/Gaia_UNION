@@ -310,7 +310,7 @@ Gli esercizi riprendono quelli della dispensa. Ogni soluzione è nascosta finch�
 ### Calorimetria e cambiamenti di fase
 
 ::: esercizio Riscaldare una massa d'acqua [base]
-Quanta energia occorre per portare $1{,}50\un{kg}$ dácqua da $18\,{}^\circ\mathrm{C}$ a $75\,{}^\circ\mathrm{C}$? Usare $c=4180\un{J/(kg\,K)}$.
+Quanta energia occorre per portare $1{,}50\un{kg}$ d'acqua da $18\,{}^\circ\mathrm{C}$ a $75\,{}^\circ\mathrm{C}$? Usare $c=4180\un{J/(kg\,K)}$.
 
 ![](fig/physics-19-02.svg "114x148")
 >>> soluzione
@@ -320,7 +320,7 @@ Quanta energia occorre per portare $1{,}50\un{kg}$ dácqua da $18\,{}^\circ\math
 :::
 
 ::: esercizio Miscela di acqua calda e fredda [base]
-Si mescolano $0{,}300\un{kg}$ dácqua a $80\,{}^\circ\mathrm{C}$ e $0{,}500\un{kg}$ a $20\,{}^\circ\mathrm{C}$. Trascurare il recipiente e trovare la temperatura finale.
+Si mescolano $0{,}300\un{kg}$ d'acqua a $80\,{}^\circ\mathrm{C}$ e $0{,}500\un{kg}$ a $20\,{}^\circ\mathrm{C}$. Trascurare il recipiente e trovare la temperatura finale.
 
 ![](fig/physics-19-03.svg "249x94")
 >>> soluzione
@@ -330,7 +330,7 @@ Si mescolano $0{,}300\un{kg}$ dácqua a $80\,{}^\circ\mathrm{C}$ e $0{,}500\un{k
 :::
 
 ::: esercizio Calore specifico di un metallo [base]
-Un blocco di massa $0{,}200\un{kg}$ a $150\,{}^\circ\mathrm{C}$ viene immerso in $0{,}400\un{kg}$ dácqua a $20\,{}^\circ\mathrm{C}$. La temperatura finale è $25{,}5\,{}^\circ\mathrm{C}$. Trascurando il calorimetro, ricavare il calore specifico del metallo.
+Un blocco di massa $0{,}200\un{kg}$ a $150\,{}^\circ\mathrm{C}$ viene immerso in $0{,}400\un{kg}$ d'acqua a $20\,{}^\circ\mathrm{C}$. La temperatura finale è $25{,}5\,{}^\circ\mathrm{C}$. Trascurando il calorimetro, ricavare il calore specifico del metallo.
 
 ![](fig/physics-19-04.svg "221x114")
 >>> soluzione
@@ -340,7 +340,7 @@ Un blocco di massa $0{,}200\un{kg}$ a $150\,{}^\circ\mathrm{C}$ viene immerso in
 :::
 
 ::: esercizio Ghiaccio in acqua [avanzato]
-Si introducono $0{,}050\un{kg}$ di ghiaccio a $0\,{}^\circ\mathrm{C}$ in $0{,}300\un{kg}$ dácqua a $30\,{}^\circ\mathrm{C}$. Usare $L_f=334\un{kJ/kg}$. Verificare se il ghiaccio fonde tutto e trovare la temperatura finale.
+Si introducono $0{,}050\un{kg}$ di ghiaccio a $0\,{}^\circ\mathrm{C}$ in $0{,}300\un{kg}$ d'acqua a $30\,{}^\circ\mathrm{C}$. Usare $L_f=334\un{kJ/kg}$. Verificare se il ghiaccio fonde tutto e trovare la temperatura finale.
 
 ![](fig/physics-19-05.svg "148x114")
 >>> soluzione
@@ -352,7 +352,7 @@ Si introducono $0{,}050\un{kg}$ di ghiaccio a $0\,{}^\circ\mathrm{C}$ in $0{,}30
 :::
 
 ::: esercizio Vapore che condensa [avanzato]
-Quale massa di vapore a $100\,{}^\circ\mathrm{C}$ deve condensare e raffreddarsi fino a $40\,{}^\circ\mathrm{C}$ per portare $0{,}500\un{kg}$ dácqua da $20\,{}^\circ\mathrm{C}$ a $40\,{}^\circ\mathrm{C}$? Usare $L_v=2{,}26\times10^{6}\un{J/kg}$.
+Quale massa di vapore a $100\,{}^\circ\mathrm{C}$ deve condensare e raffreddarsi fino a $40\,{}^\circ\mathrm{C}$ per portare $0{,}500\un{kg}$ d'acqua da $20\,{}^\circ\mathrm{C}$ a $40\,{}^\circ\mathrm{C}$? Usare $L_v=2{,}26\times10^{6}\un{J/kg}$.
 
 ![](fig/physics-19-06.svg "124x168")
 >>> soluzione
@@ -364,7 +364,7 @@ Quale massa di vapore a $100\,{}^\circ\mathrm{C}$ deve condensare e raffreddarsi
 :::
 
 ::: esercizio Tempo di riscaldamento con potenza nota [medio]
-Un riscaldatore da $900\un{W}$ porta $1{,}0\un{kg}$ dácqua da $20\,{}^\circ\mathrm{C}$ a $80\,{}^\circ\mathrm{C}$. Se il 75% della potenza raggiunge lácqua, stimare il tempo.
+Un riscaldatore da $900\un{W}$ porta $1{,}0\un{kg}$ d'acqua da $20\,{}^\circ\mathrm{C}$ a $80\,{}^\circ\mathrm{C}$. Se il 75% della potenza raggiunge l'acqua, stimare il tempo.
 
 ![](fig/physics-19-07.svg "210x114")
 >>> soluzione
@@ -376,7 +376,7 @@ Un riscaldatore da $900\un{W}$ porta $1{,}0\un{kg}$ dácqua da $20\,{}^\circ\mat
 :::
 
 ::: esercizio Capacità termica del calorimetro [medio]
-In un calorimetro si mescolano $0{,}200\un{kg}$ dácqua a $70\,{}^\circ\mathrm{C}$ e $0{,}300\un{kg}$ a $20\,{}^\circ\mathrm{C}$. Il calorimetro era inizialmente a $20\,{}^\circ\mathrm{C}$ e la temperatura finale è $38{,}0\,{}^\circ\mathrm{C}$. Ricavare la capacità termica del calorimetro.
+In un calorimetro si mescolano $0{,}200\un{kg}$ d'acqua a $70\,{}^\circ\mathrm{C}$ e $0{,}300\un{kg}$ a $20\,{}^\circ\mathrm{C}$. Il calorimetro era inizialmente a $20\,{}^\circ\mathrm{C}$ e la temperatura finale è $38{,}0\,{}^\circ\mathrm{C}$. Ricavare la capacità termica del calorimetro.
 
 ![](fig/physics-19-08.svg "148x114")
 >>> soluzione
@@ -442,7 +442,7 @@ Una superficie grigia di area $0{,}50\un{m^2}$ è a $500\un{K}$ in un ambiente r
 :::
 
 ::: esercizio Legge di raffreddamento di Newton [base]
-La differenza di temperatura di un corpo rispetto allámbiente segue $\Delta T(t)=\Delta T_0e^{-t/\tau}$ con $\tau=15\un{min}$. Quanto tempo occorre perché la differenza scenda dal 100% al 20%?
+La differenza di temperatura di un corpo rispetto all'ambiente segue $\Delta T(t)=\Delta T_0e^{-t/\tau}$ con $\tau=15\un{min}$. Quanto tempo occorre perché la differenza scenda dal 100% al 20%?
 
 ![](fig/physics-19-14.svg "271x178")
 >>> soluzione
@@ -452,7 +452,7 @@ La differenza di temperatura di un corpo rispetto allámbiente segue $\Delta T(t
 :::
 
 ::: esercizio Bilancio termico del corpo umano [medio]
-Una persona produce potenza metabolica $140\un{W}$ e compie lavoro meccanico esterno medio $25\un{W}$. In condizioni stazionarie, quale potenza deve essere ceduta allámbiente?
+Una persona produce potenza metabolica $140\un{W}$ e compie lavoro meccanico esterno medio $25\un{W}$. In condizioni stazionarie, quale potenza deve essere ceduta all'ambiente?
 
 ![](fig/physics-19-15.svg "275x121")
 >>> soluzione

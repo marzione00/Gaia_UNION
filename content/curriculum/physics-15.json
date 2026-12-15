@@ -151,7 +151,7 @@
         ],
         "intermediate": [
           "La differenza di pressione fra le parti basse e alte di un corpo produce una risultante verso l’alto. Nel galleggiamento statico, questa risultante bilancia il peso del corpo.",
-          "La variabile Volume immerso è espressa in m³; Spinta di Archimede in N. Il dominio dello strumento è [0; 0,02]. La relazione implementata è: F_A = ρ g V."
+          "La variabile Volume immerso è espressa in m³; Spinta di Archimede è espressa in N. Il dominio dello strumento è [0; 0,02]. La relazione implementata è: F_A = ρ g V."
         ],
         "advanced": [
           "Per un corpo uniforme che galleggia, ricava la frazione immersa come rapporto fra densità media del corpo e densità del fluido.",
@@ -204,22 +204,22 @@
     },
     {
       "id": "physics-15-calculation",
-      "prompt": "Calcolo: Densità fluido (a)=1000 kg/m³. Per Volume immerso=0,001 m³, quanto vale Spinta di Archimede?",
+      "prompt": "Quanto vale la grandezza «spinta di Archimede» con densità fluido = 1000 kg/m³ e volume immerso = 0,001 m³?",
       "options": [
         {
           "id": "A",
-          "text": "14,715 N",
-          "feedback": "Questo valore non soddisfa la relazione. F_A = ρ g V. Con Densità fluido (a)=1000 kg/m³ e Volume immerso=0,001 m³, il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
+          "text": "14,7 N",
+          "feedback": "Questo valore non soddisfa la relazione. F_A = ρ g V. Con densità fluido = 1000 kg/m³ e volume immerso = 0,001 m³ il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "4,905 N",
-          "feedback": "Controlla sostituzione, segno e unità. F_A = ρ g V. Con Densità fluido (a)=1000 kg/m³ e Volume immerso=0,001 m³, il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
+          "text": "4,91 N",
+          "feedback": "Controlla sostituzione, segno e unità. F_A = ρ g V. Con densità fluido = 1000 kg/m³ e volume immerso = 0,001 m³ il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "9,81 N",
-          "feedback": "F_A = ρ g V. Con Densità fluido (a)=1000 kg/m³ e Volume immerso=0,001 m³, il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "F_A = ρ g V. Con densità fluido = 1000 kg/m³ e volume immerso = 0,001 m³ il risultato è 9,81 N. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",
@@ -234,22 +234,22 @@
     },
     {
       "id": "physics-15-transfer",
-      "prompt": "Trasferimento: Densità fluido (a)=1100 kg/m³. Per Volume immerso=0,001 m³, quanto vale Spinta di Archimede?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «spinta di Archimede» con densità fluido = 1100 kg/m³ e volume immerso = 0,001 m³?",
       "options": [
         {
           "id": "A",
-          "text": "5,3955 N",
-          "feedback": "Controlla sostituzione, segno e unità. F_A = ρ g V. Con Densità fluido (a)=1100 kg/m³ e Volume immerso=0,001 m³, il risultato è 10,791 N. Conserva le unità e arrotonda solo alla fine."
+          "text": "5,4 N",
+          "feedback": "Controlla sostituzione, segno e unità. F_A = ρ g V. Con densità fluido = 1100 kg/m³ e volume immerso = 0,001 m³ il risultato è 10,8 N. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "10,791 N",
-          "feedback": "F_A = ρ g V. Con Densità fluido (a)=1100 kg/m³ e Volume immerso=0,001 m³, il risultato è 10,791 N. Conserva le unità e arrotonda solo alla fine."
+          "text": "10,8 N",
+          "feedback": "F_A = ρ g V. Con densità fluido = 1100 kg/m³ e volume immerso = 0,001 m³ il risultato è 10,8 N. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "16,1865 N",
-          "feedback": "Questo valore non soddisfa la relazione. F_A = ρ g V. Con Densità fluido (a)=1100 kg/m³ e Volume immerso=0,001 m³, il risultato è 10,791 N. Conserva le unità e arrotonda solo alla fine."
+          "text": "16,2 N",
+          "feedback": "Questo valore non soddisfa la relazione. F_A = ρ g V. Con densità fluido = 1100 kg/m³ e volume immerso = 0,001 m³ il risultato è 10,8 N. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",

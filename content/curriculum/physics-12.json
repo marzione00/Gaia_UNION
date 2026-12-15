@@ -153,7 +153,7 @@
         ],
         "intermediate": [
           "Raddoppiare r riduce g a un quarto. La distanza va misurata dal centro della sorgente, non dalla sua superficie. Nel laboratorio μ è un parametro di un sistema ideale, non il valore di un pianeta reale.",
-          "La variabile Distanza dal centro è espressa in m; Campo gravitazionale in m/s². Il dominio dello strumento è [0,5; 5]. La relazione implementata è: g(r) = μ/r²."
+          "La variabile Distanza dal centro è espressa in m; Campo gravitazionale è espressa in m/s². Il dominio dello strumento è [0,5; 5]. La relazione implementata è: g(r) = μ/r²."
         ],
         "advanced": [
           "Integra il campo radiale per ricavare il potenziale con riferimento all’infinito. Distingui il modulo del campo dal segno dell’energia potenziale.",
@@ -206,22 +206,22 @@
     },
     {
       "id": "physics-12-calculation",
-      "prompt": "Calcolo: Parametro μ = GM (a)=10 m³/s². Per Distanza dal centro=2 m, quanto vale Campo gravitazionale?",
+      "prompt": "Quanto vale la grandezza «campo gravitazionale» con parametro μ = GM = 10 m³/s² e distanza dal centro = 2 m?",
       "options": [
         {
           "id": "A",
           "text": "3,75 m/s²",
-          "feedback": "Questo valore non soddisfa la relazione. g(r) = μ/r². Con Parametro μ = GM (a)=10 m³/s² e Distanza dal centro=2 m, il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Questo valore non soddisfa la relazione. g(r) = μ/r². Con parametro μ = GM = 10 m³/s² e distanza dal centro = 2 m il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "1,25 m/s²",
-          "feedback": "Controlla sostituzione, segno e unità. g(r) = μ/r². Con Parametro μ = GM (a)=10 m³/s² e Distanza dal centro=2 m, il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. g(r) = μ/r². Con parametro μ = GM = 10 m³/s² e distanza dal centro = 2 m il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "2,5 m/s²",
-          "feedback": "g(r) = μ/r². Con Parametro μ = GM (a)=10 m³/s² e Distanza dal centro=2 m, il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "g(r) = μ/r². Con parametro μ = GM = 10 m³/s² e distanza dal centro = 2 m il risultato è 2,5 m/s². Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",
@@ -236,22 +236,22 @@
     },
     {
       "id": "physics-12-transfer",
-      "prompt": "Trasferimento: Parametro μ = GM (a)=11 m³/s². Per Distanza dal centro=2 m, quanto vale Campo gravitazionale?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «campo gravitazionale» con parametro μ = GM = 11 m³/s² e distanza dal centro = 2 m?",
       "options": [
         {
           "id": "A",
-          "text": "1,375 m/s²",
-          "feedback": "Controlla sostituzione, segno e unità. g(r) = μ/r². Con Parametro μ = GM (a)=11 m³/s² e Distanza dal centro=2 m, il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
+          "text": "1,38 m/s²",
+          "feedback": "Controlla sostituzione, segno e unità. g(r) = μ/r². Con parametro μ = GM = 11 m³/s² e distanza dal centro = 2 m il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "2,75 m/s²",
-          "feedback": "g(r) = μ/r². Con Parametro μ = GM (a)=11 m³/s² e Distanza dal centro=2 m, il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
+          "feedback": "g(r) = μ/r². Con parametro μ = GM = 11 m³/s² e distanza dal centro = 2 m il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "4,125 m/s²",
-          "feedback": "Questo valore non soddisfa la relazione. g(r) = μ/r². Con Parametro μ = GM (a)=11 m³/s² e Distanza dal centro=2 m, il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
+          "text": "4,13 m/s²",
+          "feedback": "Questo valore non soddisfa la relazione. g(r) = μ/r². Con parametro μ = GM = 11 m³/s² e distanza dal centro = 2 m il risultato è 2,75 m/s². Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",

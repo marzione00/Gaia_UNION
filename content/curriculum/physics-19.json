@@ -155,7 +155,7 @@
         ],
         "intermediate": [
           "La capacità termica del corpo è mc. La variazione di un kelvin equivale a una variazione di un grado Celsius, ma ciò non rende uguali le due scale assolute.",
-          "La variabile Variazione termica è espressa in K; Calore assorbito in J. Il dominio dello strumento è [0; 50]. La relazione implementata è: Q = mc ΔT."
+          "La variabile Variazione termica è espressa in K; Calore assorbito è espressa in J. Il dominio dello strumento è [0; 50]. La relazione implementata è: Q = mc ΔT."
         ],
         "advanced": [
           "Costruisci un bilancio energetico fra due corpi isolati. Verifica che il calore ceduto da uno sia uguale in modulo a quello assorbito dall’altro.",
@@ -208,22 +208,22 @@
     },
     {
       "id": "physics-19-calculation",
-      "prompt": "Calcolo: Massa (a)=0,2 kg; Calore specifico (b)=4184 J/(kg K). Per Variazione termica=10 K, quanto vale Calore assorbito?",
+      "prompt": "Quanto vale la grandezza «calore assorbito» con massa = 0,2 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K?",
       "options": [
         {
           "id": "A",
           "text": "4184 J",
-          "feedback": "Controlla sostituzione, segno e unità. Q = mc ΔT. Con Massa (a)=0,2 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. Q = mc ΔT. Con massa = 0,2 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
           "text": "8368 J",
-          "feedback": "Q = mc ΔT. Con Massa (a)=0,2 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Q = mc ΔT. Con massa = 0,2 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "12.552 J",
-          "feedback": "Questo valore non soddisfa la relazione. Q = mc ΔT. Con Massa (a)=0,2 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
+          "text": "12 552 J",
+          "feedback": "Questo valore non soddisfa la relazione. Q = mc ΔT. Con massa = 0,2 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 8368 J. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",
@@ -239,22 +239,22 @@
     },
     {
       "id": "physics-19-transfer",
-      "prompt": "Trasferimento: Massa (a)=0,3 kg; Calore specifico (b)=4184 J/(kg K). Per Variazione termica=10 K, quanto vale Calore assorbito?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «calore assorbito» con massa = 0,3 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K?",
       "options": [
         {
           "id": "A",
-          "text": "12.552 J",
-          "feedback": "Q = mc ΔT. Con Massa (a)=0,3 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 12.552 J. Conserva le unità e arrotonda solo alla fine."
+          "text": "12 552 J",
+          "feedback": "Q = mc ΔT. Con massa = 0,3 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 12 552 J. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "18.828 J",
-          "feedback": "Questo valore non soddisfa la relazione. Q = mc ΔT. Con Massa (a)=0,3 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 12.552 J. Conserva le unità e arrotonda solo alla fine."
+          "text": "18 828 J",
+          "feedback": "Questo valore non soddisfa la relazione. Q = mc ΔT. Con massa = 0,3 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 12 552 J. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
           "text": "6276 J",
-          "feedback": "Controlla sostituzione, segno e unità. Q = mc ΔT. Con Massa (a)=0,3 kg; Calore specifico (b)=4184 J/(kg K) e Variazione termica=10 K, il risultato è 12.552 J. Conserva le unità e arrotonda solo alla fine."
+          "feedback": "Controlla sostituzione, segno e unità. Q = mc ΔT. Con massa = 0,3 kg, calore specifico = 4184 J/(kg K) e variazione termica = 10 K il risultato è 12 552 J. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "A",

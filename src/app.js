@@ -67,7 +67,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.104.3-dispositivi';
+const VERSION = '1.105.0-revisione';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -3021,7 +3021,7 @@ function labUI() {
     title('LABORATORI / MODELLI RIPRODUCIBILI', labNames[S.lab].toUpperCase(), S.lab === 'daisyworld' ? 'Retroazioni fra albedo, temperatura e popolazioni. Modello ideale: non una previsione climatica della Terra.' : 'Le proprietà matematiche restano distinte dalle approssimazioni numeriche.');
     let x = 32, y = 242;
     const count = mobile ? 4 : 7, bw = mobile ? (w - 73 - 66) / 4 : (w - 104) / 7;
-    labIds.slice(mobile ? Math.floor(labIds.indexOf(S.lab) / 4) * 4 : 0, mobile ? Math.floor(labIds.indexOf(S.lab) / 4) * 4 + 4 : 7).forEach((id, i) => U.button('lab-' + id, (id === 'daisyworld' ? 'GAIA' : id === 'rectangle' ? 'AREA' : id === 'transform' ? 'FUNZIONI' : id === 'radical' ? 'RADICI' : id === 'linear' ? 'SISTEMI' : id === 'reserve' ? 'RISERVE' : 'SEGNI'), x + i * (bw + 7), y, bw, 33, () => { S.lab = id; S.labCompare = null; computeLab(); updateHash(); }, { active: S.lab === id, small: true }));
+    labIds.slice(mobile ? Math.floor(labIds.indexOf(S.lab) / 4) * 4 : 0, mobile ? Math.floor(labIds.indexOf(S.lab) / 4) * 4 + 4 : 7).forEach((id, i) => U.button('lab-' + id, (id === 'daisyworld' ? 'DAISYWORLD' : id === 'rectangle' ? 'AREA' : id === 'transform' ? 'FUNZIONI' : id === 'radical' ? 'RADICI' : id === 'linear' ? 'SISTEMI' : id === 'reserve' ? 'RISERVE' : 'SEGNI'), x + i * (bw + 7), y, bw, 33, () => { S.lab = id; S.labCompare = null; computeLab(); updateHash(); }, { active: S.lab === id, small: true }));
     if (mobile)
         U.button('more-labs', 'Altri ▸', w - 79, y, 59, 33, () => { S.lab = labIds[(labIds.indexOf(S.lab) + 4) % 7]; S.labCompare = null; computeLab(); }, { small: true });
     if (S.lab === 'daisyworld')
@@ -3030,16 +3030,22 @@ function labUI() {
         mathLabUI();
     labControlsFooter();
 }
+/** Numbers of the laboratories in Italian (1.105.0): decimal comma and the minus sign. */
+const dec = (x, d) => (Number.isFinite(x) ? x.toFixed(d) : String(x)).replace('.', ',').replace(/^-/, '−');
+/** `name − c` written with the sign of c: x − 2, x + 2, x. */
+const minus = (name, c, d = null) => { const t = d === null ? String(Math.abs(c)).replace('.', ',') : dec(Math.abs(c), d); return c === 0 ? name : c < 0 ? `${name} + ${t}` : `${name} − ${t}`; };
+/** `+ k` written with the sign of k. */
+const plus = (k, d = null) => { const t = d === null ? String(Math.abs(k)).replace('.', ',') : dec(Math.abs(k), d); return k === 0 ? '' : k < 0 ? ` − ${t}` : ` + ${t}`; };
 function daisyUI() {
     const w = R.w, h = R.h, d = S.sim.final, mobile = w < 1050;
     const right = mobile ? w - 285 : w - 305, top = 297;
     if (mobile) {
         U.panel(18, top, w - 36, 165, C.cyan, .89);
-        U.slider('lum', 'LUMINOSITÀ L', 37, top + 15, w - 74, S.lum, .6, 1.6, .01, v => { S.lum = v; computeLab(); }, v => v.toFixed(2));
-        U.slider('death', 'MORTALITÀ γ', 37, top + 75, w - 74, S.death, .1, .6, .01, v => { S.death = v; computeLab(); }, v => v.toFixed(2));
+        U.slider('lum', 'LUMINOSITÀ L', 37, top + 15, w - 74, S.lum, .6, 1.6, .01, v => { S.lum = v; computeLab(); }, v => dec(v, 2));
+        U.slider('death', 'MORTALITÀ γ', 37, top + 75, w - 74, S.death, .1, .6, .01, v => { S.death = v; computeLab(); }, v => dec(v, 2));
         const gy = top + 210, gh = Math.max(95, h - gy - 185);
         U.graph(59, gy, w - 95, gh, [{ points: S.sweep.map(t => [t.luminosity, t.temperatureC]), color: C.amber }, { points: S.sweep.map(t => [t.luminosity, t.bareC]), color: C.muted }], { xmin: .6, xmax: 1.6, ymin: -20, ymax: 80, xLabel: 'L (adimensionale)', yLabel: 'Temperatura (°C)' });
-        U.text(d.temperatureC.toFixed(1) + ' °C · scure ' + (d.black * 100).toFixed(0) + '% · chiare ' + (d.white * 100).toFixed(0) + '%', 34, h - 135, 'mini', C.lime);
+        U.text(dec(d.temperatureC, 1) + ' °C · scure ' + dec(d.black * 100, 0) + '% · chiare ' + dec(d.white * 100, 0) + '%', 34, h - 135, 'mini', C.lime);
         return;
     }
     // Both graphs, their axis labels and legends fit inside the panel above the footer buttons.
@@ -3057,18 +3063,17 @@ function daisyUI() {
     U.text('● Margherite chiare', gx + 150, py + ph + 52, 'micro', C.lime);
     U.panel(right, top, 270, h - top - 117, C.lime, .84);
     U.tag('ESPERIMENTO CORRENTE', right + 18, top + 18, C.lime);
-    U.metric('TEMPERATURA', d.temperatureC.toFixed(2) + ' °C', right + 18, top + 50, C.amber);
-    U.text('Senza organismi: ' + d.bareC.toFixed(2) + ' °C', right + 18, top + 117, 'mini', C.muted);
-    U.slider('lum', 'LUMINOSITÀ L', right + 18, top + 160, 234, S.lum, .6, 1.6, .01, v => { S.lum = v; computeLab(); }, v => v.toFixed(2));
-    U.slider('death', 'MORTALITÀ γ', right + 18, top + 231, 234, S.death, .1, .6, .01, v => { S.death = v; computeLab(); }, v => v.toFixed(2));
-    U.text('Scure  ' + (100 * d.black).toFixed(1) + '%', right + 18, top + 308, 'body', C.cyan);
-    U.text('Chiare  ' + (100 * d.white).toFixed(1) + '%', right + 18, top + 338, 'body', C.lime);
-    U.text('Albedo  ' + d.albedo.toFixed(4), right + 18, top + 373, 'mini', C.muted);
-    U.text('Residuo  ' + S.sim.residual.toExponential(2), right + 18, top + 401, 'micro', C.muted);
-    U.text(S.sim.converged ? 'Convergenza numerica raggiunta' : 'Stato a tempo finito: non convergente', right + 18, top + 427, 'micro', S.sim.converged ? C.lime : C.amber);
+    // 1.105.0: the rows stay inside the panel and above the button, without the numbers meant for developers.
+    U.metric('TEMPERATURA', dec(d.temperatureC, 2) + ' °C', right + 18, top + 50, C.amber);
+    U.text('Senza organismi: ' + dec(d.bareC, 2) + ' °C', right + 18, top + 117, 'mini', C.muted);
+    U.slider('lum', 'LUMINOSITÀ L', right + 18, top + 150, 234, S.lum, .6, 1.6, .01, v => { S.lum = v; computeLab(); }, v => dec(v, 2));
+    U.slider('death', 'MORTALITÀ γ', right + 18, top + 208, 234, S.death, .1, .6, .01, v => { S.death = v; computeLab(); }, v => dec(v, 2));
+    U.text('Scure ' + dec(100 * d.black, 1) + '%', right + 18, top + 270, 'body', C.cyan);
+    U.text('Chiare ' + dec(100 * d.white, 1) + '%', right + 140, top + 270, 'body', C.lime);
+    U.text('Albedo ' + dec(d.albedo, 3) + ' · ' + (S.sim.converged ? 'equilibrio raggiunto' : 'equilibrio non ancora raggiunto'), right + 18, top + 300, 'mini', S.sim.converged ? C.muted : C.amber);
     if (S.labCompare?.lab === 'daisyworld')
-        U.text('A: ' + S.labCompare.data.final.temperatureC.toFixed(2) + ' °C', right + 18, top + 452, 'mini', C.amber);
-    U.button('gaia-model', 'EQUAZIONI E LIMITI', right + 16, h - 173, 238, 37, () => openTheory('gaia', 1));
+        U.text('A: ' + dec(S.labCompare.data.final.temperatureC, 2) + ' °C', right + 18, top + 324, 'mini', C.amber);
+    U.button('gaia-model', 'EQUAZIONI E LIMITI', right + 16, Math.max(h - 173, top + 348), 238, 37, () => openTheory('gaia', 3));
     U.tag('DAISYWORLD', 35, top + 20, C.lime);
     U.wrap('Le tessere sulla sfera rappresentano coperture simulate. Il terreno esagonale è una visualizzazione separata.', 35, h - 205, Math.max(260, gx - 100), C.muted, 24, 3);
 }
@@ -3076,26 +3081,29 @@ function mathData(v = S.labValues) {
     const n = 241, range = (a, b, fn) => Array.from({ length: n }, (_, i) => { let x = a + (b - a) * i / (n - 1); return [x, fn(x)]; });
     if (S.lab === 'rectangle') {
         const m = rectangleModel(v.p, v.x);
-        return { series: [{ points: range(0, v.p / 2, x => x * (v.p / 2 - x)), color: C.amber }], xmin: 0, xmax: v.p / 2, ymin: 0, ymax: v.p * v.p / 16 * 1.1, formula: `A(x) = x · (${v.p / 2} − x)`, explain: `Lati ${v.x.toFixed(1)} e ${m.y.toFixed(1)} m. Area ${m.area.toFixed(2)} m². Massimo ${m.maxArea.toFixed(2)} m².`, result: m };
+        return { series: [{ points: range(0, v.p / 2, x => x * (v.p / 2 - x)), color: C.amber }], xmin: 0, xmax: v.p / 2, ymin: 0, ymax: v.p * v.p / 16 * 1.1, formula: `A(x) = x · (${dec(v.p / 2, v.p % 2 ? 1 : 0)} − x)`, explain: `Lati ${dec(v.x, 1)} e ${dec(m.y, 1)} m. Area ${dec(m.area, 2)} m². Massimo ${dec(m.maxArea, 2)} m².`, result: m };
     }
     if (S.lab === 'transform') {
         const base = v.base || 'quadratic', b = v.b ?? 1;
-        return { series: [{ points: range(-6, 6, x => transformFunction(x, { base, a: v.a, b, h: v.h, k: v.k })), color: C.cyan }, { points: range(-6, 6, x => transformFunction(x, { base })), color: C.dim }], xmin: -6, xmax: 6, ymin: -8, ymax: 18, formula: `g(x) = ${v.a.toFixed(1)} f(${b.toFixed(1)}(x − ${v.h.toFixed(1)})) + ${v.k.toFixed(1)}`, explain: `Base f(x)=${base === 'sine' ? 'sin(x)' : base === 'absolute' ? '|x|' : 'x²'}. Grigio: base originale. a e b modificano scale e riflessioni; h e k traslano.` };
+        return { series: [{ points: range(-6, 6, x => transformFunction(x, { base, a: v.a, b, h: v.h, k: v.k })), color: C.cyan }, { points: range(-6, 6, x => transformFunction(x, { base })), color: C.dim }], xmin: -6, xmax: 6, ymin: -8, ymax: 18, formula: `g(x) = ${v.a === 1 ? '' : v.a === -1 ? '−' : dec(v.a, 1) + ' '}f(${b === 1 ? minus('x', v.h, 1) : `${b === -1 ? '−' : dec(b, 1)}${v.h === 0 ? 'x' : `(${minus('x', v.h, 1)})`}`})${plus(v.k, 1)}`, explain: `Base f(x)=${base === 'sine' ? 'sin(x)' : base === 'absolute' ? '|x|' : 'x²'}. Grigio: base originale. a e b modificano scale e riflessioni; h e k traslano.` };
     }
     if (S.lab === 'radical') {
         const square = v.mode === 'square';
-        return { series: [{ points: range(-6, 8, x => radicalValue(x, { index: v.index, h: v.h, mode: v.mode || 'root' })), color: C.lime }], xmin: -6, xmax: 8, ymin: -4, ymax: square ? 12 : 5, formula: square ? `√((x − ${v.h})²) = |x − ${v.h}|` : `f(x) = radice di indice ${v.index} di (x − ${v.h})`, explain: square ? 'Radice quadrata di un quadrato: dominio reale completo e risultato non negativo. L’indice è fissato a 2.' : v.index % 2 === 0 ? `Dominio reale: x ≥ ${v.h}. Radice principale non negativa.` : 'Indice dispari: tutti gli ingressi reali sono ammessi.' };
+        return { series: [{ points: range(-6, 8, x => radicalValue(x, { index: v.index, h: v.h, mode: v.mode || 'root' })), color: C.lime }], xmin: -6, xmax: 8, ymin: -4, ymax: square ? 12 : 5, formula: square ? `√((${minus('x', v.h)})²) = |${minus('x', v.h)}|` : `f(x) = radice di indice ${v.index} di (${minus('x', v.h)})`, explain: square ? 'Radice quadrata di un quadrato: dominio reale completo e risultato non negativo. L’indice è fissato a 2.' : v.index % 2 === 0 ? `Dominio reale: x ≥ ${String(v.h).replace('.', ',').replace('-', '−')}. Radice principale non negativa.` : 'Indice dispari: tutti gli ingressi reali sono ammessi.' };
     }
     if (S.lab === 'linear') {
         const m = intersectLines(v.m1, v.q1, v.m2, v.q2);
-        return { series: [{ points: range(-6, 6, x => v.m1 * x + v.q1), color: C.cyan }, { points: range(-6, 6, x => v.m2 * x + v.q2), color: C.amber }], xmin: -6, xmax: 6, ymin: -7, ymax: 8, formula: `y=${v.m1}x+${v.q1}  ;  y=${v.m2}x+${v.q2}`, explain: m.type === 'unique' ? `Unica soluzione: x=${m.x.toFixed(3)}, y=${m.y.toFixed(3)}. Residui: ${m.residuals.map(n => n.toExponential(1)).join(', ')}.` : m.type === 'infinite' ? 'Le due rette coincidono: infinite soluzioni.' : 'Rette parallele distinte: nessuna soluzione.', result: m };
+        return { series: [{ points: range(-6, 6, x => v.m1 * x + v.q1), color: C.cyan }, { points: range(-6, 6, x => v.m2 * x + v.q2), color: C.amber }], xmin: -6, xmax: 6, ymin: -7, ymax: 8, formula: `y = ${dec(v.m1, Number.isInteger(v.m1) ? 0 : 1)}x${plus(v.q1)}  ;  y = ${dec(v.m2, Number.isInteger(v.m2) ? 0 : 1)}x${plus(v.q2)}`, explain: m.type === 'unique' ? `Unica soluzione: x = ${dec(m.x, 3)}, y = ${dec(m.y, 3)}. Sostituendo nelle due equazioni i due membri coincidono.` : m.type === 'infinite' ? 'Le due rette coincidono: infinite soluzioni.' : 'Rette parallele distinte: nessuna soluzione.', result: m };
     }
     if (S.lab === 'reserve') {
         const value = exponentialReserve(v.initial, v.loss, v.t);
-        return { series: [{ points: range(0, 50, t => exponentialReserve(v.initial, v.loss, t)), color: C.lime }], xmin: 0, xmax: 50, ymin: 0, ymax: v.initial * 1.1, formula: `Q(t) = ${v.initial} · (1 − ${v.loss.toFixed(2)})^t`, explain: `Dopo ${v.t} intervalli: ${value.toFixed(3)}. Dimezzamento: ${halfLife(v.loss).toFixed(3)} intervalli. Tasso costante assunto.` };
+        return { series: [{ points: range(0, 50, t => exponentialReserve(v.initial, v.loss, t)), color: C.lime }], xmin: 0, xmax: 50, ymin: 0, ymax: v.initial * 1.1, formula: `Q(t) = ${v.initial} · (1 − ${dec(v.loss, 2)})^t`, explain: `Dopo ${v.t} intervalli: ${dec(value, 3)}. Dimezzamento: ${dec(halfLife(v.loss), 3)} intervalli. Tasso costante assunto.` };
     }
-    const m = rationalSignAnalysis(v.zeroA, v.zeroB, v.pole);
-    return { series: [{ points: range(-7, 7, x => Math.abs(x - v.pole) < .09 ? null : rationalValue(x, v.zeroA, v.zeroB, v.pole)), color: C.cyan }], xmin: -7, xmax: 7, ymin: -10, ymax: 10, formula: `f(x) = (x − ${v.zeroA})(x − ${v.zeroB}) / (x − ${v.pole})`, explain: `Punto escluso: ${v.pole}. Zeri ammessi: ${m.zeros.join(', ') || 'nessuno'}. ${m.removable ? 'Discontinuità eliminabile: la cancellazione non riempie il punto escluso.' : 'Il denominatore resta non nullo.'}`, result: m };
+    const m = rationalSignAnalysis(v.zeroA, v.zeroB, v.pole), pts = range(-7, 7, x => Math.abs(x - v.pole) < .09 ? null : rationalValue(x, v.zeroA, v.zeroB, v.pole));
+    // 1.105.0: the vertical range follows the function away from the asymptote, so both branches stay in view.
+    const far = pts.filter(([x, y]) => y !== null && Number.isFinite(y) && Math.abs(x - v.pole) > 1.2).map(([, y]) => Math.abs(y)), top = Math.min(40, Math.max(10, Math.ceil((Math.max(0, ...far) * 1.15) / 5) * 5));
+    const it = n => String(n).replace('.', ',').replace('-', '−');
+    return { series: [{ points: pts, color: C.cyan }], xmin: -7, xmax: 7, ymin: -top, ymax: top, formula: `f(x) = (${minus('x', v.zeroA)})(${minus('x', v.zeroB)}) / (${minus('x', v.pole)})`, explain: `Punto escluso: ${it(v.pole)}. Zeri ammessi: ${m.zeros.map(it).join(', ') || 'nessuno'}. ${m.removable ? 'Discontinuità eliminabile: la cancellazione non riempie il punto escluso.' : `Il numeratore non si annulla in x = ${it(v.pole)}: vicino al punto escluso la funzione diventa illimitata, con un asintoto verticale.`}`, result: m };
 }
 function mathLabUI() {
     const w = R.w, h = R.h, v = S.labValues, m = mathData(), mobile = w < 1050;
@@ -3106,7 +3114,7 @@ function mathLabUI() {
     const rows = Math.ceil(controls.length / cols), cellWidth = cw / cols;
     U.panel(cx - 10, cy, cw + 20, mobile ? rows * 61 + 12 : h - cy - 116, C.cyan, .85);
     controls.forEach(([key, label, min, max, step], i) => U.slider('param-' + key, label, cx + 8 + (i % cols) * cellWidth, cy + 16 + Math.floor(i / cols) * 61, cellWidth - 20, v[key], min, max, step, value => { v[key] = value; if (key === 'p')
-        v.x = Math.min(v.x, v.p / 2 - .1); }, n => Number(n.toFixed(2)).toString()));
+        v.x = Math.min(v.x, v.p / 2 - .1); }, n => String(Number(n.toFixed(2))).replace('.', ',').replace('-', '−')));
     const gx = mobile ? 65 : 365, gy = mobile ? cy + rows * 61 + 72 : 359, gw = mobile ? w - 105 : w - 425, gh = Math.max(100, h - gy - 216);
     if (hasChoice) {
         const choices = S.lab === 'transform' ? [['quadratic', 'PARABOLA'], ['absolute', 'MODULO'], ['sine', 'SENO']] : [['root', 'RADICE'], ['square', 'RADICE DI QUADRATO']];
@@ -3130,8 +3138,8 @@ function mathLabUI() {
         U.button('find-square', 'QUADRATO', 30, 206, 111, 27, () => v.x = v.p / 4, { small: true });
     if (S.lab === 'rectangle' && !mobile) {
         U.button('find-square', 'TROVA IL QUADRATO', cx + 7, cy + 171, cw - 14, 38, () => v.x = v.p / 4, { active: true });
-        U.text('Area: ' + m.result.area.toFixed(2) + ' m²', cx + 7, cy + 235, 'body', C.pale);
-        U.text('Massimo: ' + m.result.maxArea.toFixed(2) + ' m²', cx + 7, cy + 269, 'body', C.amber);
+        U.text('Area: ' + dec(m.result.area, 2) + ' m²', cx + 7, cy + 235, 'body', C.pale);
+        U.text('Massimo: ' + dec(m.result.maxArea, 2) + ' m²', cx + 7, cy + 269, 'body', C.amber);
     }
     if (S.labCompare?.lab === S.lab) {
         const a = S.labCompare.data;
@@ -3232,7 +3240,7 @@ function quizUI() {
     if (S.quizMode === 'training' && answer?.checked)
         U.text(answer.answer === q.correctOptionId ? 'CORRETTA' : 'DA RIVEDERE', x + 230, h - 92, 'mini', answer.answer === q.correctOptionId ? C.lime : C.red);
 }
-function startEdit(mode) { S.editing = mode; editor.value = mode === 'search' ? S.query : mode === 'page' ? String(S.pdfPage) : (store.data.notes[S.journalTab] || ''); editor.focus(); editor.setSelectionRange(editor.value.length, editor.value.length); say(mode === 'page' ? 'Scrivi un numero di pagina e premi Invio.' : mode === 'search' ? 'Digita per cercare; Esc termina la ricerca.' : 'Scrivi gli appunti. Salva o premi Esc per tornare alla navigazione.'); }
+function startEdit(mode) { S.editing = mode; editor.value = mode === 'search' ? S.query : mode === 'page' ? String(S.pdfPage) : (store.data.notes[S.journalTab] || ''); editor.focus(); if (mode === 'page') editor.select(); else editor.setSelectionRange(editor.value.length, editor.value.length); say(mode === 'page' ? 'Scrivi un numero di pagina e premi Invio.' : mode === 'search' ? 'Digita per cercare; Esc termina la ricerca.' : 'Scrivi gli appunti. Salva o premi Esc per tornare alla navigazione.'); }
 function finishEdit(save = true) {
     if (S.editing === 'notes' && save) {
         store.data.notes[S.journalTab] = editor.value.slice(0, 30000);
@@ -3828,7 +3836,7 @@ function importJournal(value) {
     say('Diario importato e verificato.');
 }
 /** Entries of the page «FONTI»: author and licence first (1.61.1), then the sources and their limits. */
-function sourceRows() { return [LICENCE_ROW, ['CONTENUTI DIDATTICI', 'Dispensa «Matematica di base» di Marzio De Corato e Danilo Liuzzi: 769 pagine, 25 unità. Quattro lezioni narrative e 40 quesiti di Funzioni conservati dalla V7.'], ['DAISYWORLD', 'Equazioni di Watson & Lovelock (1983), scelte numeriche documentate. Il modello non è una previsione del clima terrestre e non garantisce autoregolazione universale.'], ['GEOMETRIA E TEXTURE', 'Mappe planetarie: NASA Earth Observatory, NASA/GSFC/SVS, NASA/JPL-Caltech/USGS e NASA VTAD. File e risoluzioni originali documentati. Famiglie ispirate a Haegemonia. Nessuna texture planetaria inventata o generata con IA.'], ['COPERTURA', UNIT_COUNT + ' nuclei guidati: 25 per matematica, fisica e chimica, 35 per la biologia orientata all’astrobiologia, con modelli ed esercizi specifici. Non sono manuali integrali: revisione scientifico-didattica umana da completare.'], ['RENDERING', 'Tutti i pixel visibili del sito sono composti in WebGL 2. Testi matematici e pagine originali sono texture tipografiche su superfici GPU. Il livello semantico non visibile supporta tastiera e lettura assistita.']]; }
+function sourceRows() { return [LICENCE_ROW, ['CONTENUTI DIDATTICI', 'Dispensa «Matematica di base» di Marzio De Corato e Danilo Liuzzi: 769 pagine, 25 unità. Quattro lezioni narrative e 40 quesiti di Funzioni ripresi dalle versioni precedenti del sito.'], ['DAISYWORLD', 'Equazioni di Watson & Lovelock (1983), scelte numeriche documentate. Il modello non è una previsione del clima terrestre e non garantisce autoregolazione universale.'], ['GEOMETRIA E TEXTURE', 'Mappe planetarie: NASA Earth Observatory, NASA/GSFC/SVS, NASA/JPL-Caltech/USGS e NASA VTAD. File e risoluzioni originali documentati. Le famiglie di aspetti dei pianeti si ispirano al videogioco Haegemonia. Nessuna texture planetaria inventata o generata con IA.'], ['COPERTURA', UNIT_COUNT + ' nuclei guidati: 25 di matematica, 40 di fisica, 25 di chimica e 35 di biologia, orientata all’astrobiologia, con modelli ed esercizi specifici. Non sono manuali integrali: revisione scientifico-didattica umana da completare.'], ['RENDERING', 'Tutti i pixel visibili del sito sono composti in WebGL 2. Testi matematici e pagine originali sono texture tipografiche su superfici GPU. Il livello semantico non visibile supporta tastiera e lettura assistita.']]; }
 /** The page «FONTI» as text, for the accessible layer. */
 function sourcesText() { return 'Fonti e limiti. ' + sourceRows().map(([a, b]) => caseLabel(a).replace(/ E /g, ' e ') + '. ' + b).join(' '); }
 function sourcesUI() {
@@ -4353,6 +4361,13 @@ function events() {
             if (file.size > 8000000)
                 throw Error('File troppo grande');
             const value = JSON.parse(await file.text());
+            // 1.105.0: the file replaces the diary; with notes or progress in the browser the student confirms first.
+            const d = store.data, notes = Object.values(d.notes || {}).filter(t => String(t).trim()).length, read = (d.read || []).length;
+            if ((notes || read) && typeof globalThis.confirm === 'function' && !globalThis.confirm(`Il diario del file sostituirà quello di questo browser (${notes} ${notes === 1 ? 'nota' : 'note'}, ${read} ${read === 1 ? 'sezione studiata' : 'sezioni studiate'}). Per conservarlo, annulla ed esporta prima una copia. Vuoi continuare?`)) {
+                say('Importazione annullata: il diario resta quello di prima.');
+                e.target.value = '';
+                return;
+            }
             importJournal(value);
         }
         catch (err) {

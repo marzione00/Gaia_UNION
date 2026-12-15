@@ -7,12 +7,22 @@ export const T = { bg: '#070c18', surface: '#0e1728', raised: '#18243a', hover: 
 export const DISCIPLINE_HEX = ['#f2b766', '#7fb2ff', '#b49cff', '#6fd3a0'];
 export const DISCIPLINE = DISCIPLINE_HEX.map(h => color(h));
 const KEEP = new Set(['A', 'B', 'Q', 'A/B', 'JSON', 'CSV', 'PDF', 'GAIA', 'DNA', 'RNA', 'ATP', 'PCR', 'UV', 'SI', 'PH', 'OK']);
-/** Labels written in capitals in the source are shown in sentence case; acronyms, single letters
- * and words with digits keep their form. Mixed-case text is left untouched. */
+/** One-letter Italian words, and «si», written in capitals between two other words (1.105.0): «Zeri, segni e
+ * punti esclusi», «Le conoscenze si collegano», «Sì, è garantita». A capital letter after these words names a
+ * scenario or a symbol and stays: «Conserva A», «Scenario A conservato». */
+const SMALL = new Set(['E', 'I', 'O', 'È', 'A', 'SI']), SCENARIO = /^(SCENARIO|CONFIGURAZIONE|PREVISIONE|ESPERIMENTO|SALVA|CONSERVA|REGISTRA|CONFRONTA|ZERO|PUNTO)$/;
+/** Labels written in capitals in the source are shown in sentence case; acronyms, symbols of one letter
+ * and words with digits keep their form. Text that already has lower-case words is left untouched. */
 export function caseLabel(t) {
     const s = String(t);
-    if (!/[A-ZÀ-Ý]{2}/.test(s)) return s;
-    let out = s.replace(/[A-Za-zÀ-ÿ’'0-9]+/g, w => (w === w.toUpperCase() && w.length > 1 && !/\d/.test(w) && !KEEP.has(w)) ? w.toLowerCase() : w);
+    if (!/[A-ZÀ-Ý]{2}/.test(s) || /[a-zà-ÿ]{2}/.test(s)) return s;
+    const words = [...s.matchAll(/[A-Za-zÀ-ÿ’'0-9]+/g)];
+    let k = -1;
+    const out = s.replace(/[A-Za-zÀ-ÿ’'0-9]+/g, w => {
+        k++;
+        if (SMALL.has(w) && k > 0 && k < words.length - 1 && !(w === 'A' && SCENARIO.test(words[k - 1][0]))) return w.toLowerCase();
+        return (w === w.toUpperCase() && w.length > 1 && !/\d/.test(w) && !KEEP.has(w)) ? w.toLowerCase() : w;
+    });
     return out.replace(/[A-Za-zÀ-ÿ]/, c => c.toUpperCase());
 }
 export const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
@@ -32,7 +42,8 @@ export class UI {
     constructor(R) { this.R = R; this.buttons = []; this.focus = null; this.hover = null; }
     begin() { this.buttons = []; }
     text(t, x, y, s = 'body', c = C.pale, o = {}) { this.R.text(t, x, y, s, c, o); }
-    tag(t, x, y, c = C.cyan) { this.text(String(t).toUpperCase(), x, y, 'micro', c, { track: .7 }); }
+    // Tags are written in capitals; a symbol of one letter after capital words keeps its case (LATO x, MORTALITÀ γ).
+    tag(t, x, y, c = C.cyan) { const parts = String(t).split(/(\s+|[()\/,·=:])/), symbol = w => /^[a-zα-ω]$/u.test(w), caps = parts.filter(w => !symbol(w)).join(''); this.text(parts.map(w => symbol(w) && caps === caps.toUpperCase() ? w : w.toUpperCase()).join(''), x, y, 'micro', c, { track: .7 }); }
     wrap(t, x, y, w, c = C.muted, line = 25, max = 99, style = 'body') { return this.R.multiline(t, x, y, w, style, c, line, max); }
     panel(x, y, w, h, c = C.cyan, alpha = .66) {
         const R = this.R;

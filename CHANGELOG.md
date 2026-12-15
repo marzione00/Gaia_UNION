@@ -1,3 +1,37 @@
+# 1.105.0: revisione, fase 1
+
+Prima fase delle correzioni trovate dalla verifica sistematica del 15 dicembre 2026, svolta con agenti che hanno usato il sito come uno studente e letto tutte le unità.
+
+- Calcoli dei moduli:
+  - in cinque moduli di fisica (21 m06, 26 m06, 37 m12, 38 m01 e m18) la massa del pianeta, già in chilogrammi, veniva moltiplicata di nuovo per la massa terrestre e il testo mostrava numeri come «3,8341588259158628e+25 × 10²⁵ newton»; ora la massa entra nel calcolo una volta sola;
+  - la goccia di physics-21 m11 ha una massa di 6,5 × 10⁻¹¹ kg, prima resa «0,0 × 10⁻¹¹ chili»;
+  - l'apocentro di «Legato o libero» (physics-13 m18) è a circa 67 200 km di quota, prima a −13 856 km;
+  - in math-c06 m12 la superficie delle vasche torna un numero: il calcolo aveva il nome di un testo del pianeta;
+  - i moduli che chiamavano «la colonia Colonia Casol» scrivono «la Colonia Casol».
+- Il motore dei moduli rifiuta un calcolo con il nome di un testo del pianeta e scrive in notazione scientifica anche i numeri enormi con i decimali fissati. Tre test nuovi controllano la resa di tutti i 1206 moduli.
+- Opzioni dei quiz e delle attività a passi: la risposta giusta non sta più quasi sempre nello stesso posto. Prima era la prima opzione in 126 passi su 132 e, nei quiz di fisica, la A in 106 domande su 190. Lo studente vede le opzioni in un ordine fisso per ogni domanda, uguale a ogni visita.
+- Errori di testo e di numero:
+  - «aumentata» nella lezione di math-c01, dove una sostituzione automatica aveva scritto «aucoordinatore scientificoa»;
+  - math-c11: il commento all'opzione «9 m²» dice «9 è r²»;
+  - math-b: 13 passi di bisezione al posto di 14;
+  - math-c08: Euler definì la funzione come espressione analitica nel 1748 e come quantità dipendente nel 1755;
+  - math-p07 m13: rapporto di verosimiglianza circa 255;
+  - physics-30: da 0,1 a 100 raggi solari la luminosità cresce di un milione di volte;
+  - physics-27: le galassie oltre la magnitudine 29 sono più di un miliardo di volte più deboli delle stelle viste a occhio nudo;
+  - libro di fisica, capitoli 18, 19 e 20: 18 apostrofi diventati vocali accentate («dácqua», «lénergia»);
+  - physics-11: il parametro del laboratorio si chiama «Distanza r dall'asse», perché il braccio è r sin θ;
+  - pagina Fonti: 25 unità di matematica, 40 di fisica, 25 di chimica e 35 di biologia, e nessun riferimento interno.
+- Domande numeriche generate (fisica 1-25 e altri modelli): frasi complete senza le chiavi interne dei parametri, tre cifre significative e potenze di dieci scritte come 1,12 · 10⁶.
+- Laboratori: virgola decimale e segni corretti nelle formule («(x + 2)(x − 1) / (x − 3)»); nel laboratorio dei segni l'intervallo verticale segue la funzione, così si vedono entrambi i rami, e il messaggio nomina l'asintoto verticale. Il pannello di Daisyworld resta dentro la cornice senza i numeri per sviluppatori, «Equazioni e limiti» apre la sezione delle equazioni e la scheda si chiama Daisyworld.
+- Interfaccia:
+  - le etichette in maiuscolo diventano frasi con «e», «i», «si» ed «è» in minuscolo, e i titoli che hanno già lettere minuscole conservano le sigle (JWST, SETI);
+  - nelle etichette dei cursori i simboli restano minuscoli (LATO x, MORTALITÀ γ);
+  - nell'attività con il grafico, dopo VERIFICA, grafico e pulsanti restano nella pagina;
+  - nelle attività a passi, dopo la risposta giusta, resta solo l'opzione scelta e il pulsante del passo successivo non spinge le opzioni nella pagina dopo;
+  - le lezioni non mostrano più una pagina finale vuota;
+  - il campo «Vai alla pagina» della dispensa seleziona il numero scritto, così la cifra digitata lo sostituisce;
+  - prima di importare un diario che sostituisce note o progressi il sito chiede conferma.
+
 # 1.104.3: browser e dispositivi
 
 - Prova su browser e dispositivi diversi, con tre agenti: il sito pubblicato su un computer vero (Windows, Chromium, scheda grafica NVIDIA RTX 4080); WebKit, il motore di Safari, alle misure di Mac, iPad e iPhone; Chrome con i profili di PC, tablet e telefoni. Sul computer vero ogni vista va a circa 240 fotogrammi al secondo, il limite dello schermo. Le correzioni seguono.

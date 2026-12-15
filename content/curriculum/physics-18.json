@@ -155,7 +155,7 @@
         ],
         "intermediate": [
           "A n e T costanti, p=nRT/V e il prodotto pV resta costante. Raddoppiare il volume dimezza la pressione. Il valore di R usato è circa 8,314462618 J/(mol K).",
-          "La variabile Volume è espressa in L; Pressione in Pa. Il dominio dello strumento è [1; 10]. La relazione implementata è: p = nRT/V."
+          "La variabile Volume è espressa in L; Pressione è espressa in Pa. Il dominio dello strumento è [1; 10]. La relazione implementata è: p = nRT/V."
         ],
         "advanced": [
           "Confronta trasformazioni isoterme e isobare. Indica quali variabili devono restare fissate prima di affermare una proporzionalità.",
@@ -208,22 +208,22 @@
     },
     {
       "id": "physics-18-calculation",
-      "prompt": "Calcolo: Quantità n (a)=1 mol; Temperatura T (b)=300 K. Per Volume=5 L, quanto vale Pressione?",
+      "prompt": "Quanto vale la grandezza «pressione» con quantità n = 1 mol, temperatura T = 300 K e volume = 5 L?",
       "options": [
         {
           "id": "A",
-          "text": "748.302 Pa",
-          "feedback": "Questo valore non soddisfa la relazione. p = nRT/V. Con Quantità n (a)=1 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 498.868 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "748 302 Pa",
+          "feedback": "Questo valore non soddisfa la relazione. p = nRT/V. Con quantità n = 1 mol, temperatura T = 300 K e volume = 5 L il risultato è 498 868 Pa. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "249.434 Pa",
-          "feedback": "Controlla sostituzione, segno e unità. p = nRT/V. Con Quantità n (a)=1 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 498.868 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "249 434 Pa",
+          "feedback": "Controlla sostituzione, segno e unità. p = nRT/V. Con quantità n = 1 mol, temperatura T = 300 K e volume = 5 L il risultato è 498 868 Pa. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "498.868 Pa",
-          "feedback": "p = nRT/V. Con Quantità n (a)=1 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 498.868 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "498 868 Pa",
+          "feedback": "p = nRT/V. Con quantità n = 1 mol, temperatura T = 300 K e volume = 5 L il risultato è 498 868 Pa. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "C",
@@ -239,22 +239,22 @@
     },
     {
       "id": "physics-18-transfer",
-      "prompt": "Trasferimento: Quantità n (a)=1,5 mol; Temperatura T (b)=300 K. Per Volume=5 L, quanto vale Pressione?",
+      "prompt": "Con i parametri cambiati: quanto vale la grandezza «pressione» con quantità n = 1,5 mol, temperatura T = 300 K e volume = 5 L?",
       "options": [
         {
           "id": "A",
-          "text": "374.151 Pa",
-          "feedback": "Controlla sostituzione, segno e unità. p = nRT/V. Con Quantità n (a)=1,5 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 748.302 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "374 151 Pa",
+          "feedback": "Controlla sostituzione, segno e unità. p = nRT/V. Con quantità n = 1,5 mol, temperatura T = 300 K e volume = 5 L il risultato è 748 302 Pa. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "B",
-          "text": "748.302 Pa",
-          "feedback": "p = nRT/V. Con Quantità n (a)=1,5 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 748.302 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "748 302 Pa",
+          "feedback": "p = nRT/V. Con quantità n = 1,5 mol, temperatura T = 300 K e volume = 5 L il risultato è 748 302 Pa. Conserva le unità e arrotonda solo alla fine."
         },
         {
           "id": "C",
-          "text": "1,12245e+6 Pa",
-          "feedback": "Questo valore non soddisfa la relazione. p = nRT/V. Con Quantità n (a)=1,5 mol; Temperatura T (b)=300 K e Volume=5 L, il risultato è 748.302 Pa. Conserva le unità e arrotonda solo alla fine."
+          "text": "1 122 452 Pa",
+          "feedback": "Questo valore non soddisfa la relazione. p = nRT/V. Con quantità n = 1,5 mol, temperatura T = 300 K e volume = 5 L il risultato è 748 302 Pa. Conserva le unità e arrotonda solo alla fine."
         }
       ],
       "correct": "B",
