@@ -129,7 +129,7 @@
         "advanced": [
           "Un errore sottile riguarda i metalli di transizione. Poiché il 4s si riempie prima del 3d, si è tentati di concludere che venga svuotato per ultimo. Accade il contrario: Fe³⁺ è [Ar] 3d⁵, e la scrittura [Ar] 3d³ 4s² è sbagliata.",
           "Anche la stima rapida della carica efficace inganna. Se i dieci elettroni interni del sodio annullassero esattamente dieci cariche, l’elettrone 3s sentirebbe Z_eff = 1; le energie misurate danno circa 1,8, perché l’orbitale 3s penetra nel nocciolo.",
-          "Un secondo errore riguarda l’affinità elettronica. È un’energia misurata su un atomo isolato, e tabelle diverse riportano per il cloro +349 oppure −349 kJ/mol, secondo la convenzione di segno. Il fluoro, che ha l’elettronegatività più alta, ha un’affinità elettronica minore di quella del cloro. Infine il modello del programma stima il raggio con r = 52,9 pm · n²/Z_eff: riproduce le tendenze, e i raggi misurati se ne discostano."
+          "Un secondo errore riguarda l’affinità elettronica. È un’energia misurata su un atomo isolato, e tabelle diverse riportano per il cloro +349 oppure −349 kJ/mol, secondo la convenzione di segno. Il fluoro, che ha l’elettronegatività più alta, ha un’affinità elettronica minore di quella del cloro. Infine la stima r = 52,9 pm · n²/Z_eff riproduce le tendenze dei raggi atomici, e i raggi misurati se ne discostano."
         ]
       }
     },

@@ -80,10 +80,10 @@
           "La capacità tamponante misura quanto acido o base forte occorre aggiungere a un litro di tampone per cambiarne il pH di un’unità. Cresce con le concentrazioni delle due forme ed è massima quando le due forme sono in quantità uguali. Un tampone più concentrato assorbe più acido prima di esaurirsi."
         ],
         "intermediate": [
-          "Esempio svolto: un’aggiunta di acido. Un litro di tampone contiene 0,100 mol di acido acetico e 0,100 mol di acetato di sodio, con pH 4,74. Si aggiungono 0,010 mol di HCl. L’acetato scende a 0,090 mol e l’acido sale a 0,110 mol, e il nuovo pH vale 4,74 + log(0,090/0,110) ≈ 4,66. La stessa quantità di HCl in un litro d’acqua pura porterebbe il pH da 7,00 a 2,00.",
-          "Esempio svolto: un’aggiunta di base. Con 0,010 mol di idrossido di sodio l’acido scende a 0,090 mol e l’acetato sale a 0,110 mol, e il pH sale a 4,83. In acqua pura salirebbe a 12,00. Il tampone ha ridotto la variazione di pH da cinque unità a meno di un decimo.",
-          "Esempio svolto: preparare un tampone. Per un litro di tampone a pH 5,00 con 0,100 mol di acido acetico, log([A⁻]/[HA]) = 5,00 − 4,74 = 0,26 e il rapporto vale 10^0,26 ≈ 1,8. Servono 0,180 mol di acetato di sodio, cioè 14,8 g con M = 82,03 g/mol.",
-          "Esempio svolto: il tampone si esaurisce. Aggiungendo 0,090 mol di HCl allo stesso litro, l’acetato scende a 0,010 mol e l’acido sale a 0,190 mol: il pH crolla a circa 3,47. Oltre 0,100 mol di acido l’acetato è finito, e l’acido in più agisce come in acqua pura.",
+          "Esempio svolto: un’aggiunta di acido. Un litro di tampone contiene 0,100 mol di acido acetico e 0,100 mol di acetato di sodio, con pH 4,76. Si aggiungono 0,010 mol di HCl. L’acetato scende a 0,090 mol e l’acido sale a 0,110 mol, e il nuovo pH vale 4,76 + log(0,090/0,110) ≈ 4,67. La stessa quantità di HCl in un litro d’acqua pura porterebbe il pH da 7,00 a 2,00.",
+          "Esempio svolto: un’aggiunta di base. Con 0,010 mol di idrossido di sodio l’acido scende a 0,090 mol e l’acetato sale a 0,110 mol, e il pH sale a 4,85. In acqua pura salirebbe a 12,00. Il tampone ha ridotto la variazione di pH da cinque unità a meno di un decimo.",
+          "Esempio svolto: preparare un tampone. Per un litro di tampone a pH 5,00 con 0,100 mol di acido acetico, log([A⁻]/[HA]) = 5,00 − 4,76 = 0,24 e il rapporto vale 10^0,24 ≈ 1,7. Servono 0,174 mol di acetato di sodio, cioè 14,3 g con M = 82,03 g/mol.",
+          "Esempio svolto: il tampone si esaurisce. Aggiungendo 0,090 mol di HCl allo stesso litro, l’acetato scende a 0,010 mol e l’acido sale a 0,190 mol: il pH crolla a circa 3,48. Oltre 0,100 mol di acido l’acetato è finito, e l’acido in più agisce come in acqua pura.",
           "Prova tu: qual è il pH di un tampone acetato con rapporto base su acido 2 : 1? E con rapporto 1 : 2?"
         ],
         "advanced": [
@@ -105,10 +105,10 @@
         ],
         "intermediate": [
           "Esempio svolto sul secondo problema. Con base e acido nel rapporto 2 : 1 il logaritmo vale log 2 ≈ 0,30, e il pH supera il pK_a di 0,30 unità. Controllo: con più base che acido il pH deve essere maggiore del pK_a, e lo è.",
-          "Nel problema sul sangue l’incognita è il rapporto: da 7,4 = 6,1 + log r si ottiene log r = 1,3 e r = 10^1,3 ≈ 20. Il modello del programma calcola il pH in funzione del rapporto base su acido, da 0,1 a 10: con pK_a = 4,8 e rapporto 1 il pH vale 4,8."
+          "Nel problema sul sangue l’incognita è il rapporto: da 7,4 = 6,1 + log r si ottiene log r = 1,3 e r = 10^1,3 ≈ 20. Per il tampone acetato, con rapporto base su acido uguale a 1, il pH coincide con il pK_a, 4,76; con rapporto 10 vale 5,76, con rapporto 0,1 vale 3,76."
         ],
         "advanced": [
-          "Il modello del programma mostra una curva logaritmica: moltiplicare il rapporto per dieci aggiunge un’unità di pH, e fra i rapporti 0,1 e 10 il pH percorre soltanto due unità. È la ragione per cui un tampone resiste alle aggiunte.",
+          "Il pH dipende dal logaritmo del rapporto: moltiplicare il rapporto per dieci aggiunge un’unità di pH, e fra i rapporti 0,1 e 10 il pH percorre soltanto due unità. È la ragione per cui un tampone resiste alle aggiunte.",
           "Nel problema sull’aggiunta di acido conviene lavorare in moli, perché il volume compare sia nel numeratore sia nel denominatore del rapporto e si semplifica. Il risultato vale anche se l’acido aggiunto diluisce un poco la soluzione.",
           "Prova anche a usare il modello all’indietro: dato il pH voluto e il pK_a, il rapporto si legge sull’asse orizzontale, e da esso si ricava la quantità di sale da pesare."
         ]
@@ -125,7 +125,7 @@
           "Quarto errore: pensare che diluire un tampone ne cambi il pH. Il rapporto fra le due forme resta lo stesso, e il pH resta quasi invariato; diminuisce invece la capacità tamponante, nella stessa proporzione della concentrazione. Per questo i tamponi di laboratorio si preparano abbastanza concentrati."
         ],
         "intermediate": [
-          "Esempio svolto: la diluizione. Diluendo dieci volte il tampone acetato con 0,100 mol di acido e 0,100 mol di acetato per litro, il rapporto resta 1 e il pH resta 4,74. La capacità tamponante, invece, diventa dieci volte più piccola: basterebbero 0,009 mol di acido forte per litro per esaurire quasi tutto l’acetato.",
+          "Esempio svolto: la diluizione. Diluendo dieci volte il tampone acetato con 0,100 mol di acido e 0,100 mol di acetato per litro, il rapporto resta 1 e il pH resta 4,76. La capacità tamponante, invece, diventa dieci volte più piccola: basterebbero 0,009 mol di acido forte per litro per esaurire quasi tutto l’acetato.",
           "Esempio svolto: i tamponi di tutti i giorni. Bibite e marmellate contengono spesso acido citrico e citrato di sodio, indicati in etichetta come correttori di acidità, e molti detergenti per la pelle sono tamponati intorno a pH 5,5.",
           "Prova tu: un tampone fosfato con pK_a 7,2 ha rapporto base su acido 0,5. Qual è il suo pH? Controlla che il risultato stia dentro l’intervallo utile del tampone."
         ],

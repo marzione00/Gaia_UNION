@@ -1,5 +1,5 @@
 {
-  "version": "1.108.0",
+  "version": "1.109.0",
   "passed": 350,
   "checks": [
     {
@@ -395,7 +395,7 @@
     {
       "path": "content/curriculum/chemistry-01.json",
       "status": 200,
-      "bytes": 30287,
+      "bytes": 30286,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -407,7 +407,7 @@
     {
       "path": "content/curriculum/chemistry-03.json",
       "status": 200,
-      "bytes": 29167,
+      "bytes": 29150,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -419,13 +419,13 @@
     {
       "path": "content/curriculum/chemistry-05.json",
       "status": 200,
-      "bytes": 29964,
+      "bytes": 29945,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/chemistry-06.json",
       "status": 200,
-      "bytes": 24159,
+      "bytes": 24162,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -455,13 +455,13 @@
     {
       "path": "content/curriculum/chemistry-11.json",
       "status": 200,
-      "bytes": 29457,
+      "bytes": 29518,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/chemistry-12.json",
       "status": 200,
-      "bytes": 29406,
+      "bytes": 29403,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -473,13 +473,13 @@
     {
       "path": "content/curriculum/chemistry-14.json",
       "status": 200,
-      "bytes": 30964,
+      "bytes": 30942,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/chemistry-15.json",
       "status": 200,
-      "bytes": 28958,
+      "bytes": 29011,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -497,7 +497,7 @@
     {
       "path": "content/curriculum/chemistry-18.json",
       "status": 200,
-      "bytes": 31593,
+      "bytes": 31632,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -509,7 +509,7 @@
     {
       "path": "content/curriculum/chemistry-20.json",
       "status": 200,
-      "bytes": 31415,
+      "bytes": 31409,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -521,7 +521,7 @@
     {
       "path": "content/curriculum/chemistry-22.json",
       "status": 200,
-      "bytes": 28901,
+      "bytes": 28904,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -533,43 +533,43 @@
     {
       "path": "content/curriculum/chemistry-24.json",
       "status": 200,
-      "bytes": 29994,
+      "bytes": 29984,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/chemistry-25.json",
       "status": 200,
-      "bytes": 30273,
+      "bytes": 30259,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/biology-01.json",
       "status": 200,
-      "bytes": 26327,
+      "bytes": 26387,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/biology-02.json",
       "status": 200,
-      "bytes": 25748,
+      "bytes": 25762,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/biology-03.json",
       "status": 200,
-      "bytes": 25872,
+      "bytes": 25886,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/biology-04.json",
       "status": 200,
-      "bytes": 25868,
+      "bytes": 25881,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/curriculum/biology-05.json",
       "status": 200,
-      "bytes": 26762,
+      "bytes": 26775,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -617,7 +617,7 @@
     {
       "path": "content/curriculum/biology-13.json",
       "status": 200,
-      "bytes": 25605,
+      "bytes": 25590,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -731,7 +731,7 @@
     {
       "path": "content/curriculum/biology-32.json",
       "status": 200,
-      "bytes": 27867,
+      "bytes": 27871,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -761,7 +761,7 @@
     {
       "path": "content/curriculum/bundle.json",
       "status": 200,
-      "bytes": 3547794,
+      "bytes": 3547964,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -881,7 +881,7 @@
     {
       "path": "src/education/course-ui.js",
       "status": 200,
-      "bytes": 33675,
+      "bytes": 33997,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1523,7 +1523,7 @@
     {
       "path": "content/libro/biology-21.md",
       "status": 200,
-      "bytes": 76279,
+      "bytes": 76392,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1667,7 +1667,7 @@
     {
       "path": "src/moduli/biblioteca-vista.js",
       "status": 200,
-      "bytes": 18264,
+      "bytes": 18853,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1679,7 +1679,7 @@
     {
       "path": "src/navigation/ricerca.js",
       "status": 200,
-      "bytes": 11283,
+      "bytes": 11284,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1691,7 +1691,7 @@
     {
       "path": "src/navigation/visita.js",
       "status": 200,
-      "bytes": 3175,
+      "bytes": 3228,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1829,13 +1829,13 @@
     {
       "path": "content/moduli/chemistry-21/01-neutro-a-caldo.md",
       "status": 200,
-      "bytes": 14483,
+      "bytes": 14490,
       "type": "text/markdown; charset=utf-8"
     },
     {
       "path": "content/moduli/biology-26/18-problemi.md",
       "status": 200,
-      "bytes": 7066,
+      "bytes": 7100,
       "type": "text/markdown; charset=utf-8"
     },
     {
@@ -1913,7 +1913,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 452933,
+      "bytes": 453343,
       "type": "text/javascript; charset=utf-8"
     },
     {

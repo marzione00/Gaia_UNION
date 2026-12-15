@@ -2,12 +2,12 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 67 pianeti hanno i loro moduli: 1206 moduli di 24 tipi, 1.494.045 parole, di cui 209.334 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 67 pianeti hanno i loro moduli: 1206 moduli di 24 tipi, 1.494.071 parole, di cui 209.334 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.488 | 16% | 53 | 675 |
-| 71. Acidi, basi e pH | 18 | 16 | 6 | 22.701 | 17% | 61 | 700 |
+| 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
+| 71. Acidi, basi e pH | 18 | 16 | 6 | 22.723 | 17% | 61 | 700 |
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.122 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.103 | 13% | 66 | 705 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.122 | 15% | 59 | 660 |
@@ -82,7 +82,7 @@ Concetti: diagramma di fase dell'acqua; punto triplo; pressione di vapore ed ebo
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | L'acqua che non può restare | Capitolo di campo | Base | 40 | 2004 | 217 | Nova Ridu |
+| 01 | L'acqua che non può restare | Capitolo di campo | Base | 40 | 2008 | 217 | Nova Ridu |
 | 02 | Le pagine che l'acqua ha scritto | Capitolo di campo | Applica | 45 | 1772 | 199 | Crystalli Ulcor |
 | 03 | Che cosa rende abitabile un ambiente | Capitolo di campo | Approfondisci | 50 | 1987 | 232 | Silva lapidea Tonsil |
 | 04 | A quale pressione bolle l'acqua del corpo | Esempio svolto | Applica | 35 | 1110 | 209 | Statio tempestatum Pane |
@@ -109,22 +109,22 @@ Concetti: acidi e basi secondo Arrhenius; acidi e basi secondo Brønsted e Lowry
 
 | N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
 |---:|---|---|---|---:|---:|---:|---|
-| 01 | Neutro a 87 gradi | Capitolo di campo | Base | 40 | 1969 | 279 | Appulsus Riverar |
+| 01 | Neutro a 87 gradi | Capitolo di campo | Base | 40 | 1970 | 279 | Appulsus Riverar |
 | 02 | L'aria che acidifica l'acqua | Capitolo di campo | Applica | 45 | 2125 | 302 | Statio tempestatum Nemo |
 | 03 | Le terrazze che crescono di un millimetro al giorno | Capitolo di campo | Approfondisci | 50 | 2168 | 288 | Scalae Qualer |
 | 04 | Il cavolo rosso delle serre | Laboratorio rapido | Applica | 35 | 1275 | 187 | Domus vitreae Cava |
 | 05 | Il registro delle sorgenti | Lettura di dati | Applica | 35 | 1216 | 226 | Excubitorium Nemo |
 | 06 | Il protone come un testimone di staffetta | Analogia guidata | Base | 25 | 1195 | 214 | Cippus Saler |
 | 07 | Basta aggiungere acqua | Errore del colono | Base | 25 | 1073 | 201 | Fodina Riri |
-| 08 | Forte o concentrato? | Dialogo | Applica | 30 | 1119 | 186 | Lacus ignis Velfen |
+| 08 | Forte o concentrato? | Dialogo | Applica | 30 | 1122 | 186 | Lacus ignis Velfen |
 | 09 | Tre formule e da dove vengono | Dimostrazione | Approfondisci | 40 | 1217 | 185 | Observatorium Seel |
 | 10 | Calcare, calce o soda | Caso della colonia | Applica | 40 | 1153 | 190 | Fodina Tenlo |
-| 11 | Una membrana di vetro che sente i protoni | Biografia di uno strumento | Base | 30 | 1136 | 169 | Bolis Mopa |
+| 11 | Una membrana di vetro che sente i protoni | Biografia di uno strumento | Base | 30 | 1147 | 169 | Bolis Mopa |
 | 12 | Un masso per uno stagno | Stima di Fermi | Base | 20 | 891 | 119 | Vena Dasil |
 | 13 | La tesi approvata con il voto più basso | Storia di una scoperta | Base | 30 | 1131 | 183 | Castrum primae expeditionis |
 | 14 | Vivere a pH 2 | Ponte fra discipline | Approfondisci | 35 | 1156 | 140 | Spelunca Daul |
 | 15 | La settimana della vasca lattiginosa | Cronaca della colonia | Applica | 30 | 1172 | 160 | Pharus Ismo |
-| 16 | Le parole di acidi e basi | Glossario ragionato | Base | 25 | 1031 | 75 | base delle stazioni |
+| 16 | Le parole di acidi e basi | Glossario ragionato | Base | 25 | 1038 | 75 | base delle stazioni |
 | 17 | Relazione di campo sulla Polla azzurra | Relazione di campo | Approfondisci | 90 | 1069 | 184 | Excubitorium Elmo |
 | 18 | Banca di problemi su acidi, basi e pH | Banca di problemi | Applica | 75 | 605 | 542 | base delle stazioni |
 

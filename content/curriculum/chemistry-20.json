@@ -111,7 +111,7 @@
         ],
         "advanced": [
           "La serie sulle scelte industriali chiede di distinguere fra resa e velocità, e alcune scelte servono a entrambe. Il catalizzatore aumenta la velocità e, permettendo di lavorare a temperatura più bassa, migliora indirettamente la resa.",
-          "La rimozione dell’ammoniaca per liquefazione sposta l’equilibrio, e il riciclo dei gas non reagiti aumenta la conversione complessiva senza cambiare l’equilibrio nel reattore. Il modello del programma calcola K(T) con l’equazione di van 't Hoff: con K₀ = 1 a 298,15 K e ΔH = +20 kJ/mol, a 350 K vale circa 3,3.",
+          "La rimozione dell’ammoniaca per liquefazione sposta l’equilibrio, e il riciclo dei gas non reagiti aumenta la conversione complessiva senza cambiare l’equilibrio nel reattore. L’equazione di van 't Hoff dà K a un’altra temperatura: con K = 1 a 298,15 K e ΔH = +20 kJ/mol, a 350 K la costante vale circa 3,3.",
           "Le carte trattano ogni scelta separatamente; nel reattore reale temperatura, pressione e catalizzatore si scelgono insieme, in base ai costi."
         ]
       }
@@ -436,7 +436,7 @@
           },
           {
             "id": "diminuisce",
-            "label": "K «Diminuisce»"
+            "label": "K DIMINUISCE"
           },
           {
             "id": "uguale",

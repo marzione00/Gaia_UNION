@@ -31,7 +31,7 @@ Il punto di osservazione sul Lago di lava è una piattaforma di roccia scura, a 
 
 **Selin.** Allora l'anidride solforosa è quasi forte quanto il cloridrico.
 
-**Hana.** A quella concentrazione sì. La sua costante di acidità è grande, circa un centesimo, cioè dello stesso ordine della concentrazione. In queste condizioni l'approssimazione della radice quadrata cade, e risolvendo l'equazione di secondo grado si trova che circa il {{als|0}}% delle molecole ha ceduto il protone. Per un acido con una costante così grande, «debole» è una parola quasi fuorviante. L'anidride carbonica, con una costante diecimila volte più piccola, è debole davvero.
+**Hana.** A quella concentrazione sì. La sua costante di acidità è grande, circa un centesimo, cioè dello stesso ordine della concentrazione. In queste condizioni l'approssimazione della radice quadrata cade, e risolvendo l'equazione di secondo grado si trova che circa il {{als|0}}% delle molecole ha ceduto il protone. Per un acido con una costante così grande, «debole» è una parola quasi fuorviante. L'anidride carbonica, con una costante decine di migliaia di volte più piccola, è debole davvero.
 
 **Davide.** Quindi è una questione di confronto fra la costante e la concentrazione.
 

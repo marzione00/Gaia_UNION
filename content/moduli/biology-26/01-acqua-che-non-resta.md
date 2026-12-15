@@ -20,9 +20,9 @@ c-pi210: exp(9.550426-5723.265/210+3.53068*ln(210)-0.00728332*210)
 ---
 ## Un bicchiere nella camera stagna {#bicchiere}
 
-Il primo giorno di addestramento a {{colonia}}, Mara Okafor, l'ingegnera responsabile dell'acqua, porta i nuovi arrivati davanti alla camera stagna di servizio. Sul pavimento della camera c'è un bicchiere pieno d'acqua alla temperatura dell'habitat. Mara chiude il portello interno e avvia le pompe che portano la camera al vuoto, come accade prima di ogni uscita. Attraverso l'oblò i coloni vedono l'acqua cominciare a bollire con violenza quando la pressione scende sotto qualche migliaio di pascal. Dopo un minuto l'ebollizione rallenta, e sulla superficie si forma una crosta bianca. Quando le pompe si fermano, nel bicchiere resta un blocco di ghiaccio che, nei minuti seguenti, si riduce lentamente senza lasciare acqua.
+Il primo giorno di addestramento a {{colonia}}, Mara Okafor, l'ingegnera responsabile dell'acqua, porta i nuovi arrivati davanti alla camera stagna di servizio. Sul pavimento della camera c'è un bicchiere pieno d'acqua, scaldata a {{Tc|0}} °C, la temperatura della superficie del pianeta. Mara chiude il portello interno e avvia le pompe che portano la camera al vuoto, come accade prima di ogni uscita. Attraverso l'oblò i coloni vedono l'acqua cominciare a bollire con violenza quando la pressione scende sotto qualche migliaio di pascal. Dopo un minuto l'ebollizione rallenta, e sulla superficie si forma una crosta bianca. Quando le pompe si fermano, nel bicchiere resta un blocco di ghiaccio che, nei minuti seguenti, si riduce lentamente senza lasciare acqua.
 
-Nella stessa sequenza l'acqua ha bollito, è congelata e il ghiaccio è passato direttamente a vapore. Tutto è avvenuto a temperatura ambiente, senza fornelli né congelatori. Per capire perché, e perché sulla superficie del pianeta l'acqua liquida sia impossibile, serve uno strumento della fisica, il diagramma di fase.
+Nella stessa sequenza l'acqua ha bollito, è congelata e il ghiaccio è passato direttamente a vapore. Tutto è avvenuto senza congelatori, soltanto togliendo l'aria. Per capire perché, e perché sulla superficie del pianeta l'acqua liquida sia impossibile, serve uno strumento della fisica, il diagramma di fase.
 
 ## La pressione di vapore {#vapore}
 
@@ -40,7 +40,7 @@ La pressione di vapore dell'acqua cresce rapidamente con la temperatura, perché
 
 Un liquido bolle quando la sua pressione di vapore uguaglia la pressione esterna. In quel momento si possono formare bolle di vapore anche all'interno del liquido, perché il vapore nelle bolle ha abbastanza pressione per resistere a quella del liquido che lo circonda. A livello del mare sulla Terra la pressione è di circa 101 300 pascal, e l'acqua bolle a 100 gradi. In alta montagna, dove la pressione è minore, bolle a temperature più basse: sulla vetta dell'Everest, a circa un terzo della pressione del livello del mare, bolle intorno a 70 gradi.
 
-Nella camera stagna la pressione esterna è scesa fino a quasi zero. Quando ha superato in discesa il valore di circa {{pv}} pascal, l'acqua del bicchiere, che era alla temperatura dell'habitat, ha cominciato a bollire.
+Nella camera stagna la pressione esterna è scesa fino a quasi zero. Quando ha superato in discesa il valore di circa {{pv}} pascal, l'acqua del bicchiere, che era a {{Tc|0}} °C, ha cominciato a bollire.
 
 ## Perché l'acqua congela bollendo {#congelamento}
 

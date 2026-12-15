@@ -273,7 +273,7 @@
         {
           "id": "A",
           "text": "Circa 12 kPa",
-          "feedback": "Hai probabilmente usato la concentrazione in mol/L invece che in mol/m³: manca un fattore 10."
+          "feedback": "12 kPa è un decimo del valore giusto: ricontrolla le potenze di dieci nel prodotto cRT, con c = 50 mol/m³."
         },
         {
           "id": "B",

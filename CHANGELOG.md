@@ -1,3 +1,22 @@
+# 1.109.0: revisione, fase 5
+
+Quinta fase della revisione: correzioni di chimica e di biologia e copertura dichiarata. Nessun contenuto nuovo di chimica o di biologia.
+
+- Chimica:
+  - tampone acetato: un solo pK_a, 4,76, in tutta l'unità, con i risultati ricalcolati (4,67, 4,85, 3,48; 14,3 g di acetato per il tampone a pH 5,00);
+  - le frasi sul «modello del programma» delle unità con un'attività (03, 05, 11, 12, 14, 15, 18, 20, 22, 24, 25) descrivono ora il modello stesso;
+  - chemistry-14: la domanda sull'acqua prodotta da 2 mol di O₂ non rimanda più a un grafico che l'unità non ha;
+  - etichette di carte («K DIMINUISCE», «TRA 90% E 100%», che non si sovrappone più a «OLTRE IL 100%»), la domanda sull'energia reticolare nomina NaCl e MgO, la calcolatrice dà 5,004, «50 000» con lo spazio.
+- Biologia:
+  - regioni speciali di Marte: la soglia in vigore del COSPAR, −28 °C, nel quiz e nel libro di biology-18 e nella figura 6 di biology-21, dove il valore del 2007 resta come storia;
+  - biology-19: un solo potenziale per la coppia H⁺/H₂, −0,42 V, anche nel mini esercizio (1,24 V e −239 kJ/mol);
+  - biology-02: «in due centesimi di secondo impiega quasi sei ore», coerente con i dati dell'unità; biology-01: sono le molecole con una testa polare e una coda apolare a formare le membrane;
+  - biology-03: il feedback sull'opzione da 12 kPa spiega l'errore di un fattore dieci; biology-13: il ripasso elenca soltanto ciò che il percorso tratta; biology-32: N₂O e NO₂ con i pedici;
+  - i livelli Approfondisci di biology-02, 04 e 05, che si leggono da soli, cominciano con «Un altro errore frequente» al posto di «Terzo errore».
+- Moduli: resistività in MΩ·cm, errore della sonda di circa sette centesimi per unità di pH, rapporto fra le costanti di SO₂ e CO₂ di decine di migliaia, data di Arrhenius uguale nel glossario e nel corso (chemistry-21); il bicchiere della camera stagna è scaldato alla temperatura della superficie, e i flussi delle stelle sono calcolati con i valori arrotondati dell'enunciato (biology-26).
+- Libro: un rimando a un'unità senza capitolo apre l'unità, al posto del pianeta con «Capitolo in preparazione».
+- Copertura dichiarata: la biblioteca dei moduli dice che chimica e biologia hanno per ora moduli su un pianeta ciascuna; la visita guidata, la pagina dei percorsi tematici e la ricerca dicono che i percorsi tematici sono di matematica e di fisica; il catalogo e il percorso di biologia dicono che il settore è un percorso di astrobiologia, complementare al programma di scienze naturali.
+
 # 1.108.0: revisione, fase 4
 
 Quarta fase della revisione: il libro di fisica e i prerequisiti.

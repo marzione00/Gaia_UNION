@@ -104,7 +104,7 @@
         ],
         "intermediate": [
           "Nelle addizioni l’unità ripetuta ha la stessa formula del monomero; nelle condensazioni bisogna togliere la massa delle molecole d’acqua liberate per ogni unità, due nel caso del nylon-6,6.",
-          "Il modello del programma calcola la massa molare della catena come n per la massa dell’unità, regolabile da 10 a 100 g/mol: con 28 g/mol, il valore approssimato dell’etilene, dieci unità danno 280 g/mol. Il grafico è una retta per l’origine, con pendenza uguale alla massa dell’unità.",
+          "La massa molare della catena vale n per la massa dell’unità: con 28 g/mol, il valore approssimato dell’etilene, dieci unità danno 280 g/mol. In funzione di n è una retta per l’origine, con pendenza uguale alla massa dell’unità: raddoppiando le unità raddoppia la massa.",
           "Esempio svolto sul primo problema: una catena di polietilene da 56 100 g/mol, divisa per 28,05 g/mol, contiene circa 2000 unità. Il controllo inverso, 2000 · 28,05, restituisce la massa di partenza."
         ],
         "advanced": [

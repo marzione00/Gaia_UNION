@@ -9,6 +9,7 @@ luogo: sito:faro
 concetti: zona abitabile; acqua liquida e abitabilità; perdita dell'atmosfera; ambiente abitabile e ambiente abitato
 fonti: J. F. Kasting, D. P. Whitmire, R. T. Reynolds, Habitable zones around main sequence stars, Icarus 101 (1993) 108-128; R. K. Kopparapu e altri, Habitable zones around main-sequence stars: new estimates, The Astrophysical Journal 765 (2013) 131; Y. Abe, A. Abe-Ouchi, N. H. Sleep, K. J. Zahnle, Habitable zone limits for dry planets, Astrobiology 11 (2011) 443-460; A. Zsom e altri, Toward the minimum inner edge distance of the habitable zone, The Astrophysical Journal 778 (2013) 109; D. O. Gough, Solar interior structure and luminosity variations, Solar Physics 74 (1981) 21-34
 c-seff: Lstar/a^2
+c-seffr: (round(Lstar*100)/100)/(round(a*100)/100)^2
 c-din: sqrt(Lstar/1.01)
 c-dout: sqrt(Lstar/0.35)
 c-dven: sqrt(Lstar/1.78)
@@ -61,9 +62,9 @@ Il modello della zona abitabile resta utile. Per un astronomo che deve scegliere
 ## Domande di controllo {#controllo}
 
 ::: esercizio Il flusso del pianeta [base]
-Verifica che {{pianeta}}, con una stella di luminosità {{Lstar|2}} volte quella del Sole e a {{a|2}} UA, riceve circa {{seff|2}} volte il flusso terrestre.
+Verifica che {{pianeta}}, con una stella di luminosità {{Lstar|2}} volte quella del Sole e a {{a|2}} UA, riceve circa {{seffr|2}} volte il flusso terrestre.
 >>> soluzione
-Il flusso scala come $L/a^2$: ${{Lstar|2}}/{{a|2}}^2 \approx {{seff|2}}$, con $L$ in luminosità solari e $a$ in unità astronomiche.
+Il flusso scala come $L/a^2$: ${{Lstar|2}}/{{a|2}}^2 \approx {{seffr|2}}$, con $L$ in luminosità solari e $a$ in unità astronomiche.
 :::
 
 ::: esercizio Marte nella zona [medio]

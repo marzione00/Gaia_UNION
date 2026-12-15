@@ -98,7 +98,7 @@
       "text": {
         "base": [
           "L’attività propone quattro problemi guidati: le moli e le molecole in 36 g d’acqua, la massa di 0,25 mol di cloruro di sodio, la composizione percentuale dell’acqua, la formula minima di un composto a partire dalla sua composizione. Per completarla risolvi tre problemi, con al massimo un errore ciascuno.",
-          "Scrivi sempre le unità durante il calcolo. Grammi divisi per grammi su mole danno moli, e moli moltiplicate per particelle su mole danno particelle. Se le unità del risultato sono sbagliate, anche la formula usata lo è. Il modello del programma calcola n = m/M: con M = 18 g/mol, 9 g corrispondono a 0,5 mol."
+          "Scrivi sempre le unità durante il calcolo. Grammi divisi per grammi su mole danno moli, e moli moltiplicate per particelle su mole danno particelle. Se le unità del risultato sono sbagliate, anche la formula usata lo è. Per l’acqua, con M = 18 g/mol, 9 g corrispondono a n = m/M = 0,5 mol."
         ],
         "intermediate": [
           "Ogni problema segue gli stessi quattro passi: individua il dato e la grandezza richiesta, scegli la relazione che le collega, esegui il conto con le unità, verifica il risultato percorrendo il ponte nel verso opposto.",

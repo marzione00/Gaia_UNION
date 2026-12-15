@@ -1944,7 +1944,7 @@
     },
     {
      "id": "chemistry-06-q4",
-     "prompt": "Quale composto ha l’energia reticolare maggiore?",
+     "prompt": "Quale ha l’energia reticolare maggiore, NaCl o MgO?",
      "options": [
       {
        "id": "A",
@@ -13534,7 +13534,7 @@
       ],
       "advanced": [
        "La pesata idrostatica misura il volume meglio del cilindro. Il campione della stazione ha massa 152,4 g in aria e 122,0 g quando è appeso completamente immerso in acqua a 20 °C, dove l’acqua ha densità 0,9982 g/cm³. La differenza, 30,4 g, è la massa d’acqua spostata, e il volume vale 30,4 / 0,9982 ≈ 30,5 cm³.",
-       "La densità è quindi 152,4 / 30,5 ≈ 5,00 g/cm³, nell’intervallo tipico della pirite. Un campione d’oro della stessa massa occuperebbe soltanto 7,9 cm³ e in acqua perderebbe appena 7,9 g di massa apparente: la differenza fra le due ipotesi è enorme rispetto a qualunque errore di misura ragionevole. La calcolatrice dà 4,9967, e il risultato si scrive 5,00 perché il volume è noto con tre cifre significative.",
+       "La densità è quindi 152,4 / 30,5 ≈ 5,00 g/cm³, nell’intervallo tipico della pirite. Un campione d’oro della stessa massa occuperebbe soltanto 7,9 cm³ e in acqua perderebbe appena 7,9 g di massa apparente: la differenza fra le due ipotesi è enorme rispetto a qualunque errore di misura ragionevole. La calcolatrice dà 5,004, e il risultato si scrive 5,00 perché il volume è noto con tre cifre significative.",
        "La densità di liquidi e gas cambia con la temperatura, e quella dei gas anche con la pressione. Un valore di tabella senza le condizioni di misura è incompleto, e confrontare una misura fatta a 30 °C con un dato a 4 °C può introdurre un errore maggiore dell’incertezza dello strumento.",
        "Le trasformazioni chimiche rispettano una legge di bilancio: in un sistema chiuso la massa dei prodotti è uguale a quella dei reagenti. Lavoisier scaldò lo stagno in un pallone sigillato e trovò la massa complessiva invariata, mentre il metallo si ricopriva di una polvere più pesante; riaprendo il pallone entrava aria. Nel Trattato elementare di chimica del 1789 enunciò il principio che nelle operazioni chimiche la quantità di materia resta la stessa."
       ]
@@ -14215,7 +14215,7 @@
        "Spiega infine perché la media è così vicina a 12, e quale isotopo la sposterebbe di più se la sua abbondanza cambiasse."
       ],
       "advanced": [
-       "Il carbonio-14 collega l’unità alla fisica dei nuclei. Ha un tempo di dimezzamento di circa 5730 anni: misurandone la frazione residua in un reperto organico si stima da quanto tempo l’organismo è morto, fino a circa 50.000 anni fa. L’unità «Nuclei, decadimenti e datazioni» spiega perché alcuni nuclei sono instabili.",
+       "Il carbonio-14 collega l’unità alla fisica dei nuclei. Ha un tempo di dimezzamento di circa 5730 anni: misurandone la frazione residua in un reperto organico si stima da quanto tempo l’organismo è morto, fino a circa 50 000 anni fa. L’unità «Nuclei, decadimenti e datazioni» spiega perché alcuni nuclei sono instabili.",
        "L’energia di legame, che spiega le masse non intere, è anche la fonte dell’energia delle stelle, trattata nell’unità «Energia dal nucleo: fusione nelle stelle».",
        "Nel diario prova a stimare l’età di un reperto che conserva metà del carbonio-14 iniziale."
       ]
@@ -14481,7 +14481,7 @@
      "text": {
       "base": [
        "L’attività propone quattro problemi guidati: le moli e le molecole in 36 g d’acqua, la massa di 0,25 mol di cloruro di sodio, la composizione percentuale dell’acqua, la formula minima di un composto a partire dalla sua composizione. Per completarla risolvi tre problemi, con al massimo un errore ciascuno.",
-       "Scrivi sempre le unità durante il calcolo. Grammi divisi per grammi su mole danno moli, e moli moltiplicate per particelle su mole danno particelle. Se le unità del risultato sono sbagliate, anche la formula usata lo è. Il modello del programma calcola n = m/M: con M = 18 g/mol, 9 g corrispondono a 0,5 mol."
+       "Scrivi sempre le unità durante il calcolo. Grammi divisi per grammi su mole danno moli, e moli moltiplicate per particelle su mole danno particelle. Se le unità del risultato sono sbagliate, anche la formula usata lo è. Per l’acqua, con M = 18 g/mol, 9 g corrispondono a n = m/M = 0,5 mol."
       ],
       "intermediate": [
        "Ogni problema segue gli stessi quattro passi: individua il dato e la grandezza richiesta, scegli la relazione che le collega, esegui il conto con le unità, verifica il risultato percorrendo il ponte nel verso opposto.",
@@ -15412,7 +15412,7 @@
       "advanced": [
        "Un errore sottile riguarda i metalli di transizione. Poiché il 4s si riempie prima del 3d, si è tentati di concludere che venga svuotato per ultimo. Accade il contrario: Fe³⁺ è [Ar] 3d⁵, e la scrittura [Ar] 3d³ 4s² è sbagliata.",
        "Anche la stima rapida della carica efficace inganna. Se i dieci elettroni interni del sodio annullassero esattamente dieci cariche, l’elettrone 3s sentirebbe Z_eff = 1; le energie misurate danno circa 1,8, perché l’orbitale 3s penetra nel nocciolo.",
-       "Un secondo errore riguarda l’affinità elettronica. È un’energia misurata su un atomo isolato, e tabelle diverse riportano per il cloro +349 oppure −349 kJ/mol, secondo la convenzione di segno. Il fluoro, che ha l’elettronegatività più alta, ha un’affinità elettronica minore di quella del cloro. Infine il modello del programma stima il raggio con r = 52,9 pm · n²/Z_eff: riproduce le tendenze, e i raggi misurati se ne discostano."
+       "Un secondo errore riguarda l’affinità elettronica. È un’energia misurata su un atomo isolato, e tabelle diverse riportano per il cloro +349 oppure −349 kJ/mol, secondo la convenzione di segno. Il fluoro, che ha l’elettronegatività più alta, ha un’affinità elettronica minore di quella del cloro. Infine la stima r = 52,9 pm · n²/Z_eff riproduce le tendenze dei raggi atomici, e i raggi misurati se ne discostano."
       ]
      }
     },
@@ -16407,7 +16407,7 @@
       "intermediate": [
        "Per la serie sulle quantità di energia usa Q = mL e Q = mcΔT con i dati dell’acqua. Mezzo chilogrammo di ghiaccio richiede 167 kJ per fondere, la stessa massa d’acqua circa 1130 kJ per vaporizzare.",
        "Esempio di ordinamento: fondere 100 g di ghiaccio richiede 33,4 kJ, scaldare 100 g d’acqua da 0 a 100 °C 41,8 kJ, vaporizzarli 225,7 kJ. Il riscaldamento dell’acqua liquida costa più della fusione, e la vaporizzazione più di tutto.",
-       "Per la curva di riscaldamento ricorda l’ordine dei tratti: riscaldamento del ghiaccio, fusione, riscaldamento dell’acqua, ebollizione, riscaldamento del vapore. Il modello del programma calcola Q = mL con L regolabile da 100 a 500 kJ/kg."
+       "Per la curva di riscaldamento ricorda l’ordine dei tratti: riscaldamento del ghiaccio, fusione, riscaldamento dell’acqua, ebollizione, riscaldamento del vapore. Nei tratti piatti il calore vale Q = mL: per fondere 1 kg di ghiaccio servono circa 334 kJ, per vaporizzare 1 kg d’acqua circa 2260 kJ."
       ],
       "advanced": [
        "Alcune carte di fenomeni quotidiani nascondono una trappola. La nuvoletta sopra una pentola è fatta di goccioline già condensate, e la brina su un vetro freddo nasce dal brinamento del vapore. Le bollicine che compaiono sul fondo della pentola molto prima dell’ebollizione contengono aria disciolta, meno solubile a caldo.",
@@ -16956,7 +16956,7 @@
      "text": {
       "base": [
        "L’attività propone quattro problemi guidati: la molarità di una soluzione di sale; una diluizione da preparare in laboratorio; la fisiologica; la percentuale in massa di una soluzione di zucchero. Per completare l’attività risolvi tre problemi, con al massimo un errore ciascuno.",
-       "Converti sempre i volumi in litri prima di calcolare la molarità: 250 mL sono 0,250 L. Nelle diluizioni chiediti che cosa resta costante, cioè le moli di soluto. Il modello del programma calcola c_f = c_i V_i/V_f: con 100 mL di soluzione 1 M portati a 500 mL la concentrazione scende a 0,2 M. Raddoppiando il volume finale la concentrazione si dimezza."
+       "Converti sempre i volumi in litri prima di calcolare la molarità: 250 mL sono 0,250 L. Nelle diluizioni chiediti che cosa resta costante, cioè le moli di soluto. La concentrazione finale vale c_f = c_i V_i/V_f: con 100 mL di soluzione 1 M portati a 500 mL la concentrazione scende a 0,2 M. Raddoppiando il volume finale la concentrazione si dimezza."
       ],
       "intermediate": [
        "Ogni problema segue la stessa traccia: scrivi i dati con le unità, individua la grandezza richiesta, scegli la relazione e controlla il risultato con il calcolo inverso. Se il risultato del controllo differisce dal dato, cerca l’errore nelle unità.",
@@ -17855,7 +17855,7 @@
        "Un’equazione chimica è bilanciata quando ogni elemento compare con lo stesso numero di atomi nei due membri. Si cambiano soltanto i coefficienti davanti alle formule, perché cambiare gli indici trasformerebbe le sostanze. Per la combustione del metano si scrive CH₄ + 2 O₂ → CO₂ + 2 H₂O. Conviene bilanciare prima gli elementi che compaiono in una sola sostanza per membro, e per ultimi idrogeno e ossigeno.",
        "I coefficienti sono rapporti fra moli. L’equazione 2 H₂ + O₂ → 2 H₂O significa che due moli di idrogeno reagiscono con una mole di ossigeno e producono due moli di acqua. Per passare dalle masse alle moli si usa la massa molare, poi il rapporto dei coefficienti, poi di nuovo la massa molare: 4,0 g di idrogeno sono 1,98 mol e producono 1,98 mol di acqua, circa 35,7 g.",
        "Quando i reagenti sono mescolati in un rapporto diverso da quello dei coefficienti, uno dei due si esaurisce per primo. È il reagente limitante, e decide quanto prodotto si forma; gli altri sono in eccesso e ne avanza una parte. Con 6 mol di idrogeno e 2 mol di ossigeno, le 2 mol di ossigeno richiedono 4 mol di idrogeno, che ci sono: l’ossigeno è limitante, si formano 4 mol di acqua e avanzano 2 mol di idrogeno.",
-       "Il modello del programma calcola le moli di acqua prodotte, n_acqua = min(n_H₂, 2 n_O₂). Il grafico sale finché l’idrogeno è limitante, poi resta piatto, perché da lì in avanti limita l’ossigeno."
+       "Le moli di acqua prodotte valgono n_acqua = min(n_H₂, 2 n_O₂): crescono con l’idrogeno finché è lui il limitante, poi restano ferme, perché da lì in avanti limita l’ossigeno."
       ],
       "intermediate": [
        "Esempio svolto: bilanciare il butano. Per C₄H₁₀ + O₂ → CO₂ + H₂O il carbonio richiede 4 CO₂, i dieci idrogeni 5 H₂O, e a destra ci sono 4 · 2 + 5 = 13 atomi di ossigeno, cioè 13/2 O₂. Moltiplicando per due: 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O, con 8 atomi di carbonio, 20 di idrogeno e 26 di ossigeno per parte.",
@@ -18092,7 +18092,7 @@
     },
     {
      "id": "chemistry-14-q6",
-     "prompt": "Nel laboratorio, con 2 mol di O₂, quanta acqua si forma con 8 mol di H₂?",
+     "prompt": "Con 2 mol di O₂ e 8 mol di H₂, quanta acqua si forma?",
      "options": [
       {
        "id": "A",
@@ -18102,7 +18102,7 @@
       {
        "id": "B",
        "text": "4 mol",
-       "feedback": "Esatto: è il tratto piatto del grafico, dove l’ossigeno limita."
+       "feedback": "Esatto: l’ossigeno è il reagente limitante, e 2 mol di O₂ danno 4 mol di acqua."
       },
       {
        "id": "C",
@@ -18495,7 +18495,7 @@
       ],
       "advanced": [
        "Le carte sulle cause separano tre categorie, e un caso reale le mescola. Nella sintesi dell’aspirina una parte dell’acido salicilico può restare non convertita, una parte formare sottoprodotti, e una parte del prodotto perdersi nella ricristallizzazione usata per purificarlo.",
-       "Distinguere le tre cause richiede misure diverse: la quantità di reagente rimasto per la conversione, l’analisi dei sottoprodotti per la selettività, il bilancio delle acque di lavaggio per le perdite. Il modello del programma riassume tutto in una sola resa percentuale.",
+       "Distinguere le tre cause richiede misure diverse: la quantità di reagente rimasto per la conversione, l’analisi dei sottoprodotti per la selettività, il bilancio delle acque di lavaggio per le perdite. La resa percentuale riassume tutto in un solo numero; per sapere quale causa abbia pesato di più servono le tre misure.",
        "Nella serie da ordinare per resa complessiva, inoltre, conta il numero di passaggi del percorso più lungo, come nelle sintesi convergenti."
       ]
      }
@@ -18852,7 +18852,7 @@
        },
        {
         "id": "alta",
-        "label": "PIÙ DEL 90%"
+        "label": "TRA 90% E 100%"
        },
        {
         "id": "oltre",
@@ -19834,7 +19834,7 @@
      "text": {
       "base": [
        "L’attività propone quattro problemi guidati: il fattore di accelerazione da 25 a 35 °C; il rallentamento in frigorifero; l’energia di attivazione di una reazione che raddoppia la velocità fra 300 e 310 K; l’effetto di un catalizzatore. Per completare l’attività risolvi tre problemi, con al massimo un errore ciascuno.",
-       "Converti sempre le temperature in kelvin ed esprimi E_a in J/mol: con R = 8,314 J/(mol K) le unità devono tornare. Il modello del programma calcola k(T) = A e^(−E_a/RT) fra 250 e 800 K.",
+       "Converti sempre le temperature in kelvin ed esprimi E_a in J/mol: con R = 8,314 J/(mol K) le unità devono tornare. Con queste unità l’esponente −E_a/RT è un numero puro, come deve essere l’argomento di un’esponenziale.",
        "In ogni problema scrivi prima la formula con i simboli, poi sostituisci i numeri con le unità. Se il risultato non torna, controlla per prima cosa le temperature in kelvin e l’energia in joule."
       ],
       "intermediate": [
@@ -19844,7 +19844,7 @@
       ],
       "advanced": [
        "I problemi usano l’equazione di Arrhenius con un valore di A costante, e nella realtà A dipende un poco dalla temperatura. Su intervalli di qualche decina di gradi l’effetto è trascurabile rispetto all’esponenziale.",
-       "Il modello del programma dà un ordine di grandezza utile: con A = 10⁶ s⁻¹ ed E_a = 50 kJ/mol, a 500 K vale e^(−50 000/(8,314 · 500)) · 10⁶ ≈ 6,0 s⁻¹. Prova a stimare a mente come cambia k raddoppiando E_a alla stessa temperatura.",
+       "Un esempio dà un ordine di grandezza utile: con A = 10⁶ s⁻¹ ed E_a = 50 kJ/mol, a 500 K la costante vale e^(−50 000/(8,314 · 500)) · 10⁶ ≈ 6,0 s⁻¹. Prova a stimare a mente come cambia k raddoppiando E_a alla stessa temperatura.",
        "Raddoppiando E_a a 100 kJ/mol, l’esponenziale a 500 K diventa e^(−24,05), e k scende a circa 3,6 · 10⁻⁵ s⁻¹: un fattore di circa centosessantamila."
       ]
      }
@@ -20788,7 +20788,7 @@
       ],
       "advanced": [
        "La serie sulle scelte industriali chiede di distinguere fra resa e velocità, e alcune scelte servono a entrambe. Il catalizzatore aumenta la velocità e, permettendo di lavorare a temperatura più bassa, migliora indirettamente la resa.",
-       "La rimozione dell’ammoniaca per liquefazione sposta l’equilibrio, e il riciclo dei gas non reagiti aumenta la conversione complessiva senza cambiare l’equilibrio nel reattore. Il modello del programma calcola K(T) con l’equazione di van 't Hoff: con K₀ = 1 a 298,15 K e ΔH = +20 kJ/mol, a 350 K vale circa 3,3.",
+       "La rimozione dell’ammoniaca per liquefazione sposta l’equilibrio, e il riciclo dei gas non reagiti aumenta la conversione complessiva senza cambiare l’equilibrio nel reattore. L’equazione di van 't Hoff dà K a un’altra temperatura: con K = 1 a 298,15 K e ΔH = +20 kJ/mol, a 350 K la costante vale circa 3,3.",
        "Le carte trattano ogni scelta separatamente; nel reattore reale temperatura, pressione e catalizzatore si scelgono insieme, in base ai costi."
       ]
      }
@@ -21113,7 +21113,7 @@
        },
        {
         "id": "diminuisce",
-        "label": "K «Diminuisce»"
+        "label": "K DIMINUISCE"
        },
        {
         "id": "uguale",
@@ -21691,10 +21691,10 @@
        "La capacità tamponante misura quanto acido o base forte occorre aggiungere a un litro di tampone per cambiarne il pH di un’unità. Cresce con le concentrazioni delle due forme ed è massima quando le due forme sono in quantità uguali. Un tampone più concentrato assorbe più acido prima di esaurirsi."
       ],
       "intermediate": [
-       "Esempio svolto: un’aggiunta di acido. Un litro di tampone contiene 0,100 mol di acido acetico e 0,100 mol di acetato di sodio, con pH 4,74. Si aggiungono 0,010 mol di HCl. L’acetato scende a 0,090 mol e l’acido sale a 0,110 mol, e il nuovo pH vale 4,74 + log(0,090/0,110) ≈ 4,66. La stessa quantità di HCl in un litro d’acqua pura porterebbe il pH da 7,00 a 2,00.",
-       "Esempio svolto: un’aggiunta di base. Con 0,010 mol di idrossido di sodio l’acido scende a 0,090 mol e l’acetato sale a 0,110 mol, e il pH sale a 4,83. In acqua pura salirebbe a 12,00. Il tampone ha ridotto la variazione di pH da cinque unità a meno di un decimo.",
-       "Esempio svolto: preparare un tampone. Per un litro di tampone a pH 5,00 con 0,100 mol di acido acetico, log([A⁻]/[HA]) = 5,00 − 4,74 = 0,26 e il rapporto vale 10^0,26 ≈ 1,8. Servono 0,180 mol di acetato di sodio, cioè 14,8 g con M = 82,03 g/mol.",
-       "Esempio svolto: il tampone si esaurisce. Aggiungendo 0,090 mol di HCl allo stesso litro, l’acetato scende a 0,010 mol e l’acido sale a 0,190 mol: il pH crolla a circa 3,47. Oltre 0,100 mol di acido l’acetato è finito, e l’acido in più agisce come in acqua pura.",
+       "Esempio svolto: un’aggiunta di acido. Un litro di tampone contiene 0,100 mol di acido acetico e 0,100 mol di acetato di sodio, con pH 4,76. Si aggiungono 0,010 mol di HCl. L’acetato scende a 0,090 mol e l’acido sale a 0,110 mol, e il nuovo pH vale 4,76 + log(0,090/0,110) ≈ 4,67. La stessa quantità di HCl in un litro d’acqua pura porterebbe il pH da 7,00 a 2,00.",
+       "Esempio svolto: un’aggiunta di base. Con 0,010 mol di idrossido di sodio l’acido scende a 0,090 mol e l’acetato sale a 0,110 mol, e il pH sale a 4,85. In acqua pura salirebbe a 12,00. Il tampone ha ridotto la variazione di pH da cinque unità a meno di un decimo.",
+       "Esempio svolto: preparare un tampone. Per un litro di tampone a pH 5,00 con 0,100 mol di acido acetico, log([A⁻]/[HA]) = 5,00 − 4,76 = 0,24 e il rapporto vale 10^0,24 ≈ 1,7. Servono 0,174 mol di acetato di sodio, cioè 14,3 g con M = 82,03 g/mol.",
+       "Esempio svolto: il tampone si esaurisce. Aggiungendo 0,090 mol di HCl allo stesso litro, l’acetato scende a 0,010 mol e l’acido sale a 0,190 mol: il pH crolla a circa 3,48. Oltre 0,100 mol di acido l’acetato è finito, e l’acido in più agisce come in acqua pura.",
        "Prova tu: qual è il pH di un tampone acetato con rapporto base su acido 2 : 1? E con rapporto 1 : 2?"
       ],
       "advanced": [
@@ -21716,10 +21716,10 @@
       ],
       "intermediate": [
        "Esempio svolto sul secondo problema. Con base e acido nel rapporto 2 : 1 il logaritmo vale log 2 ≈ 0,30, e il pH supera il pK_a di 0,30 unità. Controllo: con più base che acido il pH deve essere maggiore del pK_a, e lo è.",
-       "Nel problema sul sangue l’incognita è il rapporto: da 7,4 = 6,1 + log r si ottiene log r = 1,3 e r = 10^1,3 ≈ 20. Il modello del programma calcola il pH in funzione del rapporto base su acido, da 0,1 a 10: con pK_a = 4,8 e rapporto 1 il pH vale 4,8."
+       "Nel problema sul sangue l’incognita è il rapporto: da 7,4 = 6,1 + log r si ottiene log r = 1,3 e r = 10^1,3 ≈ 20. Per il tampone acetato, con rapporto base su acido uguale a 1, il pH coincide con il pK_a, 4,76; con rapporto 10 vale 5,76, con rapporto 0,1 vale 3,76."
       ],
       "advanced": [
-       "Il modello del programma mostra una curva logaritmica: moltiplicare il rapporto per dieci aggiunge un’unità di pH, e fra i rapporti 0,1 e 10 il pH percorre soltanto due unità. È la ragione per cui un tampone resiste alle aggiunte.",
+       "Il pH dipende dal logaritmo del rapporto: moltiplicare il rapporto per dieci aggiunge un’unità di pH, e fra i rapporti 0,1 e 10 il pH percorre soltanto due unità. È la ragione per cui un tampone resiste alle aggiunte.",
        "Nel problema sull’aggiunta di acido conviene lavorare in moli, perché il volume compare sia nel numeratore sia nel denominatore del rapporto e si semplifica. Il risultato vale anche se l’acido aggiunto diluisce un poco la soluzione.",
        "Prova anche a usare il modello all’indietro: dato il pH voluto e il pK_a, il rapporto si legge sull’asse orizzontale, e da esso si ricava la quantità di sale da pesare."
       ]
@@ -21736,7 +21736,7 @@
        "Quarto errore: pensare che diluire un tampone ne cambi il pH. Il rapporto fra le due forme resta lo stesso, e il pH resta quasi invariato; diminuisce invece la capacità tamponante, nella stessa proporzione della concentrazione. Per questo i tamponi di laboratorio si preparano abbastanza concentrati."
       ],
       "intermediate": [
-       "Esempio svolto: la diluizione. Diluendo dieci volte il tampone acetato con 0,100 mol di acido e 0,100 mol di acetato per litro, il rapporto resta 1 e il pH resta 4,74. La capacità tamponante, invece, diventa dieci volte più piccola: basterebbero 0,009 mol di acido forte per litro per esaurire quasi tutto l’acetato.",
+       "Esempio svolto: la diluizione. Diluendo dieci volte il tampone acetato con 0,100 mol di acido e 0,100 mol di acetato per litro, il rapporto resta 1 e il pH resta 4,76. La capacità tamponante, invece, diventa dieci volte più piccola: basterebbero 0,009 mol di acido forte per litro per esaurire quasi tutto l’acetato.",
        "Esempio svolto: i tamponi di tutti i giorni. Bibite e marmellate contengono spesso acido citrico e citrato di sodio, indicati in etichetta come correttori di acidità, e molti detergenti per la pelle sono tamponati intorno a pH 5,5.",
        "Prova tu: un tampone fosfato con pK_a 7,2 ha rapporto base su acido 0,5. Qual è il suo pH? Controlla che il risultato stia dentro l’intervallo utile del tampone."
       ],
@@ -22600,7 +22600,7 @@
        "Esempio svolto: dare un nome. Una catena di cinque carboni con un gruppo metile sul secondo carbonio si chiama 2-metilpentano: si sceglie la catena più lunga, si numera dalla parte più vicina al ramo e si indica la posizione. Una catena di tre carboni con due metili sul secondo è il 2,2-dimetilpropano.",
        "Esempio svolto: contare gli isomeri. La formula C₅H₁₂ ha tre isomeri di struttura: il pentano lineare, il 2-metilbutano e il 2,2-dimetilpropano. La formula C₆H₁₄ ne ha cinque. Il numero cresce rapidamente con la lunghezza della catena, ed è una delle ragioni dell’enorme varietà dei composti organici.",
        "Esempio svolto: riconoscere un gruppo funzionale. Nella molecola CH₃COOCH₂CH₃ il gruppo −COO− unisce due catene, ed è quindi un estere, l’acetato di etile, il solvente di alcuni smalti per unghie. Nella molecola CH₃COCH₃ il gruppo C=O sta fra due carboni, ed è un chetone, l’acetone.",
-       "Esempio svolto: l’ossigeno della combustione. Un alcano brucia secondo CₙH₂ₙ₊₂ + (3n + 1)/2 O₂ → n CO₂ + (n + 1) H₂O. Per il metano servono 2 mol di ossigeno per mole, per il propano 5, per l’ottano 12,5. Il modello del programma calcola l’ossigeno richiesto in funzione del numero di carboni.",
+       "Esempio svolto: l’ossigeno della combustione. Un alcano brucia secondo CₙH₂ₙ₊₂ + (3n + 1)/2 O₂ → n CO₂ + (n + 1) H₂O. Per il metano servono 2 mol di ossigeno per mole, per il propano 5, per l’ottano 12,5. L’ossigeno richiesto cresce di 1,5 mol per ogni carbonio in più nella catena.",
        "Prova tu: quante moli di ossigeno servono per bruciare una mole di butano, e quante moli di anidride carbonica si formano?"
       ],
       "advanced": [
@@ -23216,7 +23216,7 @@
       ],
       "intermediate": [
        "Nelle addizioni l’unità ripetuta ha la stessa formula del monomero; nelle condensazioni bisogna togliere la massa delle molecole d’acqua liberate per ogni unità, due nel caso del nylon-6,6.",
-       "Il modello del programma calcola la massa molare della catena come n per la massa dell’unità, regolabile da 10 a 100 g/mol: con 28 g/mol, il valore approssimato dell’etilene, dieci unità danno 280 g/mol. Il grafico è una retta per l’origine, con pendenza uguale alla massa dell’unità.",
+       "La massa molare della catena vale n per la massa dell’unità: con 28 g/mol, il valore approssimato dell’etilene, dieci unità danno 280 g/mol. In funzione di n è una retta per l’origine, con pendenza uguale alla massa dell’unità: raddoppiando le unità raddoppia la massa.",
        "Esempio svolto sul primo problema: una catena di polietilene da 56 100 g/mol, divisa per 28,05 g/mol, contiene circa 2000 unità. Il controllo inverso, 2000 · 28,05, restituisce la massa di partenza."
       ],
       "advanced": [
@@ -23760,7 +23760,7 @@
      "text": {
       "base": [
        "La NASA usa una definizione operativa: la vita è un sistema chimico autosufficiente capace di evoluzione darwiniana. Autosufficiente significa che il sistema prende da sé energia e materia dall’ambiente; capace di evoluzione significa che conserva un’informazione ereditaria, la copia con piccoli errori e la trasmette, così che la selezione naturale possa agire. Un virus si riproduce ed evolve solo dentro una cellula ospite: per questa definizione non è autosufficiente.",
-       "L’acqua è polare, forma legami a idrogeno, scioglie ioni e molecole polari ed esclude le sostanze apolari, che per questo si raccolgono in membrane. Ha un calore specifico alto, 4,18 J/(g·K), un’entalpia di vaporizzazione grande, 40,7 kJ/mol a 100 °C, e il suo ghiaccio galleggia, isolando l’acqua liquida sottostante.",
+       "L’acqua è polare, forma legami a idrogeno, scioglie ioni e molecole polari ed esclude le parti apolari delle molecole: per questo le molecole con una testa polare e una coda apolare si dispongono in membrane. Ha un calore specifico alto, 4,18 J/(g·K), un’entalpia di vaporizzazione grande, 40,7 kJ/mol a 100 °C, e il suo ghiaccio galleggia, isolando l’acqua liquida sottostante.",
        "Esempio: tutti gli organismi conosciuti sono fatti soprattutto di sei elementi, carbonio, idrogeno, ossigeno, azoto, fosforo e zolfo. Nel corpo umano l’ossigeno, quasi tutto nell’acqua, è circa il 65% della massa, il carbonio circa il 18%, l’idrogeno circa il 10%, l’azoto circa il 3%. Per scaldare di 10 K un chilogrammo d’acqua servono circa 41,8 kJ: per questo i laghi e gli organismi cambiano temperatura lentamente.",
        "Che le molecole dei viventi obbediscano alle stesse leggi della chimica del laboratorio fu una scoperta. Nel 1828 Friedrich Wöhler ottenne l’urea, una sostanza delle urine, scaldando un sale inorganico, il cianato d’ammonio. Fu il primo colpo alla convinzione che le sostanze organiche richiedessero una forza vitale, e aprì la strada alla chimica organica."
       ],
@@ -24149,7 +24149,7 @@
      "title": "Errori e cellule ai limiti",
      "text": {
       "base": [
-       "Errore frequente: pensare che i tempi di diffusione crescano come la distanza. Crescono con il quadrato: una molecola che attraversa un batterio in un centesimo di secondo impiega quasi tre ore a percorrere un millimetro.",
+       "Errore frequente: pensare che i tempi di diffusione crescano come la distanza. Crescono con il quadrato: una molecola che attraversa un batterio in due centesimi di secondo impiega quasi sei ore a percorrere un millimetro.",
        "Secondo errore: riconoscere la vita dalla forma. Strutture rotonde o allungate di dimensioni cellulari si formano anche nei minerali. Nel caso di ALH84001 i carbonati, le molecole organiche e la magnetite si sono rivelati spiegabili senza la vita, e le strutture di venti-cento nanometri sono troppo piccole: una membrana spessa 4,5 nm occuperebbe quasi metà del volume di una sfera di 50 nm.",
        "Un terzo errore è credere che una cellula più grande sia più efficiente. Il volume cresce più in fretta della superficie, e senza strutture speciali una cellula grande si nutre peggio di una piccola."
       ],
@@ -24159,7 +24159,7 @@
        "Esempio svolto: i nanobatteri. Negli anni Novanta alcuni ricercatori sostennero di aver trovato nel sangue umano batteri di poche decine di nanometri che si moltiplicavano in coltura. Studi pubblicati nel 2008 mostrarono che si trattava di granuli minerali di fosfato di calcio rivestiti di proteine, che crescono per precipitazione chimica: crescere e avere una forma regolare non basta a essere vivi."
       ],
       "advanced": [
-       "Terzo errore: credere che i procarioti siano sempre più piccoli degli eucarioti. Thiomargarita magnifica, un batterio, forma cellule lunghe quasi un centimetro; ci riesce con un grande vacuolo centrale e con il DNA distribuito in tanti piccoli compartimenti, in modo che ogni regione del citoplasma abbia istruzioni vicine. Le cellule giganti aggirano il vincolo geometrico senza eliminarlo.",
+       "Un altro errore frequente: credere che i procarioti siano sempre più piccoli degli eucarioti. Thiomargarita magnifica, un batterio, forma cellule lunghe quasi un centimetro; ci riesce con un grande vacuolo centrale e con il DNA distribuito in tanti piccoli compartimenti, in modo che ogni regione del citoplasma abbia istruzioni vicine. Le cellule giganti aggirano il vincolo geometrico senza eliminarlo.",
        "Le cellule più piccole conosciute raggiungono il limite rinunciando in parte all’autosufficienza: i batteri ultrapiccoli dell’acqua di falda e l’archeo Nanoarchaeum equitans dipendono da altri microrganismi per molte molecole.",
        "Il dibattito su ALH84001 ebbe un effetto duraturo sull’astrobiologia. Mostrò che una prova di vita deve essere composta da più indizi indipendenti, ciascuno con le sue spiegazioni non biologiche escluse, e contribuì alla nascita dell’istituto di astrobiologia della NASA nel 1998. Il meteorite resta un campione prezioso: i suoi carbonati, formati circa quattro miliardi di anni fa, testimoniano acqua liquida sul Marte antico."
       ]
@@ -24640,7 +24640,7 @@
       {
        "id": "A",
        "text": "Circa 12 kPa",
-       "feedback": "Hai probabilmente usato la concentrazione in mol/L invece che in mol/m³: manca un fattore 10."
+       "feedback": "12 kPa è un decimo del valore giusto: ricontrolla le potenze di dieci nel prodotto cRT, con c = 50 mol/m³."
       },
       {
        "id": "B",
@@ -24849,7 +24849,7 @@
        "Esempio svolto: un fattore dieci per unità. Il ferro nel Sole ha log ε ≈ 7,46, il magnesio ≈ 7,55. Le due abbondanze differiscono di 0,09 unità, un fattore 10^0,09 ≈ 1,23: magnesio e ferro sono quasi ugualmente abbondanti, e insieme al silicio formano le rocce dei pianeti."
       ],
       "advanced": [
-       "Terzo errore: leggere le abbondanze logaritmiche come numeri ordinari. Fra il carbonio, 8,43, e il fosforo, 5,41, ci sono tre unità: un fattore mille. Il rapporto di Redfield del plancton, 106 atomi di carbonio per ogni atomo di fosforo, mostra quanto la vita concentri questo elemento raro, che sulla Terra si trova quasi solo in minerali poco solubili.",
+       "Un altro errore frequente: leggere le abbondanze logaritmiche come numeri ordinari. Fra il carbonio, 8,43, e il fosforo, 5,41, ci sono tre unità: un fattore mille. Il rapporto di Redfield del plancton, 106 atomi di carbonio per ogni atomo di fosforo, mostra quanto la vita concentri questo elemento raro, che sulla Terra si trova quasi solo in minerali poco solubili.",
        "Nelle nubi la glicina manca ancora di un’osservazione sicura, perché le sue righe sono deboli e si confondono con quelle di molecole più abbondanti. Nelle nubi si vedono però suoi precursori, come l’amminoacetonitrile, e la glicina è stata misurata nella polvere della cometa Wild 2 e nella chioma della cometa 67P.",
        "Le misure in laboratorio sono indispensabili per riconoscere una molecola nello spazio. Ogni nuova identificazione richiede di misurare lo spettro rotazionale della molecola in laboratorio con una precisione di poche parti per milione, e poi di trovare nel cielo più righe alle frequenze previste, con intensità coerenti fra loro. Una sola riga coincidente non basta, perché le nubi più ricche mostrano migliaia di righe."
       ]
@@ -25193,7 +25193,7 @@
        "Esempio svolto: racemico o no. In un campione con 52 molecole di un amminoacido nella forma sinistra e 48 in quella destra, l’eccesso enantiomerico è (52 − 48)/100 = 4%. Gli amminoacidi delle proteine terrestri sono quasi al 100% nella forma sinistra; in alcuni amminoacidi di Murchison si sono misurati eccessi di qualche per cento, un indizio che interessa la prossima unità."
       ],
       "advanced": [
-       "Terzo errore: attribuire tutta l’acqua terrestre alle comete. L’acqua di 67P ha un rapporto D/H di 5,3 · 10⁻⁴, quella degli oceani di 1,56 · 10⁻⁴. In un miscuglio con acqua asteroidale di D/H 1,4 · 10⁻⁴, comete come 67P potrebbero aver fornito solo pochi per cento dell’acqua.",
+       "Un altro errore frequente: attribuire tutta l’acqua terrestre alle comete. L’acqua di 67P ha un rapporto D/H di 5,3 · 10⁻⁴, quella degli oceani di 1,56 · 10⁻⁴. In un miscuglio con acqua asteroidale di D/H 1,4 · 10⁻⁴, comete come 67P potrebbero aver fornito solo pochi per cento dell’acqua.",
        "L’apporto dallo spazio è stato significativo, ma la sua importanza per l’origine della vita resta aperta: gli impatti grandi distruggono quasi tutte le molecole, mentre l’onda d’urto in un’atmosfera ricca di azoto può produrre acido cianidrico. Chyba e Sagan conclusero nel 1992 che il peso relativo delle fonti dipende dalla composizione dell’atmosfera primitiva.",
        "Il modello del laboratorio usa un flusso costante e nessuna perdita. Il flusso attuale di materiale extraterrestre sulla Terra è stimato in decine di migliaia di tonnellate all’anno, quasi tutto in polveri; quattro miliardi di anni fa, durante il periodo dei grandi impatti, doveva essere molto più alto, con incertezze di ordini di grandezza."
       ]
@@ -27951,17 +27951,17 @@
      "title": "Verifica",
      "text": {
       "base": [
-       "Ripasso: leggi della segregazione e dell’assortimento indipendente; quadrato di Punnett; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
+       "Ripasso: legge della segregazione; probabilità dei genotipi in un incrocio Rr × Rr; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
        "Mini esercizio: in una coltura la frequenza di una variante passa da 0,4 a 0,5 in una generazione; il rapporto p/(1 − p) passa da 0,667 a 1, cioè aumenta di 1,5 volte, e quindi s = 0,5.",
        "Nelle domande ricorda che con s = 0 la frequenza resta uguale e che il rapporto p/(1 − p) cresce di 1 + s a ogni generazione."
       ],
       "intermediate": [
-       "Ripasso: leggi della segregazione e dell’assortimento indipendente; quadrato di Punnett; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
+       "Ripasso: legge della segregazione; probabilità dei genotipi in un incrocio Rr × Rr; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
        "Mini esercizio: in una coltura la frequenza di una variante passa da 0,4 a 0,5 in una generazione; il rapporto p/(1 − p) passa da 0,667 a 1, cioè aumenta di 1,5 volte, e quindi s = 0,5.",
        "Nelle domande ricorda che con s = 0 la frequenza resta uguale e che il rapporto p/(1 − p) cresce di 1 + s a ogni generazione."
       ],
       "advanced": [
-       "Ripasso: leggi della segregazione e dell’assortimento indipendente; quadrato di Punnett; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
+       "Ripasso: legge della segregazione; probabilità dei genotipi in un incrocio Rr × Rr; test del chi quadrato; frequenze alleliche ed equilibrio di Hardy-Weinberg; fitness relativa e coefficiente di selezione; formula p′ = p(1 + s)/(1 + sp); tempo di diffusione; dominanza e vantaggio dell’eterozigote; selezione osservata e in laboratorio.",
        "Mini esercizio: in una coltura la frequenza di una variante passa da 0,4 a 0,5 in una generazione; il rapporto p/(1 − p) passa da 0,667 a 1, cioè aumenta di 1,5 volte, e quindi s = 0,5.",
        "Nelle domande ricorda che con s = 0 la frequenza resta uguale e che il rapporto p/(1 − p) cresce di 1 + s a ogni generazione."
       ]
@@ -29848,7 +29848,7 @@
       },
       {
        "id": "B",
-       "text": "Temperatura sopra −25 °C e attività dell’acqua sopra 0,5",
+       "text": "Temperatura sopra −28 °C e attività dell’acqua sopra 0,5",
        "feedback": "Esatto: valori scelti con un margine rispetto ai limiti di crescita noti."
       },
       {
@@ -30009,17 +30009,17 @@
      "text": {
       "base": [
        "Ripasso: donatori, accettori e potenziali di riduzione; energia libera di ossidoriduzione; ATP come valuta; glicolisi; fermentazione lattica e alcolica; ciclo di Krebs; catena di trasporto e chemiosmosi; resa in ATP; respirazione anaerobica e zonazione dei sedimenti; chemiolitotrofi; energia nelle condizioni reali; ciclo dell’azoto; energia come requisito di abitabilità.",
-       "Mini esercizio: per due elettroni ceduti dall’idrogeno all’ossigeno ΔE°’ = 0,82 − (−0,41) = 1,23 V, e ΔG°’ ≈ −237 kJ/mol.",
+       "Mini esercizio: per due elettroni ceduti dall’idrogeno all’ossigeno ΔE°’ = 0,82 − (−0,42) = 1,24 V, e ΔG°’ ≈ −239 kJ/mol.",
        "Nelle domande ricorda che l’energia disponibile dipende dal dislivello fra donatore e accettore nella torre dei potenziali, e che l’ossigeno è l’accettore più energetico usato dalla vita."
       ],
       "intermediate": [
        "Ripasso: donatori, accettori e potenziali di riduzione; energia libera di ossidoriduzione; ATP come valuta; glicolisi; fermentazione lattica e alcolica; ciclo di Krebs; catena di trasporto e chemiosmosi; resa in ATP; respirazione anaerobica e zonazione dei sedimenti; chemiolitotrofi; energia nelle condizioni reali; ciclo dell’azoto; energia come requisito di abitabilità.",
-       "Mini esercizio: per due elettroni ceduti dall’idrogeno all’ossigeno ΔE°’ = 0,82 − (−0,41) = 1,23 V, e ΔG°’ ≈ −237 kJ/mol.",
+       "Mini esercizio: per due elettroni ceduti dall’idrogeno all’ossigeno ΔE°’ = 0,82 − (−0,42) = 1,24 V, e ΔG°’ ≈ −239 kJ/mol.",
        "Nelle domande ricorda che l’energia disponibile dipende dal dislivello fra donatore e accettore nella torre dei potenziali, e che l’ossigeno è l’accettore più energetico usato dalla vita."
       ],
       "advanced": [
        "Ripasso: donatori, accettori e potenziali di riduzione; energia libera di ossidoriduzione; ATP come valuta; glicolisi; fermentazione lattica e alcolica; ciclo di Krebs; catena di trasporto e chemiosmosi; resa in ATP; respirazione anaerobica e zonazione dei sedimenti; chemiolitotrofi; energia nelle condizioni reali; ciclo dell’azoto; energia come requisito di abitabilità.",
-       "Mini esercizio: per due elettroni ceduti dall’idrogeno all’ossigeno ΔE°’ = 0,82 − (−0,41) = 1,23 V, e ΔG°’ ≈ −237 kJ/mol.",
+       "Mini esercizio: per due elettroni ceduti dall’idrogeno all’ossigeno ΔE°’ = 0,82 − (−0,42) = 1,24 V, e ΔG°’ ≈ −239 kJ/mol.",
        "Nelle domande ricorda che l’energia disponibile dipende dal dislivello fra donatore e accettore nella torre dei potenziali, e che l’ossigeno è l’accettore più energetico usato dalla vita."
       ]
      }
@@ -34395,7 +34395,7 @@
        "Prova tu: con la stessa incertezza per transito, quanti transiti servono per vedere a tre deviazioni standard un segnale di 100 parti per milione?"
       ],
       "advanced": [
-       "Shaw indicava nel 2005 lo spettro infrarosso come metodo migliore per studiare un pianeta lontano. Due sue affermazioni vanno corrette: la banda a 7,8 micrometri delle liste delle biofirme appartiene al protossido di azoto, N2O, mentre il testo indica il biossido NO2; l’emissione di un pianeta a 300 K, a 9,7 micrometri, appartiene all’infrarosso termico, mentre il testo la colloca nel vicino infrarosso.",
+       "Shaw indicava nel 2005 lo spettro infrarosso come metodo migliore per studiare un pianeta lontano. Due sue affermazioni vanno corrette: la banda a 7,8 micrometri delle liste delle biofirme appartiene al protossido di azoto, N₂O, mentre il testo indica il biossido NO₂; l’emissione di un pianeta a 300 K, a 9,7 micrometri, appartiene all’infrarosso termico, mentre il testo la colloca nel vicino infrarosso.",
        "La rivelazione del sodio era stata prevista. Nel 2000 Sara Seager e Dimitar Sasselov calcolarono che le righe dei metalli alcalini avrebbero dovuto produrre i segnali più forti negli spettri di trasmissione dei gioviani caldi, e indicarono il sodio come primo bersaglio. L’anno dopo Charbonneau e colleghi, con lo spettrografo di Hubble, lo trovarono, con un segnale più debole del previsto: una prima indicazione della presenza di nubi o di un’atmosfera povera di sodio."
       ]
      }

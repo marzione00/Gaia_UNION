@@ -33,7 +33,7 @@ export const PAGES = Object.freeze([
     ['moduli', 'Biblioteca dei moduli', 'Tutti i moduli dei pianeti, con ricerca e filtri', 'moduli letture biblioteca', { to: 'library', tab: 'cerca' }],
     ['avanzamento', 'Avanzamento della lettura', 'Moduli letti, recenti ed esercizi da rivedere', 'progressi riprendi rivedere esercizi letti', { to: 'library', tab: 'avanzamento' }],
     ['paths', 'Percorsi delle unità', 'Le unità di ogni disciplina e tre percorsi fra le discipline', 'percorsi curricolo itinerari', { to: 'paths', kind: 'unita' }],
-    ['tematici', 'Percorsi tematici dei moduli', 'Dieci itinerari fra pianeti e discipline', 'percorsi tematici itinerari moduli', { to: 'paths', kind: 'tematici' }],
+    ['tematici', 'Percorsi tematici dei moduli', 'Dieci itinerari di matematica e di fisica', 'percorsi tematici itinerari moduli', { to: 'paths', kind: 'tematici' }],
     ['lab', 'Laboratori', 'Modelli da esplorare con i parametri', 'laboratori simulazioni modelli', { to: 'route', scene: 'lab' }],
     ['journal', 'Diario', 'Note, scoperte e misure', 'diario note quaderno scoperte esplorazione', { to: 'route', scene: 'journal' }],
     ['ship', 'Nave', 'Gli strumenti di bordo', 'nave strumenti bordo', { to: 'route', scene: 'ship' }],

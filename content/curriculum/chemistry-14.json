@@ -76,7 +76,7 @@
           "Un’equazione chimica è bilanciata quando ogni elemento compare con lo stesso numero di atomi nei due membri. Si cambiano soltanto i coefficienti davanti alle formule, perché cambiare gli indici trasformerebbe le sostanze. Per la combustione del metano si scrive CH₄ + 2 O₂ → CO₂ + 2 H₂O. Conviene bilanciare prima gli elementi che compaiono in una sola sostanza per membro, e per ultimi idrogeno e ossigeno.",
           "I coefficienti sono rapporti fra moli. L’equazione 2 H₂ + O₂ → 2 H₂O significa che due moli di idrogeno reagiscono con una mole di ossigeno e producono due moli di acqua. Per passare dalle masse alle moli si usa la massa molare, poi il rapporto dei coefficienti, poi di nuovo la massa molare: 4,0 g di idrogeno sono 1,98 mol e producono 1,98 mol di acqua, circa 35,7 g.",
           "Quando i reagenti sono mescolati in un rapporto diverso da quello dei coefficienti, uno dei due si esaurisce per primo. È il reagente limitante, e decide quanto prodotto si forma; gli altri sono in eccesso e ne avanza una parte. Con 6 mol di idrogeno e 2 mol di ossigeno, le 2 mol di ossigeno richiedono 4 mol di idrogeno, che ci sono: l’ossigeno è limitante, si formano 4 mol di acqua e avanzano 2 mol di idrogeno.",
-          "Il modello del programma calcola le moli di acqua prodotte, n_acqua = min(n_H₂, 2 n_O₂). Il grafico sale finché l’idrogeno è limitante, poi resta piatto, perché da lì in avanti limita l’ossigeno."
+          "Le moli di acqua prodotte valgono n_acqua = min(n_H₂, 2 n_O₂): crescono con l’idrogeno finché è lui il limitante, poi restano ferme, perché da lì in avanti limita l’ossigeno."
         ],
         "intermediate": [
           "Esempio svolto: bilanciare il butano. Per C₄H₁₀ + O₂ → CO₂ + H₂O il carbonio richiede 4 CO₂, i dieci idrogeni 5 H₂O, e a destra ci sono 4 · 2 + 5 = 13 atomi di ossigeno, cioè 13/2 O₂. Moltiplicando per due: 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O, con 8 atomi di carbonio, 20 di idrogeno e 26 di ossigeno per parte.",
@@ -313,7 +313,7 @@
     },
     {
       "id": "chemistry-14-q6",
-      "prompt": "Nel laboratorio, con 2 mol di O₂, quanta acqua si forma con 8 mol di H₂?",
+      "prompt": "Con 2 mol di O₂ e 8 mol di H₂, quanta acqua si forma?",
       "options": [
         {
           "id": "A",
@@ -323,7 +323,7 @@
         {
           "id": "B",
           "text": "4 mol",
-          "feedback": "Esatto: è il tratto piatto del grafico, dove l’ossigeno limita."
+          "feedback": "Esatto: l’ossigeno è il reagente limitante, e 2 mol di O₂ danno 4 mol di acqua."
         },
         {
           "id": "C",

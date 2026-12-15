@@ -241,16 +241,18 @@ export class CourseUI{
    this.rows([d.title],ww-28,'mini').filter(Boolean).slice(0,2).forEach((t,j)=>this.txt(U,t,pad+14,y+8+j*19,'mini',C.pale));
    this.txt(U,s?.completed?'Attività registrate':s?'Autoverifica '+s.correct+'/'+s.total:'Da iniziare',pad+14,y+44,'micro',s?.completed?C.lime:C.muted);
   });
-  if(!compact)this.txt(U,'Il completamento non è una certificazione.',pad,R.h-111,'micro',C.muted);
+  if(!compact)this.txt(U,this.short(PATH_NOTES[path.id]||'Il completamento non è una certificazione.',ww,'micro'),pad,R.h-111,'micro',C.muted);
   const bw=(ww-12)/3,by=R.h-82;
   U.button('paths-prev','◂',pad,by,bw,40,()=>this.pathPage--,{disabled:this.pathPage===0});U.buttons.at(-1).label='Pagina precedente';
   U.button('paths-catalogue','Catalogo',pad+bw+6,by,bw,40,()=>this.api.route('catalogue'));
   U.button('paths-next','▸',pad+2*(bw+6),by,bw,40,()=>this.pathPage++,{disabled:this.pathPage===pages-1});U.buttons.at(-1).label='Pagina successiva';
  }
- semanticPathsText(){const path=this.bundle.paths[this.pathIndex];return ['Percorsi delle unità. La navigazione non è bloccata dai prerequisiti.',path.title,...path.units.map(id=>this.byId.get(id).title),'Il completamento registra attività e autoverifica, non certifica competenze.'].join('\n\n');}
+ semanticPathsText(){const path=this.bundle.paths[this.pathIndex];return ['Percorsi delle unità. La navigazione non è bloccata dai prerequisiti.',path.title,...(PATH_NOTES[path.id]?[PATH_NOTES[path.id]]:[]),...path.units.map(id=>this.byId.get(id).title),'Il completamento registra attività e autoverifica e resta distinto da una certificazione delle competenze.'].join('\n\n');}
  semanticKey(){return [this.activity.key(),JSON.stringify(this.record.activity),this.id,this.record.stage,this.record.level,this.page,this.question,this.feedback,this.view,this.controlTab,this.sourceIndex,this.time,this.mode,this.focusReading,parameterKey(this.id,this.record.parameters),JSON.stringify(this.record.answers),JSON.stringify(this.record.snapshots),this.record.completedAt,this.record.acknowledgedLimits,this.reflection].join('|');}
  semanticText(){const d=this.definition,r=this.record,m=descriptor(this.id),q=d.questions[clamp(this.question,0,d.questions.length-1)];
   if(d.activity)return [d.title,d.narrativeStatus,...d.objectives,d.steps[r.stage].title,...d.steps[r.stage].text[r.level],this.activity.semanticText(this.activityState,d.activity),...(r.stage===4?[q.prompt,...orderedOptions(q).map(o=>o.letter+'. '+o.text),q.options.find(o=>o.id===r.answers[q.id])?.feedback||'']:[]),...d.glossary.map(g=>g.term+': '+g.definition),...d.sources.map(id=>this.bundle.sources.find(s=>s.id===id).title),`Autoverifica ${this.summary.correct}/${this.summary.total}.`].join('\n\n');
   return [d.title,d.narrativeStatus,...d.objectives,d.steps[r.stage].title,...d.steps[r.stage].text[r.level],m.formula,`${m.xLabel}: ${num(this.time)} ${m.xUnit}. ${m.yLabel}: ${num(value(this.id,this.time,r.parameters))} ${m.yUnit}.`,...['A','B'].map(s=>{const e=experimentResult(this.id,r.snapshots[s]);return e?`${s}: `+JSON.stringify(e):`${s} non registrato.`;}),...(r.stage===4?[q.prompt,...orderedOptions(q).map(o=>o.letter+'. '+o.text),q.options.find(o=>o.id===r.answers[q.id])?.feedback||'']:[]),...d.glossary.map(g=>g.term+': '+g.definition),...d.sources.map(id=>this.bundle.sources.find(s=>s.id===id).title),`Autoverifica ${this.summary.correct}/${this.summary.total}. Il completamento non certifica competenze.`,this.mode==='schema'?this.scene.schematic?.caption||'':'Grafico con scale adattive; la profondità non è una variabile scientifica.'].join('\n\n');}
 }
+// What a path of the units covers, where it differs from the school programme (1.109.0).
+const PATH_NOTES={'sector-3':'Percorso di astrobiologia, complementare al programma di scienze naturali.'};
 const rLevel=r=>LEVELS.includes(r.level)?r.level:'base';

@@ -57,7 +57,7 @@ export class ModuleLibrary {
  <div class="libro-strumenti-mobile"><button data-azione="chiudi">Chiudi</button></div>
  <header class="libro-testata"><p class="libro-occhiello">Biblioteca dei moduli</p><h1>I moduli dei pianeti</h1>
  <p class="libro-sottotitolo">Tutti i moduli didattici della galassia in un unico luogo: cerca un argomento, segui un percorso fra le discipline o riprendi da dove eri rimasto. Ogni modulo si apre qui, e «Vai al luogo» porta nel punto del pianeta dove è ambientato.</p>
- <p class="libro-dati">${it(this.list.length)} moduli su ${this.planets.length} pianeti · letti ${it(read)}</p></header>
+ <p class="libro-dati">${it(this.list.length)} moduli su ${this.planets.length} pianeti · letti ${it(read)}</p>${this.coverageNote()}</header>
  <div class="biblioteca-schede" role="tablist" aria-label="Sezioni della biblioteca">${tabs}</div>
  ${body}
  <footer class="libro-piede"><button data-azione="chiudi">Chiudi la biblioteca</button></footer>
@@ -66,6 +66,12 @@ export class ModuleLibrary {
         this.root.querySelector('.libro-pagina')?.focus?.({ preventScroll: true });
         // A path chosen on the page PERCORSI or in the search of the site comes into view.
         if (this.tab === 'percorsi' && this.pathShown && this.paths) { this.root.querySelector('#percorso-' + this.pathShown)?.scrollIntoView?.({ block: 'start' }); this.pathShown = null; }
+    }
+    /** The disciplines with modules on few planets, named with their planets (1.109.0). */
+    coverageNote() {
+        const thin = [2, 3].map(d => [d, this.planets.filter(P => P.discipline === d)]).filter(([, P]) => P.length > 0 && P.length <= 3);
+        if (!thin.length) return '';
+        return `<p class="biblioteca-nota">Per ora ${thin.map(([d, P]) => `${DISCIPLINES[d].toLowerCase()} ha moduli ${P.length === 1 ? 'su un solo pianeta' : 'su ' + P.length + ' pianeti'}, ${P.map(p => '«' + escapeHtml(p.title) + '»').join(' e ')}`).join('; ')}.</p>`;
     }
     /** The search form: the query and the filters, with the results below. */
     searchHtml() {
