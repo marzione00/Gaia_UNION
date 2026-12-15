@@ -196,12 +196,12 @@
         {
           "id": "B",
           "text": "La pressione raddoppia",
-          "feedback": "Gradi Celsius e kelvin non sono intercambiabili nella legge. La temperatura negativa in Celsius non implica energia termica assoluta negativa."
+          "feedback": "La risposta giusta è «La pressione si dimezza». Gradi Celsius e kelvin non sono intercambiabili nella legge. La temperatura negativa in Celsius non implica energia termica assoluta negativa."
         },
         {
           "id": "C",
           "text": "La pressione non cambia",
-          "feedback": "A n e T costanti, p=nRT/V e il prodotto pV resta costante. Raddoppiare il volume dimezza la pressione. Il valore di R usato è circa 8,314462618 J/(mol K)."
+          "feedback": "La risposta giusta è «La pressione si dimezza». A n e T costanti, p=nRT/V e il prodotto pV resta costante. Raddoppiare il volume dimezza la pressione. Il valore di R usato è circa 8,314462618 J/(mol K)."
         }
       ],
       "correct": "A"

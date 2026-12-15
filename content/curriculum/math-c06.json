@@ -102,7 +102,7 @@
           "Esempio svolto: il tempo di dimezzamento. Per un decadimento N = N₀e^(−kt) il tempo T dopo il quale resta metà si trova imponendo e^(−kT) = 1/2, cioè −kT = −ln 2, quindi T = ln 2/k ≈ 0,693/k. Con k = 0,1 all’anno, T ≈ 6,93 anni. Il risultato è indipendente da N₀: ogni T anni la quantità si dimezza, qualunque sia. Per la crescita, il tempo di raddoppio vale ln 2/b.",
           "Esempio svolto: cambiare base. Per calcolare log₂ 10 con una calcolatrice che ha soltanto ln si usa log_b x = ln x/ln b: log₂ 10 = ln 10/ln 2 ≈ 2,303/0,693 ≈ 3,32. Infatti 2³ = 8 e 2⁴ = 16, e 10 sta fra i due.",
           "Esempio storico: il radiocarbonio. Nel 1949 Willard Libby propose di datare i resti organici con il carbonio 14, che ha un tempo di dimezzamento di circa 5730 anni. Un legno che conserva un quarto del carbonio 14 iniziale ha attraversato due dimezzamenti, e ha circa 11 460 anni; uno che ne conserva il 30% ha un’età di 5730 · ln(1/0,3)/ln 2 ≈ 9950 anni.",
-          "Il modello del programma usa y = a · e^(bx) per x da 0 a 10, con a da 1 a 10 e b da −0,5 a 0,5 a passi di 0,05. Con a = 2 e b = 0,2 il valore in x = 0 è 2, e in x = 10 è 2e² ≈ 14,8.",
+          "Il modello di questa unità è y = a · e^(bx): a è il valore iniziale, b decide crescita (b > 0) o decadimento (b < 0). Con a = 2 e b = 0,2 il valore in x = 0 è 2, e in x = 10 è 2e² ≈ 14,8.",
           "Prova tu: trova dopo quante ore una coltura che segue 3e^(0,1t) raggiunge 12."
         ],
         "advanced": [

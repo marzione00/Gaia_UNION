@@ -191,12 +191,12 @@
         {
           "id": "A",
           "text": "Sempre nulla al massimo spostamento",
-          "feedback": "Velocità nulla agli estremi non significa accelerazione nulla. L’ampiezza misura una distanza, mentre il periodo misura un tempo."
+          "feedback": "La risposta giusta è «Proporzionale a -x». Velocità nulla agli estremi non significa accelerazione nulla. L’ampiezza misura una distanza, mentre il periodo misura un tempo."
         },
         {
           "id": "B",
           "text": "Costante nel tempo",
-          "feedback": "Il periodo è T=2π/ω. Derivando ottieni v=-Aω sin(ωt) e a=-Aω² cos(ωt)=-ω²x. L’accelerazione è sempre diretta verso l’equilibrio."
+          "feedback": "La risposta giusta è «Proporzionale a -x». Il periodo è T=2π/ω. Derivando ottieni v=-Aω sin(ωt) e a=-Aω² cos(ωt)=-ω²x. L’accelerazione è sempre diretta verso l’equilibrio."
         },
         {
           "id": "C",

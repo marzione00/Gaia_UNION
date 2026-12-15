@@ -187,12 +187,12 @@
         {
           "id": "A",
           "text": "Maggiore, a μ costante",
-          "feedback": "Il cerchio disegnato non prova che ogni velocità su quel raggio produca un’orbita circolare. Una velocità diversa può condurre a traiettorie eccentriche o non legate."
+          "feedback": "La risposta giusta è «Minore, a μ costante». Il cerchio disegnato non prova che ogni velocità su quel raggio produca un’orbita circolare. Una velocità diversa può condurre a traiettorie eccentriche o non legate."
         },
         {
           "id": "B",
           "text": "Sempre identica",
-          "feedback": "Il periodo orbitale è T=2πr/v, quindi T²=4π²r³/μ. Un raggio maggiore richiede una velocità circolare minore ma un periodo più lungo."
+          "feedback": "La risposta giusta è «Minore, a μ costante». Il periodo orbitale è T=2πr/v, quindi T²=4π²r³/μ. Un raggio maggiore richiede una velocità circolare minore ma un periodo più lungo."
         },
         {
           "id": "C",

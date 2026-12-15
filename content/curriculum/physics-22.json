@@ -188,12 +188,12 @@
         {
           "id": "A",
           "text": "J senza prefisso",
-          "feedback": "Tensione non è corrente e non è energia totale. Un potenziale costante nello spazio può essere non nullo mentre il campo locale, legato al gradiente, è nullo."
+          "feedback": "La risposta giusta è «μJ». Tensione non è corrente e non è energia totale. Un potenziale costante nello spazio può essere non nullo mentre il campo locale, legato al gradiente, è nullo."
         },
         {
           "id": "B",
           "text": "A",
-          "feedback": "Nel laboratorio q è in microcoulomb e V in volt; il prodotto è in microjoule. Il potenziale zero è una scelta di riferimento, mentre le differenze di energia per uno stesso spostamento restano fisicamente significative."
+          "feedback": "La risposta giusta è «μJ». Nel laboratorio q è in microcoulomb e V in volt; il prodotto è in microjoule. Il potenziale zero è una scelta di riferimento, mentre le differenze di energia per uno stesso spostamento restano fisicamente significative."
         },
         {
           "id": "C",

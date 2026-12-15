@@ -191,7 +191,7 @@
         {
           "id": "A",
           "text": "L’altezza massima della cresta",
-          "feedback": "Il laboratorio mostra l’istantanea a t=0 di y(x,t)=A sin(2πx/λ-ωt). Qui il controllo della posizione cambia il punto osservato, non il tempo. Per una propagazione con frequenza f, la velocità di fase è v=fλ."
+          "feedback": "La risposta giusta è «La distanza fra punti con la stessa fase». Il laboratorio mostra l’istantanea a t=0 di y(x,t)=A sin(2πx/λ-ωt). Qui il controllo della posizione cambia il punto osservato, non il tempo. Per una propagazione con frequenza f, la velocità di fase è v=fλ."
         },
         {
           "id": "B",
@@ -201,7 +201,7 @@
         {
           "id": "C",
           "text": "Il tempo di un’oscillazione",
-          "feedback": "La velocità della perturbazione non coincide con la velocità trasversale di un elemento del mezzo. Un grafico spaziale non è un grafico temporale senza un collegamento esplicito."
+          "feedback": "La risposta giusta è «La distanza fra punti con la stessa fase». La velocità della perturbazione non coincide con la velocità trasversale di un elemento del mezzo. Un grafico spaziale non è un grafico temporale senza un collegamento esplicito."
         }
       ],
       "correct": "B"

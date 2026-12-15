@@ -98,7 +98,7 @@
           "Esempio svolto: la verifica di Bombelli. Per controllare che (2 + i)³ = 2 + 11i si calcola prima (2 + i)² = 4 + 4i + i² = 3 + 4i, poi (3 + 4i)(2 + i) = 6 + 3i + 8i + 4i² = 2 + 11i. Allo stesso modo (2 − i)³ = 2 − 11i, e la somma (2 + i) + (2 − i) = 4 è la soluzione reale di x³ = 15x + 4.",
           "Esempio svolto: le radici dell’unità. Le soluzioni di z⁴ = 1 hanno modulo 1 e argomenti multipli di 2π/4 = π/2: sono 1, i, −1 e −i, i vertici di un quadrato. Per z³ = 1 gli argomenti sono 0, 2π/3 e 4π/3, e i tre punti formano un triangolo equilatero; oltre a 1, le soluzioni sono −1/2 ± i√3/2.",
           "Esempio svolto: somma e prodotto. Per x² + 2x + 5 = 0 le soluzioni −1 + 2i e −1 − 2i hanno somma −2 e prodotto (−1)² + 2² = 5, proprio −b e c come nelle relazioni di Viète. Due coniugati hanno sempre somma e prodotto reali, e per questo compaiono insieme nei polinomi a coefficienti reali. Per lo stesso motivo un polinomio come x² + 1, irriducibile fra i reali, si scompone fra i complessi in (x + i)(x − i), e x² + 2x + 5 in (x + 1 − 2i)(x + 1 + 2i).",
-          "Il modello del programma segue la parte reale delle potenze di un numero z di modulo a e argomento b: Re(zⁿ) = aⁿ cos(nb). Se a < 1 i punti si avvicinano a zero ruotando, se a > 1 si allontanano, se a = 1 restano sulla circonferenza e la parte reale oscilla come un segnale. Con a = 0,9 e b = π/6, per esempio, la dodicesima potenza ha argomento 2π e modulo 0,9¹² ≈ 0,28.",
+          "La parte reale delle potenze di un numero z di modulo a e argomento b vale Re(zⁿ) = aⁿ cos(nb). Se a < 1 i punti si avvicinano a zero ruotando, se a > 1 si allontanano, se a = 1 restano sulla circonferenza e la parte reale oscilla come un segnale. Con a = 0,9 e b = π/6, per esempio, la dodicesima potenza ha argomento 2π e modulo 0,9¹² ≈ 0,28.",
           "Prova tu: calcola (1 + i)⁴ con De Moivre e controlla il risultato moltiplicando (1 + i)² per sé stesso."
         ],
         "advanced": [
@@ -118,7 +118,7 @@
           "L’attività propone quattro problemi guidati: un prodotto, una divisione con il coniugato, una potenza con la formula di De Moivre e un’equazione di secondo grado con discriminante negativo. A ogni passaggio scegli il risultato corretto fra tre possibilità, e il commento spiega gli errori tipici.",
           "Per completare l’attività risolvi tre problemi su quattro, con al massimo un errore ciascuno. Se superi la soglia, rileggi i commenti e ricomincia quel problema.",
           "Nei prodotti scrivi sempre i² e sostituiscilo con −1 soltanto alla fine del passaggio: è il punto in cui si sbagliano più spesso i segni. Nel problema della divisione ricorda che il coniugato cambia soltanto il segno della parte immaginaria.",
-          "Dopo il problema sulla potenza, rileggi come il modello del programma segue le potenze di un numero complesso che ruotano nel piano."
+          "Dopo il problema sulla potenza, rileggi come le potenze di un numero complesso ruotano nel piano: a ogni moltiplicazione l’argomento cresce di b e il modulo viene moltiplicato per a."
         ],
         "intermediate": [
           "Nel problema del prodotto, (2 + 3i)(1 − i), lo sviluppo dà quattro termini, 2 − 2i + 3i − 3i². Il termine −3i² vale +3, e il risultato è 5 + i. Chi sceglie −1 + i ha trattato −3i² come −3.",

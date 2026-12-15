@@ -101,7 +101,7 @@
           "Per i triangoli qualsiasi valgono il teorema dei seni, a/sin α = b/sin β = c/sin γ, e il teorema del coseno, c² = a² + b² − 2ab cos γ, che per γ = 90 gradi si riduce al teorema di Pitagora.",
           "Esempio svolto: la larghezza di un fiume. Da due punti A e B sulla stessa riva, distanti 100 m, si vede un albero sull’altra riva con angoli di 60 e di 70 gradi rispetto alla riva. Il terzo angolo del triangolo vale 50 gradi, e per il teorema dei seni la distanza da A all’albero è 100 · sin 70°/sin 50° ≈ 122,7 m. La larghezza del fiume è 122,7 · sin 60° ≈ 106 m.",
           "Esempio svolto: il terzo lato. Con due lati di 3 e 5 e l’angolo compreso di 120 gradi, il teorema del coseno dà c² = 9 + 25 − 30 cos 120° = 34 + 15 = 49, quindi c = 7.",
-          "Il modello del programma traccia y = a sin(x + b) per x da 0 a 2π, con l’ampiezza a da 0,5 a 3 a passi di 0,5 e la fase b da 0 a π a passi di π/8. Con a = 1 e b = 0 è il seno puro, che vale 1 in x = π/2.",
+          "Il modello di questa unità è y = a sin(x + b): a è l’ampiezza, b la fase, che sposta la curva lungo l’asse x. Con a = 1 e b = 0 è il seno puro, che vale 1 in x = π/2.",
           "Prova tu: calcola il terzo lato di un triangolo con due lati di 6 e 10 cm e l’angolo compreso di 60 gradi."
         ],
         "advanced": [

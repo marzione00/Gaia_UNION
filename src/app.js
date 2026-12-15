@@ -67,7 +67,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.106.0-revisione';
+const VERSION = '1.107.0-revisione';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -116,6 +116,20 @@ const navActive = id => id === 'paths' ? S.scene === 'paths' || (S.scene === 'mo
 const sceneNames = { ship: 'NAVE', gaia: 'NUCLEO DI GAIA', craft: 'CATALOGO DEI MODELLI', outpost: 'MAPPA', region: 'MAPPA', system: 'MAPPA', orbit: 'MAPPA', surface: 'MAPPA', mission: 'UNITÀ', briefing: 'UNITÀ', theory: 'TEORIA', pdf: 'DISPENSA', quiz: 'VERIFICA', sources: 'FONTI', research: 'RICERCA', pilot: 'MISSIONE' };
 const labNames = { daisyworld: 'Daisyworld', transform: 'Trasformazioni', rectangle: 'Area a perimetro fissato', radical: 'Dominio dei radicali', linear: 'Due vincoli lineari', reserve: 'Riserve e decadimento', rational: 'Zeri, segni e punti esclusi' };
 const labIds = Object.keys(labNames);
+/** What to find out in each laboratory (1.107.0), shown under its name: before, every mathematics laboratory had the
+ * same generic sentence. */
+const labGoals = {
+    daisyworld: 'Modello ideale, senza valore di previsione per la Terra. Da scoprire: per quali luminosità la temperatura resta quasi costante, e come cambia quell’intervallo quando alzi la mortalità γ.',
+    transform: 'Da scoprire: con h e k porta il vertice della parabola in (2; −3), poi rendi a negativo e descrivi che cosa fa al grafico.',
+    rectangle: 'Da scoprire: con il perimetro fissato, quale lato dà l’area massima e quanto vale l’area di un rettangolo lungo e stretto.',
+    radical: 'Da scoprire: con indice pari, da quale x comincia il grafico al variare di h; con indice dispari, se il dominio ha ancora un inizio.',
+    linear: 'Da scoprire: come rendere le due rette parallele, poi coincidenti, e quante soluzioni ha il sistema in ciascun caso.',
+    reserve: 'Da scoprire: quale perdita per intervallo dimezza la riserva in circa 10 intervalli, anche cambiando la quantità iniziale.',
+    rational: 'Da scoprire: dove la funzione cambia segno, e che cosa succede all’asintoto quando il punto escluso coincide con uno zero.'
+};
+/** The laboratory of the site for the labIds of the catalogue (1.107.0). */
+const LAB_OF = { 'radical-domain': 'radical', 'linear-system': 'linear', 'sign-chart': 'rational', 'exponential-reserve': 'reserve', 'function-transform': 'transform', 'rectangle-area': 'rectangle' };
+const labsOfUnit = id => (moduleById(id)?.labIds || []).map(k => LAB_OF[k]).filter(Boolean);
 const sourceLabs = { 'function-transform': 'transform', 'rectangle-area': 'rectangle', 'radical-domain': 'radical', 'linear-system': 'linear', 'exponential-reserve': 'reserve', 'rational-signs': 'rational' };
 function say(t, voice = false) { S.toast = t; S.toastVoice = voice; S.toastUntil = performance.now() + 6500; document.querySelector('#status').textContent = t; }
 function selected() { return data.modules[S.selected] || data.modules[7]; }
@@ -2582,6 +2596,19 @@ function zoneMapUI(mobile) {
     const ax = S.compassAxes?.key === s.key ? S.compassAxes.axes : (S.compassAxes = { key: s.key, axes: axesOf(s) }).axes, nx = ax.north[0], nz = ax.north[1], cx = mx + size - 26, cy = my + 30;
     R.roundRect(cx - 18, cy - 18, 36, 36, 18, color(T.bg, .8), color(T.line, 1)); R.poly([[cx + nx * 13, cy + nz * 13], [cx - nz * 5, cy + nx * 5], [cx + nz * 5, cy - nx * 5]], C.lime); U.text('N', cx - nx * 9, cy - nz * 9 - 6, 'micro', C.pale, { align: 'center' });
     const km = 1000 * METRE / (2 * zoneEdge()) * size; R.rect(mx + 14, my + size - 18, km, 3, C.pale); U.text('1 km', mx + 14, my + size - 36, 'micro', C.pale);
+    // The legend of the symbols (1.107.0), in the top left corner, where the compass leaves room.
+    if (size >= 300) {
+        const lx = mx + 10, ly = my + 10, rows = [['sito', 'sito, colore per stato'], ['raro', 'luogo raro'], ['minore', 'luogo minore'], ['modulo', 'luogo di un modulo'], ['esploratore', 'esploratore'], ['nave', 'nave']];
+        R.roundRect(lx - 4, ly - 4, 170, rows.length * 16 + 8, 6, color(T.bg, .82), color(T.line, 1));
+        rows.forEach(([k, label], i) => { const x = lx + 8, y = ly + 8 + i * 16;
+            if (k === 'sito') R.roundRect(x - 4, y - 4, 8, 8, 4, SITE_TINTS[Object.keys(SITE_TINTS)[0]]);
+            else if (k === 'raro') R.poly([[x, y - 5], [x + 5, y], [x, y + 5], [x - 5, y]], RARE_TINT);
+            else if (k === 'minore') R.poly([[x - 4, y - 3], [x + 4, y - 3], [x, y + 4]], FIND_TINT);
+            else if (k === 'modulo') R.roundRect(x - 6, y - 6, 12, 12, 6, color('#000000', 0), MODULE_TINT, 0);
+            else if (k === 'esploratore') R.roundRect(x - 4, y - 4, 8, 8, 4, C.lime);
+            else R.poly([[x + 6, y], [x - 4, y + 4], [x - 4, y - 4]], C.amber);
+            U.text(label, x + 12, y - 7, 'micro', C.pale); });
+    }
     // The list of the known places, nearest first, in pages.
     const from = travelFrom(), order = known.map(p => ({ p, d: Math.hypot(p.x - from[0], p.z - from[1]) })).sort((a, b) => a.d - b.d);
     if (list) {
@@ -3029,7 +3056,7 @@ function pdfUI() {
 function labControlsFooter() { const w = R.w, h = R.h, mobile = w < 850, labels = [['lab-save', 'CONSERVA A', saveScenario], ['lab-reset', 'RIPRISTINA', () => { S.lum = 1; S.death = .3; S.labValues = { p: 80, x: 13, base: 'quadratic', a: 1, b: 1, h: 0, k: 0, index: 2, mode: 'root', m1: 1, q1: 0, m2: -1, q2: 5, initial: 100, loss: .1, t: 10, zeroA: -2, zeroB: 1, pole: 3 }; S.labCompare = null; computeLab(); }], ['lab-export', 'ESPORTA JSON', () => exportLab(false)], ['lab-csv', 'ESPORTA CSV', () => exportLab(true)]]; const bw = mobile ? (w - 50) / 3 : 145; labels.slice(0, mobile ? 3 : (S.lab === 'daisyworld' ? 4 : 3)).forEach(([id, label, act], i) => U.button(id, label, 30 + i * (bw + 8), h - 85, bw, 36, act, { small: mobile })); }
 function labUI() {
     const w = R.w, h = R.h, mobile = w < 1050;
-    title('LABORATORI / MODELLI RIPRODUCIBILI', labNames[S.lab].toUpperCase(), S.lab === 'daisyworld' ? 'Retroazioni fra albedo, temperatura e popolazioni. Modello ideale: non una previsione climatica della Terra.' : 'Le proprietà matematiche restano distinte dalle approssimazioni numeriche.');
+    title('LABORATORI / MODELLI RIPRODUCIBILI', labNames[S.lab].toUpperCase(), labGoals[S.lab] || '');
     let x = 32, y = 242;
     const count = mobile ? 4 : 7, bw = mobile ? (w - 73 - 66) / 4 : (w - 104) / 7;
     labIds.slice(mobile ? Math.floor(labIds.indexOf(S.lab) / 4) * 4 : 0, mobile ? Math.floor(labIds.indexOf(S.lab) / 4) * 4 + 4 : 7).forEach((id, i) => U.button('lab-' + id, (id === 'daisyworld' ? 'DAISYWORLD' : id === 'rectangle' ? 'AREA' : id === 'transform' ? 'FUNZIONI' : id === 'radical' ? 'RADICI' : id === 'linear' ? 'SISTEMI' : id === 'reserve' ? 'RISERVE' : 'SEGNI'), x + i * (bw + 7), y, bw, 33, () => { S.lab = id; S.labCompare = null; computeLab(); updateHash(); }, { active: S.lab === id, small: true }));
@@ -4509,7 +4536,7 @@ async function init() {
         // A soft tick for every button, when the sounds are on (1.95.0).
         U.onActivate = () => sounds.play('click');
         pilotEducation = new MissionUI(R, store, missionDefinition, { state:S, route, openTheory, openPDF, download, say });
-        education = new CourseUI(R,store,curriculum,{state:S,route,openCourse,openTheory,openPDF,openExternal,download,say,currentUnit:()=>selected().id});
+        education = new CourseUI(R,store,curriculum,{state:S,route,openCourse,openTheory,openPDF,openExternal,download,say,currentUnit:()=>selected().id,labsOf:labsOfUnit,labName:id=>labNames[id]||id,openLab:id=>{S.lab=id;S.labCompare=null;route('lab');}});
         education.select(selected().id);
         atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,startTour:p=>openTour(p),tourDone:()=>store.data.preferences.tourDone===true,thematicPaths:()=>library?.paths||null,loadThematic:()=>library?.loadPaths(),light:()=>mapLight(),openModule:key=>moduleShelf?.openModule(key,{from:'ricerca'}),openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),route,zoom:changeZoom,updateHash,say,
             invalidate:()=>{semanticSignature='';textSignature='';},focusCanvas:()=>canvas.focus(),reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});

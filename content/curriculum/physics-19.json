@@ -191,12 +191,12 @@
         {
           "id": "A",
           "text": "m/c",
-          "feedback": "La formula non descrive un cambiamento di fase a temperatura costante. Due oggetti alla stessa temperatura possono avere capacità termiche e energie interne diverse."
+          "feedback": "La risposta giusta è «mc». La formula non descrive un cambiamento di fase a temperatura costante. Due oggetti alla stessa temperatura possono avere capacità termiche e energie interne diverse."
         },
         {
           "id": "B",
           "text": "ΔT/Q",
-          "feedback": "La capacità termica del corpo è mc. La variazione di un kelvin equivale a una variazione di un grado Celsius, ma ciò non rende uguali le due scale assolute."
+          "feedback": "La risposta giusta è «mc». La capacità termica del corpo è mc. La variazione di un kelvin equivale a una variazione di un grado Celsius, ma ciò non rende uguali le due scale assolute."
         },
         {
           "id": "C",

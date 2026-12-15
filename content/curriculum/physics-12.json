@@ -194,12 +194,12 @@
         {
           "id": "B",
           "text": "La metà",
-          "feedback": "Una sonda in orbita non si trova in assenza di gravità. La caduta libera orbitale richiede proprio un’accelerazione verso il centro."
+          "feedback": "La risposta giusta è «Un quarto». Una sonda in orbita non si trova in assenza di gravità. La caduta libera orbitale richiede proprio un’accelerazione verso il centro."
         },
         {
           "id": "C",
           "text": "Il doppio",
-          "feedback": "Raddoppiare r riduce g a un quarto. La distanza va misurata dal centro della sorgente, non dalla sua superficie. Nel laboratorio μ è un parametro di un sistema ideale, non il valore di un pianeta reale."
+          "feedback": "La risposta giusta è «Un quarto». Raddoppiare r riduce g a un quarto. La distanza va misurata dal centro della sorgente, non dalla sua superficie. Nel laboratorio μ è un parametro di un sistema ideale, non il valore di un pianeta reale."
         }
       ],
       "correct": "A"

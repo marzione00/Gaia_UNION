@@ -98,7 +98,7 @@
           "Esempio svolto: l’area di un trapezio. Un’aiuola a forma di trapezio ha basi di 8 m e 5 m e altezza 3 m. Due copie dello stesso trapezio, una capovolta, formano un parallelogramma con base 8 + 5 = 13 m e altezza 3 m, e quindi l’area del trapezio è 13 · 3/2 = 19,5 m².",
           "Esempio svolto: la diagonale di un rettangolo. Un pannello di 1,2 m per 0,9 m ha diagonale √(1,44 + 0,81) = √2,25 = 1,5 m: è la terna 3, 4, 5 moltiplicata per 0,3.",
           "Esempio storico: il cerchio degli egizi. Il papiro di Rhind, intorno al 1650 a.C., calcola l’area di un cerchio di diametro 9 come quella di un quadrato di lato 8, cioè 64. Il confronto con πr² = π · 4,5² dà π ≈ 64/20,25 = 256/81 ≈ 3,1605, un valore sbagliato di meno dell’1%.",
-          "Il modello del programma calcola l’area di un triangolo al variare della base, con l’altezza regolabile da 1 a 8: con altezza 4 e base 3 l’area è 6. L’area cresce in proporzione diretta con la base, e raddoppiando la base raddoppia.",
+          "L’area di un triangolo con altezza fissa cresce in proporzione alla base: con altezza 4 e base 3 l’area è 6. L’area cresce in proporzione diretta con la base, e raddoppiando la base raddoppia.",
           "Prova tu: calcola l’altezza e l’area di un triangolo isoscele con lati 10, 10 e 12, e controlla il risultato con la formula di Erone."
         ],
         "advanced": [
@@ -130,7 +130,7 @@
         "advanced": [
           "Per ogni problema cerca un controllo indipendente. L’altezza della scala si controlla con la terna 3, 4, 5; l’albero con un secondo rapporto, altezza diviso ombra, che deve valere 2/3 per entrambi gli oggetti: 8/12 = 2/3. Il cerchio si controlla con una stima, perché l’area di un cerchio di raggio 3 sta fra quella del quadrato inscritto, 18 m², e quella del quadrato circoscritto, 36 m².",
           "Prova anche a generalizzare. Se il piede della scala si allontana dal muro, l’altezza raggiunta scende, e con il piede a 4 m la scala arriva a 3 m. La funzione h(d) = √(25 − d²) descrive tutte le posizioni.",
-          "Il modello del programma, infine, mostra che l’area del triangolo è proporzionale alla base quando l’altezza è fissa; con base e altezza raddoppiate insieme l’area quadruplicherebbe."
+          "L’area del triangolo, infine, è proporzionale alla base quando l’altezza è fissa: raddoppiando la base raddoppia anche l’area. Con base e altezza raddoppiate insieme l’area quadruplicherebbe."
         ]
       }
     },

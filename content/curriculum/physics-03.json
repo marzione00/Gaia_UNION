@@ -196,12 +196,12 @@
         {
           "id": "B",
           "text": "L’intercetta",
-          "feedback": "La quota del grafico non è la velocità. Una retta più in alto può descrivere lo stesso moto iniziato da una posizione diversa."
+          "feedback": "La risposta giusta è «La pendenza». La quota del grafico non è la velocità. Una retta più in alto può descrivere lo stesso moto iniziato da una posizione diversa."
         },
         {
           "id": "C",
           "text": "L’area sotto la retta",
-          "feedback": "Lo spostamento in un intervallo Δt è vΔt. Se v è negativo, la posizione diminuisce rispetto all’asse scelto: ciò non significa che il tempo scorra all’indietro. Per ricavare l’istante di passaggio risolvi t=(s-s₀)/v quando v≠0."
+          "feedback": "La risposta giusta è «La pendenza». Lo spostamento in un intervallo Δt è vΔt. Se v è negativo, la posizione diminuisce rispetto all’asse scelto: ciò non significa che il tempo scorra all’indietro. Per ricavare l’istante di passaggio risolvi t=(s-s₀)/v quando v≠0."
         }
       ],
       "correct": "A"

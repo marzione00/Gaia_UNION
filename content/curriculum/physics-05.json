@@ -192,7 +192,7 @@
         {
           "id": "A",
           "text": "La velocità orizzontale è zero",
-          "feedback": "Da x=v₀cosθ·t e y=v₀sinθ·t-gt²/2 elimini t. Ottieni y=x tanθ-gx²/(2v₀²cos²θ). Il laboratorio usa g=9,81 m/s² e interrompe la curva dopo il ritorno alla quota del suolo."
+          "feedback": "La risposta giusta è «La velocità verticale è zero, l’accelerazione no». Da x=v₀cosθ·t e y=v₀sinθ·t-gt²/2 elimini t. Ottieni y=x tanθ-gx²/(2v₀²cos²θ). Il laboratorio usa g=9,81 m/s² e interrompe la curva dopo il ritorno alla quota del suolo."
         },
         {
           "id": "B",
@@ -202,7 +202,7 @@
         {
           "id": "C",
           "text": "Tutta l’accelerazione è zero",
-          "feedback": "La velocità verticale si annulla al culmine, ma la componente orizzontale non si annulla. Il proiettile non è in equilibrio al punto più alto: continua ad avere accelerazione verso il basso."
+          "feedback": "La risposta giusta è «La velocità verticale è zero, l’accelerazione no». La velocità verticale si annulla al culmine, ma la componente orizzontale non si annulla. Il proiettile non è in equilibrio al punto più alto: continua ad avere accelerazione verso il basso."
         }
       ],
       "correct": "B"

@@ -98,7 +98,7 @@
           "Esempio svolto: scomporre prima di risolvere. x² − 3x − 10 > 0 si scompone in (x + 2)(x − 5) > 0, e un prodotto è positivo quando i fattori hanno lo stesso segno: entrambi positivi per x > 5, entrambi negativi per x < −2. Le soluzioni sono x < −2 oppure x > 5, come conferma la parabola rivolta verso l’alto con radici −2 e 5.",
           "Esempio svolto: una parabola rivolta verso il basso. In −x² + 9 > 0 il coefficiente di x² è negativo; la parabola ha radici −3 e 3 ed è positiva fra le radici, quindi −3 < x < 3. In alternativa si moltiplica per −1 capovolgendo il verso, x² − 9 < 0, e si arriva allo stesso intervallo.",
           "Esempio svolto: un valore assoluto. |x − 3| < 2 dice che la distanza fra x e 3 è minore di 2, cioè che x sta fra 1 e 5: 1 < x < 5. Al contrario |x − 3| ≥ 2 vale fuori da quell’intervallo, per x ≤ 1 oppure x ≥ 5. Leggere il valore assoluto come una distanza evita di distinguere i casi.",
-          "Il modello del programma usa un margine lineare m(x) = ax + b, e una situazione è ammissibile quando m(x) ≥ 0. Con a = 1 e b = −2 il margine si annulla in x = 2 ed è positivo per x > 2. Con a negativo la retta scende, e l’insieme ammissibile diventa x ≤ −b/a: per a = −3 e b = 6, per esempio, x ≤ 2.",
+          "Un modello semplice usa un margine lineare m(x) = ax + b: una situazione è ammissibile quando m(x) ≥ 0. Con a = 1 e b = −2 il margine si annulla in x = 2 ed è positivo per x > 2. Con a negativo la retta scende, e l’insieme ammissibile diventa x ≤ −b/a: per a = −3 e b = 6, per esempio, x ≤ 2.",
           "Prova tu: risolvi (x + 1)/(x − 4) < 0 con la tabella dei segni e controlla un valore scelto in ciascuno dei tre intervalli."
         ],
         "advanced": [

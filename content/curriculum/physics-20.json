@@ -187,7 +187,7 @@
         {
           "id": "A",
           "text": "Soltanto differenze di temperatura",
-          "feedback": "La relazione è η_C=1-T_fredda/T_calda, con temperature in kelvin. Abbassare la temperatura fredda o alzare quella calda aumenta il limite, ma non garantisce che una macchina reale lo raggiunga."
+          "feedback": "La risposta giusta è «Temperature in kelvin». La relazione è η_C=1-T_fredda/T_calda, con temperature in kelvin. Abbassare la temperatura fredda o alzare quella calda aumenta il limite, ma non garantisce che una macchina reale lo raggiunga."
         },
         {
           "id": "B",
@@ -197,7 +197,7 @@
         {
           "id": "C",
           "text": "Temperature in Celsius senza conversione",
-          "feedback": "Rendimento limite non significa rendimento garantito. Un valore inferiore a uno non viola la conservazione dell’energia: una parte del calore viene ceduta alla sorgente fredda."
+          "feedback": "La risposta giusta è «Temperature in kelvin». Rendimento limite non significa rendimento garantito. Un valore inferiore a uno non viola la conservazione dell’energia: una parte del calore viene ceduta alla sorgente fredda."
         }
       ],
       "correct": "B"

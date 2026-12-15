@@ -191,7 +191,7 @@
         {
           "id": "A",
           "text": "Sempre allineati con l’asse",
-          "feedback": "Quando la forza è parallela al segmento r, sinθ=0 e il momento è nullo. A 90° il modulo è massimo e vale rF. Il segno del momento richiede una convenzione di orientazione, qui non rappresentata dalla sola formula del modulo."
+          "feedback": "La risposta giusta è «Perpendicolari». Quando la forza è parallela al segmento r, sinθ=0 e il momento è nullo. A 90° il modulo è massimo e vale rF. Il segno del momento richiede una convenzione di orientazione, qui non rappresentata dalla sola formula del modulo."
         },
         {
           "id": "B",
@@ -201,7 +201,7 @@
         {
           "id": "C",
           "text": "Paralleli",
-          "feedback": "Un momento nullo rispetto a un asse non implica forza nulla. L’unità N m coincide dimensionalmente con il joule, ma momento ed energia sono grandezze differenti."
+          "feedback": "La risposta giusta è «Perpendicolari». Un momento nullo rispetto a un asse non implica forza nulla. L’unità N m coincide dimensionalmente con il joule, ma momento ed energia sono grandezze differenti."
         }
       ],
       "correct": "B"

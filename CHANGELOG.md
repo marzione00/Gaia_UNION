@@ -1,3 +1,16 @@
+# 1.107.0: revisione, fase 3
+
+Terza fase della revisione: missioni, laboratori e verifiche generate.
+
+- Missioni con un modello: da 760 pixel di altezza grafico e comandi stanno uno accanto all'altro, così sui portatili da 768 e 800 pixel l'effetto di un cursore si vede mentre lo si muove. Le unità con un'attività tengono le schede sotto gli 820 pixel, dove l'attività ha tutta l'altezza.
+- Esperimento A/B: la consegna nomina le grandezze del modello («Prevedi come cambia accelerazione quando forza risultante passa da 5 N a 10 N») e dice di cambiare un parametro in «Regola» prima di salvare B. Se A e B hanno gli stessi parametri, il messaggio lo dice e spiega che cosa cambiare.
+- Laboratori: ognuno ha sotto il nome che cosa scoprire, al posto della stessa frase generica. Le unità di matematica collegate a un laboratorio del sito lo aprono dalla scheda Fonti.
+- Unità di matematica con un'attività: 19 frasi che descrivevano un «modello del programma» invisibile ora descrivono il modello stesso.
+- Domande generate di fisica: l'opzione sbagliata nomina la risposta giusta prima della spiegazione; tre distrattori senza senso («il colore dell'oggetto», «il colore del magnete») diventano errori plausibili.
+- Attività: il contatore dice quanti problemi o serie bastano («ne bastano 2 su 3») e il grafico dell'attività di adattamento ha i valori agli estremi degli assi.
+- Funzioni (math-c08): il livello Base della tappa Capisci mostra come si completa il quadrato, che serve per la domanda sul vertice.
+- Esplorazione: la mappa della zona ha la legenda dei simboli.
+
 # 1.106.0: revisione, fase 2
 
 Seconda fase della revisione: trovare un argomento, raggiungere la missione di ogni unità, orientarsi e leggere con le impostazioni di accessibilità.

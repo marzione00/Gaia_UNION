@@ -192,12 +192,12 @@
         {
           "id": "B",
           "text": "Velocità necessariamente nulla",
-          "feedback": "Il moto non richiede una forza risultante costante: una risultante nulla conserva la velocità, che può essere diversa da zero. Le forze di azione e reazione agiscono su corpi diversi."
+          "feedback": "La risposta giusta è «Accelerazione nulla». Il moto non richiede una forza risultante costante: una risultante nulla conserva la velocità, che può essere diversa da zero. Le forze di azione e reazione agiscono su corpi diversi."
         },
         {
           "id": "C",
           "text": "Massa nulla",
-          "feedback": "Il modello usa a=F/m. A massa fissata l’accelerazione è proporzionale alla forza; a forza fissata è inversamente proporzionale alla massa. Il rapporto N/kg equivale a m/s²."
+          "feedback": "La risposta giusta è «Accelerazione nulla». Il modello usa a=F/m. A massa fissata l’accelerazione è proporzionale alla forza; a forza fissata è inversamente proporzionale alla massa. Il rapporto N/kg equivale a m/s²."
         }
       ],
       "correct": "A"
