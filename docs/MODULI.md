@@ -2,11 +2,12 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 92 pianeti hanno i loro moduli: 1705 moduli di 24 tipi, 2.059.415 parole, di cui 292.519 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 93 pianeti hanno i loro moduli: 1725 moduli di 24 tipi, 2.081.875 parole, di cui 296.299 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 76. Che cos'è la vita | 20 | 18 | 6 | 22.698 | 18% | 87 | 895 |
+| 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.460 | 17% | 87 | 895 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -127,6 +128,35 @@ Concetti: proprietà dei viventi; metabolismo; omeostasi; riproduzione; evoluzio
 | 18 | I limiti del criterio | Modello e limiti | Approfondisci | 45 | 1043 | 174 | Saxum Cormi |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 847 | 152 | Vena Quabe |
 | 20 | Problemi su che cos'è la vita | Banca di problemi | Applica | 60 | 770 | 620 | Naufragium Orapa |
+
+## 77. Cellule, scala e superficie
+
+*Un pianeta caldo e luminoso, con una gravità di un sesto maggiore di quella terrestre e un'aria sottile, dove la colonia coltiva microrganismi per vivere e misura ogni giorno quanto una cellula possa essere grande prima che il rifornimento interno smetta di bastare* Pianeta B-02, area «La vita e la cellula». Voci: Teodora Marchetti, microbiologa dei fotobioreattori, che conta cellule da undici anni; Yusuf Demir, fisico dei trasporti, che tratta un organismo come un problema di diffusione; Saoirse Doyle, ingegnera delle colture, che progetta vasche e filtri; Nikolai Arvidsson, insegnante, che porta le classi ai camini e al giacimento di stromatoliti fossili.
+
+Concetti: teoria cellulare; membrana plasmatica; citoplasma; materiale genetico; ribosomi; procarioti; eucarioti; compartimentazione; ordini di grandezza; rapporto fra superficie e volume; diffusione; legge di Fick; raggio critico di Krogh; limite di dimensione; cellule giganti; dimensione minima di una cellula; microscopia ottica; microscopia elettronica; potere risolutivo; forme che aumentano la superficie.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La teoria cellulare | Capitolo di campo | Base | 50 | 1905 | 171 | Appulsus Elelora |
+| 02 | Procarioti, eucarioti e la scala delle grandezze | Capitolo di campo | Applica | 50 | 1988 | 174 | base delle stazioni |
+| 03 | Superficie, volume e diffusione | Capitolo di campo | Approfondisci | 55 | 1944 | 159 | base delle stazioni |
+| 04 | I cubi di gelatina | Esperimento sul campo | Base | 45 | 1198 | 177 | Domus vitreae Radu |
+| 05 | Le dimensioni misurate | Lettura di dati | Applica | 45 | 867 | 208 | Bolis Oraora |
+| 06 | Il magazzino e le sue banchine | Analogia guidata | Base | 40 | 946 | 214 | Arcus Alsil |
+| 07 | Le cellule troppo piccole | Errore del colono | Applica | 45 | 960 | 184 | Silva lapidea Coros |
+| 08 | Perché non esistono cellule grandi come una mela | Dialogo | Applica | 40 | 863 | 159 | Observatorium Elsol |
+| 09 | Il raggio critico di Krogh | Dimostrazione | Approfondisci | 50 | 967 | 156 | Obelisci Norvel |
+| 10 | Le cellule che superano il limite | Caso della colonia | Applica | 45 | 978 | 174 | Fodina Rael |
+| 11 | Il microscopio e i suoi limiti | Biografia di uno strumento | Applica | 40 | 1146 | 169 | Statio tempestatum Mone |
+| 12 | Quante cellule | Stima di Fermi | Applica | 45 | 1157 | 181 | Excubitorium Tensol |
+| 13 | Dalla Micrographia a Virchow | Storia di una scoperta | Base | 40 | 1130 | 114 | Cippus Norda |
+| 14 | La stessa geometria negli scambiatori | Ponte fra discipline | Approfondisci | 50 | 1048 | 195 | Monolithus Terqua |
+| 15 | Il filtro che lasciava passare | Cronaca della colonia | Applica | 40 | 1143 | 199 | Excubitorium Limar |
+| 16 | Glossario della scala cellulare | Glossario ragionato | Base | 30 | 920 | 98 | Terebra Lerfen |
+| 17 | Quanto piccola può essere una cellula | Relazione di campo | Approfondisci | 50 | 836 | 155 | Crystalli Lerqua |
+| 18 | I limiti del modello geometrico | Modello e limiti | Approfondisci | 45 | 1059 | 181 | Saxum Alal |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 732 | 157 | Vena Velter |
+| 20 | Problemi su scala e superficie | Banca di problemi | Applica | 60 | 673 | 555 | Naufragium Verne |
 
 ## 101. Marte: acqua e abitabilità passata
 
