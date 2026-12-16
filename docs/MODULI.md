@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 75 pianeti hanno i loro moduli: 1365 moduli di 24 tipi, 1.673.494 parole, di cui 234.149 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 83 pianeti hanno i loro moduli: 1525 moduli di 24 tipi, 1.850.674 parole, di cui 257.601 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -15,6 +15,14 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 56. Legame ionico e interazioni elettrostatiche | 20 | 18 | 6 | 22.139 | 13% | 56 | 905 |
 | 57. Legame covalente ed energia di legame | 20 | 18 | 6 | 22.211 | 14% | 57 | 910 |
 | 58. Geometria molecolare e VSEPR | 20 | 18 | 6 | 22.307 | 13% | 58 | 880 |
+| 59. Forze intermolecolari | 20 | 18 | 6 | 22.211 | 14% | 55 | 885 |
+| 60. Gas e stato aeriforme | 20 | 18 | 6 | 22.108 | 13% | 57 | 900 |
+| 61. Stati della materia e transizioni | 20 | 18 | 6 | 22.051 | 13% | 55 | 900 |
+| 62. Soluzioni e concentrazione | 20 | 18 | 6 | 22.051 | 14% | 66 | 900 |
+| 63. Solubilità ed equilibrio eterogeneo | 20 | 18 | 6 | 22.078 | 12% | 65 | 900 |
+| 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.096 | 15% | 68 | 895 |
+| 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.043 | 13% | 59 | 945 |
+| 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.542 | 12% | 63 | 945 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.723 | 17% | 61 | 700 |
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.122 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.103 | 13% | 66 | 705 |
@@ -339,6 +347,238 @@ Concetti: gruppi di elettroni e notazione AXE; modello VSEPR; disposizioni linea
 | 18 | Dove il modello VSEPR si ferma | Modello e limiti | Approfondisci | 45 | 1016 | 123 | Naufragium Elar |
 | 19 | Sintesi della geometria molecolare | Sintesi | Base | 25 | 953 | 78 | Vena Peton |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 1183 | 863 | base delle stazioni |
+
+## 59. Forze intermolecolari
+
+*Su un pianeta di lagune tiepide, sotto un'aria dodici volte più densa di quella terrestre, una colonia simbiotica vive di acqua, membrane e organismi coltivati, e quasi tutto ciò che vi accade dipende dalle deboli attrazioni fra una molecola e l'altra.* Pianeta C-09, area «Legami e molecole». Voci: Nilufar Rashidova, chimica dei bioreattori, che studia le membrane e le sostanze che le attraversano; Ewan MacLeod, tecnico dell'acqua e delle serre a membrana, che lotta ogni giorno con condense, gocce e incrostazioni; Mireia Puigdomènech, analista dell'osservatorio, che separa le miscele con il gascromatografo; Tavita Leota, insegnante della scuola, che misura con gli studenti gocce, capillari e temperature di ebollizione; il quaderno dei bioreattori.
+
+Concetti: forze intramolecolari e intermolecolari; forze di dispersione e polarizzabilità; forma delle molecole e superficie di contatto; attrazioni fra dipoli permanenti; legame a idrogeno; struttura del ghiaccio e densità dell'acqua; attrazioni fra ioni e dipoli e idratazione; confronto delle forze e temperature di ebollizione; entalpia di vaporizzazione e regola di Trouton; tensione superficiale e capillarità; viscosità; solubilità e regola del simile; micelle e membrane; energia termica e confronto con RT; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le forze fra le molecole | Capitolo di campo | Base | 60 | 1517 | 112 | Statio Pavadu |
+| 02 | Il legame a idrogeno, l'acqua e gli ioni | Capitolo di campo | Applica | 65 | 1522 | 108 | Statio tempestatum Sollo |
+| 03 | Ebollizione, superfici e solubilità | Capitolo di campo | Approfondisci | 70 | 1576 | 115 | Observatorium Moten |
+| 04 | Tre tubi e due liquidi | Esperimento sul campo | Base | 40 | 1044 | 77 | Excubitorium Tomo |
+| 05 | Undici liquidi e una regola | Lettura di dati | Applica | 40 | 1022 | 101 | Statio tempestatum Lomo |
+| 06 | Velcro, calamite e bottoni | Analogia guidata | Base | 25 | 1075 | 111 | Spelunca Sape |
+| 07 | Il vapore del faro | Errore del colono | Base | 30 | 1021 | 129 | Pharus Tenmar |
+| 08 | Più polare, più alto? | Dialogo | Applica | 35 | 1028 | 126 | Castrum primae expeditionis |
+| 09 | Due oscillatori e la sesta potenza | Dimostrazione | Approfondisci | 45 | 1024 | 101 | Excubitorium Verpa |
+| 10 | La polvere che non si bagna | Caso della colonia | Applica | 45 | 1009 | 118 | Fodina Marver |
+| 11 | Il gascromatografo | Biografia di uno strumento | Applica | 40 | 1092 | 115 | Excubitorium Aris |
+| 12 | Perché la sabbia bagnata sta in piedi | Stima di Fermi | Applica | 40 | 1024 | 87 | Arenae Algi |
+| 13 | Le molecole che si attraggono | Storia di una scoperta | Base | 35 | 1026 | 116 | Domus vitreae Vari |
+| 14 | Le forze deboli della vita | Ponte fra discipline | Approfondisci | 45 | 1005 | 121 | Crustae Tonsil |
+| 15 | Le serre appannate | Cronaca della colonia | Applica | 40 | 1028 | 122 | Domus vitreae Liri |
+| 16 | Le parole delle forze deboli | Glossario ragionato | Base | 25 | 944 | 124 | base delle stazioni |
+| 17 | L'acqua che bolle sotto pressione | Relazione di campo | Applica | 45 | 1020 | 61 | Fodina Isto |
+| 18 | Quando il simile non scioglie il simile | Modello e limiti | Approfondisci | 45 | 991 | 137 | Naufragium Nesol |
+| 19 | Sintesi delle forze fra molecole | Sintesi | Base | 25 | 942 | 97 | Vena Zasil |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 1301 | 966 | base delle stazioni |
+
+## 60. Gas e stato aeriforme
+
+*Sotto un'aria sedici volte più densa di quella terrestre, in un sistema illuminato da una stella bianca e caldissima, una colonia simbiotica vive di camere stagne, compressori e palloni sonda, e ogni sua giornata è un esercizio di pressioni, volumi e temperature.* Pianeta C-10, area «Stati e soluzioni». Voci: Hamid Rostami, ingegnere delle camere stagne e dei compressori, che controlla ogni giorno pressioni e fughe; Ingibjörg Eiríksdóttir, meteorologa della stazione, che lancia palloni sonda nell'aria densa; Darko Vuković, chimico del laboratorio dei gas, che analizza miscele e bombole; Mattias Lund, insegnante della scuola, che fa misurare agli studenti siringhe, palloncini e manometri; il registro delle camere stagne.
+
+Concetti: pressione e sue unità; legge di Boyle; legge di Charles e temperatura assoluta; legge di Avogadro e volume molare; equazione di stato dei gas ideali; densità e massa molare dei gas; stechiometria dei gas; pressioni parziali e frazioni molari; modello cinetico e temperatura; velocità molecolari; effusione e legge di Graham; diffusione e cammino libero medio; gas reali e fattore di compressibilità; equazione di van der Waals; temperatura critica e liquefazione; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Pressione, volume e temperatura | Capitolo di campo | Base | 60 | 1525 | 64 | Vicus Ismosol |
+| 02 | Densità, reazioni e miscele di gas | Capitolo di campo | Applica | 65 | 1519 | 91 | Statio tempestatum Neto |
+| 03 | Molecole in moto e gas reali | Capitolo di campo | Approfondisci | 70 | 1515 | 68 | Excubitorium Liten |
+| 04 | La siringa e il volume nascosto | Esperimento sul campo | Base | 40 | 1058 | 105 | Domus vitreae Marse |
+| 05 | Il sondaggio del mattino | Lettura di dati | Applica | 40 | 1067 | 89 | Bolis Elora |
+| 06 | La scatola delle perline | Analogia guidata | Base | 25 | 1086 | 99 | Spelunca Lerton |
+| 07 | Quattro volte la pressione | Errore del colono | Base | 30 | 994 | 75 | Pharus Neis |
+| 08 | Perché le tute sono rigide | Dialogo | Applica | 35 | 1009 | 122 | Castrum primae expeditionis |
+| 09 | La pressione dagli urti | Dimostrazione | Approfondisci | 45 | 1095 | 149 | Excubitorium Arpa |
+| 10 | La camera di rifugio | Caso della colonia | Applica | 45 | 1079 | 92 | Fodina Arse |
+| 11 | Il rilevatore che conta le molecole | Biografia di uno strumento | Applica | 40 | 1016 | 126 | Fodina Armar |
+| 12 | Quanto pesa il cielo | Stima di Fermi | Applica | 40 | 955 | 91 | Arenae Rinbe |
+| 13 | Due secoli e mezzo di aria | Storia di una scoperta | Base | 40 | 1051 | 130 | Domus vitreae Tenmar |
+| 14 | Il gas che costruisce le terrazze | Ponte fra discipline | Approfondisci | 50 | 881 | 118 | Scalae Cornor |
+| 15 | Le bombole del relitto | Cronaca della colonia | Applica | 40 | 986 | 97 | Naufragium Tenmo |
+| 16 | Le parole dei gas | Glossario ragionato | Base | 25 | 1098 | 135 | base delle stazioni |
+| 17 | La camera stagna che perde | Relazione di campo | Applica | 45 | 894 | 82 | Fodina Mosol |
+| 18 | Fin dove regge il gas ideale | Modello e limiti | Approfondisci | 50 | 1068 | 132 | Arcus Pevel |
+| 19 | Sintesi dei gas | Sintesi | Base | 25 | 980 | 128 | Vena Girin |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 1232 | 833 | base delle stazioni |
+
+## 61. Stati della materia e transizioni
+
+*Su un pianeta freddo e secco, sotto un'aria di anidride carbonica quarantacinque volte più rarefatta di quella terrestre, una colonia vive del ghiaccio nascosto nel suolo, e ogni sua giornata dipende dal modo in cui l'acqua e l'anidride carbonica passano da uno stato all'altro.* Pianeta C-11, area «Stati e soluzioni». Voci: Yerlan Abenov, ingegnere dell'impianto che estrae l'acqua dal ghiaccio del sottosuolo; Mariam Tchelidze, chimica del laboratorio termico, che misura calori latenti, temperature di fusione e tensioni di vapore; Ruth Achterberg, glaciologa, che studia le calotte e i campi di ghiaccio del pianeta; Kaito Shimizu, insegnante della scuola, che fa bollire, gelare e sublimare l'acqua davanti agli studenti; il diario delle calotte.
+
+Concetti: stati della materia e grado di ordine; solidi cristallini e amorfi; classi di solidi; evaporazione e tensione di vapore; equazione di Clausius e Clapeyron; ebollizione e pressione esterna; calore latente; curve di riscaldamento e di raffreddamento; fusione e sottoraffreddamento; sublimazione e brinamento; diagramma di stato dell'acqua; punto triplo; diagramma di stato dell'anidride carbonica; punto critico e fluidi supercritici; umidità e punto di brina; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Tre stati e i passaggi fra loro | Capitolo di campo | Base | 60 | 1554 | 109 | Portus Duse |
+| 02 | Tensione di vapore ed ebollizione | Capitolo di campo | Applica | 60 | 1547 | 100 | Statio tempestatum Solse |
+| 03 | I diagrammi di stato | Capitolo di campo | Approfondisci | 60 | 1579 | 114 | Observatorium Vael |
+| 04 | La curva di riscaldamento | Esperimento sul campo | Base | 45 | 966 | 82 | Domus vitreae Nemo |
+| 05 | Le tabelle della sonda | Lettura di dati | Applica | 45 | 1060 | 63 | Bolis Elca |
+| 06 | La sala e il cortile | Analogia guidata | Base | 30 | 1050 | 128 | Spelunca Mifen |
+| 07 | Bollire non vuol dire cento gradi | Errore del colono | Base | 30 | 1011 | 101 | Pharus Tenri |
+| 08 | Acqua liquida sul pendio? | Dialogo | Applica | 35 | 1002 | 131 | Castrum primae expeditionis |
+| 09 | Da dove viene l'equazione di Clausius e Clapeyron | Dimostrazione | Approfondisci | 45 | 951 | 108 | Excubitorium Tenva |
+| 10 | Fondere o sublimare? | Caso della colonia | Applica | 45 | 1043 | 134 | Fodina Pael |
+| 11 | Il calorimetro che scandisce le temperature | Biografia di uno strumento | Applica | 40 | 962 | 133 | Excubitorium Never |
+| 12 | Quanto gas sotto la lastra | Stima di Fermi | Applica | 40 | 919 | 65 | Aranei Corza |
+| 13 | Il calore nascosto | Storia di una scoperta | Base | 40 | 1148 | 100 | Domus vitreae Rase |
+| 14 | Le lame del ghiaccio che sublima | Ponte fra discipline | Approfondisci | 50 | 1036 | 91 | Paenitentes Zasil |
+| 15 | Una notte al relitto | Cronaca della colonia | Applica | 40 | 1002 | 98 | Naufragium Seora |
+| 16 | Le parole dei passaggi di stato | Glossario ragionato | Base | 25 | 1066 | 118 | base delle stazioni |
+| 17 | L'acqua che bolle a ogni pressione | Relazione di campo | Applica | 45 | 957 | 67 | Fodina Toca |
+| 18 | Dove i modelli dei passaggi di stato si fermano | Modello e limiti | Approfondisci | 50 | 1037 | 125 | Scopuli Fennor |
+| 19 | Sintesi dei passaggi di stato | Sintesi | Base | 25 | 930 | 105 | Vena Ulrin |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 1231 | 843 | base delle stazioni |
+
+## 62. Soluzioni e concentrazione
+
+*Su un pianeta senz'aria, freddo e scuro, una colonia sotterranea ricava l'acqua dal gesso delle sue miniere, e quasi tutto ciò che vi accade, dalle serre all'infermeria, dipende da quanta sostanza è sciolta in un litro d'acqua.* Pianeta C-12, area «Stati e soluzioni». Voci: Teresa Oyelaran, chimica dell'impianto di trattamento delle acque, che analizza ogni giorno l'acqua della colonia; Arvid Kallio, responsabile delle serre idroponiche, che prepara e corregge le soluzioni nutritive; Ana Lúcia Bezerra, infermiera, che diluisce farmaci e prepara soluzioni per l'infermeria; Park Joon-ho, insegnante della scuola, che fa pesare, sciogliere e diluire agli studenti; il registro dell'impianto delle acque.
+
+Concetti: soluzioni, soluti e solventi; dissoluzione e idratazione degli ioni; elettroliti forti, deboli e non elettroliti; molarità; preparazione di una soluzione; diluizione; reazioni in soluzione e stechiometria; percentuali in massa e in volume; parti per milione e per miliardo; frazione molare e molalità; solubilità e soluzioni sature; curve di solubilità e temperatura; soluzioni soprassature e cristallizzazione; solubilità dei gas e legge di Henry; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cos'è una soluzione | Capitolo di campo | Base | 60 | 1538 | 65 | Appulsus Liisra |
+| 02 | Molarità, preparazione e diluizione | Capitolo di campo | Applica | 60 | 1533 | 72 | Statio tempestatum Issol |
+| 03 | Le altre misure della concentrazione e la solubilità | Capitolo di campo | Approfondisci | 60 | 1522 | 124 | Observatorium Raora |
+| 04 | Tre diluizioni e un conduttimetro | Esperimento sul campo | Base | 45 | 1021 | 138 | Domus vitreae Lise |
+| 05 | La salamoia della sonda | Lettura di dati | Applica | 45 | 1075 | 86 | Bolis Vasol |
+| 06 | La tazza, la caraffa e la vasca | Analogia guidata | Base | 30 | 1011 | 87 | Spelunca Terter |
+| 07 | Un litro d'acqua non fa un litro di soluzione | Errore del colono | Base | 30 | 965 | 143 | Pharus Orapa |
+| 08 | L'azoto nel sangue | Dialogo | Applica | 35 | 1062 | 126 | Castrum primae expeditionis |
+| 09 | Da una concentrazione all'altra | Dimostrazione | Approfondisci | 45 | 1039 | 109 | Excubitorium Pari |
+| 10 | Le incrostazioni dello scambiatore | Caso della colonia | Applica | 45 | 1090 | 173 | Fodina Rari |
+| 11 | Lo strumento che misura i colori | Biografia di uno strumento | Applica | 40 | 1086 | 82 | Excubitorium Seca |
+| 12 | Quanta acqua per un cristallo | Stima di Fermi | Applica | 40 | 919 | 114 | Crystalli Pecor |
+| 13 | Gli ioni che nessuno voleva | Storia di una scoperta | Base | 40 | 1090 | 153 | Domus vitreae Verva |
+| 14 | L'iridio del cratere | Ponte fra discipline | Approfondisci | 50 | 1081 | 169 | Crater Oscor |
+| 15 | Il fusto d'acido del relitto | Cronaca della colonia | Applica | 40 | 948 | 123 | Naufragium Nera |
+| 16 | Le parole delle soluzioni | Glossario ragionato | Base | 25 | 934 | 163 | base delle stazioni |
+| 17 | La curva di solubilità del nitrato di potassio | Relazione di campo | Applica | 45 | 1050 | 158 | Fodina Isva |
+| 18 | Dove le regole delle soluzioni si fermano | Modello e limiti | Approfondisci | 50 | 1087 | 138 | Arcus Dada |
+| 19 | Sintesi delle soluzioni | Sintesi | Base | 25 | 836 | 105 | Vena Leral |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 1164 | 737 | base delle stazioni |
+
+## 63. Solubilità ed equilibrio eterogeneo
+
+*Su un pianeta freddo, sotto un'aria rarefatta e ricca di anidride carbonica, una colonia mineraria depura le acque delle sue gallerie facendo precipitare i metalli, e quasi ogni sua decisione dipende da un numero piccolissimo, il prodotto di solubilità.* Pianeta C-13, area «Stati e soluzioni». Voci: Sunniva Bakke, chimica del laboratorio di analisi, che riconosce gli ioni dai precipitati che formano; Halvor Strand, ingegnere che depura le acque di drenaggio della miniera; Wairimu Ndegwa, medica della colonia, che cura denti e calcoli; Iker Olabarria, insegnante della scuola, che fa precipitare e sciogliere sali davanti agli studenti; il quaderno del laboratorio di analisi.
+
+Concetti: regole di solubilità; equilibrio di solubilità; prodotto di solubilità; solubilità molare; confronto delle solubilità; prodotto di solubilità e temperatura; effetto dello ione comune; quoziente di reazione e precipitazione; precipitazione frazionata; solubilità e acidità; ioni complessi; analisi qualitativa dei cationi; coppie ioniche e attività; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Sali che si sciolgono e sali che restano | Capitolo di campo | Base | 60 | 1520 | 81 | Appulsus Elmo |
+| 02 | Dalla costante alla solubilità e ritorno | Capitolo di campo | Applica | 60 | 1632 | 62 | Statio tempestatum Lolo |
+| 03 | Spostare l'equilibrio | Capitolo di campo | Approfondisci | 60 | 1522 | 75 | Observatorium Duel |
+| 04 | Il cloruro che diventa rosso | Esperimento sul campo | Base | 45 | 1080 | 148 | Domus vitreae Orael |
+| 05 | La calce che si scioglie meno a caldo | Lettura di dati | Applica | 45 | 1085 | 127 | Bolis Solsol |
+| 06 | Viti e dadi in un secchio | Analogia guidata | Base | 30 | 1185 | 127 | Spelunca Ulos |
+| 07 | La cartuccia d'argento del faro | Errore del colono | Base | 30 | 821 | 115 | Pharus Solar |
+| 08 | I denti e l'acqua della neve | Dialogo | Applica | 35 | 1016 | 125 | Castrum primae expeditionis |
+| 09 | Tre formule della solubilità | Dimostrazione | Approfondisci | 45 | 876 | 99 | Excubitorium Neli |
+| 10 | Tre metalli e una vasca di calce | Caso della colonia | Applica | 45 | 1166 | 140 | Fodina Lilo |
+| 11 | Misurare una solubilità di due milligrammi | Biografia di uno strumento | Applica | 40 | 1035 | 140 | Excubitorium Eldu |
+| 12 | Quanta acqua è evaporata | Stima di Fermi | Applica | 40 | 1063 | 125 | Polygona Tonton |
+| 13 | Dai laghi di natron al prodotto di solubilità | Storia di una scoperta | Base | 40 | 1132 | 159 | Domus vitreae Pael |
+| 14 | Il legno diventato pietra | Ponte fra discipline | Approfondisci | 50 | 1089 | 99 | Silva lapidea Tersa |
+| 15 | Il piombo del relitto | Cronaca della colonia | Applica | 40 | 1039 | 86 | Naufragium Toel |
+| 16 | Le parole della solubilità | Glossario ragionato | Base | 25 | 920 | 105 | base delle stazioni |
+| 17 | Il prodotto di solubilità dell'idrossido di calcio | Relazione di campo | Applica | 45 | 976 | 118 | Fodina Nene |
+| 18 | Dove il prodotto di solubilità si ferma | Modello e limiti | Approfondisci | 50 | 1062 | 121 | Crystalli Quater |
+| 19 | Sintesi della solubilità | Sintesi | Base | 25 | 893 | 50 | Vena Norvel |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 966 | 640 | base delle stazioni |
+
+## 64. Stechiometria e reagente limitante
+
+*Su un pianeta tiepido, sotto un'aria densa e ricca di anidride carbonica, una colonia produce dall'aria e dall'acqua il metano, l'ossigeno e i concimi di cui vive, e ogni sua produzione è un conto di moli in cui un reagente finisce prima dell'altro.* Pianeta C-14, area «Reazioni e quantità». Voci: Olumide Adebayo, ingegnere del reattore che trasforma l'anidride carbonica in metano; Signe Nyhus, chimica delle serre, che prepara concimi e soluzioni nutritive; Rafaela Sotomayor, ingegnera dei propellenti e delle celle a combustibile dei veicoli; Henrique Lacerda, insegnante della scuola, che fa pesare e far reagire agli studenti; il registro del reattore.
+
+Concetti: conservazione della massa; equazioni chimiche e bilanciamento; tipi di reazione; rapporti stechiometrici fra moli; calcoli fra masse; stechiometria con gas e soluzioni; equazioni ioniche nette; reagente limitante e reagente in eccesso; resa teorica e resa percentuale; avanzamento di reazione; reazioni in più passaggi; formula empirica dall'analisi elementare; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La massa che non si perde | Capitolo di campo | Base | 60 | 1535 | 55 | Statio Ispaver |
+| 02 | Dalle moli alle masse, ai gas, alle soluzioni | Capitolo di campo | Applica | 60 | 1514 | 79 | Statio tempestatum Rili |
+| 03 | Il reagente che finisce prima | Capitolo di campo | Approfondisci | 60 | 1535 | 100 | Observatorium Toca |
+| 04 | Cinque beute e un gomito nella curva | Esperimento sul campo | Base | 45 | 1076 | 106 | Domus vitreae Dudu |
+| 05 | Le prove del reattore della sonda | Lettura di dati | Applica | 45 | 921 | 128 | Bolis Loli |
+| 06 | Le carriole della grotta | Analogia guidata | Base | 30 | 1013 | 153 | Spelunca Normi |
+| 07 | Due a uno, ma di che cosa? | Errore del colono | Base | 30 | 982 | 116 | Pharus Dumo |
+| 08 | Quanto idrogeno per tre giorni | Dialogo | Applica | 35 | 980 | 142 | Castrum primae expeditionis |
+| 09 | Bilanciare con l'algebra | Dimostrazione | Approfondisci | 45 | 1020 | 97 | Excubitorium Vava |
+| 10 | Ferro con l'idrogeno | Caso della colonia | Applica | 45 | 1009 | 124 | Fodina Cari |
+| 11 | Bruciare due milligrammi | Biografia di uno strumento | Applica | 40 | 1060 | 162 | Excubitorium Caten |
+| 12 | Quanto ossigeno da una riva di stromatoliti | Stima di Fermi | Applica | 40 | 997 | 120 | Crustae Lersa |
+| 13 | Contare ciò che non si vede | Storia di una scoperta | Base | 40 | 1141 | 152 | Domus vitreae Pais |
+| 14 | Il travertino e il termostato del pianeta | Ponte fra discipline | Approfondisci | 50 | 995 | 141 | Scalae Beos |
+| 15 | I fusti del relitto | Cronaca della colonia | Applica | 40 | 995 | 93 | Naufragium Vamar |
+| 16 | Le parole della stechiometria | Glossario ragionato | Base | 25 | 1080 | 97 | base delle stazioni |
+| 17 | Il rame che si deposita sul ferro | Relazione di campo | Applica | 45 | 1028 | 93 | Fodina Duora |
+| 18 | Dove i numeri interi si fermano | Modello e limiti | Approfondisci | 45 | 1012 | 133 | Arcus Beul |
+| 19 | Sintesi della stechiometria | Sintesi | Base | 25 | 1036 | 127 | Vena Sape |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 1167 | 1014 | base delle stazioni |
+
+## 65. Resa e bilanci di materia
+
+*Su un pianeta senz'aria, vicino a una stella arancione, una colonia sepolta sotto la roccia ricava ossigeno, metalli, acqua e farmaci da ciò che scava, e ogni grammo perso fra il calcolo e la bilancia va cercato, contato e, se possibile, rimesso in circolo.* Pianeta C-15, area «Reazioni e quantità». Voci: Ingrid Solbakken, ingegnera dell'impianto che estrae ossigeno dalla roccia; Tomasz Wielgosz, chimico farmaceutico del laboratorio della colonia; Paloma Restrepo, ingegnera dei sistemi che riciclano l'acqua e l'aria; Elif Karaca, insegnante della scuola, che fa pesare tutto due volte; il quaderno di marcia dell'impianto.
+
+Concetti: resa teorica, effettiva e percentuale; perdite di prodotto; rese superiori al cento per cento; conversione e selettività; purezza e ricristallizzazione; resa complessiva delle sintesi a più passaggi; sintesi lineari e convergenti; bilanci di materia; regime stazionario; riciclo e spurgo; dal laboratorio all'impianto; economia atomica e fattore E; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il farmaco che manca alla bilancia | Capitolo di campo | Base | 60 | 1531 | 123 | Colonia Moli |
+| 02 | Quanto reagisce e come reagisce | Capitolo di campo | Applica | 60 | 1558 | 113 | Statio tempestatum Isri |
+| 03 | Tutto ciò che entra, tutto ciò che esce | Capitolo di campo | Approfondisci | 70 | 1607 | 91 | Observatorium Isne |
+| 04 | Tre filtrazioni e un grammo che manca | Esperimento sul campo | Base | 50 | 1046 | 89 | Domus vitreae Rito |
+| 05 | Sei mesi di quaderno di marcia | Lettura di dati | Applica | 45 | 1097 | 104 | Bolis Elmar |
+| 06 | La catena dei secchi | Analogia guidata | Base | 35 | 1067 | 126 | Spelunca Silton |
+| 07 | Il centosettantaquattro per cento del faro | Errore del colono | Base | 35 | 965 | 104 | Pharus Rael |
+| 08 | Portare più idrogeno o portare il separatore | Dialogo | Applica | 40 | 1004 | 148 | Castrum primae expeditionis |
+| 09 | Le formule del riciclo, ricavate | Dimostrazione | Approfondisci | 50 | 1101 | 143 | Excubitorium Moten |
+| 10 | Due strade per l'ossigeno | Caso della colonia | Applica | 50 | 939 | 84 | Fodina Dura |
+| 11 | Misurare l'acqua che non si vede | Biografia di uno strumento | Applica | 45 | 1012 | 91 | Excubitorium Elto |
+| 12 | Quanta roccia pesa un secolo di respiro | Stima di Fermi | Applica | 40 | 997 | 97 | Monolithus Norul |
+| 13 | Quando lo scarto diventò un numero | Storia di una scoperta | Base | 40 | 1034 | 100 | Domus vitreae Solmo |
+| 14 | Il bilancio di un mondo chiuso | Ponte fra discipline | Approfondisci | 50 | 1013 | 138 | Crater Gisil |
+| 15 | Cinque giorni per un gas che non reagiva | Cronaca della colonia | Applica | 40 | 1003 | 102 | Naufragium Orara |
+| 16 | Le parole della resa | Glossario ragionato | Base | 25 | 975 | 76 | base delle stazioni |
+| 17 | Due cristallizzazioni e il prezzo della purezza | Relazione di campo | Applica | 50 | 1036 | 74 | Fodina Verca |
+| 18 | Dove la resa smette di dire la verità | Modello e limiti | Approfondisci | 45 | 954 | 127 | Polygona Osler |
+| 19 | Sintesi della resa e dei bilanci | Sintesi | Base | 25 | 980 | 78 | Vena Velcor |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 1124 | 950 | base delle stazioni |
+
+## 66. Termochimica e calorimetria
+
+*Su un pianeta tiepido e pesante, sotto un'aria densa che trattiene il calore della sua stella arancione, una colonia misura ogni reazione in joule: quanto scalda la caldaia, quanto costa scindere l'acqua, quanto rende un chilogrammo di combustibile e quanta energia serve per non gelare di notte.* Pianeta C-16, area «Reazioni e quantità». Voci: Imani Okoro, ingegnera dell'impianto termico che scalda le gallerie; Kiran Mehta, chimico del laboratorio di calorimetria; Eleni Vasilakis, responsabile dei combustibili e delle scorte di energia; Tiago Ferreira, insegnante della scuola, che fa misurare agli studenti ogni grado; il registro della caldaia.
+
+Concetti: sistema e ambiente; calore e lavoro; capacità termica e calore specifico; lavoro di espansione; primo principio della termodinamica; entalpia e variazione di entalpia; reazioni esotermiche ed endotermiche; calorimetro a pressione costante; bomba calorimetrica; legge di Hess; entalpie standard di formazione; entalpie di legame; potere calorifico dei combustibili; entalpia dei cambiamenti di stato; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il calore, il lavoro e il conto che li tiene insieme | Capitolo di campo | Base | 60 | 1698 | 127 | Colonia Seto |
+| 02 | Misurare il calore di una reazione | Capitolo di campo | Applica | 60 | 1706 | 176 | Statio tempestatum Toora |
+| 03 | Calcolare un calore che nessuno ha misurato | Capitolo di campo | Approfondisci | 70 | 1626 | 146 | Excubitorium Arlo |
+| 04 | Tre prove per verificare una legge | Esperimento sul campo | Base | 50 | 1047 | 62 | Domus vitreae Elsol |
+| 05 | Sei mesi di caldaia | Lettura di dati | Applica | 45 | 906 | 157 | Bolis Isva |
+| 06 | Il dislivello e la fatica | Analogia guidata | Base | 35 | 1168 | 192 | Spelunca Dafen |
+| 07 | I dieci per cento che uscivano dal camino | Errore del colono | Base | 35 | 1108 | 152 | Pharus Neora |
+| 08 | Quanto combustibile per una notte | Dialogo | Applica | 40 | 923 | 77 | Castrum primae expeditionis |
+| 09 | Da dove viene l'entalpia | Dimostrazione | Approfondisci | 50 | 960 | 130 | Excubitorium Lomo |
+| 10 | Tre modi di scaldare una galleria | Caso della colonia | Applica | 50 | 1093 | 84 | Fodina Duri |
+| 11 | Lo strumento che pesa il calore un grado alla volta | Biografia di uno strumento | Applica | 45 | 1055 | 72 | Excubitorium Orasol |
+| 12 | Quanti kilowatt escono da una sorgente | Stima di Fermi | Applica | 40 | 1096 | 98 | Scaturigo Becor |
+| 13 | Il ghiaccio che misurava il calore | Storia di una scoperta | Base | 40 | 1110 | 92 | Domus vitreae Lise |
+| 14 | La stessa equazione, letta nei due versi | Ponte fra discipline | Approfondisci | 50 | 899 | 99 | Crustae Velsa |
+| 15 | La notte in cui la caldaia si fermò | Cronaca della colonia | Applica | 40 | 1058 | 88 | Naufragium Nesol |
+| 16 | Le parole del calore | Glossario ragionato | Base | 25 | 1047 | 94 | base delle stazioni |
+| 17 | L'entalpia di formazione dell'ossido di magnesio | Relazione di campo | Applica | 50 | 1064 | 92 | Fodina Orasol |
+| 18 | Dove l'entalpia smette di bastare | Modello e limiti | Approfondisci | 45 | 1120 | 101 | Crystalli Sada |
+| 19 | Sintesi della termochimica | Sintesi | Base | 25 | 1052 | 73 | Vena Zaul |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 806 | 658 | base delle stazioni |
 
 ## 71. Acidi, basi e pH
 

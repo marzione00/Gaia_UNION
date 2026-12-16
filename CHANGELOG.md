@@ -1,3 +1,11 @@
+# 1.111.0: moduli didattici, chimica, secondo lotto
+
+- Secondo lotto del programma dei moduli di chimica: otto pianeti, da «Nomenclatura e formule» (pianeta 59) a «Termochimica e calorimetria» (pianeta 66), hanno ciascuno una carta e venti moduli, per 160 moduli nuovi, 177 180 parole e 488 esercizi (il 13,2 per cento delle parole).
+- Gli argomenti seguono le unità del libro di chimica: nomenclatura e formule, gas ideali e leggi dei gas, stati della materia e passaggi di stato, soluzioni e concentrazione, solubilità ed equilibrio eterogeneo, stechiometria e reagente limitante, resa e bilanci di materia, termochimica e calorimetria.
+- Ogni pianeta ha voci e luoghi propri e scrive i numeri della sua carta: un pianeta senz'aria dove l'ossigeno si strappa alla roccia e ogni grammo perso va cercato in un bilancio; una colonia che produce metano, concimi e propellenti dall'aria densa e conta le moli di ogni reagente; una colonia scavata nella roccia che misura in joule la caldaia, la stufa del faro e la sorgente calda nella conca.
+- I fatti storici e i dati delle fonti sono verificati: fra gli altri il calore latente di Joseph Black del 1761, il calorimetro a ghiaccio di Lavoisier e Laplace presentato all'Accademia il 28 giugno 1783 e la cavia che mostrò che respirare è bruciare, la legge di Hess del 1840, gli esperimenti di Joule sull'equivalente meccanico del calore, l'economia atomica di Trost del 1991 e il fattore E di Sheldon, il processo Leblanc del 1791 con l'Alkali Act del 1863 e il processo Solvay del 1861, l'ossigeno perduto da Biosphere 2 e ritrovato nel calcestruzzo dal bilancio del 1994.
+- La visita guidata dice che hanno moduli i pianeti di matematica e di fisica, diciassette pianeti di chimica e per ora uno di biologia; la nota della biblioteca dei moduli e la ricerca si calcolano dall'indice.
+
 # 1.110.0: moduli didattici, chimica, primo lotto
 
 - Primo lotto del programma dei moduli di chimica: otto pianeti, da «Materia, proprietà e densità» (pianeta 51) a «Geometria molecolare e VSEPR» (pianeta 58), hanno ciascuno una carta e 19 o 20 moduli. In tutto 159 moduli e 179 423 parole, di cui 24 815 negli esercizi e nelle domande di autovalutazione (14%), con 431 esercizi risolti; i pianeti con moduli sono ora settantacinque, con 1365 moduli e 1 673 494 parole.
