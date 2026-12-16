@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 97 pianeti hanno i loro moduli: 1805 moduli di 24 tipi, 2.172.956 parole, di cui 311.450 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 98 pianeti hanno i loro moduli: 1825 moduli di 24 tipi, 2.195.113 parole, di cui 315.105 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -12,6 +12,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.143 | 16% | 87 | 900 |
 | 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.284 | 16% | 87 | 900 |
 | 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.524 | 17% | 71 | 895 |
+| 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.157 | 16% | 71 | 900 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -277,6 +278,35 @@ Concetti: chiralità; centro stereogenico; enantiomeri; notazione D e L; notazio
 | 18 | Quando un eccesso non è una biofirma | Modello e limiti | Approfondisci | 40 | 1069 | 205 | Crater Tonfen |
 | 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 913 | 192 | Vena Zanor |
 | 20 | Quattordici problemi sulla chiralità | Banca di problemi | Applica | 70 | 735 | 530 | Naufragium Verel |
+
+## 82. Miller-Urey e la sintesi prebiotica
+
+*Un pianeta freddo e inclinato attorno a una stella bianca, dove l'anno dura quasi otto anni terrestri e le stagioni riempiono e asciugano le pozze per decenni di fila, e dove la colonia studia la chimica prebiotica nel laboratorio naturale che quei cicli costituiscono* Pianeta B-07, area «Chimica prebiotica». Voci: Ottavia Ranieri, chimica prebiotica, che ripete l'esperimento di Miller con atmosfere diverse; Lars Ekwall, geochimico, che misura il borato dei depositi aridi e discute la plausibilità degli ambienti; Amara Nwosu, fotochimica, che lavora con la luce ultravioletta della stella invece delle scariche; Vittorio Salas, insegnante, che fa simulare l'accumulo con un vassoio di dadi.
+
+Concetti: ipotesi di Oparin e Haldane; esperimento di Miller; atmosfera riducente; atmosfera neutra; acido cianidrico; sintesi di Strecker; amminonitrile; aldeidi; adenina da acido cianidrico; formammide; reazione del formosio; glicolaldeide; ribosio; borato; nucleotidi; chimica cianosolfidica; cicli di bagnato e asciutto; valore stazionario; decomposizione del primo ordine; tempo di dimezzamento; legge di Arrhenius; ambienti che concentrano; termoforesi; montmorillonite.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La zuppa e la scintilla | Capitolo di campo | Base | 55 | 1622 | 172 | Nova Oraveris |
+| 02 | Quale atmosfera, e che cosa ne esce | Capitolo di campo | Applica | 60 | 1579 | 167 | base delle stazioni |
+| 03 | Nucleotidi, reti di reazioni e accumulo | Capitolo di campo | Approfondisci | 65 | 1632 | 145 | base delle stazioni |
+| 04 | Dadi che nascono e muoiono | Esperimento sul campo | Base | 45 | 892 | 135 | Domus vitreae Marpa |
+| 05 | Le rese in funzione dei gas | Lettura di dati | Applica | 45 | 1150 | 187 | Statio tempestatum Lodu |
+| 06 | La cucina e la pozza | Analogia guidata | Base | 35 | 900 | 122 | Paenitentes Nornor |
+| 07 | L'amminoacido che veniva dal guanto | Errore del colono | Applica | 40 | 869 | 195 | Excubitorium Dudu |
+| 08 | L'atmosfera oppure il fondale | Dialogo | Approfondisci | 40 | 1347 | 170 | Observatorium Neri |
+| 09 | Il valore stazionario, ricavato per intero | Dimostrazione | Approfondisci | 50 | 885 | 173 | Crystalli Beda |
+| 10 | Il ribosio, una molecola che non aspetta | Caso della colonia | Applica | 45 | 1304 | 143 | Saxum Miler |
+| 11 | Lo strumento che ha riaperto le fiale | Biografia di uno strumento | Applica | 45 | 1181 | 167 | Excubitorium Pari |
+| 12 | Quanto acido cianidrico produce un pianeta | Stima di Fermi | Applica | 40 | 777 | 136 | Lapis Daqua |
+| 13 | Da Oparin a Monaco | Storia di una scoperta | Base | 40 | 1055 | 192 | Cippus Osmi |
+| 14 | Dai mattoni al primo replicatore | Ponte fra discipline | Approfondisci | 40 | 936 | 162 | Scopuli Sasil |
+| 15 | Una stagione nella piana dei solfuri | Cronaca della colonia | Base | 40 | 1246 | 137 | Castrum primae expeditionis |
+| 16 | Le parole della chimica prebiotica | Glossario ragionato | Base | 30 | 835 | 156 | Terebra Alal |
+| 17 | Relazione sulla chimica delle pozze | Relazione di campo | Approfondisci | 45 | 1314 | 158 | Bolis Versol |
+| 18 | Che cosa la chimica prebiotica non dimostra | Modello e limiti | Approfondisci | 40 | 947 | 156 | Spelunca Lerza |
+| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 903 | 170 | Vena Corfen |
+| 20 | Quattordici problemi sulla sintesi prebiotica | Banca di problemi | Applica | 70 | 783 | 612 | Naufragium Seis |
 
 ## 101. Marte: acqua e abitabilità passata
 

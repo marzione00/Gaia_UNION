@@ -4304,6 +4304,689 @@
     }
    ]
   },
+  "biology-07": {
+   "indice": 81,
+   "titolo": "Miller-Urey e la sintesi prebiotica",
+   "area": "Chimica prebiotica",
+   "pianeta": "B-07",
+   "colonia": "Nova Oraveris",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta freddo e inclinato attorno a una stella bianca, dove l'anno dura quasi otto anni terrestri e le stagioni riempiono e asciugano le pozze per decenni di fila, e dove la colonia studia la chimica prebiotica nel laboratorio naturale che quei cicli costituiscono",
+    "filo": [
+     "B-07 gira a 4,859 unità astronomiche da A5V, una stella bianca molto più luminosa del Sole, e riceve il 52,1 per cento della luce che arriva sulla Terra. L'anno dura 2853 giorni terrestri, cioè quasi otto anni, il giorno dura 21,3 ore e la gravità vale 9,24 metri al secondo quadrato, pari a 0,942 volte quella terrestre. L'atmosfera, 0,452 bar, è composta per il 59,5 per cento di anidride carbonica, e la temperatura media vale −29,3 gradi.",
+     "Due caratteristiche rendono questo pianeta un laboratorio di chimica prebiotica. La prima è l'inclinazione dell'asse, 25,7 gradi, che insieme alla durata dell'anno produce stagioni lunghe quasi due anni terrestri ciascuna: le pozze delle piane equatoriali si riempiono di acqua di fusione per una stagione intera e si asciugano per la successiva, con cicli di bagnato e asciutto che durano decenni.",
+     "La seconda è la stella. Una stella bianca emette nell'ultravioletto molto più del Sole, e l'atmosfera sottile di B-07, priva di uno schermo di ozono, lascia arrivare al suolo una radiazione che sulla Terra attuale non esiste. Molte reazioni della chimica prebiotica moderna richiedono proprio quella radiazione, quindi qui si possono studiare in condizioni naturali invece che sotto una lampada.",
+     "I moduli partono dall'ipotesi di Oparin e Haldane e dall'esperimento di Miller con il suo riesame moderno, passano alla composizione dell'atmosfera primitiva e alle vie di sintesi degli amminoacidi, delle basi azotate e degli zuccheri, poi al problema dei nucleotidi e alla chimica cianosolfidica. La seconda metà riguarda l'accumulo: il bilancio fra produzione e decomposizione, la fragilità del ribosio, gli ambienti che concentrano. Chiudono il percorso quattordici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22157,
+   "autovalutazione": 3655,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-07/01-oparin-miller.md",
+     "titolo": "La zuppa e la scintilla",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1622,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "idea",
+      "apparecchio",
+      "trovo",
+      "colpi",
+      "riesame",
+      "dentro",
+      "copia",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Oraveris"
+     },
+     "concetti": [
+      "ipotesi di Oparin e Haldane",
+      "esperimento di Miller",
+      "atmosfera riducente",
+      "acido cianidrico"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-07/02-atmosfera-strecker-formosio.md",
+     "titolo": "Quale atmosfera, e che cosa ne esce",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1579,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "dubbio",
+      "rese",
+      "strecker",
+      "adenina",
+      "formosio",
+      "quattro",
+      "catrame",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "atmosfera riducente",
+      "atmosfera neutra",
+      "acido cianidrico",
+      "sintesi di Strecker",
+      "amminonitrile",
+      "aldeidi",
+      "adenina da acido cianidrico",
+      "formammide",
+      "reazione del formosio",
+      "glicolaldeide"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-07/03-nucleotidi-accumulo.md",
+     "titolo": "Nucleotidi, reti di reazioni e accumulo",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 65,
+     "parole": 1632,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "difficili",
+      "duemilanove",
+      "cianosolfidica",
+      "meta",
+      "esempio",
+      "fosfato",
+      "cicli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "nucleotidi",
+      "chimica cianosolfidica",
+      "ribosio",
+      "borato",
+      "valore stazionario",
+      "decomposizione del primo ordine",
+      "tempo di dimezzamento",
+      "cicli di bagnato e asciutto"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-07/04-esperimento-dadi.md",
+     "titolo": "Dadi che nascono e muoiono",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 892,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "procedura",
+      "rappresenta",
+      "previsione",
+      "risultati",
+      "errore",
+      "fluttuazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Domus vitreae Marpa"
+     },
+     "concetti": [
+      "valore stazionario",
+      "decomposizione del primo ordine",
+      "tempo di dimezzamento"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-07/05-dati-rese-atmosfere.md",
+     "titolo": "Le rese in funzione dei gas",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1150,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "protocollo",
+      "principale",
+      "primo",
+      "secondo",
+      "terzo",
+      "insolubile",
+      "temperatura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Statio tempestatum Lodu"
+     },
+     "concetti": [
+      "atmosfera riducente",
+      "atmosfera neutra",
+      "esperimento di Miller",
+      "acido cianidrico"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-07/06-analogia-cucina.md",
+     "titolo": "La cucina e la pozza",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 900,
+     "autovalutazione": 122,
+     "esercizi": 3,
+     "sezioni": [
+      "zuppa",
+      "caramello",
+      "penitenti",
+      "rifiuta",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Paenitentes Nornor"
+     },
+     "concetti": [
+      "reazione del formosio",
+      "cicli di bagnato e asciutto",
+      "ambienti che concentrano",
+      "valore stazionario"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-07/07-errore-contaminazione.md",
+     "titolo": "L'amminoacido che veniva dal guanto",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 869,
+     "autovalutazione": 195,
+     "esercizi": 3,
+     "sezioni": [
+      "sembrava",
+      "mancava",
+      "dove",
+      "profilo",
+      "protocollo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Dudu"
+     },
+     "concetti": [
+      "esperimento di Miller",
+      "sintesi di Strecker",
+      "acido cianidrico",
+      "aldeidi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-07/08-dialogo-atmosfera-o-sorgenti.md",
+     "titolo": "L'atmosfera oppure il fondale",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1347,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "nwosu",
+      "ekwall",
+      "concordano",
+      "qui",
+      "ranieri",
+      "dodici",
+      "deciderebbe",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Observatorium Neri"
+     },
+     "concetti": [
+      "atmosfera neutra",
+      "chimica cianosolfidica",
+      "ambienti che concentrano",
+      "cicli di bagnato e asciutto"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-07/09-dimostrazione-stazionario.md",
+     "titolo": "Il valore stazionario, ricavato per intero",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 885,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "soluzione",
+      "dimezzamento",
+      "ricambio",
+      "evaporazione",
+      "secondo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crystalli Beda"
+     },
+     "concetti": [
+      "valore stazionario",
+      "decomposizione del primo ordine",
+      "tempo di dimezzamento",
+      "ambienti che concentrano"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-07/10-caso-ribosio-fragile.md",
+     "titolo": "Il ribosio, una molecola che non aspetta",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1304,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "implica",
+      "vie",
+      "borato",
+      "aperto",
+      "proprio",
+      "alposto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Saxum Miler"
+     },
+     "concetti": [
+      "ribosio",
+      "borato",
+      "legge di Arrhenius",
+      "tempo di dimezzamento",
+      "reazione del formosio"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-07/11-strumento-cromatografia-massa.md",
+     "titolo": "Lo strumento che ha riaperto le fiale",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1181,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "confronto",
+      "separazione",
+      "identificazione",
+      "quantificazione",
+      "limite",
+      "preparazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Excubitorium Pari"
+     },
+     "concetti": [
+      "esperimento di Miller",
+      "amminonitrile",
+      "aldeidi",
+      "acido cianidrico"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-07/12-stima-cianidrico.md",
+     "titolo": "Quanto acido cianidrico produce un pianeta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 777,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "fulmini",
+      "radiazione",
+      "accumulo",
+      "alto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Lapis Daqua"
+     },
+     "concetti": [
+      "acido cianidrico",
+      "atmosfera neutra",
+      "valore stazionario",
+      "decomposizione del primo ordine"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-07/13-scoperta-cronologia.md",
+     "titolo": "Da Oparin a Monaco",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1055,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "formosio",
+      "oparin",
+      "miller",
+      "oro",
+      "fiale",
+      "ribosio",
+      "riesame",
+      "sutherland",
+      "monaco",
+      "mostra",
+      "assenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Cippus Osmi"
+     },
+     "concetti": [
+      "ipotesi di Oparin e Haldane",
+      "esperimento di Miller",
+      "adenina da acido cianidrico",
+      "reazione del formosio",
+      "nucleotidi",
+      "chimica cianosolfidica"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-07/14-ponte-mondo-rna.md",
+     "titolo": "Dai mattoni al primo replicatore",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 936,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "arriva",
+      "polimerizzazione",
+      "manca",
+      "ciclo",
+      "misurare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Scopuli Sasil"
+     },
+     "concetti": [
+      "nucleotidi",
+      "chimica cianosolfidica",
+      "montmorillonite",
+      "cicli di bagnato e asciutto",
+      "ambienti che concentrano"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-07/15-cronaca-stagione-pozze.md",
+     "titolo": "Una stagione nella piana dei solfuri",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1246,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "riempimento",
+      "bagnata",
+      "asciugatura",
+      "calo",
+      "residuo",
+      "stabilito",
+      "film",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "cicli di bagnato e asciutto",
+      "ambienti che concentrano",
+      "acido cianidrico",
+      "valore stazionario"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-07/16-glossario.md",
+     "titolo": "Le parole della chimica prebiotica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 835,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "reagenti",
+      "reazioni",
+      "prodotti",
+      "ambienti",
+      "grandezze",
+      "confusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Terebra Alal"
+     },
+     "concetti": [
+      "acido cianidrico",
+      "sintesi di Strecker",
+      "amminonitrile",
+      "aldeidi",
+      "formammide",
+      "glicolaldeide",
+      "ribosio",
+      "borato",
+      "nucleotidi",
+      "valore stazionario",
+      "termoforesi",
+      "montmorillonite"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-07/17-relazione-pozze.md",
+     "titolo": "Relazione sulla chimica delle pozze",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1314,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "base",
+      "confronto",
+      "colmare",
+      "fessure",
+      "ribosio",
+      "raccomandazioni",
+      "bilancio",
+      "quattordici",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Bolis Versol"
+     },
+     "concetti": [
+      "cicli di bagnato e asciutto",
+      "ambienti che concentrano",
+      "acido cianidrico",
+      "nucleotidi",
+      "chimica cianosolfidica",
+      "valore stazionario"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-07/18-limiti-chimica-prebiotica.md",
+     "titolo": "Che cosa la chimica prebiotica non dimostra",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 947,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "rese",
+      "selettivita",
+      "intervento",
+      "geologia",
+      "salto",
+      "solido",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Spelunca Lerza"
+     },
+     "concetti": [
+      "esperimento di Miller",
+      "chimica cianosolfidica",
+      "ambienti che concentrano",
+      "nucleotidi"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-07/19-sintesi.md",
+     "titolo": "Le cinque idee del percorso",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 903,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "seconda",
+      "terza",
+      "quarta",
+      "quinta",
+      "fila",
+      "porta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Vena Corfen"
+     },
+     "concetti": [
+      "esperimento di Miller",
+      "atmosfera neutra",
+      "sintesi di Strecker",
+      "reazione del formosio",
+      "chimica cianosolfidica",
+      "valore stazionario",
+      "ambienti che concentrano"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-07/20-problemi.md",
+     "titolo": "Quattordici problemi sulla sintesi prebiotica",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 783,
+     "autovalutazione": 612,
+     "esercizi": 14,
+     "sezioni": [
+      "come",
+      "dati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Naufragium Seis"
+     },
+     "concetti": [
+      "esperimento di Miller",
+      "atmosfera neutra",
+      "sintesi di Strecker",
+      "acido cianidrico",
+      "adenina da acido cianidrico",
+      "reazione del formosio",
+      "ribosio",
+      "valore stazionario",
+      "decomposizione del primo ordine",
+      "tempo di dimezzamento",
+      "legge di Arrhenius",
+      "ambienti che concentrano"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
