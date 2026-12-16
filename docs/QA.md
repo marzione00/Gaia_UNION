@@ -1,20 +1,23 @@
-# Collaudo GAIA 1.109.0
+# Collaudo GAIA 1.110.0
 
-Eseguito il 15 dicembre 2026 sul ramo `fix/1.109.0-fase5`, con Node.js 22.
+Eseguito il 15 dicembre 2026 sul ramo `feat/1.110.0-chimica-1`, costruito sopra `main` alla versione 1.109.0 (pull request #118), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 887 / 887 |
+| Moduli: tipi e famiglie, soglie dei settantacinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento, calcoli, vista nell'app | `node --test tests/moduli.test.mjs` | 14 / 14 |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Copertura dichiarata e rimandi del libro, in Chromium a 1280 × 800 e 390 × 844 | prova manuale | nota della biblioteca, catalogo e percorso di biologia, percorsi tematici; il rimando a «Esponenziali e logaritmi» apre l'unità math-c06 |
+| Moduli in Chromium | biblioteca dei moduli e apertura di moduli di «Legame covalente ed energia di legame» (pianeta 57) e «Geometria molecolare e VSEPR» (pianeta 58) a 1280 × 800, di «Geometria molecolare e VSEPR» e «Livelli atomici e spettri» (pianeta 54) a 390 × 844 | 1365 moduli su 75 pianeti, nota della biblioteca soltanto per la biologia, formule composte, numeri e nomi del pianeta nel testo, nessun errore di pagina |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo dei pianeti in `METEO.md`, luoghi minori in `LUOGHI_MINORI.md`, luoghi rari in `LUOGHI_RARI.md`, siti e storie in `SITI.md`, biomi e loro vita in `BIOMI.md`, modelli dei mondi in `CATALOGO_MONDI.md`.
 
-La versione è la quinta fase della revisione: correzioni di chimica e di biologia nei corsi, nel libro e nei moduli, rimandi a unità senza capitolo che aprono l'unità, copertura di chimica e biologia dichiarata nelle pagine che la promettevano.
+La versione aggiunge i moduli di otto pianeti di chimica, da «Materia, proprietà e densità» a «Geometria molecolare e VSEPR»; è descritta nella sezione «Moduli di chimica, primo lotto (1.110.0)» di `docs/GRAPHICS.md`. Il codice dell'app, del mondo e della scena resta quello della 1.109.0, a parte il numero di versione e il testo della visita guidata sui pianeti con moduli; cambiano i contenuti in `content/moduli/`, gli indici generati e la documentazione. I fatti storici e scientifici citati nei moduli sono stati verificati sulle fonti indicate o su fonti pubbliche controllate durante la scrittura.
+
+Collaudo precedente, 1.109.0 (15 dicembre 2026, ramo `fix/1.109.0-fase5`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; copertura dichiarata e rimandi del libro in Chromium.
 
 Collaudo precedente, 1.108.0 (15 dicembre 2026, ramo `fix/1.108.0-fase4`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi; libro di fisica e prerequisiti.
 

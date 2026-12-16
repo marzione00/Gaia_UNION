@@ -453,6 +453,13 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - L'attracco usa il meccanismo della 1.101.0 con un lato fisso. `berthSite` dà come sito la testa del molo con `phi` uguale a 0, il centro del porto da inquadrare e il raggio da comprendere nella vista. `canDock` vuole allora la nave davanti al molo, entro `DOCK.pier`.
 - La navetta segue `shuttleFlight`. Parte dal punto della baia (`bayPoint`, sotto la pancia dell'Airone), scende di 0,2 unità e arriva a 1,02 raggi dal centro del pianeta sul lato della nave, con la tangente finale che punta al pianeta. Il modello è la nave dell'hangar, scalato a 0,055 unità. La camera passa dalla vista dell'attracco a quella alle spalle della navetta nel primo 15 % della discesa e nell'ultimo 20 % della risalita.
 
+## Moduli di chimica, primo lotto (1.110.0)
+
+- I pianeti da `chemistry-01` a `chemistry-08` hanno la loro cartella in `content/moduli/` con `carta.md` e 19 o 20 moduli ciascuna; con il pianeta pilota `chemistry-21` i pianeti di chimica con moduli sono nove. Il codice dei moduli e della vista è quello della 1.83.0, e l'indice `content/moduli/index.json`, `content/moduli/ricerca.json` e `docs/MODULI.md` sono rigenerati da `node scripts/moduli.mjs`.
+- Le fonti citano i capitoli del libro di chimica con i titoli delle sezioni usate, le tavole termochimiche NIST-JANAF, le raccolte di costanti e gli articoli originali delle scoperte raccontate. I problemi finali sono originali, con dati nuovi.
+- I calcoli delle intestazioni usano le variabili dei lotti precedenti, definiti modulo per modulo; i segnaposti più usati sono `colonia`, `pianeta`, `Tc`, `pBar`, `co2p`, `year` e `dayH`. I luoghi rari sono descritti come li disegna `src/worlds/wonders.js`: i camini sono camini delle fate, la sorgente è una sorgente calda colorata, i cristalli sono cristalli di gesso, il lago di lava sta in un cratere a pozzo di una decina di metri.
+- `tests/moduli.test.mjs` controlla i settantacinque pianeti con moduli con le stesse soglie, compresa l'assenza di frasi ripetute fra pianeti diversi e delle costruzioni vietate dalla guida editoriale.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:

@@ -606,6 +606,5590 @@
     }
    ]
   },
+  "chemistry-01": {
+   "indice": 50,
+   "titolo": "Materia, proprietà e densità",
+   "area": "Materia e atomi",
+   "pianeta": "C-01",
+   "colonia": "Colonia Ramarsol",
+   "villaggio": "Pagus Hayaqe",
+   "carta": {
+    "angolo": "Su un pianeta dove l'aria ha una pressione di 0,65 bar e contiene il 39% di anidride carbonica, ogni sostanza si riconosce da quanto spazio occupa la sua massa, e la densità diventa lo strumento più semplice per sapere che cosa si ha in mano.",
+    "filo": [
+     "Colonia Ramarsol sorge in una pianura temperata, a 24 gradi di temperatura media. L'aria del pianeta C-01 è più rarefatta di quella terrestre, con una pressione di 0,65 bar, e molto più ricca di anidride carbonica, che ne costituisce il 39%. Ne risulta un'aria con una densità di circa 0,90 chilogrammi per metro cubo, dove il gas più pesante tende a raccogliersi nelle grotte e nelle conche durante le notti senza vento. La gravità vale 10,11 metri al secondo quadrato, poco più di quella terrestre.",
+     "In una colonia appena fondata le domande più comuni riguardano la materia: se un minerale vale la fatica di estrarlo, se una soluzione nutritiva è troppo concentrata, se un pezzo di metallo trovato in un relitto è quello che sembra. La risposta passa quasi sempre per due misure, una massa e un volume, e per il loro rapporto. La densità è una proprietà intensiva, caratteristica di ogni sostanza a una data temperatura, ed è abbastanza facile da misurare da poter essere usata ovunque, dal laboratorio alla miniera.",
+     "I moduli partono dalla distinzione fra massa e peso, dagli stati di aggregazione e dalle proprietà della materia, poi studiano la densità di solidi, liquidi e gas, il principio di Archimede e i metodi di misura con le loro incertezze. Altri raccontano la storia della corona di Gerone e dell'areometro, discutono errori e analogie, affrontano casi pratici come la separazione di una sabbia di miniera e la sicurezza di una grotta dove ristagna l'anidride carbonica. Il percorso si chiude con una banca di problemi divisi per livello."
+    ]
+   },
+   "parole": 22302,
+   "autovalutazione": 3620,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-01/01-massa-volume.md",
+     "titolo": "Massa, volume e densità a Colonia Ramarsol",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1831,
+     "autovalutazione": 322,
+     "esercizi": 3,
+     "sezioni": [
+      "carico",
+      "massa",
+      "stati",
+      "proprieta",
+      "fisiche-chimiche",
+      "densita",
+      "valori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Ramarsol"
+     },
+     "concetti": [
+      "materia, massa e peso",
+      "stati di aggregazione",
+      "proprietà intensive ed estensive",
+      "proprietà fisiche e chimiche",
+      "definizione di densità",
+      "unità di misura e conversioni"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-01/02-pesare-sottacqua.md",
+     "titolo": "Pesare sott'acqua",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1625,
+     "autovalutazione": 275,
+     "esercizi": 3,
+     "sezioni": [
+      "sasso",
+      "spinta",
+      "densita-sasso",
+      "galleggiamento",
+      "liquidi",
+      "areometro",
+      "aria",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Scaturigo Fenmi"
+     },
+     "concetti": [
+      "principio di Archimede",
+      "galleggiamento e densità relativa",
+      "misura della densità di solidi e liquidi",
+      "densità dei gas",
+      "unità di misura e conversioni"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-01/03-aria-leggera.md",
+     "titolo": "L'aria leggera e il gas che scende",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1690,
+     "autovalutazione": 241,
+     "esercizi": 2,
+     "sezioni": [
+      "pallone",
+      "gas",
+      "scende",
+      "palloni",
+      "dilatazione",
+      "anomalia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Pharus Tenri"
+     },
+     "concetti": [
+      "densità dei gas",
+      "densità e temperatura",
+      "anomalia dell'acqua",
+      "galleggiamento e densità relativa",
+      "densità dei miscugli"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-01/04-tre-metodi.md",
+     "titolo": "Tre metodi per un sasso",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1168,
+     "autovalutazione": 225,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "materiale",
+      "calibro",
+      "cilindro",
+      "idrostatica",
+      "confronto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 1,
+      "name": "Vena Tonqua"
+     },
+     "concetti": [
+      "misura della densità di solidi e liquidi",
+      "incertezza e cifre significative",
+      "propagazione dell'incertezza in un rapporto",
+      "principio di Archimede"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-01/05-registro-serre.md",
+     "titolo": "Il registro delle soluzioni di riferimento",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1130,
+     "autovalutazione": 166,
+     "esercizi": 2,
+     "sezioni": [
+      "perche",
+      "lettura",
+      "inversa",
+      "contrazione",
+      "temperatura",
+      "cautele",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Verpa"
+     },
+     "concetti": [
+      "densità dei miscugli",
+      "miscugli omogenei ed eterogenei",
+      "misura della densità di solidi e liquidi",
+      "incertezza e cifre significative",
+      "densità e temperatura"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-01/06-folla-piazza.md",
+     "titolo": "La folla nella piazza",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1115,
+     "autovalutazione": 145,
+     "esercizi": 2,
+     "sezioni": [
+      "piazza",
+      "funziona",
+      "numeri",
+      "incrina",
+      "uso",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 4,
+      "name": "Cippus Alrin"
+     },
+     "concetti": [
+      "definizione di densità",
+      "proprietà intensive ed estensive",
+      "stati di aggregazione",
+      "densità dei gas",
+      "anomalia dell'acqua"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-01/07-oro-relitto.md",
+     "titolo": "L'oro del relitto",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1104,
+     "autovalutazione": 162,
+     "esercizi": 2,
+     "sezioni": [
+      "ragionamento",
+      "plausibile",
+      "errore",
+      "verifica",
+      "illusione",
+      "cautela",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Naufragium Verca"
+     },
+     "concetti": [
+      "definizione di densità",
+      "materia, massa e peso",
+      "proprietà fisiche e chimiche",
+      "principio di Archimede",
+      "misura della densità di solidi e liquidi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-01/08-ghiaccio-vasca.md",
+     "titolo": "Il ghiaccio nella vasca",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1161,
+     "autovalutazione": 174,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "bilancia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arcus Qualer"
+     },
+     "concetti": [
+      "galleggiamento e densità relativa",
+      "anomalia dell'acqua",
+      "principio di Archimede",
+      "conservazione della massa",
+      "trasformazioni fisiche e chimiche",
+      "densità dei miscugli"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-01/09-densita-miscela.md",
+     "titolo": "La densità di una miscela",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 930,
+     "autovalutazione": 150,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "ipotesi",
+      "massa",
+      "volume",
+      "inversione",
+      "incertezza",
+      "prova",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Statio tempestatum Orara"
+     },
+     "concetti": [
+      "densità dei miscugli",
+      "propagazione dell'incertezza in un rapporto",
+      "definizione di densità",
+      "sostanze pure e miscugli",
+      "miscugli omogenei ed eterogenei"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-01/10-sabbia-pozzo.md",
+     "titolo": "La sabbia del pozzo",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1233,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "proprieta",
+      "gravita",
+      "magnete",
+      "acqua",
+      "liquidi",
+      "scelta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Fodina Raca"
+     },
+     "concetti": [
+      "tecniche di separazione",
+      "miscugli omogenei ed eterogenei",
+      "sostanze pure e miscugli",
+      "galleggiamento e densità relativa",
+      "densità dei miscugli"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-01/11-areometro.md",
+     "titolo": "Biografia di un galleggiante graduato",
+     "tipo": "strumento",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1040,
+     "autovalutazione": 160,
+     "esercizi": 2,
+     "sezioni": [
+      "oggetto",
+      "funziona",
+      "sinesio",
+      "rinascita",
+      "scale",
+      "colonia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Excubitorium Moto"
+     },
+     "concetti": [
+      "galleggiamento e densità relativa",
+      "principio di Archimede",
+      "misura della densità di solidi e liquidi",
+      "unità di misura e conversioni",
+      "densità e temperatura"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-01/12-aria-serra.md",
+     "titolo": "Quanto pesa l'aria di una serra",
+     "tipo": "stima",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1120,
+     "autovalutazione": 167,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "aria",
+      "co2",
+      "vapore",
+      "errori",
+      "molecole",
+      "terra",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Tenri"
+     },
+     "concetti": [
+      "densità dei gas",
+      "unità di misura e conversioni",
+      "materia, massa e peso",
+      "densità dei miscugli",
+      "incertezza e cifre significative"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-01/13-corona-gerone.md",
+     "titolo": "La corona di Gerone e la bilancetta di Galileo",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1036,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "racconto",
+      "fonti",
+      "numeri",
+      "bilancetta",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Ruinae Urokno"
+     },
+     "concetti": [
+      "principio di Archimede",
+      "definizione di densità",
+      "densità dei miscugli",
+      "misura della densità di solidi e liquidi",
+      "incertezza e cifre significative"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-01/14-densita-pianeta.md",
+     "titolo": "Dal sasso al pianeta",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1036,
+     "autovalutazione": 147,
+     "esercizi": 2,
+     "sezioni": [
+      "meteorite",
+      "pianeta",
+      "campioni",
+      "biologia",
+      "astronomia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Lapis Rinsa"
+     },
+     "concetti": [
+      "definizione di densità",
+      "densità dei miscugli",
+      "stati di aggregazione",
+      "galleggiamento e densità relativa",
+      "densità dei gas"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-01/15-fusti-alluvione.md",
+     "titolo": "I fusti dell'alluvione",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1072,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "piena",
+      "inventario",
+      "lettura",
+      "conferma",
+      "emerge",
+      "decisioni",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Castrum Shaqe"
+     },
+     "concetti": [
+      "galleggiamento e densità relativa",
+      "principio di Archimede",
+      "densità dei miscugli",
+      "definizione di densità",
+      "misura della densità di solidi e liquidi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-01/16-glossario.md",
+     "titolo": "Le parole della materia",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1144,
+     "autovalutazione": 76,
+     "esercizi": 1,
+     "sezioni": [
+      "uso",
+      "materia",
+      "proprieta",
+      "misura",
+      "miscugli",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "materia, massa e peso",
+      "stati di aggregazione",
+      "proprietà intensive ed estensive",
+      "proprietà fisiche e chimiche",
+      "definizione di densità",
+      "unità di misura e conversioni",
+      "densità e temperatura",
+      "anomalia dell'acqua",
+      "principio di Archimede",
+      "galleggiamento e densità relativa",
+      "incertezza e cifre significative",
+      "sostanze pure e miscugli",
+      "miscugli omogenei ed eterogenei",
+      "tecniche di separazione",
+      "trasformazioni fisiche e chimiche",
+      "conservazione della massa"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-01/17-relazione-travertino.md",
+     "titolo": "Relazione di campo sul travertino",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 948,
+     "autovalutazione": 90,
+     "esercizi": 1,
+     "sezioni": [
+      "contesto",
+      "metodo",
+      "dati",
+      "consegna",
+      "griglia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Scalae Darin"
+     },
+     "concetti": [
+      "misura della densità di solidi e liquidi",
+      "principio di Archimede",
+      "incertezza e cifre significative",
+      "propagazione dell'incertezza in un rapporto",
+      "densità dei miscugli"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-01/18-sintesi.md",
+     "titolo": "Sintesi della materia e della densità",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 953,
+     "autovalutazione": 80,
+     "esercizi": 1,
+     "sezioni": [
+      "scopo",
+      "grandezze",
+      "formule",
+      "valori",
+      "mappa",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "definizione di densità",
+      "unità di misura e conversioni",
+      "densità dei gas",
+      "principio di Archimede",
+      "galleggiamento e densità relativa",
+      "densità dei miscugli",
+      "propagazione dell'incertezza in un rapporto",
+      "tecniche di separazione",
+      "conservazione della massa"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-01/19-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 80,
+     "parole": 966,
+     "autovalutazione": 676,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "materia, massa e peso",
+      "definizione di densità",
+      "unità di misura e conversioni",
+      "densità dei gas",
+      "densità e temperatura",
+      "principio di Archimede",
+      "galleggiamento e densità relativa",
+      "misura della densità di solidi e liquidi",
+      "incertezza e cifre significative",
+      "propagazione dell'incertezza in un rapporto",
+      "densità dei miscugli",
+      "tecniche di separazione",
+      "conservazione della massa"
+     ]
+    }
+   ]
+  },
+  "chemistry-02": {
+   "indice": 51,
+   "titolo": "Atomi, isotopi e massa media",
+   "area": "Materia e atomi",
+   "pianeta": "C-02",
+   "colonia": "Portus Lora",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta senz'aria, dove il vento della stella arriva fino al suolo e vi lascia i suoi atomi, ogni granello di regolito porta scritta la storia della propria origine nelle proporzioni dei suoi isotopi.",
+    "filo": [
+     "Portus Lora è un insediamento sotto cupole pressurizzate su un pianeta privo di atmosfera, a 0,64 unità astronomiche dalla sua stella. Il suolo, scaldato in media fino a 42 gradi, è esposto direttamente al vento della stella, un flusso di ioni di idrogeno, elio e di altri elementi circa 2,4 volte più intenso di quello che arriva alla distanza della Terra dal Sole. Senza un'atmosfera che li fermi, questi ioni si conficcano nei granelli di regolito e vi restano per milioni di anni. La gravità vale 11,16 metri al secondo quadrato.",
+     "Nel laboratorio di analisi della colonia lo strumento più prezioso è uno spettrometro di massa. Separa gli atomi in base alla loro massa e mostra che lo stesso elemento può presentarsi con masse diverse: gli isotopi. Le loro proporzioni permettono di distinguere il neon arrivato con il vento della stella da quello prodotto dai raggi cosmici nelle rocce, di datare una colata di lava e di riconoscere un minerale portato da un meteorite.",
+     "I moduli partono dalle leggi ponderali e dalla teoria atomica di Dalton, seguono la scoperta dell'elettrone e del nucleo, introducono protoni, neutroni, numeri atomici e isotopi, e arrivano alla spettrometria di massa, alla massa atomica media e all'energia che tiene insieme i nuclei. Altri moduli raccontano lo strumento di Aston e la lamina d'oro di Rutherford, discutono errori e analogie, misurano il rapporto fra carica e massa dell'elettrone nel vuoto naturale del pianeta e seguono un sensore di radioattività che scatta davanti a un carico di fertilizzante. Il percorso si chiude con una sintesi e una banca di problemi."
+    ]
+   },
+   "parole": 22604,
+   "autovalutazione": 3138,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-02/01-dentro-atomo.md",
+     "titolo": "Dentro l'atomo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1642,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "particelle",
+      "dimensioni",
+      "numeri",
+      "isotopi",
+      "nuclidi",
+      "deuterio",
+      "ioni",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Portus Lora"
+     },
+     "concetti": [
+      "protoni, neutroni ed elettroni",
+      "numero atomico e numero di massa",
+      "notazione dei nuclidi",
+      "isotopi",
+      "ioni",
+      "dimensioni dell'atomo e del nucleo",
+      "modello nucleare",
+      "frazionamento isotopico"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-02/02-pesare-atomi.md",
+     "titolo": "Pesare gli atomi uno per uno",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1550,
+     "autovalutazione": 115,
+     "esercizi": 2,
+     "sezioni": [
+      "bilancia",
+      "unita",
+      "storia",
+      "spettrometro",
+      "lettura",
+      "abbondanze",
+      "media",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Observatorium Isri"
+     },
+     "concetti": [
+      "unità di massa atomica",
+      "spettrometria di massa",
+      "abbondanza isotopica",
+      "massa atomica media",
+      "isotopi",
+      "ioni"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-02/03-energia-nucleo.md",
+     "titolo": "La massa che manca e gli orologi delle rocce",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1591,
+     "autovalutazione": 101,
+     "esercizi": 2,
+     "sezioni": [
+      "conto",
+      "difetto",
+      "curva",
+      "decadimenti",
+      "legge",
+      "attivita",
+      "datazione",
+      "orologi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Elto"
+     },
+     "concetti": [
+      "difetto di massa ed energia di legame",
+      "radioattività e decadimenti",
+      "tempo di dimezzamento",
+      "isotopi come traccianti",
+      "unità di massa atomica",
+      "notazione dei nuclidi"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-02/04-carica-massa.md",
+     "titolo": "Il rapporto fra carica e massa nel vuoto di C-02",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1186,
+     "autovalutazione": 117,
+     "esercizi": 2,
+     "sezioni": [
+      "idea",
+      "teoria",
+      "raggio",
+      "misure",
+      "errori",
+      "significato",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Excubitorium Neli"
+     },
+     "concetti": [
+      "scoperta dell'elettrone",
+      "protoni, neutroni ed elettroni",
+      "spettrometria di massa",
+      "ioni"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-02/05-neon-regolito.md",
+     "titolo": "Il neon del regolito",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1022,
+     "autovalutazione": 103,
+     "esercizi": 2,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "lettura",
+      "significato",
+      "cautele",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Bolis Risol"
+     },
+     "concetti": [
+      "isotopi",
+      "abbondanza isotopica",
+      "spettrometria di massa",
+      "isotopi come traccianti",
+      "frazionamento isotopico",
+      "massa atomica media"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-02/06-sacchetto-biglie.md",
+     "titolo": "Il sacchetto di biglie",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1066,
+     "autovalutazione": 158,
+     "esercizi": 2,
+     "sezioni": [
+      "gioco",
+      "funziona",
+      "limite1",
+      "limite2",
+      "limite3",
+      "uso",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Cippus Oston"
+     },
+     "concetti": [
+      "massa atomica media",
+      "abbondanza isotopica",
+      "isotopi",
+      "difetto di massa ed energia di legame",
+      "unità di massa atomica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-02/07-mezzo-neutrone.md",
+     "titolo": "Mezzo neutrone",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1071,
+     "autovalutazione": 176,
+     "esercizi": 2,
+     "sezioni": [
+      "ragionamento",
+      "plausibile",
+      "errore",
+      "correzione",
+      "parente",
+      "tavola",
+      "evitare",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 9,
+      "name": "Vena Mipe"
+     },
+     "concetti": [
+      "numero atomico e numero di massa",
+      "massa atomica media",
+      "isotopi",
+      "abbondanza isotopica",
+      "protoni, neutroni ed elettroni"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-02/08-dalton-cratere.md",
+     "titolo": "Che cosa resta di Dalton",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1138,
+     "autovalutazione": 178,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "leggi",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Crater Quagi"
+     },
+     "concetti": [
+      "teoria atomica di Dalton",
+      "leggi ponderali",
+      "legge delle proporzioni multiple",
+      "isotopi",
+      "radioattività e decadimenti",
+      "protoni, neutroni ed elettroni"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-02/09-leva-isotopi.md",
+     "titolo": "La regola della leva per gli isotopi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1081,
+     "autovalutazione": 118,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "formula",
+      "incertezza",
+      "tre",
+      "diluizione",
+      "multiple",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Observatorium Lone"
+     },
+     "concetti": [
+      "massa atomica media",
+      "abbondanza isotopica",
+      "legge delle proporzioni multiple",
+      "teoria atomica di Dalton",
+      "spettrometria di massa"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-02/10-tracciante.md",
+     "titolo": "Una perdita sotto la cupola",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1088,
+     "autovalutazione": 144,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "opzioni",
+      "dimensionamento",
+      "prova",
+      "confronto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Domus vitreae Pava"
+     },
+     "concetti": [
+      "isotopi come traccianti",
+      "isotopi",
+      "frazionamento isotopico",
+      "radioattività e decadimenti",
+      "tempo di dimezzamento",
+      "spettrometria di massa"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-02/11-spettrografo.md",
+     "titolo": "Biografia di uno spettrometro di massa",
+     "tipo": "strumento",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1092,
+     "autovalutazione": 156,
+     "esercizi": 2,
+     "sezioni": [
+      "colonia",
+      "thomson",
+      "aston",
+      "antenati",
+      "uso",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Pharus Moto"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "isotopi",
+      "unità di massa atomica",
+      "scoperta dell'elettrone",
+      "massa atomica media"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-02/12-atomi-granello.md",
+     "titolo": "Quanti atomi in un granello di polvere",
+     "tipo": "stima",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 945,
+     "autovalutazione": 142,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "atomi",
+      "elio",
+      "conclusione",
+      "incertezza",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Lapis Ulsil"
+     },
+     "concetti": [
+      "unità di massa atomica",
+      "massa atomica media",
+      "ioni",
+      "isotopi come traccianti",
+      "dimensioni dell'atomo e del nucleo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-02/13-lamina-neutrone.md",
+     "titolo": "Una lamina d'oro e una particella senza carica",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1130,
+     "autovalutazione": 159,
+     "esercizi": 2,
+     "sezioni": [
+      "campo",
+      "thomson",
+      "lampi",
+      "nucleo",
+      "massa",
+      "colonia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "modello nucleare",
+      "protoni, neutroni ed elettroni",
+      "dimensioni dell'atomo e del nucleo",
+      "numero atomico e numero di massa",
+      "isotopi"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-02/14-ponte-isotopi.md",
+     "titolo": "Gli isotopi come lingua comune",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1160,
+     "autovalutazione": 166,
+     "esercizi": 2,
+     "sezioni": [
+      "sito",
+      "delta",
+      "biologia",
+      "clima",
+      "medicina",
+      "planetologia",
+      "filo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Silva lapidea Tonos"
+     },
+     "concetti": [
+      "frazionamento isotopico",
+      "isotopi come traccianti",
+      "abbondanza isotopica",
+      "radioattività e decadimenti",
+      "tempo di dimezzamento"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-02/15-allarme-fertilizzante.md",
+     "titolo": "L'allarme del fertilizzante",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1058,
+     "autovalutazione": 129,
+     "esercizi": 2,
+     "sezioni": [
+      "bollettino",
+      "ipotesi",
+      "conto",
+      "rivelatore",
+      "confronto",
+      "decisioni",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Tenri"
+     },
+     "concetti": [
+      "radioattività e decadimenti",
+      "tempo di dimezzamento",
+      "abbondanza isotopica",
+      "isotopi",
+      "massa atomica media"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-02/16-glossario.md",
+     "titolo": "Le parole dell'atomo",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1021,
+     "autovalutazione": 78,
+     "esercizi": 1,
+     "sezioni": [
+      "uso",
+      "leggi",
+      "particelle",
+      "masse",
+      "nuclei",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "leggi ponderali",
+      "legge delle proporzioni multiple",
+      "teoria atomica di Dalton",
+      "scoperta dell'elettrone",
+      "modello nucleare",
+      "protoni, neutroni ed elettroni",
+      "numero atomico e numero di massa",
+      "notazione dei nuclidi",
+      "isotopi",
+      "ioni",
+      "unità di massa atomica",
+      "spettrometria di massa",
+      "abbondanza isotopica",
+      "massa atomica media",
+      "difetto di massa ed energia di legame",
+      "radioattività e decadimenti",
+      "tempo di dimezzamento",
+      "frazionamento isotopico"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-02/17-relazione-magnesio.md",
+     "titolo": "Relazione sulla massa atomica del magnesio",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1009,
+     "autovalutazione": 89,
+     "esercizi": 1,
+     "sezioni": [
+      "contesto",
+      "dati",
+      "metodo",
+      "incertezza",
+      "variazioni",
+      "consegna",
+      "griglia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Excubitorium Vermar"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "abbondanza isotopica",
+      "massa atomica media",
+      "isotopi",
+      "unità di massa atomica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-02/18-litio-mancante.md",
+     "titolo": "Il litio che manca",
+     "tipo": "aperta",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 1147,
+     "autovalutazione": 170,
+     "esercizi": 2,
+     "sezioni": [
+      "cristalli",
+      "primi-minuti",
+      "successi",
+      "problema",
+      "spiegazioni",
+      "aperta",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crystalli Misa"
+     },
+     "concetti": [
+      "isotopi",
+      "abbondanza isotopica",
+      "difetto di massa ed energia di legame",
+      "radioattività e decadimenti",
+      "tempo di dimezzamento"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-02/19-sintesi.md",
+     "titolo": "Sintesi dell'atomo e dei suoi isotopi",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 710,
+     "autovalutazione": 79,
+     "esercizi": 1,
+     "sezioni": [
+      "scopo",
+      "numeri",
+      "particelle",
+      "relazioni",
+      "valori",
+      "mappa",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Naufragium Elmo"
+     },
+     "concetti": [
+      "protoni, neutroni ed elettroni",
+      "numero atomico e numero di massa",
+      "isotopi",
+      "unità di massa atomica",
+      "spettrometria di massa",
+      "massa atomica media",
+      "difetto di massa ed energia di legame",
+      "tempo di dimezzamento",
+      "isotopi come traccianti"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-02/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 80,
+     "parole": 897,
+     "autovalutazione": 634,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "leggi ponderali",
+      "legge delle proporzioni multiple",
+      "protoni, neutroni ed elettroni",
+      "numero atomico e numero di massa",
+      "notazione dei nuclidi",
+      "isotopi",
+      "ioni",
+      "dimensioni dell'atomo e del nucleo",
+      "unità di massa atomica",
+      "spettrometria di massa",
+      "abbondanza isotopica",
+      "massa atomica media",
+      "difetto di massa ed energia di legame",
+      "radioattività e decadimenti",
+      "tempo di dimezzamento",
+      "isotopi come traccianti"
+     ]
+    }
+   ]
+  },
+  "chemistry-03": {
+   "indice": 52,
+   "titolo": "Mole e quantità di sostanza",
+   "area": "Materia e atomi",
+   "pianeta": "C-03",
+   "colonia": "Colonia Line",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo e senz'aria, dove tutto ciò che si respira e si brucia nasce dal ghiaccio scavato nel suolo, ogni chilogrammo va tradotto in moli per sapere quanto ossigeno, quanto idrogeno e quanta acqua ne usciranno.",
+    "filo": [
+     "Colonia Line è un insediamento sotto cupole interrate su un pianeta senz'aria, freddo e lontano dalla sua stella, a 1,59 unità astronomiche. La temperatura media del suolo è di −66 gradi, cioè circa 208 kelvin, e nei crateri in ombra scende molto di più. In quei crateri il ghiaccio d'acqua si è conservato per milioni di anni, e la colonia vive scavandolo. Dal ghiaccio, fuso e scomposto per elettrolisi, vengono l'acqua da bere, l'ossigeno da respirare e l'idrogeno che, insieme all'ossigeno, spinge la navetta. La gravità vale 11,50 metri al secondo quadrato.",
+     "In un'economia di questo tipo la chimica è soprattutto contabilità. Il registro dell'impianto annota i chilogrammi di ghiaccio estratti, ma per sapere quanti chilogrammi di ossigeno se ne ricaveranno bisogna contare le molecole, e le molecole si contano in moli. La mole collega ciò che si misura con una bilancia a ciò che reagisce davvero, cioè il numero di particelle, ed è lo strumento quotidiano di chi lavora nell'impianto, nel laboratorio di analisi e sulla navetta.",
+     "I moduli partono dall'idea di contare pesando, introducono la costante di Avogadro e la massa molare, e arrivano alle formule chimiche ricavate dalle analisi, agli idrati e ai rapporti molari nelle reazioni, con l'elettrolisi dell'acqua come esempio ricorrente. Altri moduli raccontano Avogadro, Cannizzaro e Perrin, seguono la sfera di silicio con cui oggi si realizza la mole, discutono errori, analogie e limiti, e affrontano casi della colonia come il bilancio del propellente della navetta e un sacco di sale scambiato nelle serre. In chiusura una sintesi riassume formule e collegamenti, e una banca di problemi divisi per livello mette alla prova quanto si è imparato."
+    ]
+   },
+   "parole": 22267,
+   "autovalutazione": 2998,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-03/01-contare-pesando.md",
+     "titolo": "Contare pesando",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1552,
+     "autovalutazione": 109,
+     "esercizi": 2,
+     "sezioni": [
+      "registro",
+      "idea",
+      "masse",
+      "mole",
+      "massa-molare",
+      "conversioni",
+      "grandezza",
+      "purezza",
+      "formule",
+      "cifre",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Line"
+     },
+     "concetti": [
+      "contare pesando",
+      "costante di Avogadro",
+      "la mole come unità del Sistema internazionale",
+      "quantità di sostanza",
+      "massa molare",
+      "conversioni fra massa, moli e particelle",
+      "cifre significative nei calcoli molari"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-03/02-ghiaccio-ossigeno.md",
+     "titolo": "Dal ghiaccio all'ossigeno",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1532,
+     "autovalutazione": 123,
+     "esercizi": 2,
+     "sezioni": [
+      "fabbisogno",
+      "reazione",
+      "elettroni",
+      "resa",
+      "impurita",
+      "energia",
+      "gas",
+      "anno",
+      "controllo-amara",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Statio tempestatum Pato"
+     },
+     "concetti": [
+      "rapporti molari nelle reazioni",
+      "moli di elettroni e costante di Faraday",
+      "conversioni fra massa, moli e particelle",
+      "volume molare dei gas",
+      "massa molare",
+      "quantità di sostanza"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-03/03-formule-analisi.md",
+     "titolo": "Formule dalle analisi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1538,
+     "autovalutazione": 134,
+     "esercizi": 2,
+     "sezioni": [
+      "residuo",
+      "composizione",
+      "combustione",
+      "minima",
+      "molecolare",
+      "controllo-analisi",
+      "formule-ioniche",
+      "idrati",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Observatorium Arten"
+     },
+     "concetti": [
+      "composizione percentuale",
+      "formula minima",
+      "formula molecolare",
+      "analisi elementare per combustione",
+      "idrati e acqua di cristallizzazione",
+      "massa molare",
+      "cifre significative nei calcoli molari"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-03/04-sale-blu.md",
+     "titolo": "Il sale blu che diventa bianco",
+     "tipo": "laboratorio",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1136,
+     "autovalutazione": 140,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "metodo",
+      "teoria",
+      "dati",
+      "incertezza",
+      "errori",
+      "colore",
+      "vuoto",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Vena Velvel"
+     },
+     "concetti": [
+      "idrati e acqua di cristallizzazione",
+      "massa molare",
+      "conversioni fra massa, moli e particelle",
+      "composizione percentuale",
+      "cifre significative nei calcoli molari"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-03/05-registro-impianto.md",
+     "titolo": "Sei settimane di registro",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1119,
+     "autovalutazione": 156,
+     "esercizi": 2,
+     "sezioni": [
+      "registro",
+      "atteso",
+      "lettura",
+      "acqua",
+      "grafico",
+      "perdita",
+      "cautele",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Fodina Never"
+     },
+     "concetti": [
+      "moli di elettroni e costante di Faraday",
+      "rapporti molari nelle reazioni",
+      "conversioni fra massa, moli e particelle",
+      "massa molare",
+      "cifre significative nei calcoli molari"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-03/06-dozzina-chimici.md",
+     "titolo": "La dozzina dei chimici",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1079,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "cippo",
+      "funziona",
+      "pesare",
+      "incrina",
+      "uso",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 35,
+      "name": "Cippus Rinqua"
+     },
+     "concetti": [
+      "la mole come unità del Sistema internazionale",
+      "quantità di sostanza",
+      "contare pesando",
+      "costante di Avogadro",
+      "massa molare",
+      "legge di Avogadro"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-03/07-coefficienti-masse.md",
+     "titolo": "Due a uno, ma in che cosa",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1114,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "ragionamento",
+      "plausibile",
+      "errore",
+      "pericolo",
+      "correzione",
+      "volumi",
+      "ritorno",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Tenca"
+     },
+     "concetti": [
+      "rapporti molari nelle reazioni",
+      "massa molare",
+      "conversioni fra massa, moli e particelle",
+      "quantità di sostanza"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-03/08-goccia-cratere.md",
+     "titolo": "Come si conta ciò che non si vede",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1156,
+     "autovalutazione": 177,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Fenrin"
+     },
+     "concetti": [
+      "costante di Avogadro",
+      "moli di elettroni e costante di Faraday",
+      "ordini di grandezza",
+      "ridefinizione del 2019",
+      "contare pesando"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-03/09-legge-avogadro.md",
+     "titolo": "Volumi uguali, numeri uguali",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1126,
+     "autovalutazione": 132,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "leggi",
+      "cruciale",
+      "volume-molare",
+      "massa",
+      "incertezza",
+      "limiti",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Observatorium Lois"
+     },
+     "concetti": [
+      "legge di Avogadro",
+      "volume molare dei gas",
+      "massa molare",
+      "quantità di sostanza",
+      "cifre significative nei calcoli molari"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-03/10-propellente-navetta.md",
+     "titolo": "Il propellente della navetta",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1080,
+     "autovalutazione": 120,
+     "esercizi": 2,
+     "sezioni": [
+      "richiesta",
+      "moli",
+      "acqua",
+      "energia",
+      "metano",
+      "sicurezza",
+      "decisione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "rapporti molari nelle reazioni",
+      "conversioni fra massa, moli e particelle",
+      "massa molare",
+      "moli di elettroni e costante di Faraday",
+      "quantità di sostanza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-03/11-sfera-silicio.md",
+     "titolo": "Biografia di una sfera di silicio",
+     "tipo": "strumento",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1130,
+     "autovalutazione": 130,
+     "esercizi": 2,
+     "sezioni": [
+      "museo",
+      "idea",
+      "cristallo",
+      "sfera",
+      "superficie",
+      "risultato",
+      "colonia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Bolis Loel"
+     },
+     "concetti": [
+      "costante di Avogadro",
+      "ridefinizione del 2019",
+      "la mole come unità del Sistema internazionale",
+      "massa molare",
+      "contare pesando"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-03/12-molecole-cratere.md",
+     "titolo": "Quante molecole in un cratere",
+     "tipo": "stima",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1009,
+     "autovalutazione": 112,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "calcolo",
+      "durata",
+      "conclusione",
+      "ombra",
+      "plausibilita",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 39,
+      "name": "Lapis Rinmi"
+     },
+     "concetti": [
+      "ordini di grandezza",
+      "conversioni fra massa, moli e particelle",
+      "quantità di sostanza",
+      "massa molare",
+      "cifre significative nei calcoli molari"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-03/13-karlsruhe.md",
+     "titolo": "Cinquant'anni per un'ipotesi",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1081,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "stanza",
+      "ipotesi",
+      "confusione",
+      "congresso",
+      "libretto",
+      "lezione",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Rili"
+     },
+     "concetti": [
+      "legge di Avogadro",
+      "massa molare",
+      "formula molecolare",
+      "costante di Avogadro",
+      "quantità di sostanza"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-03/14-mole-ovunque.md",
+     "titolo": "La mole fuori dal laboratorio",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 35,
+     "parole": 971,
+     "autovalutazione": 107,
+     "esercizi": 2,
+     "sezioni": [
+      "inselberg",
+      "fotoni",
+      "cellule",
+      "batterie",
+      "stelle",
+      "filo",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Monolithus Ulgi"
+     },
+     "concetti": [
+      "quantità di sostanza",
+      "costante di Avogadro",
+      "moli di elettroni e costante di Faraday",
+      "ordini di grandezza",
+      "conversioni fra massa, moli e particelle"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-03/15-sale-serre.md",
+     "titolo": "Il sacco di sale delle serre",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 30,
+     "parole": 1008,
+     "autovalutazione": 134,
+     "esercizi": 2,
+     "sezioni": [
+      "foglie",
+      "sintomo",
+      "ricetta",
+      "analisi",
+      "correzioni",
+      "etichetta",
+      "commento",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Domus vitreae Elne"
+     },
+     "concetti": [
+      "idrati e acqua di cristallizzazione",
+      "massa molare",
+      "conversioni fra massa, moli e particelle",
+      "quantità di sostanza",
+      "composizione percentuale"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-03/16-glossario.md",
+     "titolo": "Le parole della mole",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 876,
+     "autovalutazione": 66,
+     "esercizi": 1,
+     "sezioni": [
+      "uso",
+      "grandezze",
+      "massa",
+      "formule",
+      "reazioni",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "contare pesando",
+      "costante di Avogadro",
+      "la mole come unità del Sistema internazionale",
+      "quantità di sostanza",
+      "massa molare",
+      "conversioni fra massa, moli e particelle",
+      "volume molare dei gas",
+      "legge di Avogadro",
+      "composizione percentuale",
+      "formula minima",
+      "formula molecolare",
+      "analisi elementare per combustione",
+      "idrati e acqua di cristallizzazione",
+      "rapporti molari nelle reazioni",
+      "moli di elettroni e costante di Faraday",
+      "ridefinizione del 2019"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-03/17-relazione-gesso.md",
+     "titolo": "Relazione sull'acqua del gesso",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 850,
+     "autovalutazione": 80,
+     "esercizi": 1,
+     "sezioni": [
+      "contesto",
+      "metodo",
+      "dati",
+      "decisione",
+      "consegna",
+      "griglia",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Fodina Cais"
+     },
+     "concetti": [
+      "idrati e acqua di cristallizzazione",
+      "formula minima",
+      "massa molare",
+      "cifre significative nei calcoli molari",
+      "composizione percentuale"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-03/18-limiti-mole.md",
+     "titolo": "Dove contare pesando smette di bastare",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1031,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "serre",
+      "polimeri",
+      "isotopi",
+      "solidi",
+      "pochi",
+      "valido",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Domus vitreae Caten"
+     },
+     "concetti": [
+      "contare pesando",
+      "massa molare",
+      "quantità di sostanza",
+      "formula minima",
+      "ordini di grandezza",
+      "costante di Avogadro"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-03/19-sintesi.md",
+     "titolo": "Sintesi della mole",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 858,
+     "autovalutazione": 32,
+     "esercizi": 1,
+     "sezioni": [
+      "scopo",
+      "grandezze",
+      "relazioni",
+      "valori",
+      "mappa",
+      "errori",
+      "controllo"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Pharus Tora"
+     },
+     "concetti": [
+      "quantità di sostanza",
+      "massa molare",
+      "conversioni fra massa, moli e particelle",
+      "costante di Avogadro",
+      "volume molare dei gas",
+      "formula minima",
+      "rapporti molari nelle reazioni",
+      "moli di elettroni e costante di Faraday",
+      "idrati e acqua di cristallizzazione"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-03/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 85,
+     "parole": 1021,
+     "autovalutazione": 745,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "contare pesando",
+      "costante di Avogadro",
+      "quantità di sostanza",
+      "massa molare",
+      "conversioni fra massa, moli e particelle",
+      "volume molare dei gas",
+      "legge di Avogadro",
+      "composizione percentuale",
+      "formula minima",
+      "formula molecolare",
+      "analisi elementare per combustione",
+      "idrati e acqua di cristallizzazione",
+      "rapporti molari nelle reazioni",
+      "moli di elettroni e costante di Faraday",
+      "cifre significative nei calcoli molari",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-04": {
+   "indice": 53,
+   "titolo": "Livelli atomici e spettri",
+   "area": "Materia e atomi",
+   "pianeta": "C-04",
+   "colonia": "Portus Mopa",
+   "villaggio": "Pagus Qeshaur",
+   "carta": {
+    "angolo": "Su un pianeta dall'aria densa e ricca di anidride carbonica, sotto una stella un poco più fredda del Sole, la luce è lo strumento con cui la colonia riconosce i metalli della miniera, controlla i gas delle camere stagne e sceglie i colori delle lampade delle serre.",
+    "filo": [
+     "Portus Mopa è il porto delle navette di C-04, un pianeta che orbita a 1,18 unità astronomiche da una stella di tipo spettrale G5, con una superficie a circa 5660 kelvin, poco più fredda di quella del Sole. L'atmosfera è densa, con una pressione al suolo di 4,7 bar, e contiene il 11% di anidride carbonica: chi esce dalle cupole porta con sé l'aria da respirare. La temperatura media del suolo è di 10 gradi, e il giorno dura circa 32 ore, con notti lunghe che le serre colmano con la luce delle lampade.",
+     "Nella colonia la luce è uno strumento di lavoro quotidiano. All'osservatorio lo spettro della stella, con il massimo vicino a 512 nanometri, rivela gli elementi dei suoi strati esterni. Nella miniera il colore di una fiamma e l'assorbimento di una lampada dicono quali metalli contiene un minerale o un'acqua di drenaggio. Nelle camere stagne un sensore a infrarosso misura l'anidride carbonica, e nelle serre le lampade sono scelte contando i fotoni che le piante useranno. Ognuna di queste operazioni si basa sullo stesso fatto: atomi e molecole assorbono ed emettono luce soltanto a energie precise, legate ai loro livelli.",
+     "I moduli seguono il percorso che ha portato dagli spettri a righe alla teoria quantistica dell'atomo: la luce come onda e come flusso di fotoni, il modello di Bohr, le onde di materia, il principio di indeterminazione e gli orbitali. Altri moduli raccontano Bunsen e Kirchhoff, la riga verde delle aurore e lo strumento che sorveglia le camere stagne, discutono errori, analogie e domande ancora aperte, e affrontano casi della colonia come l'illuminazione delle serre e il rame nell'acqua della miniera. Chiudono il percorso una sintesi delle relazioni da ricordare e una raccolta di problemi su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 23374,
+   "autovalutazione": 3120,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-04/01-colori-righe.md",
+     "titolo": "Colori, onde e righe",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1948,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "porto",
+      "onda",
+      "spettro",
+      "stella",
+      "reticolo",
+      "tre-spettri",
+      "fraunhofer",
+      "balmer",
+      "serie",
+      "domande",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Portus Mopa"
+     },
+     "concetti": [
+      "luce come onda elettromagnetica",
+      "lunghezza d'onda, frequenza e numero d'onda",
+      "spettro elettromagnetico",
+      "spettri continui, di emissione e di assorbimento",
+      "formula di Rydberg e serie dell'idrogeno",
+      "radiazione del corpo nero e legge di Wien"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-04/02-fotoni-livelli.md",
+     "titolo": "Fotoni e livelli",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1835,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "campo",
+      "planck",
+      "fotoelettrico",
+      "mole-fotoni",
+      "bohr",
+      "salti",
+      "ionizzazione",
+      "contare",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Castrum Yasha"
+     },
+     "concetti": [
+      "fotoni ed energia di Planck",
+      "effetto fotoelettrico",
+      "energia di una mole di fotoni",
+      "modello di Bohr",
+      "livelli energetici e transizioni",
+      "energia di ionizzazione"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-04/03-orbita-orbitale.md",
+     "titolo": "Dall'orbita all'orbitale",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1910,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "domanda",
+      "de-broglie",
+      "onde-chiuse",
+      "fenditure",
+      "indeterminazione",
+      "schrodinger",
+      "scatola",
+      "orbitali",
+      "nodi",
+      "spin",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Statio tempestatum Pari"
+     },
+     "concetti": [
+      "lunghezza d'onda di de Broglie",
+      "principio di indeterminazione",
+      "funzione d'onda e densità di probabilità",
+      "particella in una scatola",
+      "numeri quantici",
+      "forma e nodi degli orbitali",
+      "spin e principio di esclusione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-04/04-saggi-fiamma.md",
+     "titolo": "I colori della fiamma",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1104,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "scopo",
+      "materiale",
+      "procedura",
+      "osservazioni",
+      "perche",
+      "ignoto",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Fodina Orato"
+     },
+     "concetti": [
+      "saggi alla fiamma",
+      "spettri continui, di emissione e di assorbimento",
+      "livelli energetici e transizioni",
+      "fotoni ed energia di Planck"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-04/05-righe-stella.md",
+     "titolo": "Le righe della stella",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1059,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "quaderno",
+      "misure",
+      "identificare",
+      "rydberg",
+      "continuo",
+      "telluriche",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Observatorium Liora"
+     },
+     "concetti": [
+      "spettri continui, di emissione e di assorbimento",
+      "formula di Rydberg e serie dell'idrogeno",
+      "radiazione del corpo nero e legge di Wien",
+      "spettroscopia di assorbimento e legge di Lambert-Beer"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-04/06-note-grotta.md",
+     "titolo": "Le note della grotta",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1080,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "grotta",
+      "corrispondenze",
+      "funziona",
+      "rompe",
+      "scala",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 20,
+      "name": "Spelunca Quagi"
+     },
+     "concetti": [
+      "particella in una scatola",
+      "livelli energetici e transizioni",
+      "funzione d'onda e densità di probabilità",
+      "numeri quantici"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-04/07-piu-luce.md",
+     "titolo": "Basta più luce?",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1057,
+     "autovalutazione": 155,
+     "esercizi": 2,
+     "sezioni": [
+      "errore",
+      "perche-sembra",
+      "esperimenti",
+      "corretto",
+      "famiglia",
+      "controllo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Excubitorium Dumar"
+     },
+     "concetti": [
+      "effetto fotoelettrico",
+      "fotoni ed energia di Planck",
+      "energia di una mole di fotoni"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-04/08-orbita-orbitale-dialogo.md",
+     "titolo": "Come passa da un lobo all'altro?",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1117,
+     "autovalutazione": 171,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "forma e nodi degli orbitali",
+      "funzione d'onda e densità di probabilità",
+      "principio di indeterminazione",
+      "modello di Bohr"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-04/09-dalla-corda-atomo.md",
+     "titolo": "Dalla corda all'atomo",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1057,
+     "autovalutazione": 131,
+     "esercizi": 3,
+     "sezioni": [
+      "obiettivo",
+      "onde",
+      "energia",
+      "bohr",
+      "numeri",
+      "aperto",
+      "coloranti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Excubitorium Tolo"
+     },
+     "concetti": [
+      "particella in una scatola",
+      "lunghezza d'onda di de Broglie",
+      "modello di Bohr",
+      "livelli energetici e transizioni",
+      "energia di ionizzazione"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-04/10-lampade-serre.md",
+     "titolo": "Le lampade delle serre",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1189,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "fotoni",
+      "costo",
+      "progetto",
+      "blu",
+      "co2",
+      "decisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Domus vitreae Tenpa"
+     },
+     "concetti": [
+      "energia di una mole di fotoni",
+      "fotoni ed energia di Planck",
+      "spettri continui, di emissione e di assorbimento",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-04/11-sensore-infrarosso.md",
+     "titolo": "Il sensore delle camere stagne",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1168,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "perche",
+      "struttura",
+      "lambert-beer",
+      "pressione",
+      "taratura",
+      "registro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Excubitorium Neva"
+     },
+     "concetti": [
+      "livelli vibrazionali e spettroscopia infrarossa",
+      "spettroscopia di assorbimento e legge di Lambert-Beer",
+      "energia di una mole di fotoni",
+      "radiazione del corpo nero e legge di Wien"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-04/12-fotoni-cielo.md",
+     "titolo": "Quanti fotoni cadono dal cielo?",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 952,
+     "autovalutazione": 112,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "potenza",
+      "energia-media",
+      "moli",
+      "suolo",
+      "zucchero",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Monolithus Rinter"
+     },
+     "concetti": [
+      "energia di una mole di fotoni",
+      "fotoni ed energia di Planck",
+      "radiazione del corpo nero e legge di Wien",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-04/13-cesio-rubidio.md",
+     "titolo": "Due righe azzurre",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1069,
+     "autovalutazione": 135,
+     "esercizi": 2,
+     "sezioni": [
+      "sorgente",
+      "heidelberg",
+      "sole",
+      "durkheim",
+      "rubidio",
+      "strada",
+      "oggi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Scaturigo Terter"
+     },
+     "concetti": [
+      "saggi alla fiamma",
+      "spettri continui, di emissione e di assorbimento",
+      "livelli energetici e transizioni"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-04/14-calore-pianeta.md",
+     "titolo": "Le vibrazioni che scaldano un pianeta",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1191,
+     "autovalutazione": 129,
+     "esercizi": 2,
+     "sezioni": [
+      "camini",
+      "temperature",
+      "spettri",
+      "vibrazioni",
+      "popolazione",
+      "riemettere",
+      "pressione",
+      "ponte",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Obelisci Tergi"
+     },
+     "concetti": [
+      "livelli vibrazionali e spettroscopia infrarossa",
+      "radiazione del corpo nero e legge di Wien",
+      "energia di una mole di fotoni",
+      "spettroscopia di assorbimento e legge di Lambert-Beer"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-04/15-luce-verde.md",
+     "titolo": "La luce verde sul porto",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1052,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "giorno-1",
+      "giorno-3",
+      "ossigeno",
+      "storia",
+      "giorno-5",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Pharus Siller"
+     },
+     "concetti": [
+      "livelli energetici e transizioni",
+      "spettri continui, di emissione e di assorbimento",
+      "fotoni ed energia di Planck",
+      "energia di una mole di fotoni"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-04/16-glossario.md",
+     "titolo": "Le parole della luce e dei livelli",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 806,
+     "autovalutazione": 74,
+     "esercizi": 1,
+     "sezioni": [
+      "uso",
+      "luce",
+      "fotoni",
+      "atomo",
+      "applicazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "luce come onda elettromagnetica",
+      "lunghezza d'onda, frequenza e numero d'onda",
+      "spettri continui, di emissione e di assorbimento",
+      "fotoni ed energia di Planck",
+      "effetto fotoelettrico",
+      "modello di Bohr",
+      "energia di ionizzazione",
+      "principio di indeterminazione",
+      "funzione d'onda e densità di probabilità",
+      "numeri quantici",
+      "forma e nodi degli orbitali",
+      "spin e principio di esclusione",
+      "livelli vibrazionali e spettroscopia infrarossa",
+      "spettroscopia di assorbimento e legge di Lambert-Beer"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-04/17-relazione-rame.md",
+     "titolo": "Il rame nell'acqua della miniera",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1160,
+     "autovalutazione": 117,
+     "esercizi": 2,
+     "sezioni": [
+      "contesto",
+      "principio",
+      "strumenti",
+      "procedura",
+      "dati",
+      "elaborazione",
+      "discussione",
+      "conclusioni",
+      "consegna",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Fodina Toli"
+     },
+     "concetti": [
+      "spettroscopia di assorbimento e legge di Lambert-Beer",
+      "livelli energetici e transizioni",
+      "saggi alla fiamma",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-04/18-quando-nessuno-guarda.md",
+     "titolo": "Quando nessuno guarda",
+     "tipo": "aperta",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1018,
+     "autovalutazione": 140,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "certo",
+      "discusso",
+      "risposte",
+      "esperimenti",
+      "chimica",
+      "discussione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Ruinae Tiqeqe"
+     },
+     "concetti": [
+      "funzione d'onda e densità di probabilità",
+      "principio di indeterminazione",
+      "lunghezza d'onda di de Broglie",
+      "livelli energetici e transizioni"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-04/19-sintesi.md",
+     "titolo": "Sintesi della luce e dei livelli",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 717,
+     "autovalutazione": 49,
+     "esercizi": 1,
+     "sezioni": [
+      "scopo",
+      "relazioni",
+      "costanti",
+      "mappa",
+      "errori",
+      "moduli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Vena Rinal"
+     },
+     "concetti": [
+      "lunghezza d'onda, frequenza e numero d'onda",
+      "fotoni ed energia di Planck",
+      "energia di una mole di fotoni",
+      "formula di Rydberg e serie dell'idrogeno",
+      "modello di Bohr",
+      "livelli energetici e transizioni",
+      "lunghezza d'onda di de Broglie",
+      "principio di indeterminazione",
+      "particella in una scatola",
+      "numeri quantici",
+      "spettroscopia di assorbimento e legge di Lambert-Beer"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-04/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 85,
+     "parole": 885,
+     "autovalutazione": 647,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "lunghezza d'onda, frequenza e numero d'onda",
+      "fotoni ed energia di Planck",
+      "energia di una mole di fotoni",
+      "radiazione del corpo nero e legge di Wien",
+      "effetto fotoelettrico",
+      "formula di Rydberg e serie dell'idrogeno",
+      "modello di Bohr",
+      "livelli energetici e transizioni",
+      "energia di ionizzazione",
+      "lunghezza d'onda di de Broglie",
+      "principio di indeterminazione",
+      "particella in una scatola",
+      "spettroscopia di assorbimento e legge di Lambert-Beer",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-05": {
+   "indice": 54,
+   "titolo": "Periodicità e carica efficace",
+   "area": "Materia e atomi",
+   "pianeta": "C-05",
+   "colonia": "Statio Orapa",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo, con un'aria sottile di anidride carbonica e una miniera che restituisce ogni mese minerali nuovi, la tavola periodica è lo strumento con cui la stazione prevede come si comporterà un elemento prima ancora di averlo in mano.",
+    "filo": [
+     "Statio Orapa è una stazione di ricerca e di estrazione su C-05, un pianeta freddo che orbita a 1,37 unità astronomiche dalla sua stella. La temperatura media del suolo è di −48 gradi; l'atmosfera, sottile, ha una pressione di 0,21 bar ed è fatta quasi soltanto di anidride carbonica. Il suolo chiaro riflette più della metà della luce che riceve, e in molte valli il ghiaccio forma seracchi e campi di penitenti. Il giorno dura circa 41 ore, l'anno quasi seicento giorni terrestri.",
+     "La stazione vive della sua miniera, che porta in superficie minerali di ferro, di rame, di zirconio, di litio e, da qualche tempo, di terre rare. Ogni campione nuovo pone le stesse domande: quali elementi contiene, come si comporteranno, come si separano. Le risposte partono quasi sempre dalla tavola periodica, la mappa che raccoglie gli elementi secondo la struttura dei loro elettroni e permette di prevederne il comportamento dalla posizione che occupano.",
+     "I moduli ripercorrono la nascita della tavola, da Mendeleev a Moseley, e la sua spiegazione con gli orbitali: lo schermo e la penetrazione, la carica nucleare efficace, il principio di costruzione, le configurazioni di atomi e ioni, e da queste gli andamenti di raggi, energie di ionizzazione, affinità elettronica ed elettronegatività. Altri moduli raccontano la scoperta dell'afnio, l'analisi dei raggi X di una vecchia sonda e una vena di terre rare, discutono errori, analogie e domande aperte, e affrontano casi della stazione come un incendio di magnesio in un'atmosfera di anidride carbonica. In fondo si trovano una sintesi delle relazioni da ricordare e una raccolta di problemi su tre livelli di difficoltà."
+    ]
+   },
+   "parole": 22219,
+   "autovalutazione": 2929,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-05/01-tavola-prevede.md",
+     "titolo": "Una tavola che prevede",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1591,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "archivio",
+      "terne",
+      "mendeleev",
+      "previsioni",
+      "inversioni",
+      "moseley",
+      "moderna",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Statio Orapa"
+     },
+     "concetti": [
+      "legge periodica e storia della tavola",
+      "numero atomico e legge di Moseley",
+      "periodi, gruppi e blocchi",
+      "carattere metallico e ossidi"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-05/02-carica-efficace.md",
+     "titolo": "Schermo, penetrazione e carica efficace",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1521,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "elio",
+      "schermo",
+      "penetrazione",
+      "sodio",
+      "zeff",
+      "slater",
+      "andamenti",
+      "definizioni",
+      "spiega",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Statio tempestatum Rael"
+     },
+     "concetti": [
+      "approssimazione orbitale",
+      "schermo e penetrazione",
+      "carica nucleare efficace e regole di Slater",
+      "energia di ionizzazione"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-05/03-configurazioni-proprieta.md",
+     "titolo": "Dalle configurazioni alle proprietà",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 75,
+     "parole": 1503,
+     "autovalutazione": 99,
+     "esercizi": 3,
+     "sezioni": [
+      "parete",
+      "aufbau",
+      "hund",
+      "configurazioni",
+      "ioni",
+      "blocchi",
+      "raggi",
+      "isoelettroniche",
+      "ionizzazione",
+      "affinita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Observatorium Lica"
+     },
+     "concetti": [
+      "principio di Aufbau e regola di Madelung",
+      "regola di Hund",
+      "configurazioni elettroniche degli atomi",
+      "configurazioni degli ioni",
+      "periodi, gruppi e blocchi",
+      "raggio atomico",
+      "raggio ionico e serie isoelettroniche",
+      "contrazione dei lantanoidi",
+      "energia di ionizzazione",
+      "energie di ionizzazione successive",
+      "affinità elettronica",
+      "elettronegatività"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-05/04-metalli-acqua.md",
+     "titolo": "Metalli che cedono elettroni",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1041,
+     "autovalutazione": 104,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "sicurezza",
+      "procedura",
+      "osservazioni",
+      "interpretazione",
+      "ossidi",
+      "contraddizione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Statio tempestatum Solse"
+     },
+     "concetti": [
+      "energia di ionizzazione",
+      "carattere metallico e ossidi",
+      "raggio atomico",
+      "periodi, gruppi e blocchi"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-05/05-raggi-sonda.md",
+     "titolo": "I raggi X della vecchia sonda",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1076,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "sonda",
+      "dati",
+      "metodo",
+      "inganno",
+      "retta",
+      "quantita",
+      "roccia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Bolis Isora"
+     },
+     "concetti": [
+      "numero atomico e legge di Moseley",
+      "periodi, gruppi e blocchi",
+      "energia di ionizzazione",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-05/06-attorno-stufa.md",
+     "titolo": "Attorno alla stufa",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1095,
+     "autovalutazione": 150,
+     "esercizi": 2,
+     "sezioni": [
+      "rifugio",
+      "schermo",
+      "penetrazione",
+      "cuccette",
+      "corrispondenze",
+      "rompe",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Spelunca Silal"
+     },
+     "concetti": [
+      "schermo e penetrazione",
+      "carica nucleare efficace e regole di Slater",
+      "regola di Hund",
+      "principio di Aufbau e regola di Madelung"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-05/07-ultimo-entrato.md",
+     "titolo": "L'ultimo entrato esce per primo?",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1014,
+     "autovalutazione": 124,
+     "esercizi": 3,
+     "sezioni": [
+      "errore",
+      "perche-sembra",
+      "davvero",
+      "prova",
+      "conferme",
+      "famiglia",
+      "spettri",
+      "controllo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Excubitorium Semo"
+     },
+     "concetti": [
+      "configurazioni degli ioni",
+      "principio di Aufbau e regola di Madelung",
+      "paramagnetismo e diamagnetismo",
+      "configurazioni elettroniche degli atomi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-05/08-elettronegativita-dialogo.md",
+     "titolo": "Un numero che nessuno misura",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1039,
+     "autovalutazione": 151,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "elettronegatività",
+      "energia di ionizzazione",
+      "affinità elettronica",
+      "carattere metallico e ossidi"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-05/09-calcolo-elio.md",
+     "titolo": "Il calcolo dell'elio",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1115,
+     "autovalutazione": 90,
+     "esercizi": 2,
+     "sezioni": [
+      "obiettivo",
+      "senza",
+      "variazionale",
+      "funzione",
+      "repulsione",
+      "minimo",
+      "zeff",
+      "ioni",
+      "correlazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Cane"
+     },
+     "concetti": [
+      "approssimazione orbitale",
+      "carica nucleare efficace e regole di Slater",
+      "schermo e penetrazione",
+      "energia di ionizzazione"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-05/10-incendio-magnesio.md",
+     "titolo": "Un incendio che l'aria alimenta",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1046,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "perche",
+      "metalli",
+      "spiegazione",
+      "litio",
+      "regole",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Naufragium Rava"
+     },
+     "concetti": [
+      "carattere metallico e ossidi",
+      "energia di ionizzazione",
+      "raggio ionico e serie isoelettroniche",
+      "periodi, gruppi e blocchi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-05/11-bilancia-magnetica.md",
+     "titolo": "La bilancia magnetica e il separatore",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1082,
+     "autovalutazione": 94,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "origine",
+      "gouy",
+      "registro",
+      "limiti",
+      "separatore",
+      "freddo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Fodina Lito"
+     },
+     "concetti": [
+      "paramagnetismo e diamagnetismo",
+      "configurazioni degli ioni",
+      "regola di Hund",
+      "contrazione dei lantanoidi"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-05/12-elettroni-veloci.md",
+     "titolo": "Quanto corrono gli elettroni interni?",
+     "tipo": "stima",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1022,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "velocita",
+      "relativita",
+      "esterni",
+      "colore",
+      "mercurio",
+      "coppia",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Crystalli Norbe"
+     },
+     "concetti": [
+      "carica nucleare efficace e regole di Slater",
+      "schermo e penetrazione",
+      "raggio atomico",
+      "contrazione dei lantanoidi",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-05/13-afnio-nascosto.md",
+     "titolo": "L'afnio nascosto",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1170,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "granito",
+      "casella",
+      "bohr",
+      "serie-l",
+      "disputa",
+      "nascosto",
+      "gemelli",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolithus Ossa"
+     },
+     "concetti": [
+      "contrazione dei lantanoidi",
+      "numero atomico e legge di Moseley",
+      "configurazioni elettroniche degli atomi",
+      "raggio ionico e serie isoelettroniche"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-05/14-ioni-gemelli.md",
+     "titolo": "Due ioni quasi uguali",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1097,
+     "autovalutazione": 150,
+     "esercizi": 2,
+     "sezioni": [
+      "serre",
+      "ioni",
+      "idratazione",
+      "canale",
+      "pratica",
+      "ponte",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Domus vitreae Lisol"
+     },
+     "concetti": [
+      "raggio ionico e serie isoelettroniche",
+      "configurazioni degli ioni",
+      "energia di ionizzazione",
+      "periodi, gruppi e blocchi"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-05/15-vena-terre-rare.md",
+     "titolo": "La vena delle terre rare",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1063,
+     "autovalutazione": 91,
+     "esercizi": 2,
+     "sezioni": [
+      "settimana-1",
+      "settimana-2",
+      "settimana-3",
+      "settimana-4",
+      "settimana-5",
+      "nome",
+      "settimana-6",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Fodina Loca"
+     },
+     "concetti": [
+      "contrazione dei lantanoidi",
+      "configurazioni elettroniche degli atomi",
+      "raggio ionico e serie isoelettroniche",
+      "periodi, gruppi e blocchi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-05/16-glossario.md",
+     "titolo": "Le parole della tavola",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 784,
+     "autovalutazione": 79,
+     "esercizi": 1,
+     "sezioni": [
+      "uso",
+      "tavola",
+      "struttura",
+      "proprieta",
+      "chimica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "legge periodica e storia della tavola",
+      "numero atomico e legge di Moseley",
+      "periodi, gruppi e blocchi",
+      "schermo e penetrazione",
+      "carica nucleare efficace e regole di Slater",
+      "principio di Aufbau e regola di Madelung",
+      "regola di Hund",
+      "configurazioni degli ioni",
+      "paramagnetismo e diamagnetismo",
+      "raggio atomico",
+      "raggio ionico e serie isoelettroniche",
+      "contrazione dei lantanoidi",
+      "energia di ionizzazione",
+      "affinità elettronica",
+      "elettronegatività",
+      "carattere metallico e ossidi",
+      "relazione diagonale"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-05/17-volume-atomico.md",
+     "titolo": "Il grafico di Lothar Meyer",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1090,
+     "autovalutazione": 130,
+     "esercizi": 2,
+     "sezioni": [
+      "contesto",
+      "scopo",
+      "principio",
+      "procedura",
+      "dati",
+      "incertezze",
+      "discussione",
+      "stagno",
+      "conclusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Fodina Orase"
+     },
+     "concetti": [
+      "legge periodica e storia della tavola",
+      "raggio atomico",
+      "periodi, gruppi e blocchi",
+      "carattere metallico e ossidi",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-05/18-caselle-contese.md",
+     "titolo": "Le caselle contese",
+     "tipo": "aperta",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1078,
+     "autovalutazione": 157,
+     "esercizi": 2,
+     "sezioni": [
+      "cippo",
+      "certo",
+      "idrogeno",
+      "elio",
+      "gruppo3",
+      "forma",
+      "superpesanti",
+      "discussione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Cippus Osza"
+     },
+     "concetti": [
+      "legge periodica e storia della tavola",
+      "periodi, gruppi e blocchi",
+      "configurazioni elettroniche degli atomi",
+      "elettronegatività",
+      "contrazione dei lantanoidi"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-05/19-sintesi.md",
+     "titolo": "Sintesi della tavola",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 867,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "regole",
+      "andamenti",
+      "mappa",
+      "prevedere",
+      "errori",
+      "moduli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Vena Dater"
+     },
+     "concetti": [
+      "legge periodica e storia della tavola",
+      "numero atomico e legge di Moseley",
+      "carica nucleare efficace e regole di Slater",
+      "principio di Aufbau e regola di Madelung",
+      "regola di Hund",
+      "configurazioni degli ioni",
+      "raggio atomico",
+      "raggio ionico e serie isoelettroniche",
+      "energia di ionizzazione",
+      "energie di ionizzazione successive",
+      "affinità elettronica",
+      "elettronegatività",
+      "carattere metallico e ossidi"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-05/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 85,
+     "parole": 925,
+     "autovalutazione": 685,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "numero atomico e legge di Moseley",
+      "carica nucleare efficace e regole di Slater",
+      "principio di Aufbau e regola di Madelung",
+      "regola di Hund",
+      "configurazioni elettroniche degli atomi",
+      "configurazioni degli ioni",
+      "paramagnetismo e diamagnetismo",
+      "raggio atomico",
+      "raggio ionico e serie isoelettroniche",
+      "contrazione dei lantanoidi",
+      "energia di ionizzazione",
+      "energie di ionizzazione successive",
+      "affinità elettronica",
+      "elettronegatività",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-06": {
+   "indice": 55,
+   "titolo": "Legame ionico e interazioni elettrostatiche",
+   "area": "Legami e molecole",
+   "pianeta": "C-06",
+   "colonia": "Colonia Maris",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Sulla riva di un mare prosciugato da milioni di anni, sotto una nana rossa, una colonia vive dei sali lasciati dall'acqua evaporata, e ogni sua attività, dall'estrazione all'elettrolisi, si regge sull'attrazione fra ioni di carica opposta.",
+    "filo": [
+     "Colonia Maris sorge sulla riva di un mare che non c'è più. C-06 orbita molto vicino a una nana rossa, a 0,106 unità astronomiche, e compie un giro attorno a essa in circa 20,6 giorni terrestri; la stella, più fredda del Sole, emette soprattutto nell'infrarosso, con il massimo vicino a 845 nanometri, e appare grande e arancione nel cielo. L'atmosfera è sottilissima, con una pressione di 0,049 bar e il 38% di anidride carbonica, e la temperatura media del suolo è di 24 gradi. A quella pressione l'acqua bolle a poco più di trenta gradi: l'antico mare è evaporato, e sul suo fondo sono rimasti strati di sale spessi decine di metri, con la superficie spaccata in grandi poligoni.",
+     "La colonia vive di quei sali. Le saline estraggono salgemma, il cloruro di sodio, e silvite, il cloruro di potassio, insieme a gesso e a sali di magnesio. L'impianto di elettrolisi ricava dai sali fusi il sodio, il magnesio e il cloro; il laboratorio di cristallografia riconosce i minerali dai loro raggi X. Ogni operazione dipende dalle stesse forze: l'attrazione elettrostatica fra ioni di carica opposta, che li tiene uniti in cristalli duri e fragili, e l'energia che serve per separarli.",
+     "I moduli partono dagli elettroni di valenza e dagli ioni dei gruppi principali, scrivono formule e nomi dei composti ionici, calcolano con la legge di Coulomb l'energia di una coppia di ioni e quella di un cristallo, ricostruiscono il ciclo di Born e Haber e spiegano le proprietà dei sali. Altri moduli raccontano l'elettrolisi di Davy e l'avvio di una cella per il sodio, discutono errori, analogie e limiti del modello ionico, e affrontano casi della colonia come la separazione del cloruro di potassio dal salgemma in un mondo dove l'acqua bolle a trenta gradi. Chiudono il percorso una sintesi e una raccolta di problemi su tre livelli."
+    ]
+   },
+   "parole": 22139,
+   "autovalutazione": 2967,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-06/01-sale-pianura.md",
+     "titolo": "Il sale della pianura",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1506,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "cristalli",
+      "valenza",
+      "ioni",
+      "saline",
+      "formule",
+      "coulomb",
+      "equilibrio",
+      "avvertenza",
+      "cristallo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Maris"
+     },
+     "concetti": [
+      "elettroni di valenza e simboli di Lewis",
+      "regola dell'ottetto",
+      "ioni degli elementi rappresentativi",
+      "ioni poliatomici",
+      "formule e nomi dei composti ionici",
+      "legge di Coulomb"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-06/02-cristallo-energia.md",
+     "titolo": "Il cristallo e la sua energia",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1520,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "reticolo",
+      "contare",
+      "densita",
+      "sfaldatura",
+      "strutture",
+      "energia",
+      "ciclo",
+      "lettura",
+      "mgo",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Mora"
+     },
+     "concetti": [
+      "reticolo cristallino e cella elementare",
+      "numero di coordinazione",
+      "densità dalla cella elementare",
+      "energia reticolare",
+      "ciclo di Born e Haber",
+      "stechiometria dei composti ionici"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-06/03-cariche-raggi.md",
+     "titolo": "Cariche, raggi e proprietà",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1519,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "miniera",
+      "tendenze",
+      "madelung",
+      "stechiometria",
+      "proprieta",
+      "scioglimento",
+      "poliatomici",
+      "carattere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Fodina Isri"
+     },
+     "concetti": [
+      "carica e raggio degli ioni",
+      "costante di Madelung ed equazione di Born e Landé",
+      "energia reticolare",
+      "stechiometria dei composti ionici",
+      "proprietà dei composti ionici",
+      "conducibilità di sali fusi e soluzioni",
+      "carattere ionico e differenza di elettronegatività"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-06/04-conducono.md",
+     "titolo": "Conducono o no?",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1095,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "materiale",
+      "procedura",
+      "osservazioni",
+      "interpretazione",
+      "saline",
+      "serre",
+      "cautele",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Riri"
+     },
+     "concetti": [
+      "conducibilità di sali fusi e soluzioni",
+      "proprietà dei composti ionici",
+      "formule e nomi dei composti ionici",
+      "stechiometria dei composti ionici"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-06/05-energie-reticolari.md",
+     "titolo": "Quattordici sali in una tabella",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1035,
+     "autovalutazione": 118,
+     "esercizi": 2,
+     "sezioni": [
+      "tabella",
+      "sguardo",
+      "costante",
+      "deviazioni",
+      "fusione",
+      "impianto",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Observatorium Isne"
+     },
+     "concetti": [
+      "energia reticolare",
+      "carica e raggio degli ioni",
+      "costante di Madelung ed equazione di Born e Landé",
+      "proprietà dei composti ionici",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-06/06-calamite-lavagna.md",
+     "titolo": "Calamite su una lavagna",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1022,
+     "autovalutazione": 162,
+     "esercizi": 2,
+     "sezioni": [
+      "grotta",
+      "griglia",
+      "scorrimento",
+      "scuotere",
+      "corrispondenze",
+      "rompe",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Spelunca Fenfen"
+     },
+     "concetti": [
+      "reticolo cristallino e cella elementare",
+      "energia reticolare",
+      "proprietà dei composti ionici",
+      "legge di Coulomb",
+      "costante di Madelung ed equazione di Born e Landé"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-06/07-sodio-vuole.md",
+     "titolo": "Il sodio vuole l'ottetto?",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1019,
+     "autovalutazione": 120,
+     "esercizi": 2,
+     "sezioni": [
+      "errore",
+      "perche-sembra",
+      "numeri",
+      "vicini",
+      "barattoli",
+      "famiglia",
+      "parlarne",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Naufragium Seli"
+     },
+     "concetti": [
+      "regola dell'ottetto",
+      "ioni degli elementi rappresentativi",
+      "energia reticolare",
+      "ciclo di Born e Haber",
+      "legge di Coulomb"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-06/08-molecola-sale-dialogo.md",
+     "titolo": "Esiste la molecola di sale?",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1049,
+     "autovalutazione": 104,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "formule e nomi dei composti ionici",
+      "reticolo cristallino e cella elementare",
+      "carattere ionico e differenza di elettronegatività",
+      "legge di Coulomb",
+      "proprietà dei composti ionici"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-06/09-costante-madelung.md",
+     "titolo": "La costante di Madelung",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1082,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "obiettivo",
+      "fila",
+      "convergenza",
+      "cubo",
+      "geometria",
+      "minimo",
+      "numeri",
+      "fuori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Excubitorium Caar"
+     },
+     "concetti": [
+      "costante di Madelung ed equazione di Born e Landé",
+      "legge di Coulomb",
+      "energia reticolare",
+      "reticolo cristallino e cella elementare"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-06/10-separare-silvite.md",
+     "titolo": "Separare la silvite",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1091,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "gemelli",
+      "perche",
+      "metodo",
+      "pianeta",
+      "acqua",
+      "decisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Fodina Islo"
+     },
+     "concetti": [
+      "energia reticolare",
+      "carica e raggio degli ioni",
+      "proprietà dei composti ionici",
+      "formule e nomi dei composti ionici",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-06/11-diffrattometro.md",
+     "titolo": "Il diffrattometro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1085,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "storia",
+      "bragg",
+      "struttura",
+      "lettura",
+      "miniera",
+      "precisione",
+      "cautele",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Vasol"
+     },
+     "concetti": [
+      "reticolo cristallino e cella elementare",
+      "densità dalla cella elementare",
+      "carica e raggio degli ioni",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-06/12-granello-sale.md",
+     "titolo": "Dentro un granello di sale",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1104,
+     "autovalutazione": 84,
+     "esercizi": 2,
+     "sezioni": [
+      "campo",
+      "ioni",
+      "superficie",
+      "energia",
+      "poligono",
+      "mare",
+      "tempo",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Crystalli Velul"
+     },
+     "concetti": [
+      "reticolo cristallino e cella elementare",
+      "densità dalla cella elementare",
+      "energia reticolare",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-06/13-davy-pila.md",
+     "titolo": "I metalli nascosti nei sali",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1099,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "batterie",
+      "alcali",
+      "pila",
+      "scoperta",
+      "spiegazione",
+      "faraday",
+      "natura",
+      "alluminio",
+      "colonia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Pharus Vaver"
+     },
+     "concetti": [
+      "conducibilità di sali fusi e soluzioni",
+      "ioni degli elementi rappresentativi",
+      "proprietà dei composti ionici",
+      "formule e nomi dei composti ionici"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-06/14-storia-sale.md",
+     "titolo": "La storia scritta nel sale",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1111,
+     "autovalutazione": 143,
+     "esercizi": 2,
+     "sezioni": [
+      "crosta",
+      "usiglio",
+      "ordine",
+      "spessore",
+      "poligoni",
+      "salamoie",
+      "ponte",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Polygona Giler"
+     },
+     "concetti": [
+      "energia reticolare",
+      "carica e raggio degli ioni",
+      "proprietà dei composti ionici",
+      "formule e nomi dei composti ionici",
+      "ioni poliatomici"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-06/15-cella-sodio.md",
+     "titolo": "La cella del sodio",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1106,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "giorno-1",
+      "giorno-3",
+      "giorno-4",
+      "giorno-5",
+      "giorno-6",
+      "giorno-7",
+      "giorno-8",
+      "sicurezza",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Excubitorium Rica"
+     },
+     "concetti": [
+      "conducibilità di sali fusi e soluzioni",
+      "ioni degli elementi rappresentativi",
+      "stechiometria dei composti ionici",
+      "proprietà dei composti ionici",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-06/16-glossario.md",
+     "titolo": "Le parole del sale",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 840,
+     "autovalutazione": 81,
+     "esercizi": 1,
+     "sezioni": [
+      "uso",
+      "ioni",
+      "forze",
+      "cristallo",
+      "proprieta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "elettroni di valenza e simboli di Lewis",
+      "regola dell'ottetto",
+      "ioni degli elementi rappresentativi",
+      "ioni poliatomici",
+      "formule e nomi dei composti ionici",
+      "legge di Coulomb",
+      "reticolo cristallino e cella elementare",
+      "numero di coordinazione",
+      "energia reticolare",
+      "ciclo di Born e Haber",
+      "costante di Madelung ed equazione di Born e Landé",
+      "proprietà dei composti ionici",
+      "conducibilità di sali fusi e soluzioni",
+      "carattere ionico e differenza di elettronegatività"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-06/17-avogadro-salgemma.md",
+     "titolo": "Il numero di Avogadro dal salgemma",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1103,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "contesto",
+      "scopo",
+      "principio",
+      "strumenti",
+      "procedura",
+      "dati",
+      "elaborazione",
+      "incertezze",
+      "discussione",
+      "storia",
+      "conclusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Fodina Maris"
+     },
+     "concetti": [
+      "densità dalla cella elementare",
+      "reticolo cristallino e cella elementare",
+      "ordini di grandezza",
+      "proprietà dei composti ionici"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-06/18-limiti-ionico.md",
+     "titolo": "Dove finisce il modello ionico",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1062,
+     "autovalutazione": 106,
+     "esercizi": 2,
+     "sezioni": [
+      "domanda",
+      "ipotesi",
+      "argento",
+      "fajans",
+      "raggi",
+      "transizione",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Rilo"
+     },
+     "concetti": [
+      "costante di Madelung ed equazione di Born e Landé",
+      "energia reticolare",
+      "carattere ionico e differenza di elettronegatività",
+      "carica e raggio degli ioni",
+      "proprietà dei composti ionici"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-06/19-sintesi.md",
+     "titolo": "Sintesi del legame ionico",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 750,
+     "autovalutazione": 83,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "relazioni",
+      "numeri",
+      "mappa",
+      "errori",
+      "moduli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Vena Miter"
+     },
+     "concetti": [
+      "ioni degli elementi rappresentativi",
+      "formule e nomi dei composti ionici",
+      "legge di Coulomb",
+      "reticolo cristallino e cella elementare",
+      "densità dalla cella elementare",
+      "energia reticolare",
+      "ciclo di Born e Haber",
+      "costante di Madelung ed equazione di Born e Landé",
+      "carica e raggio degli ioni",
+      "proprietà dei composti ionici",
+      "carattere ionico e differenza di elettronegatività"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-06/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 85,
+     "parole": 941,
+     "autovalutazione": 731,
+     "esercizi": 15,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "ioni degli elementi rappresentativi",
+      "ioni poliatomici",
+      "formule e nomi dei composti ionici",
+      "legge di Coulomb",
+      "reticolo cristallino e cella elementare",
+      "densità dalla cella elementare",
+      "energia reticolare",
+      "ciclo di Born e Haber",
+      "costante di Madelung ed equazione di Born e Landé",
+      "carica e raggio degli ioni",
+      "conducibilità di sali fusi e soluzioni",
+      "carattere ionico e differenza di elettronegatività",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-07": {
+   "indice": 56,
+   "titolo": "Legame covalente ed energia di legame",
+   "area": "Legami e molecole",
+   "pianeta": "C-07",
+   "colonia": "Vicus Elcais",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta senz'aria, gelido e scuro, l'ossigeno da respirare e il propellente delle navette si ricavano dalle rocce, e ogni chilogrammo prodotto è un conto di legami rotti e legami formati.",
+    "filo": [
+     "Vicus Elcais è un insediamento sotto cupole su C-07, un pianeta privo di atmosfera che orbita a 0,227 unità astronomiche da una nana rossa, compiendo un giro in circa 65 giorni terrestri. Il giorno dura circa 32 ore. La superficie, una regolite scura di basalti frantumati, riflette poco più di un decimo della luce che riceve, e la sua temperatura media è di −71 gradi. La stella, più fredda del Sole, emette soprattutto nell'infrarosso, con il massimo vicino a 845 nanometri; ma come molte nane rosse è soggetta a brillamenti improvvisi, che inondano la superficie senz'aria di luce ultravioletta e raggi X.",
+     "Tutto ciò che la colonia respira o brucia nasce dalle rocce. L'impianto dell'ossigeno riduce con l'idrogeno un minerale di ferro e titanio, l'ilmenite, e ricava acqua; l'acqua, scomposta per elettrolisi, restituisce l'idrogeno e fornisce ossigeno per le cupole e per i serbatoi delle navette. Ogni passaggio rompe alcuni legami e ne forma altri, e la differenza fra le loro energie decide quanta energia elettrica serve, quanto calore si libera, quanto propellente si ottiene. La chimica del legame covalente è la contabilità quotidiana della colonia.",
+     "I moduli partono dalla coppia di elettroni condivisa di Lewis e dalla curva di energia di una molecola biatomica, scrivono strutture di Lewis con legami multipli, cariche formali e risonanza, misurano la polarità dei legami e usano le entalpie di legame per stimare l'energia delle reazioni. Arrivano poi all'origine quantistica del legame, nella sovrapposizione degli orbitali e negli orbitali molecolari che spiegano perché l'ossigeno liquido è attratto da una calamita. Altri moduli raccontano la storia dell'idea di legame, i pannelli delle serre ingialliti dai brillamenti e l'estrazione dell'ossigeno dalle rocce; discutono errori, analogie e limiti delle strutture di Lewis. Il percorso termina con una sintesi delle relazioni principali e con una raccolta di problemi divisi per difficoltà."
+    ]
+   },
+   "parole": 22211,
+   "autovalutazione": 3143,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-07/01-coppia-condivisa.md",
+     "titolo": "Una coppia condivisa",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1504,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "cupole",
+      "curva",
+      "heitler",
+      "lewis",
+      "multipli",
+      "biatomiche",
+      "non-doppio",
+      "diario",
+      "misura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Vicus Elcais"
+     },
+     "concetti": [
+      "legame covalente e condivisione di elettroni",
+      "curva di energia potenziale e lunghezza di legame",
+      "energia di dissociazione ed energia di punto zero",
+      "strutture di Lewis",
+      "legami multipli e ordine di legame"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-07/02-cariche-risonanza.md",
+     "titolo": "Cariche formali, risonanza e polarità",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1511,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "stazione",
+      "carica-formale",
+      "co",
+      "risonanza",
+      "contributi",
+      "eccezioni",
+      "polarita",
+      "misura",
+      "molecola",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Statio tempestatum Sese"
+     },
+     "concetti": [
+      "carica formale",
+      "risonanza e delocalizzazione",
+      "eccezioni alla regola dell'ottetto",
+      "legame covalente polare e momento dipolare",
+      "strutture di Lewis",
+      "legami multipli e ordine di legame"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-07/03-coppie-orbitali.md",
+     "titolo": "Dalle coppie agli orbitali",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 75,
+     "parole": 1511,
+     "autovalutazione": 131,
+     "esercizi": 3,
+     "sezioni": [
+      "faro",
+      "morse",
+      "vibrazioni",
+      "energie",
+      "valenza",
+      "rotazione",
+      "orbitali-molecolari",
+      "ossigeno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Pharus Duora"
+     },
+     "concetti": [
+      "funzione di Morse e vibrazione molecolare",
+      "energia di dissociazione ed energia di punto zero",
+      "entalpie di legame ed entalpie di reazione",
+      "teoria del legame di valenza",
+      "legami sigma e pi greco",
+      "orbitali molecolari e ordine di legame",
+      "paramagnetismo dell'ossigeno"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-07/04-ossigeno-calamita.md",
+     "titolo": "L'ossigeno liquido e la calamita",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1067,
+     "autovalutazione": 109,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "sicurezza",
+      "procedura",
+      "osservazioni",
+      "perche",
+      "reattivita",
+      "colore",
+      "sensore",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Rali"
+     },
+     "concetti": [
+      "paramagnetismo dell'ossigeno",
+      "orbitali molecolari e ordine di legame",
+      "strutture di Lewis",
+      "legami multipli e ordine di legame"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-07/05-lunghezze-energie.md",
+     "titolo": "Quindici legami in una tabella",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1031,
+     "autovalutazione": 119,
+     "esercizi": 2,
+     "sezioni": [
+      "tabella",
+      "lunghezze",
+      "risonanza",
+      "energie",
+      "solitarie",
+      "propellente",
+      "attenzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Observatorium Lodu"
+     },
+     "concetti": [
+      "legami multipli e ordine di legame",
+      "curva di energia potenziale e lunghezza di legame",
+      "entalpie di legame ed entalpie di reazione",
+      "risonanza e delocalizzazione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-07/06-coperta-condivisa.md",
+     "titolo": "La coperta condivisa",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1069,
+     "autovalutazione": 145,
+     "esercizi": 2,
+     "sezioni": [
+      "grotta",
+      "condivisione",
+      "distanza",
+      "polare",
+      "multipli",
+      "corrispondenze",
+      "rompe",
+      "sacco",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 28,
+      "name": "Spelunca Norda"
+     },
+     "concetti": [
+      "legame covalente e condivisione di elettroni",
+      "curva di energia potenziale e lunghezza di legame",
+      "legame covalente polare e momento dipolare",
+      "legami multipli e ordine di legame",
+      "risonanza e delocalizzazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-07/07-rompere-legame.md",
+     "titolo": "Rompere un legame libera energia?",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1038,
+     "autovalutazione": 138,
+     "esercizi": 2,
+     "sezioni": [
+      "errore",
+      "perche-sembra",
+      "numeri",
+      "scala",
+      "sistema",
+      "famiglia",
+      "parlarne",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Pharus Cael"
+     },
+     "concetti": [
+      "entalpie di legame ed entalpie di reazione",
+      "energia di dissociazione ed energia di punto zero",
+      "curva di energia potenziale e lunghezza di legame",
+      "legami multipli e ordine di legame"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-07/08-risonanza-dialogo.md",
+     "titolo": "La risonanza è un'altalena?",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1061,
+     "autovalutazione": 85,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "risonanza e delocalizzazione",
+      "strutture di Lewis",
+      "legami multipli e ordine di legame",
+      "carica formale",
+      "entalpie di legame ed entalpie di reazione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-07/09-molla-molecola.md",
+     "titolo": "La molla della molecola",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 974,
+     "autovalutazione": 77,
+     "esercizi": 2,
+     "sezioni": [
+      "obiettivo",
+      "fondo",
+      "frequenza",
+      "punto-zero",
+      "isotopi",
+      "velocita",
+      "popolazione",
+      "fuori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Semo"
+     },
+     "concetti": [
+      "funzione di Morse e vibrazione molecolare",
+      "energia di dissociazione ed energia di punto zero",
+      "curva di energia potenziale e lunghezza di legame",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-07/10-ossigeno-rocce.md",
+     "titolo": "Ossigeno dalle rocce",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1090,
+     "autovalutazione": 104,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "metodo",
+      "bilancio-chimico",
+      "calore",
+      "idrogeno",
+      "residuo",
+      "alternative",
+      "decisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Fodina Raora"
+     },
+     "concetti": [
+      "entalpie di legame ed entalpie di reazione",
+      "legami multipli e ordine di legame",
+      "energia di dissociazione ed energia di punto zero",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-07/11-spettrometro-infrarosso.md",
+     "titolo": "Lo spettrometro infrarosso",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1066,
+     "autovalutazione": 109,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "principio",
+      "bande",
+      "struttura",
+      "pannelli",
+      "contabilita",
+      "cautele",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Observatorium Elis"
+     },
+     "concetti": [
+      "funzione di Morse e vibrazione molecolare",
+      "legami multipli e ordine di legame",
+      "legame covalente polare e momento dipolare",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-07/12-quale-propellente.md",
+     "titolo": "Idrogeno o metano",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1062,
+     "autovalutazione": 106,
+     "esercizi": 2,
+     "sezioni": [
+      "scelta",
+      "idrogeno",
+      "metano",
+      "origine",
+      "velocita",
+      "volume",
+      "colonia",
+      "raccomandazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crater Davel"
+     },
+     "concetti": [
+      "entalpie di legame ed entalpie di reazione",
+      "legami multipli e ordine di legame",
+      "ordini di grandezza",
+      "energia di dissociazione ed energia di punto zero"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-07/13-storia-legame.md",
+     "titolo": "Dal cubo di Lewis all'equazione di Schrödinger",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1019,
+     "autovalutazione": 108,
+     "esercizi": 2,
+     "sezioni": [
+      "cristalli",
+      "cubo",
+      "nome",
+      "domanda",
+      "calcolo",
+      "strade",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crystalli Zavel"
+     },
+     "concetti": [
+      "legame covalente e condivisione di elettroni",
+      "strutture di Lewis",
+      "teoria del legame di valenza",
+      "orbitali molecolari e ordine di legame"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-07/14-doppio-legame-vista.md",
+     "titolo": "Un doppio legame che vede",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 965,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "arco",
+      "rigidita",
+      "luce",
+      "retinale",
+      "numeri",
+      "stella",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arcus Cornor"
+     },
+     "concetti": [
+      "legami sigma e pi greco",
+      "orbitali molecolari e ordine di legame",
+      "legami multipli e ordine di legame",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-07/15-pannelli-brillamento.md",
+     "titolo": "I pannelli dopo il brillamento",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 992,
+     "autovalutazione": 139,
+     "esercizi": 2,
+     "sezioni": [
+      "giorno-1",
+      "giorno-3",
+      "giorno-4",
+      "fotoni",
+      "catena",
+      "giorno-10",
+      "giorno-15",
+      "giorno-20",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Domus vitreae Ispa"
+     },
+     "concetti": [
+      "entalpie di legame ed entalpie di reazione",
+      "legame covalente polare e momento dipolare",
+      "orbitali molecolari e ordine di legame",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-07/16-glossario.md",
+     "titolo": "Le parole del legame",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 944,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "organizzazione",
+      "lewis",
+      "energia",
+      "polarita",
+      "quantistica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "legame covalente e condivisione di elettroni",
+      "curva di energia potenziale e lunghezza di legame",
+      "energia di dissociazione ed energia di punto zero",
+      "strutture di Lewis",
+      "legami multipli e ordine di legame",
+      "carica formale",
+      "risonanza e delocalizzazione",
+      "eccezioni alla regola dell'ottetto",
+      "legame covalente polare e momento dipolare",
+      "funzione di Morse e vibrazione molecolare",
+      "entalpie di legame ed entalpie di reazione",
+      "teoria del legame di valenza",
+      "legami sigma e pi greco",
+      "orbitali molecolari e ordine di legame",
+      "paramagnetismo dell'ossigeno",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-07/17-relazione-etanolo.md",
+     "titolo": "Quanto calore dà l'etanolo",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 997,
+     "autovalutazione": 103,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "procedura",
+      "dati",
+      "calcoli",
+      "stima",
+      "incertezze",
+      "errori",
+      "seconda",
+      "conclusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Domus vitreae Pael"
+     },
+     "concetti": [
+      "entalpie di legame ed entalpie di reazione",
+      "strutture di Lewis",
+      "legami multipli e ordine di legame",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-07/18-oltre-lewis.md",
+     "titolo": "Dove si ferma la struttura di Lewis",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1017,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "lander",
+      "ossigeno",
+      "diborano",
+      "esafluoruro",
+      "radicali",
+      "scafo",
+      "tenere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Naufragium Mois"
+     },
+     "concetti": [
+      "strutture di Lewis",
+      "eccezioni alla regola dell'ottetto",
+      "orbitali molecolari e ordine di legame",
+      "paramagnetismo dell'ossigeno",
+      "risonanza e delocalizzazione",
+      "teoria del legame di valenza"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-07/19-sintesi.md",
+     "titolo": "Sintesi del legame covalente",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 987,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "percorso",
+      "formule",
+      "valori",
+      "collegamenti",
+      "esempio",
+      "scala",
+      "errori",
+      "moduli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 38,
+      "name": "Vena Osrin"
+     },
+     "concetti": [
+      "legame covalente e condivisione di elettroni",
+      "curva di energia potenziale e lunghezza di legame",
+      "strutture di Lewis",
+      "legami multipli e ordine di legame",
+      "carica formale",
+      "risonanza e delocalizzazione",
+      "legame covalente polare e momento dipolare",
+      "funzione di Morse e vibrazione molecolare",
+      "entalpie di legame ed entalpie di reazione",
+      "legami sigma e pi greco",
+      "orbitali molecolari e ordine di legame",
+      "paramagnetismo dell'ossigeno"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-07/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1306,
+     "autovalutazione": 909,
+     "esercizi": 16,
+     "sezioni": [
+      "dati",
+      "procedere",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "strutture di Lewis",
+      "carica formale",
+      "risonanza e delocalizzazione",
+      "legami multipli e ordine di legame",
+      "legame covalente polare e momento dipolare",
+      "entalpie di legame ed entalpie di reazione",
+      "funzione di Morse e vibrazione molecolare",
+      "energia di dissociazione ed energia di punto zero",
+      "orbitali molecolari e ordine di legame",
+      "paramagnetismo dell'ossigeno",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-08": {
+   "indice": 57,
+   "titolo": "Geometria molecolare e VSEPR",
+   "area": "Legami e molecole",
+   "pianeta": "C-08",
+   "colonia": "Portus Lipa",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta caldo e vulcanico, sotto una nana rossa, fumarole e piogge acide decidono dove si può vivere, e la forma delle molecole che escono dal suolo decide quali gas restano nell'aria e quali scendono con la pioggia.",
+    "filo": [
+     "Portus Lipa è una città costruita su piloni e gradoni ai margini di una regione vulcanica di C-08. Il pianeta orbita vicinissimo a una nana rossa, a 0,0564 unità astronomiche, e compie un giro in circa 8,0 giorni terrestri; il giorno dura circa 16 ore. La sua atmosfera, con una pressione di circa 2,0 bar e il 4,5 per cento di anidride carbonica, trattiene il calore, e la temperatura media della superficie è di circa 85 gradi. Nubi chiare riflettono più di metà della luce della stella. Dalle fumarole della regione escono di continuo vapore acqueo, anidride carbonica, diossido di zolfo e acido solfidrico, e le piogge che attraversano i pennacchi sono acide.",
+     "La sopravvivenza della colonia dipende dal destino di quei gas. I processori atmosferici separano dall'aria i gas utili e trattengono quelli nocivi; la stazione delle fumarole misura che cosa esce dal suolo e prevede dove finirà; l'osservatorio, con uno spettrometro a microonde, misura la forma delle molecole con una precisione di frazioni di picometro. In ogni caso la domanda è la stessa: com'è fatta una molecola nello spazio, e che cosa ne consegue per la sua polarità, per la sua solubilità nell'acqua delle nubi, per il modo in cui assorbe la radiazione.",
+     "I moduli partono dal conteggio dei gruppi di elettroni attorno a un atomo centrale e dalle cinque disposizioni del modello VSEPR, passano alle coppie solitarie che stringono gli angoli, alle molecole con cinque e sei gruppi, ai legami multipli e agli elettroni spaiati, e arrivano alla polarità come somma di vettori e agli orbitali ibridi. Altri moduli raccontano la storia del carbonio tetraedrico, la misura degli angoli con le microonde, la separazione dei gas nei processori, la pioggia acida delle fumarole e i limiti di un modello che funziona benissimo nel secondo periodo e comincia a sbagliare nel terzo."
+    ]
+   },
+   "parole": 22307,
+   "autovalutazione": 2900,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-08/01-contare-gruppi.md",
+     "titolo": "Contare i gruppi di elettroni",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1561,
+     "autovalutazione": 93,
+     "esercizi": 2,
+     "sezioni": [
+      "pennacchio",
+      "forma",
+      "idea",
+      "notazione",
+      "disposizioni",
+      "palloncini",
+      "tetraedro",
+      "metodo",
+      "fumarole",
+      "fuori",
+      "storia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Portus Lipa"
+     },
+     "concetti": [
+      "gruppi di elettroni e notazione AXE",
+      "modello VSEPR",
+      "disposizioni lineare, triangolare e tetraedrica",
+      "angolo del tetraedro",
+      "bipiramide trigonale e ottaedro",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-08/02-coppie-cinque-sei.md",
+     "titolo": "Coppie solitarie, legami multipli, cinque e sei gruppi",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1606,
+     "autovalutazione": 93,
+     "esercizi": 2,
+     "sezioni": [
+      "stazione",
+      "solitarie",
+      "cinque",
+      "novanta",
+      "sei",
+      "xeno",
+      "multipli",
+      "spaiati",
+      "piu-centri",
+      "registro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Statio tempestatum Isra"
+     },
+     "concetti": [
+      "coppie solitarie e angoli di legame",
+      "bipiramide trigonale e ottaedro",
+      "posizioni assiali ed equatoriali",
+      "legami multipli ed elettroni spaiati",
+      "molecole con più atomi centrali",
+      "gruppi di elettroni e notazione AXE",
+      "modello VSEPR"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-08/03-polarita-ibridi.md",
+     "titolo": "Forma, polarità e orbitali ibridi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1545,
+     "autovalutazione": 62,
+     "esercizi": 2,
+     "sezioni": [
+      "avamposto",
+      "dipoli",
+      "acqua",
+      "simmetria",
+      "pioggia",
+      "ibridi",
+      "carattere-s",
+      "misure",
+      "limiti",
+      "conseguenza",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Excubitorium Vermar"
+     },
+     "concetti": [
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "orbitali ibridi",
+      "carattere s e relazione di Coulson",
+      "limiti del modello VSEPR",
+      "coppie solitarie e angoli di legame",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-08/04-getto-bacchetta.md",
+     "titolo": "Il getto e la bacchetta",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1053,
+     "autovalutazione": 108,
+     "esercizi": 2,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "osservazioni",
+      "spiegazione",
+      "meccanismo",
+      "prova",
+      "solventi",
+      "conclusioni",
+      "prossima",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Arto"
+     },
+     "concetti": [
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "modello VSEPR",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-08/05-tabella-angoli.md",
+     "titolo": "La tabella degli angoli",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1001,
+     "autovalutazione": 94,
+     "esercizi": 2,
+     "sezioni": [
+      "tabella",
+      "salto",
+      "coppie",
+      "fluoruri",
+      "affidabilita",
+      "orbitali",
+      "previsione",
+      "conclusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Pharus Rais"
+     },
+     "concetti": [
+      "coppie solitarie e angoli di legame",
+      "limiti del modello VSEPR",
+      "carattere s e relazione di Coulson",
+      "misura della forma molecolare",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-08/06-sacchi-stufa.md",
+     "titolo": "I sacchi a pelo attorno alla stufa",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 965,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "notte",
+      "sacchi",
+      "terza",
+      "zaino",
+      "sei",
+      "troppo",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Spelunca Rinpe"
+     },
+     "concetti": [
+      "modello VSEPR",
+      "disposizioni lineare, triangolare e tetraedrica",
+      "angolo del tetraedro",
+      "coppie solitarie e angoli di legame"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-08/07-formula-su-riga.md",
+     "titolo": "La formula scritta su una riga",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 945,
+     "autovalutazione": 130,
+     "esercizi": 2,
+     "sezioni": [
+      "progetto",
+      "ragionamento",
+      "errore",
+      "conseguenza",
+      "secondo",
+      "controllo",
+      "regola",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Pharus Sever"
+     },
+     "concetti": [
+      "gruppi di elettroni e notazione AXE",
+      "legami multipli ed elettroni spaiati",
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-08/08-trifluoruro-dialogo.md",
+     "titolo": "Tre forme per il trifluoruro di cloro",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1017,
+     "autovalutazione": 106,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "conto",
+      "verifica",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "bipiramide trigonale e ottaedro",
+      "posizioni assiali ed equatoriali",
+      "coppie solitarie e angoli di legame",
+      "gruppi di elettroni e notazione AXE",
+      "modello VSEPR"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-08/09-relazione-coulson.md",
+     "titolo": "Perché gli ibridi si allargano oltre novanta gradi",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1044,
+     "autovalutazione": 71,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "ingredienti",
+      "ibrido",
+      "ortogonalita",
+      "verifiche",
+      "novanta",
+      "portata",
+      "coppie-diverse",
+      "bent",
+      "ciclopropano",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Lise"
+     },
+     "concetti": [
+      "orbitali ibridi",
+      "carattere s e relazione di Coulson",
+      "angolo del tetraedro",
+      "limiti del modello VSEPR",
+      "coppie solitarie e angoli di legame"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-08/10-miniera-zolfo.md",
+     "titolo": "Il gas della miniera di zolfo",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1006,
+     "autovalutazione": 112,
+     "esercizi": 2,
+     "sezioni": [
+      "miniera",
+      "molecola",
+      "accumulo",
+      "progetto",
+      "claus",
+      "zolfo",
+      "rapporto",
+      "decisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Fodina Isra"
+     },
+     "concetti": [
+      "forma e polarità",
+      "coppie solitarie e angoli di legame",
+      "molecole con più atomi centrali",
+      "limiti del modello VSEPR",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-08/11-spettrometro-microonde.md",
+     "titolo": "Lo spettrometro a microonde",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1075,
+     "autovalutazione": 63,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "principio",
+      "polarita",
+      "struttura",
+      "forma",
+      "dipolo",
+      "scoperta",
+      "modello",
+      "cautele",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Observatorium Nese"
+     },
+     "concetti": [
+      "misura della forma molecolare",
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-08/12-pioggia-lago-lava.md",
+     "titolo": "Quanto è acida la pioggia sotto il pennacchio",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1019,
+     "autovalutazione": 89,
+     "esercizi": 2,
+     "sezioni": [
+      "lago",
+      "ipotesi",
+      "anidride",
+      "diossido",
+      "differenza",
+      "costanti",
+      "incertezze",
+      "consiglio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Lacus ignis Pemi"
+     },
+     "concetti": [
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "ordini di grandezza",
+      "legami multipli ed elettroni spaiati"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-08/13-carbonio-tetraedrico.md",
+     "titolo": "Il carbonio tetraedrico",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1145,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "foresta",
+      "pasteur",
+      "tetraedro",
+      "critiche",
+      "conferma",
+      "cunei",
+      "effetti",
+      "vita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Silva lapidea Noros"
+     },
+     "concetti": [
+      "carbonio tetraedrico e chiralità",
+      "disposizioni lineare, triangolare e tetraedrica",
+      "molecole con più atomi centrali",
+      "misura della forma molecolare"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-08/14-gas-che-scalda.md",
+     "titolo": "Un gas apolare che scalda il pianeta",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1035,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "monolite",
+      "emissione",
+      "assorbimento",
+      "forma",
+      "piegate",
+      "conto",
+      "metano",
+      "terra",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolithus Silul"
+     },
+     "concetti": [
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "molecole con più atomi centrali",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-08/15-serre-eruzione.md",
+     "titolo": "Le serre durante l'eruzione",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1107,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "giorno-1",
+      "giorno-2",
+      "giorno-3",
+      "giorno-4",
+      "giorno-6",
+      "giorno-7",
+      "fluoruri",
+      "giorno-8",
+      "giorno-9",
+      "giorno-10",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Domus vitreae Vari"
+     },
+     "concetti": [
+      "forma e polarità",
+      "legami multipli ed elettroni spaiati",
+      "gruppi di elettroni e notazione AXE",
+      "molecole con più atomi centrali",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-08/16-glossario.md",
+     "titolo": "Le parole della forma",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1019,
+     "autovalutazione": 171,
+     "esercizi": 3,
+     "sezioni": [
+      "lettura",
+      "gruppi",
+      "forme",
+      "polarita",
+      "orbitali",
+      "distinzioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "gruppi di elettroni e notazione AXE",
+      "modello VSEPR",
+      "disposizioni lineare, triangolare e tetraedrica",
+      "angolo del tetraedro",
+      "coppie solitarie e angoli di legame",
+      "bipiramide trigonale e ottaedro",
+      "posizioni assiali ed equatoriali",
+      "legami multipli ed elettroni spaiati",
+      "molecole con più atomi centrali",
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "orbitali ibridi",
+      "carattere s e relazione di Coulson",
+      "limiti del modello VSEPR",
+      "misura della forma molecolare",
+      "carbonio tetraedrico e chiralità",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-08/17-relazione-solubilita.md",
+     "titolo": "Due gas in una siringa",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1012,
+     "autovalutazione": 90,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "materiali",
+      "procedura",
+      "dati",
+      "calcoli",
+      "forma",
+      "incertezze",
+      "temperatura",
+      "solfidrico",
+      "conclusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Case"
+     },
+     "concetti": [
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "gruppi di elettroni e notazione AXE",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-08/18-limiti-vsepr.md",
+     "titolo": "Dove il modello VSEPR si ferma",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1016,
+     "autovalutazione": 123,
+     "esercizi": 2,
+     "sezioni": [
+      "lander",
+      "silicone",
+      "bario",
+      "invisibili",
+      "transizione",
+      "litio",
+      "tenere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Naufragium Elar"
+     },
+     "concetti": [
+      "limiti del modello VSEPR",
+      "coppie solitarie e angoli di legame",
+      "bipiramide trigonale e ottaedro",
+      "orbitali ibridi",
+      "misura della forma molecolare"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-08/19-sintesi.md",
+     "titolo": "Sintesi della geometria molecolare",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 953,
+     "autovalutazione": 78,
+     "esercizi": 2,
+     "sezioni": [
+      "filo",
+      "regole",
+      "forme",
+      "valori",
+      "collegamenti",
+      "esempio",
+      "errori",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 19,
+      "name": "Vena Peton"
+     },
+     "concetti": [
+      "gruppi di elettroni e notazione AXE",
+      "modello VSEPR",
+      "disposizioni lineare, triangolare e tetraedrica",
+      "coppie solitarie e angoli di legame",
+      "bipiramide trigonale e ottaedro",
+      "posizioni assiali ed equatoriali",
+      "legami multipli ed elettroni spaiati",
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "orbitali ibridi",
+      "carattere s e relazione di Coulson",
+      "limiti del modello VSEPR"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-08/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1183,
+     "autovalutazione": 863,
+     "esercizi": 18,
+     "sezioni": [
+      "dati",
+      "impostazione",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "gruppi di elettroni e notazione AXE",
+      "modello VSEPR",
+      "angolo del tetraedro",
+      "coppie solitarie e angoli di legame",
+      "bipiramide trigonale e ottaedro",
+      "posizioni assiali ed equatoriali",
+      "legami multipli ed elettroni spaiati",
+      "forma e polarità",
+      "somma vettoriale dei dipoli",
+      "carattere s e relazione di Coulson",
+      "misura della forma molecolare",
+      "carbonio tetraedrico e chiralità",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
   "chemistry-21": {
    "indice": 70,
    "titolo": "Acidi, basi e pH",
