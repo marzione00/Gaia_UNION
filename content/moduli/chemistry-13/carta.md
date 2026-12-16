@@ -1,0 +1,13 @@
+---
+angolo: Su un pianeta freddo, sotto un'aria rarefatta e ricca di anidride carbonica, una colonia mineraria depura le acque delle sue gallerie facendo precipitare i metalli, e quasi ogni sua decisione dipende da un numero piccolissimo, il prodotto di solubilità.
+voci: Sunniva Bakke, chimica del laboratorio di analisi, che riconosce gli ioni dai precipitati che formano; Halvor Strand, ingegnere che depura le acque di drenaggio della miniera; Wairimu Ndegwa, medica della colonia, che cura denti e calcoli; Iker Olabarria, insegnante della scuola, che fa precipitare e sciogliere sali davanti agli studenti; il quaderno del laboratorio di analisi
+concetti: regole di solubilità; equilibrio di solubilità; prodotto di solubilità; solubilità molare; confronto delle solubilità; prodotto di solubilità e temperatura; effetto dello ione comune; quoziente di reazione e precipitazione; precipitazione frazionata; solubilità e acidità; ioni complessi; analisi qualitativa dei cationi; coppie ioniche e attività; ordini di grandezza
+c-pmb: pBar*1000
+c-co2p: 100*co2
+c-yr: year/365.25
+---
+{{colonia}} è una colonia mineraria di {{pianeta}}, un pianeta freddo che orbita a {{a|1}} unità astronomiche da una stella bianca e caldissima, e impiega circa {{yr|1}} anni terrestri per un giro; il giorno dura circa {{dayH|0}} ore. L'aria, rarefatta, ha una pressione di circa {{pmb|0}} millibar e contiene il {{co2p|0}} per cento di anidride carbonica; la temperatura media della superficie è di circa {{Tc|0}} gradi. Nelle gallerie della miniera, più calde, l'acqua scorre liquida e scioglie i minerali delle rocce, portando con sé ferro, rame, zinco e piombo.
+
+Per chi vive nella colonia, la solubilità dei sali è un problema quotidiano. L'impianto di Halvor Strand fa precipitare i metalli dalle acque di drenaggio prima di riusarle; il laboratorio di Sunniva Bakke riconosce gli ioni di un campione dai precipitati che formano; l'ambulatorio di Wairimu Ndegwa cura denti che si sciolgono negli acidi e calcoli che si formano nei reni. Ogni volta la domanda è la stessa: quel sale resta disciolto o precipita?
+
+I moduli partono dalle regole di solubilità e dall'equilibrio fra un sale poco solubile e la sua soluzione satura, introducono il prodotto di solubilità e lo usano per calcolare solubilità, per confrontare sali, per prevedere precipitazioni e per separare ioni diversi, e infine mostrano come l'acidità e gli ioni complessi cambiano la solubilità. Altri moduli raccontano la storia del prodotto di solubilità, le croste di sale delle pianure, gli alberi di pietra di una foresta fossile e il piombo delle batterie di un relitto.

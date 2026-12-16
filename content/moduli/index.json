@@ -6190,6 +6190,5786 @@
     }
    ]
   },
+  "chemistry-09": {
+   "indice": 58,
+   "titolo": "Forze intermolecolari",
+   "area": "Legami e molecole",
+   "pianeta": "C-09",
+   "colonia": "Statio Pavadu",
+   "villaggio": "Pagus Qemamo",
+   "carta": {
+    "angolo": "Su un pianeta di lagune tiepide, sotto un'aria dodici volte più densa di quella terrestre, una colonia simbiotica vive di acqua, membrane e organismi coltivati, e quasi tutto ciò che vi accade dipende dalle deboli attrazioni fra una molecola e l'altra.",
+    "filo": [
+     "Statio Pavadu è un insediamento simbiotico sulle rive di una laguna di C-09: torri vive, baccelli abitativi, serre a membrana e bioreattori in cui crescono gli organismi che forniscono cibo, fibre e ossigeno. Il pianeta orbita attorno a una nana rossa in circa 48 giorni terrestri, e il giorno dura circa 16 ore. L'aria ha una pressione di circa 12,6 bar e contiene il 10,5 per cento di anidride carbonica: un forte effetto serra porta la temperatura media a circa 24 gradi, e l'acqua resta liquida in lagune basse e tiepide.",
+     "In una colonia costruita con l'acqua e con materiali viventi, le forze che contano di più sono le più deboli. Le attrazioni fra le molecole d'acqua decidono come evapora la laguna, come sale la linfa nelle torri vive, come si appannano le serre; quelle fra le molecole dei grassi e dell'acqua decidono come si formano le membrane dei bioreattori e come si puliscono i filtri. Il quaderno dei bioreattori registra ogni giorno numeri che dipendono da queste attrazioni: temperature di ebollizione, solubilità, tensioni superficiali, viscosità.",
+     "I moduli partono dalla distinzione fra i legami dentro le molecole e le attrazioni fra molecole diverse, presentano le forze di dispersione, quelle fra dipoli e il legame a idrogeno, e le confrontano con l'energia termica. Seguono le proprietà che ne derivano: la temperatura di ebollizione e l'entalpia di vaporizzazione, la tensione superficiale e la capillarità, la viscosità, la solubilità, le micelle e le membrane. Altri moduli raccontano la storia delle forze fra molecole, il gascromatografo dell'osservatorio, la sabbia bagnata delle dune, le serre appannate e la vita che si organizza attorno all'acqua."
+    ]
+   },
+   "parole": 22211,
+   "autovalutazione": 3044,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-09/01-forze-fra-molecole.md",
+     "titolo": "Le forze fra le molecole",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1517,
+     "autovalutazione": 112,
+     "esercizi": 2,
+     "sezioni": [
+      "tavolo",
+      "dentro-fra",
+      "rt",
+      "dispersione",
+      "forma",
+      "catena",
+      "dipoli",
+      "idrogeno",
+      "van-der-waals",
+      "risposta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Statio Pavadu"
+     },
+     "concetti": [
+      "forze intramolecolari e intermolecolari",
+      "forze di dispersione e polarizzabilità",
+      "forma delle molecole e superficie di contatto",
+      "attrazioni fra dipoli permanenti",
+      "legame a idrogeno",
+      "energia termica e confronto con RT",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-09/02-legame-idrogeno-acqua.md",
+     "titolo": "Il legame a idrogeno, l'acqua e gli ioni",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1522,
+     "autovalutazione": 108,
+     "esercizi": 2,
+     "sezioni": [
+      "stazione",
+      "isomeri",
+      "definizione",
+      "idruri",
+      "perche",
+      "ghiaccio",
+      "energia",
+      "ioni",
+      "vita",
+      "strati",
+      "previsioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Statio tempestatum Sollo"
+     },
+     "concetti": [
+      "legame a idrogeno",
+      "struttura del ghiaccio e densità dell'acqua",
+      "attrazioni fra ioni e dipoli e idratazione",
+      "confronto delle forze e temperature di ebollizione",
+      "forze di dispersione e polarizzabilità",
+      "energia termica e confronto con RT"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-09/03-ebollizione-superfici.md",
+     "titolo": "Ebollizione, superfici e solubilità",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1576,
+     "autovalutazione": 115,
+     "esercizi": 2,
+     "sezioni": [
+      "laboratorio",
+      "ordine",
+      "campione",
+      "dipoli",
+      "trouton",
+      "pressione",
+      "tensione",
+      "capillarita",
+      "viscosita",
+      "solubilita",
+      "miscele",
+      "micelle",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Observatorium Moten"
+     },
+     "concetti": [
+      "entalpia di vaporizzazione e regola di Trouton",
+      "tensione superficiale e capillarità",
+      "viscosità",
+      "solubilità e regola del simile",
+      "micelle e membrane",
+      "attrazioni fra dipoli permanenti",
+      "energia termica e confronto con RT"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-09/04-capillari.md",
+     "titolo": "Tre tubi e due liquidi",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1044,
+     "autovalutazione": 77,
+     "esercizi": 2,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "osservazioni",
+      "spiegazione",
+      "calcolo",
+      "confronto",
+      "gravita",
+      "torri",
+      "mercurio",
+      "errori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Excubitorium Tomo"
+     },
+     "concetti": [
+      "tensione superficiale e capillarità",
+      "legame a idrogeno",
+      "forze intramolecolari e intermolecolari",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-09/05-tabella-trouton.md",
+     "titolo": "Undici liquidi e una regola",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1022,
+     "autovalutazione": 101,
+     "esercizi": 2,
+     "sezioni": [
+      "quaderno",
+      "costante",
+      "alto",
+      "basso",
+      "sorpasso",
+      "grafico",
+      "uso",
+      "ammoniaca",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Lomo"
+     },
+     "concetti": [
+      "entalpia di vaporizzazione e regola di Trouton",
+      "legame a idrogeno",
+      "forze di dispersione e polarizzabilità",
+      "confronto delle forze e temperature di ebollizione",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-09/06-velcro-bottoni.md",
+     "titolo": "Velcro, calamite e bottoni",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1075,
+     "autovalutazione": 111,
+     "esercizi": 2,
+     "sezioni": [
+      "riparo",
+      "velcro",
+      "calamite",
+      "bottoni",
+      "valori",
+      "insieme",
+      "caldo",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Spelunca Sape"
+     },
+     "concetti": [
+      "forze di dispersione e polarizzabilità",
+      "forma delle molecole e superficie di contatto",
+      "attrazioni fra dipoli permanenti",
+      "legame a idrogeno",
+      "energia termica e confronto con RT"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-09/07-vapore-faro.md",
+     "titolo": "Il vapore del faro",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1021,
+     "autovalutazione": 129,
+     "esercizi": 2,
+     "sezioni": [
+      "annotazione",
+      "ragionamento",
+      "errore",
+      "piatto",
+      "bilancia",
+      "danno",
+      "origine",
+      "caldaia",
+      "regola",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Pharus Tenmar"
+     },
+     "concetti": [
+      "forze intramolecolari e intermolecolari",
+      "legame a idrogeno",
+      "entalpia di vaporizzazione e regola di Trouton",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-09/08-polarita-dialogo.md",
+     "titolo": "Più polare, più alto?",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1028,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "dati",
+      "verifica",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "confronto delle forze e temperature di ebollizione",
+      "forze di dispersione e polarizzabilità",
+      "attrazioni fra dipoli permanenti",
+      "forma delle molecole e superficie di contatto",
+      "legame a idrogeno"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-09/09-oscillatori-london.md",
+     "titolo": "Due oscillatori e la sesta potenza",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1024,
+     "autovalutazione": 101,
+     "esercizi": 2,
+     "sezioni": [
+      "riparo",
+      "modello",
+      "coppia",
+      "punto-zero",
+      "significato",
+      "london",
+      "argon",
+      "liquido",
+      "universale",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Excubitorium Verpa"
+     },
+     "concetti": [
+      "forze di dispersione e polarizzabilità",
+      "energia termica e confronto con RT",
+      "attrazioni fra dipoli permanenti",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-09/10-polvere-grafite.md",
+     "titolo": "La polvere che non si bagna",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1009,
+     "autovalutazione": 118,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "osservazione",
+      "spiegazione",
+      "idea",
+      "scelta",
+      "concentrazione",
+      "risultato",
+      "sicurezza",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Fodina Marver"
+     },
+     "concetti": [
+      "tensione superficiale e capillarità",
+      "micelle e membrane",
+      "solubilità e regola del simile",
+      "forze di dispersione e polarizzabilità",
+      "legame a idrogeno"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-09/11-gascromatografo.md",
+     "titolo": "Il gascromatografo",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1092,
+     "autovalutazione": 115,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "principio",
+      "struttura",
+      "colonne",
+      "indice",
+      "picchi",
+      "storia",
+      "bolle",
+      "cautele",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Excubitorium Aris"
+     },
+     "concetti": [
+      "forze di dispersione e polarizzabilità",
+      "attrazioni fra dipoli permanenti",
+      "legame a idrogeno",
+      "confronto delle forze e temperature di ebollizione",
+      "solubilità e regola del simile"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-09/12-sabbia-bagnata.md",
+     "titolo": "Perché la sabbia bagnata sta in piedi",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1024,
+     "autovalutazione": 87,
+     "esercizi": 2,
+     "sezioni": [
+      "dune",
+      "ponte",
+      "conto",
+      "dimensioni",
+      "troppa",
+      "prova",
+      "vento",
+      "superficie",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arenae Algi"
+     },
+     "concetti": [
+      "tensione superficiale e capillarità",
+      "legame a idrogeno",
+      "forze intramolecolari e intermolecolari",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-09/13-storia-forze.md",
+     "titolo": "Le molecole che si attraggono",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1026,
+     "autovalutazione": 116,
+     "esercizi": 2,
+     "sezioni": [
+      "vetri",
+      "van-der-waals",
+      "dipoli",
+      "london",
+      "idrogeno",
+      "ghiaccio",
+      "nome",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Domus vitreae Vari"
+     },
+     "concetti": [
+      "forze intramolecolari e intermolecolari",
+      "forze di dispersione e polarizzabilità",
+      "attrazioni fra dipoli permanenti",
+      "legame a idrogeno",
+      "struttura del ghiaccio e densità dell'acqua"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-09/14-membrane-vita.md",
+     "titolo": "Le forze deboli della vita",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1005,
+     "autovalutazione": 121,
+     "esercizi": 2,
+     "sezioni": [
+      "cupole",
+      "problema",
+      "membrane",
+      "idrofobico",
+      "proteine",
+      "dna",
+      "adattamento",
+      "pianeta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crustae Tonsil"
+     },
+     "concetti": [
+      "micelle e membrane",
+      "legame a idrogeno",
+      "solubilità e regola del simile",
+      "forze di dispersione e polarizzabilità",
+      "energia termica e confronto con RT"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-09/15-serre-appannate.md",
+     "titolo": "Le serre appannate",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1028,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "giorno-1",
+      "giorno-2",
+      "giorno-3",
+      "giorno-5",
+      "giorno-8",
+      "giorno-15",
+      "giorno-20",
+      "giorno-25",
+      "giorno-30",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Domus vitreae Liri"
+     },
+     "concetti": [
+      "tensione superficiale e capillarità",
+      "legame a idrogeno",
+      "micelle e membrane",
+      "entalpia di vaporizzazione e regola di Trouton",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-09/16-glossario.md",
+     "titolo": "Le parole delle forze deboli",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 944,
+     "autovalutazione": 124,
+     "esercizi": 2,
+     "sezioni": [
+      "inizio",
+      "forze",
+      "acqua",
+      "liquidi",
+      "miscele",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "forze intramolecolari e intermolecolari",
+      "forze di dispersione e polarizzabilità",
+      "forma delle molecole e superficie di contatto",
+      "attrazioni fra dipoli permanenti",
+      "legame a idrogeno",
+      "struttura del ghiaccio e densità dell'acqua",
+      "attrazioni fra ioni e dipoli e idratazione",
+      "confronto delle forze e temperature di ebollizione",
+      "entalpia di vaporizzazione e regola di Trouton",
+      "tensione superficiale e capillarità",
+      "viscosità",
+      "solubilità e regola del simile",
+      "micelle e membrane",
+      "energia termica e confronto con RT",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-09/17-relazione-pressione.md",
+     "titolo": "L'acqua che bolle sotto pressione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1020,
+     "autovalutazione": 61,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "materiali",
+      "procedura",
+      "dati",
+      "calcoli",
+      "confronto",
+      "previsione",
+      "trouton",
+      "incertezze",
+      "etanolo",
+      "conclusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Fodina Isto"
+     },
+     "concetti": [
+      "entalpia di vaporizzazione e regola di Trouton",
+      "legame a idrogeno",
+      "energia termica e confronto con RT",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-09/18-limiti-simile.md",
+     "titolo": "Quando il simile non scioglie il simile",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 991,
+     "autovalutazione": 137,
+     "esercizi": 2,
+     "sezioni": [
+      "relitto",
+      "cellulosa",
+      "miscela",
+      "ch",
+      "idrofobico",
+      "sale",
+      "tenere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Naufragium Nesol"
+     },
+     "concetti": [
+      "solubilità e regola del simile",
+      "legame a idrogeno",
+      "micelle e membrane",
+      "confronto delle forze e temperature di ebollizione",
+      "energia termica e confronto con RT"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-09/19-sintesi.md",
+     "titolo": "Sintesi delle forze fra molecole",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 942,
+     "autovalutazione": 97,
+     "esercizi": 2,
+     "sezioni": [
+      "riunisce",
+      "forze",
+      "numeri",
+      "metodo",
+      "collegamenti",
+      "errori",
+      "domande",
+      "esempio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Vena Zasil"
+     },
+     "concetti": [
+      "forze intramolecolari e intermolecolari",
+      "forze di dispersione e polarizzabilità",
+      "attrazioni fra dipoli permanenti",
+      "legame a idrogeno",
+      "struttura del ghiaccio e densità dell'acqua",
+      "attrazioni fra ioni e dipoli e idratazione",
+      "confronto delle forze e temperature di ebollizione",
+      "entalpia di vaporizzazione e regola di Trouton",
+      "tensione superficiale e capillarità",
+      "solubilità e regola del simile",
+      "micelle e membrane"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-09/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1301,
+     "autovalutazione": 966,
+     "esercizi": 17,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "forze intramolecolari e intermolecolari",
+      "forze di dispersione e polarizzabilità",
+      "forma delle molecole e superficie di contatto",
+      "attrazioni fra dipoli permanenti",
+      "legame a idrogeno",
+      "struttura del ghiaccio e densità dell'acqua",
+      "attrazioni fra ioni e dipoli e idratazione",
+      "confronto delle forze e temperature di ebollizione",
+      "entalpia di vaporizzazione e regola di Trouton",
+      "tensione superficiale e capillarità",
+      "micelle e membrane",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-10": {
+   "indice": 59,
+   "titolo": "Gas e stato aeriforme",
+   "area": "Stati e soluzioni",
+   "pianeta": "C-10",
+   "colonia": "Vicus Ismosol",
+   "villaggio": "Pagus Talokmo",
+   "carta": {
+    "angolo": "Sotto un'aria sedici volte più densa di quella terrestre, in un sistema illuminato da una stella bianca e caldissima, una colonia simbiotica vive di camere stagne, compressori e palloni sonda, e ogni sua giornata è un esercizio di pressioni, volumi e temperature.",
+    "filo": [
+     "Vicus Ismosol è un insediamento simbiotico sulla costa di C-10, con torri vive, serre a membrana e bioreattori collegati da corridoi pressurizzati. Il pianeta orbita a 6,2 unità astronomiche da una stella bianca molto più calda e luminosa del Sole, e impiega circa 10,4 anni terrestri per un giro; il giorno dura circa 17 ore. L'aria ha una pressione di circa 16,0 bar, sedici volte quella terrestre, e contiene il 2,9 per cento di anidride carbonica: troppo per essere respirata, anche diluita. La temperatura media della superficie è di circa 19 gradi.",
+     "Per chi vive nella colonia, i gas sono un problema quotidiano. Ogni passaggio fra l'interno, mantenuto a una pressione vicina a quella terrestre, e l'esterno richiede una camera stagna che porti la pressione da un valore all'altro; i compressori riempiono le bombole delle squadre che lavorano all'aperto; i palloni sonda della stazione meteorologica salgono in un'aria che li sostiene con una forza enorme. Il registro delle camere stagne annota ogni giorno pressioni, temperature e volumi, e quasi ogni annotazione è un'applicazione di poche leggi.",
+     "I moduli partono dalla pressione e dalle leggi di Boyle, di Charles e di Avogadro, le riuniscono nell'equazione di stato dei gas ideali, e la usano per calcolare quantità, densità e masse molari, per la stechiometria delle reazioni che producono gas e per le miscele, con le pressioni parziali. Passano poi al modello cinetico, che spiega la pressione con gli urti delle molecole, alle velocità molecolari, all'effusione e alla diffusione, e infine ai gas reali, che a sedici bar si discostano dalla legge ideale. Altri moduli raccontano la storia delle leggi dei gas, i palloni sonda, le sorgenti che liberano anidride carbonica e una camera stagna difettosa."
+    ]
+   },
+   "parole": 22108,
+   "autovalutazione": 2826,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-10/01-pressione-volume.md",
+     "titolo": "Pressione, volume e temperatura",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1525,
+     "autovalutazione": 64,
+     "esercizi": 2,
+     "sezioni": [
+      "camera",
+      "pressione",
+      "relativa",
+      "barometro",
+      "boyle",
+      "charles",
+      "avogadro",
+      "peso",
+      "stato",
+      "registro",
+      "unita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Vicus Ismosol"
+     },
+     "concetti": [
+      "pressione e sue unità",
+      "legge di Boyle",
+      "legge di Charles e temperatura assoluta",
+      "legge di Avogadro e volume molare",
+      "equazione di stato dei gas ideali",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-10/02-densita-miscele.md",
+     "titolo": "Densità, reazioni e miscele di gas",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1519,
+     "autovalutazione": 91,
+     "esercizi": 2,
+     "sezioni": [
+      "stazione",
+      "densita",
+      "massa-molare",
+      "reazioni",
+      "miscele",
+      "vapore",
+      "quanto",
+      "acqua",
+      "campione",
+      "sale",
+      "usi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Statio tempestatum Neto"
+     },
+     "concetti": [
+      "densità e massa molare dei gas",
+      "stechiometria dei gas",
+      "pressioni parziali e frazioni molari",
+      "equazione di stato dei gas ideali",
+      "legge di Avogadro e volume molare",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-10/03-cinetico-reali.md",
+     "titolo": "Molecole in moto e gas reali",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1515,
+     "autovalutazione": 68,
+     "esercizi": 2,
+     "sezioni": [
+      "avamposto",
+      "modello",
+      "velocita",
+      "distribuzione",
+      "spazio",
+      "effusione",
+      "scalda",
+      "reali",
+      "parametro",
+      "critica",
+      "opera",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Excubitorium Liten"
+     },
+     "concetti": [
+      "modello cinetico e temperatura",
+      "velocità molecolari",
+      "effusione e legge di Graham",
+      "diffusione e cammino libero medio",
+      "gas reali e fattore di compressibilità",
+      "equazione di van der Waals",
+      "temperatura critica e liquefazione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-10/04-siringa-boyle.md",
+     "titolo": "La siringa e il volume nascosto",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1058,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "dati",
+      "discussione",
+      "correzione",
+      "grafico",
+      "calore",
+      "conclusioni",
+      "incertezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Domus vitreae Marse"
+     },
+     "concetti": [
+      "legge di Boyle",
+      "pressione e sue unità",
+      "equazione di stato dei gas ideali",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-10/05-sondaggio-pallone.md",
+     "titolo": "Il sondaggio del mattino",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1067,
+     "autovalutazione": 89,
+     "esercizi": 2,
+     "sezioni": [
+      "dati",
+      "temperatura",
+      "pressione",
+      "pendenze",
+      "massa",
+      "densita",
+      "terra",
+      "pallone",
+      "sonda",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Bolis Elora"
+     },
+     "concetti": [
+      "equazione di stato dei gas ideali",
+      "densità e massa molare dei gas",
+      "legge di Boyle",
+      "legge di Charles e temperatura assoluta",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-10/06-scatola-perline.md",
+     "titolo": "La scatola delle perline",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1086,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "scatola",
+      "molecole",
+      "temperatura",
+      "volume",
+      "avogadro",
+      "calore",
+      "limiti",
+      "resta",
+      "colori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Spelunca Lerton"
+     },
+     "concetti": [
+      "modello cinetico e temperatura",
+      "legge di Boyle",
+      "legge di Charles e temperatura assoluta",
+      "legge di Avogadro e volume molare",
+      "velocità molecolari"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-10/07-gradi-faro.md",
+     "titolo": "Quattro volte la pressione",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 994,
+     "autovalutazione": 75,
+     "esercizi": 2,
+     "sezioni": [
+      "annotazione",
+      "errore",
+      "perche",
+      "secondo",
+      "buon-senso",
+      "correzione",
+      "altrove",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Pharus Neis"
+     },
+     "concetti": [
+      "legge di Charles e temperatura assoluta",
+      "equazione di stato dei gas ideali",
+      "pressione e sue unità",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-10/08-tute-dialogo.md",
+     "titolo": "Perché le tute sono rigide",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1009,
+     "autovalutazione": 122,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "conto",
+      "resta",
+      "dopo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "pressioni parziali e frazioni molari",
+      "legge di Boyle",
+      "equazione di stato dei gas ideali",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-10/09-pressione-urti.md",
+     "titolo": "La pressione dagli urti",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1095,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "riparo",
+      "una",
+      "molte",
+      "temperatura",
+      "velocita",
+      "avogadro",
+      "effusione",
+      "ipotesi",
+      "controllo",
+      "misura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Arpa"
+     },
+     "concetti": [
+      "modello cinetico e temperatura",
+      "velocità molecolari",
+      "effusione e legge di Graham",
+      "equazione di stato dei gas ideali",
+      "legge di Avogadro e volume molare"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-10/10-camera-rifugio.md",
+     "titolo": "La camera di rifugio",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1079,
+     "autovalutazione": 92,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "consumi",
+      "aria",
+      "ossigeno",
+      "assorbitore",
+      "calore",
+      "pressioni",
+      "decisione",
+      "prova",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Fodina Arse"
+     },
+     "concetti": [
+      "stechiometria dei gas",
+      "equazione di stato dei gas ideali",
+      "pressioni parziali e frazioni molari",
+      "densità e massa molare dei gas",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-10/11-rilevatore-gas.md",
+     "titolo": "Il rilevatore che conta le molecole",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1016,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "infrarosso",
+      "problema",
+      "ossigeno",
+      "taratura",
+      "cautele",
+      "elio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Fodina Armar"
+     },
+     "concetti": [
+      "pressioni parziali e frazioni molari",
+      "equazione di stato dei gas ideali",
+      "legge di Avogadro e volume molare",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-10/12-peso-cielo.md",
+     "titolo": "Quanto pesa il cielo",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 955,
+     "autovalutazione": 91,
+     "esercizi": 2,
+     "sezioni": [
+      "dune",
+      "colonna",
+      "totale",
+      "molecole",
+      "co2",
+      "vento",
+      "lezione",
+      "trascura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arenae Rinbe"
+     },
+     "concetti": [
+      "pressione e sue unità",
+      "densità e massa molare dei gas",
+      "pressioni parziali e frazioni molari",
+      "legge di Avogadro e volume molare",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-10/13-storia-gas.md",
+     "titolo": "Due secoli e mezzo di aria",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1051,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "reperto",
+      "torricelli",
+      "boyle",
+      "charles",
+      "avogadro",
+      "dalton",
+      "reali",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Tenmar"
+     },
+     "concetti": [
+      "pressione e sue unità",
+      "legge di Boyle",
+      "legge di Charles e temperatura assoluta",
+      "legge di Avogadro e volume molare",
+      "pressioni parziali e frazioni molari",
+      "modello cinetico e temperatura"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-10/14-gas-travertino.md",
+     "titolo": "Il gas che costruisce le terrazze",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 881,
+     "autovalutazione": 118,
+     "esercizi": 2,
+     "sezioni": [
+      "vasche",
+      "henry",
+      "ph",
+      "profondo",
+      "degassamento",
+      "bolle",
+      "argini",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Scalae Cornor"
+     },
+     "concetti": [
+      "pressioni parziali e frazioni molari",
+      "equazione di stato dei gas ideali",
+      "stechiometria dei gas",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-10/15-bombole-relitto.md",
+     "titolo": "Le bombole del relitto",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 986,
+     "autovalutazione": 97,
+     "esercizi": 2,
+     "sezioni": [
+      "ritrovamento",
+      "misure",
+      "svuotamento",
+      "correzione",
+      "quarta",
+      "lezione",
+      "magazzino",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Naufragium Tenmo"
+     },
+     "concetti": [
+      "equazione di stato dei gas ideali",
+      "densità e massa molare dei gas",
+      "gas reali e fattore di compressibilità",
+      "temperatura critica e liquefazione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-10/16-glossario.md",
+     "titolo": "Le parole dei gas",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1098,
+     "autovalutazione": 135,
+     "esercizi": 2,
+     "sezioni": [
+      "inizio",
+      "pressione",
+      "ideali",
+      "miscele",
+      "reali",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "pressione e sue unità",
+      "legge di Boyle",
+      "legge di Charles e temperatura assoluta",
+      "legge di Avogadro e volume molare",
+      "equazione di stato dei gas ideali",
+      "densità e massa molare dei gas",
+      "pressioni parziali e frazioni molari",
+      "modello cinetico e temperatura",
+      "velocità molecolari",
+      "effusione e legge di Graham",
+      "diffusione e cammino libero medio",
+      "gas reali e fattore di compressibilità",
+      "equazione di van der Waals",
+      "temperatura critica e liquefazione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-10/17-camera-difettosa.md",
+     "titolo": "La camera stagna che perde",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 894,
+     "autovalutazione": 82,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "apparato",
+      "procedura",
+      "dati",
+      "analisi",
+      "conseguenze",
+      "errori",
+      "conclusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Fodina Mosol"
+     },
+     "concetti": [
+      "equazione di stato dei gas ideali",
+      "legge di Charles e temperatura assoluta",
+      "pressioni parziali e frazioni molari",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-10/18-limiti-ideale.md",
+     "titolo": "Fin dove regge il gas ideale",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1068,
+     "autovalutazione": 132,
+     "esercizi": 2,
+     "sezioni": [
+      "arco",
+      "ipotesi",
+      "z",
+      "vdw",
+      "critico",
+      "cinetico",
+      "regola",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arcus Pevel"
+     },
+     "concetti": [
+      "equazione di stato dei gas ideali",
+      "gas reali e fattore di compressibilità",
+      "equazione di van der Waals",
+      "temperatura critica e liquefazione",
+      "modello cinetico e temperatura",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-10/19-sintesi.md",
+     "titolo": "Sintesi dei gas",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 980,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "riunisce",
+      "leggi",
+      "unita",
+      "numeri",
+      "cinetico",
+      "reali",
+      "errori",
+      "collegamenti",
+      "proporzioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Vena Girin"
+     },
+     "concetti": [
+      "pressione e sue unità",
+      "legge di Boyle",
+      "legge di Charles e temperatura assoluta",
+      "legge di Avogadro e volume molare",
+      "equazione di stato dei gas ideali",
+      "densità e massa molare dei gas",
+      "stechiometria dei gas",
+      "pressioni parziali e frazioni molari",
+      "modello cinetico e temperatura",
+      "velocità molecolari",
+      "effusione e legge di Graham",
+      "gas reali e fattore di compressibilità",
+      "temperatura critica e liquefazione"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-10/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1232,
+     "autovalutazione": 833,
+     "esercizi": 17,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "pressione e sue unità",
+      "legge di Boyle",
+      "legge di Charles e temperatura assoluta",
+      "legge di Avogadro e volume molare",
+      "equazione di stato dei gas ideali",
+      "densità e massa molare dei gas",
+      "stechiometria dei gas",
+      "pressioni parziali e frazioni molari",
+      "velocità molecolari",
+      "effusione e legge di Graham",
+      "gas reali e fattore di compressibilità",
+      "equazione di van der Waals",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-11": {
+   "indice": 60,
+   "titolo": "Stati della materia e transizioni",
+   "area": "Stati e soluzioni",
+   "pianeta": "C-11",
+   "colonia": "Portus Duse",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo e secco, sotto un'aria di anidride carbonica quarantacinque volte più rarefatta di quella terrestre, una colonia vive del ghiaccio nascosto nel suolo, e ogni sua giornata dipende dal modo in cui l'acqua e l'anidride carbonica passano da uno stato all'altro.",
+    "filo": [
+     "Portus Duse è una colonia scavata in parte nel suolo di C-11, un pianeta freddo e secco che orbita a 6,7 unità astronomiche da una stella bianca e caldissima, e impiega circa 11,8 anni terrestri per un giro; il giorno dura circa 24 ore. L'aria, quasi tutta anidride carbonica, ha una pressione di circa 22 millibar, quarantacinque volte meno di quella terrestre, e la temperatura media della superficie è di circa −48 gradi. Sotto pochi metri di polvere e di roccia si trova ghiaccio d'acqua, e ai poli calotte bianche crescono e si ritirano con le stagioni.",
+     "Per chi vive nella colonia, le transizioni di fase sono un problema quotidiano. L'impianto di Yerlan Abenov scioglie il ghiaccio estratto dal sottosuolo e lo trasforma nell'acqua che la colonia beve e respira; il laboratorio di Mariam Tchelidze misura quanto calore serve per ogni passaggio; Ruth Achterberg segue le calotte, dove l'anidride carbonica dell'aria gela in inverno e torna gas in primavera. All'aperto, l'acqua liquida può esistere soltanto in un intervallo stretto di temperature, e il ghiaccio passa direttamente a vapore senza sciogliersi.",
+     "I moduli partono dai tre stati della materia e dalle classi di solidi, passano all'evaporazione, alla tensione di vapore e all'equazione di Clausius e Clapeyron, all'ebollizione e alla sua dipendenza dalla pressione, ai calori latenti e alle curve di riscaldamento, alla fusione, al sottoraffreddamento e alla sublimazione, e infine ai diagrammi di stato dell'acqua e dell'anidride carbonica, con il punto triplo, il punto critico e i fluidi supercritici. Altri moduli raccontano la storia del calore latente, i ragni di anidride carbonica delle regioni polari, i campi di penitenti e una notte al relitto di un vecchio cargo."
+    ]
+   },
+   "parole": 22051,
+   "autovalutazione": 2815,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-11/01-stati-ordine.md",
+     "titolo": "Tre stati e i passaggi fra loro",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1554,
+     "autovalutazione": 109,
+     "esercizi": 2,
+     "sezioni": [
+      "ghiaccio",
+      "ordine",
+      "densita",
+      "cristalli",
+      "classi",
+      "passaggi",
+      "calore",
+      "impianto",
+      "aperto",
+      "dopo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Portus Duse"
+     },
+     "concetti": [
+      "stati della materia e grado di ordine",
+      "solidi cristallini e amorfi",
+      "classi di solidi",
+      "calore latente",
+      "sublimazione e brinamento",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-11/02-tensione-vapore.md",
+     "titolo": "Tensione di vapore ed ebollizione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1547,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "pentola",
+      "evaporazione",
+      "equilibrio",
+      "valori",
+      "clausius",
+      "ebollizione",
+      "pressione",
+      "gelo",
+      "umidita",
+      "nuclei",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Solse"
+     },
+     "concetti": [
+      "evaporazione e tensione di vapore",
+      "equazione di Clausius e Clapeyron",
+      "ebollizione e pressione esterna",
+      "umidità e punto di brina",
+      "calore latente"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-11/03-diagrammi-stato.md",
+     "titolo": "I diagrammi di stato",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1579,
+     "autovalutazione": 114,
+     "esercizi": 2,
+     "sezioni": [
+      "calotte",
+      "diagramma",
+      "acqua",
+      "superficie",
+      "co2",
+      "brinamento",
+      "critico",
+      "percorsi",
+      "equilibri",
+      "altre",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Observatorium Vael"
+     },
+     "concetti": [
+      "diagramma di stato dell'acqua",
+      "punto triplo",
+      "diagramma di stato dell'anidride carbonica",
+      "punto critico e fluidi supercritici",
+      "sublimazione e brinamento",
+      "fusione e sottoraffreddamento"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-11/04-curva-riscaldamento.md",
+     "titolo": "La curva di riscaldamento",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 966,
+     "autovalutazione": 82,
+     "esercizi": 2,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "dati",
+      "forma",
+      "pendenze",
+      "fusione",
+      "vaporizzazione",
+      "cautele",
+      "conclusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Domus vitreae Nemo"
+     },
+     "concetti": [
+      "curve di riscaldamento e di raffreddamento",
+      "calore latente",
+      "ebollizione e pressione esterna",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-11/05-tabelle-sonda.md",
+     "titolo": "Le tabelle della sonda",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1060,
+     "autovalutazione": 63,
+     "esercizi": 2,
+     "sezioni": [
+      "dati",
+      "crescita",
+      "rette",
+      "differenza",
+      "sottoraffreddata",
+      "misura",
+      "terra",
+      "specchio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Bolis Elca"
+     },
+     "concetti": [
+      "evaporazione e tensione di vapore",
+      "equazione di Clausius e Clapeyron",
+      "sublimazione e brinamento",
+      "calore latente",
+      "umidità e punto di brina",
+      "fusione e sottoraffreddamento"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-11/06-sala-cortile.md",
+     "titolo": "La sala e il cortile",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1050,
+     "autovalutazione": 128,
+     "esercizi": 2,
+     "sezioni": [
+      "grotta",
+      "analogia",
+      "equilibrio",
+      "temperatura",
+      "attrazioni",
+      "cortile",
+      "ebollizione",
+      "brina",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Spelunca Mifen"
+     },
+     "concetti": [
+      "evaporazione e tensione di vapore",
+      "ebollizione e pressione esterna",
+      "sublimazione e brinamento",
+      "stati della materia e grado di ordine"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-11/07-bollire-faro.md",
+     "titolo": "Bollire non vuol dire cento gradi",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1011,
+     "autovalutazione": 101,
+     "esercizi": 2,
+     "sezioni": [
+      "annotazione",
+      "errore",
+      "conseguenze",
+      "fiamma",
+      "buonsenso",
+      "aperto",
+      "correzione",
+      "cabina",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Pharus Tenri"
+     },
+     "concetti": [
+      "ebollizione e pressione esterna",
+      "equazione di Clausius e Clapeyron",
+      "calore latente",
+      "curve di riscaldamento e di raffreddamento"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-11/08-acqua-liquida-dialogo.md",
+     "titolo": "Acqua liquida sul pendio?",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1002,
+     "autovalutazione": 131,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "resta",
+      "misura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "diagramma di stato dell'acqua",
+      "punto triplo",
+      "evaporazione e tensione di vapore",
+      "fusione e sottoraffreddamento",
+      "umidità e punto di brina"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-11/09-dimostrazione-clapeyron.md",
+     "titolo": "Da dove viene l'equazione di Clausius e Clapeyron",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 951,
+     "autovalutazione": 108,
+     "esercizi": 2,
+     "sezioni": [
+      "riparo",
+      "partenza",
+      "linea",
+      "approssimazioni",
+      "integrazione",
+      "controllo",
+      "fusione",
+      "trouton",
+      "richiesto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Tenva"
+     },
+     "concetti": [
+      "equazione di Clausius e Clapeyron",
+      "evaporazione e tensione di vapore",
+      "calore latente",
+      "diagramma di stato dell'acqua",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-11/10-fondere-sublimare.md",
+     "titolo": "Fondere o sublimare?",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1043,
+     "autovalutazione": 134,
+     "esercizi": 2,
+     "sezioni": [
+      "problema",
+      "scavare",
+      "sublimare",
+      "recupero",
+      "terra",
+      "decisione",
+      "purezza",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Fodina Pael"
+     },
+     "concetti": [
+      "calore latente",
+      "sublimazione e brinamento",
+      "curve di riscaldamento e di raffreddamento",
+      "evaporazione e tensione di vapore",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-11/11-calorimetro-scansione.md",
+     "titolo": "Il calorimetro che scandisce le temperature",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 962,
+     "autovalutazione": 133,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "principio",
+      "lettura",
+      "sottoraffreddamento",
+      "sali",
+      "vetro",
+      "cautele",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Excubitorium Never"
+     },
+     "concetti": [
+      "calore latente",
+      "fusione e sottoraffreddamento",
+      "curve di riscaldamento e di raffreddamento",
+      "solidi cristallini e amorfi",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-11/12-ragni-stima.md",
+     "titolo": "Quanto gas sotto la lastra",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 919,
+     "autovalutazione": 65,
+     "esercizi": 2,
+     "sezioni": [
+      "ragni",
+      "lastra",
+      "calore",
+      "tempo",
+      "trasparenza",
+      "volume",
+      "aria",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Aranei Corza"
+     },
+     "concetti": [
+      "sublimazione e brinamento",
+      "calore latente",
+      "diagramma di stato dell'anidride carbonica",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-11/13-storia-calore-latente.md",
+     "titolo": "Il calore nascosto",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1148,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "reperto",
+      "fahrenheit",
+      "black",
+      "lavoisier",
+      "faraday",
+      "thomson",
+      "kelvin",
+      "lezione",
+      "bottiglia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Domus vitreae Rase"
+     },
+     "concetti": [
+      "calore latente",
+      "fusione e sottoraffreddamento",
+      "punto critico e fluidi supercritici",
+      "punto triplo",
+      "diagramma di stato dell'acqua"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-11/14-penitenti-ponte.md",
+     "titolo": "Le lame del ghiaccio che sublima",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1036,
+     "autovalutazione": 91,
+     "esercizi": 2,
+     "sezioni": [
+      "campo",
+      "modi",
+      "aria",
+      "lame",
+      "stima",
+      "ponte",
+      "lezione",
+      "comete",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Paenitentes Zasil"
+     },
+     "concetti": [
+      "sublimazione e brinamento",
+      "calore latente",
+      "umidità e punto di brina",
+      "evaporazione e tensione di vapore",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-11/15-notte-relitto.md",
+     "titolo": "Una notte al relitto",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1002,
+     "autovalutazione": 98,
+     "esercizi": 2,
+     "sezioni": [
+      "arrivo",
+      "serbatoio",
+      "fusione",
+      "brina",
+      "mattino",
+      "rientro",
+      "lezione",
+      "rumori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Naufragium Seora"
+     },
+     "concetti": [
+      "fusione e sottoraffreddamento",
+      "calore latente",
+      "umidità e punto di brina",
+      "sublimazione e brinamento",
+      "curve di riscaldamento e di raffreddamento"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-11/16-glossario.md",
+     "titolo": "Le parole dei passaggi di stato",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1066,
+     "autovalutazione": 118,
+     "esercizi": 2,
+     "sezioni": [
+      "inizio",
+      "solidi",
+      "vapore",
+      "calore",
+      "diagrammi",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "stati della materia e grado di ordine",
+      "solidi cristallini e amorfi",
+      "classi di solidi",
+      "evaporazione e tensione di vapore",
+      "equazione di Clausius e Clapeyron",
+      "ebollizione e pressione esterna",
+      "calore latente",
+      "curve di riscaldamento e di raffreddamento",
+      "fusione e sottoraffreddamento",
+      "sublimazione e brinamento",
+      "diagramma di stato dell'acqua",
+      "punto triplo",
+      "diagramma di stato dell'anidride carbonica",
+      "punto critico e fluidi supercritici",
+      "umidità e punto di brina"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-11/17-relazione-ebollizione.md",
+     "titolo": "L'acqua che bolle a ogni pressione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 957,
+     "autovalutazione": 67,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "apparato",
+      "procedura",
+      "dati",
+      "analisi",
+      "esterno",
+      "errori",
+      "conclusioni",
+      "tabelle",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Fodina Toca"
+     },
+     "concetti": [
+      "ebollizione e pressione esterna",
+      "equazione di Clausius e Clapeyron",
+      "evaporazione e tensione di vapore",
+      "calore latente",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-11/18-limiti-seracchi.md",
+     "titolo": "Dove i modelli dei passaggi di stato si fermano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1037,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "seracchi",
+      "entalpia",
+      "equilibrio",
+      "purezza",
+      "dimensioni",
+      "ghiacciaio",
+      "stati",
+      "regola",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Scopuli Fennor"
+     },
+     "concetti": [
+      "equazione di Clausius e Clapeyron",
+      "diagramma di stato dell'acqua",
+      "fusione e sottoraffreddamento",
+      "stati della materia e grado di ordine",
+      "solidi cristallini e amorfi",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-11/19-sintesi.md",
+     "titolo": "Sintesi dei passaggi di stato",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 930,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "riunisce",
+      "passaggi",
+      "numeri",
+      "co2",
+      "equazioni",
+      "pianeta",
+      "errori",
+      "collegamenti",
+      "ragionare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 3,
+      "name": "Vena Ulrin"
+     },
+     "concetti": [
+      "stati della materia e grado di ordine",
+      "classi di solidi",
+      "evaporazione e tensione di vapore",
+      "equazione di Clausius e Clapeyron",
+      "ebollizione e pressione esterna",
+      "calore latente",
+      "curve di riscaldamento e di raffreddamento",
+      "fusione e sottoraffreddamento",
+      "sublimazione e brinamento",
+      "diagramma di stato dell'acqua",
+      "punto triplo",
+      "diagramma di stato dell'anidride carbonica",
+      "punto critico e fluidi supercritici"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-11/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1231,
+     "autovalutazione": 843,
+     "esercizi": 17,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "stati della materia e grado di ordine",
+      "evaporazione e tensione di vapore",
+      "equazione di Clausius e Clapeyron",
+      "ebollizione e pressione esterna",
+      "calore latente",
+      "curve di riscaldamento e di raffreddamento",
+      "sublimazione e brinamento",
+      "diagramma di stato dell'acqua",
+      "diagramma di stato dell'anidride carbonica",
+      "punto critico e fluidi supercritici",
+      "umidità e punto di brina",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-12": {
+   "indice": 61,
+   "titolo": "Soluzioni e concentrazione",
+   "area": "Stati e soluzioni",
+   "pianeta": "C-12",
+   "colonia": "Appulsus Liisra",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta senz'aria, freddo e scuro, una colonia sotterranea ricava l'acqua dal gesso delle sue miniere, e quasi tutto ciò che vi accade, dalle serre all'infermeria, dipende da quanta sostanza è sciolta in un litro d'acqua.",
+    "filo": [
+     "Appulsus Liisra è una colonia scavata nella roccia di C-12, un pianeta privo di atmosfera che orbita a 8,3 unità astronomiche da una stella bianca e caldissima, e impiega circa 16,3 anni terrestri per un giro; il giorno dura circa 30 ore. La superficie, scura e polverosa, ha una temperatura media di circa −39 gradi, e la gravità è 1,21 volte quella terrestre. Senz'aria, l'acqua liquida evaporerebbe all'aperto in pochi istanti, e la colonia vive in gallerie e sale pressurizzate, a un bar, e ricava l'acqua scaldando il gesso estratto dalle sue miniere, un minerale che contiene acqua legata nei cristalli.",
+     "Per chi vive nella colonia, le soluzioni sono un problema quotidiano. L'impianto di Teresa Oyelaran analizza l'acqua liberata dal gesso, che porta con sé solfato di calcio e altri sali; le serre di Arvid Kallio nutrono le piante con soluzioni preparate al grammo; l'infermeria di Ana Lúcia Bezerra diluisce farmaci e prepara soluzioni fisiologiche. Ogni etichetta, ogni analisi e ogni ricetta è un modo di dire quanta sostanza è sciolta in quanta acqua.",
+     "I moduli partono dalla formazione delle soluzioni e dagli elettroliti, passano alla molarità, alla preparazione e alla diluizione delle soluzioni e alle reazioni in soluzione, poi alle altre misure della concentrazione, percentuali, parti per milione, frazione molare e molalità, e infine alla solubilità dei solidi e dei gas, con le soluzioni sature e soprassature e la legge di Henry. Altri moduli raccontano la storia degli ioni in soluzione, i cristalli giganti di gesso di una cavità del pianeta, l'iridio di un cratere misurato in parti per miliardo e un fusto d'acido trovato in un relitto."
+    ]
+   },
+   "parole": 22051,
+   "autovalutazione": 3065,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-12/01-soluzioni.md",
+     "titolo": "Che cos'è una soluzione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1538,
+     "autovalutazione": 65,
+     "esercizi": 2,
+     "sezioni": [
+      "etichetta",
+      "definizioni",
+      "sale",
+      "molecolari",
+      "elettroliti",
+      "saturazione",
+      "gesso",
+      "velocita",
+      "concentrazione",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Liisra"
+     },
+     "concetti": [
+      "soluzioni, soluti e solventi",
+      "dissoluzione e idratazione degli ioni",
+      "elettroliti forti, deboli e non elettroliti",
+      "solubilità e soluzioni sature",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-12/02-molarita.md",
+     "titolo": "Molarità, preparazione e diluizione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1533,
+     "autovalutazione": 72,
+     "esercizi": 2,
+     "sezioni": [
+      "stazione",
+      "molarita",
+      "ioni",
+      "solido",
+      "concentrato",
+      "vetro",
+      "unita",
+      "diluizione",
+      "reazioni",
+      "controllo",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Statio tempestatum Issol"
+     },
+     "concetti": [
+      "molarità",
+      "preparazione di una soluzione",
+      "diluizione",
+      "reazioni in soluzione e stechiometria",
+      "elettroliti forti, deboli e non elettroliti"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-12/03-concentrazioni-solubilita.md",
+     "titolo": "Le altre misure della concentrazione e la solubilità",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1522,
+     "autovalutazione": 124,
+     "esercizi": 2,
+     "sezioni": [
+      "osservatorio",
+      "percentuali",
+      "ppm",
+      "ppm-molarita",
+      "molalita",
+      "conversioni",
+      "curve",
+      "soprassature",
+      "henry",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Observatorium Raora"
+     },
+     "concetti": [
+      "percentuali in massa e in volume",
+      "parti per milione e per miliardo",
+      "frazione molare e molalità",
+      "curve di solubilità e temperatura",
+      "soluzioni soprassature e cristallizzazione",
+      "solubilità dei gas e legge di Henry",
+      "molarità"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-12/04-diluizioni-serre.md",
+     "titolo": "Tre diluizioni e un conduttimetro",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1021,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "dati",
+      "proporzione",
+      "precisione",
+      "lattughe",
+      "conclusioni",
+      "cautele",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Domus vitreae Lise"
+     },
+     "concetti": [
+      "preparazione di una soluzione",
+      "diluizione",
+      "molarità",
+      "elettroliti forti, deboli e non elettroliti",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-12/05-salamoia-sonda.md",
+     "titolo": "La salamoia della sonda",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1075,
+     "autovalutazione": 86,
+     "esercizi": 2,
+     "sezioni": [
+      "dati",
+      "totale",
+      "bilancio",
+      "solfati",
+      "molalita",
+      "potabile",
+      "metodi",
+      "futuro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Vasol"
+     },
+     "concetti": [
+      "parti per milione e per miliardo",
+      "molarità",
+      "frazione molare e molalità",
+      "elettroliti forti, deboli e non elettroliti",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-12/06-tazza-caraffa.md",
+     "titolo": "La tazza, la caraffa e la vasca",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1011,
+     "autovalutazione": 87,
+     "esercizi": 2,
+     "sezioni": [
+      "grotta",
+      "concentrazione",
+      "diluizione",
+      "ppm",
+      "saturazione",
+      "henry",
+      "croste",
+      "limiti",
+      "sale",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 9,
+      "name": "Spelunca Terter"
+     },
+     "concetti": [
+      "molarità",
+      "diluizione",
+      "parti per milione e per miliardo",
+      "solubilità e soluzioni sature",
+      "soluzioni soprassature e cristallizzazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-12/07-litro-faro.md",
+     "titolo": "Un litro d'acqua non fa un litro di soluzione",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 965,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "annotazione",
+      "errore",
+      "procedura",
+      "seconda",
+      "ambiguita",
+      "buonsenso",
+      "correzione",
+      "altrove",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Pharus Orapa"
+     },
+     "concetti": [
+      "molarità",
+      "preparazione di una soluzione",
+      "diluizione",
+      "percentuali in massa e in volume"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-12/08-azoto-dialogo.md",
+     "titolo": "L'azoto nel sangue",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1062,
+     "autovalutazione": 126,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "conto",
+      "resta",
+      "ossigeno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "solubilità dei gas e legge di Henry",
+      "molarità",
+      "frazione molare e molalità",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-12/09-dimostrazione-conversioni.md",
+     "titolo": "Da una concentrazione all'altra",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1039,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "definizioni",
+      "w-c",
+      "c-b",
+      "diluite",
+      "b-x",
+      "maggioranza",
+      "c-w",
+      "mescolamento",
+      "richiesto",
+      "ppm",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Pari"
+     },
+     "concetti": [
+      "molarità",
+      "frazione molare e molalità",
+      "percentuali in massa e in volume",
+      "diluizione",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-12/10-incrostazioni.md",
+     "titolo": "Le incrostazioni dello scambiatore",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1090,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "solubilita",
+      "quantita",
+      "temperatura",
+      "addolcimento",
+      "inibitore",
+      "decisione",
+      "terra",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Fodina Rari"
+     },
+     "concetti": [
+      "curve di solubilità e temperatura",
+      "solubilità e soluzioni sature",
+      "soluzioni soprassature e cristallizzazione",
+      "reazioni in soluzione e stechiometria",
+      "molarità"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-12/11-spettrofotometro.md",
+     "titolo": "Lo strumento che misura i colori",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1086,
+     "autovalutazione": 82,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "principio",
+      "legge",
+      "fenantrolina",
+      "taratura",
+      "campione",
+      "limiti",
+      "altri",
+      "verde",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Excubitorium Seca"
+     },
+     "concetti": [
+      "molarità",
+      "diluizione",
+      "parti per milione e per miliardo",
+      "preparazione di una soluzione",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-12/12-cristalli-stima.md",
+     "titolo": "Quanta acqua per un cristallo",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 919,
+     "autovalutazione": 114,
+     "esercizi": 3,
+     "sezioni": [
+      "cristalli",
+      "massa",
+      "litro",
+      "acqua",
+      "tempo",
+      "strati",
+      "lezione",
+      "grandi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crystalli Pecor"
+     },
+     "concetti": [
+      "soluzioni soprassature e cristallizzazione",
+      "solubilità e soluzioni sature",
+      "molarità",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-12/13-storia-ioni.md",
+     "titolo": "Gli ioni che nessuno voleva",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1090,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "vasche",
+      "henry",
+      "faraday",
+      "arrhenius",
+      "alleati",
+      "debye",
+      "lezione",
+      "prima",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Domus vitreae Verva"
+     },
+     "concetti": [
+      "elettroliti forti, deboli e non elettroliti",
+      "dissoluzione e idratazione degli ioni",
+      "curve di solubilità e temperatura",
+      "solubilità dei gas e legge di Henry",
+      "molarità"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-12/14-iridio-ponte.md",
+     "titolo": "L'iridio del cratere",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1081,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "cratere",
+      "gubbio",
+      "risultato",
+      "tracce",
+      "pianeta",
+      "misura",
+      "ponte",
+      "altri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crater Oscor"
+     },
+     "concetti": [
+      "parti per milione e per miliardo",
+      "percentuali in massa e in volume",
+      "diluizione",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-12/15-fusto-relitto.md",
+     "titolo": "Il fusto d'acido del relitto",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 948,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "ritrovamento",
+      "titolazione",
+      "piano",
+      "diluizione",
+      "neutralizzazione",
+      "sale",
+      "lezione",
+      "controllo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Naufragium Nera"
+     },
+     "concetti": [
+      "diluizione",
+      "reazioni in soluzione e stechiometria",
+      "molarità",
+      "percentuali in massa e in volume",
+      "preparazione di una soluzione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-12/16-glossario.md",
+     "titolo": "Le parole delle soluzioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 934,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "inizio",
+      "soluzioni",
+      "misure",
+      "laboratorio",
+      "solubilita",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "soluzioni, soluti e solventi",
+      "dissoluzione e idratazione degli ioni",
+      "elettroliti forti, deboli e non elettroliti",
+      "molarità",
+      "preparazione di una soluzione",
+      "diluizione",
+      "percentuali in massa e in volume",
+      "parti per milione e per miliardo",
+      "frazione molare e molalità",
+      "solubilità e soluzioni sature",
+      "curve di solubilità e temperatura",
+      "soluzioni soprassature e cristallizzazione",
+      "solubilità dei gas e legge di Henry"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-12/17-relazione-solubilita.md",
+     "titolo": "La curva di solubilità del nitrato di potassio",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1050,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "scopo",
+      "apparato",
+      "procedura",
+      "dati",
+      "analisi",
+      "verifica",
+      "errori",
+      "conclusioni",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Fodina Isva"
+     },
+     "concetti": [
+      "curve di solubilità e temperatura",
+      "solubilità e soluzioni sature",
+      "soluzioni soprassature e cristallizzazione",
+      "percentuali in massa e in volume",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-12/18-limiti-arco.md",
+     "titolo": "Dove le regole delle soluzioni si fermano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1087,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "attivita",
+      "volumi",
+      "temperatura",
+      "solubilita",
+      "henry",
+      "ppm",
+      "regola",
+      "stato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arcus Dada"
+     },
+     "concetti": [
+      "molarità",
+      "frazione molare e molalità",
+      "curve di solubilità e temperatura",
+      "solubilità dei gas e legge di Henry",
+      "elettroliti forti, deboli e non elettroliti",
+      "percentuali in massa e in volume"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-12/19-sintesi.md",
+     "titolo": "Sintesi delle soluzioni",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 836,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "riunisce",
+      "misure",
+      "formule",
+      "preparare",
+      "solubilita",
+      "errori",
+      "collegamenti",
+      "ragionare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 30,
+      "name": "Vena Leral"
+     },
+     "concetti": [
+      "soluzioni, soluti e solventi",
+      "elettroliti forti, deboli e non elettroliti",
+      "molarità",
+      "preparazione di una soluzione",
+      "diluizione",
+      "reazioni in soluzione e stechiometria",
+      "percentuali in massa e in volume",
+      "parti per milione e per miliardo",
+      "frazione molare e molalità",
+      "solubilità e soluzioni sature",
+      "curve di solubilità e temperatura",
+      "solubilità dei gas e legge di Henry"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-12/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1164,
+     "autovalutazione": 737,
+     "esercizi": 17,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "molarità",
+      "preparazione di una soluzione",
+      "diluizione",
+      "reazioni in soluzione e stechiometria",
+      "percentuali in massa e in volume",
+      "parti per milione e per miliardo",
+      "frazione molare e molalità",
+      "solubilità e soluzioni sature",
+      "curve di solubilità e temperatura",
+      "solubilità dei gas e legge di Henry",
+      "elettroliti forti, deboli e non elettroliti",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-13": {
+   "indice": 62,
+   "titolo": "Solubilità ed equilibrio eterogeneo",
+   "area": "Stati e soluzioni",
+   "pianeta": "C-13",
+   "colonia": "Appulsus Elmo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta freddo, sotto un'aria rarefatta e ricca di anidride carbonica, una colonia mineraria depura le acque delle sue gallerie facendo precipitare i metalli, e quasi ogni sua decisione dipende da un numero piccolissimo, il prodotto di solubilità.",
+    "filo": [
+     "Appulsus Elmo è una colonia mineraria di C-13, un pianeta freddo che orbita a 7,4 unità astronomiche da una stella bianca e caldissima, e impiega circa 13,7 anni terrestri per un giro; il giorno dura circa 16 ore. L'aria, rarefatta, ha una pressione di circa 128 millibar e contiene il 59 per cento di anidride carbonica; la temperatura media della superficie è di circa −16 gradi. Nelle gallerie della miniera, più calde, l'acqua scorre liquida e scioglie i minerali delle rocce, portando con sé ferro, rame, zinco e piombo.",
+     "Per chi vive nella colonia, la solubilità dei sali è un problema quotidiano. L'impianto di Halvor Strand fa precipitare i metalli dalle acque di drenaggio prima di riusarle; il laboratorio di Sunniva Bakke riconosce gli ioni di un campione dai precipitati che formano; l'ambulatorio di Wairimu Ndegwa cura denti che si sciolgono negli acidi e calcoli che si formano nei reni. Ogni volta la domanda è la stessa: quel sale resta disciolto o precipita?",
+     "I moduli partono dalle regole di solubilità e dall'equilibrio fra un sale poco solubile e la sua soluzione satura, introducono il prodotto di solubilità e lo usano per calcolare solubilità, per confrontare sali, per prevedere precipitazioni e per separare ioni diversi, e infine mostrano come l'acidità e gli ioni complessi cambiano la solubilità. Altri moduli raccontano la storia del prodotto di solubilità, le croste di sale delle pianure, gli alberi di pietra di una foresta fossile e il piombo delle batterie di un relitto."
+    ]
+   },
+   "parole": 22078,
+   "autovalutazione": 2742,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-13/01-sali-equilibrio.md",
+     "titolo": "Sali che si sciolgono e sali che restano",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1520,
+     "autovalutazione": 81,
+     "esercizi": 2,
+     "sezioni": [
+      "gallerie",
+      "regole",
+      "poco",
+      "equilibrio",
+      "ksp",
+      "sensi",
+      "perche",
+      "scrivere",
+      "solubilita",
+      "metalli",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Elmo"
+     },
+     "concetti": [
+      "regole di solubilità",
+      "equilibrio di solubilità",
+      "prodotto di solubilità",
+      "solubilità molare",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-13/02-calcolare-solubilita.md",
+     "titolo": "Dalla costante alla solubilità e ritorno",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1632,
+     "autovalutazione": 62,
+     "esercizi": 2,
+     "sezioni": [
+      "tabella",
+      "ab",
+      "ab2",
+      "altri",
+      "inverso",
+      "esempio",
+      "confronto",
+      "unita",
+      "litri",
+      "fluoruro",
+      "gesso",
+      "controllo",
+      "temperatura",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Statio tempestatum Lolo"
+     },
+     "concetti": [
+      "prodotto di solubilità",
+      "solubilità molare",
+      "confronto delle solubilità",
+      "prodotto di solubilità e temperatura",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-13/03-ione-comune-precipitazione.md",
+     "titolo": "Spostare l'equilibrio",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1522,
+     "autovalutazione": 75,
+     "esercizi": 2,
+     "sezioni": [
+      "specchi",
+      "ione-comune",
+      "precipitazione",
+      "frazionata",
+      "acidi",
+      "complessi",
+      "alogenuri",
+      "quanto",
+      "analisi",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Observatorium Duel"
+     },
+     "concetti": [
+      "effetto dello ione comune",
+      "quoziente di reazione e precipitazione",
+      "precipitazione frazionata",
+      "solubilità e acidità",
+      "ioni complessi",
+      "analisi qualitativa dei cationi",
+      "prodotto di solubilità"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-13/04-titolazione-mohr.md",
+     "titolo": "Il cloruro che diventa rosso",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1080,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "dati",
+      "frazionata",
+      "bianco",
+      "calcolo",
+      "acidita",
+      "conclusioni",
+      "seconda",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Domus vitreae Orael"
+     },
+     "concetti": [
+      "precipitazione frazionata",
+      "quoziente di reazione e precipitazione",
+      "prodotto di solubilità",
+      "solubilità e acidità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-13/05-calce-sonda.md",
+     "titolo": "La calce che si scioglie meno a caldo",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1085,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "scende",
+      "retta",
+      "calorimetro",
+      "manuale",
+      "uso",
+      "stagioni",
+      "calore",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Bolis Solsol"
+     },
+     "concetti": [
+      "prodotto di solubilità",
+      "solubilità molare",
+      "prodotto di solubilità e temperatura",
+      "coppie ioniche e attività",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-13/06-viti-dadi.md",
+     "titolo": "Viti e dadi in un secchio",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1185,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "grotta",
+      "secchio",
+      "equilibrio",
+      "prodotto",
+      "ione-comune",
+      "precipitazione",
+      "stalattiti",
+      "limiti",
+      "doppie",
+      "caldo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 1,
+      "name": "Spelunca Ulos"
+     },
+     "concetti": [
+      "equilibrio di solubilità",
+      "prodotto di solubilità",
+      "effetto dello ione comune",
+      "quoziente di reazione e precipitazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-13/07-argento-faro.md",
+     "titolo": "La cartuccia d'argento del faro",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 821,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "annotazione",
+      "errore",
+      "seconda",
+      "ione-comune",
+      "buonsenso",
+      "correzione",
+      "altrove",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Pharus Solar"
+     },
+     "concetti": [
+      "confronto delle solubilità",
+      "solubilità molare",
+      "effetto dello ione comune",
+      "prodotto di solubilità"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-13/08-denti-dialogo.md",
+     "titolo": "I denti e l'acqua della neve",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1016,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "conto",
+      "resta",
+      "filtro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "solubilità e acidità",
+      "prodotto di solubilità",
+      "effetto dello ione comune",
+      "quoziente di reazione e precipitazione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-13/09-dimostrazione-solubilita.md",
+     "titolo": "Tre formule della solubilità",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 876,
+     "autovalutazione": 99,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "generale",
+      "confronto",
+      "esatto",
+      "acido",
+      "separazione",
+      "richiesto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Excubitorium Neli"
+     },
+     "concetti": [
+      "prodotto di solubilità",
+      "solubilità molare",
+      "effetto dello ione comune",
+      "solubilità e acidità",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-13/10-drenaggio-miniera.md",
+     "titolo": "Tre metalli e una vasca di calce",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1166,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "moli",
+      "inizio",
+      "fine",
+      "pratica",
+      "calce",
+      "gesso",
+      "decisione",
+      "fanghi",
+      "aria",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Fodina Lilo"
+     },
+     "concetti": [
+      "quoziente di reazione e precipitazione",
+      "precipitazione frazionata",
+      "solubilità e acidità",
+      "prodotto di solubilità",
+      "ioni complessi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-13/11-conducibilita-ksp.md",
+     "titolo": "Misurare una solubilità di due milligrammi",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1035,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "scopo",
+      "principio",
+      "misura",
+      "bario",
+      "aria",
+      "cautele",
+      "altri",
+      "kohlrausch",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Eldu"
+     },
+     "concetti": [
+      "prodotto di solubilità",
+      "solubilità molare",
+      "equilibrio di solubilità",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-13/12-croste-sale.md",
+     "titolo": "Quanta acqua è evaporata",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1063,
+     "autovalutazione": 125,
+     "esercizi": 2,
+     "sezioni": [
+      "pianura",
+      "massa",
+      "satura",
+      "partenza",
+      "ordine",
+      "poligoni",
+      "lezione",
+      "altri",
+      "risorsa",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Polygona Tonton"
+     },
+     "concetti": [
+      "quoziente di reazione e precipitazione",
+      "precipitazione frazionata",
+      "regole di solubilità",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-13/13-storia-ksp.md",
+     "titolo": "Dai laghi di natron al prodotto di solubilità",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1132,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "vasche",
+      "berthollet",
+      "guldberg",
+      "nernst",
+      "fresenius",
+      "bario",
+      "fluoro",
+      "lezione",
+      "oggi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Pael"
+     },
+     "concetti": [
+      "equilibrio di solubilità",
+      "prodotto di solubilità",
+      "analisi qualitativa dei cationi",
+      "effetto dello ione comune",
+      "solubilità e acidità"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-13/14-legno-pietra.md",
+     "titolo": "Il legno diventato pietra",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1089,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "tronchi",
+      "silice",
+      "cenere",
+      "deposito",
+      "stima",
+      "condizioni",
+      "ponte",
+      "altre",
+      "viventi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Silva lapidea Tersa"
+     },
+     "concetti": [
+      "equilibrio di solubilità",
+      "quoziente di reazione e precipitazione",
+      "prodotto di solubilità e temperatura",
+      "solubilità e acidità",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-13/15-piombo-relitto.md",
+     "titolo": "Il piombo del relitto",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1039,
+     "autovalutazione": 86,
+     "esercizi": 3,
+     "sezioni": [
+      "scoperta",
+      "origine",
+      "scelta",
+      "trattamento",
+      "verifica",
+      "batterie",
+      "lezione",
+      "controllo",
+      "acido",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Naufragium Toel"
+     },
+     "concetti": [
+      "quoziente di reazione e precipitazione",
+      "prodotto di solubilità",
+      "solubilità e acidità",
+      "effetto dello ione comune",
+      "regole di solubilità"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-13/16-glossario.md",
+     "titolo": "Le parole della solubilità",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 920,
+     "autovalutazione": 105,
+     "esercizi": 2,
+     "sezioni": [
+      "inizio",
+      "equilibrio",
+      "calcoli",
+      "precipitazione",
+      "effetti",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "regole di solubilità",
+      "equilibrio di solubilità",
+      "prodotto di solubilità",
+      "solubilità molare",
+      "confronto delle solubilità",
+      "effetto dello ione comune",
+      "quoziente di reazione e precipitazione",
+      "precipitazione frazionata",
+      "solubilità e acidità",
+      "ioni complessi",
+      "analisi qualitativa dei cationi",
+      "coppie ioniche e attività"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-13/17-relazione-calce.md",
+     "titolo": "Il prodotto di solubilità dell'idrossido di calcio",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 976,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "scopo",
+      "apparato",
+      "procedura",
+      "dati",
+      "analisi",
+      "manuale",
+      "errori",
+      "conclusioni",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Fodina Nene"
+     },
+     "concetti": [
+      "prodotto di solubilità",
+      "solubilità molare",
+      "prodotto di solubilità e temperatura",
+      "coppie ioniche e attività",
+      "quoziente di reazione e precipitazione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-13/18-limiti-cristalli.md",
+     "titolo": "Dove il prodotto di solubilità si ferma",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1062,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "cristalli",
+      "attivita",
+      "coppie",
+      "complessi",
+      "anione",
+      "acqua",
+      "tempo",
+      "regola",
+      "dimensioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Crystalli Quater"
+     },
+     "concetti": [
+      "coppie ioniche e attività",
+      "effetto dello ione comune",
+      "ioni complessi",
+      "solubilità e acidità",
+      "quoziente di reazione e precipitazione",
+      "prodotto di solubilità"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-13/19-sintesi.md",
+     "titolo": "Sintesi della solubilità",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 893,
+     "autovalutazione": 50,
+     "esercizi": 2,
+     "sezioni": [
+      "riunisce",
+      "regole",
+      "formule",
+      "effetti",
+      "errori",
+      "collegamenti",
+      "ragionare",
+      "esempio",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 31,
+      "name": "Vena Norvel"
+     },
+     "concetti": [
+      "regole di solubilità",
+      "equilibrio di solubilità",
+      "prodotto di solubilità",
+      "solubilità molare",
+      "confronto delle solubilità",
+      "prodotto di solubilità e temperatura",
+      "effetto dello ione comune",
+      "quoziente di reazione e precipitazione",
+      "precipitazione frazionata",
+      "solubilità e acidità",
+      "ioni complessi",
+      "coppie ioniche e attività"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-13/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 966,
+     "autovalutazione": 640,
+     "esercizi": 17,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "prodotto di solubilità",
+      "solubilità molare",
+      "confronto delle solubilità",
+      "effetto dello ione comune",
+      "quoziente di reazione e precipitazione",
+      "precipitazione frazionata",
+      "solubilità e acidità",
+      "ioni complessi",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-14": {
+   "indice": 63,
+   "titolo": "Stechiometria e reagente limitante",
+   "area": "Reazioni e quantità",
+   "pianeta": "C-14",
+   "colonia": "Statio Ispaver",
+   "villaggio": "Pagus Talenma",
+   "carta": {
+    "angolo": "Su un pianeta tiepido, sotto un'aria densa e ricca di anidride carbonica, una colonia produce dall'aria e dall'acqua il metano, l'ossigeno e i concimi di cui vive, e ogni sua produzione è un conto di moli in cui un reagente finisce prima dell'altro.",
+    "filo": [
+     "Statio Ispaver è una colonia di C-14, un pianeta tiepido che orbita a 0,67 unità astronomiche da una stella arancione più piccola e più fredda del Sole, e impiega circa 227 giorni terrestri per un giro; il giorno dura circa 42 ore. L'aria ha una pressione di circa 2,7 bar e contiene il 26 per cento di anidride carbonica, che con un forte effetto serra porta la temperatura media a circa 20 gradi. Non lontano dalla colonia sorge un villaggio del popolo nativo del pianeta.",
+     "Per chi vive nella colonia, la stechiometria è un problema quotidiano. Il reattore di Olumide Adebayo prende l'anidride carbonica dell'aria e l'idrogeno ricavato dall'acqua, e ne fa metano e acqua; le serre di Signe Nyhus trasformano azoto, fosforo e potassio in concimi; i veicoli di Rafaela Sotomayor viaggiano con celle a combustibile che consumano idrogeno e ossigeno. Ogni volta bisogna sapere quanto di un reagente serve per l'altro, quale dei due finisce prima e quanto prodotto si ottiene davvero.",
+     "I moduli partono dalla conservazione della massa e dal bilanciamento delle equazioni, passano ai rapporti fra moli e ai calcoli con masse, gas e soluzioni, e arrivano al reagente limitante, alla resa e alle reazioni in più passaggi. Altri moduli raccontano la storia della stechiometria, le stromatoliti che liberano ossigeno lungo la riva del lago, le terrazze di travertino che intrappolano l'anidride carbonica e tre giorni passati al relitto di una nave mineraria, fra fusti di carburo di calcio."
+    ]
+   },
+   "parole": 22096,
+   "autovalutazione": 3232,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-14/01-equazioni-bilanciamento.md",
+     "titolo": "La massa che non si perde",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1535,
+     "autovalutazione": 55,
+     "esercizi": 2,
+     "sezioni": [
+      "reattore",
+      "lavoisier",
+      "apparenze",
+      "equazioni",
+      "bilanciamento",
+      "colonia",
+      "letture",
+      "tipi",
+      "registro",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Statio Ispaver"
+     },
+     "concetti": [
+      "conservazione della massa",
+      "equazioni chimiche e bilanciamento",
+      "tipi di reazione",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-14/02-rapporti-moli.md",
+     "titolo": "Dalle moli alle masse, ai gas, alle soluzioni",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1514,
+     "autovalutazione": 79,
+     "esercizi": 2,
+     "sezioni": [
+      "palloni",
+      "rapporti",
+      "catena",
+      "gas",
+      "soluzioni",
+      "esempio",
+      "purezza",
+      "cifre",
+      "valuta",
+      "colonia",
+      "ioniche",
+      "controllo",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Rili"
+     },
+     "concetti": [
+      "rapporti stechiometrici fra moli",
+      "calcoli fra masse",
+      "stechiometria con gas e soluzioni",
+      "equazioni ioniche nette",
+      "equazioni chimiche e bilanciamento"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-14/03-reagente-limitante.md",
+     "titolo": "Il reagente che finisce prima",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1535,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "notte",
+      "limitante",
+      "teorica",
+      "percentuale",
+      "avanzamento",
+      "grafico",
+      "economia",
+      "passaggi",
+      "nascosto",
+      "eccesso",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Observatorium Toca"
+     },
+     "concetti": [
+      "reagente limitante e reagente in eccesso",
+      "resa teorica e resa percentuale",
+      "avanzamento di reazione",
+      "reazioni in più passaggi",
+      "rapporti stechiometrici fra moli"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-14/04-aceto-bicarbonato.md",
+     "titolo": "Cinque beute e un gomito nella curva",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1076,
+     "autovalutazione": 106,
+     "esercizi": 3,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "dati",
+      "curva",
+      "calcolo",
+      "resa",
+      "conclusioni",
+      "disciolto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Domus vitreae Dudu"
+     },
+     "concetti": [
+      "reagente limitante e reagente in eccesso",
+      "calcoli fra masse",
+      "rapporti stechiometrici fra moli",
+      "resa teorica e resa percentuale",
+      "conservazione della massa"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-14/05-prove-sonda.md",
+     "titolo": "Le prove del reattore della sonda",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 921,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "limitante",
+      "resa",
+      "bilanci",
+      "scelta",
+      "scala",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Bolis Loli"
+     },
+     "concetti": [
+      "reagente limitante e reagente in eccesso",
+      "resa teorica e resa percentuale",
+      "conservazione della massa",
+      "rapporti stechiometrici fra moli",
+      "avanzamento di reazione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-14/06-carriole-grotta.md",
+     "titolo": "Le carriole della grotta",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1013,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "deposito",
+      "equazione",
+      "limitante",
+      "resa",
+      "passaggi",
+      "eccesso",
+      "limiti",
+      "pesare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Spelunca Normi"
+     },
+     "concetti": [
+      "rapporti stechiometrici fra moli",
+      "reagente limitante e reagente in eccesso",
+      "resa teorica e resa percentuale",
+      "reazioni in più passaggi"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-14/07-rapporto-faro.md",
+     "titolo": "Due a uno, ma di che cosa?",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 982,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "annotazione",
+      "errore",
+      "conto",
+      "seconda",
+      "buonsenso",
+      "correzione",
+      "otto",
+      "storia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Pharus Dumo"
+     },
+     "concetti": [
+      "rapporti stechiometrici fra moli",
+      "calcoli fra masse",
+      "reagente limitante e reagente in eccesso",
+      "equazioni chimiche e bilanciamento"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-14/08-rover-dialogo.md",
+     "titolo": "Quanto idrogeno per tre giorni",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 980,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "conto",
+      "resta",
+      "aria",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "rapporti stechiometrici fra moli",
+      "calcoli fra masse",
+      "reagente limitante e reagente in eccesso",
+      "reazioni in più passaggi"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-14/09-dimostrazione-bilanciare.md",
+     "titolo": "Bilanciare con l'algebra",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1020,
+     "autovalutazione": 97,
+     "esercizi": 3,
+     "sezioni": [
+      "avamposto",
+      "incognite",
+      "soluzione",
+      "impossibile",
+      "massa",
+      "avanzamento",
+      "richiesto",
+      "carica",
+      "infinite",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Vava"
+     },
+     "concetti": [
+      "equazioni chimiche e bilanciamento",
+      "conservazione della massa",
+      "avanzamento di reazione",
+      "reagente limitante e reagente in eccesso"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-14/10-ferro-idrogeno.md",
+     "titolo": "Ferro con l'idrogeno",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1009,
+     "autovalutazione": 124,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "reazione",
+      "moli",
+      "ciclo",
+      "energia",
+      "eccesso",
+      "resa",
+      "decisione",
+      "altoforno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Fodina Cari"
+     },
+     "concetti": [
+      "calcoli fra masse",
+      "reagente limitante e reagente in eccesso",
+      "resa teorica e resa percentuale",
+      "reazioni in più passaggi",
+      "rapporti stechiometrici fra moli"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-14/11-analizzatore-chn.md",
+     "titolo": "Bruciare due milligrammi",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1060,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "scopo",
+      "principio",
+      "calcolo",
+      "zucchero",
+      "urea",
+      "cautele",
+      "precisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Caten"
+     },
+     "concetti": [
+      "formula empirica dall'analisi elementare",
+      "calcoli fra masse",
+      "conservazione della massa",
+      "rapporti stechiometrici fra moli"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-14/12-stromatoliti-stima.md",
+     "titolo": "Quanto ossigeno da una riva di stromatoliti",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 997,
+     "autovalutazione": 120,
+     "esercizi": 3,
+     "sezioni": [
+      "riva",
+      "equazione",
+      "carbonio",
+      "riva-intera",
+      "carbonato",
+      "eta",
+      "lezione",
+      "aria",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crustae Lersa"
+     },
+     "concetti": [
+      "rapporti stechiometrici fra moli",
+      "calcoli fra masse",
+      "reazioni in più passaggi",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-14/13-storia-stechiometria.md",
+     "titolo": "Contare ciò che non si vede",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1141,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "concime",
+      "lavoisier",
+      "richter",
+      "proust",
+      "dalton",
+      "berzelius",
+      "numero",
+      "lezione",
+      "volumi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Domus vitreae Pais"
+     },
+     "concetti": [
+      "conservazione della massa",
+      "equazioni chimiche e bilanciamento",
+      "rapporti stechiometrici fra moli",
+      "formula empirica dall'analisi elementare"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-14/14-travertino-carbonio.md",
+     "titolo": "Il travertino e il termostato del pianeta",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 995,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "terrazze",
+      "sorgente",
+      "calcare",
+      "silicati",
+      "termostato",
+      "pianeta",
+      "ponte",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Scalae Beos"
+     },
+     "concetti": [
+      "rapporti stechiometrici fra moli",
+      "calcoli fra masse",
+      "reazioni in più passaggi",
+      "conservazione della massa",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-14/15-relitto-carburo.md",
+     "titolo": "I fusti del relitto",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 995,
+     "autovalutazione": 93,
+     "esercizi": 2,
+     "sezioni": [
+      "scoperta",
+      "equazione",
+      "analisi",
+      "pressione",
+      "calce",
+      "bilancio",
+      "calore",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Naufragium Vamar"
+     },
+     "concetti": [
+      "equazioni chimiche e bilanciamento",
+      "rapporti stechiometrici fra moli",
+      "calcoli fra masse",
+      "stechiometria con gas e soluzioni",
+      "resa teorica e resa percentuale"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-14/16-glossario.md",
+     "titolo": "Le parole della stechiometria",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1080,
+     "autovalutazione": 97,
+     "esercizi": 2,
+     "sezioni": [
+      "inizio",
+      "equazioni",
+      "quantita",
+      "rese",
+      "reali",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "conservazione della massa",
+      "equazioni chimiche e bilanciamento",
+      "tipi di reazione",
+      "rapporti stechiometrici fra moli",
+      "calcoli fra masse",
+      "stechiometria con gas e soluzioni",
+      "equazioni ioniche nette",
+      "reagente limitante e reagente in eccesso",
+      "resa teorica e resa percentuale",
+      "avanzamento di reazione",
+      "reazioni in più passaggi",
+      "formula empirica dall'analisi elementare"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-14/17-relazione-rame.md",
+     "titolo": "Il rame che si deposita sul ferro",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1028,
+     "autovalutazione": 93,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "equazione",
+      "apparato",
+      "scelta",
+      "procedura",
+      "dati",
+      "analisi",
+      "terzo",
+      "errori",
+      "conclusioni",
+      "grande",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Fodina Duora"
+     },
+     "concetti": [
+      "equazioni ioniche nette",
+      "reagente limitante e reagente in eccesso",
+      "resa teorica e resa percentuale",
+      "calcoli fra masse",
+      "stechiometria con gas e soluzioni"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-14/18-limiti-arco.md",
+     "titolo": "Dove i numeri interi si fermano",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1012,
+     "autovalutazione": 133,
+     "esercizi": 3,
+     "sezioni": [
+      "arco",
+      "solidi",
+      "equilibrio",
+      "secondarie",
+      "campioni",
+      "masse",
+      "tempo",
+      "regola",
+      "energia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arcus Beul"
+     },
+     "concetti": [
+      "conservazione della massa",
+      "reagente limitante e reagente in eccesso",
+      "resa teorica e resa percentuale",
+      "avanzamento di reazione",
+      "formula empirica dall'analisi elementare",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-14/19-sintesi.md",
+     "titolo": "Sintesi della stechiometria",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1036,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "riunisce",
+      "equazione",
+      "percorso",
+      "rese",
+      "errori",
+      "collegamenti",
+      "esempio",
+      "numeri",
+      "controllo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 26,
+      "name": "Vena Sape"
+     },
+     "concetti": [
+      "conservazione della massa",
+      "equazioni chimiche e bilanciamento",
+      "rapporti stechiometrici fra moli",
+      "calcoli fra masse",
+      "stechiometria con gas e soluzioni",
+      "reagente limitante e reagente in eccesso",
+      "resa teorica e resa percentuale",
+      "avanzamento di reazione",
+      "reazioni in più passaggi",
+      "formula empirica dall'analisi elementare"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-14/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1167,
+     "autovalutazione": 1014,
+     "esercizi": 17,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "equazioni chimiche e bilanciamento",
+      "rapporti stechiometrici fra moli",
+      "calcoli fra masse",
+      "stechiometria con gas e soluzioni",
+      "equazioni ioniche nette",
+      "reagente limitante e reagente in eccesso",
+      "resa teorica e resa percentuale",
+      "avanzamento di reazione",
+      "reazioni in più passaggi",
+      "formula empirica dall'analisi elementare"
+     ]
+    }
+   ]
+  },
+  "chemistry-15": {
+   "indice": 64,
+   "titolo": "Resa e bilanci di materia",
+   "area": "Reazioni e quantità",
+   "pianeta": "C-15",
+   "colonia": "Colonia Moli",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Su un pianeta senz'aria, vicino a una stella arancione, una colonia sepolta sotto la roccia ricava ossigeno, metalli, acqua e farmaci da ciò che scava, e ogni grammo perso fra il calcolo e la bilancia va cercato, contato e, se possibile, rimesso in circolo.",
+    "filo": [
+     "Colonia Moli è una colonia di C-15, un pianeta roccioso più massiccio della Terra, privo d'atmosfera, che orbita a 0,40 unità astronomiche da una stella arancione e impiega circa 104 giorni terrestri per un giro; il giorno dura circa 35 ore, e la gravità è circa 1,25 volte quella terrestre. Senz'aria, la colonia vive in gallerie scavate nella roccia, e tutto ciò che respira, beve e usa deve ricavarlo dal suolo o recuperarlo.",
+     "Per chi vive nella colonia, la resa di una reazione è una questione di sopravvivenza. L'impianto di Ingrid Solbakken riduce con l'idrogeno l'ilmenite scavata nella miniera e ne ricava l'acqua da cui si ottiene l'ossigeno; il laboratorio di Tomasz Wielgosz sintetizza i farmaci che la colonia non può importare; i sistemi di Paloma Restrepo recuperano l'acqua e l'aria usate. In ciascun caso la stechiometria promette una quantità, e la bilancia ne segna un'altra: la distanza fra le due si misura, se ne cercano le cause, e si decide se conviene ridurla.",
+     "I moduli partono dalla resa teorica, effettiva e percentuale e dalle cause delle perdite, passano alla conversione e alla selettività, alle sintesi in più passaggi e alla purezza, e arrivano ai bilanci di materia, al riciclo con lo spurgo e agli indicatori della chimica sostenibile, l'economia atomica e il fattore E. Altri moduli raccontano la nascita della chimica verde, un esperimento chiuso che perse il suo ossigeno, un impianto di propellente fermato da un gas che nessuno aveva spurgato, e i cristalli di un sale ricristallizzato due volte."
+    ]
+   },
+   "parole": 22043,
+   "autovalutazione": 2958,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-15/01-resa-aspirina.md",
+     "titolo": "Il farmaco che manca alla bilancia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1531,
+     "autovalutazione": 123,
+     "esercizi": 2,
+     "sezioni": [
+      "casa",
+      "teorica",
+      "percentuale",
+      "perdite",
+      "sopra",
+      "purezza",
+      "reagente",
+      "conta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Moli"
+     },
+     "concetti": [
+      "resa teorica, effettiva e percentuale",
+      "perdite di prodotto",
+      "rese superiori al cento per cento",
+      "purezza e ricristallizzazione",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-15/02-conversione-selettivita.md",
+     "titolo": "Quanto reagisce e come reagisce",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1558,
+     "autovalutazione": 113,
+     "esercizi": 2,
+     "sezioni": [
+      "reparto",
+      "conversione",
+      "selettivita",
+      "prodotto",
+      "catena",
+      "complessiva",
+      "miniera",
+      "convergente",
+      "misura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Statio tempestatum Isri"
+     },
+     "concetti": [
+      "conversione e selettività",
+      "resa teorica, effettiva e percentuale",
+      "resa complessiva delle sintesi a più passaggi",
+      "sintesi lineari e convergenti",
+      "perdite di prodotto"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-15/03-bilanci-riciclo.md",
+     "titolo": "Tutto ciò che entra, tutto ciò che esce",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1607,
+     "autovalutazione": 91,
+     "esercizi": 2,
+     "sezioni": [
+      "quadri",
+      "stazionario",
+      "acqua",
+      "riciclo",
+      "spurgo",
+      "economia",
+      "fattore-e",
+      "diagnosi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Observatorium Isne"
+     },
+     "concetti": [
+      "bilanci di materia",
+      "regime stazionario",
+      "riciclo e spurgo",
+      "economia atomica e fattore E",
+      "conversione e selettività",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-15/04-tre-filtrazioni.md",
+     "titolo": "Tre filtrazioni e un grammo che manca",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1046,
+     "autovalutazione": 89,
+     "esercizi": 2,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "dati",
+      "mancante",
+      "solubile",
+      "conclusioni",
+      "variante",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Domus vitreae Rito"
+     },
+     "concetti": [
+      "resa teorica, effettiva e percentuale",
+      "perdite di prodotto",
+      "purezza e ricristallizzazione",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-15/05-quaderno-marcia.md",
+     "titolo": "Sei mesi di quaderno di marcia",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1097,
+     "autovalutazione": 104,
+     "esercizi": 2,
+     "sezioni": [
+      "dati",
+      "prodotto",
+      "guasti",
+      "minerale",
+      "manca",
+      "sette",
+      "variabilita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Elmar"
+     },
+     "concetti": [
+      "conversione e selettività",
+      "resa teorica, effettiva e percentuale",
+      "bilanci di materia",
+      "perdite di prodotto",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-15/06-secchi-grotta.md",
+     "titolo": "La catena dei secchi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1067,
+     "autovalutazione": 126,
+     "esercizi": 3,
+     "sezioni": [
+      "grotta",
+      "analogia",
+      "peggiore",
+      "riciclo",
+      "limiti",
+      "mezzo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Spelunca Silton"
+     },
+     "concetti": [
+      "resa complessiva delle sintesi a più passaggi",
+      "perdite di prodotto",
+      "riciclo e spurgo",
+      "conversione e selettività",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-15/07-centosettanta-faro.md",
+     "titolo": "Il centosettantaquattro per cento del faro",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 965,
+     "autovalutazione": 104,
+     "esercizi": 2,
+     "sezioni": [
+      "annotazione",
+      "errore",
+      "conto",
+      "seconda",
+      "buonsenso",
+      "correzione",
+      "acqua",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Pharus Rael"
+     },
+     "concetti": [
+      "rese superiori al cento per cento",
+      "resa teorica, effettiva e percentuale",
+      "purezza e ricristallizzazione",
+      "perdite di prodotto"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-15/08-riciclo-spedizione.md",
+     "titolo": "Portare più idrogeno o portare il separatore",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1004,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "pannelli",
+      "carico",
+      "margine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "riciclo e spurgo",
+      "conversione e selettività",
+      "bilanci di materia",
+      "resa teorica, effettiva e percentuale",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-15/09-dimostrazione-riciclo.md",
+     "titolo": "Le formule del riciclo, ricavate",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1101,
+     "autovalutazione": 143,
+     "esercizi": 2,
+     "sezioni": [
+      "impianto",
+      "grandezze",
+      "tutto",
+      "reattore",
+      "inerti",
+      "moltiplicano",
+      "richiesto",
+      "due",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Excubitorium Moten"
+     },
+     "concetti": [
+      "riciclo e spurgo",
+      "bilanci di materia",
+      "regime stazionario",
+      "resa complessiva delle sintesi a più passaggi",
+      "conversione e selettività"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-15/10-due-strade-ossigeno.md",
+     "titolo": "Due strade per l'ossigeno",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 939,
+     "autovalutazione": 84,
+     "esercizi": 2,
+     "sezioni": [
+      "questione",
+      "riduzione",
+      "fuso",
+      "confronto",
+      "pesa",
+      "decisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Fodina Dura"
+     },
+     "concetti": [
+      "bilanci di materia",
+      "resa complessiva delle sintesi a più passaggi",
+      "economia atomica e fattore E",
+      "conversione e selettività",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-15/11-titolatore-acqua.md",
+     "titolo": "Misurare l'acqua che non si vede",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1012,
+     "autovalutazione": 91,
+     "esercizi": 3,
+     "sezioni": [
+      "scopo",
+      "bilancia",
+      "principio",
+      "coulometrica",
+      "sale",
+      "cautele",
+      "bilanci",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Elto"
+     },
+     "concetti": [
+      "rese superiori al cento per cento",
+      "purezza e ricristallizzazione",
+      "resa teorica, effettiva e percentuale",
+      "bilanci di materia",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-15/12-monolite-stima.md",
+     "titolo": "Quanta roccia pesa un secolo di respiro",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 997,
+     "autovalutazione": 97,
+     "esercizi": 2,
+     "sezioni": [
+      "monolite",
+      "massa",
+      "roccia",
+      "resa",
+      "resta",
+      "fattore",
+      "terra",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Monolithus Norul"
+     },
+     "concetti": [
+      "bilanci di materia",
+      "resa complessiva delle sintesi a più passaggi",
+      "economia atomica e fattore E",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-15/13-storia-chimica-verde.md",
+     "titolo": "Quando lo scarto diventò un numero",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1034,
+     "autovalutazione": 100,
+     "esercizi": 2,
+     "sezioni": [
+      "serre",
+      "leblanc",
+      "legge",
+      "solvay",
+      "economia",
+      "fattore",
+      "qui",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Domus vitreae Solmo"
+     },
+     "concetti": [
+      "economia atomica e fattore E",
+      "riciclo e spurgo",
+      "resa teorica, effettiva e percentuale",
+      "bilanci di materia",
+      "dal laboratorio all'impianto"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-15/14-cratere-sistemi-chiusi.md",
+     "titolo": "Il bilancio di un mondo chiuso",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1013,
+     "autovalutazione": 138,
+     "esercizi": 2,
+     "sezioni": [
+      "cratere",
+      "ponte",
+      "biosfera",
+      "bilancio",
+      "insegna",
+      "ancora",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crater Gisil"
+     },
+     "concetti": [
+      "bilanci di materia",
+      "regime stazionario",
+      "riciclo e spurgo",
+      "perdite di prodotto",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-15/15-argon-relitto.md",
+     "titolo": "Cinque giorni per un gas che non reagiva",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1003,
+     "autovalutazione": 102,
+     "esercizi": 2,
+     "sezioni": [
+      "antefatto",
+      "primo",
+      "secondo",
+      "terzo",
+      "quarto",
+      "quinto",
+      "quaderno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Naufragium Orara"
+     },
+     "concetti": [
+      "riciclo e spurgo",
+      "bilanci di materia",
+      "conversione e selettività",
+      "regime stazionario",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-15/16-glossario.md",
+     "titolo": "Le parole della resa",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 975,
+     "autovalutazione": 76,
+     "esercizi": 2,
+     "sezioni": [
+      "inizio",
+      "rese",
+      "perdite",
+      "bilanci",
+      "indicatori",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "resa teorica, effettiva e percentuale",
+      "perdite di prodotto",
+      "rese superiori al cento per cento",
+      "conversione e selettività",
+      "purezza e ricristallizzazione",
+      "resa complessiva delle sintesi a più passaggi",
+      "sintesi lineari e convergenti",
+      "bilanci di materia",
+      "regime stazionario",
+      "riciclo e spurgo",
+      "dal laboratorio all'impianto",
+      "economia atomica e fattore E"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-15/17-relazione-ricristallizzazione.md",
+     "titolo": "Due cristallizzazioni e il prezzo della purezza",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1036,
+     "autovalutazione": 74,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "principio",
+      "apparato",
+      "procedura",
+      "dati",
+      "analisi",
+      "prezzo",
+      "madri",
+      "errori",
+      "conclusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Fodina Verca"
+     },
+     "concetti": [
+      "purezza e ricristallizzazione",
+      "resa complessiva delle sintesi a più passaggi",
+      "perdite di prodotto",
+      "resa teorica, effettiva e percentuale",
+      "bilanci di materia"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-15/18-limiti-poligoni.md",
+     "titolo": "Dove la resa smette di dire la verità",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 954,
+     "autovalutazione": 127,
+     "esercizi": 2,
+     "sezioni": [
+      "crosta",
+      "purezza",
+      "base",
+      "economia",
+      "fattore",
+      "energia",
+      "chimica",
+      "regola",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Polygona Osler"
+     },
+     "concetti": [
+      "economia atomica e fattore E",
+      "resa teorica, effettiva e percentuale",
+      "purezza e ricristallizzazione",
+      "conversione e selettività",
+      "bilanci di materia",
+      "dal laboratorio all'impianto"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-15/19-sintesi.md",
+     "titolo": "Sintesi della resa e dei bilanci",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 980,
+     "autovalutazione": 78,
+     "esercizi": 2,
+     "sezioni": [
+      "riunisce",
+      "rese",
+      "perdite",
+      "due",
+      "catene",
+      "bilanci",
+      "indicatori",
+      "errori",
+      "collegamenti",
+      "esempio",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 35,
+      "name": "Vena Velcor"
+     },
+     "concetti": [
+      "resa teorica, effettiva e percentuale",
+      "perdite di prodotto",
+      "rese superiori al cento per cento",
+      "conversione e selettività",
+      "resa complessiva delle sintesi a più passaggi",
+      "bilanci di materia",
+      "regime stazionario",
+      "riciclo e spurgo",
+      "economia atomica e fattore E",
+      "purezza e ricristallizzazione"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-15/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1124,
+     "autovalutazione": 950,
+     "esercizi": 18,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "resa teorica, effettiva e percentuale",
+      "rese superiori al cento per cento",
+      "conversione e selettività",
+      "resa complessiva delle sintesi a più passaggi",
+      "sintesi lineari e convergenti",
+      "purezza e ricristallizzazione",
+      "bilanci di materia",
+      "riciclo e spurgo",
+      "economia atomica e fattore E",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
+  "chemistry-16": {
+   "indice": 65,
+   "titolo": "Termochimica e calorimetria",
+   "area": "Reazioni e quantità",
+   "pianeta": "C-16",
+   "colonia": "Colonia Seto",
+   "villaggio": "Pagus Maruha",
+   "carta": {
+    "angolo": "Su un pianeta tiepido e pesante, sotto un'aria densa che trattiene il calore della sua stella arancione, una colonia misura ogni reazione in joule: quanto scalda la caldaia, quanto costa scindere l'acqua, quanto rende un chilogrammo di combustibile e quanta energia serve per non gelare di notte.",
+    "filo": [
+     "Colonia Seto è una colonia di C-16, un pianeta tiepido e un poco più pesante della Terra, che orbita a 0,77 unità astronomiche da una stella arancione e impiega circa 277 giorni terrestri per un giro; il giorno dura circa 44 ore e la gravità è 1,07 volte quella terrestre. L'aria, densa quasi tre volte e mezzo come quella terrestre e ricca per il 25 per cento d'anidride carbonica, trattiene il calore e porta la temperatura media a circa 18 gradi. Il villaggio del popolo nativo del pianeta sorge a mezza giornata di cammino dalle gallerie.",
+     "Per chi vive nella colonia, il calore è una contabilità quotidiana. L'impianto di Imani Okoro scalda le gallerie e recupera il calore dei processi; il laboratorio di Kiran Mehta misura con i calorimetri l'energia delle reazioni, da quelle delle serre a quelle dei propellenti; Eleni Vasilakis decide quale combustibile conviene produrre e quanto tenerne di scorta. Ogni decisione richiede lo stesso tipo di numero: quanti joule entrano o escono per ogni mole che reagisce.",
+     "I moduli partono dal sistema e dall'ambiente, dal calore, dal lavoro e dal primo principio, passano all'entalpia e alla sua misura con il calorimetro a tazza e con la bomba, e arrivano alla legge di Hess, alle entalpie di formazione e di legame e al potere calorifico dei combustibili. Altri moduli raccontano la storia del calorimetro a ghiaccio di Lavoisier e Laplace, una sorgente calda misurata con un termometro e un cronometro, i camini di roccia che segnano un antico calore del pianeta e la notte in cui la caldaia si fermò."
+    ]
+   },
+   "parole": 22542,
+   "autovalutazione": 2770,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/chemistry-16/01-calore-lavoro-entalpia.md",
+     "titolo": "Il calore, il lavoro e il conto che li tiene insieme",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1698,
+     "autovalutazione": 127,
+     "esercizi": 3,
+     "sezioni": [
+      "caldaia",
+      "sistema",
+      "segni",
+      "capacita",
+      "lavoro",
+      "primo",
+      "entalpia",
+      "esoendo",
+      "unita",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Seto"
+     },
+     "concetti": [
+      "sistema e ambiente",
+      "calore e lavoro",
+      "capacità termica e calore specifico",
+      "lavoro di espansione",
+      "primo principio della termodinamica",
+      "entalpia e variazione di entalpia",
+      "reazioni esotermiche ed endotermiche"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/chemistry-16/02-calorimetri.md",
+     "titolo": "Misurare il calore di una reazione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1706,
+     "autovalutazione": 176,
+     "esercizi": 3,
+     "sezioni": [
+      "laboratorio",
+      "tazza",
+      "costante",
+      "endotermica",
+      "bomba",
+      "correzioni",
+      "sempre",
+      "quale",
+      "precisione",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Statio tempestatum Toora"
+     },
+     "concetti": [
+      "calorimetro a pressione costante",
+      "bomba calorimetrica",
+      "capacità termica e calore specifico",
+      "entalpia e variazione di entalpia",
+      "primo principio della termodinamica",
+      "reazioni esotermiche ed endotermiche"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/chemistry-16/03-hess-formazione-legami.md",
+     "titolo": "Calcolare un calore che nessuno ha misurato",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1626,
+     "autovalutazione": 146,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "hess",
+      "sommare",
+      "formazione",
+      "stato",
+      "legami",
+      "combustibili",
+      "cammino",
+      "ricordare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Excubitorium Arlo"
+     },
+     "concetti": [
+      "legge di Hess",
+      "entalpie standard di formazione",
+      "entalpie di legame",
+      "potere calorifico dei combustibili",
+      "entalpia e variazione di entalpia",
+      "entalpia dei cambiamenti di stato"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/chemistry-16/04-hess-tre-prove.md",
+     "titolo": "Tre prove per verificare una legge",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1047,
+     "autovalutazione": 62,
+     "esercizi": 2,
+     "sezioni": [
+      "idea",
+      "materiali",
+      "prove",
+      "dati",
+      "verifica",
+      "ordine",
+      "conclusioni",
+      "variante",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Domus vitreae Elsol"
+     },
+     "concetti": [
+      "legge di Hess",
+      "calorimetro a pressione costante",
+      "capacità termica e calore specifico",
+      "entalpia e variazione di entalpia",
+      "reazioni esotermiche ed endotermiche"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/chemistry-16/05-dati-caldaia.md",
+     "titolo": "Sei mesi di caldaia",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 906,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "proporzionalita",
+      "anomalo",
+      "generoso",
+      "manca",
+      "ricava",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Bolis Isva"
+     },
+     "concetti": [
+      "potere calorifico dei combustibili",
+      "capacità termica e calore specifico",
+      "calore e lavoro",
+      "entalpia e variazione di entalpia",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/chemistry-16/06-sentiero-grotta.md",
+     "titolo": "Il dislivello e la fatica",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1168,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "grotta",
+      "dislivello",
+      "fatica",
+      "tappe",
+      "limiti",
+      "resta",
+      "riferimento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 4,
+      "name": "Spelunca Dafen"
+     },
+     "concetti": [
+      "legge di Hess",
+      "entalpia e variazione di entalpia",
+      "calore e lavoro",
+      "primo principio della termodinamica",
+      "sistema e ambiente"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/chemistry-16/07-errore-faro.md",
+     "titolo": "I dieci per cento che uscivano dal camino",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1108,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "annotazione",
+      "conto",
+      "due",
+      "errore",
+      "correzione",
+      "buonsenso",
+      "riga",
+      "altrove",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Pharus Neora"
+     },
+     "concetti": [
+      "potere calorifico dei combustibili",
+      "entalpia dei cambiamenti di stato",
+      "entalpia e variazione di entalpia",
+      "capacità termica e calore specifico"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/chemistry-16/08-notte-spedizione.md",
+     "titolo": "Quanto combustibile per una notte",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 923,
+     "autovalutazione": 77,
+     "esercizi": 2,
+     "sezioni": [
+      "scena",
+      "dialogo",
+      "pietre",
+      "aria",
+      "carico",
+      "margine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "potere calorifico dei combustibili",
+      "capacità termica e calore specifico",
+      "calore e lavoro",
+      "entalpia e variazione di entalpia",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/chemistry-16/09-dimostrazione-entalpia.md",
+     "titolo": "Da dove viene l'entalpia",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 960,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "cilindro",
+      "lavoro",
+      "entalpia",
+      "hess",
+      "calorimetro",
+      "richiesto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Excubitorium Lomo"
+     },
+     "concetti": [
+      "primo principio della termodinamica",
+      "lavoro di espansione",
+      "entalpia e variazione di entalpia",
+      "legge di Hess",
+      "sistema e ambiente",
+      "bomba calorimetrica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/chemistry-16/10-scaldare-miniera.md",
+     "titolo": "Tre modi di scaldare una galleria",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1093,
+     "autovalutazione": 84,
+     "esercizi": 2,
+     "sezioni": [
+      "questione",
+      "fabbisogno",
+      "metano",
+      "resistenze",
+      "pompa",
+      "confronto",
+      "ancora",
+      "decisione",
+      "scarto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Fodina Duri"
+     },
+     "concetti": [
+      "potere calorifico dei combustibili",
+      "calore e lavoro",
+      "primo principio della termodinamica",
+      "entalpia e variazione di entalpia",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/chemistry-16/11-calorimetro-differenziale.md",
+     "titolo": "Lo strumento che pesa il calore un grado alla volta",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1055,
+     "autovalutazione": 72,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "principio",
+      "curva",
+      "cera",
+      "sali",
+      "cautele",
+      "farmaceutico",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Excubitorium Orasol"
+     },
+     "concetti": [
+      "entalpia dei cambiamenti di stato",
+      "capacità termica e calore specifico",
+      "entalpia e variazione di entalpia",
+      "calorimetro a pressione costante",
+      "reazioni esotermiche ed endotermiche"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/chemistry-16/12-sorgente-stima.md",
+     "titolo": "Quanti kilowatt escono da una sorgente",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1096,
+     "autovalutazione": 98,
+     "esercizi": 3,
+     "sezioni": [
+      "conca",
+      "temperatura",
+      "portata",
+      "potenza",
+      "verifica",
+      "usarla",
+      "dice",
+      "piu",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Scaturigo Becor"
+     },
+     "concetti": [
+      "capacità termica e calore specifico",
+      "calore e lavoro",
+      "entalpia dei cambiamenti di stato",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/chemistry-16/13-storia-calorimetria.md",
+     "titolo": "Il ghiaccio che misurava il calore",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1110,
+     "autovalutazione": 92,
+     "esercizi": 2,
+     "sezioni": [
+      "ghiaccio",
+      "black",
+      "calorimetro",
+      "cavia",
+      "joule",
+      "bomba",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Domus vitreae Lise"
+     },
+     "concetti": [
+      "entalpia dei cambiamenti di stato",
+      "capacità termica e calore specifico",
+      "calore e lavoro",
+      "primo principio della termodinamica",
+      "bomba calorimetrica",
+      "calorimetro a pressione costante"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/chemistry-16/14-stromatoliti-energia.md",
+     "titolo": "La stessa equazione, letta nei due versi",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 899,
+     "autovalutazione": 99,
+     "esercizi": 2,
+     "sezioni": [
+      "riva",
+      "equazioni",
+      "ponte",
+      "vita",
+      "riva-energia",
+      "divergono",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crustae Velsa"
+     },
+     "concetti": [
+      "entalpia e variazione di entalpia",
+      "reazioni esotermiche ed endotermiche",
+      "bomba calorimetrica",
+      "entalpie standard di formazione",
+      "potere calorifico dei combustibili",
+      "legge di Hess"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/chemistry-16/15-notte-caldaia.md",
+     "titolo": "La notte in cui la caldaia si fermò",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1058,
+     "autovalutazione": 88,
+     "esercizi": 2,
+     "sezioni": [
+      "prima",
+      "conto",
+      "previsione",
+      "relitto",
+      "riaccensione",
+      "registro",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Naufragium Nesol"
+     },
+     "concetti": [
+      "capacità termica e calore specifico",
+      "calore e lavoro",
+      "potere calorifico dei combustibili",
+      "primo principio della termodinamica",
+      "ordini di grandezza"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/chemistry-16/16-glossario.md",
+     "titolo": "Le parole del calore",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1047,
+     "autovalutazione": 94,
+     "esercizi": 2,
+     "sezioni": [
+      "inizio",
+      "sistema",
+      "grandezze",
+      "strumenti",
+      "tabulate",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "sistema e ambiente",
+      "calore e lavoro",
+      "capacità termica e calore specifico",
+      "lavoro di espansione",
+      "primo principio della termodinamica",
+      "entalpia e variazione di entalpia",
+      "reazioni esotermiche ed endotermiche",
+      "calorimetro a pressione costante",
+      "bomba calorimetrica",
+      "legge di Hess",
+      "entalpie standard di formazione",
+      "entalpie di legame",
+      "potere calorifico dei combustibili",
+      "entalpia dei cambiamenti di stato"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/chemistry-16/17-relazione-ossido-magnesio.md",
+     "titolo": "L'entalpia di formazione dell'ossido di magnesio",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1064,
+     "autovalutazione": 92,
+     "esercizi": 2,
+     "sezioni": [
+      "scopo",
+      "progetto",
+      "apparato",
+      "procedura",
+      "dati",
+      "analisi",
+      "errori",
+      "conclusioni",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Fodina Orasol"
+     },
+     "concetti": [
+      "legge di Hess",
+      "entalpie standard di formazione",
+      "calorimetro a pressione costante",
+      "capacità termica e calore specifico",
+      "entalpia e variazione di entalpia"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/chemistry-16/18-limiti-cristalli.md",
+     "titolo": "Dove l'entalpia smette di bastare",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1120,
+     "autovalutazione": 101,
+     "esercizi": 2,
+     "sezioni": [
+      "cavita",
+      "decide",
+      "tempo",
+      "legami",
+      "standard",
+      "somma",
+      "qualita",
+      "regola",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crystalli Sada"
+     },
+     "concetti": [
+      "reazioni esotermiche ed endotermiche",
+      "entalpia e variazione di entalpia",
+      "entalpie di legame",
+      "entalpie standard di formazione",
+      "bomba calorimetrica",
+      "entalpia dei cambiamenti di stato"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/chemistry-16/19-sintesi.md",
+     "titolo": "Sintesi della termochimica",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 25,
+     "parole": 1052,
+     "autovalutazione": 73,
+     "esercizi": 2,
+     "sezioni": [
+      "riunisce",
+      "scambi",
+      "principio",
+      "misura",
+      "calcolo",
+      "combustibili",
+      "errori",
+      "collegamenti",
+      "esempio",
+      "controllo",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Vena Zaul"
+     },
+     "concetti": [
+      "sistema e ambiente",
+      "calore e lavoro",
+      "capacità termica e calore specifico",
+      "lavoro di espansione",
+      "primo principio della termodinamica",
+      "entalpia e variazione di entalpia",
+      "reazioni esotermiche ed endotermiche",
+      "calorimetro a pressione costante",
+      "bomba calorimetrica",
+      "legge di Hess",
+      "entalpie standard di formazione",
+      "entalpie di legame",
+      "potere calorifico dei combustibili",
+      "entalpia dei cambiamenti di stato"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/chemistry-16/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 806,
+     "autovalutazione": 658,
+     "esercizi": 17,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "base",
+      "medio",
+      "avanzato"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "capacità termica e calore specifico",
+      "calore e lavoro",
+      "lavoro di espansione",
+      "primo principio della termodinamica",
+      "entalpia e variazione di entalpia",
+      "calorimetro a pressione costante",
+      "bomba calorimetrica",
+      "legge di Hess",
+      "entalpie standard di formazione",
+      "potere calorifico dei combustibili",
+      "entalpia dei cambiamenti di stato",
+      "ordini di grandezza"
+     ]
+    }
+   ]
+  },
   "chemistry-21": {
    "indice": 70,
    "titolo": "Acidi, basi e pH",
