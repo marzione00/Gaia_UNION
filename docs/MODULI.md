@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 96 pianeti hanno i loro moduli: 1785 moduli di 24 tipi, 2.148.432 parole, di cui 307.250 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 97 pianeti hanno i loro moduli: 1805 moduli di 24 tipi, 2.172.956 parole, di cui 311.450 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -11,6 +11,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 78. Membrane e protocellule | 20 | 18 | 6 | 22.130 | 17% | 87 | 895 |
 | 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.143 | 16% | 87 | 900 |
 | 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.284 | 16% | 87 | 900 |
+| 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.524 | 17% | 71 | 895 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -247,6 +248,35 @@ Concetti: disco protoplanetario; condrule; accrezione; differenziazione; classif
 | 18 | I limiti di un archivio di pietre | Modello e limiti | Approfondisci | 45 | 1260 | 173 | Monolithus Rinsil |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 753 | 165 | Vena Befen |
 | 20 | Problemi su meteoriti e comete | Banca di problemi | Applica | 60 | 558 | 435 | Naufragium Paora |
+
+## 81. Chiralità e omochiralità
+
+*Un pianeta senza atmosfera attorno a una nana rossa, dove il ghiaccio resta immobile per milioni di anni e la luce stellare arriva al suolo senza filtri, e dove la colonia misura la polarizzazione circolare del campo stellare per capire da dove venga la preferenza della vita per una sola forma delle molecole* Pianeta B-06, area «Molecole dal cosmo». Voci: Ingrid Halvorsen, cristallografa, che cerca nelle facce dei minerali la memoria di una scelta; Tomás Ferreira, polarimetrista, che misura angoli di rotazione con la pazienza di chi conta decimi di grado; Nadia Haddad, biochimica, che studia come un vantaggio minuscolo diventi totale; Emmerich Zoll, insegnante, che fa costruire modelli tetraedrici di carta prima di parlare di enantiomeri.
+
+Concetti: chiralità; centro stereogenico; enantiomeri; notazione D e L; notazione R e S; proprietà degli enantiomeri; luce polarizzata; attività ottica; polarimetro; rotazione specifica; miscela racemica; eccesso enantiomerico; omochiralità; inibizione incrociata degli enantiomeri; vita speculare; luce polarizzata circolarmente; superfici chirali dei minerali; forza nucleare debole; alfa-metil amminoacidi; isovalina; racemizzazione; autocatalisi; modello di Frank; reazione di Soai.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Mani, specchi e molecole | Capitolo di campo | Base | 55 | 2041 | 270 | Colonia Vapais |
+| 02 | Attività ottica ed eccesso enantiomerico | Capitolo di campo | Applica | 55 | 1726 | 175 | base delle stazioni |
+| 03 | Omochiralità, origine e amplificazione | Capitolo di campo | Approfondisci | 60 | 2227 | 212 | base delle stazioni |
+| 04 | Costruire e tarare un polarimetro | Esperimento sul campo | Applica | 50 | 1353 | 189 | Domus vitreae Pali |
+| 05 | La polarizzazione circolare del cielo | Lettura di dati | Applica | 45 | 1293 | 192 | Observatorium Vermo |
+| 06 | Guanti, viti e scale a chiocciola | Analogia guidata | Base | 35 | 943 | 191 | Arcus Ternor |
+| 07 | Quando l'eccesso svanisce | Errore del colono | Applica | 40 | 1429 | 200 | Excubitorium Armo |
+| 08 | Il caso oppure la luce | Dialogo | Approfondisci | 40 | 981 | 181 | Statio tempestatum Mosol |
+| 09 | Come un vantaggio dello 0,1 per cento diventa totale | Dimostrazione | Approfondisci | 50 | 1359 | 194 | Crystalli Rinul |
+| 10 | L'isovalina di Murchison | Caso della colonia | Applica | 45 | 1474 | 207 | Saxum Velvel |
+| 11 | La colonna che separa le due mani | Biografia di uno strumento | Applica | 45 | 878 | 153 | Excubitorium Camar |
+| 12 | Quanto eccesso dà il puro caso | Stima di Fermi | Applica | 40 | 817 | 130 | Lapis Osza |
+| 13 | Da Pasteur a Soai | Storia di una scoperta | Base | 40 | 885 | 217 | Cippus Besa |
+| 14 | Dal guanto alla replicazione | Ponte fra discipline | Approfondisci | 40 | 960 | 173 | Monolithus Ulfen |
+| 15 | Nove giorni nei crateri in ombra | Cronaca della colonia | Base | 40 | 1058 | 193 | Castrum primae expeditionis |
+| 16 | Le parole della chiralità | Glossario ragionato | Base | 30 | 1011 | 177 | Terebra Mial |
+| 17 | Relazione sugli eccessi misurati in sette anni | Relazione di campo | Approfondisci | 45 | 1372 | 219 | Bolis Vali |
+| 18 | Quando un eccesso non è una biofirma | Modello e limiti | Approfondisci | 40 | 1069 | 205 | Crater Tonfen |
+| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 913 | 192 | Vena Zanor |
+| 20 | Quattordici problemi sulla chiralità | Banca di problemi | Applica | 70 | 735 | 530 | Naufragium Verel |
 
 ## 101. Marte: acqua e abitabilità passata
 

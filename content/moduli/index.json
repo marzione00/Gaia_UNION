@@ -3621,6 +3621,689 @@
     }
    ]
   },
+  "biology-06": {
+   "indice": 80,
+   "titolo": "Chiralità e omochiralità",
+   "area": "Molecole dal cosmo",
+   "pianeta": "B-06",
+   "colonia": "Colonia Vapais",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta senza atmosfera attorno a una nana rossa, dove il ghiaccio resta immobile per milioni di anni e la luce stellare arriva al suolo senza filtri, e dove la colonia misura la polarizzazione circolare del campo stellare per capire da dove venga la preferenza della vita per una sola forma delle molecole",
+    "filo": [
+     "B-06 è un mondo senza aria. La pressione alla superficie è nulla, la temperatura media vale −83,3 gradi, e il terreno riceve la luce della nana rossa M4V senza che nulla la filtri o la diffonda. Il pianeta gira a 0,1742 unità astronomiche dalla stella, riceve il 23,9 per cento della luce che arriva sulla Terra, e compie un anno in 55,4 giorni terrestri. Il giorno dura 51,0 ore e la gravità vale 8,12 metri al secondo quadrato, cioè 0,828 volte quella terrestre.",
+     "L'assenza di atmosfera ha reso Colonia Vapais un luogo adatto a una misura difficile. La luce di una stella diffusa dai grani di polvere di una nube può essere polarizzata circolarmente, cioè chirale, e una luce chirale distrugge una forma di una molecola un poco più in fretta della sua immagine speculare. Misurare quella polarizzazione richiede un cielo senza aria, perché l'atmosfera di un pianeta la altera prima che arrivi al rivelatore.",
+     "La colonia ha quindi due attività legate. L'osservatorio misura la polarizzazione circolare della luce stellare in trentadue direzioni del cielo; il laboratorio misura l'eccesso enantiomerico degli amminoacidi estratti dai ghiacci raccolti nei crateri in ombra permanente, dove nessuna luce arriva da un miliardo di anni.",
+     "I moduli cominciano dalla geometria delle molecole chirali e dalle notazioni che le distinguono, passano all'attività ottica, alla rotazione specifica e all'eccesso enantiomerico, poi all'omochiralità della vita e all'inibizione incrociata. Seguono le quattro ipotesi sull'origine della prima asimmetria, gli eccessi misurati nei meteoriti e i modelli di amplificazione. Alla fine, quattordici problemi su tre livelli mettono alla prova quello che il percorso ha costruito."
+    ]
+   },
+   "parole": 24524,
+   "autovalutazione": 4200,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-06/01-mani-specchi-molecole.md",
+     "titolo": "Mani, specchi e molecole",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 2041,
+     "autovalutazione": 270,
+     "esercizi": 3,
+     "sezioni": [
+      "chirale",
+      "quattro",
+      "nomi",
+      "comune",
+      "differenza",
+      "qui",
+      "riconoscere",
+      "glicina",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Vapais"
+     },
+     "concetti": [
+      "chiralità",
+      "centro stereogenico",
+      "enantiomeri",
+      "notazione D e L",
+      "notazione R e S",
+      "proprietà degli enantiomeri"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-06/02-attivita-ottica-eccesso.md",
+     "titolo": "Attività ottica ed eccesso enantiomerico",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1726,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "polarizzata",
+      "ruota",
+      "specifica",
+      "racemo",
+      "eccesso",
+      "purezza",
+      "misura",
+      "dispersione",
+      "dicroismo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "luce polarizzata",
+      "attività ottica",
+      "polarimetro",
+      "rotazione specifica",
+      "miscela racemica",
+      "eccesso enantiomerico"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-06/03-omochiralita-origine-amplificazione.md",
+     "titolo": "Omochiralità, origine e amplificazione",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 2227,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "fatto",
+      "perche",
+      "specchio",
+      "ipotesi",
+      "frank",
+      "soai",
+      "meteoriti",
+      "cristalli",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "omochiralità",
+      "inibizione incrociata degli enantiomeri",
+      "vita speculare",
+      "luce polarizzata circolarmente",
+      "superfici chirali dei minerali",
+      "forza nucleare debole",
+      "autocatalisi",
+      "modello di Frank",
+      "reazione di Soai"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-06/04-esperimento-polarimetro.md",
+     "titolo": "Costruire e tarare un polarimetro",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1353,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "materiale",
+      "taratura",
+      "standard",
+      "campione",
+      "limite",
+      "controllo",
+      "temperatura",
+      "incognito",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Pali"
+     },
+     "concetti": [
+      "luce polarizzata",
+      "attività ottica",
+      "polarimetro",
+      "rotazione specifica"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-06/05-dati-polarizzazione-cielo.md",
+     "titolo": "La polarizzazione circolare del cielo",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1293,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezza",
+      "direzioni",
+      "implica",
+      "confronto",
+      "problema",
+      "verso",
+      "media",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Observatorium Vermo"
+     },
+     "concetti": [
+      "luce polarizzata circolarmente",
+      "chiralità",
+      "eccesso enantiomerico"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-06/06-analogia-guanti-viti.md",
+     "titolo": "Guanti, viti e scale a chiocciola",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 943,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "guanto",
+      "vite",
+      "scala",
+      "rifiuta",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Arcus Ternor"
+     },
+     "concetti": [
+      "chiralità",
+      "enantiomeri",
+      "omochiralità",
+      "proprietà degli enantiomeri"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-06/07-errore-racemizzazione.md",
+     "titolo": "Quando l'eccesso svanisce",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1429,
+     "autovalutazione": 200,
+     "esercizi": 3,
+     "sezioni": [
+      "anomalo",
+      "racemizzazione",
+      "isovalina",
+      "annullano",
+      "regola",
+      "archivio",
+      "retroattiva",
+      "lezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Excubitorium Armo"
+     },
+     "concetti": [
+      "racemizzazione",
+      "eccesso enantiomerico",
+      "alfa-metil amminoacidi",
+      "isovalina"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-06/08-dialogo-caso-o-luce.md",
+     "titolo": "Il caso oppure la luce",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 981,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "ferreira",
+      "halvorsen",
+      "fermano",
+      "haddad",
+      "conclude",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Statio tempestatum Mosol"
+     },
+     "concetti": [
+      "luce polarizzata circolarmente",
+      "superfici chirali dei minerali",
+      "omochiralità",
+      "autocatalisi"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-06/09-dimostrazione-amplificazione.md",
+     "titolo": "Come un vantaggio dello 0,1 per cento diventa totale",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1359,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "modello",
+      "primo",
+      "secondo",
+      "conto",
+      "tempo",
+      "soai",
+      "nonspiega",
+      "substrato",
+      "cicli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crystalli Rinul"
+     },
+     "concetti": [
+      "autocatalisi",
+      "modello di Frank",
+      "eccesso enantiomerico",
+      "reazione di Soai"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-06/10-caso-isovalina-murchison.md",
+     "titolo": "L'isovalina di Murchison",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1474,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "scelta",
+      "duemilanove",
+      "meccanismo",
+      "isotopico",
+      "masso",
+      "distribuzione",
+      "standard",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Saxum Velvel"
+     },
+     "concetti": [
+      "alfa-metil amminoacidi",
+      "isovalina",
+      "eccesso enantiomerico",
+      "racemizzazione"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-06/11-strumento-cromatografia-chirale.md",
+     "titolo": "La colonna che separa le due mani",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 878,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "fase",
+      "derivati",
+      "rivelatore",
+      "lettura",
+      "errori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Camar"
+     },
+     "concetti": [
+      "eccesso enantiomerico",
+      "isovalina",
+      "proprietà degli enantiomeri",
+      "racemizzazione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-06/12-stima-fluttuazione.md",
+     "titolo": "Quanto eccesso dà il puro caso",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 817,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "base",
+      "volume",
+      "collegamento",
+      "dove",
+      "finale",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 3,
+      "name": "Lapis Osza"
+     },
+     "concetti": [
+      "eccesso enantiomerico",
+      "omochiralità",
+      "autocatalisi",
+      "miscela racemica"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-06/13-scoperta-pasteur-soai.md",
+     "titolo": "Da Pasteur a Soai",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 885,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "biot",
+      "pasteur",
+      "tetraedro",
+      "frank",
+      "joyce",
+      "soai",
+      "meteoriti",
+      "bennu",
+      "argomento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Cippus Besa"
+     },
+     "concetti": [
+      "chiralità",
+      "attività ottica",
+      "enantiomeri",
+      "autocatalisi",
+      "modello di Frank",
+      "reazione di Soai"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-06/14-ponte-mondo-rna.md",
+     "titolo": "Dal guanto alla replicazione",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 960,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "richiede",
+      "esperimento",
+      "conto",
+      "separare",
+      "aggiungere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Monolithus Ulfen"
+     },
+     "concetti": [
+      "inibizione incrociata degli enantiomeri",
+      "omochiralità",
+      "autocatalisi",
+      "vita speculare"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-06/15-cronaca-spedizione-crateri.md",
+     "titolo": "Nove giorni nei crateri in ombra",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1058,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "primo",
+      "profilo",
+      "incidente",
+      "parete",
+      "risalita",
+      "ritorno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "eccesso enantiomerico",
+      "racemizzazione",
+      "isovalina",
+      "luce polarizzata circolarmente"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-06/16-glossario.md",
+     "titolo": "Le parole della chiralità",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1011,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "geometria",
+      "nomi",
+      "misura",
+      "processi",
+      "confusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Terebra Mial"
+     },
+     "concetti": [
+      "chiralità",
+      "centro stereogenico",
+      "enantiomeri",
+      "notazione D e L",
+      "notazione R e S",
+      "attività ottica",
+      "miscela racemica",
+      "eccesso enantiomerico",
+      "omochiralità",
+      "racemizzazione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-06/17-relazione-eccessi-locali.md",
+     "titolo": "Relazione sugli eccessi misurati in sette anni",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1372,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "base",
+      "principale",
+      "molecole",
+      "cielo",
+      "disaccordo",
+      "raccomandazioni",
+      "ripetibilita",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Vali"
+     },
+     "concetti": [
+      "eccesso enantiomerico",
+      "isovalina",
+      "alfa-metil amminoacidi",
+      "luce polarizzata circolarmente",
+      "racemizzazione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-06/18-limiti-biofirma-chirale.md",
+     "titolo": "Quando un eccesso non è una biofirma",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1069,
+     "autovalutazione": 205,
+     "esercizi": 3,
+     "sezioni": [
+      "principale",
+      "servirebbe",
+      "coincidenza",
+      "bennu",
+      "cratere",
+      "restano",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crater Tonfen"
+     },
+     "concetti": [
+      "omochiralità",
+      "eccesso enantiomerico",
+      "isovalina",
+      "vita speculare",
+      "racemizzazione"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-06/19-sintesi.md",
+     "titolo": "Le cinque idee del percorso",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 913,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "seconda",
+      "terza",
+      "quarta",
+      "quinta",
+      "fila",
+      "porta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 37,
+      "name": "Vena Zanor"
+     },
+     "concetti": [
+      "chiralità",
+      "enantiomeri",
+      "eccesso enantiomerico",
+      "omochiralità",
+      "autocatalisi",
+      "luce polarizzata circolarmente"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-06/20-problemi.md",
+     "titolo": "Quattordici problemi sulla chiralità",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 735,
+     "autovalutazione": 530,
+     "esercizi": 14,
+     "sezioni": [
+      "come",
+      "dati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Naufragium Verel"
+     },
+     "concetti": [
+      "chiralità",
+      "centro stereogenico",
+      "enantiomeri",
+      "attività ottica",
+      "rotazione specifica",
+      "eccesso enantiomerico",
+      "omochiralità",
+      "autocatalisi",
+      "luce polarizzata circolarmente",
+      "racemizzazione"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
