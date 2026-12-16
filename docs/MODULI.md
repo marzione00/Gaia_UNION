@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 95 pianeti hanno i loro moduli: 1765 moduli di 24 tipi, 2.126.148 parole, di cui 303.605 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 96 pianeti hanno i loro moduli: 1785 moduli di 24 tipi, 2.148.432 parole, di cui 307.250 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -10,6 +10,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.460 | 17% | 87 | 895 |
 | 78. Membrane e protocellule | 20 | 18 | 6 | 22.130 | 17% | 87 | 895 |
 | 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.143 | 16% | 87 | 900 |
+| 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.284 | 16% | 87 | 900 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -217,6 +218,35 @@ Concetti: elementi della vita; abbondanze cosmiche; nucleosintesi primordiale; n
 | 18 | I limiti della spettroscopia a distanza | Modello e limiti | Approfondisci | 45 | 924 | 174 | Saxum Zape |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 736 | 158 | Vena Oston |
 | 20 | Problemi sulle molecole dello spazio | Banca di problemi | Applica | 60 | 604 | 483 | Naufragium Lopa |
+
+## 80. Meteoriti, comete e campioni di asteroidi
+
+*Un pianeta temperato con un'atmosfera densa attorno a una nana rossa, dove i corpi che cadono dal cielo frenano abbastanza da arrivare interi, e dove la colonia ha costruito un archivio di meteoriti che racconta la storia del sistema meglio di qualunque roccia locale* Pianeta B-05, area «Molecole dal cosmo». Voci: Solveig Aamodt, cosmochimica, che misura isotopi per sapere dove e quando una roccia si è formata; Bruno Esposito, geologo dei crateri, che legge le superfici come calendari; Yewande Adeyemi, chimica analitica, che difende i campioni dalla contaminazione più di quanto li analizzi; Casimir Nowak, insegnante, che porta le classi ai camini di pietra e al giacimento di fossili.
+
+Concetti: disco protoplanetario; condrule; accrezione; differenziazione; classificazione dei meteoriti; condriti ordinarie; condriti carbonacee; acondriti; meteoriti ferrose; meteorite di Murchison; amminoacidi nei meteoriti; contaminazione dei campioni; comete; nucleo cometario; missioni di ritorno di campioni; rapporto fra deuterio e idrogeno; origine dell'acqua; datazione radiometrica; micrometeoriti; apporto di materia organica.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Come nasce un sistema, e che cosa ne resta | Capitolo di campo | Base | 55 | 1609 | 183 | Portus Molo |
+| 02 | Le condriti carbonacee | Capitolo di campo | Applica | 50 | 1543 | 169 | base delle stazioni |
+| 03 | Comete, campioni riportati e l'acqua | Capitolo di campo | Approfondisci | 55 | 1674 | 209 | base delle stazioni |
+| 04 | Cercare micrometeoriti | Esperimento sul campo | Base | 45 | 829 | 178 | Domus vitreae Mois |
+| 05 | L'inventario delle cadute | Lettura di dati | Applica | 45 | 1067 | 169 | Bolis Duora |
+| 06 | I meteoriti come archivio | Analogia guidata | Base | 40 | 1187 | 189 | Arcus Dasil |
+| 07 | Gli amminoacidi che venivano dalle mani | Errore del colono | Applica | 45 | 1278 | 174 | Excubitorium Marra |
+| 08 | Cometa, asteroide, meteorite, meteora | Dialogo | Applica | 40 | 1073 | 166 | Statio tempestatum Lilo |
+| 09 | Perché il deuterio si concentra nel freddo | Dimostrazione | Approfondisci | 50 | 1132 | 184 | Scaturigo Beda |
+| 10 | Il masso di settecento chili | Caso della colonia | Applica | 45 | 1244 | 159 | Saxum Silvel |
+| 11 | Lo spettrometro di massa | Biografia di uno strumento | Applica | 40 | 1105 | 149 | Excubitorium Moten |
+| 12 | Quanto cade ogni anno | Stima di Fermi | Applica | 45 | 1097 | 144 | Lapis Besa |
+| 13 | Da Chladni a Rosetta | Storia di una scoperta | Base | 40 | 760 | 127 | Cippus Begi |
+| 14 | Gli orologi delle rocce | Ponte fra discipline | Approfondisci | 50 | 929 | 195 | Silva lapidea Zabe |
+| 15 | La caduta del dodicesimo anno | Cronaca della colonia | Applica | 40 | 903 | 185 | Castrum primae expeditionis |
+| 16 | Glossario dei corpi minori | Glossario ragionato | Base | 30 | 1069 | 131 | Terebra Beda |
+| 17 | Da dove viene l'acqua di questo pianeta | Relazione di campo | Approfondisci | 50 | 1214 | 161 | Scalae Ulda |
+| 18 | I limiti di un archivio di pietre | Modello e limiti | Approfondisci | 45 | 1260 | 173 | Monolithus Rinsil |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 753 | 165 | Vena Befen |
+| 20 | Problemi su meteoriti e comete | Banca di problemi | Applica | 60 | 558 | 435 | Naufragium Paora |
 
 ## 101. Marte: acqua e abitabilità passata
 
