@@ -4987,6 +4987,4812 @@
     }
    ]
   },
+  "biology-08": {
+   "indice": 82,
+   "titolo": "Energia, enzimi e catalisi",
+   "area": "Chimica prebiotica",
+   "pianeta": "B-08",
+   "colonia": "Nova Verduis",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta freddo con atmosfera sottile attorno a una stella bianca, dove la colonia vive di impianti chimici e misura in joule ogni reazione, e dove i camini di solfuri della piana orientale offrono gli stessi catalizzatori minerali che la chimica prebiotica attribuisce alla Terra primitiva",
+    "filo": [
+     "B-08 gira a 4,427 unità astronomiche da A5V, una stella bianca, e riceve il 62,8 per cento della luce che arriva sulla Terra. L'anno dura 2481 giorni terrestri, il giorno 45,9 ore, e la gravità vale 8,60 metri al secondo quadrato, cioè 0,877 volte quella terrestre. L'atmosfera, 0,1226 bar, è composta per il 70,4 per cento di anidride carbonica, e la temperatura media vale −15,5 gradi.",
+     "Un'atmosfera di dodici centesimi di bar trattiene pochissimo calore, quindi Nova Verduis vive dentro impianti chiusi: serre pressurizzate, circuiti di acqua, reattori chimici che producono ossigeno, concimi e propellenti. Ogni impianto ha un bilancio energetico, e la colonia lo tiene con la stessa cura con cui tiene il bilancio dell'acqua.",
+     "Questa abitudine ha prodotto un modo di insegnare. Le classi imparano la termodinamica dei viventi sugli impianti che conoscono, e la cinetica sugli enzimi che le serre producono in abbondanza, perché la catalasi delle patate è il catalizzatore più economico della colonia.",
+     "La piana orientale aggiunge il resto. Vi affiorano camini di solfuri di ferro e nichel, spenti da milioni di anni, con la stessa composizione delle leghe che in laboratorio riducono l'anidride carbonica a formiato e acetato. Tarek Mansour li studia come catalizzatori, invece che come rocce.",
+     "I moduli partono dal metabolismo e dai due principi della termodinamica, passano all'energia di Gibbs, all'accoppiamento e alla barriera di attivazione, poi agli enzimi, alla cinetica di Michaelis-Menten e ai fattori che la alterano. La seconda metà riguarda i primi catalizzatori: ioni metallici, superfici minerali, cofattori e ribozimi. Chiudono quattordici problemi su tre livelli."
+    ]
+   },
+   "parole": 22681,
+   "autovalutazione": 3891,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-08/01-metabolismo-termodinamica.md",
+     "titolo": "Metabolismo e due principi",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1648,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "metabolismo",
+      "classi",
+      "primo",
+      "secondo",
+      "conta",
+      "bilancio",
+      "trasporto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Verduis"
+     },
+     "concetti": [
+      "metabolismo",
+      "catabolismo",
+      "anabolismo",
+      "fototrofi e chemiotrofi",
+      "autotrofi ed eterotrofi",
+      "primo principio della termodinamica",
+      "secondo principio della termodinamica",
+      "entropia"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-08/02-gibbs-accoppiamento-velocita.md",
+     "titolo": "Energia di Gibbs, accoppiamento e barriere",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1907,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "gibbs",
+      "nonstandard",
+      "accoppiamento",
+      "barriera",
+      "cartello",
+      "impianti",
+      "intermedio",
+      "vantHoff",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "energia di Gibbs",
+      "reazione esoergonica",
+      "reazione endoergonica",
+      "quoziente di reazione",
+      "accoppiamento energetico",
+      "idrolisi dell'ATP",
+      "energia di attivazione",
+      "stato di transizione",
+      "legge di Arrhenius"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-08/03-enzimi-michaelis-primi.md",
+     "titolo": "Enzimi, cinetica e primi catalizzatori",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 65,
+     "parole": 1706,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "catalizzatore",
+      "enzimi",
+      "michaelis",
+      "fattori",
+      "primi",
+      "misurare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "catalizzatore",
+      "catalisi omogenea ed eterogenea",
+      "enzima",
+      "sito attivo",
+      "cofattore",
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "inibitore competitivo",
+      "inibitore non competitivo",
+      "denaturazione",
+      "catalizzatori minerali",
+      "ribozimi"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-08/04-esperimento-catalasi.md",
+     "titolo": "La catalasi delle patate",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 868,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "reazione",
+      "apparecchio",
+      "dati",
+      "varianti",
+      "km",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Elten"
+     },
+     "concetti": [
+      "enzima",
+      "sito attivo",
+      "denaturazione",
+      "numero di turnover",
+      "catalizzatore"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-08/05-dati-costanti-enzimi.md",
+     "titolo": "Costanti di Michaelis e numeri di turnover",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1215,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "dieci",
+      "diffusione",
+      "rubisco",
+      "locali",
+      "fisiologiche",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Tenten"
+     },
+     "concetti": [
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "enzima"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-08/06-analogia-valico.md",
+     "titolo": "Valichi, dislivelli e guide alpine",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 915,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "valico",
+      "guida",
+      "dislivello",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Arcus Zanor"
+     },
+     "concetti": [
+      "energia di attivazione",
+      "stato di transizione",
+      "catalizzatore",
+      "energia di Gibbs",
+      "reazione esoergonica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-08/07-errore-termodinamica-cinetica.md",
+     "titolo": "Possibile non vuol dire rapido",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 930,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "calcolo",
+      "mancava",
+      "diagnosi",
+      "generale",
+      "cambiato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Excubitorium Marmo"
+     },
+     "concetti": [
+      "energia di Gibbs",
+      "energia di attivazione",
+      "catalizzatore",
+      "legge di Arrhenius",
+      "reazione esoergonica"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-08/08-dialogo-metalli-o-rna.md",
+     "titolo": "Metalli oppure RNA",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 942,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "mansour",
+      "kovalenko",
+      "incontrano",
+      "numeri",
+      "decide",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Observatorium Pase"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "ribozimi",
+      "cofattore",
+      "enzima",
+      "catalisi omogenea ed eterogenea"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-08/09-dimostrazione-michaelis.md",
+     "titolo": "Ricavare l'equazione di Michaelis-Menten",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1011,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "stazionario",
+      "conto",
+      "ipotesi",
+      "significati",
+      "reciproci",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crystalli Dater"
+     },
+     "concetti": [
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "enzima"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-08/10-caso-camini-solfuri.md",
+     "titolo": "I camini spenti della piana orientale",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1318,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "cosa",
+      "rifatto",
+      "condizioni",
+      "bilancio",
+      "attivazione",
+      "stabilisce",
+      "geologia",
+      "terrestri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Obelisci Velton"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "catalisi omogenea ed eterogenea",
+      "energia di attivazione",
+      "catalizzatore"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-08/11-strumento-spettrofotometro.md",
+     "titolo": "Lo spettrofotometro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1337,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "cinetica",
+      "esempio",
+      "insidie",
+      "inibizione",
+      "taratura",
+      "rapida",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Rine"
+     },
+     "concetti": [
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "enzima",
+      "inibitore competitivo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-08/12-stima-energia-disponibile.md",
+     "titolo": "Quanta vita può sostenere un pianeta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1043,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "catena",
+      "reazione",
+      "idrogeno",
+      "potenza",
+      "biomassa",
+      "insegna",
+      "quattro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Lapis Fenter"
+     },
+     "concetti": [
+      "fototrofi e chemiotrofi",
+      "autotrofi ed eterotrofi",
+      "energia di Gibbs",
+      "metabolismo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-08/13-scoperta-cronologia-catalisi.md",
+     "titolo": "Da Fischer a Düsseldorf",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 919,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "berzelius",
+      "fischer",
+      "michaelis",
+      "briggs",
+      "pauling",
+      "lisozima",
+      "ribozimi",
+      "cofattori",
+      "duemilaventi",
+      "argomento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Cippus Cornor"
+     },
+     "concetti": [
+      "enzima",
+      "sito attivo",
+      "equazione di Michaelis-Menten",
+      "ribozimi",
+      "catalizzatori minerali",
+      "cofattore"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-08/14-ponte-sorgenti.md",
+     "titolo": "Dalla catalisi al metabolismo",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 970,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "fornisce",
+      "selettivita",
+      "accoppiamento",
+      "cofattori",
+      "informazione",
+      "giacimento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Silva lapidea Daton"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "accoppiamento energetico",
+      "metabolismo",
+      "autotrofi ed eterotrofi",
+      "cofattore"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-08/15-cronaca-campagna-camini.md",
+     "titolo": "Dodici giorni ai camini",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 922,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "mappa",
+      "prelievo",
+      "guasto",
+      "profili",
+      "ritorno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "catalisi omogenea ed eterogenea",
+      "catalizzatore"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-08/16-glossario.md",
+     "titolo": "Le parole dell'energia e della catalisi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 823,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "metabolismo",
+      "termodinamica",
+      "cinetica",
+      "enzimi",
+      "michaelis",
+      "confusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Terebra Corsil"
+     },
+     "concetti": [
+      "metabolismo",
+      "catabolismo",
+      "anabolismo",
+      "entropia",
+      "energia di Gibbs",
+      "quoziente di reazione",
+      "accoppiamento energetico",
+      "energia di attivazione",
+      "stato di transizione",
+      "catalizzatore",
+      "enzima",
+      "sito attivo",
+      "cofattore",
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "inibitore competitivo",
+      "inibitore non competitivo",
+      "denaturazione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-08/17-relazione-enzimi-colonia.md",
+     "titolo": "Relazione sugli enzimi della colonia",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1171,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "base",
+      "serre",
+      "temperatura",
+      "minerali",
+      "raccomandazioni",
+      "azoto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Bolis Isto"
+     },
+     "concetti": [
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "denaturazione",
+      "catalizzatori minerali",
+      "efficienza catalitica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-08/18-limiti-catalisi-minerale.md",
+     "titolo": "Che cosa la catalisi minerale non risolve",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1250,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "rese",
+      "selettivita",
+      "accoppiamento",
+      "ripetibilita",
+      "salto",
+      "orgel",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Ulrin"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "accoppiamento energetico",
+      "enzima",
+      "ribozimi",
+      "metabolismo"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-08/19-sintesi.md",
+     "titolo": "Le cinque idee del percorso",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 907,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "seconda",
+      "terza",
+      "quarta",
+      "quinta",
+      "fila",
+      "porta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 9,
+      "name": "Vena Norda"
+     },
+     "concetti": [
+      "energia di Gibbs",
+      "accoppiamento energetico",
+      "energia di attivazione",
+      "catalizzatore",
+      "enzima",
+      "equazione di Michaelis-Menten",
+      "catalizzatori minerali"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-08/20-problemi.md",
+     "titolo": "Quattordici problemi su energia e catalisi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 879,
+     "autovalutazione": 704,
+     "esercizi": 14,
+     "sezioni": [
+      "come",
+      "dati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Naufragium Arver"
+     },
+     "concetti": [
+      "energia di Gibbs",
+      "quoziente di reazione",
+      "accoppiamento energetico",
+      "idrolisi dell'ATP",
+      "energia di attivazione",
+      "legge di Arrhenius",
+      "catalizzatore",
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "inibitore competitivo",
+      "catalizzatori minerali"
+     ]
+    }
+   ]
+  },
+  "biology-09": {
+   "indice": 83,
+   "titolo": "Sorgenti idrotermali e metabolismo primordiale",
+   "area": "Chimica prebiotica",
+   "pianeta": "B-09",
+   "colonia": "Nova Isora",
+   "villaggio": "Pagus Urtalha",
+   "carta": {
+    "angolo": "Un pianeta temperato con atmosfera densa e oceani profondi attorno a una stella bianca, dove la serpentinizzazione delle peridotiti alimenta campi di camini alcalini a seicento metri di profondità, e dove la colonia misura in joule per mole l'energia che quelle acque offrirebbero a un metanogeno",
+    "filo": [
+     "B-09 gira a 4,046 unità astronomiche da A5V, una stella bianca, e riceve il 75,2 per cento della luce che arriva sulla Terra. L'anno dura 2168 giorni terrestri, il giorno 24,2 ore, e la gravità vale 8,69 metri al secondo quadrato, cioè 0,886 volte quella terrestre. L'atmosfera, 3,593 bar, contiene il 11,5 per cento di anidride carbonica, e la temperatura media vale 16,5 gradi.",
+     "Un pianeta temperato con atmosfera densa ha oceani, e gli oceani di B-09 coprono il sessantuno per cento della superficie con una profondità media di novecento metri. Sul fondo, dove affiorano peridotiti del mantello, l'acqua reagisce con l'olivina e la serpentinizzazione produce idrogeno e fluidi alcalini.",
+     "Nova Isora sorge sulla costa del mare interno, a venti chilometri dal campo di camini più vicino, e il suo programma di ricerca ha un oggetto preciso: misurare quanta energia quei fluidi mettono a disposizione e quali organismi la usano.",
+     "Il campo di Pagus Urtalha, più a sud, è noto da prima dell'arrivo della colonia. Le sue torri di carbonato affiorano in bassa marea, e chi abita quella costa ne conosce le secche e le correnti meglio di qualunque carta.",
+     "I moduli partono dalla scoperta dei camini e dalla distinzione fra fumarole nere e camini alcalini, passano alla serpentinizzazione, alla chemiosintesi e al calcolo dell'energia della metanogenesi fuori dalle condizioni standard. La seconda metà riguarda le ipotesi sull'origine del metabolismo: il mondo a ferro e zolfo, i gradienti naturali di protoni, la via dell'acetil-CoA e l'ultimo antenato comune. In chiusura, quattordici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22024,
+   "autovalutazione": 3823,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-09/01-camini-serpentinizzazione.md",
+     "titolo": "Fumarole nere e torri bianche",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1613,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "contava",
+      "verme",
+      "fumarole",
+      "alcalini",
+      "serpentinizzazione",
+      "qui",
+      "calore",
+      "bilancioqui",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Isora"
+     },
+     "concetti": [
+      "fumarole nere",
+      "camini alcalini",
+      "serpentinizzazione",
+      "peridotite",
+      "olivina",
+      "magnetite",
+      "brucite"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-09/02-chemiosintesi-metanogenesi.md",
+     "titolo": "Energia chimica nel buio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1511,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "donatori",
+      "fuori",
+      "soglia",
+      "sintrofie",
+      "temperatura",
+      "henry",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "chemioautotrofi",
+      "donatore di elettroni",
+      "accettore di elettroni",
+      "metanogenesi",
+      "acetogenesi",
+      "energia di Gibbs in condizioni non standard",
+      "legge di Henry",
+      "soglia energetica minima",
+      "sintrofia"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-09/03-ferrozolfo-gradienti-luca.md",
+     "titolo": "Superfici, gradienti e l'antenato comune",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 65,
+     "parole": 1743,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "ferrozolfo",
+      "chemiosmotica",
+      "gradienti",
+      "secondo",
+      "acetilcoa",
+      "luca",
+      "disco",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "mondo a ferro e zolfo",
+      "cluster ferro-zolfo",
+      "teoria chemiosmotica",
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "via dell'acetil-CoA",
+      "LUCA",
+      "termoforesi"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-09/04-esperimento-giardino-chimico.md",
+     "titolo": "Il giardino chimico",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1034,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "succede",
+      "materiale",
+      "procedura",
+      "dati",
+      "ph",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Verten"
+     },
+     "concetti": [
+      "camini alcalini",
+      "gradiente di protoni",
+      "serpentinizzazione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-09/05-dati-fluidi-campi.md",
+     "titolo": "La composizione dei tre campi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1303,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "campionare",
+      "tre",
+      "energia",
+      "mescolamento",
+      "pori",
+      "isotopi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Obelisci Osul"
+     },
+     "concetti": [
+      "camini alcalini",
+      "serpentinizzazione",
+      "metanogenesi",
+      "energia di Gibbs in condizioni non standard",
+      "legge di Henry"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-09/06-analogia-batteria-diga.md",
+     "titolo": "Batterie, dighe e muri porosi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1004,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "batteria",
+      "diga",
+      "muro",
+      "corregge",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Arcus Zavel"
+     },
+     "concetti": [
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "teoria chemiosmotica",
+      "soglia energetica minima",
+      "donatore di elettroni"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-09/07-errore-energia-e-vita.md",
+     "titolo": "Energia disponibile non significa vita",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1151,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "annuncio",
+      "diagnosi",
+      "generale",
+      "correzione",
+      "nutrienti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Lipa"
+     },
+     "concetti": [
+      "abitabilità",
+      "metanogenesi",
+      "soglia energetica minima",
+      "chemioautotrofi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-09/08-dialogo-zuppa-o-camino.md",
+     "titolo": "Zuppa oppure camino",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 910,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "watanabe",
+      "iturbe",
+      "repliche",
+      "intermedia",
+      "accordo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Observatorium Solmo"
+     },
+     "concetti": [
+      "camini alcalini",
+      "termoforesi",
+      "teoria chemiosmotica",
+      "mondo a ferro e zolfo",
+      "abitabilità"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-09/09-dimostrazione-soglia-idrogeno.md",
+     "titolo": "La soglia dell'idrogeno, ricavata",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 637,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "logaritmi",
+      "soglia",
+      "tabella",
+      "quarta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Crystalli Quaqua"
+     },
+     "concetti": [
+      "metanogenesi",
+      "energia di Gibbs in condizioni non standard",
+      "legge di Henry",
+      "soglia energetica minima",
+      "sintrofia"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-09/10-caso-sorgente-urtalha.md",
+     "titolo": "Il campo che affiora",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1260,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "affiora",
+      "marea",
+      "gradiente",
+      "biofilm",
+      "conta",
+      "tracciante",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Scaturigo Gipe"
+     },
+     "concetti": [
+      "camini alcalini",
+      "serpentinizzazione",
+      "chemioautotrofi",
+      "gradiente di protoni",
+      "metanogenesi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-09/11-strumento-sommergibile.md",
+     "titolo": "Il sommergibile e il campionatore",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1158,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "mezzo",
+      "perde",
+      "campionatore",
+      "inposto",
+      "limite",
+      "fondo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Bolis Nene"
+     },
+     "concetti": [
+      "camini alcalini",
+      "legge di Henry",
+      "serpentinizzazione",
+      "chemiosintesi"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-09/12-stima-oceani-ghiacciati.md",
+     "titolo": "Quanta energia in un oceano sotto il ghiaccio",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 821,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "generale",
+      "encelado",
+      "tre",
+      "frazione",
+      "nondice",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Lapis Dagi"
+     },
+     "concetti": [
+      "serpentinizzazione",
+      "metanogenesi",
+      "abitabilità",
+      "soglia energetica minima"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-09/13-scoperta-cronologia-camini.md",
+     "titolo": "Dal 1977 a oggi",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 839,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "mitchell",
+      "galapagos",
+      "fumarole",
+      "cavanaugh",
+      "wachtershauser",
+      "lostcity",
+      "termoforesi",
+      "luca",
+      "encelado",
+      "argomento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Cippus Dasa"
+     },
+     "concetti": [
+      "fumarole nere",
+      "camini alcalini",
+      "teoria chemiosmotica",
+      "mondo a ferro e zolfo",
+      "via dell'acetil-CoA",
+      "LUCA"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-09/14-ponte-luca.md",
+     "titolo": "Dal camino all'antenato comune",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1237,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "genomi",
+      "ritratto",
+      "obiezioni",
+      "manca",
+      "locali",
+      "stime",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crustae Terton"
+     },
+     "concetti": [
+      "LUCA",
+      "via dell'acetil-CoA",
+      "cluster ferro-zolfo",
+      "chemioautotrofi",
+      "teoria chemiosmotica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-09/15-cronaca-campagna-immersioni.md",
+     "titolo": "Quindici immersioni in una stagione",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1344,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "obiettivo",
+      "fallimenti",
+      "misure",
+      "controllo",
+      "profili",
+      "bilancio",
+      "attrezzatura",
+      "sospeso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "camini alcalini",
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "chemioautotrofi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-09/16-glossario.md",
+     "titolo": "Le parole delle sorgenti idrotermali",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 871,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "luoghi",
+      "minerali",
+      "metabolismo",
+      "gradienti",
+      "ipotesi",
+      "confusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Terebra Pecor"
+     },
+     "concetti": [
+      "fumarole nere",
+      "camini alcalini",
+      "serpentinizzazione",
+      "peridotite",
+      "olivina",
+      "magnetite",
+      "brucite",
+      "chemiosintesi",
+      "donatore di elettroni",
+      "accettore di elettroni",
+      "metanogenesi",
+      "acetogenesi",
+      "soglia energetica minima",
+      "sintrofia",
+      "cluster ferro-zolfo",
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "via dell'acetil-CoA",
+      "LUCA",
+      "termoforesi",
+      "abitabilità"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-09/17-relazione-programma-idrotermale.md",
+     "titolo": "Relazione del programma idrotermale",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 845,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "base",
+      "idrogeno",
+      "biomassa",
+      "encelado",
+      "raccomandazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Statio tempestatum Vael"
+     },
+     "concetti": [
+      "camini alcalini",
+      "metanogenesi",
+      "abitabilità",
+      "gradiente di protoni",
+      "chemioautotrofi"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-09/18-limiti-origine-idrotermale.md",
+     "titolo": "Che cosa l'origine idrotermale non spiega",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1060,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "acqua",
+      "cicli",
+      "uscita",
+      "informazione",
+      "luca",
+      "solido",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Scalae Alqua"
+     },
+     "concetti": [
+      "camini alcalini",
+      "termoforesi",
+      "teoria chemiosmotica",
+      "LUCA",
+      "abitabilità"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-09/19-sintesi.md",
+     "titolo": "Le cinque idee del percorso",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 917,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "seconda",
+      "terza",
+      "quarta",
+      "quinta",
+      "fila",
+      "porta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Vena Peton"
+     },
+     "concetti": [
+      "serpentinizzazione",
+      "camini alcalini",
+      "metanogenesi",
+      "soglia energetica minima",
+      "gradiente di protoni",
+      "via dell'acetil-CoA",
+      "abitabilità"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-09/20-problemi.md",
+     "titolo": "Quattordici problemi sulle sorgenti idrotermali",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 766,
+     "autovalutazione": 588,
+     "esercizi": 14,
+     "sezioni": [
+      "come",
+      "dati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Naufragium Lolo"
+     },
+     "concetti": [
+      "serpentinizzazione",
+      "metanogenesi",
+      "energia di Gibbs in condizioni non standard",
+      "legge di Henry",
+      "soglia energetica minima",
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "abitabilità",
+      "donatore di elettroni",
+      "accettore di elettroni"
+     ]
+    }
+   ]
+  },
+  "biology-10": {
+   "indice": 84,
+   "titolo": "Il mondo a RNA",
+   "area": "Informazione e replicatori",
+   "pianeta": "B-10",
+   "colonia": "Appulsus Verarri",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una superterra fredda con atmosfera quasi assente, dove la pressione sfiora il punto triplo dell'acqua e il ghiaccio sublima e ricongela a ogni giorno, e dove la colonia sfrutta le vene di salamoia fra i cristalli come reattori naturali per la chimica dell'RNA",
+    "filo": [
+     "B-10 è una superterra: il raggio vale 7754 chilometri, la massa 1,80 volte quella terrestre, e la gravità alla superficie 11,93 metri al secondo quadrato, cioè 1,217 volte quella terrestre. Gira a 0,8215 unità astronomiche da G5V e riceve il 132 per cento della luce che arriva sulla Terra. L'anno dura 274,7 giorni terrestri, il giorno 24,0 ore.",
+     "L'atmosfera è quasi assente, 0,015 bar, composta per il 65,3 per cento di anidride carbonica, e la temperatura media vale 9,9 gradi. La combinazione è insolita: una pressione di quindici millibar sta appena sopra il punto triplo dell'acqua, quindi il ghiaccio esposto sublima di giorno e ricondensa di notte invece di fondere.",
+     "Quel ciclo ha fatto di Appulsus Verarri un luogo adatto a un programma che altrove richiederebbe apparecchiature costose. Quando una salamoia gela, il ghiaccio esclude i soluti, che si raccolgono in vene di liquido fra i cristalli: lì le concentrazioni crescono di ordini di grandezza e le reazioni procedono lentamente senza che i prodotti si decompongano. Le piane poligonali del settore orientale offrono quelle vene a profusione, e il laboratorio le usa come reattori.",
+     "Il programma ha un oggetto preciso: capire fin dove l'RNA possa arrivare da solo, come gene e come enzima insieme.",
+     "I moduli partono dalla struttura dell'RNA e dai suoi due mestieri, passano ai ribozimi naturali, al ribosoma e ai fossili molecolari, poi alla copiatura su stampo e ai modelli di crescita. La seconda metà riguarda l'evoluzione in provetta, i ribozimi polimerasi, la soglia d'errore e i problemi aperti, dall'origine dei nucleotidi al passaggio alle proteine e al DNA. In fondo, quattordici problemi su tre livelli."
+    ]
+   },
+   "parole": 22061,
+   "autovalutazione": 3357,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-10/01-rna-ribozimi-ribosoma.md",
+     "titolo": "Una molecola con due mestieri",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1787,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "mestieri",
+      "ribozimi",
+      "ribosoma",
+      "fossili",
+      "qui",
+      "quattro",
+      "veloci",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Verarri"
+     },
+     "concetti": [
+      "RNA",
+      "nucleotide",
+      "legame fosfodiesterico",
+      "appaiamento delle basi",
+      "forcina",
+      "ribozima",
+      "ribosoma",
+      "centro della peptidil transferasi",
+      "fossili molecolari",
+      "viroidi"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-10/02-copiatura-crescita.md",
+     "titolo": "Copiare senza enzimi, e crescere",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1789,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "stampo",
+      "ostacoli",
+      "trepassi",
+      "geometrica",
+      "trascura",
+      "parabolica",
+      "decide",
+      "separazione",
+      "separare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "nucleotidi attivati",
+      "crescita geometrica",
+      "crescita parabolica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-10/03-evoluzione-polimerasi-soglia.md",
+     "titolo": "Evoluzione in provetta e ribozimi polimerasi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 65,
+     "parole": 1697,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "spiegelman",
+      "tecnica",
+      "ligasi",
+      "polimerasi",
+      "soglia",
+      "origine",
+      "transizione",
+      "discendenza",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "evoluzione in provetta",
+      "aptamero",
+      "ligasi di classe I",
+      "ribozima polimerasi",
+      "soglia d'errore",
+      "precisione di copiatura",
+      "TNA",
+      "PNA"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-10/04-esperimento-gettoni.md",
+     "titolo": "Replicatori di carta",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1354,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "procedura",
+      "prevede",
+      "risultati",
+      "singoli",
+      "variante",
+      "manca",
+      "variante-2",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Domus vitreae Neri"
+     },
+     "concetti": [
+      "crescita geometrica",
+      "precisione di copiatura",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-10/05-dati-copiatura-ghiaccio.md",
+     "titolo": "La copiatura nel ghiaccio",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1023,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "prove",
+      "precisione",
+      "limite",
+      "arrhenius",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Statio tempestatum Isver"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "nucleotidi attivati",
+      "precisione di copiatura",
+      "ribozima polimerasi"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-10/06-analogia-fotocopia.md",
+     "titolo": "Fotocopie, telefono senza fili e stampi di gesso",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1015,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "gesso",
+      "fotocopia",
+      "telefono",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Arcus Corsil"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "appaiamento delle basi",
+      "precisione di copiatura",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-10/07-errore-mondo-riprodotto.md",
+     "titolo": "Il mondo a RNA non è stato riprodotto",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1206,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "riprodotto",
+      "curiosita",
+      "crescita",
+      "errori",
+      "inizio",
+      "cambiato",
+      "comunicato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Excubitorium Orali"
+     },
+     "concetti": [
+      "ribozima polimerasi",
+      "evoluzione in provetta",
+      "soglia d'errore",
+      "crescita parabolica"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-10/08-dialogo-rna-o-precursore.md",
+     "titolo": "RNA prima, oppure qualcos'altro",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1138,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "sorokina",
+      "rahimi",
+      "numeri",
+      "accordo",
+      "vogt",
+      "decidere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Vapa"
+     },
+     "concetti": [
+      "TNA",
+      "PNA",
+      "ribozima polimerasi",
+      "soglia d'errore",
+      "evoluzione in provetta"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-10/09-dimostrazione-soglia.md",
+     "titolo": "La soglia d'errore, ricavata",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 826,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "bilancio",
+      "logaritmi",
+      "dice",
+      "paradosso",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crystalli Alton"
+     },
+     "concetti": [
+      "soglia d'errore",
+      "precisione di copiatura",
+      "crescita geometrica",
+      "ribozima polimerasi"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-10/10-caso-piane-poligonali.md",
+     "titolo": "Le piane poligonali come reattore",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1184,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "formano",
+      "vene",
+      "esperimento",
+      "confronto",
+      "stabilisce",
+      "lavoro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Polygona Alqua"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "nucleotidi attivati",
+      "precisione di copiatura",
+      "ribozima polimerasi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-10/11-strumento-selezione-vitro.md",
+     "titolo": "Il banco della selezione in vitro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1106,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "serve",
+      "libreria",
+      "ciclo",
+      "errore",
+      "sequenziamento",
+      "controlli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Excubitorium Tenpa"
+     },
+     "concetti": [
+      "evoluzione in provetta",
+      "aptamero",
+      "ligasi di classe I",
+      "precisione di copiatura"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-10/12-stima-spazio-sequenze.md",
+     "titolo": "Quante sequenze bisogna provare",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1040,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "massa",
+      "densita",
+      "funziona",
+      "tempo",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 39,
+      "name": "Lapis Zarin"
+     },
+     "concetti": [
+      "spazio delle sequenze",
+      "aptamero",
+      "evoluzione in provetta",
+      "ribozima polimerasi"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-10/13-scoperta-da-ribozimi-a-oggi.md",
+     "titolo": "Dai primi ribozimi all'evoluzione senza proteine",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1035,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "previsioni",
+      "catalisi",
+      "selezione",
+      "struttura",
+      "copiatura",
+      "senza",
+      "manca",
+      "frattempo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 29,
+      "name": "Cippus Silos"
+     },
+     "concetti": [
+      "ribozima",
+      "evoluzione in provetta",
+      "ribozima polimerasi",
+      "ligasi di classe I"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-10/14-ponte-dalla-chimica-alla-cellula.md",
+     "titolo": "Dal nucleotide alla cellula",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 717,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "tappe",
+      "riceve",
+      "consegna",
+      "successivi",
+      "compartimenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Silva lapidea Velgi"
+     },
+     "concetti": [
+      "mondo a RNA",
+      "copiatura su stampo",
+      "soglia d'errore",
+      "compartimentazione"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-10/15-cronaca-quarta-stagione.md",
+     "titolo": "Quarta stagione sulla piana orientale",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 935,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "posa",
+      "primo",
+      "tempesta",
+      "inatteso",
+      "bilancio",
+      "polvere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "precisione di copiatura",
+      "nucleotidi attivati",
+      "spazio delle sequenze"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-10/16-glossario-mondo-rna.md",
+     "titolo": "Glossario del mondo a RNA",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 725,
+     "autovalutazione": 103,
+     "esercizi": 3,
+     "sezioni": [
+      "molecole",
+      "processi",
+      "grandezze",
+      "distinzioni",
+      "impropri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Terebra Sasa"
+     },
+     "concetti": [
+      "ribozima",
+      "aptamero",
+      "spazio delle sequenze",
+      "soglia d'errore",
+      "nucleotidi attivati"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-10/17-relazione-quinta-stagione.md",
+     "titolo": "Relazione sulla copiatura nelle vene profonde",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 698,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "condizioni",
+      "risultati",
+      "analisi",
+      "soglia",
+      "raccomandazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Isdu"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "precisione di copiatura",
+      "nucleotidi attivati",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-10/18-limiti-cosa-manca.md",
+     "titolo": "Che cosa l'ipotesi non spiega",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1065,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "polimerasi",
+      "nucleotidi",
+      "separazione",
+      "soglia",
+      "omochiralita",
+      "concentrazione",
+      "gravita",
+      "graduatoria",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Corvel"
+     },
+     "concetti": [
+      "ribozima polimerasi",
+      "soglia d'errore",
+      "nucleotidi attivati",
+      "spazio delle sequenze",
+      "compartimentazione"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-10/19-sintesi-mondo-rna.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 761,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "catalizza",
+      "informazione",
+      "preceduto",
+      "evolvere",
+      "esistito",
+      "deciderebbe",
+      "percorso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Vena Peton"
+     },
+     "concetti": [
+      "mondo a RNA",
+      "ribozima",
+      "copiatura su stampo",
+      "soglia d'errore",
+      "crescita geometrica"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-10/20-problemi-mondo-rna.md",
+     "titolo": "Quattordici problemi sul mondo a RNA",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 960,
+     "autovalutazione": 530,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Naufragium Sera"
+     },
+     "concetti": [
+      "soglia d'errore",
+      "precisione di copiatura",
+      "spazio delle sequenze",
+      "crescita geometrica",
+      "copiatura su stampo"
+     ]
+    }
+   ]
+  },
+  "biology-11": {
+   "indice": 85,
+   "titolo": "DNA, codice genetico ed espressione",
+   "area": "Informazione e replicatori",
+   "pianeta": "B-11",
+   "colonia": "Colonia Tenmar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un mondo glaciale che riceve metà della luce terrestre, dove i penitenti e i seracchi tagliano strati di ghiaccio vecchi di millenni, e dove la colonia legge genomi per distinguere ciò che ha portato con sé da ciò che potrebbe essere nato qui",
+    "filo": [
+     "B-11 ha raggio 6231 chilometri e massa 0,94 volte quella terrestre, quindi una gravità alla superficie di 9,59 metri al secondo quadrato, cioè 0,978 volte quella terrestre. L'orbita ha raggio 1,3208 unità astronomiche attorno a G5V, e la luce ricevuta vale il 51 per cento di quella terrestre. Un anno copre 560,1 giorni terrestri e un giorno 49,5 ore.",
+     "L'atmosfera vale 0,518 bar, composta per il 79,1 per cento di anidride carbonica, e la temperatura media è di −36,7 gradi. La ragione del freddo sta soltanto in parte nella distanza: il ghiaccio copre quasi tutta la superficie e riflette il 63 per cento della luce incidente, quindi il pianeta scalda poco di quel poco che riceve.",
+     "Il risultato è un paesaggio di ghiaccio secco e inciso. Dove il sole batte di taglio, la sublimazione scava campi di penitenti alti qualche metro; dove il ghiaccio scorre su un gradino di roccia, si spezza in seracchi che espongono strati sovrapposti di millenni. Colonia Tenmar sorge all'imbocco di una valle glaciale, a tre chilometri da uno di quei fronti.",
+     "Il laboratorio della colonia fa una cosa sola: legge sequenze. Il ghiaccio conserva molecole per tempi lunghissimi, e ogni carota estratta dai seracchi contiene materiale organico. La domanda che il laboratorio deve risolvere a ogni campione è se quel materiale provenga dalla colonia stessa, arrivato con le tute e gli scarichi, oppure da qualcosa di indipendente.",
+     "La risposta sta nel codice genetico. Un organismo imparentato con la vita terrestre usa la stessa tabella di triplette, le stesse venti unità proteiche, la stessa chiralità. Un organismo nato altrove, quasi certamente, no. Marguerite Dulac ha scritto nel registro delle lettere, il quaderno in cui il laboratorio annota le decisioni di metodo, che il codice genetico è l'unico strumento di datazione disponibile a una colonia che è essa stessa la principale fonte di contaminazione del pianeta."
+    ]
+   },
+   "parole": 22082,
+   "autovalutazione": 3273,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-11/01-doppia-elica-replicazione.md",
+     "titolo": "La doppia elica e la sua copia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1529,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "elica",
+      "copia",
+      "forcella",
+      "precisione",
+      "pianeta",
+      "impacchettamento",
+      "danni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Tenmar"
+     },
+     "concetti": [
+      "DNA",
+      "desossiribosio",
+      "doppia elica",
+      "appaiamento delle basi",
+      "regole di Chargaff",
+      "catene antiparallele",
+      "solco maggiore",
+      "replicazione semiconservativa",
+      "DNA polimerasi",
+      "correzione delle bozze",
+      "forcella di replicazione"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-11/02-trascrizione-traduzione.md",
+     "titolo": "Dalla sequenza alla proteina",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1608,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "trascrizione",
+      "maturazione",
+      "traduzione",
+      "percorso",
+      "modello",
+      "regolazione",
+      "costo",
+      "interruzioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "trascrizione",
+      "RNA messaggero",
+      "maturazione dell'RNA",
+      "traduzione",
+      "codone",
+      "RNA di trasporto",
+      "codice genetico"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-11/03-codice-genetico.md",
+     "titolo": "Il codice genetico",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1534,
+     "autovalutazione": 124,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "degenerazione",
+      "varianti",
+      "origine",
+      "firma",
+      "vacillamento",
+      "lettura",
+      "sonda",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "codice genetico",
+      "codone",
+      "degenerazione del codice",
+      "varianti del codice",
+      "firma biologica",
+      "RNA di trasporto"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-11/04-esperimento-estrazione.md",
+     "titolo": "Estrarre il DNA in serra",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1033,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "osservazione",
+      "risultati",
+      "temperatura",
+      "controlli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Domus vitreae Pamo"
+     },
+     "concetti": [
+      "DNA",
+      "appaiamento delle basi",
+      "doppia elica",
+      "contaminazione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-11/05-dati-cinetica-messaggero.md",
+     "titolo": "Misurare la risposta di un gene",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 978,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "protocollo",
+      "serie",
+      "adattamento",
+      "confronto",
+      "verifica",
+      "fallito",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Statio tempestatum Marar"
+     },
+     "concetti": [
+      "RNA messaggero",
+      "trascrizione",
+      "operone del lattosio",
+      "regolazione genica",
+      "tempo di risposta"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-11/06-analogia-alfabeto-ricetta.md",
+     "titolo": "Alfabeto, ricetta e cifrario",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 950,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "alfabeto",
+      "ricetta",
+      "cifrario",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Paenitentes Gida"
+     },
+     "concetti": [
+      "codice genetico",
+      "codone",
+      "degenerazione del codice",
+      "regolazione genica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-11/07-errore-dna-progetto.md",
+     "titolo": "Il DNA non è un progetto",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1052,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "progetto",
+      "un-gene",
+      "inutile",
+      "ottimale",
+      "universale",
+      "corretto",
+      "origine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Liis"
+     },
+     "concetti": [
+      "codice genetico",
+      "regolazione genica",
+      "degenerazione del codice",
+      "varianti del codice"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-11/08-dialogo-origine-codice.md",
+     "titolo": "Incidente congelato oppure ottimizzazione",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1073,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "dulac",
+      "venkataraman",
+      "numeri",
+      "wisniewski",
+      "decidere",
+      "costo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Observatorium Paten"
+     },
+     "concetti": [
+      "codice genetico",
+      "degenerazione del codice",
+      "varianti del codice",
+      "firma biologica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-11/09-dimostrazione-cinetica.md",
+     "titolo": "Il livello di un messaggero, ricavato",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 911,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "ipotesi",
+      "soluzione",
+      "conseguenze",
+      "conta",
+      "proteina",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crystalli Quaqua"
+     },
+     "concetti": [
+      "RNA messaggero",
+      "trascrizione",
+      "tempo di risposta",
+      "regolazione genica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-11/10-caso-seracchi.md",
+     "titolo": "Il DNA trovato troppo in basso",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1124,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "cronologia",
+      "attese",
+      "trovato",
+      "ipotesi",
+      "discriminazione",
+      "cambiato",
+      "stratigrafia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Scopuli Corbe"
+     },
+     "concetti": [
+      "contaminazione",
+      "firma biologica",
+      "DNA",
+      "regole di Chargaff"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-11/11-strumento-banco-sequenziamento.md",
+     "titolo": "Il banco del sequenziamento",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1051,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "fasi",
+      "nanopori",
+      "fluorimetro",
+      "fallimenti",
+      "manutenzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Excubitorium Issol"
+     },
+     "concetti": [
+      "DNA",
+      "DNA polimerasi",
+      "appaiamento delle basi",
+      "contaminazione",
+      "codice genetico"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-11/12-stima-quanto-dna.md",
+     "titolo": "Quanto DNA c'è nel ghiaccio",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1021,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "cellula",
+      "carota",
+      "ghiacciaio",
+      "implica",
+      "leggere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Lapis Perin"
+     },
+     "concetti": [
+      "DNA",
+      "contaminazione",
+      "firma biologica",
+      "appaiamento delle basi"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-11/13-scoperta-da-chargaff-al-codice.md",
+     "titolo": "Dalle regole di Chargaff al codice",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 979,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "materiale",
+      "chargaff",
+      "virus",
+      "elica",
+      "replicazione",
+      "codice",
+      "filo",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Cippus Zanor"
+     },
+     "concetti": [
+      "DNA",
+      "regole di Chargaff",
+      "doppia elica",
+      "codice genetico",
+      "replicazione semiconservativa"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-11/14-ponte-informazione-e-cellula.md",
+     "titolo": "Dall'RNA al DNA, e oltre",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1008,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "precedente",
+      "consegna",
+      "restano",
+      "astrobiologia",
+      "rna-oggi",
+      "perche-dna",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Spelunca Lerton"
+     },
+     "concetti": [
+      "DNA",
+      "codice genetico",
+      "traduzione",
+      "replicazione semiconservativa",
+      "regolazione genica",
+      "firma biologica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-11/15-cronaca-campagna-undici-fronti.md",
+     "titolo": "Undici fronti in trentadue giorni",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1020,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "tracciante",
+      "scarti",
+      "quinto",
+      "caduta",
+      "decimo",
+      "bilancio",
+      "marcia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "contaminazione",
+      "DNA",
+      "firma biologica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-11/16-glossario-informazione.md",
+     "titolo": "Glossario dell'informazione genetica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1027,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "molecole",
+      "processi",
+      "grandezze",
+      "distinzioni",
+      "impropri",
+      "laboratorio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Terebra Mios"
+     },
+     "concetti": [
+      "DNA",
+      "codone",
+      "codice genetico",
+      "trascrizione",
+      "traduzione",
+      "RNA messaggero",
+      "regolazione genica"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-11/17-relazione-quinta-stagione.md",
+     "titolo": "Relazione sulla contaminazione misurata",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 992,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "metodo",
+      "risultati",
+      "analisi",
+      "soglia",
+      "raccomandazioni",
+      "errori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Bolis Isver"
+     },
+     "concetti": [
+      "contaminazione",
+      "firma biologica",
+      "DNA",
+      "codice genetico"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-11/18-limiti-cosa-non-dice.md",
+     "titolo": "Che cosa una sequenza non dice",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1127,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "attivita",
+      "contaminazione",
+      "prodotti",
+      "datazione",
+      "assenza",
+      "definizione",
+      "graduatoria",
+      "superare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Saxum Dabe"
+     },
+     "concetti": [
+      "DNA",
+      "codice genetico",
+      "regolazione genica",
+      "contaminazione",
+      "firma biologica",
+      "traduzione"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-11/19-sintesi-informazione.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 973,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "struttura",
+      "copia",
+      "lettura",
+      "codice",
+      "firma",
+      "aperto",
+      "percorso",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Vena Lerter"
+     },
+     "concetti": [
+      "DNA",
+      "replicazione semiconservativa",
+      "trascrizione",
+      "traduzione",
+      "codice genetico",
+      "firma biologica"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-11/20-problemi-informazione.md",
+     "titolo": "Quattordici problemi su DNA ed espressione",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1092,
+     "autovalutazione": 550,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "ricorrenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Naufragium Solten"
+     },
+     "concetti": [
+      "DNA",
+      "regole di Chargaff",
+      "codice genetico",
+      "RNA messaggero",
+      "tempo di risposta",
+      "contaminazione",
+      "replicazione semiconservativa"
+     ]
+    }
+   ]
+  },
+  "biology-12": {
+   "indice": 86,
+   "titolo": "Mutazioni e soglia d'errore",
+   "area": "Informazione e replicatori",
+   "pianeta": "B-12",
+   "colonia": "Appulsus Verrase",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta senza atmosfera a un passo dall'orbita terrestre, dove la temperatura media sfiora lo zero e il suolo riceve ultravioletto e raggi cosmici senza schermo, e dove la colonia misura tassi di mutazione usando la superficie come sorgente di radiazione",
+    "filo": [
+     "B-12 ha raggio 6530 chilometri e massa 1,08 volte quella terrestre, con una gravità alla superficie di 10,05 metri al secondo quadrato, cioè 1,025 volte quella terrestre. L'orbita misura 0,9482 unità astronomiche attorno a G5V e porta il 99 per cento della luce che arriva sulla Terra. L'anno dura 340,7 giorni terrestri, mentre il giorno ne conta 35,4 ore.",
+     "L'atmosfera manca del tutto. La temperatura media di −4,4 gradi coincide con quella di equilibrio radiativo, perché nessun gas trattiene calore e il suolo scuro riflette soltanto il 12 per cento della luce. Il giorno di trentacinque ore produce un'escursione fra il mezzogiorno e la notte che supera i centocinquanta gradi.",
+     "L'assenza di atmosfera ha una seconda conseguenza, ed è quella per cui la colonia si trova qui. Ultravioletto solare, particelle del vento stellare e raggi cosmici raggiungono il suolo senza alcuno schermo, e la dose assorbita in superficie vale circa quattro decimi di milligray al giorno. Un campione lasciato all'aperto accumula in sei anni locali la dose che un laboratorio terrestre produce in una seduta di irraggiamento.",
+     "Appulsus Verrase è un sito di atterraggio diventato stabile, costruito in trincea e coperto da due metri di regolite. Il programma che vi lavora misura come i tassi di mutazione cambino con la dose, usando colture esposte a profondità diverse sotto la superficie: ogni mezzo metro di regolite dimezza la dose, quindi una serie di pozzi fornisce dieci regimi di irraggiamento senza alcuna sorgente artificiale.",
+     "Ivana Prelec ha scritto nel quaderno delle sostituzioni, il registro in cui il programma annota le decisioni di metodo, che un pianeta senza aria è il peggior posto in cui vivere e il migliore in cui misurare quanto costa copiare un genoma."
+    ]
+   },
+   "parole": 22055,
+   "autovalutazione": 3287,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-12/01-tipi-e-cause.md",
+     "titolo": "Che cosa cambia in una mutazione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1621,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "tipi",
+      "cause",
+      "riparazione",
+      "manca",
+      "qui",
+      "dose",
+      "pozzi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Verrase"
+     },
+     "concetti": [
+      "mutazione",
+      "sostituzione",
+      "transizione",
+      "trasversione",
+      "mutazione sinonima",
+      "mutazione di senso alterato",
+      "mutazione nonsenso",
+      "inserzione",
+      "delezione",
+      "cornice di lettura",
+      "depurinazione",
+      "deamminazione",
+      "dimero di timina",
+      "rottura del doppio filamento",
+      "riparazione per escissione di base",
+      "riparazione degli appaiamenti scorretti",
+      "fotoliasi"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-12/02-tassi-e-probabilita.md",
+     "titolo": "Quanto si sbaglia, e con quale probabilità",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1529,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "tassi",
+      "drake",
+      "probabilita",
+      "perche",
+      "misurare",
+      "conversione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "regolarità di Drake",
+      "distribuzione di Poisson",
+      "mutazione",
+      "duplicazione genica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-12/03-soglia-e-catastrofe.md",
+     "titolo": "La soglia d'errore e la catastrofe",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1541,
+     "autovalutazione": 91,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "frazione",
+      "numeri",
+      "catastrofe",
+      "paradosso",
+      "utili",
+      "dove",
+      "cliquet",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "soglia d'errore",
+      "catastrofe d'errore",
+      "tasso di mutazione",
+      "regolarità di Drake",
+      "mutazione vantaggiosa"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-12/04-esperimento-messaggio-ricopiato.md",
+     "titolo": "Il messaggio ricopiato a mano",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 963,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "procedura",
+      "risultati",
+      "poisson",
+      "correzione",
+      "selezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Domus vitreae Dumar"
+     },
+     "concetti": [
+      "mutazione",
+      "sostituzione",
+      "inserzione",
+      "delezione",
+      "tasso di mutazione",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-12/05-dati-dose-e-mutanti.md",
+     "titolo": "Mutanti contro dose",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1046,
+     "autovalutazione": 103,
+     "esercizi": 3,
+     "sezioni": [
+      "protocollo",
+      "serie",
+      "adattamento",
+      "confronto",
+      "stabilisce",
+      "deficitari",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Arel"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "rottura del doppio filamento",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-12/06-analogia-copia-e-rumore.md",
+     "titolo": "Refusi, rumore e tiri al bersaglio",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 998,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "refusi",
+      "rumore",
+      "bersaglio",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arcus Teral"
+     },
+     "concetti": [
+      "mutazione",
+      "tasso di mutazione",
+      "distribuzione di Poisson",
+      "mutazione vantaggiosa",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-12/07-errore-mutazioni-casuali.md",
+     "titolo": "Casuali rispetto a che cosa",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 950,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "bisogno",
+      "casuale",
+      "dannose",
+      "piu",
+      "carattere",
+      "corretto",
+      "origine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Oradu"
+     },
+     "concetti": [
+      "mutazione",
+      "mutazione vantaggiosa",
+      "tasso di mutazione",
+      "catastrofe d'errore",
+      "duplicazione genica"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-12/08-dialogo-tasso-ottimale.md",
+     "titolo": "Il tasso di mutazione è ottimizzato",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1089,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "prelec",
+      "hovland",
+      "confronto",
+      "tesfaye",
+      "decidere",
+      "contributo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Observatorium Arar"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "regolarità di Drake",
+      "mutazione vantaggiosa",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-12/09-dimostrazione-soglia-mutazione.md",
+     "titolo": "La soglia e la frazione conservata, ricavate",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 964,
+     "autovalutazione": 95,
+     "esercizi": 3,
+     "sezioni": [
+      "ipotesi",
+      "frazione",
+      "bilancio",
+      "soglia",
+      "equilibrio",
+      "letture",
+      "assenze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crystalli Misa"
+     },
+     "concetti": [
+      "soglia d'errore",
+      "catastrofe d'errore",
+      "tasso di mutazione",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-12/10-caso-miniera.md",
+     "titolo": "Le colture della miniera",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 962,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "impianto",
+      "attese",
+      "trovato",
+      "ipermutatori",
+      "stabilisce",
+      "costo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Fodina Tensol"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "rottura del doppio filamento",
+      "mutazione vantaggiosa",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-12/11-strumento-pozzi-e-dosimetri.md",
+     "titolo": "Pozzi, dosimetri e camere di esposizione",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1141,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "geometria",
+      "dosimetri",
+      "camere",
+      "taratura",
+      "recupero",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Rava"
+     },
+     "concetti": [
+      "rottura del doppio filamento",
+      "tasso di mutazione",
+      "dimero di timina",
+      "mutazione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-12/12-stima-quante-mutazioni.md",
+     "titolo": "Quante mutazioni in una colonia",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 915,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "coltura",
+      "vantaggiose",
+      "colonia",
+      "massa",
+      "sterilizzazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 36,
+      "name": "Lapis Lervel"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "regolarità di Drake",
+      "mutazione vantaggiosa"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-12/13-scoperta-da-luria-a-lindahl.md",
+     "titolo": "Da Luria e Delbrück ai premi del 2015",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 949,
+     "autovalutazione": 199,
+     "esercizi": 3,
+     "sezioni": [
+      "1927",
+      "1943",
+      "1949",
+      "1964",
+      "1974",
+      "1991",
+      "2015",
+      "filo",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 5,
+      "name": "Cippus Alton"
+     },
+     "concetti": [
+      "mutazione",
+      "tasso di mutazione",
+      "riparazione per escissione di base",
+      "riparazione degli appaiamenti scorretti",
+      "fotoliasi",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-12/14-ponte-dalla-copia-alla-selezione.md",
+     "titolo": "Dalla copia alla selezione",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 915,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "precedente",
+      "consegna",
+      "orologio",
+      "astrobiologia",
+      "adattamento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Saton"
+     },
+     "concetti": [
+      "mutazione",
+      "tasso di mutazione",
+      "soglia d'errore",
+      "mutazione vantaggiosa",
+      "duplicazione genica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-12/15-cronaca-sesta-stagione.md",
+     "titolo": "Trenta giorni al campo di pozzi",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1008,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "posa",
+      "discrepanza",
+      "decisione",
+      "tempesta",
+      "bilancio",
+      "condizioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "rottura del doppio filamento",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-12/16-glossario-mutazioni.md",
+     "titolo": "Glossario delle mutazioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1169,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "tipi",
+      "danni",
+      "grandezze",
+      "distinzioni",
+      "impropri",
+      "programma",
+      "unita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Terebra Terrin"
+     },
+     "concetti": [
+      "mutazione",
+      "sostituzione",
+      "transizione",
+      "trasversione",
+      "mutazione sinonima",
+      "mutazione nonsenso",
+      "inserzione",
+      "delezione",
+      "tasso di mutazione",
+      "soglia d'errore",
+      "catastrofe d'errore"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-12/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sui tassi misurati nei pozzi",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 991,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "dati",
+      "analisi",
+      "letteratura",
+      "raccomandazioni",
+      "verificare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Bolis Raten"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "rottura del doppio filamento",
+      "distribuzione di Poisson",
+      "mutazione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-12/18-limiti-cosa-non-si-misura.md",
+     "titolo": "Che cosa un tasso non dice",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1128,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "marcatore",
+      "stato",
+      "uniforme",
+      "vantaggiose",
+      "specie",
+      "tempo",
+      "graduatoria",
+      "convivere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Monolithus Tonrin"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "distribuzione di Poisson",
+      "soglia d'errore",
+      "mutazione vantaggiosa"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-12/19-sintesi-mutazioni.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1062,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "tipi",
+      "cause",
+      "tassi",
+      "limite",
+      "utili",
+      "aperto",
+      "percorso",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Vena Fengi"
+     },
+     "concetti": [
+      "mutazione",
+      "tasso di mutazione",
+      "soglia d'errore",
+      "catastrofe d'errore",
+      "mutazione vantaggiosa",
+      "regolarità di Drake"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-12/20-problemi-mutazioni.md",
+     "titolo": "Quattordici problemi su mutazioni e soglia",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1114,
+     "autovalutazione": 539,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "ricorrenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Naufragium Verdu"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "soglia d'errore",
+      "distribuzione di Poisson",
+      "regolarità di Drake",
+      "rottura del doppio filamento",
+      "catastrofe d'errore"
+     ]
+    }
+   ]
+  },
+  "biology-13": {
+   "indice": 87,
+   "titolo": "Ereditarietà e selezione naturale",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-13",
+   "colonia": "Colonia Rasol",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una superterra fredda e quasi priva di stagioni, illuminata da una nana arancione con poco più di un terzo della luce terrestre, dove la colonia seleziona da sette generazioni le piante delle proprie serre per adattarle a una gravità di un quarto superiore",
+    "filo": [
+     "B-13 ha raggio 8161 chilometri e massa 2,10 volte quella terrestre, quindi una gravità alla superficie di 12,56 metri al secondo quadrato, pari a 1,281 volte quella terrestre. Gira a 0,6673 unità astronomiche da K5V, una nana arancione, e riceve il 39 per cento della luce che arriva sulla Terra. Un anno conta 238,0 giorni terrestri e un giorno 22,6 ore.",
+     "L'atmosfera vale 0,335 bar ed è composta per il 99,8 per cento di anidride carbonica. La temperatura media è di −47,9 gradi, e il ghiaccio copre la maggior parte della superficie riflettendo il 58 per cento della luce incidente. L'inclinazione dell'asse, otto gradi, è la più bassa fra i pianeti abitati del settore, quindi le stagioni sono appena percettibili e il clima di ciascuna latitudine resta costante tutto l'anno.",
+     "Colonia Rasol vive delle proprie serre. La luce della nana arancione è più rossa di quella solare e meno intensa, la gravità richiede fusti più robusti, e il ciclo di ventidue ore e mezza sfasa i ritmi che le piante terrestri hanno ereditato. Nessuna varietà importata ha dato rese accettabili al primo impianto.",
+     "Il programma di selezione è cominciato alla seconda stagione e ha prodotto sette generazioni di piselli, orzo e cavoli, scelti perché hanno generazioni brevi e caratteri facili da contare. Teodora Branković ha scritto nel registro delle generazioni, il quaderno in cui la colonia annota gli incroci e le rese, che una colonia che seleziona le proprie piante ripete in sette anni la storia che l'agricoltura terrestre ha percorso in diecimila, con il vantaggio di sapere che cosa sta facendo e lo svantaggio di non poter sbagliare raccolto."
+    ]
+   },
+   "parole": 22081,
+   "autovalutazione": 3339,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-13/01-mendel-e-punnett.md",
+     "titolo": "Le leggi di Mendel nelle serre",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1529,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "caratteri",
+      "segregazione",
+      "punnett",
+      "assortimento",
+      "chi",
+      "piselli",
+      "gravita",
+      "prova",
+      "conteggi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Rasol"
+     },
+     "concetti": [
+      "carattere",
+      "allele",
+      "omozigote",
+      "eterozigote",
+      "genotipo",
+      "fenotipo",
+      "dominanza",
+      "recessività",
+      "legge della segregazione",
+      "legge dell'assortimento indipendente",
+      "quadrato di Punnett",
+      "test del chi quadro"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-13/02-hardy-weinberg.md",
+     "titolo": "Frequenze alleliche e l'equilibrio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1651,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "frequenze",
+      "equilibrio",
+      "condizioni",
+      "deriva",
+      "serve",
+      "efficace",
+      "linee",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "frequenza allelica",
+      "equilibrio di Hardy-Weinberg",
+      "genotipo",
+      "fenotipo",
+      "omozigote",
+      "eterozigote",
+      "deriva genetica",
+      "popolazione efficace"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-13/03-fitness-e-selezione.md",
+     "titolo": "Fitness, selezione e diploidi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1579,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "fitness",
+      "cambia",
+      "tempo",
+      "diploidi",
+      "equilibrio",
+      "artificiale",
+      "plateau",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "fitness",
+      "coefficiente di selezione",
+      "selezione direzionale",
+      "selezione stabilizzante",
+      "vantaggio dell'eterozigote",
+      "polimorfismo equilibrato",
+      "frequenza allelica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-13/04-esperimento-caccia-fagioli.md",
+     "titolo": "La caccia ai fagioli",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 980,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "risultati",
+      "adattamento",
+      "confronto",
+      "varianti",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Domus vitreae Isva"
+     },
+     "concetti": [
+      "fitness",
+      "coefficiente di selezione",
+      "selezione direzionale",
+      "frequenza allelica",
+      "selezione artificiale"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-13/05-dati-sette-generazioni.md",
+     "titolo": "Sette generazioni di orzo",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 967,
+     "autovalutazione": 101,
+     "esercizi": 3,
+     "sezioni": [
+      "protocollo",
+      "serie",
+      "ereditabilita",
+      "guadagno",
+      "perche",
+      "controlli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Statio tempestatum Solse"
+     },
+     "concetti": [
+      "selezione artificiale",
+      "risposta alla selezione",
+      "ereditabilità",
+      "fitness",
+      "frequenza allelica"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-13/06-analogia-setaccio-e-mercato.md",
+     "titolo": "Setaccio, mercato e scultore",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 987,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "setaccio",
+      "mercato",
+      "scultore",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Paenitentes Giul"
+     },
+     "concetti": [
+      "fitness",
+      "selezione direzionale",
+      "selezione stabilizzante",
+      "selezione artificiale",
+      "frequenza allelica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-13/07-errore-selezione-e-caso.md",
+     "titolo": "La selezione non è il caso",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 995,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "casuale",
+      "forte",
+      "perfezione",
+      "specie",
+      "dimostra",
+      "corretto",
+      "origine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Excubitorium Toten"
+     },
+     "concetti": [
+      "fitness",
+      "selezione direzionale",
+      "deriva genetica",
+      "frequenza allelica",
+      "selezione artificiale"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-13/08-dialogo-cosa-selezionare.md",
+     "titolo": "Robustezza oppure resa",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1100,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "mehlum",
+      "brankovic",
+      "numeri",
+      "jelinkova",
+      "lungo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Observatorium Nedu"
+     },
+     "concetti": [
+      "fitness",
+      "selezione artificiale",
+      "risposta alla selezione",
+      "ereditabilità",
+      "polimorfismo equilibrato"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-13/09-dimostrazione-cambio-frequenza.md",
+     "titolo": "La frequenza allelica, ricavata",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 905,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "successiva",
+      "rapporto",
+      "tempo",
+      "diploide",
+      "assunzioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crystalli Sada"
+     },
+     "concetti": [
+      "fitness",
+      "coefficiente di selezione",
+      "frequenza allelica",
+      "selezione direzionale",
+      "vantaggio dell'eterozigote"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-13/10-caso-serre-abbandonate.md",
+     "titolo": "Le serre abbandonate",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1072,
+     "autovalutazione": 171,
+     "esercizi": 3,
+     "sezioni": [
+      "contenuto",
+      "condizioni",
+      "trovato",
+      "differenze",
+      "deriva",
+      "stabilisce",
+      "riapertura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Domus vitreae Isel"
+     },
+     "concetti": [
+      "selezione artificiale",
+      "frequenza allelica",
+      "deriva genetica",
+      "popolazione efficace",
+      "risposta alla selezione",
+      "fitness"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-13/11-strumento-registro-incroci.md",
+     "titolo": "Il registro degli incroci",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1138,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "strumenti",
+      "etichette",
+      "contabilita",
+      "controlli",
+      "archivio",
+      "scheda",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Orato"
+     },
+     "concetti": [
+      "carattere",
+      "genotipo",
+      "fenotipo",
+      "selezione artificiale",
+      "test del chi quadro",
+      "quadrato di Punnett"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-13/12-stima-quanto-selezionare.md",
+     "titolo": "Quanto serve selezionare",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 948,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "fabbisogno",
+      "generazioni",
+      "spazio",
+      "valore",
+      "decisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Lapis Bequa"
+     },
+     "concetti": [
+      "risposta alla selezione",
+      "ereditabilità",
+      "selezione artificiale",
+      "popolazione efficace",
+      "fitness"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-13/13-scoperta-da-mendel-a-fisher.md",
+     "titolo": "Da Mendel alla sintesi moderna",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 974,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "1859",
+      "1866",
+      "1900",
+      "1908",
+      "1918",
+      "1930",
+      "filo",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Cippus Quacor"
+     },
+     "concetti": [
+      "legge della segregazione",
+      "legge dell'assortimento indipendente",
+      "frequenza allelica",
+      "equilibrio di Hardy-Weinberg",
+      "fitness",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-13/14-ponte-eredita-ed-evoluzione.md",
+     "titolo": "Dalla mutazione alla specie",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1134,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "precedente",
+      "consegna",
+      "restano",
+      "serre",
+      "mostrano",
+      "speciazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Velpe"
+     },
+     "concetti": [
+      "frequenza allelica",
+      "fitness",
+      "deriva genetica",
+      "selezione direzionale",
+      "polimorfismo equilibrato",
+      "ereditabilità"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-13/15-cronaca-ottava-stagione.md",
+     "titolo": "L'ottava stagione nelle serre",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 899,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "semina",
+      "germinazione",
+      "perdita",
+      "fioritura",
+      "raccolto",
+      "condizioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "selezione artificiale",
+      "risposta alla selezione",
+      "popolazione efficace",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-13/16-glossario-eredita.md",
+     "titolo": "Glossario dell'ereditarietà e della selezione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1048,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "individui",
+      "popolazioni",
+      "selezione",
+      "grandezze",
+      "distinzioni",
+      "programma",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Terebra Tercor"
+     },
+     "concetti": [
+      "allele",
+      "genotipo",
+      "fenotipo",
+      "omozigote",
+      "eterozigote",
+      "dominanza",
+      "recessività",
+      "frequenza allelica",
+      "fitness",
+      "coefficiente di selezione",
+      "ereditabilità",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-13/17-relazione-ottava-stagione.md",
+     "titolo": "Relazione sulle sette generazioni di selezione",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1018,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "risultati",
+      "costo",
+      "analisi",
+      "raccomandazioni",
+      "incertezze",
+      "verificare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Bolis Isten"
+     },
+     "concetti": [
+      "risposta alla selezione",
+      "ereditabilità",
+      "selezione artificiale",
+      "popolazione efficace",
+      "fitness",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-13/18-limiti-cosa-non-dice.md",
+     "titolo": "Che cosa una selezione non dimostra",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1170,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "ereditabilita",
+      "serre",
+      "generazione",
+      "fitness",
+      "linee",
+      "terra",
+      "graduatoria",
+      "convivere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Monolithus Osgi"
+     },
+     "concetti": [
+      "ereditabilità",
+      "risposta alla selezione",
+      "deriva genetica",
+      "popolazione efficace",
+      "fitness",
+      "selezione artificiale"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-13/19-sintesi-eredita.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 926,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "particellare",
+      "frequenze",
+      "selezione",
+      "equilibri",
+      "deriva",
+      "aperto",
+      "percorso",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Vena Zacor"
+     },
+     "concetti": [
+      "legge della segregazione",
+      "frequenza allelica",
+      "equilibrio di Hardy-Weinberg",
+      "fitness",
+      "selezione direzionale",
+      "polimorfismo equilibrato",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-13/20-problemi-eredita.md",
+     "titolo": "Quattordici problemi su ereditarietà e selezione",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1061,
+     "autovalutazione": 499,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "ricorrenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Naufragium Raver"
+     },
+     "concetti": [
+      "legge della segregazione",
+      "quadrato di Punnett",
+      "test del chi quadro",
+      "frequenza allelica",
+      "equilibrio di Hardy-Weinberg",
+      "fitness",
+      "coefficiente di selezione",
+      "risposta alla selezione",
+      "ereditabilità",
+      "deriva genetica"
+     ]
+    }
+   ]
+  },
+  "biology-14": {
+   "indice": 88,
+   "titolo": "Deriva genetica",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-14",
+   "colonia": "Vicus Pato",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una superterra calda e quasi senza aria, stretta attorno a una nana arancione con un anno di sessantasei giorni, dove il più piccolo insediamento del settore studia la deriva genetica nelle proprie colture, discese tutte da un campione di fondazione di poche decine di ceppi",
+    "filo": [
+     "B-14 ha raggio 7569 chilometri e massa 1,68 volte quella terrestre, con una gravità alla superficie di 11,65 metri al secondo quadrato, pari a 1,188 volte quella terrestre. L'orbita misura 0,2846 unità astronomiche attorno a K5V, una nana arancione, e porta il 215 per cento della luce che arriva sulla Terra. Un anno copre 66,3 giorni terrestri, e un giorno ne conta 19,5 ore.",
+     "L'atmosfera vale 0,0109 bar, poco più di dieci millibar, composta per il 70,9 per cento di anidride carbonica. La temperatura media è di 49,5 gradi, e la combinazione di aria rarefatta e vicinanza alla stella produce un'escursione giornaliera di oltre centoventi gradi. Il vento, pur essendo tenue, trascina polvere sufficiente a scolpire campi di barcane, le dune a mezzaluna che occupano le pianure orientali.",
+     "Vicus Pato è il più piccolo insediamento del settore: trentotto persone in un condotto lavico a sessanta metri di profondità, dove la roccia smorza l'escursione termica e la radiazione. Il nome che la colonia si è data significa villaggio, e la sua storia spiega perché il programma di ricerca che vi lavora si occupi di deriva genetica.",
+     "Tutte le colture della colonia discendono da un campione di fondazione di quarantadue ceppi microbici e nove varietà vegetali, portati in un singolo contenitore refrigerato. Nessun rifornimento è arrivato in sei anni locali, e il materiale si è riprodotto in volumi piccoli e isolati. Zofia Krawiec ha scritto nel registro delle linee, il quaderno in cui il programma annota la composizione di ogni coltura, che una colonia fondata da poche decine di ceppi è un esperimento di deriva che nessuno ha progettato e che tutti abitano."
+    ]
+   },
+   "parole": 22070,
+   "autovalutazione": 3362,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-14/01-modello-della-deriva.md",
+     "titolo": "Il caso in una popolazione finita",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1593,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "campionamento",
+      "generazioni",
+      "inevitabile",
+      "colonia",
+      "radice",
+      "urna",
+      "nonfa",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Vicus Pato"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "varianza della frequenza",
+      "fissazione",
+      "perdita di un allele",
+      "linee parallele",
+      "urna di Wright e Fisher"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-14/02-eterozigosi-e-fissazione.md",
+     "titolo": "La perdita di variabilità e la fissazione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1704,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "eterozigosi",
+      "equilibrio",
+      "fissazione",
+      "esiti",
+      "perche",
+      "misurata",
+      "linee",
+      "sei",
+      "perde",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "eterozigosi",
+      "perdita di eterozigosi",
+      "fissazione",
+      "tempo di fissazione",
+      "probabilità di fissazione",
+      "popolazione efficace",
+      "mutazione neutra"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-14/03-deriva-selezione-coalescenza.md",
+     "titolo": "Deriva contro selezione, e la coalescenza",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1838,
+     "autovalutazione": 146,
+     "esercizi": 3,
+     "sezioni": [
+      "prevale",
+      "coalescenza",
+      "neutrale",
+      "colture",
+      "stimare",
+      "origine",
+      "prodotto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "deriva genetica",
+      "probabilità di fissazione",
+      "prodotto fra popolazione e coefficiente",
+      "coalescenza",
+      "antenato comune più recente",
+      "allele quasi neutro",
+      "teoria neutrale",
+      "orologio molecolare",
+      "tasso di sostituzione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-14/04-esperimento-urna.md",
+     "titolo": "L'urna di Wright e Fisher",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 993,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "risultati",
+      "traiettorie",
+      "varianti",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Domus vitreae Arel"
+     },
+     "concetti": [
+      "deriva genetica",
+      "urna di Wright e Fisher",
+      "varianza della frequenza",
+      "fissazione",
+      "perdita di un allele",
+      "linee parallele"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-14/05-dati-cento-linee.md",
+     "titolo": "Cento linee per duecento generazioni",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 889,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "protocollo",
+      "serie",
+      "confronto",
+      "dispersione",
+      "perdute",
+      "distribuzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Sera"
+     },
+     "concetti": [
+      "deriva genetica",
+      "varianza della frequenza",
+      "eterozigosi",
+      "fissazione",
+      "linee parallele",
+      "popolazione efficace"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-14/06-analogia-barcane-e-monete.md",
+     "titolo": "Dune, monete e cognomi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 976,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "monete",
+      "dune",
+      "cognomi",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Arenae Pepe"
+     },
+     "concetti": [
+      "deriva genetica",
+      "varianza della frequenza",
+      "fissazione",
+      "perdita di un allele",
+      "effetto del fondatore"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-14/07-errore-deriva-e-selezione.md",
+     "titolo": "La deriva non è un'alternativa",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1255,
+     "autovalutazione": 176,
+     "esercizi": 3,
+     "sezioni": [
+      "alternative",
+      "nega",
+      "piccole",
+      "efficace",
+      "fissato",
+      "corretto",
+      "origine",
+      "commesso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Orane"
+     },
+     "concetti": [
+      "deriva genetica",
+      "teoria neutrale",
+      "prodotto fra popolazione e coefficiente",
+      "popolazione efficace",
+      "fissazione"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-14/08-dialogo-neutrale-o-selezionista.md",
+     "titolo": "Quanto è neutro il polimorfismo",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1054,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "krawiec",
+      "chalabi",
+      "confronto",
+      "rantanen",
+      "decidere",
+      "potrebbe",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Observatorium Line"
+     },
+     "concetti": [
+      "teoria neutrale",
+      "deriva genetica",
+      "polimorfismo",
+      "allele quasi neutro",
+      "prodotto fra popolazione e coefficiente",
+      "popolazione efficace"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-14/09-dimostrazione-eterozigosi.md",
+     "titolo": "Il decadimento dell'eterozigosi, ricavato",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 869,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "identita",
+      "equilibrio",
+      "coalescenza",
+      "dati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crystalli Ulsil"
+     },
+     "concetti": [
+      "eterozigosi",
+      "perdita di eterozigosi",
+      "popolazione efficace",
+      "coalescenza",
+      "mutazione neutra",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-14/10-caso-colli-di-bottiglia.md",
+     "titolo": "I colli di bottiglia della miniera",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1216,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "impianto",
+      "ingenuo",
+      "corretto",
+      "resto",
+      "stabilisce",
+      "cambiato",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Fodina Elri"
+     },
+     "concetti": [
+      "collo di bottiglia",
+      "media armonica",
+      "popolazione efficace",
+      "effetto del fondatore",
+      "eterozigosi",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-14/11-strumento-stimare-la-dimensione.md",
+     "titolo": "Stimare la dimensione efficace",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 997,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "varianza",
+      "decadimento",
+      "conteggio",
+      "confronto",
+      "discordanza",
+      "consumo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Momo"
+     },
+     "concetti": [
+      "popolazione efficace",
+      "varianza della frequenza",
+      "eterozigosi",
+      "linee parallele",
+      "deriva genetica",
+      "collo di bottiglia"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-14/12-stima-quanta-variabilita.md",
+     "titolo": "Quanta variabilità resta alla colonia",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 986,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "portata",
+      "rimpiazzare",
+      "perdita",
+      "futuro",
+      "ricostituire",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Lapis Ulul"
+     },
+     "concetti": [
+      "effetto del fondatore",
+      "eterozigosi",
+      "popolazione efficace",
+      "deriva genetica",
+      "mutazione neutra"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-14/13-scoperta-da-wright-a-kimura.md",
+     "titolo": "Da Wright a Kimura",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 948,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "1931",
+      "controversia",
+      "1966",
+      "1968",
+      "1969",
+      "1982",
+      "filo",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 30,
+      "name": "Cippus Bebe"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "teoria neutrale",
+      "coalescenza",
+      "polimorfismo",
+      "orologio molecolare"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-14/14-ponte-deriva-e-filogenesi.md",
+     "titolo": "Dalla deriva all'albero della vita",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 886,
+     "autovalutazione": 111,
+     "esercizi": 3,
+     "sezioni": [
+      "precedente",
+      "consegna",
+      "restano",
+      "contributo",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Silva lapidea Quaos"
+     },
+     "concetti": [
+      "deriva genetica",
+      "orologio molecolare",
+      "tasso di sostituzione",
+      "divergenza",
+      "distanza genetica",
+      "coalescenza",
+      "teoria neutrale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-14/15-cronaca-sesta-stagione.md",
+     "titolo": "La sesta stagione del programma",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 836,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "allestimento",
+      "ritmo",
+      "contaminazione",
+      "procedura",
+      "chiusura",
+      "condotto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "linee parallele",
+      "deriva genetica",
+      "popolazione efficace",
+      "eterozigosi",
+      "collo di bottiglia"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-14/16-glossario-deriva.md",
+     "titolo": "Glossario della deriva genetica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1164,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "processo",
+      "dimensioni",
+      "variabilita",
+      "indietro",
+      "teoria",
+      "grandezze",
+      "distinzioni",
+      "impropri",
+      "programma",
+      "unita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Terebra Silpe"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "eterozigosi",
+      "fissazione",
+      "coalescenza",
+      "collo di bottiglia",
+      "teoria neutrale",
+      "media armonica"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-14/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sulle duecento generazioni",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 875,
+     "autovalutazione": 146,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "risultati",
+      "stime",
+      "analisi",
+      "raccomandazioni",
+      "incertezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Bolis Mois"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "eterozigosi",
+      "fissazione",
+      "linee parallele",
+      "teoria neutrale",
+      "tasso di sostituzione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-14/18-limiti-cosa-non-si-distingue.md",
+     "titolo": "Che cosa la deriva non lascia distinguere",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 965,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "soglia",
+      "siti",
+      "specie",
+      "efficace",
+      "generazioni",
+      "naturale",
+      "graduatoria",
+      "convivere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolithus Gipe"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "teoria neutrale",
+      "prodotto fra popolazione e coefficiente",
+      "linee parallele",
+      "polimorfismo"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-14/19-sintesi-deriva.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 942,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "deriva",
+      "variabilita",
+      "fissazione",
+      "competono",
+      "neutro",
+      "aperto",
+      "percorso",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Vena Alton"
+     },
+     "concetti": [
+      "deriva genetica",
+      "varianza della frequenza",
+      "eterozigosi",
+      "fissazione",
+      "prodotto fra popolazione e coefficiente",
+      "teoria neutrale",
+      "coalescenza"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-14/20-problemi-deriva.md",
+     "titolo": "Quattordici problemi sulla deriva genetica",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1084,
+     "autovalutazione": 548,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "ricorrenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Naufragium Orapa"
+     },
+     "concetti": [
+      "deriva genetica",
+      "varianza della frequenza",
+      "eterozigosi",
+      "fissazione",
+      "popolazione efficace",
+      "media armonica",
+      "coalescenza",
+      "tasso di sostituzione",
+      "divergenza"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

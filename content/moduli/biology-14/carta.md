@@ -1,0 +1,15 @@
+---
+angolo: Una superterra calda e quasi senza aria, stretta attorno a una nana arancione con un anno di sessantasei giorni, dove il più piccolo insediamento del settore studia la deriva genetica nelle proprie colture, discese tutte da un campione di fondazione di poche decine di ceppi
+voci: Zofia Krawiec, genetista delle popolazioni, che tiene cento linee parallele e parla di varianza prima che di media; Mahmoud Chalabi, microbiologo, che coltiva ceppi in volumi da un millilitro e conta le colonie a mano; Eila Rantanen, statistica, che ricava ogni conclusione da una distribuzione invece che da un singolo valore; Ansovino Ferraguti, insegnante, che fa estrarre biglie da un'urna per mostrare come una frequenza si perda
+concetti: deriva genetica; popolazione efficace; varianza della frequenza; eterozigosi; perdita di eterozigosi; fissazione; perdita di un allele; tempo di fissazione; probabilità di fissazione; prodotto fra popolazione e coefficiente; coalescenza; antenato comune più recente; effetto del fondatore; collo di bottiglia; media armonica; teoria neutrale; orologio molecolare; tasso di sostituzione; polimorfismo; mutazione neutra; allele quasi neutro; linee parallele; urna di Wright e Fisher; divergenza; distanza genetica
+c-gr: g/9.81
+c-co2p: 100*co2
+c-fluxp: 100*flux
+---
+{{pianeta}} ha raggio {{R|0}} chilometri e massa {{MRel|2}} volte quella terrestre, con una gravità alla superficie di {{g|2}} metri al secondo quadrato, pari a {{gr|3}} volte quella terrestre. L'orbita misura {{a|4}} unità astronomiche attorno a {{stella}}, una nana arancione, e porta il {{fluxp|0}} per cento della luce che arriva sulla Terra. Un anno copre {{year|1}} giorni terrestri, e un giorno ne conta {{dayH|1}} ore.
+
+L'atmosfera vale {{pBar|4}} bar, poco più di dieci millibar, composta per il {{co2p|1}} per cento di anidride carbonica. La temperatura media è di {{Tc|1}} gradi, e la combinazione di aria rarefatta e vicinanza alla stella produce un'escursione giornaliera di oltre centoventi gradi. Il vento, pur essendo tenue, trascina polvere sufficiente a scolpire campi di barcane, le dune a mezzaluna che occupano le pianure orientali.
+
+{{colonia}} è il più piccolo insediamento del settore: trentotto persone in un condotto lavico a sessanta metri di profondità, dove la roccia smorza l'escursione termica e la radiazione. Il nome che la colonia si è data significa villaggio, e la sua storia spiega perché il programma di ricerca che vi lavora si occupi di deriva genetica.
+
+Tutte le colture della colonia discendono da un campione di fondazione di quarantadue ceppi microbici e nove varietà vegetali, portati in un singolo contenitore refrigerato. Nessun rifornimento è arrivato in sei anni locali, e il materiale si è riprodotto in volumi piccoli e isolati. Zofia Krawiec ha scritto nel registro delle linee, il quaderno in cui il programma annota la composizione di ogni coltura, che una colonia fondata da poche decine di ceppi è un esperimento di deriva che nessuno ha progettato e che tutti abitano.

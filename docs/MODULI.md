@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 98 pianeti hanno i loro moduli: 1825 moduli di 24 tipi, 2.195.113 parole, di cui 315.105 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 105 pianeti hanno i loro moduli: 1965 moduli di 24 tipi, 2.350.167 parole, di cui 339.437 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -13,6 +13,13 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.284 | 16% | 87 | 900 |
 | 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.524 | 17% | 71 | 895 |
 | 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.157 | 16% | 71 | 900 |
+| 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 22.681 | 17% | 71 | 905 |
+| 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.024 | 17% | 71 | 905 |
+| 85. Il mondo a RNA | 20 | 18 | 6 | 22.061 | 15% | 71 | 885 |
+| 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.082 | 15% | 71 | 865 |
+| 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.055 | 15% | 71 | 865 |
+| 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.081 | 15% | 71 | 865 |
+| 89. Deriva genetica | 20 | 18 | 6 | 22.070 | 15% | 71 | 865 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -307,6 +314,209 @@ Concetti: ipotesi di Oparin e Haldane; esperimento di Miller; atmosfera riducent
 | 18 | Che cosa la chimica prebiotica non dimostra | Modello e limiti | Approfondisci | 40 | 947 | 156 | Spelunca Lerza |
 | 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 903 | 170 | Vena Corfen |
 | 20 | Quattordici problemi sulla sintesi prebiotica | Banca di problemi | Applica | 70 | 783 | 612 | Naufragium Seis |
+
+## 83. Energia, enzimi e catalisi
+
+*Un pianeta freddo con atmosfera sottile attorno a una stella bianca, dove la colonia vive di impianti chimici e misura in joule ogni reazione, e dove i camini di solfuri della piana orientale offrono gli stessi catalizzatori minerali che la chimica prebiotica attribuisce alla Terra primitiva* Pianeta B-08, area «Chimica prebiotica». Voci: Nadiya Kovalenko, enzimologa, che misura costanti di Michaelis con la pazienza di chi diffida dei valori di manuale; Hélène Dubois, bioenergetica, che riporta ogni processo a una variazione di energia di Gibbs; Tarek Mansour, mineralogo, che cataloga i solfuri dei camini come se fossero enzimi; Ilse Brandt, insegnante, che apre il corso con la catalasi delle patate delle serre.
+
+Concetti: metabolismo; catabolismo; anabolismo; fototrofi e chemiotrofi; autotrofi ed eterotrofi; primo principio della termodinamica; secondo principio della termodinamica; entropia; energia di Gibbs; reazione esoergonica; reazione endoergonica; quoziente di reazione; accoppiamento energetico; idrolisi dell'ATP; energia di attivazione; stato di transizione; legge di Arrhenius; catalizzatore; catalisi omogenea ed eterogenea; enzima; sito attivo; cofattore; equazione di Michaelis-Menten; numero di turnover; efficienza catalitica; inibitore competitivo; inibitore non competitivo; denaturazione; catalizzatori minerali; ribozimi.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Metabolismo e due principi | Capitolo di campo | Base | 55 | 1648 | 137 | Nova Verduis |
+| 02 | Energia di Gibbs, accoppiamento e barriere | Capitolo di campo | Applica | 60 | 1907 | 177 | base delle stazioni |
+| 03 | Enzimi, cinetica e primi catalizzatori | Capitolo di campo | Approfondisci | 65 | 1706 | 121 | base delle stazioni |
+| 04 | La catalasi delle patate | Esperimento sul campo | Base | 50 | 868 | 186 | Domus vitreae Elten |
+| 05 | Costanti di Michaelis e numeri di turnover | Lettura di dati | Applica | 45 | 1215 | 158 | Statio tempestatum Tenten |
+| 06 | Valichi, dislivelli e guide alpine | Analogia guidata | Base | 35 | 915 | 201 | Arcus Zanor |
+| 07 | Possibile non vuol dire rapido | Errore del colono | Applica | 40 | 930 | 183 | Excubitorium Marmo |
+| 08 | Metalli oppure RNA | Dialogo | Approfondisci | 40 | 942 | 164 | Observatorium Pase |
+| 09 | Ricavare l'equazione di Michaelis-Menten | Dimostrazione | Approfondisci | 50 | 1011 | 155 | Crystalli Dater |
+| 10 | I camini spenti della piana orientale | Caso della colonia | Applica | 45 | 1318 | 160 | Obelisci Velton |
+| 11 | Lo spettrofotometro | Biografia di uno strumento | Applica | 45 | 1337 | 166 | Excubitorium Rine |
+| 12 | Quanta vita può sostenere un pianeta | Stima di Fermi | Applica | 40 | 1043 | 143 | Lapis Fenter |
+| 13 | Da Fischer a Düsseldorf | Storia di una scoperta | Base | 40 | 919 | 214 | Cippus Cornor |
+| 14 | Dalla catalisi al metabolismo | Ponte fra discipline | Approfondisci | 40 | 970 | 161 | Silva lapidea Daton |
+| 15 | Dodici giorni ai camini | Cronaca della colonia | Base | 40 | 922 | 197 | Castrum primae expeditionis |
+| 16 | Le parole dell'energia e della catalisi | Glossario ragionato | Base | 30 | 823 | 132 | Terebra Corsil |
+| 17 | Relazione sugli enzimi della colonia | Relazione di campo | Approfondisci | 45 | 1171 | 173 | Bolis Isto |
+| 18 | Che cosa la catalisi minerale non risolve | Modello e limiti | Approfondisci | 40 | 1250 | 168 | Crater Ulrin |
+| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 907 | 191 | Vena Norda |
+| 20 | Quattordici problemi su energia e catalisi | Banca di problemi | Applica | 70 | 879 | 704 | Naufragium Arver |
+
+## 84. Sorgenti idrotermali e metabolismo primordiale
+
+*Un pianeta temperato con atmosfera densa e oceani profondi attorno a una stella bianca, dove la serpentinizzazione delle peridotiti alimenta campi di camini alcalini a seicento metri di profondità, e dove la colonia misura in joule per mole l'energia che quelle acque offrirebbero a un metanogeno* Pianeta B-09, area «Chimica prebiotica». Voci: Gunnar Eliasson, geochimico, che campiona fluidi a sei bar e li riporta in superficie senza farli degassare; Rosa Iturbe, microbiologa, che cerca nei biofilm dei pori gli organismi che vivono di idrogeno; Kenji Watanabe, elettrochimico, che misura forze protonmotrici attraverso pareti di solfuri; Fiamma Da Riva, insegnante, che fa crescere giardini chimici in barattolo prima di parlare di camini.
+
+Concetti: fumarole nere; camini alcalini; serpentinizzazione; peridotite; olivina; magnetite; brucite; chemiosintesi; chemioautotrofi; donatore di elettroni; accettore di elettroni; metanogenesi; acetogenesi; energia di Gibbs in condizioni non standard; legge di Henry; soglia energetica minima; sintrofia; mondo a ferro e zolfo; cluster ferro-zolfo; teoria chemiosmotica; gradiente di protoni; forza protonmotrice; via dell'acetil-CoA; LUCA; termoforesi; abitabilità.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Fumarole nere e torri bianche | Capitolo di campo | Base | 55 | 1613 | 173 | Nova Isora |
+| 02 | Energia chimica nel buio | Capitolo di campo | Applica | 60 | 1511 | 141 | base delle stazioni |
+| 03 | Superfici, gradienti e l'antenato comune | Capitolo di campo | Approfondisci | 65 | 1743 | 198 | base delle stazioni |
+| 04 | Il giardino chimico | Esperimento sul campo | Base | 50 | 1034 | 198 | Domus vitreae Verten |
+| 05 | La composizione dei tre campi | Lettura di dati | Applica | 45 | 1303 | 186 | Obelisci Osul |
+| 06 | Batterie, dighe e muri porosi | Analogia guidata | Base | 35 | 1004 | 187 | Arcus Zavel |
+| 07 | Energia disponibile non significa vita | Errore del colono | Applica | 40 | 1151 | 169 | Excubitorium Lipa |
+| 08 | Zuppa oppure camino | Dialogo | Approfondisci | 40 | 910 | 145 | Observatorium Solmo |
+| 09 | La soglia dell'idrogeno, ricavata | Dimostrazione | Approfondisci | 50 | 637 | 150 | Crystalli Quaqua |
+| 10 | Il campo che affiora | Caso della colonia | Applica | 45 | 1260 | 147 | Scaturigo Gipe |
+| 11 | Il sommergibile e il campionatore | Biografia di uno strumento | Applica | 45 | 1158 | 162 | Bolis Nene |
+| 12 | Quanta energia in un oceano sotto il ghiaccio | Stima di Fermi | Applica | 40 | 821 | 138 | Lapis Dagi |
+| 13 | Dal 1977 a oggi | Storia di una scoperta | Base | 40 | 839 | 169 | Cippus Dasa |
+| 14 | Dal camino all'antenato comune | Ponte fra discipline | Approfondisci | 40 | 1237 | 178 | Crustae Terton |
+| 15 | Quindici immersioni in una stagione | Cronaca della colonia | Base | 40 | 1344 | 165 | Castrum primae expeditionis |
+| 16 | Le parole delle sorgenti idrotermali | Glossario ragionato | Base | 30 | 871 | 181 | Terebra Pecor |
+| 17 | Relazione del programma idrotermale | Relazione di campo | Approfondisci | 45 | 845 | 181 | Statio tempestatum Vael |
+| 18 | Che cosa l'origine idrotermale non spiega | Modello e limiti | Approfondisci | 40 | 1060 | 194 | Scalae Alqua |
+| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 917 | 173 | Vena Peton |
+| 20 | Quattordici problemi sulle sorgenti idrotermali | Banca di problemi | Applica | 70 | 766 | 588 | Naufragium Lolo |
+
+## 85. Il mondo a RNA
+
+*Una superterra fredda con atmosfera quasi assente, dove la pressione sfiora il punto triplo dell'acqua e il ghiaccio sublima e ricongela a ogni giorno, e dove la colonia sfrutta le vene di salamoia fra i cristalli come reattori naturali per la chimica dell'RNA* Pianeta B-10, area «Informazione e replicatori». Voci: Yevgenia Sorokina, biochimica, che fa evolvere molecole in provetta e conta i cicli come un allevatore conta le generazioni; Habib Rahimi, chimico dei nucleotidi, che discute ogni resa di sintesi come se fosse l'ultima; Lena Vogt, modellista, che riduce ogni esperimento a una crescita e a una soglia; Aurelio Pinto, insegnante, che simula i replicatori con gettoni di carta e un dado.
+
+Concetti: RNA; nucleotide; legame fosfodiesterico; appaiamento delle basi; forcina; ribozima; ribosoma; centro della peptidil transferasi; fossili molecolari; viroidi; copiatura su stampo; nucleotidi attivati; crescita geometrica; crescita parabolica; evoluzione in provetta; aptamero; ligasi di classe I; ribozima polimerasi; soglia d'errore; precisione di copiatura; TNA; PNA; spazio delle sequenze; mondo a RNA; compartimentazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una molecola con due mestieri | Capitolo di campo | Base | 55 | 1787 | 190 | Appulsus Verarri |
+| 02 | Copiare senza enzimi, e crescere | Capitolo di campo | Applica | 60 | 1789 | 125 | base delle stazioni |
+| 03 | Evoluzione in provetta e ribozimi polimerasi | Capitolo di campo | Approfondisci | 65 | 1697 | 136 | base delle stazioni |
+| 04 | Replicatori di carta | Esperimento sul campo | Base | 45 | 1354 | 118 | Domus vitreae Neri |
+| 05 | La copiatura nel ghiaccio | Lettura di dati | Applica | 45 | 1023 | 177 | Statio tempestatum Isver |
+| 06 | Fotocopie, telefono senza fili e stampi di gesso | Analogia guidata | Base | 35 | 1015 | 164 | Arcus Corsil |
+| 07 | Il mondo a RNA non è stato riprodotto | Errore del colono | Applica | 40 | 1206 | 151 | Excubitorium Orali |
+| 08 | RNA prima, oppure qualcos'altro | Dialogo | Approfondisci | 40 | 1138 | 163 | Observatorium Vapa |
+| 09 | La soglia d'errore, ricavata | Dimostrazione | Approfondisci | 50 | 826 | 148 | Crystalli Alton |
+| 10 | Le piane poligonali come reattore | Caso della colonia | Applica | 45 | 1184 | 160 | Polygona Alqua |
+| 11 | Il banco della selezione in vitro | Biografia di uno strumento | Applica | 45 | 1106 | 162 | Excubitorium Tenpa |
+| 12 | Quante sequenze bisogna provare | Stima di Fermi | Applica | 40 | 1040 | 162 | Lapis Zarin |
+| 13 | Dai primi ribozimi all'evoluzione senza proteine | Storia di una scoperta | Base | 35 | 1035 | 158 | Cippus Silos |
+| 14 | Dal nucleotide alla cellula | Ponte fra discipline | Base | 35 | 717 | 135 | Silva lapidea Velgi |
+| 15 | Quarta stagione sulla piana orientale | Cronaca della colonia | Base | 35 | 935 | 142 | Castrum primae expeditionis |
+| 16 | Glossario del mondo a RNA | Glossario ragionato | Base | 30 | 725 | 103 | Terebra Sasa |
+| 17 | Relazione sulla copiatura nelle vene profonde | Relazione di campo | Approfondisci | 45 | 698 | 141 | Bolis Isdu |
+| 18 | Che cosa l'ipotesi non spiega | Modello e limiti | Approfondisci | 45 | 1065 | 144 | Saxum Corvel |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 761 | 148 | Vena Peton |
+| 20 | Quattordici problemi sul mondo a RNA | Banca di problemi | Applica | 60 | 960 | 530 | Naufragium Sera |
+
+## 86. DNA, codice genetico ed espressione
+
+*Un mondo glaciale che riceve metà della luce terrestre, dove i penitenti e i seracchi tagliano strati di ghiaccio vecchi di millenni, e dove la colonia legge genomi per distinguere ciò che ha portato con sé da ciò che potrebbe essere nato qui* Pianeta B-11, area «Informazione e replicatori». Voci: Marguerite Dulac, genetista, che tratta ogni sequenza come un documento da datare; Kazimierz Wisniewski, cristallografo, che misura eliche e diffrazioni e diffida delle immagini troppo pulite; Aditi Venkataraman, bioinformatica, che allinea sequenze e discute ogni differenza di una lettera; Nereo Lualdi, insegnante, che costruisce il codice genetico con tessere di cartone e lo fa ricostruire a mano.
+
+Concetti: DNA; desossiribosio; doppia elica; appaiamento delle basi; regole di Chargaff; catene antiparallele; solco maggiore; replicazione semiconservativa; DNA polimerasi; correzione delle bozze; forcella di replicazione; trascrizione; RNA messaggero; maturazione dell'RNA; traduzione; codone; codice genetico; degenerazione del codice; RNA di trasporto; operone del lattosio; regolazione genica; tempo di risposta; varianti del codice; firma biologica; contaminazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La doppia elica e la sua copia | Capitolo di campo | Base | 50 | 1529 | 163 | Colonia Tenmar |
+| 02 | Dalla sequenza alla proteina | Capitolo di campo | Applica | 55 | 1608 | 115 | base delle stazioni |
+| 03 | Il codice genetico | Capitolo di campo | Approfondisci | 55 | 1534 | 124 | base delle stazioni |
+| 04 | Estrarre il DNA in serra | Esperimento sul campo | Base | 45 | 1033 | 157 | Domus vitreae Pamo |
+| 05 | Misurare la risposta di un gene | Lettura di dati | Applica | 45 | 978 | 118 | Statio tempestatum Marar |
+| 06 | Alfabeto, ricetta e cifrario | Analogia guidata | Base | 35 | 950 | 145 | Paenitentes Gida |
+| 07 | Il DNA non è un progetto | Errore del colono | Applica | 40 | 1052 | 156 | Excubitorium Liis |
+| 08 | Incidente congelato oppure ottimizzazione | Dialogo | Approfondisci | 40 | 1073 | 165 | Observatorium Paten |
+| 09 | Il livello di un messaggero, ricavato | Dimostrazione | Approfondisci | 50 | 911 | 123 | Crystalli Quaqua |
+| 10 | Il DNA trovato troppo in basso | Caso della colonia | Applica | 45 | 1124 | 150 | Scopuli Corbe |
+| 11 | Il banco del sequenziamento | Biografia di uno strumento | Applica | 45 | 1051 | 190 | Excubitorium Issol |
+| 12 | Quanto DNA c'è nel ghiaccio | Stima di Fermi | Applica | 40 | 1021 | 118 | Lapis Perin |
+| 13 | Dalle regole di Chargaff al codice | Storia di una scoperta | Base | 35 | 979 | 167 | Cippus Zanor |
+| 14 | Dall'RNA al DNA, e oltre | Ponte fra discipline | Base | 35 | 1008 | 115 | Spelunca Lerton |
+| 15 | Undici fronti in trentadue giorni | Cronaca della colonia | Base | 35 | 1020 | 145 | Castrum primae expeditionis |
+| 16 | Glossario dell'informazione genetica | Glossario ragionato | Base | 30 | 1027 | 138 | Terebra Mios |
+| 17 | Relazione sulla contaminazione misurata | Relazione di campo | Approfondisci | 45 | 992 | 128 | Bolis Isver |
+| 18 | Che cosa una sequenza non dice | Modello e limiti | Approfondisci | 45 | 1127 | 154 | Saxum Dabe |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 973 | 152 | Vena Lerter |
+| 20 | Quattordici problemi su DNA ed espressione | Banca di problemi | Applica | 60 | 1092 | 550 | Naufragium Solten |
+
+## 87. Mutazioni e soglia d'errore
+
+*Un pianeta senza atmosfera a un passo dall'orbita terrestre, dove la temperatura media sfiora lo zero e il suolo riceve ultravioletto e raggi cosmici senza schermo, e dove la colonia misura tassi di mutazione usando la superficie come sorgente di radiazione* Pianeta B-12, area «Informazione e replicatori». Voci: Ivana Prelec, genetista delle popolazioni, che conta mutanti e diffida di ogni frequenza senza intervallo; Abebe Tesfaye, radiobiologo, che misura dosi e le converte in rotture del doppio filamento; Siv Hovland, statistica, che riduce ogni esperimento a una distribuzione e a un parametro; Camillo Garofani, insegnante, che simula le mutazioni con un messaggio ricopiato a mano dalla classe.
+
+Concetti: mutazione; sostituzione; transizione; trasversione; mutazione sinonima; mutazione di senso alterato; mutazione nonsenso; inserzione; delezione; cornice di lettura; duplicazione genica; trasposone; depurinazione; deamminazione; dimero di timina; rottura del doppio filamento; riparazione per escissione di base; riparazione degli appaiamenti scorretti; fotoliasi; tasso di mutazione; regolarità di Drake; distribuzione di Poisson; soglia d'errore; catastrofe d'errore; mutazione vantaggiosa.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa cambia in una mutazione | Capitolo di campo | Base | 50 | 1621 | 140 | Appulsus Verrase |
+| 02 | Quanto si sbaglia, e con quale probabilità | Capitolo di campo | Applica | 55 | 1529 | 125 | base delle stazioni |
+| 03 | La soglia d'errore e la catastrofe | Capitolo di campo | Approfondisci | 55 | 1541 | 91 | base delle stazioni |
+| 04 | Il messaggio ricopiato a mano | Esperimento sul campo | Base | 45 | 963 | 150 | Domus vitreae Dumar |
+| 05 | Mutanti contro dose | Lettura di dati | Applica | 45 | 1046 | 103 | Statio tempestatum Arel |
+| 06 | Refusi, rumore e tiri al bersaglio | Analogia guidata | Base | 35 | 998 | 160 | Arcus Teral |
+| 07 | Casuali rispetto a che cosa | Errore del colono | Applica | 40 | 950 | 187 | Excubitorium Oradu |
+| 08 | Il tasso di mutazione è ottimizzato | Dialogo | Approfondisci | 40 | 1089 | 144 | Observatorium Arar |
+| 09 | La soglia e la frazione conservata, ricavate | Dimostrazione | Approfondisci | 50 | 964 | 95 | Crystalli Misa |
+| 10 | Le colture della miniera | Caso della colonia | Applica | 45 | 962 | 153 | Fodina Tensol |
+| 11 | Pozzi, dosimetri e camere di esposizione | Biografia di uno strumento | Applica | 45 | 1141 | 148 | Excubitorium Rava |
+| 12 | Quante mutazioni in una colonia | Stima di Fermi | Applica | 40 | 915 | 147 | Lapis Lervel |
+| 13 | Da Luria e Delbrück ai premi del 2015 | Storia di una scoperta | Base | 35 | 949 | 199 | Cippus Alton |
+| 14 | Dalla copia alla selezione | Ponte fra discipline | Base | 35 | 915 | 144 | Crater Saton |
+| 15 | Trenta giorni al campo di pozzi | Cronaca della colonia | Base | 35 | 1008 | 164 | Castrum primae expeditionis |
+| 16 | Glossario delle mutazioni | Glossario ragionato | Base | 30 | 1169 | 130 | Terebra Terrin |
+| 17 | Relazione sui tassi misurati nei pozzi | Relazione di campo | Approfondisci | 45 | 991 | 164 | Bolis Raten |
+| 18 | Che cosa un tasso non dice | Modello e limiti | Approfondisci | 45 | 1128 | 165 | Monolithus Tonrin |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 1062 | 139 | Vena Fengi |
+| 20 | Quattordici problemi su mutazioni e soglia | Banca di problemi | Applica | 60 | 1114 | 539 | Naufragium Verdu |
+
+## 88. Ereditarietà e selezione naturale
+
+*Una superterra fredda e quasi priva di stagioni, illuminata da una nana arancione con poco più di un terzo della luce terrestre, dove la colonia seleziona da sette generazioni le piante delle proprie serre per adattarle a una gravità di un quarto superiore* Pianeta B-13, area «Evoluzione e albero della vita». Voci: Teodora Branković, genetista vegetale, che tiene registri di incrocio da sette stagioni e diffida di ogni rapporto senza conteggio; Lars Mehlum, agronomo, che misura rese e discute ogni aumento come se fosse temporaneo; Mirka Jelínková, statistica, che chiede un test del chi quadro prima di ogni conclusione; Pancrazio Lettieri, insegnante, che fa cacciare fagioli colorati su un telo per simulare la selezione.
+
+Concetti: carattere; allele; omozigote; eterozigote; genotipo; fenotipo; dominanza; recessività; legge della segregazione; legge dell'assortimento indipendente; quadrato di Punnett; test del chi quadro; frequenza allelica; equilibrio di Hardy-Weinberg; fitness; coefficiente di selezione; selezione direzionale; selezione stabilizzante; vantaggio dell'eterozigote; polimorfismo equilibrato; deriva genetica; popolazione efficace; selezione artificiale; risposta alla selezione; ereditabilità.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le leggi di Mendel nelle serre | Capitolo di campo | Base | 50 | 1529 | 155 | Colonia Rasol |
+| 02 | Frequenze alleliche e l'equilibrio | Capitolo di campo | Applica | 55 | 1651 | 115 | base delle stazioni |
+| 03 | Fitness, selezione e diploidi | Capitolo di campo | Approfondisci | 55 | 1579 | 121 | base delle stazioni |
+| 04 | La caccia ai fagioli | Esperimento sul campo | Base | 45 | 980 | 140 | Domus vitreae Isva |
+| 05 | Sette generazioni di orzo | Lettura di dati | Applica | 45 | 967 | 101 | Statio tempestatum Solse |
+| 06 | Setaccio, mercato e scultore | Analogia guidata | Base | 35 | 987 | 162 | Paenitentes Giul |
+| 07 | La selezione non è il caso | Errore del colono | Applica | 40 | 995 | 164 | Excubitorium Toten |
+| 08 | Robustezza oppure resa | Dialogo | Approfondisci | 40 | 1100 | 181 | Observatorium Nedu |
+| 09 | La frequenza allelica, ricavata | Dimostrazione | Approfondisci | 50 | 905 | 123 | Crystalli Sada |
+| 10 | Le serre abbandonate | Caso della colonia | Applica | 45 | 1072 | 171 | Domus vitreae Isel |
+| 11 | Il registro degli incroci | Biografia di uno strumento | Applica | 45 | 1138 | 168 | Excubitorium Orato |
+| 12 | Quanto serve selezionare | Stima di Fermi | Applica | 40 | 948 | 143 | Lapis Bequa |
+| 13 | Da Mendel alla sintesi moderna | Storia di una scoperta | Base | 35 | 974 | 159 | Cippus Quacor |
+| 14 | Dalla mutazione alla specie | Ponte fra discipline | Base | 35 | 1134 | 140 | Saxum Velpe |
+| 15 | L'ottava stagione nelle serre | Cronaca della colonia | Base | 35 | 899 | 164 | Castrum primae expeditionis |
+| 16 | Glossario dell'ereditarietà e della selezione | Glossario ragionato | Base | 30 | 1048 | 170 | Terebra Tercor |
+| 17 | Relazione sulle sette generazioni di selezione | Relazione di campo | Approfondisci | 45 | 1018 | 149 | Bolis Isten |
+| 18 | Che cosa una selezione non dimostra | Modello e limiti | Approfondisci | 45 | 1170 | 179 | Monolithus Osgi |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 926 | 135 | Vena Zacor |
+| 20 | Quattordici problemi su ereditarietà e selezione | Banca di problemi | Applica | 60 | 1061 | 499 | Naufragium Raver |
+
+## 89. Deriva genetica
+
+*Una superterra calda e quasi senza aria, stretta attorno a una nana arancione con un anno di sessantasei giorni, dove il più piccolo insediamento del settore studia la deriva genetica nelle proprie colture, discese tutte da un campione di fondazione di poche decine di ceppi* Pianeta B-14, area «Evoluzione e albero della vita». Voci: Zofia Krawiec, genetista delle popolazioni, che tiene cento linee parallele e parla di varianza prima che di media; Mahmoud Chalabi, microbiologo, che coltiva ceppi in volumi da un millilitro e conta le colonie a mano; Eila Rantanen, statistica, che ricava ogni conclusione da una distribuzione invece che da un singolo valore; Ansovino Ferraguti, insegnante, che fa estrarre biglie da un'urna per mostrare come una frequenza si perda.
+
+Concetti: deriva genetica; popolazione efficace; varianza della frequenza; eterozigosi; perdita di eterozigosi; fissazione; perdita di un allele; tempo di fissazione; probabilità di fissazione; prodotto fra popolazione e coefficiente; coalescenza; antenato comune più recente; effetto del fondatore; collo di bottiglia; media armonica; teoria neutrale; orologio molecolare; tasso di sostituzione; polimorfismo; mutazione neutra; allele quasi neutro; linee parallele; urna di Wright e Fisher; divergenza; distanza genetica.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il caso in una popolazione finita | Capitolo di campo | Base | 50 | 1593 | 166 | Vicus Pato |
+| 02 | La perdita di variabilità e la fissazione | Capitolo di campo | Applica | 55 | 1704 | 109 | base delle stazioni |
+| 03 | Deriva contro selezione, e la coalescenza | Capitolo di campo | Approfondisci | 55 | 1838 | 146 | base delle stazioni |
+| 04 | L'urna di Wright e Fisher | Esperimento sul campo | Base | 45 | 993 | 172 | Domus vitreae Arel |
+| 05 | Cento linee per duecento generazioni | Lettura di dati | Applica | 45 | 889 | 121 | Statio tempestatum Sera |
+| 06 | Dune, monete e cognomi | Analogia guidata | Base | 35 | 976 | 152 | Arenae Pepe |
+| 07 | La deriva non è un'alternativa | Errore del colono | Applica | 40 | 1255 | 176 | Excubitorium Orane |
+| 08 | Quanto è neutro il polimorfismo | Dialogo | Approfondisci | 40 | 1054 | 163 | Observatorium Line |
+| 09 | Il decadimento dell'eterozigosi, ricavato | Dimostrazione | Approfondisci | 50 | 869 | 136 | Crystalli Ulsil |
+| 10 | I colli di bottiglia della miniera | Caso della colonia | Applica | 45 | 1216 | 154 | Fodina Elri |
+| 11 | Stimare la dimensione efficace | Biografia di uno strumento | Applica | 45 | 997 | 138 | Excubitorium Momo |
+| 12 | Quanta variabilità resta alla colonia | Stima di Fermi | Applica | 40 | 986 | 151 | Lapis Ulul |
+| 13 | Da Wright a Kimura | Storia di una scoperta | Base | 35 | 948 | 170 | Cippus Bebe |
+| 14 | Dalla deriva all'albero della vita | Ponte fra discipline | Base | 35 | 886 | 111 | Silva lapidea Quaos |
+| 15 | La sesta stagione del programma | Cronaca della colonia | Base | 35 | 836 | 132 | Castrum primae expeditionis |
+| 16 | Glossario della deriva genetica | Glossario ragionato | Base | 30 | 1164 | 154 | Terebra Silpe |
+| 17 | Relazione sulle duecento generazioni | Relazione di campo | Approfondisci | 45 | 875 | 146 | Bolis Mois |
+| 18 | Che cosa la deriva non lascia distinguere | Modello e limiti | Approfondisci | 45 | 965 | 172 | Monolithus Gipe |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 942 | 145 | Vena Alton |
+| 20 | Quattordici problemi sulla deriva genetica | Banca di problemi | Applica | 60 | 1084 | 548 | Naufragium Orapa |
 
 ## 101. Marte: acqua e abitabilità passata
 

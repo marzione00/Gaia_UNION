@@ -485,6 +485,24 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - Tre pianeti del lotto portano condizioni estreme dentro i conti: uno senz'aria con crateri in ombra permanente, uno con atmosfera densa e un archivio di meteoriti, uno attorno a una stella bianca con stagioni lunghe quasi due anni terrestri.
 - `tests/moduli.test.mjs` controlla i novantotto pianeti con moduli con le stesse soglie, compresa l'assenza di frasi ripetute fra pianeti diversi e delle costruzioni vietate dalla guida editoriale.
 
+## Moduli di biologia, secondo lotto (1.114.0)
+
+Il secondo lotto del programma dei moduli di biologia copre sette pianeti, dal numero 82 al numero 88, con una carta e venti moduli ciascuno: 140 moduli, 155 054 parole e 497 esercizi, pari al 15,7 per cento delle parole. Gli argomenti proseguono le unità del libro di biologia dall'energia e dagli enzimi fino alla deriva genetica, passando per il mondo a RNA, il codice genetico, le mutazioni e la selezione naturale.
+
+| Pianeta | Unità | Parole | Esercizi | Luogo caratteristico |
+|---|---|---:|---:|---|
+| 82 | Energia, enzimi e catalisi | 22 681 | 71 | barriere e quaderno delle barriere |
+| 83 | Sorgenti idrotermali e metabolismo primordiale | 22 024 | 71 | camini e registro dei camini |
+| 84 | Il mondo a RNA | 22 061 | 71 | piane poligonali e vene di salamoia |
+| 85 | DNA, codice genetico ed espressione | 22 082 | 71 | seracchi e carote di ghiaccio |
+| 86 | Mutazioni e soglia d'errore | 22 055 | 71 | campo di pozzi nella regolite |
+| 87 | Ereditarietà e selezione naturale | 22 081 | 71 | serre e registro delle generazioni |
+| 88 | Deriva genetica | 22 070 | 71 | condotto lavico e cento linee parallele |
+
+Ogni carta fissa le condizioni del pianeta e le porta dentro i conti dei moduli. La pressione di quindici millibar del pianeta 84 sta appena sopra il punto triplo dell'acqua, quindi il ghiaccio sublima e ricondensa a ogni giorno e le vene di salamoia fra i cristalli raggiungono concentrazioni di centocinquanta volte: il programma locale vi misura la copiatura dell'RNA senza enzimi. Il pianeta 85 riflette il sessantatré per cento della luce che riceve e conserva nel ghiaccio DNA per millenni, quindi il laboratorio usa il codice genetico come strumento di datazione contro la propria contaminazione. Il pianeta 86 è privo di atmosfera e riceve in superficie quattro decimi di milligray al giorno, e dieci pozzi scavati nella regolite a profondità crescenti forniscono cinque ordini di grandezza di dose senza alcuna sorgente artificiale. Il pianeta 88 ospita il più piccolo insediamento del settore, trentotto persone in un condotto lavico, e il suo programma segue cento linee parallele da cinquanta individui efficaci per duecento generazioni.
+
+Le formule dei capitoli sono ricavate nei moduli di dimostrazione e verificate sui dati dei moduli di dati e di relazione: la soglia d'errore di Eigen con la frazione funzionale all'equilibrio, il livello stazionario di un RNA messaggero con il suo tempo di risposta e la cascata fino alla proteina, la risposta alla selezione con l'ereditabilità realizzata misurata su sette generazioni, il decadimento dell'eterozigosi con la dimensione efficace stimata da tre metodi indipendenti, il criterio del prodotto fra dimensione efficace e coefficiente di selezione.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:
