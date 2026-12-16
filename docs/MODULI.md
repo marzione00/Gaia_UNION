@@ -2,13 +2,14 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 94 pianeti hanno i loro moduli: 1745 moduli di 24 tipi, 2.104.005 parole, di cui 299.988 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 95 pianeti hanno i loro moduli: 1765 moduli di 24 tipi, 2.126.148 parole, di cui 303.605 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 76. Che cos'è la vita | 20 | 18 | 6 | 22.698 | 18% | 87 | 895 |
 | 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.460 | 17% | 87 | 895 |
 | 78. Membrane e protocellule | 20 | 18 | 6 | 22.130 | 17% | 87 | 895 |
+| 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.143 | 16% | 87 | 900 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -187,6 +188,35 @@ Concetti: molecola anfifilica; testa idrofilica; coda idrofobica; effetto idrofo
 | 18 | I limiti del modello delle vescicole | Modello e limiti | Approfondisci | 45 | 956 | 174 | Crater Sasil |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 876 | 143 | Vena Safen |
 | 20 | Problemi su membrane e protocellule | Banca di problemi | Applica | 60 | 668 | 550 | Naufragium Ello |
+
+## 79. Elementi e molecole della vita nello spazio
+
+*Un pianeta gelido attorno a una nana rossa debolissima, dove il cielo è sempre scuro abbastanza da osservare e dove la colonia tiene un'antenna puntata sulle nubi molecolari, perché gli elementi e le molecole di cui è fatta la vita si contano meglio da lontano che da vicino* Pianeta B-04, area «Molecole dal cosmo». Voci: Dag Sørensen, spettroscopista, che riconosce una molecola dalle sue righe come altri riconoscono una calligrafia; Fatima Al-Rashid, chimica del mezzo interstellare, che calcola reazioni a dieci kelvin; Lorcan Byrne, ingegnere dell'antenna, per il quale ogni segnale è prima di tutto un problema di rumore; Mira Kovač, insegnante, che porta le classi alle grotte di ghiaccio e al campo di meteoriti.
+
+Concetti: elementi della vita; abbondanze cosmiche; nucleosintesi primordiale; nucleosintesi stellare; nucleosintesi esplosiva; mezzo interstellare; nube molecolare; grani di polvere; spettroscopia rotazionale; righe spettrali; transizioni molecolari; chimica a bassa temperatura; reazioni ione-molecola; energia di attivazione; ghiacci interstellari; idrocarburi policiclici aromatici; molecole prebiotiche; amminoacidi nei meteoriti; condriti carbonacee; censimento delle molecole interstellari.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Da dove vengono gli atomi | Capitolo di campo | Base | 55 | 1753 | 179 | Portus Verdumar |
+| 02 | Le abbondanze e il mezzo interstellare | Capitolo di campo | Applica | 50 | 1780 | 200 | base delle stazioni |
+| 03 | Riconoscere molecole a mille anni luce | Capitolo di campo | Approfondisci | 55 | 1594 | 157 | base delle stazioni |
+| 04 | Uno spettroscopio con un disco | Esperimento sul campo | Base | 45 | 1097 | 161 | Domus vitreae Verlo |
+| 05 | Il censimento delle molecole interstellari | Lettura di dati | Applica | 45 | 1167 | 175 | Bolis Rilo |
+| 06 | Lo spettro come impronta | Analogia guidata | Base | 40 | 1097 | 175 | Arenae Alos |
+| 07 | La glicina che non c'era | Errore del colono | Applica | 45 | 1083 | 168 | Observatorium Arse |
+| 08 | Come può esserci chimica a dieci kelvin | Dialogo | Applica | 40 | 1174 | 169 | Statio tempestatum Riten |
+| 09 | Da dove vengono le righe rotazionali | Dimostrazione | Approfondisci | 50 | 612 | 127 | Monolithus Tonler |
+| 10 | I ghiacci sui grani | Caso della colonia | Applica | 45 | 1300 | 171 | Spelunca Norler |
+| 11 | L'antenna dell'avamposto | Biografia di uno strumento | Applica | 40 | 1072 | 158 | Excubitorium Rane |
+| 12 | Quanta materia organica arriva dal cielo | Stima di Fermi | Applica | 45 | 1330 | 157 | Lapis Giter |
+| 13 | Le prime molecole viste nello spazio | Storia di una scoperta | Base | 40 | 1071 | 131 | Cippus Silbe |
+| 14 | La fabbrica degli elementi | Ponte fra discipline | Approfondisci | 50 | 991 | 191 | Crater Zarin |
+| 15 | L'antenna che ascoltava sé stessa | Cronaca della colonia | Applica | 40 | 855 | 169 | Excubitorium Tomo |
+| 16 | Glossario della chimica cosmica | Glossario ragionato | Base | 30 | 704 | 123 | Terebra Mirin |
+| 17 | L'inventario organico del sistema | Relazione di campo | Approfondisci | 50 | 1199 | 191 | Castrum primae expeditionis |
+| 18 | I limiti della spettroscopia a distanza | Modello e limiti | Approfondisci | 45 | 924 | 174 | Saxum Zape |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 736 | 158 | Vena Oston |
+| 20 | Problemi sulle molecole dello spazio | Banca di problemi | Applica | 60 | 604 | 483 | Naufragium Lopa |
 
 ## 101. Marte: acqua e abitabilità passata
 

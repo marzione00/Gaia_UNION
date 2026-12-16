@@ -2181,6 +2181,722 @@
     }
    ]
   },
+  "biology-04": {
+   "indice": 78,
+   "titolo": "Elementi e molecole della vita nello spazio",
+   "area": "Molecole dal cosmo",
+   "pianeta": "B-04",
+   "colonia": "Portus Verdumar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta gelido attorno a una nana rossa debolissima, dove il cielo è sempre scuro abbastanza da osservare e dove la colonia tiene un'antenna puntata sulle nubi molecolari, perché gli elementi e le molecole di cui è fatta la vita si contano meglio da lontano che da vicino",
+    "filo": [
+     "B-04 gira a 0,1399 unità astronomiche da una nana rossa che emette lo 0,72 per cento della luce del Sole, quindi riceve il 37 per cento della radiazione che arriva sulla Terra. L'anno dura 40 giorni terrestri e il giorno 18,0 ore. L'aria pesa 0,557 bar ed è per il 92,2 per cento anidride carbonica; la temperatura media vale −46,3 gradi. La gravità è forte, 11,97 metri al secondo quadrato, cioè 1,221 volte quella terrestre, perché il pianeta ha una massa di 1,82 volte quella della Terra.",
+     "La colonia Portus Verdumar è nata attorno a un osservatorio. Una stella fredda illumina poco e disturba poco: il cielo resta scuro, l'atmosfera è tenue e il pianeta ruota lentamente, quindi le osservazioni lunghe sono facili. L'antenna da dodici metri dell'avamposto osserva le nubi molecolari del braccio vicino da undici anni.",
+     "La domanda che il capitolo affronta nasce da lì. Le molecole di cui la vita è fatta esistono nello spazio, in nubi fredde e rarefatte dove la chimica dovrebbe essere impossibile, e arrivano sui pianeti con la polvere e i meteoriti. Capire quali esistano, come si formino e quante ne arrivino è il primo passo per capire con che cosa un pianeta comincia.",
+     "I moduli partono dagli elementi e dalla loro origine, dal Big Bang alle stelle alle esplosioni, e passano alle abbondanze cosmiche e al mezzo interstellare. Seguono la spettroscopia, che permette di riconoscere una molecola a migliaia di anni luce, la chimica a dieci kelvin, i ghiacci sui grani di polvere, le molecole complesse e quelle trovate nei meteoriti. In fondo quattordici problemi su tre livelli permettono di verificare che cosa si è capito."
+    ]
+   },
+   "parole": 22143,
+   "autovalutazione": 3617,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-04/01-elementi-origine.md",
+     "titolo": "Da dove vengono gli atomi",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1753,
+     "autovalutazione": 179,
+     "esercizi": 4,
+     "sezioni": [
+      "classi",
+      "bigbang",
+      "stelle",
+      "esplosioni",
+      "pianeta",
+      "storia",
+      "isotopi",
+      "frazionamento",
+      "bilancio",
+      "tempo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Portus Verdumar"
+     },
+     "concetti": [
+      "elementi della vita",
+      "nucleosintesi primordiale",
+      "nucleosintesi stellare",
+      "nucleosintesi esplosiva",
+      "abbondanze cosmiche"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-04/02-abbondanze-mezzo.md",
+     "titolo": "Le abbondanze e il mezzo interstellare",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1780,
+     "autovalutazione": 200,
+     "esercizi": 4,
+     "sezioni": [
+      "conto",
+      "dice",
+      "perche",
+      "dove",
+      "grani",
+      "densita",
+      "densita-misura",
+      "bilancio",
+      "ciclo",
+      "magnetico",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "abbondanze cosmiche",
+      "mezzo interstellare",
+      "nube molecolare",
+      "grani di polvere",
+      "elementi della vita"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-04/03-spettroscopia-freddo.md",
+     "titolo": "Riconoscere molecole a mille anni luce",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1594,
+     "autovalutazione": 157,
+     "esercizi": 4,
+     "sezioni": [
+      "problema",
+      "rotazione",
+      "esempio",
+      "microonde",
+      "chimica",
+      "funzionano",
+      "catena",
+      "bilancio",
+      "completo",
+      "tempo",
+      "sbaglia",
+      "verso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "spettroscopia rotazionale",
+      "righe spettrali",
+      "transizioni molecolari",
+      "chimica a bassa temperatura",
+      "reazioni ione-molecola",
+      "energia di attivazione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-04/04-esperimento-spettroscopio.md",
+     "titolo": "Uno spettroscopio con un disco",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1097,
+     "autovalutazione": 161,
+     "esercizi": 4,
+     "sezioni": [
+      "principio",
+      "materiale",
+      "costruzione",
+      "misure",
+      "mostra",
+      "nubi",
+      "controllo",
+      "stella",
+      "debole",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Domus vitreae Verlo"
+     },
+     "concetti": [
+      "righe spettrali",
+      "spettroscopia rotazionale",
+      "transizioni molecolari"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-04/05-dati-censimento.md",
+     "titolo": "Il censimento delle molecole interstellari",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1167,
+     "autovalutazione": 175,
+     "esercizi": 4,
+     "sezioni": [
+      "lista",
+      "contiene",
+      "abbondanze",
+      "dove",
+      "vicina",
+      "catalogo",
+      "avamposto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Bolis Rilo"
+     },
+     "concetti": [
+      "censimento delle molecole interstellari",
+      "molecole prebiotiche",
+      "righe spettrali",
+      "nube molecolare",
+      "idrocarburi policiclici aromatici"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-04/06-analogia-impronta.md",
+     "titolo": "Lo spettro come impronta",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1097,
+     "autovalutazione": 175,
+     "esercizi": 4,
+     "sezioni": [
+      "immagine",
+      "precisa",
+      "rompe",
+      "barcane",
+      "alternativa",
+      "esercizio-id",
+      "insegna-id",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arenae Alos"
+     },
+     "concetti": [
+      "righe spettrali",
+      "spettroscopia rotazionale",
+      "transizioni molecolari",
+      "censimento delle molecole interstellari"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-04/07-errore-glicina.md",
+     "titolo": "La glicina che non c'era",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1083,
+     "autovalutazione": 168,
+     "esercizi": 4,
+     "sezioni": [
+      "interessa",
+      "tentativi",
+      "storto",
+      "facile",
+      "conferme",
+      "lezione",
+      "bilancio",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Observatorium Arse"
+     },
+     "concetti": [
+      "righe spettrali",
+      "censimento delle molecole interstellari",
+      "molecole prebiotiche",
+      "transizioni molecolari"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-04/08-dialogo-dieci-kelvin.md",
+     "titolo": "Come può esserci chimica a dieci kelvin",
+     "tipo": "dialogo",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1174,
+     "autovalutazione": 169,
+     "esercizi": 4,
+     "sezioni": [
+      "obiezione",
+      "conto",
+      "radicali",
+      "grani",
+      "manca",
+      "selettivita",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Statio tempestatum Riten"
+     },
+     "concetti": [
+      "chimica a bassa temperatura",
+      "reazioni ione-molecola",
+      "energia di attivazione",
+      "grani di polvere",
+      "nube molecolare"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-04/09-dimostrazione-rotazione.md",
+     "titolo": "Da dove vengono le righe rotazionali",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 612,
+     "autovalutazione": 127,
+     "esercizi": 4,
+     "sezioni": [
+      "rotatore",
+      "quantizzazione",
+      "permesse",
+      "distribuzione",
+      "temperatura",
+      "nonrigido",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Monolithus Tonler"
+     },
+     "concetti": [
+      "spettroscopia rotazionale",
+      "righe spettrali",
+      "transizioni molecolari",
+      "chimica a bassa temperatura"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-04/10-caso-ghiacci.md",
+     "titolo": "I ghiacci sui grani",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1300,
+     "autovalutazione": 171,
+     "esercizi": 4,
+     "sezioni": [
+      "interessano",
+      "misurano",
+      "composizioni",
+      "grotta",
+      "ipa",
+      "fullereni",
+      "confronto",
+      "scaldando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Spelunca Norler"
+     },
+     "concetti": [
+      "ghiacci interstellari",
+      "grani di polvere",
+      "idrocarburi policiclici aromatici",
+      "chimica a bassa temperatura",
+      "nube molecolare"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-04/11-strumento-antenna.md",
+     "titolo": "L'antenna dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1072,
+     "autovalutazione": 158,
+     "esercizi": 4,
+     "sezioni": [
+      "strumento",
+      "precisione",
+      "risoluzione",
+      "rumore",
+      "posto",
+      "tace",
+      "calibrazione",
+      "atmosferica",
+      "tau",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Excubitorium Rane"
+     },
+     "concetti": [
+      "righe spettrali",
+      "spettroscopia rotazionale",
+      "nube molecolare",
+      "censimento delle molecole interstellari"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-04/12-stima-consegna.md",
+     "titolo": "Quanta materia organica arriva dal cielo",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1330,
+     "autovalutazione": 157,
+     "esercizi": 4,
+     "sezioni": [
+      "domanda",
+      "polvere",
+      "sopravvivenza",
+      "confronto",
+      "condriti",
+      "controllo",
+      "impatti",
+      "paradosso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 25,
+      "name": "Lapis Giter"
+     },
+     "concetti": [
+      "condriti carbonacee",
+      "amminoacidi nei meteoriti",
+      "molecole prebiotiche",
+      "grani di polvere",
+      "elementi della vita"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-04/13-scoperta-prime-molecole.md",
+     "titolo": "Le prime molecole viste nello spazio",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1071,
+     "autovalutazione": 131,
+     "esercizi": 3,
+     "sezioni": [
+      "prime",
+      "microonde",
+      "accelerazione",
+      "laboratorio",
+      "insegna",
+      "diffuse",
+      "difficili",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 9,
+      "name": "Cippus Silbe"
+     },
+     "concetti": [
+      "censimento delle molecole interstellari",
+      "righe spettrali",
+      "spettroscopia rotazionale",
+      "nube molecolare"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-04/14-ponte-nucleosintesi.md",
+     "titolo": "La fabbrica degli elementi",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 991,
+     "autovalutazione": 191,
+     "esercizi": 4,
+     "sezioni": [
+      "collegamento",
+      "legame",
+      "barriere",
+      "temperature",
+      "ritorno",
+      "abitabile",
+      "cratere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crater Zarin"
+     },
+     "concetti": [
+      "nucleosintesi primordiale",
+      "nucleosintesi stellare",
+      "nucleosintesi esplosiva",
+      "abbondanze cosmiche",
+      "elementi della vita"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-04/15-cronaca-antenna.md",
+     "titolo": "L'antenna che ascoltava sé stessa",
+     "tipo": "cronaca",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 855,
+     "autovalutazione": 169,
+     "esercizi": 4,
+     "sezioni": [
+      "segnale",
+      "primi",
+      "caccia",
+      "prima",
+      "fece",
+      "seguito",
+      "insegna",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Tomo"
+     },
+     "concetti": [
+      "righe spettrali",
+      "censimento delle molecole interstellari",
+      "transizioni molecolari",
+      "nube molecolare"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-04/16-glossario.md",
+     "titolo": "Glossario della chimica cosmica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 704,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "origine",
+      "mezzo",
+      "spettroscopia",
+      "chimica",
+      "distinzioni",
+      "leggere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 34,
+      "name": "Terebra Mirin"
+     },
+     "concetti": [
+      "elementi della vita",
+      "abbondanze cosmiche",
+      "nucleosintesi primordiale",
+      "nucleosintesi stellare",
+      "nucleosintesi esplosiva",
+      "mezzo interstellare",
+      "nube molecolare",
+      "grani di polvere",
+      "spettroscopia rotazionale",
+      "righe spettrali",
+      "transizioni molecolari",
+      "chimica a bassa temperatura",
+      "reazioni ione-molecola",
+      "energia di attivazione",
+      "ghiacci interstellari",
+      "idrocarburi policiclici aromatici",
+      "molecole prebiotiche",
+      "amminoacidi nei meteoriti",
+      "condriti carbonacee",
+      "censimento delle molecole interstellari"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-04/17-relazione-inventario.md",
+     "titolo": "L'inventario organico del sistema",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1199,
+     "autovalutazione": 191,
+     "esercizi": 4,
+     "sezioni": [
+      "oggetto",
+      "meteoriti",
+      "nube",
+      "comete",
+      "polvere",
+      "solare",
+      "raccomanda",
+      "bilancio",
+      "utilizzabile",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "condriti carbonacee",
+      "amminoacidi nei meteoriti",
+      "molecole prebiotiche",
+      "ghiacci interstellari",
+      "censimento delle molecole interstellari"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-04/18-limiti-spettroscopia.md",
+     "titolo": "I limiti della spettroscopia a distanza",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 924,
+     "autovalutazione": 174,
+     "esercizi": 4,
+     "sezioni": [
+      "bene",
+      "simmetriche",
+      "dipolo",
+      "solida",
+      "angolare",
+      "conversione",
+      "resta",
+      "masso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Saxum Zape"
+     },
+     "concetti": [
+      "righe spettrali",
+      "spettroscopia rotazionale",
+      "censimento delle molecole interstellari",
+      "transizioni molecolari",
+      "nube molecolare"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-04/19-sintesi.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 736,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "seconda",
+      "terza",
+      "quarta",
+      "quinta",
+      "legano",
+      "luoghi",
+      "avanti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Vena Oston"
+     },
+     "concetti": [
+      "elementi della vita",
+      "abbondanze cosmiche",
+      "nucleosintesi stellare",
+      "mezzo interstellare",
+      "nube molecolare",
+      "grani di polvere",
+      "spettroscopia rotazionale",
+      "chimica a bassa temperatura",
+      "ghiacci interstellari",
+      "molecole prebiotiche",
+      "condriti carbonacee",
+      "censimento delle molecole interstellari"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-04/20-problemi.md",
+     "titolo": "Problemi sulle molecole dello spazio",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 604,
+     "autovalutazione": 483,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "presentazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Naufragium Lopa"
+     },
+     "concetti": [
+      "abbondanze cosmiche",
+      "spettroscopia rotazionale",
+      "righe spettrali",
+      "transizioni molecolari",
+      "chimica a bassa temperatura",
+      "reazioni ione-molecola",
+      "nube molecolare",
+      "grani di polvere",
+      "condriti carbonacee",
+      "censimento delle molecole interstellari"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
