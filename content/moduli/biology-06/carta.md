@@ -1,0 +1,15 @@
+---
+angolo: Un pianeta senza atmosfera attorno a una nana rossa, dove il ghiaccio resta immobile per milioni di anni e la luce stellare arriva al suolo senza filtri, e dove la colonia misura la polarizzazione circolare del campo stellare per capire da dove venga la preferenza della vita per una sola forma delle molecole
+voci: Ingrid Halvorsen, cristallografa, che cerca nelle facce dei minerali la memoria di una scelta; Tomás Ferreira, polarimetrista, che misura angoli di rotazione con la pazienza di chi conta decimi di grado; Nadia Haddad, biochimica, che studia come un vantaggio minuscolo diventi totale; Emmerich Zoll, insegnante, che fa costruire modelli tetraedrici di carta prima di parlare di enantiomeri
+concetti: chiralità; centro stereogenico; enantiomeri; notazione D e L; notazione R e S; proprietà degli enantiomeri; luce polarizzata; attività ottica; polarimetro; rotazione specifica; miscela racemica; eccesso enantiomerico; omochiralità; inibizione incrociata degli enantiomeri; vita speculare; luce polarizzata circolarmente; superfici chirali dei minerali; forza nucleare debole; alfa-metil amminoacidi; isovalina; racemizzazione; autocatalisi; modello di Frank; reazione di Soai
+c-gr: g/9.81
+c-fluxp: 100*flux
+c-Lstarp: 100*Lstar
+---
+{{pianeta}} è un mondo senza aria. La pressione alla superficie è nulla, la temperatura media vale {{Tc|1}} gradi, e il terreno riceve la luce della nana rossa {{stella}} senza che nulla la filtri o la diffonda. Il pianeta gira a {{a|4}} unità astronomiche dalla stella, riceve il {{fluxp|1}} per cento della luce che arriva sulla Terra, e compie un anno in {{year|1}} giorni terrestri. Il giorno dura {{dayH|1}} ore e la gravità vale {{g|2}} metri al secondo quadrato, cioè {{gr|3}} volte quella terrestre.
+
+L'assenza di atmosfera ha reso {{colonia}} un luogo adatto a una misura difficile. La luce di una stella diffusa dai grani di polvere di una nube può essere polarizzata circolarmente, cioè chirale, e una luce chirale distrugge una forma di una molecola un poco più in fretta della sua immagine speculare. Misurare quella polarizzazione richiede un cielo senza aria, perché l'atmosfera di un pianeta la altera prima che arrivi al rivelatore.
+
+La colonia ha quindi due attività legate. L'osservatorio misura la polarizzazione circolare della luce stellare in trentadue direzioni del cielo; il laboratorio misura l'eccesso enantiomerico degli amminoacidi estratti dai ghiacci raccolti nei crateri in ombra permanente, dove nessuna luce arriva da un miliardo di anni.
+
+I moduli cominciano dalla geometria delle molecole chirali e dalle notazioni che le distinguono, passano all'attività ottica, alla rotazione specifica e all'eccesso enantiomerico, poi all'omochiralità della vita e all'inibizione incrociata. Seguono le quattro ipotesi sull'origine della prima asimmetria, gli eccessi misurati nei meteoriti e i modelli di amplificazione. Alla fine, quattordici problemi su tre livelli mettono alla prova quello che il percorso ha costruito.

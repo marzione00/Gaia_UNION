@@ -476,6 +476,15 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - I calcoli delle intestazioni usano le variabili della carta, definiti modulo per modulo; oltre ai segnaposti abituali compaiono le pressioni parziali ricavate da `pBar` e `co2`, usate nei bilanci di equilibrio e nei conti di solubilità. I luoghi rari sono descritti come li disegna `src/worlds/wonders.js`: le stromatoliti sono crostoni a cupola stratificati, il travertino scende a terrazze d'acqua, le barcane sono dune a mezzaluna con i corni sottovento e l'arco è una volta di roccia scavata dal vento.
 - `tests/moduli.test.mjs` controlla i novantuno pianeti con moduli con le stesse soglie, compresa l'assenza di frasi ripetute fra pianeti diversi e delle costruzioni vietate dalla guida editoriale.
 
+## Moduli di biologia, primo lotto (1.113.0)
+
+- Sette pianeti, dal 75 all'81, hanno carta e venti moduli ciascuno: «Che cos'è la vita», «Cellule, scala e superficie», «Membrane e protocellule», «Elementi e molecole della vita nello spazio», «Meteoriti, comete e campioni di asteroidi», «Chiralità e omochiralità», «Miller-Urey e la sintesi prebiotica». In tutto 140 moduli, 158 396 parole e 577 esercizi, pari al 16,8 per cento delle parole.
+- La struttura segue la guida editoriale: tre capitoli di apertura sui tre livelli, poi esperimento, dati, analogia, errore, dialogo, dimostrazione, caso, strumento, stima, scoperta, ponte, cronaca, glossario, relazione, limiti, sintesi e una raccolta finale di quattordici problemi.
+- Le fonti citano i capitoli del libro di biologia con i titoli delle sezioni usate, gli articoli originali di Miller, Oró, Cronin e Pizzarello, Glavin e Dworkin, Larralde, Powner, Gerland e Sutherland, Joyce, Frank e Soai, e i manuali di chimica fisica e di analisi quantitativa per le parti strumentali.
+- I calcoli delle intestazioni usano le variabili della carta: oltre ai segnaposti abituali compaiono le percentuali ricavate da `co2`, `flux` e `Lstar`, usate nei bilanci di flusso stellare e nelle rese delle sintesi, e la pressione in bar per le temperature di ebollizione.
+- Tre pianeti del lotto portano condizioni estreme dentro i conti: uno senz'aria con crateri in ombra permanente, uno con atmosfera densa e un archivio di meteoriti, uno attorno a una stella bianca con stagioni lunghe quasi due anni terrestri.
+- `tests/moduli.test.mjs` controlla i novantotto pianeti con moduli con le stesse soglie, compresa l'assenza di frasi ripetute fra pianeti diversi e delle costruzioni vietate dalla guida editoriale.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:

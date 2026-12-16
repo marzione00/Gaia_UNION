@@ -2,10 +2,17 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 91 pianeti hanno i loro moduli: 1685 moduli di 24 tipi, 2.036.717 parole, di cui 288.453 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 98 pianeti hanno i loro moduli: 1825 moduli di 24 tipi, 2.195.113 parole, di cui 315.105 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| 76. Che cos'è la vita | 20 | 18 | 6 | 22.698 | 18% | 87 | 895 |
+| 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.460 | 17% | 87 | 895 |
+| 78. Membrane e protocellule | 20 | 18 | 6 | 22.130 | 17% | 87 | 895 |
+| 79. Elementi e molecole della vita nello spazio | 20 | 18 | 6 | 22.143 | 16% | 87 | 900 |
+| 80. Meteoriti, comete e campioni di asteroidi | 20 | 18 | 6 | 22.284 | 16% | 87 | 900 |
+| 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.524 | 17% | 71 | 895 |
+| 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.157 | 16% | 71 | 900 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -97,6 +104,209 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.107 | 15% | 68 | 745 |
 | 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.125 | 13% | 72 | 745 |
 | 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.144 | 15% | 68 | 710 |
+
+## 76. Che cos'è la vita
+
+*Un pianeta freddo con un velo d'aria quasi tutta anidride carbonica, dove l'acqua liquida esiste soltanto dentro gli impianti della colonia, e dove la domanda «che cos'è la vita» smette di essere filosofica e diventa un criterio operativo per decidere che cosa un campione contiene* Pianeta B-01, area «La vita e la cellula». Voci: Hanna Virtanen, astrobiologa della colonia, che pretende criteri verificabili prima delle conclusioni; Elias Moreau, chimico dei solventi, che studia che cosa può fare le veci dell'acqua; Priya Raghavan, ingegnera delle serre, che misura l'acqua disponibile invece dell'acqua presente; Oskar Lindgren, insegnante, che porta le classi ai campi di penitenti e ai crateri.
+
+Concetti: proprietà dei viventi; metabolismo; omeostasi; riproduzione; evoluzione per selezione naturale; definizione operativa della NASA; casi limite; virus; elementi della vita; carbonio; silicio; acqua come solvente; legame a idrogeno; densità del ghiaccio; solventi alternativi; diagramma di fase; punto triplo; pressione di vapore; relazione di Clausius-Clapeyron; sublimazione; attività dell'acqua; acqua liquida in profondità; ambiente abitabile; ambiente abitato; fonti di energia per la vita.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le proprietà dei viventi | Capitolo di campo | Base | 50 | 1749 | 213 | Colonia Motova |
+| 02 | Definizioni a confronto | Capitolo di campo | Applica | 50 | 1625 | 180 | base delle stazioni |
+| 03 | Il carbonio, l'acqua e le alternative | Capitolo di campo | Approfondisci | 55 | 2036 | 208 | base delle stazioni |
+| 04 | L'acqua che bolle fredda | Esperimento sul campo | Base | 45 | 961 | 217 | Domus vitreae Cali |
+| 05 | Dove l'acqua potrebbe essere liquida | Lettura di dati | Applica | 45 | 886 | 153 | Bolis Arto |
+| 06 | Il cristallo e la cellula | Analogia guidata | Base | 40 | 1012 | 183 | Crystalli Terza |
+| 07 | Abitabile scambiato per abitato | Errore del colono | Applica | 45 | 933 | 200 | Castrum primae expeditionis |
+| 08 | Un virus è vivo? | Dialogo | Applica | 40 | 996 | 217 | Observatorium Tomo |
+| 09 | Da dove viene la relazione di Clausius-Clapeyron | Dimostrazione | Approfondisci | 50 | 1298 | 169 | Paenitentes Corpe |
+| 10 | Il ghiaccio che spariva senza bagnare | Caso della colonia | Applica | 45 | 1000 | 164 | Scopuli Tonter |
+| 11 | La misura dell'attività dell'acqua | Biografia di uno strumento | Applica | 40 | 1008 | 210 | Statio tempestatum Nemo |
+| 12 | Quanta acqua c'è là sotto | Stima di Fermi | Applica | 45 | 1366 | 169 | Fodina Padu |
+| 13 | Tre secoli di definizioni | Storia di una scoperta | Base | 40 | 797 | 140 | Cippus Beton |
+| 14 | La vita e il secondo principio | Ponte fra discipline | Approfondisci | 50 | 1026 | 194 | Crater Velrin |
+| 15 | Le serre che nessuno aveva smontato | Cronaca della colonia | Applica | 40 | 925 | 180 | Domus vitreae Solri |
+| 16 | Glossario di che cos'è la vita | Glossario ragionato | Base | 30 | 1061 | 127 | Terebra Giqua |
+| 17 | L'ambiente profondo è abitabile? | Relazione di campo | Approfondisci | 50 | 1359 | 196 | Excubitorium Neri |
+| 18 | I limiti del criterio | Modello e limiti | Approfondisci | 45 | 1043 | 174 | Saxum Cormi |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 847 | 152 | Vena Quabe |
+| 20 | Problemi su che cos'è la vita | Banca di problemi | Applica | 60 | 770 | 620 | Naufragium Orapa |
+
+## 77. Cellule, scala e superficie
+
+*Un pianeta caldo e luminoso, con una gravità di un sesto maggiore di quella terrestre e un'aria sottile, dove la colonia coltiva microrganismi per vivere e misura ogni giorno quanto una cellula possa essere grande prima che il rifornimento interno smetta di bastare* Pianeta B-02, area «La vita e la cellula». Voci: Teodora Marchetti, microbiologa dei fotobioreattori, che conta cellule da undici anni; Yusuf Demir, fisico dei trasporti, che tratta un organismo come un problema di diffusione; Saoirse Doyle, ingegnera delle colture, che progetta vasche e filtri; Nikolai Arvidsson, insegnante, che porta le classi ai camini e al giacimento di stromatoliti fossili.
+
+Concetti: teoria cellulare; membrana plasmatica; citoplasma; materiale genetico; ribosomi; procarioti; eucarioti; compartimentazione; ordini di grandezza; rapporto fra superficie e volume; diffusione; legge di Fick; raggio critico di Krogh; limite di dimensione; cellule giganti; dimensione minima di una cellula; microscopia ottica; microscopia elettronica; potere risolutivo; forme che aumentano la superficie.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La teoria cellulare | Capitolo di campo | Base | 50 | 1905 | 171 | Appulsus Elelora |
+| 02 | Procarioti, eucarioti e la scala delle grandezze | Capitolo di campo | Applica | 50 | 1988 | 174 | base delle stazioni |
+| 03 | Superficie, volume e diffusione | Capitolo di campo | Approfondisci | 55 | 1944 | 159 | base delle stazioni |
+| 04 | I cubi di gelatina | Esperimento sul campo | Base | 45 | 1198 | 177 | Domus vitreae Radu |
+| 05 | Le dimensioni misurate | Lettura di dati | Applica | 45 | 867 | 208 | Bolis Oraora |
+| 06 | Il magazzino e le sue banchine | Analogia guidata | Base | 40 | 946 | 214 | Arcus Alsil |
+| 07 | Le cellule troppo piccole | Errore del colono | Applica | 45 | 960 | 184 | Silva lapidea Coros |
+| 08 | Perché non esistono cellule grandi come una mela | Dialogo | Applica | 40 | 863 | 159 | Observatorium Elsol |
+| 09 | Il raggio critico di Krogh | Dimostrazione | Approfondisci | 50 | 967 | 156 | Obelisci Norvel |
+| 10 | Le cellule che superano il limite | Caso della colonia | Applica | 45 | 978 | 174 | Fodina Rael |
+| 11 | Il microscopio e i suoi limiti | Biografia di uno strumento | Applica | 40 | 1146 | 169 | Statio tempestatum Mone |
+| 12 | Quante cellule | Stima di Fermi | Applica | 45 | 1157 | 181 | Excubitorium Tensol |
+| 13 | Dalla Micrographia a Virchow | Storia di una scoperta | Base | 40 | 1130 | 114 | Cippus Norda |
+| 14 | La stessa geometria negli scambiatori | Ponte fra discipline | Approfondisci | 50 | 1048 | 195 | Monolithus Terqua |
+| 15 | Il filtro che lasciava passare | Cronaca della colonia | Applica | 40 | 1143 | 199 | Excubitorium Limar |
+| 16 | Glossario della scala cellulare | Glossario ragionato | Base | 30 | 920 | 98 | Terebra Lerfen |
+| 17 | Quanto piccola può essere una cellula | Relazione di campo | Approfondisci | 50 | 836 | 155 | Crystalli Lerqua |
+| 18 | I limiti del modello geometrico | Modello e limiti | Approfondisci | 45 | 1059 | 181 | Saxum Alal |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 732 | 157 | Vena Velter |
+| 20 | Problemi su scala e superficie | Banca di problemi | Applica | 60 | 673 | 555 | Naufragium Verne |
+
+## 78. Membrane e protocellule
+
+*Un pianeta caldo e luminoso, con sorgenti termali che depositano terrazze di travertino, dove la colonia vive di membrane artificiali e dove le pozze calde producono spontaneamente vescicole che somigliano a cellule senza esserlo* Pianeta B-03, area «La vita e la cellula». Voci: Marisol Ocampo, chimica delle membrane, che studia che cosa si aggreghi da solo e che cosa richieda un costruttore; Anselm Weiss, geochimico, che campiona le sorgenti da nove anni; Jun-ho Pak, ingegnere degli impianti a membrana, per il quale una perdita è un problema di pressione osmotica; Eleonora Vasari, insegnante, che porta le classi alle terrazze e alla colata di lava.
+
+Concetti: molecola anfifilica; testa idrofilica; coda idrofobica; effetto idrofobico; doppio strato; micella; vescicola; liposoma; concentrazione micellare critica; acidi grassi; fosfolipidi; permeabilità della membrana; osmosi; pressione osmotica; gradiente di concentrazione; equazione di Nernst; protocellula; crescita e divisione delle vescicole; meteorite di Murchison; ambienti per l'origine delle membrane.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Molecole con due facce | Capitolo di campo | Base | 50 | 1771 | 182 | Portus Cacali |
+| 02 | Che cosa passa e che cosa resta | Capitolo di campo | Applica | 50 | 1741 | 179 | base delle stazioni |
+| 03 | La soglia, la crescita e la divisione | Capitolo di campo | Approfondisci | 55 | 1788 | 185 | base delle stazioni |
+| 04 | Fare vescicole in dieci minuti | Esperimento sul campo | Base | 45 | 1203 | 197 | Domus vitreae Vadu |
+| 05 | Le misure di permeabilità | Lettura di dati | Applica | 45 | 1126 | 171 | Bolis Verver |
+| 06 | La bolla di sapone e la vescicola | Analogia guidata | Base | 40 | 989 | 174 | Arcus Termi |
+| 07 | Le microsfere del travertino | Errore del colono | Applica | 45 | 791 | 172 | Scalae Dape |
+| 08 | Quando una vescicola diventa una protocellula | Dialogo | Applica | 40 | 1222 | 200 | Observatorium Tenpa |
+| 09 | Da dove vengono l'osmosi e il potenziale di membrana | Dimostrazione | Approfondisci | 50 | 1014 | 142 | Crystalli Begi |
+| 10 | I cicli della sorgente | Caso della colonia | Applica | 45 | 1270 | 170 | Scaturigo Quabe |
+| 11 | Misurare vescicole che non si vedono | Biografia di uno strumento | Applica | 40 | 1119 | 144 | Statio tempestatum Seis |
+| 12 | Quante vescicole, e quanto durano | Stima di Fermi | Applica | 45 | 767 | 129 | Lacus ignis Ulal |
+| 13 | Bangham, Deamer e la meteorite | Storia di una scoperta | Base | 40 | 1155 | 134 | Cippus Silmi |
+| 14 | Le membrane dell'impianto | Ponte fra discipline | Approfondisci | 50 | 895 | 162 | Excubitorium Arver |
+| 15 | La membrana che cedette di notte | Cronaca della colonia | Applica | 40 | 842 | 159 | Excubitorium Raora |
+| 16 | Glossario delle membrane | Glossario ragionato | Base | 30 | 969 | 137 | Terebra Norgi |
+| 17 | Il campo termale favorisce le protocellule? | Relazione di campo | Approfondisci | 50 | 968 | 185 | Castrum primae expeditionis |
+| 18 | I limiti del modello delle vescicole | Modello e limiti | Approfondisci | 45 | 956 | 174 | Crater Sasil |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 876 | 143 | Vena Safen |
+| 20 | Problemi su membrane e protocellule | Banca di problemi | Applica | 60 | 668 | 550 | Naufragium Ello |
+
+## 79. Elementi e molecole della vita nello spazio
+
+*Un pianeta gelido attorno a una nana rossa debolissima, dove il cielo è sempre scuro abbastanza da osservare e dove la colonia tiene un'antenna puntata sulle nubi molecolari, perché gli elementi e le molecole di cui è fatta la vita si contano meglio da lontano che da vicino* Pianeta B-04, area «Molecole dal cosmo». Voci: Dag Sørensen, spettroscopista, che riconosce una molecola dalle sue righe come altri riconoscono una calligrafia; Fatima Al-Rashid, chimica del mezzo interstellare, che calcola reazioni a dieci kelvin; Lorcan Byrne, ingegnere dell'antenna, per il quale ogni segnale è prima di tutto un problema di rumore; Mira Kovač, insegnante, che porta le classi alle grotte di ghiaccio e al campo di meteoriti.
+
+Concetti: elementi della vita; abbondanze cosmiche; nucleosintesi primordiale; nucleosintesi stellare; nucleosintesi esplosiva; mezzo interstellare; nube molecolare; grani di polvere; spettroscopia rotazionale; righe spettrali; transizioni molecolari; chimica a bassa temperatura; reazioni ione-molecola; energia di attivazione; ghiacci interstellari; idrocarburi policiclici aromatici; molecole prebiotiche; amminoacidi nei meteoriti; condriti carbonacee; censimento delle molecole interstellari.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Da dove vengono gli atomi | Capitolo di campo | Base | 55 | 1753 | 179 | Portus Verdumar |
+| 02 | Le abbondanze e il mezzo interstellare | Capitolo di campo | Applica | 50 | 1780 | 200 | base delle stazioni |
+| 03 | Riconoscere molecole a mille anni luce | Capitolo di campo | Approfondisci | 55 | 1594 | 157 | base delle stazioni |
+| 04 | Uno spettroscopio con un disco | Esperimento sul campo | Base | 45 | 1097 | 161 | Domus vitreae Verlo |
+| 05 | Il censimento delle molecole interstellari | Lettura di dati | Applica | 45 | 1167 | 175 | Bolis Rilo |
+| 06 | Lo spettro come impronta | Analogia guidata | Base | 40 | 1097 | 175 | Arenae Alos |
+| 07 | La glicina che non c'era | Errore del colono | Applica | 45 | 1083 | 168 | Observatorium Arse |
+| 08 | Come può esserci chimica a dieci kelvin | Dialogo | Applica | 40 | 1174 | 169 | Statio tempestatum Riten |
+| 09 | Da dove vengono le righe rotazionali | Dimostrazione | Approfondisci | 50 | 612 | 127 | Monolithus Tonler |
+| 10 | I ghiacci sui grani | Caso della colonia | Applica | 45 | 1300 | 171 | Spelunca Norler |
+| 11 | L'antenna dell'avamposto | Biografia di uno strumento | Applica | 40 | 1072 | 158 | Excubitorium Rane |
+| 12 | Quanta materia organica arriva dal cielo | Stima di Fermi | Applica | 45 | 1330 | 157 | Lapis Giter |
+| 13 | Le prime molecole viste nello spazio | Storia di una scoperta | Base | 40 | 1071 | 131 | Cippus Silbe |
+| 14 | La fabbrica degli elementi | Ponte fra discipline | Approfondisci | 50 | 991 | 191 | Crater Zarin |
+| 15 | L'antenna che ascoltava sé stessa | Cronaca della colonia | Applica | 40 | 855 | 169 | Excubitorium Tomo |
+| 16 | Glossario della chimica cosmica | Glossario ragionato | Base | 30 | 704 | 123 | Terebra Mirin |
+| 17 | L'inventario organico del sistema | Relazione di campo | Approfondisci | 50 | 1199 | 191 | Castrum primae expeditionis |
+| 18 | I limiti della spettroscopia a distanza | Modello e limiti | Approfondisci | 45 | 924 | 174 | Saxum Zape |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 736 | 158 | Vena Oston |
+| 20 | Problemi sulle molecole dello spazio | Banca di problemi | Applica | 60 | 604 | 483 | Naufragium Lopa |
+
+## 80. Meteoriti, comete e campioni di asteroidi
+
+*Un pianeta temperato con un'atmosfera densa attorno a una nana rossa, dove i corpi che cadono dal cielo frenano abbastanza da arrivare interi, e dove la colonia ha costruito un archivio di meteoriti che racconta la storia del sistema meglio di qualunque roccia locale* Pianeta B-05, area «Molecole dal cosmo». Voci: Solveig Aamodt, cosmochimica, che misura isotopi per sapere dove e quando una roccia si è formata; Bruno Esposito, geologo dei crateri, che legge le superfici come calendari; Yewande Adeyemi, chimica analitica, che difende i campioni dalla contaminazione più di quanto li analizzi; Casimir Nowak, insegnante, che porta le classi ai camini di pietra e al giacimento di fossili.
+
+Concetti: disco protoplanetario; condrule; accrezione; differenziazione; classificazione dei meteoriti; condriti ordinarie; condriti carbonacee; acondriti; meteoriti ferrose; meteorite di Murchison; amminoacidi nei meteoriti; contaminazione dei campioni; comete; nucleo cometario; missioni di ritorno di campioni; rapporto fra deuterio e idrogeno; origine dell'acqua; datazione radiometrica; micrometeoriti; apporto di materia organica.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Come nasce un sistema, e che cosa ne resta | Capitolo di campo | Base | 55 | 1609 | 183 | Portus Molo |
+| 02 | Le condriti carbonacee | Capitolo di campo | Applica | 50 | 1543 | 169 | base delle stazioni |
+| 03 | Comete, campioni riportati e l'acqua | Capitolo di campo | Approfondisci | 55 | 1674 | 209 | base delle stazioni |
+| 04 | Cercare micrometeoriti | Esperimento sul campo | Base | 45 | 829 | 178 | Domus vitreae Mois |
+| 05 | L'inventario delle cadute | Lettura di dati | Applica | 45 | 1067 | 169 | Bolis Duora |
+| 06 | I meteoriti come archivio | Analogia guidata | Base | 40 | 1187 | 189 | Arcus Dasil |
+| 07 | Gli amminoacidi che venivano dalle mani | Errore del colono | Applica | 45 | 1278 | 174 | Excubitorium Marra |
+| 08 | Cometa, asteroide, meteorite, meteora | Dialogo | Applica | 40 | 1073 | 166 | Statio tempestatum Lilo |
+| 09 | Perché il deuterio si concentra nel freddo | Dimostrazione | Approfondisci | 50 | 1132 | 184 | Scaturigo Beda |
+| 10 | Il masso di settecento chili | Caso della colonia | Applica | 45 | 1244 | 159 | Saxum Silvel |
+| 11 | Lo spettrometro di massa | Biografia di uno strumento | Applica | 40 | 1105 | 149 | Excubitorium Moten |
+| 12 | Quanto cade ogni anno | Stima di Fermi | Applica | 45 | 1097 | 144 | Lapis Besa |
+| 13 | Da Chladni a Rosetta | Storia di una scoperta | Base | 40 | 760 | 127 | Cippus Begi |
+| 14 | Gli orologi delle rocce | Ponte fra discipline | Approfondisci | 50 | 929 | 195 | Silva lapidea Zabe |
+| 15 | La caduta del dodicesimo anno | Cronaca della colonia | Applica | 40 | 903 | 185 | Castrum primae expeditionis |
+| 16 | Glossario dei corpi minori | Glossario ragionato | Base | 30 | 1069 | 131 | Terebra Beda |
+| 17 | Da dove viene l'acqua di questo pianeta | Relazione di campo | Approfondisci | 50 | 1214 | 161 | Scalae Ulda |
+| 18 | I limiti di un archivio di pietre | Modello e limiti | Approfondisci | 45 | 1260 | 173 | Monolithus Rinsil |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 753 | 165 | Vena Befen |
+| 20 | Problemi su meteoriti e comete | Banca di problemi | Applica | 60 | 558 | 435 | Naufragium Paora |
+
+## 81. Chiralità e omochiralità
+
+*Un pianeta senza atmosfera attorno a una nana rossa, dove il ghiaccio resta immobile per milioni di anni e la luce stellare arriva al suolo senza filtri, e dove la colonia misura la polarizzazione circolare del campo stellare per capire da dove venga la preferenza della vita per una sola forma delle molecole* Pianeta B-06, area «Molecole dal cosmo». Voci: Ingrid Halvorsen, cristallografa, che cerca nelle facce dei minerali la memoria di una scelta; Tomás Ferreira, polarimetrista, che misura angoli di rotazione con la pazienza di chi conta decimi di grado; Nadia Haddad, biochimica, che studia come un vantaggio minuscolo diventi totale; Emmerich Zoll, insegnante, che fa costruire modelli tetraedrici di carta prima di parlare di enantiomeri.
+
+Concetti: chiralità; centro stereogenico; enantiomeri; notazione D e L; notazione R e S; proprietà degli enantiomeri; luce polarizzata; attività ottica; polarimetro; rotazione specifica; miscela racemica; eccesso enantiomerico; omochiralità; inibizione incrociata degli enantiomeri; vita speculare; luce polarizzata circolarmente; superfici chirali dei minerali; forza nucleare debole; alfa-metil amminoacidi; isovalina; racemizzazione; autocatalisi; modello di Frank; reazione di Soai.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Mani, specchi e molecole | Capitolo di campo | Base | 55 | 2041 | 270 | Colonia Vapais |
+| 02 | Attività ottica ed eccesso enantiomerico | Capitolo di campo | Applica | 55 | 1726 | 175 | base delle stazioni |
+| 03 | Omochiralità, origine e amplificazione | Capitolo di campo | Approfondisci | 60 | 2227 | 212 | base delle stazioni |
+| 04 | Costruire e tarare un polarimetro | Esperimento sul campo | Applica | 50 | 1353 | 189 | Domus vitreae Pali |
+| 05 | La polarizzazione circolare del cielo | Lettura di dati | Applica | 45 | 1293 | 192 | Observatorium Vermo |
+| 06 | Guanti, viti e scale a chiocciola | Analogia guidata | Base | 35 | 943 | 191 | Arcus Ternor |
+| 07 | Quando l'eccesso svanisce | Errore del colono | Applica | 40 | 1429 | 200 | Excubitorium Armo |
+| 08 | Il caso oppure la luce | Dialogo | Approfondisci | 40 | 981 | 181 | Statio tempestatum Mosol |
+| 09 | Come un vantaggio dello 0,1 per cento diventa totale | Dimostrazione | Approfondisci | 50 | 1359 | 194 | Crystalli Rinul |
+| 10 | L'isovalina di Murchison | Caso della colonia | Applica | 45 | 1474 | 207 | Saxum Velvel |
+| 11 | La colonna che separa le due mani | Biografia di uno strumento | Applica | 45 | 878 | 153 | Excubitorium Camar |
+| 12 | Quanto eccesso dà il puro caso | Stima di Fermi | Applica | 40 | 817 | 130 | Lapis Osza |
+| 13 | Da Pasteur a Soai | Storia di una scoperta | Base | 40 | 885 | 217 | Cippus Besa |
+| 14 | Dal guanto alla replicazione | Ponte fra discipline | Approfondisci | 40 | 960 | 173 | Monolithus Ulfen |
+| 15 | Nove giorni nei crateri in ombra | Cronaca della colonia | Base | 40 | 1058 | 193 | Castrum primae expeditionis |
+| 16 | Le parole della chiralità | Glossario ragionato | Base | 30 | 1011 | 177 | Terebra Mial |
+| 17 | Relazione sugli eccessi misurati in sette anni | Relazione di campo | Approfondisci | 45 | 1372 | 219 | Bolis Vali |
+| 18 | Quando un eccesso non è una biofirma | Modello e limiti | Approfondisci | 40 | 1069 | 205 | Crater Tonfen |
+| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 913 | 192 | Vena Zanor |
+| 20 | Quattordici problemi sulla chiralità | Banca di problemi | Applica | 70 | 735 | 530 | Naufragium Verel |
+
+## 82. Miller-Urey e la sintesi prebiotica
+
+*Un pianeta freddo e inclinato attorno a una stella bianca, dove l'anno dura quasi otto anni terrestri e le stagioni riempiono e asciugano le pozze per decenni di fila, e dove la colonia studia la chimica prebiotica nel laboratorio naturale che quei cicli costituiscono* Pianeta B-07, area «Chimica prebiotica». Voci: Ottavia Ranieri, chimica prebiotica, che ripete l'esperimento di Miller con atmosfere diverse; Lars Ekwall, geochimico, che misura il borato dei depositi aridi e discute la plausibilità degli ambienti; Amara Nwosu, fotochimica, che lavora con la luce ultravioletta della stella invece delle scariche; Vittorio Salas, insegnante, che fa simulare l'accumulo con un vassoio di dadi.
+
+Concetti: ipotesi di Oparin e Haldane; esperimento di Miller; atmosfera riducente; atmosfera neutra; acido cianidrico; sintesi di Strecker; amminonitrile; aldeidi; adenina da acido cianidrico; formammide; reazione del formosio; glicolaldeide; ribosio; borato; nucleotidi; chimica cianosolfidica; cicli di bagnato e asciutto; valore stazionario; decomposizione del primo ordine; tempo di dimezzamento; legge di Arrhenius; ambienti che concentrano; termoforesi; montmorillonite.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La zuppa e la scintilla | Capitolo di campo | Base | 55 | 1622 | 172 | Nova Oraveris |
+| 02 | Quale atmosfera, e che cosa ne esce | Capitolo di campo | Applica | 60 | 1579 | 167 | base delle stazioni |
+| 03 | Nucleotidi, reti di reazioni e accumulo | Capitolo di campo | Approfondisci | 65 | 1632 | 145 | base delle stazioni |
+| 04 | Dadi che nascono e muoiono | Esperimento sul campo | Base | 45 | 892 | 135 | Domus vitreae Marpa |
+| 05 | Le rese in funzione dei gas | Lettura di dati | Applica | 45 | 1150 | 187 | Statio tempestatum Lodu |
+| 06 | La cucina e la pozza | Analogia guidata | Base | 35 | 900 | 122 | Paenitentes Nornor |
+| 07 | L'amminoacido che veniva dal guanto | Errore del colono | Applica | 40 | 869 | 195 | Excubitorium Dudu |
+| 08 | L'atmosfera oppure il fondale | Dialogo | Approfondisci | 40 | 1347 | 170 | Observatorium Neri |
+| 09 | Il valore stazionario, ricavato per intero | Dimostrazione | Approfondisci | 50 | 885 | 173 | Crystalli Beda |
+| 10 | Il ribosio, una molecola che non aspetta | Caso della colonia | Applica | 45 | 1304 | 143 | Saxum Miler |
+| 11 | Lo strumento che ha riaperto le fiale | Biografia di uno strumento | Applica | 45 | 1181 | 167 | Excubitorium Pari |
+| 12 | Quanto acido cianidrico produce un pianeta | Stima di Fermi | Applica | 40 | 777 | 136 | Lapis Daqua |
+| 13 | Da Oparin a Monaco | Storia di una scoperta | Base | 40 | 1055 | 192 | Cippus Osmi |
+| 14 | Dai mattoni al primo replicatore | Ponte fra discipline | Approfondisci | 40 | 936 | 162 | Scopuli Sasil |
+| 15 | Una stagione nella piana dei solfuri | Cronaca della colonia | Base | 40 | 1246 | 137 | Castrum primae expeditionis |
+| 16 | Le parole della chimica prebiotica | Glossario ragionato | Base | 30 | 835 | 156 | Terebra Alal |
+| 17 | Relazione sulla chimica delle pozze | Relazione di campo | Approfondisci | 45 | 1314 | 158 | Bolis Versol |
+| 18 | Che cosa la chimica prebiotica non dimostra | Modello e limiti | Approfondisci | 40 | 947 | 156 | Spelunca Lerza |
+| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 903 | 170 | Vena Corfen |
+| 20 | Quattordici problemi sulla sintesi prebiotica | Banca di problemi | Applica | 70 | 783 | 612 | Naufragium Seis |
 
 ## 101. Marte: acqua e abitabilità passata
 

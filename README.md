@@ -160,3 +160,5 @@ La 1.20.1 supera i test Node, il controllo delle risorse, le verifiche HTTP dell
 Questo collaudo non sostituisce un test completo nel browser: browser, prestazioni su GPU fisiche e persistenza dopo la chiusura restano da verificare sul dispositivo destinatario. Non è stata eseguita una certificazione formale di accessibilità. Metodo, log e test browser riproducibile sono descritti in `docs/QA.md`.
 
 La 1.112.0 chiude il programma dei moduli di chimica con il terzo lotto, dalla velocità di reazione ai polimeri: otto pianeti, 160 moduli e 186 043 parole, che portano a venticinque le unità di chimica con moduli nei loro luoghi.
+
+La 1.113.0 apre il programma dei moduli di biologia e astrobiologia con il primo lotto, da «Che cos'è la vita» alla sintesi prebiotica di Miller-Urey: sette pianeti, 140 moduli e 158 396 parole, che portano a otto i pianeti di biologia con moduli nei loro luoghi.
