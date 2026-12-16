@@ -8391,6 +8391,707 @@
     }
    ]
   },
+  "biology-13": {
+   "indice": 87,
+   "titolo": "Ereditarietà e selezione naturale",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-13",
+   "colonia": "Colonia Rasol",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una superterra fredda e quasi priva di stagioni, illuminata da una nana arancione con poco più di un terzo della luce terrestre, dove la colonia seleziona da sette generazioni le piante delle proprie serre per adattarle a una gravità di un quarto superiore",
+    "filo": [
+     "B-13 ha raggio 8161 chilometri e massa 2,10 volte quella terrestre, quindi una gravità alla superficie di 12,56 metri al secondo quadrato, pari a 1,281 volte quella terrestre. Gira a 0,6673 unità astronomiche da K5V, una nana arancione, e riceve il 39 per cento della luce che arriva sulla Terra. Un anno conta 238,0 giorni terrestri e un giorno 22,6 ore.",
+     "L'atmosfera vale 0,335 bar ed è composta per il 99,8 per cento di anidride carbonica. La temperatura media è di −47,9 gradi, e il ghiaccio copre la maggior parte della superficie riflettendo il 58 per cento della luce incidente. L'inclinazione dell'asse, otto gradi, è la più bassa fra i pianeti abitati del settore, quindi le stagioni sono appena percettibili e il clima di ciascuna latitudine resta costante tutto l'anno.",
+     "Colonia Rasol vive delle proprie serre. La luce della nana arancione è più rossa di quella solare e meno intensa, la gravità richiede fusti più robusti, e il ciclo di ventidue ore e mezza sfasa i ritmi che le piante terrestri hanno ereditato. Nessuna varietà importata ha dato rese accettabili al primo impianto.",
+     "Il programma di selezione è cominciato alla seconda stagione e ha prodotto sette generazioni di piselli, orzo e cavoli, scelti perché hanno generazioni brevi e caratteri facili da contare. Teodora Branković ha scritto nel registro delle generazioni, il quaderno in cui la colonia annota gli incroci e le rese, che una colonia che seleziona le proprie piante ripete in sette anni la storia che l'agricoltura terrestre ha percorso in diecimila, con il vantaggio di sapere che cosa sta facendo e lo svantaggio di non poter sbagliare raccolto."
+    ]
+   },
+   "parole": 22081,
+   "autovalutazione": 3339,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-13/01-mendel-e-punnett.md",
+     "titolo": "Le leggi di Mendel nelle serre",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1529,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "caratteri",
+      "segregazione",
+      "punnett",
+      "assortimento",
+      "chi",
+      "piselli",
+      "gravita",
+      "prova",
+      "conteggi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Rasol"
+     },
+     "concetti": [
+      "carattere",
+      "allele",
+      "omozigote",
+      "eterozigote",
+      "genotipo",
+      "fenotipo",
+      "dominanza",
+      "recessività",
+      "legge della segregazione",
+      "legge dell'assortimento indipendente",
+      "quadrato di Punnett",
+      "test del chi quadro"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-13/02-hardy-weinberg.md",
+     "titolo": "Frequenze alleliche e l'equilibrio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1651,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "frequenze",
+      "equilibrio",
+      "condizioni",
+      "deriva",
+      "serve",
+      "efficace",
+      "linee",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "frequenza allelica",
+      "equilibrio di Hardy-Weinberg",
+      "genotipo",
+      "fenotipo",
+      "omozigote",
+      "eterozigote",
+      "deriva genetica",
+      "popolazione efficace"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-13/03-fitness-e-selezione.md",
+     "titolo": "Fitness, selezione e diploidi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1579,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "fitness",
+      "cambia",
+      "tempo",
+      "diploidi",
+      "equilibrio",
+      "artificiale",
+      "plateau",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "fitness",
+      "coefficiente di selezione",
+      "selezione direzionale",
+      "selezione stabilizzante",
+      "vantaggio dell'eterozigote",
+      "polimorfismo equilibrato",
+      "frequenza allelica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-13/04-esperimento-caccia-fagioli.md",
+     "titolo": "La caccia ai fagioli",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 980,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "risultati",
+      "adattamento",
+      "confronto",
+      "varianti",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Domus vitreae Isva"
+     },
+     "concetti": [
+      "fitness",
+      "coefficiente di selezione",
+      "selezione direzionale",
+      "frequenza allelica",
+      "selezione artificiale"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-13/05-dati-sette-generazioni.md",
+     "titolo": "Sette generazioni di orzo",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 967,
+     "autovalutazione": 101,
+     "esercizi": 3,
+     "sezioni": [
+      "protocollo",
+      "serie",
+      "ereditabilita",
+      "guadagno",
+      "perche",
+      "controlli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Statio tempestatum Solse"
+     },
+     "concetti": [
+      "selezione artificiale",
+      "risposta alla selezione",
+      "ereditabilità",
+      "fitness",
+      "frequenza allelica"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-13/06-analogia-setaccio-e-mercato.md",
+     "titolo": "Setaccio, mercato e scultore",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 987,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "setaccio",
+      "mercato",
+      "scultore",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Paenitentes Giul"
+     },
+     "concetti": [
+      "fitness",
+      "selezione direzionale",
+      "selezione stabilizzante",
+      "selezione artificiale",
+      "frequenza allelica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-13/07-errore-selezione-e-caso.md",
+     "titolo": "La selezione non è il caso",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 995,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "casuale",
+      "forte",
+      "perfezione",
+      "specie",
+      "dimostra",
+      "corretto",
+      "origine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Excubitorium Toten"
+     },
+     "concetti": [
+      "fitness",
+      "selezione direzionale",
+      "deriva genetica",
+      "frequenza allelica",
+      "selezione artificiale"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-13/08-dialogo-cosa-selezionare.md",
+     "titolo": "Robustezza oppure resa",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1100,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "mehlum",
+      "brankovic",
+      "numeri",
+      "jelinkova",
+      "lungo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Observatorium Nedu"
+     },
+     "concetti": [
+      "fitness",
+      "selezione artificiale",
+      "risposta alla selezione",
+      "ereditabilità",
+      "polimorfismo equilibrato"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-13/09-dimostrazione-cambio-frequenza.md",
+     "titolo": "La frequenza allelica, ricavata",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 905,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "successiva",
+      "rapporto",
+      "tempo",
+      "diploide",
+      "assunzioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crystalli Sada"
+     },
+     "concetti": [
+      "fitness",
+      "coefficiente di selezione",
+      "frequenza allelica",
+      "selezione direzionale",
+      "vantaggio dell'eterozigote"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-13/10-caso-serre-abbandonate.md",
+     "titolo": "Le serre abbandonate",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1072,
+     "autovalutazione": 171,
+     "esercizi": 3,
+     "sezioni": [
+      "contenuto",
+      "condizioni",
+      "trovato",
+      "differenze",
+      "deriva",
+      "stabilisce",
+      "riapertura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Domus vitreae Isel"
+     },
+     "concetti": [
+      "selezione artificiale",
+      "frequenza allelica",
+      "deriva genetica",
+      "popolazione efficace",
+      "risposta alla selezione",
+      "fitness"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-13/11-strumento-registro-incroci.md",
+     "titolo": "Il registro degli incroci",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1138,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "strumenti",
+      "etichette",
+      "contabilita",
+      "controlli",
+      "archivio",
+      "scheda",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Orato"
+     },
+     "concetti": [
+      "carattere",
+      "genotipo",
+      "fenotipo",
+      "selezione artificiale",
+      "test del chi quadro",
+      "quadrato di Punnett"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-13/12-stima-quanto-selezionare.md",
+     "titolo": "Quanto serve selezionare",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 948,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "fabbisogno",
+      "generazioni",
+      "spazio",
+      "valore",
+      "decisione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Lapis Bequa"
+     },
+     "concetti": [
+      "risposta alla selezione",
+      "ereditabilità",
+      "selezione artificiale",
+      "popolazione efficace",
+      "fitness"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-13/13-scoperta-da-mendel-a-fisher.md",
+     "titolo": "Da Mendel alla sintesi moderna",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 974,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "1859",
+      "1866",
+      "1900",
+      "1908",
+      "1918",
+      "1930",
+      "filo",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Cippus Quacor"
+     },
+     "concetti": [
+      "legge della segregazione",
+      "legge dell'assortimento indipendente",
+      "frequenza allelica",
+      "equilibrio di Hardy-Weinberg",
+      "fitness",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-13/14-ponte-eredita-ed-evoluzione.md",
+     "titolo": "Dalla mutazione alla specie",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1134,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "precedente",
+      "consegna",
+      "restano",
+      "serre",
+      "mostrano",
+      "speciazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Velpe"
+     },
+     "concetti": [
+      "frequenza allelica",
+      "fitness",
+      "deriva genetica",
+      "selezione direzionale",
+      "polimorfismo equilibrato",
+      "ereditabilità"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-13/15-cronaca-ottava-stagione.md",
+     "titolo": "L'ottava stagione nelle serre",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 899,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "semina",
+      "germinazione",
+      "perdita",
+      "fioritura",
+      "raccolto",
+      "condizioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "selezione artificiale",
+      "risposta alla selezione",
+      "popolazione efficace",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-13/16-glossario-eredita.md",
+     "titolo": "Glossario dell'ereditarietà e della selezione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1048,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "individui",
+      "popolazioni",
+      "selezione",
+      "grandezze",
+      "distinzioni",
+      "programma",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Terebra Tercor"
+     },
+     "concetti": [
+      "allele",
+      "genotipo",
+      "fenotipo",
+      "omozigote",
+      "eterozigote",
+      "dominanza",
+      "recessività",
+      "frequenza allelica",
+      "fitness",
+      "coefficiente di selezione",
+      "ereditabilità",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-13/17-relazione-ottava-stagione.md",
+     "titolo": "Relazione sulle sette generazioni di selezione",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1018,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "risultati",
+      "costo",
+      "analisi",
+      "raccomandazioni",
+      "incertezze",
+      "verificare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Bolis Isten"
+     },
+     "concetti": [
+      "risposta alla selezione",
+      "ereditabilità",
+      "selezione artificiale",
+      "popolazione efficace",
+      "fitness",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-13/18-limiti-cosa-non-dice.md",
+     "titolo": "Che cosa una selezione non dimostra",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1170,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "ereditabilita",
+      "serre",
+      "generazione",
+      "fitness",
+      "linee",
+      "terra",
+      "graduatoria",
+      "convivere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Monolithus Osgi"
+     },
+     "concetti": [
+      "ereditabilità",
+      "risposta alla selezione",
+      "deriva genetica",
+      "popolazione efficace",
+      "fitness",
+      "selezione artificiale"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-13/19-sintesi-eredita.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 926,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "particellare",
+      "frequenze",
+      "selezione",
+      "equilibri",
+      "deriva",
+      "aperto",
+      "percorso",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Vena Zacor"
+     },
+     "concetti": [
+      "legge della segregazione",
+      "frequenza allelica",
+      "equilibrio di Hardy-Weinberg",
+      "fitness",
+      "selezione direzionale",
+      "polimorfismo equilibrato",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-13/20-problemi-eredita.md",
+     "titolo": "Quattordici problemi su ereditarietà e selezione",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1061,
+     "autovalutazione": 499,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "ricorrenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Naufragium Raver"
+     },
+     "concetti": [
+      "legge della segregazione",
+      "quadrato di Punnett",
+      "test del chi quadro",
+      "frequenza allelica",
+      "equilibrio di Hardy-Weinberg",
+      "fitness",
+      "coefficiente di selezione",
+      "risposta alla selezione",
+      "ereditabilità",
+      "deriva genetica"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

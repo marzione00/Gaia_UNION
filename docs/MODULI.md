@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 103 pianeti hanno i loro moduli: 1925 moduli di 24 tipi, 2.306.016 parole, di cui 332.736 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 104 pianeti hanno i loro moduli: 1945 moduli di 24 tipi, 2.328.097 parole, di cui 336.075 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -18,6 +18,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 85. Il mondo a RNA | 20 | 18 | 6 | 22.061 | 15% | 71 | 885 |
 | 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.082 | 15% | 71 | 865 |
 | 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.055 | 15% | 71 | 865 |
+| 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.081 | 15% | 71 | 865 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -457,6 +458,35 @@ Concetti: mutazione; sostituzione; transizione; trasversione; mutazione sinonima
 | 18 | Che cosa un tasso non dice | Modello e limiti | Approfondisci | 45 | 1128 | 165 | Monolithus Tonrin |
 | 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 1062 | 139 | Vena Fengi |
 | 20 | Quattordici problemi su mutazioni e soglia | Banca di problemi | Applica | 60 | 1114 | 539 | Naufragium Verdu |
+
+## 88. Ereditarietà e selezione naturale
+
+*Una superterra fredda e quasi priva di stagioni, illuminata da una nana arancione con poco più di un terzo della luce terrestre, dove la colonia seleziona da sette generazioni le piante delle proprie serre per adattarle a una gravità di un quarto superiore* Pianeta B-13, area «Evoluzione e albero della vita». Voci: Teodora Branković, genetista vegetale, che tiene registri di incrocio da sette stagioni e diffida di ogni rapporto senza conteggio; Lars Mehlum, agronomo, che misura rese e discute ogni aumento come se fosse temporaneo; Mirka Jelínková, statistica, che chiede un test del chi quadro prima di ogni conclusione; Pancrazio Lettieri, insegnante, che fa cacciare fagioli colorati su un telo per simulare la selezione.
+
+Concetti: carattere; allele; omozigote; eterozigote; genotipo; fenotipo; dominanza; recessività; legge della segregazione; legge dell'assortimento indipendente; quadrato di Punnett; test del chi quadro; frequenza allelica; equilibrio di Hardy-Weinberg; fitness; coefficiente di selezione; selezione direzionale; selezione stabilizzante; vantaggio dell'eterozigote; polimorfismo equilibrato; deriva genetica; popolazione efficace; selezione artificiale; risposta alla selezione; ereditabilità.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le leggi di Mendel nelle serre | Capitolo di campo | Base | 50 | 1529 | 155 | Colonia Rasol |
+| 02 | Frequenze alleliche e l'equilibrio | Capitolo di campo | Applica | 55 | 1651 | 115 | base delle stazioni |
+| 03 | Fitness, selezione e diploidi | Capitolo di campo | Approfondisci | 55 | 1579 | 121 | base delle stazioni |
+| 04 | La caccia ai fagioli | Esperimento sul campo | Base | 45 | 980 | 140 | Domus vitreae Isva |
+| 05 | Sette generazioni di orzo | Lettura di dati | Applica | 45 | 967 | 101 | Statio tempestatum Solse |
+| 06 | Setaccio, mercato e scultore | Analogia guidata | Base | 35 | 987 | 162 | Paenitentes Giul |
+| 07 | La selezione non è il caso | Errore del colono | Applica | 40 | 995 | 164 | Excubitorium Toten |
+| 08 | Robustezza oppure resa | Dialogo | Approfondisci | 40 | 1100 | 181 | Observatorium Nedu |
+| 09 | La frequenza allelica, ricavata | Dimostrazione | Approfondisci | 50 | 905 | 123 | Crystalli Sada |
+| 10 | Le serre abbandonate | Caso della colonia | Applica | 45 | 1072 | 171 | Domus vitreae Isel |
+| 11 | Il registro degli incroci | Biografia di uno strumento | Applica | 45 | 1138 | 168 | Excubitorium Orato |
+| 12 | Quanto serve selezionare | Stima di Fermi | Applica | 40 | 948 | 143 | Lapis Bequa |
+| 13 | Da Mendel alla sintesi moderna | Storia di una scoperta | Base | 35 | 974 | 159 | Cippus Quacor |
+| 14 | Dalla mutazione alla specie | Ponte fra discipline | Base | 35 | 1134 | 140 | Saxum Velpe |
+| 15 | L'ottava stagione nelle serre | Cronaca della colonia | Base | 35 | 899 | 164 | Castrum primae expeditionis |
+| 16 | Glossario dell'ereditarietà e della selezione | Glossario ragionato | Base | 30 | 1048 | 170 | Terebra Tercor |
+| 17 | Relazione sulle sette generazioni di selezione | Relazione di campo | Approfondisci | 45 | 1018 | 149 | Bolis Isten |
+| 18 | Che cosa una selezione non dimostra | Modello e limiti | Approfondisci | 45 | 1170 | 179 | Monolithus Osgi |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 926 | 135 | Vena Zacor |
+| 20 | Quattordici problemi su ereditarietà e selezione | Banca di problemi | Applica | 60 | 1061 | 499 | Naufragium Raver |
 
 ## 101. Marte: acqua e abitabilità passata
 
