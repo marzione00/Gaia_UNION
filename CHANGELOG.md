@@ -1,3 +1,11 @@
+# 1.112.0: moduli didattici, chimica, terzo lotto
+
+- Terzo e ultimo lotto del programma dei moduli di chimica: otto pianeti, da «Velocità di reazione» (pianeta 67) a «Polimeri e materiali» (pianeta 75), hanno ciascuno una carta e venti moduli, per 160 moduli nuovi, 186 043 parole e 659 esercizi (il 16,6 per cento delle parole).
+- Gli argomenti completano le unità del libro di chimica: velocità di reazione, temperatura e attivazione, equilibrio chimico, perturbazioni dell'equilibrio, soluzioni tampone, ossidazione e riduzione, chimica organica e scheletri carboniosi, polimeri e materiali.
+- Le venticinque unità di chimica previste hanno ora tutte i loro moduli, e il percorso della disciplina si legge dall'inizio alla fine nella biblioteca dei MODULI.
+- I calcoli dichiarati nelle intestazioni legano ogni pianeta alle sue condizioni: le costanti di equilibrio alle temperature locali, le capacità tampone alle acque dei circuiti chiusi, le tensioni di cella ai consumi degli impianti, le masse molari medie ai lotti dell'impianto di polimerizzazione.
+- La visita guidata annuncia venticinque unità di chimica invece di diciassette.
+
 # 1.111.0: moduli didattici, chimica, secondo lotto
 
 - Secondo lotto del programma dei moduli di chimica: otto pianeti, da «Nomenclatura e formule» (pianeta 59) a «Termochimica e calorimetria» (pianeta 66), hanno ciascuno una carta e venti moduli, per 160 moduli nuovi, 177 180 parole e 488 esercizi (il 13,2 per cento delle parole).

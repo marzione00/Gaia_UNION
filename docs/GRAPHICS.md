@@ -468,6 +468,14 @@ Dalla 1.66.0 le colonie seguono la sezione «Stile delle colonie» più avanti; 
 - I calcoli delle intestazioni usano le variabili della carta, definiti modulo per modulo; oltre ai segnaposti abituali compaiono `gRel` e `dayH` per i pianeti pesanti e con giorni lunghi. I luoghi rari sono descritti come li disegna `src/worlds/wonders.js`: il monolite è una cupola di granito rimasta in piedi, la sorgente calda ha gli anelli di colore dei tappeti microbici e i poligoni sono una crosta di sale con i bordi a cresta.
 - `tests/moduli.test.mjs` controlla gli ottantatré pianeti con moduli con le stesse soglie, compresa l'assenza di frasi ripetute fra pianeti diversi e delle costruzioni vietate dalla guida editoriale.
 
+## Moduli di chimica, terzo lotto (1.112.0)
+
+- I pianeti `chemistry-17`, `chemistry-18`, `chemistry-19`, `chemistry-20` e da `chemistry-22` a `chemistry-25` hanno la loro cartella in `content/moduli/` con `carta.md` e venti moduli ciascuna; con i due lotti precedenti e il pianeta pilota `chemistry-21` i pianeti di chimica con moduli sono venticinque, cioè tutte le unità previste per la disciplina. Il codice dei moduli e della vista resta quello della 1.83.0, e l'indice `content/moduli/index.json` si rigenera con `node scripts/moduli.mjs`.
+- Il programma dei venti moduli è quello dei lotti precedenti: tre capitoli di campo, poi esperimento, dati, analogia, errore, dialogo, dimostrazione, caso, strumento, stima, scoperta, ponte, cronaca, glossario, relazione, limiti, sintesi e una banca di problemi su tre livelli.
+- Le fonti citano i capitoli del libro di chimica con i titoli delle sezioni usate, le tavole termochimiche NIST-JANAF, le raccolte di costanti di equilibrio e di potenziali standard, le norme dei metodi di misura e le memorie originali di Arrhenius, Le Chatelier, Henderson, Nernst, Staudinger, Carothers, Ziegler e Natta. I problemi finali sono originali, con dati nuovi.
+- I calcoli delle intestazioni usano le variabili della carta, definiti modulo per modulo; oltre ai segnaposti abituali compaiono le pressioni parziali ricavate da `pBar` e `co2`, usate nei bilanci di equilibrio e nei conti di solubilità. I luoghi rari sono descritti come li disegna `src/worlds/wonders.js`: le stromatoliti sono crostoni a cupola stratificati, il travertino scende a terrazze d'acqua, le barcane sono dune a mezzaluna con i corni sottovento e l'arco è una volta di roccia scavata dal vento.
+- `tests/moduli.test.mjs` controlla i novantuno pianeti con moduli con le stesse soglie, compresa l'assenza di frasi ripetute fra pianeti diversi e delle costruzioni vietate dalla guida editoriale.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:
