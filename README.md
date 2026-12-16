@@ -158,3 +158,5 @@ Il PDF, le lezioni e i quesiti preesistenti, le risorse NASA e gli altri materia
 La 1.20.1 supera i test Node, il controllo delle risorse, le verifiche HTTP della distribuzione, i flussi applicativi e le interazioni reali in Chromium con WebGL 2; i numeri sono in `docs/QA.md`. Il replay dei comandi del renderer su EGL / OpenGL ES 3.2 (305 fotogrammi senza errori GL, 51 catture) risale alla 1.4.0 ed è archiviato in `docs/history-v1.4.0/`.
 
 Questo collaudo non sostituisce un test completo nel browser: browser, prestazioni su GPU fisiche e persistenza dopo la chiusura restano da verificare sul dispositivo destinatario. Non è stata eseguita una certificazione formale di accessibilità. Metodo, log e test browser riproducibile sono descritti in `docs/QA.md`.
+
+La 1.112.0 chiude il programma dei moduli di chimica con il terzo lotto, dalla velocità di reazione ai polimeri: otto pianeti, 160 moduli e 186 043 parole, che portano a venticinque le unità di chimica con moduli nei loro luoghi.

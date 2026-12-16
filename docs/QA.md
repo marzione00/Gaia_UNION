@@ -1,21 +1,23 @@
-# Collaudo GAIA 1.111.0
+# Collaudo GAIA 1.112.0
 
-Eseguito il 16 dicembre 2026 sul ramo `feat/1.111.0-chimica-2`, costruito sopra il ramo della 1.110.0 (pull request #119), con Node.js 22.
+Eseguito il 16 dicembre 2026 sul ramo `feat/1.112.0-chimica-3`, costruito sopra il ramo della 1.111.0 (pull request #120), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 887 / 887 |
-| Moduli: tipi e famiglie, soglie degli ottantatré pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento, calcoli, vista nell'app | `node --test tests/moduli.test.mjs` | 14 / 14 |
+| Moduli: tipi e famiglie, soglie dei novantuno pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento, calcoli, vista nell'app | `node --test tests/moduli.test.mjs` | 14 / 14 |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Moduli in Chromium | biblioteca dei moduli e apertura di moduli di «Termochimica e calorimetria» (pianeta 66) e «Soluzioni e concentrazione» (pianeta 62) a 1280 × 800, di «Resa e bilanci di materia» (pianeta 65) e «Nomenclatura e formule» (pianeta 59) a 390 × 844 | 1525 moduli su 83 pianeti, nota della biblioteca soltanto per la biologia, formule composte, numeri e nomi del pianeta al posto dei segnaposti, nessun errore in console |
+| Moduli in Chromium | biblioteca dei moduli e apertura di moduli di «Polimeri e materiali» (pianeta 75) e «Equilibrio chimico» (pianeta 69) a 1280 × 800, di «Perturbazioni dell'equilibrio» (pianeta 70) e «Velocità di reazione» (pianeta 67) a 390 × 844 | 1685 moduli su 91 pianeti, nota della biblioteca soltanto per la biologia, formule composte, numeri e nomi del pianeta al posto dei segnaposti, nessun errore in console |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`, la serie in `MONDI_APERTI.md`, il meteo in `METEO.md`.
 
-La versione aggiunge i moduli di altri otto pianeti di chimica, da «Nomenclatura e formule» a «Termochimica e calorimetria»; è descritta nella sezione «Moduli di chimica, secondo lotto (1.111.0)» di `docs/GRAPHICS.md`. Il codice dell'app, del mondo e della vista dei moduli resta quello della 1.110.0, e la copertura dichiarata dalla visita guidata passa a diciassette pianeti di chimica.
+La versione aggiunge i moduli degli ultimi otto pianeti di chimica, da «Velocità di reazione» a «Polimeri e materiali», e completa le venticinque unità della disciplina; è descritta nella sezione «Moduli di chimica, terzo lotto (1.112.0)» di `docs/GRAPHICS.md`. Il codice dell'app, del mondo e della vista dei moduli resta quello della 1.110.0, e la copertura dichiarata dalla visita guidata passa a venticinque pianeti di chimica.
+
+Collaudo precedente, 1.111.0 (16 dicembre 2026, ramo `feat/1.111.0-chimica-2`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; secondo lotto dei moduli di chimica.
 
 Collaudo precedente, 1.110.0 (15 dicembre 2026, ramo `feat/1.110.0-chimica-1`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; primo lotto dei moduli di chimica.
 
