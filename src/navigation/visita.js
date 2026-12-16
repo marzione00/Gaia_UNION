@@ -7,7 +7,7 @@ export const TOURS = Object.freeze({
     studente: [
         // 1.106.0: the student learns how a unit opens and where the quiz is; RIPRENDI appears only after a first visit.
         { title: 'Apri un’unità', text: 'In ARGOMENTI, o sulla MAPPA, scegli un’unità e premi «Apri l’unità». La missione ha sei tappe, da Scopri a Collega: lezione, laboratorio, verifica e diario. Il capitolo del libro ha un pulsante a parte.', target: 'nav-catalogue', phone: 'menu' },
-        { title: 'Studia in ordine', text: 'PERCORSI mette in fila le unità di ogni disciplina. I pianeti di matematica e fisica, venticinque di chimica e per ora uno di biologia hanno moduli nei loro luoghi: li elenca la biblioteca dei MODULI, e in superficie li segnano colonne di luce dorata.', target: 'nav-paths', phone: 'menu' },
+        { title: 'Studia in ordine', text: 'PERCORSI mette in fila le unità di ogni disciplina. I pianeti di matematica e fisica, venticinque di chimica e otto di biologia hanno moduli nei loro luoghi: li elenca la biblioteca dei MODULI, e in superficie li segnano colonne di luce dorata.', target: 'nav-paths', phone: 'menu' },
         { title: 'Cerca e riprendi', text: 'CERCA trova unità, lezioni, capitoli, moduli, luoghi e specie. Dopo la prima visita compare RIPRENDI, che riapre l’ultima cosa studiata; LABORATORI e DIARIO sono nella barra in alto.', target: 'site-search', phone: 'site-search' }
     ],
     docente: [

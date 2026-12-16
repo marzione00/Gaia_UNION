@@ -1,3 +1,11 @@
+# 1.113.0: moduli didattici, biologia, primo lotto
+
+- Primo lotto del programma dei moduli di biologia e astrobiologia: sette pianeti, da «Che cos'è la vita» (pianeta 75) a «Miller-Urey e la sintesi prebiotica» (pianeta 81), hanno ciascuno una carta e venti moduli, per 140 moduli nuovi, 158 396 parole e 577 esercizi (il 16,8 per cento delle parole).
+- Gli argomenti aprono le unità del libro di biologia: che cos'è la vita, cellule, scala e superficie, membrane e protocellule, elementi e molecole della vita nello spazio, meteoriti, comete e campioni di asteroidi, chiralità e omochiralità, Miller-Urey e la sintesi prebiotica.
+- Ogni pianeta porta le sue condizioni dentro i conti: un mondo senz'aria dove il ghiaccio dei crateri in ombra conserva l'eccesso enantiomerico con cui è arrivato; un pianeta temperato con atmosfera densa il cui archivio di 2 318 meteoriti racconta la storia del sistema; un pianeta freddo e inclinato attorno a una stella bianca, dove le stagioni riempiono e asciugano le pozze per decenni e la chimica prebiotica si misura invece di essere ipotizzata.
+- I fatti storici e i dati delle fonti sono verificati: fra gli altri la separazione dei cristalli di tartrato di Pasteur del 1848, l'attività ottica di Biot del 1815, il modello di amplificazione di Frank del 1953 e la reazione di Soai del 1995, gli eccessi dell'isovalina misurati da Cronin e Pizzarello nel 1997 e da Glavin e Dworkin nel 2009, i campioni di Bennu racemici del 2025, l'esperimento di Miller del 1953 con il riesame delle fiale del 2008, l'adenina di Oró del 1960, le fiale fredde del 1972 aperte venticinque anni dopo, la fragilità del ribosio misurata da Larralde, Robertson e Miller nel 1995, i nucleotidi di Powner, Gerland e Sutherland del 2009 e la chimica cianosolfidica del 2015.
+- La visita guidata annuncia otto pianeti di biologia invece di uno.
+
 # 1.112.0: moduli didattici, chimica, terzo lotto
 
 - Terzo e ultimo lotto del programma dei moduli di chimica: otto pianeti, da «Velocità di reazione» (pianeta 67) a «Polimeri e materiali» (pianeta 75), hanno ciascuno una carta e venti moduli, per 160 moduli nuovi, 186 043 parole e 659 esercizi (il 16,6 per cento delle parole).
