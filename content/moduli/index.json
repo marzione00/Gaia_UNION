@@ -6372,6 +6372,667 @@
     }
    ]
   },
+  "biology-10": {
+   "indice": 84,
+   "titolo": "Il mondo a RNA",
+   "area": "Informazione e replicatori",
+   "pianeta": "B-10",
+   "colonia": "Appulsus Verarri",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una superterra fredda con atmosfera quasi assente, dove la pressione sfiora il punto triplo dell'acqua e il ghiaccio sublima e ricongela a ogni giorno, e dove la colonia sfrutta le vene di salamoia fra i cristalli come reattori naturali per la chimica dell'RNA",
+    "filo": [
+     "B-10 è una superterra: il raggio vale 7754 chilometri, la massa 1,80 volte quella terrestre, e la gravità alla superficie 11,93 metri al secondo quadrato, cioè 1,217 volte quella terrestre. Gira a 0,8215 unità astronomiche da G5V e riceve il 132 per cento della luce che arriva sulla Terra. L'anno dura 274,7 giorni terrestri, il giorno 24,0 ore.",
+     "L'atmosfera è quasi assente, 0,015 bar, composta per il 65,3 per cento di anidride carbonica, e la temperatura media vale 9,9 gradi. La combinazione è insolita: una pressione di quindici millibar sta appena sopra il punto triplo dell'acqua, quindi il ghiaccio esposto sublima di giorno e ricondensa di notte invece di fondere.",
+     "Quel ciclo ha fatto di Appulsus Verarri un luogo adatto a un programma che altrove richiederebbe apparecchiature costose. Quando una salamoia gela, il ghiaccio esclude i soluti, che si raccolgono in vene di liquido fra i cristalli: lì le concentrazioni crescono di ordini di grandezza e le reazioni procedono lentamente senza che i prodotti si decompongano. Le piane poligonali del settore orientale offrono quelle vene a profusione, e il laboratorio le usa come reattori.",
+     "Il programma ha un oggetto preciso: capire fin dove l'RNA possa arrivare da solo, come gene e come enzima insieme.",
+     "I moduli partono dalla struttura dell'RNA e dai suoi due mestieri, passano ai ribozimi naturali, al ribosoma e ai fossili molecolari, poi alla copiatura su stampo e ai modelli di crescita. La seconda metà riguarda l'evoluzione in provetta, i ribozimi polimerasi, la soglia d'errore e i problemi aperti, dall'origine dei nucleotidi al passaggio alle proteine e al DNA. In fondo, quattordici problemi su tre livelli."
+    ]
+   },
+   "parole": 22061,
+   "autovalutazione": 3357,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-10/01-rna-ribozimi-ribosoma.md",
+     "titolo": "Una molecola con due mestieri",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1787,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "mestieri",
+      "ribozimi",
+      "ribosoma",
+      "fossili",
+      "qui",
+      "quattro",
+      "veloci",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Verarri"
+     },
+     "concetti": [
+      "RNA",
+      "nucleotide",
+      "legame fosfodiesterico",
+      "appaiamento delle basi",
+      "forcina",
+      "ribozima",
+      "ribosoma",
+      "centro della peptidil transferasi",
+      "fossili molecolari",
+      "viroidi"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-10/02-copiatura-crescita.md",
+     "titolo": "Copiare senza enzimi, e crescere",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1789,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "stampo",
+      "ostacoli",
+      "trepassi",
+      "geometrica",
+      "trascura",
+      "parabolica",
+      "decide",
+      "separazione",
+      "separare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "nucleotidi attivati",
+      "crescita geometrica",
+      "crescita parabolica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-10/03-evoluzione-polimerasi-soglia.md",
+     "titolo": "Evoluzione in provetta e ribozimi polimerasi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 65,
+     "parole": 1697,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "spiegelman",
+      "tecnica",
+      "ligasi",
+      "polimerasi",
+      "soglia",
+      "origine",
+      "transizione",
+      "discendenza",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "evoluzione in provetta",
+      "aptamero",
+      "ligasi di classe I",
+      "ribozima polimerasi",
+      "soglia d'errore",
+      "precisione di copiatura",
+      "TNA",
+      "PNA"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-10/04-esperimento-gettoni.md",
+     "titolo": "Replicatori di carta",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1354,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "procedura",
+      "prevede",
+      "risultati",
+      "singoli",
+      "variante",
+      "manca",
+      "variante-2",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Domus vitreae Neri"
+     },
+     "concetti": [
+      "crescita geometrica",
+      "precisione di copiatura",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-10/05-dati-copiatura-ghiaccio.md",
+     "titolo": "La copiatura nel ghiaccio",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1023,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "prove",
+      "precisione",
+      "limite",
+      "arrhenius",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Statio tempestatum Isver"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "nucleotidi attivati",
+      "precisione di copiatura",
+      "ribozima polimerasi"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-10/06-analogia-fotocopia.md",
+     "titolo": "Fotocopie, telefono senza fili e stampi di gesso",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1015,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "gesso",
+      "fotocopia",
+      "telefono",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Arcus Corsil"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "appaiamento delle basi",
+      "precisione di copiatura",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-10/07-errore-mondo-riprodotto.md",
+     "titolo": "Il mondo a RNA non è stato riprodotto",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1206,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "riprodotto",
+      "curiosita",
+      "crescita",
+      "errori",
+      "inizio",
+      "cambiato",
+      "comunicato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Excubitorium Orali"
+     },
+     "concetti": [
+      "ribozima polimerasi",
+      "evoluzione in provetta",
+      "soglia d'errore",
+      "crescita parabolica"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-10/08-dialogo-rna-o-precursore.md",
+     "titolo": "RNA prima, oppure qualcos'altro",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1138,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "sorokina",
+      "rahimi",
+      "numeri",
+      "accordo",
+      "vogt",
+      "decidere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Vapa"
+     },
+     "concetti": [
+      "TNA",
+      "PNA",
+      "ribozima polimerasi",
+      "soglia d'errore",
+      "evoluzione in provetta"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-10/09-dimostrazione-soglia.md",
+     "titolo": "La soglia d'errore, ricavata",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 826,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "bilancio",
+      "logaritmi",
+      "dice",
+      "paradosso",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crystalli Alton"
+     },
+     "concetti": [
+      "soglia d'errore",
+      "precisione di copiatura",
+      "crescita geometrica",
+      "ribozima polimerasi"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-10/10-caso-piane-poligonali.md",
+     "titolo": "Le piane poligonali come reattore",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1184,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "formano",
+      "vene",
+      "esperimento",
+      "confronto",
+      "stabilisce",
+      "lavoro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Polygona Alqua"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "nucleotidi attivati",
+      "precisione di copiatura",
+      "ribozima polimerasi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-10/11-strumento-selezione-vitro.md",
+     "titolo": "Il banco della selezione in vitro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1106,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "serve",
+      "libreria",
+      "ciclo",
+      "errore",
+      "sequenziamento",
+      "controlli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Excubitorium Tenpa"
+     },
+     "concetti": [
+      "evoluzione in provetta",
+      "aptamero",
+      "ligasi di classe I",
+      "precisione di copiatura"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-10/12-stima-spazio-sequenze.md",
+     "titolo": "Quante sequenze bisogna provare",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1040,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "massa",
+      "densita",
+      "funziona",
+      "tempo",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 39,
+      "name": "Lapis Zarin"
+     },
+     "concetti": [
+      "spazio delle sequenze",
+      "aptamero",
+      "evoluzione in provetta",
+      "ribozima polimerasi"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-10/13-scoperta-da-ribozimi-a-oggi.md",
+     "titolo": "Dai primi ribozimi all'evoluzione senza proteine",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1035,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "previsioni",
+      "catalisi",
+      "selezione",
+      "struttura",
+      "copiatura",
+      "senza",
+      "manca",
+      "frattempo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 29,
+      "name": "Cippus Silos"
+     },
+     "concetti": [
+      "ribozima",
+      "evoluzione in provetta",
+      "ribozima polimerasi",
+      "ligasi di classe I"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-10/14-ponte-dalla-chimica-alla-cellula.md",
+     "titolo": "Dal nucleotide alla cellula",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 717,
+     "autovalutazione": 135,
+     "esercizi": 3,
+     "sezioni": [
+      "tappe",
+      "riceve",
+      "consegna",
+      "successivi",
+      "compartimenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Silva lapidea Velgi"
+     },
+     "concetti": [
+      "mondo a RNA",
+      "copiatura su stampo",
+      "soglia d'errore",
+      "compartimentazione"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-10/15-cronaca-quarta-stagione.md",
+     "titolo": "Quarta stagione sulla piana orientale",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 935,
+     "autovalutazione": 142,
+     "esercizi": 3,
+     "sezioni": [
+      "posa",
+      "primo",
+      "tempesta",
+      "inatteso",
+      "bilancio",
+      "polvere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "precisione di copiatura",
+      "nucleotidi attivati",
+      "spazio delle sequenze"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-10/16-glossario-mondo-rna.md",
+     "titolo": "Glossario del mondo a RNA",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 725,
+     "autovalutazione": 103,
+     "esercizi": 3,
+     "sezioni": [
+      "molecole",
+      "processi",
+      "grandezze",
+      "distinzioni",
+      "impropri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Terebra Sasa"
+     },
+     "concetti": [
+      "ribozima",
+      "aptamero",
+      "spazio delle sequenze",
+      "soglia d'errore",
+      "nucleotidi attivati"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-10/17-relazione-quinta-stagione.md",
+     "titolo": "Relazione sulla copiatura nelle vene profonde",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 698,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "condizioni",
+      "risultati",
+      "analisi",
+      "soglia",
+      "raccomandazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Isdu"
+     },
+     "concetti": [
+      "copiatura su stampo",
+      "precisione di copiatura",
+      "nucleotidi attivati",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-10/18-limiti-cosa-manca.md",
+     "titolo": "Che cosa l'ipotesi non spiega",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1065,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "polimerasi",
+      "nucleotidi",
+      "separazione",
+      "soglia",
+      "omochiralita",
+      "concentrazione",
+      "gravita",
+      "graduatoria",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Corvel"
+     },
+     "concetti": [
+      "ribozima polimerasi",
+      "soglia d'errore",
+      "nucleotidi attivati",
+      "spazio delle sequenze",
+      "compartimentazione"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-10/19-sintesi-mondo-rna.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 761,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "catalizza",
+      "informazione",
+      "preceduto",
+      "evolvere",
+      "esistito",
+      "deciderebbe",
+      "percorso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Vena Peton"
+     },
+     "concetti": [
+      "mondo a RNA",
+      "ribozima",
+      "copiatura su stampo",
+      "soglia d'errore",
+      "crescita geometrica"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-10/20-problemi-mondo-rna.md",
+     "titolo": "Quattordici problemi sul mondo a RNA",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 960,
+     "autovalutazione": 530,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Naufragium Sera"
+     },
+     "concetti": [
+      "soglia d'errore",
+      "precisione di copiatura",
+      "spazio delle sequenze",
+      "crescita geometrica",
+      "copiatura su stampo"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

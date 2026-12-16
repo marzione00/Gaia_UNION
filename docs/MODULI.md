@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 100 pianeti hanno i loro moduli: 1865 moduli di 24 tipi, 2.239.818 parole, di cui 322.819 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 101 pianeti hanno i loro moduli: 1885 moduli di 24 tipi, 2.261.879 parole, di cui 326.176 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -15,6 +15,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.157 | 16% | 71 | 900 |
 | 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 22.681 | 17% | 71 | 905 |
 | 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.024 | 17% | 71 | 905 |
+| 85. Il mondo a RNA | 20 | 18 | 6 | 22.061 | 15% | 71 | 885 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -367,6 +368,35 @@ Concetti: fumarole nere; camini alcalini; serpentinizzazione; peridotite; olivin
 | 18 | Che cosa l'origine idrotermale non spiega | Modello e limiti | Approfondisci | 40 | 1060 | 194 | Scalae Alqua |
 | 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 917 | 173 | Vena Peton |
 | 20 | Quattordici problemi sulle sorgenti idrotermali | Banca di problemi | Applica | 70 | 766 | 588 | Naufragium Lolo |
+
+## 85. Il mondo a RNA
+
+*Una superterra fredda con atmosfera quasi assente, dove la pressione sfiora il punto triplo dell'acqua e il ghiaccio sublima e ricongela a ogni giorno, e dove la colonia sfrutta le vene di salamoia fra i cristalli come reattori naturali per la chimica dell'RNA* Pianeta B-10, area «Informazione e replicatori». Voci: Yevgenia Sorokina, biochimica, che fa evolvere molecole in provetta e conta i cicli come un allevatore conta le generazioni; Habib Rahimi, chimico dei nucleotidi, che discute ogni resa di sintesi come se fosse l'ultima; Lena Vogt, modellista, che riduce ogni esperimento a una crescita e a una soglia; Aurelio Pinto, insegnante, che simula i replicatori con gettoni di carta e un dado.
+
+Concetti: RNA; nucleotide; legame fosfodiesterico; appaiamento delle basi; forcina; ribozima; ribosoma; centro della peptidil transferasi; fossili molecolari; viroidi; copiatura su stampo; nucleotidi attivati; crescita geometrica; crescita parabolica; evoluzione in provetta; aptamero; ligasi di classe I; ribozima polimerasi; soglia d'errore; precisione di copiatura; TNA; PNA; spazio delle sequenze; mondo a RNA; compartimentazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una molecola con due mestieri | Capitolo di campo | Base | 55 | 1787 | 190 | Appulsus Verarri |
+| 02 | Copiare senza enzimi, e crescere | Capitolo di campo | Applica | 60 | 1789 | 125 | base delle stazioni |
+| 03 | Evoluzione in provetta e ribozimi polimerasi | Capitolo di campo | Approfondisci | 65 | 1697 | 136 | base delle stazioni |
+| 04 | Replicatori di carta | Esperimento sul campo | Base | 45 | 1354 | 118 | Domus vitreae Neri |
+| 05 | La copiatura nel ghiaccio | Lettura di dati | Applica | 45 | 1023 | 177 | Statio tempestatum Isver |
+| 06 | Fotocopie, telefono senza fili e stampi di gesso | Analogia guidata | Base | 35 | 1015 | 164 | Arcus Corsil |
+| 07 | Il mondo a RNA non è stato riprodotto | Errore del colono | Applica | 40 | 1206 | 151 | Excubitorium Orali |
+| 08 | RNA prima, oppure qualcos'altro | Dialogo | Approfondisci | 40 | 1138 | 163 | Observatorium Vapa |
+| 09 | La soglia d'errore, ricavata | Dimostrazione | Approfondisci | 50 | 826 | 148 | Crystalli Alton |
+| 10 | Le piane poligonali come reattore | Caso della colonia | Applica | 45 | 1184 | 160 | Polygona Alqua |
+| 11 | Il banco della selezione in vitro | Biografia di uno strumento | Applica | 45 | 1106 | 162 | Excubitorium Tenpa |
+| 12 | Quante sequenze bisogna provare | Stima di Fermi | Applica | 40 | 1040 | 162 | Lapis Zarin |
+| 13 | Dai primi ribozimi all'evoluzione senza proteine | Storia di una scoperta | Base | 35 | 1035 | 158 | Cippus Silos |
+| 14 | Dal nucleotide alla cellula | Ponte fra discipline | Base | 35 | 717 | 135 | Silva lapidea Velgi |
+| 15 | Quarta stagione sulla piana orientale | Cronaca della colonia | Base | 35 | 935 | 142 | Castrum primae expeditionis |
+| 16 | Glossario del mondo a RNA | Glossario ragionato | Base | 30 | 725 | 103 | Terebra Sasa |
+| 17 | Relazione sulla copiatura nelle vene profonde | Relazione di campo | Approfondisci | 45 | 698 | 141 | Bolis Isdu |
+| 18 | Che cosa l'ipotesi non spiega | Modello e limiti | Approfondisci | 45 | 1065 | 144 | Saxum Corvel |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 761 | 148 | Vena Peton |
+| 20 | Quattordici problemi sul mondo a RNA | Banca di problemi | Applica | 60 | 960 | 530 | Naufragium Sera |
 
 ## 101. Marte: acqua e abitabilità passata
 

@@ -1,0 +1,225 @@
+---
+id: m02
+titolo: Copiare senza enzimi, e crescere
+sottotitolo: Stampi, nucleotidi attivati, crescita geometrica e crescita parabolica
+tipo: capitolo
+livello: applica
+minuti: 60
+luogo: base
+concetti: copiatura su stampo; nucleotidi attivati; crescita geometrica; crescita parabolica
+fonti: L. E. Orgel, Critical Reviews in Biochemistry and Molecular Biology 39, 99 (2004); G. von Kiedrowski, Angewandte Chemie 25, 932 (1986); E. Szathmáry, I. Gladkih, Journal of Theoretical Biology 138, 55 (1989); Libro della galassia, capitolo «Il mondo a RNA», sezioni Copiare senza enzimi, Crescita geometrica e Crescita esponenziale e crescita parabolica
+c-gr: g/9.81
+---
+
+La base delle stazioni di {{pianeta}} ospita il laboratorio di chimica dell'RNA, e Lena Vogt tiene appeso un solo grafico: due curve di crescita con la stessa pendenza iniziale e destini opposti.
+
+Il modulo arriva a quel grafico passando per la copiatura.
+
+## Lo stampo {#stampo}
+
+Se l'RNA è stato il primo materiale genetico, all'inizio doveva essere copiato senza enzimi proteici.
+
+L'idea più semplice sfrutta la complementarità: una catena esistente fa da **stampo**, i nucleotidi liberi si appaiano alle sue basi, e se i nucleotidi vicini si uniscono fra loro si forma una catena complementare.
+
+Copiando a sua volta la copia si riottiene la sequenza originale.
+
+Il primo ostacolo è energetico. In acqua l'unione di due nucleotidi con un legame fosfodiesterico è sfavorevole, perché libera una molecola d'acqua.
+
+Le cellule usano nucleotidi trifosfati, che portano con sé l'energia necessaria; la chimica prebiotica usa **nucleotidi attivati**, con un gruppo imidazolico legato al fosfato, che reagiscono spontaneamente con l'ossidrile di un nucleotide vicino.
+
+Dalla fine degli anni sessanta Leslie Orgel e il suo gruppo studiarono questa via: su uno stampo fatto di sole citosine, guanosine attivate con il 2-metilimidazolo si allineano e si uniscono in catene lunghe alcune decine di nucleotidi, in prevalenza con i legami corretti.
+
+## I quattro ostacoli successivi {#ostacoli}
+
+| Ostacolo | Natura del problema | Stato |
+|---|---|---|
+| asimmetria fra le coppie | A e U hanno due legami a idrogeno, tengono meno i monomeri | irrisolto |
+| errori frequenti | precisione per nucleotide sotto il 95 % su stampi misti | migliorato |
+| separazione dei filamenti | la doppia elica si riappaia più in fretta di quanto si copi | irrisolto |
+| monomeri della forma sbagliata | un enantiomero errato interrompe la crescita | parzialmente aggirato |
+
+La prima riga spiega un fatto sperimentale noto: le sequenze ricche di citosina e guanina si copiano bene, quelle ricche di adenina e uracile male.
+
+La terza è la più grave, e ha una formulazione quantitativa: scaldando, le catene si separano; raffreddando, si riappaiano in millisecondi, mentre un nuovo filamento richiede ore per formarsi.
+
+Negli ultimi anni il gruppo di Jack Szostak ha individuato intermedi più reattivi, coppie di nucleotidi unite da un ponte di imidazolo, che accelerano l'aggiunta di un fattore cento.
+
+## Il modello in tre passi {#trepassi}
+
+La versione più semplice di un sistema che si copia ha tre passaggi.
+
+Uno stampo lega due frammenti complementari; i frammenti, vicini e orientati, si uniscono; il doppio filamento che ne risulta si separa in due stampi, ciascuno pronto a ricominciare.
+
+$$T + A + B \rightleftharpoons M \longrightarrow D \rightleftharpoons 2\,T$$
+
+Nel 1986 Günter von Kiedrowski realizzò questo schema con un esanucleotide di DNA autocomplementare, ottenuto dall'unione chimica di due trinucleotidi: fu il primo replicatore chimico senza enzimi.
+
+La sua crescita era lenta e di un tipo particolare, che il resto del modulo esamina.
+
+## La crescita geometrica {#geometrica}
+
+Si immagini una popolazione di molecole che si copiano a cicli, per esempio a ogni variazione di temperatura che separa le doppie eliche.
+
+Se in un ciclo una frazione $f$ delle molecole produce una copia, da $N$ molecole se ne ottengono $N(1+f)$.
+
+::: legge Crescita geometrica di un replicatore
+$$N_n = N_0 (1+f)^n$$
+dove $f$, fra zero e uno, è la frazione copiata per ciclo. Il numero di cicli per raddoppiare vale
+$$n_2 = \frac{\ln 2}{\ln(1+f)} .$$
+:::
+
+| f | Cicli per raddoppiare | Molecole dopo 10 cicli, da una |
+|---|---|---|
+| 1,0 | 1,0 | 1 024 |
+| 0,5 | 1,71 | 57,7 |
+| 0,3 | 2,64 | 13,8 |
+| 0,1 | 7,27 | 2,59 |
+
+La seconda colonna cresce in fretta al diminuire della frazione copiata, e la terza mostra quanto la differenza pesi su dieci cicli.
+
+Il modello descrive bene le prime fasi di una reazione a catena della polimerasi, dove la frazione copiata è vicina a uno, e la crescita di un replicatore a RNA finché i nucleotidi non si esauriscono.
+
+## Che cosa il modello trascura {#trascura}
+
+Due fatti.
+
+**Le risorse finiscono.** Quando i nucleotidi attivati si esauriscono la crescita rallenta e si ferma, e il numero di molecole tende a un massimo fissato dal materiale disponibile.
+
+**Le copie contengono errori.** Se ogni nucleotide viene copiato correttamente con probabilità $q$, una molecola di $L$ nucleotidi viene copiata senza errori con probabilità
+
+$$Q = q^L ,$$
+
+e le copie esatte crescono come $N_0(1 + fQ)^n$, più lentamente della popolazione totale.
+
+| L | Q con q = 0,99 | Copie esatte dopo 10 cicli con f = 1 |
+|---|---|---|
+| 34 | 0,71 | 214 |
+| 100 | 0,366 | 22,6 |
+| 200 | 0,134 | 3,5 |
+| 400 | 0,018 | 1,2 |
+
+La prima riga corrisponde a un piccolo ribozima a testa di martello, l'ultima a una molecola lunga quanto un ribozima polimerasi: le copie esatte di quest'ultima dopo dieci cicli sono poco più di una.
+
+## Esponenziale contro parabolica {#parabolica}
+
+Nel tempo continuo la crescita geometrica diventa esponenziale: se la velocità di produzione è proporzionale al numero di molecole presenti, la soluzione è un esponenziale.
+
+Il replicatore di von Kiedrowski si comportava in modo diverso.
+
+Il prodotto della copiatura è una doppia elica stabile, che si separa con difficoltà: gran parte degli stampi resta impegnata in coppie inattive, e soltanto la frazione di stampi liberi in equilibrio con le coppie, proporzionale alla radice della concentrazione totale, partecipa alla reazione.
+
+$$\frac{dN}{dt} = k\sqrt{N} \quad \Longrightarrow \quad N(t) = \left(\sqrt{N_0} + \frac{kt}{2}\right)^2$$
+
+È una **crescita parabolica**: il numero di molecole cresce come il quadrato del tempo.
+
+| Tempo (unità di 2/k) | Esponenziale con la stessa velocità iniziale | Parabolica |
+|---|---|---|
+| 1 | 2,72 | 4,0 |
+| 2 | 7,39 | 9,0 |
+| 5 | 148 | 36 |
+| 10 | 2,2×10⁴ | 121 |
+| 20 | 4,9×10⁸ | 441 |
+
+Nelle prime righe la parabolica è persino più veloce, e dalla terza in poi l'esponenziale la supera di ordini di grandezza.
+
+## Perché la differenza decide l'evoluzione {#decide}
+
+Quando due replicatori con crescita esponenziale competono per le stesse risorse, quello leggermente più veloce elimina l'altro, perché il rapporto fra le popolazioni cresce esponenzialmente: è la selezione naturale nella forma più semplice.
+
+Eörs Szathmáry e Irina Gladkih mostrarono nel 1989 che con una crescita parabolica, invece, replicatori diversi tendono a coesistere e la selezione non sceglie.
+
+La ragione è aritmetica: con crescita parabolica il rapporto fra due popolazioni tende a un valore costante invece di divergere.
+
+| Tipo di crescita | Rapporto fra due popolazioni nel tempo | Esito evolutivo |
+|---|---|---|
+| esponenziale | diverge | il più veloce vince |
+| parabolica | tende a una costante | coesistenza |
+| sublineare in generale | tende a una costante | coesistenza |
+
+Un sistema chimico che si copia senza liberare i propri prodotti è quindi incapace di evoluzione darwiniana.
+
+Per l'evoluzione servono replicatori che si separino dalle copie e crescano in modo esponenziale, come i due ribozimi di circa settanta nucleotidi che nel 2009 Tracey Lincoln e Gerald Joyce fecero copiare a vicenda in modo esponenziale e indefinito.
+
+Il registro delle copie annota che questo è il criterio con cui il laboratorio giudica un sistema: la forma della curva di crescita, invece della velocità.
+
+## Il collo di bottiglia della separazione {#separazione}
+
+Il terzo ostacolo della tabella merita un conto, perché è quello che nessuna chimica ha superato.
+
+Una doppia elica di RNA di venti coppie di basi ha un'energia di appaiamento di circa meno 130 chilojoule per mole, quindi la sua costante di dissociazione a venticinque gradi vale
+
+$$K_d = e^{-130\,000/(8{,}314 \times 298)} = 1{,}6\times10^{-23} \ \text{mol/L} ,$$
+
+cioè la coppia resta unita in qualunque condizione realistica.
+
+Scaldare la separa: la temperatura di fusione di un'elica di venti coppie, in soluzione salina, sta attorno ai sessanta gradi.
+
+Il problema compare al raffreddamento.
+
+| Processo | Tempo caratteristico |
+|---|---|
+| riappaiamento di due filamenti complementari a 1 µmol/L | 30 s |
+| riappaiamento a 1 mmol/L | 30 ms |
+| aggiunta di un nucleotide attivato su stampo | 10-60 min |
+| copiatura di venti nucleotidi | ore o giorni |
+
+Il confronto fra la seconda e la quarta riga dà il rapporto che definisce il problema: il riappaiamento è dieci milioni di volte più rapido della copiatura, quindi dopo un raffreddamento i filamenti si ritrovano appaiati prima che un nuovo filamento sia cominciato.
+
+Le soluzioni proposte agiscono tutte sulla geometria invece che sulla chimica.
+
+**Prima soluzione: la diluizione estrema.** A concentrazioni bassissime il riappaiamento rallenta, e la copiatura, che dipende dalla concentrazione dei monomeri invece che degli stampi, rallenta meno. Il costo è una produttività minima.
+
+**Seconda soluzione: la separazione fisica.** Un flusso che allontana i due filamenti appena separati, per esempio in un poro con convezione termica, impedisce il riappaiamento.
+
+**Terza soluzione: il ghiaccio.** Nelle vene di salamoia i filamenti restano separati dalle pareti di ghiaccio, e la concentrazione dei monomeri resta alta.
+
+La terza è quella che {{colonia}} sfrutta, e il modulo sul caso riporta i risultati ottenuti nelle piane poligonali.
+
+## Quanto costa separare i filamenti {#separare}
+
+La separazione di una doppia elica richiede di rompere gli appaiamenti, e il costo si calcola sommando i contributi delle coppie di basi adiacenti.
+
+| Coppie adiacenti | Energia libera a 37 °C |
+|---|---|
+| due coppie G con C | −3,3 kcal/mol |
+| una G con C e una A con U | −2,2 kcal/mol |
+| due coppie A con U | −1,1 kcal/mol |
+
+Per una doppia elica di venti coppie con metà G e C, il totale vale circa −44 kcal/mol, cioè −184 kJ/mol.
+
+La temperatura a cui metà delle molecole si separa si stima dalla relazione fra entalpia ed entropia di appaiamento, e per sequenze corte cresce di circa cinque gradi ogni cinque coppie aggiunte.
+
+| Lunghezza dell'elica | Temperatura di separazione, stima |
+|---|---|
+| 10 coppie | 35 °C |
+| 20 coppie | 58 °C |
+| 30 coppie | 68 °C |
+| 50 coppie | 76 °C |
+
+La seconda colonna spiega perché la copiatura su stampo si ferma: appena la copia supera una ventina di nucleotidi, separarla richiede temperature che idrolizzano i nucleotidi attivati rimasti in soluzione.
+
+Il conflitto è strutturale invece che tecnico. L'appaiamento che rende possibile la copiatura è lo stesso che impedisce il distacco, e la sua forza cresce con la lunghezza della copia prodotta.
+
+Lena Vogt riassume la situazione dicendo che il sistema diventa vittima del proprio successo: più lunga è la copia, meglio aderisce, e meno probabile è che se ne vada.
+
+Le vie d'uscita note sono tre, e il capitolo le riprende nel modulo sui limiti: cicli termici, che pagano in monomeri idrolizzati; cicli di pH, che richiedono gradienti stabili; e un catalizzatore che separi i filamenti, cioè un ribozima con funzione di elicasi, che nessuno ha ottenuto.
+
+## Domande {#esercizi}
+
+::: esercizio I cicli per raddoppiare [base]
+Con una frazione copiata di 0,2, quanti cicli servono per raddoppiare la popolazione?
+>>> soluzione
+$n_2 = \ln 2/\ln 1{,}2 = 3{,}80$ cicli.
+:::
+
+::: esercizio Le copie esatte [medio]
+Un ribozima di 150 nucleotidi viene copiato con precisione 0,99 per nucleotide. Quale frazione di copie è esatta, e quante copie esatte dopo otto cicli con f = 1?
+>>> soluzione
+$Q = 0{,}99^{150} = 0{,}221$, quindi le copie esatte crescono come $1{,}221^{8} = 4{,}9$ a partire da una molecola.
+:::
+
+::: esercizio Perché la parabolica non seleziona [avanzato]
+Spiegare perché una crescita parabolica impedisce alla selezione di scegliere fra due replicatori.
+>>> soluzione
+Perché con crescita parabolica la velocità di ciascuna popolazione è proporzionale alla radice del proprio numero, quindi la popolazione minore cresce in proporzione più in fretta della maggiore. Il rapporto fra le due tende a un valore costante determinato dalle costanti cinetiche, invece di divergere.
+:::
