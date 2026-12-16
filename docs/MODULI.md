@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 83 pianeti hanno i loro moduli: 1525 moduli di 24 tipi, 1.850.674 parole, di cui 257.601 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 91 pianeti hanno i loro moduli: 1685 moduli di 24 tipi, 2.036.717 parole, di cui 288.453 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -23,7 +23,15 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 64. Stechiometria e reagente limitante | 20 | 18 | 6 | 22.096 | 15% | 68 | 895 |
 | 65. Resa e bilanci di materia | 20 | 18 | 6 | 22.043 | 13% | 59 | 945 |
 | 66. Termochimica e calorimetria | 20 | 18 | 6 | 22.542 | 12% | 63 | 945 |
+| 67. Velocità di reazione | 20 | 18 | 6 | 22.009 | 12% | 65 | 945 |
+| 68. Temperatura e attivazione | 20 | 18 | 6 | 22.015 | 13% | 67 | 945 |
+| 69. Equilibrio chimico | 20 | 18 | 6 | 22.616 | 18% | 86 | 865 |
+| 70. Perturbazioni dell’equilibrio | 20 | 18 | 6 | 24.413 | 18% | 87 | 890 |
 | 71. Acidi, basi e pH | 18 | 16 | 6 | 22.723 | 17% | 61 | 700 |
+| 72. Soluzioni tampone | 20 | 18 | 6 | 25.318 | 18% | 89 | 890 |
+| 73. Ossidazione, riduzione ed elettrochimica | 20 | 18 | 6 | 23.690 | 18% | 89 | 900 |
+| 74. Chimica organica e scheletri carboniosi | 20 | 18 | 6 | 23.799 | 18% | 90 | 900 |
+| 75. Polimeri e materiali | 20 | 18 | 6 | 22.183 | 18% | 86 | 900 |
 | 12. Dagli zeri alla struttura di un polinomio | 18 | 16 | 6 | 22.122 | 12% | 81 | 705 |
 | 13. Esistenza, unicità e approssimazione | 18 | 16 | 6 | 22.103 | 13% | 66 | 705 |
 | 1. Linguaggio e ragionamento matematico | 18 | 16 | 6 | 22.122 | 15% | 59 | 660 |
@@ -580,6 +588,122 @@ Concetti: sistema e ambiente; calore e lavoro; capacità termica e calore specif
 | 19 | Sintesi della termochimica | Sintesi | Base | 25 | 1052 | 73 | Vena Zaul |
 | 20 | Problemi | Banca di problemi | Applica | 90 | 806 | 658 | base delle stazioni |
 
+## 67. Velocità di reazione
+
+*Su un pianeta senz'aria e gelido, lontano da una stella bianca e violenta, tutto avviene lentamente: la colonia misura il tempo delle reazioni come altrove si misura la resa, e progetta ogni impianto intorno alla domanda di quanti secondi, giorni o anni servano.* Pianeta C-17, area «Velocità ed equilibrio». Voci: Dagny Solheim, ingegnera dei reattori chimici della colonia; Anjali Raghunathan, chimica del laboratorio cinetico; Saoirse Bannon, responsabile della conservazione delle scorte e dei materiali; Rasmus Thorvald, insegnante della scuola, che fa cronometrare ogni cosa agli studenti; il registro dei tempi.
+
+Concetti: velocità di reazione; velocità media e velocità istantanea; misura della velocità; fattori che cambiano la velocità; teoria degli urti; legge cinetica; costante di velocità; ordine di reazione; metodo delle velocità iniziali; reazioni di ordine zero; reazioni del primo ordine; tempo di dimezzamento; reazioni del secondo ordine; passaggi elementari e meccanismo; riconoscere l'ordine dai grafici; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Quanto in fretta avviene una reazione | Capitolo di campo | Base | 60 | 1518 | 86 | Colonia Vadu |
+| 02 | La legge che lega velocità e concentrazioni | Capitolo di campo | Applica | 60 | 1582 | 112 | Statio tempestatum Caar |
+| 03 | Leggere il tempo in un grafico | Capitolo di campo | Approfondisci | 70 | 1599 | 98 | Observatorium Rara |
+| 04 | La croce che scompare | Esperimento sul campo | Base | 50 | 1148 | 109 | Domus vitreae Maris |
+| 05 | Sessanta giorni di una sonda | Lettura di dati | Applica | 45 | 1007 | 103 | Bolis Riis |
+| 06 | Il passaggio stretto | Analogia guidata | Base | 35 | 949 | 60 | Spelunca Mibe |
+| 07 | Gli esponenti presi dall'equazione | Errore del colono | Base | 35 | 867 | 91 | Pharus Marli |
+| 08 | Quanto dura un reagente | Dialogo | Applica | 40 | 903 | 54 | Castrum primae expeditionis |
+| 09 | Da come cambia a dove sarà | Dimostrazione | Approfondisci | 50 | 836 | 125 | Excubitorium Nese |
+| 10 | Quanto macinare il minerale | Caso della colonia | Applica | 50 | 1095 | 161 | Fodina Solten |
+| 11 | Seguire una reazione con la luce | Biografia di uno strumento | Applica | 45 | 1054 | 117 | Excubitorium Neli |
+| 12 | Quanti anni per un cristallo | Stima di Fermi | Applica | 40 | 983 | 72 | Crystalli Sada |
+| 13 | Il primo che misurò una velocità | Storia di una scoperta | Base | 40 | 1065 | 173 | Domus vitreae Isel |
+| 14 | Contare il tempo con una legge del primo ordine | Ponte fra discipline | Approfondisci | 50 | 1178 | 75 | Crater Dacor |
+| 15 | Trent'anni per mangiare una paratia | Cronaca della colonia | Applica | 40 | 1035 | 106 | Naufragium Marsol |
+| 16 | Le parole della velocità | Glossario ragionato | Base | 25 | 1195 | 138 | base delle stazioni |
+| 17 | L'ordine di una reazione, determinato due volte | Relazione di campo | Applica | 50 | 1001 | 70 | Fodina Near |
+| 18 | Dove una legge cinetica smette di valere | Modello e limiti | Approfondisci | 45 | 1227 | 162 | Arcus Tonul |
+| 19 | Sintesi della velocità di reazione | Sintesi | Base | 25 | 959 | 75 | Vena Velda |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 808 | 679 | base delle stazioni |
+
+## 68. Temperatura e attivazione
+
+*Su un pianeta freddo con un velo d'aria, dove la stessa reazione impiega tredici volte il tempo che impiegherebbe in una stanza terrestre, la colonia tratta la temperatura come un reagente: la misura, la paga in energia e, dove può, la sostituisce con un catalizzatore.* Pianeta C-18, area «Velocità ed equilibrio». Voci: Zeynep Aydın, ingegnera dei reattori riscaldati della colonia; Olof Lindén, chimico dei catalizzatori; Bakary Traoré, responsabile dell'energia e dei consumi termici; Ingvild Rasch, insegnante della scuola, che fa misurare agli studenti la stessa reazione a quattro temperature; il quaderno delle temperature.
+
+Concetti: barriera di energia; complesso attivato; energia di attivazione; distribuzione delle energie molecolari; teoria degli urti; equazione di Arrhenius; fattore preesponenziale; grafico di Arrhenius; confronto fra due temperature; regola dei dieci gradi; intermedi e stati di transizione; catalizzatori; catalisi omogenea; catalisi eterogenea; enzimi; ordini di grandezza.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La collina che ogni reazione deve scavalcare | Capitolo di campo | Base | 60 | 1539 | 65 | Appulsus Elraar |
+| 02 | L'equazione che lega velocità e temperatura | Capitolo di campo | Applica | 60 | 1587 | 55 | Statio tempestatum Oraca |
+| 03 | Abbassare la collina invece di scalarla | Capitolo di campo | Approfondisci | 70 | 1603 | 151 | Observatorium Mora |
+| 04 | La stessa reazione in quattro bagni | Esperimento sul campo | Base | 50 | 1071 | 111 | Domus vitreae Vane |
+| 05 | Una curva che si piega | Lettura di dati | Applica | 45 | 977 | 124 | Bolis Ello |
+| 06 | Il valico e la folla | Analogia guidata | Base | 35 | 1041 | 103 | Spelunca Corrin |
+| 07 | I gradi sbagliati nell'esponente | Errore del colono | Base | 35 | 1003 | 77 | Pharus Marri |
+| 08 | Scaldare quanto basta | Dialogo | Applica | 40 | 969 | 129 | Castrum primae expeditionis |
+| 09 | Da dove viene l'esponenziale | Dimostrazione | Approfondisci | 50 | 964 | 119 | Excubitorium Cato |
+| 10 | Scaldare o catalizzare | Caso della colonia | Applica | 50 | 1026 | 71 | Fodina Camar |
+| 11 | Tenere ferma la temperatura | Biografia di uno strumento | Applica | 45 | 1042 | 154 | Excubitorium Lica |
+| 12 | La temperatura che conta in un giorno | Stima di Fermi | Applica | 40 | 924 | 128 | Obelisci Norda |
+| 13 | L'equazione del 1889 | Storia di una scoperta | Base | 40 | 1011 | 127 | Domus vitreae Tenora |
+| 14 | Il freddo che conserva | Ponte fra discipline | Approfondisci | 50 | 1194 | 149 | Silva lapidea Corza |
+| 15 | Cinque gradi di troppo | Cronaca della colonia | Applica | 40 | 1004 | 146 | Naufragium Isora |
+| 16 | Le parole della temperatura | Glossario ragionato | Base | 25 | 1130 | 81 | base delle stazioni |
+| 17 | Un'energia di attivazione, misurata con cura | Relazione di campo | Applica | 50 | 1038 | 117 | Fodina Seva |
+| 18 | Dove l'equazione di Arrhenius si piega | Modello e limiti | Approfondisci | 45 | 1039 | 154 | Arcus Zanor |
+| 19 | Sintesi della temperatura e dell'attivazione | Sintesi | Base | 25 | 1145 | 122 | Vena Terza |
+| 20 | Problemi | Banca di problemi | Applica | 90 | 708 | 573 | base delle stazioni |
+
+## 69. Equilibrio chimico
+
+*Un pianeta dove l'anidride carbonica dell'aria, l'acqua calda delle sorgenti e il calcare delle terrazze stanno fermi gli uni accanto agli altri senza esaurirsi, e dove ogni impianto della colonia deve fare i conti con reazioni che si fermano prima di finire* Pianeta C-19, area «Velocità ed equilibrio». Voci: Núria Bastida, chimica degli impianti di sintesi della colonia; Tomás Enquist, geochimico delle sorgenti e delle terrazze; Rohan Mistry, responsabile delle serre e dei cicli dell'anidride carbonica; Nadia Belkacem, insegnante di chimica della scuola; il registro degli equilibri.
+
+Concetti: equilibrio chimico; reazione reversibile; equilibrio dinamico; legge dell'azione di massa; costante di equilibrio; costante in concentrazione; costante in pressione; quoziente di reazione; tabella delle quantità; approssimazione dei termini piccoli; energia di Gibbs standard di reazione; equilibrio eterogeneo; attività; stato standard; resa all'equilibrio; conversione; velocità diretta e inversa; costante di dissociazione; prodotto di solubilità; grado di avanzamento; miscela di reazione; condizione di equilibrio; costante combinata.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Reazioni che si fermano prima | Capitolo di campo | Base | 50 | 1698 | 259 | Vicus Lomo |
+| 02 | La costante di equilibrio | Capitolo di campo | Applica | 55 | 1687 | 126 | base delle stazioni |
+| 03 | Quoziente, calcoli ed energia di Gibbs | Capitolo di campo | Approfondisci | 60 | 1539 | 151 | base delle stazioni |
+| 04 | Due cariche, un pareggio | Esperimento sul campo | Base | 40 | 1161 | 168 | Excubitorium Molo |
+| 05 | Le acque delle sorgenti | Lettura di dati | Applica | 45 | 1042 | 226 | Crustae Lervel |
+| 06 | Il ponte fra le due rive | Analogia guidata | Base | 35 | 959 | 151 | Arcus Rinsil |
+| 07 | La carica calcolata al contrario | Errore del colono | Applica | 35 | 1062 | 182 | Statio tempestatum Vaca |
+| 08 | Quanta anidride carbonica nelle serre | Dialogo | Applica | 40 | 920 | 151 | Domus vitreae Nemo |
+| 09 | La costante dalle due velocità | Dimostrazione | Approfondisci | 45 | 881 | 167 | Observatorium Ramar |
+| 10 | Il forno da calce che non cuoceva | Caso della colonia | Applica | 45 | 1021 | 189 | Fodina Marra |
+| 11 | La sonda a membrana | Biografia di uno strumento | Applica | 40 | 1173 | 143 | Bolis Solli |
+| 12 | Quanto cresce una terrazza | Stima di Fermi | Applica | 40 | 979 | 190 | Scalae Peos |
+| 13 | Come si arrivò alla legge | Storia di una scoperta | Base | 35 | 1088 | 143 | Cippus Sada |
+| 14 | Dove e quando | Ponte fra discipline | Approfondisci | 40 | 1354 | 197 | Pharus Girin |
+| 15 | Le serre del secondo anno | Cronaca della colonia | Applica | 40 | 1046 | 208 | Domus vitreae Vadu |
+| 16 | Glossario dell'equilibrio | Glossario ragionato | Base | 30 | 1038 | 160 | Spelunca Silfen |
+| 17 | Relazione sulla misura di una costante | Relazione di campo | Approfondisci | 45 | 1022 | 133 | Castrum primae expeditionis |
+| 18 | Dove la costante smette di essere costante | Modello e limiti | Approfondisci | 45 | 1029 | 192 | Vena Gida |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 787 | 132 | Arenae Rinfen |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1130 | 788 | Naufragium Rane |
+
+## 70. Perturbazioni dell’equilibrio
+
+*Un pianeta con quarantaquattro bar d'aria e ottantasei gradi alla superficie, dove comprimere costa poco e raffreddare costa molto, e dove ogni impianto sceglie le proprie condizioni di lavoro contro quelle di fuori* Pianeta C-20, area «Velocità ed equilibrio». Voci: Ingrid Solberg, ingegnera dei reattori in pressione; Mateo Arrieta, responsabile dell'impianto dell'ammoniaca; Sunniva Krogh, chimica dell'impianto di contatto per l'acido solforico; Kwame Adjei, insegnante di chimica della scuola; il quaderno delle perturbazioni.
+
+Concetti: principio di Le Chatelier; perturbazione di un equilibrio; aggiunta di un reagente; sottrazione di un prodotto; effetto dello ione comune; variazione di volume; variazione di pressione totale; gas inerte a volume costante; gas inerte a pressione costante; reazione esotermica; reazione endotermica; equazione di van 't Hoff; entalpia standard di reazione; costante di equilibrio; costante in pressione; quoziente di reazione; catalizzatore; compromesso fra resa e velocità; processo Haber-Bosch; processo di contatto; sottrazione continua del prodotto; condizioni di lavoro; selettività.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il principio di Le Chatelier | Capitolo di campo | Base | 55 | 1552 | 207 | Statio Orael |
+| 02 | Comprimere ed espandere | Capitolo di campo | Applica | 55 | 1506 | 211 | base delle stazioni |
+| 03 | La temperatura e l'equazione di van 't Hoff | Capitolo di campo | Approfondisci | 60 | 1782 | 168 | base delle stazioni |
+| 04 | L'equilibrio nella siringa | Esperimento sul campo | Base | 45 | 1061 | 140 | Statio tempestatum Toli |
+| 05 | Il reattore perturbato | Lettura di dati | Applica | 45 | 1077 | 230 | Bolis Solmo |
+| 06 | Quattro immagini per una perturbazione | Analogia guidata | Base | 35 | 1148 | 146 | Arcus Noros |
+| 07 | L'azoto aggiunto al reattore | Errore del colono | Applica | 40 | 1011 | 212 | Pharus Cava |
+| 08 | Scegliere le condizioni dell'impianto | Dialogo | Applica | 45 | 978 | 220 | Domus vitreae Lopa |
+| 09 | Da dove viene l'equazione di van 't Hoff | Dimostrazione | Approfondisci | 45 | 1048 | 180 | Observatorium Toli |
+| 10 | L'impianto di contatto | Caso della colonia | Applica | 50 | 1311 | 215 | Fodina Arver |
+| 11 | L'autoclave da laboratorio | Biografia di uno strumento | Applica | 40 | 1242 | 155 | Excubitorium Seel |
+| 12 | Quanto conviene comprimere | Stima di Fermi | Applica | 40 | 1043 | 164 | Obelisci Safen |
+| 13 | Chi ha formulato il principio | Storia di una scoperta | Base | 35 | 1291 | 160 | Cippus Fenos |
+| 14 | Quanto ci mette a riassestarsi | Ponte fra discipline | Approfondisci | 40 | 1394 | 205 | Monolithus Peul |
+| 15 | Il lotto raffreddato | Cronaca della colonia | Applica | 40 | 1232 | 165 | Domus vitreae Dura |
+| 16 | Glossario delle perturbazioni | Glossario ragionato | Base | 30 | 1017 | 170 | Spelunca Norqua |
+| 17 | Relazione sulla misura di un'entalpia di reazione | Relazione di campo | Approfondisci | 45 | 1125 | 154 | Castrum primae expeditionis |
+| 18 | Dove il principio sbaglia | Modello e limiti | Approfondisci | 45 | 1449 | 198 | Lacus ignis Mimi |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 998 | 134 | Scaturigo Albe |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1148 | 943 | Naufragium Lilo |
+
 ## 71. Acidi, basi e pH
 
 *Su un pianeta caldo e vulcanico, dove l'acqua sta a 87 gradi e l'aria contiene il 5,2% di anidride carbonica, il pH di ogni acqua racconta da dove viene e che cosa ha incontrato.* Pianeta C-21, area «Acidi, redox e carbonio». Voci: Hana Rautio, chimica delle acque della colonia, che non si fida di un pH misurato senza la temperatura; Davide Orsini, tecnico degli impianti, che ragiona in tubi, pompe e chili di calce; Selin Arıkan, geologa delle sorgenti, che legge il travertino come un archivio; il bollettino della colonia, che registra i fatti della settimana.
@@ -606,6 +730,122 @@ Concetti: acidi e basi secondo Arrhenius; acidi e basi secondo Brønsted e Lowry
 | 16 | Le parole di acidi e basi | Glossario ragionato | Base | 25 | 1038 | 75 | base delle stazioni |
 | 17 | Relazione di campo sulla Polla azzurra | Relazione di campo | Approfondisci | 90 | 1069 | 184 | Excubitorium Elmo |
 | 18 | Banca di problemi su acidi, basi e pH | Banca di problemi | Applica | 75 | 605 | 542 | base delle stazioni |
+
+## 72. Soluzioni tampone
+
+*Un pianeta senza atmosfera e a quaranta gradi sotto zero, dove ogni litro d'acqua è in un circuito chiuso e il pH di quel circuito è una grandezza da difendere invece che da misurare* Pianeta C-22, area «Acidi, redox e carbonio». Voci: Hanne Vestergaard, responsabile del trattamento delle acque; Pietro Sandri, chimico analitico del laboratorio; Amara Sissoko, agronoma delle serre idroponiche; Linnea Hultgren, insegnante di chimica della scuola; il registro dei tamponi.
+
+Concetti: effetto dello ione comune; soluzione tampone; coppia coniugata; equazione di Henderson-Hasselbalch; costante di dissociazione acida; pKa; intervallo di tamponamento; capacità tamponante; preparazione di un tampone; aggiunta di acido forte; aggiunta di base forte; diluizione di un tampone; titolazione acido-base; punto di equivalenza; punto di semiequivalenza; indicatore; curva di titolazione; acido poliprotico; tampone carbonato; tampone fosfato; forza ionica; pH apparente.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cos'è un tampone | Capitolo di campo | Base | 55 | 1571 | 221 | Nova Paten |
+| 02 | L'equazione di Henderson-Hasselbalch | Capitolo di campo | Applica | 55 | 1519 | 154 | base delle stazioni |
+| 03 | Capacità tamponante e titolazioni | Capitolo di campo | Approfondisci | 60 | 1718 | 203 | base delle stazioni |
+| 04 | Il tampone alla prova | Esperimento sul campo | Base | 50 | 1185 | 166 | Statio tempestatum Sear |
+| 05 | Le sei acque della colonia | Lettura di dati | Applica | 45 | 1090 | 200 | Bolis Solver |
+| 06 | Il magazzino con la scorta | Analogia guidata | Base | 35 | 1311 | 134 | Arcus Alos |
+| 07 | Il tampone preparato fuori intervallo | Errore del colono | Applica | 40 | 914 | 186 | Domus vitreae Orato |
+| 08 | Il pH delle serre | Dialogo | Applica | 45 | 1033 | 204 | Observatorium Arto |
+| 09 | Da dove viene la formula della capacità | Dimostrazione | Approfondisci | 45 | 1092 | 184 | Crystalli Pefen |
+| 10 | La lisciviazione che si fermava | Caso della colonia | Applica | 45 | 1462 | 204 | Fodina Tover |
+| 11 | Il pH-metro | Biografia di uno strumento | Applica | 40 | 1457 | 209 | Excubitorium Never |
+| 12 | Quanto tampone serve | Stima di Fermi | Applica | 40 | 1138 | 204 | Crater Pevel |
+| 13 | Chi ha costruito la scala del pH | Storia di una scoperta | Base | 35 | 1219 | 139 | Cippus Rinbe |
+| 14 | Il tampone dentro la titolazione | Ponte fra discipline | Approfondisci | 40 | 1441 | 202 | Monolithus Terter |
+| 15 | Il collasso del primo circuito | Cronaca della colonia | Applica | 40 | 1306 | 204 | Domus vitreae Marra |
+| 16 | Glossario dei tamponi | Glossario ragionato | Base | 30 | 991 | 173 | Spelunca Coral |
+| 17 | Relazione sulla determinazione di un pKa | Relazione di campo | Approfondisci | 45 | 1237 | 206 | Castrum primae expeditionis |
+| 18 | Dove l'equazione sbaglia | Modello e limiti | Approfondisci | 45 | 1509 | 207 | Saxum Peul |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 941 | 148 | Vena Danor |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1184 | 1001 | Naufragium Tone |
+
+## 73. Ossidazione, riduzione ed elettrochimica
+
+*Un pianeta dove i metalli si estraggono con la corrente e si perdono con la ruggine, e dove il bilancio energetico della colonia si misura in elettroni spostati* Pianeta C-23, area «Acidi, redox e carbonio». Voci: Beatrix Keller, responsabile dell'impianto elettrolitico; Ivan Horvat, ingegnere della corrosione e delle condotte; Chiara Vitale, chimica degli accumulatori; Tove Lindqvist, insegnante di chimica della scuola; il quaderno degli elettrodi.
+
+Concetti: ossidoriduzione; numero di ossidazione; semireazione; bilanciamento redox; ossidante; riducente; cella galvanica; anodo; catodo; ponte salino; potenziale standard di riduzione; elettrodo standard a idrogeno; serie dei potenziali; forza elettromotrice; energia di Gibbs ed elettrochimica; equazione di Nernst; costante di Faraday; elettrolisi; leggi di Faraday; sovratensione; corrosione; protezione catodica; accumulatore; cella a combustibile; titolazione redox.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Riconoscere e bilanciare una redox | Capitolo di campo | Base | 55 | 1605 | 187 | Colonia Vaten |
+| 02 | Le pile e i potenziali standard | Capitolo di campo | Applica | 60 | 1515 | 200 | base delle stazioni |
+| 03 | Nernst, Gibbs e Faraday | Capitolo di campo | Approfondisci | 60 | 1855 | 124 | base delle stazioni |
+| 04 | Costruire una pila e misurarla | Esperimento sul campo | Base | 50 | 1041 | 134 | Statio tempestatum Mora |
+| 05 | Le condotte della colonia | Lettura di dati | Applica | 45 | 1159 | 225 | Bolis Neel |
+| 06 | La cascata e il dislivello | Analogia guidata | Base | 35 | 1383 | 153 | Arcus Bemi |
+| 07 | Il segno invertito | Errore del colono | Applica | 40 | 820 | 167 | Domus vitreae Armar |
+| 08 | Dimensionare una cella elettrolitica | Dialogo | Applica | 45 | 931 | 200 | Observatorium Rava |
+| 09 | Da dove viene l'equazione di Nernst | Dimostrazione | Approfondisci | 45 | 904 | 173 | Crystalli Osda |
+| 10 | La condotta che si perforava a monte | Caso della colonia | Applica | 50 | 1216 | 210 | Fodina Orato |
+| 11 | Il potenziostato | Biografia di uno strumento | Applica | 40 | 1465 | 183 | Excubitorium Duca |
+| 12 | Quanta energia costa un metallo | Stima di Fermi | Applica | 40 | 940 | 200 | Crater Corza |
+| 13 | Volta, Faraday, Nernst | Storia di una scoperta | Base | 35 | 1188 | 133 | Cippus Terter |
+| 14 | Nernst e Henderson-Hasselbalch | Ponte fra discipline | Approfondisci | 40 | 953 | 184 | Monolithus Alrin |
+| 15 | Gli accumulatori del relitto | Cronaca della colonia | Applica | 40 | 1198 | 213 | Naufragium Solli |
+| 16 | Glossario dell'elettrochimica | Glossario ragionato | Base | 30 | 1330 | 184 | Spelunca Rinnor |
+| 17 | Relazione sulla misura di un potenziale standard | Relazione di campo | Approfondisci | 45 | 980 | 193 | Castrum primae expeditionis |
+| 18 | Dove la termodinamica non basta | Modello e limiti | Approfondisci | 45 | 1270 | 229 | Obelisci Osda |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 999 | 178 | Scaturigo Fenqua |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 938 | 771 | Fodina Elmo |
+
+## 74. Chimica organica e scheletri carboniosi
+
+*Un pianeta gelido con un velo d'aria, dove tutto ciò che è morbido, flessibile o trasparente va sintetizzato a partire dall'anidride carbonica, e dove la chimica del carbonio è la differenza fra una colonia abitabile e un rifugio* Pianeta C-24, area «Acidi, redox e carbonio». Voci: Signe Dahlberg, responsabile dell'impianto di sintesi organica; Rafael Pires, chimico dei materiali e dei polimeri; Nadira Haddad, analista del laboratorio strumentale; Emil Brandt, insegnante di chimica della scuola; il taccuino degli scheletri.
+
+Concetti: catena carboniosa; formula bruta; formula di struttura; formula condensata; formula a scheletro; alcano; serie omologa; gruppo alchilico; nomenclatura sistematica; isomeria di struttura; conformazione; cicloalcano; alchene; alchino; isomeria geometrica; chiralità; centro stereogenico; enantiomero; idrocarburo aromatico; gruppo funzionale; reazione di addizione; reazione di sostituzione; reazione di eliminazione; polimero; grado di insaturazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il carbonio e gli alcani | Capitolo di campo | Base | 55 | 1569 | 179 | Colonia Moismo |
+| 02 | Le forme dello scheletro | Capitolo di campo | Applica | 60 | 1548 | 199 | base delle stazioni |
+| 03 | Chiralità, anelli aromatici e gruppi funzionali | Capitolo di campo | Approfondisci | 60 | 1593 | 177 | base delle stazioni |
+| 04 | Separare una miscela di idrocarburi | Esperimento sul campo | Base | 50 | 1029 | 188 | Statio tempestatum Isse |
+| 05 | Il cromatogramma della frazione media | Lettura di dati | Applica | 45 | 1045 | 175 | Bolis Riva |
+| 06 | Mattoncini, alfabeto e nodi | Analogia guidata | Base | 35 | 1186 | 143 | Crystalli Rinal |
+| 07 | Il nome che indicava un'altra molecola | Errore del colono | Applica | 40 | 826 | 174 | Domus vitreae Cais |
+| 08 | Scegliere un solvente | Dialogo | Applica | 45 | 938 | 211 | Observatorium Neto |
+| 09 | Come si contano gli isomeri | Dimostrazione | Approfondisci | 45 | 1306 | 168 | Aranei Alsil |
+| 10 | Le guarnizioni che si spaccavano | Caso della colonia | Applica | 50 | 1428 | 215 | Fodina Rili |
+| 11 | Lo spettrometro infrarosso | Biografia di uno strumento | Applica | 40 | 955 | 192 | Excubitorium Marmo |
+| 12 | Quanti isomeri servono davvero | Stima di Fermi | Applica | 40 | 1227 | 200 | Crater Osbe |
+| 13 | Wöhler, Kekulé, van 't Hoff | Storia di una scoperta | Base | 35 | 1249 | 151 | Cippus Rinbe |
+| 14 | I numeri di ossidazione del carbonio | Ponte fra discipline | Approfondisci | 40 | 1027 | 196 | Monolithus Bepe |
+| 15 | Le pellicole che si sbriciolavano | Cronaca della colonia | Applica | 40 | 1046 | 194 | Domus vitreae Solar |
+| 16 | Glossario degli scheletri | Glossario ragionato | Base | 30 | 1107 | 114 | Spelunca Rinvel |
+| 17 | Relazione sull'identificazione di un composto | Relazione di campo | Approfondisci | 45 | 1394 | 184 | Castrum primae expeditionis |
+| 18 | Dove le formule ingannano | Modello e limiti | Approfondisci | 45 | 1329 | 191 | Paenitentes Teral |
+| 19 | Che cosa portare via | Sintesi | Base | 30 | 950 | 128 | Arenae Ulul |
+| 20 | Problemi del pianeta | Banca di problemi | Applica | 70 | 1047 | 862 | Naufragium Lodu |
+
+## 75. Polimeri e materiali
+
+*Un pianeta con quattordici bar d'aria e una temperatura da serra, dove la colonia produce ogni materiale flessibile che usa e misura la propria autonomia in catene di carbonio* Pianeta C-25, area «Acidi, redox e carbonio». Voci: Aurora Benedetti, responsabile dell'impianto di polimerizzazione; Kasper Nygaard, ingegnere dei materiali e delle prove meccaniche; Zainab Osei, analista della caratterizzazione; Ingmar Falk, insegnante di chimica della scuola; il registro delle catene.
+
+Concetti: monomero; polimero; unità ripetuta; grado di polimerizzazione; polimerizzazione per addizione; iniziatore radicalico; catalizzatore Ziegler-Natta; tatticità; polimerizzazione per condensazione; equazione di Carothers; massa molare media numerale; massa molare media ponderale; indice di polidispersione; temperatura di transizione vetrosa; cristallinità; termoplastico; termoindurente; elastomero; reticolazione; copolimero; polimero naturale; degradazione; riciclo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Monomeri e polimerizzazione per addizione | Capitolo di campo | Base | 55 | 1711 | 192 | Appulsus Sepato |
+| 02 | Catene ordinate e catene per condensazione | Capitolo di campo | Applica | 60 | 1755 | 189 | base delle stazioni |
+| 03 | Le medie e le proprietà | Capitolo di campo | Approfondisci | 60 | 1617 | 182 | base delle stazioni |
+| 04 | Il nylon all'interfaccia | Esperimento sul campo | Base | 50 | 1037 | 129 | Statio tempestatum Marra |
+| 05 | La distribuzione dei pesi molecolari | Lettura di dati | Applica | 45 | 1098 | 190 | Bolis Lose |
+| 06 | Collane, spaghetti e reti | Analogia guidata | Base | 35 | 849 | 157 | Arcus Alda |
+| 07 | Il lotto con le catene corte | Errore del colono | Applica | 40 | 921 | 182 | Domus vitreae Isri |
+| 08 | Scegliere il materiale per una tenuta | Dialogo | Applica | 45 | 1041 | 202 | Observatorium Liis |
+| 09 | Da dove viene l'equazione di Carothers | Dimostrazione | Approfondisci | 45 | 815 | 176 | Crustae Mios |
+| 10 | Il riciclo che peggiorava il materiale | Caso della colonia | Applica | 50 | 1326 | 202 | Fodina Loar |
+| 11 | La calorimetria differenziale | Biografia di uno strumento | Applica | 40 | 1152 | 186 | Excubitorium Tois |
+| 12 | Quanto polimero serve alla colonia | Stima di Fermi | Applica | 40 | 953 | 213 | Arenae Peda |
+| 13 | Staudinger, Carothers, Ziegler e Natta | Storia di una scoperta | Base | 35 | 1041 | 123 | Cippus Quanor |
+| 14 | Polimeri naturali e sintetici | Ponte fra discipline | Approfondisci | 45 | 958 | 201 | Scalae Norul |
+| 15 | Le serre che si sbriciolarono | Cronaca della colonia | Applica | 40 | 828 | 183 | Domus vitreae Oraora |
+| 16 | Glossario dei polimeri | Glossario ragionato | Base | 30 | 1046 | 170 | Terebra Fensil |
+| 17 | Caratterizzare un polimero sconosciuto | Relazione di campo | Approfondisci | 50 | 1197 | 191 | Castrum primae expeditionis |
+| 18 | Dove la media inganna | Modello e limiti | Approfondisci | 45 | 1056 | 183 | Scaturigo Girin |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 1064 | 138 | Vena Tonter |
+| 20 | Problemi sui polimeri | Banca di problemi | Applica | 60 | 718 | 577 | Naufragium Nese |
 
 ## 12. Dagli zeri alla struttura di un polinomio
 
