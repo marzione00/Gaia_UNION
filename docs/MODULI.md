@@ -2,10 +2,11 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 91 pianeti hanno i loro moduli: 1685 moduli di 24 tipi, 2.036.717 parole, di cui 288.453 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 92 pianeti hanno i loro moduli: 1705 moduli di 24 tipi, 2.059.415 parole, di cui 292.519 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| 76. Che cos'è la vita | 20 | 18 | 6 | 22.698 | 18% | 87 | 895 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -97,6 +98,35 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 123. Nuclei, decadimenti e datazioni | 18 | 16 | 6 | 22.107 | 15% | 68 | 745 |
 | 124. Energia dal nucleo: fusione nelle stelle | 18 | 16 | 6 | 22.125 | 13% | 72 | 745 |
 | 125. Particelle, espansione e Big Bang | 18 | 16 | 6 | 22.144 | 15% | 68 | 710 |
+
+## 76. Che cos'è la vita
+
+*Un pianeta freddo con un velo d'aria quasi tutta anidride carbonica, dove l'acqua liquida esiste soltanto dentro gli impianti della colonia, e dove la domanda «che cos'è la vita» smette di essere filosofica e diventa un criterio operativo per decidere che cosa un campione contiene* Pianeta B-01, area «La vita e la cellula». Voci: Hanna Virtanen, astrobiologa della colonia, che pretende criteri verificabili prima delle conclusioni; Elias Moreau, chimico dei solventi, che studia che cosa può fare le veci dell'acqua; Priya Raghavan, ingegnera delle serre, che misura l'acqua disponibile invece dell'acqua presente; Oskar Lindgren, insegnante, che porta le classi ai campi di penitenti e ai crateri.
+
+Concetti: proprietà dei viventi; metabolismo; omeostasi; riproduzione; evoluzione per selezione naturale; definizione operativa della NASA; casi limite; virus; elementi della vita; carbonio; silicio; acqua come solvente; legame a idrogeno; densità del ghiaccio; solventi alternativi; diagramma di fase; punto triplo; pressione di vapore; relazione di Clausius-Clapeyron; sublimazione; attività dell'acqua; acqua liquida in profondità; ambiente abitabile; ambiente abitato; fonti di energia per la vita.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le proprietà dei viventi | Capitolo di campo | Base | 50 | 1749 | 213 | Colonia Motova |
+| 02 | Definizioni a confronto | Capitolo di campo | Applica | 50 | 1625 | 180 | base delle stazioni |
+| 03 | Il carbonio, l'acqua e le alternative | Capitolo di campo | Approfondisci | 55 | 2036 | 208 | base delle stazioni |
+| 04 | L'acqua che bolle fredda | Esperimento sul campo | Base | 45 | 961 | 217 | Domus vitreae Cali |
+| 05 | Dove l'acqua potrebbe essere liquida | Lettura di dati | Applica | 45 | 886 | 153 | Bolis Arto |
+| 06 | Il cristallo e la cellula | Analogia guidata | Base | 40 | 1012 | 183 | Crystalli Terza |
+| 07 | Abitabile scambiato per abitato | Errore del colono | Applica | 45 | 933 | 200 | Castrum primae expeditionis |
+| 08 | Un virus è vivo? | Dialogo | Applica | 40 | 996 | 217 | Observatorium Tomo |
+| 09 | Da dove viene la relazione di Clausius-Clapeyron | Dimostrazione | Approfondisci | 50 | 1298 | 169 | Paenitentes Corpe |
+| 10 | Il ghiaccio che spariva senza bagnare | Caso della colonia | Applica | 45 | 1000 | 164 | Scopuli Tonter |
+| 11 | La misura dell'attività dell'acqua | Biografia di uno strumento | Applica | 40 | 1008 | 210 | Statio tempestatum Nemo |
+| 12 | Quanta acqua c'è là sotto | Stima di Fermi | Applica | 45 | 1366 | 169 | Fodina Padu |
+| 13 | Tre secoli di definizioni | Storia di una scoperta | Base | 40 | 797 | 140 | Cippus Beton |
+| 14 | La vita e il secondo principio | Ponte fra discipline | Approfondisci | 50 | 1026 | 194 | Crater Velrin |
+| 15 | Le serre che nessuno aveva smontato | Cronaca della colonia | Applica | 40 | 925 | 180 | Domus vitreae Solri |
+| 16 | Glossario di che cos'è la vita | Glossario ragionato | Base | 30 | 1061 | 127 | Terebra Giqua |
+| 17 | L'ambiente profondo è abitabile? | Relazione di campo | Approfondisci | 50 | 1359 | 196 | Excubitorium Neri |
+| 18 | I limiti del criterio | Modello e limiti | Approfondisci | 45 | 1043 | 174 | Saxum Cormi |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 847 | 152 | Vena Quabe |
+| 20 | Problemi su che cos'è la vita | Banca di problemi | Applica | 60 | 770 | 620 | Naufragium Orapa |
 
 ## 101. Marte: acqua e abitabilità passata
 
