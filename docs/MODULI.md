@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 104 pianeti hanno i loro moduli: 1945 moduli di 24 tipi, 2.328.097 parole, di cui 336.075 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 105 pianeti hanno i loro moduli: 1965 moduli di 24 tipi, 2.350.167 parole, di cui 339.437 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -19,6 +19,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.082 | 15% | 71 | 865 |
 | 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.055 | 15% | 71 | 865 |
 | 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.081 | 15% | 71 | 865 |
+| 89. Deriva genetica | 20 | 18 | 6 | 22.070 | 15% | 71 | 865 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -487,6 +488,35 @@ Concetti: carattere; allele; omozigote; eterozigote; genotipo; fenotipo; dominan
 | 18 | Che cosa una selezione non dimostra | Modello e limiti | Approfondisci | 45 | 1170 | 179 | Monolithus Osgi |
 | 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 926 | 135 | Vena Zacor |
 | 20 | Quattordici problemi su ereditarietà e selezione | Banca di problemi | Applica | 60 | 1061 | 499 | Naufragium Raver |
+
+## 89. Deriva genetica
+
+*Una superterra calda e quasi senza aria, stretta attorno a una nana arancione con un anno di sessantasei giorni, dove il più piccolo insediamento del settore studia la deriva genetica nelle proprie colture, discese tutte da un campione di fondazione di poche decine di ceppi* Pianeta B-14, area «Evoluzione e albero della vita». Voci: Zofia Krawiec, genetista delle popolazioni, che tiene cento linee parallele e parla di varianza prima che di media; Mahmoud Chalabi, microbiologo, che coltiva ceppi in volumi da un millilitro e conta le colonie a mano; Eila Rantanen, statistica, che ricava ogni conclusione da una distribuzione invece che da un singolo valore; Ansovino Ferraguti, insegnante, che fa estrarre biglie da un'urna per mostrare come una frequenza si perda.
+
+Concetti: deriva genetica; popolazione efficace; varianza della frequenza; eterozigosi; perdita di eterozigosi; fissazione; perdita di un allele; tempo di fissazione; probabilità di fissazione; prodotto fra popolazione e coefficiente; coalescenza; antenato comune più recente; effetto del fondatore; collo di bottiglia; media armonica; teoria neutrale; orologio molecolare; tasso di sostituzione; polimorfismo; mutazione neutra; allele quasi neutro; linee parallele; urna di Wright e Fisher; divergenza; distanza genetica.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il caso in una popolazione finita | Capitolo di campo | Base | 50 | 1593 | 166 | Vicus Pato |
+| 02 | La perdita di variabilità e la fissazione | Capitolo di campo | Applica | 55 | 1704 | 109 | base delle stazioni |
+| 03 | Deriva contro selezione, e la coalescenza | Capitolo di campo | Approfondisci | 55 | 1838 | 146 | base delle stazioni |
+| 04 | L'urna di Wright e Fisher | Esperimento sul campo | Base | 45 | 993 | 172 | Domus vitreae Arel |
+| 05 | Cento linee per duecento generazioni | Lettura di dati | Applica | 45 | 889 | 121 | Statio tempestatum Sera |
+| 06 | Dune, monete e cognomi | Analogia guidata | Base | 35 | 976 | 152 | Arenae Pepe |
+| 07 | La deriva non è un'alternativa | Errore del colono | Applica | 40 | 1255 | 176 | Excubitorium Orane |
+| 08 | Quanto è neutro il polimorfismo | Dialogo | Approfondisci | 40 | 1054 | 163 | Observatorium Line |
+| 09 | Il decadimento dell'eterozigosi, ricavato | Dimostrazione | Approfondisci | 50 | 869 | 136 | Crystalli Ulsil |
+| 10 | I colli di bottiglia della miniera | Caso della colonia | Applica | 45 | 1216 | 154 | Fodina Elri |
+| 11 | Stimare la dimensione efficace | Biografia di uno strumento | Applica | 45 | 997 | 138 | Excubitorium Momo |
+| 12 | Quanta variabilità resta alla colonia | Stima di Fermi | Applica | 40 | 986 | 151 | Lapis Ulul |
+| 13 | Da Wright a Kimura | Storia di una scoperta | Base | 35 | 948 | 170 | Cippus Bebe |
+| 14 | Dalla deriva all'albero della vita | Ponte fra discipline | Base | 35 | 886 | 111 | Silva lapidea Quaos |
+| 15 | La sesta stagione del programma | Cronaca della colonia | Base | 35 | 836 | 132 | Castrum primae expeditionis |
+| 16 | Glossario della deriva genetica | Glossario ragionato | Base | 30 | 1164 | 154 | Terebra Silpe |
+| 17 | Relazione sulle duecento generazioni | Relazione di campo | Approfondisci | 45 | 875 | 146 | Bolis Mois |
+| 18 | Che cosa la deriva non lascia distinguere | Modello e limiti | Approfondisci | 45 | 965 | 172 | Monolithus Gipe |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 942 | 145 | Vena Alton |
+| 20 | Quattordici problemi sulla deriva genetica | Banca di problemi | Applica | 60 | 1084 | 548 | Naufragium Orapa |
 
 ## 101. Marte: acqua e abitabilità passata
 

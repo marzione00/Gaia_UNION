@@ -9092,6 +9092,707 @@
     }
    ]
   },
+  "biology-14": {
+   "indice": 88,
+   "titolo": "Deriva genetica",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-14",
+   "colonia": "Vicus Pato",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una superterra calda e quasi senza aria, stretta attorno a una nana arancione con un anno di sessantasei giorni, dove il più piccolo insediamento del settore studia la deriva genetica nelle proprie colture, discese tutte da un campione di fondazione di poche decine di ceppi",
+    "filo": [
+     "B-14 ha raggio 7569 chilometri e massa 1,68 volte quella terrestre, con una gravità alla superficie di 11,65 metri al secondo quadrato, pari a 1,188 volte quella terrestre. L'orbita misura 0,2846 unità astronomiche attorno a K5V, una nana arancione, e porta il 215 per cento della luce che arriva sulla Terra. Un anno copre 66,3 giorni terrestri, e un giorno ne conta 19,5 ore.",
+     "L'atmosfera vale 0,0109 bar, poco più di dieci millibar, composta per il 70,9 per cento di anidride carbonica. La temperatura media è di 49,5 gradi, e la combinazione di aria rarefatta e vicinanza alla stella produce un'escursione giornaliera di oltre centoventi gradi. Il vento, pur essendo tenue, trascina polvere sufficiente a scolpire campi di barcane, le dune a mezzaluna che occupano le pianure orientali.",
+     "Vicus Pato è il più piccolo insediamento del settore: trentotto persone in un condotto lavico a sessanta metri di profondità, dove la roccia smorza l'escursione termica e la radiazione. Il nome che la colonia si è data significa villaggio, e la sua storia spiega perché il programma di ricerca che vi lavora si occupi di deriva genetica.",
+     "Tutte le colture della colonia discendono da un campione di fondazione di quarantadue ceppi microbici e nove varietà vegetali, portati in un singolo contenitore refrigerato. Nessun rifornimento è arrivato in sei anni locali, e il materiale si è riprodotto in volumi piccoli e isolati. Zofia Krawiec ha scritto nel registro delle linee, il quaderno in cui il programma annota la composizione di ogni coltura, che una colonia fondata da poche decine di ceppi è un esperimento di deriva che nessuno ha progettato e che tutti abitano."
+    ]
+   },
+   "parole": 22070,
+   "autovalutazione": 3362,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-14/01-modello-della-deriva.md",
+     "titolo": "Il caso in una popolazione finita",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1593,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "campionamento",
+      "generazioni",
+      "inevitabile",
+      "colonia",
+      "radice",
+      "urna",
+      "nonfa",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Vicus Pato"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "varianza della frequenza",
+      "fissazione",
+      "perdita di un allele",
+      "linee parallele",
+      "urna di Wright e Fisher"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-14/02-eterozigosi-e-fissazione.md",
+     "titolo": "La perdita di variabilità e la fissazione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1704,
+     "autovalutazione": 109,
+     "esercizi": 3,
+     "sezioni": [
+      "eterozigosi",
+      "equilibrio",
+      "fissazione",
+      "esiti",
+      "perche",
+      "misurata",
+      "linee",
+      "sei",
+      "perde",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "eterozigosi",
+      "perdita di eterozigosi",
+      "fissazione",
+      "tempo di fissazione",
+      "probabilità di fissazione",
+      "popolazione efficace",
+      "mutazione neutra"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-14/03-deriva-selezione-coalescenza.md",
+     "titolo": "Deriva contro selezione, e la coalescenza",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1838,
+     "autovalutazione": 146,
+     "esercizi": 3,
+     "sezioni": [
+      "prevale",
+      "coalescenza",
+      "neutrale",
+      "colture",
+      "stimare",
+      "origine",
+      "prodotto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "deriva genetica",
+      "probabilità di fissazione",
+      "prodotto fra popolazione e coefficiente",
+      "coalescenza",
+      "antenato comune più recente",
+      "allele quasi neutro",
+      "teoria neutrale",
+      "orologio molecolare",
+      "tasso di sostituzione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-14/04-esperimento-urna.md",
+     "titolo": "L'urna di Wright e Fisher",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 993,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "risultati",
+      "traiettorie",
+      "varianti",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Domus vitreae Arel"
+     },
+     "concetti": [
+      "deriva genetica",
+      "urna di Wright e Fisher",
+      "varianza della frequenza",
+      "fissazione",
+      "perdita di un allele",
+      "linee parallele"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-14/05-dati-cento-linee.md",
+     "titolo": "Cento linee per duecento generazioni",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 889,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "protocollo",
+      "serie",
+      "confronto",
+      "dispersione",
+      "perdute",
+      "distribuzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Sera"
+     },
+     "concetti": [
+      "deriva genetica",
+      "varianza della frequenza",
+      "eterozigosi",
+      "fissazione",
+      "linee parallele",
+      "popolazione efficace"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-14/06-analogia-barcane-e-monete.md",
+     "titolo": "Dune, monete e cognomi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 976,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "monete",
+      "dune",
+      "cognomi",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Arenae Pepe"
+     },
+     "concetti": [
+      "deriva genetica",
+      "varianza della frequenza",
+      "fissazione",
+      "perdita di un allele",
+      "effetto del fondatore"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-14/07-errore-deriva-e-selezione.md",
+     "titolo": "La deriva non è un'alternativa",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1255,
+     "autovalutazione": 176,
+     "esercizi": 3,
+     "sezioni": [
+      "alternative",
+      "nega",
+      "piccole",
+      "efficace",
+      "fissato",
+      "corretto",
+      "origine",
+      "commesso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Orane"
+     },
+     "concetti": [
+      "deriva genetica",
+      "teoria neutrale",
+      "prodotto fra popolazione e coefficiente",
+      "popolazione efficace",
+      "fissazione"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-14/08-dialogo-neutrale-o-selezionista.md",
+     "titolo": "Quanto è neutro il polimorfismo",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1054,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "krawiec",
+      "chalabi",
+      "confronto",
+      "rantanen",
+      "decidere",
+      "potrebbe",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Observatorium Line"
+     },
+     "concetti": [
+      "teoria neutrale",
+      "deriva genetica",
+      "polimorfismo",
+      "allele quasi neutro",
+      "prodotto fra popolazione e coefficiente",
+      "popolazione efficace"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-14/09-dimostrazione-eterozigosi.md",
+     "titolo": "Il decadimento dell'eterozigosi, ricavato",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 869,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "identita",
+      "equilibrio",
+      "coalescenza",
+      "dati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crystalli Ulsil"
+     },
+     "concetti": [
+      "eterozigosi",
+      "perdita di eterozigosi",
+      "popolazione efficace",
+      "coalescenza",
+      "mutazione neutra",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-14/10-caso-colli-di-bottiglia.md",
+     "titolo": "I colli di bottiglia della miniera",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1216,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "impianto",
+      "ingenuo",
+      "corretto",
+      "resto",
+      "stabilisce",
+      "cambiato",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Fodina Elri"
+     },
+     "concetti": [
+      "collo di bottiglia",
+      "media armonica",
+      "popolazione efficace",
+      "effetto del fondatore",
+      "eterozigosi",
+      "deriva genetica"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-14/11-strumento-stimare-la-dimensione.md",
+     "titolo": "Stimare la dimensione efficace",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 997,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "varianza",
+      "decadimento",
+      "conteggio",
+      "confronto",
+      "discordanza",
+      "consumo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Momo"
+     },
+     "concetti": [
+      "popolazione efficace",
+      "varianza della frequenza",
+      "eterozigosi",
+      "linee parallele",
+      "deriva genetica",
+      "collo di bottiglia"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-14/12-stima-quanta-variabilita.md",
+     "titolo": "Quanta variabilità resta alla colonia",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 986,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "portata",
+      "rimpiazzare",
+      "perdita",
+      "futuro",
+      "ricostituire",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Lapis Ulul"
+     },
+     "concetti": [
+      "effetto del fondatore",
+      "eterozigosi",
+      "popolazione efficace",
+      "deriva genetica",
+      "mutazione neutra"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-14/13-scoperta-da-wright-a-kimura.md",
+     "titolo": "Da Wright a Kimura",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 948,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "1931",
+      "controversia",
+      "1966",
+      "1968",
+      "1969",
+      "1982",
+      "filo",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 30,
+      "name": "Cippus Bebe"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "teoria neutrale",
+      "coalescenza",
+      "polimorfismo",
+      "orologio molecolare"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-14/14-ponte-deriva-e-filogenesi.md",
+     "titolo": "Dalla deriva all'albero della vita",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 886,
+     "autovalutazione": 111,
+     "esercizi": 3,
+     "sezioni": [
+      "precedente",
+      "consegna",
+      "restano",
+      "contributo",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Silva lapidea Quaos"
+     },
+     "concetti": [
+      "deriva genetica",
+      "orologio molecolare",
+      "tasso di sostituzione",
+      "divergenza",
+      "distanza genetica",
+      "coalescenza",
+      "teoria neutrale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-14/15-cronaca-sesta-stagione.md",
+     "titolo": "La sesta stagione del programma",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 836,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "allestimento",
+      "ritmo",
+      "contaminazione",
+      "procedura",
+      "chiusura",
+      "condotto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "linee parallele",
+      "deriva genetica",
+      "popolazione efficace",
+      "eterozigosi",
+      "collo di bottiglia"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-14/16-glossario-deriva.md",
+     "titolo": "Glossario della deriva genetica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1164,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "processo",
+      "dimensioni",
+      "variabilita",
+      "indietro",
+      "teoria",
+      "grandezze",
+      "distinzioni",
+      "impropri",
+      "programma",
+      "unita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Terebra Silpe"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "eterozigosi",
+      "fissazione",
+      "coalescenza",
+      "collo di bottiglia",
+      "teoria neutrale",
+      "media armonica"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-14/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sulle duecento generazioni",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 875,
+     "autovalutazione": 146,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "risultati",
+      "stime",
+      "analisi",
+      "raccomandazioni",
+      "incertezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Bolis Mois"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "eterozigosi",
+      "fissazione",
+      "linee parallele",
+      "teoria neutrale",
+      "tasso di sostituzione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-14/18-limiti-cosa-non-si-distingue.md",
+     "titolo": "Che cosa la deriva non lascia distinguere",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 965,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "soglia",
+      "siti",
+      "specie",
+      "efficace",
+      "generazioni",
+      "naturale",
+      "graduatoria",
+      "convivere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolithus Gipe"
+     },
+     "concetti": [
+      "deriva genetica",
+      "popolazione efficace",
+      "teoria neutrale",
+      "prodotto fra popolazione e coefficiente",
+      "linee parallele",
+      "polimorfismo"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-14/19-sintesi-deriva.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 942,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "deriva",
+      "variabilita",
+      "fissazione",
+      "competono",
+      "neutro",
+      "aperto",
+      "percorso",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Vena Alton"
+     },
+     "concetti": [
+      "deriva genetica",
+      "varianza della frequenza",
+      "eterozigosi",
+      "fissazione",
+      "prodotto fra popolazione e coefficiente",
+      "teoria neutrale",
+      "coalescenza"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-14/20-problemi-deriva.md",
+     "titolo": "Quattordici problemi sulla deriva genetica",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1084,
+     "autovalutazione": 548,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "ricorrenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Naufragium Orapa"
+     },
+     "concetti": [
+      "deriva genetica",
+      "varianza della frequenza",
+      "eterozigosi",
+      "fissazione",
+      "popolazione efficace",
+      "media armonica",
+      "coalescenza",
+      "tasso di sostituzione",
+      "divergenza"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
