@@ -4987,6 +4987,702 @@
     }
    ]
   },
+  "biology-08": {
+   "indice": 82,
+   "titolo": "Energia, enzimi e catalisi",
+   "area": "Chimica prebiotica",
+   "pianeta": "B-08",
+   "colonia": "Nova Verduis",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta freddo con atmosfera sottile attorno a una stella bianca, dove la colonia vive di impianti chimici e misura in joule ogni reazione, e dove i camini di solfuri della piana orientale offrono gli stessi catalizzatori minerali che la chimica prebiotica attribuisce alla Terra primitiva",
+    "filo": [
+     "B-08 gira a 4,427 unità astronomiche da A5V, una stella bianca, e riceve il 62,8 per cento della luce che arriva sulla Terra. L'anno dura 2481 giorni terrestri, il giorno 45,9 ore, e la gravità vale 8,60 metri al secondo quadrato, cioè 0,877 volte quella terrestre. L'atmosfera, 0,1226 bar, è composta per il 70,4 per cento di anidride carbonica, e la temperatura media vale −15,5 gradi.",
+     "Un'atmosfera di dodici centesimi di bar trattiene pochissimo calore, quindi Nova Verduis vive dentro impianti chiusi: serre pressurizzate, circuiti di acqua, reattori chimici che producono ossigeno, concimi e propellenti. Ogni impianto ha un bilancio energetico, e la colonia lo tiene con la stessa cura con cui tiene il bilancio dell'acqua.",
+     "Questa abitudine ha prodotto un modo di insegnare. Le classi imparano la termodinamica dei viventi sugli impianti che conoscono, e la cinetica sugli enzimi che le serre producono in abbondanza, perché la catalasi delle patate è il catalizzatore più economico della colonia.",
+     "La piana orientale aggiunge il resto. Vi affiorano camini di solfuri di ferro e nichel, spenti da milioni di anni, con la stessa composizione delle leghe che in laboratorio riducono l'anidride carbonica a formiato e acetato. Tarek Mansour li studia come catalizzatori, invece che come rocce.",
+     "I moduli partono dal metabolismo e dai due principi della termodinamica, passano all'energia di Gibbs, all'accoppiamento e alla barriera di attivazione, poi agli enzimi, alla cinetica di Michaelis-Menten e ai fattori che la alterano. La seconda metà riguarda i primi catalizzatori: ioni metallici, superfici minerali, cofattori e ribozimi. Chiudono quattordici problemi su tre livelli."
+    ]
+   },
+   "parole": 22681,
+   "autovalutazione": 3891,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-08/01-metabolismo-termodinamica.md",
+     "titolo": "Metabolismo e due principi",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1648,
+     "autovalutazione": 137,
+     "esercizi": 3,
+     "sezioni": [
+      "metabolismo",
+      "classi",
+      "primo",
+      "secondo",
+      "conta",
+      "bilancio",
+      "trasporto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Verduis"
+     },
+     "concetti": [
+      "metabolismo",
+      "catabolismo",
+      "anabolismo",
+      "fototrofi e chemiotrofi",
+      "autotrofi ed eterotrofi",
+      "primo principio della termodinamica",
+      "secondo principio della termodinamica",
+      "entropia"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-08/02-gibbs-accoppiamento-velocita.md",
+     "titolo": "Energia di Gibbs, accoppiamento e barriere",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1907,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "gibbs",
+      "nonstandard",
+      "accoppiamento",
+      "barriera",
+      "cartello",
+      "impianti",
+      "intermedio",
+      "vantHoff",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "energia di Gibbs",
+      "reazione esoergonica",
+      "reazione endoergonica",
+      "quoziente di reazione",
+      "accoppiamento energetico",
+      "idrolisi dell'ATP",
+      "energia di attivazione",
+      "stato di transizione",
+      "legge di Arrhenius"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-08/03-enzimi-michaelis-primi.md",
+     "titolo": "Enzimi, cinetica e primi catalizzatori",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 65,
+     "parole": 1706,
+     "autovalutazione": 121,
+     "esercizi": 3,
+     "sezioni": [
+      "catalizzatore",
+      "enzimi",
+      "michaelis",
+      "fattori",
+      "primi",
+      "misurare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "catalizzatore",
+      "catalisi omogenea ed eterogenea",
+      "enzima",
+      "sito attivo",
+      "cofattore",
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "inibitore competitivo",
+      "inibitore non competitivo",
+      "denaturazione",
+      "catalizzatori minerali",
+      "ribozimi"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-08/04-esperimento-catalasi.md",
+     "titolo": "La catalasi delle patate",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 868,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "reazione",
+      "apparecchio",
+      "dati",
+      "varianti",
+      "km",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Elten"
+     },
+     "concetti": [
+      "enzima",
+      "sito attivo",
+      "denaturazione",
+      "numero di turnover",
+      "catalizzatore"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-08/05-dati-costanti-enzimi.md",
+     "titolo": "Costanti di Michaelis e numeri di turnover",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1215,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "dieci",
+      "diffusione",
+      "rubisco",
+      "locali",
+      "fisiologiche",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Tenten"
+     },
+     "concetti": [
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "enzima"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-08/06-analogia-valico.md",
+     "titolo": "Valichi, dislivelli e guide alpine",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 915,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "valico",
+      "guida",
+      "dislivello",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Arcus Zanor"
+     },
+     "concetti": [
+      "energia di attivazione",
+      "stato di transizione",
+      "catalizzatore",
+      "energia di Gibbs",
+      "reazione esoergonica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-08/07-errore-termodinamica-cinetica.md",
+     "titolo": "Possibile non vuol dire rapido",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 930,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "calcolo",
+      "mancava",
+      "diagnosi",
+      "generale",
+      "cambiato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Excubitorium Marmo"
+     },
+     "concetti": [
+      "energia di Gibbs",
+      "energia di attivazione",
+      "catalizzatore",
+      "legge di Arrhenius",
+      "reazione esoergonica"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-08/08-dialogo-metalli-o-rna.md",
+     "titolo": "Metalli oppure RNA",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 942,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "mansour",
+      "kovalenko",
+      "incontrano",
+      "numeri",
+      "decide",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Observatorium Pase"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "ribozimi",
+      "cofattore",
+      "enzima",
+      "catalisi omogenea ed eterogenea"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-08/09-dimostrazione-michaelis.md",
+     "titolo": "Ricavare l'equazione di Michaelis-Menten",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1011,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "stazionario",
+      "conto",
+      "ipotesi",
+      "significati",
+      "reciproci",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crystalli Dater"
+     },
+     "concetti": [
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "enzima"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-08/10-caso-camini-solfuri.md",
+     "titolo": "I camini spenti della piana orientale",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1318,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "cosa",
+      "rifatto",
+      "condizioni",
+      "bilancio",
+      "attivazione",
+      "stabilisce",
+      "geologia",
+      "terrestri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Obelisci Velton"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "catalisi omogenea ed eterogenea",
+      "energia di attivazione",
+      "catalizzatore"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-08/11-strumento-spettrofotometro.md",
+     "titolo": "Lo spettrofotometro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1337,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "cinetica",
+      "esempio",
+      "insidie",
+      "inibizione",
+      "taratura",
+      "rapida",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Rine"
+     },
+     "concetti": [
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "enzima",
+      "inibitore competitivo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-08/12-stima-energia-disponibile.md",
+     "titolo": "Quanta vita può sostenere un pianeta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1043,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "catena",
+      "reazione",
+      "idrogeno",
+      "potenza",
+      "biomassa",
+      "insegna",
+      "quattro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Lapis Fenter"
+     },
+     "concetti": [
+      "fototrofi e chemiotrofi",
+      "autotrofi ed eterotrofi",
+      "energia di Gibbs",
+      "metabolismo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-08/13-scoperta-cronologia-catalisi.md",
+     "titolo": "Da Fischer a Düsseldorf",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 919,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "berzelius",
+      "fischer",
+      "michaelis",
+      "briggs",
+      "pauling",
+      "lisozima",
+      "ribozimi",
+      "cofattori",
+      "duemilaventi",
+      "argomento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Cippus Cornor"
+     },
+     "concetti": [
+      "enzima",
+      "sito attivo",
+      "equazione di Michaelis-Menten",
+      "ribozimi",
+      "catalizzatori minerali",
+      "cofattore"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-08/14-ponte-sorgenti.md",
+     "titolo": "Dalla catalisi al metabolismo",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 970,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "fornisce",
+      "selettivita",
+      "accoppiamento",
+      "cofattori",
+      "informazione",
+      "giacimento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Silva lapidea Daton"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "accoppiamento energetico",
+      "metabolismo",
+      "autotrofi ed eterotrofi",
+      "cofattore"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-08/15-cronaca-campagna-camini.md",
+     "titolo": "Dodici giorni ai camini",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 922,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "mappa",
+      "prelievo",
+      "guasto",
+      "profili",
+      "ritorno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "catalisi omogenea ed eterogenea",
+      "catalizzatore"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-08/16-glossario.md",
+     "titolo": "Le parole dell'energia e della catalisi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 823,
+     "autovalutazione": 132,
+     "esercizi": 3,
+     "sezioni": [
+      "metabolismo",
+      "termodinamica",
+      "cinetica",
+      "enzimi",
+      "michaelis",
+      "confusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Terebra Corsil"
+     },
+     "concetti": [
+      "metabolismo",
+      "catabolismo",
+      "anabolismo",
+      "entropia",
+      "energia di Gibbs",
+      "quoziente di reazione",
+      "accoppiamento energetico",
+      "energia di attivazione",
+      "stato di transizione",
+      "catalizzatore",
+      "enzima",
+      "sito attivo",
+      "cofattore",
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "inibitore competitivo",
+      "inibitore non competitivo",
+      "denaturazione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-08/17-relazione-enzimi-colonia.md",
+     "titolo": "Relazione sugli enzimi della colonia",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1171,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "base",
+      "serre",
+      "temperatura",
+      "minerali",
+      "raccomandazioni",
+      "azoto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Bolis Isto"
+     },
+     "concetti": [
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "denaturazione",
+      "catalizzatori minerali",
+      "efficienza catalitica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-08/18-limiti-catalisi-minerale.md",
+     "titolo": "Che cosa la catalisi minerale non risolve",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1250,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "rese",
+      "selettivita",
+      "accoppiamento",
+      "ripetibilita",
+      "salto",
+      "orgel",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Ulrin"
+     },
+     "concetti": [
+      "catalizzatori minerali",
+      "accoppiamento energetico",
+      "enzima",
+      "ribozimi",
+      "metabolismo"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-08/19-sintesi.md",
+     "titolo": "Le cinque idee del percorso",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 907,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "seconda",
+      "terza",
+      "quarta",
+      "quinta",
+      "fila",
+      "porta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 9,
+      "name": "Vena Norda"
+     },
+     "concetti": [
+      "energia di Gibbs",
+      "accoppiamento energetico",
+      "energia di attivazione",
+      "catalizzatore",
+      "enzima",
+      "equazione di Michaelis-Menten",
+      "catalizzatori minerali"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-08/20-problemi.md",
+     "titolo": "Quattordici problemi su energia e catalisi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 879,
+     "autovalutazione": 704,
+     "esercizi": 14,
+     "sezioni": [
+      "come",
+      "dati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Naufragium Arver"
+     },
+     "concetti": [
+      "energia di Gibbs",
+      "quoziente di reazione",
+      "accoppiamento energetico",
+      "idrolisi dell'ATP",
+      "energia di attivazione",
+      "legge di Arrhenius",
+      "catalizzatore",
+      "equazione di Michaelis-Menten",
+      "numero di turnover",
+      "efficienza catalitica",
+      "inibitore competitivo",
+      "catalizzatori minerali"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
