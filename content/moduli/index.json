@@ -5683,6 +5683,695 @@
     }
    ]
   },
+  "biology-09": {
+   "indice": 83,
+   "titolo": "Sorgenti idrotermali e metabolismo primordiale",
+   "area": "Chimica prebiotica",
+   "pianeta": "B-09",
+   "colonia": "Nova Isora",
+   "villaggio": "Pagus Urtalha",
+   "carta": {
+    "angolo": "Un pianeta temperato con atmosfera densa e oceani profondi attorno a una stella bianca, dove la serpentinizzazione delle peridotiti alimenta campi di camini alcalini a seicento metri di profondità, e dove la colonia misura in joule per mole l'energia che quelle acque offrirebbero a un metanogeno",
+    "filo": [
+     "B-09 gira a 4,046 unità astronomiche da A5V, una stella bianca, e riceve il 75,2 per cento della luce che arriva sulla Terra. L'anno dura 2168 giorni terrestri, il giorno 24,2 ore, e la gravità vale 8,69 metri al secondo quadrato, cioè 0,886 volte quella terrestre. L'atmosfera, 3,593 bar, contiene il 11,5 per cento di anidride carbonica, e la temperatura media vale 16,5 gradi.",
+     "Un pianeta temperato con atmosfera densa ha oceani, e gli oceani di B-09 coprono il sessantuno per cento della superficie con una profondità media di novecento metri. Sul fondo, dove affiorano peridotiti del mantello, l'acqua reagisce con l'olivina e la serpentinizzazione produce idrogeno e fluidi alcalini.",
+     "Nova Isora sorge sulla costa del mare interno, a venti chilometri dal campo di camini più vicino, e il suo programma di ricerca ha un oggetto preciso: misurare quanta energia quei fluidi mettono a disposizione e quali organismi la usano.",
+     "Il campo di Pagus Urtalha, più a sud, è noto da prima dell'arrivo della colonia. Le sue torri di carbonato affiorano in bassa marea, e chi abita quella costa ne conosce le secche e le correnti meglio di qualunque carta.",
+     "I moduli partono dalla scoperta dei camini e dalla distinzione fra fumarole nere e camini alcalini, passano alla serpentinizzazione, alla chemiosintesi e al calcolo dell'energia della metanogenesi fuori dalle condizioni standard. La seconda metà riguarda le ipotesi sull'origine del metabolismo: il mondo a ferro e zolfo, i gradienti naturali di protoni, la via dell'acetil-CoA e l'ultimo antenato comune. In chiusura, quattordici problemi distribuiti su tre livelli."
+    ]
+   },
+   "parole": 22024,
+   "autovalutazione": 3823,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-09/01-camini-serpentinizzazione.md",
+     "titolo": "Fumarole nere e torri bianche",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1613,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "contava",
+      "verme",
+      "fumarole",
+      "alcalini",
+      "serpentinizzazione",
+      "qui",
+      "calore",
+      "bilancioqui",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Isora"
+     },
+     "concetti": [
+      "fumarole nere",
+      "camini alcalini",
+      "serpentinizzazione",
+      "peridotite",
+      "olivina",
+      "magnetite",
+      "brucite"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-09/02-chemiosintesi-metanogenesi.md",
+     "titolo": "Energia chimica nel buio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1511,
+     "autovalutazione": 141,
+     "esercizi": 3,
+     "sezioni": [
+      "donatori",
+      "fuori",
+      "soglia",
+      "sintrofie",
+      "temperatura",
+      "henry",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "chemioautotrofi",
+      "donatore di elettroni",
+      "accettore di elettroni",
+      "metanogenesi",
+      "acetogenesi",
+      "energia di Gibbs in condizioni non standard",
+      "legge di Henry",
+      "soglia energetica minima",
+      "sintrofia"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-09/03-ferrozolfo-gradienti-luca.md",
+     "titolo": "Superfici, gradienti e l'antenato comune",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 65,
+     "parole": 1743,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "ferrozolfo",
+      "chemiosmotica",
+      "gradienti",
+      "secondo",
+      "acetilcoa",
+      "luca",
+      "disco",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "mondo a ferro e zolfo",
+      "cluster ferro-zolfo",
+      "teoria chemiosmotica",
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "via dell'acetil-CoA",
+      "LUCA",
+      "termoforesi"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-09/04-esperimento-giardino-chimico.md",
+     "titolo": "Il giardino chimico",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1034,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "succede",
+      "materiale",
+      "procedura",
+      "dati",
+      "ph",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Verten"
+     },
+     "concetti": [
+      "camini alcalini",
+      "gradiente di protoni",
+      "serpentinizzazione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-09/05-dati-fluidi-campi.md",
+     "titolo": "La composizione dei tre campi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1303,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "campionare",
+      "tre",
+      "energia",
+      "mescolamento",
+      "pori",
+      "isotopi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Obelisci Osul"
+     },
+     "concetti": [
+      "camini alcalini",
+      "serpentinizzazione",
+      "metanogenesi",
+      "energia di Gibbs in condizioni non standard",
+      "legge di Henry"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-09/06-analogia-batteria-diga.md",
+     "titolo": "Batterie, dighe e muri porosi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1004,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "batteria",
+      "diga",
+      "muro",
+      "corregge",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Arcus Zavel"
+     },
+     "concetti": [
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "teoria chemiosmotica",
+      "soglia energetica minima",
+      "donatore di elettroni"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-09/07-errore-energia-e-vita.md",
+     "titolo": "Energia disponibile non significa vita",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1151,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "annuncio",
+      "diagnosi",
+      "generale",
+      "correzione",
+      "nutrienti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Lipa"
+     },
+     "concetti": [
+      "abitabilità",
+      "metanogenesi",
+      "soglia energetica minima",
+      "chemioautotrofi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-09/08-dialogo-zuppa-o-camino.md",
+     "titolo": "Zuppa oppure camino",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 910,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "watanabe",
+      "iturbe",
+      "repliche",
+      "intermedia",
+      "accordo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Observatorium Solmo"
+     },
+     "concetti": [
+      "camini alcalini",
+      "termoforesi",
+      "teoria chemiosmotica",
+      "mondo a ferro e zolfo",
+      "abitabilità"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-09/09-dimostrazione-soglia-idrogeno.md",
+     "titolo": "La soglia dell'idrogeno, ricavata",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 637,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "logaritmi",
+      "soglia",
+      "tabella",
+      "quarta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Crystalli Quaqua"
+     },
+     "concetti": [
+      "metanogenesi",
+      "energia di Gibbs in condizioni non standard",
+      "legge di Henry",
+      "soglia energetica minima",
+      "sintrofia"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-09/10-caso-sorgente-urtalha.md",
+     "titolo": "Il campo che affiora",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1260,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "affiora",
+      "marea",
+      "gradiente",
+      "biofilm",
+      "conta",
+      "tracciante",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Scaturigo Gipe"
+     },
+     "concetti": [
+      "camini alcalini",
+      "serpentinizzazione",
+      "chemioautotrofi",
+      "gradiente di protoni",
+      "metanogenesi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-09/11-strumento-sommergibile.md",
+     "titolo": "Il sommergibile e il campionatore",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1158,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "mezzo",
+      "perde",
+      "campionatore",
+      "inposto",
+      "limite",
+      "fondo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Bolis Nene"
+     },
+     "concetti": [
+      "camini alcalini",
+      "legge di Henry",
+      "serpentinizzazione",
+      "chemiosintesi"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-09/12-stima-oceani-ghiacciati.md",
+     "titolo": "Quanta energia in un oceano sotto il ghiaccio",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 821,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "generale",
+      "encelado",
+      "tre",
+      "frazione",
+      "nondice",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Lapis Dagi"
+     },
+     "concetti": [
+      "serpentinizzazione",
+      "metanogenesi",
+      "abitabilità",
+      "soglia energetica minima"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-09/13-scoperta-cronologia-camini.md",
+     "titolo": "Dal 1977 a oggi",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 839,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "mitchell",
+      "galapagos",
+      "fumarole",
+      "cavanaugh",
+      "wachtershauser",
+      "lostcity",
+      "termoforesi",
+      "luca",
+      "encelado",
+      "argomento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Cippus Dasa"
+     },
+     "concetti": [
+      "fumarole nere",
+      "camini alcalini",
+      "teoria chemiosmotica",
+      "mondo a ferro e zolfo",
+      "via dell'acetil-CoA",
+      "LUCA"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-09/14-ponte-luca.md",
+     "titolo": "Dal camino all'antenato comune",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1237,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "genomi",
+      "ritratto",
+      "obiezioni",
+      "manca",
+      "locali",
+      "stime",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crustae Terton"
+     },
+     "concetti": [
+      "LUCA",
+      "via dell'acetil-CoA",
+      "cluster ferro-zolfo",
+      "chemioautotrofi",
+      "teoria chemiosmotica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-09/15-cronaca-campagna-immersioni.md",
+     "titolo": "Quindici immersioni in una stagione",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1344,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "obiettivo",
+      "fallimenti",
+      "misure",
+      "controllo",
+      "profili",
+      "bilancio",
+      "attrezzatura",
+      "sospeso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "camini alcalini",
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "chemioautotrofi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-09/16-glossario.md",
+     "titolo": "Le parole delle sorgenti idrotermali",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 871,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "luoghi",
+      "minerali",
+      "metabolismo",
+      "gradienti",
+      "ipotesi",
+      "confusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Terebra Pecor"
+     },
+     "concetti": [
+      "fumarole nere",
+      "camini alcalini",
+      "serpentinizzazione",
+      "peridotite",
+      "olivina",
+      "magnetite",
+      "brucite",
+      "chemiosintesi",
+      "donatore di elettroni",
+      "accettore di elettroni",
+      "metanogenesi",
+      "acetogenesi",
+      "soglia energetica minima",
+      "sintrofia",
+      "cluster ferro-zolfo",
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "via dell'acetil-CoA",
+      "LUCA",
+      "termoforesi",
+      "abitabilità"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-09/17-relazione-programma-idrotermale.md",
+     "titolo": "Relazione del programma idrotermale",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 845,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "base",
+      "idrogeno",
+      "biomassa",
+      "encelado",
+      "raccomandazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Statio tempestatum Vael"
+     },
+     "concetti": [
+      "camini alcalini",
+      "metanogenesi",
+      "abitabilità",
+      "gradiente di protoni",
+      "chemioautotrofi"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-09/18-limiti-origine-idrotermale.md",
+     "titolo": "Che cosa l'origine idrotermale non spiega",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1060,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "acqua",
+      "cicli",
+      "uscita",
+      "informazione",
+      "luca",
+      "solido",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Scalae Alqua"
+     },
+     "concetti": [
+      "camini alcalini",
+      "termoforesi",
+      "teoria chemiosmotica",
+      "LUCA",
+      "abitabilità"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-09/19-sintesi.md",
+     "titolo": "Le cinque idee del percorso",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 917,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "seconda",
+      "terza",
+      "quarta",
+      "quinta",
+      "fila",
+      "porta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Vena Peton"
+     },
+     "concetti": [
+      "serpentinizzazione",
+      "camini alcalini",
+      "metanogenesi",
+      "soglia energetica minima",
+      "gradiente di protoni",
+      "via dell'acetil-CoA",
+      "abitabilità"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-09/20-problemi.md",
+     "titolo": "Quattordici problemi sulle sorgenti idrotermali",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 766,
+     "autovalutazione": 588,
+     "esercizi": 14,
+     "sezioni": [
+      "come",
+      "dati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Naufragium Lolo"
+     },
+     "concetti": [
+      "serpentinizzazione",
+      "metanogenesi",
+      "energia di Gibbs in condizioni non standard",
+      "legge di Henry",
+      "soglia energetica minima",
+      "gradiente di protoni",
+      "forza protonmotrice",
+      "abitabilità",
+      "donatore di elettroni",
+      "accettore di elettroni"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

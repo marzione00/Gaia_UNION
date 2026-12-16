@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 99 pianeti hanno i loro moduli: 1845 moduli di 24 tipi, 2.217.794 parole, di cui 318.996 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 100 pianeti hanno i loro moduli: 1865 moduli di 24 tipi, 2.239.818 parole, di cui 322.819 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -14,6 +14,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 81. Chiralità e omochiralità | 20 | 18 | 6 | 24.524 | 17% | 71 | 895 |
 | 82. Miller-Urey e la sintesi prebiotica | 20 | 18 | 6 | 22.157 | 16% | 71 | 900 |
 | 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 22.681 | 17% | 71 | 905 |
+| 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.024 | 17% | 71 | 905 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -337,6 +338,35 @@ Concetti: metabolismo; catabolismo; anabolismo; fototrofi e chemiotrofi; autotro
 | 18 | Che cosa la catalisi minerale non risolve | Modello e limiti | Approfondisci | 40 | 1250 | 168 | Crater Ulrin |
 | 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 907 | 191 | Vena Norda |
 | 20 | Quattordici problemi su energia e catalisi | Banca di problemi | Applica | 70 | 879 | 704 | Naufragium Arver |
+
+## 84. Sorgenti idrotermali e metabolismo primordiale
+
+*Un pianeta temperato con atmosfera densa e oceani profondi attorno a una stella bianca, dove la serpentinizzazione delle peridotiti alimenta campi di camini alcalini a seicento metri di profondità, e dove la colonia misura in joule per mole l'energia che quelle acque offrirebbero a un metanogeno* Pianeta B-09, area «Chimica prebiotica». Voci: Gunnar Eliasson, geochimico, che campiona fluidi a sei bar e li riporta in superficie senza farli degassare; Rosa Iturbe, microbiologa, che cerca nei biofilm dei pori gli organismi che vivono di idrogeno; Kenji Watanabe, elettrochimico, che misura forze protonmotrici attraverso pareti di solfuri; Fiamma Da Riva, insegnante, che fa crescere giardini chimici in barattolo prima di parlare di camini.
+
+Concetti: fumarole nere; camini alcalini; serpentinizzazione; peridotite; olivina; magnetite; brucite; chemiosintesi; chemioautotrofi; donatore di elettroni; accettore di elettroni; metanogenesi; acetogenesi; energia di Gibbs in condizioni non standard; legge di Henry; soglia energetica minima; sintrofia; mondo a ferro e zolfo; cluster ferro-zolfo; teoria chemiosmotica; gradiente di protoni; forza protonmotrice; via dell'acetil-CoA; LUCA; termoforesi; abitabilità.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Fumarole nere e torri bianche | Capitolo di campo | Base | 55 | 1613 | 173 | Nova Isora |
+| 02 | Energia chimica nel buio | Capitolo di campo | Applica | 60 | 1511 | 141 | base delle stazioni |
+| 03 | Superfici, gradienti e l'antenato comune | Capitolo di campo | Approfondisci | 65 | 1743 | 198 | base delle stazioni |
+| 04 | Il giardino chimico | Esperimento sul campo | Base | 50 | 1034 | 198 | Domus vitreae Verten |
+| 05 | La composizione dei tre campi | Lettura di dati | Applica | 45 | 1303 | 186 | Obelisci Osul |
+| 06 | Batterie, dighe e muri porosi | Analogia guidata | Base | 35 | 1004 | 187 | Arcus Zavel |
+| 07 | Energia disponibile non significa vita | Errore del colono | Applica | 40 | 1151 | 169 | Excubitorium Lipa |
+| 08 | Zuppa oppure camino | Dialogo | Approfondisci | 40 | 910 | 145 | Observatorium Solmo |
+| 09 | La soglia dell'idrogeno, ricavata | Dimostrazione | Approfondisci | 50 | 637 | 150 | Crystalli Quaqua |
+| 10 | Il campo che affiora | Caso della colonia | Applica | 45 | 1260 | 147 | Scaturigo Gipe |
+| 11 | Il sommergibile e il campionatore | Biografia di uno strumento | Applica | 45 | 1158 | 162 | Bolis Nene |
+| 12 | Quanta energia in un oceano sotto il ghiaccio | Stima di Fermi | Applica | 40 | 821 | 138 | Lapis Dagi |
+| 13 | Dal 1977 a oggi | Storia di una scoperta | Base | 40 | 839 | 169 | Cippus Dasa |
+| 14 | Dal camino all'antenato comune | Ponte fra discipline | Approfondisci | 40 | 1237 | 178 | Crustae Terton |
+| 15 | Quindici immersioni in una stagione | Cronaca della colonia | Base | 40 | 1344 | 165 | Castrum primae expeditionis |
+| 16 | Le parole delle sorgenti idrotermali | Glossario ragionato | Base | 30 | 871 | 181 | Terebra Pecor |
+| 17 | Relazione del programma idrotermale | Relazione di campo | Approfondisci | 45 | 845 | 181 | Statio tempestatum Vael |
+| 18 | Che cosa l'origine idrotermale non spiega | Modello e limiti | Approfondisci | 40 | 1060 | 194 | Scalae Alqua |
+| 19 | Le cinque idee del percorso | Sintesi | Base | 30 | 917 | 173 | Vena Peton |
+| 20 | Quattordici problemi sulle sorgenti idrotermali | Banca di problemi | Applica | 70 | 766 | 588 | Naufragium Lolo |
 
 ## 101. Marte: acqua e abitabilità passata
 
