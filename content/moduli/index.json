@@ -7709,6 +7709,688 @@
     }
    ]
   },
+  "biology-12": {
+   "indice": 86,
+   "titolo": "Mutazioni e soglia d'errore",
+   "area": "Informazione e replicatori",
+   "pianeta": "B-12",
+   "colonia": "Appulsus Verrase",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta senza atmosfera a un passo dall'orbita terrestre, dove la temperatura media sfiora lo zero e il suolo riceve ultravioletto e raggi cosmici senza schermo, e dove la colonia misura tassi di mutazione usando la superficie come sorgente di radiazione",
+    "filo": [
+     "B-12 ha raggio 6530 chilometri e massa 1,08 volte quella terrestre, con una gravità alla superficie di 10,05 metri al secondo quadrato, cioè 1,025 volte quella terrestre. L'orbita misura 0,9482 unità astronomiche attorno a G5V e porta il 99 per cento della luce che arriva sulla Terra. L'anno dura 340,7 giorni terrestri, mentre il giorno ne conta 35,4 ore.",
+     "L'atmosfera manca del tutto. La temperatura media di −4,4 gradi coincide con quella di equilibrio radiativo, perché nessun gas trattiene calore e il suolo scuro riflette soltanto il 12 per cento della luce. Il giorno di trentacinque ore produce un'escursione fra il mezzogiorno e la notte che supera i centocinquanta gradi.",
+     "L'assenza di atmosfera ha una seconda conseguenza, ed è quella per cui la colonia si trova qui. Ultravioletto solare, particelle del vento stellare e raggi cosmici raggiungono il suolo senza alcuno schermo, e la dose assorbita in superficie vale circa quattro decimi di milligray al giorno. Un campione lasciato all'aperto accumula in sei anni locali la dose che un laboratorio terrestre produce in una seduta di irraggiamento.",
+     "Appulsus Verrase è un sito di atterraggio diventato stabile, costruito in trincea e coperto da due metri di regolite. Il programma che vi lavora misura come i tassi di mutazione cambino con la dose, usando colture esposte a profondità diverse sotto la superficie: ogni mezzo metro di regolite dimezza la dose, quindi una serie di pozzi fornisce dieci regimi di irraggiamento senza alcuna sorgente artificiale.",
+     "Ivana Prelec ha scritto nel quaderno delle sostituzioni, il registro in cui il programma annota le decisioni di metodo, che un pianeta senza aria è il peggior posto in cui vivere e il migliore in cui misurare quanto costa copiare un genoma."
+    ]
+   },
+   "parole": 22055,
+   "autovalutazione": 3287,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-12/01-tipi-e-cause.md",
+     "titolo": "Che cosa cambia in una mutazione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1621,
+     "autovalutazione": 140,
+     "esercizi": 3,
+     "sezioni": [
+      "tipi",
+      "cause",
+      "riparazione",
+      "manca",
+      "qui",
+      "dose",
+      "pozzi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Verrase"
+     },
+     "concetti": [
+      "mutazione",
+      "sostituzione",
+      "transizione",
+      "trasversione",
+      "mutazione sinonima",
+      "mutazione di senso alterato",
+      "mutazione nonsenso",
+      "inserzione",
+      "delezione",
+      "cornice di lettura",
+      "depurinazione",
+      "deamminazione",
+      "dimero di timina",
+      "rottura del doppio filamento",
+      "riparazione per escissione di base",
+      "riparazione degli appaiamenti scorretti",
+      "fotoliasi"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-12/02-tassi-e-probabilita.md",
+     "titolo": "Quanto si sbaglia, e con quale probabilità",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1529,
+     "autovalutazione": 125,
+     "esercizi": 3,
+     "sezioni": [
+      "tassi",
+      "drake",
+      "probabilita",
+      "perche",
+      "misurare",
+      "conversione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "regolarità di Drake",
+      "distribuzione di Poisson",
+      "mutazione",
+      "duplicazione genica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-12/03-soglia-e-catastrofe.md",
+     "titolo": "La soglia d'errore e la catastrofe",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1541,
+     "autovalutazione": 91,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "frazione",
+      "numeri",
+      "catastrofe",
+      "paradosso",
+      "utili",
+      "dove",
+      "cliquet",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "soglia d'errore",
+      "catastrofe d'errore",
+      "tasso di mutazione",
+      "regolarità di Drake",
+      "mutazione vantaggiosa"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-12/04-esperimento-messaggio-ricopiato.md",
+     "titolo": "Il messaggio ricopiato a mano",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 963,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "procedura",
+      "risultati",
+      "poisson",
+      "correzione",
+      "selezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Domus vitreae Dumar"
+     },
+     "concetti": [
+      "mutazione",
+      "sostituzione",
+      "inserzione",
+      "delezione",
+      "tasso di mutazione",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-12/05-dati-dose-e-mutanti.md",
+     "titolo": "Mutanti contro dose",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1046,
+     "autovalutazione": 103,
+     "esercizi": 3,
+     "sezioni": [
+      "protocollo",
+      "serie",
+      "adattamento",
+      "confronto",
+      "stabilisce",
+      "deficitari",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Arel"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "rottura del doppio filamento",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-12/06-analogia-copia-e-rumore.md",
+     "titolo": "Refusi, rumore e tiri al bersaglio",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 998,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "refusi",
+      "rumore",
+      "bersaglio",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arcus Teral"
+     },
+     "concetti": [
+      "mutazione",
+      "tasso di mutazione",
+      "distribuzione di Poisson",
+      "mutazione vantaggiosa",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-12/07-errore-mutazioni-casuali.md",
+     "titolo": "Casuali rispetto a che cosa",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 950,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "bisogno",
+      "casuale",
+      "dannose",
+      "piu",
+      "carattere",
+      "corretto",
+      "origine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Oradu"
+     },
+     "concetti": [
+      "mutazione",
+      "mutazione vantaggiosa",
+      "tasso di mutazione",
+      "catastrofe d'errore",
+      "duplicazione genica"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-12/08-dialogo-tasso-ottimale.md",
+     "titolo": "Il tasso di mutazione è ottimizzato",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1089,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "prelec",
+      "hovland",
+      "confronto",
+      "tesfaye",
+      "decidere",
+      "contributo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Observatorium Arar"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "regolarità di Drake",
+      "mutazione vantaggiosa",
+      "soglia d'errore"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-12/09-dimostrazione-soglia-mutazione.md",
+     "titolo": "La soglia e la frazione conservata, ricavate",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 964,
+     "autovalutazione": 95,
+     "esercizi": 3,
+     "sezioni": [
+      "ipotesi",
+      "frazione",
+      "bilancio",
+      "soglia",
+      "equilibrio",
+      "letture",
+      "assenze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crystalli Misa"
+     },
+     "concetti": [
+      "soglia d'errore",
+      "catastrofe d'errore",
+      "tasso di mutazione",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-12/10-caso-miniera.md",
+     "titolo": "Le colture della miniera",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 962,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "impianto",
+      "attese",
+      "trovato",
+      "ipermutatori",
+      "stabilisce",
+      "costo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Fodina Tensol"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "rottura del doppio filamento",
+      "mutazione vantaggiosa",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-12/11-strumento-pozzi-e-dosimetri.md",
+     "titolo": "Pozzi, dosimetri e camere di esposizione",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1141,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "geometria",
+      "dosimetri",
+      "camere",
+      "taratura",
+      "recupero",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Rava"
+     },
+     "concetti": [
+      "rottura del doppio filamento",
+      "tasso di mutazione",
+      "dimero di timina",
+      "mutazione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-12/12-stima-quante-mutazioni.md",
+     "titolo": "Quante mutazioni in una colonia",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 915,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "coltura",
+      "vantaggiose",
+      "colonia",
+      "massa",
+      "sterilizzazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 36,
+      "name": "Lapis Lervel"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "regolarità di Drake",
+      "mutazione vantaggiosa"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-12/13-scoperta-da-luria-a-lindahl.md",
+     "titolo": "Da Luria e Delbrück ai premi del 2015",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 949,
+     "autovalutazione": 199,
+     "esercizi": 3,
+     "sezioni": [
+      "1927",
+      "1943",
+      "1949",
+      "1964",
+      "1974",
+      "1991",
+      "2015",
+      "filo",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 5,
+      "name": "Cippus Alton"
+     },
+     "concetti": [
+      "mutazione",
+      "tasso di mutazione",
+      "riparazione per escissione di base",
+      "riparazione degli appaiamenti scorretti",
+      "fotoliasi",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-12/14-ponte-dalla-copia-alla-selezione.md",
+     "titolo": "Dalla copia alla selezione",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 915,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "precedente",
+      "consegna",
+      "orologio",
+      "astrobiologia",
+      "adattamento",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Saton"
+     },
+     "concetti": [
+      "mutazione",
+      "tasso di mutazione",
+      "soglia d'errore",
+      "mutazione vantaggiosa",
+      "duplicazione genica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-12/15-cronaca-sesta-stagione.md",
+     "titolo": "Trenta giorni al campo di pozzi",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1008,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "posa",
+      "discrepanza",
+      "decisione",
+      "tempesta",
+      "bilancio",
+      "condizioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "rottura del doppio filamento",
+      "distribuzione di Poisson"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-12/16-glossario-mutazioni.md",
+     "titolo": "Glossario delle mutazioni",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1169,
+     "autovalutazione": 130,
+     "esercizi": 3,
+     "sezioni": [
+      "tipi",
+      "danni",
+      "grandezze",
+      "distinzioni",
+      "impropri",
+      "programma",
+      "unita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Terebra Terrin"
+     },
+     "concetti": [
+      "mutazione",
+      "sostituzione",
+      "transizione",
+      "trasversione",
+      "mutazione sinonima",
+      "mutazione nonsenso",
+      "inserzione",
+      "delezione",
+      "tasso di mutazione",
+      "soglia d'errore",
+      "catastrofe d'errore"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-12/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sui tassi misurati nei pozzi",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 991,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "dati",
+      "analisi",
+      "letteratura",
+      "raccomandazioni",
+      "verificare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Bolis Raten"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "rottura del doppio filamento",
+      "distribuzione di Poisson",
+      "mutazione"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-12/18-limiti-cosa-non-si-misura.md",
+     "titolo": "Che cosa un tasso non dice",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1128,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "marcatore",
+      "stato",
+      "uniforme",
+      "vantaggiose",
+      "specie",
+      "tempo",
+      "graduatoria",
+      "convivere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Monolithus Tonrin"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "mutazione",
+      "distribuzione di Poisson",
+      "soglia d'errore",
+      "mutazione vantaggiosa"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-12/19-sintesi-mutazioni.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 1062,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "tipi",
+      "cause",
+      "tassi",
+      "limite",
+      "utili",
+      "aperto",
+      "percorso",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Vena Fengi"
+     },
+     "concetti": [
+      "mutazione",
+      "tasso di mutazione",
+      "soglia d'errore",
+      "catastrofe d'errore",
+      "mutazione vantaggiosa",
+      "regolarità di Drake"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-12/20-problemi-mutazioni.md",
+     "titolo": "Quattordici problemi su mutazioni e soglia",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1114,
+     "autovalutazione": 539,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "ricorrenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Naufragium Verdu"
+     },
+     "concetti": [
+      "tasso di mutazione",
+      "soglia d'errore",
+      "distribuzione di Poisson",
+      "regolarità di Drake",
+      "rottura del doppio filamento",
+      "catastrofe d'errore"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

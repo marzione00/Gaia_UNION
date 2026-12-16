@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 102 pianeti hanno i loro moduli: 1905 moduli di 24 tipi, 2.283.961 parole, di cui 329.449 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 103 pianeti hanno i loro moduli: 1925 moduli di 24 tipi, 2.306.016 parole, di cui 332.736 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -17,6 +17,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.024 | 17% | 71 | 905 |
 | 85. Il mondo a RNA | 20 | 18 | 6 | 22.061 | 15% | 71 | 885 |
 | 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.082 | 15% | 71 | 865 |
+| 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.055 | 15% | 71 | 865 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -427,6 +428,35 @@ Concetti: DNA; desossiribosio; doppia elica; appaiamento delle basi; regole di C
 | 18 | Che cosa una sequenza non dice | Modello e limiti | Approfondisci | 45 | 1127 | 154 | Saxum Dabe |
 | 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 973 | 152 | Vena Lerter |
 | 20 | Quattordici problemi su DNA ed espressione | Banca di problemi | Applica | 60 | 1092 | 550 | Naufragium Solten |
+
+## 87. Mutazioni e soglia d'errore
+
+*Un pianeta senza atmosfera a un passo dall'orbita terrestre, dove la temperatura media sfiora lo zero e il suolo riceve ultravioletto e raggi cosmici senza schermo, e dove la colonia misura tassi di mutazione usando la superficie come sorgente di radiazione* Pianeta B-12, area «Informazione e replicatori». Voci: Ivana Prelec, genetista delle popolazioni, che conta mutanti e diffida di ogni frequenza senza intervallo; Abebe Tesfaye, radiobiologo, che misura dosi e le converte in rotture del doppio filamento; Siv Hovland, statistica, che riduce ogni esperimento a una distribuzione e a un parametro; Camillo Garofani, insegnante, che simula le mutazioni con un messaggio ricopiato a mano dalla classe.
+
+Concetti: mutazione; sostituzione; transizione; trasversione; mutazione sinonima; mutazione di senso alterato; mutazione nonsenso; inserzione; delezione; cornice di lettura; duplicazione genica; trasposone; depurinazione; deamminazione; dimero di timina; rottura del doppio filamento; riparazione per escissione di base; riparazione degli appaiamenti scorretti; fotoliasi; tasso di mutazione; regolarità di Drake; distribuzione di Poisson; soglia d'errore; catastrofe d'errore; mutazione vantaggiosa.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa cambia in una mutazione | Capitolo di campo | Base | 50 | 1621 | 140 | Appulsus Verrase |
+| 02 | Quanto si sbaglia, e con quale probabilità | Capitolo di campo | Applica | 55 | 1529 | 125 | base delle stazioni |
+| 03 | La soglia d'errore e la catastrofe | Capitolo di campo | Approfondisci | 55 | 1541 | 91 | base delle stazioni |
+| 04 | Il messaggio ricopiato a mano | Esperimento sul campo | Base | 45 | 963 | 150 | Domus vitreae Dumar |
+| 05 | Mutanti contro dose | Lettura di dati | Applica | 45 | 1046 | 103 | Statio tempestatum Arel |
+| 06 | Refusi, rumore e tiri al bersaglio | Analogia guidata | Base | 35 | 998 | 160 | Arcus Teral |
+| 07 | Casuali rispetto a che cosa | Errore del colono | Applica | 40 | 950 | 187 | Excubitorium Oradu |
+| 08 | Il tasso di mutazione è ottimizzato | Dialogo | Approfondisci | 40 | 1089 | 144 | Observatorium Arar |
+| 09 | La soglia e la frazione conservata, ricavate | Dimostrazione | Approfondisci | 50 | 964 | 95 | Crystalli Misa |
+| 10 | Le colture della miniera | Caso della colonia | Applica | 45 | 962 | 153 | Fodina Tensol |
+| 11 | Pozzi, dosimetri e camere di esposizione | Biografia di uno strumento | Applica | 45 | 1141 | 148 | Excubitorium Rava |
+| 12 | Quante mutazioni in una colonia | Stima di Fermi | Applica | 40 | 915 | 147 | Lapis Lervel |
+| 13 | Da Luria e Delbrück ai premi del 2015 | Storia di una scoperta | Base | 35 | 949 | 199 | Cippus Alton |
+| 14 | Dalla copia alla selezione | Ponte fra discipline | Base | 35 | 915 | 144 | Crater Saton |
+| 15 | Trenta giorni al campo di pozzi | Cronaca della colonia | Base | 35 | 1008 | 164 | Castrum primae expeditionis |
+| 16 | Glossario delle mutazioni | Glossario ragionato | Base | 30 | 1169 | 130 | Terebra Terrin |
+| 17 | Relazione sui tassi misurati nei pozzi | Relazione di campo | Approfondisci | 45 | 991 | 164 | Bolis Raten |
+| 18 | Che cosa un tasso non dice | Modello e limiti | Approfondisci | 45 | 1128 | 165 | Monolithus Tonrin |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 1062 | 139 | Vena Fengi |
+| 20 | Quattordici problemi su mutazioni e soglia | Banca di problemi | Applica | 60 | 1114 | 539 | Naufragium Verdu |
 
 ## 101. Marte: acqua e abitabilità passata
 
