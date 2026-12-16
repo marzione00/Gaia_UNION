@@ -2,12 +2,13 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 93 pianeti hanno i loro moduli: 1725 moduli di 24 tipi, 2.081.875 parole, di cui 296.299 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 94 pianeti hanno i loro moduli: 1745 moduli di 24 tipi, 2.104.005 parole, di cui 299.988 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 76. Che cos'è la vita | 20 | 18 | 6 | 22.698 | 18% | 87 | 895 |
 | 77. Cellule, scala e superficie | 20 | 18 | 6 | 22.460 | 17% | 87 | 895 |
+| 78. Membrane e protocellule | 20 | 18 | 6 | 22.130 | 17% | 87 | 895 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -157,6 +158,35 @@ Concetti: teoria cellulare; membrana plasmatica; citoplasma; materiale genetico;
 | 18 | I limiti del modello geometrico | Modello e limiti | Approfondisci | 45 | 1059 | 181 | Saxum Alal |
 | 19 | Sintesi del capitolo | Sintesi | Base | 30 | 732 | 157 | Vena Velter |
 | 20 | Problemi su scala e superficie | Banca di problemi | Applica | 60 | 673 | 555 | Naufragium Verne |
+
+## 78. Membrane e protocellule
+
+*Un pianeta caldo e luminoso, con sorgenti termali che depositano terrazze di travertino, dove la colonia vive di membrane artificiali e dove le pozze calde producono spontaneamente vescicole che somigliano a cellule senza esserlo* Pianeta B-03, area «La vita e la cellula». Voci: Marisol Ocampo, chimica delle membrane, che studia che cosa si aggreghi da solo e che cosa richieda un costruttore; Anselm Weiss, geochimico, che campiona le sorgenti da nove anni; Jun-ho Pak, ingegnere degli impianti a membrana, per il quale una perdita è un problema di pressione osmotica; Eleonora Vasari, insegnante, che porta le classi alle terrazze e alla colata di lava.
+
+Concetti: molecola anfifilica; testa idrofilica; coda idrofobica; effetto idrofobico; doppio strato; micella; vescicola; liposoma; concentrazione micellare critica; acidi grassi; fosfolipidi; permeabilità della membrana; osmosi; pressione osmotica; gradiente di concentrazione; equazione di Nernst; protocellula; crescita e divisione delle vescicole; meteorite di Murchison; ambienti per l'origine delle membrane.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Molecole con due facce | Capitolo di campo | Base | 50 | 1771 | 182 | Portus Cacali |
+| 02 | Che cosa passa e che cosa resta | Capitolo di campo | Applica | 50 | 1741 | 179 | base delle stazioni |
+| 03 | La soglia, la crescita e la divisione | Capitolo di campo | Approfondisci | 55 | 1788 | 185 | base delle stazioni |
+| 04 | Fare vescicole in dieci minuti | Esperimento sul campo | Base | 45 | 1203 | 197 | Domus vitreae Vadu |
+| 05 | Le misure di permeabilità | Lettura di dati | Applica | 45 | 1126 | 171 | Bolis Verver |
+| 06 | La bolla di sapone e la vescicola | Analogia guidata | Base | 40 | 989 | 174 | Arcus Termi |
+| 07 | Le microsfere del travertino | Errore del colono | Applica | 45 | 791 | 172 | Scalae Dape |
+| 08 | Quando una vescicola diventa una protocellula | Dialogo | Applica | 40 | 1222 | 200 | Observatorium Tenpa |
+| 09 | Da dove vengono l'osmosi e il potenziale di membrana | Dimostrazione | Approfondisci | 50 | 1014 | 142 | Crystalli Begi |
+| 10 | I cicli della sorgente | Caso della colonia | Applica | 45 | 1270 | 170 | Scaturigo Quabe |
+| 11 | Misurare vescicole che non si vedono | Biografia di uno strumento | Applica | 40 | 1119 | 144 | Statio tempestatum Seis |
+| 12 | Quante vescicole, e quanto durano | Stima di Fermi | Applica | 45 | 767 | 129 | Lacus ignis Ulal |
+| 13 | Bangham, Deamer e la meteorite | Storia di una scoperta | Base | 40 | 1155 | 134 | Cippus Silmi |
+| 14 | Le membrane dell'impianto | Ponte fra discipline | Approfondisci | 50 | 895 | 162 | Excubitorium Arver |
+| 15 | La membrana che cedette di notte | Cronaca della colonia | Applica | 40 | 842 | 159 | Excubitorium Raora |
+| 16 | Glossario delle membrane | Glossario ragionato | Base | 30 | 969 | 137 | Terebra Norgi |
+| 17 | Il campo termale favorisce le protocellule? | Relazione di campo | Approfondisci | 50 | 968 | 185 | Castrum primae expeditionis |
+| 18 | I limiti del modello delle vescicole | Modello e limiti | Approfondisci | 45 | 956 | 174 | Crater Sasil |
+| 19 | Sintesi del capitolo | Sintesi | Base | 30 | 876 | 143 | Vena Safen |
+| 20 | Problemi su membrane e protocellule | Banca di problemi | Applica | 60 | 668 | 550 | Naufragium Ello |
 
 ## 101. Marte: acqua e abitabilità passata
 
