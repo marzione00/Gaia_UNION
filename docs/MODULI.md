@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 101 pianeti hanno i loro moduli: 1885 moduli di 24 tipi, 2.261.879 parole, di cui 326.176 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 102 pianeti hanno i loro moduli: 1905 moduli di 24 tipi, 2.283.961 parole, di cui 329.449 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -16,6 +16,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 83. Energia, enzimi e catalisi | 20 | 18 | 6 | 22.681 | 17% | 71 | 905 |
 | 84. Sorgenti idrotermali e metabolismo primordiale | 20 | 18 | 6 | 22.024 | 17% | 71 | 905 |
 | 85. Il mondo a RNA | 20 | 18 | 6 | 22.061 | 15% | 71 | 885 |
+| 86. DNA, codice genetico ed espressione | 20 | 18 | 6 | 22.082 | 15% | 71 | 865 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -397,6 +398,35 @@ Concetti: RNA; nucleotide; legame fosfodiesterico; appaiamento delle basi; forci
 | 18 | Che cosa l'ipotesi non spiega | Modello e limiti | Approfondisci | 45 | 1065 | 144 | Saxum Corvel |
 | 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 761 | 148 | Vena Peton |
 | 20 | Quattordici problemi sul mondo a RNA | Banca di problemi | Applica | 60 | 960 | 530 | Naufragium Sera |
+
+## 86. DNA, codice genetico ed espressione
+
+*Un mondo glaciale che riceve metà della luce terrestre, dove i penitenti e i seracchi tagliano strati di ghiaccio vecchi di millenni, e dove la colonia legge genomi per distinguere ciò che ha portato con sé da ciò che potrebbe essere nato qui* Pianeta B-11, area «Informazione e replicatori». Voci: Marguerite Dulac, genetista, che tratta ogni sequenza come un documento da datare; Kazimierz Wisniewski, cristallografo, che misura eliche e diffrazioni e diffida delle immagini troppo pulite; Aditi Venkataraman, bioinformatica, che allinea sequenze e discute ogni differenza di una lettera; Nereo Lualdi, insegnante, che costruisce il codice genetico con tessere di cartone e lo fa ricostruire a mano.
+
+Concetti: DNA; desossiribosio; doppia elica; appaiamento delle basi; regole di Chargaff; catene antiparallele; solco maggiore; replicazione semiconservativa; DNA polimerasi; correzione delle bozze; forcella di replicazione; trascrizione; RNA messaggero; maturazione dell'RNA; traduzione; codone; codice genetico; degenerazione del codice; RNA di trasporto; operone del lattosio; regolazione genica; tempo di risposta; varianti del codice; firma biologica; contaminazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La doppia elica e la sua copia | Capitolo di campo | Base | 50 | 1529 | 163 | Colonia Tenmar |
+| 02 | Dalla sequenza alla proteina | Capitolo di campo | Applica | 55 | 1608 | 115 | base delle stazioni |
+| 03 | Il codice genetico | Capitolo di campo | Approfondisci | 55 | 1534 | 124 | base delle stazioni |
+| 04 | Estrarre il DNA in serra | Esperimento sul campo | Base | 45 | 1033 | 157 | Domus vitreae Pamo |
+| 05 | Misurare la risposta di un gene | Lettura di dati | Applica | 45 | 978 | 118 | Statio tempestatum Marar |
+| 06 | Alfabeto, ricetta e cifrario | Analogia guidata | Base | 35 | 950 | 145 | Paenitentes Gida |
+| 07 | Il DNA non è un progetto | Errore del colono | Applica | 40 | 1052 | 156 | Excubitorium Liis |
+| 08 | Incidente congelato oppure ottimizzazione | Dialogo | Approfondisci | 40 | 1073 | 165 | Observatorium Paten |
+| 09 | Il livello di un messaggero, ricavato | Dimostrazione | Approfondisci | 50 | 911 | 123 | Crystalli Quaqua |
+| 10 | Il DNA trovato troppo in basso | Caso della colonia | Applica | 45 | 1124 | 150 | Scopuli Corbe |
+| 11 | Il banco del sequenziamento | Biografia di uno strumento | Applica | 45 | 1051 | 190 | Excubitorium Issol |
+| 12 | Quanto DNA c'è nel ghiaccio | Stima di Fermi | Applica | 40 | 1021 | 118 | Lapis Perin |
+| 13 | Dalle regole di Chargaff al codice | Storia di una scoperta | Base | 35 | 979 | 167 | Cippus Zanor |
+| 14 | Dall'RNA al DNA, e oltre | Ponte fra discipline | Base | 35 | 1008 | 115 | Spelunca Lerton |
+| 15 | Undici fronti in trentadue giorni | Cronaca della colonia | Base | 35 | 1020 | 145 | Castrum primae expeditionis |
+| 16 | Glossario dell'informazione genetica | Glossario ragionato | Base | 30 | 1027 | 138 | Terebra Mios |
+| 17 | Relazione sulla contaminazione misurata | Relazione di campo | Approfondisci | 45 | 992 | 128 | Bolis Isver |
+| 18 | Che cosa una sequenza non dice | Modello e limiti | Approfondisci | 45 | 1127 | 154 | Saxum Dabe |
+| 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 973 | 152 | Vena Lerter |
+| 20 | Quattordici problemi su DNA ed espressione | Banca di problemi | Applica | 60 | 1092 | 550 | Naufragium Solten |
 
 ## 101. Marte: acqua e abitabilità passata
 

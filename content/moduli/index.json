@@ -7033,6 +7033,682 @@
     }
    ]
   },
+  "biology-11": {
+   "indice": 85,
+   "titolo": "DNA, codice genetico ed espressione",
+   "area": "Informazione e replicatori",
+   "pianeta": "B-11",
+   "colonia": "Colonia Tenmar",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un mondo glaciale che riceve metà della luce terrestre, dove i penitenti e i seracchi tagliano strati di ghiaccio vecchi di millenni, e dove la colonia legge genomi per distinguere ciò che ha portato con sé da ciò che potrebbe essere nato qui",
+    "filo": [
+     "B-11 ha raggio 6231 chilometri e massa 0,94 volte quella terrestre, quindi una gravità alla superficie di 9,59 metri al secondo quadrato, cioè 0,978 volte quella terrestre. L'orbita ha raggio 1,3208 unità astronomiche attorno a G5V, e la luce ricevuta vale il 51 per cento di quella terrestre. Un anno copre 560,1 giorni terrestri e un giorno 49,5 ore.",
+     "L'atmosfera vale 0,518 bar, composta per il 79,1 per cento di anidride carbonica, e la temperatura media è di −36,7 gradi. La ragione del freddo sta soltanto in parte nella distanza: il ghiaccio copre quasi tutta la superficie e riflette il 63 per cento della luce incidente, quindi il pianeta scalda poco di quel poco che riceve.",
+     "Il risultato è un paesaggio di ghiaccio secco e inciso. Dove il sole batte di taglio, la sublimazione scava campi di penitenti alti qualche metro; dove il ghiaccio scorre su un gradino di roccia, si spezza in seracchi che espongono strati sovrapposti di millenni. Colonia Tenmar sorge all'imbocco di una valle glaciale, a tre chilometri da uno di quei fronti.",
+     "Il laboratorio della colonia fa una cosa sola: legge sequenze. Il ghiaccio conserva molecole per tempi lunghissimi, e ogni carota estratta dai seracchi contiene materiale organico. La domanda che il laboratorio deve risolvere a ogni campione è se quel materiale provenga dalla colonia stessa, arrivato con le tute e gli scarichi, oppure da qualcosa di indipendente.",
+     "La risposta sta nel codice genetico. Un organismo imparentato con la vita terrestre usa la stessa tabella di triplette, le stesse venti unità proteiche, la stessa chiralità. Un organismo nato altrove, quasi certamente, no. Marguerite Dulac ha scritto nel registro delle lettere, il quaderno in cui il laboratorio annota le decisioni di metodo, che il codice genetico è l'unico strumento di datazione disponibile a una colonia che è essa stessa la principale fonte di contaminazione del pianeta."
+    ]
+   },
+   "parole": 22082,
+   "autovalutazione": 3273,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-11/01-doppia-elica-replicazione.md",
+     "titolo": "La doppia elica e la sua copia",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1529,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "elica",
+      "copia",
+      "forcella",
+      "precisione",
+      "pianeta",
+      "impacchettamento",
+      "danni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Tenmar"
+     },
+     "concetti": [
+      "DNA",
+      "desossiribosio",
+      "doppia elica",
+      "appaiamento delle basi",
+      "regole di Chargaff",
+      "catene antiparallele",
+      "solco maggiore",
+      "replicazione semiconservativa",
+      "DNA polimerasi",
+      "correzione delle bozze",
+      "forcella di replicazione"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-11/02-trascrizione-traduzione.md",
+     "titolo": "Dalla sequenza alla proteina",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1608,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "trascrizione",
+      "maturazione",
+      "traduzione",
+      "percorso",
+      "modello",
+      "regolazione",
+      "costo",
+      "interruzioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "trascrizione",
+      "RNA messaggero",
+      "maturazione dell'RNA",
+      "traduzione",
+      "codone",
+      "RNA di trasporto",
+      "codice genetico"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-11/03-codice-genetico.md",
+     "titolo": "Il codice genetico",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1534,
+     "autovalutazione": 124,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "degenerazione",
+      "varianti",
+      "origine",
+      "firma",
+      "vacillamento",
+      "lettura",
+      "sonda",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "codice genetico",
+      "codone",
+      "degenerazione del codice",
+      "varianti del codice",
+      "firma biologica",
+      "RNA di trasporto"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-11/04-esperimento-estrazione.md",
+     "titolo": "Estrarre il DNA in serra",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1033,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "materiali",
+      "procedura",
+      "osservazione",
+      "risultati",
+      "temperatura",
+      "controlli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Domus vitreae Pamo"
+     },
+     "concetti": [
+      "DNA",
+      "appaiamento delle basi",
+      "doppia elica",
+      "contaminazione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-11/05-dati-cinetica-messaggero.md",
+     "titolo": "Misurare la risposta di un gene",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 978,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "protocollo",
+      "serie",
+      "adattamento",
+      "confronto",
+      "verifica",
+      "fallito",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Statio tempestatum Marar"
+     },
+     "concetti": [
+      "RNA messaggero",
+      "trascrizione",
+      "operone del lattosio",
+      "regolazione genica",
+      "tempo di risposta"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-11/06-analogia-alfabeto-ricetta.md",
+     "titolo": "Alfabeto, ricetta e cifrario",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 950,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "alfabeto",
+      "ricetta",
+      "cifrario",
+      "confronto",
+      "quando",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Paenitentes Gida"
+     },
+     "concetti": [
+      "codice genetico",
+      "codone",
+      "degenerazione del codice",
+      "regolazione genica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-11/07-errore-dna-progetto.md",
+     "titolo": "Il DNA non è un progetto",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1052,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "progetto",
+      "un-gene",
+      "inutile",
+      "ottimale",
+      "universale",
+      "corretto",
+      "origine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Liis"
+     },
+     "concetti": [
+      "codice genetico",
+      "regolazione genica",
+      "degenerazione del codice",
+      "varianti del codice"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-11/08-dialogo-origine-codice.md",
+     "titolo": "Incidente congelato oppure ottimizzazione",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1073,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "dulac",
+      "venkataraman",
+      "numeri",
+      "wisniewski",
+      "decidere",
+      "costo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Observatorium Paten"
+     },
+     "concetti": [
+      "codice genetico",
+      "degenerazione del codice",
+      "varianti del codice",
+      "firma biologica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-11/09-dimostrazione-cinetica.md",
+     "titolo": "Il livello di un messaggero, ricavato",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 911,
+     "autovalutazione": 123,
+     "esercizi": 3,
+     "sezioni": [
+      "ipotesi",
+      "soluzione",
+      "conseguenze",
+      "conta",
+      "proteina",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crystalli Quaqua"
+     },
+     "concetti": [
+      "RNA messaggero",
+      "trascrizione",
+      "tempo di risposta",
+      "regolazione genica"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-11/10-caso-seracchi.md",
+     "titolo": "Il DNA trovato troppo in basso",
+     "tipo": "caso",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1124,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "cronologia",
+      "attese",
+      "trovato",
+      "ipotesi",
+      "discriminazione",
+      "cambiato",
+      "stratigrafia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Scopuli Corbe"
+     },
+     "concetti": [
+      "contaminazione",
+      "firma biologica",
+      "DNA",
+      "regole di Chargaff"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-11/11-strumento-banco-sequenziamento.md",
+     "titolo": "Il banco del sequenziamento",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1051,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "fasi",
+      "nanopori",
+      "fluorimetro",
+      "fallimenti",
+      "manutenzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Excubitorium Issol"
+     },
+     "concetti": [
+      "DNA",
+      "DNA polimerasi",
+      "appaiamento delle basi",
+      "contaminazione",
+      "codice genetico"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-11/12-stima-quanto-dna.md",
+     "titolo": "Quanto DNA c'è nel ghiaccio",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1021,
+     "autovalutazione": 118,
+     "esercizi": 3,
+     "sezioni": [
+      "cellula",
+      "carota",
+      "ghiacciaio",
+      "implica",
+      "leggere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Lapis Perin"
+     },
+     "concetti": [
+      "DNA",
+      "contaminazione",
+      "firma biologica",
+      "appaiamento delle basi"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-11/13-scoperta-da-chargaff-al-codice.md",
+     "titolo": "Dalle regole di Chargaff al codice",
+     "tipo": "scoperta",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 979,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "materiale",
+      "chargaff",
+      "virus",
+      "elica",
+      "replicazione",
+      "codice",
+      "filo",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Cippus Zanor"
+     },
+     "concetti": [
+      "DNA",
+      "regole di Chargaff",
+      "doppia elica",
+      "codice genetico",
+      "replicazione semiconservativa"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-11/14-ponte-informazione-e-cellula.md",
+     "titolo": "Dall'RNA al DNA, e oltre",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1008,
+     "autovalutazione": 115,
+     "esercizi": 3,
+     "sezioni": [
+      "precedente",
+      "consegna",
+      "restano",
+      "astrobiologia",
+      "rna-oggi",
+      "perche-dna",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Spelunca Lerton"
+     },
+     "concetti": [
+      "DNA",
+      "codice genetico",
+      "traduzione",
+      "replicazione semiconservativa",
+      "regolazione genica",
+      "firma biologica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-11/15-cronaca-campagna-undici-fronti.md",
+     "titolo": "Undici fronti in trentadue giorni",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1020,
+     "autovalutazione": 145,
+     "esercizi": 3,
+     "sezioni": [
+      "tracciante",
+      "scarti",
+      "quinto",
+      "caduta",
+      "decimo",
+      "bilancio",
+      "marcia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "contaminazione",
+      "DNA",
+      "firma biologica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-11/16-glossario-informazione.md",
+     "titolo": "Glossario dell'informazione genetica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1027,
+     "autovalutazione": 138,
+     "esercizi": 3,
+     "sezioni": [
+      "molecole",
+      "processi",
+      "grandezze",
+      "distinzioni",
+      "impropri",
+      "laboratorio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Terebra Mios"
+     },
+     "concetti": [
+      "DNA",
+      "codone",
+      "codice genetico",
+      "trascrizione",
+      "traduzione",
+      "RNA messaggero",
+      "regolazione genica"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-11/17-relazione-quinta-stagione.md",
+     "titolo": "Relazione sulla contaminazione misurata",
+     "tipo": "relazione",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 992,
+     "autovalutazione": 128,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetto",
+      "metodo",
+      "risultati",
+      "analisi",
+      "soglia",
+      "raccomandazioni",
+      "errori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Bolis Isver"
+     },
+     "concetti": [
+      "contaminazione",
+      "firma biologica",
+      "DNA",
+      "codice genetico"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-11/18-limiti-cosa-non-dice.md",
+     "titolo": "Che cosa una sequenza non dice",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1127,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "attivita",
+      "contaminazione",
+      "prodotti",
+      "datazione",
+      "assenza",
+      "definizione",
+      "graduatoria",
+      "superare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Saxum Dabe"
+     },
+     "concetti": [
+      "DNA",
+      "codice genetico",
+      "regolazione genica",
+      "contaminazione",
+      "firma biologica",
+      "traduzione"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-11/19-sintesi-informazione.md",
+     "titolo": "Il capitolo in cinque affermazioni",
+     "tipo": "sintesi",
+     "livello": "applica",
+     "minuti": 35,
+     "parole": 973,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "struttura",
+      "copia",
+      "lettura",
+      "codice",
+      "firma",
+      "aperto",
+      "percorso",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Vena Lerter"
+     },
+     "concetti": [
+      "DNA",
+      "replicazione semiconservativa",
+      "trascrizione",
+      "traduzione",
+      "codice genetico",
+      "firma biologica"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-11/20-problemi-informazione.md",
+     "titolo": "Quattordici problemi su DNA ed espressione",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1092,
+     "autovalutazione": 550,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "metodo",
+      "ricorrenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Naufragium Solten"
+     },
+     "concetti": [
+      "DNA",
+      "regole di Chargaff",
+      "codice genetico",
+      "RNA messaggero",
+      "tempo di risposta",
+      "contaminazione",
+      "replicazione semiconservativa"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
