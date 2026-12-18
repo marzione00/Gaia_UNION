@@ -11250,6 +11250,735 @@
     }
    ]
   },
+  "biology-17": {
+   "indice": 91,
+   "titolo": "Ossigeno, endosimbiosi e cellule complesse",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-17",
+   "colonia": "Appulsus Vaverlo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta privo di atmosfera, con regolite scurissima in cui il ferro non si è mai ossidato, dove l'unico ossigeno del sistema sta dentro i fotobioreattori della colonia e il programma studia la grande ossidazione in un serbatoio che può misurare per intero",
+    "filo": [
+     "B-17 ha raggio 6779 chilometri e massa 1,21 volte quella terrestre, da cui una gravità di 10,43 metri al secondo quadrato, pari a 1,064 volte quella terrestre. Orbita a 0,564 unità astronomiche da K5V e riceve il 55 per cento del flusso che arriva sulla Terra, con un anno di 184,9 giorni terrestri e un giorno di 23,8 ore.",
+     "L'atmosfera manca del tutto. Senza gas che trattengano calore la temperatura di superficie coincide con quella di equilibrio radiativo e si ferma a −38,9 gradi, uguale di giorno e di notte entro pochi gradi grazie all'inerzia termica della regolite. L'albedo vale 8,2 per cento, uno dei valori più bassi misurati su un corpo di queste dimensioni.",
+     "La superficie scura è l'indizio che interessa al programma. La regolite contiene ferro in forma ridotta, come i basalti da cui proviene, e nessuno dei minerali di ossidazione che colorano di rosso le superfici dei pianeti con ossigeno. Un pianeta privo di atmosfera conserva il proprio stato chimico iniziale, e B-17 ne offre un caso estremo.",
+     "Appulsus Vaverlo occupa un complesso sigillato di nove moduli collegati, con quattro fotobioreattori che producono l'ossigeno dell'intero insediamento. Il programma che vi lavora studia il ciclo dell'ossigeno in due luoghi complementari: dentro i reattori, dove ogni flusso è misurabile, e sulla regolite, dove nessun flusso esiste. Ingeborg Ljungberg ha scritto in apertura del registro del ciclo, il quaderno in cui si annotano i bilanci dei reattori, che questo è l'unico posto in cui si possa pesare un serbatoio di ossigeno invece di dedurlo."
+    ]
+   },
+   "parole": 22011,
+   "autovalutazione": 3464,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-17/01-fotosintesi-e-ossidazione.md",
+     "titolo": "La fotosintesi ossigenica e la grande ossidazione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1515,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "reazione",
+      "ritardo",
+      "prove",
+      "superficie",
+      "confronto",
+      "bande",
+      "paleosuoli",
+      "reattori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Vaverlo"
+     },
+     "concetti": [
+      "fotosintesi ossigenica",
+      "cianobatteri",
+      "grande ossidazione",
+      "ferro a bande",
+      "paleosuolo",
+      "zolfo indipendente dalla massa"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-17/02-serbatoio-ossigeno.md",
+     "titolo": "Il serbatoio di ossigeno",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1500,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "stazionario",
+      "pozzi",
+      "numeri",
+      "moduli",
+      "misura",
+      "duecompartimenti",
+      "transitorio",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "grande ossidazione",
+      "fotosintesi ossigenica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-17/03-endosimbiosi-e-complessita.md",
+     "titolo": "Endosimbiosi, cellule complesse e pluricellularità",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1500,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "prove",
+      "genoma",
+      "origine",
+      "sesso",
+      "diffusione",
+      "dimensioni",
+      "successive",
+      "colture",
+      "intermedio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "endosimbiosi",
+      "mitocondrio",
+      "cloroplasto",
+      "respirazione aerobica",
+      "cellula eucariotica",
+      "riproduzione sessuata",
+      "pluricellularità",
+      "limite di diffusione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-17/04-esperimento-serbatoio.md",
+     "titolo": "Il serbatoio passo per passo",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1030,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "apparato",
+      "procedura",
+      "calcolo",
+      "risultati",
+      "varianti",
+      "foglio",
+      "reattori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Domus vitreae Mois"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-17/05-dati-reattori.md",
+     "titolo": "Quattro anni di bilanci dei reattori",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1140,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "flussi",
+      "stagioni",
+      "giornaliere",
+      "transitorio",
+      "reattori",
+      "planetario",
+      "colture",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Statio tempestatum Arva"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "fotosintesi ossigenica",
+      "respirazione aerobica"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-17/06-analogia-secchio.md",
+     "titolo": "Secchi, conti correnti e magazzini",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1059,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "reggono",
+      "rompono",
+      "pianeta",
+      "ritardo",
+      "usa",
+      "geode",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crystalli Lerton"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "grande ossidazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-17/07-errore-ossigeno.md",
+     "titolo": "Sette errori sull'ossigeno",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1056,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "correzione",
+      "casi",
+      "resta",
+      "ottavo",
+      "prevenzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Excubitorium Cais"
+     },
+     "concetti": [
+      "fotosintesi ossigenica",
+      "grande ossidazione",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "endosimbiosi",
+      "biosegnatura",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-17/08-dialogo-biosegnature.md",
+     "titolo": "L'ossigeno vale come biosegnatura",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1030,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "abiotici",
+      "squilibrio",
+      "esito",
+      "misurare",
+      "nota",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Rari"
+     },
+     "concetti": [
+      "biosegnatura",
+      "falso positivo",
+      "fotosintesi ossigenica",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "grande ossidazione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-17/09-dimostrazione-diffusione.md",
+     "titolo": "Da dove viene il limite di diffusione",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1070,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "equazione",
+      "integrazione",
+      "geometrie",
+      "verifiche",
+      "tempo",
+      "assume",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Spelunca Terton"
+     },
+     "concetti": [
+      "limite di diffusione",
+      "pluricellularità",
+      "respirazione aerobica",
+      "serbatoio di ossigeno"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-17/10-caso-glaciazioni.md",
+     "titolo": "Il caso delle glaciazioni uroniane",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1083,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "coincidenza",
+      "legame",
+      "obiezioni",
+      "insegna",
+      "successione",
+      "decidere",
+      "uscita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Zanor"
+     },
+     "concetti": [
+      "grande ossidazione",
+      "fotosintesi ossigenica",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "biosegnatura"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-17/11-strumento-analizzatore.md",
+     "titolo": "Gli analizzatori di gas dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1066,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "principi",
+      "taratura",
+      "falsa",
+      "bilancio",
+      "flussi",
+      "nonmisurano",
+      "marcatore",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Solel"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "stato stazionario",
+      "biosegnatura",
+      "respirazione aerobica"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-17/12-stima-ossidazione.md",
+     "titolo": "Quanto ossigeno servirebbe a questo pianeta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1053,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "conto",
+      "dice",
+      "arcaica",
+      "ipotesi",
+      "albedo",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 29,
+      "name": "Lapis Micor"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "grande ossidazione",
+      "fotosintesi ossigenica"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-17/13-scoperta-strato-scuro.md",
+     "titolo": "Lo strato scuro del cratere",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1042,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "ritrovamento",
+      "analisi",
+      "chiusa",
+      "cambiato",
+      "terrestri",
+      "costo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 31,
+      "name": "Vena Quaos"
+     },
+     "concetti": [
+      "biosegnatura",
+      "falso positivo",
+      "processo abiotico",
+      "grande ossidazione",
+      "serbatoio di ossigeno"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-17/14-ponte-ossigeno.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 970,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "grandezze",
+      "cicli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Saxum Sasa"
+     },
+     "concetti": [
+      "grande ossidazione",
+      "serbatoio di ossigeno",
+      "endosimbiosi",
+      "respirazione aerobica",
+      "biosegnatura",
+      "limite di diffusione",
+      "fotosintesi ossigenica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-17/15-cronaca-guasto.md",
+     "titolo": "Cronaca del guasto al reattore due",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 983,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "guasto",
+      "giorni",
+      "modello",
+      "cambiato",
+      "squadra",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "fotosintesi ossigenica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-17/16-glossario-ossigeno.md",
+     "titolo": "Glossario dell'ossigeno",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 906,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "ossigeno",
+      "rocce",
+      "cellula",
+      "ricerca",
+      "locali",
+      "rifiutate",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 28,
+      "name": "Terebra Giza"
+     },
+     "concetti": [
+      "fotosintesi ossigenica",
+      "cianobatteri",
+      "grande ossidazione",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "ferro a bande",
+      "paleosuolo",
+      "zolfo indipendente dalla massa",
+      "endosimbiosi",
+      "mitocondrio",
+      "cloroplasto",
+      "respirazione aerobica",
+      "cellula eucariotica",
+      "riproduzione sessuata",
+      "pluricellularità",
+      "limite di diffusione",
+      "biosegnatura",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-17/17-relazione-quarta-stagione.md",
+     "titolo": "Relazione sulla quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 997,
+     "autovalutazione": 171,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "transitori",
+      "persona",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Mopa"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "fotosintesi ossigenica",
+      "biosegnatura",
+      "falso positivo",
+      "processo abiotico"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-17/18-limiti-programma.md",
+     "titolo": "I limiti del programma del ciclo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1030,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "bilanci",
+      "principio",
+      "cambia",
+      "dare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Cippus Zaul"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "biosegnatura",
+      "falso positivo",
+      "processo abiotico",
+      "grande ossidazione"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-17/19-sintesi-ossigeno.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 983,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "sorgente",
+      "serbatoio",
+      "prove",
+      "cellule",
+      "biosegnature",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Lersa"
+     },
+     "concetti": [
+      "fotosintesi ossigenica",
+      "cianobatteri",
+      "grande ossidazione",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "ferro a bande",
+      "paleosuolo",
+      "zolfo indipendente dalla massa",
+      "endosimbiosi",
+      "mitocondrio",
+      "cloroplasto",
+      "respirazione aerobica",
+      "cellula eucariotica",
+      "riproduzione sessuata",
+      "pluricellularità",
+      "limite di diffusione",
+      "biosegnatura",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-17/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 998,
+     "autovalutazione": 425,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "risposta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Naufragium Tone"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "fotosintesi ossigenica",
+      "respirazione aerobica",
+      "limite di diffusione",
+      "pluricellularità",
+      "biosegnatura",
+      "falso positivo",
+      "grande ossidazione",
+      "endosimbiosi"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

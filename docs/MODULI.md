@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 107 pianeti hanno i loro moduli: 2005 moduli di 24 tipi, 2.394.876 parole, di cui 346.589 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 108 pianeti hanno i loro moduli: 2025 moduli di 24 tipi, 2.416.887 parole, di cui 350.053 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -22,6 +22,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 89. Deriva genetica | 20 | 18 | 6 | 22.070 | 15% | 71 | 865 |
 | 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.558 | 17% | 71 | 905 |
 | 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.151 | 15% | 71 | 910 |
+| 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.011 | 16% | 71 | 905 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -577,6 +578,35 @@ Concetti: decadimento radioattivo; tempo di dimezzamento; costante di decadiment
 | 18 | I limiti del programma geocronologico | Modello e limiti | Approfondisci | 45 | 1097 | 176 | Spelunca Fenbe |
 | 19 | Sintesi del capitolo | Sintesi | Base | 40 | 1139 | 155 | Monolithus Velvel |
 | 20 | Problemi | Banca di problemi | Applica | 70 | 965 | 421 | Naufragium Verar |
+
+## 92. Ossigeno, endosimbiosi e cellule complesse
+
+*Un pianeta privo di atmosfera, con regolite scurissima in cui il ferro non si è mai ossidato, dove l'unico ossigeno del sistema sta dentro i fotobioreattori della colonia e il programma studia la grande ossidazione in un serbatoio che può misurare per intero* Pianeta B-17, area «Evoluzione e albero della vita». Voci: Ingeborg Ljungberg, biologa dei sistemi chiusi, che gestisce i fotobioreattori e misura ogni flusso del ciclo dell'ossigeno; Zola Nkosi, geochimica, che analizza la regolite e cerca il ferro ossidato che non trova; Rosamunda Beaumont, insegnante, che fa costruire modelli del serbatoio con secchi e rubinetti; Hedda Vilkas, citologa, che coltiva cellule e mostra al microscopio i discendenti dei batteri inghiottiti.
+
+Concetti: fotosintesi ossigenica; cianobatteri; grande ossidazione; serbatoio di ossigeno; sorgente e pozzo; tempo di residenza; stato stazionario; ferro a bande; paleosuolo; zolfo indipendente dalla massa; endosimbiosi; mitocondrio; cloroplasto; respirazione aerobica; cellula eucariotica; riproduzione sessuata; pluricellularità; limite di diffusione; processo abiotico; biosegnatura; falso positivo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La fotosintesi ossigenica e la grande ossidazione | Capitolo di campo | Base | 50 | 1515 | 169 | Appulsus Vaverlo |
+| 02 | Il serbatoio di ossigeno | Capitolo di campo | Applica | 55 | 1500 | 152 | base delle stazioni |
+| 03 | Endosimbiosi, cellule complesse e pluricellularità | Capitolo di campo | Approfondisci | 60 | 1500 | 149 | base delle stazioni |
+| 04 | Il serbatoio passo per passo | Esperimento sul campo | Applica | 45 | 1030 | 161 | Domus vitreae Mois |
+| 05 | Quattro anni di bilanci dei reattori | Lettura di dati | Applica | 40 | 1140 | 157 | Statio tempestatum Arva |
+| 06 | Secchi, conti correnti e magazzini | Analogia guidata | Base | 35 | 1059 | 157 | Crystalli Lerton |
+| 07 | Sette errori sull'ossigeno | Errore del colono | Base | 40 | 1056 | 155 | Excubitorium Cais |
+| 08 | L'ossigeno vale come biosegnatura | Dialogo | Approfondisci | 45 | 1030 | 181 | Observatorium Rari |
+| 09 | Da dove viene il limite di diffusione | Dimostrazione | Approfondisci | 55 | 1070 | 166 | Spelunca Terton |
+| 10 | Il caso delle glaciazioni uroniane | Caso della colonia | Base | 45 | 1083 | 152 | Crater Zanor |
+| 11 | Gli analizzatori di gas dell'avamposto | Biografia di uno strumento | Applica | 45 | 1066 | 153 | Excubitorium Solel |
+| 12 | Quanto ossigeno servirebbe a questo pianeta | Stima di Fermi | Applica | 40 | 1053 | 150 | Lapis Micor |
+| 13 | Lo strato scuro del cratere | Storia di una scoperta | Approfondisci | 45 | 1042 | 147 | Vena Quaos |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 970 | 168 | Saxum Sasa |
+| 15 | Cronaca del guasto al reattore due | Cronaca della colonia | Base | 40 | 983 | 158 | Castrum primae expeditionis |
+| 16 | Glossario dell'ossigeno | Glossario ragionato | Base | 30 | 906 | 157 | Terebra Giza |
+| 17 | Relazione sulla quarta stagione | Relazione di campo | Applica | 45 | 997 | 171 | Bolis Mopa |
+| 18 | I limiti del programma del ciclo | Modello e limiti | Approfondisci | 45 | 1030 | 168 | Cippus Zaul |
+| 19 | Sintesi del capitolo | Sintesi | Base | 40 | 983 | 168 | Arcus Lersa |
+| 20 | Problemi | Banca di problemi | Applica | 70 | 998 | 425 | Naufragium Tone |
 
 ## 101. Marte: acqua e abitabilità passata
 
