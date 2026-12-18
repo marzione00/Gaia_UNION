@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 106 pianeti hanno i loro moduli: 1985 moduli di 24 tipi, 2.372.725 parole, di cui 343.233 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 107 pianeti hanno i loro moduli: 2005 moduli di 24 tipi, 2.394.876 parole, di cui 346.589 negli esercizi e nelle domande di autovalutazione (14%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -21,6 +21,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.081 | 15% | 71 | 865 |
 | 89. Deriva genetica | 20 | 18 | 6 | 22.070 | 15% | 71 | 865 |
 | 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.558 | 17% | 71 | 905 |
+| 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.151 | 15% | 71 | 910 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -547,6 +548,35 @@ Concetti: albero filogenetico; punta; nodo; radice; gruppo fratello; lunghezza d
 | 18 | I limiti del programma filogenetico | Modello e limiti | Approfondisci | 45 | 1005 | 167 | Spelunca Gisil |
 | 19 | Sintesi del capitolo | Sintesi | Base | 40 | 1093 | 154 | Vena Osos |
 | 20 | Problemi | Banca di problemi | Applica | 70 | 963 | 580 | Naufragium Cane |
+
+## 91. Le prime tracce della vita e il tempo geologico
+
+*Un pianeta vicino alla propria stella, con superficie chiara, croste di carbonato e colate laviche di ogni età, dove la colonia data le rocce con il decadimento radioattivo e verifica se le strutture laminate delle sorgenti siano opera di organismi oppure di chimica* Pianeta B-16, area «Evoluzione e albero della vita». Voci: Nomsa Mbeki, geocronologa, che calcola isocrone e diffida di ogni età ricavata da un solo minerale; Torvald Haraldsen, geologo di campo, che riconosce le colate e discute la provenienza di ogni campione; Rosalia Pulvirenti, spettrometrista, che misura rapporti isotopici e ne conosce le trappole; Celestina Siniscalchi, insegnante, che fa simulare il decadimento con i dadi prima di scrivere una sola formula.
+
+Concetti: decadimento radioattivo; tempo di dimezzamento; costante di decadimento; nuclide padre; nuclide figlio; datazione radiometrica; isocrona; sistema chiuso; zircone; scala dei tempi geologici; rapporto isotopico; frazionamento isotopico; delta carbonio tredici; processo abiotico; stromatolite; microfossile; biomarcatore; contaminazione; criterio di biogenicità; contesto geologico.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il decadimento radioattivo come orologio | Capitolo di campo | Base | 50 | 1525 | 149 | Statio Ripa |
+| 02 | L'isocrona e la scala dei tempi | Capitolo di campo | Applica | 55 | 1510 | 116 | base delle stazioni |
+| 03 | Riconoscere una traccia di vita | Capitolo di campo | Approfondisci | 60 | 1509 | 150 | base delle stazioni |
+| 04 | Il decadimento con i dadi | Esperimento sul campo | Base | 45 | 1051 | 165 | Domus vitreae Sepa |
+| 05 | Le età misurate in quattro stagioni | Lettura di dati | Applica | 40 | 1082 | 166 | Statio tempestatum Tois |
+| 06 | Clessidre, candele e stalattiti | Analogia guidata | Base | 35 | 1038 | 159 | Crystalli Alul |
+| 07 | Sette errori di datazione | Errore del colono | Applica | 45 | 1055 | 177 | Excubitorium Duar |
+| 08 | Le strutture del fiume caldo | Dialogo | Approfondisci | 45 | 925 | 139 | Observatorium Nedu |
+| 09 | Da dove viene la formula dell'età | Dimostrazione | Approfondisci | 55 | 1066 | 117 | Scalae Corton |
+| 10 | Il caso delle rocce di Strelley Pool | Caso della colonia | Base | 45 | 1026 | 162 | Silva lapidea Osfen |
+| 11 | Lo spettrometro di massa dell'avamposto | Biografia di uno strumento | Applica | 45 | 1019 | 151 | Excubitorium Oradu |
+| 12 | Da quanto tempo scorrono le sorgenti | Stima di Fermi | Applica | 40 | 1175 | 151 | Lapis Beul |
+| 13 | Lo zircone più antico dell'altopiano | Storia di una scoperta | Approfondisci | 45 | 1145 | 151 | Vena Ulton |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 988 | 184 | Arenae Velsa |
+| 15 | Cronaca della spedizione sull'altopiano | Cronaca della colonia | Base | 40 | 932 | 163 | Castrum primae expeditionis |
+| 16 | Glossario del tempo geologico | Glossario ragionato | Base | 30 | 961 | 151 | Terebra Osvel |
+| 17 | Relazione sulla quarta stagione | Relazione di campo | Applica | 45 | 943 | 153 | Bolis Vaca |
+| 18 | I limiti del programma geocronologico | Modello e limiti | Approfondisci | 45 | 1097 | 176 | Spelunca Fenbe |
+| 19 | Sintesi del capitolo | Sintesi | Base | 40 | 1139 | 155 | Monolithus Velvel |
+| 20 | Problemi | Banca di problemi | Applica | 70 | 965 | 421 | Naufragium Verar |
 
 ## 101. Marte: acqua e abitabilità passata
 

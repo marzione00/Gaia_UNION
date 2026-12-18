@@ -10511,6 +10511,745 @@
     }
    ]
   },
+  "biology-16": {
+   "indice": 90,
+   "titolo": "Le prime tracce della vita e il tempo geologico",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-16",
+   "colonia": "Statio Ripa",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta vicino alla propria stella, con superficie chiara, croste di carbonato e colate laviche di ogni età, dove la colonia data le rocce con il decadimento radioattivo e verifica se le strutture laminate delle sorgenti siano opera di organismi oppure di chimica",
+    "filo": [
+     "B-16 orbita a 0,1518 unità astronomiche da K5V e riceve 7,54 volte il flusso che arriva sulla Terra. L'anno dura 25,8 giorni terrestri e il giorno 18,4 ore, mentre l'asse inclinato di dieci gradi produce stagioni brevi e deboli.",
+     "La superficie riflette il 72 per cento della luce ricevuta, perché le pianure sono coperte da croste chiare di carbonato e di solfato. L'albedo elevata è ciò che rende il pianeta abitabile in tuta invece che fuso: con 0,752 bar di atmosfera e il 8,6 per cento di anidride carbonica, l'effetto serra aggiunge venti gradi e la temperatura media si ferma a 83,3 gradi.",
+     "Il raggio misura 7231 chilometri e la massa 1,46 volte quella terrestre, da cui una gravità di 11,13 metri al secondo quadrato, pari a 1,135 volte quella terrestre. Il vulcanismo è attivo e le colate laviche coprono un terzo delle terre emerse, con età che vanno da poche migliaia di anni locali a oltre tre miliardi.",
+     "Statio Ripa sorge sulla sponda del fiume caldo che raccoglie le sorgenti della pianura centrale. Lungo quelle sorgenti crescono strutture laminate alte fino a mezzo metro, somiglianti alle stromatoliti terrestri, e il programma che lavora a Statio Ripa ha due compiti collegati: datare le rocce del pianeta e stabilire se quelle strutture siano prodotte da organismi oppure dalla sola chimica del carbonato. Nomsa Mbeki ha scritto in apertura del quaderno delle età, il registro in cui il programma annota misure e datazioni, che una data senza il contesto della roccia da cui proviene è un numero invece di un'età."
+    ]
+   },
+   "parole": 22151,
+   "autovalutazione": 3356,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-16/01-orologi-radioattivi.md",
+     "titolo": "Il decadimento radioattivo come orologio",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1525,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "fenomeno",
+      "eta",
+      "condizioni",
+      "argon",
+      "eta2",
+      "probabilita",
+      "davvero",
+      "incertezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Statio Ripa"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica",
+      "sistema chiuso"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-16/02-isocrona-e-scala.md",
+     "titolo": "L'isocrona e la scala dei tempi",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1510,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "metodo",
+      "esempio",
+      "scala",
+      "verifica",
+      "intervallo",
+      "relativa",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "isocrona",
+      "rapporto isotopico",
+      "nuclide padre",
+      "nuclide figlio",
+      "sistema chiuso",
+      "datazione radiometrica",
+      "scala dei tempi geologici",
+      "zircone"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-16/03-tracce-e-criteri.md",
+     "titolo": "Riconoscere una traccia di vita",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1509,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "frazionamento",
+      "abiotico",
+      "laminate",
+      "criteri",
+      "microfossili",
+      "biomarcatori",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "delta carbonio tredici",
+      "processo abiotico",
+      "stromatolite",
+      "microfossile",
+      "biomarcatore",
+      "contaminazione",
+      "criterio di biogenicità",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-16/04-esperimento-dadi.md",
+     "titolo": "Il decadimento con i dadi",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1051,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "procedura",
+      "attesi",
+      "osservati",
+      "mostra",
+      "grafico",
+      "seguito",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Domus vitreae Sepa"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-16/05-dati-eta.md",
+     "titolo": "Le età misurate in quattro stagioni",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1082,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "sistema",
+      "distribuzione",
+      "ripetute",
+      "regione",
+      "costo",
+      "strati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Statio tempestatum Tois"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "isocrona",
+      "zircone",
+      "scala dei tempi geologici",
+      "sistema chiuso",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-16/06-analogia-clessidra.md",
+     "titolo": "Clessidre, candele e stalattiti",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1038,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "reggono",
+      "rompono",
+      "lamine",
+      "serve",
+      "geode",
+      "iniziale",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Crystalli Alul"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "sistema chiuso",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-16/07-errore-datazione.md",
+     "titolo": "Sette errori di datazione",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1055,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "casi",
+      "media",
+      "precisione",
+      "prevenzione",
+      "parte",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Excubitorium Duar"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "sistema chiuso",
+      "contesto geologico",
+      "zircone",
+      "isocrona",
+      "contaminazione",
+      "nuclide figlio"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-16/08-dialogo-strutture.md",
+     "titolo": "Le strutture del fiume caldo",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 925,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "prove",
+      "argomenti",
+      "esito",
+      "modello",
+      "restada",
+      "lascito",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Observatorium Nedu"
+     },
+     "concetti": [
+      "stromatolite",
+      "processo abiotico",
+      "criterio di biogenicità",
+      "contesto geologico",
+      "microfossile",
+      "biomarcatore"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-16/09-dimostrazione-eta.md",
+     "titolo": "Da dove viene la formula dell'età",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1066,
+     "autovalutazione": 117,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "dimezzamento",
+      "eta",
+      "iniziale",
+      "lineare",
+      "rotazione",
+      "richiede",
+      "carbonio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Scalae Corton"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "costante di decadimento",
+      "tempo di dimezzamento",
+      "nuclide padre",
+      "nuclide figlio",
+      "isocrona",
+      "rapporto isotopico"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-16/10-caso-strelley.md",
+     "titolo": "Il caso delle rocce di Strelley Pool",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1026,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "argomento",
+      "eta",
+      "confronto",
+      "altri",
+      "scheda",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Silva lapidea Osfen"
+     },
+     "concetti": [
+      "stromatolite",
+      "criterio di biogenicità",
+      "contesto geologico",
+      "processo abiotico",
+      "microfossile",
+      "datazione radiometrica"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-16/11-strumento-spettrometro.md",
+     "titolo": "Lo spettrometro di massa dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1019,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "rapporto",
+      "falsa",
+      "consumi",
+      "preparazione",
+      "taratura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Excubitorium Oradu"
+     },
+     "concetti": [
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "contaminazione",
+      "datazione radiometrica",
+      "nuclide padre",
+      "nuclide figlio"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-16/12-stima-terrazze.md",
+     "titolo": "Da quanto tempo scorrono le sorgenti",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1175,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "conto",
+      "ipotesi",
+      "controllo",
+      "implica",
+      "secondo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Lapis Beul"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "contesto geologico",
+      "scala dei tempi geologici",
+      "processo abiotico",
+      "sistema chiuso"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-16/13-scoperta-zircone.md",
+     "titolo": "Lo zircone più antico dell'altopiano",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1145,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "trovato",
+      "doppia",
+      "dice",
+      "grafite",
+      "terrestri",
+      "distribuzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Vena Ulton"
+     },
+     "concetti": [
+      "zircone",
+      "datazione radiometrica",
+      "sistema chiuso",
+      "contesto geologico",
+      "nuclide figlio",
+      "isocrona"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-16/14-ponte-tempo.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 988,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "grandezze",
+      "precedente",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arenae Velsa"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "scala dei tempi geologici",
+      "datazione radiometrica",
+      "criterio di biogenicità",
+      "frazionamento isotopico",
+      "rapporto isotopico"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-16/15-cronaca-spedizione.md",
+     "titolo": "Cronaca della spedizione sull'altopiano",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 932,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "giorni",
+      "numeri",
+      "risultato",
+      "attesa",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "contesto geologico",
+      "datazione radiometrica",
+      "zircone",
+      "isocrona",
+      "contaminazione",
+      "sistema chiuso"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-16/16-glossario-tempo.md",
+     "titolo": "Glossario del tempo geologico",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 961,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "decadimento",
+      "datazione",
+      "isotopi",
+      "tracce",
+      "locali",
+      "unita",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Terebra Osvel"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica",
+      "isocrona",
+      "sistema chiuso",
+      "zircone",
+      "scala dei tempi geologici",
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "delta carbonio tredici",
+      "processo abiotico",
+      "stromatolite",
+      "microfossile",
+      "biomarcatore",
+      "contaminazione",
+      "criterio di biogenicità",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-16/17-relazione-quarta-stagione.md",
+     "titolo": "Relazione sulla quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 943,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "controlli",
+      "soglie",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Bolis Vaca"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "isocrona",
+      "zircone",
+      "scala dei tempi geologici",
+      "criterio di biogenicità",
+      "processo abiotico",
+      "contaminazione",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-16/18-limiti-geocronologia.md",
+     "titolo": "I limiti del programma geocronologico",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1097,
+     "autovalutazione": 176,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "conclusioni",
+      "pianeta",
+      "residuo",
+      "sposta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Spelunca Fenbe"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "sistema chiuso",
+      "zircone",
+      "contesto geologico",
+      "criterio di biogenicità",
+      "contaminazione",
+      "scala dei tempi geologici"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-16/19-sintesi-tempo.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1139,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "orologi",
+      "condizioni",
+      "tracce",
+      "numeri",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "filo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Monolithus Velvel"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica",
+      "isocrona",
+      "sistema chiuso",
+      "zircone",
+      "scala dei tempi geologici",
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "delta carbonio tredici",
+      "processo abiotico",
+      "stromatolite",
+      "microfossile",
+      "biomarcatore",
+      "contaminazione",
+      "criterio di biogenicità",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-16/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 965,
+     "autovalutazione": 421,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "risposta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Naufragium Verar"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica",
+      "isocrona",
+      "sistema chiuso",
+      "zircone",
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "delta carbonio tredici",
+      "processo abiotico",
+      "criterio di biogenicità",
+      "contesto geologico"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
