@@ -9793,6 +9793,724 @@
     }
    ]
   },
+  "biology-15": {
+   "indice": 89,
+   "titolo": "L'albero universale e LUCA",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-15",
+   "colonia": "Statio Marne",
+   "villaggio": "Pagus Tishamo",
+   "carta": {
+    "angolo": "Un pianeta temperato con un'atmosfera sottile di anidride carbonica, dove le sorgenti di travertino depositano terrazze calcaree e i tappeti microbici crescono all'aperto, e dove la colonia costruisce alberi filogenetici per stabilire se qualcosa, qui, appartenga a una linea estranea a quella che ha portato con sé",
+    "filo": [
+     "B-15 ha raggio 6575 chilometri e massa 1,10 volte quella terrestre, con una gravità alla superficie di 10,12 metri al secondo quadrato, pari a 1,032 volte quella terrestre. L'orbita misura 0,4858 unità astronomiche attorno a K5V, una nana arancione, e porta il 74 per cento della luce che arriva sulla Terra. Un anno conta 147,8 giorni terrestri e un giorno 29,1 ore.",
+     "L'atmosfera vale 0,353 bar, composta per il 84,7 per cento di anidride carbonica, e l'effetto serra che ne deriva porta la temperatura media a 24,2 gradi, cinquantanove gradi sopra quella di equilibrio radiativo. L'asse è inclinato di meno di tre gradi, quindi le stagioni mancano e ogni latitudine conserva il proprio clima per tutto l'anno.",
+     "Il risultato è un pianeta temperato con aria troppo sottile per essere respirata e abbastanza densa da sostenere acqua liquida. Le sorgenti calde della fascia equatoriale portano in superficie acqua carica di carbonato di calcio, che precipita formando terrazze di travertino alte decine di metri, e su quelle terrazze crescono tappeti microbici che in sezione mostrano la laminazione delle stromatoliti.",
+     "Statio Marne sorge a due chilometri dal fronte delle terrazze. Il programma che vi lavora costruisce alberi filogenetici dalle sequenze dei tappeti, e la domanda che si pone a ogni campione è sempre la stessa: se quelle sequenze si collochino dentro l'albero che la colonia ha portato con sé oppure fuori di esso. Branka Pavlović ha scritto nel registro dei rami, il quaderno in cui il programma annota gli allineamenti e gli alberi, che un albero è un'ipotesi sulla storia e che la parte difficile del mestiere consiste nel misurare quanto sia solida."
+    ]
+   },
+   "parole": 22558,
+   "autovalutazione": 3796,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-15/01-leggere-un-albero.md",
+     "titolo": "Leggere un albero filogenetico",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1501,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "parti",
+      "nondice",
+      "omologhe",
+      "campioni",
+      "radicati",
+      "sostegno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Statio Marne"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "punta",
+      "nodo",
+      "radice",
+      "gruppo fratello",
+      "lunghezza del ramo",
+      "sequenza omologa"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-15/02-costruire-un-albero.md",
+     "titolo": "Costruire un albero e correggere le distanze",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1514,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "passi",
+      "saturazione",
+      "jukes",
+      "conti",
+      "allineare",
+      "tremetodi",
+      "registro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "allineamento",
+      "sequenza omologa",
+      "metodo di distanza",
+      "massima parsimonia",
+      "massima verosimiglianza",
+      "saturazione",
+      "modello di Jukes e Cantor",
+      "distanza evolutiva",
+      "sostegno dei rami"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-15/03-radice-e-luca.md",
+     "titolo": "La radice dell'albero universale e LUCA",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1550,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "domini",
+      "radice",
+      "orizzontale",
+      "duedomini",
+      "luca",
+      "orologio",
+      "indipendente",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "RNA ribosomiale",
+      "dominio",
+      "batteri",
+      "archei",
+      "eucarioti",
+      "radicamento con geni duplicati",
+      "trasferimento genico orizzontale",
+      "ipotesi dei due domini",
+      "LUCA",
+      "orologio molecolare"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-15/04-esperimento-allineamento.md",
+     "titolo": "Sei sequenze, tre metodi",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1175,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "materiale",
+      "procedura",
+      "risultati",
+      "varianti",
+      "amano",
+      "dopo",
+      "simulate",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Liver"
+     },
+     "concetti": [
+      "allineamento",
+      "metodo di distanza",
+      "massima parsimonia",
+      "distanza evolutiva",
+      "sostegno dei rami"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-15/05-dati-sostegno.md",
+     "titolo": "I valori di sostegno di cinque stagioni",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1114,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "numeri",
+      "distribuzione",
+      "verifiche",
+      "costo",
+      "limiti",
+      "seguito",
+      "soglie",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Statio tempestatum Tenten"
+     },
+     "concetti": [
+      "sostegno dei rami",
+      "nodo",
+      "albero filogenetico",
+      "allineamento",
+      "massima verosimiglianza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-15/06-analogia-manoscritti.md",
+     "titolo": "Copisti e manoscritti",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1155,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "corrispondenza",
+      "regge",
+      "rompe",
+      "esempio",
+      "serve",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arcus Osza"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "radice",
+      "sequenza omologa",
+      "allineamento",
+      "trasferimento genico orizzontale"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-15/07-errore-lettura.md",
+     "titolo": "Sette modi di leggere male un albero",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1120,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "sette",
+      "correzione",
+      "casi",
+      "resta",
+      "ottavo",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Caar"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "punta",
+      "nodo",
+      "radice",
+      "gruppo fratello",
+      "lunghezza del ramo",
+      "saturazione"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-15/08-dialogo-due-domini.md",
+     "titolo": "Due domini o tre",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1140,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "obiezioni",
+      "deciderebbe",
+      "esito",
+      "seguito",
+      "misurare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Observatorium Ralo"
+     },
+     "concetti": [
+      "dominio",
+      "archei",
+      "eucarioti",
+      "ipotesi dei due domini",
+      "radicamento con geni duplicati",
+      "trasferimento genico orizzontale",
+      "sostegno dei rami"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-15/09-dimostrazione-jukes.md",
+     "titolo": "Da dove viene la formula di Jukes e Cantor",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1076,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "ipotesi",
+      "una",
+      "due",
+      "variabile",
+      "verifiche",
+      "successivi",
+      "equazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Scalae Terbe"
+     },
+     "concetti": [
+      "modello di Jukes e Cantor",
+      "distanza evolutiva",
+      "saturazione",
+      "sequenza omologa",
+      "allineamento"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-15/10-caso-woese.md",
+     "titolo": "Il caso del 1977",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1115,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "metodo",
+      "risultato",
+      "accoglienza",
+      "insegna",
+      "dopo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crustae Rinqua"
+     },
+     "concetti": [
+      "RNA ribosomiale",
+      "dominio",
+      "archei",
+      "batteri",
+      "eucarioti",
+      "albero filogenetico",
+      "sequenza omologa"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-15/11-strumento-sequenziatore.md",
+     "titolo": "Il sequenziatore dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 948,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "percorso",
+      "storto",
+      "errore",
+      "consumo",
+      "marcature",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Caar II"
+     },
+     "concetti": [
+      "RNA ribosomiale",
+      "sequenza omologa",
+      "allineamento",
+      "sostegno dei rami",
+      "albero filogenetico"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-15/12-stima-divergenza.md",
+     "titolo": "Quanto tempo prima di vedere una differenza",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 924,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "conto",
+      "dice",
+      "limiti",
+      "generazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 32,
+      "name": "Lapis Velos"
+     },
+     "concetti": [
+      "orologio molecolare",
+      "distanza evolutiva",
+      "modello di Jukes e Cantor",
+      "RNA ribosomiale",
+      "saturazione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-15/13-scoperta-ramo-profondo.md",
+     "titolo": "Il ramo profondo della sorgente tre",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1095,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "comparso",
+      "albero",
+      "none",
+      "seguitodel",
+      "proprieta",
+      "protocollo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 0,
+      "name": "Cippus Gida"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "sostegno dei rami",
+      "RNA ribosomiale",
+      "batteri",
+      "saturazione",
+      "dominio"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-15/14-ponte-capitoli.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1062,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "aperte",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arenae Velmi"
+     },
+     "concetti": [
+      "orologio molecolare",
+      "saturazione",
+      "distanza evolutiva",
+      "LUCA",
+      "albero filogenetico",
+      "trasferimento genico orizzontale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-15/15-cronaca-serie.md",
+     "titolo": "Cronaca della serie dodici",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1003,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "giorni",
+      "numeri",
+      "albero",
+      "ritorno",
+      "materiale",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "allineamento",
+      "sostegno dei rami",
+      "albero filogenetico",
+      "RNA ribosomiale",
+      "nodo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-15/16-glossario-albero.md",
+     "titolo": "Glossario dell'albero",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 953,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "parti",
+      "confronto",
+      "domini",
+      "metodo",
+      "locali",
+      "evitare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Terebra Silvel"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "radice",
+      "punta",
+      "gruppo fratello",
+      "sequenza omologa",
+      "allineamento",
+      "saturazione",
+      "distanza evolutiva",
+      "dominio",
+      "LUCA",
+      "trasferimento genico orizzontale",
+      "sostegno dei rami",
+      "orologio molecolare"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-15/17-relazione-quinta-stagione.md",
+     "titolo": "Relazione sulla quinta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1052,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "portata",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Arten"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "sostegno dei rami",
+      "RNA ribosomiale",
+      "dominio",
+      "batteri",
+      "distanza evolutiva",
+      "saturazione",
+      "LUCA"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-15/18-limiti-programma.md",
+     "titolo": "I limiti del programma filogenetico",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1005,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "conclusioni",
+      "pianeta",
+      "residuo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 26,
+      "name": "Spelunca Gisil"
+     },
+     "concetti": [
+      "saturazione",
+      "sostegno dei rami",
+      "orologio molecolare",
+      "RNA ribosomiale",
+      "trasferimento genico orizzontale",
+      "LUCA",
+      "allineamento"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-15/19-sintesi-albero.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1093,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "rappresenta",
+      "costruisce",
+      "radica",
+      "numeri",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Vena Osos"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "radice",
+      "punta",
+      "gruppo fratello",
+      "saturazione",
+      "modello di Jukes e Cantor",
+      "distanza evolutiva",
+      "RNA ribosomiale",
+      "dominio",
+      "archei",
+      "batteri",
+      "eucarioti",
+      "radicamento con geni duplicati",
+      "trasferimento genico orizzontale",
+      "LUCA",
+      "orologio molecolare",
+      "sostegno dei rami"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-15/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 963,
+     "autovalutazione": 580,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Naufragium Cane"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "radice",
+      "gruppo fratello",
+      "saturazione",
+      "modello di Jukes e Cantor",
+      "distanza evolutiva",
+      "RNA ribosomiale",
+      "dominio",
+      "radicamento con geni duplicati",
+      "trasferimento genico orizzontale",
+      "LUCA",
+      "orologio molecolare",
+      "sostegno dei rami"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
