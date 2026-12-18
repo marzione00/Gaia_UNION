@@ -11979,6 +11979,740 @@
     }
    ]
   },
+  "biology-18": {
+   "indice": 92,
+   "titolo": "Estremofili",
+   "area": "Vita ai limiti",
+   "pianeta": "B-18",
+   "colonia": "Colonia Vara",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta freddo e secco con atmosfera rarefatta, illuminato da una stella bianca che lo investe di ultravioletto, dove l'acqua liquida esiste soltanto come salamoia sotto il ghiaccio e la colonia misura i limiti di ciò che può vivere",
+    "filo": [
+     "B-18 ha raggio 6511 chilometri e massa 1,07 volte quella terrestre, da cui una gravità di 10,02 metri al secondo quadrato. Orbita a 2,060 unità astronomiche da F5V, una stella bianca di classe F con temperatura di 6550 kelvin e luminosità 3,63 volte quella solare, e riceve l'86 per cento del flusso che arriva sulla Terra. L'anno dura 936,4 giorni terrestri e il giorno 24,0 ore.",
+     "L'asse è inclinato di venticinque gradi, quindi le stagioni sono marcate e lunghe oltre duecento giorni terrestri ciascuna. L'atmosfera vale 0,0343 bar, trentaquattro volte più rarefatta di quella terrestre, con un quarto di anidride carbonica; l'effetto serra aggiunge quattro gradi e la temperatura media resta a −40,6 gradi.",
+     "A quella pressione l'acqua pura bollirebbe a ventisei gradi e congelerebbe come ovunque, quindi l'intervallo in cui esiste liquida è stretto e cade sopra le temperature che il pianeta raggiunge. L'acqua liquida sopravvive soltanto dove il sale abbassa il punto di congelamento: nelle salamoie intercluse nei ghiacci e nelle lenti saline sotto la coltre.",
+     "La stella aggiunge il secondo fattore estremo. Una F5V emette nell'ultravioletto molto più di una stella come il Sole, e il flusso ultravioletto che raggiunge la superficie di B-18, privo di schermo di ozono, eccede di quasi due volte quello che arriva al suolo terrestre nelle condizioni più severe.",
+     "Colonia Vara sorge al margine della coltre glaciale settentrionale. Il programma che vi lavora misura i limiti degli organismi portati dalla colonia contro le tre condizioni del posto, freddo, siccità e ultravioletto, e cerca nelle salamoie del ghiaccio le nicchie in cui qualcosa potrebbe vivere. Halldora Rizzuto ha scritto in apertura del quaderno dei limiti, il registro in cui si annotano le prove di tolleranza, che il confine fra crescere e sopravvivere è il primo dato da stabilire e quello che viene dimenticato più spesso."
+    ]
+   },
+   "parole": 22056,
+   "autovalutazione": 3703,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-18/01-che-cosa-vuol-dire-estremo.md",
+     "titolo": "Che cosa vuol dire estremo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1629,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "gruppi",
+      "tolleranti",
+      "crescita",
+      "limiti",
+      "condizioni",
+      "estremo",
+      "sovrappongono",
+      "prove",
+      "costano",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Vara"
+     },
+     "concetti": [
+      "estremofilo",
+      "estremotollerante",
+      "crescita e sopravvivenza",
+      "ipertermofilo",
+      "psicrofilo",
+      "alofilo",
+      "acidofilo",
+      "alcalofilo",
+      "piezofilo",
+      "xerofilo",
+      "radiotollerante"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-18/02-freddo-e-acqua.md",
+     "titolo": "Freddo, sale e acqua disponibile",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1636,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "attivita",
+      "eutettico",
+      "legame",
+      "adattamenti",
+      "salamoie",
+      "strategie",
+      "provesal",
+      "stagioni",
+      "perclorato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "psicrofilo",
+      "alofilo",
+      "xerofilo",
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "adattamento di membrana",
+      "soluto compatibile",
+      "limite di attività dell'acqua"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-18/03-acido-pressione-radiazione.md",
+     "titolo": "Acido, pressione, radiazione e quiescenza",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1617,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "ph",
+      "pressione",
+      "radiazione",
+      "quiescenza",
+      "combinati",
+      "limite",
+      "apparecchi",
+      "miniera",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "acidofilo",
+      "alcalofilo",
+      "piezofilo",
+      "radiotollerante",
+      "dose dimezzante",
+      "quiescenza",
+      "limite di temperatura",
+      "adattamento di membrana"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-18/04-esperimento-lievito-sale.md",
+     "titolo": "Il lievito e il sale",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1133,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "materiale",
+      "procedura",
+      "risultati",
+      "varianti",
+      "misura",
+      "nonmostra",
+      "lascia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Domus vitreae Cael"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "alofilo",
+      "xerofilo",
+      "soluto compatibile",
+      "crescita e sopravvivenza"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-18/05-dati-limiti.md",
+     "titolo": "Quattro stagioni di prove di tolleranza",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1042,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "prove",
+      "misurati",
+      "confronto",
+      "combinate",
+      "isolati",
+      "nondicono",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Statio tempestatum Ripa"
+     },
+     "concetti": [
+      "crescita e sopravvivenza",
+      "attività dell'acqua",
+      "dose dimezzante",
+      "psicrofilo",
+      "alofilo",
+      "radiotollerante",
+      "quiescenza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-18/06-analogia-penitenti.md",
+     "titolo": "Penitenti, spugne e semi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1051,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "penitenti",
+      "tre",
+      "reggono",
+      "rompono",
+      "conto",
+      "semespora",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Paenitentes Velpe"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "quiescenza",
+      "crescita e sopravvivenza",
+      "xerofilo",
+      "soluto compatibile"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-18/07-errore-estremofili.md",
+     "titolo": "Sette errori sugli estremofili",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1097,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "correzione",
+      "casi",
+      "resta",
+      "ottavo",
+      "costo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Versol"
+     },
+     "concetti": [
+      "estremofilo",
+      "estremotollerante",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "attività dell'acqua",
+      "dose dimezzante",
+      "limite di temperatura"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-18/08-dialogo-abitabilita.md",
+     "titolo": "Abitabile per chi",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1067,
+     "autovalutazione": 171,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "confronto",
+      "proposta",
+      "esito",
+      "misurare",
+      "seguito",
+      "aperta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Observatorium Duri"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "limite di temperatura",
+      "limite di attività dell'acqua",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "estremofilo"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-18/09-dimostrazione-attivita.md",
+     "titolo": "Da dove viene il legame fra freddo e sale",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1116,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "temperatura",
+      "valori",
+      "implica",
+      "ipotesi",
+      "campo",
+      "nondice",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crystalli Teros"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "limite di attività dell'acqua",
+      "psicrofilo"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-18/10-caso-laghi-subglaciali.md",
+     "titolo": "Il caso dei laghi subglaciali antartici",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 997,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "casi",
+      "trovato",
+      "crescita",
+      "confronto",
+      "studiati",
+      "cambiato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Scopuli Silal"
+     },
+     "concetti": [
+      "psicrofilo",
+      "alofilo",
+      "salamoia",
+      "attività dell'acqua",
+      "crescita e sopravvivenza",
+      "quiescenza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-18/11-strumento-camera.md",
+     "titolo": "La camera di prova dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 971,
+     "autovalutazione": 174,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "taratura",
+      "dose",
+      "nonriproduce",
+      "controllo",
+      "duecamere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Excubitorium Orari"
+     },
+     "concetti": [
+      "dose dimezzante",
+      "attività dell'acqua",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "radiotollerante"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-18/12-stima-volume-abitabile.md",
+     "titolo": "Quanta acqua abitabile ha questo pianeta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1033,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "conto",
+      "cellule",
+      "ipotesi",
+      "decidere",
+      "conservazione",
+      "terra",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 39,
+      "name": "Lapis Rinqua"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "salamoia",
+      "limite di attività dell'acqua",
+      "crescita e sopravvivenza",
+      "psicrofilo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-18/13-scoperta-popolazione.md",
+     "titolo": "La popolazione della lente nord",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1051,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "ritrovamento",
+      "stagionale",
+      "inverno",
+      "stabilito",
+      "ragni",
+      "restada",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Aranei Fenqua"
+     },
+     "concetti": [
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "attività dell'acqua",
+      "psicrofilo",
+      "alofilo",
+      "salamoia"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-18/14-ponte-limiti.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 965,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "grandezze",
+      "protezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Arenae Alqua"
+     },
+     "concetti": [
+      "estremofilo",
+      "crescita e sopravvivenza",
+      "attività dell'acqua",
+      "quiescenza",
+      "limite di temperatura",
+      "limite di attività dell'acqua",
+      "dose dimezzante"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-18/15-cronaca-campagna.md",
+     "titolo": "Cronaca della campagna sulle lenti",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 950,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "giorni",
+      "numeri",
+      "tenda",
+      "carico",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "salamoia",
+      "attività dell'acqua",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "psicrofilo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-18/16-glossario-estremi.md",
+     "titolo": "Glossario dei limiti",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 859,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "gruppi",
+      "grandezze",
+      "stati",
+      "adattamenti",
+      "locali",
+      "rifiutate",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 35,
+      "name": "Terebra Pefen"
+     },
+     "concetti": [
+      "estremofilo",
+      "estremotollerante",
+      "crescita e sopravvivenza",
+      "ipertermofilo",
+      "psicrofilo",
+      "alofilo",
+      "acidofilo",
+      "alcalofilo",
+      "piezofilo",
+      "xerofilo",
+      "radiotollerante",
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "dose dimezzante",
+      "quiescenza",
+      "adattamento di membrana",
+      "soluto compatibile",
+      "limite di temperatura",
+      "limite di attività dell'acqua"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-18/17-relazione-quarta-stagione.md",
+     "titolo": "Relazione sulla quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1011,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "siti",
+      "dispersione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Bolis Sever"
+     },
+     "concetti": [
+      "crescita e sopravvivenza",
+      "attività dell'acqua",
+      "salamoia",
+      "quiescenza",
+      "limite di temperatura",
+      "limite di attività dell'acqua",
+      "dose dimezzante"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-18/18-limiti-programma.md",
+     "titolo": "I limiti del programma dei limiti",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 986,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "conclusioni",
+      "pianeta",
+      "dare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Spelunca Corrin"
+     },
+     "concetti": [
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "attività dell'acqua",
+      "estremofilo",
+      "dose dimezzante",
+      "limite di temperatura"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-18/19-sintesi-limiti.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 946,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "gruppi",
+      "distinzioni",
+      "grandezze",
+      "abitabilita",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolithus Sasil"
+     },
+     "concetti": [
+      "estremofilo",
+      "estremotollerante",
+      "crescita e sopravvivenza",
+      "ipertermofilo",
+      "psicrofilo",
+      "alofilo",
+      "acidofilo",
+      "alcalofilo",
+      "piezofilo",
+      "xerofilo",
+      "radiotollerante",
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "dose dimezzante",
+      "quiescenza",
+      "adattamento di membrana",
+      "soluto compatibile",
+      "limite di temperatura",
+      "limite di attività dell'acqua"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-18/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 899,
+     "autovalutazione": 509,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Naufragium Isne"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "dose dimezzante",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "limite di temperatura",
+      "limite di attività dell'acqua",
+      "psicrofilo",
+      "alofilo",
+      "radiotollerante",
+      "estremofilo"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 108 pianeti hanno i loro moduli: 2025 moduli di 24 tipi, 2.416.887 parole, di cui 350.053 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 109 pianeti hanno i loro moduli: 2045 moduli di 24 tipi, 2.438.943 parole, di cui 353.756 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -23,6 +23,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.558 | 17% | 71 | 905 |
 | 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.151 | 15% | 71 | 910 |
 | 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.011 | 16% | 71 | 905 |
+| 93. Estremofili | 20 | 18 | 6 | 22.056 | 17% | 71 | 905 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -607,6 +608,35 @@ Concetti: fotosintesi ossigenica; cianobatteri; grande ossidazione; serbatoio di
 | 18 | I limiti del programma del ciclo | Modello e limiti | Approfondisci | 45 | 1030 | 168 | Cippus Zaul |
 | 19 | Sintesi del capitolo | Sintesi | Base | 40 | 983 | 168 | Arcus Lersa |
 | 20 | Problemi | Banca di problemi | Applica | 70 | 998 | 425 | Naufragium Tone |
+
+## 93. Estremofili
+
+*Un pianeta freddo e secco con atmosfera rarefatta, illuminato da una stella bianca che lo investe di ultravioletto, dove l'acqua liquida esiste soltanto come salamoia sotto il ghiaccio e la colonia misura i limiti di ciò che può vivere* Pianeta B-18, area «Vita ai limiti». Voci: Halldora Rizzuto, microbiologa, che coltiva estremofili e distingue sempre fra crescita e sopravvivenza; Isaura Castellani, glaciologa, che carota i seracchi e misura le salamoie intercluse; Gudrun Mirabella, chimica, che misura l'attività dell'acqua e diffida dei valori nominali; Prisca Tessaro, insegnante, che fa crescere lieviti in sale prima di nominare un solo gruppo di estremofili.
+
+Concetti: estremofilo; estremotollerante; crescita e sopravvivenza; ipertermofilo; psicrofilo; alofilo; acidofilo; alcalofilo; piezofilo; xerofilo; radiotollerante; attività dell'acqua; punto eutettico; salamoia; dose dimezzante; quiescenza; adattamento di membrana; soluto compatibile; limite di temperatura; limite di attività dell'acqua.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa vuol dire estremo | Capitolo di campo | Base | 50 | 1629 | 152 | Colonia Vara |
+| 02 | Freddo, sale e acqua disponibile | Capitolo di campo | Applica | 55 | 1636 | 179 | base delle stazioni |
+| 03 | Acido, pressione, radiazione e quiescenza | Capitolo di campo | Approfondisci | 60 | 1617 | 161 | base delle stazioni |
+| 04 | Il lievito e il sale | Esperimento sul campo | Base | 45 | 1133 | 167 | Domus vitreae Cael |
+| 05 | Quattro stagioni di prove di tolleranza | Lettura di dati | Applica | 40 | 1042 | 161 | Statio tempestatum Ripa |
+| 06 | Penitenti, spugne e semi | Analogia guidata | Base | 35 | 1051 | 165 | Paenitentes Velpe |
+| 07 | Sette errori sugli estremofili | Errore del colono | Base | 40 | 1097 | 166 | Excubitorium Versol |
+| 08 | Abitabile per chi | Dialogo | Approfondisci | 45 | 1067 | 171 | Observatorium Duri |
+| 09 | Da dove viene il legame fra freddo e sale | Dimostrazione | Approfondisci | 55 | 1116 | 179 | Crystalli Teros |
+| 10 | Il caso dei laghi subglaciali antartici | Caso della colonia | Base | 45 | 997 | 160 | Scopuli Silal |
+| 11 | La camera di prova dell'avamposto | Biografia di uno strumento | Applica | 45 | 971 | 174 | Excubitorium Orari |
+| 12 | Quanta acqua abitabile ha questo pianeta | Stima di Fermi | Applica | 40 | 1033 | 143 | Lapis Rinqua |
+| 13 | La popolazione della lente nord | Storia di una scoperta | Approfondisci | 45 | 1051 | 169 | Aranei Fenqua |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 965 | 167 | Arenae Alqua |
+| 15 | Cronaca della campagna sulle lenti | Cronaca della colonia | Base | 40 | 950 | 161 | Castrum primae expeditionis |
+| 16 | Glossario dei limiti | Glossario ragionato | Base | 30 | 859 | 152 | Terebra Pefen |
+| 17 | Relazione sulla quarta stagione | Relazione di campo | Applica | 45 | 1011 | 185 | Bolis Sever |
+| 18 | I limiti del programma dei limiti | Modello e limiti | Approfondisci | 45 | 986 | 196 | Spelunca Corrin |
+| 19 | Sintesi del capitolo | Sintesi | Base | 40 | 946 | 186 | Monolithus Sasil |
+| 20 | Problemi | Banca di problemi | Applica | 70 | 899 | 509 | Naufragium Isne |
 
 ## 101. Marte: acqua e abitabilità passata
 
