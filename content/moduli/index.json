@@ -14848,6 +14848,2855 @@
     }
    ]
   },
+  "biology-22": {
+   "indice": 96,
+   "titolo": "La zona abitabile",
+   "area": "Pianeti abitabili",
+   "pianeta": "B-22",
+   "colonia": "Statio Vaorari",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta caldo e quasi senz'aria dentro il bordo interno della zona abitabile della propria stella, dove la colonia misura flussi, albedo e temperature di equilibrio per collocare i limiti della zona attorno a una stella bianca di classe A",
+    "filo": [
+     "B-22 ha raggio 5282 chilometri e massa 0,57 volte quella terrestre, da cui una gravità di 8,13 metri al secondo quadrato, pari a 0,829 volte quella terrestre. Orbita a 2,340 unità astronomiche da A5V, una stella bianca di classe A con temperatura efficace di 8100 kelvin e luminosità 12,30 volte quella solare. L'anno dura 953,6 giorni terrestri e il giorno 44,7 ore.",
+     "Il flusso che arriva al pianeta vale 3057 watt per metro quadrato, cioè 225 per cento di quello terrestre. L'albedo del 24,0 per cento lascia assorbire gran parte di quella radiazione, e la temperatura di equilibrio risulta di 318,2 kelvin. L'atmosfera vale 0,009 bar, con il 34,0 per cento di anidride carbonica, e aggiunge all'equilibrio meno di tre gradi, portando la media superficiale a 47,9 gradi.",
+     "La sottigliezza dell'atmosfera determina la condizione che questo capitolo illustra. Su B-22 l'effetto serra è quasi assente, quindi la temperatura superficiale coincide quasi con quella di equilibrio, e il pianeta offre un caso di studio raro: un corpo roccioso in cui il bilancio radiativo si legge senza la complicazione di un'atmosfera densa. L'acqua liquida esiste soltanto nei contenitori della colonia, perché a 0,009 bar l'acqua esposta evapora in pochi minuti.",
+     "Statio Vaorari sorge su un altopiano basaltico vicino all'equatore, in un sito scelto per l'orizzonte libero verso sud, dove l'osservatorio segue A5V e le stelle del settore. Il programma che vi lavora ha tre compiti: misurare il flusso e l'albedo del pianeta con precisione sufficiente a verificare la temperatura di equilibrio calcolata, collocare i limiti interno ed esterno della zona abitabile di A5V e confrontarli con l'orbita del pianeta, e seguire il flusso delle stelle vicine per stabilire dove le loro zone abitabili si trovino.",
+     "Il pianeta si trova dentro il bordo interno di quella zona, più vicino alla stella del limite di Venere recente, quindi nessuna atmosfera gli consentirebbe oceani stabili alla superficie. Hildegard Thalberg ha aperto il quaderno della zona, il registro in cui si annotano flussi e limiti, con una nota che il programma ripete: un pianeta dentro il bordo interno è il luogo migliore per misurare dove quel bordo passi, perché lo si vede dalla parte sbagliata."
+    ]
+   },
+   "parole": 24412,
+   "autovalutazione": 4350,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-22/01-flusso-e-equilibrio.md",
+     "titolo": "Il flusso di una stella e la temperatura di equilibrio",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1693,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "flusso",
+      "inverso",
+      "bilancio",
+      "conto",
+      "misura",
+      "albedo",
+      "giorno",
+      "acqua",
+      "perche",
+      "fonti-dati",
+      "superfici",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Statio Vaorari"
+     },
+     "concetti": [
+      "luminosità",
+      "flusso stellare",
+      "legge dell'inverso del quadrato",
+      "albedo",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "bilancio radiativo"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-22/02-effetto-serra.md",
+     "titolo": "L'effetto serra e il modello a uno strato",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1783,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "modello",
+      "emissivita",
+      "pressione",
+      "diretta",
+      "nondescrive",
+      "base",
+      "irrilevante",
+      "piustrati",
+      "percorso",
+      "atmosfera",
+      "scaldare",
+      "sondaggio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "effetto serra",
+      "emissività",
+      "modello a uno strato",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "bilancio radiativo",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-22/03-limiti-della-zona.md",
+     "titolo": "I limiti della zona abitabile",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1967,
+     "autovalutazione": 232,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "zona",
+      "larghezza",
+      "tempo",
+      "limiti",
+      "efficace",
+      "cambierebbe",
+      "sposta",
+      "tipi",
+      "altrove",
+      "vicine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "zona abitabile",
+      "limite interno",
+      "limite esterno",
+      "serra umida",
+      "serra massima",
+      "flusso efficace",
+      "tipo spettrale",
+      "tempo di permanenza in sequenza principale",
+      "acqua liquida"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-22/04-esperimento-lastra.md",
+     "titolo": "La temperatura di equilibrio di una lastra",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1091,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "insegna",
+      "varianti",
+      "pianeta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Domus vitreae Seto"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "bilancio radiativo",
+      "emissività"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-22/05-dati-radiometrici.md",
+     "titolo": "Un anno locale di misure radiometriche",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1199,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "serie",
+      "albedo",
+      "calcolo",
+      "decide",
+      "interruzioni",
+      "giornaliero",
+      "tempeste",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Statio tempestatum Raten"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "temperatura di equilibrio",
+      "bilancio radiativo",
+      "legge dell'inverso del quadrato"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-22/06-analogia-stufa.md",
+     "titolo": "L'analogia della stanza e della stufa",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1068,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "comune",
+      "numerico",
+      "serra",
+      "rompe",
+      "numeri",
+      "albedo-analogia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crystalli Nornor"
+     },
+     "concetti": [
+      "bilancio radiativo",
+      "temperatura di equilibrio",
+      "effetto serra",
+      "emissività",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-22/07-errore-zona-abitabile.md",
+     "titolo": "Errori frequenti sulla zona abitabile",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1137,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "dice",
+      "conti",
+      "serra",
+      "tempo",
+      "unita",
+      "direzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Marse"
+     },
+     "concetti": [
+      "zona abitabile",
+      "limite interno",
+      "limite esterno",
+      "acqua liquida",
+      "temperatura di equilibrio",
+      "effetto serra",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-22/08-dialogo-bordo-interno.md",
+     "titolo": "Dialogo sul bordo interno",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1108,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "incertezza",
+      "pressione",
+      "conclusione",
+      "misurare",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Raca"
+     },
+     "concetti": [
+      "limite interno",
+      "serra umida",
+      "flusso efficace",
+      "zona abitabile",
+      "albedo",
+      "acqua liquida"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-22/09-dimostrazione-equilibrio.md",
+     "titolo": "Dalla legge di Stefan e Boltzmann alla temperatura di equilibrio",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1032,
+     "autovalutazione": 199,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "equilibrio",
+      "strato",
+      "limiti",
+      "verifica",
+      "lastre",
+      "uniforme",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arcus Rinter"
+     },
+     "concetti": [
+      "legge di Stefan e Boltzmann",
+      "temperatura di equilibrio",
+      "bilancio radiativo",
+      "albedo",
+      "modello a uno strato",
+      "emissività"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-22/10-caso-venere.md",
+     "titolo": "Il caso di Venere e la serra fuggitiva",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1237,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "fuggitiva",
+      "confronto",
+      "insegna",
+      "soglia",
+      "somiglianze",
+      "tre",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Corler"
+     },
+     "concetti": [
+      "limite interno",
+      "serra umida",
+      "effetto serra",
+      "albedo",
+      "temperatura di equilibrio",
+      "acqua liquida"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-22/11-strumento-radiometro.md",
+     "titolo": "Il radiometro a cavità e l'albedometro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1036,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "cavita",
+      "albedometro",
+      "falsa",
+      "taratura",
+      "correzioni",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Excubitorium Nepa"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "bilancio radiativo",
+      "legge di Stefan e Boltzmann"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-22/12-stima-schermatura.md",
+     "titolo": "Quanta schermatura serve alle serre",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1013,
+     "autovalutazione": 200,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "termico",
+      "ipotesi",
+      "terra",
+      "bilancio",
+      "decide",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Lapis Quafen"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "bilancio radiativo",
+      "temperatura di equilibrio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-22/13-scoperta-argille.md",
+     "titolo": "La scoperta delle argille nel cratere",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1152,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "criterio",
+      "interpretazione",
+      "isotopi",
+      "revisione",
+      "datazione",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Vena Fenda"
+     },
+     "concetti": [
+      "acqua liquida",
+      "serra umida",
+      "limite interno",
+      "zona abitabile",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-22/14-ponte-bilanci-radiativi.md",
+     "titolo": "Dal bilancio di un pianeta a quello di un corpo qualunque",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1157,
+     "autovalutazione": 210,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetti",
+      "radiatori",
+      "vernice",
+      "astrobiologia",
+      "colonia",
+      "edificio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Monolithus Rinsil"
+     },
+     "concetti": [
+      "bilancio radiativo",
+      "temperatura di equilibrio",
+      "albedo",
+      "emissività",
+      "legge di Stefan e Boltzmann"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-22/15-cronaca-prime-misure.md",
+     "titolo": "Cronaca delle prime misure radiometriche",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 997,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "arrivo",
+      "albedo",
+      "equilibrio",
+      "resta",
+      "seconda",
+      "eredita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "temperatura di equilibrio",
+      "bilancio radiativo",
+      "legge di Stefan e Boltzmann"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-22/16-glossario-zona.md",
+     "titolo": "Glossario della zona abitabile",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1146,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "radiazione",
+      "temperature",
+      "limiti",
+      "stellari",
+      "locali",
+      "unita",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Terebra Alsa"
+     },
+     "concetti": [
+      "luminosità",
+      "flusso stellare",
+      "legge dell'inverso del quadrato",
+      "albedo",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "effetto serra",
+      "emissività",
+      "modello a uno strato",
+      "zona abitabile",
+      "limite interno",
+      "limite esterno",
+      "serra umida",
+      "serra massima",
+      "flusso efficace",
+      "tipo spettrale",
+      "tempo di permanenza in sequenza principale",
+      "zona abitabile galattica"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-22/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sulla sesta stagione radiometrica",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1186,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "misure",
+      "limiti",
+      "luminosita",
+      "proposte",
+      "precedenti",
+      "serre",
+      "catalogo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Bolis Loora"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "temperatura di equilibrio",
+      "effetto serra",
+      "emissività",
+      "limite interno",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-22/18-limiti-del-concetto.md",
+     "titolo": "I limiti del concetto di zona abitabile",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1089,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "presuppone",
+      "fuori",
+      "alternativi",
+      "servirebbe",
+      "lune",
+      "perforazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 20,
+      "name": "Spelunca Quanor"
+     },
+     "concetti": [
+      "zona abitabile",
+      "limite interno",
+      "limite esterno",
+      "acqua liquida",
+      "albedo",
+      "effetto serra",
+      "tipo spettrale"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-22/19-sintesi-abitabilita.md",
+     "titolo": "Sintesi: che cosa rende un pianeta abitabile",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1259,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "livelli",
+      "condizioni",
+      "insegnato",
+      "altrove",
+      "aperte",
+      "bilancio",
+      "settore",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Norton"
+     },
+     "concetti": [
+      "zona abitabile",
+      "flusso stellare",
+      "temperatura di equilibrio",
+      "effetto serra",
+      "albedo",
+      "limite interno",
+      "limite esterno",
+      "acqua liquida",
+      "tempo di permanenza in sequenza principale"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-22/20-problemi-zona.md",
+     "titolo": "Problemi sulla zona abitabile",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1062,
+     "autovalutazione": 558,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "efficaci",
+      "metodo",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Naufragium Ismar"
+     },
+     "concetti": [
+      "flusso stellare",
+      "legge dell'inverso del quadrato",
+      "albedo",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "effetto serra",
+      "emissività",
+      "modello a uno strato",
+      "zona abitabile",
+      "flusso efficace"
+     ]
+    }
+   ]
+  },
+  "biology-23": {
+   "indice": 97,
+   "titolo": "Atmosfere, effetto serra e clima",
+   "area": "Pianeti abitabili",
+   "pianeta": "B-23",
+   "colonia": "Portus Pais",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta ghiacciato dentro la zona abitabile della propria stella, dove l'albedo elevato e l'atmosfera rarefatta lo tengono a quarantotto gradi sotto zero, e la colonia misura profondità ottiche, gradienti verticali e retroazioni per capire come un mondo nella posizione giusta sia rimasto congelato",
+    "filo": [
+     "B-23 ha raggio 7422 chilometri e massa 1,58 volte quella terrestre, da cui una gravità di 11,42 metri al secondo quadrato, pari a 1,165 volte quella terrestre. Orbita a 3,821 unità astronomiche da A5V, una stella bianca di classe A con temperatura efficace di 8100 kelvin e luminosità 12,30 volte quella solare. L'anno dura 1989,9 giorni terrestri e il giorno 49,7 ore.",
+     "L'orbita cade dentro la zona abitabile conservativa di A5V, che si estende da 3,334 a 5,879 unità astronomiche: il pianeta si trova al diciannove per cento della sua larghezza, contando dal bordo interno. Il flusso che riceve vale 1147 watt al metro quadrato, cioè il 84 per cento di quello terrestre, quindi poco meno della Terra.",
+     "Nonostante la posizione favorevole, B-23 è ghiacciato. L'albedo vale 56 per cento, perché il ghiaccio copre quasi l'intera superficie, e riflette più della metà della radiazione in arrivo. La temperatura di equilibrio scende a 217,17 kelvin, cioè a quasi cinquantasei gradi sotto zero, e l'atmosfera di 0,0153 bar, composta per il 98,0 per cento di anidride carbonica, aggiunge appena otto gradi, portando la media a −48,0 gradi.",
+     "Il pianeta è quindi il complemento del mondo caldo che il capitolo precedente descrive. Là l'orbita cadeva dentro il bordo interno e il bilancio si leggeva senza serra; qui l'orbita cade dove l'acqua liquida sarebbe possibile e il pianeta resta congelato, perché l'albedo del ghiaccio e la rarefazione dell'atmosfera si rafforzano a vicenda. Il programma locale studia proprio questa condizione: un equilibrio stabile che nessuna considerazione orbitale avrebbe previsto.",
+     "Portus Pais sorge su una piana di ghiaccio vicino all'equatore, accanto a un campo di penitenti alti fino a quattro metri che il programma usa come riferimento per le misure di albedo. Il compito del programma è triplice: misurare la profondità ottica dell'atmosfera nell'infrarosso con sondaggi ripetuti, ricostruire il profilo verticale della temperatura e confrontarlo con il gradiente adiabatico, e stabilire quale aumento di anidride carbonica o quale riduzione dell'albedo riporterebbero il pianeta sopra il punto di fusione dell'acqua.",
+     "Eilif Brattvåg ha aperto il quaderno del clima, il registro in cui si annotano profondità ottiche e profili, con una nota che il programma ripete: un pianeta ha più di una temperatura possibile a parità di flusso, e quella che osserviamo dipende da dove è arrivato invece che da dove si trova."
+    ]
+   },
+   "parole": 25034,
+   "autovalutazione": 4459,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-23/01-pressione-e-profondita.md",
+     "titolo": "Pressione, composizione e profondità ottica",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1794,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "colonna",
+      "beer",
+      "assorbe",
+      "saturazione",
+      "pressione",
+      "composizione",
+      "misura",
+      "caldo",
+      "banda",
+      "misura-pressione",
+      "perdita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Portus Pais"
+     },
+     "concetti": [
+      "pressione atmosferica",
+      "composizione atmosferica",
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "emissività",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-23/02-eddington-e-convezione.md",
+     "titolo": "L'atmosfera grigia e il livello di emissione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 2085,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "grigia",
+      "conto",
+      "gradiente",
+      "livello",
+      "confronto",
+      "profili",
+      "funziona",
+      "limiti",
+      "stratosfera",
+      "sondaggi",
+      "bilancio",
+      "debole",
+      "confronto-caldo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "atmosfera grigia",
+      "profondità ottica",
+      "effetto serra",
+      "gradiente termico verticale",
+      "gradiente adiabatico",
+      "livello di emissione",
+      "convezione",
+      "temperatura di equilibrio"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-23/03-retroazioni-ed-equilibri.md",
+     "titolo": "Retroazioni, sensibilità climatica ed equilibri multipli",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1897,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "retroazione",
+      "ghiaccio",
+      "equilibri",
+      "uscirne",
+      "termostato",
+      "sensibilita",
+      "arrivato",
+      "insegna",
+      "diagramma",
+      "ripidita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "retroazione del ghiaccio e dell'albedo",
+      "retroazione del vapore acqueo",
+      "sensibilità climatica",
+      "equilibri multipli",
+      "albedo",
+      "temperatura di equilibrio",
+      "ciclo dei carbonati e dei silicati",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-23/04-esperimento-attenuazione.md",
+     "titolo": "Misurare una profondità ottica",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1258,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "atmosfera",
+      "varianti",
+      "coefficiente",
+      "pianeta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Domus vitreae Cadu"
+     },
+     "concetti": [
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "composizione atmosferica",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-23/05-dati-sondaggi.md",
+     "titolo": "I dati dei sondaggi atmosferici",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1199,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "serie",
+      "stagionale",
+      "modelli",
+      "decide",
+      "lancio",
+      "siti",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Statio tempestatum Isten"
+     },
+     "concetti": [
+      "gradiente termico verticale",
+      "gradiente adiabatico",
+      "livello di emissione",
+      "profondità ottica",
+      "convezione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-23/06-analogia-coperta.md",
+     "titolo": "L'analogia dei penitenti e della coperta",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1111,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "coperta",
+      "penitenti",
+      "rompono",
+      "campo",
+      "albedo-pianeta",
+      "servono",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Paenitentes Norqua"
+     },
+     "concetti": [
+      "effetto serra",
+      "profondità ottica",
+      "livello di emissione",
+      "albedo",
+      "gradiente termico verticale"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-23/07-errore-effetto-serra.md",
+     "titolo": "Errori frequenti sull'effetto serra",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1098,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "meccanismo",
+      "gas",
+      "retroazioni",
+      "livello",
+      "giardino",
+      "albedo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Isto"
+     },
+     "concetti": [
+      "effetto serra",
+      "profondità ottica",
+      "livello di emissione",
+      "albedo",
+      "retroazione del vapore acqueo",
+      "sensibilità climatica",
+      "gradiente termico verticale"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-23/08-dialogo-due-stati.md",
+     "titolo": "Dialogo sui due stati del pianeta",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 984,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "inabitabile",
+      "duestati",
+      "misurare",
+      "voce",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Marse"
+     },
+     "concetti": [
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo",
+      "albedo",
+      "temperatura di equilibrio",
+      "zona abitabile",
+      "sensibilità climatica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-23/09-dimostrazione-eddington.md",
+     "titolo": "Dalla legge di Beer e Lambert alla formula di Eddington",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1091,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "equilibrio",
+      "limiti",
+      "livello",
+      "verifica",
+      "dueflussi",
+      "profilo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Monolithus Beza"
+     },
+     "concetti": [
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "atmosfera grigia",
+      "effetto serra",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-23/10-caso-terra-palla-di-neve.md",
+     "titolo": "Il caso della Terra a palla di neve",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1130,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "rocce",
+      "uscita",
+      "confronto",
+      "insegna",
+      "cratere",
+      "tre",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crater Fenqua"
+     },
+     "concetti": [
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo",
+      "ciclo dei carbonati e dei silicati",
+      "albedo",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-23/11-strumento-radiometro-infrarosso.md",
+     "titolo": "Il radiometro infrarosso a bande",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1061,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "misure",
+      "falsa",
+      "taratura",
+      "sondaggi",
+      "suolo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Tendu"
+     },
+     "concetti": [
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "emissività",
+      "livello di emissione",
+      "bilancio radiativo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-23/12-stima-riscaldamento.md",
+     "titolo": "Quanta energia per sciogliere la calotta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1089,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "energia",
+      "circolare",
+      "ipotesi",
+      "calotta",
+      "fondiglaccio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 5,
+      "name": "Lapis Coral"
+     },
+     "concetti": [
+      "albedo",
+      "retroazione del ghiaccio e dell'albedo",
+      "bilancio radiativo",
+      "equilibri multipli",
+      "temperatura di equilibrio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-23/13-scoperta-depositi.md",
+     "titolo": "La scoperta dei depositi lacustri equatoriali",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1085,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "criterio",
+      "interpretazione",
+      "cambiato",
+      "sequenza",
+      "conta",
+      "analisi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 26,
+      "name": "Vena Alsil"
+     },
+     "concetti": [
+      "equilibri multipli",
+      "ciclo dei carbonati e dei silicati",
+      "albedo",
+      "retroazione del ghiaccio e dell'albedo",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-23/14-ponte-bilanci-energetici.md",
+     "titolo": "Dal clima di un pianeta ai bilanci con retroazione",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1135,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "struttura",
+      "isteresi",
+      "distingue",
+      "astrobiologia",
+      "misurata",
+      "rappresentazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arenae Nornor"
+     },
+     "concetti": [
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo",
+      "sensibilità climatica",
+      "bilancio radiativo"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-23/15-cronaca-prime-stagioni.md",
+     "titolo": "Cronaca delle prime stagioni di misura",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1090,
+     "autovalutazione": 226,
+     "esercizi": 3,
+     "sezioni": [
+      "arrivo",
+      "domanda",
+      "duestati",
+      "resta",
+      "seconda",
+      "insegna",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "albedo",
+      "temperatura di equilibrio",
+      "profondità ottica",
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-23/16-glossario-clima.md",
+     "titolo": "Glossario del clima planetario",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1131,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "atmosfera",
+      "termiche",
+      "retroazioni",
+      "bilancio",
+      "strumenti",
+      "relazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Terebra Velfen"
+     },
+     "concetti": [
+      "pressione atmosferica",
+      "composizione atmosferica",
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "atmosfera grigia",
+      "effetto serra",
+      "emissività",
+      "gradiente termico verticale",
+      "gradiente adiabatico",
+      "livello di emissione",
+      "convezione",
+      "retroazione del ghiaccio e dell'albedo",
+      "retroazione del vapore acqueo",
+      "sensibilità climatica",
+      "equilibri multipli",
+      "ciclo dei carbonati e dei silicati",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-23/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sulla sesta stagione climatica",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1001,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "misure",
+      "fasce",
+      "instabile",
+      "proposte",
+      "bilancio",
+      "precedenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Arver"
+     },
+     "concetti": [
+      "profondità ottica",
+      "albedo",
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo",
+      "gradiente termico verticale",
+      "sensibilità climatica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-23/18-limiti-dei-modelli.md",
+     "titolo": "I limiti dei modelli climatici",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1080,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "contiene",
+      "meridionale",
+      "bande",
+      "servirebbe",
+      "giornaliero",
+      "fasce",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Spelunca Corton"
+     },
+     "concetti": [
+      "atmosfera grigia",
+      "profondità ottica",
+      "gradiente termico verticale",
+      "convezione",
+      "equilibri multipli",
+      "sensibilità climatica",
+      "retroazione del ghiaccio e dell'albedo"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-23/19-sintesi-clima.md",
+     "titolo": "Sintesi: che cosa determina il clima di un pianeta",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1339,
+     "autovalutazione": 180,
+     "esercizi": 3,
+     "sezioni": [
+      "livelli",
+      "determina",
+      "insegnato",
+      "altrove",
+      "aperte",
+      "settore",
+      "duepianeti",
+      "misurate",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Saxum Beton"
+     },
+     "concetti": [
+      "profondità ottica",
+      "effetto serra",
+      "albedo",
+      "gradiente termico verticale",
+      "livello di emissione",
+      "retroazione del ghiaccio e dell'albedo",
+      "equilibri multipli",
+      "sensibilità climatica",
+      "ciclo dei carbonati e dei silicati",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-23/20-problemi-clima.md",
+     "titolo": "Problemi sull'effetto serra e sul clima",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1376,
+     "autovalutazione": 695,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "costanti",
+      "avvertenze",
+      "confronto",
+      "prova",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Naufragium Rito"
+     },
+     "concetti": [
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "atmosfera grigia",
+      "effetto serra",
+      "gradiente adiabatico",
+      "livello di emissione",
+      "albedo",
+      "temperatura di equilibrio",
+      "equilibri multipli",
+      "sensibilità climatica"
+     ]
+    }
+   ]
+  },
+  "biology-24": {
+   "indice": 98,
+   "titolo": "Abitabilità attorno alle nane rosse",
+   "area": "Pianeti abitabili",
+   "pianeta": "B-24",
+   "colonia": "Nova Mose",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta roccioso senza atmosfera, troppo vicino alla propria stella bianca per ospitare acqua, che il programma usa come osservatorio per studiare le nane rosse del settore, dove la zona abitabile sta a pochi centesimi di unità astronomica e i pianeti ruotano in modo sincrono",
+    "filo": [
+     "B-24 ha raggio 6097 chilometri e massa 0,88 volte quella terrestre, da cui una gravità di 9,38 metri al secondo quadrato, pari a 0,957 volte quella terrestre. Orbita a 2,565 unità astronomiche da A5V, una stella bianca di classe A con temperatura efficace di 8100 kelvin e luminosità 12,30 volte quella solare. L'anno dura 1094,3 giorni terrestri e il giorno 15,53 ore.",
+     "Il pianeta è privo di atmosfera e riceve il 187 per cento del flusso terrestre, quindi si trova dentro il bordo interno della zona abitabile di A5V. L'albedo vale 8,76 per cento, perché la superficie è basalto scurissimo privo di polvere chiara, e la temperatura di equilibrio coincide con la temperatura media, 44,9 gradi, perché nessun gas trattiene calore.",
+     "L'assenza di atmosfera è la ragione per cui la colonia si trova qui. Senza aria la radiazione arriva al suolo senza assorbimento né turbolenza, dall'ultravioletto lontano all'infrarosso, e il giorno breve di 15,53 ore consente di riprendere ogni bersaglio più volte in una rotazione. Nova Mose è quindi un osservatorio invece di un insediamento agricolo, e il suo compito è seguire le nane rosse del settore.",
+     "Il programma che vi lavora ha tre compiti. Il primo è censire le nane rosse entro quaranta anni luce e collocarne le zone abitabili, che per stelle di questo tipo cadono a pochi centesimi di unità astronomica. Il secondo è misurare l'attività di quelle stelle, cioè la frequenza e l'energia dei brillamenti, perché da essa dipende la sopravvivenza delle atmosfere dei loro pianeti. Il terzo è stimare, per ciascun pianeta noto, se possa aver conservato un'atmosfera attraverso la lunga fase di presequenza principale della propria stella.",
+     "Dagmar Hirschfeld ha aperto il registro delle nane, il quaderno in cui si annotano luminosità, periodi e brillamenti, con una nota che il programma ripete: le nane rosse sono le stelle più numerose, i loro pianeti i più facili da osservare e i più difficili da dichiarare abitabili, e le tre cose hanno la stessa causa."
+    ]
+   },
+   "parole": 24489,
+   "autovalutazione": 4388,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-24/01-nane-rosse-e-orbite.md",
+     "titolo": "Le nane rosse e le orbite dei loro pianeti",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1915,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "nane",
+      "riferimento",
+      "convezione",
+      "orbite",
+      "facili",
+      "censimento",
+      "luce",
+      "osservatorio",
+      "elenco",
+      "confronto",
+      "fioche",
+      "ventinove",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Mose"
+     },
+     "concetti": [
+      "nana rossa",
+      "tipo spettrale",
+      "massa stellare",
+      "luminosità",
+      "convezione completa",
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "zona abitabile",
+      "tempo di permanenza in sequenza principale"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-24/02-rotazione-sincrona.md",
+     "titolo": "La rotazione sincrona e le maree",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1646,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "meccanismo",
+      "tempo",
+      "comporta",
+      "collasso",
+      "caso",
+      "censiti",
+      "terminatore",
+      "misura",
+      "incerta",
+      "tempi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "rotazione sincrona",
+      "forze di marea",
+      "tempo di sincronizzazione",
+      "periodo orbitale",
+      "terza legge di Keplero",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-24/03-attivita-e-atmosfere.md",
+     "titolo": "Attività stellare, giovinezza e atmosfere",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1679,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "attive",
+      "brillamenti",
+      "altaenergia",
+      "giovinezza",
+      "bilancio",
+      "perdita",
+      "effetto",
+      "sole",
+      "espulsioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "attività stellare",
+      "brillamento",
+      "superbrillamento",
+      "radiazione ultravioletta",
+      "raggi X",
+      "fase di presequenza principale",
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-24/04-esperimento-sedia.md",
+     "titolo": "La sedia girevole e la rotazione sincrona",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1284,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "pianeta",
+      "varianti",
+      "tempi",
+      "varianti-2",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Loca"
+     },
+     "concetti": [
+      "rotazione sincrona",
+      "forze di marea",
+      "periodo orbitale"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-24/05-dati-brillamenti.md",
+     "titolo": "Il catalogo dei brillamenti",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1335,
+     "autovalutazione": 199,
+     "esercizi": 3,
+     "sezioni": [
+      "catalogo",
+      "energie",
+      "altaenergia",
+      "decide",
+      "stagioni",
+      "strumenti",
+      "riduzione",
+      "classi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Statio tempestatum Orael"
+     },
+     "concetti": [
+      "attività stellare",
+      "brillamento",
+      "superbrillamento",
+      "radiazione ultravioletta",
+      "raggi X",
+      "nana rossa"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-24/06-analogia-stazione-radio.md",
+     "titolo": "L'analogia della stazione radio e del fulmine",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1066,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "fulmine",
+      "radio",
+      "rompono",
+      "cristalli",
+      "distribuzione",
+      "rottura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crystalli Ospe"
+     },
+     "concetti": [
+      "attività stellare",
+      "brillamento",
+      "superbrillamento",
+      "radiazione ultravioletta",
+      "raggi X"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-24/07-errore-nane-rosse.md",
+     "titolo": "Errori frequenti sulle nane rosse",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1286,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "numerosita",
+      "abitabilita",
+      "rotazione",
+      "tempo",
+      "osservabilita",
+      "correzione",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Elpa"
+     },
+     "concetti": [
+      "nana rossa",
+      "zona abitabile",
+      "rotazione sincrona",
+      "attività stellare",
+      "tempo di permanenza in sequenza principale",
+      "perdita atmosferica"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-24/08-dialogo-abitabilita.md",
+     "titolo": "Dialogo sull'abitabilità delle nane rosse",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1055,
+     "autovalutazione": 180,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "tempo",
+      "atmosfera",
+      "terza",
+      "priorita",
+      "escluso",
+      "undici",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Observatorium Risol"
+     },
+     "concetti": [
+      "nana rossa",
+      "attività stellare",
+      "perdita atmosferica",
+      "fase di presequenza principale",
+      "tempo di permanenza in sequenza principale",
+      "rotazione sincrona",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-24/09-dimostrazione-keplero.md",
+     "titolo": "Dalla terza legge di Keplero ai periodi di pochi giorni",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1068,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "derivazione",
+      "pratica",
+      "applicazione",
+      "verifica",
+      "ipotesi",
+      "controllo",
+      "pratica-2",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arcus Zagi"
+     },
+     "concetti": [
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "massa stellare",
+      "zona abitabile",
+      "nana rossa"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-24/10-caso-trappist.md",
+     "titolo": "Il caso di TRAPPIST-1",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1149,
+     "autovalutazione": 208,
+     "esercizi": 3,
+     "sezioni": [
+      "stella",
+      "sistema",
+      "osservazioni",
+      "atmosfere",
+      "risonanze",
+      "misurate",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crater Terton"
+     },
+     "concetti": [
+      "nana rossa",
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "zona abitabile",
+      "rotazione sincrona",
+      "perdita atmosferica"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-24/11-strumento-spettrografo.md",
+     "titolo": "Lo spettrografo in transito",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1254,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "falsa",
+      "senzaria",
+      "taratura",
+      "segnale",
+      "calibrazione",
+      "limite",
+      "bande",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Vaver"
+     },
+     "concetti": [
+      "perdita atmosferica",
+      "radiazione ultravioletta",
+      "attività stellare",
+      "nana rossa",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-24/12-stima-perdita.md",
+     "titolo": "Quanta atmosfera perde un pianeta di nana rossa",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1045,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "formula",
+      "conto",
+      "applicazione",
+      "ipotesi",
+      "censiti",
+      "limite",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Lapis Corton"
+     },
+     "concetti": [
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "radiazione ultravioletta",
+      "campo magnetico planetario",
+      "fase di presequenza principale"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-24/13-scoperta-doppia-atmosfera.md",
+     "titolo": "La scoperta delle due atmosfere",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1056,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "criterio",
+      "restava",
+      "rianalisi",
+      "modello",
+      "incerto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Vena Velfen"
+     },
+     "concetti": [
+      "perdita atmosferica",
+      "attività stellare",
+      "nana rossa",
+      "radiazione ultravioletta",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-24/14-ponte-popolazioni-stellari.md",
+     "titolo": "Dalle nane rosse alle popolazioni stellari",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1018,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "distribuzione",
+      "mondi",
+      "statistica",
+      "cambia",
+      "volume",
+      "funzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Monolithus Zasil"
+     },
+     "concetti": [
+      "nana rossa",
+      "massa stellare",
+      "luminosità",
+      "tempo di permanenza in sequenza principale",
+      "tipo spettrale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-24/15-cronaca-primo-censimento.md",
+     "titolo": "Cronaca del primo censimento",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 951,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "arrivo",
+      "distanze",
+      "completo",
+      "resta",
+      "lezioni",
+      "intermedie",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "nana rossa",
+      "tipo spettrale",
+      "luminosità",
+      "massa stellare",
+      "attività stellare"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-24/16-glossario-nane.md",
+     "titolo": "Glossario delle nane rosse",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1092,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "stellari",
+      "orbitali",
+      "attivita",
+      "atmosfere",
+      "relazioni",
+      "confusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 34,
+      "name": "Terebra Peler"
+     },
+     "concetti": [
+      "nana rossa",
+      "tipo spettrale",
+      "massa stellare",
+      "luminosità",
+      "convezione completa",
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "zona abitabile",
+      "rotazione sincrona",
+      "forze di marea",
+      "tempo di sincronizzazione",
+      "attività stellare",
+      "brillamento",
+      "superbrillamento",
+      "radiazione ultravioletta",
+      "raggi X",
+      "fase di presequenza principale",
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-24/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sulla sesta stagione di osservazione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1047,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "lavoro",
+      "rotazione",
+      "atmosfere",
+      "proposte",
+      "risorse",
+      "settima",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Bolis Lidu"
+     },
+     "concetti": [
+      "nana rossa",
+      "attività stellare",
+      "brillamento",
+      "perdita atmosferica",
+      "zona abitabile",
+      "periodo orbitale"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-24/18-limiti-del-modello.md",
+     "titolo": "I limiti dei modelli di abitabilità",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1230,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "contengono",
+      "eccezioni",
+      "brillamenti",
+      "servirebbe",
+      "nonmodellare",
+      "mancano",
+      "corretto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Spelunca Cornor"
+     },
+     "concetti": [
+      "zona abitabile",
+      "rotazione sincrona",
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "attività stellare",
+      "campo magnetico planetario",
+      "fase di presequenza principale"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-24/19-sintesi-nane.md",
+     "titolo": "Sintesi: la questione delle nane rosse",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1255,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "livelli",
+      "bilancio",
+      "misurato",
+      "altrove",
+      "aperte",
+      "confronto",
+      "stabilito",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Saxum Alsil"
+     },
+     "concetti": [
+      "nana rossa",
+      "zona abitabile",
+      "rotazione sincrona",
+      "attività stellare",
+      "brillamento",
+      "perdita atmosferica",
+      "fase di presequenza principale",
+      "tempo di permanenza in sequenza principale",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-24/20-problemi-nane.md",
+     "titolo": "Problemi sulle nane rosse e sui loro pianeti",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1058,
+     "autovalutazione": 666,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "costanti",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Naufragium Arva"
+     },
+     "concetti": [
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "zona abitabile",
+      "massa stellare",
+      "luminosità",
+      "rotazione sincrona",
+      "tempo di sincronizzazione",
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "brillamento"
+     ]
+    }
+   ]
+  },
+  "biology-25": {
+   "indice": 99,
+   "titolo": "Biosfera, albedo e Daisyworld",
+   "area": "Pianeti abitabili",
+   "pianeta": "B-25",
+   "colonia": "Appulsus Toca",
+   "villaggio": "Pagus Hamoya",
+   "carta": {
+    "angolo": "Un pianeta abitabile con atmosfera densa e temperatura media di dieci gradi, dove la colonia studia come una biosfera modifichi l'albedo del proprio pianeta e se quella modifica possa stabilizzarne il clima",
+    "filo": [
+     "B-25 ha raggio 4664 chilometri e massa 0,3928 volte quella terrestre, da cui una gravità di 7,18 metri al secondo quadrato, pari a 0,732 volte quella terrestre. Orbita a 3,451 unità astronomiche da A5V, una stella bianca di classe A con temperatura efficace di 8100 kelvin e luminosità 12,30 volte quella solare. L'anno dura 1708,1 giorni terrestri e il giorno 15,86 ore.",
+     "Il pianeta riceve il 103,3 per cento del flusso terrestre e si trova dentro la zona abitabile conservativa di A5V, che va da 3,334 a 5,879 unità astronomiche. L'atmosfera pesa 5,73 bar, contiene il 3,19 per cento di anidride carbonica e trattiene 24,5 kelvin, quindi la temperatura media vale 9,77 gradi contro i 258,4 kelvin di equilibrio radiativo. L'albedo misurato vale il 28,09 per cento.",
+     "La colonia si occupa di una sola questione: quanto di quell'albedo dipenda dalla vita che lo copre. La superficie porta chiazze di vegetazione di tonalità diverse, da coperture scure prossime al basalto nudo a coperture pallide che riflettono molto più del suolo, e la loro estensione cambia con le stagioni lunghe dell'anno di 1708,1 giorni. Ogni variazione di copertura sposta l'albedo globale, e ogni centesimo di albedo vale 0,898 kelvin sulla temperatura di equilibrio.",
+     "Il programma che vi lavora si è dato tre compiti. Il primo è misurare l'albedo del pianeta e delle sue superfici, distinguendo il contributo del suolo da quello della vegetazione. Il secondo è costruire e verificare modelli di retroazione fra copertura vegetale e temperatura, a partire dal modello a due specie che Watson e Lovelock pubblicarono nel 1983. Il terzo è separare, nei risultati di quei modelli, ciò che segue dalla selezione naturale da ciò che richiederebbe una regolazione intenzionale.",
+     "Il pianeta ospita anche un villaggio, Pagus Hamoya, i cui abitanti coltivano terrazzamenti sui versanti esposti e tengono da generazioni un conto delle stagioni di crescita. Il programma ne usa le serie con il consenso del villaggio e le cita come fonte indipendente dalle proprie misure strumentali.",
+     "Ingeborg Sandvik ha aperto il quaderno dell'albedo, il registro in cui si annotano riflettanze, coperture e temperature, con una nota che il programma ripete: una retroazione negativa produce stabilità senza che nessuno la persegua, e confondere le due cose è l'errore più costoso di questo campo."
+    ]
+   },
+   "parole": 24661,
+   "autovalutazione": 4417,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-25/01-albedo-e-bilancio.md",
+     "titolo": "Albedo e bilancio radiativo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 90,
+     "parole": 1715,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "albedo",
+      "media",
+      "sensibilita",
+      "vita",
+      "stagioni",
+      "misure",
+      "chiusura",
+      "dati",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Toca"
+     },
+     "concetti": [
+      "albedo",
+      "bilancio radiativo",
+      "temperatura di equilibrio",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-25/02-modello-daisyworld.md",
+     "titolo": "Il modello a due coperture",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1675,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "impianto",
+      "locale",
+      "regolazione",
+      "funziona",
+      "limiti",
+      "traiettoria",
+      "trasporto",
+      "nonafferma",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "modello Daisyworld",
+      "retroazione negativa",
+      "punto di equilibrio",
+      "stabilità",
+      "parametro di controllo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-25/03-ipotesi-gaia.md",
+     "titolo": "L'ipotesi Gaia e le sue critiche",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1617,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "versioni",
+      "obiezione",
+      "contributo",
+      "irrisolto",
+      "posizione",
+      "prova",
+      "dire",
+      "linguaggio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "ipotesi Gaia",
+      "regolazione omeostatica",
+      "selezione naturale",
+      "unità di selezione",
+      "coevoluzione fra vita e ambiente",
+      "argomento teleologico"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-25/04-esperimento-albedometro.md",
+     "titolo": "Misurare l'albedo di una superficie",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1277,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "incertezza",
+      "mostra",
+      "angolo",
+      "misto",
+      "taratura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Domus vitreae Elora"
+     },
+     "concetti": [
+      "albedo",
+      "bilancio radiativo",
+      "produttività primaria"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-25/05-dati-copertura.md",
+     "titolo": "Le serie di copertura e temperatura",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1300,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "serie",
+      "stagioni",
+      "composizione",
+      "anomalie",
+      "villaggio",
+      "qualita",
+      "stazioni",
+      "temperature",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Verra"
+     },
+     "concetti": [
+      "copertura vegetale",
+      "albedo",
+      "produttività primaria",
+      "retroazione negativa"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-25/06-analogia-termostato.md",
+     "titolo": "Il termostato e la stufa",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1171,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "analogia",
+      "aiuta",
+      "inganna",
+      "migliore",
+      "traduzione",
+      "altri",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Scaturigo Daza"
+     },
+     "concetti": [
+      "retroazione negativa",
+      "retroazione positiva",
+      "punto di equilibrio",
+      "argomento teleologico"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-25/07-errore-gaia.md",
+     "titolo": "Un errore sul significato della regolazione",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1241,
+     "autovalutazione": 209,
+     "esercizi": 3,
+     "sezioni": [
+      "errore",
+      "attraente",
+      "correzione",
+      "simmetrico",
+      "individuato",
+      "successive",
+      "controllo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Excubitorium Tenora"
+     },
+     "concetti": [
+      "argomento teleologico",
+      "retroazione negativa",
+      "ipotesi Gaia",
+      "selezione naturale"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-25/08-dialogo-regolazione.md",
+     "titolo": "La riunione sulla regolazione",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1099,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "nodo",
+      "tecnico",
+      "conclusione",
+      "merito",
+      "aperto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "ipotesi Gaia",
+      "regolazione omeostatica",
+      "retroazione negativa",
+      "coevoluzione fra vita e ambiente"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-25/09-dimostrazione-stabilita.md",
+     "titolo": "Perché il punto di equilibrio è stabile",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1245,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "segno",
+      "limiti",
+      "controllo",
+      "criterio",
+      "curva",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arcus Pefen"
+     },
+     "concetti": [
+      "punto di equilibrio",
+      "stabilità",
+      "retroazione negativa",
+      "modello Daisyworld"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-25/10-caso-terra.md",
+     "titolo": "Le retroazioni della Terra",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1333,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "termostato",
+      "positive",
+      "bilancio",
+      "paradosso",
+      "confronto",
+      "insegna",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crustae Quaton"
+     },
+     "concetti": [
+      "retroazione negativa",
+      "retroazione positiva",
+      "ciclo del carbonio",
+      "alterazione delle rocce silicatiche",
+      "termostato geologico",
+      "retroazione fra ghiaccio e albedo"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-25/11-strumento-immagini.md",
+     "titolo": "Le immagini in tre bande",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1165,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "bande",
+      "indice",
+      "croste",
+      "prestazioni",
+      "misti",
+      "passaggi",
+      "calibrazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Bolis Tenten"
+     },
+     "concetti": [
+      "copertura vegetale",
+      "albedo",
+      "produttività primaria"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-25/12-stima-copertura.md",
+     "titolo": "Quanto una copertura cambia il clima",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1047,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "classi",
+      "osservata",
+      "limiti",
+      "altre",
+      "controllo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 26,
+      "name": "Vena Givel"
+     },
+     "concetti": [
+      "albedo",
+      "bilancio radiativo",
+      "copertura vegetale",
+      "retroazione negativa"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-25/13-scoperta-terrazza.md",
+     "titolo": "La terrazza calda e la copertura pallida",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1088,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "indagine",
+      "confronto",
+      "stabilisce",
+      "anomalia",
+      "estensione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Scalae Tongi"
+     },
+     "concetti": [
+      "retroazione negativa",
+      "copertura vegetale",
+      "capacità portante",
+      "coevoluzione fra vita e ambiente"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-25/14-ponte-cicli.md",
+     "titolo": "Dall'albedo ai cicli biogeochimici",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1028,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "vie",
+      "carbonio",
+      "raccordo",
+      "seguenti",
+      "bilancio",
+      "tempi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Obelisci Tonos"
+     },
+     "concetti": [
+      "cicli biogeochimici",
+      "ciclo del carbonio",
+      "alterazione delle rocce silicatiche",
+      "termostato geologico",
+      "retroazione negativa"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-25/15-cronaca-prima-campagna.md",
+     "titolo": "La prima campagna di misura dell'albedo",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1123,
+     "autovalutazione": 205,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "successive",
+      "conca",
+      "villaggio",
+      "strumenti",
+      "metodo",
+      "chiusura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Pharus Riten"
+     },
+     "concetti": [
+      "albedo",
+      "copertura vegetale",
+      "bilancio radiativo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-25/16-glossario-albedo.md",
+     "titolo": "Glossario della regolazione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1130,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "relazioni",
+      "confusioni",
+      "grandezze",
+      "leggere",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 31,
+      "name": "Cippus Gipe"
+     },
+     "concetti": [
+      "albedo",
+      "retroazione negativa",
+      "retroazione positiva",
+      "punto di equilibrio",
+      "ipotesi Gaia",
+      "modello Daisyworld",
+      "parametro di controllo"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-25/17-relazione-sesta.md",
+     "titolo": "La relazione della sesta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1170,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "correlazioni",
+      "aperte",
+      "settima",
+      "risorse",
+      "raccomandazioni",
+      "quadro",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Fodina Padu"
+     },
+     "concetti": [
+      "albedo",
+      "copertura vegetale",
+      "retroazione negativa",
+      "regolazione omeostatica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-25/18-limiti-del-modello.md",
+     "titolo": "I limiti del modello a due coperture",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1087,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "fuori",
+      "ritardi",
+      "portante",
+      "valido",
+      "ricchi",
+      "misurabile",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Spelunca Zaza"
+     },
+     "concetti": [
+      "modello Daisyworld",
+      "capacità portante",
+      "parametro di controllo",
+      "regolazione omeostatica"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-25/19-sintesi-biosfera.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1076,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "catena",
+      "modello",
+      "stabilisce",
+      "prossime",
+      "trasferire",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Silva lapidea Ulvel"
+     },
+     "concetti": [
+      "albedo",
+      "retroazione negativa",
+      "modello Daisyworld",
+      "ipotesi Gaia",
+      "regolazione omeostatica",
+      "cicli biogeochimici"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-25/20-problemi-biosfera.md",
+     "titolo": "Problemi sul bilancio e sulla regolazione",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1074,
+     "autovalutazione": 734,
+     "esercizi": 14,
+     "sezioni": [
+      "costanti",
+      "metodo",
+      "errori",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Naufragium Mone"
+     },
+     "concetti": [
+      "albedo",
+      "bilancio radiativo",
+      "temperatura di equilibrio",
+      "modello Daisyworld",
+      "retroazione negativa",
+      "punto di equilibrio"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
@@ -15448,6 +18297,1412 @@
       "perdita dell'atmosfera",
       "zona abitabile",
       "rocce sedimentarie e minerali dell'acqua"
+     ]
+    }
+   ]
+  },
+  "biology-27": {
+   "indice": 101,
+   "titolo": "Cercare la vita su Marte",
+   "area": "Mondi del sistema solare",
+   "pianeta": "B-27",
+   "colonia": "Nova Raello",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta roccioso grande, freddo e senz'aria, al bordo esterno della zona abitabile della propria stella, dove la colonia studia come si cerca la vita su un altro pianeta e perché nessun risultato ottenuto su Marte conta come prova",
+    "filo": [
+     "B-27 ha raggio 7843 chilometri e massa 1,8646 volte quella terrestre, da cui una gravità di 12,07 metri al secondo quadrato, pari a 1,231 volte quella terrestre. Orbita a 1,447 unità astronomiche da G8V, una stella gialla con temperatura efficace di 5480 kelvin e luminosità 0,6761 volte quella solare. L'anno dura 655,8 giorni terrestri e il giorno 23,72 ore.",
+     "Il pianeta riceve il 32,3 per cento del flusso terrestre e si trova appena oltre il bordo esterno conservativo della zona abitabile di G8V, che va da 0,7815 a 1,3781 unità astronomiche, e appena dentro il bordo esterno ottimistico, a 1,4536. È privo di atmosfera, l'albedo vale il 8,45 per cento e la temperatura di equilibrio coincide con quella media, −67,93 gradi.",
+     "Quella temperatura è la ragione della colonia. B-27 è freddo quanto Marte, senza averne l'atmosfera né la storia d'acqua, quindi offre al programma una superficie di confronto: una roccia esposta alla radiazione da miliardi di anni, in cui cercare molecole organiche portate dai meteoriti significa cercare il fondo da cui, su Marte, un segnale biologico dovrebbe emergere.",
+     "Il programma che vi lavora si occupa di tre questioni. La prima è il metodo: quali segnali possano indicare una vita passata, quali processi senza vita li imitino e quali controlli separino le due cose. La seconda è la storia della ricerca su Marte, dagli esperimenti biologici dei Viking del 1976 alle macchie di Cheyava Falls analizzate nel 2025. La terza è la conservazione delle molecole organiche sotto la radiazione, che si misura qui sul posto perché le condizioni locali sono più severe di quelle marziane.",
+     "Il confronto locale serve da controllo in senso stretto. Su B-27 non c'è mai stata acqua liquida in superficie e non c'è atmosfera, quindi qualunque molecola organica vi si trovi ha un'origine abiotica certa, fra cadute meteoritiche, sintesi su superfici minerali e chimica del carbonio in presenza di ghiaccio. Il programma le cataloga per sapere quale abbondanza e quale distribuzione di lunghezze di catena ci si debba attendere in assenza di vita.",
+     "Gunnhild Storhaug ha aperto il registro delle tracce, il quaderno in cui si annotano segnali, controlli e spiegazioni alternative, con una nota che il programma ripete: la forza di una conclusione dipende dall'indizio più debole che la sostiene."
+    ]
+   },
+   "parole": 27163,
+   "autovalutazione": 4834,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-27/01-che-cosa-cercare.md",
+     "titolo": "Che cosa cercare",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 90,
+     "parole": 1800,
+     "autovalutazione": 210,
+     "esercizi": 3,
+     "sezioni": [
+      "famiglie",
+      "errori",
+      "contaminazione",
+      "ipotesi",
+      "scala",
+      "qui",
+      "fondo",
+      "domande",
+      "soglie",
+      "compatibile",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Raello"
+     },
+     "concetti": [
+      "biofirma",
+      "biofirma potenziale",
+      "falso positivo",
+      "falso negativo",
+      "contaminazione"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-27/02-esperimenti-viking.md",
+     "titolo": "Gli esperimenti biologici dei Viking",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1728,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "lander",
+      "scambio",
+      "marcato",
+      "pirolitico",
+      "gcms",
+      "insegnato",
+      "siti",
+      "numeri",
+      "progetto",
+      "numeri-gcms",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "rilascio marcato",
+      "scambio gassoso",
+      "rilascio pirolitico",
+      "gascromatografia e spettrometria di massa",
+      "esperimento di controllo",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-27/03-perclorati-e-radiazione.md",
+     "titolo": "Perclorati, ossidanti e radiazione",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1863,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "scoperta",
+      "riscaldamento",
+      "ossidanti",
+      "radiazione",
+      "distruzione",
+      "dove",
+      "forni",
+      "profondita",
+      "resta",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "perclorati",
+      "ossidanti del suolo",
+      "dose assorbita",
+      "dose decimale",
+      "molecole organiche",
+      "falso negativo"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-27/04-esperimento-lievito.md",
+     "titolo": "Un esperimento Viking con lievito e bicarbonato",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1317,
+     "autovalutazione": 205,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "confronto",
+      "mostra",
+      "misure",
+      "volume",
+      "varianti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Domus vitreae Vael"
+     },
+     "concetti": [
+      "esperimento di controllo",
+      "rilascio marcato",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-27/05-dati-metano.md",
+     "titolo": "Le misure di metano",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1441,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "misure",
+      "terra",
+      "contraddizione",
+      "vita",
+      "sorgenti",
+      "stagionale",
+      "unita",
+      "come",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Statio tempestatum Isra"
+     },
+     "concetti": [
+      "metano",
+      "tempo di vita di un gas",
+      "serpentinizzazione",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-27/06-analogia-indizi.md",
+     "titolo": "L'indizio e la prova",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1296,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "analogia",
+      "aiuta",
+      "inganna",
+      "migliore",
+      "classificazione",
+      "valore",
+      "domande",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 37,
+      "name": "Cippus Fenza"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "falso positivo",
+      "esperimento di controllo"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-27/07-errore-biofirme.md",
+     "titolo": "Errori frequenti sulle biofirme",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1270,
+     "autovalutazione": 209,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "quinto",
+      "linguaggio",
+      "evita",
+      "verifica",
+      "trasferimento",
+      "riformulazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Rane"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "falso positivo",
+      "falso negativo",
+      "contaminazione"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-27/08-dialogo-confidenza.md",
+     "titolo": "La riunione sulla scala di confidenza",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1352,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "nodo",
+      "tecnico",
+      "conclusione",
+      "merito",
+      "escluso",
+      "grandezze",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Observatorium Marar"
+     },
+     "concetti": [
+      "scala di confidenza",
+      "biofirma potenziale",
+      "falso positivo",
+      "contaminazione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-27/09-dimostrazione-decadimento.md",
+     "titolo": "Il decadimento del metano",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1317,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "previsione",
+      "confronto",
+      "limiti",
+      "sorgente",
+      "intermittente",
+      "controllo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arcus Rinnor"
+     },
+     "concetti": [
+      "metano",
+      "tempo di vita di un gas",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-27/10-caso-alh84001.md",
+     "titolo": "Il caso del meteorite ALH84001",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1401,
+     "autovalutazione": 233,
+     "esercizi": 3,
+     "sezioni": [
+      "meteoriti",
+      "indizi",
+      "metodo",
+      "trasporto",
+      "cronologia",
+      "carbonati",
+      "date",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crystalli Fenter"
+     },
+     "concetti": [
+      "meteorite marziano",
+      "età di esposizione",
+      "biofirma potenziale",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-27/11-strumenti-perseverance.md",
+     "titolo": "Gli strumenti che non scaldano il campione",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1302,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "sherloc",
+      "pixl",
+      "controlli",
+      "confronto",
+      "prove",
+      "limiti",
+      "soglie",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Bolis Aris"
+     },
+     "concetti": [
+      "molecole organiche",
+      "biofirma potenziale",
+      "contaminazione",
+      "esperimento di controllo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-27/12-stima-dose.md",
+     "titolo": "Stimare la conservazione delle molecole",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1227,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "marte",
+      "cumberland",
+      "locali",
+      "latitudine",
+      "confronto",
+      "tempeste",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 34,
+      "name": "Spelunca Fengi"
+     },
+     "concetti": [
+      "dose assorbita",
+      "dose decimale",
+      "molecole organiche",
+      "età di esposizione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-27/13-scoperta-cheyava.md",
+     "titolo": "Le macchie di Cheyava Falls",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1344,
+     "autovalutazione": 226,
+     "esercizi": 3,
+     "sezioni": [
+      "ritrovamento",
+      "chimica",
+      "potenziale",
+      "indipendenza",
+      "migliore",
+      "contesto",
+      "tessitura",
+      "salire",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Begi"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "ossidoriduzione nei sedimenti",
+      "molecole organiche",
+      "scala di confidenza"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-27/14-ponte-oceani.md",
+     "titolo": "Dalla superficie di Marte agli oceani sotto il ghiaccio",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1203,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "metodo",
+      "valido",
+      "ruolo",
+      "bersagli",
+      "controlli",
+      "imparato",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Vena Beter"
+     },
+     "concetti": [
+      "dose assorbita",
+      "molecole organiche",
+      "biofirma potenziale",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-27/15-cronaca-cinquant-anni.md",
+     "titolo": "Cinquant'anni di ricerca",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1214,
+     "autovalutazione": 229,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "fasi",
+      "ritirati",
+      "rimasti",
+      "missioni",
+      "metodo",
+      "svolte",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Pharus Neva"
+     },
+     "concetti": [
+      "rilascio marcato",
+      "perclorati",
+      "molecole organiche",
+      "metano",
+      "biofirma potenziale"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-27/16-glossario-ricerca.md",
+     "titolo": "Glossario della ricerca della vita",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1141,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "relazioni",
+      "confusioni",
+      "unita",
+      "missioni",
+      "persone",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 3,
+      "name": "Terebra Sabe"
+     },
+     "concetti": [
+      "biofirma",
+      "biofirma potenziale",
+      "falso positivo",
+      "falso negativo",
+      "dose decimale",
+      "tempo di vita di un gas",
+      "scala di confidenza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-27/17-relazione-campioni.md",
+     "titolo": "La relazione sui campioni di Jezero",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1157,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "tubi",
+      "sapphire",
+      "ritorno",
+      "raccomandazioni",
+      "risorse",
+      "fondo",
+      "documentazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Fodina Limo"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "contaminazione",
+      "scala di confidenza",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-27/18-limiti-rover.md",
+     "titolo": "Che cosa un rover non può fare",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1167,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "fisici",
+      "metodo",
+      "meglio",
+      "dopo",
+      "massa",
+      "aggiungere",
+      "comunque",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crater Dape"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "contaminazione",
+      "scala di confidenza",
+      "molecole organiche"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-27/19-sintesi-ricerca.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1343,
+     "autovalutazione": 272,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "stabiliti",
+      "lezioni",
+      "concludere",
+      "aperte",
+      "lascia",
+      "stagioni",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolithus Peda"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "falso positivo",
+      "falso negativo",
+      "perclorati",
+      "metano",
+      "scala di confidenza"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-27/20-problemi-ricerca.md",
+     "titolo": "Problemi sulla ricerca della vita",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1280,
+     "autovalutazione": 782,
+     "esercizi": 14,
+     "sezioni": [
+      "costanti",
+      "metodo",
+      "errori",
+      "relazioni",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Naufragium Oralo"
+     },
+     "concetti": [
+      "dose assorbita",
+      "dose decimale",
+      "tempo di vita di un gas",
+      "biofirma potenziale",
+      "scala di confidenza",
+      "molecole organiche"
+     ]
+    }
+   ]
+  },
+  "biology-28": {
+   "indice": 102,
+   "titolo": "Europa e gli oceani sotto il ghiaccio",
+   "area": "Mondi del sistema solare",
+   "pianeta": "B-28",
+   "colonia": "Vicus Verli",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta ghiacciato con atmosfera sottile di anidride carbonica, coperto da calotte spesse chilometri sotto cui si raccoglie acqua salata, dove la colonia misura ciò che su Europa si può soltanto dedurre",
+    "filo": [
+     "B-28 ha raggio 7136 chilometri e massa 1,4049 volte quella terrestre, da cui una gravità di 10,98 metri al secondo quadrato, pari a 1,120 volte quella terrestre. Orbita a 1,2431 unità astronomiche da G8V, una stella gialla con temperatura efficace di 5480 kelvin e luminosità 0,6761 volte quella solare. L'anno dura 522,2 giorni terrestri, il giorno 19,41 ore e l'asse è inclinato di −24,8 gradi.",
+     "Il pianeta riceve il 43,7 per cento del flusso terrestre e si trova dentro la zona abitabile conservativa di G8V, che va da 0,7815 a 1,3781 unità astronomiche. L'atmosfera pesa 0,4715 bar, contiene il 91,52 per cento di anidride carbonica e trattiene 54,7 kelvin, quindi la temperatura media vale −40,26 gradi contro i 178,20 kelvin di equilibrio radiativo. L'albedo vale il 61,58 per cento, perché la superficie è coperta di ghiaccio.",
+     "Il ghiaccio è la ragione della colonia. B-28 porta calotte spesse chilometri, con seracchi, campi di penitenti e barcane di ghiaccio sospinte dal vento, e sotto le calotte più spesse l'acqua resta liquida per il calore che sale dall'interno. Misurare lo spessore del ghiaccio, il flusso di calore che lo attraversa e la chimica dell'acqua sottostante è possibile qui con una trivella, mentre su Europa le stesse grandezze si deducono da gravità, campo magnetico e forma dei crateri.",
+     "Il programma che vi lavora ha davanti tre questioni. La prima è il bilancio termico di una crosta di ghiaccio: quanto calore la attraversa, quanto spessa risulta all'equilibrio e come cambia quando il flusso dal basso varia. La seconda è la chimica dell'acqua intrappolata: salinità, ossidanti prodotti dalla radiazione in superficie e sostanze ridotte provenienti dal contatto con la roccia. La terza è il confronto con i mondi oceanici del sistema solare, dove gli stessi conti si fanno su dati indiretti.",
+     "Il confronto locale ha un limite dichiarato. Qui la gravità vale 10,98 metri al secondo quadrato contro gli 1,315 di Europa, quindi a parità di profondità la pressione è più di otto volte maggiore, e i laghi subglaciali locali sono lenti d'acqua invece di oceani globali. Il programma usa le misure locali per tarare i modelli, dichiarando ogni volta quali grandezze siano trasferibili.",
+     "Åshild Bergflaug ha aperto il registro del ghiaccio, il quaderno in cui si annotano spessori, temperature e salinità, con una nota che il programma ripete: lo spessore della crosta non è una proprietà del pianeta, è il risultato di un bilancio fra il calore che arriva dal basso e quello che se ne va verso l'alto."
+    ]
+   },
+   "parole": 26836,
+   "autovalutazione": 4817,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-28/01-mondi-oceanici.md",
+     "titolo": "I mondi oceanici",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 90,
+     "parole": 1689,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "galileiani",
+      "europa",
+      "definizione",
+      "confronto",
+      "locali",
+      "acqua",
+      "nascosta",
+      "calotte",
+      "forme",
+      "decide",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Vicus Verli"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "satelliti galileiani",
+      "crosta di ghiaccio",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-28/02-prove-oceano.md",
+     "titolo": "Le tre prove dell'oceano",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1760,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "geologia",
+      "inerzia",
+      "indotto",
+      "insieme",
+      "locali",
+      "misura",
+      "nondice",
+      "crateri",
+      "spessori",
+      "orbita",
+      "degenerazioni",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "momento d'inerzia normalizzato",
+      "campo magnetico indotto",
+      "conducibilità elettrica dell'acqua salata",
+      "crosta di ghiaccio"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-28/03-maree-e-crosta.md",
+     "titolo": "Maree, crosta e flusso di calore",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1802,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "risonanza",
+      "potenza",
+      "spessore",
+      "conduzione",
+      "convezione",
+      "laghi",
+      "decide",
+      "circolarizzazione",
+      "radioattivo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "riscaldamento mareale",
+      "risonanza orbitale",
+      "eccentricità orbitale",
+      "conduzione del calore",
+      "convezione nel ghiaccio",
+      "flusso di calore",
+      "crosta di ghiaccio"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-28/04-esperimento-galleggiamento.md",
+     "titolo": "Ghiaccio, sale e galleggiamento",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1145,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "previsioni",
+      "congelamento",
+      "croste",
+      "misure",
+      "migliorare",
+      "variante",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Domus vitreae Mosol"
+     },
+     "concetti": [
+      "densità del ghiaccio",
+      "salamoia",
+      "crosta di ghiaccio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-28/05-dati-spessori.md",
+     "titolo": "Le serie di spessori e flussi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1267,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "serie",
+      "perforazioni",
+      "profili",
+      "salinita",
+      "taratura",
+      "anomalie",
+      "margini",
+      "stagionale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Statio tempestatum Loli"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "flusso di calore",
+      "conduzione del calore",
+      "salamoia"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-28/06-analogia-gomma.md",
+     "titolo": "La pallina schiacciata",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1213,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "analogia",
+      "aiuta",
+      "inganna",
+      "satelliti",
+      "alternativa",
+      "conto",
+      "giove",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Paenitentes Terton"
+     },
+     "concetti": [
+      "riscaldamento mareale",
+      "eccentricità orbitale"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-28/07-errore-oceani.md",
+     "titolo": "Errori frequenti sui mondi oceanici",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1407,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "gravita",
+      "abitabilita",
+      "calore",
+      "verifica",
+      "riformulazione",
+      "persistono",
+      "tempi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Marmo"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "pressione idrostatica",
+      "ambiente abitabile",
+      "pennacchio"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-28/08-dialogo-abitabilita.md",
+     "titolo": "La riunione sull'abitabilità dell'oceano",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1494,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "energia",
+      "trasferimento",
+      "conclusione",
+      "grandezze",
+      "escluso",
+      "condizioni",
+      "terra",
+      "accessibile",
+      "vie",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Observatorium Cato"
+     },
+     "concetti": [
+      "ambiente abitabile",
+      "donatore e accettore di elettroni",
+      "serpentinizzazione",
+      "radiolisi",
+      "ossidanti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-28/09-dimostrazione-pressione.md",
+     "titolo": "La pressione nell'oceano",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1238,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "valori",
+      "ghiacci",
+      "completo",
+      "gravita",
+      "profilo",
+      "terrestri",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Scopuli Zaton"
+     },
+     "concetti": [
+      "pressione idrostatica",
+      "ghiaccio ad alta pressione",
+      "densità del ghiaccio"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-28/10-caso-europa.md",
+     "titolo": "Il caso di Europa",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1284,
+     "autovalutazione": 237,
+     "esercizi": 3,
+     "sezioni": [
+      "sappiamo",
+      "deduciamo",
+      "ignoto",
+      "superficie",
+      "cronologia",
+      "strutture",
+      "manca",
+      "tre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crater Corvel"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "crosta di ghiaccio",
+      "campo magnetico indotto",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-28/11-strumento-radar.md",
+     "titolo": "Il radar che sonda il ghiaccio",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1459,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "limiti",
+      "trivella",
+      "clipper",
+      "frequenze",
+      "verifica",
+      "sismica",
+      "profili",
+      "campagna",
+      "trovato",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Bolis Toar"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "salamoia",
+      "conducibilità elettrica dell'acqua salata"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-28/12-stima-spessore.md",
+     "titolo": "Stimare lo spessore di equilibrio",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1448,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "europa",
+      "locale",
+      "fusione",
+      "convezione",
+      "confronto",
+      "ipotesi",
+      "inverso",
+      "accumulo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Spelunca Tersil"
+     },
+     "concetti": [
+      "flusso di calore",
+      "conduzione del calore",
+      "crosta di ghiaccio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-28/13-scoperta-tara-regio.md",
+     "titolo": "Il sale e l'anidride carbonica di Tara Regio",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1281,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "sale",
+      "carbonio",
+      "correlazione",
+      "locale",
+      "spettri",
+      "altre",
+      "decidere",
+      "bilancio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crystalli Zada"
+     },
+     "concetti": [
+      "radiolisi",
+      "salamoia",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-28/14-ponte-encelado.md",
+     "titolo": "Dai mondi coperti ai mondi che si aprono",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1192,
+     "autovalutazione": 230,
+     "esercizi": 3,
+     "sezioni": [
+      "accesso",
+      "encelado",
+      "controlli",
+      "protezione",
+      "insieme",
+      "percorso",
+      "portare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Vena Corcor"
+     },
+     "concetti": [
+      "pennacchio",
+      "mondo oceanico",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-28/15-cronaca-missioni.md",
+     "titolo": "Dalle Voyager a Europa Clipper",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1146,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "galileo",
+      "clipper",
+      "juice",
+      "venticinque",
+      "viaggio",
+      "possibile",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Pharus Semar"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "protezione planetaria",
+      "campo magnetico indotto"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-28/16-glossario-oceani.md",
+     "titolo": "Glossario dei mondi oceanici",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1246,
+     "autovalutazione": 238,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "relazioni",
+      "confusioni",
+      "unita",
+      "missioni",
+      "persone",
+      "corpi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Terebra Norqua"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "riscaldamento mareale",
+      "momento d'inerzia normalizzato",
+      "pressione idrostatica",
+      "salamoia",
+      "radiolisi"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-28/17-relazione-stagione.md",
+     "titolo": "La relazione della quinta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1089,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "risorse",
+      "aperte",
+      "raccomandazioni",
+      "quadro",
+      "grandezze",
+      "difficolta",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Fodina Rito"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "flusso di calore",
+      "salamoia",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-28/18-limiti-missioni.md",
+     "titolo": "Che cosa le missioni non potranno fare",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1077,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "progetto",
+      "strumenti",
+      "dopo",
+      "protezione",
+      "comunque",
+      "tipi",
+      "marte",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Norton"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "pennacchio",
+      "ambiente abitabile",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-28/19-sintesi-oceani.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1215,
+     "autovalutazione": 252,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "prove",
+      "energia",
+      "lascia",
+      "restano",
+      "metodo",
+      "fornito",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolithus Corcor"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "riscaldamento mareale",
+      "crosta di ghiaccio",
+      "pressione idrostatica",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-28/20-problemi-oceani.md",
+     "titolo": "Problemi su ghiaccio, maree e pressione",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1384,
+     "autovalutazione": 755,
+     "esercizi": 14,
+     "sezioni": [
+      "costanti",
+      "metodo",
+      "errori",
+      "relazioni",
+      "controllare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Naufragium Marmo"
+     },
+     "concetti": [
+      "pressione idrostatica",
+      "flusso di calore",
+      "conduzione del calore",
+      "riscaldamento mareale",
+      "densità del ghiaccio",
+      "crosta di ghiaccio"
      ]
     }
    ]

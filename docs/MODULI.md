@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 112 pianeti hanno i loro moduli: 2105 moduli di 24 tipi, 2.506.506 parole, di cui 365.654 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 118 pianeti hanno i loro moduli: 2225 moduli di 24 tipi, 2.659.101 parole, di cui 392.919 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -27,7 +27,13 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.037 | 17% | 71 | 905 |
 | 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.396 | 18% | 71 | 910 |
 | 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.130 | 18% | 71 | 940 |
+| 97. La zona abitabile | 20 | 18 | 6 | 24.412 | 18% | 71 | 935 |
+| 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.034 | 18% | 71 | 935 |
+| 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.489 | 18% | 71 | 935 |
+| 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.661 | 18% | 71 | 1150 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
+| 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.163 | 18% | 71 | 1150 |
+| 103. Europa e gli oceani sotto il ghiaccio | 20 | 18 | 6 | 26.836 | 18% | 71 | 1150 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -728,6 +734,122 @@ Concetti: scissione binaria; tempo di raddoppio; tasso specifico di crescita; cr
 | 19 | Sintesi: crescere come criterio | Sintesi | Approfondisci | 40 | 1137 | 179 | Saxum Sasa |
 | 20 | Problemi sulla crescita delle popolazioni | Banca di problemi | Applica | 60 | 989 | 616 | Naufragium Riar |
 
+## 97. La zona abitabile
+
+*Un pianeta caldo e quasi senz'aria dentro il bordo interno della zona abitabile della propria stella, dove la colonia misura flussi, albedo e temperature di equilibrio per collocare i limiti della zona attorno a una stella bianca di classe A* Pianeta B-22, area «Pianeti abitabili». Voci: Hildegard Thalberg, astronoma planetaria, che calcola i limiti della zona abitabile e diffida di ogni confine dichiarato senza la sua incertezza; Cosimo Baldracchi, climatologo, che misura albedo ed emissività e ricostruisce il bilancio radiativo del pianeta; Nkechi Obiora, ingegnere delle serre, che tiene le colture sotto un flusso doppio di quello terrestre; Perpetua Vannacci, insegnante, che fa misurare la temperatura di equilibrio di una lastra prima di scrivere la legge di Stefan e Boltzmann.
+
+Concetti: luminosità; flusso stellare; legge dell'inverso del quadrato; albedo; temperatura di equilibrio; legge di Stefan e Boltzmann; effetto serra; emissività; modello a uno strato; zona abitabile; limite interno; limite esterno; serra umida; serra massima; flusso efficace; tipo spettrale; tempo di permanenza in sequenza principale; zona abitabile galattica; acqua liquida; bilancio radiativo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il flusso di una stella e la temperatura di equilibrio | Capitolo di campo | Base | 60 | 1693 | 148 | Statio Vaorari |
+| 02 | L'effetto serra e il modello a uno strato | Capitolo di campo | Applica | 60 | 1783 | 191 | base delle stazioni |
+| 03 | I limiti della zona abitabile | Capitolo di campo | Approfondisci | 60 | 1967 | 232 | base delle stazioni |
+| 04 | La temperatura di equilibrio di una lastra | Esperimento sul campo | Base | 50 | 1091 | 197 | Domus vitreae Seto |
+| 05 | Un anno locale di misure radiometriche | Lettura di dati | Applica | 45 | 1199 | 202 | Statio tempestatum Raten |
+| 06 | L'analogia della stanza e della stufa | Analogia guidata | Base | 40 | 1068 | 201 | Crystalli Nornor |
+| 07 | Errori frequenti sulla zona abitabile | Errore del colono | Base | 40 | 1137 | 216 | Excubitorium Marse |
+| 08 | Dialogo sul bordo interno | Dialogo | Approfondisci | 45 | 1108 | 203 | Observatorium Raca |
+| 09 | Dalla legge di Stefan e Boltzmann alla temperatura di equilibrio | Dimostrazione | Approfondisci | 50 | 1032 | 199 | Arcus Rinter |
+| 10 | Il caso di Venere e la serra fuggitiva | Caso della colonia | Base | 45 | 1237 | 216 | Crater Corler |
+| 11 | Il radiometro a cavità e l'albedometro | Biografia di uno strumento | Applica | 45 | 1036 | 184 | Excubitorium Nepa |
+| 12 | Quanta schermatura serve alle serre | Stima di Fermi | Applica | 40 | 1013 | 200 | Lapis Quafen |
+| 13 | La scoperta delle argille nel cratere | Storia di una scoperta | Approfondisci | 45 | 1152 | 204 | Vena Fenda |
+| 14 | Dal bilancio di un pianeta a quello di un corpo qualunque | Ponte fra discipline | Approfondisci | 45 | 1157 | 210 | Monolithus Rinsil |
+| 15 | Cronaca delle prime misure radiometriche | Cronaca della colonia | Base | 40 | 997 | 217 | Castrum primae expeditionis |
+| 16 | Glossario della zona abitabile | Glossario ragionato | Base | 35 | 1146 | 196 | Terebra Alsa |
+| 17 | Relazione sulla sesta stagione radiometrica | Relazione di campo | Applica | 45 | 1186 | 204 | Bolis Loora |
+| 18 | I limiti del concetto di zona abitabile | Modello e limiti | Approfondisci | 45 | 1089 | 182 | Spelunca Quanor |
+| 19 | Sintesi: che cosa rende un pianeta abitabile | Sintesi | Approfondisci | 40 | 1259 | 190 | Saxum Norton |
+| 20 | Problemi sulla zona abitabile | Banca di problemi | Applica | 60 | 1062 | 558 | Naufragium Ismar |
+
+## 98. Atmosfere, effetto serra e clima
+
+*Un pianeta ghiacciato dentro la zona abitabile della propria stella, dove l'albedo elevato e l'atmosfera rarefatta lo tengono a quarantotto gradi sotto zero, e la colonia misura profondità ottiche, gradienti verticali e retroazioni per capire come un mondo nella posizione giusta sia rimasto congelato* Pianeta B-23, area «Pianeti abitabili». Voci: Eilif Brattvåg, climatologo, che ricostruisce il bilancio radiativo del pianeta e diffida di ogni equilibrio dichiarato unico; Ludovica Sparacino, fisica dell'atmosfera, che misura profondità ottiche e profili verticali con sondaggi ripetuti; Amadou Diagne, ingegnere delle serre, che tiene le colture a venti gradi dentro un involucro esposto a meno quarantotto; Clelia Bonaventura, insegnante, che fa misurare l'attenuazione di una lampada attraverso un gas prima di nominare la legge di Beer e Lambert.
+
+Concetti: pressione atmosferica; composizione atmosferica; profondità ottica; legge di Beer e Lambert; atmosfera grigia; effetto serra; emissività; gradiente termico verticale; gradiente adiabatico; livello di emissione; convezione; retroazione del ghiaccio e dell'albedo; retroazione del vapore acqueo; sensibilità climatica; equilibri multipli; ciclo dei carbonati e dei silicati; albedo; temperatura di equilibrio; legge di Stefan e Boltzmann; zona abitabile; bilancio radiativo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Pressione, composizione e profondità ottica | Capitolo di campo | Base | 60 | 1794 | 189 | Portus Pais |
+| 02 | L'atmosfera grigia e il livello di emissione | Capitolo di campo | Applica | 60 | 2085 | 186 | base delle stazioni |
+| 03 | Retroazioni, sensibilità climatica ed equilibri multipli | Capitolo di campo | Approfondisci | 60 | 1897 | 224 | base delle stazioni |
+| 04 | Misurare una profondità ottica | Esperimento sul campo | Base | 50 | 1258 | 177 | Domus vitreae Cadu |
+| 05 | I dati dei sondaggi atmosferici | Lettura di dati | Applica | 45 | 1199 | 191 | Statio tempestatum Isten |
+| 06 | L'analogia dei penitenti e della coperta | Analogia guidata | Base | 40 | 1111 | 207 | Paenitentes Norqua |
+| 07 | Errori frequenti sull'effetto serra | Errore del colono | Base | 40 | 1098 | 183 | Excubitorium Isto |
+| 08 | Dialogo sui due stati del pianeta | Dialogo | Approfondisci | 45 | 984 | 215 | Observatorium Marse |
+| 09 | Dalla legge di Beer e Lambert alla formula di Eddington | Dimostrazione | Approfondisci | 50 | 1091 | 173 | Monolithus Beza |
+| 10 | Il caso della Terra a palla di neve | Caso della colonia | Base | 45 | 1130 | 198 | Crater Fenqua |
+| 11 | Il radiometro infrarosso a bande | Biografia di uno strumento | Applica | 45 | 1061 | 202 | Excubitorium Tendu |
+| 12 | Quanta energia per sciogliere la calotta | Stima di Fermi | Applica | 40 | 1089 | 207 | Lapis Coral |
+| 13 | La scoperta dei depositi lacustri equatoriali | Storia di una scoperta | Approfondisci | 45 | 1085 | 189 | Vena Alsil |
+| 14 | Dal clima di un pianeta ai bilanci con retroazione | Ponte fra discipline | Approfondisci | 45 | 1135 | 224 | Arenae Nornor |
+| 15 | Cronaca delle prime stagioni di misura | Cronaca della colonia | Base | 40 | 1090 | 226 | Castrum primae expeditionis |
+| 16 | Glossario del clima planetario | Glossario ragionato | Base | 35 | 1131 | 194 | Terebra Velfen |
+| 17 | Relazione sulla sesta stagione climatica | Relazione di campo | Applica | 45 | 1001 | 192 | Bolis Arver |
+| 18 | I limiti dei modelli climatici | Modello e limiti | Approfondisci | 45 | 1080 | 207 | Spelunca Corton |
+| 19 | Sintesi: che cosa determina il clima di un pianeta | Sintesi | Approfondisci | 40 | 1339 | 180 | Saxum Beton |
+| 20 | Problemi sull'effetto serra e sul clima | Banca di problemi | Applica | 60 | 1376 | 695 | Naufragium Rito |
+
+## 99. Abitabilità attorno alle nane rosse
+
+*Un pianeta roccioso senza atmosfera, troppo vicino alla propria stella bianca per ospitare acqua, che il programma usa come osservatorio per studiare le nane rosse del settore, dove la zona abitabile sta a pochi centesimi di unità astronomica e i pianeti ruotano in modo sincrono* Pianeta B-24, area «Pianeti abitabili». Voci: Dagmar Hirschfeld, astronoma stellare, che segue i brillamenti delle nane rosse e diffida di ogni media calcolata su stelle attive; Oluwaseun Adeyemi, fisico delle atmosfere planetarie, che stima le perdite atmosferiche dei pianeti osservati; Vittorino Mazzaferro, ingegnere dell'osservatorio, che tiene i telescopi puntati in assenza di atmosfera e con quindici ore di giorno; Teodolinda Grassini, insegnante, che fa misurare la rotazione sincrona con una sedia girevole prima di scrivere una sola formula sulle maree.
+
+Concetti: nana rossa; tipo spettrale; massa stellare; luminosità; convezione completa; terza legge di Keplero; periodo orbitale; zona abitabile; rotazione sincrona; forze di marea; tempo di sincronizzazione; attività stellare; brillamento; superbrillamento; radiazione ultravioletta; raggi X; fase di presequenza principale; perdita atmosferica; fuga idrodinamica; campo magnetico planetario; tempo di permanenza in sequenza principale; flusso stellare.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le nane rosse e le orbite dei loro pianeti | Capitolo di campo | Base | 60 | 1915 | 178 | Nova Mose |
+| 02 | La rotazione sincrona e le maree | Capitolo di campo | Applica | 60 | 1646 | 198 | base delle stazioni |
+| 03 | Attività stellare, giovinezza e atmosfere | Capitolo di campo | Approfondisci | 60 | 1679 | 217 | base delle stazioni |
+| 04 | La sedia girevole e la rotazione sincrona | Esperimento sul campo | Base | 50 | 1284 | 181 | Domus vitreae Loca |
+| 05 | Il catalogo dei brillamenti | Lettura di dati | Applica | 45 | 1335 | 199 | Statio tempestatum Orael |
+| 06 | L'analogia della stazione radio e del fulmine | Analogia guidata | Base | 40 | 1066 | 201 | Crystalli Ospe |
+| 07 | Errori frequenti sulle nane rosse | Errore del colono | Base | 40 | 1286 | 212 | Excubitorium Elpa |
+| 08 | Dialogo sull'abitabilità delle nane rosse | Dialogo | Approfondisci | 45 | 1055 | 180 | Observatorium Risol |
+| 09 | Dalla terza legge di Keplero ai periodi di pochi giorni | Dimostrazione | Approfondisci | 50 | 1068 | 162 | Arcus Zagi |
+| 10 | Il caso di TRAPPIST-1 | Caso della colonia | Base | 45 | 1149 | 208 | Crater Terton |
+| 11 | Lo spettrografo in transito | Biografia di uno strumento | Applica | 45 | 1254 | 203 | Excubitorium Vaver |
+| 12 | Quanta atmosfera perde un pianeta di nana rossa | Stima di Fermi | Applica | 40 | 1045 | 187 | Lapis Corton |
+| 13 | La scoperta delle due atmosfere | Storia di una scoperta | Approfondisci | 45 | 1056 | 202 | Vena Velfen |
+| 14 | Dalle nane rosse alle popolazioni stellari | Ponte fra discipline | Approfondisci | 45 | 1018 | 211 | Monolithus Zasil |
+| 15 | Cronaca del primo censimento | Cronaca della colonia | Base | 40 | 951 | 203 | Castrum primae expeditionis |
+| 16 | Glossario delle nane rosse | Glossario ragionato | Base | 35 | 1092 | 188 | Terebra Peler |
+| 17 | Relazione sulla sesta stagione di osservazione | Relazione di campo | Applica | 45 | 1047 | 202 | Bolis Lidu |
+| 18 | I limiti dei modelli di abitabilità | Modello e limiti | Approfondisci | 45 | 1230 | 192 | Spelunca Cornor |
+| 19 | Sintesi: la questione delle nane rosse | Sintesi | Approfondisci | 40 | 1255 | 198 | Saxum Alsil |
+| 20 | Problemi sulle nane rosse e sui loro pianeti | Banca di problemi | Applica | 60 | 1058 | 666 | Naufragium Arva |
+
+## 100. Biosfera, albedo e Daisyworld
+
+*Un pianeta abitabile con atmosfera densa e temperatura media di dieci gradi, dove la colonia studia come una biosfera modifichi l'albedo del proprio pianeta e se quella modifica possa stabilizzarne il clima* Pianeta B-25, area «Pianeti abitabili». Voci: Ingeborg Sandvik, climatologa, che misura l'albedo del pianeta da sei stagioni e tratta ogni regolazione come un'ipotesi da verificare; Chidi Nwachukwu, ecologo, che segue la copertura vegetale e il suo effetto sul bilancio radiativo; Fulvio Garlaschelli, tecnico degli strumenti, che costruisce e calibra gli albedometri; Romilda Sferrazza, insegnante, che fa costruire alle classi un modello a due specie prima di discutere di Gaia.
+
+Concetti: albedo; bilancio radiativo; temperatura di equilibrio; effetto serra; retroazione negativa; retroazione positiva; punto di equilibrio; stabilità; modello Daisyworld; ipotesi Gaia; regolazione omeostatica; selezione naturale; unità di selezione; coevoluzione fra vita e ambiente; copertura vegetale; retroazione fra ghiaccio e albedo; cicli biogeochimici; ciclo del carbonio; alterazione delle rocce silicatiche; termostato geologico; produttività primaria; capacità portante; parametro di controllo; traiettoria del sistema; argomento teleologico.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Albedo e bilancio radiativo | Capitolo di campo | Base | 90 | 1715 | 149 | Appulsus Toca |
+| 02 | Il modello a due coperture | Capitolo di campo | Applica | 90 | 1675 | 143 | base delle stazioni |
+| 03 | L'ipotesi Gaia e le sue critiche | Capitolo di campo | Approfondisci | 90 | 1617 | 192 | base delle stazioni |
+| 04 | Misurare l'albedo di una superficie | Esperimento sul campo | Base | 50 | 1277 | 185 | Domus vitreae Elora |
+| 05 | Le serie di copertura e temperatura | Lettura di dati | Applica | 60 | 1300 | 190 | Statio tempestatum Verra |
+| 06 | Il termostato e la stufa | Analogia guidata | Base | 40 | 1171 | 219 | Scaturigo Daza |
+| 07 | Un errore sul significato della regolazione | Errore del colono | Base | 45 | 1241 | 209 | Excubitorium Tenora |
+| 08 | La riunione sulla regolazione | Dialogo | Approfondisci | 55 | 1099 | 201 | Castrum primae expeditionis |
+| 09 | Perché il punto di equilibrio è stabile | Dimostrazione | Approfondisci | 55 | 1245 | 186 | Arcus Pefen |
+| 10 | Le retroazioni della Terra | Caso della colonia | Base | 50 | 1333 | 218 | Crustae Quaton |
+| 11 | Le immagini in tre bande | Biografia di uno strumento | Applica | 55 | 1165 | 158 | Bolis Tenten |
+| 12 | Quanto una copertura cambia il clima | Stima di Fermi | Applica | 50 | 1047 | 194 | Vena Givel |
+| 13 | La terrazza calda e la copertura pallida | Storia di una scoperta | Approfondisci | 55 | 1088 | 218 | Scalae Tongi |
+| 14 | Dall'albedo ai cicli biogeochimici | Ponte fra discipline | Approfondisci | 50 | 1028 | 188 | Obelisci Tonos |
+| 15 | La prima campagna di misura dell'albedo | Cronaca della colonia | Base | 45 | 1123 | 205 | Pharus Riten |
+| 16 | Glossario della regolazione | Glossario ragionato | Base | 40 | 1130 | 219 | Cippus Gipe |
+| 17 | La relazione della sesta stagione | Relazione di campo | Applica | 50 | 1170 | 191 | Fodina Padu |
+| 18 | I limiti del modello a due coperture | Modello e limiti | Approfondisci | 55 | 1087 | 203 | Spelunca Zaza |
+| 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1076 | 215 | Silva lapidea Ulvel |
+| 20 | Problemi sul bilancio e sulla regolazione | Banca di problemi | Applica | 70 | 1074 | 734 | Naufragium Mone |
+
 ## 101. Marte: acqua e abitabilità passata
 
 *Su un pianeta senz'aria, dove l'acqua liquida non può esistere alla superficie, una foresta pietrificata dice che un tempo c'erano acqua, aria e vita; Marte è il termine di confronto.* Pianeta B-26, area «Mondi del sistema solare». Voci: Ilaria Fenwick, astrobiologa della colonia, che distingue con ostinazione un ambiente abitabile da un ambiente abitato; Jonas Leino, geologo planetario, che legge le rocce come pagine e conta i crateri; Mara Okafor, ingegnera dell'acqua di Nova Ridu, per la quale ogni litro ha un costo in energia; Tilde e Bruno, l'equipaggio che ha trivellato il primo pozzo di ghiaccio.
@@ -754,6 +876,64 @@ Concetti: diagramma di fase dell'acqua; punto triplo; pressione di vapore ed ebo
 | 16 | Sintesi di acqua e abitabilità | Sintesi | Base | 20 | 817 | 60 | base delle stazioni |
 | 17 | Le rocce come pagine di un libro | Analogia guidata | Base | 25 | 1053 | 162 | Monolithus Rinsa |
 | 18 | Banca di problemi su acqua e abitabilità | Banca di problemi | Applica | 70 | 873 | 814 | base delle stazioni |
+
+## 102. Cercare la vita su Marte
+
+*Un pianeta roccioso grande, freddo e senz'aria, al bordo esterno della zona abitabile della propria stella, dove la colonia studia come si cerca la vita su un altro pianeta e perché nessun risultato ottenuto su Marte conta come prova* Pianeta B-27, area «Mondi del sistema solare». Voci: Gunnhild Storhaug, astrobiologa, che distingue un segnale compatibile con la vita da una prova e non concede nulla al secondo termine; Chukwuemeka Nwadike, chimico del suolo, che studia perclorati e ossidanti e la loro capacità di imitare un metabolismo; Beniamino Marrone, tecnico degli strumenti, che tiene in funzione spettrometri e trivelle a meno settanta gradi; Palmira Sanfilippo, insegnante, che fa riprodurre alle classi la logica del rilascio marcato con lievito e bicarbonato.
+
+Concetti: biofirma; biofirma potenziale; falso positivo; falso negativo; contaminazione; esperimento di controllo; rilascio marcato; scambio gassoso; rilascio pirolitico; gascromatografia e spettrometria di massa; perclorati; ossidanti del suolo; meteorite marziano; età di esposizione; dose assorbita; dose decimale; molecole organiche; cherogene; frazionamento isotopico del carbonio; metano; tempo di vita di un gas; serpentinizzazione; ossidoriduzione nei sedimenti; scala di confidenza; protezione planetaria.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa cercare | Capitolo di campo | Base | 90 | 1800 | 210 | Nova Raello |
+| 02 | Gli esperimenti biologici dei Viking | Capitolo di campo | Applica | 90 | 1728 | 234 | base delle stazioni |
+| 03 | Perclorati, ossidanti e radiazione | Capitolo di campo | Approfondisci | 90 | 1863 | 201 | base delle stazioni |
+| 04 | Un esperimento Viking con lievito e bicarbonato | Esperimento sul campo | Base | 50 | 1317 | 205 | Domus vitreae Vael |
+| 05 | Le misure di metano | Lettura di dati | Applica | 60 | 1441 | 144 | Statio tempestatum Isra |
+| 06 | L'indizio e la prova | Analogia guidata | Base | 40 | 1296 | 224 | Cippus Fenza |
+| 07 | Errori frequenti sulle biofirme | Errore del colono | Base | 45 | 1270 | 209 | Excubitorium Rane |
+| 08 | La riunione sulla scala di confidenza | Dialogo | Approfondisci | 55 | 1352 | 223 | Observatorium Marar |
+| 09 | Il decadimento del metano | Dimostrazione | Approfondisci | 55 | 1317 | 183 | Arcus Rinnor |
+| 10 | Il caso del meteorite ALH84001 | Caso della colonia | Base | 50 | 1401 | 233 | Crystalli Fenter |
+| 11 | Gli strumenti che non scaldano il campione | Biografia di uno strumento | Applica | 55 | 1302 | 202 | Bolis Aris |
+| 12 | Stimare la conservazione delle molecole | Stima di Fermi | Applica | 50 | 1227 | 234 | Spelunca Fengi |
+| 13 | Le macchie di Cheyava Falls | Storia di una scoperta | Approfondisci | 55 | 1344 | 226 | Saxum Begi |
+| 14 | Dalla superficie di Marte agli oceani sotto il ghiaccio | Ponte fra discipline | Approfondisci | 50 | 1203 | 231 | Vena Beter |
+| 15 | Cinquant'anni di ricerca | Cronaca della colonia | Base | 45 | 1214 | 229 | Pharus Neva |
+| 16 | Glossario della ricerca della vita | Glossario ragionato | Base | 40 | 1141 | 183 | Terebra Sabe |
+| 17 | La relazione sui campioni di Jezero | Relazione di campo | Applica | 50 | 1157 | 211 | Fodina Limo |
+| 18 | Che cosa un rover non può fare | Modello e limiti | Approfondisci | 55 | 1167 | 198 | Crater Dape |
+| 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1343 | 272 | Monolithus Peda |
+| 20 | Problemi sulla ricerca della vita | Banca di problemi | Applica | 70 | 1280 | 782 | Naufragium Oralo |
+
+## 103. Europa e gli oceani sotto il ghiaccio
+
+*Un pianeta ghiacciato con atmosfera sottile di anidride carbonica, coperto da calotte spesse chilometri sotto cui si raccoglie acqua salata, dove la colonia misura ciò che su Europa si può soltanto dedurre* Pianeta B-28, area «Mondi del sistema solare». Voci: Åshild Bergflaug, glaciologa, che misura spessori e flussi di calore e diffida di ogni modello di crosta tarato su un solo cratere; Oladapo Ekundayo, geochimico, che studia le salamoie e la loro chimica di ossidoriduzione; Ermenegildo Pastorino, tecnico delle perforazioni, che porta le sonde fino al contatto con l'acqua; Clotilde Zampieri, insegnante, che fa misurare il galleggiamento del ghiaccio prima di parlare di croste planetarie.
+
+Concetti: mondo oceanico; satelliti galileiani; risonanza orbitale; riscaldamento mareale; eccentricità orbitale; momento d'inerzia normalizzato; campo magnetico indotto; conducibilità elettrica dell'acqua salata; crosta di ghiaccio; conduzione del calore; convezione nel ghiaccio; flusso di calore; pressione idrostatica; ghiaccio ad alta pressione; densità del ghiaccio; salamoia; radiolisi; ossidanti; serpentinizzazione; donatore e accettore di elettroni; pennacchio; protezione planetaria; ambiente abitabile.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | I mondi oceanici | Capitolo di campo | Base | 90 | 1689 | 225 | Vicus Verli |
+| 02 | Le tre prove dell'oceano | Capitolo di campo | Applica | 90 | 1760 | 240 | base delle stazioni |
+| 03 | Maree, crosta e flusso di calore | Capitolo di campo | Approfondisci | 90 | 1802 | 211 | base delle stazioni |
+| 04 | Ghiaccio, sale e galleggiamento | Esperimento sul campo | Base | 50 | 1145 | 204 | Domus vitreae Mosol |
+| 05 | Le serie di spessori e flussi | Lettura di dati | Applica | 60 | 1267 | 184 | Statio tempestatum Loli |
+| 06 | La pallina schiacciata | Analogia guidata | Base | 40 | 1213 | 206 | Paenitentes Terton |
+| 07 | Errori frequenti sui mondi oceanici | Errore del colono | Base | 45 | 1407 | 225 | Excubitorium Marmo |
+| 08 | La riunione sull'abitabilità dell'oceano | Dialogo | Approfondisci | 55 | 1494 | 240 | Observatorium Cato |
+| 09 | La pressione nell'oceano | Dimostrazione | Approfondisci | 55 | 1238 | 172 | Scopuli Zaton |
+| 10 | Il caso di Europa | Caso della colonia | Base | 50 | 1284 | 237 | Crater Corvel |
+| 11 | Il radar che sonda il ghiaccio | Biografia di uno strumento | Applica | 55 | 1459 | 204 | Bolis Toar |
+| 12 | Stimare lo spessore di equilibrio | Stima di Fermi | Applica | 50 | 1448 | 178 | Spelunca Tersil |
+| 13 | Il sale e l'anidride carbonica di Tara Regio | Storia di una scoperta | Approfondisci | 55 | 1281 | 219 | Crystalli Zada |
+| 14 | Dai mondi coperti ai mondi che si aprono | Ponte fra discipline | Approfondisci | 50 | 1192 | 230 | Vena Corcor |
+| 15 | Dalle Voyager a Europa Clipper | Cronaca della colonia | Base | 45 | 1146 | 178 | Pharus Semar |
+| 16 | Glossario dei mondi oceanici | Glossario ragionato | Base | 40 | 1246 | 238 | Terebra Norqua |
+| 17 | La relazione della quinta stagione | Relazione di campo | Applica | 50 | 1089 | 216 | Fodina Rito |
+| 18 | Che cosa le missioni non potranno fare | Modello e limiti | Approfondisci | 55 | 1077 | 203 | Saxum Norton |
+| 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1215 | 252 | Monolithus Corcor |
+| 20 | Problemi su ghiaccio, maree e pressione | Banca di problemi | Applica | 70 | 1384 | 755 | Naufragium Marmo |
 
 ## 51. Materia, proprietà e densità
 
