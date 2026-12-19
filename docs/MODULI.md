@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 116 pianeti hanno i loro moduli: 2185 moduli di 24 tipi, 2.605.102 parole, di cui 383.268 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 117 pianeti hanno i loro moduli: 2205 moduli di 24 tipi, 2.632.265 parole, di cui 388.102 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -32,6 +32,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.489 | 18% | 71 | 935 |
 | 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.661 | 18% | 71 | 1150 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
+| 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.163 | 18% | 71 | 1150 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -874,6 +875,35 @@ Concetti: diagramma di fase dell'acqua; punto triplo; pressione di vapore ed ebo
 | 16 | Sintesi di acqua e abitabilità | Sintesi | Base | 20 | 817 | 60 | base delle stazioni |
 | 17 | Le rocce come pagine di un libro | Analogia guidata | Base | 25 | 1053 | 162 | Monolithus Rinsa |
 | 18 | Banca di problemi su acqua e abitabilità | Banca di problemi | Applica | 70 | 873 | 814 | base delle stazioni |
+
+## 102. Cercare la vita su Marte
+
+*Un pianeta roccioso grande, freddo e senz'aria, al bordo esterno della zona abitabile della propria stella, dove la colonia studia come si cerca la vita su un altro pianeta e perché nessun risultato ottenuto su Marte conta come prova* Pianeta B-27, area «Mondi del sistema solare». Voci: Gunnhild Storhaug, astrobiologa, che distingue un segnale compatibile con la vita da una prova e non concede nulla al secondo termine; Chukwuemeka Nwadike, chimico del suolo, che studia perclorati e ossidanti e la loro capacità di imitare un metabolismo; Beniamino Marrone, tecnico degli strumenti, che tiene in funzione spettrometri e trivelle a meno settanta gradi; Palmira Sanfilippo, insegnante, che fa riprodurre alle classi la logica del rilascio marcato con lievito e bicarbonato.
+
+Concetti: biofirma; biofirma potenziale; falso positivo; falso negativo; contaminazione; esperimento di controllo; rilascio marcato; scambio gassoso; rilascio pirolitico; gascromatografia e spettrometria di massa; perclorati; ossidanti del suolo; meteorite marziano; età di esposizione; dose assorbita; dose decimale; molecole organiche; cherogene; frazionamento isotopico del carbonio; metano; tempo di vita di un gas; serpentinizzazione; ossidoriduzione nei sedimenti; scala di confidenza; protezione planetaria.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa cercare | Capitolo di campo | Base | 90 | 1800 | 210 | Nova Raello |
+| 02 | Gli esperimenti biologici dei Viking | Capitolo di campo | Applica | 90 | 1728 | 234 | base delle stazioni |
+| 03 | Perclorati, ossidanti e radiazione | Capitolo di campo | Approfondisci | 90 | 1863 | 201 | base delle stazioni |
+| 04 | Un esperimento Viking con lievito e bicarbonato | Esperimento sul campo | Base | 50 | 1317 | 205 | Domus vitreae Vael |
+| 05 | Le misure di metano | Lettura di dati | Applica | 60 | 1441 | 144 | Statio tempestatum Isra |
+| 06 | L'indizio e la prova | Analogia guidata | Base | 40 | 1296 | 224 | Cippus Fenza |
+| 07 | Errori frequenti sulle biofirme | Errore del colono | Base | 45 | 1270 | 209 | Excubitorium Rane |
+| 08 | La riunione sulla scala di confidenza | Dialogo | Approfondisci | 55 | 1352 | 223 | Observatorium Marar |
+| 09 | Il decadimento del metano | Dimostrazione | Approfondisci | 55 | 1317 | 183 | Arcus Rinnor |
+| 10 | Il caso del meteorite ALH84001 | Caso della colonia | Base | 50 | 1401 | 233 | Crystalli Fenter |
+| 11 | Gli strumenti che non scaldano il campione | Biografia di uno strumento | Applica | 55 | 1302 | 202 | Bolis Aris |
+| 12 | Stimare la conservazione delle molecole | Stima di Fermi | Applica | 50 | 1227 | 234 | Spelunca Fengi |
+| 13 | Le macchie di Cheyava Falls | Storia di una scoperta | Approfondisci | 55 | 1344 | 226 | Saxum Begi |
+| 14 | Dalla superficie di Marte agli oceani sotto il ghiaccio | Ponte fra discipline | Approfondisci | 50 | 1203 | 231 | Vena Beter |
+| 15 | Cinquant'anni di ricerca | Cronaca della colonia | Base | 45 | 1214 | 229 | Pharus Neva |
+| 16 | Glossario della ricerca della vita | Glossario ragionato | Base | 40 | 1141 | 183 | Terebra Sabe |
+| 17 | La relazione sui campioni di Jezero | Relazione di campo | Applica | 50 | 1157 | 211 | Fodina Limo |
+| 18 | Che cosa un rover non può fare | Modello e limiti | Approfondisci | 55 | 1167 | 198 | Crater Dape |
+| 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1343 | 272 | Monolithus Peda |
+| 20 | Problemi sulla ricerca della vita | Banca di problemi | Applica | 70 | 1280 | 782 | Naufragium Oralo |
 
 ## 51. Materia, proprietà e densità
 

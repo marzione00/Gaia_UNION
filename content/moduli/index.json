@@ -18301,6 +18301,708 @@
     }
    ]
   },
+  "biology-27": {
+   "indice": 101,
+   "titolo": "Cercare la vita su Marte",
+   "area": "Mondi del sistema solare",
+   "pianeta": "B-27",
+   "colonia": "Nova Raello",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta roccioso grande, freddo e senz'aria, al bordo esterno della zona abitabile della propria stella, dove la colonia studia come si cerca la vita su un altro pianeta e perché nessun risultato ottenuto su Marte conta come prova",
+    "filo": [
+     "B-27 ha raggio 7843 chilometri e massa 1,8646 volte quella terrestre, da cui una gravità di 12,07 metri al secondo quadrato, pari a 1,231 volte quella terrestre. Orbita a 1,447 unità astronomiche da G8V, una stella gialla con temperatura efficace di 5480 kelvin e luminosità 0,6761 volte quella solare. L'anno dura 655,8 giorni terrestri e il giorno 23,72 ore.",
+     "Il pianeta riceve il 32,3 per cento del flusso terrestre e si trova appena oltre il bordo esterno conservativo della zona abitabile di G8V, che va da 0,7815 a 1,3781 unità astronomiche, e appena dentro il bordo esterno ottimistico, a 1,4536. È privo di atmosfera, l'albedo vale il 8,45 per cento e la temperatura di equilibrio coincide con quella media, −67,93 gradi.",
+     "Quella temperatura è la ragione della colonia. B-27 è freddo quanto Marte, senza averne l'atmosfera né la storia d'acqua, quindi offre al programma una superficie di confronto: una roccia esposta alla radiazione da miliardi di anni, in cui cercare molecole organiche portate dai meteoriti significa cercare il fondo da cui, su Marte, un segnale biologico dovrebbe emergere.",
+     "Il programma che vi lavora si occupa di tre questioni. La prima è il metodo: quali segnali possano indicare una vita passata, quali processi senza vita li imitino e quali controlli separino le due cose. La seconda è la storia della ricerca su Marte, dagli esperimenti biologici dei Viking del 1976 alle macchie di Cheyava Falls analizzate nel 2025. La terza è la conservazione delle molecole organiche sotto la radiazione, che si misura qui sul posto perché le condizioni locali sono più severe di quelle marziane.",
+     "Il confronto locale serve da controllo in senso stretto. Su B-27 non c'è mai stata acqua liquida in superficie e non c'è atmosfera, quindi qualunque molecola organica vi si trovi ha un'origine abiotica certa, fra cadute meteoritiche, sintesi su superfici minerali e chimica del carbonio in presenza di ghiaccio. Il programma le cataloga per sapere quale abbondanza e quale distribuzione di lunghezze di catena ci si debba attendere in assenza di vita.",
+     "Gunnhild Storhaug ha aperto il registro delle tracce, il quaderno in cui si annotano segnali, controlli e spiegazioni alternative, con una nota che il programma ripete: la forza di una conclusione dipende dall'indizio più debole che la sostiene."
+    ]
+   },
+   "parole": 27163,
+   "autovalutazione": 4834,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-27/01-che-cosa-cercare.md",
+     "titolo": "Che cosa cercare",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 90,
+     "parole": 1800,
+     "autovalutazione": 210,
+     "esercizi": 3,
+     "sezioni": [
+      "famiglie",
+      "errori",
+      "contaminazione",
+      "ipotesi",
+      "scala",
+      "qui",
+      "fondo",
+      "domande",
+      "soglie",
+      "compatibile",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Raello"
+     },
+     "concetti": [
+      "biofirma",
+      "biofirma potenziale",
+      "falso positivo",
+      "falso negativo",
+      "contaminazione"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-27/02-esperimenti-viking.md",
+     "titolo": "Gli esperimenti biologici dei Viking",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1728,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "lander",
+      "scambio",
+      "marcato",
+      "pirolitico",
+      "gcms",
+      "insegnato",
+      "siti",
+      "numeri",
+      "progetto",
+      "numeri-gcms",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "rilascio marcato",
+      "scambio gassoso",
+      "rilascio pirolitico",
+      "gascromatografia e spettrometria di massa",
+      "esperimento di controllo",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-27/03-perclorati-e-radiazione.md",
+     "titolo": "Perclorati, ossidanti e radiazione",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1863,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "scoperta",
+      "riscaldamento",
+      "ossidanti",
+      "radiazione",
+      "distruzione",
+      "dove",
+      "forni",
+      "profondita",
+      "resta",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "perclorati",
+      "ossidanti del suolo",
+      "dose assorbita",
+      "dose decimale",
+      "molecole organiche",
+      "falso negativo"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-27/04-esperimento-lievito.md",
+     "titolo": "Un esperimento Viking con lievito e bicarbonato",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1317,
+     "autovalutazione": 205,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "confronto",
+      "mostra",
+      "misure",
+      "volume",
+      "varianti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Domus vitreae Vael"
+     },
+     "concetti": [
+      "esperimento di controllo",
+      "rilascio marcato",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-27/05-dati-metano.md",
+     "titolo": "Le misure di metano",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1441,
+     "autovalutazione": 144,
+     "esercizi": 3,
+     "sezioni": [
+      "misure",
+      "terra",
+      "contraddizione",
+      "vita",
+      "sorgenti",
+      "stagionale",
+      "unita",
+      "come",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Statio tempestatum Isra"
+     },
+     "concetti": [
+      "metano",
+      "tempo di vita di un gas",
+      "serpentinizzazione",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-27/06-analogia-indizi.md",
+     "titolo": "L'indizio e la prova",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1296,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "analogia",
+      "aiuta",
+      "inganna",
+      "migliore",
+      "classificazione",
+      "valore",
+      "domande",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 37,
+      "name": "Cippus Fenza"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "falso positivo",
+      "esperimento di controllo"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-27/07-errore-biofirme.md",
+     "titolo": "Errori frequenti sulle biofirme",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1270,
+     "autovalutazione": 209,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "quinto",
+      "linguaggio",
+      "evita",
+      "verifica",
+      "trasferimento",
+      "riformulazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Rane"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "falso positivo",
+      "falso negativo",
+      "contaminazione"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-27/08-dialogo-confidenza.md",
+     "titolo": "La riunione sulla scala di confidenza",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1352,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "nodo",
+      "tecnico",
+      "conclusione",
+      "merito",
+      "escluso",
+      "grandezze",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Observatorium Marar"
+     },
+     "concetti": [
+      "scala di confidenza",
+      "biofirma potenziale",
+      "falso positivo",
+      "contaminazione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-27/09-dimostrazione-decadimento.md",
+     "titolo": "Il decadimento del metano",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1317,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "previsione",
+      "confronto",
+      "limiti",
+      "sorgente",
+      "intermittente",
+      "controllo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arcus Rinnor"
+     },
+     "concetti": [
+      "metano",
+      "tempo di vita di un gas",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-27/10-caso-alh84001.md",
+     "titolo": "Il caso del meteorite ALH84001",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1401,
+     "autovalutazione": 233,
+     "esercizi": 3,
+     "sezioni": [
+      "meteoriti",
+      "indizi",
+      "metodo",
+      "trasporto",
+      "cronologia",
+      "carbonati",
+      "date",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crystalli Fenter"
+     },
+     "concetti": [
+      "meteorite marziano",
+      "età di esposizione",
+      "biofirma potenziale",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-27/11-strumenti-perseverance.md",
+     "titolo": "Gli strumenti che non scaldano il campione",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1302,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "sherloc",
+      "pixl",
+      "controlli",
+      "confronto",
+      "prove",
+      "limiti",
+      "soglie",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Bolis Aris"
+     },
+     "concetti": [
+      "molecole organiche",
+      "biofirma potenziale",
+      "contaminazione",
+      "esperimento di controllo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-27/12-stima-dose.md",
+     "titolo": "Stimare la conservazione delle molecole",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1227,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "marte",
+      "cumberland",
+      "locali",
+      "latitudine",
+      "confronto",
+      "tempeste",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 34,
+      "name": "Spelunca Fengi"
+     },
+     "concetti": [
+      "dose assorbita",
+      "dose decimale",
+      "molecole organiche",
+      "età di esposizione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-27/13-scoperta-cheyava.md",
+     "titolo": "Le macchie di Cheyava Falls",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1344,
+     "autovalutazione": 226,
+     "esercizi": 3,
+     "sezioni": [
+      "ritrovamento",
+      "chimica",
+      "potenziale",
+      "indipendenza",
+      "migliore",
+      "contesto",
+      "tessitura",
+      "salire",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Begi"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "ossidoriduzione nei sedimenti",
+      "molecole organiche",
+      "scala di confidenza"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-27/14-ponte-oceani.md",
+     "titolo": "Dalla superficie di Marte agli oceani sotto il ghiaccio",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1203,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "metodo",
+      "valido",
+      "ruolo",
+      "bersagli",
+      "controlli",
+      "imparato",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Vena Beter"
+     },
+     "concetti": [
+      "dose assorbita",
+      "molecole organiche",
+      "biofirma potenziale",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-27/15-cronaca-cinquant-anni.md",
+     "titolo": "Cinquant'anni di ricerca",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1214,
+     "autovalutazione": 229,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "fasi",
+      "ritirati",
+      "rimasti",
+      "missioni",
+      "metodo",
+      "svolte",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Pharus Neva"
+     },
+     "concetti": [
+      "rilascio marcato",
+      "perclorati",
+      "molecole organiche",
+      "metano",
+      "biofirma potenziale"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-27/16-glossario-ricerca.md",
+     "titolo": "Glossario della ricerca della vita",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1141,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "relazioni",
+      "confusioni",
+      "unita",
+      "missioni",
+      "persone",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 3,
+      "name": "Terebra Sabe"
+     },
+     "concetti": [
+      "biofirma",
+      "biofirma potenziale",
+      "falso positivo",
+      "falso negativo",
+      "dose decimale",
+      "tempo di vita di un gas",
+      "scala di confidenza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-27/17-relazione-campioni.md",
+     "titolo": "La relazione sui campioni di Jezero",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1157,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "tubi",
+      "sapphire",
+      "ritorno",
+      "raccomandazioni",
+      "risorse",
+      "fondo",
+      "documentazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Fodina Limo"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "contaminazione",
+      "scala di confidenza",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-27/18-limiti-rover.md",
+     "titolo": "Che cosa un rover non può fare",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1167,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "fisici",
+      "metodo",
+      "meglio",
+      "dopo",
+      "massa",
+      "aggiungere",
+      "comunque",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crater Dape"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "contaminazione",
+      "scala di confidenza",
+      "molecole organiche"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-27/19-sintesi-ricerca.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1343,
+     "autovalutazione": 272,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "stabiliti",
+      "lezioni",
+      "concludere",
+      "aperte",
+      "lascia",
+      "stagioni",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolithus Peda"
+     },
+     "concetti": [
+      "biofirma potenziale",
+      "falso positivo",
+      "falso negativo",
+      "perclorati",
+      "metano",
+      "scala di confidenza"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-27/20-problemi-ricerca.md",
+     "titolo": "Problemi sulla ricerca della vita",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1280,
+     "autovalutazione": 782,
+     "esercizi": 14,
+     "sezioni": [
+      "costanti",
+      "metodo",
+      "errori",
+      "relazioni",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Naufragium Oralo"
+     },
+     "concetti": [
+      "dose assorbita",
+      "dose decimale",
+      "tempo di vita di un gas",
+      "biofirma potenziale",
+      "scala di confidenza",
+      "molecole organiche"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",
