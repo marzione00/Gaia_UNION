@@ -1,0 +1,1013 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-a",
+ "planet": 12,
+ "discipline": "Matematica",
+ "title": "Dagli zeri alla struttura di un polinomio · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "ma-zeri",
+   "topic": "zeri di un polinomio",
+   "concepts": [
+    "zeri di un polinomio",
+    "fattorizzazione e zeri"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "p",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "r",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(q-r)",
+    "abs(p-r)",
+    "abs(p+q+r)",
+    "abs(p*q*r)",
+    "abs(p+q+r-p*q*r)"
+   ],
+   "answer": "p+q+r",
+   "check": "risposta-(p+q+r)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale la somma degli zeri di \\((x-({{p}}))(x-({{q}}))(x-({{r}}))\\)?",
+   "explanation": "Gli zeri sono \\({{p}}\\), \\({{q}}\\) e \\({{r}}\\), quindi la loro somma vale \\({{risposta}}\\), cioè l'opposto del coefficiente di \\(x^2\\) nello sviluppo.",
+   "distractors": [
+    {
+     "value": "p*q*r",
+     "why": "È il prodotto degli zeri invece della somma."
+    },
+    {
+     "value": "0-(p+q+r)",
+     "why": "È il coefficiente di \\(x^2\\), cioè l'opposto della somma."
+    },
+    {
+     "value": "abs(p)+abs(q)+abs(r)",
+     "why": "Gli zeri sono stati sommati in valore assoluto, trascurandone il segno."
+    },
+    {
+     "value": "p+q",
+     "why": "Uno dei tre zeri è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "ma-resto",
+   "topic": "teorema del resto",
+   "concepts": [
+    "teorema del resto",
+    "regola di Ruffini"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "a",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "k",
+     "from": -6,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(a*a-1)",
+    "abs(b*b-1)",
+    "abs(k*k*k+a*k*k+b*k+c)",
+    "abs(k*k*k+a*k*k+b*k+c-c)",
+    "abs(c)"
+   ],
+   "answer": "k*k*k+a*k*k+b*k+c",
+   "check": "risposta-(k*k*k+a*k*k+b*k+c)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il resto della divisione di \\(x^3{{sign(a)}}x^2{{sign(b)}}x{{sign(c)}}\\) per \\(x-({{k}})\\)?",
+   "explanation": "Il teorema del resto valuta il polinomio nel punto che annulla il divisore: \\(P({{k}})={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "0-(k*k*k+a*k*k+b*k+c)",
+     "why": "Il segno del valore risulta invertito."
+    },
+    {
+     "value": "c",
+     "why": "È il termine noto, cioè il valore in zero invece che in \\({{k}}\\)."
+    },
+    {
+     "value": "1+a+b+c",
+     "why": "Il polinomio è stato valutato in uno invece che in \\({{k}}\\)."
+    },
+    {
+     "value": "0",
+     "why": "Il resto è stato dato per nullo, mentre il divisore non è un fattore."
+    }
+   ]
+  },
+  {
+   "id": "ma-ruffini",
+   "topic": "regola di Ruffini",
+   "concepts": [
+    "regola di Ruffini",
+    "fattorizzazione e zeri"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "k",
+     "from": -7,
+     "to": 7
+    },
+    {
+     "name": "u",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "v",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(u*u-1)",
+    "abs(v*v-1)",
+    "abs(u-k)",
+    "abs(u+k)",
+    "abs(k*k+u*k+v)"
+   ],
+   "answer": "u+k",
+   "check": "risposta-(u+k)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Dividendo \\(x^3{{sign(u)}}x^2{{sign(v)}}x\\) per \\(x-({{k}})\\) con la regola di Ruffini, qual è il secondo coefficiente del quoziente?",
+   "explanation": "La regola abbassa il primo coefficiente, \\(1\\), e lo moltiplica per \\({{k}}\\) prima di sommarlo al secondo: \\({{u}}{{sign(k)}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "u",
+     "why": "Il passaggio della moltiplicazione per \\({{k}}\\) è stato saltato."
+    },
+    {
+     "value": "u-k",
+     "why": "Il prodotto è stato sottratto invece che sommato."
+    },
+    {
+     "value": "u*k",
+     "why": "Il prodotto è rimasto senza la somma con il coefficiente."
+    },
+    {
+     "value": "k",
+     "why": "È il solo prodotto del primo coefficiente per \\({{k}}\\)."
+    }
+   ]
+  },
+  {
+   "id": "ma-molteplicita",
+   "topic": "molteplicità di uno zero",
+   "concepts": [
+    "molteplicità di uno zero",
+    "cambiamento di segno e parità della molteplicità"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "a",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "b",
+     "from": -8,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(m-n)",
+    "abs(m+n-m*n)",
+    "abs(a)",
+    "abs(b)"
+   ],
+   "answer": "m+n",
+   "check": "risposta-(m+n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il grado di \\((x-({{a}}))^{{{m}}}(x-({{b}}))^{{{n}}}\\)?",
+   "explanation": "Il grado è la somma delle molteplicità: \\({{m}}+{{n}}={{risposta}}\\), e gli zeri distinti restano due.",
+   "distractors": [
+    {
+     "value": "m*n",
+     "why": "Le molteplicità sono state moltiplicate invece che sommate."
+    },
+    {
+     "value": "2",
+     "why": "È il numero di zeri distinti invece del grado."
+    },
+    {
+     "value": "max(m,n)",
+     "why": "È la molteplicità maggiore invece della loro somma."
+    },
+    {
+     "value": "m+n+2",
+     "why": "Gli zeri distinti sono stati sommati al grado."
+    }
+   ]
+  },
+  {
+   "id": "ma-parita-segno",
+   "topic": "cambiamento di segno e parità della molteplicità",
+   "concepts": [
+    "cambiamento di segno e parità della molteplicità",
+    "tabella dei segni"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "m",
+     "values": [
+      2,
+      4,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(m)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Che cosa accade al segno di \\((x-({{a}}))^{{{m}}}\\) attraversando \\(x={{a}}\\)?",
+   "explanation": "La molteplicità \\({{m}}\\) è pari, quindi la potenza resta positiva o nulla e il segno si conserva, con il grafico che tocca l'asse senza attraversarlo.",
+   "choices": [
+    {
+     "text": "resta positivo, con un contatto senza attraversamento",
+     "correct": true
+    },
+    {
+     "text": "cambia segno",
+     "why": "Il cambio di segno chiede molteplicità dispari, mentre qui l'esponente vale \\({{m}}\\)."
+    },
+    {
+     "text": "resta negativo",
+     "why": "Una potenza di esponente pari assume valori positivi o nulli."
+    },
+    {
+     "text": "si annulla soltanto per \\({{a}}\\) positivo",
+     "why": "L'annullamento avviene in \\(x={{a}}\\) qualunque sia il segno di quel valore."
+    },
+    {
+     "text": "cambia segno due volte",
+     "why": "Lo zero è uno solo, quindi il segno può cambiare al più una volta."
+    }
+   ]
+  },
+  {
+   "id": "ma-ricostruzione",
+   "topic": "ricostruzione di un polinomio dai suoi zeri",
+   "concepts": [
+    "ricostruzione di un polinomio dai suoi zeri",
+    "fattorizzazione e zeri"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "q",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(p)",
+    "abs(q)",
+    "abs(c)",
+    "abs(c*p*q-p*q)",
+    "abs(c*p*q-c)"
+   ],
+   "answer": "c*p*q",
+   "check": "risposta-c*p*q",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un polinomio di secondo grado ha zeri \\({{p}}\\) e \\({{q}}\\) e coefficiente direttore \\({{c}}\\). Qual è il suo termine noto?",
+   "explanation": "Il polinomio è \\({{c}}(x-({{p}}))(x-({{q}}))\\), quindi il termine noto vale \\({{c}}\\cdot{{p}}\\cdot{{q}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "p*q",
+     "why": "Il coefficiente direttore è stato trascurato."
+    },
+    {
+     "value": "0-c*p*q",
+     "why": "Il segno del termine noto risulta invertito."
+    },
+    {
+     "value": "c*(p+q)",
+     "why": "È legato alla somma degli zeri invece che al loro prodotto."
+    },
+    {
+     "value": "c+p*q",
+     "why": "Il coefficiente direttore è stato sommato invece che moltiplicato."
+    }
+   ]
+  },
+  {
+   "id": "ma-termine-principale",
+   "topic": "termine principale e comportamento lontano",
+   "concepts": [
+    "termine principale e comportamento lontano",
+    "grafico qualitativo di un polinomio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "d",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(c)",
+    "abs(c*pow(2,n)-c)",
+    "abs(c*pow(2,n)-d)",
+    "max(0,100000-c*pow(2,n))"
+   ],
+   "answer": "c*pow(2,n)",
+   "check": "risposta-c*pow(2,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per \\(x=2\\), quanto vale il termine principale di \\({{c}}x^{{{n}}}-{{d}}x+1\\)?",
+   "explanation": "Il termine principale è quello di grado massimo, \\({{c}}x^{{{n}}}\\), che in \\(x=2\\) vale \\({{c}}\\cdot{{pow(2,n)}}={{risposta}}\\) e lontano dall'origine domina gli altri.",
+   "distractors": [
+    {
+     "value": "c*2*n",
+     "why": "La potenza è stata sostituita da un prodotto."
+    },
+    {
+     "value": "pow(2,n)",
+     "why": "Il coefficiente del termine principale è stato trascurato."
+    },
+    {
+     "value": "c*pow(2,n)-2*d+1",
+     "why": "È il valore dell'intero polinomio invece del solo termine principale."
+    },
+    {
+     "value": "c+n",
+     "why": "Coefficiente ed esponente sono stati sommati."
+    }
+   ]
+  },
+  {
+   "id": "ma-radici-razionali",
+   "topic": "criterio delle radici razionali",
+   "concepts": [
+    "criterio delle radici razionali",
+    "zeri di un polinomio"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(c)",
+    "abs(a*b-c)"
+   ],
+   "answer": "4",
+   "check": "risposta-4",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante radici razionali positive ammette al più \\({{c}}x^2-{{c*(a+b)}}x+{{c*a*b}}\\), secondo il criterio delle radici razionali con numeratore fra i divisori di \\({{a*b}}\\)?",
+   "explanation": "I divisori positivi di \\({{a*b}}\\) sono \\(1\\), \\({{a}}\\), \\({{b}}\\) e \\({{a*b}}\\), quindi i candidati positivi con denominatore uno sono quattro: fra questi \\({{a}}\\) e \\({{b}}\\) sono radici effettive.",
+   "distractors": [
+    {
+     "value": "2",
+     "why": "È il numero di radici effettive invece dei candidati ammessi dal criterio."
+    },
+    {
+     "value": "a*b",
+     "why": "È il termine da fattorizzare invece del numero dei suoi divisori."
+    },
+    {
+     "value": "c",
+     "why": "È il coefficiente direttore invece del numero dei candidati."
+    },
+    {
+     "value": "3",
+     "why": "Un divisore è stato escluso dall'elenco dei candidati."
+    }
+   ]
+  },
+  {
+   "id": "ma-irriducibili",
+   "topic": "fattori quadratici irriducibili",
+   "concepts": [
+    "fattori quadratici irriducibili",
+    "teorema fondamentale dell'algebra"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "b",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(b*b-1)",
+    "max(0,4*c-b*b-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Il fattore \\(x^2{{sign(b)}}x+{{c}}\\) è riducibile fra i numeri reali?",
+   "explanation": "Il discriminante vale \\({{b*b-4*c}}\\), negativo, quindi il fattore resta irriducibile sui reali e si spezza soltanto fra i numeri complessi.",
+   "choices": [
+    {
+     "text": "no, perché il discriminante è negativo",
+     "correct": true
+    },
+    {
+     "text": "sì, in due fattori di primo grado reali",
+     "why": "La fattorizzazione reale chiede discriminante positivo o nullo, mentre qui vale \\({{b*b-4*c}}\\)."
+    },
+    {
+     "text": "sì, in un quadrato di binomio",
+     "why": "Il quadrato perfetto chiede discriminante nullo, mentre qui è negativo."
+    },
+    {
+     "text": "no, perché il grado è pari",
+     "why": "Il grado pari lascia aperta la fattorizzazione, che dipende dal segno del discriminante."
+    },
+    {
+     "text": "soltanto se \\({{c}}\\) è un quadrato perfetto",
+     "why": "La riducibilità dipende dal discriminante, mentre la forma del termine noto resta ininfluente."
+    }
+   ]
+  },
+  {
+   "id": "ma-biquadratica",
+   "topic": "biquadratiche e sostituzione",
+   "concepts": [
+    "biquadratiche e sostituzione",
+    "zeri di un polinomio"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "u",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "v",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(u-v)",
+    "abs(u*u+v*v)",
+    "abs(u*u*v*v)",
+    "abs(u*u+v*v-u*u*v*v)"
+   ],
+   "answer": "4",
+   "check": "risposta-4",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante radici reali ha \\(x^4-{{u*u+v*v}}x^2+{{u*u*v*v}}\\)?",
+   "explanation": "La sostituzione \\(t=x^2\\) dà \\(t^2-{{u*u+v*v}}t+{{u*u*v*v}}\\), con radici \\({{u*u}}\\) e \\({{v*v}}\\), entrambe positive: ciascuna fornisce due valori opposti di \\(x\\), quindi le radici reali sono quattro.",
+   "distractors": [
+    {
+     "value": "2",
+     "why": "È stato considerato un solo valore di \\(t\\), trascurando l'altro."
+    },
+    {
+     "value": "u*u+v*v",
+     "why": "È il coefficiente della sostituzione invece del numero di radici."
+    },
+    {
+     "value": "1",
+     "why": "Sono state contate le sole radici positive di un valore di \\(t\\)."
+    },
+    {
+     "value": "0",
+     "why": "Le radici esistono, perché entrambi i valori di \\(t\\) sono positivi."
+    }
+   ]
+  },
+  {
+   "id": "ma-cartesio",
+   "topic": "regola dei segni di Cartesio",
+   "concepts": [
+    "regola dei segni di Cartesio",
+    "zeri di un polinomio"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(b-c)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quante variazioni di segno presenta \\({{a}}x^3-{{b}}x^2+{{c}}x-1\\), e quante radici positive ammette al più?",
+   "explanation": "I segni si susseguono come più, meno, più, meno: le variazioni sono tre, quindi le radici positive sono tre oppure una, perché il numero cala di due in due.",
+   "choices": [
+    {
+     "text": "tre variazioni, quindi tre radici positive oppure una",
+     "correct": true
+    },
+    {
+     "text": "tre variazioni, quindi esattamente tre radici positive",
+     "why": "La regola di Cartesio ammette anche un numero inferiore di due unità, quindi una sola radice positiva resta possibile."
+    },
+    {
+     "text": "una variazione, quindi una sola radice positiva",
+     "why": "I segni cambiano a ogni termine, quindi le variazioni sono tre."
+    },
+    {
+     "text": "nessuna variazione, quindi nessuna radice positiva",
+     "why": "Il primo coefficiente è positivo e il secondo negativo, quindi almeno una variazione esiste."
+    },
+    {
+     "text": "tre variazioni, quindi tre radici negative",
+     "why": "Le variazioni contano le radici positive, mentre per le negative si valuta il polinomio in \\(-x\\)."
+    }
+   ]
+  },
+  {
+   "id": "ma-tabella-segni",
+   "topic": "tabella dei segni",
+   "concepts": [
+    "tabella dei segni",
+    "disequazioni polinomiali"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "q",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "max(0,q-p-2)",
+    "abs(p)",
+    "abs(q)",
+    "abs(p+q)",
+    "abs(q-p-1)"
+   ],
+   "answer": "q-p-1",
+   "check": "risposta-(q-p-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per quanti interi il prodotto \\((x-({{p}}))(x-({{q}}))\\) risulta negativo?",
+   "explanation": "La tabella dei segni mostra il prodotto negativo fra i due zeri, cioè per \\({{p}}<x<{{q}}\\): gli interi interni sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "q-p",
+     "why": "Un estremo è stato incluso, mentre lì il prodotto si annulla."
+    },
+    {
+     "value": "q-p+1",
+     "why": "Entrambi gli estremi sono stati inclusi, mentre lì il prodotto si annulla."
+    },
+    {
+     "value": "q-p-2",
+     "why": "Un interno è stato escluso di troppo."
+    },
+    {
+     "value": "abs(p)+abs(q)",
+     "why": "Gli zeri sono stati sommati in valore assoluto invece di contare gli interi fra loro."
+    }
+   ]
+  },
+  {
+   "id": "ma-disequazione-polinomiale",
+   "topic": "disequazioni polinomiali",
+   "concepts": [
+    "disequazioni polinomiali",
+    "grafico qualitativo di un polinomio"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": -10,
+     "to": 0
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "r",
+     "from": 7,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "max(0,q-p-1)",
+    "max(0,r-q-1)",
+    "abs(p)",
+    "abs(q-p)",
+    "abs(r-q)",
+    "abs(r-q-(q-p))"
+   ],
+   "answer": "r-q-1",
+   "check": "risposta-(r-q-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Il polinomio \\((x-({{p}}))(x-{{q}})(x-{{r}})\\) è negativo su due tratti. Quanti interi contiene il tratto compreso fra \\({{q}}\\) e \\({{r}}\\)?",
+   "explanation": "Il polinomio di terzo grado con coefficiente positivo è negativo prima del primo zero e fra il secondo e il terzo: nel tratto fra \\({{q}}\\) e \\({{r}}\\) gli interi interni sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "r-q",
+     "why": "Un estremo è stato incluso, mentre lì il polinomio si annulla."
+    },
+    {
+     "value": "q-p-1",
+     "why": "È il conteggio sull'altro tratto, fra il primo e il secondo zero."
+    },
+    {
+     "value": "r-p-1",
+     "why": "È il conteggio sull'intero intervallo fra il primo e il terzo zero."
+    },
+    {
+     "value": "r-q+1",
+     "why": "Entrambi gli estremi sono stati inclusi."
+    }
+   ]
+  },
+  {
+   "id": "ma-frazioni-dominio",
+   "topic": "frazioni algebriche e dominio",
+   "concepts": [
+    "frazioni algebriche e dominio",
+    "cancellazioni e punti esclusi"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "q",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(p)",
+    "abs(q)",
+    "abs(p+q)",
+    "abs(p*q)"
+   ],
+   "answer": "p+q",
+   "check": "risposta-(p+q)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "La frazione \\(\\dfrac{x+1}{(x-({{p}}))(x-({{q}}))}\\) perde significato in due punti. Quanto vale la loro somma?",
+   "explanation": "Il denominatore si annulla in \\({{p}}\\) e \\({{q}}\\), quindi la somma dei punti esclusi vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "p*q",
+     "why": "È il prodotto dei punti esclusi invece della somma."
+    },
+    {
+     "value": "0-(p+q)",
+     "why": "Il segno della somma risulta invertito."
+    },
+    {
+     "value": "p",
+     "why": "È uno solo dei due punti esclusi."
+    },
+    {
+     "value": "p+q-1",
+     "why": "Il valore che annulla il numeratore è stato sottratto dalla somma."
+    }
+   ]
+  },
+  {
+   "id": "ma-cancellazioni",
+   "topic": "cancellazioni e punti esclusi",
+   "concepts": [
+    "cancellazioni e punti esclusi",
+    "frazioni algebriche e dominio"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "p",
+     "from": -10,
+     "to": 10
+    },
+    {
+     "name": "q",
+     "from": -10,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(p)",
+    "abs(q)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Semplificando \\(\\dfrac{(x-({{p}}))(x-({{q}}))}{x-({{p}})}\\) resta \\(x-({{q}})\\). Che cosa va dichiarato?",
+   "explanation": "La semplificazione vale soltanto dove il fattore cancellato è diverso da zero, quindi \\(x={{p}}\\) resta escluso dal dominio anche se la scrittura ridotta vi assume valore.",
+   "choices": [
+    {
+     "text": "che \\(x={{p}}\\) resta escluso dal dominio",
+     "correct": true
+    },
+    {
+     "text": "che \\(x={{q}}\\) resta escluso dal dominio",
+     "why": "Quel valore annulla un fattore del numeratore, che non compare al denominatore."
+    },
+    {
+     "text": "che la semplificazione vale per ogni \\(x\\) reale",
+     "why": "In \\(x={{p}}\\) la frazione di partenza perde significato, mentre la ridotta assume un valore."
+    },
+    {
+     "text": "che entrambi i valori restano esclusi",
+     "why": "Soltanto il fattore cancellato, che annulla il denominatore, porta un'esclusione."
+    },
+    {
+     "text": "che la frazione ridotta ha un polo in \\(x={{p}}\\)",
+     "why": "La ridotta è un polinomio e in \\(x={{p}}\\) assume il valore \\({{p-q}}\\): l'esclusione va dichiarata a parte."
+    }
+   ]
+  },
+  {
+   "id": "ma-disequazione-fratta",
+   "topic": "disequazioni fratte",
+   "concepts": [
+    "disequazioni fratte",
+    "tabella dei segni"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "q",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "max(0,q-p-2)",
+    "abs(p)",
+    "abs(q)",
+    "abs(p+q)",
+    "abs(q-p-1)"
+   ],
+   "answer": "q-p-1",
+   "check": "risposta-(q-p-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per quanti interi vale \\(\\dfrac{x-({{p}})}{x-({{q}})}\\le0\\)?",
+   "explanation": "Il rapporto è negativo o nullo da \\({{p}}\\) incluso fino a \\({{q}}\\) escluso: gli interi sono \\({{risposta}}\\), perché \\({{q}}\\) annulla il denominatore.",
+   "distractors": [
+    {
+     "value": "q-p",
+     "why": "Il punto che annulla il denominatore è stato incluso."
+    },
+    {
+     "value": "q-p-2",
+     "why": "Lo zero del numeratore è stato escluso, mentre la disuguaglianza lo ammette."
+    },
+    {
+     "value": "q-p+1",
+     "why": "Entrambi gli estremi sono stati inclusi."
+    },
+    {
+     "value": "abs(p)+abs(q)",
+     "why": "Gli estremi sono stati sommati in valore assoluto invece di contare gli interi."
+    }
+   ]
+  },
+  {
+   "id": "ma-grafico-qualitativo",
+   "topic": "grafico qualitativo di un polinomio",
+   "concepts": [
+    "grafico qualitativo di un polinomio",
+    "termine principale e comportamento lontano"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "values": [
+      3,
+      5,
+      7
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c)",
+    "abs(n)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Come si comporta \\(-{{c}}x^{{{n}}}+\\ldots\\) agli estremi, per \\(x\\) molto grande in valore assoluto?",
+   "explanation": "Il grado è dispari e il coefficiente principale è negativo, quindi il polinomio sale verso sinistra e scende verso destra, perché il termine principale domina.",
+   "choices": [
+    {
+     "text": "sale a sinistra e scende a destra",
+     "correct": true
+    },
+    {
+     "text": "scende a sinistra e sale a destra",
+     "why": "Quel comportamento spetta al coefficiente principale positivo, mentre qui vale \\(-{{c}}\\)."
+    },
+    {
+     "text": "scende da entrambe le parti",
+     "why": "Quel comportamento chiede grado pari, mentre qui l'esponente \\({{n}}\\) è dispari."
+    },
+    {
+     "text": "sale da entrambe le parti",
+     "why": "Con grado dispari i due estremi hanno comportamenti opposti."
+    },
+    {
+     "text": "resta limitato",
+     "why": "Un polinomio di grado \\({{n}}\\) cresce senza limite in valore assoluto."
+    }
+   ]
+  },
+  {
+   "id": "ma-fondamentale",
+   "topic": "teorema fondamentale dell'algebra",
+   "concepts": [
+    "teorema fondamentale dell'algebra",
+    "molteplicità di uno zero"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quanti zeri, contati con la molteplicità, ha un polinomio di grado \\({{n}}\\) fra i numeri complessi?",
+   "explanation": "Il teorema fondamentale dell'algebra assegna a un polinomio di grado \\({{n}}\\) esattamente \\({{n}}\\) zeri complessi, contati con la loro molteplicità.",
+   "choices": [
+    {
+     "text": "esattamente \\({{n}}\\)",
+     "correct": true
+    },
+    {
+     "text": "al più \\({{n}}\\), e in certi casi nessuno",
+     "why": "Fra i complessi il conteggio con molteplicità raggiunge sempre il grado."
+    },
+    {
+     "text": "esattamente \\({{n-1}}\\)",
+     "why": "Il conteggio coincide con il grado, qui \\({{n}}\\)."
+    },
+    {
+     "text": "esattamente \\({{2*n}}\\)",
+     "why": "Il doppio spetterebbe a un conteggio delle parti reale e immaginaria, mentre la richiesta riguarda gli zeri."
+    },
+    {
+     "text": "un numero che dipende dai coefficienti",
+     "why": "I coefficienti decidono quali siano gli zeri, mentre il loro numero resta pari al grado."
+    }
+   ]
+  }
+ ]
+}

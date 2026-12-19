@@ -4,10 +4,11 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 202 su 11 unità delle 125 con moduli, per una riserva di 13.343.259 quesiti concreti. I concetti coperti sono 213 dei 213 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 220 su 12 unità delle 125 con moduli, per una riserva di 13.408.587 quesiti concreti. I concetti coperti sono 232 dei 232 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
+| math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-c01 | 18 | 55.819 | 21 | 21 | nessuno |
 | math-c02 | 17 | 137.402 | 20 | 20 | nessuno |
 | math-c03 | 19 | 178.647 | 19 | 19 | nessuno |
@@ -19,6 +20,31 @@ Finora i modelli sono 202 su 11 unità delle 125 con moduli, per una riserva di 
 | math-c09 | 16 | 4247 | 19 | 19 | nessuno |
 | math-c10 | 18 | 3970 | 19 | 19 | nessuno |
 | math-c11 | 18 | 55.877 | 19 | 19 | nessuno |
+
+## math-a
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `ma-zeri` | zeri di un polinomio | base | 75 | 3488 | zeri di un polinomio; fattorizzazione e zeri |
+| `ma-resto` | teorema del resto | media | 85 | 49.042 | teorema del resto; regola di Ruffini |
+| `ma-ruffini` | regola di Ruffini | media | 95 | 2960 | regola di Ruffini; fattorizzazione e zeri |
+| `ma-molteplicita` | molteplicità di uno zero | media | 90 | 3360 | molteplicità di uno zero; cambiamento di segno e parità della molteplicità |
+| `ma-parita-segno` | cambiamento di segno e parità della molteplicità | media | 95 | 54 | cambiamento di segno e parità della molteplicità; tabella dei segni |
+| `ma-ricostruzione` | ricostruzione di un polinomio dai suoi zeri | media | 95 | 1880 | ricostruzione di un polinomio dai suoi zeri; fattorizzazione e zeri |
+| `ma-termine-principale` | termine principale e comportamento lontano | media | 90 | 2096 | termine principale e comportamento lontano; grafico qualitativo di un polinomio |
+| `ma-radici-razionali` | criterio delle radici razionali | alta | 110 | 58 | criterio delle radici razionali; zeri di un polinomio |
+| `ma-irriducibili` | fattori quadratici irriducibili | media | 95 | 499 | fattori quadratici irriducibili; teorema fondamentale dell'algebra |
+| `ma-biquadratica` | biquadratiche e sostituzione | alta | 110 | 56 | biquadratiche e sostituzione; zeri di un polinomio |
+| `ma-cartesio` | regola dei segni di Cartesio | alta | 105 | 392 | regola dei segni di Cartesio; zeri di un polinomio |
+| `ma-tabella-segni` | tabella dei segni | media | 95 | 90 | tabella dei segni; disequazioni polinomiali |
+| `ma-disequazione-polinomiale` | disequazioni polinomiali | alta | 110 | 357 | disequazioni polinomiali; grafico qualitativo di un polinomio |
+| `ma-frazioni-dominio` | frazioni algebriche e dominio | media | 95 | 473 | frazioni algebriche e dominio; cancellazioni e punti esclusi |
+| `ma-cancellazioni` | cancellazioni e punti esclusi | alta | 105 | 380 | cancellazioni e punti esclusi; frazioni algebriche e dominio |
+| `ma-disequazione-fratta` | disequazioni fratte | alta | 110 | 90 | disequazioni fratte; tabella dei segni |
+| `ma-grafico-qualitativo` | grafico qualitativo di un polinomio | media | 95 | 24 | grafico qualitativo di un polinomio; termine principale e comportamento lontano |
+| `ma-fondamentale` | teorema fondamentale dell'algebra | media | 90 | 29 | teorema fondamentale dell'algebra; molteplicità di uno zero |
+
+Difficoltà: 1 base, 11 media, 6 alta.
 
 ## math-c01
 
