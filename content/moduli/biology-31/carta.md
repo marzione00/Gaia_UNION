@@ -1,0 +1,19 @@
+---
+angolo: Una colonia su un pianeta caldo e nuvoloso che gira in due giorni e mezzo attorno a una nana rossa, con una specola d'alta quota sopra il mantello di nubi, dove il programma misura i transiti dei mondi vicini e calcola che aspetto avrebbe il proprio pianeta visto da fuori
+voci: Ileana Scordato, astronoma dei transiti, che misura curve di luce e ne stima le profondità; Taavi Rinne, tecnico degli spettrografi, che mantiene stabile lo strumento delle velocità radiali; Awa Diagne, statistica delle popolazioni planetarie, che corregge i conteggi per le preferenze dei metodi; Bruno Zaccagnini, insegnante, che fa oscillare alle classi una pallina davanti a una lampada prima di parlare di transiti
+concetti: velocità radiale; effetto Doppler; semiampiezza; massa minima; transito; profondità del transito; durata del transito; probabilità di transito; curva di luce; oscuramento al bordo; falso positivo; validazione statistica; densità media; microlente gravitazionale; immagine diretta; coronografo; astrometria; gioviano caldo; super-Terra; valle dei raggi; zona abitabile; preferenze di un metodo; astrosismologia; contrasto
+c-gr: g/9.81
+c-albp: 100*albedo
+c-fluxp: 100*flux
+c-dayh: dayH
+---
+
+{{pianeta}} ha raggio {{R|0}} chilometri e massa {{MRel|3}} volte quella terrestre, da cui una gravità di {{g|2}} metri al secondo quadrato, pari a {{gr|3}} volte quella terrestre. Orbita a {{a|4}} unità astronomiche da {{stella}}, una nana rossa con temperatura efficace di {{teff|0}} kelvin e luminosità {{Lstar|4}} volte quella solare. L'anno dura {{year|4}} giorni terrestri e il giorno {{dayh|2}} ore, quindi un anno contiene poco meno di quattro giorni locali.
+
+L'atmosfera pesa {{pBar|2}} bar al suolo, con pochissima anidride carbonica e il resto quasi tutto azoto, e un mantello di nubi riflette il {{albp|1}} per cento della luce che arriva. La temperatura superficiale è di {{Tc|1}} gradi, appena {{greenhouse|1}} kelvin sopra la temperatura di equilibrio, perché l'albedo elevata compensa in parte la vicinanza alla stella. Il flusso ricevuto vale {{fluxp|0}} volte cento quello terrestre, e la zona abitabile della stella comincia a 0,0522 unità astronomiche, cioè due volte e mezzo più lontano dell'orbita della colonia.
+
+La specola del programma sorge a quattordici chilometri di quota, sulla cresta del massiccio vulcanico a est del porto, dove la pressione scende a 5,2 bar e il mantello di nubi resta al di sotto. Da lì si misurano le curve di luce delle stelle vicine, i transiti degli altri due pianeti del sistema e le velocità radiali con uno spettrografo sotto vuoto, che la colonia mantiene stabile al decimo di grado.
+
+Il programma che vi lavora ha quattro questioni da affrontare. La prima è il contrasto: un pianeta brilla miliardi di volte meno della propria stella, e le misure indirette aggirano questo ostacolo invece di vincerlo. La seconda è la geometria: un transito richiede un allineamento che capita di rado, e la probabilità si calcola. La terza è la selezione: ogni metodo trova con facilità alcuni tipi di pianeti, quindi i cataloghi descrivono gli strumenti oltre che la Galassia. La quarta è la verifica: un calo periodico di luce può venire da una coppia di stelle invece che da un pianeta.
+
+{{pianeta}} stesso serve da caso di studio. Visto da lontano produrrebbe un transito profondo 2 641 parti per milione, trentuno volte quello della Terra davanti al Sole, con una durata di cinquantaquattro minuti e una probabilità di allineamento del 4,5 per cento. La velocità radiale della stella oscillerebbe con semiampiezza di 2,07 metri al secondo, ventitré volte il valore che la Terra impone al Sole. Il programma usa questi numeri in ogni modulo, perché mostrano con un esempio concreto perché i mondi attorno alle nane rosse siano i più facili da trovare.

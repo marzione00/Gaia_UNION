@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 118 pianeti hanno i loro moduli: 2225 moduli di 24 tipi, 2.659.101 parole, di cui 392.919 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.849.735 parole, di cui 426.892 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -34,6 +34,13 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.163 | 18% | 71 | 1150 |
 | 103. Europa e gli oceani sotto il ghiaccio | 20 | 18 | 6 | 26.836 | 18% | 71 | 1150 |
+| 104. Encelado e i suoi pennacchi | 20 | 18 | 6 | 26.261 | 18% | 70 | 1130 |
+| 105. Titano, la chimica senza acqua | 20 | 18 | 6 | 25.963 | 18% | 70 | 1120 |
+| 106. Scoprire gli esopianeti | 20 | 18 | 6 | 26.367 | 18% | 70 | 1120 |
+| 107. Atmosfere degli esopianeti e JWST | 20 | 18 | 6 | 27.378 | 18% | 70 | 1120 |
+| 108. Biofirme e falsi positivi | 20 | 18 | 6 | 26.490 | 18% | 70 | 1120 |
+| 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.159 | 18% | 70 | 1110 |
+| 110. Tecnofirme, SETI ed equazione di Drake | 20 | 18 | 6 | 30.016 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -934,6 +941,209 @@ Concetti: mondo oceanico; satelliti galileiani; risonanza orbitale; riscaldament
 | 18 | Che cosa le missioni non potranno fare | Modello e limiti | Approfondisci | 55 | 1077 | 203 | Saxum Norton |
 | 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1215 | 252 | Monolithus Corcor |
 | 20 | Problemi su ghiaccio, maree e pressione | Banca di problemi | Applica | 70 | 1384 | 755 | Naufragium Marmo |
+
+## 104. Encelado e i suoi pennacchi
+
+*Un pianeta temperato con atmosfera densa e sorgenti idrotermali che depositano travertino, dove la colonia campiona sul posto la chimica che su Encelado si raccoglie attraversando un pennacchio* Pianeta B-29, area «Mondi del sistema solare». Voci: Sigbjørn Haugland, geologo delle sorgenti, che misura portate e temperature delle risalite idrotermali; Folasade Adebanjo, geochimica, che analizza sali, silice e fosfati delle acque profonde; Ireneo Maltese, tecnico degli strumenti, che tiene in funzione spettrometri e campionatori sul bordo delle vasche; Anselma Brugnaro, insegnante, che fa aprire alle classi una bottiglia di acqua gassata prima di parlare di geyser.
+
+Concetti: criovulcanismo; pennacchio; strisce di tigre; velocità di fuga; velocità orbitale; risonanza orbitale; riscaldamento mareale; librazione; momento d'inerzia; oceano globale; crosta di ghiaccio; attività idrotermale; serpentinizzazione; silice colloidale; salinità; pH alcalino; fosfati; molecole organiche; metanogenesi; energia libera di reazione; quoziente di reazione; elementi essenziali; spettrometria di massa; analizzatore di polvere; protezione planetaria.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una piccola luna attiva | Capitolo di campo | Base | 90 | 1889 | 187 | Nova Movermo |
+| 02 | Le strisce di tigre e i pennacchi | Capitolo di campo | Applica | 90 | 1982 | 187 | base delle stazioni |
+| 03 | L'oceano e la sua chimica | Capitolo di campo | Approfondisci | 90 | 1919 | 227 | base delle stazioni |
+| 04 | Un geyser in bottiglia | Esperimento sul campo | Base | 50 | 1411 | 206 | Domus vitreae Vaten |
+| 05 | La composizione dei pennacchi | Lettura di dati | Applica | 60 | 1388 | 209 | Statio tempestatum Cael |
+| 06 | La valvola e la pentola | Analogia guidata | Base | 40 | 1231 | 237 | Scalae Terza |
+| 07 | Errori frequenti su Encelado | Errore del colono | Base | 45 | 1072 | 185 | Excubitorium Topa |
+| 08 | La riunione sul metano | Dialogo | Approfondisci | 55 | 1258 | 267 | Observatorium Vermo |
+| 09 | La velocità di fuga | Dimostrazione | Approfondisci | 55 | 1139 | 184 | Arcus Darin |
+| 10 | La scoperta del 2005 | Caso della colonia | Base | 50 | 1130 | 221 | Crustae Pegi |
+| 11 | Lo spettrometro e l'analizzatore di polvere | Biografia di uno strumento | Applica | 55 | 1248 | 234 | Bolis Cais |
+| 12 | Stimare l'energia della metanogenesi | Stima di Fermi | Applica | 50 | 1190 | 202 | Spelunca Daqua |
+| 13 | I fosfati del 2023 | Storia di una scoperta | Approfondisci | 55 | 1178 | 240 | Arenae Ulqua |
+| 14 | Dai pennacchi alla chimica senza acqua | Ponte fra discipline | Approfondisci | 50 | 1151 | 224 | Vena Lerza |
+| 15 | Da Herschel a Orbilander | Cronaca della colonia | Base | 45 | 1141 | 206 | Pharus Momar |
+| 16 | Glossario dei pennacchi | Glossario ragionato | Base | 40 | 1217 | 240 | Terebra Quaul |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 50 | 1154 | 213 | Fodina Orara |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 50 | 1150 | 234 | Cippus Norsil |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 50 | 1221 | 226 | Sceletus Mida |
+| 20 | Problemi sui pennacchi | Banca di problemi | Applica | 60 | 1192 | 540 | Naufragium Verpa |
+
+## 105. Titano, la chimica senza acqua
+
+*Un pianeta grande e freddo con atmosfera sottile e pesante, dove la colonia studia pozze di idrocarburi liquidi a cielo aperto e tiene una camera fredda che scende a novanta kelvin, per capire che cosa possa accadere in un solvente privo di acqua* Pianeta B-30, area «Mondi del sistema solare». Voci: Oddveig Sandnes, geologa delle pozze, che misura estensioni, profondità e viscosità delle risalite di idrocarburi; Chidinma Okorie, chimica dei solventi, che confronta le solubilità in acqua, in bitume liquido e in metano liquido; Fulvio Baraldi, tecnico della camera fredda, che tiene in funzione il criostato e gli spettrometri a bassa temperatura; Rosalba Tinelli, insegnante, che fa versare alle classi olio e acqua in uno stesso bicchiere prima di parlare di laghi di metano.
+
+Concetti: altezza di scala; atmosfera di azoto; fotochimica; radicale; tholin; nebbia organica; effetto serra; effetto anti-serra; ciclo del metano; laghi di idrocarburi; dune organiche; solvente apolare; legge di Arrhenius; energia di attivazione; legge di van 't Hoff; costante di equilibrio; numero di Love; ghiaccio ad alta pressione; chiralità; spettrometria di massa; volo rotorico; densità dell'atmosfera; velocità di fuga; cratere da impatto; protezione planetaria.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una luna con un'atmosfera | Capitolo di campo | Base | 65 | 1527 | 248 | Portus Sollidu |
+| 02 | Fotochimica e nebbie organiche | Capitolo di campo | Applica | 70 | 1659 | 251 | base delle stazioni |
+| 03 | Serra, anti-serra e il ciclo del metano | Capitolo di campo | Approfondisci | 70 | 1704 | 250 | base delle stazioni |
+| 04 | Che cosa scioglie che cosa | Esperimento sul campo | Base | 55 | 1283 | 215 | Domus vitreae Tosol |
+| 05 | I dati di Huygens | Lettura di dati | Applica | 55 | 1250 | 231 | Statio tempestatum Liten |
+| 06 | Le pozze e i laghi | Analogia guidata | Base | 50 | 1168 | 177 | Saxum Quada |
+| 07 | Cinque errori su Titano | Errore del colono | Base | 50 | 1199 | 219 | Excubitorium Caca |
+| 08 | Una vita in un altro solvente | Dialogo | Approfondisci | 55 | 1378 | 207 | Observatorium Solse |
+| 09 | L'altezza di scala | Dimostrazione | Approfondisci | 55 | 1198 | 204 | Arcus Ternor |
+| 10 | L'atterraggio del 2005 | Caso della colonia | Base | 50 | 1256 | 188 | Silva lapidea Fenul |
+| 11 | Gli strumenti di Dragonfly | Biografia di uno strumento | Applica | 55 | 1348 | 228 | Bolis Tenora |
+| 12 | La potenza per volare | Stima di Fermi | Applica | 55 | 1330 | 220 | Spelunca Velgi |
+| 13 | L'interno rianalizzato | Storia di una scoperta | Approfondisci | 55 | 1354 | 212 | Crystalli Dacor |
+| 14 | Dalla chimica senza acqua alle biofirme | Ponte fra discipline | Approfondisci | 55 | 1413 | 223 | Vena Osbe |
+| 15 | Da Huygens a Dragonfly | Cronaca della colonia | Base | 50 | 1301 | 189 | Pharus Rais |
+| 16 | Glossario della chimica senza acqua | Glossario ragionato | Base | 45 | 1339 | 202 | Terebra Giton |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1214 | 194 | Fodina Riel |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1232 | 237 | Cippus Zape |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1125 | 257 | Sceletus Tonda |
+| 20 | Problemi su Titano | Banca di problemi | Applica | 65 | 685 | 444 | Naufragium Arto |
+
+## 106. Scoprire gli esopianeti
+
+*Una colonia su un pianeta caldo e nuvoloso che gira in due giorni e mezzo attorno a una nana rossa, con una specola d'alta quota sopra il mantello di nubi, dove il programma misura i transiti dei mondi vicini e calcola che aspetto avrebbe il proprio pianeta visto da fuori* Pianeta B-31, area «Cercare la vita nella galassia». Voci: Ileana Scordato, astronoma dei transiti, che misura curve di luce e ne stima le profondità; Taavi Rinne, tecnico degli spettrografi, che mantiene stabile lo strumento delle velocità radiali; Awa Diagne, statistica delle popolazioni planetarie, che corregge i conteggi per le preferenze dei metodi; Bruno Zaccagnini, insegnante, che fa oscillare alle classi una pallina davanti a una lampada prima di parlare di transiti.
+
+Concetti: velocità radiale; effetto Doppler; semiampiezza; massa minima; transito; profondità del transito; durata del transito; probabilità di transito; curva di luce; oscuramento al bordo; falso positivo; validazione statistica; densità media; microlente gravitazionale; immagine diretta; coronografo; astrometria; gioviano caldo; super-Terra; valle dei raggi; zona abitabile; preferenze di un metodo; astrosismologia; contrasto.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Perché è difficile vederli | Capitolo di campo | Base | 65 | 1668 | 220 | Nova Lira |
+| 02 | Le velocità radiali | Capitolo di campo | Applica | 70 | 1700 | 230 | base delle stazioni |
+| 03 | I transiti | Capitolo di campo | Approfondisci | 70 | 1614 | 221 | base delle stazioni |
+| 04 | Un transito sul tavolo | Esperimento sul campo | Base | 55 | 1262 | 218 | Domus vitreae Pasol |
+| 05 | B-31 visto da fuori | Lettura di dati | Applica | 55 | 1275 | 232 | Observatorium Cato |
+| 06 | La lucciola e il faro | Analogia guidata | Base | 50 | 1287 | 221 | Pharus Tenver |
+| 07 | Cinque errori sugli esopianeti | Errore del colono | Base | 50 | 1254 | 224 | Excubitorium Solra |
+| 08 | Quanti mondi come il nostro | Dialogo | Approfondisci | 55 | 1337 | 231 | Statio tempestatum Cari |
+| 09 | La semiampiezza della velocità radiale | Dimostrazione | Approfondisci | 55 | 1210 | 212 | Arcus Zaton |
+| 10 | 51 Pegasi b, 1995 | Caso della colonia | Base | 50 | 1436 | 207 | Silva lapidea Silter |
+| 11 | Dagli spettrografi a PLATO | Biografia di uno strumento | Applica | 55 | 1244 | 189 | Bolis Duse |
+| 12 | La probabilità di transito | Stima di Fermi | Applica | 55 | 1227 | 225 | Spelunca Lernor |
+| 13 | La valle dei raggi | Storia di una scoperta | Approfondisci | 55 | 1245 | 240 | Crystalli Peal |
+| 14 | Dalla scoperta alla caratterizzazione | Ponte fra discipline | Approfondisci | 55 | 1219 | 231 | Vena Lergi |
+| 15 | Da Wolszczan a Roman | Cronaca della colonia | Base | 50 | 1139 | 216 | Pharus Tonda |
+| 16 | Glossario della ricerca dei mondi | Glossario ragionato | Base | 45 | 1536 | 204 | Terebra Norcor |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1236 | 219 | Fodina Arca |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1173 | 223 | Cippus Osfen |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1269 | 229 | Sceletus Tersa |
+| 20 | Problemi sugli esopianeti | Banca di problemi | Applica | 65 | 1036 | 500 | Naufragium Rava |
+
+## 107. Atmosfere degli esopianeti e JWST
+
+*Una colonia su un pianeta appena fuori dalla zona abitabile, tenuto temperato da un effetto serra di cento kelvin, dove il programma misura lo spettro della propria atmosfera guardando la stella tramontare attraverso il lembo del pianeta e riproduce in una cella lunga le bande delle molecole alle pressioni e alle temperature locali* Pianeta B-32, area «Cercare la vita nella galassia». Voci: Eudora Vassilakis, spettroscopista, che misura le bande di assorbimento nella cella a lungo cammino; Kwame Osei-Bonsu, osservatore delle occultazioni, che segue la stella mentre tramonta dietro il lembo; Ilario Bevilacqua, tecnico dei rivelatori infrarossi, che tiene i sensori a quaranta kelvin; Sumire Takahashi, insegnante, che fa guardare alle classi una torcia attraverso un bicchiere di acqua e latte prima di parlare di spettri di trasmissione.
+
+Concetti: spettro di trasmissione; altezza di scala; massa molare media; anello atmosferico; terminatore; diffusione di Rayleigh; banda di assorbimento; eclissi secondaria; curva di fase; legge di Planck; temperatura di brillanza; inversione termica; contaminazione stellare; macchie e facole; nubi e foschie; inversione bayesiana; significatività; fotochimica; linea costiera cosmica; atmosfera secondaria; occultazione; rapporto segnale-rumore.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La spettroscopia di trasmissione | Capitolo di campo | Base | 65 | 1887 | 243 | Appulsus Moliri |
+| 02 | Molecole e bande | Capitolo di campo | Applica | 70 | 1795 | 236 | base delle stazioni |
+| 03 | Emissione, eclissi secondarie e curve di fase | Capitolo di campo | Approfondisci | 70 | 1843 | 211 | base delle stazioni |
+| 04 | Il tramonto in un bicchiere | Esperimento sul campo | Base | 55 | 1401 | 240 | Domus vitreae Solva |
+| 05 | L'occultazione del tramonto | Lettura di dati | Applica | 55 | 1545 | 225 | Observatorium Duar |
+| 06 | L'eclissi di luna | Analogia guidata | Base | 50 | 1288 | 224 | Arcus Rinsil |
+| 07 | Cinque errori sulle atmosfere | Errore del colono | Base | 50 | 1285 | 264 | Excubitorium Loel |
+| 08 | Tre letture dello stesso spettro | Dialogo | Approfondisci | 55 | 1304 | 241 | Statio tempestatum Paca |
+| 09 | Il segnale di trasmissione | Dimostrazione | Approfondisci | 55 | 1272 | 247 | Vena Aller |
+| 10 | Il sodio del 2001 | Caso della colonia | Base | 50 | 1393 | 195 | Crustae Fenza |
+| 11 | Gli strumenti di JWST | Biografia di uno strumento | Applica | 55 | 1254 | 217 | Bolis Armo |
+| 12 | Quanti transiti servono | Stima di Fermi | Applica | 55 | 1248 | 241 | Spelunca Quanor |
+| 13 | L'anidride solforosa di WASP-39 b | Storia di una scoperta | Approfondisci | 55 | 1247 | 242 | Scaturigo Qualer |
+| 14 | Dalle atmosfere alle biofirme | Ponte fra discipline | Approfondisci | 55 | 1289 | 221 | Cippus Penor |
+| 15 | Dal sodio ai mondi rocciosi | Cronaca della colonia | Base | 50 | 1137 | 229 | Pharus Velqua |
+| 16 | Glossario degli spettri atmosferici | Glossario ragionato | Base | 45 | 1279 | 218 | Terebra Norfen |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1216 | 193 | Fodina Verli |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1301 | 234 | Lapis Giul |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1290 | 214 | Sceletus Peul |
+| 20 | Problemi sugli spettri atmosferici | Banca di problemi | Applica | 65 | 1104 | 564 | Naufragium Isne |
+
+## 108. Biofirme e falsi positivi
+
+*Una colonia su un pianeta nella zona abitabile di una nana rossa, con acqua liquida, tappeti microbici che producono metano e nessuna traccia di ossigeno nell'atmosfera, dove il programma misura che aspetto avrebbe il proprio mondo abitato visto da lontano e perché un osservatore potrebbe dichiararlo disabitato* Pianeta B-33, area «Cercare la vita nella galassia». Voci: Ngozi Adeyemi, microbiologa dei tappeti, che misura la produzione di metano dei sedimenti; Teodoro Scalise, chimico dell'atmosfera, che tiene il bilancio dei gas e ne stima i tempi di vita; Hanne Lindqvist, tecnica degli analizzatori, che mantiene in taratura gli spettrometri e i gascromatografi; Marcelo Figueroa, insegnante, che fa misurare alle classi la scomparsa di un colorante prima di parlare di tempi di vita atmosferici.
+
+Concetti: biofirma; biofirma gassosa; biofirma di superficie; biofirma temporale; affidabilità; sopravvivenza; rilevabilità; falso positivo; falso negativo; bilancio stazionario; tempo di vita; disequilibrio chimico; energia di Gibbs disponibile; anti-biofirma; metanogenesi; fotosintesi ossigenica; ozono; dimero; bordo rosso; teorema di Bayes; rapporto di verosimiglianza; probabilità a priori; fotochimica.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cos'è una biofirma | Capitolo di campo | Base | 65 | 1736 | 203 | Nova Tooraora |
+| 02 | Il bilancio di un gas | Capitolo di campo | Applica | 70 | 1795 | 217 | base delle stazioni |
+| 03 | Disequilibrio, falsi positivi e falsi negativi | Capitolo di campo | Approfondisci | 70 | 1574 | 234 | base delle stazioni |
+| 04 | Misurare un tempo di vita | Esperimento sul campo | Base | 55 | 1099 | 227 | Domus vitreae Oraora |
+| 05 | L'inventario dei gas locali | Lettura di dati | Applica | 55 | 1477 | 208 | Statio tempestatum Vaver |
+| 06 | Il test di Galileo | Analogia guidata | Base | 50 | 1192 | 220 | Pharus Seli |
+| 07 | Cinque errori sulle biofirme | Errore del colono | Base | 50 | 1155 | 234 | Excubitorium Paora |
+| 08 | La fosfina e il solfuro di dimetile | Dialogo | Approfondisci | 55 | 1242 | 222 | Observatorium Orane |
+| 09 | Il bilancio stazionario | Dimostrazione | Approfondisci | 55 | 1427 | 214 | Arcus Alos |
+| 10 | Il sorvolo del 1990 | Caso della colonia | Base | 50 | 1333 | 206 | Silva lapidea Lerza |
+| 11 | Che cosa misurerebbe un osservatore | Biografia di uno strumento | Applica | 55 | 1509 | 220 | Bolis Rica |
+| 12 | Il flusso di metano locale | Stima di Fermi | Applica | 55 | 1514 | 224 | Spelunca Sasil |
+| 13 | Il disequilibrio misurato | Storia di una scoperta | Approfondisci | 55 | 1503 | 239 | Crustae Terbe |
+| 14 | Dalle biofirme alle tecnofirme | Ponte fra discipline | Approfondisci | 55 | 1159 | 221 | Vena Lerza |
+| 15 | Da Lovelock a oggi | Cronaca della colonia | Base | 50 | 976 | 216 | Pharus Sami |
+| 16 | Glossario delle biofirme | Glossario ragionato | Base | 45 | 1128 | 212 | Terebra Normi |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1214 | 223 | Fodina Marri |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1114 | 219 | Cippus Rinza |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1266 | 214 | Sceletus Peton |
+| 20 | Problemi sulle biofirme | Banca di problemi | Applica | 65 | 1077 | 523 | Naufragium Loora |
+
+## 109. Panspermia e protezione planetaria
+
+*Una colonia su un pianeta caldo e quasi privo d'aria, dove i meteoriti si posano quasi intatti e si raccolgono a vista, con una collezione che comprende frammenti degli altri mondi del sistema, un banco per le prove d'urto e una camera pulita, perché il mondo abitato del sistema sta a poche settimane di volo* Pianeta B-34, area «Cercare la vita nella galassia». Voci: Rachele Donnini, curatrice della collezione di meteoriti, che classifica i frammenti e ne misura le età di esposizione; Oluwaseun Bamidele, responsabile della camera pulita, che conta le spore sulle superfici delle sonde; Ingrid Vollan, tecnica delle prove d'urto, che comprime campioni fra dischi di basalto; Dario Pellegrini, insegnante, che fa toccare alle classi fette di patata bollita prima di parlare di carico biologico.
+
+Concetti: panspermia; litopanspermia; espulsione; pressione d'urto; traversata; ingresso in atmosfera; dose decimale; dose annua; raggi cosmici galattici; vento solare; schermatura; protezione planetaria; contaminazione diretta; contaminazione inversa; categorie COSPAR; regioni speciali; carico biologico; sterilizzazione; camera pulita; ritorno con restrizioni; quarantena; velocità di fuga; energia specifica di fuga.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Rocce che viaggiano | Capitolo di campo | Base | 65 | 1787 | 213 | Appulsus Marca |
+| 02 | Sopravvivere nello spazio | Capitolo di campo | Applica | 70 | 1699 | 249 | base delle stazioni |
+| 03 | La protezione planetaria | Capitolo di campo | Approfondisci | 70 | 1508 | 231 | base delle stazioni |
+| 04 | Quanto è pulita una superficie | Esperimento sul campo | Base | 55 | 1679 | 201 | Domus vitreae Marel |
+| 05 | La collezione di meteoriti | Lettura di dati | Applica | 55 | 1834 | 223 | Lapis Quami |
+| 06 | La sonda come roccia artificiale | Analogia guidata | Base | 50 | 1210 | 220 | Bolis Padu |
+| 07 | Cinque errori sulla panspermia | Errore del colono | Base | 50 | 1077 | 221 | Excubitorium Dupa |
+| 08 | Il dibattito sulle regole | Dialogo | Approfondisci | 55 | 1229 | 242 | Observatorium Vermar |
+| 09 | La legge di sopravvivenza | Dimostrazione | Approfondisci | 55 | 1220 | 225 | Arcus Dater |
+| 10 | Beresheet e i tardigradi | Caso della colonia | Base | 50 | 1473 | 203 | Crater Coral |
+| 11 | La camera pulita e il conteggio delle spore | Biografia di uno strumento | Applica | 55 | 1656 | 215 | Statio tempestatum Tenel |
+| 12 | La probabilità di contaminare il vicino | Stima di Fermi | Applica | 55 | 1613 | 238 | Spelunca Peul |
+| 13 | Le spore sopravvissute al rientro | Storia di una scoperta | Approfondisci | 55 | 1128 | 215 | Crystalli Gios |
+| 14 | Verso le tecnofirme | Ponte fra discipline | Approfondisci | 50 | 1025 | 218 | Vena Tonsil |
+| 15 | Da Kelvin a Tianwen-3 | Cronaca della colonia | Base | 50 | 1424 | 218 | Pharus Ulmi |
+| 16 | Glossario della panspermia | Glossario ragionato | Base | 45 | 1510 | 201 | Terebra Zada |
+| 17 | La relazione sul rastrello di esposizione | Relazione di campo | Applica | 55 | 989 | 217 | Fodina Oradu |
+| 18 | Che cosa la panspermia non stabilisce | Modello e limiti | Approfondisci | 50 | 1542 | 207 | Cippus Silgi |
+| 19 | Sintesi del ciclo | Sintesi | Approfondisci | 50 | 1503 | 214 | Pharus Riar |
+| 20 | Problemi sulla panspermia | Banca di problemi | Applica | 70 | 1053 | 866 | Naufragium Verel |
+
+## 110. Tecnofirme, SETI ed equazione di Drake
+
+*Un pianeta senza atmosfera e lontano dalla stella, dove il silenzio radio e il freddo rendono possibile una ricerca che altrove sarebbe impossibile* Pianeta B-35, area «Cercare la vita nella galassia». Voci: Liesbeth Vermeer, radioastronoma; Tomás Arriaga, ingegnere dei ricevitori; Nadia Barsukova, analisi dei segnali; Esther Kibaki, docente del programma.
+
+Concetti: tecnofirma; biofirma; SETI; equazione di Drake; paradosso di Fermi; segnale a banda stretta; banda dell'acqua; temperatura di sistema; equazione del radiometro; rapporto segnale rumore; potenza isotropa equivalente; interferenza di origine umana; falso positivo; verifica indipendente; calore di scarto; eccesso infrarosso; megastruttura; inquinante atmosferico artificiale; illuminazione artificiale; anomalia di transito; soluzione del paradosso; grande filtro; durata di una civiltà.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa cercheremmo | Capitolo di campo | Base | 70 | 2197 | 239 | Vicus Paver |
+| 02 | La ricerca di segnali radio | Capitolo di campo | Applica | 70 | 1885 | 218 | base delle stazioni |
+| 03 | L'equazione di Drake e il paradosso di Fermi | Capitolo di campo | Approfondisci | 75 | 2361 | 232 | base delle stazioni |
+| 04 | Il telescopio e la schiera di dipoli | Biografia di uno strumento | Applica | 55 | 1358 | 228 | Observatorium Loel |
+| 05 | Il catalogo delle candidate | Lettura di dati | Applica | 55 | 1704 | 202 | Terebra Mipe |
+| 06 | L'ago nel pagliaio a nove dimensioni | Analogia guidata | Base | 50 | 1237 | 235 | Bolis Eldu |
+| 07 | Cinque errori su SETI | Errore del colono | Base | 50 | 1599 | 211 | Excubitorium Vaar |
+| 08 | Mandare segnali o soltanto ascoltare | Dialogo | Approfondisci | 55 | 1250 | 246 | Domus vitreae Mori |
+| 09 | L'equazione del radiometro | Dimostrazione | Approfondisci | 55 | 1282 | 240 | Arcus Alza |
+| 10 | Il segnale Wow! e i falsi positivi | Caso della colonia | Base | 50 | 1232 | 218 | Crater Lerbe |
+| 11 | Quanto lontano ci sentirebbero | Stima di Fermi | Applica | 55 | 1163 | 239 | Spelunca Tersil |
+| 12 | Misurare il rumore di fondo | Esperimento sul campo | Base | 55 | 1437 | 216 | Castrum primae expeditionis |
+| 13 | Le tecnofirme atmosferiche | Storia di una scoperta | Approfondisci | 55 | 1666 | 246 | Crystalli Tonsa |
+| 14 | La fine del volume | Ponte fra discipline | Approfondisci | 50 | 1102 | 242 | Vena Dape |
+| 15 | Da Ozma a Breakthrough Listen | Cronaca della colonia | Base | 50 | 1514 | 211 | Pharus Tonal |
+| 16 | Glossario delle tecnofirme | Glossario ragionato | Base | 45 | 1521 | 213 | Cippus Osqua |
+| 17 | La relazione su una candidata | Relazione di campo | Applica | 55 | 1453 | 210 | Statio tempestatum Marten |
+| 18 | Che cosa la ricerca non stabilisce | Modello e limiti | Approfondisci | 50 | 1046 | 217 | Saxum Gisa |
+| 19 | Sintesi del ciclo | Sintesi | Approfondisci | 50 | 1234 | 241 | Pharus Seri |
+| 20 | Problemi sulle tecnofirme | Banca di problemi | Applica | 70 | 1775 | 1080 | Naufragium Momo |
 
 ## 51. Materia, proprietà e densità
 

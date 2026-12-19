@@ -19707,6 +19707,4677 @@
     }
    ]
   },
+  "biology-29": {
+   "indice": 103,
+   "titolo": "Encelado e i suoi pennacchi",
+   "area": "Mondi del sistema solare",
+   "pianeta": "B-29",
+   "colonia": "Nova Movermo",
+   "villaggio": "Pagus Noqemo",
+   "carta": {
+    "angolo": "Un pianeta temperato con atmosfera densa e sorgenti idrotermali che depositano travertino, dove la colonia campiona sul posto la chimica che su Encelado si raccoglie attraversando un pennacchio",
+    "filo": [
+     "B-29 ha raggio 5014 chilometri e massa 0,488 volte quella terrestre, da cui una gravità di 7,72 metri al secondo quadrato, pari a 0,787 volte quella terrestre. Orbita a 0,927 unità astronomiche da G8V, una stella gialla con temperatura efficace di 5480 kelvin e luminosità 0,6761 volte quella solare. L'anno dura 336,2 giorni terrestri e il giorno 27,97 ore.",
+     "Il pianeta riceve il 78,7 per cento del flusso terrestre e si trova dentro la zona abitabile conservativa di G8V, che va da 0,7815 a 1,3781 unità astronomiche. L'atmosfera pesa 5,9088 bar, contiene il 7,86 per cento di anidride carbonica e trattiene 49,8 kelvin, quindi la temperatura media vale 20,46 gradi contro i 243,79 kelvin di equilibrio radiativo. L'albedo vale il 25,17 per cento.",
+     "Il pianeta è temperato e ha acqua liquida in superficie, e questo è il motivo della colonia. Lungo la fascia di fratture del settore orientale risalgono acque profonde a novanta gradi, che depositano terrazze di travertino e alimentano vasche alcaline dove crescono tappeti laminati. È un sistema idrotermale che si può campionare con un secchio e un termometro, mentre su Encelado la stessa chimica si raccoglie attraversando a chilometri al secondo un getto di vapore e granelli di ghiaccio.",
+     "Al programma che vi lavora spettano tre questioni. La prima è la fisica dei getti: come un liquido con gas disciolti risale in una frattura verso una regione a bassa pressione, con quale velocità esce e quanta parte del materiale ricade. La seconda è la chimica di un'acqua che ha soggiornato a lungo a contatto con la roccia: sali, silice, fosfati, idrogeno e molecole organiche, con le concentrazioni e il pH che ne derivano. La terza è il bilancio energetico della metanogenesi, calcolato qui su acque misurate e su Encelado su un campione raccolto in volo.",
+     "Il pianeta ospita anche un villaggio, Pagus Noqemo, i cui abitanti usano da generazioni le vasche calde e ne conoscono le variazioni stagionali. Il programma ne registra il conto con il consenso del villaggio e lo cita come serie indipendente dalle proprie misure.",
+     "Il limite del confronto è dichiarato. Qui la gravità vale 7,72 metri al secondo quadrato contro gli 0,113 di Encelado, l'atmosfera preme con 5,9088 bar invece che con nulla, e nessun getto raggiunge lo spazio: quello che si trasferisce sono i processi chimici e il metodo, invece dei valori.",
+     "Sigbjørn Haugland ha aperto il quaderno delle sorgenti, il registro in cui si annotano portate, temperature e analisi, con una nota che il programma ripete: un campione raccolto in volo porta con sé la propria storia di frammentazione, e il modo migliore per leggerlo è conoscere un sistema simile che si possa toccare."
+    ]
+   },
+   "parole": 26261,
+   "autovalutazione": 4669,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-29/01-una-luna-attiva.md",
+     "titolo": "Una piccola luna attiva",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 90,
+     "parole": 1889,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "attiva",
+      "struttura",
+      "superficie",
+      "confronto",
+      "lune",
+      "raro",
+      "sorgenti",
+      "villaggio",
+      "sorpresa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Movermo"
+     },
+     "concetti": [
+      "criovulcanismo",
+      "risonanza orbitale",
+      "riscaldamento mareale",
+      "velocità di fuga"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-29/02-pennacchi-e-strisce.md",
+     "titolo": "Le strisce di tigre e i pennacchi",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1982,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "scoperta",
+      "fratture",
+      "flusso",
+      "marea",
+      "destini",
+      "vasche",
+      "portata",
+      "polo",
+      "durata",
+      "restano",
+      "gas",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "pennacchio",
+      "strisce di tigre",
+      "criovulcanismo",
+      "riscaldamento mareale"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-29/03-oceano-e-chimica.md",
+     "titolo": "L'oceano e la sua chimica",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1919,
+     "autovalutazione": 227,
+     "esercizi": 3,
+     "sezioni": [
+      "prove",
+      "struttura",
+      "sali",
+      "silice",
+      "idrogeno",
+      "organiche",
+      "locali",
+      "nondice",
+      "ordine",
+      "leggere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "oceano globale",
+      "librazione",
+      "attività idrotermale",
+      "silice colloidale",
+      "salinità",
+      "pH alcalino",
+      "fosfati",
+      "molecole organiche",
+      "serpentinizzazione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-29/04-esperimento-geyser.md",
+     "titolo": "Un geyser in bottiglia",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1411,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "encelado",
+      "cautele",
+      "varianti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Domus vitreae Vaten"
+     },
+     "concetti": [
+      "criovulcanismo",
+      "pennacchio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-29/05-dati-pennacchi.md",
+     "titolo": "La composizione dei pennacchi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1388,
+     "autovalutazione": 209,
+     "esercizi": 3,
+     "sezioni": [
+      "passaggi",
+      "gas",
+      "granelli",
+      "locali",
+      "ricostruzione",
+      "fuori",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Statio tempestatum Cael"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "analizzatore di polvere",
+      "salinità",
+      "molecole organiche",
+      "fosfati"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-29/06-analogia-valvola.md",
+     "titolo": "La valvola e la pentola",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1231,
+     "autovalutazione": 237,
+     "esercizi": 3,
+     "sezioni": [
+      "valvola",
+      "pentola",
+      "ingannano",
+      "migliore",
+      "funzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Scalae Terza"
+     },
+     "concetti": [
+      "pennacchio",
+      "criovulcanismo",
+      "riscaldamento mareale"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-29/07-errori-encelado.md",
+     "titolo": "Errori frequenti su Encelado",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1072,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "velocita",
+      "abitabilita",
+      "verifica",
+      "ricorrono",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Excubitorium Topa"
+     },
+     "concetti": [
+      "criovulcanismo",
+      "velocità di fuga",
+      "velocità orbitale",
+      "elementi essenziali"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-29/08-dialogo-metano.md",
+     "titolo": "La riunione sul metano",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1258,
+     "autovalutazione": 267,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "nodo",
+      "tecnico",
+      "conclusione",
+      "chiudere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Observatorium Vermo"
+     },
+     "concetti": [
+      "metanogenesi",
+      "energia libera di reazione",
+      "serpentinizzazione",
+      "molecole organiche"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-29/09-dimostrazione-fuga.md",
+     "titolo": "La velocità di fuga",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1139,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "orbitale",
+      "pennacchi",
+      "limiti",
+      "orbita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arcus Darin"
+     },
+     "concetti": [
+      "velocità di fuga",
+      "velocità orbitale"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-29/10-caso-scoperta-2005.md",
+     "titolo": "La scoperta del 2005",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1130,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "anomalia",
+      "conferma",
+      "insegna",
+      "convincente",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crustae Pegi"
+     },
+     "concetti": [
+      "pennacchio",
+      "criovulcanismo",
+      "strisce di tigre"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-29/11-strumenti-cassini.md",
+     "titolo": "Lo spettrometro e l'analizzatore di polvere",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1248,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "inms",
+      "cda",
+      "prove",
+      "servirebbe",
+      "oltre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Bolis Cais"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "analizzatore di polvere",
+      "molecole organiche"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-29/12-stima-energia.md",
+     "titolo": "Stimare l'energia della metanogenesi",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1190,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "encelado",
+      "locali",
+      "flusso",
+      "ipotesi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Spelunca Daqua"
+     },
+     "concetti": [
+      "metanogenesi",
+      "energia libera di reazione",
+      "quoziente di reazione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-29/13-scoperta-fosfati.md",
+     "titolo": "I fosfati del 2023",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1178,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "raro",
+      "scoperta",
+      "spiegazione",
+      "stabilisce",
+      "passaggio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arenae Ulqua"
+     },
+     "concetti": [
+      "fosfati",
+      "pH alcalino",
+      "elementi essenziali",
+      "salinità"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-29/14-ponte-titano.md",
+     "titolo": "Dai pennacchi alla chimica senza acqua",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1151,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "successivo",
+      "metodo",
+      "protezione",
+      "domande-nuove",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Vena Lerza"
+     },
+     "concetti": [
+      "molecole organiche",
+      "elementi essenziali",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-29/15-cronaca-encelado.md",
+     "titolo": "Da Herschel a Orbilander",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1141,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "fine",
+      "future",
+      "insegna",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Pharus Momar"
+     },
+     "concetti": [
+      "pennacchio",
+      "oceano globale",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-29/16-glossario-encelado.md",
+     "titolo": "Glossario dei pennacchi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1217,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "relazioni",
+      "confusioni",
+      "uso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Terebra Quaul"
+     },
+     "concetti": [
+      "criovulcanismo",
+      "pennacchio",
+      "librazione",
+      "velocità di fuga",
+      "metanogenesi",
+      "attività idrotermale"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-29/17-relazione-sorgenti.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1154,
+     "autovalutazione": 213,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "correlazioni",
+      "risorse",
+      "aperte",
+      "struttura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Fodina Orara"
+     },
+     "concetti": [
+      "attività idrotermale",
+      "salinità",
+      "pH alcalino",
+      "fosfati",
+      "metanogenesi"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-29/18-limiti-encelado.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1150,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "strumenti",
+      "campione",
+      "logico",
+      "dopo",
+      "dichiarare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Cippus Norsil"
+     },
+     "concetti": [
+      "molecole organiche",
+      "attività idrotermale",
+      "spettrometria di massa",
+      "elementi essenziali"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-29/19-sintesi-encelado.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1221,
+     "autovalutazione": 226,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "distinzioni",
+      "aperta",
+      "collegamenti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Sceletus Mida"
+     },
+     "concetti": [
+      "oceano globale",
+      "attività idrotermale",
+      "elementi essenziali",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-29/20-problemi-encelado.md",
+     "titolo": "Problemi sui pennacchi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1192,
+     "autovalutazione": 540,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "impostazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Naufragium Verpa"
+     },
+     "concetti": [
+      "velocità di fuga",
+      "velocità orbitale",
+      "metanogenesi",
+      "energia libera di reazione",
+      "salinità",
+      "fosfati",
+      "pennacchio"
+     ]
+    }
+   ]
+  },
+  "biology-30": {
+   "indice": 104,
+   "titolo": "Titano, la chimica senza acqua",
+   "area": "Mondi del sistema solare",
+   "pianeta": "B-30",
+   "colonia": "Portus Sollidu",
+   "villaggio": "Pagus Shaqeok",
+   "carta": {
+    "angolo": "Un pianeta grande e freddo con atmosfera sottile e pesante, dove la colonia studia pozze di idrocarburi liquidi a cielo aperto e tiene una camera fredda che scende a novanta kelvin, per capire che cosa possa accadere in un solvente privo di acqua",
+    "filo": [
+     "B-30 ha raggio 8059 chilometri e massa 2,026 volte quella terrestre, da cui una gravità di 12,41 metri al secondo quadrato, pari a 1,265 volte quella terrestre. Orbita a 1,065 unità astronomiche da G8V, una stella gialla con temperatura efficace di 5480 kelvin e luminosità 0,6761 volte quella solare. L'anno dura 414,3 giorni terrestri e il giorno 26,73 ore.",
+     "L'atmosfera è sottile e pesante: 0,412 bar di pressione al suolo, con una frazione di anidride carbonica del 87,7 per cento e il resto quasi tutto azoto. La massa molare media della miscela risulta attorno ai quarantadue grammi per mole, e insieme alla gravità elevata produce un'atmosfera schiacciata, in cui la pressione dimezza ogni tre chilometri di quota. La temperatura al suolo è di 12,7 gradi, con un effetto serra di 62,0 kelvin sopra la temperatura di equilibrio.",
+     "A quattordici chilometri dal porto si stende un campo di pozze di idrocarburi liquidi, alimentate da risalite che attraversano una formazione sedimentaria ricca di materia organica. Ventitré pozze sono state censite, la maggiore con una superficie di millequattrocento metri quadrati e una profondità massima di nove metri. Il liquido è una miscela di idrocarburi saturi, aromatici e resine, con una viscosità che varia di tre ordini di grandezza secondo la temperatura del giorno. Attorno alle pozze si forma una crosta di materiale organico indurito, che il vento sbriciola e trasporta in piccole dune sottovento.",
+     "Al programma che vi lavora spettano quattro questioni. La prima è la chimica di un solvente privo di acqua, dove si sciolgono gli idrocarburi e quasi nulla dei sali e delle molecole polari. La seconda è la velocità delle reazioni al freddo, studiata nella camera fredda che scende a novanta kelvin, dove il metano resta liquido. La terza è il destino del materiale organico depositato, che qui si indurisce in croste e dune come su Titano. La quarta è il volo con rotori in un'atmosfera di densità diversa da quella terrestre, questione pratica per i droni della colonia e analoga a quella della missione Dragonfly.",
+     "Il confronto con Titano procede per differenze oltre che per somiglianze. Qui l'atmosfera è sottile e schiacciata, lì densa e alta; qui il solvente non acquoso è un bitume a temperatura mite, lì è metano a novantaquattro kelvin; qui il volo richiede quasi il doppio della potenza terrestre, lì ne richiede quaranta volte meno. Il registro delle pozze riporta ogni misura locale accanto al valore corrispondente di Titano, affinché la distanza fra i due sistemi resti visibile."
+    ]
+   },
+   "parole": 25963,
+   "autovalutazione": 4596,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-30/01-una-luna-con-aria.md",
+     "titolo": "Una luna con un'atmosfera",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1527,
+     "autovalutazione": 248,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "resta",
+      "altezza",
+      "massa",
+      "composizione",
+      "prepara",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Portus Sollidu"
+     },
+     "concetti": [
+      "atmosfera di azoto",
+      "altezza di scala",
+      "densità dell'atmosfera",
+      "velocità di fuga"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-30/02-fotochimica-nebbie.md",
+     "titolo": "Fotochimica e nebbie organiche",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1659,
+     "autovalutazione": 251,
+     "esercizi": 3,
+     "sezioni": [
+      "reagenti",
+      "crescita",
+      "tholin",
+      "destino",
+      "prebiotica",
+      "misura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "fotochimica",
+      "radicale",
+      "tholin",
+      "nebbia organica",
+      "spettrometria di massa"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-30/03-clima-e-laghi.md",
+     "titolo": "Serra, anti-serra e il ciclo del metano",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1704,
+     "autovalutazione": 250,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "profilo",
+      "ciclo",
+      "dune",
+      "aperto",
+      "radar",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "effetto serra",
+      "effetto anti-serra",
+      "ciclo del metano",
+      "laghi di idrocarburi",
+      "dune organiche"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-30/04-esperimento-solventi.md",
+     "titolo": "Che cosa scioglie che cosa",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1283,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "locale",
+      "titano",
+      "prima",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Domus vitreae Tosol"
+     },
+     "concetti": [
+      "solvente apolare",
+      "chiralità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-30/05-dati-huygens.md",
+     "titolo": "I dati di Huygens",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1250,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "discesa",
+      "suolo",
+      "composizione",
+      "immagini",
+      "fuori",
+      "profilo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Statio tempestatum Liten"
+     },
+     "concetti": [
+      "altezza di scala",
+      "densità dell'atmosfera",
+      "spettrometria di massa"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-30/06-analogia-pozze.md",
+     "titolo": "Le pozze e i laghi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1168,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "condividono",
+      "rompe",
+      "terza",
+      "usa",
+      "viscosita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Saxum Quada"
+     },
+     "concetti": [
+      "solvente apolare",
+      "laghi di idrocarburi",
+      "dune organiche"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-30/07-errori-titano.md",
+     "titolo": "Cinque errori su Titano",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1199,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "colore",
+      "freddo",
+      "equilibrio",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Caca"
+     },
+     "concetti": [
+      "nebbia organica",
+      "legge di Arrhenius",
+      "costante di equilibrio",
+      "numero di Love"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-30/08-dialogo-solventi.md",
+     "titolo": "Una vita in un altro solvente",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1378,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "ostacoli",
+      "favore",
+      "verificabile",
+      "camera",
+      "conclusione",
+      "limiti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Observatorium Solse"
+     },
+     "concetti": [
+      "solvente apolare",
+      "chiralità",
+      "energia di attivazione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-30/09-dimostrazione-altezza.md",
+     "titolo": "L'altezza di scala",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1198,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "significato",
+      "limiti",
+      "verifica",
+      "massa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Arcus Ternor"
+     },
+     "concetti": [
+      "altezza di scala",
+      "densità dell'atmosfera"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-30/10-caso-atterraggio.md",
+     "titolo": "L'atterraggio del 2005",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1256,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "canale",
+      "insegna",
+      "locale",
+      "discesa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Silva lapidea Fenul"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "nebbia organica"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-30/11-strumenti-dragonfly.md",
+     "titolo": "Gli strumenti di Dragonfly",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1348,
+     "autovalutazione": 228,
+     "esercizi": 3,
+     "sezioni": [
+      "missione",
+      "strumenti",
+      "chiralita",
+      "drone",
+      "limiti",
+      "sito",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Bolis Tenora"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "chiralità",
+      "volo rotorico",
+      "cratere da impatto"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-30/12-stima-volo.md",
+     "titolo": "La potenza per volare",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1330,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "confronto",
+      "verifica",
+      "autonomia",
+      "trascura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 26,
+      "name": "Spelunca Velgi"
+     },
+     "concetti": [
+      "volo rotorico",
+      "densità dell'atmosfera"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-30/13-scoperta-interno.md",
+     "titolo": "L'interno rianalizzato",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1354,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "rianalisi",
+      "modello",
+      "abitabilita",
+      "decidera",
+      "ritardo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Crystalli Dacor"
+     },
+     "concetti": [
+      "numero di Love",
+      "ghiaccio ad alta pressione"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-30/14-ponte-biofirme.md",
+     "titolo": "Dalla chimica senza acqua alle biofirme",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1413,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "biofirme",
+      "falsi",
+      "protezione",
+      "successivo",
+      "errore",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 9,
+      "name": "Vena Osbe"
+     },
+     "concetti": [
+      "fotochimica",
+      "nebbia organica",
+      "effetto anti-serra",
+      "chiralità",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-30/15-cronaca-titano.md",
+     "titolo": "Da Huygens a Dragonfly",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1301,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "voyager",
+      "fine",
+      "dragonfly",
+      "insegna",
+      "archivio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Pharus Rais"
+     },
+     "concetti": [
+      "nebbia organica",
+      "ciclo del metano",
+      "numero di Love"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-30/16-glossario-titano.md",
+     "titolo": "Glossario della chimica senza acqua",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1339,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "atmosfera",
+      "chimica",
+      "interno",
+      "relazioni",
+      "numeri",
+      "confusioni",
+      "costruzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 29,
+      "name": "Terebra Giton"
+     },
+     "concetti": [
+      "altezza di scala",
+      "effetto anti-serra",
+      "solvente apolare",
+      "fotochimica",
+      "radicale",
+      "tholin",
+      "legge di van 't Hoff",
+      "numero di Love"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-30/17-relazione-stagione.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1214,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "cinetiche",
+      "risorse",
+      "aperte",
+      "avvertenze",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Fodina Riel"
+     },
+     "concetti": [
+      "solvente apolare",
+      "energia di attivazione",
+      "dune organiche"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-30/18-limiti-titano.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1232,
+     "autovalutazione": 237,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "campionamento",
+      "temporale",
+      "logico",
+      "dichiarare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 25,
+      "name": "Cippus Zape"
+     },
+     "concetti": [
+      "nebbia organica",
+      "spettrometria di massa",
+      "numero di Love",
+      "ciclo del metano"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-30/19-sintesi-titano.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1125,
+     "autovalutazione": 257,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "distinzioni",
+      "aperto",
+      "posto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Sceletus Tonda"
+     },
+     "concetti": [
+      "altezza di scala",
+      "fotochimica",
+      "ciclo del metano",
+      "solvente apolare",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-30/20-problemi-titano.md",
+     "titolo": "Problemi su Titano",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 685,
+     "autovalutazione": 444,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Naufragium Arto"
+     },
+     "concetti": [
+      "altezza di scala",
+      "densità dell'atmosfera",
+      "legge di Arrhenius",
+      "legge di van 't Hoff",
+      "volo rotorico",
+      "effetto serra"
+     ]
+    }
+   ]
+  },
+  "biology-31": {
+   "indice": 105,
+   "titolo": "Scoprire gli esopianeti",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-31",
+   "colonia": "Nova Lira",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una colonia su un pianeta caldo e nuvoloso che gira in due giorni e mezzo attorno a una nana rossa, con una specola d'alta quota sopra il mantello di nubi, dove il programma misura i transiti dei mondi vicini e calcola che aspetto avrebbe il proprio pianeta visto da fuori",
+    "filo": [
+     "B-31 ha raggio 7008 chilometri e massa 1,331 volte quella terrestre, da cui una gravità di 10,79 metri al secondo quadrato, pari a 1,100 volte quella terrestre. Orbita a 0,0204 unità astronomiche da M5V, una nana rossa con temperatura efficace di 3060 kelvin e luminosità 0,0030 volte quella solare. L'anno dura 2,6408 giorni terrestri e il giorno 17,04 ore, quindi un anno contiene poco meno di quattro giorni locali.",
+     "L'atmosfera pesa 21,58 bar al suolo, con pochissima anidride carbonica e il resto quasi tutto azoto, e un mantello di nubi riflette il 68,8 per cento della luce che arriva. La temperatura superficiale è di 86,4 gradi, appena 18,0 kelvin sopra la temperatura di equilibrio, perché l'albedo elevata compensa in parte la vicinanza alla stella. Il flusso ricevuto vale 727 volte cento quello terrestre, e la zona abitabile della stella comincia a 0,0522 unità astronomiche, cioè due volte e mezzo più lontano dell'orbita della colonia.",
+     "La specola del programma sorge a quattordici chilometri di quota, sulla cresta del massiccio vulcanico a est del porto, dove la pressione scende a 5,2 bar e il mantello di nubi resta al di sotto. Da lì si misurano le curve di luce delle stelle vicine, i transiti degli altri due pianeti del sistema e le velocità radiali con uno spettrografo sotto vuoto, che la colonia mantiene stabile al decimo di grado.",
+     "Il programma che vi lavora ha quattro questioni da affrontare. La prima è il contrasto: un pianeta brilla miliardi di volte meno della propria stella, e le misure indirette aggirano questo ostacolo invece di vincerlo. La seconda è la geometria: un transito richiede un allineamento che capita di rado, e la probabilità si calcola. La terza è la selezione: ogni metodo trova con facilità alcuni tipi di pianeti, quindi i cataloghi descrivono gli strumenti oltre che la Galassia. La quarta è la verifica: un calo periodico di luce può venire da una coppia di stelle invece che da un pianeta.",
+     "B-31 stesso serve da caso di studio. Visto da lontano produrrebbe un transito profondo 2 641 parti per milione, trentuno volte quello della Terra davanti al Sole, con una durata di cinquantaquattro minuti e una probabilità di allineamento del 4,5 per cento. La velocità radiale della stella oscillerebbe con semiampiezza di 2,07 metri al secondo, ventitré volte il valore che la Terra impone al Sole. Il programma usa questi numeri in ogni modulo, perché mostrano con un esempio concreto perché i mondi attorno alle nane rosse siano i più facili da trovare."
+    ]
+   },
+   "parole": 26367,
+   "autovalutazione": 4692,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-31/01-perche-difficile.md",
+     "titolo": "Perché è difficile vederli",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1668,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "contrasto",
+      "separazione",
+      "indiretti",
+      "centro",
+      "prepara",
+      "indiretti-limiti",
+      "specola",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Lira"
+     },
+     "concetti": [
+      "contrasto",
+      "immagine diretta",
+      "coronografo",
+      "astrometria"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-31/02-velocita-radiali.md",
+     "titolo": "Le velocità radiali",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1700,
+     "autovalutazione": 230,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "ordini",
+      "misure",
+      "stella",
+      "indispensabile",
+      "curva",
+      "forma",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "velocità radiale",
+      "effetto Doppler",
+      "semiampiezza",
+      "massa minima"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-31/03-transiti.md",
+     "titolo": "I transiti",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1614,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "forma",
+      "falsi",
+      "densita",
+      "missioni",
+      "durata",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "transito",
+      "profondità del transito",
+      "durata del transito",
+      "probabilità di transito",
+      "curva di luce",
+      "oscuramento al bordo",
+      "falso positivo",
+      "validazione statistica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-31/04-esperimento-transito.md",
+     "titolo": "Un transito sul tavolo",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1262,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "collegamento",
+      "utilita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Domus vitreae Pasol"
+     },
+     "concetti": [
+      "transito",
+      "profondità del transito",
+      "oscuramento al bordo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-31/05-dati-nostro-pianeta.md",
+     "titolo": "B-31 visto da fuori",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1275,
+     "autovalutazione": 232,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "quattro",
+      "contrasto",
+      "sbaglierebbe",
+      "altri",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Observatorium Cato"
+     },
+     "concetti": [
+      "profondità del transito",
+      "durata del transito",
+      "probabilità di transito",
+      "semiampiezza",
+      "contrasto"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-31/06-analogia-lucciola.md",
+     "titolo": "La lucciola e il faro",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1287,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "immagine",
+      "regge",
+      "inganna",
+      "migliore",
+      "terzo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Pharus Tenver"
+     },
+     "concetti": [
+      "contrasto",
+      "immagine diretta",
+      "coronografo"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-31/07-errori-esopianeti.md",
+     "titolo": "Cinque errori sugli esopianeti",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1254,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "cataloghi",
+      "massa",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Excubitorium Solra"
+     },
+     "concetti": [
+      "massa minima",
+      "profondità del transito",
+      "zona abitabile",
+      "contrasto",
+      "preferenze di un metodo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-31/08-dialogo-eta-terra.md",
+     "titolo": "Quanti mondi come il nostro",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1337,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "definizione",
+      "correzione",
+      "nodo",
+      "conclusione",
+      "nane",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Statio tempestatum Cari"
+     },
+     "concetti": [
+      "preferenze di un metodo",
+      "zona abitabile",
+      "validazione statistica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-31/09-dimostrazione-semiampiezza.md",
+     "titolo": "La semiampiezza della velocità radiale",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1210,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "esponenti",
+      "limiti",
+      "verifica",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Zaton"
+     },
+     "concetti": [
+      "semiampiezza",
+      "velocità radiale",
+      "massa minima"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-31/10-caso-51-pegasi.md",
+     "titolo": "51 Pegasi b, 1995",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1436,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "annuncio",
+      "previsto",
+      "resistenza",
+      "insegna",
+      "seguito",
+      "ancora",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Silva lapidea Silter"
+     },
+     "concetti": [
+      "gioviano caldo",
+      "velocità radiale",
+      "semiampiezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-31/11-strumenti-missioni.md",
+     "titolo": "Dagli spettrografi a PLATO",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1244,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "spettrografi",
+      "fotometri",
+      "altri",
+      "coronografi",
+      "prossima",
+      "limiti-spettrografo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Bolis Duse"
+     },
+     "concetti": [
+      "astrosismologia",
+      "microlente gravitazionale",
+      "astrometria",
+      "coronografo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-31/12-stima-probabilita.md",
+     "titolo": "La probabilità di transito",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1227,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "numeri",
+      "correzione",
+      "verifica",
+      "durata",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Spelunca Lernor"
+     },
+     "concetti": [
+      "probabilità di transito",
+      "preferenze di un metodo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-31/13-scoperta-valle.md",
+     "titolo": "La valle dei raggi",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1245,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "scoperta",
+      "spiegazione",
+      "masse",
+      "conta",
+      "atmosfere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Crystalli Peal"
+     },
+     "concetti": [
+      "valle dei raggi",
+      "super-Terra",
+      "densità media",
+      "astrosismologia"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-31/14-ponte-atmosfere.md",
+     "titolo": "Dalla scoperta alla caratterizzazione",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1219,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "condizioni",
+      "bersagli",
+      "lavoro",
+      "strumento",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Vena Lergi"
+     },
+     "concetti": [
+      "profondità del transito",
+      "contrasto",
+      "preferenze di un metodo",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-31/15-cronaca-esopianeti.md",
+     "titolo": "Da Wolszczan a Roman",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1139,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "tempi",
+      "insegna",
+      "seguito",
+      "locale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Pharus Tonda"
+     },
+     "concetti": [
+      "gioviano caldo",
+      "microlente gravitazionale",
+      "astrometria",
+      "valle dei raggi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-31/16-glossario-esopianeti.md",
+     "titolo": "Glossario della ricerca dei mondi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1536,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "metodi",
+      "popolazioni",
+      "verifica",
+      "relazioni",
+      "numeri",
+      "confusioni",
+      "costruzione",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Terebra Norcor"
+     },
+     "concetti": [
+      "velocità radiale",
+      "massa minima",
+      "transito",
+      "profondità del transito",
+      "oscuramento al bordo",
+      "falso positivo",
+      "gioviano caldo",
+      "valle dei raggi"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-31/17-relazione-specola.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1236,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "periodi",
+      "risorse",
+      "aperte",
+      "avvertenze",
+      "confronto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Fodina Arca"
+     },
+     "concetti": [
+      "falso positivo",
+      "validazione statistica",
+      "curva di luce",
+      "preferenze di un metodo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-31/18-limiti-ricerca.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1173,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "selezione",
+      "stellari",
+      "conferme",
+      "logico",
+      "locale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Cippus Osfen"
+     },
+     "concetti": [
+      "preferenze di un metodo",
+      "massa minima",
+      "validazione statistica",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-31/19-sintesi-esopianeti.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1269,
+     "autovalutazione": 229,
+     "esercizi": 3,
+     "sezioni": [
+      "relazioni",
+      "distinzioni",
+      "statistica",
+      "coprire",
+      "posto",
+      "aggiunge",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Sceletus Tersa"
+     },
+     "concetti": [
+      "transito",
+      "velocità radiale",
+      "massa minima",
+      "valle dei raggi",
+      "preferenze di un metodo"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-31/20-problemi-esopianeti.md",
+     "titolo": "Problemi sugli esopianeti",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1036,
+     "autovalutazione": 500,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "impostazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Naufragium Rava"
+     },
+     "concetti": [
+      "profondità del transito",
+      "durata del transito",
+      "probabilità di transito",
+      "semiampiezza",
+      "densità media",
+      "massa minima"
+     ]
+    }
+   ]
+  },
+  "biology-32": {
+   "indice": 106,
+   "titolo": "Atmosfere degli esopianeti e JWST",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-32",
+   "colonia": "Appulsus Moliri",
+   "villaggio": "Pagus Okokqe",
+   "carta": {
+    "angolo": "Una colonia su un pianeta appena fuori dalla zona abitabile, tenuto temperato da un effetto serra di cento kelvin, dove il programma misura lo spettro della propria atmosfera guardando la stella tramontare attraverso il lembo del pianeta e riproduce in una cella lunga le bande delle molecole alle pressioni e alle temperature locali",
+    "filo": [
+     "B-32 ha raggio 8008 chilometri e massa 1,987 volte quella terrestre, da cui una gravità di 12,33 metri al secondo quadrato, pari a 1,257 volte quella terrestre. Orbita a 0,0879 unità astronomiche da M5V, una nana rossa con temperatura efficace di 3060 kelvin e luminosità 0,0030 volte quella solare. L'anno dura 23,6674 giorni terrestri e il giorno 19,24 ore.",
+     "L'atmosfera pesa 1,552 bar al suolo, con una frazione di anidride carbonica del 76,3 per cento e il resto quasi tutto azoto, da cui una massa molare media di 40,2 grammi per mole. L'altezza di scala vale 5,11 chilometri, e la temperatura superficiale di 31,4 gradi supera di 100,0 kelvin la temperatura di equilibrio: l'orbita cade appena oltre il limite esterno della zona abitabile, a 0,0752 unità astronomiche, e l'effetto serra dell'anidride carbonica colma la differenza.",
+     "La colonia sorge sul bordo di un antico bacino, e il programma dispone di due impianti. Il primo è una cella a lungo cammino, con quarantadue metri di base e riflessioni multiple fino a milleduecento metri di percorso ottico, in cui si misurano le bande delle molecole fra 0,1 millibar e 2 bar e fra centottanta e trecentoquaranta kelvin. Il secondo è la stazione delle occultazioni, a seimila metri di quota, da cui si segue M5V mentre tramonta dietro il lembo del pianeta: la luce attraversa allora una corda tangente di circa cinquecentosettanta chilometri, nella stessa geometria in cui la luce di una stella attraversa l'atmosfera di un esopianeta durante un transito.",
+     "Il programma ha quattro questioni da affrontare. La prima è il segnale: l'anello atmosferico aggiunge al disco del pianeta una frazione calcolabile, e per B-32 vale 4,4 parti per milione per altezza di scala contro una profondità di transito di 3 449. La seconda è il riconoscimento delle molecole dalle loro bande, che si sovrappongono e richiedono intervalli spettrali ampi. La terza è l'emissione termica, misurabile durante l'eclissi secondaria, che per B-32 a quindici micrometri vale 57 parti per milione con l'atmosfera attuale e 25 per una roccia nuda. La quarta è la contaminazione stellare, perché le macchie di una nana rossa imprimono nello spettro bande che somigliano a quelle del pianeta.",
+     "Il confronto con i bersagli reali procede per ordini di grandezza. Un gioviano caldo con atmosfera di idrogeno produce segnali di centinaia di parti per milione; B-32 ne produrrebbe qualche unità; la Terra davanti al Sole 0,22. La differenza dipende quasi tutta da due grandezze, la massa molare media e il raggio della stella, e il registro delle occultazioni le riporta accanto a ogni misura."
+    ]
+   },
+   "parole": 27378,
+   "autovalutazione": 4899,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-32/01-spettroscopia-trasmissione.md",
+     "titolo": "La spettroscopia di trasmissione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1887,
+     "autovalutazione": 243,
+     "esercizi": 3,
+     "sezioni": [
+      "geometria",
+      "segnale",
+      "massa",
+      "rumore",
+      "fuori",
+      "occultazione",
+      "costruzione",
+      "amplifica",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Moliri"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "altezza di scala",
+      "massa molare media",
+      "anello atmosferico",
+      "terminatore"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-32/02-molecole-bande.md",
+     "titolo": "Molecole e bande",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1795,
+     "autovalutazione": 236,
+     "esercizi": 3,
+     "sezioni": [
+      "visibile",
+      "infrarosso",
+      "abitabile",
+      "nubi",
+      "risoluzione",
+      "cella",
+      "piu-bande",
+      "finestre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "diffusione di Rayleigh",
+      "nubi e foschie",
+      "spettro di trasmissione"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-32/03-emissione-eclissi.md",
+     "titolo": "Emissione, eclissi secondarie e curve di fase",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1843,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "eclissi",
+      "distingue",
+      "spettro",
+      "fase",
+      "rocciosi",
+      "locale",
+      "brillanza",
+      "contrasto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "eclissi secondaria",
+      "curva di fase",
+      "legge di Planck",
+      "temperatura di brillanza",
+      "inversione termica",
+      "linea costiera cosmica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-32/04-esperimento-tramonto.md",
+     "titolo": "Il tramonto in un bicchiere",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1401,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "collegamento",
+      "lembo",
+      "davvero",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Domus vitreae Solva"
+     },
+     "concetti": [
+      "diffusione di Rayleigh",
+      "nubi e foschie"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-32/05-dati-occultazione.md",
+     "titolo": "L'occultazione del tramonto",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1545,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "geometria",
+      "bande",
+      "profilo",
+      "confronto",
+      "correzioni",
+      "serie",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Observatorium Duar"
+     },
+     "concetti": [
+      "occultazione",
+      "spettro di trasmissione",
+      "terminatore",
+      "altezza di scala",
+      "banda di assorbimento"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-32/06-analogia-eclissi-luna.md",
+     "titolo": "L'eclissi di luna",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1288,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "terrestre",
+      "rende",
+      "ferma",
+      "locale",
+      "sequenza",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Rinsil"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "terminatore",
+      "diffusione di Rayleigh",
+      "banda di assorbimento"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-32/07-errori-atmosfere.md",
+     "titolo": "Cinque errori sulle atmosfere",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1285,
+     "autovalutazione": 264,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "copertura",
+      "piatto",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Loel"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "nubi e foschie",
+      "contaminazione stellare",
+      "inversione bayesiana",
+      "significatività"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-32/08-dialogo-k2-18b.md",
+     "titolo": "Tre letture dello stesso spettro",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1304,
+     "autovalutazione": 241,
+     "esercizi": 3,
+     "sezioni": [
+      "fatti",
+      "posizioni",
+      "ammoniaca",
+      "riduzione",
+      "conclusione",
+      "decidere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Paca"
+     },
+     "concetti": [
+      "inversione bayesiana",
+      "significatività",
+      "nubi e foschie",
+      "spettro di trasmissione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-32/09-dimostrazione-segnale.md",
+     "titolo": "Il segnale di trasmissione",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1272,
+     "autovalutazione": 247,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "esponenti",
+      "limiti",
+      "verifica",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 4,
+      "name": "Vena Aller"
+     },
+     "concetti": [
+      "anello atmosferico",
+      "altezza di scala",
+      "massa molare media",
+      "spettro di trasmissione"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-32/10-caso-sodio-2001.md",
+     "titolo": "Il sodio del 2001",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1393,
+     "autovalutazione": 195,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "sodio",
+      "insegna",
+      "odierni",
+      "pratica",
+      "obbligato",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crustae Fenza"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "spettro di trasmissione",
+      "significatività"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-32/11-strumenti-jwst.md",
+     "titolo": "Gli strumenti di JWST",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1254,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "telescopio",
+      "strumenti",
+      "misurato",
+      "ore",
+      "locali",
+      "limiti-strumento",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Bolis Armo"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "eclissi secondaria",
+      "rapporto segnale-rumore"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-32/12-stima-transiti.md",
+     "titolo": "Quanti transiti servono",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1248,
+     "autovalutazione": 241,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "numeri",
+      "eclissi",
+      "bersagli",
+      "trascura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Spelunca Quanor"
+     },
+     "concetti": [
+      "rapporto segnale-rumore",
+      "spettro di trasmissione",
+      "eclissi secondaria"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-32/13-scoperta-so2.md",
+     "titolo": "L'anidride solforosa di WASP-39 b",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1247,
+     "autovalutazione": 242,
+     "esercizi": 3,
+     "sezioni": [
+      "pianeta",
+      "sorprende",
+      "fornisce",
+      "solida",
+      "distinguere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Scaturigo Qualer"
+     },
+     "concetti": [
+      "fotochimica",
+      "banda di assorbimento",
+      "significatività",
+      "inversione bayesiana"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-32/14-ponte-biofirme.md",
+     "titolo": "Dalle atmosfere alle biofirme",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1289,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "domanda",
+      "casi",
+      "linea",
+      "successivo",
+      "bersagli",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Cippus Penor"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "significatività",
+      "fotochimica",
+      "linea costiera cosmica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-32/15-cronaca-atmosfere.md",
+     "titolo": "Dal sodio ai mondi rocciosi",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1137,
+     "autovalutazione": 229,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "tempi",
+      "insegna",
+      "seguito",
+      "uso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Pharus Velqua"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "eclissi secondaria",
+      "curva di fase",
+      "linea costiera cosmica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-32/16-glossario-atmosfere.md",
+     "titolo": "Glossario degli spettri atmosferici",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1279,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "trasmissione",
+      "emissione",
+      "limiti",
+      "relazioni",
+      "numeri",
+      "confusioni",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Terebra Norfen"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "altezza di scala",
+      "eclissi secondaria",
+      "temperatura di brillanza",
+      "inversione termica",
+      "contaminazione stellare",
+      "inversione bayesiana",
+      "significatività"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-32/17-relazione-stazione.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1216,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "verifiche",
+      "risorse",
+      "aperte",
+      "avvertenze",
+      "confronto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Fodina Verli"
+     },
+     "concetti": [
+      "occultazione",
+      "banda di assorbimento",
+      "spettro di trasmissione",
+      "rapporto segnale-rumore"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-32/18-limiti-spettri.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1301,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "stella",
+      "nubi",
+      "interpretazione",
+      "geometrico",
+      "locale",
+      "aperto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Lapis Giul"
+     },
+     "concetti": [
+      "contaminazione stellare",
+      "macchie e facole",
+      "nubi e foschie",
+      "inversione bayesiana",
+      "significatività"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-32/19-sintesi-atmosfere.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1290,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "relazioni",
+      "limiti",
+      "stabilito",
+      "soglia",
+      "posto",
+      "aggiunge",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Sceletus Peul"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "eclissi secondaria",
+      "altezza di scala",
+      "contaminazione stellare",
+      "linea costiera cosmica"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-32/20-problemi-atmosfere.md",
+     "titolo": "Problemi sugli spettri atmosferici",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1104,
+     "autovalutazione": 564,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "impostazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Naufragium Isne"
+     },
+     "concetti": [
+      "altezza di scala",
+      "spettro di trasmissione",
+      "eclissi secondaria",
+      "legge di Planck",
+      "rapporto segnale-rumore"
+     ]
+    }
+   ]
+  },
+  "biology-33": {
+   "indice": 107,
+   "titolo": "Biofirme e falsi positivi",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-33",
+   "colonia": "Nova Tooraora",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una colonia su un pianeta nella zona abitabile di una nana rossa, con acqua liquida, tappeti microbici che producono metano e nessuna traccia di ossigeno nell'atmosfera, dove il programma misura che aspetto avrebbe il proprio mondo abitato visto da lontano e perché un osservatore potrebbe dichiararlo disabitato",
+    "filo": [
+     "B-33 ha raggio 6964 chilometri e massa 1,306 volte quella terrestre, da cui una gravità di 10,72 metri al secondo quadrato, pari a 1,093 volte quella terrestre. Orbita a 0,0668 unità astronomiche da M5V, una nana rossa con temperatura efficace di 3060 kelvin e luminosità 0,0030 volte quella solare. L'anno dura 15,6739 giorni terrestri e il giorno 29,12 ore, quindi un anno contiene poco meno di tredici giorni locali.",
+     "L'orbita cade dentro la zona abitabile della stella, che si estende fra 0,0522 e 0,0752 unità astronomiche, e la temperatura superficiale è di 14,5 gradi. L'atmosfera pesa 0,3214 bar, con una frazione di anidride carbonica del 86,5 per cento e il resto quasi tutto azoto, da cui una massa molare media di 41,8 grammi per mole e un'altezza di scala di 5,33 chilometri. L'effetto serra vale 55,5 kelvin, e l'acqua resta liquida nei bacini poco profondi del grande cratere.",
+     "Nei bacini vivono tappeti microbici che producono metano, e il metano si accumula nell'atmosfera fino a dodici parti per milione, perché in assenza di ossigeno i radicali che lo distruggono scarseggiano e il suo tempo di vita raggiunge i duecentoquaranta anni. L'ossigeno molecolare resta invece sotto il limite di rilevazione degli strumenti della colonia, una parte per milione, e nessuno strato di ozono si è formato. Il pianeta è abitato, e visto da lontano mancherebbe della biofirma più cercata.",
+     "Quattro questioni attendono il programma. La prima è l'inventario: quali gas l'atmosfera contenga, in quali abbondanze e con quali tempi di vita. La seconda è il bilancio, cioè quale flusso di produzione serva a mantenere ciascun gas, e se quel flusso superi quanto la geologia possa fornire. La terza è il disequilibrio, misurato come energia di Gibbs disponibile per mole di atmosfera. La quarta è la rilevabilità: quali di queste grandezze un osservatore lontano potrebbe misurare, e quali conclusioni ne trarrebbe.",
+     "Le grandezze della quarta questione sono fissate dalla geometria del sistema. B-33 visto da fuori produrrebbe un transito profondo 2 608 parti per milione, di novantotto minuti, con una probabilità di allineamento dell'1,36 per cento, e il segnale di un'altezza di scala varrebbe 4,0 parti per milione. Le bande del metano a 3,3 e 7,7 micrometri e quelle dell'anidride carbonica a 4,3 e 15 sarebbero in linea di principio raggiungibili sommando molti transiti; la banda dell'ozono a 9,6 micrometri mancherebbe, perché l'ozono manca."
+    ]
+   },
+   "parole": 26490,
+   "autovalutazione": 4696,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-33/01-che-cosa-biofirma.md",
+     "titolo": "Che cos'è una biofirma",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1736,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "definizione",
+      "requisiti",
+      "falsi",
+      "sola",
+      "prepara",
+      "confronto",
+      "altre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Tooraora"
+     },
+     "concetti": [
+      "biofirma",
+      "biofirma gassosa",
+      "biofirma di superficie",
+      "biofirma temporale",
+      "affidabilità",
+      "sopravvivenza",
+      "rilevabilità",
+      "falso positivo",
+      "falso negativo"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-33/02-bilancio-gas.md",
+     "titolo": "Il bilancio di un gas",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1795,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "relazione",
+      "terrestri",
+      "rovesciato",
+      "locale",
+      "misura",
+      "fuori",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "bilancio stazionario",
+      "tempo di vita",
+      "metanogenesi",
+      "fotochimica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-33/03-disequilibrio-falsi.md",
+     "titolo": "Disequilibrio, falsi positivi e falsi negativi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1574,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "idea",
+      "misura",
+      "anti",
+      "falsi",
+      "negativi",
+      "calcolo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "disequilibrio chimico",
+      "energia di Gibbs disponibile",
+      "anti-biofirma",
+      "falso positivo",
+      "falso negativo",
+      "dimero",
+      "ozono"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-33/04-esperimento-tempo-vita.md",
+     "titolo": "Misurare un tempo di vita",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1099,
+     "autovalutazione": 227,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "collegamento",
+      "sistema",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Domus vitreae Oraora"
+     },
+     "concetti": [
+      "tempo di vita",
+      "bilancio stazionario"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-33/05-dati-inventario.md",
+     "titolo": "L'inventario dei gas locali",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1477,
+     "autovalutazione": 208,
+     "esercizi": 3,
+     "sezioni": [
+      "principali",
+      "minori",
+      "monossido",
+      "osservatore",
+      "confronto",
+      "costruzione",
+      "senza-esito",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Statio tempestatum Vaver"
+     },
+     "concetti": [
+      "biofirma gassosa",
+      "tempo di vita",
+      "bilancio stazionario",
+      "anti-biofirma"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-33/06-analogia-galileo.md",
+     "titolo": "Il test di Galileo",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1192,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "esperimento",
+      "conta",
+      "locale",
+      "ferma",
+      "misuro",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Pharus Seli"
+     },
+     "concetti": [
+      "biofirma gassosa",
+      "biofirma di superficie",
+      "disequilibrio chimico",
+      "bordo rosso"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-33/07-errori-biofirme.md",
+     "titolo": "Cinque errori sulle biofirme",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1155,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "decisiva",
+      "assenza",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Paora"
+     },
+     "concetti": [
+      "biofirma",
+      "falso positivo",
+      "falso negativo",
+      "disequilibrio chimico",
+      "probabilità a priori"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-33/08-dialogo-controversie.md",
+     "titolo": "La fosfina e il solfuro di dimetile",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1242,
+     "autovalutazione": 222,
+     "esercizi": 3,
+     "sezioni": [
+      "fosfina",
+      "solfuro",
+      "posizioni",
+      "denominatore",
+      "conclusione",
+      "comune",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Orane"
+     },
+     "concetti": [
+      "biofirma gassosa",
+      "falso positivo",
+      "teorema di Bayes",
+      "rapporto di verosimiglianza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-33/09-dimostrazione-bilancio.md",
+     "titolo": "Il bilancio stazionario",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1427,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "avvicinamento",
+      "limiti",
+      "verifica",
+      "inverso",
+      "cessa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Alos"
+     },
+     "concetti": [
+      "bilancio stazionario",
+      "tempo di vita"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-33/10-caso-sorvolo-1990.md",
+     "titolo": "Il sorvolo del 1990",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1333,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "occasione",
+      "impostato",
+      "esiti",
+      "insegna",
+      "gratuita",
+      "protocollo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Silva lapidea Lerza"
+     },
+     "concetti": [
+      "biofirma",
+      "biofirma di superficie",
+      "disequilibrio chimico"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-33/11-strumenti-osservatore.md",
+     "titolo": "Che cosa misurerebbe un osservatore",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1509,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "bande",
+      "locale",
+      "gerarchia",
+      "servirebbe",
+      "metrica",
+      "servirebbe-locale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Bolis Rica"
+     },
+     "concetti": [
+      "biofirma gassosa",
+      "rilevabilità",
+      "ozono",
+      "dimero"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-33/12-stima-flusso.md",
+     "titolo": "Il flusso di metano locale",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1514,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "numeri",
+      "confronto",
+      "incertezze",
+      "fornisce",
+      "cautele",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 4,
+      "name": "Spelunca Sasil"
+     },
+     "concetti": [
+      "metanogenesi",
+      "bilancio stazionario",
+      "tempo di vita"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-33/13-scoperta-disequilibrio.md",
+     "titolo": "Il disequilibrio misurato",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1503,
+     "autovalutazione": 239,
+     "esercizi": 3,
+     "sezioni": [
+      "risultato",
+      "oceano",
+      "locale",
+      "anti",
+      "pratica",
+      "misurato",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Crustae Terbe"
+     },
+     "concetti": [
+      "disequilibrio chimico",
+      "energia di Gibbs disponibile",
+      "anti-biofirma"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-33/14-ponte-tecnofirme.md",
+     "titolo": "Dalle biofirme alle tecnofirme",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1159,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "cambia",
+      "valido",
+      "locale",
+      "formalismo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Vena Lerza"
+     },
+     "concetti": [
+      "biofirma",
+      "falso positivo",
+      "rapporto di verosimiglianza",
+      "probabilità a priori"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-33/15-cronaca-biofirme.md",
+     "titolo": "Da Lovelock a oggi",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 976,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "fasi",
+      "insegna",
+      "contributo",
+      "archivio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Pharus Sami"
+     },
+     "concetti": [
+      "biofirma",
+      "disequilibrio chimico",
+      "falso positivo",
+      "anti-biofirma"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-33/16-glossario-biofirme.md",
+     "titolo": "Glossario delle biofirme",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1128,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "bilancio",
+      "valutazione",
+      "relazioni",
+      "numeri",
+      "confusioni",
+      "costruzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Terebra Normi"
+     },
+     "concetti": [
+      "biofirma",
+      "affidabilità",
+      "sopravvivenza",
+      "rilevabilità",
+      "falso positivo",
+      "falso negativo",
+      "anti-biofirma",
+      "rapporto di verosimiglianza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-33/17-relazione-bacini.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1214,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "verifica",
+      "risorse",
+      "aperte",
+      "confronto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Fodina Marri"
+     },
+     "concetti": [
+      "bilancio stazionario",
+      "metanogenesi",
+      "falso negativo",
+      "rilevabilità"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-33/18-limiti-biofirme.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1114,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "campione",
+      "ignoti",
+      "soglie",
+      "logico",
+      "locale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Cippus Rinza"
+     },
+     "concetti": [
+      "falso positivo",
+      "falso negativo",
+      "probabilità a priori",
+      "rapporto di verosimiglianza",
+      "rilevabilità"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-33/19-sintesi-biofirme.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1266,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "relazione",
+      "distinzioni",
+      "stabilito",
+      "controesempio",
+      "posto",
+      "aggiunge",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Sceletus Peton"
+     },
+     "concetti": [
+      "biofirma",
+      "bilancio stazionario",
+      "disequilibrio chimico",
+      "falso positivo",
+      "falso negativo",
+      "rapporto di verosimiglianza"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-33/20-problemi-biofirme.md",
+     "titolo": "Problemi sulle biofirme",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1077,
+     "autovalutazione": 523,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "impostazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Naufragium Loora"
+     },
+     "concetti": [
+      "bilancio stazionario",
+      "tempo di vita",
+      "energia di Gibbs disponibile",
+      "teorema di Bayes",
+      "rapporto di verosimiglianza"
+     ]
+    }
+   ]
+  },
+  "biology-34": {
+   "indice": 108,
+   "titolo": "Panspermia e protezione planetaria",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-34",
+   "colonia": "Appulsus Marca",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una colonia su un pianeta caldo e quasi privo d'aria, dove i meteoriti si posano quasi intatti e si raccolgono a vista, con una collezione che comprende frammenti degli altri mondi del sistema, un banco per le prove d'urto e una camera pulita, perché il mondo abitato del sistema sta a poche settimane di volo",
+    "filo": [
+     "B-34 ha raggio 5683 chilometri e massa 0,710 volte quella terrestre, da cui una gravità di 8,75 metri al secondo quadrato, pari a 0,892 volte quella terrestre. Orbita a 0,0382 unità astronomiche da M5V, una nana rossa con temperatura efficace di 3060 kelvin e luminosità 0,0030 volte quella solare. L'anno dura 6,7782 giorni terrestri e il giorno 26,21 ore.",
+     "L'atmosfera pesa 0,0113 bar, cioè 11,3 millibar, con una frazione di anidride carbonica del 70,3 per cento: la colonna d'aria sopra ogni metro quadrato ammonta a 129 chilogrammi, contro i 164 di Marte e i 10 300 della Terra. La temperatura superficiale è di 40,0 gradi, appena 6,6 kelvin sopra la temperatura di equilibrio, perché un'atmosfera tanto sottile produce un effetto serra trascurabile. L'orbita cade all'interno del limite interno della zona abitabile, che per M5V si trova a 0,0522 unità astronomiche.",
+     "La combinazione di atmosfera sottile, assenza di acqua e superficie antica rende B-34 un collettore di meteoriti. I frammenti arrivano con una decelerazione modesta, si posano quasi intatti e restano esposti per ere geologiche senza essere alterati dalle intemperie: la collezione della colonia conta 2 840 esemplari, di cui diciannove riconosciuti come frammenti di altri corpi dello stesso sistema. La velocità di fuga locale vale 9,97 chilometri al secondo, e l'energia specifica necessaria per sfuggire ammonta a cinquanta megajoule per chilogrammo.",
+     "Il lavoro del programma si articola su quattro fronti. Il primo è l'espulsione: quali pressioni d'urto un frammento subisca e quali organismi vi sopravvivano, misurato sul banco di prove. Il secondo è la traversata: quale dose di radiazione un organismo accumuli in un viaggio di milioni di anni, e quanta schermatura serva. Il terzo è l'ingresso: quanto calore penetri in una roccia che attraversa un'atmosfera di undici millibar. Il quarto è la protezione planetaria, perché il mondo abitato del sistema, con i suoi tappeti microbici, si trova a poche settimane di volo e la colonia costituisce una sorgente di contaminazione.",
+     "L'ultima questione dà al programma il suo carattere particolare. Altrove la protezione planetaria riguarda sonde che partono da un pianeta abitato verso mondi forse sterili; qui riguarda una colonia su un mondo sterile che potrebbe contaminare un mondo abitato da una biosfera diversa. Il registro della collezione annota che la direzione invertita cambia le priorità invece dei principi, e che le categorie stabilite dal Comitato per la ricerca spaziale si applicano senza modifiche sostanziali."
+    ]
+   },
+   "parole": 28159,
+   "autovalutazione": 5037,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-34/01-rocce-che-viaggiano.md",
+     "titolo": "Rocce che viaggiano",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1787,
+     "autovalutazione": 213,
+     "esercizi": 3,
+     "sezioni": [
+      "idea",
+      "fatto",
+      "espulsione",
+      "traversata",
+      "ingresso",
+      "collettore",
+      "confronto",
+      "archivio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Marca"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "espulsione",
+      "pressione d'urto",
+      "traversata",
+      "ingresso in atmosfera",
+      "velocità di fuga",
+      "energia specifica di fuga"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-34/02-sopravvivere-spazio.md",
+     "titolo": "Sopravvivere nello spazio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1699,
+     "autovalutazione": 249,
+     "esercizi": 3,
+     "sezioni": [
+      "pericoli",
+      "vento",
+      "esperimenti",
+      "legge",
+      "trascura",
+      "locale",
+      "decimale",
+      "rastrello",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "dose decimale",
+      "dose annua",
+      "raggi cosmici galattici",
+      "vento solare",
+      "schermatura",
+      "traversata"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-34/03-protezione-planetaria.md",
+     "titolo": "La protezione planetaria",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1508,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "direzioni",
+      "categorie",
+      "carico",
+      "camere",
+      "oceanici",
+      "locale",
+      "ritorno",
+      "equipaggio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "protezione planetaria",
+      "contaminazione diretta",
+      "contaminazione inversa",
+      "categorie COSPAR",
+      "regioni speciali",
+      "carico biologico",
+      "sterilizzazione",
+      "camera pulita",
+      "ritorno con restrizioni",
+      "quarantena"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-34/04-esperimento-superficie.md",
+     "titolo": "Quanto è pulita una superficie",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1679,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "limiti",
+      "collegamento",
+      "quantitativa",
+      "patata",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Marel"
+     },
+     "concetti": [
+      "carico biologico",
+      "sterilizzazione",
+      "camera pulita"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-34/05-dati-collezione.md",
+     "titolo": "La collezione di meteoriti",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1834,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "composizione",
+      "interni",
+      "pressioni",
+      "ingresso",
+      "significato",
+      "eta",
+      "campo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Lapis Quami"
+     },
+     "concetti": [
+      "traversata",
+      "ingresso in atmosfera",
+      "litopanspermia",
+      "pressione d'urto"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-34/06-analogia-sonda.md",
+     "titolo": "La sonda come roccia artificiale",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1210,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "nucleo",
+      "rompe",
+      "seconda",
+      "migliore",
+      "voli",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Bolis Padu"
+     },
+     "concetti": [
+      "litopanspermia",
+      "protezione planetaria",
+      "carico biologico",
+      "traversata"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-34/07-errori-panspermia.md",
+     "titolo": "Cinque errori sulla panspermia",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1077,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "origine",
+      "spazio",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Dupa"
+     },
+     "concetti": [
+      "panspermia",
+      "schermatura",
+      "vento solare",
+      "raggi cosmici galattici",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-34/08-dialogo-regole.md",
+     "titolo": "Il dibattito sulle regole",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1229,
+     "autovalutazione": 242,
+     "esercizi": 3,
+     "sezioni": [
+      "letteratura",
+      "asimmetria",
+      "posizioni",
+      "durata",
+      "costo",
+      "conclusione",
+      "tempo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Observatorium Vermar"
+     },
+     "concetti": [
+      "protezione planetaria",
+      "litopanspermia",
+      "contaminazione diretta",
+      "categorie COSPAR"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-34/09-dimostrazione-sopravvivenza.md",
+     "titolo": "La legge di sopravvivenza",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1220,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "implica",
+      "limiti",
+      "verifica",
+      "casi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arcus Dater"
+     },
+     "concetti": [
+      "dose decimale",
+      "dose annua",
+      "traversata",
+      "schermatura"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-34/10-caso-beresheet.md",
+     "titolo": "Beresheet e i tardigradi",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1473,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "fatti",
+      "importa",
+      "tardigradi",
+      "parallelo",
+      "inventario",
+      "resistenza",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crater Coral"
+     },
+     "concetti": [
+      "protezione planetaria",
+      "carico biologico",
+      "contaminazione diretta",
+      "categorie COSPAR"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-34/11-strumento-camera-pulita.md",
+     "titolo": "La camera pulita e il conteggio delle spore",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1656,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "fatta",
+      "classi",
+      "conteggio",
+      "estrapolazione",
+      "secco",
+      "laminare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Statio tempestatum Tenel"
+     },
+     "concetti": [
+      "camera pulita",
+      "carico biologico",
+      "sterilizzazione",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-34/12-stima-contaminare.md",
+     "titolo": "La probabilità di contaminare il vicino",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1613,
+     "autovalutazione": 238,
+     "esercizi": 3,
+     "sezioni": [
+      "catena",
+      "conto",
+      "requisito",
+      "incertezza",
+      "provenienza",
+      "inversa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Spelunca Peul"
+     },
+     "concetti": [
+      "contaminazione diretta",
+      "carico biologico",
+      "regioni speciali",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-34/13-scoperta-rientro.md",
+     "titolo": "Le spore sopravvissute al rientro",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1128,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "esperimento",
+      "terrestri",
+      "paradosso",
+      "stabilisce",
+      "bilancio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Crystalli Gios"
+     },
+     "concetti": [
+      "ingresso in atmosfera",
+      "litopanspermia",
+      "traversata",
+      "schermatura"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-34/14-ponte-tecnofirme.md",
+     "titolo": "Verso le tecnofirme",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1025,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "filo",
+      "lascerebbe",
+      "scala",
+      "successivo",
+      "percorso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Vena Tonsil"
+     },
+     "concetti": [
+      "protezione planetaria",
+      "contaminazione diretta",
+      "panspermia"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-34/15-cronaca-kelvin-tianwen.md",
+     "titolo": "Da Kelvin a Tianwen-3",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1424,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "litopanspermia",
+      "regole",
+      "ritorno",
+      "sonde",
+      "controversia",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 28,
+      "name": "Pharus Ulmi"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "protezione planetaria",
+      "ritorno con restrizioni"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-34/16-glossario-panspermia.md",
+     "titolo": "Glossario della panspermia",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1510,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "trasferimento",
+      "sopravvivenza",
+      "regole",
+      "moto",
+      "coppie",
+      "categorie",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Terebra Zada"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "espulsione",
+      "pressione d'urto",
+      "dose decimale",
+      "carico biologico",
+      "quarantena"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-34/17-relazione-rastrello.md",
+     "titolo": "La relazione sul rastrello di esposizione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 989,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "struttura",
+      "dati",
+      "nodo",
+      "incertezza",
+      "controlli",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Fodina Oradu"
+     },
+     "concetti": [
+      "schermatura",
+      "dose annua",
+      "carico biologico",
+      "raggi cosmici galattici"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-34/18-limiti-panspermia.md",
+     "titolo": "Che cosa la panspermia non stabilisce",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1542,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "catena",
+      "meccanismi",
+      "servirebbe",
+      "osservazioni",
+      "indipendenza",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 19,
+      "name": "Cippus Silgi"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "espulsione",
+      "traversata",
+      "ingresso in atmosfera"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-34/19-sintesi-panspermia.md",
+     "titolo": "Sintesi del ciclo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1503,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "idee",
+      "numeri",
+      "cautele",
+      "filo",
+      "restano",
+      "collegamento",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Pharus Riar"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "dose decimale",
+      "schermatura",
+      "protezione planetaria",
+      "contaminazione diretta",
+      "carico biologico"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-34/20-problemi-panspermia.md",
+     "titolo": "Problemi sulla panspermia",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1053,
+     "autovalutazione": 866,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "costanti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Naufragium Verel"
+     },
+     "concetti": [
+      "velocità di fuga",
+      "energia specifica di fuga",
+      "dose decimale",
+      "dose annua",
+      "schermatura",
+      "carico biologico",
+      "contaminazione diretta"
+     ]
+    }
+   ]
+  },
+  "biology-35": {
+   "indice": 109,
+   "titolo": "Tecnofirme, SETI ed equazione di Drake",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-35",
+   "colonia": "Vicus Paver",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta senza atmosfera e lontano dalla stella, dove il silenzio radio e il freddo rendono possibile una ricerca che altrove sarebbe impossibile",
+    "filo": [
+     "B-35 è un mondo privo di atmosfera, a 0,1164 unità astronomiche dalla sua stella, con una temperatura di equilibrio di 185,5 kelvin e un giorno di 30,7 ore. La sua posizione lo colloca ben oltre il bordo esterno della zona abitabile del sistema, che arriva a 0,0752 unità astronomiche, quindi nessuna domanda sulla vita locale si pone qui.",
+     "La colonia Vicus Paver esiste per una ragione che dipende proprio da queste caratteristiche. L'assenza di atmosfera elimina lo schermo di plasma che sulla Terra impedisce di osservare sotto i nove megahertz, la lontananza dalla stella riduce il rumore della sua emissione radio, la rotazione lenta allunga il tempo in cui una sorgente resta puntabile, e la temperatura superficiale di meno ottantasette gradi riduce il rumore dei ricevitori senza bisogno di raffreddamento spinto. Il pianeta costituisce quindi un osservatorio invece di un insediamento, e la sua popolazione lavora a una sola questione.",
+     "Quattro fronti occupano il programma. Il primo riguarda le tecnofirme, cioè quali segni l'attività tecnica di una civiltà lascerebbe in forma rilevabile a distanza. Il secondo riguarda la ricerca di segnali radio, con gli strumenti e i metodi che permettono di distinguere un emettitore artificiale dal fondo naturale. Il terzo riguarda l'equazione di Drake, strumento per scomporre la domanda sul numero di civiltà rilevabili nei fattori che la compongono. Il quarto riguarda il paradosso di Fermi, cioè la tensione fra le stime ottimistiche e l'assenza di osservazioni.",
+     "Il ciclo chiude il volume. I cicli precedenti hanno percorso la questione della vita dalla chimica prebiotica fino alle biofirme e alla panspermia, e questo aggiunge l'ultimo anello, cioè i segni dell'attività tecnica. La chiusura ha un carattere particolare, perché a differenza degli altri temi questo non dispone di un solo caso confermato. Tutto quanto il ciclo espone riguarda metodi di ricerca e stime di plausibilità, e il suo risultato più solido consiste nei limiti superiori che decenni di ricerche hanno stabilito."
+    ]
+   },
+   "parole": 30016,
+   "autovalutazione": 5384,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-35/01-che-cosa-cercheremmo.md",
+     "titolo": "Che cosa cercheremmo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 70,
+     "parole": 2197,
+     "autovalutazione": 239,
+     "esercizi": 3,
+     "sezioni": [
+      "famiglie",
+      "radio",
+      "termiche",
+      "atmosferiche",
+      "transito",
+      "cerca",
+      "perche",
+      "eccesso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Vicus Paver"
+     },
+     "concetti": [
+      "tecnofirma",
+      "biofirma",
+      "calore di scarto",
+      "eccesso infrarosso",
+      "megastruttura",
+      "inquinante atmosferico artificiale",
+      "illuminazione artificiale",
+      "anomalia di transito"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-35/02-ricerca-segnali-radio.md",
+     "titolo": "La ricerca di segnali radio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1885,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "acqua",
+      "radiometro",
+      "distanza",
+      "interferenze",
+      "dati",
+      "verifica",
+      "guadagno",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "SETI",
+      "segnale a banda stretta",
+      "banda dell'acqua",
+      "temperatura di sistema",
+      "equazione del radiometro",
+      "rapporto segnale rumore",
+      "interferenza di origine umana",
+      "potenza isotropa equivalente"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-35/03-drake-e-fermi.md",
+     "titolo": "L'equazione di Drake e il paradosso di Fermi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 75,
+     "parole": 2361,
+     "autovalutazione": 232,
+     "esercizi": 3,
+     "sezioni": [
+      "fa",
+      "sappiamo",
+      "durata",
+      "fermi",
+      "soluzioni",
+      "assenza",
+      "critiche",
+      "esaminate",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "equazione di Drake",
+      "paradosso di Fermi",
+      "durata di una civiltà",
+      "grande filtro",
+      "soluzione del paradosso",
+      "SETI"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-35/04-strumento-telescopio.md",
+     "titolo": "Il telescopio e la schiera di dipoli",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1358,
+     "autovalutazione": 228,
+     "esercizi": 3,
+     "sezioni": [
+      "parabola",
+      "tsys",
+      "dipoli",
+      "insieme",
+      "catena",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Observatorium Loel"
+     },
+     "concetti": [
+      "temperatura di sistema",
+      "equazione del radiometro",
+      "segnale a banda stretta",
+      "interferenza di origine umana"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-35/05-dati-candidate.md",
+     "titolo": "Il catalogo delle candidate",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1704,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "quarta",
+      "distribuzione",
+      "mairicomparsi",
+      "stelle",
+      "catalogo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 33,
+      "name": "Terebra Mipe"
+     },
+     "concetti": [
+      "falso positivo",
+      "interferenza di origine umana",
+      "verifica indipendente",
+      "rapporto segnale rumore"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-35/06-analogia-pagliaio.md",
+     "titolo": "L'ago nel pagliaio a nove dimensioni",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1237,
+     "autovalutazione": 235,
+     "esercizi": 3,
+     "sezioni": [
+      "dimensioni",
+      "regge",
+      "rompe",
+      "esplorato",
+      "contare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Bolis Eldu"
+     },
+     "concetti": [
+      "SETI",
+      "segnale a banda stretta",
+      "rapporto segnale rumore",
+      "potenza isotropa equivalente"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-35/07-errori-seti.md",
+     "titolo": "Cinque errori su SETI",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1599,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "assenza",
+      "intenzione",
+      "ultimi",
+      "correzione",
+      "sesto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Excubitorium Vaar"
+     },
+     "concetti": [
+      "SETI",
+      "paradosso di Fermi",
+      "soluzione del paradosso",
+      "falso positivo",
+      "durata di una civiltà"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-35/08-dialogo-trasmettere.md",
+     "titolo": "Mandare segnali o soltanto ascoltare",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1250,
+     "autovalutazione": 246,
+     "esercizi": 3,
+     "sezioni": [
+      "proposta",
+      "favore",
+      "contrari",
+      "posizioni",
+      "rischio",
+      "decisione",
+      "efficace",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Mori"
+     },
+     "concetti": [
+      "SETI",
+      "potenza isotropa equivalente",
+      "durata di una civiltà",
+      "soluzione del paradosso"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-35/09-dimostrazione-radiometro.md",
+     "titolo": "L'equazione del radiometro",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1282,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "potenza",
+      "fluttuazione",
+      "combinazione",
+      "implica",
+      "verifica",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arcus Alza"
+     },
+     "concetti": [
+      "equazione del radiometro",
+      "temperatura di sistema",
+      "rapporto segnale rumore",
+      "segnale a banda stretta"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-35/10-caso-wow.md",
+     "titolo": "Il segnale Wow! e i falsi positivi",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1232,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "fatti",
+      "notevole",
+      "scoperta",
+      "spiegazioni",
+      "insegna",
+      "altri",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crater Lerbe"
+     },
+     "concetti": [
+      "falso positivo",
+      "verifica indipendente",
+      "rapporto segnale rumore",
+      "segnale a banda stretta"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-35/11-stima-quanto-lontano.md",
+     "titolo": "Quanto lontano ci sentirebbero",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1163,
+     "autovalutazione": 239,
+     "esercizi": 3,
+     "sezioni": [
+      "rovesciata",
+      "conto",
+      "bolla",
+      "implica",
+      "altre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Spelunca Tersil"
+     },
+     "concetti": [
+      "potenza isotropa equivalente",
+      "equazione del radiometro",
+      "tecnofirma",
+      "durata di una civiltà"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-35/12-esperimento-rumore.md",
+     "titolo": "Misurare il rumore di fondo",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1437,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "calibrazione",
+      "misure",
+      "collegamento",
+      "frequenza",
+      "nonmisura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "temperatura di sistema",
+      "rapporto segnale rumore",
+      "interferenza di origine umana"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-35/13-scoperta-tecnofirme-atmosferiche.md",
+     "titolo": "Le tecnofirme atmosferiche",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1666,
+     "autovalutazione": 246,
+     "esercizi": 3,
+     "sezioni": [
+      "idea",
+      "fluorurati",
+      "studio",
+      "locale",
+      "confronto",
+      "servirebbe",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crystalli Tonsa"
+     },
+     "concetti": [
+      "inquinante atmosferico artificiale",
+      "tecnofirma",
+      "biofirma",
+      "verifica indipendente"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-35/14-ponte-fine-volume.md",
+     "titolo": "La fine del volume",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1102,
+     "autovalutazione": 242,
+     "esercizi": 3,
+     "sezioni": [
+      "percorso",
+      "struttura",
+      "cambierebbero",
+      "aperto",
+      "costruito",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 20,
+      "name": "Vena Dape"
+     },
+     "concetti": [
+      "biofirma",
+      "tecnofirma",
+      "equazione di Drake",
+      "SETI",
+      "paradosso di Fermi"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-35/15-cronaca-ozma-breakthrough.md",
+     "titolo": "Da Ozma a Breakthrough Listen",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1514,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "inizi",
+      "sistematiche",
+      "recente",
+      "locale",
+      "bilancio",
+      "strumenti",
+      "ottiche",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Pharus Tonal"
+     },
+     "concetti": [
+      "SETI",
+      "banda dell'acqua",
+      "equazione di Drake",
+      "falso positivo",
+      "tecnofirma"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-35/16-glossario-tecnofirme.md",
+     "titolo": "Glossario delle tecnofirme",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1521,
+     "autovalutazione": 213,
+     "esercizi": 3,
+     "sezioni": [
+      "ricerca",
+      "strumenti",
+      "tecnofirme",
+      "paradosso",
+      "coppie",
+      "unita",
+      "sigle",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Cippus Osqua"
+     },
+     "concetti": [
+      "tecnofirma",
+      "biofirma",
+      "SETI",
+      "equazione di Drake",
+      "paradosso di Fermi",
+      "banda dell'acqua",
+      "potenza isotropa equivalente",
+      "grande filtro"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-35/17-relazione-candidata.md",
+     "titolo": "La relazione su una candidata",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1453,
+     "autovalutazione": 210,
+     "esercizi": 3,
+     "sezioni": [
+      "struttura",
+      "esempio",
+      "verifiche",
+      "conclusione",
+      "aperto",
+      "attribuzioni",
+      "annuncio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Statio tempestatum Marten"
+     },
+     "concetti": [
+      "falso positivo",
+      "verifica indipendente",
+      "rapporto segnale rumore",
+      "interferenza di origine umana"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-35/18-limiti-ricerca.md",
+     "titolo": "Che cosa la ricerca non stabilisce",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1046,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "seguono",
+      "distinguerle",
+      "limiti",
+      "confronto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Gisa"
+     },
+     "concetti": [
+      "SETI",
+      "paradosso di Fermi",
+      "durata di una civiltà",
+      "soluzione del paradosso",
+      "tecnofirma"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-35/19-sintesi-ciclo.md",
+     "titolo": "Sintesi del ciclo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1234,
+     "autovalutazione": 241,
+     "esercizi": 3,
+     "sezioni": [
+      "idee",
+      "numeri",
+      "cautele",
+      "filo",
+      "volume",
+      "lascia",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Pharus Seri"
+     },
+     "concetti": [
+      "tecnofirma",
+      "SETI",
+      "equazione di Drake",
+      "paradosso di Fermi",
+      "equazione del radiometro",
+      "potenza isotropa equivalente",
+      "durata di una civiltà"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-35/20-problemi-tecnofirme.md",
+     "titolo": "Problemi sulle tecnofirme",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1775,
+     "autovalutazione": 1080,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "costanti",
+      "uso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Naufragium Momo"
+     },
+     "concetti": [
+      "equazione del radiometro",
+      "potenza isotropa equivalente",
+      "equazione di Drake",
+      "paradosso di Fermi",
+      "temperatura di sistema",
+      "rapporto segnale rumore",
+      "durata di una civiltà"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",

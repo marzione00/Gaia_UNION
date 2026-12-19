@@ -1,0 +1,20 @@
+---
+angolo: Una colonia su un pianeta appena fuori dalla zona abitabile, tenuto temperato da un effetto serra di cento kelvin, dove il programma misura lo spettro della propria atmosfera guardando la stella tramontare attraverso il lembo del pianeta e riproduce in una cella lunga le bande delle molecole alle pressioni e alle temperature locali
+voci: Eudora Vassilakis, spettroscopista, che misura le bande di assorbimento nella cella a lungo cammino; Kwame Osei-Bonsu, osservatore delle occultazioni, che segue la stella mentre tramonta dietro il lembo; Ilario Bevilacqua, tecnico dei rivelatori infrarossi, che tiene i sensori a quaranta kelvin; Sumire Takahashi, insegnante, che fa guardare alle classi una torcia attraverso un bicchiere di acqua e latte prima di parlare di spettri di trasmissione
+concetti: spettro di trasmissione; altezza di scala; massa molare media; anello atmosferico; terminatore; diffusione di Rayleigh; banda di assorbimento; eclissi secondaria; curva di fase; legge di Planck; temperatura di brillanza; inversione termica; contaminazione stellare; macchie e facole; nubi e foschie; inversione bayesiana; significatività; fotochimica; linea costiera cosmica; atmosfera secondaria; occultazione; rapporto segnale-rumore
+c-gr: g/9.81
+c-albp: 100*albedo
+c-fluxp: 100*flux
+c-dayh: dayH
+c-co2p: 100*co2
+---
+
+{{pianeta}} ha raggio {{R|0}} chilometri e massa {{MRel|3}} volte quella terrestre, da cui una gravità di {{g|2}} metri al secondo quadrato, pari a {{gr|3}} volte quella terrestre. Orbita a {{a|4}} unità astronomiche da {{stella}}, una nana rossa con temperatura efficace di {{teff|0}} kelvin e luminosità {{Lstar|4}} volte quella solare. L'anno dura {{year|4}} giorni terrestri e il giorno {{dayh|2}} ore.
+
+L'atmosfera pesa {{pBar|3}} bar al suolo, con una frazione di anidride carbonica del {{co2p|1}} per cento e il resto quasi tutto azoto, da cui una massa molare media di 40,2 grammi per mole. L'altezza di scala vale 5,11 chilometri, e la temperatura superficiale di {{Tc|1}} gradi supera di {{greenhouse|1}} kelvin la temperatura di equilibrio: l'orbita cade appena oltre il limite esterno della zona abitabile, a 0,0752 unità astronomiche, e l'effetto serra dell'anidride carbonica colma la differenza.
+
+La colonia sorge sul bordo di un antico bacino, e il programma dispone di due impianti. Il primo è una cella a lungo cammino, con quarantadue metri di base e riflessioni multiple fino a milleduecento metri di percorso ottico, in cui si misurano le bande delle molecole fra 0,1 millibar e 2 bar e fra centottanta e trecentoquaranta kelvin. Il secondo è la stazione delle occultazioni, a seimila metri di quota, da cui si segue {{stella}} mentre tramonta dietro il lembo del pianeta: la luce attraversa allora una corda tangente di circa cinquecentosettanta chilometri, nella stessa geometria in cui la luce di una stella attraversa l'atmosfera di un esopianeta durante un transito.
+
+Il programma ha quattro questioni da affrontare. La prima è il segnale: l'anello atmosferico aggiunge al disco del pianeta una frazione calcolabile, e per {{pianeta}} vale 4,4 parti per milione per altezza di scala contro una profondità di transito di 3 449. La seconda è il riconoscimento delle molecole dalle loro bande, che si sovrappongono e richiedono intervalli spettrali ampi. La terza è l'emissione termica, misurabile durante l'eclissi secondaria, che per {{pianeta}} a quindici micrometri vale 57 parti per milione con l'atmosfera attuale e 25 per una roccia nuda. La quarta è la contaminazione stellare, perché le macchie di una nana rossa imprimono nello spettro bande che somigliano a quelle del pianeta.
+
+Il confronto con i bersagli reali procede per ordini di grandezza. Un gioviano caldo con atmosfera di idrogeno produce segnali di centinaia di parti per milione; {{pianeta}} ne produrrebbe qualche unità; la Terra davanti al Sole 0,22. La differenza dipende quasi tutta da due grandezze, la massa molare media e il raggio della stella, e il registro delle occultazioni le riporta accanto a ogni misura.
