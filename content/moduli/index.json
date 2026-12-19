@@ -22343,6 +22343,672 @@
     }
    ]
   },
+  "biology-33": {
+   "indice": 107,
+   "titolo": "Biofirme e falsi positivi",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-33",
+   "colonia": "Nova Tooraora",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una colonia su un pianeta nella zona abitabile di una nana rossa, con acqua liquida, tappeti microbici che producono metano e nessuna traccia di ossigeno nell'atmosfera, dove il programma misura che aspetto avrebbe il proprio mondo abitato visto da lontano e perché un osservatore potrebbe dichiararlo disabitato",
+    "filo": [
+     "B-33 ha raggio 6964 chilometri e massa 1,306 volte quella terrestre, da cui una gravità di 10,72 metri al secondo quadrato, pari a 1,093 volte quella terrestre. Orbita a 0,0668 unità astronomiche da M5V, una nana rossa con temperatura efficace di 3060 kelvin e luminosità 0,0030 volte quella solare. L'anno dura 15,6739 giorni terrestri e il giorno 29,12 ore, quindi un anno contiene poco meno di tredici giorni locali.",
+     "L'orbita cade dentro la zona abitabile della stella, che si estende fra 0,0522 e 0,0752 unità astronomiche, e la temperatura superficiale è di 14,5 gradi. L'atmosfera pesa 0,3214 bar, con una frazione di anidride carbonica del 86,5 per cento e il resto quasi tutto azoto, da cui una massa molare media di 41,8 grammi per mole e un'altezza di scala di 5,33 chilometri. L'effetto serra vale 55,5 kelvin, e l'acqua resta liquida nei bacini poco profondi del grande cratere.",
+     "Nei bacini vivono tappeti microbici che producono metano, e il metano si accumula nell'atmosfera fino a dodici parti per milione, perché in assenza di ossigeno i radicali che lo distruggono scarseggiano e il suo tempo di vita raggiunge i duecentoquaranta anni. L'ossigeno molecolare resta invece sotto il limite di rilevazione degli strumenti della colonia, una parte per milione, e nessuno strato di ozono si è formato. Il pianeta è abitato, e visto da lontano mancherebbe della biofirma più cercata.",
+     "Quattro questioni attendono il programma. La prima è l'inventario: quali gas l'atmosfera contenga, in quali abbondanze e con quali tempi di vita. La seconda è il bilancio, cioè quale flusso di produzione serva a mantenere ciascun gas, e se quel flusso superi quanto la geologia possa fornire. La terza è il disequilibrio, misurato come energia di Gibbs disponibile per mole di atmosfera. La quarta è la rilevabilità: quali di queste grandezze un osservatore lontano potrebbe misurare, e quali conclusioni ne trarrebbe.",
+     "Le grandezze della quarta questione sono fissate dalla geometria del sistema. B-33 visto da fuori produrrebbe un transito profondo 2 608 parti per milione, di novantotto minuti, con una probabilità di allineamento dell'1,36 per cento, e il segnale di un'altezza di scala varrebbe 4,0 parti per milione. Le bande del metano a 3,3 e 7,7 micrometri e quelle dell'anidride carbonica a 4,3 e 15 sarebbero in linea di principio raggiungibili sommando molti transiti; la banda dell'ozono a 9,6 micrometri mancherebbe, perché l'ozono manca."
+    ]
+   },
+   "parole": 26490,
+   "autovalutazione": 4696,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-33/01-che-cosa-biofirma.md",
+     "titolo": "Che cos'è una biofirma",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1736,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "definizione",
+      "requisiti",
+      "falsi",
+      "sola",
+      "prepara",
+      "confronto",
+      "altre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Tooraora"
+     },
+     "concetti": [
+      "biofirma",
+      "biofirma gassosa",
+      "biofirma di superficie",
+      "biofirma temporale",
+      "affidabilità",
+      "sopravvivenza",
+      "rilevabilità",
+      "falso positivo",
+      "falso negativo"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-33/02-bilancio-gas.md",
+     "titolo": "Il bilancio di un gas",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1795,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "relazione",
+      "terrestri",
+      "rovesciato",
+      "locale",
+      "misura",
+      "fuori",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "bilancio stazionario",
+      "tempo di vita",
+      "metanogenesi",
+      "fotochimica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-33/03-disequilibrio-falsi.md",
+     "titolo": "Disequilibrio, falsi positivi e falsi negativi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1574,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "idea",
+      "misura",
+      "anti",
+      "falsi",
+      "negativi",
+      "calcolo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "disequilibrio chimico",
+      "energia di Gibbs disponibile",
+      "anti-biofirma",
+      "falso positivo",
+      "falso negativo",
+      "dimero",
+      "ozono"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-33/04-esperimento-tempo-vita.md",
+     "titolo": "Misurare un tempo di vita",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1099,
+     "autovalutazione": 227,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "collegamento",
+      "sistema",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Domus vitreae Oraora"
+     },
+     "concetti": [
+      "tempo di vita",
+      "bilancio stazionario"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-33/05-dati-inventario.md",
+     "titolo": "L'inventario dei gas locali",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1477,
+     "autovalutazione": 208,
+     "esercizi": 3,
+     "sezioni": [
+      "principali",
+      "minori",
+      "monossido",
+      "osservatore",
+      "confronto",
+      "costruzione",
+      "senza-esito",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Statio tempestatum Vaver"
+     },
+     "concetti": [
+      "biofirma gassosa",
+      "tempo di vita",
+      "bilancio stazionario",
+      "anti-biofirma"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-33/06-analogia-galileo.md",
+     "titolo": "Il test di Galileo",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1192,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "esperimento",
+      "conta",
+      "locale",
+      "ferma",
+      "misuro",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Pharus Seli"
+     },
+     "concetti": [
+      "biofirma gassosa",
+      "biofirma di superficie",
+      "disequilibrio chimico",
+      "bordo rosso"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-33/07-errori-biofirme.md",
+     "titolo": "Cinque errori sulle biofirme",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1155,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "decisiva",
+      "assenza",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Paora"
+     },
+     "concetti": [
+      "biofirma",
+      "falso positivo",
+      "falso negativo",
+      "disequilibrio chimico",
+      "probabilità a priori"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-33/08-dialogo-controversie.md",
+     "titolo": "La fosfina e il solfuro di dimetile",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1242,
+     "autovalutazione": 222,
+     "esercizi": 3,
+     "sezioni": [
+      "fosfina",
+      "solfuro",
+      "posizioni",
+      "denominatore",
+      "conclusione",
+      "comune",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Orane"
+     },
+     "concetti": [
+      "biofirma gassosa",
+      "falso positivo",
+      "teorema di Bayes",
+      "rapporto di verosimiglianza"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-33/09-dimostrazione-bilancio.md",
+     "titolo": "Il bilancio stazionario",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1427,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "avvicinamento",
+      "limiti",
+      "verifica",
+      "inverso",
+      "cessa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Alos"
+     },
+     "concetti": [
+      "bilancio stazionario",
+      "tempo di vita"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-33/10-caso-sorvolo-1990.md",
+     "titolo": "Il sorvolo del 1990",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1333,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "occasione",
+      "impostato",
+      "esiti",
+      "insegna",
+      "gratuita",
+      "protocollo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Silva lapidea Lerza"
+     },
+     "concetti": [
+      "biofirma",
+      "biofirma di superficie",
+      "disequilibrio chimico"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-33/11-strumenti-osservatore.md",
+     "titolo": "Che cosa misurerebbe un osservatore",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1509,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "bande",
+      "locale",
+      "gerarchia",
+      "servirebbe",
+      "metrica",
+      "servirebbe-locale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Bolis Rica"
+     },
+     "concetti": [
+      "biofirma gassosa",
+      "rilevabilità",
+      "ozono",
+      "dimero"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-33/12-stima-flusso.md",
+     "titolo": "Il flusso di metano locale",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1514,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "numeri",
+      "confronto",
+      "incertezze",
+      "fornisce",
+      "cautele",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 4,
+      "name": "Spelunca Sasil"
+     },
+     "concetti": [
+      "metanogenesi",
+      "bilancio stazionario",
+      "tempo di vita"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-33/13-scoperta-disequilibrio.md",
+     "titolo": "Il disequilibrio misurato",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1503,
+     "autovalutazione": 239,
+     "esercizi": 3,
+     "sezioni": [
+      "risultato",
+      "oceano",
+      "locale",
+      "anti",
+      "pratica",
+      "misurato",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Crustae Terbe"
+     },
+     "concetti": [
+      "disequilibrio chimico",
+      "energia di Gibbs disponibile",
+      "anti-biofirma"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-33/14-ponte-tecnofirme.md",
+     "titolo": "Dalle biofirme alle tecnofirme",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1159,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "cambia",
+      "valido",
+      "locale",
+      "formalismo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Vena Lerza"
+     },
+     "concetti": [
+      "biofirma",
+      "falso positivo",
+      "rapporto di verosimiglianza",
+      "probabilità a priori"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-33/15-cronaca-biofirme.md",
+     "titolo": "Da Lovelock a oggi",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 976,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "fasi",
+      "insegna",
+      "contributo",
+      "archivio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Pharus Sami"
+     },
+     "concetti": [
+      "biofirma",
+      "disequilibrio chimico",
+      "falso positivo",
+      "anti-biofirma"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-33/16-glossario-biofirme.md",
+     "titolo": "Glossario delle biofirme",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1128,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "bilancio",
+      "valutazione",
+      "relazioni",
+      "numeri",
+      "confusioni",
+      "costruzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Terebra Normi"
+     },
+     "concetti": [
+      "biofirma",
+      "affidabilità",
+      "sopravvivenza",
+      "rilevabilità",
+      "falso positivo",
+      "falso negativo",
+      "anti-biofirma",
+      "rapporto di verosimiglianza"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-33/17-relazione-bacini.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1214,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "verifica",
+      "risorse",
+      "aperte",
+      "confronto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Fodina Marri"
+     },
+     "concetti": [
+      "bilancio stazionario",
+      "metanogenesi",
+      "falso negativo",
+      "rilevabilità"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-33/18-limiti-biofirme.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1114,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "campione",
+      "ignoti",
+      "soglie",
+      "logico",
+      "locale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Cippus Rinza"
+     },
+     "concetti": [
+      "falso positivo",
+      "falso negativo",
+      "probabilità a priori",
+      "rapporto di verosimiglianza",
+      "rilevabilità"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-33/19-sintesi-biofirme.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1266,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "relazione",
+      "distinzioni",
+      "stabilito",
+      "controesempio",
+      "posto",
+      "aggiunge",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Sceletus Peton"
+     },
+     "concetti": [
+      "biofirma",
+      "bilancio stazionario",
+      "disequilibrio chimico",
+      "falso positivo",
+      "falso negativo",
+      "rapporto di verosimiglianza"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-33/20-problemi-biofirme.md",
+     "titolo": "Problemi sulle biofirme",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1077,
+     "autovalutazione": 523,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "impostazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Naufragium Loora"
+     },
+     "concetti": [
+      "bilancio stazionario",
+      "tempo di vita",
+      "energia di Gibbs disponibile",
+      "teorema di Bayes",
+      "rapporto di verosimiglianza"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",

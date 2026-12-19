@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 122 pianeti hanno i loro moduli: 2305 moduli di 24 tipi, 2.765.070 parole, di cui 411.775 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 123 pianeti hanno i loro moduli: 2325 moduli di 24 tipi, 2.791.560 parole, di cui 416.471 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -38,6 +38,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 105. Titano, la chimica senza acqua | 20 | 18 | 6 | 25.963 | 18% | 70 | 1120 |
 | 106. Scoprire gli esopianeti | 20 | 18 | 6 | 26.367 | 18% | 70 | 1120 |
 | 107. Atmosfere degli esopianeti e JWST | 20 | 18 | 6 | 27.378 | 18% | 70 | 1120 |
+| 108. Biofirme e falsi positivi | 20 | 18 | 6 | 26.490 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -1054,6 +1055,35 @@ Concetti: spettro di trasmissione; altezza di scala; massa molare media; anello 
 | 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1301 | 234 | Lapis Giul |
 | 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1290 | 214 | Sceletus Peul |
 | 20 | Problemi sugli spettri atmosferici | Banca di problemi | Applica | 65 | 1104 | 564 | Naufragium Isne |
+
+## 108. Biofirme e falsi positivi
+
+*Una colonia su un pianeta nella zona abitabile di una nana rossa, con acqua liquida, tappeti microbici che producono metano e nessuna traccia di ossigeno nell'atmosfera, dove il programma misura che aspetto avrebbe il proprio mondo abitato visto da lontano e perché un osservatore potrebbe dichiararlo disabitato* Pianeta B-33, area «Cercare la vita nella galassia». Voci: Ngozi Adeyemi, microbiologa dei tappeti, che misura la produzione di metano dei sedimenti; Teodoro Scalise, chimico dell'atmosfera, che tiene il bilancio dei gas e ne stima i tempi di vita; Hanne Lindqvist, tecnica degli analizzatori, che mantiene in taratura gli spettrometri e i gascromatografi; Marcelo Figueroa, insegnante, che fa misurare alle classi la scomparsa di un colorante prima di parlare di tempi di vita atmosferici.
+
+Concetti: biofirma; biofirma gassosa; biofirma di superficie; biofirma temporale; affidabilità; sopravvivenza; rilevabilità; falso positivo; falso negativo; bilancio stazionario; tempo di vita; disequilibrio chimico; energia di Gibbs disponibile; anti-biofirma; metanogenesi; fotosintesi ossigenica; ozono; dimero; bordo rosso; teorema di Bayes; rapporto di verosimiglianza; probabilità a priori; fotochimica.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cos'è una biofirma | Capitolo di campo | Base | 65 | 1736 | 203 | Nova Tooraora |
+| 02 | Il bilancio di un gas | Capitolo di campo | Applica | 70 | 1795 | 217 | base delle stazioni |
+| 03 | Disequilibrio, falsi positivi e falsi negativi | Capitolo di campo | Approfondisci | 70 | 1574 | 234 | base delle stazioni |
+| 04 | Misurare un tempo di vita | Esperimento sul campo | Base | 55 | 1099 | 227 | Domus vitreae Oraora |
+| 05 | L'inventario dei gas locali | Lettura di dati | Applica | 55 | 1477 | 208 | Statio tempestatum Vaver |
+| 06 | Il test di Galileo | Analogia guidata | Base | 50 | 1192 | 220 | Pharus Seli |
+| 07 | Cinque errori sulle biofirme | Errore del colono | Base | 50 | 1155 | 234 | Excubitorium Paora |
+| 08 | La fosfina e il solfuro di dimetile | Dialogo | Approfondisci | 55 | 1242 | 222 | Observatorium Orane |
+| 09 | Il bilancio stazionario | Dimostrazione | Approfondisci | 55 | 1427 | 214 | Arcus Alos |
+| 10 | Il sorvolo del 1990 | Caso della colonia | Base | 50 | 1333 | 206 | Silva lapidea Lerza |
+| 11 | Che cosa misurerebbe un osservatore | Biografia di uno strumento | Applica | 55 | 1509 | 220 | Bolis Rica |
+| 12 | Il flusso di metano locale | Stima di Fermi | Applica | 55 | 1514 | 224 | Spelunca Sasil |
+| 13 | Il disequilibrio misurato | Storia di una scoperta | Approfondisci | 55 | 1503 | 239 | Crustae Terbe |
+| 14 | Dalle biofirme alle tecnofirme | Ponte fra discipline | Approfondisci | 55 | 1159 | 221 | Vena Lerza |
+| 15 | Da Lovelock a oggi | Cronaca della colonia | Base | 50 | 976 | 216 | Pharus Sami |
+| 16 | Glossario delle biofirme | Glossario ragionato | Base | 45 | 1128 | 212 | Terebra Normi |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1214 | 223 | Fodina Marri |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1114 | 219 | Cippus Rinza |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1266 | 214 | Sceletus Peton |
+| 20 | Problemi sulle biofirme | Banca di problemi | Applica | 65 | 1077 | 523 | Naufragium Loora |
 
 ## 51. Materia, proprietà e densità
 
