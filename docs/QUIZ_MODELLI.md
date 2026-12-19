@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 116 su 6 unità delle 125 con moduli, per una riserva di 13.001.867 quesiti concreti. I concetti coperti sono 118 dei 118 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 132 su 7 unità delle 125 con moduli, per una riserva di 13.037.651 quesiti concreti. I concetti coperti sono 137 dei 137 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -14,6 +14,7 @@ Finora i modelli sono 116 su 6 unità delle 125 con moduli, per una riserva di 1
 | math-c04 | 25 | 12.501.981 | 19 | 19 | nessuno |
 | math-c05 | 17 | 124.099 | 19 | 19 | nessuno |
 | math-c06 | 20 | 3796 | 20 | 20 | nessuno |
+| math-c07 | 16 | 35.784 | 19 | 19 | nessuno |
 
 ## math-c01
 
@@ -172,3 +173,26 @@ Difficoltà: 4 base, 9 media, 4 alta.
 | `mc06-grafico-esponenziale` | grafico della funzione esponenziale | base | 75 | 224 | funzione esponenziale e suo grafico; potenze con esponente intero, negativo e frazionario |
 
 Difficoltà: 6 base, 11 media, 3 alta.
+
+## math-c07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc07-distanza` | distanza fra due punti | base | 75 | 3296 | distanza fra due punti; coordinate cartesiane |
+| `mc07-punto-medio` | punto medio | base | 70 | 4573 | punto medio; coordinate cartesiane |
+| `mc07-coefficiente-angolare` | coefficiente angolare | base | 75 | 8071 | coefficiente angolare e intercetta; retta per due punti |
+| `mc07-parallele-perpendicolari` | rette parallele e perpendicolari | media | 85 | 1008 | rette parallele e perpendicolari; coefficiente angolare e intercetta |
+| `mc07-distanza-retta` | distanza di un punto da una retta | media | 100 | 110 | distanza di un punto da una retta; equazione della retta |
+| `mc07-circonferenza` | circonferenza, centro e raggio | media | 95 | 2562 | circonferenza, centro e raggio; riduzione a forma canonica |
+| `mc07-retta-circonferenza` | posizione di una retta rispetto a una circonferenza | media | 100 | 55 | posizione di una retta rispetto a una circonferenza; distanza di un punto da una retta |
+| `mc07-tangente` | rette tangenti | media | 95 | 212 | rette tangenti; posizione di una retta rispetto a una circonferenza |
+| `mc07-parabola` | parabola, fuoco e direttrice | media | 100 | 23 | parabola, fuoco e direttrice; riduzione a forma canonica |
+| `mc07-ellisse` | ellisse, fuochi e semiassi | media | 100 | 31 | ellisse, fuochi e semiassi; eccentricità |
+| `mc07-eccentricita` | eccentricità | alta | 105 | 31 | eccentricità; ellisse, fuochi e semiassi |
+| `mc07-iperbole` | iperbole e asintoti | media | 100 | 128 | iperbole e asintoti; eccentricità |
+| `mc07-asse-segmento` | asse di un segmento | media | 95 | 4636 | asse di un segmento; luogo geometrico |
+| `mc07-luogo` | luogo geometrico | media | 90 | 3366 | luogo geometrico; circonferenza, centro e raggio |
+| `mc07-classificazione` | classificazione delle coniche | alta | 110 | 1210 | classificazione delle coniche; riduzione a forma canonica |
+| `mc07-retta-equazione` | equazione della retta | base | 75 | 6472 | equazione della retta; coefficiente angolare e intercetta |
+
+Difficoltà: 4 base, 10 media, 2 alta.
