@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 367 su 20 unità delle 125 con moduli, per una riserva di 14.825.934 quesiti concreti. I concetti coperti sono 381 dei 381 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 385 su 21 unità delle 125 con moduli, per una riserva di 14.827.528 quesiti concreti. I concetti coperti sono 399 dei 399 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -28,6 +28,7 @@ Finora i modelli sono 367 su 20 unità delle 125 con moduli, per una riserva di 
 | math-p05 | 18 | 6883 | 18 | 18 | nessuno |
 | math-p06 | 18 | 241.375 | 18 | 18 | nessuno |
 | math-p07 | 18 | 4153 | 18 | 18 | nessuno |
+| math-p08 | 18 | 1594 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -535,3 +536,28 @@ Difficoltà: 0 base, 8 media, 10 alta.
 | `mp07-montecarlo` | metodo Monte Carlo | alta | 115 | 38 | metodo Monte Carlo; modelli di campionamento e simulazione |
 
 Difficoltà: 2 base, 6 media, 10 alta.
+
+## math-p08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp08-punto-fisso` | orbite e punti fissi | media | 95 | 74 | orbite e punti fissi; costruzione a ragnatela |
+| `mp08-ragnatela` | costruzione a ragnatela | media | 95 | 330 | costruzione a ragnatela; stabilità e derivata nel punto fisso |
+| `mp08-contrazioni` | contrazioni e stime dell'errore | alta | 110 | 44 | contrazioni e stime dell'errore; orbite e punti fissi |
+| `mp08-logistica` | mappa logistica | alta | 115 | 288 | mappa logistica; biforcazioni |
+| `mp08-stabilita` | stabilità e derivata nel punto fisso | media | 100 | 99 | stabilità e derivata nel punto fisso; cicli e moltiplicatore |
+| `mp08-cicli` | cicli e moltiplicatore | alta | 115 | 24 | cicli e moltiplicatore; mappa logistica |
+| `mp08-biforcazioni` | biforcazioni | alta | 115 | 25 | biforcazioni; mappa logistica |
+| `mp08-sensibilita` | sensibilità alle condizioni iniziali | alta | 115 | 69 | sensibilità alle condizioni iniziali; contrazioni e stime dell'errore |
+| `mp08-residuo` | residuo ed errore in avanti | media | 105 | 37 | residuo ed errore in avanti; condizionamento |
+| `mp08-condizionamento` | condizionamento | alta | 115 | 30 | condizionamento; residuo ed errore in avanti |
+| `mp08-radici-multiple` | radici multiple | alta | 115 | 49 | radici multiple; metodo di Newton e convergenza quadratica |
+| `mp08-cancellazione` | cancellazione numerica | alta | 115 | 90 | cancellazione numerica; arrotondamento e precisione finita |
+| `mp08-arrotondamento` | arrotondamento e precisione finita | media | 105 | 50 | arrotondamento e precisione finita; cancellazione numerica |
+| `mp08-newton` | metodo di Newton e convergenza quadratica | media | 105 | 33 | metodo di Newton e convergenza quadratica; contrazioni e stime dell'errore |
+| `mp08-intervalli` | intervalli certificati | alta | 110 | 133 | intervalli certificati; stabilità all'indietro |
+| `mp08-indietro` | stabilità all'indietro | alta | 115 | 114 | stabilità all'indietro; condizionamento |
+| `mp08-bacini` | bacini di attrazione nel piano complesso | alta | 115 | 28 | bacini di attrazione nel piano complesso; metodo di Newton e convergenza quadratica |
+| `mp08-duali` | numeri duali e derivazione automatica | alta | 115 | 77 | numeri duali e derivazione automatica; metodo di Newton e convergenza quadratica |
+
+Difficoltà: 0 base, 6 media, 12 alta.
