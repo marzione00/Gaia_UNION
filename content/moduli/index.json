@@ -9793,6 +9793,5061 @@
     }
    ]
   },
+  "biology-15": {
+   "indice": 89,
+   "titolo": "L'albero universale e LUCA",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-15",
+   "colonia": "Statio Marne",
+   "villaggio": "Pagus Tishamo",
+   "carta": {
+    "angolo": "Un pianeta temperato con un'atmosfera sottile di anidride carbonica, dove le sorgenti di travertino depositano terrazze calcaree e i tappeti microbici crescono all'aperto, e dove la colonia costruisce alberi filogenetici per stabilire se qualcosa, qui, appartenga a una linea estranea a quella che ha portato con sé",
+    "filo": [
+     "B-15 ha raggio 6575 chilometri e massa 1,10 volte quella terrestre, con una gravità alla superficie di 10,12 metri al secondo quadrato, pari a 1,032 volte quella terrestre. L'orbita misura 0,4858 unità astronomiche attorno a K5V, una nana arancione, e porta il 74 per cento della luce che arriva sulla Terra. Un anno conta 147,8 giorni terrestri e un giorno 29,1 ore.",
+     "L'atmosfera vale 0,353 bar, composta per il 84,7 per cento di anidride carbonica, e l'effetto serra che ne deriva porta la temperatura media a 24,2 gradi, cinquantanove gradi sopra quella di equilibrio radiativo. L'asse è inclinato di meno di tre gradi, quindi le stagioni mancano e ogni latitudine conserva il proprio clima per tutto l'anno.",
+     "Il risultato è un pianeta temperato con aria troppo sottile per essere respirata e abbastanza densa da sostenere acqua liquida. Le sorgenti calde della fascia equatoriale portano in superficie acqua carica di carbonato di calcio, che precipita formando terrazze di travertino alte decine di metri, e su quelle terrazze crescono tappeti microbici che in sezione mostrano la laminazione delle stromatoliti.",
+     "Statio Marne sorge a due chilometri dal fronte delle terrazze. Il programma che vi lavora costruisce alberi filogenetici dalle sequenze dei tappeti, e la domanda che si pone a ogni campione è sempre la stessa: se quelle sequenze si collochino dentro l'albero che la colonia ha portato con sé oppure fuori di esso. Branka Pavlović ha scritto nel registro dei rami, il quaderno in cui il programma annota gli allineamenti e gli alberi, che un albero è un'ipotesi sulla storia e che la parte difficile del mestiere consiste nel misurare quanto sia solida."
+    ]
+   },
+   "parole": 22558,
+   "autovalutazione": 3796,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-15/01-leggere-un-albero.md",
+     "titolo": "Leggere un albero filogenetico",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1501,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "parti",
+      "nondice",
+      "omologhe",
+      "campioni",
+      "radicati",
+      "sostegno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Statio Marne"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "punta",
+      "nodo",
+      "radice",
+      "gruppo fratello",
+      "lunghezza del ramo",
+      "sequenza omologa"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-15/02-costruire-un-albero.md",
+     "titolo": "Costruire un albero e correggere le distanze",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1514,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "passi",
+      "saturazione",
+      "jukes",
+      "conti",
+      "allineare",
+      "tremetodi",
+      "registro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "allineamento",
+      "sequenza omologa",
+      "metodo di distanza",
+      "massima parsimonia",
+      "massima verosimiglianza",
+      "saturazione",
+      "modello di Jukes e Cantor",
+      "distanza evolutiva",
+      "sostegno dei rami"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-15/03-radice-e-luca.md",
+     "titolo": "La radice dell'albero universale e LUCA",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1550,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "domini",
+      "radice",
+      "orizzontale",
+      "duedomini",
+      "luca",
+      "orologio",
+      "indipendente",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "RNA ribosomiale",
+      "dominio",
+      "batteri",
+      "archei",
+      "eucarioti",
+      "radicamento con geni duplicati",
+      "trasferimento genico orizzontale",
+      "ipotesi dei due domini",
+      "LUCA",
+      "orologio molecolare"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-15/04-esperimento-allineamento.md",
+     "titolo": "Sei sequenze, tre metodi",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1175,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "materiale",
+      "procedura",
+      "risultati",
+      "varianti",
+      "amano",
+      "dopo",
+      "simulate",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Liver"
+     },
+     "concetti": [
+      "allineamento",
+      "metodo di distanza",
+      "massima parsimonia",
+      "distanza evolutiva",
+      "sostegno dei rami"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-15/05-dati-sostegno.md",
+     "titolo": "I valori di sostegno di cinque stagioni",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1114,
+     "autovalutazione": 164,
+     "esercizi": 3,
+     "sezioni": [
+      "numeri",
+      "distribuzione",
+      "verifiche",
+      "costo",
+      "limiti",
+      "seguito",
+      "soglie",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Statio tempestatum Tenten"
+     },
+     "concetti": [
+      "sostegno dei rami",
+      "nodo",
+      "albero filogenetico",
+      "allineamento",
+      "massima verosimiglianza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-15/06-analogia-manoscritti.md",
+     "titolo": "Copisti e manoscritti",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1155,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "corrispondenza",
+      "regge",
+      "rompe",
+      "esempio",
+      "serve",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arcus Osza"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "radice",
+      "sequenza omologa",
+      "allineamento",
+      "trasferimento genico orizzontale"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-15/07-errore-lettura.md",
+     "titolo": "Sette modi di leggere male un albero",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1120,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "sette",
+      "correzione",
+      "casi",
+      "resta",
+      "ottavo",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Caar"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "punta",
+      "nodo",
+      "radice",
+      "gruppo fratello",
+      "lunghezza del ramo",
+      "saturazione"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-15/08-dialogo-due-domini.md",
+     "titolo": "Due domini o tre",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1140,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "obiezioni",
+      "deciderebbe",
+      "esito",
+      "seguito",
+      "misurare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Observatorium Ralo"
+     },
+     "concetti": [
+      "dominio",
+      "archei",
+      "eucarioti",
+      "ipotesi dei due domini",
+      "radicamento con geni duplicati",
+      "trasferimento genico orizzontale",
+      "sostegno dei rami"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-15/09-dimostrazione-jukes.md",
+     "titolo": "Da dove viene la formula di Jukes e Cantor",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1076,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "ipotesi",
+      "una",
+      "due",
+      "variabile",
+      "verifiche",
+      "successivi",
+      "equazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Scalae Terbe"
+     },
+     "concetti": [
+      "modello di Jukes e Cantor",
+      "distanza evolutiva",
+      "saturazione",
+      "sequenza omologa",
+      "allineamento"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-15/10-caso-woese.md",
+     "titolo": "Il caso del 1977",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1115,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "metodo",
+      "risultato",
+      "accoglienza",
+      "insegna",
+      "dopo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crustae Rinqua"
+     },
+     "concetti": [
+      "RNA ribosomiale",
+      "dominio",
+      "archei",
+      "batteri",
+      "eucarioti",
+      "albero filogenetico",
+      "sequenza omologa"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-15/11-strumento-sequenziatore.md",
+     "titolo": "Il sequenziatore dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 948,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "percorso",
+      "storto",
+      "errore",
+      "consumo",
+      "marcature",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Caar II"
+     },
+     "concetti": [
+      "RNA ribosomiale",
+      "sequenza omologa",
+      "allineamento",
+      "sostegno dei rami",
+      "albero filogenetico"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-15/12-stima-divergenza.md",
+     "titolo": "Quanto tempo prima di vedere una differenza",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 924,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "conto",
+      "dice",
+      "limiti",
+      "generazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 32,
+      "name": "Lapis Velos"
+     },
+     "concetti": [
+      "orologio molecolare",
+      "distanza evolutiva",
+      "modello di Jukes e Cantor",
+      "RNA ribosomiale",
+      "saturazione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-15/13-scoperta-ramo-profondo.md",
+     "titolo": "Il ramo profondo della sorgente tre",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1095,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "comparso",
+      "albero",
+      "none",
+      "seguitodel",
+      "proprieta",
+      "protocollo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 0,
+      "name": "Cippus Gida"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "sostegno dei rami",
+      "RNA ribosomiale",
+      "batteri",
+      "saturazione",
+      "dominio"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-15/14-ponte-capitoli.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1062,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "aperte",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arenae Velmi"
+     },
+     "concetti": [
+      "orologio molecolare",
+      "saturazione",
+      "distanza evolutiva",
+      "LUCA",
+      "albero filogenetico",
+      "trasferimento genico orizzontale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-15/15-cronaca-serie.md",
+     "titolo": "Cronaca della serie dodici",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1003,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "giorni",
+      "numeri",
+      "albero",
+      "ritorno",
+      "materiale",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "allineamento",
+      "sostegno dei rami",
+      "albero filogenetico",
+      "RNA ribosomiale",
+      "nodo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-15/16-glossario-albero.md",
+     "titolo": "Glossario dell'albero",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 953,
+     "autovalutazione": 136,
+     "esercizi": 3,
+     "sezioni": [
+      "parti",
+      "confronto",
+      "domini",
+      "metodo",
+      "locali",
+      "evitare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Terebra Silvel"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "radice",
+      "punta",
+      "gruppo fratello",
+      "sequenza omologa",
+      "allineamento",
+      "saturazione",
+      "distanza evolutiva",
+      "dominio",
+      "LUCA",
+      "trasferimento genico orizzontale",
+      "sostegno dei rami",
+      "orologio molecolare"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-15/17-relazione-quinta-stagione.md",
+     "titolo": "Relazione sulla quinta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1052,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "portata",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Arten"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "sostegno dei rami",
+      "RNA ribosomiale",
+      "dominio",
+      "batteri",
+      "distanza evolutiva",
+      "saturazione",
+      "LUCA"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-15/18-limiti-programma.md",
+     "titolo": "I limiti del programma filogenetico",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1005,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "conclusioni",
+      "pianeta",
+      "residuo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 26,
+      "name": "Spelunca Gisil"
+     },
+     "concetti": [
+      "saturazione",
+      "sostegno dei rami",
+      "orologio molecolare",
+      "RNA ribosomiale",
+      "trasferimento genico orizzontale",
+      "LUCA",
+      "allineamento"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-15/19-sintesi-albero.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1093,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "rappresenta",
+      "costruisce",
+      "radica",
+      "numeri",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Vena Osos"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "radice",
+      "punta",
+      "gruppo fratello",
+      "saturazione",
+      "modello di Jukes e Cantor",
+      "distanza evolutiva",
+      "RNA ribosomiale",
+      "dominio",
+      "archei",
+      "batteri",
+      "eucarioti",
+      "radicamento con geni duplicati",
+      "trasferimento genico orizzontale",
+      "LUCA",
+      "orologio molecolare",
+      "sostegno dei rami"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-15/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 963,
+     "autovalutazione": 580,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Naufragium Cane"
+     },
+     "concetti": [
+      "albero filogenetico",
+      "nodo",
+      "radice",
+      "gruppo fratello",
+      "saturazione",
+      "modello di Jukes e Cantor",
+      "distanza evolutiva",
+      "RNA ribosomiale",
+      "dominio",
+      "radicamento con geni duplicati",
+      "trasferimento genico orizzontale",
+      "LUCA",
+      "orologio molecolare",
+      "sostegno dei rami"
+     ]
+    }
+   ]
+  },
+  "biology-16": {
+   "indice": 90,
+   "titolo": "Le prime tracce della vita e il tempo geologico",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-16",
+   "colonia": "Statio Ripa",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta vicino alla propria stella, con superficie chiara, croste di carbonato e colate laviche di ogni età, dove la colonia data le rocce con il decadimento radioattivo e verifica se le strutture laminate delle sorgenti siano opera di organismi oppure di chimica",
+    "filo": [
+     "B-16 orbita a 0,1518 unità astronomiche da K5V e riceve 7,54 volte il flusso che arriva sulla Terra. L'anno dura 25,8 giorni terrestri e il giorno 18,4 ore, mentre l'asse inclinato di dieci gradi produce stagioni brevi e deboli.",
+     "La superficie riflette il 72 per cento della luce ricevuta, perché le pianure sono coperte da croste chiare di carbonato e di solfato. L'albedo elevata è ciò che rende il pianeta abitabile in tuta invece che fuso: con 0,752 bar di atmosfera e il 8,6 per cento di anidride carbonica, l'effetto serra aggiunge venti gradi e la temperatura media si ferma a 83,3 gradi.",
+     "Il raggio misura 7231 chilometri e la massa 1,46 volte quella terrestre, da cui una gravità di 11,13 metri al secondo quadrato, pari a 1,135 volte quella terrestre. Il vulcanismo è attivo e le colate laviche coprono un terzo delle terre emerse, con età che vanno da poche migliaia di anni locali a oltre tre miliardi.",
+     "Statio Ripa sorge sulla sponda del fiume caldo che raccoglie le sorgenti della pianura centrale. Lungo quelle sorgenti crescono strutture laminate alte fino a mezzo metro, somiglianti alle stromatoliti terrestri, e il programma che lavora a Statio Ripa ha due compiti collegati: datare le rocce del pianeta e stabilire se quelle strutture siano prodotte da organismi oppure dalla sola chimica del carbonato. Nomsa Mbeki ha scritto in apertura del quaderno delle età, il registro in cui il programma annota misure e datazioni, che una data senza il contesto della roccia da cui proviene è un numero invece di un'età."
+    ]
+   },
+   "parole": 22151,
+   "autovalutazione": 3356,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-16/01-orologi-radioattivi.md",
+     "titolo": "Il decadimento radioattivo come orologio",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1525,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "fenomeno",
+      "eta",
+      "condizioni",
+      "argon",
+      "eta2",
+      "probabilita",
+      "davvero",
+      "incertezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Statio Ripa"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica",
+      "sistema chiuso"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-16/02-isocrona-e-scala.md",
+     "titolo": "L'isocrona e la scala dei tempi",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1510,
+     "autovalutazione": 116,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "metodo",
+      "esempio",
+      "scala",
+      "verifica",
+      "intervallo",
+      "relativa",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "isocrona",
+      "rapporto isotopico",
+      "nuclide padre",
+      "nuclide figlio",
+      "sistema chiuso",
+      "datazione radiometrica",
+      "scala dei tempi geologici",
+      "zircone"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-16/03-tracce-e-criteri.md",
+     "titolo": "Riconoscere una traccia di vita",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1509,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "frazionamento",
+      "abiotico",
+      "laminate",
+      "criteri",
+      "microfossili",
+      "biomarcatori",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "delta carbonio tredici",
+      "processo abiotico",
+      "stromatolite",
+      "microfossile",
+      "biomarcatore",
+      "contaminazione",
+      "criterio di biogenicità",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-16/04-esperimento-dadi.md",
+     "titolo": "Il decadimento con i dadi",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1051,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "procedura",
+      "attesi",
+      "osservati",
+      "mostra",
+      "grafico",
+      "seguito",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Domus vitreae Sepa"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-16/05-dati-eta.md",
+     "titolo": "Le età misurate in quattro stagioni",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1082,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "sistema",
+      "distribuzione",
+      "ripetute",
+      "regione",
+      "costo",
+      "strati",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Statio tempestatum Tois"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "isocrona",
+      "zircone",
+      "scala dei tempi geologici",
+      "sistema chiuso",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-16/06-analogia-clessidra.md",
+     "titolo": "Clessidre, candele e stalattiti",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1038,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "reggono",
+      "rompono",
+      "lamine",
+      "serve",
+      "geode",
+      "iniziale",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Crystalli Alul"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "sistema chiuso",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-16/07-errore-datazione.md",
+     "titolo": "Sette errori di datazione",
+     "tipo": "errore",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1055,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "casi",
+      "media",
+      "precisione",
+      "prevenzione",
+      "parte",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Excubitorium Duar"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "sistema chiuso",
+      "contesto geologico",
+      "zircone",
+      "isocrona",
+      "contaminazione",
+      "nuclide figlio"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-16/08-dialogo-strutture.md",
+     "titolo": "Le strutture del fiume caldo",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 925,
+     "autovalutazione": 139,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "prove",
+      "argomenti",
+      "esito",
+      "modello",
+      "restada",
+      "lascito",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Observatorium Nedu"
+     },
+     "concetti": [
+      "stromatolite",
+      "processo abiotico",
+      "criterio di biogenicità",
+      "contesto geologico",
+      "microfossile",
+      "biomarcatore"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-16/09-dimostrazione-eta.md",
+     "titolo": "Da dove viene la formula dell'età",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1066,
+     "autovalutazione": 117,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "dimezzamento",
+      "eta",
+      "iniziale",
+      "lineare",
+      "rotazione",
+      "richiede",
+      "carbonio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Scalae Corton"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "costante di decadimento",
+      "tempo di dimezzamento",
+      "nuclide padre",
+      "nuclide figlio",
+      "isocrona",
+      "rapporto isotopico"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-16/10-caso-strelley.md",
+     "titolo": "Il caso delle rocce di Strelley Pool",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1026,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "argomento",
+      "eta",
+      "confronto",
+      "altri",
+      "scheda",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Silva lapidea Osfen"
+     },
+     "concetti": [
+      "stromatolite",
+      "criterio di biogenicità",
+      "contesto geologico",
+      "processo abiotico",
+      "microfossile",
+      "datazione radiometrica"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-16/11-strumento-spettrometro.md",
+     "titolo": "Lo spettrometro di massa dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1019,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "rapporto",
+      "falsa",
+      "consumi",
+      "preparazione",
+      "taratura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Excubitorium Oradu"
+     },
+     "concetti": [
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "contaminazione",
+      "datazione radiometrica",
+      "nuclide padre",
+      "nuclide figlio"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-16/12-stima-terrazze.md",
+     "titolo": "Da quanto tempo scorrono le sorgenti",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1175,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "conto",
+      "ipotesi",
+      "controllo",
+      "implica",
+      "secondo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Lapis Beul"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "contesto geologico",
+      "scala dei tempi geologici",
+      "processo abiotico",
+      "sistema chiuso"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-16/13-scoperta-zircone.md",
+     "titolo": "Lo zircone più antico dell'altopiano",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1145,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "trovato",
+      "doppia",
+      "dice",
+      "grafite",
+      "terrestri",
+      "distribuzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Vena Ulton"
+     },
+     "concetti": [
+      "zircone",
+      "datazione radiometrica",
+      "sistema chiuso",
+      "contesto geologico",
+      "nuclide figlio",
+      "isocrona"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-16/14-ponte-tempo.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 988,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "grandezze",
+      "precedente",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arenae Velsa"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "scala dei tempi geologici",
+      "datazione radiometrica",
+      "criterio di biogenicità",
+      "frazionamento isotopico",
+      "rapporto isotopico"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-16/15-cronaca-spedizione.md",
+     "titolo": "Cronaca della spedizione sull'altopiano",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 932,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "giorni",
+      "numeri",
+      "risultato",
+      "attesa",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "contesto geologico",
+      "datazione radiometrica",
+      "zircone",
+      "isocrona",
+      "contaminazione",
+      "sistema chiuso"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-16/16-glossario-tempo.md",
+     "titolo": "Glossario del tempo geologico",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 961,
+     "autovalutazione": 151,
+     "esercizi": 3,
+     "sezioni": [
+      "decadimento",
+      "datazione",
+      "isotopi",
+      "tracce",
+      "locali",
+      "unita",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Terebra Osvel"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica",
+      "isocrona",
+      "sistema chiuso",
+      "zircone",
+      "scala dei tempi geologici",
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "delta carbonio tredici",
+      "processo abiotico",
+      "stromatolite",
+      "microfossile",
+      "biomarcatore",
+      "contaminazione",
+      "criterio di biogenicità",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-16/17-relazione-quarta-stagione.md",
+     "titolo": "Relazione sulla quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 943,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "controlli",
+      "soglie",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Bolis Vaca"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "isocrona",
+      "zircone",
+      "scala dei tempi geologici",
+      "criterio di biogenicità",
+      "processo abiotico",
+      "contaminazione",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-16/18-limiti-geocronologia.md",
+     "titolo": "I limiti del programma geocronologico",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1097,
+     "autovalutazione": 176,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "conclusioni",
+      "pianeta",
+      "residuo",
+      "sposta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Spelunca Fenbe"
+     },
+     "concetti": [
+      "datazione radiometrica",
+      "sistema chiuso",
+      "zircone",
+      "contesto geologico",
+      "criterio di biogenicità",
+      "contaminazione",
+      "scala dei tempi geologici"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-16/19-sintesi-tempo.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1139,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "orologi",
+      "condizioni",
+      "tracce",
+      "numeri",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "filo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Monolithus Velvel"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica",
+      "isocrona",
+      "sistema chiuso",
+      "zircone",
+      "scala dei tempi geologici",
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "delta carbonio tredici",
+      "processo abiotico",
+      "stromatolite",
+      "microfossile",
+      "biomarcatore",
+      "contaminazione",
+      "criterio di biogenicità",
+      "contesto geologico"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-16/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 965,
+     "autovalutazione": 421,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "risposta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Naufragium Verar"
+     },
+     "concetti": [
+      "decadimento radioattivo",
+      "tempo di dimezzamento",
+      "costante di decadimento",
+      "nuclide padre",
+      "nuclide figlio",
+      "datazione radiometrica",
+      "isocrona",
+      "sistema chiuso",
+      "zircone",
+      "rapporto isotopico",
+      "frazionamento isotopico",
+      "delta carbonio tredici",
+      "processo abiotico",
+      "criterio di biogenicità",
+      "contesto geologico"
+     ]
+    }
+   ]
+  },
+  "biology-17": {
+   "indice": 91,
+   "titolo": "Ossigeno, endosimbiosi e cellule complesse",
+   "area": "Evoluzione e albero della vita",
+   "pianeta": "B-17",
+   "colonia": "Appulsus Vaverlo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta privo di atmosfera, con regolite scurissima in cui il ferro non si è mai ossidato, dove l'unico ossigeno del sistema sta dentro i fotobioreattori della colonia e il programma studia la grande ossidazione in un serbatoio che può misurare per intero",
+    "filo": [
+     "B-17 ha raggio 6779 chilometri e massa 1,21 volte quella terrestre, da cui una gravità di 10,43 metri al secondo quadrato, pari a 1,064 volte quella terrestre. Orbita a 0,564 unità astronomiche da K5V e riceve il 55 per cento del flusso che arriva sulla Terra, con un anno di 184,9 giorni terrestri e un giorno di 23,8 ore.",
+     "L'atmosfera manca del tutto. Senza gas che trattengano calore la temperatura di superficie coincide con quella di equilibrio radiativo e si ferma a −38,9 gradi, uguale di giorno e di notte entro pochi gradi grazie all'inerzia termica della regolite. L'albedo vale 8,2 per cento, uno dei valori più bassi misurati su un corpo di queste dimensioni.",
+     "La superficie scura è l'indizio che interessa al programma. La regolite contiene ferro in forma ridotta, come i basalti da cui proviene, e nessuno dei minerali di ossidazione che colorano di rosso le superfici dei pianeti con ossigeno. Un pianeta privo di atmosfera conserva il proprio stato chimico iniziale, e B-17 ne offre un caso estremo.",
+     "Appulsus Vaverlo occupa un complesso sigillato di nove moduli collegati, con quattro fotobioreattori che producono l'ossigeno dell'intero insediamento. Il programma che vi lavora studia il ciclo dell'ossigeno in due luoghi complementari: dentro i reattori, dove ogni flusso è misurabile, e sulla regolite, dove nessun flusso esiste. Ingeborg Ljungberg ha scritto in apertura del registro del ciclo, il quaderno in cui si annotano i bilanci dei reattori, che questo è l'unico posto in cui si possa pesare un serbatoio di ossigeno invece di dedurlo."
+    ]
+   },
+   "parole": 22011,
+   "autovalutazione": 3464,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-17/01-fotosintesi-e-ossidazione.md",
+     "titolo": "La fotosintesi ossigenica e la grande ossidazione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1515,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "reazione",
+      "ritardo",
+      "prove",
+      "superficie",
+      "confronto",
+      "bande",
+      "paleosuoli",
+      "reattori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Vaverlo"
+     },
+     "concetti": [
+      "fotosintesi ossigenica",
+      "cianobatteri",
+      "grande ossidazione",
+      "ferro a bande",
+      "paleosuolo",
+      "zolfo indipendente dalla massa"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-17/02-serbatoio-ossigeno.md",
+     "titolo": "Il serbatoio di ossigeno",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1500,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "stazionario",
+      "pozzi",
+      "numeri",
+      "moduli",
+      "misura",
+      "duecompartimenti",
+      "transitorio",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "grande ossidazione",
+      "fotosintesi ossigenica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-17/03-endosimbiosi-e-complessita.md",
+     "titolo": "Endosimbiosi, cellule complesse e pluricellularità",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1500,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "prove",
+      "genoma",
+      "origine",
+      "sesso",
+      "diffusione",
+      "dimensioni",
+      "successive",
+      "colture",
+      "intermedio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "endosimbiosi",
+      "mitocondrio",
+      "cloroplasto",
+      "respirazione aerobica",
+      "cellula eucariotica",
+      "riproduzione sessuata",
+      "pluricellularità",
+      "limite di diffusione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-17/04-esperimento-serbatoio.md",
+     "titolo": "Il serbatoio passo per passo",
+     "tipo": "esperimento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1030,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "apparato",
+      "procedura",
+      "calcolo",
+      "risultati",
+      "varianti",
+      "foglio",
+      "reattori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Domus vitreae Mois"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-17/05-dati-reattori.md",
+     "titolo": "Quattro anni di bilanci dei reattori",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1140,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "flussi",
+      "stagioni",
+      "giornaliere",
+      "transitorio",
+      "reattori",
+      "planetario",
+      "colture",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Statio tempestatum Arva"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "fotosintesi ossigenica",
+      "respirazione aerobica"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-17/06-analogia-secchio.md",
+     "titolo": "Secchi, conti correnti e magazzini",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1059,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "reggono",
+      "rompono",
+      "pianeta",
+      "ritardo",
+      "usa",
+      "geode",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crystalli Lerton"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "grande ossidazione"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-17/07-errore-ossigeno.md",
+     "titolo": "Sette errori sull'ossigeno",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1056,
+     "autovalutazione": 155,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "correzione",
+      "casi",
+      "resta",
+      "ottavo",
+      "prevenzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Excubitorium Cais"
+     },
+     "concetti": [
+      "fotosintesi ossigenica",
+      "grande ossidazione",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "endosimbiosi",
+      "biosegnatura",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-17/08-dialogo-biosegnature.md",
+     "titolo": "L'ossigeno vale come biosegnatura",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1030,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "abiotici",
+      "squilibrio",
+      "esito",
+      "misurare",
+      "nota",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Rari"
+     },
+     "concetti": [
+      "biosegnatura",
+      "falso positivo",
+      "fotosintesi ossigenica",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "grande ossidazione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-17/09-dimostrazione-diffusione.md",
+     "titolo": "Da dove viene il limite di diffusione",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1070,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "problema",
+      "equazione",
+      "integrazione",
+      "geometrie",
+      "verifiche",
+      "tempo",
+      "assume",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Spelunca Terton"
+     },
+     "concetti": [
+      "limite di diffusione",
+      "pluricellularità",
+      "respirazione aerobica",
+      "serbatoio di ossigeno"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-17/10-caso-glaciazioni.md",
+     "titolo": "Il caso delle glaciazioni uroniane",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1083,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "coincidenza",
+      "legame",
+      "obiezioni",
+      "insegna",
+      "successione",
+      "decidere",
+      "uscita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Zanor"
+     },
+     "concetti": [
+      "grande ossidazione",
+      "fotosintesi ossigenica",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "biosegnatura"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-17/11-strumento-analizzatore.md",
+     "titolo": "Gli analizzatori di gas dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1066,
+     "autovalutazione": 153,
+     "esercizi": 3,
+     "sezioni": [
+      "principi",
+      "taratura",
+      "falsa",
+      "bilancio",
+      "flussi",
+      "nonmisurano",
+      "marcatore",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Solel"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "stato stazionario",
+      "biosegnatura",
+      "respirazione aerobica"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-17/12-stima-ossidazione.md",
+     "titolo": "Quanto ossigeno servirebbe a questo pianeta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1053,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "conto",
+      "dice",
+      "arcaica",
+      "ipotesi",
+      "albedo",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 29,
+      "name": "Lapis Micor"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "grande ossidazione",
+      "fotosintesi ossigenica"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-17/13-scoperta-strato-scuro.md",
+     "titolo": "Lo strato scuro del cratere",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1042,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "ritrovamento",
+      "analisi",
+      "chiusa",
+      "cambiato",
+      "terrestri",
+      "costo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 31,
+      "name": "Vena Quaos"
+     },
+     "concetti": [
+      "biosegnatura",
+      "falso positivo",
+      "processo abiotico",
+      "grande ossidazione",
+      "serbatoio di ossigeno"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-17/14-ponte-ossigeno.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 970,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "grandezze",
+      "cicli",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Saxum Sasa"
+     },
+     "concetti": [
+      "grande ossidazione",
+      "serbatoio di ossigeno",
+      "endosimbiosi",
+      "respirazione aerobica",
+      "biosegnatura",
+      "limite di diffusione",
+      "fotosintesi ossigenica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-17/15-cronaca-guasto.md",
+     "titolo": "Cronaca del guasto al reattore due",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 983,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "guasto",
+      "giorni",
+      "modello",
+      "cambiato",
+      "squadra",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "fotosintesi ossigenica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-17/16-glossario-ossigeno.md",
+     "titolo": "Glossario dell'ossigeno",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 906,
+     "autovalutazione": 157,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "ossigeno",
+      "rocce",
+      "cellula",
+      "ricerca",
+      "locali",
+      "rifiutate",
+      "uso",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 28,
+      "name": "Terebra Giza"
+     },
+     "concetti": [
+      "fotosintesi ossigenica",
+      "cianobatteri",
+      "grande ossidazione",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "ferro a bande",
+      "paleosuolo",
+      "zolfo indipendente dalla massa",
+      "endosimbiosi",
+      "mitocondrio",
+      "cloroplasto",
+      "respirazione aerobica",
+      "cellula eucariotica",
+      "riproduzione sessuata",
+      "pluricellularità",
+      "limite di diffusione",
+      "biosegnatura",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-17/17-relazione-quarta-stagione.md",
+     "titolo": "Relazione sulla quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 997,
+     "autovalutazione": 171,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "transitori",
+      "persona",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Mopa"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "fotosintesi ossigenica",
+      "biosegnatura",
+      "falso positivo",
+      "processo abiotico"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-17/18-limiti-programma.md",
+     "titolo": "I limiti del programma del ciclo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1030,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "bilanci",
+      "principio",
+      "cambia",
+      "dare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Cippus Zaul"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "biosegnatura",
+      "falso positivo",
+      "processo abiotico",
+      "grande ossidazione"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-17/19-sintesi-ossigeno.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 983,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "sorgente",
+      "serbatoio",
+      "prove",
+      "cellule",
+      "biosegnature",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Lersa"
+     },
+     "concetti": [
+      "fotosintesi ossigenica",
+      "cianobatteri",
+      "grande ossidazione",
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "ferro a bande",
+      "paleosuolo",
+      "zolfo indipendente dalla massa",
+      "endosimbiosi",
+      "mitocondrio",
+      "cloroplasto",
+      "respirazione aerobica",
+      "cellula eucariotica",
+      "riproduzione sessuata",
+      "pluricellularità",
+      "limite di diffusione",
+      "biosegnatura",
+      "falso positivo"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-17/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 998,
+     "autovalutazione": 425,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "risposta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Naufragium Tone"
+     },
+     "concetti": [
+      "serbatoio di ossigeno",
+      "sorgente e pozzo",
+      "tempo di residenza",
+      "stato stazionario",
+      "fotosintesi ossigenica",
+      "respirazione aerobica",
+      "limite di diffusione",
+      "pluricellularità",
+      "biosegnatura",
+      "falso positivo",
+      "grande ossidazione",
+      "endosimbiosi"
+     ]
+    }
+   ]
+  },
+  "biology-18": {
+   "indice": 92,
+   "titolo": "Estremofili",
+   "area": "Vita ai limiti",
+   "pianeta": "B-18",
+   "colonia": "Colonia Vara",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta freddo e secco con atmosfera rarefatta, illuminato da una stella bianca che lo investe di ultravioletto, dove l'acqua liquida esiste soltanto come salamoia sotto il ghiaccio e la colonia misura i limiti di ciò che può vivere",
+    "filo": [
+     "B-18 ha raggio 6511 chilometri e massa 1,07 volte quella terrestre, da cui una gravità di 10,02 metri al secondo quadrato. Orbita a 2,060 unità astronomiche da F5V, una stella bianca di classe F con temperatura di 6550 kelvin e luminosità 3,63 volte quella solare, e riceve l'86 per cento del flusso che arriva sulla Terra. L'anno dura 936,4 giorni terrestri e il giorno 24,0 ore.",
+     "L'asse è inclinato di venticinque gradi, quindi le stagioni sono marcate e lunghe oltre duecento giorni terrestri ciascuna. L'atmosfera vale 0,0343 bar, trentaquattro volte più rarefatta di quella terrestre, con un quarto di anidride carbonica; l'effetto serra aggiunge quattro gradi e la temperatura media resta a −40,6 gradi.",
+     "A quella pressione l'acqua pura bollirebbe a ventisei gradi e congelerebbe come ovunque, quindi l'intervallo in cui esiste liquida è stretto e cade sopra le temperature che il pianeta raggiunge. L'acqua liquida sopravvive soltanto dove il sale abbassa il punto di congelamento: nelle salamoie intercluse nei ghiacci e nelle lenti saline sotto la coltre.",
+     "La stella aggiunge il secondo fattore estremo. Una F5V emette nell'ultravioletto molto più di una stella come il Sole, e il flusso ultravioletto che raggiunge la superficie di B-18, privo di schermo di ozono, eccede di quasi due volte quello che arriva al suolo terrestre nelle condizioni più severe.",
+     "Colonia Vara sorge al margine della coltre glaciale settentrionale. Il programma che vi lavora misura i limiti degli organismi portati dalla colonia contro le tre condizioni del posto, freddo, siccità e ultravioletto, e cerca nelle salamoie del ghiaccio le nicchie in cui qualcosa potrebbe vivere. Halldora Rizzuto ha scritto in apertura del quaderno dei limiti, il registro in cui si annotano le prove di tolleranza, che il confine fra crescere e sopravvivere è il primo dato da stabilire e quello che viene dimenticato più spesso."
+    ]
+   },
+   "parole": 22056,
+   "autovalutazione": 3703,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-18/01-che-cosa-vuol-dire-estremo.md",
+     "titolo": "Che cosa vuol dire estremo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1629,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "gruppi",
+      "tolleranti",
+      "crescita",
+      "limiti",
+      "condizioni",
+      "estremo",
+      "sovrappongono",
+      "prove",
+      "costano",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Vara"
+     },
+     "concetti": [
+      "estremofilo",
+      "estremotollerante",
+      "crescita e sopravvivenza",
+      "ipertermofilo",
+      "psicrofilo",
+      "alofilo",
+      "acidofilo",
+      "alcalofilo",
+      "piezofilo",
+      "xerofilo",
+      "radiotollerante"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-18/02-freddo-e-acqua.md",
+     "titolo": "Freddo, sale e acqua disponibile",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1636,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "attivita",
+      "eutettico",
+      "legame",
+      "adattamenti",
+      "salamoie",
+      "strategie",
+      "provesal",
+      "stagioni",
+      "perclorato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "psicrofilo",
+      "alofilo",
+      "xerofilo",
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "adattamento di membrana",
+      "soluto compatibile",
+      "limite di attività dell'acqua"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-18/03-acido-pressione-radiazione.md",
+     "titolo": "Acido, pressione, radiazione e quiescenza",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1617,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "ph",
+      "pressione",
+      "radiazione",
+      "quiescenza",
+      "combinati",
+      "limite",
+      "apparecchi",
+      "miniera",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "acidofilo",
+      "alcalofilo",
+      "piezofilo",
+      "radiotollerante",
+      "dose dimezzante",
+      "quiescenza",
+      "limite di temperatura",
+      "adattamento di membrana"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-18/04-esperimento-lievito-sale.md",
+     "titolo": "Il lievito e il sale",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1133,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "materiale",
+      "procedura",
+      "risultati",
+      "varianti",
+      "misura",
+      "nonmostra",
+      "lascia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Domus vitreae Cael"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "alofilo",
+      "xerofilo",
+      "soluto compatibile",
+      "crescita e sopravvivenza"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-18/05-dati-limiti.md",
+     "titolo": "Quattro stagioni di prove di tolleranza",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1042,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "prove",
+      "misurati",
+      "confronto",
+      "combinate",
+      "isolati",
+      "nondicono",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Statio tempestatum Ripa"
+     },
+     "concetti": [
+      "crescita e sopravvivenza",
+      "attività dell'acqua",
+      "dose dimezzante",
+      "psicrofilo",
+      "alofilo",
+      "radiotollerante",
+      "quiescenza"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-18/06-analogia-penitenti.md",
+     "titolo": "Penitenti, spugne e semi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1051,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "penitenti",
+      "tre",
+      "reggono",
+      "rompono",
+      "conto",
+      "semespora",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Paenitentes Velpe"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "quiescenza",
+      "crescita e sopravvivenza",
+      "xerofilo",
+      "soluto compatibile"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-18/07-errore-estremofili.md",
+     "titolo": "Sette errori sugli estremofili",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1097,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "correzione",
+      "casi",
+      "resta",
+      "ottavo",
+      "costo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Versol"
+     },
+     "concetti": [
+      "estremofilo",
+      "estremotollerante",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "attività dell'acqua",
+      "dose dimezzante",
+      "limite di temperatura"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-18/08-dialogo-abitabilita.md",
+     "titolo": "Abitabile per chi",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1067,
+     "autovalutazione": 171,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "confronto",
+      "proposta",
+      "esito",
+      "misurare",
+      "seguito",
+      "aperta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Observatorium Duri"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "limite di temperatura",
+      "limite di attività dell'acqua",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "estremofilo"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-18/09-dimostrazione-attivita.md",
+     "titolo": "Da dove viene il legame fra freddo e sale",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1116,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "temperatura",
+      "valori",
+      "implica",
+      "ipotesi",
+      "campo",
+      "nondice",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crystalli Teros"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "limite di attività dell'acqua",
+      "psicrofilo"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-18/10-caso-laghi-subglaciali.md",
+     "titolo": "Il caso dei laghi subglaciali antartici",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 997,
+     "autovalutazione": 160,
+     "esercizi": 3,
+     "sezioni": [
+      "casi",
+      "trovato",
+      "crescita",
+      "confronto",
+      "studiati",
+      "cambiato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Scopuli Silal"
+     },
+     "concetti": [
+      "psicrofilo",
+      "alofilo",
+      "salamoia",
+      "attività dell'acqua",
+      "crescita e sopravvivenza",
+      "quiescenza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-18/11-strumento-camera.md",
+     "titolo": "La camera di prova dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 971,
+     "autovalutazione": 174,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "taratura",
+      "dose",
+      "nonriproduce",
+      "controllo",
+      "duecamere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Excubitorium Orari"
+     },
+     "concetti": [
+      "dose dimezzante",
+      "attività dell'acqua",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "radiotollerante"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-18/12-stima-volume-abitabile.md",
+     "titolo": "Quanta acqua abitabile ha questo pianeta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1033,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "conto",
+      "cellule",
+      "ipotesi",
+      "decidere",
+      "conservazione",
+      "terra",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 39,
+      "name": "Lapis Rinqua"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "salamoia",
+      "limite di attività dell'acqua",
+      "crescita e sopravvivenza",
+      "psicrofilo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-18/13-scoperta-popolazione.md",
+     "titolo": "La popolazione della lente nord",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1051,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "ritrovamento",
+      "stagionale",
+      "inverno",
+      "stabilito",
+      "ragni",
+      "restada",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Aranei Fenqua"
+     },
+     "concetti": [
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "attività dell'acqua",
+      "psicrofilo",
+      "alofilo",
+      "salamoia"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-18/14-ponte-limiti.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 965,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "grandezze",
+      "protezione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Arenae Alqua"
+     },
+     "concetti": [
+      "estremofilo",
+      "crescita e sopravvivenza",
+      "attività dell'acqua",
+      "quiescenza",
+      "limite di temperatura",
+      "limite di attività dell'acqua",
+      "dose dimezzante"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-18/15-cronaca-campagna.md",
+     "titolo": "Cronaca della campagna sulle lenti",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 950,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "giorni",
+      "numeri",
+      "tenda",
+      "carico",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "salamoia",
+      "attività dell'acqua",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "psicrofilo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-18/16-glossario-estremi.md",
+     "titolo": "Glossario dei limiti",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 859,
+     "autovalutazione": 152,
+     "esercizi": 3,
+     "sezioni": [
+      "gruppi",
+      "grandezze",
+      "stati",
+      "adattamenti",
+      "locali",
+      "rifiutate",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 35,
+      "name": "Terebra Pefen"
+     },
+     "concetti": [
+      "estremofilo",
+      "estremotollerante",
+      "crescita e sopravvivenza",
+      "ipertermofilo",
+      "psicrofilo",
+      "alofilo",
+      "acidofilo",
+      "alcalofilo",
+      "piezofilo",
+      "xerofilo",
+      "radiotollerante",
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "dose dimezzante",
+      "quiescenza",
+      "adattamento di membrana",
+      "soluto compatibile",
+      "limite di temperatura",
+      "limite di attività dell'acqua"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-18/17-relazione-quarta-stagione.md",
+     "titolo": "Relazione sulla quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1011,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "siti",
+      "dispersione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Bolis Sever"
+     },
+     "concetti": [
+      "crescita e sopravvivenza",
+      "attività dell'acqua",
+      "salamoia",
+      "quiescenza",
+      "limite di temperatura",
+      "limite di attività dell'acqua",
+      "dose dimezzante"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-18/18-limiti-programma.md",
+     "titolo": "I limiti del programma dei limiti",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 986,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "conclusioni",
+      "pianeta",
+      "dare",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Spelunca Corrin"
+     },
+     "concetti": [
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "attività dell'acqua",
+      "estremofilo",
+      "dose dimezzante",
+      "limite di temperatura"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-18/19-sintesi-limiti.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 946,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "gruppi",
+      "distinzioni",
+      "grandezze",
+      "abitabilita",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolithus Sasil"
+     },
+     "concetti": [
+      "estremofilo",
+      "estremotollerante",
+      "crescita e sopravvivenza",
+      "ipertermofilo",
+      "psicrofilo",
+      "alofilo",
+      "acidofilo",
+      "alcalofilo",
+      "piezofilo",
+      "xerofilo",
+      "radiotollerante",
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "dose dimezzante",
+      "quiescenza",
+      "adattamento di membrana",
+      "soluto compatibile",
+      "limite di temperatura",
+      "limite di attività dell'acqua"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-18/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 899,
+     "autovalutazione": 509,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Naufragium Isne"
+     },
+     "concetti": [
+      "attività dell'acqua",
+      "punto eutettico",
+      "salamoia",
+      "dose dimezzante",
+      "crescita e sopravvivenza",
+      "quiescenza",
+      "limite di temperatura",
+      "limite di attività dell'acqua",
+      "psicrofilo",
+      "alofilo",
+      "radiotollerante",
+      "estremofilo"
+     ]
+    }
+   ]
+  },
+  "biology-19": {
+   "indice": 93,
+   "titolo": "Respirazione, fermentazione e chemiosintesi",
+   "area": "Vita ai limiti",
+   "pianeta": "B-19",
+   "colonia": "Nova Nelo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta caldo con atmosfera rarefatta di anidride carbonica, dove i camini idrotermali della pianura orientale emettono idrogeno e solfuri, e la colonia misura quanta energia ciascun metabolismo possa ricavare da quelle miscele",
+    "filo": [
+     "B-19 ha raggio 6887 chilometri e massa 1,26 volte quella terrestre, da cui una gravità di 10,60 metri al secondo quadrato. Orbita a 1,351 unità astronomiche da F5V, una stella bianca di classe F con luminosità 3,63 volte quella solare, e riceve il 199 per cento del flusso che arriva sulla Terra. L'anno dura 497,1 giorni terrestri e il giorno 35,6 ore.",
+     "L'atmosfera vale 0,1589 bar, con il 18,7 per cento di anidride carbonica, e l'effetto serra aggiunge dodici gradi alla temperatura di equilibrio, portando la media a 47,4 gradi. L'asse inclinato di sei gradi rende le stagioni trascurabili, quindi ogni latitudine conserva il proprio clima per l'intero anno.",
+     "Il calore e l'aria rarefatta rendono la superficie un ambiente secco e caldo, dove l'acqua libera evapora in poche ore. L'acqua circola invece in profondità, scaldata dal vulcanismo attivo della pianura orientale, e riemerge nei campi di camini che costellano quella regione, con temperature all'uscita fra ottanta e centoquaranta gradi e fluidi carichi di idrogeno, idrogeno solforato e ferro ridotto.",
+     "Nova Nelo sorge a dodici chilometri dal campo di camini settentrionale, in posizione sopravvento rispetto ai vapori. Il programma che vi lavora ha due compiti: misurare la resa energetica dei metabolismi che il trattamento dei reflui impiega, e calcolare quanta energia i fluidi dei camini renderebbero disponibile a un chemiolitotrofo. Serafina Steinmann ha scritto in apertura del registro delle rese, il quaderno in cui si annotano i bilanci energetici, che un valore calcolato in condizioni standard dice poco di un ambiente reale e che la correzione per le concentrazioni effettive è il mestiere."
+    ]
+   },
+   "parole": 22037,
+   "autovalutazione": 3785,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-19/01-energia-dagli-elettroni.md",
+     "titolo": "Energia dagli elettroni",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1632,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "base",
+      "energia",
+      "atp",
+      "rese",
+      "camini",
+      "sommano",
+      "standard",
+      "reattori",
+      "annota",
+      "unita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Nelo"
+     },
+     "concetti": [
+      "ossidoriduzione",
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "ATP",
+      "gradiente protonico"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-19/02-glicolisi-e-respirazione.md",
+     "titolo": "Glicolisi, fermentazione e respirazione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1641,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "glicolisi",
+      "fermentazione",
+      "respirazione",
+      "bilanci",
+      "fasi",
+      "ciclo",
+      "universale",
+      "controllo",
+      "reflui",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "glicolisi",
+      "fermentazione",
+      "respirazione aerobica",
+      "ATP",
+      "resa in ATP",
+      "gradiente protonico",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-19/03-accettori-e-chemiosintesi.md",
+     "titolo": "Accettori alternativi, chemiosintesi e soglia energetica",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1730,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "scala",
+      "chemiosintesi",
+      "quoziente",
+      "soglia",
+      "cicli",
+      "sintrofia",
+      "fonti",
+      "celle",
+      "numeri",
+      "fissazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "ciclo dello zolfo",
+      "ciclo dell'azoto"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-19/04-esperimento-vinogradskij.md",
+     "titolo": "La colonna di Vinogradskij",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 936,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "montaggio",
+      "compare",
+      "misure",
+      "varianti",
+      "zolfo",
+      "modello",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Liis"
+     },
+     "concetti": [
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "ciclo dello zolfo",
+      "fermentazione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-19/05-dati-reattori.md",
+     "titolo": "Quattro stagioni di bilanci dei reattori",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 932,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "stagioni",
+      "rese",
+      "anomalie",
+      "camini",
+      "azoto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Statio tempestatum Rito"
+     },
+     "concetti": [
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "resa in ATP",
+      "fermentazione",
+      "energia libera"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-19/06-analogia-cascata.md",
+     "titolo": "Cascate, mulini e batterie",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 971,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "cascata",
+      "mulini",
+      "reggono",
+      "rompono",
+      "aula",
+      "conto",
+      "soglia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Crystalli Norqua"
+     },
+     "concetti": [
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "gradiente protonico",
+      "resa in ATP",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-19/07-errore-bioenergetica.md",
+     "titolo": "Sette errori di bioenergetica",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1079,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "correzione",
+      "casi",
+      "resta",
+      "ottavo",
+      "verifiche",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Riri"
+     },
+     "concetti": [
+      "energia libera",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "resa in ATP",
+      "fermentazione",
+      "respirazione anaerobica",
+      "chemiosintesi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-19/08-dialogo-camini.md",
+     "titolo": "I camini potrebbero ospitare vita",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1005,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "oltre",
+      "fosforo",
+      "esito",
+      "campiona",
+      "cambiato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Vamo"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "soglia energetica minima",
+      "quoziente di reazione",
+      "energia libera",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-19/09-dimostrazione-quoziente.md",
+     "titolo": "Da dove viene la correzione del quoziente",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1052,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "reazione",
+      "metanogenesi",
+      "coefficienti",
+      "richiede",
+      "campo",
+      "soluzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Obelisci Quarin"
+     },
+     "concetti": [
+      "energia libera",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "chemiosintesi",
+      "coppia redox"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-19/10-caso-fumarole.md",
+     "titolo": "Il caso delle comunità dei fumi neri",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1118,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "scoperta",
+      "base",
+      "confronto",
+      "simbiosi",
+      "insegnato",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Silva lapidea Zater"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "accettore finale di elettroni",
+      "ciclo dello zolfo",
+      "energia libera"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-19/11-strumento-gascromatografo.md",
+     "titolo": "Il gascromatografo dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 989,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "estrazione",
+      "falsa",
+      "taratura",
+      "bilancio",
+      "nonmisura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Loel"
+     },
+     "concetti": [
+      "quoziente di reazione",
+      "energia libera",
+      "chemiosintesi",
+      "soglia energetica minima",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-19/12-stima-biomassa.md",
+     "titolo": "Quanta biomassa i camini potrebbero sostenere",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 989,
+     "autovalutazione": 180,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "energia",
+      "confronto",
+      "dice",
+      "ipotesi",
+      "decidere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Lapis Misil"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "energia libera",
+      "soglia energetica minima",
+      "resa in ATP",
+      "ciclo del carbonio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-19/13-scoperta-metano.md",
+     "titolo": "L'anomalia del metano del camino 48",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1123,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "ritrovamento",
+      "analisi",
+      "spiegazione",
+      "stabilito",
+      "seguito",
+      "restada",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Vena Lerbe"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "ciclo del carbonio",
+      "energia libera",
+      "quoziente di reazione",
+      "chemiolitotrofia"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-19/14-ponte-energia.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 989,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "grandezze",
+      "origine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Arenae Givel"
+     },
+     "concetti": [
+      "energia libera",
+      "accettore finale di elettroni",
+      "chemiosintesi",
+      "soglia energetica minima",
+      "ciclo del carbonio",
+      "ciclo dello zolfo",
+      "respirazione aerobica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-19/15-cronaca-campagna.md",
+     "titolo": "Cronaca della campagna sui camini",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 931,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "giorni",
+      "numeri",
+      "avamposto",
+      "condizioni",
+      "materiale",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "quoziente di reazione",
+      "energia libera",
+      "accettore finale di elettroni",
+      "chemiolitotrofia"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-19/16-glossario-energia.md",
+     "titolo": "Glossario dell'energia",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1021,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "termodinamica",
+      "vie",
+      "cellula",
+      "cicli",
+      "locali",
+      "rifiutate",
+      "abbreviazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Terebra Sasa"
+     },
+     "concetti": [
+      "ossidoriduzione",
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "ATP",
+      "glicolisi",
+      "fermentazione",
+      "respirazione aerobica",
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "ciclo del carbonio",
+      "ciclo dell'azoto",
+      "ciclo dello zolfo",
+      "fissazione dell'azoto",
+      "gradiente protonico",
+      "resa in ATP"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-19/17-relazione-quarta-stagione.md",
+     "titolo": "Relazione sulla quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 937,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "appendice",
+      "reattori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Bolis Seli"
+     },
+     "concetti": [
+      "energia libera",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "chemiosintesi",
+      "accettore finale di elettroni",
+      "resa in ATP",
+      "ciclo del carbonio"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-19/18-limiti-programma.md",
+     "titolo": "I limiti del programma delle rese",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 995,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "conclusioni",
+      "pianeta",
+      "dare",
+      "cambia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Spelunca Rinda"
+     },
+     "concetti": [
+      "energia libera",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-19/19-sintesi-energia.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 988,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "energia",
+      "vie",
+      "chemiosintesi",
+      "numeri",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolithus Corbe"
+     },
+     "concetti": [
+      "ossidoriduzione",
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "ATP",
+      "glicolisi",
+      "fermentazione",
+      "respirazione aerobica",
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "ciclo del carbonio",
+      "ciclo dell'azoto",
+      "ciclo dello zolfo",
+      "fissazione dell'azoto",
+      "gradiente protonico",
+      "resa in ATP"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-19/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 979,
+     "autovalutazione": 461,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "risposta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Naufragium Verse"
+     },
+     "concetti": [
+      "ossidoriduzione",
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "ATP",
+      "glicolisi",
+      "fermentazione",
+      "respirazione aerobica",
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "resa in ATP"
+     ]
+    }
+   ]
+  },
+  "biology-20": {
+   "indice": 94,
+   "titolo": "Fotosintesi e luce di altre stelle",
+   "area": "Vita ai limiti",
+   "pianeta": "B-20",
+   "colonia": "Vicus Vermarlo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta caldo e luminosissimo sotto una stella bianca, coperto da nubi che ne riflettono due terzi della luce, dove le serre della colonia ricevono sette volte il flusso terrestre con uno spettro spostato verso il blu e il programma studia come la fotosintesi risponda a una luce diversa da quella per cui si è evoluta",
+    "filo": [
+     "B-20 ha raggio 5180 chilometri e massa 0,54 volte quella terrestre, da cui una gravità di 7,97 metri al secondo quadrato, pari a 0,813 volte quella terrestre. Orbita a 0,7205 unità astronomiche da F5V, una stella bianca di classe F con temperatura di 6550 kelvin e luminosità 3,63 volte quella solare, e riceve 7,00 volte il flusso che arriva sulla Terra. L'anno dura 193,7 giorni terrestri e il giorno 19,2 ore.",
+     "L'atmosfera vale 0,759 bar e la copertura nuvolosa è quasi continua, con un'albedo di 67,6 per cento che riflette due terzi della luce in arrivo. Senza quelle nubi la superficie sarebbe inabitabile; con esse la temperatura media si ferma a 86,6 gradi, con il 7,7 per cento di anidride carbonica e un effetto serra di diciotto gradi.",
+     "La luce che raggiunge il suolo è comunque abbondante e diversa da quella terrestre. Una stella di seimilacinquecento kelvin emette il proprio massimo attorno ai quattrocentoquaranta nanometri, nel blu, mentre il Sole lo emette a cinquecento, e lo spettro di F5V contiene più ultravioletto e più blu a parità di energia totale.",
+     "Vicus Vermarlo occupa un complesso di serre pressurizzate sul versante ombreggiato del rilievo centrale, dove la copertura nuvolosa e l'orientamento riducono il carico luminoso. Il programma che vi lavora misura come le colture rispondano a uno spettro ricco di blu e a un'irradianza che in giornata limpida eccede di sette volte quella terrestre, e calcola che cosa la fotosintesi renda sotto stelle diverse. Ragnhild Lindblad ha scritto in apertura del quaderno della luce, il registro in cui si annotano le curve di risposta, che le piante portate dalla colonia sono adattate a una stella che qui non c'è, e che tutto il lavoro consiste nel misurare quanto questo conti."
+    ]
+   },
+   "parole": 22396,
+   "autovalutazione": 3991,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-20/01-fasi-e-fotoni.md",
+     "titolo": "Le due fasi e il conto dei fotoni",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1641,
+     "autovalutazione": 150,
+     "esercizi": 3,
+     "sezioni": [
+      "fasi",
+      "fotone",
+      "rendimento",
+      "spettro",
+      "utile",
+      "conto",
+      "due",
+      "fissazione",
+      "bilancio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Vicus Vermarlo"
+     },
+     "concetti": [
+      "fotosintesi",
+      "fase luminosa",
+      "fase oscura",
+      "fotone",
+      "energia del fotone",
+      "rendimento quantico",
+      "radiazione fotosinteticamente attiva"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-20/02-pigmenti-e-curva.md",
+     "titolo": "Pigmenti e curva di risposta alla luce",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1653,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "pigmenti",
+      "curva",
+      "compensazione",
+      "fotoinibizione",
+      "spettri",
+      "schermi",
+      "nondescrive",
+      "depositate",
+      "composizione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "pigmento",
+      "clorofilla",
+      "carotenoide",
+      "spettro di assorbimento",
+      "curva di risposta alla luce",
+      "punto di compensazione",
+      "saturazione luminosa",
+      "fotoinibizione"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-20/03-luce-di-altre-stelle.md",
+     "titolo": "La luce di altre stelle e il bordo rosso",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1642,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "wien",
+      "pigmentistelle",
+      "bordorosso",
+      "biosegnatura",
+      "evoluzione",
+      "misurati",
+      "osservare",
+      "suolo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "legge di Wien",
+      "spettro stellare",
+      "pigmento",
+      "spettro di assorbimento",
+      "bordo rosso",
+      "biosegnatura spettrale",
+      "indice di vegetazione",
+      "rendimento quantico"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-20/04-esperimento-dischetti.md",
+     "titolo": "I dischetti di foglia che galleggiano",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1115,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "procedura",
+      "risultati",
+      "varianti",
+      "dispersione",
+      "lascia",
+      "varianti-2",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Elca"
+     },
+     "concetti": [
+      "fotosintesi",
+      "curva di risposta alla luce",
+      "punto di compensazione",
+      "saturazione luminosa",
+      "radiazione fotosinteticamente attiva"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-20/05-dati-serre.md",
+     "titolo": "Quattro stagioni di curve di risposta",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1069,
+     "autovalutazione": 161,
+     "esercizi": 3,
+     "sezioni": [
+      "curve",
+      "schermi",
+      "fotoinibizione",
+      "correlazioni",
+      "colture",
+      "bilancio",
+      "serie",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Statio tempestatum Ramar"
+     },
+     "concetti": [
+      "curva di risposta alla luce",
+      "punto di compensazione",
+      "saturazione luminosa",
+      "fotoinibizione",
+      "pigmento",
+      "radiazione fotosinteticamente attiva"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-20/06-analogia-pioggia.md",
+     "titolo": "Pioggia, imbuti e pannelli",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1012,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "pioggia",
+      "imbuti",
+      "reggono",
+      "rompono",
+      "aula",
+      "conto",
+      "tre",
+      "rompe",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crystalli Ossa"
+     },
+     "concetti": [
+      "fotone",
+      "energia del fotone",
+      "rendimento quantico",
+      "saturazione luminosa",
+      "curva di risposta alla luce",
+      "pigmento"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-20/07-errore-fotosintesi.md",
+     "titolo": "Sette errori sulla fotosintesi",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1059,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "correzione",
+      "casi",
+      "resta",
+      "prevenzione",
+      "altri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Excubitorium Marel"
+     },
+     "concetti": [
+      "fotosintesi",
+      "fase luminosa",
+      "fase oscura",
+      "fotone",
+      "rendimento quantico",
+      "saturazione luminosa",
+      "pigmento",
+      "bordo rosso"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-20/08-dialogo-bordo-rosso.md",
+     "titolo": "Dove cercare il bordo rosso",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 995,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "argomenti",
+      "intermedia",
+      "esito",
+      "misura",
+      "decidere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Observatorium Ramar"
+     },
+     "concetti": [
+      "bordo rosso",
+      "biosegnatura spettrale",
+      "spettro stellare",
+      "pigmento",
+      "indice di vegetazione",
+      "legge di Wien"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-20/09-dimostrazione-curva.md",
+     "titolo": "Da dove viene la curva di risposta",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1035,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "modello",
+      "frazione",
+      "netta",
+      "compensazione",
+      "nondescrive",
+      "misura",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arcus Pesil"
+     },
+     "concetti": [
+      "curva di risposta alla luce",
+      "punto di compensazione",
+      "saturazione luminosa",
+      "rendimento quantico",
+      "fotone"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-20/10-caso-pigmenti-profondi.md",
+     "titolo": "Il caso dei pigmenti di profondità",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 960,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "ombra",
+      "riescono",
+      "confronto",
+      "endoliti",
+      "quantitativo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Silva lapidea Velter"
+     },
+     "concetti": [
+      "pigmento",
+      "spettro di assorbimento",
+      "curva di risposta alla luce",
+      "punto di compensazione",
+      "rendimento quantico",
+      "fotosintesi"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-20/11-strumento-spettroradiometro.md",
+     "titolo": "Lo spettroradiometro dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 995,
+     "autovalutazione": 154,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "modalita",
+      "falsa",
+      "taratura",
+      "nonmisura",
+      "protocollo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Excubitorium Neten"
+     },
+     "concetti": [
+      "spettro stellare",
+      "spettro di assorbimento",
+      "radiazione fotosinteticamente attiva",
+      "bordo rosso",
+      "indice di vegetazione"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-20/12-stima-superficie.md",
+     "titolo": "Quanta superficie serve per nutrire una persona",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 982,
+     "autovalutazione": 166,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "conto",
+      "ipotesi",
+      "pannelli",
+      "decidere",
+      "alghe",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Lapis Norrin"
+     },
+     "concetti": [
+      "fotosintesi",
+      "curva di risposta alla luce",
+      "saturazione luminosa",
+      "radiazione fotosinteticamente attiva",
+      "rendimento quantico"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-20/13-scoperta-acclimatazione.md",
+     "titolo": "L'acclimatazione delle colture della serra quattro",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 992,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "criterio",
+      "spiegazione",
+      "cambiato",
+      "protocollo",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Vena Zafen"
+     },
+     "concetti": [
+      "pigmento",
+      "carotenoide",
+      "curva di risposta alla luce",
+      "saturazione luminosa",
+      "fotoinibizione",
+      "spettro di assorbimento"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-20/14-ponte-chimica-della-luce.md",
+     "titolo": "Dalla fotosintesi alla chimica della luce",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1216,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "comune",
+      "legge",
+      "diversa",
+      "astrobiologia",
+      "riferimento",
+      "fotovoltaico",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arenae Lerter"
+     },
+     "concetti": [
+      "fotone",
+      "fotosintesi",
+      "fase luminosa",
+      "pigmento",
+      "spettro di assorbimento",
+      "rendimento quantico"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-20/15-cronaca-prima-stagione.md",
+     "titolo": "Cronaca della prima stagione colturale",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1000,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "arrivo",
+      "prima",
+      "sbagliato",
+      "eredita",
+      "campobase",
+      "seconda",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "fotoinibizione",
+      "saturazione luminosa",
+      "curva di risposta alla luce",
+      "radiazione fotosinteticamente attiva",
+      "punto di compensazione"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-20/16-glossario-della-luce.md",
+     "titolo": "Glossario della luce e della fotosintesi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 984,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "pigmenti",
+      "parametri",
+      "biosegnature",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Terebra Osqua"
+     },
+     "concetti": [
+      "fotone",
+      "radiazione fotosinteticamente attiva",
+      "pigmento",
+      "carotenoide",
+      "punto di compensazione",
+      "saturazione luminosa",
+      "fotoinibizione",
+      "bordo rosso",
+      "indice di vegetazione"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-20/17-relazione-stagionale.md",
+     "titolo": "Relazione sulla quarta stagione colturale",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 922,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "condizioni",
+      "resa",
+      "interventi",
+      "aperti",
+      "consumi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Bolis Solten"
+     },
+     "concetti": [
+      "fotoinibizione",
+      "saturazione luminosa",
+      "curva di risposta alla luce",
+      "carotenoide",
+      "indice di vegetazione",
+      "radiazione fotosinteticamente attiva"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-20/18-limiti-del-modello.md",
+     "titolo": "I limiti del modello di curva",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 968,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "contiene",
+      "fotoinibizione",
+      "lunghezza",
+      "tempo",
+      "basta",
+      "temperatura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Spelunca Tonrin"
+     },
+     "concetti": [
+      "curva di risposta alla luce",
+      "saturazione luminosa",
+      "punto di compensazione",
+      "fotoinibizione",
+      "rendimento quantico",
+      "fase oscura"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-20/19-sintesi-luce-e-vita.md",
+     "titolo": "Sintesi: la luce come vincolo e come risorsa",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1090,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "livelli",
+      "vincolo",
+      "risorsa",
+      "altrove",
+      "domande",
+      "quaderno",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Lacus ignis Velvel"
+     },
+     "concetti": [
+      "fotosintesi",
+      "fase luminosa",
+      "fase oscura",
+      "fotone",
+      "spettro stellare",
+      "bordo rosso",
+      "fotoinibizione",
+      "saturazione luminosa",
+      "radiazione fotosinteticamente attiva"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-20/20-problemi-della-luce.md",
+     "titolo": "Problemi sulla luce e sulla fotosintesi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1066,
+     "autovalutazione": 698,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Naufragium Elsol"
+     },
+     "concetti": [
+      "fotone",
+      "curva di risposta alla luce",
+      "punto di compensazione",
+      "saturazione luminosa",
+      "rendimento quantico",
+      "spettro stellare",
+      "indice di vegetazione",
+      "radiazione fotosinteticamente attiva"
+     ]
+    }
+   ]
+  },
+  "biology-21": {
+   "indice": 95,
+   "titolo": "Crescita delle popolazioni microbiche",
+   "area": "Vita ai limiti",
+   "pianeta": "B-21",
+   "colonia": "Colonia Movapa",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta senza atmosfera, dove ogni coltura vive dentro un contenitore e la colonia misura la crescita delle popolazioni microbiche nei bioreattori del trattamento e nei campioni prelevati dalle gallerie della miniera",
+    "filo": [
+     "B-21 ha raggio 6772 chilometri e massa 1,20 volte quella terrestre, da cui una gravità di 10,42 metri al secondo quadrato, pari a 1,063 volte quella terrestre. Orbita a 1,527 unità astronomiche da F5V, una stella bianca di classe F con luminosità 3,63 volte quella solare, e riceve il 156 per cento del flusso che arriva sulla Terra. L'anno dura 597,8 giorni terrestri e il giorno 42,8 ore.",
+     "Il pianeta ha perduto l'atmosfera e la pressione superficiale vale zero. La temperatura di equilibrio coincide con la temperatura media, 28,0 gradi, perché nessun gas trattiene calore e nessun effetto serra interviene. L'assenza di atmosfera comporta che l'escursione fra il giorno e la notte sia ampia e che la superficie riceva senza filtri la radiazione ultravioletta di F5V.",
+     "L'assenza di aria determina la condizione che questo capitolo illustra: ogni popolazione vivente su B-21 si trova dentro un contenitore. Le colture dei bioreattori, le vasche del trattamento dei reflui, i campioni delle gallerie e le serre pressurizzate sono tutti volumi chiusi di dimensione nota, con una quantità misurabile di nutrimento e una capacità portante calcolabile. Il pianeta offre quindi un laboratorio in cui la distinzione fra crescita esponenziale e crescita limitata si presenta in forma pratica a ogni turno di lavoro.",
+     "Colonia Movapa occupa un pianoro basaltico accanto all'imbocco di una miniera di solfuri, scavata dalla prima spedizione e oggi in parte allagata dall'acqua liberata dal riscaldamento delle rocce. Le gallerie profonde contengono popolazioni microbiche introdotte dalle attrezzature della spedizione, e il programma le sorveglia da sei anni locali per stabilire se vi crescano invece di limitarsi a sopravvivere.",
+     "Il programma ha tre compiti. Il primo è mantenere i bioreattori del trattamento in fase esponenziale controllata, perché la resa del processo dipende dal tasso di crescita e non dalla biomassa accumulata. Il secondo è misurare la crescita nei campioni delle gallerie, dove i tempi di raddoppio si misurano in anni invece che in ore. Il terzo è di natura normativa: stabilire se gli organismi portati dalla spedizione possano replicarsi fuori dai contenitori, perché da questa risposta dipende la classificazione del pianeta ai fini della protezione planetaria.",
+     "Aslaug Thorsen ha aperto il registro delle colture, il quaderno in cui si annotano conteggi e curve, con una nota che il programma ripete a ogni nuovo arrivato: una curva di crescita descrive insieme la popolazione e il metodo con cui è stata contata, e separare le due cose è il primo compito di chi la legge."
+    ]
+   },
+   "parole": 23130,
+   "autovalutazione": 4122,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-21/01-esponenziale-e-raddoppio.md",
+     "titolo": "La crescita esponenziale e il tempo di raddoppio",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1848,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "divisione",
+      "forme",
+      "semilog",
+      "conto",
+      "tasso",
+      "fissa",
+      "limite",
+      "conteggio",
+      "contenitore",
+      "conto-limite",
+      "confondere",
+      "ceppo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Movapa"
+     },
+     "concetti": [
+      "scissione binaria",
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "crescita esponenziale",
+      "scala semilogaritmica"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-21/02-fasi-e-conteggi.md",
+     "titolo": "Le fasi di una coltura e i modi di contarla",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1706,
+     "autovalutazione": 195,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "latenza",
+      "contare",
+      "anomalia",
+      "conseguenza",
+      "leggere",
+      "decisione",
+      "stazionaria",
+      "vive",
+      "diluizione",
+      "morte",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "fase di latenza",
+      "fase esponenziale",
+      "fase stazionaria",
+      "fase di morte",
+      "conteggio su piastra",
+      "unità formanti colonia",
+      "torbidità",
+      "grande anomalia del conteggio su piastra",
+      "scala semilogaritmica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-21/03-logistica-e-monod.md",
+     "titolo": "Risorse limitate, capacità portante e nutrimento",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1694,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "logistico",
+      "fissa",
+      "monod",
+      "affinita",
+      "flesso",
+      "limiti",
+      "conduzione",
+      "rendimento",
+      "protezione",
+      "scelta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "capacità portante",
+      "crescita logistica",
+      "punto di flesso",
+      "equazione di Monod",
+      "tasso massimo di crescita",
+      "costante di semisaturazione",
+      "rendimento di crescita",
+      "oligotrofo"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-21/04-esperimento-lievito.md",
+     "titolo": "Il lievito e la temperatura",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 975,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "insegna",
+      "varianti",
+      "reattori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Domus vitreae Elto"
+     },
+     "concetti": [
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "crescita esponenziale",
+      "fase di latenza",
+      "torbidità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-21/05-dati-reattori.md",
+     "titolo": "I dati dei reattori del trattamento",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1113,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "cicli",
+      "substrato",
+      "metodi",
+      "decidono",
+      "storica",
+      "continua",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Statio tempestatum Rari"
+     },
+     "concetti": [
+      "fase di latenza",
+      "fase esponenziale",
+      "tasso specifico di crescita",
+      "capacità portante",
+      "rendimento di crescita",
+      "torbidità"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-21/06-analogia-conto-corrente.md",
+     "titolo": "L'analogia dell'interesse composto",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1004,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "comune",
+      "regge",
+      "rompe",
+      "cristalli",
+      "tetto",
+      "aula",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crystalli Tonbe"
+     },
+     "concetti": [
+      "crescita esponenziale",
+      "tasso specifico di crescita",
+      "tempo di raddoppio",
+      "capacità portante",
+      "crescita logistica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-21/07-errore-crescita.md",
+     "titolo": "Errori frequenti sulla crescita delle popolazioni",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1087,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "sopravvivere",
+      "conteggi",
+      "grafici",
+      "modello",
+      "planetaria",
+      "raddoppio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Rali"
+     },
+     "concetti": [
+      "crescita esponenziale",
+      "fase stazionaria",
+      "conteggio su piastra",
+      "grande anomalia del conteggio su piastra",
+      "capacità portante",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-21/08-dialogo-galleria.md",
+     "titolo": "Dialogo sulla galleria allagata",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1003,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "crescita",
+      "sopravvivenza",
+      "deciderebbe",
+      "due-domande",
+      "quadro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Observatorium Solca"
+     },
+     "concetti": [
+      "vita al rallentatore",
+      "tempo di raddoppio",
+      "protezione planetaria",
+      "grande anomalia del conteggio su piastra",
+      "oligotrofo",
+      "rendimento di crescita"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-21/09-dimostrazione-logistica.md",
+     "titolo": "Dalla legge logistica alla curva a esse",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1009,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "separazione",
+      "soluzione",
+      "flesso",
+      "verifica",
+      "proprieta",
+      "parametri",
+      "applicazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Bequa"
+     },
+     "concetti": [
+      "crescita logistica",
+      "capacità portante",
+      "punto di flesso",
+      "tasso specifico di crescita",
+      "crescita esponenziale"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-21/10-caso-permafrost.md",
+     "titolo": "Il caso dei batteri che si dividono sotto zero",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1003,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "terrestri",
+      "interessa",
+      "confronto",
+      "insegna",
+      "attivita",
+      "soglia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Zagi"
+     },
+     "concetti": [
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "vita al rallentatore",
+      "fase stazionaria",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-21/11-strumento-camera-conteggio.md",
+     "titolo": "La camera di conteggio e il filtro fluorescente",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1016,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "camera",
+      "filtro",
+      "falsa",
+      "confronto",
+      "taratura",
+      "preparazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Marten"
+     },
+     "concetti": [
+      "conteggio su piastra",
+      "unità formanti colonia",
+      "torbidità",
+      "grande anomalia del conteggio su piastra"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-21/12-stima-colonizzazione.md",
+     "titolo": "Quanto tempo per colonizzare la galleria",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1033,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "implica",
+      "inversa",
+      "sorveglianza",
+      "superficie",
+      "ipotesi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Lapis Osda"
+     },
+     "concetti": [
+      "crescita esponenziale",
+      "tempo di raddoppio",
+      "capacità portante",
+      "protezione planetaria",
+      "vita al rallentatore"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-21/13-scoperta-diauxia.md",
+     "titolo": "La scoperta della doppia pendenza nei reattori",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1032,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "verifica",
+      "letteratura",
+      "cambiato",
+      "ordine",
+      "vecchi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Vena Besa"
+     },
+     "concetti": [
+      "fase esponenziale",
+      "tasso specifico di crescita",
+      "equazione di Monod",
+      "costante di semisaturazione",
+      "rendimento di crescita"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-21/14-ponte-popolazioni.md",
+     "titolo": "Dalle colture microbiche alle popolazioni in generale",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1022,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "scale",
+      "cambia",
+      "discreti",
+      "regolari",
+      "autocatalisi",
+      "nontrasferisce",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolithus Quasa"
+     },
+     "concetti": [
+      "crescita logistica",
+      "capacità portante",
+      "crescita esponenziale",
+      "punto di flesso",
+      "tasso specifico di crescita"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-21/15-cronaca-primi-reattori.md",
+     "titolo": "Cronaca dei primi reattori",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 972,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "avvio",
+      "azoto",
+      "temperatura",
+      "eredita",
+      "quaderno",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "fase di latenza",
+      "fase esponenziale",
+      "fase stazionaria",
+      "capacità portante",
+      "tasso specifico di crescita",
+      "rendimento di crescita"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-21/16-glossario-crescita.md",
+     "titolo": "Glossario della crescita microbica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1147,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "fasi",
+      "conteggio",
+      "parametri",
+      "astrobiologia",
+      "unita",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Terebra Oston"
+     },
+     "concetti": [
+      "scissione binaria",
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "fase di latenza",
+      "fase esponenziale",
+      "fase stazionaria",
+      "fase di morte",
+      "unità formanti colonia",
+      "capacità portante",
+      "equazione di Monod",
+      "costante di semisaturazione",
+      "rendimento di crescita",
+      "oligotrofo",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-21/17-relazione-sesta-campagna.md",
+     "titolo": "Relazione sulla sesta campagna di campionamento",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1028,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "piano",
+      "galleria",
+      "altri",
+      "conclusioni",
+      "bilancio",
+      "precedenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Bolis Verten"
+     },
+     "concetti": [
+      "vita al rallentatore",
+      "grande anomalia del conteggio su piastra",
+      "protezione planetaria",
+      "capacità portante",
+      "oligotrofo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-21/18-limiti-dei-modelli.md",
+     "titolo": "I limiti dei modelli di crescita",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1312,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "contiene",
+      "cambia",
+      "monod",
+      "mantenimento",
+      "galleria",
+      "eta",
+      "prove",
+      "servirebbe",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 35,
+      "name": "Spelunca Osler"
+     },
+     "concetti": [
+      "crescita logistica",
+      "capacità portante",
+      "equazione di Monod",
+      "rendimento di crescita",
+      "fase stazionaria",
+      "vita al rallentatore"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-21/19-sintesi-crescita.md",
+     "titolo": "Sintesi: crescere come criterio",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1137,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "livelli",
+      "distingue",
+      "decidono",
+      "altrove",
+      "aperte",
+      "registro",
+      "imparato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Saxum Sasa"
+     },
+     "concetti": [
+      "crescita esponenziale",
+      "tempo di raddoppio",
+      "capacità portante",
+      "crescita logistica",
+      "equazione di Monod",
+      "vita al rallentatore",
+      "protezione planetaria",
+      "grande anomalia del conteggio su piastra"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-21/20-problemi-crescita.md",
+     "titolo": "Problemi sulla crescita delle popolazioni",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 989,
+     "autovalutazione": 616,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Naufragium Riar"
+     },
+     "concetti": [
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "crescita esponenziale",
+      "capacità portante",
+      "crescita logistica",
+      "punto di flesso",
+      "equazione di Monod",
+      "unità formanti colonia"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

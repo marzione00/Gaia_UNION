@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 105 pianeti hanno i loro moduli: 1965 moduli di 24 tipi, 2.350.167 parole, di cui 339.437 negli esercizi e nelle domande di autovalutazione (14%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 112 pianeti hanno i loro moduli: 2105 moduli di 24 tipi, 2.506.506 parole, di cui 365.654 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -20,6 +20,13 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 87. Mutazioni e soglia d'errore | 20 | 18 | 6 | 22.055 | 15% | 71 | 865 |
 | 88. Ereditarietà e selezione naturale | 20 | 18 | 6 | 22.081 | 15% | 71 | 865 |
 | 89. Deriva genetica | 20 | 18 | 6 | 22.070 | 15% | 71 | 865 |
+| 90. L'albero universale e LUCA | 20 | 18 | 6 | 22.558 | 17% | 71 | 905 |
+| 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.151 | 15% | 71 | 910 |
+| 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.011 | 16% | 71 | 905 |
+| 93. Estremofili | 20 | 18 | 6 | 22.056 | 17% | 71 | 905 |
+| 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.037 | 17% | 71 | 905 |
+| 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.396 | 18% | 71 | 910 |
+| 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.130 | 18% | 71 | 940 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -517,6 +524,209 @@ Concetti: deriva genetica; popolazione efficace; varianza della frequenza; etero
 | 18 | Che cosa la deriva non lascia distinguere | Modello e limiti | Approfondisci | 45 | 965 | 172 | Monolithus Gipe |
 | 19 | Il capitolo in cinque affermazioni | Sintesi | Applica | 35 | 942 | 145 | Vena Alton |
 | 20 | Quattordici problemi sulla deriva genetica | Banca di problemi | Applica | 60 | 1084 | 548 | Naufragium Orapa |
+
+## 90. L'albero universale e LUCA
+
+*Un pianeta temperato con un'atmosfera sottile di anidride carbonica, dove le sorgenti di travertino depositano terrazze calcaree e i tappeti microbici crescono all'aperto, e dove la colonia costruisce alberi filogenetici per stabilire se qualcosa, qui, appartenga a una linea estranea a quella che ha portato con sé* Pianeta B-15, area «Evoluzione e albero della vita». Voci: Branka Pavlović, filogenetista, che allinea sequenze e diffida di ogni albero senza una misura di sostegno; Ousmane Kigongo, microbiologo, che coltiva ciò che cresce nelle sorgenti e ricorda quanto poco si lasci coltivare; Esteri Niemelä, bioinformatica, che ricostruisce alberi con tre metodi diversi e confronta i risultati; Clemente Vasarri, insegnante, che fa costruire alberi con carta, matita e sei sequenze corte.
+
+Concetti: albero filogenetico; punta; nodo; radice; gruppo fratello; lunghezza del ramo; sequenza omologa; allineamento; metodo di distanza; massima parsimonia; massima verosimiglianza; sostegno dei rami; saturazione; modello di Jukes e Cantor; distanza evolutiva; RNA ribosomiale; dominio; batteri; archei; eucarioti; radicamento con geni duplicati; trasferimento genico orizzontale; ipotesi dei due domini; LUCA; orologio molecolare.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Leggere un albero filogenetico | Capitolo di campo | Base | 50 | 1501 | 150 | Statio Marne |
+| 02 | Costruire un albero e correggere le distanze | Capitolo di campo | Applica | 55 | 1514 | 164 | base delle stazioni |
+| 03 | La radice dell'albero universale e LUCA | Capitolo di campo | Approfondisci | 60 | 1550 | 197 | base delle stazioni |
+| 04 | Sei sequenze, tre metodi | Esperimento sul campo | Applica | 45 | 1175 | 155 | Domus vitreae Liver |
+| 05 | I valori di sostegno di cinque stagioni | Lettura di dati | Applica | 40 | 1114 | 164 | Statio tempestatum Tenten |
+| 06 | Copisti e manoscritti | Analogia guidata | Base | 35 | 1155 | 147 | Arcus Osza |
+| 07 | Sette modi di leggere male un albero | Errore del colono | Base | 40 | 1120 | 189 | Excubitorium Caar |
+| 08 | Due domini o tre | Dialogo | Approfondisci | 45 | 1140 | 197 | Observatorium Ralo |
+| 09 | Da dove viene la formula di Jukes e Cantor | Dimostrazione | Approfondisci | 55 | 1076 | 165 | Scalae Terbe |
+| 10 | Il caso del 1977 | Caso della colonia | Base | 45 | 1115 | 183 | Crustae Rinqua |
+| 11 | Il sequenziatore dell'avamposto | Biografia di uno strumento | Applica | 45 | 948 | 192 | Excubitorium Caar II |
+| 12 | Quanto tempo prima di vedere una differenza | Stima di Fermi | Applica | 40 | 924 | 178 | Lapis Velos |
+| 13 | Il ramo profondo della sorgente tre | Storia di una scoperta | Approfondisci | 45 | 1095 | 166 | Cippus Gida |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 1062 | 181 | Arenae Velmi |
+| 15 | Cronaca della serie dodici | Cronaca della colonia | Base | 40 | 1003 | 158 | Castrum primae expeditionis |
+| 16 | Glossario dell'albero | Glossario ragionato | Base | 30 | 953 | 136 | Terebra Silvel |
+| 17 | Relazione sulla quinta stagione | Relazione di campo | Applica | 45 | 1052 | 173 | Bolis Arten |
+| 18 | I limiti del programma filogenetico | Modello e limiti | Approfondisci | 45 | 1005 | 167 | Spelunca Gisil |
+| 19 | Sintesi del capitolo | Sintesi | Base | 40 | 1093 | 154 | Vena Osos |
+| 20 | Problemi | Banca di problemi | Applica | 70 | 963 | 580 | Naufragium Cane |
+
+## 91. Le prime tracce della vita e il tempo geologico
+
+*Un pianeta vicino alla propria stella, con superficie chiara, croste di carbonato e colate laviche di ogni età, dove la colonia data le rocce con il decadimento radioattivo e verifica se le strutture laminate delle sorgenti siano opera di organismi oppure di chimica* Pianeta B-16, area «Evoluzione e albero della vita». Voci: Nomsa Mbeki, geocronologa, che calcola isocrone e diffida di ogni età ricavata da un solo minerale; Torvald Haraldsen, geologo di campo, che riconosce le colate e discute la provenienza di ogni campione; Rosalia Pulvirenti, spettrometrista, che misura rapporti isotopici e ne conosce le trappole; Celestina Siniscalchi, insegnante, che fa simulare il decadimento con i dadi prima di scrivere una sola formula.
+
+Concetti: decadimento radioattivo; tempo di dimezzamento; costante di decadimento; nuclide padre; nuclide figlio; datazione radiometrica; isocrona; sistema chiuso; zircone; scala dei tempi geologici; rapporto isotopico; frazionamento isotopico; delta carbonio tredici; processo abiotico; stromatolite; microfossile; biomarcatore; contaminazione; criterio di biogenicità; contesto geologico.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il decadimento radioattivo come orologio | Capitolo di campo | Base | 50 | 1525 | 149 | Statio Ripa |
+| 02 | L'isocrona e la scala dei tempi | Capitolo di campo | Applica | 55 | 1510 | 116 | base delle stazioni |
+| 03 | Riconoscere una traccia di vita | Capitolo di campo | Approfondisci | 60 | 1509 | 150 | base delle stazioni |
+| 04 | Il decadimento con i dadi | Esperimento sul campo | Base | 45 | 1051 | 165 | Domus vitreae Sepa |
+| 05 | Le età misurate in quattro stagioni | Lettura di dati | Applica | 40 | 1082 | 166 | Statio tempestatum Tois |
+| 06 | Clessidre, candele e stalattiti | Analogia guidata | Base | 35 | 1038 | 159 | Crystalli Alul |
+| 07 | Sette errori di datazione | Errore del colono | Applica | 45 | 1055 | 177 | Excubitorium Duar |
+| 08 | Le strutture del fiume caldo | Dialogo | Approfondisci | 45 | 925 | 139 | Observatorium Nedu |
+| 09 | Da dove viene la formula dell'età | Dimostrazione | Approfondisci | 55 | 1066 | 117 | Scalae Corton |
+| 10 | Il caso delle rocce di Strelley Pool | Caso della colonia | Base | 45 | 1026 | 162 | Silva lapidea Osfen |
+| 11 | Lo spettrometro di massa dell'avamposto | Biografia di uno strumento | Applica | 45 | 1019 | 151 | Excubitorium Oradu |
+| 12 | Da quanto tempo scorrono le sorgenti | Stima di Fermi | Applica | 40 | 1175 | 151 | Lapis Beul |
+| 13 | Lo zircone più antico dell'altopiano | Storia di una scoperta | Approfondisci | 45 | 1145 | 151 | Vena Ulton |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 988 | 184 | Arenae Velsa |
+| 15 | Cronaca della spedizione sull'altopiano | Cronaca della colonia | Base | 40 | 932 | 163 | Castrum primae expeditionis |
+| 16 | Glossario del tempo geologico | Glossario ragionato | Base | 30 | 961 | 151 | Terebra Osvel |
+| 17 | Relazione sulla quarta stagione | Relazione di campo | Applica | 45 | 943 | 153 | Bolis Vaca |
+| 18 | I limiti del programma geocronologico | Modello e limiti | Approfondisci | 45 | 1097 | 176 | Spelunca Fenbe |
+| 19 | Sintesi del capitolo | Sintesi | Base | 40 | 1139 | 155 | Monolithus Velvel |
+| 20 | Problemi | Banca di problemi | Applica | 70 | 965 | 421 | Naufragium Verar |
+
+## 92. Ossigeno, endosimbiosi e cellule complesse
+
+*Un pianeta privo di atmosfera, con regolite scurissima in cui il ferro non si è mai ossidato, dove l'unico ossigeno del sistema sta dentro i fotobioreattori della colonia e il programma studia la grande ossidazione in un serbatoio che può misurare per intero* Pianeta B-17, area «Evoluzione e albero della vita». Voci: Ingeborg Ljungberg, biologa dei sistemi chiusi, che gestisce i fotobioreattori e misura ogni flusso del ciclo dell'ossigeno; Zola Nkosi, geochimica, che analizza la regolite e cerca il ferro ossidato che non trova; Rosamunda Beaumont, insegnante, che fa costruire modelli del serbatoio con secchi e rubinetti; Hedda Vilkas, citologa, che coltiva cellule e mostra al microscopio i discendenti dei batteri inghiottiti.
+
+Concetti: fotosintesi ossigenica; cianobatteri; grande ossidazione; serbatoio di ossigeno; sorgente e pozzo; tempo di residenza; stato stazionario; ferro a bande; paleosuolo; zolfo indipendente dalla massa; endosimbiosi; mitocondrio; cloroplasto; respirazione aerobica; cellula eucariotica; riproduzione sessuata; pluricellularità; limite di diffusione; processo abiotico; biosegnatura; falso positivo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La fotosintesi ossigenica e la grande ossidazione | Capitolo di campo | Base | 50 | 1515 | 169 | Appulsus Vaverlo |
+| 02 | Il serbatoio di ossigeno | Capitolo di campo | Applica | 55 | 1500 | 152 | base delle stazioni |
+| 03 | Endosimbiosi, cellule complesse e pluricellularità | Capitolo di campo | Approfondisci | 60 | 1500 | 149 | base delle stazioni |
+| 04 | Il serbatoio passo per passo | Esperimento sul campo | Applica | 45 | 1030 | 161 | Domus vitreae Mois |
+| 05 | Quattro anni di bilanci dei reattori | Lettura di dati | Applica | 40 | 1140 | 157 | Statio tempestatum Arva |
+| 06 | Secchi, conti correnti e magazzini | Analogia guidata | Base | 35 | 1059 | 157 | Crystalli Lerton |
+| 07 | Sette errori sull'ossigeno | Errore del colono | Base | 40 | 1056 | 155 | Excubitorium Cais |
+| 08 | L'ossigeno vale come biosegnatura | Dialogo | Approfondisci | 45 | 1030 | 181 | Observatorium Rari |
+| 09 | Da dove viene il limite di diffusione | Dimostrazione | Approfondisci | 55 | 1070 | 166 | Spelunca Terton |
+| 10 | Il caso delle glaciazioni uroniane | Caso della colonia | Base | 45 | 1083 | 152 | Crater Zanor |
+| 11 | Gli analizzatori di gas dell'avamposto | Biografia di uno strumento | Applica | 45 | 1066 | 153 | Excubitorium Solel |
+| 12 | Quanto ossigeno servirebbe a questo pianeta | Stima di Fermi | Applica | 40 | 1053 | 150 | Lapis Micor |
+| 13 | Lo strato scuro del cratere | Storia di una scoperta | Approfondisci | 45 | 1042 | 147 | Vena Quaos |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 970 | 168 | Saxum Sasa |
+| 15 | Cronaca del guasto al reattore due | Cronaca della colonia | Base | 40 | 983 | 158 | Castrum primae expeditionis |
+| 16 | Glossario dell'ossigeno | Glossario ragionato | Base | 30 | 906 | 157 | Terebra Giza |
+| 17 | Relazione sulla quarta stagione | Relazione di campo | Applica | 45 | 997 | 171 | Bolis Mopa |
+| 18 | I limiti del programma del ciclo | Modello e limiti | Approfondisci | 45 | 1030 | 168 | Cippus Zaul |
+| 19 | Sintesi del capitolo | Sintesi | Base | 40 | 983 | 168 | Arcus Lersa |
+| 20 | Problemi | Banca di problemi | Applica | 70 | 998 | 425 | Naufragium Tone |
+
+## 93. Estremofili
+
+*Un pianeta freddo e secco con atmosfera rarefatta, illuminato da una stella bianca che lo investe di ultravioletto, dove l'acqua liquida esiste soltanto come salamoia sotto il ghiaccio e la colonia misura i limiti di ciò che può vivere* Pianeta B-18, area «Vita ai limiti». Voci: Halldora Rizzuto, microbiologa, che coltiva estremofili e distingue sempre fra crescita e sopravvivenza; Isaura Castellani, glaciologa, che carota i seracchi e misura le salamoie intercluse; Gudrun Mirabella, chimica, che misura l'attività dell'acqua e diffida dei valori nominali; Prisca Tessaro, insegnante, che fa crescere lieviti in sale prima di nominare un solo gruppo di estremofili.
+
+Concetti: estremofilo; estremotollerante; crescita e sopravvivenza; ipertermofilo; psicrofilo; alofilo; acidofilo; alcalofilo; piezofilo; xerofilo; radiotollerante; attività dell'acqua; punto eutettico; salamoia; dose dimezzante; quiescenza; adattamento di membrana; soluto compatibile; limite di temperatura; limite di attività dell'acqua.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa vuol dire estremo | Capitolo di campo | Base | 50 | 1629 | 152 | Colonia Vara |
+| 02 | Freddo, sale e acqua disponibile | Capitolo di campo | Applica | 55 | 1636 | 179 | base delle stazioni |
+| 03 | Acido, pressione, radiazione e quiescenza | Capitolo di campo | Approfondisci | 60 | 1617 | 161 | base delle stazioni |
+| 04 | Il lievito e il sale | Esperimento sul campo | Base | 45 | 1133 | 167 | Domus vitreae Cael |
+| 05 | Quattro stagioni di prove di tolleranza | Lettura di dati | Applica | 40 | 1042 | 161 | Statio tempestatum Ripa |
+| 06 | Penitenti, spugne e semi | Analogia guidata | Base | 35 | 1051 | 165 | Paenitentes Velpe |
+| 07 | Sette errori sugli estremofili | Errore del colono | Base | 40 | 1097 | 166 | Excubitorium Versol |
+| 08 | Abitabile per chi | Dialogo | Approfondisci | 45 | 1067 | 171 | Observatorium Duri |
+| 09 | Da dove viene il legame fra freddo e sale | Dimostrazione | Approfondisci | 55 | 1116 | 179 | Crystalli Teros |
+| 10 | Il caso dei laghi subglaciali antartici | Caso della colonia | Base | 45 | 997 | 160 | Scopuli Silal |
+| 11 | La camera di prova dell'avamposto | Biografia di uno strumento | Applica | 45 | 971 | 174 | Excubitorium Orari |
+| 12 | Quanta acqua abitabile ha questo pianeta | Stima di Fermi | Applica | 40 | 1033 | 143 | Lapis Rinqua |
+| 13 | La popolazione della lente nord | Storia di una scoperta | Approfondisci | 45 | 1051 | 169 | Aranei Fenqua |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 965 | 167 | Arenae Alqua |
+| 15 | Cronaca della campagna sulle lenti | Cronaca della colonia | Base | 40 | 950 | 161 | Castrum primae expeditionis |
+| 16 | Glossario dei limiti | Glossario ragionato | Base | 30 | 859 | 152 | Terebra Pefen |
+| 17 | Relazione sulla quarta stagione | Relazione di campo | Applica | 45 | 1011 | 185 | Bolis Sever |
+| 18 | I limiti del programma dei limiti | Modello e limiti | Approfondisci | 45 | 986 | 196 | Spelunca Corrin |
+| 19 | Sintesi del capitolo | Sintesi | Base | 40 | 946 | 186 | Monolithus Sasil |
+| 20 | Problemi | Banca di problemi | Applica | 70 | 899 | 509 | Naufragium Isne |
+
+## 94. Respirazione, fermentazione e chemiosintesi
+
+*Un pianeta caldo con atmosfera rarefatta di anidride carbonica, dove i camini idrotermali della pianura orientale emettono idrogeno e solfuri, e la colonia misura quanta energia ciascun metabolismo possa ricavare da quelle miscele* Pianeta B-19, area «Vita ai limiti». Voci: Serafina Steinmann, biochimica, che misura rese energetiche e diffida di ogni bilancio scritto in condizioni standard; Baltasar Valbuena, geochimico, che campiona i fluidi dei camini e ne calcola le attività; Enrica Marescotti, ingegnere dei bioreattori, che gestisce il trattamento dei reflui con accettori diversi; Vittoria Oyola, insegnante, che fa montare colonne di Vinogradskij prima di scrivere una sola semireazione.
+
+Concetti: ossidoriduzione; coppia redox; potenziale di riduzione; energia libera; ATP; glicolisi; fermentazione; respirazione aerobica; accettore finale di elettroni; respirazione anaerobica; chemiosintesi; chemiolitotrofia; quoziente di reazione; soglia energetica minima; ciclo del carbonio; ciclo dell'azoto; ciclo dello zolfo; fissazione dell'azoto; gradiente protonico; resa in ATP.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Energia dagli elettroni | Capitolo di campo | Base | 50 | 1632 | 170 | Nova Nelo |
+| 02 | Glicolisi, fermentazione e respirazione | Capitolo di campo | Applica | 55 | 1641 | 168 | base delle stazioni |
+| 03 | Accettori alternativi, chemiosintesi e soglia energetica | Capitolo di campo | Approfondisci | 60 | 1730 | 184 | base delle stazioni |
+| 04 | La colonna di Vinogradskij | Esperimento sul campo | Base | 45 | 936 | 147 | Domus vitreae Liis |
+| 05 | Quattro stagioni di bilanci dei reattori | Lettura di dati | Applica | 40 | 932 | 175 | Statio tempestatum Rito |
+| 06 | Cascate, mulini e batterie | Analogia guidata | Base | 35 | 971 | 179 | Crystalli Norqua |
+| 07 | Sette errori di bioenergetica | Errore del colono | Base | 40 | 1079 | 165 | Excubitorium Riri |
+| 08 | I camini potrebbero ospitare vita | Dialogo | Approfondisci | 45 | 1005 | 196 | Observatorium Vamo |
+| 09 | Da dove viene la correzione del quoziente | Dimostrazione | Approfondisci | 55 | 1052 | 168 | Obelisci Quarin |
+| 10 | Il caso delle comunità dei fumi neri | Caso della colonia | Base | 45 | 1118 | 177 | Silva lapidea Zater |
+| 11 | Il gascromatografo dell'avamposto | Biografia di uno strumento | Applica | 45 | 989 | 163 | Excubitorium Loel |
+| 12 | Quanta biomassa i camini potrebbero sostenere | Stima di Fermi | Applica | 40 | 989 | 180 | Lapis Misil |
+| 13 | L'anomalia del metano del camino 48 | Storia di una scoperta | Approfondisci | 45 | 1123 | 185 | Vena Lerbe |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 989 | 182 | Arenae Givel |
+| 15 | Cronaca della campagna sui camini | Cronaca della colonia | Base | 40 | 931 | 182 | Castrum primae expeditionis |
+| 16 | Glossario dell'energia | Glossario ragionato | Base | 30 | 1021 | 168 | Terebra Sasa |
+| 17 | Relazione sulla quarta stagione | Relazione di campo | Applica | 45 | 937 | 168 | Bolis Seli |
+| 18 | I limiti del programma delle rese | Modello e limiti | Approfondisci | 45 | 995 | 184 | Spelunca Rinda |
+| 19 | Sintesi del capitolo | Sintesi | Base | 40 | 988 | 183 | Monolithus Corbe |
+| 20 | Problemi | Banca di problemi | Applica | 70 | 979 | 461 | Naufragium Verse |
+
+## 95. Fotosintesi e luce di altre stelle
+
+*Un pianeta caldo e luminosissimo sotto una stella bianca, coperto da nubi che ne riflettono due terzi della luce, dove le serre della colonia ricevono sette volte il flusso terrestre con uno spettro spostato verso il blu e il programma studia come la fotosintesi risponda a una luce diversa da quella per cui si è evoluta* Pianeta B-20, area «Vita ai limiti». Voci: Ragnhild Lindblad, fisiologa vegetale, che misura curve di risposta alla luce e diffida di ogni estrapolazione oltre i punti misurati; Ottilia Sollazzo, ingegnere delle serre, che progetta schermi e filtri per adattare lo spettro; Eustachio Ferranti, spettroscopista, che misura la luce che arriva al suolo lunghezza d'onda per lunghezza d'onda; Vittoria Ottaviani, insegnante, che fa galleggiare dischetti di foglia prima di nominare un solo pigmento.
+
+Concetti: fotosintesi; fase luminosa; fase oscura; fotone; energia del fotone; rendimento quantico; pigmento; clorofilla; carotenoide; spettro di assorbimento; curva di risposta alla luce; punto di compensazione; saturazione luminosa; fotoinibizione; legge di Wien; spettro stellare; bordo rosso; biosegnatura spettrale; radiazione fotosinteticamente attiva; indice di vegetazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le due fasi e il conto dei fotoni | Capitolo di campo | Base | 50 | 1641 | 150 | Vicus Vermarlo |
+| 02 | Pigmenti e curva di risposta alla luce | Capitolo di campo | Applica | 55 | 1653 | 168 | base delle stazioni |
+| 03 | La luce di altre stelle e il bordo rosso | Capitolo di campo | Approfondisci | 60 | 1642 | 186 | base delle stazioni |
+| 04 | I dischetti di foglia che galleggiano | Esperimento sul campo | Base | 45 | 1115 | 147 | Domus vitreae Elca |
+| 05 | Quattro stagioni di curve di risposta | Lettura di dati | Applica | 40 | 1069 | 161 | Statio tempestatum Ramar |
+| 06 | Pioggia, imbuti e pannelli | Analogia guidata | Base | 35 | 1012 | 154 | Crystalli Ossa |
+| 07 | Sette errori sulla fotosintesi | Errore del colono | Base | 40 | 1059 | 179 | Excubitorium Marel |
+| 08 | Dove cercare il bordo rosso | Dialogo | Approfondisci | 45 | 995 | 166 | Observatorium Ramar |
+| 09 | Da dove viene la curva di risposta | Dimostrazione | Approfondisci | 55 | 1035 | 175 | Arcus Pesil |
+| 10 | Il caso dei pigmenti di profondità | Caso della colonia | Base | 45 | 960 | 168 | Silva lapidea Velter |
+| 11 | Lo spettroradiometro dell'avamposto | Biografia di uno strumento | Applica | 45 | 995 | 154 | Excubitorium Neten |
+| 12 | Quanta superficie serve per nutrire una persona | Stima di Fermi | Applica | 40 | 982 | 166 | Lapis Norrin |
+| 13 | L'acclimatazione delle colture della serra quattro | Storia di una scoperta | Approfondisci | 45 | 992 | 172 | Vena Zafen |
+| 14 | Dalla fotosintesi alla chimica della luce | Ponte fra discipline | Approfondisci | 45 | 1216 | 218 | Arenae Lerter |
+| 15 | Cronaca della prima stagione colturale | Cronaca della colonia | Base | 40 | 1000 | 196 | Castrum primae expeditionis |
+| 16 | Glossario della luce e della fotosintesi | Glossario ragionato | Base | 35 | 984 | 188 | Terebra Osqua |
+| 17 | Relazione sulla quarta stagione colturale | Relazione di campo | Applica | 45 | 922 | 179 | Bolis Solten |
+| 18 | I limiti del modello di curva | Modello e limiti | Approfondisci | 45 | 968 | 178 | Spelunca Tonrin |
+| 19 | Sintesi: la luce come vincolo e come risorsa | Sintesi | Approfondisci | 40 | 1090 | 188 | Lacus ignis Velvel |
+| 20 | Problemi sulla luce e sulla fotosintesi | Banca di problemi | Applica | 60 | 1066 | 698 | Naufragium Elsol |
+
+## 96. Crescita delle popolazioni microbiche
+
+*Un pianeta senza atmosfera, dove ogni coltura vive dentro un contenitore e la colonia misura la crescita delle popolazioni microbiche nei bioreattori del trattamento e nei campioni prelevati dalle gallerie della miniera* Pianeta B-21, area «Vita ai limiti». Voci: Aslaug Thorsen, microbiologa, che conta cellule da vent'anni e considera ogni curva di crescita una dichiarazione sul metodo di conteggio; Ismael Ouedraogo, ingegnere dei bioreattori, che tiene il trattamento dei reflui in fase esponenziale controllata; Benedetta Craveri, geomicrobiologa, che campiona le gallerie profonde e tratta i tempi di raddoppio in secoli; Gertrude Vasilache, insegnante, che fa disegnare curve su carta semilogaritmica prima di introdurre qualunque formula.
+
+Concetti: scissione binaria; tempo di raddoppio; tasso specifico di crescita; crescita esponenziale; scala semilogaritmica; fase di latenza; fase esponenziale; fase stazionaria; fase di morte; conteggio su piastra; unità formanti colonia; torbidità; grande anomalia del conteggio su piastra; capacità portante; crescita logistica; punto di flesso; equazione di Monod; tasso massimo di crescita; costante di semisaturazione; rendimento di crescita; oligotrofo; vita al rallentatore; protezione planetaria.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La crescita esponenziale e il tempo di raddoppio | Capitolo di campo | Base | 60 | 1848 | 159 | Colonia Movapa |
+| 02 | Le fasi di una coltura e i modi di contarla | Capitolo di campo | Applica | 60 | 1706 | 195 | base delle stazioni |
+| 03 | Risorse limitate, capacità portante e nutrimento | Capitolo di campo | Approfondisci | 60 | 1694 | 189 | base delle stazioni |
+| 04 | Il lievito e la temperatura | Esperimento sul campo | Base | 50 | 975 | 172 | Domus vitreae Elto |
+| 05 | I dati dei reattori del trattamento | Lettura di dati | Applica | 45 | 1113 | 202 | Statio tempestatum Rari |
+| 06 | L'analogia dell'interesse composto | Analogia guidata | Base | 40 | 1004 | 187 | Crystalli Tonbe |
+| 07 | Errori frequenti sulla crescita delle popolazioni | Errore del colono | Base | 40 | 1087 | 167 | Excubitorium Rali |
+| 08 | Dialogo sulla galleria allagata | Dialogo | Approfondisci | 45 | 1003 | 185 | Observatorium Solca |
+| 09 | Dalla legge logistica alla curva a esse | Dimostrazione | Approfondisci | 50 | 1009 | 156 | Arcus Bequa |
+| 10 | Il caso dei batteri che si dividono sotto zero | Caso della colonia | Base | 45 | 1003 | 169 | Crater Zagi |
+| 11 | La camera di conteggio e il filtro fluorescente | Biografia di uno strumento | Applica | 45 | 1016 | 193 | Excubitorium Marten |
+| 12 | Quanto tempo per colonizzare la galleria | Stima di Fermi | Applica | 45 | 1033 | 181 | Lapis Osda |
+| 13 | La scoperta della doppia pendenza nei reattori | Storia di una scoperta | Approfondisci | 45 | 1032 | 193 | Vena Besa |
+| 14 | Dalle colture microbiche alle popolazioni in generale | Ponte fra discipline | Approfondisci | 45 | 1022 | 215 | Monolithus Quasa |
+| 15 | Cronaca dei primi reattori | Cronaca della colonia | Base | 40 | 972 | 168 | Castrum primae expeditionis |
+| 16 | Glossario della crescita microbica | Glossario ragionato | Base | 35 | 1147 | 216 | Terebra Oston |
+| 17 | Relazione sulla sesta campagna di campionamento | Relazione di campo | Applica | 45 | 1028 | 201 | Bolis Verten |
+| 18 | I limiti dei modelli di crescita | Modello e limiti | Approfondisci | 45 | 1312 | 179 | Spelunca Osler |
+| 19 | Sintesi: crescere come criterio | Sintesi | Approfondisci | 40 | 1137 | 179 | Saxum Sasa |
+| 20 | Problemi sulla crescita delle popolazioni | Banca di problemi | Applica | 60 | 989 | 616 | Naufragium Riar |
 
 ## 101. Marte: acqua e abitabilità passata
 

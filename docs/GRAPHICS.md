@@ -503,6 +503,24 @@ Ogni carta fissa le condizioni del pianeta e le porta dentro i conti dei moduli.
 
 Le formule dei capitoli sono ricavate nei moduli di dimostrazione e verificate sui dati dei moduli di dati e di relazione: la soglia d'errore di Eigen con la frazione funzionale all'equilibrio, il livello stazionario di un RNA messaggero con il suo tempo di risposta e la cascata fino alla proteina, la risposta alla selezione con l'ereditabilità realizzata misurata su sette generazioni, il decadimento dell'eterozigosi con la dimensione efficace stimata da tre metodi indipendenti, il criterio del prodotto fra dimensione efficace e coefficiente di selezione.
 
+## Moduli di biologia, terzo lotto (1.115.0)
+
+Il terzo lotto del programma dei moduli di biologia copre sette pianeti, dal numero 89 al numero 95, con una carta e venti moduli ciascuno: 140 moduli, 156 339 parole e 497 esercizi, pari al 16,8 per cento delle parole. Gli argomenti proseguono le unità del libro di biologia dall'albero universale e da LUCA fino alla crescita delle popolazioni microbiche, passando per le prime tracce della vita, l'ossigeno e l'endosimbiosi, gli estremofili, i metabolismi energetici e la fotosintesi.
+
+| Pianeta | Unità | Parole | Esercizi | Luogo caratteristico |
+|---|---|---:|---:|---|
+| 89 | L'albero universale e LUCA | 22 558 | 71 | terrazze di travertino e registro dei rami |
+| 90 | Le prime tracce della vita e il tempo geologico | 22 151 | 71 | colate laviche di ogni età e quaderno delle età |
+| 91 | Ossigeno, endosimbiosi e cellule complesse | 22 011 | 71 | regolite non ossidata e fotobioreattori |
+| 92 | Estremofili | 22 056 | 71 | penitentes e quaderno dei limiti |
+| 93 | Respirazione, fermentazione e chemiosintesi | 22 037 | 71 | camini idrotermali e registro delle rese |
+| 94 | Fotosintesi e luce di altre stelle | 22 396 | 71 | serre schermate e quaderno della luce |
+| 95 | Crescita delle popolazioni microbiche | 23 130 | 71 | galleria allagata e registro delle colture |
+
+Ogni carta fissa le condizioni del pianeta e le porta dentro i conti dei moduli. Il pianeta 91 è privo di atmosfera e la sua regolite non si è mai ossidata, quindi l'unico ossigeno del sistema sta nei fotobioreattori della colonia, e il bilancio dell'ossidazione del suolo quantifica in 4,2×10¹⁶ chilogrammi la riserva che un'atmosfera locale avrebbe dovuto consumare, pari al tre e mezzo per cento dell'ossigeno atmosferico terrestre. Il pianeta 92 sta a quarantuno gradi sotto zero con trentaquattro millibar di pressione, e i penitentes del campo settentrionale assorbono il quattro e sette decimi per cento dell'energia incidente, valore da cui dipende l'estensione delle pozze stagionali. Il pianeta 93 riceve dai camini della pianura orientale tredici chilogrammi di idrogeno al giorno locale, pari a 416 watt, contro i 4,1 miliardi di watt che la stella riversa sulla stessa area: sette ordini di grandezza separano i due ingressi energetici. Il pianeta 94 riceve il settecento per cento del flusso terrestre da una stella bianca di classe F, e la luce al suolo a mezzogiorno, 3 400 micromoli di fotoni al metro quadrato al secondo, supera di 1,89 volte la saturazione delle colture: la schermatura al venti per cento costa meno del quattro per cento di assimilazione e riduce del quaranta per cento il carico da dissipare. Il pianeta 95 non ha aria, quindi ogni popolazione vive dentro un contenitore di volume noto, tranne quella della galleria allagata della miniera, dove tre campagne in sei anni locali danno un tempo di raddoppio stimato di 16 100 giorni terrestri, circa quarantaquattro anni.
+
+Le formule dei capitoli sono ricavate nei moduli di dimostrazione e verificate sui dati dei moduli di dati e di relazione: l'isocrona del rubidio e dello stronzio, che porta l'età della colata più antica a 3,12 miliardi di anni; l'energia libera delle semireazioni corretta per le concentrazioni effettive dei fluidi; la curva di risposta alla luce con il punto di compensazione a 22 micromoli e l'irradianza di saturazione a 1 800; la legge di Wien applicata a cinque classi stellari, dai 322 nanometri di una stella A ai 906 di una M; la soluzione della legge logistica con il flesso a metà della capacità portante; l'equazione di Monod con il termine di mantenimento di 0,018 all'ora che la corregge nella scarsità, fino a prevedere crescita nulla sotto 0,1 milligrammi di substrato per litro.
+
 ## Riprodurre l'export
 
 Richiede Blender 4.3 e il suo Python con numpy:
