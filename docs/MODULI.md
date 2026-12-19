@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 113 pianeti hanno i loro moduli: 2125 moduli di 24 tipi, 2.530.918 parole, di cui 370.004 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 114 pianeti hanno i loro moduli: 2145 moduli di 24 tipi, 2.555.952 parole, di cui 374.463 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -28,6 +28,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.396 | 18% | 71 | 910 |
 | 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.130 | 18% | 71 | 940 |
 | 97. La zona abitabile | 20 | 18 | 6 | 24.412 | 18% | 71 | 935 |
+| 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.034 | 18% | 71 | 935 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -757,6 +758,35 @@ Concetti: luminosità; flusso stellare; legge dell'inverso del quadrato; albedo;
 | 18 | I limiti del concetto di zona abitabile | Modello e limiti | Approfondisci | 45 | 1089 | 182 | Spelunca Quanor |
 | 19 | Sintesi: che cosa rende un pianeta abitabile | Sintesi | Approfondisci | 40 | 1259 | 190 | Saxum Norton |
 | 20 | Problemi sulla zona abitabile | Banca di problemi | Applica | 60 | 1062 | 558 | Naufragium Ismar |
+
+## 98. Atmosfere, effetto serra e clima
+
+*Un pianeta ghiacciato dentro la zona abitabile della propria stella, dove l'albedo elevato e l'atmosfera rarefatta lo tengono a quarantotto gradi sotto zero, e la colonia misura profondità ottiche, gradienti verticali e retroazioni per capire come un mondo nella posizione giusta sia rimasto congelato* Pianeta B-23, area «Pianeti abitabili». Voci: Eilif Brattvåg, climatologo, che ricostruisce il bilancio radiativo del pianeta e diffida di ogni equilibrio dichiarato unico; Ludovica Sparacino, fisica dell'atmosfera, che misura profondità ottiche e profili verticali con sondaggi ripetuti; Amadou Diagne, ingegnere delle serre, che tiene le colture a venti gradi dentro un involucro esposto a meno quarantotto; Clelia Bonaventura, insegnante, che fa misurare l'attenuazione di una lampada attraverso un gas prima di nominare la legge di Beer e Lambert.
+
+Concetti: pressione atmosferica; composizione atmosferica; profondità ottica; legge di Beer e Lambert; atmosfera grigia; effetto serra; emissività; gradiente termico verticale; gradiente adiabatico; livello di emissione; convezione; retroazione del ghiaccio e dell'albedo; retroazione del vapore acqueo; sensibilità climatica; equilibri multipli; ciclo dei carbonati e dei silicati; albedo; temperatura di equilibrio; legge di Stefan e Boltzmann; zona abitabile; bilancio radiativo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Pressione, composizione e profondità ottica | Capitolo di campo | Base | 60 | 1794 | 189 | Portus Pais |
+| 02 | L'atmosfera grigia e il livello di emissione | Capitolo di campo | Applica | 60 | 2085 | 186 | base delle stazioni |
+| 03 | Retroazioni, sensibilità climatica ed equilibri multipli | Capitolo di campo | Approfondisci | 60 | 1897 | 224 | base delle stazioni |
+| 04 | Misurare una profondità ottica | Esperimento sul campo | Base | 50 | 1258 | 177 | Domus vitreae Cadu |
+| 05 | I dati dei sondaggi atmosferici | Lettura di dati | Applica | 45 | 1199 | 191 | Statio tempestatum Isten |
+| 06 | L'analogia dei penitenti e della coperta | Analogia guidata | Base | 40 | 1111 | 207 | Paenitentes Norqua |
+| 07 | Errori frequenti sull'effetto serra | Errore del colono | Base | 40 | 1098 | 183 | Excubitorium Isto |
+| 08 | Dialogo sui due stati del pianeta | Dialogo | Approfondisci | 45 | 984 | 215 | Observatorium Marse |
+| 09 | Dalla legge di Beer e Lambert alla formula di Eddington | Dimostrazione | Approfondisci | 50 | 1091 | 173 | Monolithus Beza |
+| 10 | Il caso della Terra a palla di neve | Caso della colonia | Base | 45 | 1130 | 198 | Crater Fenqua |
+| 11 | Il radiometro infrarosso a bande | Biografia di uno strumento | Applica | 45 | 1061 | 202 | Excubitorium Tendu |
+| 12 | Quanta energia per sciogliere la calotta | Stima di Fermi | Applica | 40 | 1089 | 207 | Lapis Coral |
+| 13 | La scoperta dei depositi lacustri equatoriali | Storia di una scoperta | Approfondisci | 45 | 1085 | 189 | Vena Alsil |
+| 14 | Dal clima di un pianeta ai bilanci con retroazione | Ponte fra discipline | Approfondisci | 45 | 1135 | 224 | Arenae Nornor |
+| 15 | Cronaca delle prime stagioni di misura | Cronaca della colonia | Base | 40 | 1090 | 226 | Castrum primae expeditionis |
+| 16 | Glossario del clima planetario | Glossario ragionato | Base | 35 | 1131 | 194 | Terebra Velfen |
+| 17 | Relazione sulla sesta stagione climatica | Relazione di campo | Applica | 45 | 1001 | 192 | Bolis Arver |
+| 18 | I limiti dei modelli climatici | Modello e limiti | Approfondisci | 45 | 1080 | 207 | Spelunca Corton |
+| 19 | Sintesi: che cosa determina il clima di un pianeta | Sintesi | Approfondisci | 40 | 1339 | 180 | Saxum Beton |
+| 20 | Problemi sull'effetto serra e sul clima | Banca di problemi | Applica | 60 | 1376 | 695 | Naufragium Rito |
 
 ## 101. Marte: acqua e abitabilità passata
 

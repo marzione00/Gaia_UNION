@@ -15569,6 +15569,723 @@
     }
    ]
   },
+  "biology-23": {
+   "indice": 97,
+   "titolo": "Atmosfere, effetto serra e clima",
+   "area": "Pianeti abitabili",
+   "pianeta": "B-23",
+   "colonia": "Portus Pais",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta ghiacciato dentro la zona abitabile della propria stella, dove l'albedo elevato e l'atmosfera rarefatta lo tengono a quarantotto gradi sotto zero, e la colonia misura profondità ottiche, gradienti verticali e retroazioni per capire come un mondo nella posizione giusta sia rimasto congelato",
+    "filo": [
+     "B-23 ha raggio 7422 chilometri e massa 1,58 volte quella terrestre, da cui una gravità di 11,42 metri al secondo quadrato, pari a 1,165 volte quella terrestre. Orbita a 3,821 unità astronomiche da A5V, una stella bianca di classe A con temperatura efficace di 8100 kelvin e luminosità 12,30 volte quella solare. L'anno dura 1989,9 giorni terrestri e il giorno 49,7 ore.",
+     "L'orbita cade dentro la zona abitabile conservativa di A5V, che si estende da 3,334 a 5,879 unità astronomiche: il pianeta si trova al diciannove per cento della sua larghezza, contando dal bordo interno. Il flusso che riceve vale 1147 watt al metro quadrato, cioè il 84 per cento di quello terrestre, quindi poco meno della Terra.",
+     "Nonostante la posizione favorevole, B-23 è ghiacciato. L'albedo vale 56 per cento, perché il ghiaccio copre quasi l'intera superficie, e riflette più della metà della radiazione in arrivo. La temperatura di equilibrio scende a 217,17 kelvin, cioè a quasi cinquantasei gradi sotto zero, e l'atmosfera di 0,0153 bar, composta per il 98,0 per cento di anidride carbonica, aggiunge appena otto gradi, portando la media a −48,0 gradi.",
+     "Il pianeta è quindi il complemento del mondo caldo che il capitolo precedente descrive. Là l'orbita cadeva dentro il bordo interno e il bilancio si leggeva senza serra; qui l'orbita cade dove l'acqua liquida sarebbe possibile e il pianeta resta congelato, perché l'albedo del ghiaccio e la rarefazione dell'atmosfera si rafforzano a vicenda. Il programma locale studia proprio questa condizione: un equilibrio stabile che nessuna considerazione orbitale avrebbe previsto.",
+     "Portus Pais sorge su una piana di ghiaccio vicino all'equatore, accanto a un campo di penitenti alti fino a quattro metri che il programma usa come riferimento per le misure di albedo. Il compito del programma è triplice: misurare la profondità ottica dell'atmosfera nell'infrarosso con sondaggi ripetuti, ricostruire il profilo verticale della temperatura e confrontarlo con il gradiente adiabatico, e stabilire quale aumento di anidride carbonica o quale riduzione dell'albedo riporterebbero il pianeta sopra il punto di fusione dell'acqua.",
+     "Eilif Brattvåg ha aperto il quaderno del clima, il registro in cui si annotano profondità ottiche e profili, con una nota che il programma ripete: un pianeta ha più di una temperatura possibile a parità di flusso, e quella che osserviamo dipende da dove è arrivato invece che da dove si trova."
+    ]
+   },
+   "parole": 25034,
+   "autovalutazione": 4459,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-23/01-pressione-e-profondita.md",
+     "titolo": "Pressione, composizione e profondità ottica",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1794,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "colonna",
+      "beer",
+      "assorbe",
+      "saturazione",
+      "pressione",
+      "composizione",
+      "misura",
+      "caldo",
+      "banda",
+      "misura-pressione",
+      "perdita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Portus Pais"
+     },
+     "concetti": [
+      "pressione atmosferica",
+      "composizione atmosferica",
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "emissività",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-23/02-eddington-e-convezione.md",
+     "titolo": "L'atmosfera grigia e il livello di emissione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 2085,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "grigia",
+      "conto",
+      "gradiente",
+      "livello",
+      "confronto",
+      "profili",
+      "funziona",
+      "limiti",
+      "stratosfera",
+      "sondaggi",
+      "bilancio",
+      "debole",
+      "confronto-caldo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "atmosfera grigia",
+      "profondità ottica",
+      "effetto serra",
+      "gradiente termico verticale",
+      "gradiente adiabatico",
+      "livello di emissione",
+      "convezione",
+      "temperatura di equilibrio"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-23/03-retroazioni-ed-equilibri.md",
+     "titolo": "Retroazioni, sensibilità climatica ed equilibri multipli",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1897,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "retroazione",
+      "ghiaccio",
+      "equilibri",
+      "uscirne",
+      "termostato",
+      "sensibilita",
+      "arrivato",
+      "insegna",
+      "diagramma",
+      "ripidita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "retroazione del ghiaccio e dell'albedo",
+      "retroazione del vapore acqueo",
+      "sensibilità climatica",
+      "equilibri multipli",
+      "albedo",
+      "temperatura di equilibrio",
+      "ciclo dei carbonati e dei silicati",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-23/04-esperimento-attenuazione.md",
+     "titolo": "Misurare una profondità ottica",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1258,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "atmosfera",
+      "varianti",
+      "coefficiente",
+      "pianeta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Domus vitreae Cadu"
+     },
+     "concetti": [
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "composizione atmosferica",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-23/05-dati-sondaggi.md",
+     "titolo": "I dati dei sondaggi atmosferici",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1199,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "serie",
+      "stagionale",
+      "modelli",
+      "decide",
+      "lancio",
+      "siti",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 17,
+      "name": "Statio tempestatum Isten"
+     },
+     "concetti": [
+      "gradiente termico verticale",
+      "gradiente adiabatico",
+      "livello di emissione",
+      "profondità ottica",
+      "convezione"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-23/06-analogia-coperta.md",
+     "titolo": "L'analogia dei penitenti e della coperta",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1111,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "coperta",
+      "penitenti",
+      "rompono",
+      "campo",
+      "albedo-pianeta",
+      "servono",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Paenitentes Norqua"
+     },
+     "concetti": [
+      "effetto serra",
+      "profondità ottica",
+      "livello di emissione",
+      "albedo",
+      "gradiente termico verticale"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-23/07-errore-effetto-serra.md",
+     "titolo": "Errori frequenti sull'effetto serra",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1098,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "meccanismo",
+      "gas",
+      "retroazioni",
+      "livello",
+      "giardino",
+      "albedo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Isto"
+     },
+     "concetti": [
+      "effetto serra",
+      "profondità ottica",
+      "livello di emissione",
+      "albedo",
+      "retroazione del vapore acqueo",
+      "sensibilità climatica",
+      "gradiente termico verticale"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-23/08-dialogo-due-stati.md",
+     "titolo": "Dialogo sui due stati del pianeta",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 984,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "inabitabile",
+      "duestati",
+      "misurare",
+      "voce",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Marse"
+     },
+     "concetti": [
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo",
+      "albedo",
+      "temperatura di equilibrio",
+      "zona abitabile",
+      "sensibilità climatica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-23/09-dimostrazione-eddington.md",
+     "titolo": "Dalla legge di Beer e Lambert alla formula di Eddington",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1091,
+     "autovalutazione": 173,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "equilibrio",
+      "limiti",
+      "livello",
+      "verifica",
+      "dueflussi",
+      "profilo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Monolithus Beza"
+     },
+     "concetti": [
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "atmosfera grigia",
+      "effetto serra",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-23/10-caso-terra-palla-di-neve.md",
+     "titolo": "Il caso della Terra a palla di neve",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1130,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "rocce",
+      "uscita",
+      "confronto",
+      "insegna",
+      "cratere",
+      "tre",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crater Fenqua"
+     },
+     "concetti": [
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo",
+      "ciclo dei carbonati e dei silicati",
+      "albedo",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-23/11-strumento-radiometro-infrarosso.md",
+     "titolo": "Il radiometro infrarosso a bande",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1061,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "misure",
+      "falsa",
+      "taratura",
+      "sondaggi",
+      "suolo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Tendu"
+     },
+     "concetti": [
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "emissività",
+      "livello di emissione",
+      "bilancio radiativo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-23/12-stima-riscaldamento.md",
+     "titolo": "Quanta energia per sciogliere la calotta",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1089,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "energia",
+      "circolare",
+      "ipotesi",
+      "calotta",
+      "fondiglaccio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 5,
+      "name": "Lapis Coral"
+     },
+     "concetti": [
+      "albedo",
+      "retroazione del ghiaccio e dell'albedo",
+      "bilancio radiativo",
+      "equilibri multipli",
+      "temperatura di equilibrio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-23/13-scoperta-depositi.md",
+     "titolo": "La scoperta dei depositi lacustri equatoriali",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1085,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "criterio",
+      "interpretazione",
+      "cambiato",
+      "sequenza",
+      "conta",
+      "analisi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 26,
+      "name": "Vena Alsil"
+     },
+     "concetti": [
+      "equilibri multipli",
+      "ciclo dei carbonati e dei silicati",
+      "albedo",
+      "retroazione del ghiaccio e dell'albedo",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-23/14-ponte-bilanci-energetici.md",
+     "titolo": "Dal clima di un pianeta ai bilanci con retroazione",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1135,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "struttura",
+      "isteresi",
+      "distingue",
+      "astrobiologia",
+      "misurata",
+      "rappresentazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arenae Nornor"
+     },
+     "concetti": [
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo",
+      "sensibilità climatica",
+      "bilancio radiativo"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-23/15-cronaca-prime-stagioni.md",
+     "titolo": "Cronaca delle prime stagioni di misura",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1090,
+     "autovalutazione": 226,
+     "esercizi": 3,
+     "sezioni": [
+      "arrivo",
+      "domanda",
+      "duestati",
+      "resta",
+      "seconda",
+      "insegna",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "albedo",
+      "temperatura di equilibrio",
+      "profondità ottica",
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-23/16-glossario-clima.md",
+     "titolo": "Glossario del clima planetario",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1131,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "atmosfera",
+      "termiche",
+      "retroazioni",
+      "bilancio",
+      "strumenti",
+      "relazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Terebra Velfen"
+     },
+     "concetti": [
+      "pressione atmosferica",
+      "composizione atmosferica",
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "atmosfera grigia",
+      "effetto serra",
+      "emissività",
+      "gradiente termico verticale",
+      "gradiente adiabatico",
+      "livello di emissione",
+      "convezione",
+      "retroazione del ghiaccio e dell'albedo",
+      "retroazione del vapore acqueo",
+      "sensibilità climatica",
+      "equilibri multipli",
+      "ciclo dei carbonati e dei silicati",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-23/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sulla sesta stagione climatica",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1001,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "misure",
+      "fasce",
+      "instabile",
+      "proposte",
+      "bilancio",
+      "precedenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Bolis Arver"
+     },
+     "concetti": [
+      "profondità ottica",
+      "albedo",
+      "equilibri multipli",
+      "retroazione del ghiaccio e dell'albedo",
+      "gradiente termico verticale",
+      "sensibilità climatica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-23/18-limiti-dei-modelli.md",
+     "titolo": "I limiti dei modelli climatici",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1080,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "contiene",
+      "meridionale",
+      "bande",
+      "servirebbe",
+      "giornaliero",
+      "fasce",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 21,
+      "name": "Spelunca Corton"
+     },
+     "concetti": [
+      "atmosfera grigia",
+      "profondità ottica",
+      "gradiente termico verticale",
+      "convezione",
+      "equilibri multipli",
+      "sensibilità climatica",
+      "retroazione del ghiaccio e dell'albedo"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-23/19-sintesi-clima.md",
+     "titolo": "Sintesi: che cosa determina il clima di un pianeta",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1339,
+     "autovalutazione": 180,
+     "esercizi": 3,
+     "sezioni": [
+      "livelli",
+      "determina",
+      "insegnato",
+      "altrove",
+      "aperte",
+      "settore",
+      "duepianeti",
+      "misurate",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Saxum Beton"
+     },
+     "concetti": [
+      "profondità ottica",
+      "effetto serra",
+      "albedo",
+      "gradiente termico verticale",
+      "livello di emissione",
+      "retroazione del ghiaccio e dell'albedo",
+      "equilibri multipli",
+      "sensibilità climatica",
+      "ciclo dei carbonati e dei silicati",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-23/20-problemi-clima.md",
+     "titolo": "Problemi sull'effetto serra e sul clima",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1376,
+     "autovalutazione": 695,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "costanti",
+      "avvertenze",
+      "confronto",
+      "prova",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Naufragium Rito"
+     },
+     "concetti": [
+      "profondità ottica",
+      "legge di Beer e Lambert",
+      "atmosfera grigia",
+      "effetto serra",
+      "gradiente adiabatico",
+      "livello di emissione",
+      "albedo",
+      "temperatura di equilibrio",
+      "equilibri multipli",
+      "sensibilità climatica"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
