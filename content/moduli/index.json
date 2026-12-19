@@ -14141,6 +14141,713 @@
     }
    ]
   },
+  "biology-21": {
+   "indice": 95,
+   "titolo": "Crescita delle popolazioni microbiche",
+   "area": "Vita ai limiti",
+   "pianeta": "B-21",
+   "colonia": "Colonia Movapa",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta senza atmosfera, dove ogni coltura vive dentro un contenitore e la colonia misura la crescita delle popolazioni microbiche nei bioreattori del trattamento e nei campioni prelevati dalle gallerie della miniera",
+    "filo": [
+     "B-21 ha raggio 6772 chilometri e massa 1,20 volte quella terrestre, da cui una gravità di 10,42 metri al secondo quadrato, pari a 1,063 volte quella terrestre. Orbita a 1,527 unità astronomiche da F5V, una stella bianca di classe F con luminosità 3,63 volte quella solare, e riceve il 156 per cento del flusso che arriva sulla Terra. L'anno dura 597,8 giorni terrestri e il giorno 42,8 ore.",
+     "Il pianeta ha perduto l'atmosfera e la pressione superficiale vale zero. La temperatura di equilibrio coincide con la temperatura media, 28,0 gradi, perché nessun gas trattiene calore e nessun effetto serra interviene. L'assenza di atmosfera comporta che l'escursione fra il giorno e la notte sia ampia e che la superficie riceva senza filtri la radiazione ultravioletta di F5V.",
+     "L'assenza di aria determina la condizione che questo capitolo illustra: ogni popolazione vivente su B-21 si trova dentro un contenitore. Le colture dei bioreattori, le vasche del trattamento dei reflui, i campioni delle gallerie e le serre pressurizzate sono tutti volumi chiusi di dimensione nota, con una quantità misurabile di nutrimento e una capacità portante calcolabile. Il pianeta offre quindi un laboratorio in cui la distinzione fra crescita esponenziale e crescita limitata si presenta in forma pratica a ogni turno di lavoro.",
+     "Colonia Movapa occupa un pianoro basaltico accanto all'imbocco di una miniera di solfuri, scavata dalla prima spedizione e oggi in parte allagata dall'acqua liberata dal riscaldamento delle rocce. Le gallerie profonde contengono popolazioni microbiche introdotte dalle attrezzature della spedizione, e il programma le sorveglia da sei anni locali per stabilire se vi crescano invece di limitarsi a sopravvivere.",
+     "Il programma ha tre compiti. Il primo è mantenere i bioreattori del trattamento in fase esponenziale controllata, perché la resa del processo dipende dal tasso di crescita e non dalla biomassa accumulata. Il secondo è misurare la crescita nei campioni delle gallerie, dove i tempi di raddoppio si misurano in anni invece che in ore. Il terzo è di natura normativa: stabilire se gli organismi portati dalla spedizione possano replicarsi fuori dai contenitori, perché da questa risposta dipende la classificazione del pianeta ai fini della protezione planetaria.",
+     "Aslaug Thorsen ha aperto il registro delle colture, il quaderno in cui si annotano conteggi e curve, con una nota che il programma ripete a ogni nuovo arrivato: una curva di crescita descrive insieme la popolazione e il metodo con cui è stata contata, e separare le due cose è il primo compito di chi la legge."
+    ]
+   },
+   "parole": 23130,
+   "autovalutazione": 4122,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-21/01-esponenziale-e-raddoppio.md",
+     "titolo": "La crescita esponenziale e il tempo di raddoppio",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1848,
+     "autovalutazione": 159,
+     "esercizi": 3,
+     "sezioni": [
+      "divisione",
+      "forme",
+      "semilog",
+      "conto",
+      "tasso",
+      "fissa",
+      "limite",
+      "conteggio",
+      "contenitore",
+      "conto-limite",
+      "confondere",
+      "ceppo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Colonia Movapa"
+     },
+     "concetti": [
+      "scissione binaria",
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "crescita esponenziale",
+      "scala semilogaritmica"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-21/02-fasi-e-conteggi.md",
+     "titolo": "Le fasi di una coltura e i modi di contarla",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1706,
+     "autovalutazione": 195,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "latenza",
+      "contare",
+      "anomalia",
+      "conseguenza",
+      "leggere",
+      "decisione",
+      "stazionaria",
+      "vive",
+      "diluizione",
+      "morte",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "fase di latenza",
+      "fase esponenziale",
+      "fase stazionaria",
+      "fase di morte",
+      "conteggio su piastra",
+      "unità formanti colonia",
+      "torbidità",
+      "grande anomalia del conteggio su piastra",
+      "scala semilogaritmica"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-21/03-logistica-e-monod.md",
+     "titolo": "Risorse limitate, capacità portante e nutrimento",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1694,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "logistico",
+      "fissa",
+      "monod",
+      "affinita",
+      "flesso",
+      "limiti",
+      "conduzione",
+      "rendimento",
+      "protezione",
+      "scelta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "capacità portante",
+      "crescita logistica",
+      "punto di flesso",
+      "equazione di Monod",
+      "tasso massimo di crescita",
+      "costante di semisaturazione",
+      "rendimento di crescita",
+      "oligotrofo"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-21/04-esperimento-lievito.md",
+     "titolo": "Il lievito e la temperatura",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 975,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "insegna",
+      "varianti",
+      "reattori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Domus vitreae Elto"
+     },
+     "concetti": [
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "crescita esponenziale",
+      "fase di latenza",
+      "torbidità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-21/05-dati-reattori.md",
+     "titolo": "I dati dei reattori del trattamento",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1113,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "cicli",
+      "substrato",
+      "metodi",
+      "decidono",
+      "storica",
+      "continua",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Statio tempestatum Rari"
+     },
+     "concetti": [
+      "fase di latenza",
+      "fase esponenziale",
+      "tasso specifico di crescita",
+      "capacità portante",
+      "rendimento di crescita",
+      "torbidità"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-21/06-analogia-conto-corrente.md",
+     "titolo": "L'analogia dell'interesse composto",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1004,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "comune",
+      "regge",
+      "rompe",
+      "cristalli",
+      "tetto",
+      "aula",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crystalli Tonbe"
+     },
+     "concetti": [
+      "crescita esponenziale",
+      "tasso specifico di crescita",
+      "tempo di raddoppio",
+      "capacità portante",
+      "crescita logistica"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-21/07-errore-crescita.md",
+     "titolo": "Errori frequenti sulla crescita delle popolazioni",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1087,
+     "autovalutazione": 167,
+     "esercizi": 3,
+     "sezioni": [
+      "sopravvivere",
+      "conteggi",
+      "grafici",
+      "modello",
+      "planetaria",
+      "raddoppio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Rali"
+     },
+     "concetti": [
+      "crescita esponenziale",
+      "fase stazionaria",
+      "conteggio su piastra",
+      "grande anomalia del conteggio su piastra",
+      "capacità portante",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-21/08-dialogo-galleria.md",
+     "titolo": "Dialogo sulla galleria allagata",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1003,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "crescita",
+      "sopravvivenza",
+      "deciderebbe",
+      "due-domande",
+      "quadro",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Observatorium Solca"
+     },
+     "concetti": [
+      "vita al rallentatore",
+      "tempo di raddoppio",
+      "protezione planetaria",
+      "grande anomalia del conteggio su piastra",
+      "oligotrofo",
+      "rendimento di crescita"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-21/09-dimostrazione-logistica.md",
+     "titolo": "Dalla legge logistica alla curva a esse",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1009,
+     "autovalutazione": 156,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "separazione",
+      "soluzione",
+      "flesso",
+      "verifica",
+      "proprieta",
+      "parametri",
+      "applicazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Bequa"
+     },
+     "concetti": [
+      "crescita logistica",
+      "capacità portante",
+      "punto di flesso",
+      "tasso specifico di crescita",
+      "crescita esponenziale"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-21/10-caso-permafrost.md",
+     "titolo": "Il caso dei batteri che si dividono sotto zero",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1003,
+     "autovalutazione": 169,
+     "esercizi": 3,
+     "sezioni": [
+      "terrestri",
+      "interessa",
+      "confronto",
+      "insegna",
+      "attivita",
+      "soglia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Zagi"
+     },
+     "concetti": [
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "vita al rallentatore",
+      "fase stazionaria",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-21/11-strumento-camera-conteggio.md",
+     "titolo": "La camera di conteggio e il filtro fluorescente",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1016,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "camera",
+      "filtro",
+      "falsa",
+      "confronto",
+      "taratura",
+      "preparazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Marten"
+     },
+     "concetti": [
+      "conteggio su piastra",
+      "unità formanti colonia",
+      "torbidità",
+      "grande anomalia del conteggio su piastra"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-21/12-stima-colonizzazione.md",
+     "titolo": "Quanto tempo per colonizzare la galleria",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1033,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "implica",
+      "inversa",
+      "sorveglianza",
+      "superficie",
+      "ipotesi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Lapis Osda"
+     },
+     "concetti": [
+      "crescita esponenziale",
+      "tempo di raddoppio",
+      "capacità portante",
+      "protezione planetaria",
+      "vita al rallentatore"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-21/13-scoperta-diauxia.md",
+     "titolo": "La scoperta della doppia pendenza nei reattori",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1032,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "verifica",
+      "letteratura",
+      "cambiato",
+      "ordine",
+      "vecchi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Vena Besa"
+     },
+     "concetti": [
+      "fase esponenziale",
+      "tasso specifico di crescita",
+      "equazione di Monod",
+      "costante di semisaturazione",
+      "rendimento di crescita"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-21/14-ponte-popolazioni.md",
+     "titolo": "Dalle colture microbiche alle popolazioni in generale",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1022,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "scale",
+      "cambia",
+      "discreti",
+      "regolari",
+      "autocatalisi",
+      "nontrasferisce",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Monolithus Quasa"
+     },
+     "concetti": [
+      "crescita logistica",
+      "capacità portante",
+      "crescita esponenziale",
+      "punto di flesso",
+      "tasso specifico di crescita"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-21/15-cronaca-primi-reattori.md",
+     "titolo": "Cronaca dei primi reattori",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 972,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "avvio",
+      "azoto",
+      "temperatura",
+      "eredita",
+      "quaderno",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "fase di latenza",
+      "fase esponenziale",
+      "fase stazionaria",
+      "capacità portante",
+      "tasso specifico di crescita",
+      "rendimento di crescita"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-21/16-glossario-crescita.md",
+     "titolo": "Glossario della crescita microbica",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1147,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "fasi",
+      "conteggio",
+      "parametri",
+      "astrobiologia",
+      "unita",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Terebra Oston"
+     },
+     "concetti": [
+      "scissione binaria",
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "fase di latenza",
+      "fase esponenziale",
+      "fase stazionaria",
+      "fase di morte",
+      "unità formanti colonia",
+      "capacità portante",
+      "equazione di Monod",
+      "costante di semisaturazione",
+      "rendimento di crescita",
+      "oligotrofo",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-21/17-relazione-sesta-campagna.md",
+     "titolo": "Relazione sulla sesta campagna di campionamento",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1028,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "piano",
+      "galleria",
+      "altri",
+      "conclusioni",
+      "bilancio",
+      "precedenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Bolis Verten"
+     },
+     "concetti": [
+      "vita al rallentatore",
+      "grande anomalia del conteggio su piastra",
+      "protezione planetaria",
+      "capacità portante",
+      "oligotrofo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-21/18-limiti-dei-modelli.md",
+     "titolo": "I limiti dei modelli di crescita",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1312,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "contiene",
+      "cambia",
+      "monod",
+      "mantenimento",
+      "galleria",
+      "eta",
+      "prove",
+      "servirebbe",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 35,
+      "name": "Spelunca Osler"
+     },
+     "concetti": [
+      "crescita logistica",
+      "capacità portante",
+      "equazione di Monod",
+      "rendimento di crescita",
+      "fase stazionaria",
+      "vita al rallentatore"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-21/19-sintesi-crescita.md",
+     "titolo": "Sintesi: crescere come criterio",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1137,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "livelli",
+      "distingue",
+      "decidono",
+      "altrove",
+      "aperte",
+      "registro",
+      "imparato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Saxum Sasa"
+     },
+     "concetti": [
+      "crescita esponenziale",
+      "tempo di raddoppio",
+      "capacità portante",
+      "crescita logistica",
+      "equazione di Monod",
+      "vita al rallentatore",
+      "protezione planetaria",
+      "grande anomalia del conteggio su piastra"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-21/20-problemi-crescita.md",
+     "titolo": "Problemi sulla crescita delle popolazioni",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 989,
+     "autovalutazione": 616,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Naufragium Riar"
+     },
+     "concetti": [
+      "tempo di raddoppio",
+      "tasso specifico di crescita",
+      "crescita esponenziale",
+      "capacità portante",
+      "crescita logistica",
+      "punto di flesso",
+      "equazione di Monod",
+      "unità formanti colonia"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

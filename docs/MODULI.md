@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 111 pianeti hanno i loro moduli: 2085 moduli di 24 tipi, 2.483.376 parole, di cui 361.532 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 112 pianeti hanno i loro moduli: 2105 moduli di 24 tipi, 2.506.506 parole, di cui 365.654 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -26,6 +26,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 93. Estremofili | 20 | 18 | 6 | 22.056 | 17% | 71 | 905 |
 | 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.037 | 17% | 71 | 905 |
 | 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.396 | 18% | 71 | 910 |
+| 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.130 | 18% | 71 | 940 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -697,6 +698,35 @@ Concetti: fotosintesi; fase luminosa; fase oscura; fotone; energia del fotone; r
 | 18 | I limiti del modello di curva | Modello e limiti | Approfondisci | 45 | 968 | 178 | Spelunca Tonrin |
 | 19 | Sintesi: la luce come vincolo e come risorsa | Sintesi | Approfondisci | 40 | 1090 | 188 | Lacus ignis Velvel |
 | 20 | Problemi sulla luce e sulla fotosintesi | Banca di problemi | Applica | 60 | 1066 | 698 | Naufragium Elsol |
+
+## 96. Crescita delle popolazioni microbiche
+
+*Un pianeta senza atmosfera, dove ogni coltura vive dentro un contenitore e la colonia misura la crescita delle popolazioni microbiche nei bioreattori del trattamento e nei campioni prelevati dalle gallerie della miniera* Pianeta B-21, area «Vita ai limiti». Voci: Aslaug Thorsen, microbiologa, che conta cellule da vent'anni e considera ogni curva di crescita una dichiarazione sul metodo di conteggio; Ismael Ouedraogo, ingegnere dei bioreattori, che tiene il trattamento dei reflui in fase esponenziale controllata; Benedetta Craveri, geomicrobiologa, che campiona le gallerie profonde e tratta i tempi di raddoppio in secoli; Gertrude Vasilache, insegnante, che fa disegnare curve su carta semilogaritmica prima di introdurre qualunque formula.
+
+Concetti: scissione binaria; tempo di raddoppio; tasso specifico di crescita; crescita esponenziale; scala semilogaritmica; fase di latenza; fase esponenziale; fase stazionaria; fase di morte; conteggio su piastra; unità formanti colonia; torbidità; grande anomalia del conteggio su piastra; capacità portante; crescita logistica; punto di flesso; equazione di Monod; tasso massimo di crescita; costante di semisaturazione; rendimento di crescita; oligotrofo; vita al rallentatore; protezione planetaria.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La crescita esponenziale e il tempo di raddoppio | Capitolo di campo | Base | 60 | 1848 | 159 | Colonia Movapa |
+| 02 | Le fasi di una coltura e i modi di contarla | Capitolo di campo | Applica | 60 | 1706 | 195 | base delle stazioni |
+| 03 | Risorse limitate, capacità portante e nutrimento | Capitolo di campo | Approfondisci | 60 | 1694 | 189 | base delle stazioni |
+| 04 | Il lievito e la temperatura | Esperimento sul campo | Base | 50 | 975 | 172 | Domus vitreae Elto |
+| 05 | I dati dei reattori del trattamento | Lettura di dati | Applica | 45 | 1113 | 202 | Statio tempestatum Rari |
+| 06 | L'analogia dell'interesse composto | Analogia guidata | Base | 40 | 1004 | 187 | Crystalli Tonbe |
+| 07 | Errori frequenti sulla crescita delle popolazioni | Errore del colono | Base | 40 | 1087 | 167 | Excubitorium Rali |
+| 08 | Dialogo sulla galleria allagata | Dialogo | Approfondisci | 45 | 1003 | 185 | Observatorium Solca |
+| 09 | Dalla legge logistica alla curva a esse | Dimostrazione | Approfondisci | 50 | 1009 | 156 | Arcus Bequa |
+| 10 | Il caso dei batteri che si dividono sotto zero | Caso della colonia | Base | 45 | 1003 | 169 | Crater Zagi |
+| 11 | La camera di conteggio e il filtro fluorescente | Biografia di uno strumento | Applica | 45 | 1016 | 193 | Excubitorium Marten |
+| 12 | Quanto tempo per colonizzare la galleria | Stima di Fermi | Applica | 45 | 1033 | 181 | Lapis Osda |
+| 13 | La scoperta della doppia pendenza nei reattori | Storia di una scoperta | Approfondisci | 45 | 1032 | 193 | Vena Besa |
+| 14 | Dalle colture microbiche alle popolazioni in generale | Ponte fra discipline | Approfondisci | 45 | 1022 | 215 | Monolithus Quasa |
+| 15 | Cronaca dei primi reattori | Cronaca della colonia | Base | 40 | 972 | 168 | Castrum primae expeditionis |
+| 16 | Glossario della crescita microbica | Glossario ragionato | Base | 35 | 1147 | 216 | Terebra Oston |
+| 17 | Relazione sulla sesta campagna di campionamento | Relazione di campo | Applica | 45 | 1028 | 201 | Bolis Verten |
+| 18 | I limiti dei modelli di crescita | Modello e limiti | Approfondisci | 45 | 1312 | 179 | Spelunca Osler |
+| 19 | Sintesi: crescere come criterio | Sintesi | Approfondisci | 40 | 1137 | 179 | Saxum Sasa |
+| 20 | Problemi sulla crescita delle popolazioni | Banca di problemi | Applica | 60 | 989 | 616 | Naufragium Riar |
 
 ## 101. Marte: acqua e abitabilità passata
 
