@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 313 su 17 unità delle 125 con moduli, per una riserva di 14.573.523 quesiti concreti. I concetti coperti sono 327 dei 327 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 331 su 18 unità delle 125 con moduli, per una riserva di 14.580.406 quesiti concreti. I concetti coperti sono 345 dei 345 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -25,6 +25,7 @@ Finora i modelli sono 313 su 17 unità delle 125 con moduli, per una riserva di 
 | math-p02 | 19 | 446.188 | 19 | 19 | nessuno |
 | math-p03 | 20 | 647.758 | 20 | 20 | nessuno |
 | math-p04 | 18 | 11.497 | 18 | 18 | nessuno |
+| math-p05 | 18 | 6883 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -457,3 +458,28 @@ Difficoltà: 1 base, 10 media, 9 alta.
 | `mp04-gradiente` | derivate parziali e gradiente | alta | 110 | 1741 | derivate parziali e gradiente; regole di derivazione e regola della catena |
 
 Difficoltà: 0 base, 11 media, 7 alta.
+
+## math-p05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp05-frazioni-continue` | frazioni continue e convergenti | alta | 115 | 110 | frazioni continue e convergenti; equazione di Pell e discesa |
+| `mp05-pell` | equazione di Pell e discesa | alta | 120 | 38 | equazione di Pell e discesa; campi quadratici e norma |
+| `mp05-norma` | campi quadratici e norma | media | 105 | 958 | campi quadratici e norma; interi gaussiani e unità |
+| `mp05-riga-compasso` | costruzioni con riga e compasso | alta | 115 | 34 | costruzioni con riga e compasso; grado di un'estensione e legge della torre |
+| `mp05-torre` | grado di un'estensione e legge della torre | alta | 110 | 56 | grado di un'estensione e legge della torre; polinomio minimo e coniugati algebrici |
+| `mp05-duplicazione` | impossibilità della duplicazione del cubo | alta | 115 | 29 | impossibilità della duplicazione del cubo; grado di un'estensione e legge della torre |
+| `mp05-viete` | relazioni di Viète | media | 100 | 3960 | relazioni di Viète; polinomio minimo e coniugati algebrici |
+| `mp05-automorfismi` | automorfismi di un campo | alta | 115 | 28 | automorfismi di un campo; gruppo di Galois e risolubilità per radicali |
+| `mp05-polinomio-minimo` | polinomio minimo e coniugati algebrici | alta | 110 | 126 | polinomio minimo e coniugati algebrici; relazioni di Viète |
+| `mp05-galois` | gruppo di Galois e risolubilità per radicali | alta | 120 | 36 | gruppo di Galois e risolubilità per radicali; automorfismi di un campo |
+| `mp05-gaussiani` | interi gaussiani e unità | media | 105 | 169 | interi gaussiani e unità; campi quadratici e norma |
+| `mp05-euclide-gaussiani` | divisione euclidea e algoritmo di Euclide | media | 105 | 532 | divisione euclidea e algoritmo di Euclide; fattorizzazione unica e teorema di Wilson |
+| `mp05-wilson` | fattorizzazione unica e teorema di Wilson | alta | 115 | 23 | fattorizzazione unica e teorema di Wilson; divisione euclidea e algoritmo di Euclide |
+| `mp05-somme-quadrati` | somme di due quadrati | alta | 115 | 380 | somme di due quadrati; interi gaussiani e unità |
+| `mp05-valutazione` | valutazione e distanza p-adica | alta | 115 | 254 | valutazione e distanza p-adica; interi p-adici e completezza |
+| `mp05-p-adici` | interi p-adici e completezza | alta | 120 | 35 | interi p-adici e completezza; valutazione e distanza p-adica |
+| `mp05-hensel` | sollevamento di Hensel | alta | 120 | 78 | sollevamento di Hensel; metodo di Newton in due distanze |
+| `mp05-newton` | metodo di Newton in due distanze | alta | 115 | 37 | metodo di Newton in due distanze; sollevamento di Hensel |
+
+Difficoltà: 0 base, 4 media, 14 alta.
