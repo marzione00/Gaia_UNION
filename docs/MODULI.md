@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 109 pianeti hanno i loro moduli: 2045 moduli di 24 tipi, 2.438.943 parole, di cui 353.756 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 110 pianeti hanno i loro moduli: 2065 moduli di 24 tipi, 2.460.980 parole, di cui 357.541 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -24,6 +24,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 91. Le prime tracce della vita e il tempo geologico | 20 | 18 | 6 | 22.151 | 15% | 71 | 910 |
 | 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.011 | 16% | 71 | 905 |
 | 93. Estremofili | 20 | 18 | 6 | 22.056 | 17% | 71 | 905 |
+| 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.037 | 17% | 71 | 905 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -637,6 +638,35 @@ Concetti: estremofilo; estremotollerante; crescita e sopravvivenza; ipertermofil
 | 18 | I limiti del programma dei limiti | Modello e limiti | Approfondisci | 45 | 986 | 196 | Spelunca Corrin |
 | 19 | Sintesi del capitolo | Sintesi | Base | 40 | 946 | 186 | Monolithus Sasil |
 | 20 | Problemi | Banca di problemi | Applica | 70 | 899 | 509 | Naufragium Isne |
+
+## 94. Respirazione, fermentazione e chemiosintesi
+
+*Un pianeta caldo con atmosfera rarefatta di anidride carbonica, dove i camini idrotermali della pianura orientale emettono idrogeno e solfuri, e la colonia misura quanta energia ciascun metabolismo possa ricavare da quelle miscele* Pianeta B-19, area «Vita ai limiti». Voci: Serafina Steinmann, biochimica, che misura rese energetiche e diffida di ogni bilancio scritto in condizioni standard; Baltasar Valbuena, geochimico, che campiona i fluidi dei camini e ne calcola le attività; Enrica Marescotti, ingegnere dei bioreattori, che gestisce il trattamento dei reflui con accettori diversi; Vittoria Oyola, insegnante, che fa montare colonne di Vinogradskij prima di scrivere una sola semireazione.
+
+Concetti: ossidoriduzione; coppia redox; potenziale di riduzione; energia libera; ATP; glicolisi; fermentazione; respirazione aerobica; accettore finale di elettroni; respirazione anaerobica; chemiosintesi; chemiolitotrofia; quoziente di reazione; soglia energetica minima; ciclo del carbonio; ciclo dell'azoto; ciclo dello zolfo; fissazione dell'azoto; gradiente protonico; resa in ATP.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Energia dagli elettroni | Capitolo di campo | Base | 50 | 1632 | 170 | Nova Nelo |
+| 02 | Glicolisi, fermentazione e respirazione | Capitolo di campo | Applica | 55 | 1641 | 168 | base delle stazioni |
+| 03 | Accettori alternativi, chemiosintesi e soglia energetica | Capitolo di campo | Approfondisci | 60 | 1730 | 184 | base delle stazioni |
+| 04 | La colonna di Vinogradskij | Esperimento sul campo | Base | 45 | 936 | 147 | Domus vitreae Liis |
+| 05 | Quattro stagioni di bilanci dei reattori | Lettura di dati | Applica | 40 | 932 | 175 | Statio tempestatum Rito |
+| 06 | Cascate, mulini e batterie | Analogia guidata | Base | 35 | 971 | 179 | Crystalli Norqua |
+| 07 | Sette errori di bioenergetica | Errore del colono | Base | 40 | 1079 | 165 | Excubitorium Riri |
+| 08 | I camini potrebbero ospitare vita | Dialogo | Approfondisci | 45 | 1005 | 196 | Observatorium Vamo |
+| 09 | Da dove viene la correzione del quoziente | Dimostrazione | Approfondisci | 55 | 1052 | 168 | Obelisci Quarin |
+| 10 | Il caso delle comunità dei fumi neri | Caso della colonia | Base | 45 | 1118 | 177 | Silva lapidea Zater |
+| 11 | Il gascromatografo dell'avamposto | Biografia di uno strumento | Applica | 45 | 989 | 163 | Excubitorium Loel |
+| 12 | Quanta biomassa i camini potrebbero sostenere | Stima di Fermi | Applica | 40 | 989 | 180 | Lapis Misil |
+| 13 | L'anomalia del metano del camino 48 | Storia di una scoperta | Approfondisci | 45 | 1123 | 185 | Vena Lerbe |
+| 14 | Che cosa questo capitolo riceve e che cosa consegna | Ponte fra discipline | Base | 35 | 989 | 182 | Arenae Givel |
+| 15 | Cronaca della campagna sui camini | Cronaca della colonia | Base | 40 | 931 | 182 | Castrum primae expeditionis |
+| 16 | Glossario dell'energia | Glossario ragionato | Base | 30 | 1021 | 168 | Terebra Sasa |
+| 17 | Relazione sulla quarta stagione | Relazione di campo | Applica | 45 | 937 | 168 | Bolis Seli |
+| 18 | I limiti del programma delle rese | Modello e limiti | Approfondisci | 45 | 995 | 184 | Spelunca Rinda |
+| 19 | Sintesi del capitolo | Sintesi | Base | 40 | 988 | 183 | Monolithus Corbe |
+| 20 | Problemi | Banca di problemi | Applica | 70 | 979 | 461 | Naufragium Verse |
 
 ## 101. Marte: acqua e abitabilità passata
 

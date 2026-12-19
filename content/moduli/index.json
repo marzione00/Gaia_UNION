@@ -12713,6 +12713,736 @@
     }
    ]
   },
+  "biology-19": {
+   "indice": 93,
+   "titolo": "Respirazione, fermentazione e chemiosintesi",
+   "area": "Vita ai limiti",
+   "pianeta": "B-19",
+   "colonia": "Nova Nelo",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta caldo con atmosfera rarefatta di anidride carbonica, dove i camini idrotermali della pianura orientale emettono idrogeno e solfuri, e la colonia misura quanta energia ciascun metabolismo possa ricavare da quelle miscele",
+    "filo": [
+     "B-19 ha raggio 6887 chilometri e massa 1,26 volte quella terrestre, da cui una gravità di 10,60 metri al secondo quadrato. Orbita a 1,351 unità astronomiche da F5V, una stella bianca di classe F con luminosità 3,63 volte quella solare, e riceve il 199 per cento del flusso che arriva sulla Terra. L'anno dura 497,1 giorni terrestri e il giorno 35,6 ore.",
+     "L'atmosfera vale 0,1589 bar, con il 18,7 per cento di anidride carbonica, e l'effetto serra aggiunge dodici gradi alla temperatura di equilibrio, portando la media a 47,4 gradi. L'asse inclinato di sei gradi rende le stagioni trascurabili, quindi ogni latitudine conserva il proprio clima per l'intero anno.",
+     "Il calore e l'aria rarefatta rendono la superficie un ambiente secco e caldo, dove l'acqua libera evapora in poche ore. L'acqua circola invece in profondità, scaldata dal vulcanismo attivo della pianura orientale, e riemerge nei campi di camini che costellano quella regione, con temperature all'uscita fra ottanta e centoquaranta gradi e fluidi carichi di idrogeno, idrogeno solforato e ferro ridotto.",
+     "Nova Nelo sorge a dodici chilometri dal campo di camini settentrionale, in posizione sopravvento rispetto ai vapori. Il programma che vi lavora ha due compiti: misurare la resa energetica dei metabolismi che il trattamento dei reflui impiega, e calcolare quanta energia i fluidi dei camini renderebbero disponibile a un chemiolitotrofo. Serafina Steinmann ha scritto in apertura del registro delle rese, il quaderno in cui si annotano i bilanci energetici, che un valore calcolato in condizioni standard dice poco di un ambiente reale e che la correzione per le concentrazioni effettive è il mestiere."
+    ]
+   },
+   "parole": 22037,
+   "autovalutazione": 3785,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-19/01-energia-dagli-elettroni.md",
+     "titolo": "Energia dagli elettroni",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1632,
+     "autovalutazione": 170,
+     "esercizi": 3,
+     "sezioni": [
+      "base",
+      "energia",
+      "atp",
+      "rese",
+      "camini",
+      "sommano",
+      "standard",
+      "reattori",
+      "annota",
+      "unita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Nelo"
+     },
+     "concetti": [
+      "ossidoriduzione",
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "ATP",
+      "gradiente protonico"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-19/02-glicolisi-e-respirazione.md",
+     "titolo": "Glicolisi, fermentazione e respirazione",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1641,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "glicolisi",
+      "fermentazione",
+      "respirazione",
+      "bilanci",
+      "fasi",
+      "ciclo",
+      "universale",
+      "controllo",
+      "reflui",
+      "resta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "glicolisi",
+      "fermentazione",
+      "respirazione aerobica",
+      "ATP",
+      "resa in ATP",
+      "gradiente protonico",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-19/03-accettori-e-chemiosintesi.md",
+     "titolo": "Accettori alternativi, chemiosintesi e soglia energetica",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1730,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "scala",
+      "chemiosintesi",
+      "quoziente",
+      "soglia",
+      "cicli",
+      "sintrofia",
+      "fonti",
+      "celle",
+      "numeri",
+      "fissazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "ciclo dello zolfo",
+      "ciclo dell'azoto"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-19/04-esperimento-vinogradskij.md",
+     "titolo": "La colonna di Vinogradskij",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 936,
+     "autovalutazione": 147,
+     "esercizi": 3,
+     "sezioni": [
+      "montaggio",
+      "compare",
+      "misure",
+      "varianti",
+      "zolfo",
+      "modello",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Liis"
+     },
+     "concetti": [
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "ciclo dello zolfo",
+      "fermentazione"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-19/05-dati-reattori.md",
+     "titolo": "Quattro stagioni di bilanci dei reattori",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 932,
+     "autovalutazione": 175,
+     "esercizi": 3,
+     "sezioni": [
+      "tre",
+      "stagioni",
+      "rese",
+      "anomalie",
+      "camini",
+      "azoto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Statio tempestatum Rito"
+     },
+     "concetti": [
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "resa in ATP",
+      "fermentazione",
+      "energia libera"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-19/06-analogia-cascata.md",
+     "titolo": "Cascate, mulini e batterie",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 971,
+     "autovalutazione": 179,
+     "esercizi": 3,
+     "sezioni": [
+      "cascata",
+      "mulini",
+      "reggono",
+      "rompono",
+      "aula",
+      "conto",
+      "soglia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Crystalli Norqua"
+     },
+     "concetti": [
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "gradiente protonico",
+      "resa in ATP",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-19/07-errore-bioenergetica.md",
+     "titolo": "Sette errori di bioenergetica",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1079,
+     "autovalutazione": 165,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "correzione",
+      "casi",
+      "resta",
+      "ottavo",
+      "verifiche",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Riri"
+     },
+     "concetti": [
+      "energia libera",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "resa in ATP",
+      "fermentazione",
+      "respirazione anaerobica",
+      "chemiosintesi"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-19/08-dialogo-camini.md",
+     "titolo": "I camini potrebbero ospitare vita",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1005,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "oltre",
+      "fosforo",
+      "esito",
+      "campiona",
+      "cambiato",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Vamo"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "soglia energetica minima",
+      "quoziente di reazione",
+      "energia libera",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-19/09-dimostrazione-quoziente.md",
+     "titolo": "Da dove viene la correzione del quoziente",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1052,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "reazione",
+      "metanogenesi",
+      "coefficienti",
+      "richiede",
+      "campo",
+      "soluzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Obelisci Quarin"
+     },
+     "concetti": [
+      "energia libera",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "chemiosintesi",
+      "coppia redox"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-19/10-caso-fumarole.md",
+     "titolo": "Il caso delle comunità dei fumi neri",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1118,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "scoperta",
+      "base",
+      "confronto",
+      "simbiosi",
+      "insegnato",
+      "numeri",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Silva lapidea Zater"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "accettore finale di elettroni",
+      "ciclo dello zolfo",
+      "energia libera"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-19/11-strumento-gascromatografo.md",
+     "titolo": "Il gascromatografo dell'avamposto",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 989,
+     "autovalutazione": 163,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "estrazione",
+      "falsa",
+      "taratura",
+      "bilancio",
+      "nonmisura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Excubitorium Loel"
+     },
+     "concetti": [
+      "quoziente di reazione",
+      "energia libera",
+      "chemiosintesi",
+      "soglia energetica minima",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-19/12-stima-biomassa.md",
+     "titolo": "Quanta biomassa i camini potrebbero sostenere",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 989,
+     "autovalutazione": 180,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "energia",
+      "confronto",
+      "dice",
+      "ipotesi",
+      "decidere",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Lapis Misil"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "energia libera",
+      "soglia energetica minima",
+      "resa in ATP",
+      "ciclo del carbonio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-19/13-scoperta-metano.md",
+     "titolo": "L'anomalia del metano del camino 48",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1123,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "ritrovamento",
+      "analisi",
+      "spiegazione",
+      "stabilito",
+      "seguito",
+      "restada",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Vena Lerbe"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "ciclo del carbonio",
+      "energia libera",
+      "quoziente di reazione",
+      "chemiolitotrofia"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-19/14-ponte-energia.md",
+     "titolo": "Che cosa questo capitolo riceve e che cosa consegna",
+     "tipo": "ponte",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 989,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "aggiunge",
+      "consegna",
+      "filo",
+      "grandezze",
+      "origine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Arenae Givel"
+     },
+     "concetti": [
+      "energia libera",
+      "accettore finale di elettroni",
+      "chemiosintesi",
+      "soglia energetica minima",
+      "ciclo del carbonio",
+      "ciclo dello zolfo",
+      "respirazione aerobica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-19/15-cronaca-campagna.md",
+     "titolo": "Cronaca della campagna sui camini",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 931,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "programma",
+      "giorni",
+      "numeri",
+      "avamposto",
+      "condizioni",
+      "materiale",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "chemiosintesi",
+      "quoziente di reazione",
+      "energia libera",
+      "accettore finale di elettroni",
+      "chemiolitotrofia"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-19/16-glossario-energia.md",
+     "titolo": "Glossario dell'energia",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 30,
+     "parole": 1021,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "termodinamica",
+      "vie",
+      "cellula",
+      "cicli",
+      "locali",
+      "rifiutate",
+      "abbreviazioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Terebra Sasa"
+     },
+     "concetti": [
+      "ossidoriduzione",
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "ATP",
+      "glicolisi",
+      "fermentazione",
+      "respirazione aerobica",
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "ciclo del carbonio",
+      "ciclo dell'azoto",
+      "ciclo dello zolfo",
+      "fissazione dell'azoto",
+      "gradiente protonico",
+      "resa in ATP"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-19/17-relazione-quarta-stagione.md",
+     "titolo": "Relazione sulla quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 937,
+     "autovalutazione": 168,
+     "esercizi": 3,
+     "sezioni": [
+      "premessa",
+      "metodi",
+      "risultati",
+      "conclusioni",
+      "nota",
+      "appendice",
+      "reattori",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Bolis Seli"
+     },
+     "concetti": [
+      "energia libera",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "chemiosintesi",
+      "accettore finale di elettroni",
+      "resa in ATP",
+      "ciclo del carbonio"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-19/18-limiti-programma.md",
+     "titolo": "I limiti del programma delle rese",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 995,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "metodo",
+      "dati",
+      "conclusioni",
+      "pianeta",
+      "dare",
+      "cambia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 24,
+      "name": "Spelunca Rinda"
+     },
+     "concetti": [
+      "energia libera",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "accettore finale di elettroni"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-19/19-sintesi-energia.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 988,
+     "autovalutazione": 183,
+     "esercizi": 3,
+     "sezioni": [
+      "energia",
+      "vie",
+      "chemiosintesi",
+      "numeri",
+      "aperto",
+      "dipendenza",
+      "abitudini",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolithus Corbe"
+     },
+     "concetti": [
+      "ossidoriduzione",
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "ATP",
+      "glicolisi",
+      "fermentazione",
+      "respirazione aerobica",
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "chemiolitotrofia",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "ciclo del carbonio",
+      "ciclo dell'azoto",
+      "ciclo dello zolfo",
+      "fissazione dell'azoto",
+      "gradiente protonico",
+      "resa in ATP"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-19/20-problemi.md",
+     "titolo": "Problemi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 979,
+     "autovalutazione": 461,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "tabelle",
+      "avvertenze",
+      "risposta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Naufragium Verse"
+     },
+     "concetti": [
+      "ossidoriduzione",
+      "coppia redox",
+      "potenziale di riduzione",
+      "energia libera",
+      "ATP",
+      "glicolisi",
+      "fermentazione",
+      "respirazione aerobica",
+      "accettore finale di elettroni",
+      "respirazione anaerobica",
+      "chemiosintesi",
+      "quoziente di reazione",
+      "soglia energetica minima",
+      "resa in ATP"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
