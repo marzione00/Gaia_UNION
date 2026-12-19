@@ -904,7 +904,7 @@
    "answer": "2",
    "check": "risposta-2",
    "prompt": "Quante soluzioni reali ha il sistema \\(\\begin{cases}x^2+y^2={{R*R}}\\\\ y=x{{sign(c)}}\\end{cases}\\)?",
-   "explanation": "Sostituendo si ottiene \\(2x^2+{{2*c}}x+{{c*c-R*R}}=0\\), con discriminante \\({{4*c*c-8*(c*c-R*R)}}\\), positivo. La retta taglia la circonferenza in due punti.",
+   "explanation": "Sostituendo si ottiene \\(2x^2{{sign(2*c)}}x{{sign(c*c-R*R)}}=0\\), con discriminante \\({{4*c*c-8*(c*c-R*R)}}\\), positivo. La retta taglia la circonferenza in due punti.",
    "choices": [
     {
      "text": "due",
@@ -1373,7 +1373,7 @@
    "check": "(risposta+bb)*(risposta+bb)-(2*risposta+(x0+bb)*(x0+bb)-2*x0)",
    "format": "\\(x={{valore}}\\)",
    "prompt": "Qual è l'unica soluzione accettabile di \\(\\sqrt{2x+{{(x0+bb)*(x0+bb)-2*x0}}}=x+{{bb}}\\)?",
-   "explanation": "Elevando al quadrato si ottiene \\(x^2+{{2*bb-2}}x+{{bb*bb-((x0+bb)*(x0+bb)-2*x0)}}=0\\). Fra le due radici resta accettabile la sola \\(x={{risposta}}\\), che rende positivo il secondo membro \\(x+{{bb}}\\).",
+   "explanation": "Elevando al quadrato si ottiene \\(x^2{{sign(2*bb-2)}}x{{sign(bb*bb-((x0+bb)*(x0+bb)-2*x0))}}=0\\). Fra le due radici resta accettabile la sola \\(x={{risposta}}\\), che rende positivo il secondo membro \\(x+{{bb}}\\).",
    "distractors": [
     {
      "value": "0-x0-2*bb",

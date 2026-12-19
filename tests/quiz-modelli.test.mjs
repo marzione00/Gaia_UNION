@@ -98,7 +98,9 @@ test('modelli: i vincoli tengono i numeri puliti', () => {
             const q = drawQuestion(t, s * 104729);
             // No option shows a long decimal tail: either whole numbers or fractions written as such.
             for (const o of q.options) assert.ok(!/\d,\d{4,}/.test(o.text), `${t.id} numero poco leggibile «${o.text}»`);
-            assert.ok(!/\+-|--|\+\+/.test(q.prompt), `${t.id} segni accostati nella consegna «${q.prompt}»`);
+            // Segni accostati: la consegna, la spiegazione e le alternative vanno lette tutte dallo studente.
+            for (const text of [q.prompt, q.explanation, ...q.options.map(o => o.text), ...Object.values(q.distractors)])
+                assert.ok(!/\+-|--|\+\+/.test(text), `${t.id} segni accostati in «${text}»`);
         }
     }
 });

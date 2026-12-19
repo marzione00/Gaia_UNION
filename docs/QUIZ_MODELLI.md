@@ -4,12 +4,12 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 150 su 8 unità delle 125 con moduli, per una riserva di 13.279.288 quesiti concreti. I concetti coperti sono 156 dei 156 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 150 su 8 unità delle 125 con moduli, per una riserva di 13.279.165 quesiti concreti. I concetti coperti sono 156 dei 156 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | math-c01 | 18 | 55.819 | 21 | 21 | nessuno |
-| math-c02 | 17 | 137.525 | 20 | 20 | nessuno |
+| math-c02 | 17 | 137.402 | 20 | 20 | nessuno |
 | math-c03 | 19 | 178.647 | 19 | 19 | nessuno |
 | math-c04 | 25 | 12.501.981 | 19 | 19 | nessuno |
 | math-c05 | 17 | 124.099 | 19 | 19 | nessuno |
@@ -60,7 +60,7 @@ Difficoltà: 5 base, 11 media, 2 alta.
 | `mc02-trinomio` | scomposizione di un trinomio | media | 90 | 284 | trinomio di secondo grado; scomposizione con i prodotti notevoli |
 | `mc02-scomposizione-notevole` | scomposizione con i prodotti notevoli | media | 75 | 56 | scomposizione con i prodotti notevoli; prodotti notevoli |
 | `mc02-frazione-dominio` | dominio di una frazione algebrica | media | 85 | 249 | frazioni algebriche e dominio; legge di annullamento del prodotto |
-| `mc02-somma-frazioni` | somma di frazioni algebriche | alta | 120 | 530 | operazioni fra frazioni algebriche; frazioni algebriche e dominio |
+| `mc02-somma-frazioni` | somma di frazioni algebriche | alta | 120 | 407 | operazioni fra frazioni algebriche; frazioni algebriche e dominio |
 | `mc02-molteplicita` | zeri e molteplicità | media | 85 | 924 | zeri e molteplicità; legge di annullamento del prodotto |
 | `mc02-annullamento` | legge di annullamento del prodotto | base | 65 | 336 | legge di annullamento del prodotto; identità e verifica per sviluppo |
 

@@ -903,7 +903,7 @@
    "check": "risposta-(q-r)",
    "format": "\\({{valore}}\\)",
    "prompt": "Qual è l'ampiezza di \\([{{p}};{{q}}]\\cap[{{r}};+\\infty)\\)?",
-   "explanation": "L'intersezione parte dal maggiore degli estremi inferiori, \\({{r}}\\), e arriva a \\({{q}}\\), quindi ha ampiezza \\({{q}}-{{r}}={{risposta}}\\).",
+   "explanation": "L'intersezione parte dal maggiore degli estremi inferiori, \\({{r}}\\), e arriva a \\({{q}}\\), quindi ha ampiezza \\({{q}}{{sign(0-r)}}={{risposta}}\\).",
    "distractors": [
     {
      "value": "q-p",

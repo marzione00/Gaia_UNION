@@ -413,7 +413,7 @@
    "answer": "p",
    "check": "risposta-p",
    "format": "\\(x={{valore}}\\)",
-   "prompt": "Dove cade il minimo di \\(f(x)={{a}}x^2-{{2*a*p}}x\\)?",
+   "prompt": "Dove cade il minimo di \\(f(x)={{a}}x^2{{sign(0-2*a*p)}}x\\)?",
    "explanation": "Il vertice sta in \\(x=-\\dfrac{b}{2a}=\\dfrac{{{2*a*p}}}{{{2*a}}}={{risposta}}\\), e il coefficiente positivo di \\(x^2\\) ne fa un minimo.",
    "distractors": [
     {

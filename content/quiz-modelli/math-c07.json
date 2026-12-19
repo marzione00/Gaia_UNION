@@ -368,7 +368,7 @@
    "check": "risposta-r",
    "format": "\\({{valore}}\\)",
    "prompt": "Qual è il raggio della circonferenza \\(x^2+y^2{{sign(0-2*p)}}x{{sign(0-2*q)}}y{{sign(p*p+q*q-r*r)}}=0\\)?",
-   "explanation": "Il centro è \\(({{p}};{{q}})\\) e il raggio si ricava da \\(\\sqrt{{{p}}^2+{{q}}^2-({{p*p+q*q-r*r}})}=\\sqrt{{{r*r}}}={{risposta}}\\).",
+   "explanation": "Il centro è \\(({{p}};{{q}})\\) e il raggio si ricava da \\(\\sqrt{({{p}})^2+({{q}})^2-({{p*p+q*q-r*r}})}=\\sqrt{{{r*r}}}={{risposta}}\\).",
    "distractors": [
     {
      "value": "r*r",

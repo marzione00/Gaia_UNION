@@ -808,12 +808,12 @@
     },
     {
      "name": "a",
-     "from": 1,
+     "from": 2,
      "to": 9
     },
     {
      "name": "b",
-     "from": 1,
+     "from": 2,
      "to": 9
     }
    ],
@@ -826,7 +826,7 @@
    "check": "risposta-(a+b)",
    "format": "\\({{valore}}\\)",
    "prompt": "Sommando \\(\\dfrac{{{a}}}{x-{{p}}}+\\dfrac{{{b}}}{x+{{p}}}\\), qual è il coefficiente di \\(x\\) al numeratore?",
-   "explanation": "Il denominatore comune è \\(x^2-{{p*p}}\\) e il numeratore diventa \\({{a}}(x+{{p}})+{{b}}(x-{{p}})=({{a}}+{{b}})x+{{p*(a-b)}}\\), quindi il coefficiente di \\(x\\) vale \\({{risposta}}\\).",
+   "explanation": "Il denominatore comune è \\(x^2-{{p*p}}\\) e il numeratore diventa \\({{a}}(x+{{p}})+{{b}}(x-{{p}})=({{a}}+{{b}})x{{sign(p*(a-b))}}\\), quindi il coefficiente di \\(x\\) vale \\({{risposta}}\\).",
    "distractors": [
     {
      "value": "a-b",
