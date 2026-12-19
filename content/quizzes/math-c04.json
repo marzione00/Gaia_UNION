@@ -1,0 +1,1125 @@
+{
+ "schemaVersion": 2,
+ "unit": "math-c04",
+ "planet": 4,
+ "discipline": "Matematica",
+ "title": "Equazioni e sistemi · 30 quesiti a risposta multipla",
+ "instructions": "Per ciascun quesito scegli una sola fra le cinque alternative. Una risposta corretta vale un punto, una omessa zero e una errata meno un quarto di punto, come nei test di ammissione. Le soluzioni spiegano anche perché ciascuna alternativa errata è sbagliata.",
+ "scoring": {
+  "corretta": 1,
+  "omessa": 0,
+  "errata": -0.25
+ },
+ "questions": [
+  {
+   "id": "math-c04-01",
+   "prompt": "Qual è la soluzione dell'equazione \\(\\dfrac{2x-1}{3}-\\dfrac{x+2}{4}=\\dfrac{1}{2}\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(x=\\dfrac{4}{5}\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(x=2\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(x=\\dfrac{11}{5}\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(x=\\dfrac{16}{5}\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(x=5\\)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Il minimo comune multiplo dei denominatori vale \\(12\\). Moltiplicando si ottiene \\(4(2x-1)-3(x+2)=6\\), cioè \\(8x-4-3x-6=6\\) e quindi \\(5x=16\\), da cui \\(x=\\dfrac{16}{5}\\).",
+   "distractors": {
+    "A": "Si ottiene dimenticando di moltiplicare il termine noto \\(\\dfrac{1}{2}\\) per \\(12\\).",
+    "B": "Si ottiene sommando i numeratori senza ridurre allo stesso denominatore.",
+    "C": "Si ottiene sbagliando il segno nel prodotto \\(-3(x+2)\\), che vale \\(-3x-6\\).",
+    "E": "Si ottiene dividendo \\(16\\) per \\(5\\) e arrotondando invece di lasciare la frazione."
+   },
+   "topic": "equazioni di primo grado",
+   "difficulty": "base",
+   "seconds": 75
+  },
+  {
+   "id": "math-c04-02",
+   "prompt": "Per quale valore di \\(k\\) l'equazione \\((k-2)x=k^2-4\\) ammette infinite soluzioni?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(k=-2\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(k=2\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(k=0\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(k=4\\)"
+    },
+    {
+     "id": "E",
+     "text": "nessun valore di \\(k\\)"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Con \\(k=2\\) il coefficiente di \\(x\\) si annulla e anche il termine noto vale \\(k^2-4=0\\), quindi l'equazione diventa \\(0=0\\) ed è soddisfatta da ogni \\(x\\).",
+   "distractors": {
+    "A": "Con \\(k=-2\\) il coefficiente vale \\(-4\\) e il termine noto \\(0\\), quindi la soluzione è la sola \\(x=0\\).",
+    "C": "Con \\(k=0\\) l'equazione diventa \\(-2x=-4\\), che ha la sola soluzione \\(x=2\\).",
+    "D": "Con \\(k=4\\) l'equazione diventa \\(2x=12\\), che ha la sola soluzione \\(x=6\\).",
+    "E": "Il caso di infinite soluzioni si presenta proprio quando coefficiente e termine noto si annullano insieme."
+   },
+   "topic": "equazioni parametriche di primo grado",
+   "difficulty": "media",
+   "seconds": 100
+  },
+  {
+   "id": "math-c04-03",
+   "prompt": "Quante soluzioni reali ha l'equazione \\(3x^2-5x+7=0\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "due distinte"
+    },
+    {
+     "id": "B",
+     "text": "due coincidenti"
+    },
+    {
+     "id": "C",
+     "text": "tre"
+    },
+    {
+     "id": "D",
+     "text": "una sola"
+    },
+    {
+     "id": "E",
+     "text": "nessuna"
+    }
+   ],
+   "correctOptionId": "E",
+   "explanation": "Il discriminante vale \\(\\Delta=(-5)^2-4\\cdot 3\\cdot 7=25-84=-59\\). Essendo negativo, l'equazione è priva di radici reali.",
+   "distractors": {
+    "A": "Due radici distinte richiedono un discriminante positivo.",
+    "B": "Due radici coincidenti richiedono un discriminante nullo.",
+    "C": "Un'equazione di secondo grado ha al massimo due radici.",
+    "D": "Una sola radice si avrebbe con un coefficiente di \\(x^2\\) nullo, cioè con un'equazione di primo grado."
+   },
+   "topic": "discriminante",
+   "difficulty": "base",
+   "seconds": 60
+  },
+  {
+   "id": "math-c04-04",
+   "prompt": "Quali sono le soluzioni di \\(2x^2-7x+3=0\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(x=\\dfrac{1}{2}\\) e \\(x=3\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(x=-\\dfrac{1}{2}\\) e \\(x=-3\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(x=1\\) e \\(x=\\dfrac{3}{2}\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(x=\\dfrac{7}{2}\\) e \\(x=\\dfrac{3}{2}\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(x=2\\) e \\(x=3\\)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Il discriminante vale \\(49-24=25\\), quindi \\(x=\\dfrac{7\\pm 5}{4}\\), cioè \\(x=3\\) e \\(x=\\dfrac{1}{2}\\).",
+   "distractors": {
+    "B": "I segni sono invertiti: con termine noto positivo e coefficiente di \\(x\\) negativo le radici sono entrambe positive.",
+    "C": "Si ottiene scambiando il ruolo del coefficiente direttivo con quello del termine noto.",
+    "D": "Si ottiene dividendo per \\(2\\) soltanto il primo dei due termini al numeratore della formula.",
+    "E": "La somma di \\(2\\) e \\(3\\) vale \\(5\\), mentre la somma delle radici deve valere \\(\\dfrac{7}{2}\\)."
+   },
+   "topic": "equazioni di secondo grado",
+   "difficulty": "base",
+   "seconds": 80
+  },
+  {
+   "id": "math-c04-05",
+   "prompt": "Le radici di \\(5x^2+3x-2=0\\) hanno somma e prodotto uguali rispettivamente a:",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(\\dfrac{3}{5}\\) e \\(\\dfrac{2}{5}\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(-\\dfrac{3}{5}\\) e \\(\\dfrac{2}{5}\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(-\\dfrac{3}{5}\\) e \\(-\\dfrac{2}{5}\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(\\dfrac{3}{5}\\) e \\(-\\dfrac{2}{5}\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(-3\\) e \\(-2\\)"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Per \\(ax^2+bx+c=0\\) la somma delle radici vale \\(-\\dfrac{b}{a}\\) e il prodotto \\(\\dfrac{c}{a}\\), quindi \\(-\\dfrac{3}{5}\\) e \\(-\\dfrac{2}{5}\\). Le radici sono infatti \\(-1\\) e \\(\\dfrac{2}{5}\\).",
+   "distractors": {
+    "A": "Il segno della somma è sbagliato: la somma vale \\(-\\dfrac{b}{a}\\).",
+    "B": "Il prodotto ha il segno sbagliato: con \\(c=-2\\) e \\(a=5\\) vale \\(-\\dfrac{2}{5}\\).",
+    "D": "Entrambi i segni sono invertiti rispetto alle formule.",
+    "E": "Somma e prodotto vanno divisi per il coefficiente direttivo \\(a=5\\)."
+   },
+   "topic": "relazioni fra radici e coefficienti",
+   "difficulty": "media",
+   "seconds": 90
+  },
+  {
+   "id": "math-c04-06",
+   "prompt": "Per quali valori di \\(k\\) l'equazione \\(x^2-(k+1)x+9=0\\) ha due radici coincidenti?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(k=3\\) soltanto"
+    },
+    {
+     "id": "B",
+     "text": "\\(k=\\pm 3\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(k=5\\) soltanto"
+    },
+    {
+     "id": "D",
+     "text": "\\(k=5\\) e \\(k=-7\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(k=6\\) e \\(k=-6\\)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La condizione è \\(\\Delta=(k+1)^2-36=0\\), cioè \\((k+1)^2=36\\). Quindi \\(k+1=\\pm 6\\) e i valori sono \\(k=5\\) e \\(k=-7\\).",
+   "distractors": {
+    "A": "Il valore \\(k=3\\) dà \\(\\Delta=16-36=-20\\), quindi nessuna radice reale.",
+    "B": "Si ottiene risolvendo \\(k^2=9\\) invece di \\((k+1)^2=36\\).",
+    "C": "Il valore \\(k=5\\) è corretto, e va accompagnato dalla seconda soluzione dell'equazione in \\(k\\).",
+    "E": "Si ottiene dimenticando il termine \\(+1\\) dentro il quadrato."
+   },
+   "topic": "equazioni parametriche di secondo grado",
+   "difficulty": "media",
+   "seconds": 110
+  },
+  {
+   "id": "math-c04-07",
+   "prompt": "Risolvendo \\(\\dfrac{1}{x-2}+\\dfrac{3}{x+2}=\\dfrac{8}{x^2-4}\\) si trova:",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(x=-3\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(x=3\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(x=2\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(x=-2\\)"
+    },
+    {
+     "id": "E",
+     "text": "nessuna soluzione"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Le condizioni di esistenza escludono \\(x=\\pm 2\\). Riducendo allo stesso denominatore si ottiene \\((x+2)+3(x-2)=8\\), cioè \\(4x-4=8\\) e quindi \\(x=3\\), accettabile.",
+   "distractors": {
+    "A": "Il segno è sbagliato: da \\(4x=12\\) discende \\(x=3\\).",
+    "C": "Il valore \\(x=2\\) annulla il denominatore \\(x-2\\) ed è escluso dalle condizioni di esistenza.",
+    "D": "Il valore \\(x=-2\\) annulla il denominatore \\(x+2\\) ed è escluso dalle condizioni di esistenza.",
+    "E": "La soluzione trovata rispetta le condizioni di esistenza, quindi va accettata."
+   },
+   "topic": "equazioni fratte",
+   "difficulty": "media",
+   "seconds": 110
+  },
+  {
+   "id": "math-c04-08",
+   "prompt": "Quante soluzioni reali ha l'equazione \\(\\sqrt{2x+7}=x+2\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "due"
+    },
+    {
+     "id": "B",
+     "text": "nessuna"
+    },
+    {
+     "id": "C",
+     "text": "due, di segno opposto"
+    },
+    {
+     "id": "D",
+     "text": "infinite"
+    },
+    {
+     "id": "E",
+     "text": "una sola"
+    }
+   ],
+   "correctOptionId": "E",
+   "explanation": "Elevando al quadrato si ottiene \\(2x+7=x^2+4x+4\\), cioè \\(x^2+2x-3=0\\), con radici \\(x=1\\) e \\(x=-3\\). La radice \\(x=-3\\) rende negativo il secondo membro \\(x+2\\), quindi va scartata e resta la sola \\(x=1\\).",
+   "distractors": {
+    "A": "Le radici dell'equazione quadrata sono due, e una delle due va scartata nella verifica.",
+    "B": "Il valore \\(x=1\\) soddisfa l'equazione, dato che \\(\\sqrt{9}=3\\).",
+    "C": "L'unica soluzione accettabile è positiva.",
+    "D": "Un'equazione irrazionale di questo tipo ha un numero finito di soluzioni."
+   },
+   "topic": "equazioni irrazionali",
+   "difficulty": "media",
+   "seconds": 120
+  },
+  {
+   "id": "math-c04-09",
+   "prompt": "L'insieme delle soluzioni di \\(|2x-5|=3\\) è:",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(\\{1,\\,4\\}\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(\\{4\\}\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(\\{-1,\\,4\\}\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(\\{1\\}\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(\\{-4,\\,1\\}\\)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "L'uguaglianza si spezza in \\(2x-5=3\\) e \\(2x-5=-3\\), che danno \\(x=4\\) e \\(x=1\\). Entrambe le soluzioni sono accettabili.",
+   "distractors": {
+    "B": "Si ottiene considerando soltanto il caso con argomento positivo.",
+    "C": "Il secondo caso dà \\(2x=2\\), quindi \\(x=1\\).",
+    "D": "Si ottiene considerando soltanto il caso con argomento negativo.",
+    "E": "Il valore assoluto non cambia segno alle soluzioni trovate."
+   },
+   "topic": "equazioni con valore assoluto",
+   "difficulty": "base",
+   "seconds": 75
+  },
+  {
+   "id": "math-c04-10",
+   "prompt": "Quante soluzioni reali ha \\(x^4-13x^2+36=0\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "due"
+    },
+    {
+     "id": "B",
+     "text": "tre"
+    },
+    {
+     "id": "C",
+     "text": "quattro"
+    },
+    {
+     "id": "D",
+     "text": "nessuna"
+    },
+    {
+     "id": "E",
+     "text": "una sola"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Posto \\(t=x^2\\) si ottiene \\(t^2-13t+36=0\\), con radici \\(t=4\\) e \\(t=9\\). Entrambe sono positive, quindi danno \\(x=\\pm 2\\) e \\(x=\\pm 3\\), cioè quattro soluzioni.",
+   "distractors": {
+    "A": "Due soluzioni si avrebbero se una sola delle radici in \\(t\\) fosse positiva.",
+    "B": "Tre soluzioni richiederebbero una radice in \\(t\\) nulla.",
+    "D": "Entrambe le radici in \\(t\\) sono positive, quindi le soluzioni reali esistono.",
+    "E": "Una sola soluzione si avrebbe con un'unica radice in \\(t\\) uguale a zero."
+   },
+   "topic": "equazioni biquadratiche",
+   "difficulty": "media",
+   "seconds": 100
+  },
+  {
+   "id": "math-c04-11",
+   "prompt": "Le soluzioni di \\(x^3-2x^2-5x+6=0\\) sono:",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(-1,\\,2,\\,3\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(-2,\\,1,\\,3\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(1,\\,2,\\,3\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(-3,\\,1,\\,2\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(-2,\\,-1,\\,3\\)"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Il valore \\(x=1\\) annulla il polinomio, quindi \\(x-1\\) lo divide: il quoziente vale \\(x^2-x-6\\), che si annulla per \\(x=3\\) e \\(x=-2\\). Le tre radici sono dunque \\(-2\\), \\(1\\) e \\(3\\).",
+   "distractors": {
+    "A": "Il prodotto delle tre radici deve valere \\(-6\\), mentre \\(-1\\cdot 2\\cdot 3=-6\\) richiede anche somma \\(4\\) invece di \\(2\\).",
+    "C": "La somma di \\(1\\), \\(2\\) e \\(3\\) vale \\(6\\), mentre la somma delle radici deve valere \\(2\\).",
+    "D": "Il prodotto di \\(-3\\), \\(1\\) e \\(2\\) vale \\(-6\\), e la loro somma vale \\(0\\) invece di \\(2\\).",
+    "E": "La somma di \\(-2\\), \\(-1\\) e \\(3\\) vale \\(0\\) invece di \\(2\\)."
+   },
+   "topic": "equazioni di grado superiore",
+   "difficulty": "alta",
+   "seconds": 150
+  },
+  {
+   "id": "math-c04-12",
+   "prompt": "La soluzione del sistema \\(\\begin{cases}3x+2y=12\\\\ x-y=1\\end{cases}\\) è:",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(\\left(2,\\,1\\right)\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(\\left(\\dfrac{9}{5},\\,\\dfrac{14}{5}\\right)\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(\\left(3,\\,2\\right)\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(\\left(\\dfrac{14}{5},\\,\\dfrac{9}{5}\\right)\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(\\left(4,\\,3\\right)\\)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Dalla seconda equazione \\(x=y+1\\). Sostituendo nella prima si ottiene \\(3y+3+2y=12\\), cioè \\(5y=9\\) e \\(y=\\dfrac{9}{5}\\), da cui \\(x=\\dfrac{14}{5}\\).",
+   "distractors": {
+    "A": "La coppia \\((2,1)\\) soddisfa la seconda equazione e dà \\(8\\) nella prima invece di \\(12\\).",
+    "B": "Le due incognite sono scambiate fra loro.",
+    "C": "La coppia \\((3,2)\\) dà \\(13\\) nella prima equazione invece di \\(12\\).",
+    "E": "La coppia \\((4,3)\\) dà \\(18\\) nella prima equazione invece di \\(12\\)."
+   },
+   "topic": "sistemi lineari",
+   "difficulty": "base",
+   "seconds": 90
+  },
+  {
+   "id": "math-c04-13",
+   "prompt": "Per quale valore di \\(k\\) il sistema \\(\\begin{cases}2x+ky=4\\\\ 4x+6y=8\\end{cases}\\) ammette infinite soluzioni?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(k=2\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(k=6\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(k=12\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(k=-3\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(k=3\\)"
+    }
+   ],
+   "correctOptionId": "E",
+   "explanation": "Le infinite soluzioni richiedono che le due equazioni siano proporzionali. La seconda è il doppio della prima quando \\(4=2\\cdot 2\\), \\(6=2k\\) e \\(8=2\\cdot 4\\), quindi \\(k=3\\).",
+   "distractors": {
+    "A": "Con \\(k=2\\) il determinante vale \\(2\\cdot 6-2\\cdot 4=4\\), diverso da zero, quindi la soluzione è unica.",
+    "B": "Si ottiene copiando il coefficiente della seconda equazione senza dividerlo per il fattore di proporzionalità.",
+    "C": "Si ottiene moltiplicando per \\(2\\) invece di dividere.",
+    "D": "Con \\(k=-3\\) il determinante vale \\(-18-12=-30\\), diverso da zero."
+   },
+   "topic": "sistemi lineari parametrici",
+   "difficulty": "media",
+   "seconds": 110
+  },
+  {
+   "id": "math-c04-14",
+   "prompt": "Il sistema \\(\\begin{cases}2x+3y=4\\\\ 4x+6y=9\\end{cases}\\) ammette:",
+   "options": [
+    {
+     "id": "A",
+     "text": "nessuna soluzione"
+    },
+    {
+     "id": "B",
+     "text": "una sola soluzione"
+    },
+    {
+     "id": "C",
+     "text": "infinite soluzioni"
+    },
+    {
+     "id": "D",
+     "text": "due soluzioni"
+    },
+    {
+     "id": "E",
+     "text": "una soluzione soltanto se \\(x=0\\)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "I primi membri sono proporzionali con fattore \\(2\\), mentre i termini noti no, dato che \\(2\\cdot 4=8\\) differisce da \\(9\\). Le due rette sono parallele e distinte, quindi il sistema è impossibile.",
+   "distractors": {
+    "B": "Il determinante dei coefficienti vale \\(2\\cdot 6-3\\cdot 4=0\\), quindi la soluzione unica è esclusa.",
+    "C": "Le infinite soluzioni richiederebbero anche i termini noti proporzionali.",
+    "D": "Un sistema lineare di due equazioni ha zero, una o infinite soluzioni.",
+    "E": "Con \\(x=0\\) le due equazioni darebbero \\(y=\\dfrac{4}{3}\\) e \\(y=\\dfrac{3}{2}\\), valori diversi fra loro."
+   },
+   "topic": "sistemi lineari parametrici",
+   "difficulty": "media",
+   "seconds": 100
+  },
+  {
+   "id": "math-c04-15",
+   "prompt": "La soluzione del sistema \\(\\begin{cases}x+y+z=6\\\\ 2x-y+z=3\\\\ x+2y-z=2\\end{cases}\\) è:",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(\\left(3,\\,2,\\,1\\right)\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(\\left(2,\\,1,\\,3\\right)\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(\\left(1,\\,2,\\,3\\right)\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(\\left(1,\\,3,\\,2\\right)\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(\\left(2,\\,3,\\,1\\right)\\)"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Sottraendo la prima dalla seconda si ottiene \\(x-2y=-3\\); sommando la prima e la terza si ottiene \\(2x+3y=8\\). Il sistema di queste due dà \\(x=1\\) e \\(y=2\\), quindi \\(z=3\\).",
+   "distractors": {
+    "A": "La terna \\((3,2,1)\\) dà \\(6\\) nella prima equazione e \\(5\\) nella seconda invece di \\(3\\).",
+    "B": "La terna \\((2,1,3)\\) dà \\(6\\) nella prima e \\(6\\) nella seconda invece di \\(3\\).",
+    "D": "La terna \\((1,3,2)\\) dà \\(6\\) nella prima e \\(1\\) nella seconda invece di \\(3\\).",
+    "E": "La terna \\((2,3,1)\\) dà \\(6\\) nella prima e \\(2\\) nella seconda invece di \\(3\\)."
+   },
+   "topic": "sistemi di tre equazioni",
+   "difficulty": "alta",
+   "seconds": 180
+  },
+  {
+   "id": "math-c04-16",
+   "prompt": "Quante soluzioni reali ha il sistema \\(\\begin{cases}x^2+y^2=25\\\\ y=x+1\\end{cases}\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "nessuna"
+    },
+    {
+     "id": "B",
+     "text": "una sola"
+    },
+    {
+     "id": "C",
+     "text": "tre"
+    },
+    {
+     "id": "D",
+     "text": "due"
+    },
+    {
+     "id": "E",
+     "text": "infinite"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Sostituendo si ottiene \\(x^2+(x+1)^2=25\\), cioè \\(2x^2+2x-24=0\\) e quindi \\(x^2+x-12=0\\), con radici \\(x=3\\) e \\(x=-4\\). Le soluzioni sono le coppie \\((3,4)\\) e \\((-4,-3)\\).",
+   "distractors": {
+    "A": "La retta interseca davvero la circonferenza, dato che il discriminante è positivo.",
+    "B": "Una sola intersezione si avrebbe con una retta tangente, cioè con discriminante nullo.",
+    "C": "Una retta incontra una circonferenza in al massimo due punti.",
+    "E": "Infinite intersezioni sono impossibili fra una retta e una circonferenza."
+   },
+   "topic": "sistemi non lineari",
+   "difficulty": "media",
+   "seconds": 120
+  },
+  {
+   "id": "math-c04-17",
+   "prompt": "Il sistema \\(\\begin{cases}x+y=7\\\\ xy=12\\end{cases}\\) ha come soluzioni:",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(\\left(2,\\,5\\right)\\) e \\(\\left(5,\\,2\\right)\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(\\left(3,\\,4\\right)\\) e \\(\\left(4,\\,3\\right)\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(\\left(1,\\,6\\right)\\) e \\(\\left(6,\\,1\\right)\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(\\left(-3,\\,-4\\right)\\) e \\(\\left(-4,\\,-3\\right)\\)"
+    },
+    {
+     "id": "E",
+     "text": "nessuna coppia reale"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Due numeri con somma \\(7\\) e prodotto \\(12\\) sono le radici di \\(t^2-7t+12=0\\), cioè \\(t=3\\) e \\(t=4\\).",
+   "distractors": {
+    "A": "Il prodotto di \\(2\\) e \\(5\\) vale \\(10\\) invece di \\(12\\).",
+    "C": "Il prodotto di \\(1\\) e \\(6\\) vale \\(6\\) invece di \\(12\\).",
+    "D": "La somma di \\(-3\\) e \\(-4\\) vale \\(-7\\) invece di \\(7\\).",
+    "E": "Il discriminante \\(49-48=1\\) è positivo, quindi le coppie reali esistono."
+   },
+   "topic": "sistemi simmetrici",
+   "difficulty": "media",
+   "seconds": 100
+  },
+  {
+   "id": "math-c04-18",
+   "prompt": "Se \\(x+y=5\\) e \\(x^2+y^2=13\\), quanto vale \\(xy\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(12\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(-6\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(13\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(5\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(6\\)"
+    }
+   ],
+   "correctOptionId": "E",
+   "explanation": "Dall'identità \\((x+y)^2=x^2+y^2+2xy\\) discende \\(25=13+2xy\\), quindi \\(xy=6\\). Le due incognite valgono infatti \\(2\\) e \\(3\\).",
+   "distractors": {
+    "A": "Si ottiene sommando \\(25\\) e \\(13\\) e dividendo per \\(2\\) invece di sottrarre.",
+    "B": "Il segno è sbagliato: da \\(2xy=12\\) discende \\(xy=6\\).",
+    "C": "Il valore \\(13\\) è la somma dei quadrati, che differisce dal prodotto.",
+    "D": "Il valore \\(5\\) è la somma delle incognite."
+   },
+   "topic": "sistemi simmetrici",
+   "difficulty": "base",
+   "seconds": 80
+  },
+  {
+   "id": "math-c04-19",
+   "prompt": "La somma di due numeri vale \\(48\\) e il primo è il triplo del secondo diminuito di \\(4\\). Quanto vale il secondo numero?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(13\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(12\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(16\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(35\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(11\\)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Detto \\(x\\) il secondo numero, il primo vale \\(3x-4\\). Dalla somma si ricava \\(x+3x-4=48\\), cioè \\(4x=52\\) e \\(x=13\\); il primo numero vale \\(35\\).",
+   "distractors": {
+    "B": "Con \\(x=12\\) la somma darebbe \\(12+32=44\\) invece di \\(48\\).",
+    "C": "Si ottiene dividendo \\(48\\) per \\(3\\).",
+    "D": "Il valore \\(35\\) è il primo numero.",
+    "E": "Con \\(x=11\\) la somma darebbe \\(11+29=40\\) invece di \\(48\\)."
+   },
+   "topic": "problemi con equazioni",
+   "difficulty": "base",
+   "seconds": 90
+  },
+  {
+   "id": "math-c04-20",
+   "prompt": "A \\(300\\) g di soluzione al \\(10\\%\\) in massa si aggiunge una soluzione al \\(50\\%\\). Quanti grammi servono perché la miscela risulti al \\(30\\%\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(150\\) g"
+    },
+    {
+     "id": "B",
+     "text": "\\(200\\) g"
+    },
+    {
+     "id": "C",
+     "text": "\\(300\\) g"
+    },
+    {
+     "id": "D",
+     "text": "\\(450\\) g"
+    },
+    {
+     "id": "E",
+     "text": "\\(600\\) g"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "Detta \\(x\\) la massa aggiunta, il bilancio del soluto dà \\(0{,}10\\cdot 300+0{,}50x=0{,}30\\,(300+x)\\), cioè \\(30+0{,}5x=90+0{,}3x\\). Da \\(0{,}2x=60\\) discende \\(x=300\\) g.",
+   "distractors": {
+    "A": "Con \\(150\\) g la miscela risulterebbe al \\(23{,}3\\%\\).",
+    "B": "Con \\(200\\) g la miscela risulterebbe al \\(26\\%\\).",
+    "D": "Con \\(450\\) g la miscela risulterebbe al \\(34\\%\\).",
+    "E": "Con \\(600\\) g la miscela risulterebbe al \\(36{,}7\\%\\)."
+   },
+   "topic": "problemi con equazioni",
+   "difficulty": "media",
+   "seconds": 120
+  },
+  {
+   "id": "math-c04-21",
+   "prompt": "Una pompa riempie una cisterna in \\(6\\) ore e una seconda pompa in \\(12\\) ore. Lavorando insieme quanto tempo impiegano?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(3\\) ore"
+    },
+    {
+     "id": "B",
+     "text": "\\(9\\) ore"
+    },
+    {
+     "id": "C",
+     "text": "\\(18\\) ore"
+    },
+    {
+     "id": "D",
+     "text": "\\(4\\) ore"
+    },
+    {
+     "id": "E",
+     "text": "\\(6\\) ore"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "Le portate si sommano: \\(\\dfrac{1}{6}+\\dfrac{1}{12}=\\dfrac{3}{12}=\\dfrac{1}{4}\\) di cisterna all'ora, quindi il tempo vale \\(4\\) ore.",
+   "distractors": {
+    "A": "Si ottiene dimezzando il tempo della pompa più veloce.",
+    "B": "Si ottiene facendo la media dei due tempi.",
+    "C": "Si ottiene sommando i due tempi invece delle due portate.",
+    "E": "Il tempo insieme è minore del tempo della pompa più veloce."
+   },
+   "topic": "problemi con equazioni",
+   "difficulty": "media",
+   "seconds": 100
+  },
+  {
+   "id": "math-c04-22",
+   "prompt": "Due veicoli distanti \\(240\\) km partono uno verso l'altro con velocità di \\(50\\) km/h e \\(70\\) km/h. Dopo quanto tempo si incontrano?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(1{,}5\\) h"
+    },
+    {
+     "id": "B",
+     "text": "\\(4\\) h"
+    },
+    {
+     "id": "C",
+     "text": "\\(2\\) h"
+    },
+    {
+     "id": "D",
+     "text": "\\(3\\) h"
+    },
+    {
+     "id": "E",
+     "text": "\\(2{,}4\\) h"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La velocità di avvicinamento vale \\(50+70=120\\) km/h, quindi il tempo vale \\(\\dfrac{240}{120}=2\\) ore.",
+   "distractors": {
+    "A": "In \\(1{,}5\\) ore i due veicoli coprono insieme \\(180\\) km invece di \\(240\\).",
+    "B": "In \\(4\\) ore coprirebbero \\(480\\) km, il doppio della distanza iniziale.",
+    "D": "In \\(3\\) ore coprirebbero \\(360\\) km invece di \\(240\\).",
+    "E": "Si ottiene dividendo \\(240\\) per \\(100\\) invece che per \\(120\\)."
+   },
+   "topic": "problemi con equazioni",
+   "difficulty": "base",
+   "seconds": 80
+  },
+  {
+   "id": "math-c04-23",
+   "prompt": "Oggi un padre ha un'età tripla di quella del figlio e fra \\(12\\) anni ne avrà il doppio. Quanti anni ha il figlio oggi?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(10\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(12\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(14\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(18\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(36\\)"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "Detta \\(s\\) l'età del figlio, quella del padre vale \\(3s\\). La condizione dà \\(3s+12=2(s+12)\\), cioè \\(3s+12=2s+24\\) e quindi \\(s=12\\); il padre ha \\(36\\) anni.",
+   "distractors": {
+    "A": "Con \\(s=10\\) fra \\(12\\) anni il padre avrebbe \\(42\\) anni e il figlio \\(22\\), e \\(42\\) non è il doppio di \\(22\\).",
+    "C": "Con \\(s=14\\) fra \\(12\\) anni il padre avrebbe \\(54\\) anni e il figlio \\(26\\).",
+    "D": "Con \\(s=18\\) fra \\(12\\) anni il padre avrebbe \\(66\\) anni e il figlio \\(30\\).",
+    "E": "Il valore \\(36\\) è l'età del padre oggi."
+   },
+   "topic": "problemi con equazioni",
+   "difficulty": "media",
+   "seconds": 110
+  },
+  {
+   "id": "math-c04-24",
+   "prompt": "Quante soluzioni reali ha \\(\\left(x^2-3x\\right)^2-2\\left(x^2-3x\\right)-8=0\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "quattro"
+    },
+    {
+     "id": "B",
+     "text": "due"
+    },
+    {
+     "id": "C",
+     "text": "nessuna"
+    },
+    {
+     "id": "D",
+     "text": "tre"
+    },
+    {
+     "id": "E",
+     "text": "una sola"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Posto \\(t=x^2-3x\\) si ottiene \\(t^2-2t-8=0\\), con radici \\(t=4\\) e \\(t=-2\\). La prima dà \\(x^2-3x-4=0\\), cioè \\(x=4\\) e \\(x=-1\\); la seconda dà \\(x^2-3x+2=0\\), cioè \\(x=1\\) e \\(x=2\\). In tutto quattro soluzioni.",
+   "distractors": {
+    "B": "Due soluzioni si avrebbero se una sola delle due equazioni in \\(x\\) avesse discriminante positivo.",
+    "C": "Entrambe le equazioni in \\(x\\) hanno discriminante positivo, quindi le soluzioni reali esistono.",
+    "D": "Tre soluzioni richiederebbero una radice doppia in una delle due equazioni.",
+    "E": "Un'equazione di quarto grado ha al massimo quattro radici, e qui le ha tutte reali."
+   },
+   "topic": "equazioni risolubili per sostituzione",
+   "difficulty": "alta",
+   "seconds": 160
+  },
+  {
+   "id": "math-c04-25",
+   "prompt": "Le radici di \\(x^2-6x+8=0\\) sono:",
+   "options": [
+    {
+     "id": "A",
+     "text": "una positiva e una negativa"
+    },
+    {
+     "id": "B",
+     "text": "entrambe negative"
+    },
+    {
+     "id": "C",
+     "text": "entrambe positive"
+    },
+    {
+     "id": "D",
+     "text": "complesse coniugate"
+    },
+    {
+     "id": "E",
+     "text": "coincidenti"
+    }
+   ],
+   "correctOptionId": "C",
+   "explanation": "La somma vale \\(6\\) e il prodotto \\(8\\), entrambi positivi, con discriminante \\(36-32=4\\) positivo. Due radici con prodotto positivo hanno lo stesso segno, e la somma positiva lo fissa a positivo. Le radici sono \\(2\\) e \\(4\\).",
+   "distractors": {
+    "A": "Radici di segno opposto darebbero un prodotto negativo.",
+    "B": "Due radici negative darebbero una somma negativa.",
+    "D": "Il discriminante è positivo, quindi le radici sono reali.",
+    "E": "Radici coincidenti richiedono discriminante nullo."
+   },
+   "topic": "segno delle radici",
+   "difficulty": "media",
+   "seconds": 95
+  },
+  {
+   "id": "math-c04-26",
+   "prompt": "Se \\(\\alpha\\) e \\(\\beta\\) sono le radici di \\(2x^2-5x+1=0\\), quanto vale \\(\\dfrac{1}{\\alpha}+\\dfrac{1}{\\beta}\\)?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(\\dfrac{1}{5}\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(\\dfrac{5}{2}\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(2\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(5\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(\\dfrac{2}{5}\\)"
+    }
+   ],
+   "correctOptionId": "D",
+   "explanation": "La somma dei reciproci vale \\(\\dfrac{\\alpha+\\beta}{\\alpha\\beta}\\). Con \\(\\alpha+\\beta=\\dfrac{5}{2}\\) e \\(\\alpha\\beta=\\dfrac{1}{2}\\) si ottiene \\(\\dfrac{5/2}{1/2}=5\\).",
+   "distractors": {
+    "A": "Si ottiene invertendo il risultato finale.",
+    "B": "Il valore \\(\\dfrac{5}{2}\\) è la somma delle radici, che va divisa per il loro prodotto.",
+    "C": "Si ottiene scambiando numeratore e denominatore nel rapporto.",
+    "E": "Si ottiene dividendo \\(1\\) per \\(\\dfrac{5}{2}\\) invece di dividere \\(\\dfrac{5}{2}\\) per \\(\\dfrac{1}{2}\\)."
+   },
+   "topic": "relazioni fra radici e coefficienti",
+   "difficulty": "alta",
+   "seconds": 130
+  },
+  {
+   "id": "math-c04-27",
+   "prompt": "L'equazione \\(\\dfrac{x^2-1}{x-1}=2\\) ha come insieme delle soluzioni:",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(\\{1\\}\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(\\varnothing\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(\\{-1\\}\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(\\{1,\\,-1\\}\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(\\{2\\}\\)"
+    }
+   ],
+   "correctOptionId": "B",
+   "explanation": "La condizione di esistenza esclude \\(x=1\\). Semplificando si ottiene \\(x+1=2\\), cioè \\(x=1\\), che la condizione esclude. L'insieme delle soluzioni è dunque vuoto.",
+   "distractors": {
+    "A": "Il valore \\(x=1\\) annulla il denominatore ed è escluso.",
+    "C": "Il valore \\(x=-1\\) sostituito nel primo membro dà \\(0\\) invece di \\(2\\).",
+    "D": "Entrambi i valori vanno scartati, il primo per la condizione di esistenza e il secondo perché falso.",
+    "E": "Il valore \\(x=2\\) dà \\(\\dfrac{3}{1}=3\\) invece di \\(2\\)."
+   },
+   "topic": "equazioni fratte",
+   "difficulty": "alta",
+   "seconds": 120
+  },
+  {
+   "id": "math-c04-28",
+   "prompt": "Per quali valori di \\(k\\) il sistema \\(\\begin{cases}kx+4y=8\\\\ x+ky=2\\end{cases}\\) ammette una sola soluzione?",
+   "options": [
+    {
+     "id": "A",
+     "text": "ogni \\(k\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(k=\\pm 2\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(k\\neq 0\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(k>0\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(k\\neq 2\\) e \\(k\\neq -2\\)"
+    }
+   ],
+   "correctOptionId": "E",
+   "explanation": "Il determinante dei coefficienti vale \\(k\\cdot k-4\\cdot 1=k^2-4\\). La soluzione è unica quando il determinante è diverso da zero, cioè per \\(k\\) diverso da \\(2\\) e da \\(-2\\).",
+   "distractors": {
+    "A": "Per \\(k=2\\) e \\(k=-2\\) il determinante si annulla e la soluzione unica viene meno.",
+    "B": "Questi sono proprio i valori che annullano il determinante.",
+    "C": "Con \\(k=0\\) il determinante vale \\(-4\\), diverso da zero, quindi la soluzione resta unica.",
+    "D": "Anche i valori negativi diversi da \\(-2\\) danno determinante diverso da zero."
+   },
+   "topic": "sistemi lineari parametrici",
+   "difficulty": "media",
+   "seconds": 120
+  },
+  {
+   "id": "math-c04-29",
+   "prompt": "Per quali valori di \\(k\\) l'equazione \\((k-1)x^2+2x+1=0\\) ha due soluzioni reali distinte?",
+   "options": [
+    {
+     "id": "A",
+     "text": "\\(k<2\\) con \\(k\\neq 1\\)"
+    },
+    {
+     "id": "B",
+     "text": "\\(k<2\\)"
+    },
+    {
+     "id": "C",
+     "text": "\\(k>2\\)"
+    },
+    {
+     "id": "D",
+     "text": "\\(k\\neq 1\\)"
+    },
+    {
+     "id": "E",
+     "text": "\\(k=2\\)"
+    }
+   ],
+   "correctOptionId": "A",
+   "explanation": "Con \\(k=1\\) l'equazione diventa di primo grado e ha una sola soluzione. Per \\(k\\) diverso da \\(1\\) il discriminante vale \\(4-4(k-1)=8-4k\\), positivo quando \\(k<2\\). Le due condizioni insieme danno \\(k<2\\) con \\(k\\) diverso da \\(1\\).",
+   "distractors": {
+    "B": "Il valore \\(k=1\\) abbassa il grado dell'equazione e va escluso.",
+    "C": "Per \\(k>2\\) il discriminante è negativo, quindi le radici reali mancano.",
+    "D": "La sola esclusione di \\(k=1\\) lascia dentro i valori maggiori di \\(2\\), che danno discriminante negativo.",
+    "E": "Con \\(k=2\\) il discriminante si annulla e le radici coincidono."
+   },
+   "topic": "equazioni parametriche di secondo grado",
+   "difficulty": "alta",
+   "seconds": 150
+  },
+  {
+   "id": "math-c04-30",
+   "prompt": "Quale fra queste operazioni può introdurre soluzioni estranee in un'equazione?",
+   "options": [
+    {
+     "id": "A",
+     "text": "sommare lo stesso numero ai due membri"
+    },
+    {
+     "id": "B",
+     "text": "moltiplicare i due membri per \\(3\\)"
+    },
+    {
+     "id": "C",
+     "text": "dividere i due membri per \\(2\\)"
+    },
+    {
+     "id": "D",
+     "text": "scambiare fra loro i due membri"
+    },
+    {
+     "id": "E",
+     "text": "elevare al quadrato i due membri"
+    }
+   ],
+   "correctOptionId": "E",
+   "explanation": "L'elevamento al quadrato trasforma l'uguaglianza \\(A=B\\) in \\(A^2=B^2\\), soddisfatta anche quando \\(A=-B\\). Le soluzioni trovate vanno perciò verificate nell'equazione di partenza.",
+   "distractors": {
+    "A": "Sommare lo stesso numero ai due membri è un principio di equivalenza e conserva l'insieme delle soluzioni.",
+    "B": "Moltiplicare per una costante diversa da zero conserva l'insieme delle soluzioni.",
+    "C": "Dividere per una costante diversa da zero conserva l'insieme delle soluzioni.",
+    "D": "Lo scambio dei due membri lascia l'uguaglianza inalterata."
+   },
+   "topic": "principi di equivalenza",
+   "difficulty": "base",
+   "seconds": 70
+  }
+ ]
+}
