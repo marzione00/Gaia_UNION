@@ -83,6 +83,8 @@ test('modelli: la riserva di ogni modello è dichiarata e ampia', () => {
         }
         // A bank must hold enough variants that a simulation of thirty questions never repeats the numbers.
         assert.ok(total >= 30 * 30, `${file}: riserva complessiva di ${total}`);
+        // No template is so sparse that a draw can fail: five hundred consecutive seeds must all succeed.
+        for (const t of bank.templates) for (let s = 1; s <= 500; s++) assert.ok(drawQuestion(t, s * 2654435761 % 1000003), `${t.id} seme ${s}`);
     }
 });
 
@@ -100,6 +102,6 @@ test('modelli: i vincoli tengono i numeri puliti', () => {
 test('modelli: le espressioni usano il motore dei moduli', () => {
     assert.equal(evaluate('2+3*4'), 14);
     assert.equal(evaluate('a*b', { a: 3, b: 4 }), 12);
-    assert.equal(TRIES, 400);
+    assert.equal(TRIES, 4000);
     assert.deepEqual(DIFFICULTIES, ['base', 'media', 'alta']);
 });

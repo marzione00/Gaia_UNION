@@ -13,6 +13,11 @@
    "seconds": 70,
    "vars": [
     {
+     "name": "x0",
+     "from": -12,
+     "to": 12
+    },
+    {
      "name": "m",
      "from": 2,
      "to": 9
@@ -42,39 +47,34 @@
      "name": "q",
      "from": 1,
      "to": 20
-    },
-    {
-     "name": "r",
-     "from": 1,
-     "to": 20
     }
    ],
    "guards": [
     "abs(m-n)",
-    "1-ceil(abs((r-q)/(m-n)-round((r-q)/(m-n)))-0.000001)",
-    "abs(round((r-q)/(m-n)))"
+    "abs(x0)",
+    "abs((m-n)*x0+q)"
    ],
-   "answer": "(r-q)/(m-n)",
-   "check": "m*risposta+q-(n*risposta+r)",
+   "answer": "x0",
+   "check": "m*risposta+q-(n*risposta+(m-n)*x0+q)",
    "format": "\\(x={{valore}}\\)",
-   "prompt": "Qual è la soluzione dell'equazione \\({{m}}x+{{q}}={{n}}x+{{r}}\\)?",
-   "explanation": "Portando le incognite al primo membro e i termini noti al secondo si ottiene \\(({{m}}-({{n}}))x={{r-q}}\\), quindi \\(x={{risposta}}\\).",
+   "prompt": "Qual è la soluzione dell'equazione \\({{m}}x+{{q}}={{n}}x{{sign((m-n)*x0+q)}}\\)?",
+   "explanation": "Portando le incognite al primo membro e i termini noti al secondo si ottiene \\(({{m}}-({{n}}))x={{(m-n)*x0}}\\), quindi \\(x={{risposta}}\\).",
    "distractors": [
     {
-     "value": "(r+q)/(m-n)",
-     "why": "Si ottiene sommando i termini noti invece di sottrarli."
+     "value": "0-x0",
+     "why": "Il segno della soluzione risulta invertito."
     },
     {
-     "value": "(r-q)/(m+n)",
-     "why": "Si ottiene sommando i coefficienti dell'incognita invece di sottrarli."
-    },
-    {
-     "value": "(q-r)/(m-n)",
-     "why": "Il segno del secondo membro risulta invertito."
-    },
-    {
-     "value": "(r-q)/(m-n)+1",
+     "value": "x0+1",
      "why": "Si ottiene sbagliando di una unità la divisione finale."
+    },
+    {
+     "value": "(m-n)*x0",
+     "why": "Si ottiene fermandosi prima di dividere per il coefficiente."
+    },
+    {
+     "value": "x0*2",
+     "why": "Si ottiene raddoppiando il risultato."
     }
    ]
   },
@@ -584,6 +584,587 @@
     {
      "value": "x0*2",
      "why": "Si ottiene dimenticando di dividere per il determinante."
+    }
+   ]
+  },
+  {
+   "id": "mc04-cubica-somma",
+   "topic": "equazioni di grado superiore",
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "p",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "q",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "r",
+     "from": -6,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(p-r)",
+    "abs(q-r)",
+    "abs(p)",
+    "abs(q)",
+    "abs(r)",
+    "abs(p+q+r)",
+    "abs(p*q*r)"
+   ],
+   "answer": "p+q+r",
+   "check": "risposta-(p+q+r)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale la somma delle soluzioni di \\(x^3{{sign(-(p+q+r))}}x^2{{sign(p*q+p*r+q*r)}}x{{sign(-(p*q*r))}}=0\\)?",
+   "explanation": "Il polinomio si fattorizza in \\((x-({{p}}))(x-({{q}}))(x-({{r}}))\\), quindi le radici sono \\({{p}}\\), \\({{q}}\\) e \\({{r}}\\) e la loro somma vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "p*q*r",
+     "why": "È il prodotto delle tre radici invece della somma."
+    },
+    {
+     "value": "p*q+p*r+q*r",
+     "why": "È la somma dei prodotti a due a due."
+    },
+    {
+     "value": "0-(p+q+r)",
+     "why": "Il segno del coefficiente di \\(x^2\\) è stato copiato senza cambiarlo."
+    },
+    {
+     "value": "p+q",
+     "why": "È la somma di due radici soltanto."
+    }
+   ]
+  },
+  {
+   "id": "mc04-sistema-infinite",
+   "topic": "sistemi lineari parametrici",
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "1-ceil(abs(a*(f*b)-b*(f*a))-0.000001)"
+   ],
+   "answer": "b",
+   "check": "a*(f*risposta)-risposta*(f*a)",
+   "format": "\\(k={{valore}}\\)",
+   "prompt": "Per quale valore di \\(k\\) il sistema \\(\\begin{cases}{{a}}x+ky={{c}}\\\\ {{f*a}}x+{{f*b}}y={{f*c}}\\end{cases}\\) ammette infinite soluzioni?",
+   "explanation": "Le infinite soluzioni richiedono equazioni proporzionali. La seconda è la prima moltiplicata per \\({{f}}\\), quindi \\(k\\) deve valere \\({{b}}\\), dato che \\({{f}}\\cdot{{b}}={{f*b}}\\).",
+   "distractors": [
+    {
+     "value": "f*b",
+     "why": "È il coefficiente della seconda equazione, da dividere per il fattore di proporzionalità."
+    },
+    {
+     "value": "a",
+     "why": "È il coefficiente di \\(x\\) nella prima equazione."
+    },
+    {
+     "value": "f*a",
+     "why": "È il coefficiente di \\(x\\) nella seconda equazione."
+    },
+    {
+     "value": "c",
+     "why": "È il termine noto della prima equazione."
+    }
+   ]
+  },
+  {
+   "id": "mc04-sistema-impossibile",
+   "topic": "sistemi lineari parametrici",
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "f",
+     "values": [
+      2,
+      3
+     ]
+    },
+    {
+     "name": "e",
+     "values": [
+      1,
+      2,
+      3,
+      -1,
+      -2,
+      -3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(e)",
+    "1-ceil(abs(a*(f*b)-b*(f*a))-0.000001)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Il sistema \\(\\begin{cases}{{a}}x+{{b}}y={{c}}\\\\ {{f*a}}x+{{f*b}}y={{f*c+e}}\\end{cases}\\) ammette:",
+   "explanation": "I primi membri sono proporzionali con fattore \\({{f}}\\), e i termini noti no, dato che \\({{f}}\\cdot{{c}}={{f*c}}\\) differisce da \\({{f*c+e}}\\). Le due rette sono parallele e distinte.",
+   "choices": [
+    {
+     "text": "nessuna soluzione",
+     "correct": true
+    },
+    {
+     "text": "una sola soluzione",
+     "why": "Il determinante dei coefficienti vale zero, quindi la soluzione unica è esclusa."
+    },
+    {
+     "text": "infinite soluzioni",
+     "why": "Le infinite soluzioni richiederebbero anche i termini noti proporzionali."
+    },
+    {
+     "text": "due soluzioni",
+     "why": "Un sistema lineare di due equazioni ha zero, una oppure infinite soluzioni."
+    },
+    {
+     "text": "una soluzione soltanto con \\(x=0\\)",
+     "why": "Con \\(x=0\\) le due equazioni darebbero per \\(y\\) valori diversi fra loro."
+    }
+   ]
+  },
+  {
+   "id": "mc04-sistema-tre",
+   "topic": "sistemi di tre equazioni",
+   "difficulty": "alta",
+   "seconds": 170,
+   "vars": [
+    {
+     "name": "x0",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "y0",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "z0",
+     "from": -6,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(x0-y0)",
+    "abs(y0-z0)",
+    "abs(x0-z0)",
+    "abs(x0)",
+    "abs(y0)",
+    "abs(z0)",
+    "abs(x0+y0+z0)"
+   ],
+   "answer": "z0",
+   "check": "x0+y0+risposta-(x0+y0+z0)",
+   "format": "\\(z={{valore}}\\)",
+   "prompt": "Nel sistema \\(\\begin{cases}x+y+z={{x0+y0+z0}}\\\\ 2x-y+z={{2*x0-y0+z0}}\\\\ x+2y-z={{x0+2*y0-z0}}\\end{cases}\\) quanto vale \\(z\\)?",
+   "explanation": "Sottraendo la prima dalla seconda si ottiene \\(x-2y={{x0-2*y0}}\\); sommando la prima e la terza si ottiene \\(2x+3y={{2*x0+3*y0}}\\). Da qui \\(x={{x0}}\\) e \\(y={{y0}}\\), quindi \\(z={{z0}}\\).",
+   "distractors": [
+    {
+     "value": "x0",
+     "why": "È il valore della prima incognita."
+    },
+    {
+     "value": "y0",
+     "why": "È il valore della seconda incognita."
+    },
+    {
+     "value": "x0+y0+z0",
+     "why": "È il termine noto della prima equazione, cioè la somma delle tre incognite."
+    },
+    {
+     "value": "0-z0",
+     "why": "Il segno risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mc04-retta-circonferenza",
+   "topic": "sistemi non lineari",
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "R",
+     "from": 3,
+     "to": 10
+    },
+    {
+     "name": "c",
+     "from": -14,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "abs(c)",
+    "max(0,2*R*R-c*c)"
+   ],
+   "answer": "2",
+   "check": "risposta-2",
+   "prompt": "Quante soluzioni reali ha il sistema \\(\\begin{cases}x^2+y^2={{R*R}}\\\\ y=x{{sign(c)}}\\end{cases}\\)?",
+   "explanation": "Sostituendo si ottiene \\(2x^2+{{2*c}}x+{{c*c-R*R}}=0\\), con discriminante \\({{4*c*c-8*(c*c-R*R)}}\\), positivo. La retta taglia la circonferenza in due punti.",
+   "choices": [
+    {
+     "text": "due",
+     "correct": true
+    },
+    {
+     "text": "nessuna",
+     "why": "Il discriminante vale \\({{4*c*c-8*(c*c-R*R)}}\\), positivo, quindi le intersezioni esistono."
+    },
+    {
+     "text": "una sola",
+     "why": "Una sola intersezione richiede una retta tangente, cioè discriminante nullo."
+    },
+    {
+     "text": "tre",
+     "why": "Una retta incontra una circonferenza in al massimo due punti."
+    },
+    {
+     "text": "infinite",
+     "why": "Infinite intersezioni fra una retta e una circonferenza sono impossibili."
+    }
+   ]
+  },
+  {
+   "id": "mc04-simmetrico",
+   "topic": "sistemi simmetrici",
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "u",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "v",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(u-v)",
+    "abs(u)",
+    "abs(v)",
+    "abs(u+v)",
+    "abs(u*v)"
+   ],
+   "answer": "min(u,v)",
+   "check": "risposta*risposta-(u+v)*risposta+u*v",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Due numeri hanno somma \\({{u+v}}\\) e prodotto \\({{u*v}}\\). Quanto vale il minore?",
+   "explanation": "I due numeri sono le radici di \\(t^2{{sign(-(u+v))}}t{{sign(u*v)}}=0\\), cioè \\({{u}}\\) e \\({{v}}\\); il minore vale \\({{min(u,v)}}\\).",
+   "distractors": [
+    {
+     "value": "max(u,v)",
+     "why": "È il numero maggiore invece del minore."
+    },
+    {
+     "value": "u+v",
+     "why": "È la somma dei due numeri."
+    },
+    {
+     "value": "u*v",
+     "why": "È il prodotto dei due numeri."
+    },
+    {
+     "value": "0-min(u,v)",
+     "why": "Il segno risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mc04-miscela",
+   "topic": "problemi con equazioni",
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "m",
+     "values": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600
+     ]
+    },
+    {
+     "name": "c1",
+     "values": [
+      5,
+      10,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "c2",
+     "values": [
+      40,
+      50,
+      60,
+      70,
+      80
+     ]
+    },
+    {
+     "name": "c3",
+     "from": 12,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "max(0,c3-c1)",
+    "max(0,c2-c3)",
+    "1-ceil(abs(m*(c3-c1)/(c2-c3)-round(m*(c3-c1)/(c2-c3)))-0.000001)",
+    "max(0,m*(c3-c1)/(c2-c3))"
+   ],
+   "answer": "m*(c3-c1)/(c2-c3)",
+   "check": "c1*m+c2*risposta-c3*(m+risposta)",
+   "format": "\\({{valore}}\\) g",
+   "prompt": "A \\({{m}}\\) g di soluzione al \\({{c1}}\\%\\) in massa si aggiunge una soluzione al \\({{c2}}\\%\\). Quanti grammi servono perché la miscela risulti al \\({{c3}}\\%\\)?",
+   "explanation": "Il bilancio del soluto dà \\({{c1}}\\cdot{{m}}+{{c2}}x={{c3}}({{m}}+x)\\), cioè \\({{c2-c3}}x={{m*(c3-c1)}}\\) e quindi \\(x={{risposta}}\\) g.",
+   "distractors": [
+    {
+     "value": "m*(c3-c1)/(c2-c1)",
+     "why": "Il denominatore usa la concentrazione iniziale invece di quella finale."
+    },
+    {
+     "value": "m*(c2-c3)/(c3-c1)",
+     "why": "Numeratore e denominatore risultano scambiati."
+    },
+    {
+     "value": "m*(c3-c1)/(c2-c3)+m",
+     "why": "Si ottiene sommando la massa iniziale al risultato."
+    },
+    {
+     "value": "m*(c3-c1)/(c2-c3)*2",
+     "why": "Si ottiene raddoppiando il risultato."
+    }
+   ]
+  },
+  {
+   "id": "mc04-pompe",
+   "topic": "problemi con equazioni",
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Tc",
+     "from": 2,
+     "to": 24
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "1-ceil(abs(Tc*Tc/d-round(Tc*Tc/d))-0.000001)",
+    "abs(d-Tc*Tc/d)",
+    "max(0,Tc*Tc/d-0.5)"
+   ],
+   "answer": "Tc",
+   "check": "risposta*(1/(Tc+d)+1/(Tc+Tc*Tc/d))-1",
+   "format": "\\({{valore}}\\) ore",
+   "prompt": "Una pompa riempie una cisterna in \\({{Tc+d}}\\) ore e una seconda in \\({{Tc+Tc*Tc/d}}\\) ore. Lavorando insieme, in quante ore la riempiono?",
+   "explanation": "Le portate si sommano: \\(\\dfrac{1}{{{Tc+d}}}+\\dfrac{1}{{{Tc+Tc*Tc/d}}}=\\dfrac{1}{{{risposta}}}\\) di cisterna all'ora, quindi il tempo vale \\({{risposta}}\\) ore.",
+   "distractors": [
+    {
+     "value": "(Tc+d)+(Tc+Tc*Tc/d)",
+     "why": "Si ottiene sommando i tempi invece delle portate."
+    },
+    {
+     "value": "min(Tc+d,Tc+Tc*Tc/d)",
+     "why": "È il tempo della pompa più veloce da sola."
+    },
+    {
+     "value": "max(Tc+d,Tc+Tc*Tc/d)",
+     "why": "È il tempo della pompa più lenta da sola."
+    },
+    {
+     "value": "Tc*2",
+     "why": "Si ottiene raddoppiando il tempo corretto."
+    }
+   ]
+  },
+  {
+   "id": "mc04-incontro",
+   "topic": "problemi con equazioni",
+   "difficulty": "base",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "v1",
+     "values": [
+      30,
+      40,
+      45,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+     ]
+    },
+    {
+     "name": "v2",
+     "values": [
+      30,
+      40,
+      45,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+     ]
+    },
+    {
+     "name": "h",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(v1-v2)"
+   ],
+   "answer": "h*(v1+v2)",
+   "check": "risposta-h*(v1+v2)",
+   "format": "\\({{valore}}\\) km",
+   "prompt": "Due veicoli partono uno verso l'altro a \\({{v1}}\\) km/h e \\({{v2}}\\) km/h e si incontrano dopo \\({{h}}\\) ore. Quanti chilometri li separavano?",
+   "explanation": "La velocità di avvicinamento vale \\({{v1}}+{{v2}}={{v1+v2}}\\) km/h, quindi la distanza vale \\({{v1+v2}}\\cdot{{h}}={{risposta}}\\) km.",
+   "distractors": [
+    {
+     "value": "h*v1",
+     "why": "Conta il percorso del solo primo veicolo."
+    },
+    {
+     "value": "h*v2",
+     "why": "Conta il percorso del solo secondo veicolo."
+    },
+    {
+     "value": "h*abs(v1-v2)",
+     "why": "Usa la differenza delle velocità, che vale per un inseguimento."
+    },
+    {
+     "value": "h*(v1+v2)*2",
+     "why": "Raddoppia la distanza corretta."
+    }
+   ]
+  },
+  {
+   "id": "mc04-eta",
+   "topic": "problemi con equazioni",
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "qq",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(m-qq)",
+    "max(0,m-qq)",
+    "1-ceil(abs(n*(qq-1)/(m-qq)-round(n*(qq-1)/(m-qq)))-0.000001)",
+    "max(0,n*(qq-1)/(m-qq)-5)"
+   ],
+   "answer": "n*(qq-1)/(m-qq)",
+   "check": "m*risposta+n-qq*(risposta+n)",
+   "format": "\\({{valore}}\\) anni",
+   "prompt": "Oggi un padre ha un'età \\({{m}}\\) volte quella del figlio e fra \\({{n}}\\) anni ne avrà \\({{qq}}\\) volte. Quanti anni ha il figlio oggi?",
+   "explanation": "Detta \\(s\\) l'età del figlio, quella del padre vale \\({{m}}s\\). La condizione dà \\({{m}}s+{{n}}={{qq}}(s+{{n}})\\), cioè \\({{m-qq}}s={{n*(qq-1)}}\\) e quindi \\(s={{risposta}}\\) anni; il padre ne ha \\({{m*(n*(qq-1)/(m-qq))}}\\).",
+   "distractors": [
+    {
+     "value": "m*(n*(qq-1)/(m-qq))",
+     "why": "È l'età del padre oggi invece di quella del figlio."
+    },
+    {
+     "value": "n*(qq-1)/(m-qq)+n",
+     "why": "È l'età che il figlio avrà fra \\({{n}}\\) anni."
+    },
+    {
+     "value": "qq*(n*(qq-1)/(m-qq)+n)",
+     "why": "È l'età che il padre avrà fra \\({{n}}\\) anni."
+    },
+    {
+     "value": "m*(n*(qq-1)/(m-qq))-n*(qq-1)/(m-qq)",
+     "why": "È la differenza fra le due età."
     }
    ]
   }

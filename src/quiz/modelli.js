@@ -14,7 +14,7 @@ import { evaluate } from '../moduli/moduli.js';
 export const OPTIONS = ['A', 'B', 'C', 'D', 'E'];
 export const DIFFICULTIES = ['base', 'media', 'alta'];
 /** How many draws a template may try before it is declared too tight. */
-export const TRIES = 400;
+export const TRIES = 4000;
 /** How close two values may be and still count as the same option. */
 const SAME = 1e-9;
 
