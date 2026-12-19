@@ -1,21 +1,25 @@
-# Collaudo GAIA 1.116.0
+# Collaudo GAIA 1.117.0
 
-Eseguito il 19 dicembre 2026 sul ramo `feat/1.116.0-biologia-4`, costruito sopra il ramo della 1.115.0 (pull request #124), con Node.js 22.
+Eseguito il 19 dicembre 2026 sul ramo `feat/1.117.0-biologia-5`, costruito sopra il ramo della 1.116.0 (pull request #125), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 887 / 887 |
-| Moduli: tipi e famiglie, soglie dei centodiciotto pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 14 / 14 |
+| Moduli: tipi e famiglie, soglie dei centoventicinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 14 / 14 |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Moduli in Chromium | biblioteca dei moduli e apertura di moduli di «Europa e gli oceani sotto il ghiaccio» (pianeta 102) e «Biosfera, albedo e Daisyworld» (pianeta 99) a 1280 × 800, di «Cercare la vita su Marte» (pianeta 101) e «La zona abitabile» (pianeta 96) a 390 × 844: nessun segnaposto non risolto, formule rese, nessun errore in console | 4 casi |
+| Moduli in Chromium | biblioteca dei moduli e apertura di moduli di «Tecnofirme, SETI ed equazione di Drake» (pianeta 109) e «Scoprire gli esopianeti» (pianeta 105) a 1280 × 800, di «Panspermia e protezione planetaria» (pianeta 108) e «Encelado e i suoi pennacchi» (pianeta 103) a 390 × 844: nessun segnaposto irrisolto, formule rese, nessun errore in console | 4 casi |
+
+La biblioteca dei moduli annuncia 2 365 moduli su 125 pianeti.
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`.
 
-La versione prosegue il programma dei moduli di biologia con il quarto lotto, dalla zona abitabile agli oceani sotto il ghiaccio di Europa; è descritta nella sezione «Moduli di biologia, quarto lotto» di `GRAPHICS.md`.
+La versione chiude il programma dei moduli di biologia con il quinto lotto, dai pennacchi di Encelado alle tecnofirme e all'equazione di Drake; è descritta nella sezione «Moduli di biologia, quinto lotto» di `GRAPHICS.md`.
+
+Collaudo precedente, 1.116.0 (19 dicembre 2026, ramo `feat/1.116.0-biologia-4`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; quarto lotto dei moduli di biologia.
 
 Collaudo precedente, 1.115.0 (19 dicembre 2026, ramo `feat/1.115.0-biologia-3`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; terzo lotto dei moduli di biologia.
 

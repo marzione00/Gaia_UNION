@@ -1,5 +1,5 @@
 {
-  "version": "1.116.0",
+  "version": "1.117.0",
   "passed": 350,
   "checks": [
     {
@@ -1691,7 +1691,7 @@
     {
       "path": "src/navigation/visita.js",
       "status": 200,
-      "bytes": 3221,
+      "bytes": 3225,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1811,13 +1811,13 @@
     {
       "path": "content/moduli/index.json",
       "status": 200,
-      "bytes": 2059953,
+      "bytes": 2177886,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/moduli/ricerca.json",
       "status": 200,
-      "bytes": 507236,
+      "bytes": 517022,
       "type": "application/json; charset=utf-8"
     },
     {
