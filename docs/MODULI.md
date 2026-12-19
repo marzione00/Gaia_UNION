@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 124 pianeti hanno i loro moduli: 2345 moduli di 24 tipi, 2.819.719 parole, di cui 421.508 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 125 pianeti hanno i loro moduli: 2365 moduli di 24 tipi, 2.849.735 parole, di cui 426.892 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -40,6 +40,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 107. Atmosfere degli esopianeti e JWST | 20 | 18 | 6 | 27.378 | 18% | 70 | 1120 |
 | 108. Biofirme e falsi positivi | 20 | 18 | 6 | 26.490 | 18% | 70 | 1120 |
 | 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.159 | 18% | 70 | 1110 |
+| 110. Tecnofirme, SETI ed equazione di Drake | 20 | 18 | 6 | 30.016 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -1114,6 +1115,35 @@ Concetti: panspermia; litopanspermia; espulsione; pressione d'urto; traversata; 
 | 18 | Che cosa la panspermia non stabilisce | Modello e limiti | Approfondisci | 50 | 1542 | 207 | Cippus Silgi |
 | 19 | Sintesi del ciclo | Sintesi | Approfondisci | 50 | 1503 | 214 | Pharus Riar |
 | 20 | Problemi sulla panspermia | Banca di problemi | Applica | 70 | 1053 | 866 | Naufragium Verel |
+
+## 110. Tecnofirme, SETI ed equazione di Drake
+
+*Un pianeta senza atmosfera e lontano dalla stella, dove il silenzio radio e il freddo rendono possibile una ricerca che altrove sarebbe impossibile* Pianeta B-35, area «Cercare la vita nella galassia». Voci: Liesbeth Vermeer, radioastronoma; Tomás Arriaga, ingegnere dei ricevitori; Nadia Barsukova, analisi dei segnali; Esther Kibaki, docente del programma.
+
+Concetti: tecnofirma; biofirma; SETI; equazione di Drake; paradosso di Fermi; segnale a banda stretta; banda dell'acqua; temperatura di sistema; equazione del radiometro; rapporto segnale rumore; potenza isotropa equivalente; interferenza di origine umana; falso positivo; verifica indipendente; calore di scarto; eccesso infrarosso; megastruttura; inquinante atmosferico artificiale; illuminazione artificiale; anomalia di transito; soluzione del paradosso; grande filtro; durata di una civiltà.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Che cosa cercheremmo | Capitolo di campo | Base | 70 | 2197 | 239 | Vicus Paver |
+| 02 | La ricerca di segnali radio | Capitolo di campo | Applica | 70 | 1885 | 218 | base delle stazioni |
+| 03 | L'equazione di Drake e il paradosso di Fermi | Capitolo di campo | Approfondisci | 75 | 2361 | 232 | base delle stazioni |
+| 04 | Il telescopio e la schiera di dipoli | Biografia di uno strumento | Applica | 55 | 1358 | 228 | Observatorium Loel |
+| 05 | Il catalogo delle candidate | Lettura di dati | Applica | 55 | 1704 | 202 | Terebra Mipe |
+| 06 | L'ago nel pagliaio a nove dimensioni | Analogia guidata | Base | 50 | 1237 | 235 | Bolis Eldu |
+| 07 | Cinque errori su SETI | Errore del colono | Base | 50 | 1599 | 211 | Excubitorium Vaar |
+| 08 | Mandare segnali o soltanto ascoltare | Dialogo | Approfondisci | 55 | 1250 | 246 | Domus vitreae Mori |
+| 09 | L'equazione del radiometro | Dimostrazione | Approfondisci | 55 | 1282 | 240 | Arcus Alza |
+| 10 | Il segnale Wow! e i falsi positivi | Caso della colonia | Base | 50 | 1232 | 218 | Crater Lerbe |
+| 11 | Quanto lontano ci sentirebbero | Stima di Fermi | Applica | 55 | 1163 | 239 | Spelunca Tersil |
+| 12 | Misurare il rumore di fondo | Esperimento sul campo | Base | 55 | 1437 | 216 | Castrum primae expeditionis |
+| 13 | Le tecnofirme atmosferiche | Storia di una scoperta | Approfondisci | 55 | 1666 | 246 | Crystalli Tonsa |
+| 14 | La fine del volume | Ponte fra discipline | Approfondisci | 50 | 1102 | 242 | Vena Dape |
+| 15 | Da Ozma a Breakthrough Listen | Cronaca della colonia | Base | 50 | 1514 | 211 | Pharus Tonal |
+| 16 | Glossario delle tecnofirme | Glossario ragionato | Base | 45 | 1521 | 213 | Cippus Osqua |
+| 17 | La relazione su una candidata | Relazione di campo | Applica | 55 | 1453 | 210 | Statio tempestatum Marten |
+| 18 | Che cosa la ricerca non stabilisce | Modello e limiti | Approfondisci | 50 | 1046 | 217 | Saxum Gisa |
+| 19 | Sintesi del ciclo | Sintesi | Approfondisci | 50 | 1234 | 241 | Pharus Seri |
+| 20 | Problemi sulle tecnofirme | Banca di problemi | Applica | 70 | 1775 | 1080 | Naufragium Momo |
 
 ## 51. Materia, proprietà e densità
 

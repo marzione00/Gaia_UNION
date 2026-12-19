@@ -23692,6 +23692,692 @@
     }
    ]
   },
+  "biology-35": {
+   "indice": 109,
+   "titolo": "Tecnofirme, SETI ed equazione di Drake",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-35",
+   "colonia": "Vicus Paver",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta senza atmosfera e lontano dalla stella, dove il silenzio radio e il freddo rendono possibile una ricerca che altrove sarebbe impossibile",
+    "filo": [
+     "B-35 è un mondo privo di atmosfera, a 0,1164 unità astronomiche dalla sua stella, con una temperatura di equilibrio di 185,5 kelvin e un giorno di 30,7 ore. La sua posizione lo colloca ben oltre il bordo esterno della zona abitabile del sistema, che arriva a 0,0752 unità astronomiche, quindi nessuna domanda sulla vita locale si pone qui.",
+     "La colonia Vicus Paver esiste per una ragione che dipende proprio da queste caratteristiche. L'assenza di atmosfera elimina lo schermo di plasma che sulla Terra impedisce di osservare sotto i nove megahertz, la lontananza dalla stella riduce il rumore della sua emissione radio, la rotazione lenta allunga il tempo in cui una sorgente resta puntabile, e la temperatura superficiale di meno ottantasette gradi riduce il rumore dei ricevitori senza bisogno di raffreddamento spinto. Il pianeta costituisce quindi un osservatorio invece di un insediamento, e la sua popolazione lavora a una sola questione.",
+     "Quattro fronti occupano il programma. Il primo riguarda le tecnofirme, cioè quali segni l'attività tecnica di una civiltà lascerebbe in forma rilevabile a distanza. Il secondo riguarda la ricerca di segnali radio, con gli strumenti e i metodi che permettono di distinguere un emettitore artificiale dal fondo naturale. Il terzo riguarda l'equazione di Drake, strumento per scomporre la domanda sul numero di civiltà rilevabili nei fattori che la compongono. Il quarto riguarda il paradosso di Fermi, cioè la tensione fra le stime ottimistiche e l'assenza di osservazioni.",
+     "Il ciclo chiude il volume. I cicli precedenti hanno percorso la questione della vita dalla chimica prebiotica fino alle biofirme e alla panspermia, e questo aggiunge l'ultimo anello, cioè i segni dell'attività tecnica. La chiusura ha un carattere particolare, perché a differenza degli altri temi questo non dispone di un solo caso confermato. Tutto quanto il ciclo espone riguarda metodi di ricerca e stime di plausibilità, e il suo risultato più solido consiste nei limiti superiori che decenni di ricerche hanno stabilito."
+    ]
+   },
+   "parole": 30016,
+   "autovalutazione": 5384,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-35/01-che-cosa-cercheremmo.md",
+     "titolo": "Che cosa cercheremmo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 70,
+     "parole": 2197,
+     "autovalutazione": 239,
+     "esercizi": 3,
+     "sezioni": [
+      "famiglie",
+      "radio",
+      "termiche",
+      "atmosferiche",
+      "transito",
+      "cerca",
+      "perche",
+      "eccesso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Vicus Paver"
+     },
+     "concetti": [
+      "tecnofirma",
+      "biofirma",
+      "calore di scarto",
+      "eccesso infrarosso",
+      "megastruttura",
+      "inquinante atmosferico artificiale",
+      "illuminazione artificiale",
+      "anomalia di transito"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-35/02-ricerca-segnali-radio.md",
+     "titolo": "La ricerca di segnali radio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1885,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "acqua",
+      "radiometro",
+      "distanza",
+      "interferenze",
+      "dati",
+      "verifica",
+      "guadagno",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "SETI",
+      "segnale a banda stretta",
+      "banda dell'acqua",
+      "temperatura di sistema",
+      "equazione del radiometro",
+      "rapporto segnale rumore",
+      "interferenza di origine umana",
+      "potenza isotropa equivalente"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-35/03-drake-e-fermi.md",
+     "titolo": "L'equazione di Drake e il paradosso di Fermi",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 75,
+     "parole": 2361,
+     "autovalutazione": 232,
+     "esercizi": 3,
+     "sezioni": [
+      "fa",
+      "sappiamo",
+      "durata",
+      "fermi",
+      "soluzioni",
+      "assenza",
+      "critiche",
+      "esaminate",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "equazione di Drake",
+      "paradosso di Fermi",
+      "durata di una civiltà",
+      "grande filtro",
+      "soluzione del paradosso",
+      "SETI"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-35/04-strumento-telescopio.md",
+     "titolo": "Il telescopio e la schiera di dipoli",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1358,
+     "autovalutazione": 228,
+     "esercizi": 3,
+     "sezioni": [
+      "parabola",
+      "tsys",
+      "dipoli",
+      "insieme",
+      "catena",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Observatorium Loel"
+     },
+     "concetti": [
+      "temperatura di sistema",
+      "equazione del radiometro",
+      "segnale a banda stretta",
+      "interferenza di origine umana"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-35/05-dati-candidate.md",
+     "titolo": "Il catalogo delle candidate",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1704,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "quarta",
+      "distribuzione",
+      "mairicomparsi",
+      "stelle",
+      "catalogo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 33,
+      "name": "Terebra Mipe"
+     },
+     "concetti": [
+      "falso positivo",
+      "interferenza di origine umana",
+      "verifica indipendente",
+      "rapporto segnale rumore"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-35/06-analogia-pagliaio.md",
+     "titolo": "L'ago nel pagliaio a nove dimensioni",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1237,
+     "autovalutazione": 235,
+     "esercizi": 3,
+     "sezioni": [
+      "dimensioni",
+      "regge",
+      "rompe",
+      "esplorato",
+      "contare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Bolis Eldu"
+     },
+     "concetti": [
+      "SETI",
+      "segnale a banda stretta",
+      "rapporto segnale rumore",
+      "potenza isotropa equivalente"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-35/07-errori-seti.md",
+     "titolo": "Cinque errori su SETI",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1599,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "assenza",
+      "intenzione",
+      "ultimi",
+      "correzione",
+      "sesto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Excubitorium Vaar"
+     },
+     "concetti": [
+      "SETI",
+      "paradosso di Fermi",
+      "soluzione del paradosso",
+      "falso positivo",
+      "durata di una civiltà"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-35/08-dialogo-trasmettere.md",
+     "titolo": "Mandare segnali o soltanto ascoltare",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1250,
+     "autovalutazione": 246,
+     "esercizi": 3,
+     "sezioni": [
+      "proposta",
+      "favore",
+      "contrari",
+      "posizioni",
+      "rischio",
+      "decisione",
+      "efficace",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Mori"
+     },
+     "concetti": [
+      "SETI",
+      "potenza isotropa equivalente",
+      "durata di una civiltà",
+      "soluzione del paradosso"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-35/09-dimostrazione-radiometro.md",
+     "titolo": "L'equazione del radiometro",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1282,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "potenza",
+      "fluttuazione",
+      "combinazione",
+      "implica",
+      "verifica",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arcus Alza"
+     },
+     "concetti": [
+      "equazione del radiometro",
+      "temperatura di sistema",
+      "rapporto segnale rumore",
+      "segnale a banda stretta"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-35/10-caso-wow.md",
+     "titolo": "Il segnale Wow! e i falsi positivi",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1232,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "fatti",
+      "notevole",
+      "scoperta",
+      "spiegazioni",
+      "insegna",
+      "altri",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crater Lerbe"
+     },
+     "concetti": [
+      "falso positivo",
+      "verifica indipendente",
+      "rapporto segnale rumore",
+      "segnale a banda stretta"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-35/11-stima-quanto-lontano.md",
+     "titolo": "Quanto lontano ci sentirebbero",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1163,
+     "autovalutazione": 239,
+     "esercizi": 3,
+     "sezioni": [
+      "rovesciata",
+      "conto",
+      "bolla",
+      "implica",
+      "altre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Spelunca Tersil"
+     },
+     "concetti": [
+      "potenza isotropa equivalente",
+      "equazione del radiometro",
+      "tecnofirma",
+      "durata di una civiltà"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-35/12-esperimento-rumore.md",
+     "titolo": "Misurare il rumore di fondo",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1437,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "calibrazione",
+      "misure",
+      "collegamento",
+      "frequenza",
+      "nonmisura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "temperatura di sistema",
+      "rapporto segnale rumore",
+      "interferenza di origine umana"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-35/13-scoperta-tecnofirme-atmosferiche.md",
+     "titolo": "Le tecnofirme atmosferiche",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1666,
+     "autovalutazione": 246,
+     "esercizi": 3,
+     "sezioni": [
+      "idea",
+      "fluorurati",
+      "studio",
+      "locale",
+      "confronto",
+      "servirebbe",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crystalli Tonsa"
+     },
+     "concetti": [
+      "inquinante atmosferico artificiale",
+      "tecnofirma",
+      "biofirma",
+      "verifica indipendente"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-35/14-ponte-fine-volume.md",
+     "titolo": "La fine del volume",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1102,
+     "autovalutazione": 242,
+     "esercizi": 3,
+     "sezioni": [
+      "percorso",
+      "struttura",
+      "cambierebbero",
+      "aperto",
+      "costruito",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 20,
+      "name": "Vena Dape"
+     },
+     "concetti": [
+      "biofirma",
+      "tecnofirma",
+      "equazione di Drake",
+      "SETI",
+      "paradosso di Fermi"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-35/15-cronaca-ozma-breakthrough.md",
+     "titolo": "Da Ozma a Breakthrough Listen",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1514,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "inizi",
+      "sistematiche",
+      "recente",
+      "locale",
+      "bilancio",
+      "strumenti",
+      "ottiche",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Pharus Tonal"
+     },
+     "concetti": [
+      "SETI",
+      "banda dell'acqua",
+      "equazione di Drake",
+      "falso positivo",
+      "tecnofirma"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-35/16-glossario-tecnofirme.md",
+     "titolo": "Glossario delle tecnofirme",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1521,
+     "autovalutazione": 213,
+     "esercizi": 3,
+     "sezioni": [
+      "ricerca",
+      "strumenti",
+      "tecnofirme",
+      "paradosso",
+      "coppie",
+      "unita",
+      "sigle",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Cippus Osqua"
+     },
+     "concetti": [
+      "tecnofirma",
+      "biofirma",
+      "SETI",
+      "equazione di Drake",
+      "paradosso di Fermi",
+      "banda dell'acqua",
+      "potenza isotropa equivalente",
+      "grande filtro"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-35/17-relazione-candidata.md",
+     "titolo": "La relazione su una candidata",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1453,
+     "autovalutazione": 210,
+     "esercizi": 3,
+     "sezioni": [
+      "struttura",
+      "esempio",
+      "verifiche",
+      "conclusione",
+      "aperto",
+      "attribuzioni",
+      "annuncio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Statio tempestatum Marten"
+     },
+     "concetti": [
+      "falso positivo",
+      "verifica indipendente",
+      "rapporto segnale rumore",
+      "interferenza di origine umana"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-35/18-limiti-ricerca.md",
+     "titolo": "Che cosa la ricerca non stabilisce",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1046,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "seguono",
+      "distinguerle",
+      "limiti",
+      "confronto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Gisa"
+     },
+     "concetti": [
+      "SETI",
+      "paradosso di Fermi",
+      "durata di una civiltà",
+      "soluzione del paradosso",
+      "tecnofirma"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-35/19-sintesi-ciclo.md",
+     "titolo": "Sintesi del ciclo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1234,
+     "autovalutazione": 241,
+     "esercizi": 3,
+     "sezioni": [
+      "idee",
+      "numeri",
+      "cautele",
+      "filo",
+      "volume",
+      "lascia",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Pharus Seri"
+     },
+     "concetti": [
+      "tecnofirma",
+      "SETI",
+      "equazione di Drake",
+      "paradosso di Fermi",
+      "equazione del radiometro",
+      "potenza isotropa equivalente",
+      "durata di una civiltà"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-35/20-problemi-tecnofirme.md",
+     "titolo": "Problemi sulle tecnofirme",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1775,
+     "autovalutazione": 1080,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "costanti",
+      "uso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Naufragium Momo"
+     },
+     "concetti": [
+      "equazione del radiometro",
+      "potenza isotropa equivalente",
+      "equazione di Drake",
+      "paradosso di Fermi",
+      "temperatura di sistema",
+      "rapporto segnale rumore",
+      "durata di una civiltà"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",
