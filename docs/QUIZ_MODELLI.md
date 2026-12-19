@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 421 su 23 unità delle 125 con moduli, per una riserva di 14.854.103 quesiti concreti. I concetti coperti sono 435 dei 435 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 439 su 24 unità delle 125 con moduli, per una riserva di 14.873.643 quesiti concreti. I concetti coperti sono 453 dei 453 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -31,6 +31,7 @@ Finora i modelli sono 421 su 23 unità delle 125 con moduli, per una riserva di 
 | math-p08 | 18 | 1594 | 18 | 18 | nessuno |
 | math-p09 | 18 | 19.006 | 18 | 18 | nessuno |
 | math-p10 | 18 | 7569 | 18 | 18 | nessuno |
+| math-p11 | 18 | 19.540 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -613,3 +614,28 @@ Difficoltà: 0 base, 7 media, 11 alta.
 | `mp10-indifferenza` | indifferenza sul supporto e dominanza | alta | 115 | 342 | indifferenza sul supporto e dominanza; strategia mista e garanzia |
 
 Difficoltà: 1 base, 6 media, 11 alta.
+
+## math-p11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp11-dimensioni` | dimensioni e omogeneità delle leggi | media | 100 | 342 | dimensioni e omogeneità delle leggi; gruppi adimensionali e teorema di Buckingham |
+| `mp11-buckingham` | gruppi adimensionali e teorema di Buckingham | alta | 115 | 26 | gruppi adimensionali e teorema di Buckingham; similitudine e numero di Reynolds |
+| `mp11-reynolds` | similitudine e numero di Reynolds | alta | 115 | 37 | similitudine e numero di Reynolds; gruppi adimensionali e teorema di Buckingham |
+| `mp11-cinetica` | cinetica del primo ordine e tempo di dimezzamento | media | 105 | 64 | cinetica del primo ordine e tempo di dimezzamento; ordini di reazione e reazioni reversibili |
+| `mp11-ordini` | ordini di reazione e reazioni reversibili | media | 110 | 190 | ordini di reazione e reazioni reversibili; costante di equilibrio e composizione |
+| `mp11-beer` | legge di Beer e Lambert e assorbanza | media | 105 | 34 | legge di Beer e Lambert e assorbanza; retta di calibrazione e incertezza |
+| `mp11-calibrazione` | retta di calibrazione e incertezza | alta | 115 | 2483 | retta di calibrazione e incertezza; legge di Beer e Lambert e assorbanza |
+| `mp11-microstati` | microstati, molteplicità ed entropia | media | 110 | 26 | microstati, molteplicità ed entropia; distribuzione canonica e funzione di partizione |
+| `mp11-canonica` | distribuzione canonica e funzione di partizione | alta | 115 | 342 | distribuzione canonica e funzione di partizione; energia libera e principio di minimo |
+| `mp11-energia-libera` | energia libera e principio di minimo | media | 110 | 15.518 | energia libera e principio di minimo; energia libera di Gibbs e quoziente di reazione |
+| `mp11-gibbs` | energia libera di Gibbs e quoziente di reazione | alta | 115 | 65 | energia libera di Gibbs e quoziente di reazione; costante di equilibrio e composizione |
+| `mp11-equilibrio` | costante di equilibrio e composizione | alta | 115 | 58 | costante di equilibrio e composizione; energia libera di Gibbs e quoziente di reazione |
+| `mp11-ph` | pH ed equilibrio di un acido debole | media | 110 | 127 | pH ed equilibrio di un acido debole; soluzioni tampone e relazione di Henderson e Hasselbalch |
+| `mp11-tampone` | soluzioni tampone e relazione di Henderson e Hasselbalch | alta | 115 | 29 | soluzioni tampone e relazione di Henderson e Hasselbalch; pH ed equilibrio di un acido debole |
+| `mp11-nernst` | equazione di Nernst | alta | 115 | 96 | equazione di Nernst; energia libera di Gibbs e quoziente di reazione |
+| `mp11-aree` | momento angolare e legge delle aree | alta | 115 | 27 | momento angolare e legge delle aree; orbite coniche ed eccentricità |
+| `mp11-eccentricita` | orbite coniche ed eccentricità | alta | 115 | 37 | orbite coniche ed eccentricità; energia orbitale, vis viva e legge dei periodi |
+| `mp11-periodi` | energia orbitale, vis viva e legge dei periodi | alta | 120 | 39 | energia orbitale, vis viva e legge dei periodi; momento angolare e legge delle aree |
+
+Difficoltà: 0 base, 7 media, 11 alta.
