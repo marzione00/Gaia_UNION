@@ -19003,6 +19003,710 @@
     }
    ]
   },
+  "biology-28": {
+   "indice": 102,
+   "titolo": "Europa e gli oceani sotto il ghiaccio",
+   "area": "Mondi del sistema solare",
+   "pianeta": "B-28",
+   "colonia": "Vicus Verli",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta ghiacciato con atmosfera sottile di anidride carbonica, coperto da calotte spesse chilometri sotto cui si raccoglie acqua salata, dove la colonia misura ciò che su Europa si può soltanto dedurre",
+    "filo": [
+     "B-28 ha raggio 7136 chilometri e massa 1,4049 volte quella terrestre, da cui una gravità di 10,98 metri al secondo quadrato, pari a 1,120 volte quella terrestre. Orbita a 1,2431 unità astronomiche da G8V, una stella gialla con temperatura efficace di 5480 kelvin e luminosità 0,6761 volte quella solare. L'anno dura 522,2 giorni terrestri, il giorno 19,41 ore e l'asse è inclinato di −24,8 gradi.",
+     "Il pianeta riceve il 43,7 per cento del flusso terrestre e si trova dentro la zona abitabile conservativa di G8V, che va da 0,7815 a 1,3781 unità astronomiche. L'atmosfera pesa 0,4715 bar, contiene il 91,52 per cento di anidride carbonica e trattiene 54,7 kelvin, quindi la temperatura media vale −40,26 gradi contro i 178,20 kelvin di equilibrio radiativo. L'albedo vale il 61,58 per cento, perché la superficie è coperta di ghiaccio.",
+     "Il ghiaccio è la ragione della colonia. B-28 porta calotte spesse chilometri, con seracchi, campi di penitenti e barcane di ghiaccio sospinte dal vento, e sotto le calotte più spesse l'acqua resta liquida per il calore che sale dall'interno. Misurare lo spessore del ghiaccio, il flusso di calore che lo attraversa e la chimica dell'acqua sottostante è possibile qui con una trivella, mentre su Europa le stesse grandezze si deducono da gravità, campo magnetico e forma dei crateri.",
+     "Il programma che vi lavora ha davanti tre questioni. La prima è il bilancio termico di una crosta di ghiaccio: quanto calore la attraversa, quanto spessa risulta all'equilibrio e come cambia quando il flusso dal basso varia. La seconda è la chimica dell'acqua intrappolata: salinità, ossidanti prodotti dalla radiazione in superficie e sostanze ridotte provenienti dal contatto con la roccia. La terza è il confronto con i mondi oceanici del sistema solare, dove gli stessi conti si fanno su dati indiretti.",
+     "Il confronto locale ha un limite dichiarato. Qui la gravità vale 10,98 metri al secondo quadrato contro gli 1,315 di Europa, quindi a parità di profondità la pressione è più di otto volte maggiore, e i laghi subglaciali locali sono lenti d'acqua invece di oceani globali. Il programma usa le misure locali per tarare i modelli, dichiarando ogni volta quali grandezze siano trasferibili.",
+     "Åshild Bergflaug ha aperto il registro del ghiaccio, il quaderno in cui si annotano spessori, temperature e salinità, con una nota che il programma ripete: lo spessore della crosta non è una proprietà del pianeta, è il risultato di un bilancio fra il calore che arriva dal basso e quello che se ne va verso l'alto."
+    ]
+   },
+   "parole": 26836,
+   "autovalutazione": 4817,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-28/01-mondi-oceanici.md",
+     "titolo": "I mondi oceanici",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 90,
+     "parole": 1689,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "galileiani",
+      "europa",
+      "definizione",
+      "confronto",
+      "locali",
+      "acqua",
+      "nascosta",
+      "calotte",
+      "forme",
+      "decide",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Vicus Verli"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "satelliti galileiani",
+      "crosta di ghiaccio",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-28/02-prove-oceano.md",
+     "titolo": "Le tre prove dell'oceano",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1760,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "geologia",
+      "inerzia",
+      "indotto",
+      "insieme",
+      "locali",
+      "misura",
+      "nondice",
+      "crateri",
+      "spessori",
+      "orbita",
+      "degenerazioni",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "momento d'inerzia normalizzato",
+      "campo magnetico indotto",
+      "conducibilità elettrica dell'acqua salata",
+      "crosta di ghiaccio"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-28/03-maree-e-crosta.md",
+     "titolo": "Maree, crosta e flusso di calore",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1802,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "perche",
+      "risonanza",
+      "potenza",
+      "spessore",
+      "conduzione",
+      "convezione",
+      "laghi",
+      "decide",
+      "circolarizzazione",
+      "radioattivo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "riscaldamento mareale",
+      "risonanza orbitale",
+      "eccentricità orbitale",
+      "conduzione del calore",
+      "convezione nel ghiaccio",
+      "flusso di calore",
+      "crosta di ghiaccio"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-28/04-esperimento-galleggiamento.md",
+     "titolo": "Ghiaccio, sale e galleggiamento",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1145,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "previsioni",
+      "congelamento",
+      "croste",
+      "misure",
+      "migliorare",
+      "variante",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Domus vitreae Mosol"
+     },
+     "concetti": [
+      "densità del ghiaccio",
+      "salamoia",
+      "crosta di ghiaccio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-28/05-dati-spessori.md",
+     "titolo": "Le serie di spessori e flussi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1267,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "serie",
+      "perforazioni",
+      "profili",
+      "salinita",
+      "taratura",
+      "anomalie",
+      "margini",
+      "stagionale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Statio tempestatum Loli"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "flusso di calore",
+      "conduzione del calore",
+      "salamoia"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-28/06-analogia-gomma.md",
+     "titolo": "La pallina schiacciata",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1213,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "analogia",
+      "aiuta",
+      "inganna",
+      "satelliti",
+      "alternativa",
+      "conto",
+      "giove",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Paenitentes Terton"
+     },
+     "concetti": [
+      "riscaldamento mareale",
+      "eccentricità orbitale"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-28/07-errore-oceani.md",
+     "titolo": "Errori frequenti sui mondi oceanici",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1407,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "gravita",
+      "abitabilita",
+      "calore",
+      "verifica",
+      "riformulazione",
+      "persistono",
+      "tempi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Marmo"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "pressione idrostatica",
+      "ambiente abitabile",
+      "pennacchio"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-28/08-dialogo-abitabilita.md",
+     "titolo": "La riunione sull'abitabilità dell'oceano",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1494,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "energia",
+      "trasferimento",
+      "conclusione",
+      "grandezze",
+      "escluso",
+      "condizioni",
+      "terra",
+      "accessibile",
+      "vie",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Observatorium Cato"
+     },
+     "concetti": [
+      "ambiente abitabile",
+      "donatore e accettore di elettroni",
+      "serpentinizzazione",
+      "radiolisi",
+      "ossidanti"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-28/09-dimostrazione-pressione.md",
+     "titolo": "La pressione nell'oceano",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1238,
+     "autovalutazione": 172,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "valori",
+      "ghiacci",
+      "completo",
+      "gravita",
+      "profilo",
+      "terrestri",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Scopuli Zaton"
+     },
+     "concetti": [
+      "pressione idrostatica",
+      "ghiaccio ad alta pressione",
+      "densità del ghiaccio"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-28/10-caso-europa.md",
+     "titolo": "Il caso di Europa",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1284,
+     "autovalutazione": 237,
+     "esercizi": 3,
+     "sezioni": [
+      "sappiamo",
+      "deduciamo",
+      "ignoto",
+      "superficie",
+      "cronologia",
+      "strutture",
+      "manca",
+      "tre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crater Corvel"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "crosta di ghiaccio",
+      "campo magnetico indotto",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-28/11-strumento-radar.md",
+     "titolo": "Il radar che sonda il ghiaccio",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1459,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "limiti",
+      "trivella",
+      "clipper",
+      "frequenze",
+      "verifica",
+      "sismica",
+      "profili",
+      "campagna",
+      "trovato",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Bolis Toar"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "salamoia",
+      "conducibilità elettrica dell'acqua salata"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-28/12-stima-spessore.md",
+     "titolo": "Stimare lo spessore di equilibrio",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1448,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "europa",
+      "locale",
+      "fusione",
+      "convezione",
+      "confronto",
+      "ipotesi",
+      "inverso",
+      "accumulo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Spelunca Tersil"
+     },
+     "concetti": [
+      "flusso di calore",
+      "conduzione del calore",
+      "crosta di ghiaccio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-28/13-scoperta-tara-regio.md",
+     "titolo": "Il sale e l'anidride carbonica di Tara Regio",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1281,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "sale",
+      "carbonio",
+      "correlazione",
+      "locale",
+      "spettri",
+      "altre",
+      "decidere",
+      "bilancio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crystalli Zada"
+     },
+     "concetti": [
+      "radiolisi",
+      "salamoia",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-28/14-ponte-encelado.md",
+     "titolo": "Dai mondi coperti ai mondi che si aprono",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1192,
+     "autovalutazione": 230,
+     "esercizi": 3,
+     "sezioni": [
+      "accesso",
+      "encelado",
+      "controlli",
+      "protezione",
+      "insieme",
+      "percorso",
+      "portare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Vena Corcor"
+     },
+     "concetti": [
+      "pennacchio",
+      "mondo oceanico",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-28/15-cronaca-missioni.md",
+     "titolo": "Dalle Voyager a Europa Clipper",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1146,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "galileo",
+      "clipper",
+      "juice",
+      "venticinque",
+      "viaggio",
+      "possibile",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Pharus Semar"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "protezione planetaria",
+      "campo magnetico indotto"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-28/16-glossario-oceani.md",
+     "titolo": "Glossario dei mondi oceanici",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1246,
+     "autovalutazione": 238,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "relazioni",
+      "confusioni",
+      "unita",
+      "missioni",
+      "persone",
+      "corpi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 22,
+      "name": "Terebra Norqua"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "riscaldamento mareale",
+      "momento d'inerzia normalizzato",
+      "pressione idrostatica",
+      "salamoia",
+      "radiolisi"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-28/17-relazione-stagione.md",
+     "titolo": "La relazione della quinta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1089,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "risorse",
+      "aperte",
+      "raccomandazioni",
+      "quadro",
+      "grandezze",
+      "difficolta",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Fodina Rito"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "flusso di calore",
+      "salamoia",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-28/18-limiti-missioni.md",
+     "titolo": "Che cosa le missioni non potranno fare",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1077,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "progetto",
+      "strumenti",
+      "dopo",
+      "protezione",
+      "comunque",
+      "tipi",
+      "marte",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Norton"
+     },
+     "concetti": [
+      "crosta di ghiaccio",
+      "pennacchio",
+      "ambiente abitabile",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-28/19-sintesi-oceani.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1215,
+     "autovalutazione": 252,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "prove",
+      "energia",
+      "lascia",
+      "restano",
+      "metodo",
+      "fornito",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Monolithus Corcor"
+     },
+     "concetti": [
+      "mondo oceanico",
+      "riscaldamento mareale",
+      "crosta di ghiaccio",
+      "pressione idrostatica",
+      "ambiente abitabile"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-28/20-problemi-oceani.md",
+     "titolo": "Problemi su ghiaccio, maree e pressione",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1384,
+     "autovalutazione": 755,
+     "esercizi": 14,
+     "sezioni": [
+      "costanti",
+      "metodo",
+      "errori",
+      "relazioni",
+      "controllare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Naufragium Marmo"
+     },
+     "concetti": [
+      "pressione idrostatica",
+      "flusso di calore",
+      "conduzione del calore",
+      "riscaldamento mareale",
+      "densità del ghiaccio",
+      "crosta di ghiaccio"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",

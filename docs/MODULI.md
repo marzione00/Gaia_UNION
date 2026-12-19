@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 117 pianeti hanno i loro moduli: 2205 moduli di 24 tipi, 2.632.265 parole, di cui 388.102 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 118 pianeti hanno i loro moduli: 2225 moduli di 24 tipi, 2.659.101 parole, di cui 392.919 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -33,6 +33,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.661 | 18% | 71 | 1150 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.163 | 18% | 71 | 1150 |
+| 103. Europa e gli oceani sotto il ghiaccio | 20 | 18 | 6 | 26.836 | 18% | 71 | 1150 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -904,6 +905,35 @@ Concetti: biofirma; biofirma potenziale; falso positivo; falso negativo; contami
 | 18 | Che cosa un rover non può fare | Modello e limiti | Approfondisci | 55 | 1167 | 198 | Crater Dape |
 | 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1343 | 272 | Monolithus Peda |
 | 20 | Problemi sulla ricerca della vita | Banca di problemi | Applica | 70 | 1280 | 782 | Naufragium Oralo |
+
+## 103. Europa e gli oceani sotto il ghiaccio
+
+*Un pianeta ghiacciato con atmosfera sottile di anidride carbonica, coperto da calotte spesse chilometri sotto cui si raccoglie acqua salata, dove la colonia misura ciò che su Europa si può soltanto dedurre* Pianeta B-28, area «Mondi del sistema solare». Voci: Åshild Bergflaug, glaciologa, che misura spessori e flussi di calore e diffida di ogni modello di crosta tarato su un solo cratere; Oladapo Ekundayo, geochimico, che studia le salamoie e la loro chimica di ossidoriduzione; Ermenegildo Pastorino, tecnico delle perforazioni, che porta le sonde fino al contatto con l'acqua; Clotilde Zampieri, insegnante, che fa misurare il galleggiamento del ghiaccio prima di parlare di croste planetarie.
+
+Concetti: mondo oceanico; satelliti galileiani; risonanza orbitale; riscaldamento mareale; eccentricità orbitale; momento d'inerzia normalizzato; campo magnetico indotto; conducibilità elettrica dell'acqua salata; crosta di ghiaccio; conduzione del calore; convezione nel ghiaccio; flusso di calore; pressione idrostatica; ghiaccio ad alta pressione; densità del ghiaccio; salamoia; radiolisi; ossidanti; serpentinizzazione; donatore e accettore di elettroni; pennacchio; protezione planetaria; ambiente abitabile.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | I mondi oceanici | Capitolo di campo | Base | 90 | 1689 | 225 | Vicus Verli |
+| 02 | Le tre prove dell'oceano | Capitolo di campo | Applica | 90 | 1760 | 240 | base delle stazioni |
+| 03 | Maree, crosta e flusso di calore | Capitolo di campo | Approfondisci | 90 | 1802 | 211 | base delle stazioni |
+| 04 | Ghiaccio, sale e galleggiamento | Esperimento sul campo | Base | 50 | 1145 | 204 | Domus vitreae Mosol |
+| 05 | Le serie di spessori e flussi | Lettura di dati | Applica | 60 | 1267 | 184 | Statio tempestatum Loli |
+| 06 | La pallina schiacciata | Analogia guidata | Base | 40 | 1213 | 206 | Paenitentes Terton |
+| 07 | Errori frequenti sui mondi oceanici | Errore del colono | Base | 45 | 1407 | 225 | Excubitorium Marmo |
+| 08 | La riunione sull'abitabilità dell'oceano | Dialogo | Approfondisci | 55 | 1494 | 240 | Observatorium Cato |
+| 09 | La pressione nell'oceano | Dimostrazione | Approfondisci | 55 | 1238 | 172 | Scopuli Zaton |
+| 10 | Il caso di Europa | Caso della colonia | Base | 50 | 1284 | 237 | Crater Corvel |
+| 11 | Il radar che sonda il ghiaccio | Biografia di uno strumento | Applica | 55 | 1459 | 204 | Bolis Toar |
+| 12 | Stimare lo spessore di equilibrio | Stima di Fermi | Applica | 50 | 1448 | 178 | Spelunca Tersil |
+| 13 | Il sale e l'anidride carbonica di Tara Regio | Storia di una scoperta | Approfondisci | 55 | 1281 | 219 | Crystalli Zada |
+| 14 | Dai mondi coperti ai mondi che si aprono | Ponte fra discipline | Approfondisci | 50 | 1192 | 230 | Vena Corcor |
+| 15 | Dalle Voyager a Europa Clipper | Cronaca della colonia | Base | 45 | 1146 | 178 | Pharus Semar |
+| 16 | Glossario dei mondi oceanici | Glossario ragionato | Base | 40 | 1246 | 238 | Terebra Norqua |
+| 17 | La relazione della quinta stagione | Relazione di campo | Applica | 50 | 1089 | 216 | Fodina Rito |
+| 18 | Che cosa le missioni non potranno fare | Modello e limiti | Approfondisci | 55 | 1077 | 203 | Saxum Norton |
+| 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1215 | 252 | Monolithus Corcor |
+| 20 | Problemi su ghiaccio, maree e pressione | Banca di problemi | Applica | 70 | 1384 | 755 | Naufragium Marmo |
 
 ## 51. Materia, proprietà e densità
 
