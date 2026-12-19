@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 275 su 15 unità delle 125 con moduli, per una riserva di 13.914.268 quesiti concreti. I concetti coperti sono 289 dei 289 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 295 su 16 unità delle 125 con moduli, per una riserva di 14.562.026 quesiti concreti. I concetti coperti sono 309 dei 309 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -23,6 +23,7 @@ Finora i modelli sono 275 su 15 unità delle 125 con moduli, per una riserva di 
 | math-c11 | 18 | 55.877 | 19 | 19 | nessuno |
 | math-p01 | 19 | 1108 | 19 | 19 | nessuno |
 | math-p02 | 19 | 446.188 | 19 | 19 | nessuno |
+| math-p03 | 20 | 647.758 | 20 | 20 | nessuno |
 
 ## math-a
 
@@ -403,3 +404,30 @@ Difficoltà: 0 base, 10 media, 9 alta.
 | `mp02-intervalli` | aritmetica degli intervalli e scelte robuste | media | 100 | 18.679 | aritmetica degli intervalli e scelte robuste; norme e distanze |
 
 Difficoltà: 1 base, 11 media, 7 alta.
+
+## math-p03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp03-congruenze` | congruenze e classi di resti | base | 75 | 5170 | congruenze e classi di resti; operazioni modulo n |
+| `mp03-operazioni-modulo` | operazioni modulo n | media | 85 | 15.104 | operazioni modulo n; congruenze e classi di resti |
+| `mp03-euclide` | algoritmo di Euclide | media | 90 | 532 | algoritmo di Euclide; identità di Bézout ed equazioni diofantee lineari |
+| `mp03-bezout` | identità di Bézout | media | 95 | 38 | identità di Bézout ed equazioni diofantee lineari; algoritmo di Euclide |
+| `mp03-inversi` | inversi modulari | alta | 110 | 198 | inversi modulari e divisori dello zero; operazioni modulo n |
+| `mp03-fermat` | piccolo teorema di Fermat | media | 95 | 112 | teorema di Eulero e piccolo teorema di Fermat; ordine di un elemento e gruppi |
+| `mp03-ordine` | ordine di un elemento | alta | 105 | 24 | ordine di un elemento e gruppi; potenze per quadrati successivi |
+| `mp03-cinese` | teorema cinese del resto | alta | 115 | 320 | teorema cinese del resto; congruenze e classi di resti |
+| `mp03-quadrati` | potenze per quadrati successivi | media | 95 | 26 | potenze per quadrati successivi; ordine di un elemento e gruppi |
+| `mp03-rsa` | RSA: correttezza e limiti | alta | 115 | 66 | RSA: correttezza e limiti; teorema di Eulero e piccolo teorema di Fermat |
+| `mp03-complessi` | numeri complessi e piano complesso | media | 95 | 87.250 | numeri complessi e piano complesso; modulo, coniugato e divisione |
+| `mp03-modulo-coniugato` | modulo, coniugato e divisione | media | 95 | 47 | modulo, coniugato e divisione; numeri complessi e piano complesso |
+| `mp03-polare` | forma polare e prodotto come rotazione | media | 100 | 538.291 | forma polare e prodotto come rotazione; esponenziale complesso e formula di Eulero |
+| `mp03-eulero` | esponenziale complesso e formula di Eulero | alta | 105 | 39 | esponenziale complesso e formula di Eulero; forma polare e prodotto come rotazione |
+| `mp03-radici-unita` | radici n-esime e radici dell'unità | media | 95 | 29 | radici n-esime e radici dell'unità; forma polare e prodotto come rotazione |
+| `mp03-chebyshev` | polinomi di Chebyshev | alta | 110 | 26 | polinomi di Chebyshev; MCD di polinomi e campi finiti |
+| `mp03-lagrange` | interpolazione di Lagrange | media | 95 | 28 | interpolazione di Lagrange; MCD di polinomi e campi finiti |
+| `mp03-segreto` | condivisione di un segreto | alta | 110 | 239 | condivisione di un segreto; interpolazione di Lagrange |
+| `mp03-reed-solomon` | codici correttori di Reed–Solomon | alta | 115 | 112 | codici correttori di Reed–Solomon; condivisione di un segreto |
+| `mp03-mcd-polinomi` | MCD di polinomi e campi finiti | alta | 110 | 107 | MCD di polinomi e campi finiti; algoritmo di Euclide |
+
+Difficoltà: 1 base, 10 media, 9 alta.

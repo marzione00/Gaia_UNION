@@ -1,0 +1,1129 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p03",
+ "planet": 16,
+ "discipline": "Matematica",
+ "title": "Aritmetica modulare, numeri complessi e codici · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp03-congruenze",
+   "topic": "congruenze e classi di resti",
+   "concepts": [
+    "congruenze e classi di resti",
+    "operazioni modulo n"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "q",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "n",
+     "from": 3,
+     "to": 19
+    },
+    {
+     "name": "r",
+     "from": 1,
+     "to": 18
+    }
+   ],
+   "guards": [
+    "max(0,n-r-1)",
+    "abs(q)",
+    "abs(r-n)",
+    "abs(q*n+r-r)"
+   ],
+   "answer": "r",
+   "check": "risposta-r",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il resto di \\({{q*n+r}}\\) nella divisione per \\({{n}}\\)?",
+   "explanation": "Il numero vale \\({{q}}\\cdot{{n}}+{{r}}\\), quindi appartiene alla classe di resto \\({{risposta}}\\) modulo \\({{n}}\\).",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il modulo invece del resto."
+    },
+    {
+     "value": "q",
+     "why": "È il quoziente invece del resto."
+    },
+    {
+     "value": "n-r",
+     "why": "È il resto del numero opposto invece di quello richiesto."
+    },
+    {
+     "value": "q+r",
+     "why": "Quoziente e resto sono stati sommati."
+    }
+   ]
+  },
+  {
+   "id": "mp03-operazioni-modulo",
+   "topic": "operazioni modulo n",
+   "concepts": [
+    "operazioni modulo n",
+    "congruenze e classi di resti"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "n",
+     "from": 5,
+     "to": 19
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(a-b)",
+    "max(0,a+b-n)",
+    "abs((a+b)-(n)*floor((a+b)/(n)))",
+    "abs((a+b)-(n)*floor((a+b)/(n))-((a*b)-(n)*floor((a*b)/(n))))"
+   ],
+   "answer": "(a+b)-(n)*floor((a+b)/(n))",
+   "check": "risposta-((a+b)-(n)*floor((a+b)/(n)))",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\({{a}}+{{b}}\\) modulo \\({{n}}\\)?",
+   "explanation": "La somma vale \\({{a+b}}\\), e togliendo i multipli di \\({{n}}\\) resta \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "La riduzione modulo \\({{n}}\\) è stata omessa."
+    },
+    {
+     "value": "(a*b)-(n)*floor((a*b)/(n))",
+     "why": "È stato ridotto il prodotto invece della somma."
+    },
+    {
+     "value": "n-(a+b)-(n)*floor((a+b)/(n))",
+     "why": "È il complemento a \\({{n}}\\) del resto corretto."
+    },
+    {
+     "value": "(a-b)-(n)*floor((a-b)/(n))",
+     "why": "È stata ridotta la differenza invece della somma."
+    }
+   ]
+  },
+  {
+   "id": "mp03-euclide",
+   "topic": "algoritmo di Euclide",
+   "concepts": [
+    "algoritmo di Euclide",
+    "identità di Bézout ed equazioni diofantee lineari"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "u",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(u)",
+    "abs(g-u)",
+    "abs(g*u-g)"
+   ],
+   "answer": "g",
+   "check": "risposta-g",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il massimo comune divisore di \\({{g*u}}\\) e \\({{g*(u+1)}}\\)?",
+   "explanation": "I due numeri valgono \\({{g}}\\cdot{{u}}\\) e \\({{g}}\\cdot{{u+1}}\\), con fattori consecutivi privi di divisori comuni, quindi l'algoritmo di Euclide si ferma su \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "g*u",
+     "why": "È il primo numero invece del loro divisore comune."
+    },
+    {
+     "value": "g*u*(u+1)",
+     "why": "È il prodotto dei due numeri invece del loro divisore comune."
+    },
+    {
+     "value": "u",
+     "why": "È il fattore del primo numero invece del divisore comune."
+    },
+    {
+     "value": "g+u",
+     "why": "I due fattori sono stati sommati."
+    }
+   ]
+  },
+  {
+   "id": "mp03-bezout",
+   "topic": "identità di Bézout",
+   "concepts": [
+    "identità di Bézout ed equazioni diofantee lineari",
+    "algoritmo di Euclide"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quale combinazione intera di \\({{n}}\\) e \\({{n+1}}\\) dà \\(1\\)?",
+   "explanation": "I due numeri sono consecutivi, quindi il loro massimo comune divisore vale uno e la combinazione più semplice è \\(({{n+1}})-({{n}})=1\\).",
+   "choices": [
+    {
+     "text": "\\(1\\cdot({{n+1}})-1\\cdot({{n}})\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{n}}\\cdot({{n+1}})-({{n}})\\)",
+     "why": "Quel calcolo dà \\({{n*n}}\\), diverso da uno."
+    },
+    {
+     "text": "\\(({{n+1}})+({{n}})\\)",
+     "why": "La somma vale \\({{2*n+1}}\\), mentre serve una differenza."
+    },
+    {
+     "text": "\\(({{n+1}})\\cdot({{n}})\\)",
+     "why": "Il prodotto vale \\({{n*(n+1)}}\\), molto maggiore di uno."
+    },
+    {
+     "text": "nessuna, perché i due numeri sono diversi",
+     "why": "Due numeri consecutivi hanno sempre massimo comune divisore uno, quindi la combinazione esiste."
+    }
+   ]
+  },
+  {
+   "id": "mp03-inversi",
+   "topic": "inversi modulari",
+   "concepts": [
+    "inversi modulari e divisori dello zero",
+    "operazioni modulo n"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "m",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(m)",
+    "abs(a-m)",
+    "max(0,a*m+1-a-1)",
+    "abs(a*m+1-m-m)"
+   ],
+   "answer": "a*m+1-m",
+   "check": "risposta+m-a*m-1",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è l'inverso di \\({{a}}\\) modulo \\({{a*m+1}}\\)?",
+   "explanation": "Da \\({{a}}\\cdot{{m}}={{a*m+1}}-1\\) segue \\({{a}}\\cdot(-{{m}})\\equiv1\\), quindi l'inverso è \\({{a*m+1}}-{{m}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m",
+     "why": "È il valore di cui si prende l'opposto, senza riportarlo nella classe positiva."
+    },
+    {
+     "value": "a",
+     "why": "È il numero di partenza invece del suo inverso."
+    },
+    {
+     "value": "a*m+1-a",
+     "why": "Il ruolo dei due fattori è stato scambiato."
+    },
+    {
+     "value": "a*m",
+     "why": "È il prodotto che precede il modulo invece dell'inverso."
+    }
+   ]
+  },
+  {
+   "id": "mp03-fermat",
+   "topic": "piccolo teorema di Fermat",
+   "concepts": [
+    "teorema di Eulero e piccolo teorema di Fermat",
+    "ordine di un elemento e gruppi"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43
+     ]
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(a)",
+    "max(0,p-a-1)",
+    "abs(1-a)"
+   ],
+   "answer": "1",
+   "check": "risposta-1",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Con \\({{p}}\\) primo e \\({{a}}\\) non divisibile per \\({{p}}\\), quanto vale \\({{a}}^{{{p-1}}}\\) modulo \\({{p}}\\)?",
+   "explanation": "Il piccolo teorema di Fermat afferma che \\(a^{p-1}\\equiv1\\) per ogni \\(a\\) primo con \\(p\\), quindi il risultato è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a",
+     "why": "È la base invece del risultato della potenza ridotta."
+    },
+    {
+     "value": "p-1",
+     "why": "È l'esponente invece del risultato."
+    },
+    {
+     "value": "0",
+     "why": "Il risultato nullo richiederebbe \\({{a}}\\) divisibile per \\({{p}}\\)."
+    },
+    {
+     "value": "p",
+     "why": "Un resto uguale al modulo si riduce a zero, quindi non compare."
+    }
+   ]
+  },
+  {
+   "id": "mp03-ordine",
+   "topic": "ordine di un elemento",
+   "concepts": [
+    "ordine di un elemento e gruppi",
+    "potenze per quadrati successivi"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "from": 3,
+     "to": 26
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-2)",
+    "max(0,1000000000-pow(2,k))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è l'ordine di \\(2\\) modulo \\({{pow(2,k)-1}}\\)?",
+   "explanation": "Vale \\(2^{{{k}}}={{pow(2,k)}}\\equiv1\\) modulo \\({{pow(2,k)-1}}\\), e nessun esponente minore ci riesce, perché \\(2^j-1\\) resta sotto il modulo: l'ordine è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(2,k)-1",
+     "why": "È il modulo invece dell'ordine."
+    },
+    {
+     "value": "pow(2,k)",
+     "why": "È la potenza che dà uno invece del suo esponente."
+    },
+    {
+     "value": "k-1",
+     "why": "Un passo è stato escluso dal conteggio."
+    },
+    {
+     "value": "2*k",
+     "why": "L'ordine è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp03-cinese",
+   "topic": "teorema cinese del resto",
+   "concepts": [
+    "teorema cinese del resto",
+    "congruenze e classi di resti"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "m",
+     "from": 3,
+     "to": 12
+    },
+    {
+     "name": "x",
+     "from": 13,
+     "to": 90
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "max(0,m*(m+1)-x-1)",
+    "max(0,x-m-m-1)",
+    "abs((x)-(m)*floor((x)/(m)))",
+    "abs((x)-(m+1)*floor((x)/(m+1)))"
+   ],
+   "answer": "x",
+   "check": "risposta-x",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il valore minore di \\({{m*(m+1)}}\\) che dà resto \\({{(x)-(m)*floor((x)/(m))}}\\) modulo \\({{m}}\\) e resto \\({{(x)-(m+1)*floor((x)/(m+1))}}\\) modulo \\({{m+1}}\\)?",
+   "explanation": "I due moduli sono consecutivi, quindi privi di fattori comuni: il teorema cinese del resto garantisce una sola soluzione sotto \\({{m*(m+1)}}\\), ed è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "(x)-(m)*floor((x)/(m))+(x)-(m+1)*floor((x)/(m+1))",
+     "why": "I due resti sono stati sommati invece di risolvere il sistema."
+    },
+    {
+     "value": "(x)-(m)*floor((x)/(m))*(x)-(m+1)*floor((x)/(m+1))",
+     "why": "I due resti sono stati moltiplicati."
+    },
+    {
+     "value": "m*(m+1)-x",
+     "why": "È il complemento della soluzione rispetto al prodotto dei moduli."
+    },
+    {
+     "value": "x+m*(m+1)",
+     "why": "È la soluzione successiva, oltre il limite richiesto."
+    }
+   ]
+  },
+  {
+   "id": "mp03-quadrati",
+   "topic": "potenze per quadrati successivi",
+   "concepts": [
+    "potenze per quadrati successivi",
+    "ordine di un elemento e gruppi"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "k",
+     "from": 3,
+     "to": 28
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-2)",
+    "max(0,1000000000-pow(2,k))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante elevazioni al quadrato bastano per calcolare \\(a^{{{pow(2,k)}}}\\) partendo da \\(a\\)?",
+   "explanation": "Ogni elevazione raddoppia l'esponente, quindi da \\(a\\) a \\(a^{2^{{{k}}}}\\) servono \\({{risposta}}\\) passaggi, invece delle \\({{pow(2,k)-1}}\\) moltiplicazioni del calcolo diretto.",
+   "distractors": [
+    {
+     "value": "pow(2,k)",
+     "why": "È l'esponente finale invece del numero di quadrati."
+    },
+    {
+     "value": "pow(2,k)-1",
+     "why": "È il numero di moltiplicazioni del calcolo diretto."
+    },
+    {
+     "value": "k-1",
+     "why": "Un passaggio è stato escluso dal conteggio."
+    },
+    {
+     "value": "2*k",
+     "why": "Il numero di passaggi è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp03-rsa",
+   "topic": "RSA: correttezza e limiti",
+   "concepts": [
+    "RSA: correttezza e limiti",
+    "teorema di Eulero e piccolo teorema di Fermat"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53
+     ]
+    },
+    {
+     "name": "q",
+     "values": [
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,q-p-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "In RSA con \\(n={{p}}\\cdot{{q}}={{p*q}}\\), su che cosa poggia la correttezza della decifratura?",
+   "explanation": "Le chiavi soddisfano \\(ed\\equiv1\\) modulo \\(({{p}}-1)({{q}}-1)\\), quindi il teorema di Eulero riporta il messaggio al valore di partenza; la sicurezza poggia invece sulla difficoltà di ritrovare \\({{p}}\\) e \\({{q}}\\) da \\({{p*q}}\\).",
+   "choices": [
+    {
+     "text": "sul teorema di Eulero applicato modulo \\({{p*q}}\\)",
+     "correct": true
+    },
+    {
+     "text": "sulla difficoltà di fattorizzare \\({{p*q}}\\)",
+     "why": "Quella è la base della sicurezza, mentre la correttezza segue da un teorema aritmetico."
+    },
+    {
+     "text": "sulla casualità della scelta di \\({{p}}\\) e \\({{q}}\\)",
+     "why": "La casualità rafforza la sicurezza, mentre la decifratura funziona per ragioni algebriche."
+    },
+    {
+     "text": "sulla lunghezza della chiave pubblica",
+     "why": "La lunghezza regola la resistenza agli attacchi, mentre la correttezza segue da un teorema aritmetico."
+    },
+    {
+     "text": "sul fatto che \\({{p}}\\) e \\({{q}}\\) siano vicini fra loro",
+     "why": "Primi vicini rendono anzi più facile la fattorizzazione, quindi quella scelta è sconsigliata."
+    }
+   ]
+  },
+  {
+   "id": "mp03-complessi",
+   "topic": "numeri complessi e piano complesso",
+   "concepts": [
+    "numeri complessi e piano complesso",
+    "modulo, coniugato e divisione"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "d",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(d)",
+    "abs(a*c-b*d)",
+    "abs(a*c-b*d-(a*d+b*c))"
+   ],
+   "answer": "a*c-b*d",
+   "check": "risposta-(a*c-b*d)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è la parte reale del prodotto \\(({{a}}{{sign(b)}}i)({{c}}{{sign(d)}}i)\\)?",
+   "explanation": "Il prodotto dà \\(({{a}})({{c}})-({{b}})({{d}})\\) come parte reale, perché \\(i^2=-1\\): il valore è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*c+b*d",
+     "why": "Il quadrato dell'unità immaginaria è stato preso uguale a uno."
+    },
+    {
+     "value": "a*d+b*c",
+     "why": "È la parte immaginaria invece di quella reale."
+    },
+    {
+     "value": "a*c",
+     "why": "Il contributo dei due termini immaginari è stato trascurato."
+    },
+    {
+     "value": "a+c",
+     "why": "Le parti reali sono state sommate invece di moltiplicate."
+    }
+   ]
+  },
+  {
+   "id": "mp03-modulo-coniugato",
+   "topic": "modulo, coniugato e divisione",
+   "concepts": [
+    "modulo, coniugato e divisione",
+    "numeri complessi e piano complesso"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      28,
+      35,
+      36,
+      39,
+      40,
+      45,
+      48,
+      55,
+      60,
+      63,
+      65,
+      72,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      28,
+      35,
+      36,
+      39,
+      40,
+      45,
+      48,
+      55,
+      60,
+      63,
+      65,
+      72,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "1-ceil(abs(sqrt(a*a+b*b)-round(sqrt(a*a+b*b)))-0.000001)",
+    "abs(a*a+b*b-a-b)"
+   ],
+   "answer": "a*a+b*b",
+   "check": "risposta-(a*a+b*b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(z\\bar z\\) per \\(z={{a}}+{{b}}i\\)?",
+   "explanation": "Il prodotto di un numero complesso per il suo coniugato dà il quadrato del modulo: \\({{a*a}}+{{b*b}}={{risposta}}\\), quindi il modulo vale \\({{sqrt(a*a+b*b)}}\\).",
+   "distractors": [
+    {
+     "value": "sqrt(a*a+b*b)",
+     "why": "È il modulo invece del suo quadrato."
+    },
+    {
+     "value": "a*a-b*b",
+     "why": "Il segno del secondo quadrato risulta invertito, come nel quadrato di un binomio."
+    },
+    {
+     "value": "a+b",
+     "why": "Le due parti sono state sommate senza elevarle al quadrato."
+    },
+    {
+     "value": "2*a*b",
+     "why": "È il doppio prodotto, che compare invece nella parte immaginaria di \\(z^2\\)."
+    }
+   ]
+  },
+  {
+   "id": "mp03-polare",
+   "topic": "forma polare e prodotto come rotazione",
+   "concepts": [
+    "forma polare e prodotto come rotazione",
+    "esponenziale complesso e formula di Eulero"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "s",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "g",
+     "from": 10,
+     "to": 80
+    },
+    {
+     "name": "h",
+     "from": 10,
+     "to": 80
+    }
+   ],
+   "guards": [
+    "abs(r-s)",
+    "abs(g-h)",
+    "abs(r*s-r-s)",
+    "max(0,170-g-h)"
+   ],
+   "answer": "r*s",
+   "check": "risposta-r*s",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Due numeri complessi hanno moduli \\({{r}}\\) e \\({{s}}\\) e argomenti \\({{g}}^\\circ\\) e \\({{h}}^\\circ\\). Qual è il modulo del loro prodotto?",
+   "explanation": "Nel prodotto i moduli si moltiplicano e gli argomenti si sommano: il modulo vale \\({{r}}\\cdot{{s}}={{risposta}}\\) e l'argomento \\({{g+h}}^\\circ\\).",
+   "distractors": [
+    {
+     "value": "r+s",
+     "why": "I moduli sono stati sommati, come accade invece agli argomenti."
+    },
+    {
+     "value": "g+h",
+     "why": "È la somma degli argomenti invece del prodotto dei moduli."
+    },
+    {
+     "value": "r*s*2",
+     "why": "Il prodotto dei moduli è stato raddoppiato."
+    },
+    {
+     "value": "abs(r-s)",
+     "why": "I moduli sono stati sottratti."
+    }
+   ]
+  },
+  {
+   "id": "mp03-eulero",
+   "topic": "esponenziale complesso e formula di Eulero",
+   "concepts": [
+    "esponenziale complesso e formula di Eulero",
+    "forma polare e prodotto come rotazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Secondo la formula di Eulero, quanto vale \\(e^{i\\pi}\\), e che cosa accade elevandolo alla \\({{k}}\\)?",
+   "explanation": "La formula dà \\(e^{i\\pi}=\\cos\\pi+i\\sin\\pi=-1\\), quindi la potenza \\({{k}}\\)-esima vale \\((-1)^{{{k}}}\\): resta \\(1\\) per \\({{k}}\\) pari e \\(-1\\) per \\({{k}}\\) dispari.",
+   "choices": [
+    {
+     "text": "vale \\(-1\\), e la potenza alterna fra \\(1\\) e \\(-1\\)",
+     "correct": true
+    },
+    {
+     "text": "vale \\(1\\), e ogni potenza resta \\(1\\)",
+     "why": "Il coseno di \\(\\pi\\) vale \\(-1\\), quindi l'esponenziale complesso dà \\(-1\\)."
+    },
+    {
+     "text": "vale \\(i\\), e la potenza ruota di \\(90^\\circ\\) a ogni passo",
+     "why": "La rotazione di \\(90^\\circ\\) spetta a \\(e^{i\\pi/2}\\), mentre qui l'angolo è \\(\\pi\\)."
+    },
+    {
+     "text": "vale \\(0\\), perché seno e coseno si annullano",
+     "why": "Il seno di \\(\\pi\\) è nullo, mentre il coseno vale \\(-1\\)."
+    },
+    {
+     "text": "non è definito, perché l'esponente è immaginario",
+     "why": "L'esponenziale si estende ai numeri complessi proprio con quella formula."
+    }
+   ]
+  },
+  {
+   "id": "mp03-radici-unita",
+   "topic": "radici n-esime e radici dell'unità",
+   "concepts": [
+    "radici n-esime e radici dell'unità",
+    "forma polare e prodotto come rotazione"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)",
+    "abs(360/n-n)",
+    "abs(360/n-180/n)"
+   ],
+   "answer": "360/n",
+   "check": "risposta*n-360",
+   "format": "\\({{valore|2}}^\\circ\\)",
+   "prompt": "Di quale angolo differiscono due radici \\({{n}}\\)-esime dell'unità consecutive?",
+   "explanation": "Le \\({{n}}\\) radici si dispongono sulla circonferenza a passi uguali, quindi l'angolo vale \\(\\dfrac{360^\\circ}{{{n}}}={{risposta|2}}^\\circ\\).",
+   "distractors": [
+    {
+     "value": "180/n",
+     "why": "Il giro è stato preso come angolo piatto."
+    },
+    {
+     "value": "720/n",
+     "why": "Il giro è stato preso doppio."
+    },
+    {
+     "value": "n",
+     "why": "È il numero di radici invece dell'angolo fra due consecutive."
+    },
+    {
+     "value": "360/(n-1)",
+     "why": "Un passo in meno è stato contato nella divisione del giro."
+    }
+   ]
+  },
+  {
+   "id": "mp03-chebyshev",
+   "topic": "polinomi di Chebyshev",
+   "concepts": [
+    "polinomi di Chebyshev",
+    "MCD di polinomi e campi finiti"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 29
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-1)",
+    "max(0,1000000000-pow(2,n))"
+   ],
+   "answer": "pow(2,n-1)",
+   "check": "2*risposta-pow(2,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il coefficiente del termine di grado massimo di \\(T_{{{n}}}(x)\\), il polinomio di Chebyshev di grado \\({{n}}\\)?",
+   "explanation": "La ricorrenza \\(T_{k+1}=2xT_k-T_{k-1}\\) raddoppia il coefficiente principale a ogni passo, partendo da \\(1\\) per \\(T_1\\): per \\(T_{{{n}}}\\) vale \\(2^{{{n-1}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(2,n)",
+     "why": "Un raddoppio di troppo è stato contato."
+    },
+    {
+     "value": "n",
+     "why": "È il grado invece del coefficiente principale."
+    },
+    {
+     "value": "2*n",
+     "why": "La crescita è stata presa lineare invece che esponenziale."
+    },
+    {
+     "value": "1",
+     "why": "È il coefficiente di \\(T_1\\), prima dei raddoppi successivi."
+    }
+   ]
+  },
+  {
+   "id": "mp03-lagrange",
+   "topic": "interpolazione di Lagrange",
+   "concepts": [
+    "interpolazione di Lagrange",
+    "MCD di polinomi e campi finiti"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n+1-2*n)"
+   ],
+   "answer": "n+1",
+   "check": "risposta-(n+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanti punti distinti determinano un unico polinomio di grado al più \\({{n}}\\)?",
+   "explanation": "Un polinomio di grado al più \\({{n}}\\) ha \\({{n}}+1\\) coefficienti, quindi servono \\({{risposta}}\\) punti con ascisse distinte, come mostra la formula di Lagrange.",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il grado invece del numero di punti."
+    },
+    {
+     "value": "2*n",
+     "why": "Il numero di punti è stato raddoppiato."
+    },
+    {
+     "value": "n+2",
+     "why": "Un punto di troppo è stato richiesto."
+    },
+    {
+     "value": "n-1",
+     "why": "Un punto in meno lascerebbe infiniti polinomi compatibili."
+    }
+   ]
+  },
+  {
+   "id": "mp03-segreto",
+   "topic": "condivisione di un segreto",
+   "concepts": [
+    "condivisione di un segreto",
+    "interpolazione di Lagrange"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 15
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(d)",
+    "max(0,d-1)",
+    "abs(k-d)",
+    "abs(k-1-k)"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un segreto è il termine noto di un polinomio di grado \\({{k-1}}\\), e ogni partecipante riceve un punto. Quanti partecipanti servono per ricostruirlo?",
+   "explanation": "Un polinomio di grado \\({{k-1}}\\) è determinato da \\({{k}}\\) punti, quindi servono \\({{risposta}}\\) partecipanti, mentre con uno in meno il segreto resta del tutto indeterminato.",
+   "distractors": [
+    {
+     "value": "k-1",
+     "why": "È il grado del polinomio invece del numero di punti necessari."
+    },
+    {
+     "value": "k+1",
+     "why": "Un partecipante di troppo è stato richiesto."
+    },
+    {
+     "value": "2*k",
+     "why": "Il numero di partecipanti è stato raddoppiato."
+    },
+    {
+     "value": "1",
+     "why": "Un solo punto lascia infiniti polinomi compatibili."
+    }
+   ]
+  },
+  {
+   "id": "mp03-reed-solomon",
+   "topic": "codici correttori di Reed–Solomon",
+   "concepts": [
+    "codici correttori di Reed–Solomon",
+    "condivisione di un segreto"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "e",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(e)",
+    "abs(k-e)",
+    "abs(e-2*e)"
+   ],
+   "answer": "e",
+   "check": "risposta-e",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un codice trasmette \\({{k}}\\) simboli di informazione su \\({{k+2*e}}\\) simboli inviati. Quanti errori può correggere?",
+   "explanation": "La ridondanza vale \\({{2*e}}\\) simboli e ogni errore ne consuma due, uno per individuarne la posizione e uno per correggerne il valore: gli errori correggibili sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2*e",
+     "why": "È la ridondanza invece del numero di errori correggibili."
+    },
+    {
+     "value": "k",
+     "why": "È il numero di simboli di informazione invece degli errori correggibili."
+    },
+    {
+     "value": "k+2*e",
+     "why": "È la lunghezza della parola invece degli errori correggibili."
+    },
+    {
+     "value": "e+1",
+     "why": "Un errore di troppo è stato contato, oltre la capacità del codice."
+    }
+   ]
+  },
+  {
+   "id": "mp03-mcd-polinomi",
+   "topic": "MCD di polinomi e campi finiti",
+   "concepts": [
+    "MCD di polinomi e campi finiti",
+    "algoritmo di Euclide"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37
+     ]
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(n)",
+    "abs(p-n)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Perché l'algoritmo di Euclide funziona sui polinomi a coefficienti in \\(\\mathbb{Z}_{{{p}}}\\), con \\({{p}}\\) primo?",
+   "explanation": "Con \\({{p}}\\) primo ogni coefficiente diverso da zero ha un inverso, quindi la divisione con resto è sempre eseguibile e il grado del resto cala a ogni passo, finché l'algoritmo si ferma.",
+   "choices": [
+    {
+     "text": "perché ogni coefficiente diverso da zero è invertibile",
+     "correct": true
+    },
+    {
+     "text": "perché i polinomi hanno grado finito",
+     "why": "Il grado finito serve alla terminazione, mentre la divisione richiede coefficienti invertibili."
+    },
+    {
+     "text": "perché \\(\\mathbb{Z}_{{{p}}}\\) contiene \\({{p}}\\) elementi",
+     "why": "La cardinalità da sola lascia aperta la divisione, che richiede un modulo primo."
+    },
+    {
+     "text": "perché ogni polinomio si fattorizza in fattori lineari",
+     "why": "Su un campo finito esistono polinomi irriducibili di grado maggiore di uno."
+    },
+    {
+     "text": "perché il massimo comune divisore è sempre di grado \\({{n}}\\)",
+     "why": "Il grado del massimo comune divisore dipende dai polinomi di partenza."
+    }
+   ]
+  }
+ ]
+}
