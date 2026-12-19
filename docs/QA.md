@@ -1,23 +1,26 @@
-# Collaudo GAIA 1.117.0
+# Collaudo GAIA 2.0.0
 
-Eseguito il 19 dicembre 2026 sul ramo `feat/1.117.0-biologia-5`, costruito sopra il ramo della 1.116.0 (pull request #125), con Node.js 22.
+Eseguito il 19 dicembre 2026 sul ramo `feat/2.0.0-collaudo-moduli`, costruito sopra la 1.117.0 (pull request #126), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 887 / 887 |
+| Test Node | `node --test tests/*.test.mjs` | 891 / 891 |
 | Moduli: tipi e famiglie, soglie dei centoventicinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 14 / 14 |
-| Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
+| Collaudo della serie: misure di varietà, numeri del riassunto, sedici percorsi tematici, pagine della serie e della guida | `node --test tests/collaudo-moduli.test.mjs` | 4 / 4 |
+| Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check` e `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Moduli in Chromium | biblioteca dei moduli e apertura di moduli di «Tecnofirme, SETI ed equazione di Drake» (pianeta 109) e «Scoprire gli esopianeti» (pianeta 105) a 1280 × 800, di «Panspermia e protezione planetaria» (pianeta 108) e «Encelado e i suoi pennacchi» (pianeta 103) a 390 × 844: nessun segnaposto irrisolto, formule rese, nessun errore in console | 4 casi |
+| Moduli e percorsi in Chromium | biblioteca dei moduli e apertura di moduli di «Equilibrio chimico» (pianeta 69) e «Linguaggio e ragionamento matematico» (pianeta 1) a 1280 × 800, di «Biofirme e falsi positivi» (pianeta 108) e «Tecnofirme, SETI ed equazione di Drake» (pianeta 110) a 390 × 844, più la pagina dei percorsi tematici alle due misure: nessun segnaposto irrisolto, formule rese, nessun errore in console | 6 casi |
 
-La biblioteca dei moduli annuncia 2 365 moduli su 125 pianeti.
+Le misure di eterogeneità sono in `VARIETA_MODULI.md`, la pagina della serie in `MODULI_PROGRAMMA.md` e la guida per il docente in `GUIDA_DOCENTE_MODULI.md`.
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`.
 
-La versione chiude il programma dei moduli di biologia con il quinto lotto, dai pennacchi di Encelado alle tecnofirme e all'equazione di Drake; è descritta nella sezione «Moduli di biologia, quinto lotto» di `GRAPHICS.md`.
+La versione chiude il programma dei moduli didattici con il collaudo della serie, le misure di varietà, la guida per il docente e sei percorsi tematici di chimica e biologia; è descritta nella sezione «Collaudo del programma dei moduli» di `GRAPHICS.md`.
+
+Collaudo precedente, 1.117.0 (19 dicembre 2026, ramo `feat/1.117.0-biologia-5`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; quinto lotto dei moduli di biologia, che completa il volume.
 
 Collaudo precedente, 1.116.0 (19 dicembre 2026, ramo `feat/1.116.0-biologia-4`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; quarto lotto dei moduli di biologia.
 

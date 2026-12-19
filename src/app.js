@@ -67,7 +67,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '1.117.0-biologia-5';
+const VERSION = '2.0.0-moduli';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -822,7 +822,7 @@ function pathsUI() {
 function thematicUI(x, ww, top) {
     const w = R.w, h = R.h, compact = h < 600, paths = library.paths;
     if (!paths) { library.loadPaths().then(() => { semanticSignature = ''; }); U.text(library.pathError ? 'I percorsi tematici non sono disponibili.' : 'Caricamento dei percorsi tematici…', x, top + 10, 'mini', C.muted); return; }
-    if (!compact) { U.tag('Itinerari di matematica e di fisica fra pianeti diversi', x, top, C.lime); U.text('Percorsi tematici dei moduli', x, top + 24, w < 500 ? 'sub' : 'head', C.pale); }
+    if (!compact) { U.tag('Itinerari fra pianeti diversi, nelle quattro discipline', x, top, C.lime); U.text('Percorsi tematici dei moduli', x, top + 24, w < 500 ? 'sub' : 'head', C.pale); }
     const y0 = compact ? top : top + 76, rows = Math.max(1, Math.floor((h - 106 - y0) / 74)), pages = Math.max(1, Math.ceil(paths.length / rows));
     S.pathsPage = clamp(S.pathsPage || 0, 0, pages - 1);
     // Beside each path, the button of its route on the map (1.94.0).
@@ -842,7 +842,7 @@ function thematicUI(x, ww, top) {
     U.button('thematic-library', w < 600 ? 'Biblioteca' : 'Biblioteca dei moduli', x + bw + 6, by, bw, 40, () => openThematic(null));
     U.button('thematic-next', '▸', x + 2 * (bw + 6), by, bw, 40, () => S.pathsPage++, { disabled: S.pathsPage === pages - 1 }); U.buttons.at(-1).label = 'Pagina successiva';
 }
-function thematicText() { return ['Percorsi tematici dei moduli: itinerari di matematica e di fisica.', ...(library?.paths || []).map(p => `${p.title}: ${p.about} ${p.stages.length} tappe.`)].join('\n\n'); }
+function thematicText() { return ['Percorsi tematici dei moduli: itinerari nelle quattro discipline.', ...(library?.paths || []).map(p => `${p.title}: ${p.about} ${p.stages.length} tappe.`)].join('\n\n'); }
 function exploreEntries() {
     if (!exploreReady()) return [];
     // The endemic species of the biomes (1.72.0) follow those of the planet; each is sought where it is nearest.

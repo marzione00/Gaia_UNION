@@ -1,5 +1,5 @@
 {
-  "version": "1.117.0",
+  "version": "2.0.0",
   "passed": 350,
   "checks": [
     {
@@ -947,7 +947,7 @@
     {
       "path": "build-info.json",
       "status": 200,
-      "bytes": 119,
+      "bytes": 117,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1691,7 +1691,7 @@
     {
       "path": "src/navigation/visita.js",
       "status": 200,
-      "bytes": 3225,
+      "bytes": 3213,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1823,7 +1823,7 @@
     {
       "path": "content/moduli/percorsi.json",
       "status": 200,
-      "bytes": 13890,
+      "bytes": 24908,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1907,13 +1907,13 @@
     {
       "path": "index.html",
       "status": 200,
-      "bytes": 2114,
+      "bytes": 2112,
       "type": "text/html; charset=utf-8"
     },
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 453344,
+      "bytes": 453337,
       "type": "text/javascript; charset=utf-8"
     },
     {
