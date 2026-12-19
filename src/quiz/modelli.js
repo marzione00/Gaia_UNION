@@ -57,10 +57,13 @@ export function fill(text, vars) {
 }
 
 /** Checks the shape of a template, or throws with the first problem. */
-export function checkTemplate(t) {
+export function checkTemplate(t, concepts = null) {
     const w = `Modello ${t.id}: `;
     if (!/^[a-z][\w-]{3,40}$/.test(t.id || '')) throw Error(w + 'identificativo non valido');
     for (const k of ['topic', 'prompt', 'answer', 'check', 'explanation']) if (typeof t[k] !== 'string' || !t[k].trim()) throw Error(w + `campo «${k}» mancante`);
+    // The concepts tie a template to the editorial card of its unit, as the modules are tied to it.
+    if (!Array.isArray(t.concepts) || !t.concepts.length || t.concepts.some(c => typeof c !== 'string' || !c.trim())) throw Error(w + 'concetti mancanti');
+    if (concepts && t.concepts.some(c => !concepts.includes(c))) throw Error(w + 'concetto estraneo alla carta: ' + t.concepts.find(c => !concepts.includes(c)));
     if (!DIFFICULTIES.includes(t.difficulty)) throw Error(w + 'difficoltà non valida');
     if (!Number.isInteger(t.seconds) || t.seconds < 30 || t.seconds > 300) throw Error(w + 'tempo fuori da 30-300 secondi');
     if (!Array.isArray(t.vars) || !t.vars.length) throw Error(w + 'nessun parametro');

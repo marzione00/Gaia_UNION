@@ -1,6 +1,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { checkTemplate, drawQuestion, reserveOf, fill, frac, number, random, seedOf, OPTIONS, DIFFICULTIES, TRIES } from '../src/quiz/modelli.js';
 import { evaluate } from '../src/moduli/moduli.js';
+import { conceptsOf, readTemplates, build } from '../scripts/quiz-modelli.mjs';
 // The parametric templates of the questions (2.1.0): every draw is verified, so a wrong formula is caught here.
 const root = new URL('../', import.meta.url), read = p => fs.readFileSync(new URL(p, root), 'utf8');
 const DIR = 'content/quiz-modelli/';
@@ -26,13 +27,15 @@ test('modelli: i segnaposti scrivono numeri, frazioni ridotte e segni espliciti'
 });
 
 test('modelli: il formato rifiuta i modelli malformati', () => {
-    const base = { id: 'prova-modello', topic: 'x', difficulty: 'base', seconds: 60, vars: [{ name: 'a', from: 1, to: 3 }], answer: 'a', check: 'risposta-a', explanation: 'Spiegazione abbastanza lunga da passare.', prompt: 'Quanto vale a nel caso proposto?', format: '\\({{valore}}\\)', distractors: Array.from({ length: 4 }, (_, i) => ({ value: `a+${i + 1}`, why: 'Spiegazione del distrattore abbastanza lunga.' })) };
+    const base = { id: 'prova-modello', topic: 'x', concepts: ['uno'], difficulty: 'base', seconds: 60, vars: [{ name: 'a', from: 1, to: 3 }], answer: 'a', check: 'risposta-a', explanation: 'Spiegazione abbastanza lunga da passare.', prompt: 'Quanto vale a nel caso proposto?', format: '\\({{valore}}\\)', distractors: Array.from({ length: 4 }, (_, i) => ({ value: `a+${i + 1}`, why: 'Spiegazione del distrattore abbastanza lunga.' })) };
     assert.ok(checkTemplate(base));
     const bad = (change, re) => { const o = JSON.parse(JSON.stringify(base)); change(o); assert.throws(() => checkTemplate(o), re); };
     bad(o => { o.id = 'X'; }, /identificativo/);
     bad(o => { o.difficulty = 'facile'; }, /difficoltà/);
     bad(o => { o.seconds = 10; }, /tempo/);
     bad(o => { o.vars = []; }, /nessun parametro/);
+    bad(o => { delete o.concepts; }, /concetti mancanti/);
+    assert.throws(() => checkTemplate(base, ['due']), /concetto estraneo/);
     bad(o => { o.vars = [{ name: 'a', from: 5, to: 1 }]; }, /intervallo/);
     bad(o => { o.distractors.pop(); }, /quattro distrattori/);
     bad(o => { delete o.format; }, /format/);
@@ -49,8 +52,9 @@ test('modelli: ogni estrazione è verificata, con cinque alternative distinte', 
         assert.equal(bank.schemaVersion, 1, file);
         assert.ok(Array.isArray(bank.templates) && bank.templates.length >= 1, file);
         const ids = new Set();
+        const concepts = conceptsOf(bank.unit);
         for (const t of bank.templates) {
-            checkTemplate(t);
+            checkTemplate(t, concepts);
             assert.ok(!ids.has(t.id), 'modello ripetuto ' + t.id); ids.add(t.id);
             const text = [t.prompt, t.explanation, t.format || '', ...(t.choices || []).flatMap(c => [c.text, c.why || '']), ...(t.distractors || []).map(d => d.why)].join('\n');
             for (const r of STYLE) assert.ok(!r.test(text), `${t.id} stile ${r}`);
@@ -104,4 +108,23 @@ test('modelli: le espressioni usano il motore dei moduli', () => {
     assert.equal(evaluate('a*b', { a: 3, b: 4 }), 12);
     assert.equal(TRIES, 4000);
     assert.deepEqual(DIFFICULTIES, ['base', 'media', 'alta']);
+});
+
+test('modelli: ogni concetto della carta ha almeno un modello', () => {
+    const { banks, doc } = build();
+    assert.equal(read('docs/QUIZ_MODELLI.md'), doc, 'docs/QUIZ_MODELLI.md non corrisponde al codice');
+    for (const b of banks) {
+        // A template may carry no concept that the card of its unit does not declare.
+        for (const t of b.bank.templates) for (const c of t.concepts) assert.ok(b.concepts.includes(c), `${t.id}: concetto estraneo «${c}»`);
+        // A unit with templates is complete only when every concept of its card has one.
+        assert.deepEqual(b.missing, [], `${b.unit}: concetti senza modello`);
+        assert.ok(b.covered.size === b.concepts.length, b.unit);
+    }
+    // Reading a file of templates checks it against the card, so a stray concept is refused.
+    const one = banks[0], copy = JSON.parse(JSON.stringify(one.bank));
+    copy.templates[0].concepts = ['concetto inventato'];
+    const tmp = new URL('../content/quiz-modelli/.prova.json', import.meta.url);
+    fs.writeFileSync(tmp, JSON.stringify(copy));
+    try { assert.throws(() => readTemplates('.prova.json'), /unità non corrisponde|concetto estraneo/); }
+    finally { fs.rmSync(tmp, { force: true }); }
 });

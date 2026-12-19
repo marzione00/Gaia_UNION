@@ -76,6 +76,10 @@
      "value": "x0*2",
      "why": "Si ottiene raddoppiando il risultato."
     }
+   ],
+   "concepts": [
+    "equazioni lineari",
+    "trasformazioni equivalenti"
    ]
   },
   {
@@ -149,6 +153,10 @@
      "value": "x0*2",
      "why": "Si ottiene raddoppiando il coefficiente dell'incognita."
     }
+   ],
+   "concepts": [
+    "equazioni lineari",
+    "trasformazioni equivalenti"
    ]
   },
   {
@@ -197,6 +205,9 @@
      "value": "-min(p,s)",
      "why": "Il segno della radice risulta invertito."
     }
+   ],
+   "concepts": [
+    "formula risolutiva e discriminante"
    ]
   },
   {
@@ -249,6 +260,10 @@
      "text": "una sola",
      "why": "Una sola radice si avrebbe con il coefficiente di \\(x^2\\) nullo."
     }
+   ],
+   "concepts": [
+    "formula risolutiva e discriminante",
+    "insieme soluzione"
    ]
   },
   {
@@ -303,6 +318,9 @@
      "value": "(0-b-c)/a",
      "why": "Somma e prodotto delle radici sono stati sommati fra loro."
     }
+   ],
+   "concepts": [
+    "relazioni fra coefficienti e radici"
    ]
   },
   {
@@ -350,6 +368,10 @@
      "value": "0-2*h-q",
      "why": "È la soluzione negativa dell'equazione in \\(k\\)."
     }
+   ],
+   "concepts": [
+    "equazioni con parametro",
+    "formula risolutiva e discriminante"
    ]
   },
   {
@@ -412,6 +434,9 @@
      "value": "0-(c-p*(a-b))/(a+b)",
      "why": "Il segno della soluzione finale risulta invertito."
     }
+   ],
+   "concepts": [
+    "equazioni frazionarie e dominio"
    ]
   },
   {
@@ -467,6 +492,9 @@
      "value": "2*b/a",
      "why": "Il segno del termine noto resta quello di partenza invece di cambiare."
     }
+   ],
+   "concepts": [
+    "equazioni con valore assoluto"
    ]
   },
   {
@@ -516,6 +544,9 @@
      "text": "una sola",
      "why": "Una sola soluzione si avrebbe con un'unica radice in \\(t\\) uguale a zero."
     }
+   ],
+   "concepts": [
+    "equazioni di grado superiore e sostituzione"
    ]
   },
   {
@@ -585,6 +616,9 @@
      "value": "x0*2",
      "why": "Si ottiene dimenticando di dividere per il determinante."
     }
+   ],
+   "concepts": [
+    "sistemi lineari e posizione delle rette"
    ]
   },
   {
@@ -641,6 +675,10 @@
      "value": "p+q",
      "why": "È la somma di due radici soltanto."
     }
+   ],
+   "concepts": [
+    "equazioni di grado superiore e sostituzione",
+    "relazioni fra coefficienti e radici"
    ]
   },
   {
@@ -702,6 +740,10 @@
      "value": "c",
      "why": "È il termine noto della prima equazione."
     }
+   ],
+   "concepts": [
+    "sistemi lineari e posizione delle rette",
+    "equazioni con parametro"
    ]
   },
   {
@@ -774,6 +816,10 @@
      "text": "una soluzione soltanto con \\(x=0\\)",
      "why": "Con \\(x=0\\) le due equazioni darebbero per \\(y\\) valori diversi fra loro."
     }
+   ],
+   "concepts": [
+    "sistemi lineari e posizione delle rette",
+    "insieme soluzione"
    ]
   },
   {
@@ -829,6 +875,9 @@
      "value": "0-z0",
      "why": "Il segno risulta invertito."
     }
+   ],
+   "concepts": [
+    "sostituzione, confronto e riduzione"
    ]
   },
   {
@@ -877,6 +926,9 @@
      "text": "infinite",
      "why": "Infinite intersezioni fra una retta e una circonferenza sono impossibili."
     }
+   ],
+   "concepts": [
+    "sistemi non lineari"
    ]
   },
   {
@@ -925,6 +977,10 @@
      "value": "0-min(u,v)",
      "why": "Il segno risulta invertito."
     }
+   ],
+   "concepts": [
+    "sistemi non lineari",
+    "relazioni fra coefficienti e radici"
    ]
   },
   {
@@ -997,6 +1053,10 @@
      "value": "m*(c3-c1)/(c2-c3)*2",
      "why": "Si ottiene raddoppiando il risultato."
     }
+   ],
+   "concepts": [
+    "dal testo all'equazione",
+    "proporzioni"
    ]
   },
   {
@@ -1043,6 +1103,10 @@
      "value": "Tc*2",
      "why": "Si ottiene raddoppiando il tempo corretto."
     }
+   ],
+   "concepts": [
+    "dal testo all'equazione",
+    "proporzioni"
    ]
   },
   {
@@ -1114,6 +1178,9 @@
      "value": "h*(v1+v2)*2",
      "why": "Raddoppia la distanza corretta."
     }
+   ],
+   "concepts": [
+    "dal testo all'equazione"
    ]
   },
   {
@@ -1165,6 +1232,295 @@
     {
      "value": "m*(n*(qq-1)/(m-qq))-n*(qq-1)/(m-qq)",
      "why": "È la differenza fra le due età."
+    }
+   ],
+   "concepts": [
+    "dal testo all'equazione"
+   ]
+  },
+  {
+   "id": "mc04-identita",
+   "topic": "identità ed equazioni",
+   "concepts": [
+    "uguaglianza, identità ed equazione",
+    "insieme soluzione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a)",
+    "abs(b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "L'uguaglianza \\(({{a}}x+{{b}})^2={{a*a}}x^2+{{2*a*b}}x+{{b*b}}\\) è:",
+   "explanation": "Sviluppando il quadrato del binomio si ottiene esattamente il secondo membro, quindi l'uguaglianza vale per ogni valore di \\(x\\) e il suo insieme soluzione coincide con i numeri reali.",
+   "choices": [
+    {
+     "text": "un'identità, vera per ogni \\(x\\)",
+     "correct": true
+    },
+    {
+     "text": "un'equazione con la sola soluzione \\(x=0\\)",
+     "why": "Anche \\(x=1\\) la soddisfa, dato che entrambi i membri valgono \\({{(a+b)*(a+b)}}\\)."
+    },
+    {
+     "text": "un'equazione con due soluzioni",
+     "why": "Portando tutto al primo membro resta \\(0=0\\), quindi le soluzioni sono infinite."
+    },
+    {
+     "text": "un'equazione impossibile",
+     "why": "L'uguaglianza è soddisfatta, per esempio da \\(x=0\\), dove entrambi i membri valgono \\({{b*b}}\\)."
+    },
+    {
+     "text": "un'equazione di secondo grado con una radice doppia",
+     "why": "Una radice doppia richiede un insieme soluzione di un solo elemento."
+    }
+   ]
+  },
+  {
+   "id": "mc04-completamento-quadrato",
+   "topic": "completamento del quadrato",
+   "concepts": [
+    "completamento del quadrato",
+    "formula risolutiva e discriminante"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "hh",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "kk",
+     "from": -20,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(hh)",
+    "abs(kk)",
+    "abs(kk+hh*hh)",
+    "abs(2*hh)"
+   ],
+   "answer": "kk",
+   "check": "risposta+hh*hh-(kk+hh*hh)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Completando il quadrato, \\(x^2{{sign(2*hh)}}x{{sign(kk+hh*hh)}}\\) si scrive come \\((x{{sign(hh)}})^2+k\\). Quanto vale \\(k\\)?",
+   "explanation": "Metà del coefficiente di \\(x\\) vale \\({{hh}}\\), quindi \\((x{{sign(hh)}})^2=x^2{{sign(2*hh)}}x+{{hh*hh}}\\). Per ritrovare il termine noto \\({{kk+hh*hh}}\\) serve \\(k={{kk+hh*hh}}-{{hh*hh}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "kk+hh*hh",
+     "why": "È il termine noto di partenza invece della costante residua."
+    },
+    {
+     "value": "kk+2*hh*hh",
+     "why": "Il quadrato di metà coefficiente è stato sommato invece che sottratto."
+    },
+    {
+     "value": "0-kk",
+     "why": "Il segno della costante risulta invertito."
+    },
+    {
+     "value": "kk-hh*hh",
+     "why": "Il quadrato di metà coefficiente è stato sottratto due volte."
+    }
+   ]
+  },
+  {
+   "id": "mc04-irrazionale",
+   "topic": "equazioni irrazionali",
+   "concepts": [
+    "equazioni irrazionali e verifica",
+    "insieme soluzione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "x0",
+     "from": 0,
+     "to": 12
+    },
+    {
+     "name": "bb",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(x0+bb)",
+    "max(0,x0+bb)",
+    "max(0,(x0+bb)*(x0+bb)-2*x0)",
+    "abs(x0)"
+   ],
+   "answer": "x0",
+   "check": "(risposta+bb)*(risposta+bb)-(2*risposta+(x0+bb)*(x0+bb)-2*x0)",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Qual è l'unica soluzione accettabile di \\(\\sqrt{2x+{{(x0+bb)*(x0+bb)-2*x0}}}=x+{{bb}}\\)?",
+   "explanation": "Elevando al quadrato si ottiene \\(x^2+{{2*bb-2}}x+{{bb*bb-((x0+bb)*(x0+bb)-2*x0)}}=0\\). Fra le due radici resta accettabile la sola \\(x={{risposta}}\\), che rende positivo il secondo membro \\(x+{{bb}}\\).",
+   "distractors": [
+    {
+     "value": "0-x0-2*bb",
+     "why": "È la radice che va scartata, dato che rende negativo il secondo membro."
+    },
+    {
+     "value": "x0+bb",
+     "why": "È il valore del secondo membro invece della soluzione."
+    },
+    {
+     "value": "0-bb",
+     "why": "È il valore che annulla il secondo membro."
+    },
+    {
+     "value": "x0+1",
+     "why": "Si ottiene sbagliando di una unità la radice dell'equazione quadrata."
+    }
+   ]
+  },
+  {
+   "id": "mc04-cramer",
+   "topic": "metodo di Cramer",
+   "concepts": [
+    "metodo di Cramer",
+    "sistemi lineari e posizione delle rette"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "b",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "c",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "d",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "e",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "g",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a*d-b*c)",
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(d)",
+    "abs(a*d)-abs(b*c)+100"
+   ],
+   "answer": "a*d-b*c",
+   "check": "risposta-(a*d-b*c)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale il determinante dei coefficienti del sistema \\(\\begin{cases}{{a}}x{{sign(b)}}y={{e}}\\\\ {{c}}x{{sign(d)}}y={{g}}\\end{cases}\\)?",
+   "explanation": "Il determinante dei coefficienti vale \\({{a}}\\cdot{{d}}-({{b}})\\cdot{{c}}={{a*d}}-({{b*c}})={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*d+b*c",
+     "why": "I due prodotti sono stati sommati invece che sottratti."
+    },
+    {
+     "value": "b*c-a*d",
+     "why": "L'ordine della sottrazione risulta invertito."
+    },
+    {
+     "value": "a*c-b*d",
+     "why": "I termini sono stati accoppiati per colonne invece che in diagonale."
+    },
+    {
+     "value": "a*b-c*d",
+     "why": "I termini sono stati accoppiati per righe invece che in diagonale."
+    }
+   ]
+  },
+  {
+   "id": "mc04-parametro-grado",
+   "topic": "parametro che cambia il grado",
+   "concepts": [
+    "parametro che cambia il grado",
+    "equazioni con parametro"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(a-b)",
+    "abs(a-c)",
+    "abs(b-c)"
+   ],
+   "answer": "a",
+   "check": "risposta-a",
+   "format": "\\(k={{valore}}\\)",
+   "prompt": "Per quale valore di \\(k\\) l'equazione \\((k-{{a}})x^2+{{b}}x+{{c}}=0\\) diventa di primo grado?",
+   "explanation": "Il grado scende a uno quando il coefficiente di \\(x^2\\) si annulla, cioè per \\(k={{a}}\\); l'equazione diventa allora \\({{b}}x+{{c}}=0\\), con la sola soluzione \\(x={{frac(0-c,b)}}\\).",
+   "distractors": [
+    {
+     "value": "0-a",
+     "why": "Il segno risulta invertito rispetto alla condizione \\(k-{{a}}=0\\)."
+    },
+    {
+     "value": "b",
+     "why": "È il coefficiente di \\(x\\) invece del valore che annulla quello di \\(x^2\\)."
+    },
+    {
+     "value": "c",
+     "why": "È il termine noto invece del valore cercato."
+    },
+    {
+     "value": "a+1",
+     "why": "Con questo valore il coefficiente di \\(x^2\\) vale uno, quindi il grado resta due."
     }
    ]
   }
