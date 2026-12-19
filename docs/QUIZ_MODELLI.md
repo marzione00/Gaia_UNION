@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 184 su 10 unità delle 125 con moduli, per una riserva di 13.287.382 quesiti concreti. I concetti coperti sono 194 dei 194 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 202 su 11 unità delle 125 con moduli, per una riserva di 13.343.249 quesiti concreti. I concetti coperti sono 213 dei 213 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -18,6 +18,7 @@ Finora i modelli sono 184 su 10 unità delle 125 con moduli, per una riserva di 
 | math-c08 | 18 | 241.637 | 19 | 19 | nessuno |
 | math-c09 | 16 | 4247 | 19 | 19 | nessuno |
 | math-c10 | 18 | 3970 | 19 | 19 | nessuno |
+| math-c11 | 18 | 55.867 | 19 | 19 | nessuno |
 
 ## math-c01
 
@@ -272,3 +273,28 @@ Difficoltà: 3 base, 8 media, 5 alta.
 | `mc10-combinazioni-ripetizione` | combinazioni con ripetizione | alta | 110 | 22 | combinazioni con ripetizione; combinazioni |
 
 Difficoltà: 3 base, 9 media, 6 alta.
+
+## math-c11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc11-trasversali` | rette parallele e trasversali | base | 70 | 136 | rette parallele e trasversali; somma degli angoli di un triangolo |
+| `mc11-somma-angoli` | somma degli angoli di un triangolo | base | 70 | 6561 | somma degli angoli di un triangolo; classificazione dei triangoli |
+| `mc11-similitudine` | similitudine e rapporto di scala | media | 90 | 5556 | similitudine e rapporto di scala; leggi di scala per aree e volumi |
+| `mc11-euclide` | teoremi di Euclide | media | 100 | 326 | teoremi di Euclide; teorema di Pitagora |
+| `mc11-baricentro` | mediane e baricentro | media | 90 | 33 | mediane e baricentro; dati sufficienti e costruzioni ausiliarie |
+| `mc11-aree` | aree dei poligoni | base | 80 | 340 | aree dei poligoni; dati sufficienti e costruzioni ausiliarie |
+| `mc11-erone` | formula di Erone | alta | 115 | 37 | formula di Erone; aree dei poligoni |
+| `mc11-cerchio` | circonferenza e cerchio | base | 80 | 38 | circonferenza e cerchio; aree dei poligoni |
+| `mc11-angolo-centro` | angoli al centro e alla circonferenza | media | 85 | 76 | angoli al centro e alla circonferenza; circonferenza e cerchio |
+| `mc11-prisma` | prismi e cilindri | media | 85 | 3899 | prismi e cilindri; leggi di scala per aree e volumi |
+| `mc11-piramide` | piramidi e coni | media | 90 | 129 | piramidi e coni; prismi e cilindri |
+| `mc11-sfera` | sfera e principio di Cavalieri | alta | 100 | 19 | sfera e principio di Cavalieri; piramidi e coni |
+| `mc11-leggi-scala` | leggi di scala per aree e volumi | media | 90 | 290 | leggi di scala per aree e volumi; similitudine e rapporto di scala |
+| `mc11-congruenza` | criteri di congruenza | media | 95 | 36.597 | criteri di congruenza; classificazione dei triangoli |
+| `mc11-assi-bisettrici` | assi, bisettrici e circonferenze | media | 95 | 29 | assi, bisettrici e circonferenze; mediane e baricentro |
+| `mc11-disuguaglianza` | disuguaglianza triangolare | media | 95 | 297 | disuguaglianza triangolare; classificazione dei triangoli |
+| `mc11-classificazione` | classificazione dei triangoli | base | 80 | 1360 | classificazione dei triangoli; somma degli angoli di un triangolo |
+| `mc11-pitagora` | teorema di Pitagora | base | 80 | 144 | teorema di Pitagora; teoremi di Euclide |
+
+Difficoltà: 6 base, 10 media, 2 alta.

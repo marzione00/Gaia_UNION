@@ -1,0 +1,1030 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c11",
+ "planet": 11,
+ "discipline": "Matematica",
+ "title": "Geometria euclidea e solidi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc11-trasversali",
+   "topic": "rette parallele e trasversali",
+   "concepts": [
+    "rette parallele e trasversali",
+    "somma degli angoli di un triangolo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 20,
+     "to": 160
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(g-90)",
+    "abs(g-(180-g))"
+   ],
+   "answer": "180-g",
+   "check": "risposta-(180-g)",
+   "format": "\\({{valore}}^\\circ\\)",
+   "prompt": "Due rette parallele tagliate da una trasversale formano un angolo di \\({{g}}^\\circ\\). Quanto misura il suo coniugato interno?",
+   "explanation": "Gli angoli coniugati interni sono supplementari, quindi l'altro vale \\(180^\\circ-{{g}}^\\circ={{risposta}}^\\circ\\).",
+   "distractors": [
+    {
+     "value": "g",
+     "why": "È l'angolo di partenza, uguale al suo alterno interno invece che al coniugato."
+    },
+    {
+     "value": "90-g",
+     "why": "È il complementare invece del supplementare."
+    },
+    {
+     "value": "360-g",
+     "why": "L'angolo è stato sottratto da un giro invece che da un angolo piatto."
+    },
+    {
+     "value": "2*g",
+     "why": "L'angolo è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mc11-somma-angoli",
+   "topic": "somma degli angoli di un triangolo",
+   "concepts": [
+    "somma degli angoli di un triangolo",
+    "classificazione dei triangoli"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 20,
+     "to": 120
+    },
+    {
+     "name": "b",
+     "from": 20,
+     "to": 120
+    }
+   ],
+   "guards": [
+    "max(0,160-a-b)",
+    "abs(a-b)",
+    "abs(180-a-b-a)",
+    "abs(180-a-b-b)"
+   ],
+   "answer": "180-a-b",
+   "check": "risposta-(180-a-b)",
+   "format": "\\({{valore}}^\\circ\\)",
+   "prompt": "Un triangolo ha due angoli di \\({{a}}^\\circ\\) e \\({{b}}^\\circ\\). Quanto misura il terzo?",
+   "explanation": "La somma degli angoli interni vale \\(180^\\circ\\), quindi il terzo misura \\(180^\\circ-{{a}}^\\circ-{{b}}^\\circ={{risposta}}^\\circ\\).",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "I due angoli noti sono stati sommati senza sottrarli dall'angolo piatto."
+    },
+    {
+     "value": "360-a-b",
+     "why": "La somma degli angoli interni è stata presa uguale a un giro."
+    },
+    {
+     "value": "abs(90-a-b)",
+     "why": "La somma è stata presa uguale a un angolo retto."
+    },
+    {
+     "value": "180-a",
+     "why": "Il secondo angolo noto è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mc11-similitudine",
+   "topic": "similitudine e rapporto di scala",
+   "concepts": [
+    "similitudine e rapporto di scala",
+    "leggi di scala per aree e volumi"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 8
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(k)",
+    "abs(a-b)",
+    "abs(b*k-b)",
+    "abs(b*k-a)"
+   ],
+   "answer": "b*k",
+   "check": "risposta-b*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Due triangoli simili hanno il primo lato di \\({{a}}\\) e \\({{a*k}}\\). Se nel primo un altro lato misura \\({{b}}\\), quanto misura il corrispondente nel secondo?",
+   "explanation": "Il rapporto di scala vale \\(\\dfrac{{{a*k}}}{{{a}}}={{k}}\\), quindi ogni lato si moltiplica per \\({{k}}\\): \\({{b}}\\cdot{{k}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "b+k",
+     "why": "Il rapporto è stato sommato invece che moltiplicato."
+    },
+    {
+     "value": "b*k*k",
+     "why": "Il rapporto è stato applicato due volte, come per le aree."
+    },
+    {
+     "value": "b",
+     "why": "Il rapporto di scala è stato trascurato."
+    },
+    {
+     "value": "b+a*k-a",
+     "why": "La differenza fra i primi lati è stata sommata invece di applicare il rapporto."
+    }
+   ]
+  },
+  {
+   "id": "mc11-euclide",
+   "topic": "teoremi di Euclide",
+   "concepts": [
+    "teoremi di Euclide",
+    "teorema di Pitagora"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "max(0,ceil(abs(sqrt(p*q)-round(sqrt(p*q)))-0.000001))",
+    "abs(p*q-p-q)"
+   ],
+   "answer": "p*q",
+   "check": "risposta-p*q",
+   "format": "\\(\\sqrt{{{valore}}}\\)",
+   "prompt": "L'altezza relativa all'ipotenusa divide quest'ultima in due parti di \\({{p}}\\) e \\({{q}}\\). Quanto misura l'altezza?",
+   "explanation": "Il secondo teorema di Euclide dà \\(h^2={{p}}\\cdot{{q}}={{p*q}}\\), quindi \\(h=\\sqrt{{{risposta}}}\\).",
+   "distractors": [
+    {
+     "value": "p+q",
+     "why": "Le due parti sono state sommate invece che moltiplicate."
+    },
+    {
+     "value": "(p+q)*(p+q)",
+     "why": "È il quadrato dell'ipotenusa invece del prodotto delle sue parti."
+    },
+    {
+     "value": "p*(p+q)",
+     "why": "È il quadrato del cateto che insiste su \\({{p}}\\), dato dal primo teorema."
+    },
+    {
+     "value": "abs(p-q)",
+     "why": "Le due parti sono state sottratte invece che moltiplicate."
+    }
+   ]
+  },
+  {
+   "id": "mc11-baricentro",
+   "topic": "mediane e baricentro",
+   "concepts": [
+    "mediane e baricentro",
+    "dati sufficienti e costruzioni ausiliarie"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "m",
+     "values": [
+      6,
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      54,
+      60,
+      66,
+      72,
+      78,
+      84,
+      90,
+      96,
+      102,
+      108,
+      114,
+      120,
+      126,
+      132,
+      138,
+      144,
+      150,
+      156,
+      162,
+      168,
+      174,
+      180,
+      186,
+      192,
+      198
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "1-ceil(abs(2*m/3-round(2*m/3))-0.000001)",
+    "abs(2*m/3-m/3)"
+   ],
+   "answer": "2*m/3",
+   "check": "3*risposta-2*m",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una mediana misura \\({{m}}\\). A quale distanza dal vertice cade il baricentro?",
+   "explanation": "Il baricentro divide ogni mediana in parti di rapporto due a uno a partire dal vertice: \\(\\dfrac{2}{3}\\cdot{{m}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m/3",
+     "why": "È la distanza dal punto medio del lato invece che dal vertice."
+    },
+    {
+     "value": "m/2",
+     "why": "La mediana è stata divisa a metà invece che in due terzi."
+    },
+    {
+     "value": "m",
+     "why": "È l'intera mediana invece della sola parte verso il vertice."
+    },
+    {
+     "value": "2*m",
+     "why": "La mediana è stata raddoppiata."
+    }
+   ]
+  },
+  {
+   "id": "mc11-aree",
+   "topic": "aree dei poligoni",
+   "concepts": [
+    "aree dei poligoni",
+    "dati sufficienti e costruzioni ausiliarie"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "h",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(b-h)",
+    "1-ceil(abs(b*h/2-round(b*h/2))-0.000001)",
+    "abs(b*h/2-b)",
+    "abs(b*h/2-h)"
+   ],
+   "answer": "b*h/2",
+   "check": "2*risposta-b*h",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un triangolo ha base \\({{b}}\\) e altezza \\({{h}}\\). Qual è la sua area?",
+   "explanation": "L'area del triangolo è metà del prodotto di base e altezza: \\(\\dfrac{{{b}}\\cdot{{h}}}{2}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "b*h",
+     "why": "Il fattore un mezzo è stato trascurato, come per un rettangolo."
+    },
+    {
+     "value": "b+h",
+     "why": "Base e altezza sono state sommate invece che moltiplicate."
+    },
+    {
+     "value": "(b+h)/2",
+     "why": "È la media di base e altezza invece dell'area."
+    },
+    {
+     "value": "b*h/4",
+     "why": "Il fattore è stato dimezzato una seconda volta."
+    }
+   ]
+  },
+  {
+   "id": "mc11-erone",
+   "topic": "formula di Erone",
+   "concepts": [
+    "formula di Erone",
+    "aree dei poligoni"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      5,
+      13,
+      10,
+      17,
+      25,
+      20,
+      26,
+      15,
+      29,
+      37,
+      25,
+      39,
+      41,
+      30,
+      34
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      5,
+      13,
+      10,
+      17,
+      25,
+      20,
+      26,
+      15,
+      29,
+      37,
+      25,
+      39,
+      41,
+      30,
+      34
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      6,
+      8,
+      10,
+      16,
+      14,
+      24,
+      30,
+      18,
+      20,
+      40,
+      48,
+      36,
+      50,
+      42,
+      32
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,1-ceil(abs(a-b)-0.000001))",
+    "max(0,a+b-c-1)",
+    "max(0,1-ceil(abs(4*a*a-c*c-4*(a*a-c*c/4))-0.000001))",
+    "1-ceil(abs(c*sqrt(a*a-c*c/4)/2-round(c*sqrt(a*a-c*c/4)/2))-0.000001)",
+    "max(0,a*a-c*c/4-1)"
+   ],
+   "answer": "c*sqrt(a*a-c*c/4)/2",
+   "check": "4*risposta*risposta-c*c*(a*a-c*c/4)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un triangolo isoscele ha i lati obliqui di \\({{a}}\\) e la base di \\({{c}}\\). Qual è la sua area?",
+   "explanation": "L'altezza sulla base vale \\(\\sqrt{{{a*a}}-{{c*c/4}}}={{sqrt(a*a-c*c/4)}}\\), quindi l'area è \\(\\dfrac{{{c}}\\cdot{{sqrt(a*a-c*c/4)}}}{2}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*c/2",
+     "why": "L'altezza è stata confusa con il lato obliquo."
+    },
+    {
+     "value": "c*sqrt(a*a-c*c/4)",
+     "why": "Il fattore un mezzo è stato trascurato."
+    },
+    {
+     "value": "a*a",
+     "why": "È il quadrato del lato obliquo invece dell'area."
+    },
+    {
+     "value": "c*a",
+     "why": "Base e lato obliquo sono stati moltiplicati senza dimezzare e senza l'altezza."
+    }
+   ]
+  },
+  {
+   "id": "mc11-cerchio",
+   "topic": "circonferenza e cerchio",
+   "concepts": [
+    "circonferenza e cerchio",
+    "aree dei poligoni"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(r*r-2*r)"
+   ],
+   "answer": "r*r",
+   "check": "risposta-r*r",
+   "format": "\\({{valore}}\\pi\\)",
+   "prompt": "Qual è l'area di un cerchio di raggio \\({{r}}\\)?",
+   "explanation": "L'area vale \\(\\pi r^2=\\pi\\cdot{{r*r}}\\), quindi il coefficiente di \\(\\pi\\) è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2*r",
+     "why": "È il coefficiente della circonferenza invece dell'area."
+    },
+    {
+     "value": "r",
+     "why": "È il raggio invece del suo quadrato."
+    },
+    {
+     "value": "4*r*r",
+     "why": "Il raggio è stato scambiato con il diametro."
+    },
+    {
+     "value": "(r+1)*(r+1)",
+     "why": "Il raggio è stato aumentato di un'unità prima di elevarlo al quadrato."
+    }
+   ]
+  },
+  {
+   "id": "mc11-angolo-centro",
+   "topic": "angoli al centro e alla circonferenza",
+   "concepts": [
+    "angoli al centro e alla circonferenza",
+    "circonferenza e cerchio"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 88
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(g-45)",
+    "abs(2*g-g)"
+   ],
+   "answer": "2*g",
+   "check": "risposta-2*g",
+   "format": "\\({{valore}}^\\circ\\)",
+   "prompt": "Un angolo alla circonferenza misura \\({{g}}^\\circ\\). Quanto misura l'angolo al centro che insiste sullo stesso arco?",
+   "explanation": "L'angolo al centro è il doppio di quello alla circonferenza sullo stesso arco: \\(2\\cdot{{g}}^\\circ={{risposta}}^\\circ\\).",
+   "distractors": [
+    {
+     "value": "g",
+     "why": "I due angoli sono stati presi uguali."
+    },
+    {
+     "value": "round(g/2)",
+     "why": "Il rapporto è stato applicato al contrario, dimezzando invece di raddoppiare."
+    },
+    {
+     "value": "180-g",
+     "why": "L'angolo è stato preso come supplementare."
+    },
+    {
+     "value": "4*g",
+     "why": "Il fattore due è stato applicato due volte."
+    }
+   ]
+  },
+  {
+   "id": "mc11-prisma",
+   "topic": "prismi e cilindri",
+   "concepts": [
+    "prismi e cilindri",
+    "leggi di scala per aree e volumi"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "h",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(b-h)",
+    "abs(a*b*h-a*b)",
+    "abs(a*b*h-a-b-h)"
+   ],
+   "answer": "a*b*h",
+   "check": "risposta-a*b*h",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un prisma retto ha base rettangolare di lati \\({{a}}\\) e \\({{b}}\\) e altezza \\({{h}}\\). Qual è il suo volume?",
+   "explanation": "Il volume di un prisma è area di base per altezza: \\({{a}}\\cdot{{b}}\\cdot{{h}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*b",
+     "why": "L'altezza è stata trascurata, restando all'area di base."
+    },
+    {
+     "value": "a+b+h",
+     "why": "Le tre misure sono state sommate invece che moltiplicate."
+    },
+    {
+     "value": "2*(a*b+a*h+b*h)",
+     "why": "È la superficie totale invece del volume."
+    },
+    {
+     "value": "a*b*h/3",
+     "why": "È stato applicato il fattore un terzo, valido per piramidi e coni."
+    }
+   ]
+  },
+  {
+   "id": "mc11-piramide",
+   "topic": "piramidi e coni",
+   "concepts": [
+    "piramidi e coni",
+    "prismi e cilindri"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    {
+     "name": "h",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(h)",
+    "1-ceil(abs(a*a*h/3-round(a*a*h/3))-0.000001)",
+    "abs(a*a*h/3-a*a)"
+   ],
+   "answer": "a*a*h/3",
+   "check": "3*risposta-a*a*h",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una piramide retta ha base quadrata di lato \\({{a}}\\) e altezza \\({{h}}\\). Qual è il suo volume?",
+   "explanation": "Il volume della piramide è un terzo di quello del prisma di pari base e altezza: \\(\\dfrac{{{a*a}}\\cdot{{h}}}{3}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*a*h",
+     "why": "Il fattore un terzo è stato trascurato, restando al volume del prisma."
+    },
+    {
+     "value": "a*a",
+     "why": "L'altezza è stata trascurata, restando all'area di base."
+    },
+    {
+     "value": "a*h/3",
+     "why": "Il lato di base è stato contato una sola volta invece che al quadrato."
+    },
+    {
+     "value": "a*a*h/2",
+     "why": "Il fattore è stato preso uguale a un mezzo invece che a un terzo."
+    }
+   ]
+  },
+  {
+   "id": "mc11-sfera",
+   "topic": "sfera e principio di Cavalieri",
+   "concepts": [
+    "sfera e principio di Cavalieri",
+    "piramidi e coni"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39,
+      42,
+      45,
+      48,
+      51,
+      54,
+      57,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "1-ceil(abs(4*r*r*r/3-round(4*r*r*r/3))-0.000001)",
+    "abs(4*r*r*r/3-r*r*r)"
+   ],
+   "answer": "4*r*r*r/3",
+   "check": "3*risposta-4*r*r*r",
+   "format": "\\({{valore}}\\pi\\)",
+   "prompt": "Qual è il volume di una sfera di raggio \\({{r}}\\)?",
+   "explanation": "Il volume vale \\(\\dfrac{4}{3}\\pi r^3=\\dfrac{4\\cdot{{r*r*r}}}{3}\\pi={{risposta}}\\pi\\), come segue dal principio di Cavalieri applicato alla semisfera.",
+   "distractors": [
+    {
+     "value": "r*r*r",
+     "why": "Il fattore quattro terzi è stato trascurato."
+    },
+    {
+     "value": "4*r*r",
+     "why": "È il coefficiente della superficie invece del volume."
+    },
+    {
+     "value": "4*r*r*r",
+     "why": "La divisione per tre è stata omessa."
+    },
+    {
+     "value": "2*r*r*r",
+     "why": "Il fattore è stato preso uguale a due invece che a quattro terzi."
+    }
+   ]
+  },
+  {
+   "id": "mc11-leggi-scala",
+   "topic": "leggi di scala per aree e volumi",
+   "concepts": [
+    "leggi di scala per aree e volumi",
+    "similitudine e rapporto di scala"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "v",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k-1)",
+    "abs(v)",
+    "abs(k*k*k-k*k)"
+   ],
+   "answer": "k*k*k",
+   "check": "risposta-k*k*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Le lunghezze di un solido vengono moltiplicate per \\({{k}}\\). Per quale fattore si moltiplica il volume?",
+   "explanation": "Il volume dipende dal prodotto di tre lunghezze, quindi il fattore compare tre volte: \\({{k}}^3={{risposta}}\\), mentre le aree crescono di \\({{k*k}}\\).",
+   "distractors": [
+    {
+     "value": "k*k",
+     "why": "È il fattore delle aree, che moltiplica due lunghezze."
+    },
+    {
+     "value": "k",
+     "why": "È il fattore delle lunghezze."
+    },
+    {
+     "value": "3*k",
+     "why": "Il fattore è stato triplicato invece di elevato al cubo."
+    },
+    {
+     "value": "k+3",
+     "why": "Il tre è stato sommato invece di comparire come esponente."
+    }
+   ]
+  },
+  {
+   "id": "mc11-congruenza",
+   "topic": "criteri di congruenza",
+   "concepts": [
+    "criteri di congruenza",
+    "classificazione dei triangoli"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 3,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 3,
+     "to": 20
+    },
+    {
+     "name": "g",
+     "from": 20,
+     "to": 140
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(g)",
+    "abs(g-90)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Due triangoli hanno lati di \\({{a}}\\) e \\({{b}}\\) e l'angolo di \\({{g}}^\\circ\\) compreso fra essi. Sono congruenti?",
+   "explanation": "Due lati e l'angolo compreso determinano il triangolo, quindi i due triangoli sono congruenti per il primo criterio.",
+   "choices": [
+    {
+     "text": "sì, per il primo criterio",
+     "correct": true
+    },
+    {
+     "text": "no, servono i tre lati",
+     "why": "Il primo criterio basta con due lati e l'angolo fra essi compreso."
+    },
+    {
+     "text": "sì, ma soltanto se \\({{g}}^\\circ\\) è retto",
+     "why": "Il criterio vale per qualunque ampiezza dell'angolo compreso."
+    },
+    {
+     "text": "no, i dati determinano soltanto la forma",
+     "why": "Due lati con l'angolo compreso fissano anche le misure, quindi la congruenza segue."
+    },
+    {
+     "text": "sì, per il secondo criterio",
+     "why": "Il secondo criterio parte da un lato con i due angoli adiacenti, mentre qui i dati sono due lati e l'angolo compreso."
+    }
+   ]
+  },
+  {
+   "id": "mc11-assi-bisettrici",
+   "topic": "assi, bisettrici e circonferenze",
+   "concepts": [
+    "assi, bisettrici e circonferenze",
+    "mediane e baricentro"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(r-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "In un triangolo, dove si incontrano gli assi dei tre lati?",
+   "explanation": "Gli assi equidistano dagli estremi dei lati, quindi il loro punto comune equidista dai tre vertici: è il circocentro, centro della circonferenza circoscritta.",
+   "choices": [
+    {
+     "text": "nel circocentro, centro della circonferenza circoscritta",
+     "correct": true
+    },
+    {
+     "text": "nell'incentro, centro della circonferenza inscritta",
+     "why": "L'incentro nasce dalle bisettrici, che equidistano dai lati invece che dai vertici."
+    },
+    {
+     "text": "nel baricentro",
+     "why": "Il baricentro nasce dalle mediane, che congiungono i vertici ai punti medi."
+    },
+    {
+     "text": "nell'ortocentro",
+     "why": "L'ortocentro nasce dalle altezze, perpendicolari ai lati per i vertici opposti."
+    },
+    {
+     "text": "in un punto diverso per ogni triangolo, privo di nome",
+     "why": "I tre assi concorrono sempre in un punto, chiamato circocentro."
+    }
+   ]
+  },
+  {
+   "id": "mc11-disuguaglianza",
+   "topic": "disuguaglianza triangolare",
+   "concepts": [
+    "disuguaglianza triangolare",
+    "classificazione dei triangoli"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 3,
+     "to": 30
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(d)",
+    "abs(2*a-1-a)",
+    "abs(2*a-1-d)"
+   ],
+   "answer": "2*a-1",
+   "check": "risposta-(2*a-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Due lati misurano \\({{a}}\\) e \\({{a+d}}\\). Quanti valori interi può assumere il terzo lato?",
+   "explanation": "La disuguaglianza triangolare chiede \\({{d}}<c<{{2*a+d}}\\), quindi i valori interi vanno da \\({{d+1}}\\) a \\({{2*a+d-1}}\\) e sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2*a",
+     "why": "Un estremo è stato incluso, mentre lì il triangolo degenera."
+    },
+    {
+     "value": "2*a+1",
+     "why": "Entrambi gli estremi sono stati inclusi, mentre lì il triangolo degenera."
+    },
+    {
+     "value": "2*a+d",
+     "why": "È la somma dei due lati invece del numero dei valori ammessi."
+    },
+    {
+     "value": "d",
+     "why": "È la differenza dei due lati invece del numero dei valori ammessi."
+    }
+   ]
+  },
+  {
+   "id": "mc11-classificazione",
+   "topic": "classificazione dei triangoli",
+   "concepts": [
+    "classificazione dei triangoli",
+    "somma degli angoli di un triangolo"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 95,
+     "to": 140
+    },
+    {
+     "name": "b",
+     "from": 10,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "max(0,170-a-b)",
+    "abs(a-b)",
+    "max(0,a-91)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un triangolo ha angoli di \\({{a}}^\\circ\\) e \\({{b}}^\\circ\\). Come si classifica rispetto agli angoli?",
+   "explanation": "Il terzo angolo vale \\({{180-a-b}}^\\circ\\) e il maggiore, \\({{a}}^\\circ\\), supera l'angolo retto: il triangolo è ottusangolo.",
+   "choices": [
+    {
+     "text": "ottusangolo",
+     "correct": true
+    },
+    {
+     "text": "acutangolo",
+     "why": "L'angolo di \\({{a}}^\\circ\\) supera i \\(90^\\circ\\), quindi un angolo ottuso esiste."
+    },
+    {
+     "text": "rettangolo",
+     "why": "Nessuno dei tre angoli misura esattamente \\(90^\\circ\\)."
+    },
+    {
+     "text": "equilatero",
+     "why": "Un triangolo equilatero ha tre angoli di \\(60^\\circ\\) ciascuno."
+    },
+    {
+     "text": "impossibile da costruire",
+     "why": "La somma dei tre angoli vale \\(180^\\circ\\), quindi il triangolo esiste."
+    }
+   ]
+  },
+  {
+   "id": "mc11-pitagora",
+   "topic": "teorema di Pitagora",
+   "concepts": [
+    "teorema di Pitagora",
+    "teoremi di Euclide"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 10
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "max(0,m-n-1)",
+    "abs(k)",
+    "abs(m*m-n*n-2*m*n)",
+    "abs(k*(m*m+n*n)-k*2*m*n)"
+   ],
+   "answer": "k*(m*m+n*n)",
+   "check": "risposta-k*(m*m+n*n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un triangolo rettangolo ha cateti \\({{k*(m*m-n*n)}}\\) e \\({{k*2*m*n}}\\). Quanto misura l'ipotenusa?",
+   "explanation": "Il teorema di Pitagora dà \\(\\sqrt{{{k*k*(m*m-n*n)*(m*m-n*n)}}+{{k*k*4*m*m*n*n}}}={{risposta}}\\), perché i cateti formano una terna pitagorica.",
+   "distractors": [
+    {
+     "value": "k*(m*m-n*n)+k*2*m*n",
+     "why": "I cateti sono stati sommati invece di comporsi con il teorema."
+    },
+    {
+     "value": "k*2*m*n",
+     "why": "È uno dei cateti invece dell'ipotenusa."
+    },
+    {
+     "value": "k*(m*m-n*n)",
+     "why": "È l'altro cateto invece dell'ipotenusa."
+    },
+    {
+     "value": "k*k*(m*m+n*n)",
+     "why": "Il fattore di scala è stato applicato due volte."
+    }
+   ]
+  }
+ ]
+}
