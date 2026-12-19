@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 115 pianeti hanno i loro moduli: 2165 moduli di 24 tipi, 2.580.441 parole, di cui 378.851 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 116 pianeti hanno i loro moduli: 2185 moduli di 24 tipi, 2.605.102 parole, di cui 383.268 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -30,6 +30,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 97. La zona abitabile | 20 | 18 | 6 | 24.412 | 18% | 71 | 935 |
 | 98. Atmosfere, effetto serra e clima | 20 | 18 | 6 | 25.034 | 18% | 71 | 935 |
 | 99. Abitabilità attorno alle nane rosse | 20 | 18 | 6 | 24.489 | 18% | 71 | 935 |
+| 100. Biosfera, albedo e Daisyworld | 20 | 18 | 6 | 24.661 | 18% | 71 | 1150 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -817,6 +818,35 @@ Concetti: nana rossa; tipo spettrale; massa stellare; luminosità; convezione co
 | 18 | I limiti dei modelli di abitabilità | Modello e limiti | Approfondisci | 45 | 1230 | 192 | Spelunca Cornor |
 | 19 | Sintesi: la questione delle nane rosse | Sintesi | Approfondisci | 40 | 1255 | 198 | Saxum Alsil |
 | 20 | Problemi sulle nane rosse e sui loro pianeti | Banca di problemi | Applica | 60 | 1058 | 666 | Naufragium Arva |
+
+## 100. Biosfera, albedo e Daisyworld
+
+*Un pianeta abitabile con atmosfera densa e temperatura media di dieci gradi, dove la colonia studia come una biosfera modifichi l'albedo del proprio pianeta e se quella modifica possa stabilizzarne il clima* Pianeta B-25, area «Pianeti abitabili». Voci: Ingeborg Sandvik, climatologa, che misura l'albedo del pianeta da sei stagioni e tratta ogni regolazione come un'ipotesi da verificare; Chidi Nwachukwu, ecologo, che segue la copertura vegetale e il suo effetto sul bilancio radiativo; Fulvio Garlaschelli, tecnico degli strumenti, che costruisce e calibra gli albedometri; Romilda Sferrazza, insegnante, che fa costruire alle classi un modello a due specie prima di discutere di Gaia.
+
+Concetti: albedo; bilancio radiativo; temperatura di equilibrio; effetto serra; retroazione negativa; retroazione positiva; punto di equilibrio; stabilità; modello Daisyworld; ipotesi Gaia; regolazione omeostatica; selezione naturale; unità di selezione; coevoluzione fra vita e ambiente; copertura vegetale; retroazione fra ghiaccio e albedo; cicli biogeochimici; ciclo del carbonio; alterazione delle rocce silicatiche; termostato geologico; produttività primaria; capacità portante; parametro di controllo; traiettoria del sistema; argomento teleologico.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Albedo e bilancio radiativo | Capitolo di campo | Base | 90 | 1715 | 149 | Appulsus Toca |
+| 02 | Il modello a due coperture | Capitolo di campo | Applica | 90 | 1675 | 143 | base delle stazioni |
+| 03 | L'ipotesi Gaia e le sue critiche | Capitolo di campo | Approfondisci | 90 | 1617 | 192 | base delle stazioni |
+| 04 | Misurare l'albedo di una superficie | Esperimento sul campo | Base | 50 | 1277 | 185 | Domus vitreae Elora |
+| 05 | Le serie di copertura e temperatura | Lettura di dati | Applica | 60 | 1300 | 190 | Statio tempestatum Verra |
+| 06 | Il termostato e la stufa | Analogia guidata | Base | 40 | 1171 | 219 | Scaturigo Daza |
+| 07 | Un errore sul significato della regolazione | Errore del colono | Base | 45 | 1241 | 209 | Excubitorium Tenora |
+| 08 | La riunione sulla regolazione | Dialogo | Approfondisci | 55 | 1099 | 201 | Castrum primae expeditionis |
+| 09 | Perché il punto di equilibrio è stabile | Dimostrazione | Approfondisci | 55 | 1245 | 186 | Arcus Pefen |
+| 10 | Le retroazioni della Terra | Caso della colonia | Base | 50 | 1333 | 218 | Crustae Quaton |
+| 11 | Le immagini in tre bande | Biografia di uno strumento | Applica | 55 | 1165 | 158 | Bolis Tenten |
+| 12 | Quanto una copertura cambia il clima | Stima di Fermi | Applica | 50 | 1047 | 194 | Vena Givel |
+| 13 | La terrazza calda e la copertura pallida | Storia di una scoperta | Approfondisci | 55 | 1088 | 218 | Scalae Tongi |
+| 14 | Dall'albedo ai cicli biogeochimici | Ponte fra discipline | Approfondisci | 50 | 1028 | 188 | Obelisci Tonos |
+| 15 | La prima campagna di misura dell'albedo | Cronaca della colonia | Base | 45 | 1123 | 205 | Pharus Riten |
+| 16 | Glossario della regolazione | Glossario ragionato | Base | 40 | 1130 | 219 | Cippus Gipe |
+| 17 | La relazione della sesta stagione | Relazione di campo | Applica | 50 | 1170 | 191 | Fodina Padu |
+| 18 | I limiti del modello a due coperture | Modello e limiti | Approfondisci | 55 | 1087 | 203 | Spelunca Zaza |
+| 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1076 | 215 | Silva lapidea Ulvel |
+| 20 | Problemi sul bilancio e sulla regolazione | Banca di problemi | Applica | 70 | 1074 | 734 | Naufragium Mone |
 
 ## 101. Marte: acqua e abitabilità passata
 

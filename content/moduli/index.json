@@ -17010,6 +17010,693 @@
     }
    ]
   },
+  "biology-25": {
+   "indice": 99,
+   "titolo": "Biosfera, albedo e Daisyworld",
+   "area": "Pianeti abitabili",
+   "pianeta": "B-25",
+   "colonia": "Appulsus Toca",
+   "villaggio": "Pagus Hamoya",
+   "carta": {
+    "angolo": "Un pianeta abitabile con atmosfera densa e temperatura media di dieci gradi, dove la colonia studia come una biosfera modifichi l'albedo del proprio pianeta e se quella modifica possa stabilizzarne il clima",
+    "filo": [
+     "B-25 ha raggio 4664 chilometri e massa 0,3928 volte quella terrestre, da cui una gravità di 7,18 metri al secondo quadrato, pari a 0,732 volte quella terrestre. Orbita a 3,451 unità astronomiche da A5V, una stella bianca di classe A con temperatura efficace di 8100 kelvin e luminosità 12,30 volte quella solare. L'anno dura 1708,1 giorni terrestri e il giorno 15,86 ore.",
+     "Il pianeta riceve il 103,3 per cento del flusso terrestre e si trova dentro la zona abitabile conservativa di A5V, che va da 3,334 a 5,879 unità astronomiche. L'atmosfera pesa 5,73 bar, contiene il 3,19 per cento di anidride carbonica e trattiene 24,5 kelvin, quindi la temperatura media vale 9,77 gradi contro i 258,4 kelvin di equilibrio radiativo. L'albedo misurato vale il 28,09 per cento.",
+     "La colonia si occupa di una sola questione: quanto di quell'albedo dipenda dalla vita che lo copre. La superficie porta chiazze di vegetazione di tonalità diverse, da coperture scure prossime al basalto nudo a coperture pallide che riflettono molto più del suolo, e la loro estensione cambia con le stagioni lunghe dell'anno di 1708,1 giorni. Ogni variazione di copertura sposta l'albedo globale, e ogni centesimo di albedo vale 0,898 kelvin sulla temperatura di equilibrio.",
+     "Il programma che vi lavora si è dato tre compiti. Il primo è misurare l'albedo del pianeta e delle sue superfici, distinguendo il contributo del suolo da quello della vegetazione. Il secondo è costruire e verificare modelli di retroazione fra copertura vegetale e temperatura, a partire dal modello a due specie che Watson e Lovelock pubblicarono nel 1983. Il terzo è separare, nei risultati di quei modelli, ciò che segue dalla selezione naturale da ciò che richiederebbe una regolazione intenzionale.",
+     "Il pianeta ospita anche un villaggio, Pagus Hamoya, i cui abitanti coltivano terrazzamenti sui versanti esposti e tengono da generazioni un conto delle stagioni di crescita. Il programma ne usa le serie con il consenso del villaggio e le cita come fonte indipendente dalle proprie misure strumentali.",
+     "Ingeborg Sandvik ha aperto il quaderno dell'albedo, il registro in cui si annotano riflettanze, coperture e temperature, con una nota che il programma ripete: una retroazione negativa produce stabilità senza che nessuno la persegua, e confondere le due cose è l'errore più costoso di questo campo."
+    ]
+   },
+   "parole": 24661,
+   "autovalutazione": 4417,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-25/01-albedo-e-bilancio.md",
+     "titolo": "Albedo e bilancio radiativo",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 90,
+     "parole": 1715,
+     "autovalutazione": 149,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "albedo",
+      "media",
+      "sensibilita",
+      "vita",
+      "stagioni",
+      "misure",
+      "chiusura",
+      "dati",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Toca"
+     },
+     "concetti": [
+      "albedo",
+      "bilancio radiativo",
+      "temperatura di equilibrio",
+      "effetto serra"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-25/02-modello-daisyworld.md",
+     "titolo": "Il modello a due coperture",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1675,
+     "autovalutazione": 143,
+     "esercizi": 3,
+     "sezioni": [
+      "impianto",
+      "locale",
+      "regolazione",
+      "funziona",
+      "limiti",
+      "traiettoria",
+      "trasporto",
+      "nonafferma",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "modello Daisyworld",
+      "retroazione negativa",
+      "punto di equilibrio",
+      "stabilità",
+      "parametro di controllo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-25/03-ipotesi-gaia.md",
+     "titolo": "L'ipotesi Gaia e le sue critiche",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1617,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "versioni",
+      "obiezione",
+      "contributo",
+      "irrisolto",
+      "posizione",
+      "prova",
+      "dire",
+      "linguaggio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "ipotesi Gaia",
+      "regolazione omeostatica",
+      "selezione naturale",
+      "unità di selezione",
+      "coevoluzione fra vita e ambiente",
+      "argomento teleologico"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-25/04-esperimento-albedometro.md",
+     "titolo": "Misurare l'albedo di una superficie",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1277,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "incertezza",
+      "mostra",
+      "angolo",
+      "misto",
+      "taratura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Domus vitreae Elora"
+     },
+     "concetti": [
+      "albedo",
+      "bilancio radiativo",
+      "produttività primaria"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-25/05-dati-copertura.md",
+     "titolo": "Le serie di copertura e temperatura",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1300,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "serie",
+      "stagioni",
+      "composizione",
+      "anomalie",
+      "villaggio",
+      "qualita",
+      "stazioni",
+      "temperature",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Verra"
+     },
+     "concetti": [
+      "copertura vegetale",
+      "albedo",
+      "produttività primaria",
+      "retroazione negativa"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-25/06-analogia-termostato.md",
+     "titolo": "Il termostato e la stufa",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1171,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "analogia",
+      "aiuta",
+      "inganna",
+      "migliore",
+      "traduzione",
+      "altri",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Scaturigo Daza"
+     },
+     "concetti": [
+      "retroazione negativa",
+      "retroazione positiva",
+      "punto di equilibrio",
+      "argomento teleologico"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-25/07-errore-gaia.md",
+     "titolo": "Un errore sul significato della regolazione",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1241,
+     "autovalutazione": 209,
+     "esercizi": 3,
+     "sezioni": [
+      "errore",
+      "attraente",
+      "correzione",
+      "simmetrico",
+      "individuato",
+      "successive",
+      "controllo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Excubitorium Tenora"
+     },
+     "concetti": [
+      "argomento teleologico",
+      "retroazione negativa",
+      "ipotesi Gaia",
+      "selezione naturale"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-25/08-dialogo-regolazione.md",
+     "titolo": "La riunione sulla regolazione",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1099,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "nodo",
+      "tecnico",
+      "conclusione",
+      "merito",
+      "aperto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "ipotesi Gaia",
+      "regolazione omeostatica",
+      "retroazione negativa",
+      "coevoluzione fra vita e ambiente"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-25/09-dimostrazione-stabilita.md",
+     "titolo": "Perché il punto di equilibrio è stabile",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1245,
+     "autovalutazione": 186,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "segno",
+      "limiti",
+      "controllo",
+      "criterio",
+      "curva",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Arcus Pefen"
+     },
+     "concetti": [
+      "punto di equilibrio",
+      "stabilità",
+      "retroazione negativa",
+      "modello Daisyworld"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-25/10-caso-terra.md",
+     "titolo": "Le retroazioni della Terra",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1333,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "elenco",
+      "termostato",
+      "positive",
+      "bilancio",
+      "paradosso",
+      "confronto",
+      "insegna",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Crustae Quaton"
+     },
+     "concetti": [
+      "retroazione negativa",
+      "retroazione positiva",
+      "ciclo del carbonio",
+      "alterazione delle rocce silicatiche",
+      "termostato geologico",
+      "retroazione fra ghiaccio e albedo"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-25/11-strumento-immagini.md",
+     "titolo": "Le immagini in tre bande",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1165,
+     "autovalutazione": 158,
+     "esercizi": 3,
+     "sezioni": [
+      "bande",
+      "indice",
+      "croste",
+      "prestazioni",
+      "misti",
+      "passaggi",
+      "calibrazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Bolis Tenten"
+     },
+     "concetti": [
+      "copertura vegetale",
+      "albedo",
+      "produttività primaria"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-25/12-stima-copertura.md",
+     "titolo": "Quanto una copertura cambia il clima",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1047,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "classi",
+      "osservata",
+      "limiti",
+      "altre",
+      "controllo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 26,
+      "name": "Vena Givel"
+     },
+     "concetti": [
+      "albedo",
+      "bilancio radiativo",
+      "copertura vegetale",
+      "retroazione negativa"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-25/13-scoperta-terrazza.md",
+     "titolo": "La terrazza calda e la copertura pallida",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1088,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "indagine",
+      "confronto",
+      "stabilisce",
+      "anomalia",
+      "estensione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Scalae Tongi"
+     },
+     "concetti": [
+      "retroazione negativa",
+      "copertura vegetale",
+      "capacità portante",
+      "coevoluzione fra vita e ambiente"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-25/14-ponte-cicli.md",
+     "titolo": "Dall'albedo ai cicli biogeochimici",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1028,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "vie",
+      "carbonio",
+      "raccordo",
+      "seguenti",
+      "bilancio",
+      "tempi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Obelisci Tonos"
+     },
+     "concetti": [
+      "cicli biogeochimici",
+      "ciclo del carbonio",
+      "alterazione delle rocce silicatiche",
+      "termostato geologico",
+      "retroazione negativa"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-25/15-cronaca-prima-campagna.md",
+     "titolo": "La prima campagna di misura dell'albedo",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1123,
+     "autovalutazione": 205,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "successive",
+      "conca",
+      "villaggio",
+      "strumenti",
+      "metodo",
+      "chiusura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Pharus Riten"
+     },
+     "concetti": [
+      "albedo",
+      "copertura vegetale",
+      "bilancio radiativo"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-25/16-glossario-albedo.md",
+     "titolo": "Glossario della regolazione",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1130,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "relazioni",
+      "confusioni",
+      "grandezze",
+      "leggere",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 31,
+      "name": "Cippus Gipe"
+     },
+     "concetti": [
+      "albedo",
+      "retroazione negativa",
+      "retroazione positiva",
+      "punto di equilibrio",
+      "ipotesi Gaia",
+      "modello Daisyworld",
+      "parametro di controllo"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-25/17-relazione-sesta.md",
+     "titolo": "La relazione della sesta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1170,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "correlazioni",
+      "aperte",
+      "settima",
+      "risorse",
+      "raccomandazioni",
+      "quadro",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Fodina Padu"
+     },
+     "concetti": [
+      "albedo",
+      "copertura vegetale",
+      "retroazione negativa",
+      "regolazione omeostatica"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-25/18-limiti-del-modello.md",
+     "titolo": "I limiti del modello a due coperture",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1087,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "fuori",
+      "ritardi",
+      "portante",
+      "valido",
+      "ricchi",
+      "misurabile",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Spelunca Zaza"
+     },
+     "concetti": [
+      "modello Daisyworld",
+      "capacità portante",
+      "parametro di controllo",
+      "regolazione omeostatica"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-25/19-sintesi-biosfera.md",
+     "titolo": "Sintesi del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1076,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "catena",
+      "modello",
+      "stabilisce",
+      "prossime",
+      "trasferire",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Silva lapidea Ulvel"
+     },
+     "concetti": [
+      "albedo",
+      "retroazione negativa",
+      "modello Daisyworld",
+      "ipotesi Gaia",
+      "regolazione omeostatica",
+      "cicli biogeochimici"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-25/20-problemi-biosfera.md",
+     "titolo": "Problemi sul bilancio e sulla regolazione",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1074,
+     "autovalutazione": 734,
+     "esercizi": 14,
+     "sezioni": [
+      "costanti",
+      "metodo",
+      "errori",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Naufragium Mone"
+     },
+     "concetti": [
+      "albedo",
+      "bilancio radiativo",
+      "temperatura di equilibrio",
+      "modello Daisyworld",
+      "retroazione negativa",
+      "punto di equilibrio"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
