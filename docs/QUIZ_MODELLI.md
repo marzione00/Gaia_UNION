@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 403 su 22 unità delle 125 con moduli, per una riserva di 14.846.534 quesiti concreti. I concetti coperti sono 417 dei 417 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 421 su 23 unità delle 125 con moduli, per una riserva di 14.854.103 quesiti concreti. I concetti coperti sono 435 dei 435 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -30,6 +30,7 @@ Finora i modelli sono 403 su 22 unità delle 125 con moduli, per una riserva di 
 | math-p07 | 18 | 4153 | 18 | 18 | nessuno |
 | math-p08 | 18 | 1594 | 18 | 18 | nessuno |
 | math-p09 | 18 | 19.006 | 18 | 18 | nessuno |
+| math-p10 | 18 | 7569 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -587,3 +588,28 @@ Difficoltà: 0 base, 6 media, 12 alta.
 | `mp09-fasi` | fattore di struttura e problema delle fasi | alta | 120 | 39 | fattore di struttura e problema delle fasi; legge di Bragg |
 
 Difficoltà: 0 base, 7 media, 11 alta.
+
+## math-p10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp10-laplaciana` | grafo pesato e matrice laplaciana | media | 105 | 1778 | grafo pesato e matrice laplaciana; matrice di incidenza e fattorizzazione del laplaciano |
+| `mp10-incidenza` | matrice di incidenza e fattorizzazione del laplaciano | alta | 115 | 658 | matrice di incidenza e fattorizzazione del laplaciano; energia di Dirichlet e potenza dissipata |
+| `mp10-ohm` | legge di Ohm e legge dei nodi di Kirchhoff | base | 95 | 36 | legge di Ohm e legge dei nodi di Kirchhoff; potenziali fissati al bordo e resistenza efficace |
+| `mp10-resistenza` | potenziali fissati al bordo e resistenza efficace | media | 105 | 308 | potenziali fissati al bordo e resistenza efficace; legge di Ohm e legge dei nodi di Kirchhoff |
+| `mp10-armoniche` | funzioni armoniche e principio del massimo | alta | 115 | 703 | funzioni armoniche e principio del massimo; potenziali fissati al bordo e resistenza efficace |
+| `mp10-passeggiata` | passeggiata casuale e probabilità di arrivo | alta | 115 | 38 | passeggiata casuale e probabilità di arrivo; funzioni armoniche e principio del massimo |
+| `mp10-arresto` | tempo medio di arresto | alta | 115 | 363 | tempo medio di arresto; passeggiata casuale e probabilità di arrivo |
+| `mp10-dirichlet` | energia di Dirichlet e potenza dissipata | media | 105 | 193 | energia di Dirichlet e potenza dissipata; legge di Ohm e legge dei nodi di Kirchhoff |
+| `mp10-bilanciamento` | matrice di composizione e bilanciamento | media | 110 | 37 | matrice di composizione e bilanciamento; vettore stechiometrico e nucleo |
+| `mp10-nucleo` | vettore stechiometrico e nucleo | alta | 115 | 342 | vettore stechiometrico e nucleo; quantità conservate e nucleo sinistro |
+| `mp10-avanzamento` | avanzamento di reazione e reagente limitante | media | 110 | 1655 | avanzamento di reazione e reagente limitante; matrice di composizione e bilanciamento |
+| `mp10-carica` | bilancio della carica | media | 105 | 57 | bilancio della carica; matrice di composizione e bilanciamento |
+| `mp10-conservate` | quantità conservate e nucleo sinistro | alta | 115 | 342 | quantità conservate e nucleo sinistro; vettore stechiometrico e nucleo |
+| `mp10-flussi` | flussi stazionari e nucleo destro | alta | 115 | 342 | flussi stazionari e nucleo destro; quantità conservate e nucleo sinistro |
+| `mp10-strategia-mista` | strategia mista e garanzia | alta | 115 | 297 | strategia mista e garanzia; teorema minimax e valore del gioco |
+| `mp10-minimax` | teorema minimax e valore del gioco | alta | 115 | 39 | teorema minimax e valore del gioco; dualità della programmazione lineare |
+| `mp10-dualita` | dualità della programmazione lineare | alta | 115 | 39 | dualità della programmazione lineare; teorema minimax e valore del gioco |
+| `mp10-indifferenza` | indifferenza sul supporto e dominanza | alta | 115 | 342 | indifferenza sul supporto e dominanza; strategia mista e garanzia |
+
+Difficoltà: 1 base, 6 media, 11 alta.
