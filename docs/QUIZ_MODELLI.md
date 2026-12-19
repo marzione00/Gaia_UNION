@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 385 su 21 unità delle 125 con moduli, per una riserva di 14.827.528 quesiti concreti. I concetti coperti sono 399 dei 399 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 403 su 22 unità delle 125 con moduli, per una riserva di 14.846.534 quesiti concreti. I concetti coperti sono 417 dei 417 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -29,6 +29,7 @@ Finora i modelli sono 385 su 21 unità delle 125 con moduli, per una riserva di 
 | math-p06 | 18 | 241.375 | 18 | 18 | nessuno |
 | math-p07 | 18 | 4153 | 18 | 18 | nessuno |
 | math-p08 | 18 | 1594 | 18 | 18 | nessuno |
+| math-p09 | 18 | 19.006 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -561,3 +562,28 @@ Difficoltà: 2 base, 6 media, 10 alta.
 | `mp08-duali` | numeri duali e derivazione automatica | alta | 115 | 77 | numeri duali e derivazione automatica; metodo di Newton e convergenza quadratica |
 
 Difficoltà: 0 base, 6 media, 12 alta.
+
+## math-p09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp09-radici-unita` | radici dell'unità e ortogonalità | media | 100 | 260 | radici dell'unità e ortogonalità; trasformata discreta di Fourier |
+| `mp09-dft` | trasformata discreta di Fourier | media | 105 | 686 | trasformata discreta di Fourier; ricostruzione e identità di Parseval |
+| `mp09-parseval` | ricostruzione e identità di Parseval | alta | 115 | 129 | ricostruzione e identità di Parseval; trasformata discreta di Fourier |
+| `mp09-traslazioni` | traslazioni, fasi e filtri | alta | 115 | 554 | traslazioni, fasi e filtri; trasformata discreta di Fourier |
+| `mp09-fft` | trasformata veloce di Fourier | alta | 115 | 24 | trasformata veloce di Fourier; convoluzione e prodotto di polinomi |
+| `mp09-convoluzione` | convoluzione e prodotto di polinomi | media | 105 | 324 | convoluzione e prodotto di polinomi; trasformata veloce di Fourier |
+| `mp09-battimenti` | fasori, interferenza e battimenti | media | 105 | 16.197 | fasori, interferenza e battimenti; esponenziale complesso e oscillatore armonico |
+| `mp09-oscillatore` | esponenziale complesso e oscillatore armonico | media | 105 | 29 | esponenziale complesso e oscillatore armonico; fasori, interferenza e battimenti |
+| `mp09-gibbs` | serie di Fourier e fenomeno di Gibbs | alta | 115 | 56 | serie di Fourier e fenomeno di Gibbs; ricostruzione e identità di Parseval |
+| `mp09-aliasing` | campionamento e aliasing | media | 105 | 24 | campionamento e aliasing; serie di Fourier e fenomeno di Gibbs |
+| `mp09-diffusione` | cammino casuale e diffusione | alta | 115 | 151 | cammino casuale e diffusione; legge di Fick e bilancio di conservazione |
+| `mp09-fick` | legge di Fick e bilancio di conservazione | media | 105 | 39 | legge di Fick e bilancio di conservazione; cammino casuale e diffusione |
+| `mp09-modi-calore` | decadimento dei modi nell'equazione del calore | alta | 115 | 28 | decadimento dei modi nell'equazione del calore; nucleo gaussiano e convoluzione continua |
+| `mp09-gaussiano` | nucleo gaussiano e convoluzione continua | alta | 115 | 78 | nucleo gaussiano e convoluzione continua; decadimento dei modi nell'equazione del calore |
+| `mp09-stabilita` | schema esplicito e condizione di stabilità | alta | 120 | 95 | schema esplicito e condizione di stabilità; decadimento dei modi nell'equazione del calore |
+| `mp09-bragg` | legge di Bragg | alta | 115 | 25 | legge di Bragg; reticolo reciproco e somme geometriche |
+| `mp09-reciproco` | reticolo reciproco e somme geometriche | alta | 115 | 268 | reticolo reciproco e somme geometriche; radici dell'unità e ortogonalità |
+| `mp09-fasi` | fattore di struttura e problema delle fasi | alta | 120 | 39 | fattore di struttura e problema delle fasi; legge di Bragg |
+
+Difficoltà: 0 base, 7 media, 11 alta.
