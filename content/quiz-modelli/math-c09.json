@@ -756,7 +756,7 @@
    "check": "risposta*2*m*n-(m*m-n*n)",
    "format": "\\({{valore|3}}\\)",
    "prompt": "Un angolo acuto ha \\(\\sin\\alpha=\\dfrac{{{m*m-n*n}}}{{{m*m+n*n}}}\\) e \\(\\cos\\alpha=\\dfrac{{{2*m*n}}}{{{m*m+n*n}}}\\). Quanto vale \\(\\tan\\alpha\\)?",
-   "explanation": "La tangente è il rapporto fra seno e coseno, e il denominatore comune si semplifica: \\(\\dfrac{{{m*m-n*n}}}{{{2*m*n}}}={{frac(m*m-n*n,2*m*n)}}={{risposta|3}}\\).",
+   "explanation": "La tangente è il rapporto fra seno e coseno, e il denominatore comune si semplifica: \\(\\dfrac{{{m*m-n*n}}}{{{2*m*n}}}={{risposta|3}}\\).",
    "distractors": [
     {
      "value": "(2*m*n)/(m*m-n*n)",
