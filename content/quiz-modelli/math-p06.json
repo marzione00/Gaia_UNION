@@ -1,0 +1,948 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p06",
+ "planet": 19,
+ "discipline": "Matematica",
+ "title": "Geometrie, trasformazioni e simmetrie · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp06-coniche",
+   "topic": "coniche e forme quadratiche",
+   "concepts": [
+    "coniche e forme quadratiche",
+    "punti razionali sulle coniche"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(c)",
+    "abs(b*b-4*a*c)",
+    "abs(b*b-4*a*c-b*b)",
+    "abs(b*b-4*a*c-(a+c))"
+   ],
+   "answer": "b*b-4*a*c",
+   "check": "risposta-(b*b-4*a*c)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale il discriminante della forma quadratica \\({{a}}x^2+{{b}}xy+{{c}}y^2\\)?",
+   "explanation": "Il discriminante vale \\({{b}}^2-4\\cdot{{a}}\\cdot{{c}}={{b*b}}-{{4*a*c}}={{risposta}}\\), e il suo segno distingue ellissi, parabole e iperboli.",
+   "distractors": [
+    {
+     "value": "b*b+4*a*c",
+     "why": "I due termini sono stati sommati invece che sottratti."
+    },
+    {
+     "value": "b*b",
+     "why": "Il prodotto dei coefficienti quadratici è stato trascurato."
+    },
+    {
+     "value": "a+c",
+     "why": "Sono stati sommati i coefficienti quadratici invece di comporre il discriminante."
+    },
+    {
+     "value": "b*b-a*c",
+     "why": "Il fattore quattro è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mp06-voronoi",
+   "topic": "celle di Voronoi",
+   "concepts": [
+    "celle di Voronoi",
+    "piano proiettivo e punti all'infinito"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "x",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(x)",
+    "abs(d)",
+    "1-ceil(abs((2*x+d)/2-round((2*x+d)/2))-0.000001)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Due centri stanno in \\(({{x}};0)\\) e \\(({{x+d}};0)\\). Quale linea separa le loro celle di Voronoi?",
+   "explanation": "La cella raccoglie i punti più vicini al proprio centro, quindi il confine è il luogo dei punti equidistanti: l'asse del segmento, cioè la verticale di ascissa \\({{(2*x+d)/2}}\\).",
+   "choices": [
+    {
+     "text": "la retta verticale di ascissa \\({{(2*x+d)/2}}\\)",
+     "correct": true
+    },
+    {
+     "text": "la retta che congiunge i due centri",
+     "why": "Quella retta passa per entrambi i centri, quindi i suoi punti distano diversamente dai due."
+    },
+    {
+     "text": "la circonferenza di centro \\(({{x}};0)\\) e raggio \\({{d}}\\)",
+     "why": "Quei punti distano \\({{d}}\\) dal primo centro e in generale meno dal secondo."
+    },
+    {
+     "text": "la retta verticale di ascissa \\({{x+d}}\\)",
+     "why": "Quella verticale passa per il secondo centro, quindi cade dentro la sua cella."
+    },
+    {
+     "text": "nessuna linea, perché le celle si sovrappongono",
+     "why": "Le celle di Voronoi coprono il piano senza sovrapporsi, salvo il confine."
+    }
+   ]
+  },
+  {
+   "id": "mp06-retta-eulero",
+   "topic": "retta di Eulero",
+   "concepts": [
+    "retta di Eulero",
+    "coniche e forme quadratiche"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quali punti notevoli di un triangolo stanno sulla retta di Eulero?",
+   "explanation": "Ortocentro, baricentro e circocentro sono allineati, con il baricentro che divide il segmento fra gli altri due in rapporto due a uno; l'incentro resta fuori, salvo nei triangoli isosceli.",
+   "choices": [
+    {
+     "text": "ortocentro, baricentro e circocentro",
+     "correct": true
+    },
+    {
+     "text": "ortocentro, baricentro e incentro",
+     "why": "L'incentro cade sulla retta soltanto nei triangoli isosceli, quindi non vi appartiene in generale."
+    },
+    {
+     "text": "incentro, circocentro e punto di Fermat",
+     "why": "La retta di Eulero raccoglie ortocentro, baricentro e circocentro."
+    },
+    {
+     "text": "i tre punti medi dei lati",
+     "why": "I punti medi stanno sulla circonferenza dei nove punti, che ha centro sulla retta di Eulero senza coincidere con essa."
+    },
+    {
+     "text": "i tre piedi delle altezze",
+     "why": "Anche quei piedi stanno sulla circonferenza dei nove punti, fuori dalla retta."
+    }
+   ]
+  },
+  {
+   "id": "mp06-punti-razionali",
+   "topic": "punti razionali sulle coniche",
+   "concepts": [
+    "punti razionali sulle coniche",
+    "coniche e forme quadratiche"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 11
+    }
+   ],
+   "guards": [
+    "max(0,m-n-1)",
+    "abs(m*m+n*n)",
+    "abs(m*m-n*n-2*m*n)"
+   ],
+   "answer": "m*m+n*n",
+   "check": "risposta-(m*m+n*n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "La retta per \\((-1;0)\\) di coefficiente razionale incontra la circonferenza unitaria in un secondo punto razionale. Quale denominatore comune hanno le coordinate, per il parametro \\(\\dfrac{{{n}}}{{{m}}}\\)?",
+   "explanation": "La costruzione dà il punto \\(\\left(\\dfrac{{{m*m-n*n}}}{{{m*m+n*n}}};\\dfrac{{{2*m*n}}}{{{m*m+n*n}}}\\right)\\), quindi il denominatore comune vale \\({{risposta}}\\) e le terne pitagoriche compaiono come numeratori.",
+   "distractors": [
+    {
+     "value": "m*m-n*n",
+     "why": "È il numeratore della prima coordinata invece del denominatore."
+    },
+    {
+     "value": "2*m*n",
+     "why": "È il numeratore della seconda coordinata invece del denominatore."
+    },
+    {
+     "value": "m+n",
+     "why": "I due parametri sono stati sommati senza elevarli al quadrato."
+    },
+    {
+     "value": "m*n",
+     "why": "I due parametri sono stati moltiplicati senza il doppio."
+    }
+   ]
+  },
+  {
+   "id": "mp06-proiettivo",
+   "topic": "piano proiettivo e punti all'infinito",
+   "concepts": [
+    "piano proiettivo e punti all'infinito",
+    "curve ellittiche su campi finiti e crittografia"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      13,
+      16,
+      17,
+      19,
+      23,
+      25,
+      27,
+      29,
+      31,
+      32,
+      37,
+      41,
+      43,
+      47,
+      49
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(q+1-q)",
+    "abs(q*q+q+1-q-1)"
+   ],
+   "answer": "q+1",
+   "check": "risposta-(q+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante direzioni, cioè punti all'infinito, ha il piano proiettivo su un campo di \\({{q}}\\) elementi?",
+   "explanation": "Le direzioni sono i coefficienti angolari possibili, \\({{q}}\\) in tutto, più la direzione verticale: in tutto \\({{risposta}}\\) punti sulla retta all'infinito.",
+   "distractors": [
+    {
+     "value": "q",
+     "why": "La direzione verticale è stata trascurata."
+    },
+    {
+     "value": "q*q",
+     "why": "È il numero di punti del piano affine invece delle direzioni."
+    },
+    {
+     "value": "q*q+q+1",
+     "why": "È il numero totale di punti del piano proiettivo invece dei soli punti all'infinito."
+    },
+    {
+     "value": "2*q",
+     "why": "Il numero di direzioni è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp06-ellittiche",
+   "topic": "curve ellittiche e legge di gruppo",
+   "concepts": [
+    "curve ellittiche e legge di gruppo",
+    "punti razionali sulle coniche"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(4*a*a*a+27*b*b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Sulla curva \\(y^2=x^3{{sign(a)}}x+{{b}}\\), come si definisce la somma di due punti?",
+   "explanation": "La retta per i due punti incontra la curva in un terzo punto, e la somma è il suo simmetrico rispetto all'asse delle ascisse: con questa regola i punti formano un gruppo, con l'elemento neutro all'infinito.",
+   "choices": [
+    {
+     "text": "come il simmetrico del terzo punto di intersezione con la retta",
+     "correct": true
+    },
+    {
+     "text": "come il terzo punto di intersezione con la retta",
+     "why": "Senza la riflessione la regola perderebbe l'associatività e l'elemento neutro."
+    },
+    {
+     "text": "sommando le coordinate dei due punti",
+     "why": "La somma delle coordinate uscirebbe dalla curva, quindi non definisce un'operazione interna."
+    },
+    {
+     "text": "come il punto medio del segmento che li unisce",
+     "why": "Il punto medio in generale non appartiene alla curva."
+    },
+    {
+     "text": "come l'intersezione delle tangenti nei due punti",
+     "why": "Le tangenti servono nel raddoppio di un punto, mentre la somma di due punti distinti usa la secante."
+    }
+   ]
+  },
+  {
+   "id": "mp06-hasse",
+   "topic": "curve ellittiche su campi finiti e crittografia",
+   "concepts": [
+    "curve ellittiche su campi finiti e crittografia",
+    "piano proiettivo e punti all'infinito"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(r*r+1+2*r-r*r)"
+   ],
+   "answer": "r*r+1+2*r",
+   "check": "risposta-(r*r+1+2*r)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Su un campo di \\({{r*r}}\\) elementi, quanti punti ha al massimo una curva ellittica, secondo il teorema di Hasse?",
+   "explanation": "Il teorema limita lo scarto da \\(q+1\\) a \\(2\\sqrt q\\): con \\(q={{r*r}}\\) il massimo è \\({{r*r}}+1+2\\cdot{{r}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "r*r+1",
+     "why": "È il valore centrale della stima, senza lo scarto massimo."
+    },
+    {
+     "value": "r*r+1-2*r",
+     "why": "È il minimo invece del massimo."
+    },
+    {
+     "value": "r*r+2*r",
+     "why": "Il termine unitario della stima è stato trascurato."
+    },
+    {
+     "value": "2*r*r",
+     "why": "Il numero di elementi è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp06-bezier",
+   "topic": "curve di Bézier e algoritmo di de Casteljau",
+   "concepts": [
+    "curve di Bézier e algoritmo di de Casteljau",
+    "polinomi di Bernstein e raccordi"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "p0",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "p1",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "p2",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(p0-p1)",
+    "abs(p1-p2)",
+    "abs(p0-p2)",
+    "1-ceil(abs((p0+2*p1+p2)/4-round((p0+2*p1+p2)/4))-0.000001)",
+    "abs((p0+2*p1+p2)/4-p1)"
+   ],
+   "answer": "(p0+2*p1+p2)/4",
+   "check": "4*risposta-(p0+2*p1+p2)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una curva di Bézier quadratica ha punti di controllo di ascisse \\({{p0}}\\), \\({{p1}}\\) e \\({{p2}}\\). Quale ascissa ha il punto a metà parametro?",
+   "explanation": "L'algoritmo di de Casteljau media a coppie e poi ancora: il risultato è \\(\\dfrac{({{p0}})+2({{p1}})+({{p2}})}{4}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "(p0+p1+p2)/3",
+     "why": "I tre punti sono stati mediati con pesi uguali, mentre quello centrale pesa doppio."
+    },
+    {
+     "value": "p1",
+     "why": "È il punto di controllo centrale, che la curva in generale non tocca."
+    },
+    {
+     "value": "(p0+p2)/2",
+     "why": "Il punto di controllo centrale è stato trascurato."
+    },
+    {
+     "value": "(p0+2*p1+p2)/2",
+     "why": "La divisione è stata fatta per due invece che per quattro."
+    }
+   ]
+  },
+  {
+   "id": "mp06-bernstein",
+   "topic": "polinomi di Bernstein e raccordi",
+   "concepts": [
+    "polinomi di Bernstein e raccordi",
+    "curve di Bézier e algoritmo di de Casteljau"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-1)",
+    "abs(n*(n-1)/2-n)"
+   ],
+   "answer": "n*(n-1)/2",
+   "check": "2*risposta-n*(n-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Nella base di Bernstein di grado \\({{n}}\\), qual è il coefficiente del polinomio con esponente \\(2\\) su \\(t\\)?",
+   "explanation": "Il coefficiente è il binomiale \\(\\dbinom{{{n}}}{2}=\\dfrac{{{n}}\\cdot{{n-1}}}{2}={{risposta}}\\), e la somma di tutti i polinomi della base vale uno.",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il coefficiente del polinomio di primo grado in \\(t\\)."
+    },
+    {
+     "value": "n*(n-1)",
+     "why": "L'ordine della scelta è stato contato due volte."
+    },
+    {
+     "value": "n+1",
+     "why": "È il numero di polinomi della base invece del coefficiente."
+    },
+    {
+     "value": "2*n",
+     "why": "Il coefficiente è stato preso proporzionale al grado."
+    }
+   ]
+  },
+  {
+   "id": "mp06-diedrale",
+   "topic": "gruppi di simmetria e gruppo diedrale",
+   "concepts": [
+    "gruppi di simmetria e gruppo diedrale",
+    "azioni, orbite e stabilizzatori"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(2*n-n)",
+    "abs(2*n-n-1)"
+   ],
+   "answer": "2*n",
+   "check": "risposta-2*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante simmetrie ha un poligono regolare di \\({{n}}\\) lati?",
+   "explanation": "Il gruppo diedrale raccoglie \\({{n}}\\) rotazioni e \\({{n}}\\) riflessioni, quindi ha \\({{risposta}}\\) elementi.",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "Sono state contate le sole rotazioni."
+    },
+    {
+     "value": "n*n",
+     "why": "Rotazioni e riflessioni sono state composte come scelte indipendenti."
+    },
+    {
+     "value": "n+2",
+     "why": "Due riflessioni sono state contate al posto di \\({{n}}\\)."
+    },
+    {
+     "value": "4*n",
+     "why": "Il numero di simmetrie è stato raddoppiato una seconda volta."
+    }
+   ]
+  },
+  {
+   "id": "mp06-orbite",
+   "topic": "azioni, orbite e stabilizzatori",
+   "concepts": [
+    "azioni, orbite e stabilizzatori",
+    "gruppi di simmetria e gruppo diedrale"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    },
+    {
+     "name": "s",
+     "values": [
+      1,
+      2
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(s)",
+    "1-ceil(abs(2*n/s-round(2*n/s))-0.000001)"
+   ],
+   "answer": "2*n/s",
+   "check": "risposta*s-2*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Il gruppo diedrale di un poligono di \\({{n}}\\) lati agisce sui vertici. Se lo stabilizzatore di un vertice ha \\({{s}}\\) elementi, quanto è grande la sua orbita?",
+   "explanation": "La formula orbita-stabilizzatore dà \\(\\dfrac{{{2*n}}}{{{s}}}={{risposta}}\\), e per i vertici di un poligono regolare l'orbita è l'insieme di tutti i vertici.",
+   "distractors": [
+    {
+     "value": "2*n",
+     "why": "È l'ordine del gruppo invece della dimensione dell'orbita."
+    },
+    {
+     "value": "s",
+     "why": "È la dimensione dello stabilizzatore invece dell'orbita."
+    },
+    {
+     "value": "2*n*s",
+     "why": "Ordine e stabilizzatore sono stati moltiplicati invece che divisi."
+    },
+    {
+     "value": "n+s",
+     "why": "Ordine e stabilizzatore sono stati sommati invece che divisi."
+    }
+   ]
+  },
+  {
+   "id": "mp06-chiralita",
+   "topic": "orientazione e chiralità",
+   "concepts": [
+    "orientazione e chiralità",
+    "gruppi di simmetria e gruppo diedrale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quali simmetrie di un poligono regolare di \\({{n}}\\) lati invertono l'orientazione?",
+   "explanation": "Le riflessioni scambiano il verso di percorrenza, quindi invertono l'orientazione, mentre le \\({{n}}\\) rotazioni la conservano: il sottogruppo delle rotazioni ha indice due.",
+   "choices": [
+    {
+     "text": "le \\({{n}}\\) riflessioni",
+     "correct": true
+    },
+    {
+     "text": "le \\({{n}}\\) rotazioni",
+     "why": "Una rotazione conserva il verso di percorrenza del contorno."
+    },
+    {
+     "text": "tutte le \\({{2*n}}\\) simmetrie",
+     "why": "Le rotazioni formano un sottogruppo che conserva l'orientazione."
+    },
+    {
+     "text": "nessuna, perché il poligono è piano",
+     "why": "Nel piano le riflessioni rispetto a un asse invertono proprio l'orientazione."
+    },
+    {
+     "text": "la sola identità",
+     "why": "L'identità conserva tutto, orientazione compresa."
+    }
+   ]
+  },
+  {
+   "id": "mp06-girard",
+   "topic": "geometria sferica e formula di Girard",
+   "concepts": [
+    "geometria sferica e formula di Girard",
+    "formula di Eulero e caratteristica"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 60,
+     "to": 140
+    },
+    {
+     "name": "b",
+     "from": 60,
+     "to": 140
+    },
+    {
+     "name": "c",
+     "from": 60,
+     "to": 140
+    }
+   ],
+   "guards": [
+    "max(0,a+b+c-181)",
+    "max(0,520-a-b-c)",
+    "abs(a-b)",
+    "abs(b-c)",
+    "abs(a+b+c-180-a)"
+   ],
+   "answer": "a+b+c-180",
+   "check": "risposta-(a+b+c-180)",
+   "format": "\\({{valore}}^\\circ\\)",
+   "prompt": "Un triangolo sferico ha angoli di \\({{a}}^\\circ\\), \\({{b}}^\\circ\\) e \\({{c}}^\\circ\\). Quanto vale il suo eccesso sferico?",
+   "explanation": "L'eccesso è la differenza fra la somma degli angoli e l'angolo piatto: \\({{a+b+c}}-180={{risposta}}^\\circ\\), e la formula di Girard lo lega all'area.",
+   "distractors": [
+    {
+     "value": "a+b+c",
+     "why": "È la somma degli angoli, senza togliere l'angolo piatto."
+    },
+    {
+     "value": "a+b+c-360",
+     "why": "È stato tolto un giro intero invece dell'angolo piatto."
+    },
+    {
+     "value": "a+b-c",
+     "why": "Un angolo è stato sottratto invece di sommato."
+    },
+    {
+     "value": "(a+b+c)/3",
+     "why": "È la media degli angoli invece dell'eccesso."
+    }
+   ]
+  },
+  {
+   "id": "mp06-caratteristica",
+   "topic": "formula di Eulero e caratteristica",
+   "concepts": [
+    "formula di Eulero e caratteristica",
+    "geometria sferica e formula di Girard"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "v",
+     "from": 4,
+     "to": 40
+    },
+    {
+     "name": "e",
+     "from": 6,
+     "to": 90
+    }
+   ],
+   "guards": [
+    "max(0,e-v-1)",
+    "max(0,e+2-v-1)",
+    "abs(e+2-v-v)",
+    "abs(e+2-v-e)"
+   ],
+   "answer": "e+2-v",
+   "check": "risposta-(e+2-v)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un poliedro convesso ha \\({{v}}\\) vertici e \\({{e}}\\) spigoli. Quante facce ha?",
+   "explanation": "La formula di Eulero dà \\(V-E+F=2\\), quindi \\(F={{e}}+2-{{v}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "v+e-2",
+     "why": "I due termini sono stati sommati invece di sottratti."
+    },
+    {
+     "value": "e-v",
+     "why": "Il termine della caratteristica è stato trascurato."
+    },
+    {
+     "value": "v-e+2",
+     "why": "Vertici e spigoli sono stati scambiati nella formula."
+    },
+    {
+     "value": "e+v",
+     "why": "Vertici e spigoli sono stati sommati."
+    }
+   ]
+  },
+  {
+   "id": "mp06-mobius",
+   "topic": "trasformazioni di Möbius e birapporto",
+   "concepts": [
+    "trasformazioni di Möbius e birapporto",
+    "piano proiettivo e punti all'infinito"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "a",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "d",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a*d-b*c)",
+    "abs(a)",
+    "abs(d)",
+    "abs(a*d-b*c-a*d)",
+    "abs(a*d-b*c-(a+d))"
+   ],
+   "answer": "a*d-b*c",
+   "check": "risposta-(a*d-b*c)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una trasformazione di Möbius ha coefficienti \\({{a}}\\), \\({{b}}\\), \\({{c}}\\) e \\({{d}}\\). Quanto vale il determinante che ne garantisce l'invertibilità?",
+   "explanation": "Il determinante vale \\(({{a}})({{d}})-({{b}})({{c}})={{risposta}}\\), e la trasformazione è invertibile finché resta diverso da zero: allora conserva il birapporto di quattro punti.",
+   "distractors": [
+    {
+     "value": "a*d+b*c",
+     "why": "I due prodotti sono stati sommati invece che sottratti."
+    },
+    {
+     "value": "a+d",
+     "why": "È la traccia invece del determinante."
+    },
+    {
+     "value": "a*b-c*d",
+     "why": "I prodotti sono stati formati per righe invece che per diagonali."
+    },
+    {
+     "value": "0-(a*d-b*c)",
+     "why": "Il segno del determinante risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mp06-poincare",
+   "topic": "disco di Poincaré e geometria iperbolica",
+   "concepts": [
+    "disco di Poincaré e geometria iperbolica",
+    "trasformazioni di Möbius e birapporto"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Nel disco di Poincaré, che forma hanno le geodetiche?",
+   "explanation": "Le geodetiche sono i diametri del disco e gli archi di circonferenza che incontrano il bordo ad angolo retto: il modello rende la geometria iperbolica conservando gli angoli.",
+   "choices": [
+    {
+     "text": "diametri e archi ortogonali al bordo",
+     "correct": true
+    },
+    {
+     "text": "tutte le corde del disco",
+     "why": "Fra le corde sono geodetiche soltanto quelle passanti per il centro."
+    },
+    {
+     "text": "tutte le circonferenze contenute nel disco",
+     "why": "Serve l'ortogonalità con il bordo, che la maggior parte delle circonferenze non ha."
+    },
+    {
+     "text": "le spirali che convergono al centro",
+     "why": "Le geodetiche hanno lunghezza infinita verso il bordo e nessuna forma a spirale."
+    },
+    {
+     "text": "soltanto i diametri",
+     "why": "Fra due punti non allineati con il centro la geodetica è un arco ortogonale al bordo."
+    }
+   ]
+  },
+  {
+   "id": "mp06-leggi-potenza",
+   "topic": "leggi di potenza e scale logaritmiche",
+   "concepts": [
+    "leggi di potenza e scale logaritmiche",
+    "frattali e dimensione di similitudine"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(c)",
+    "abs(k-c)",
+    "max(0,1000000000-c*pow(10,k))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Su un grafico bilogaritmico una legge \\(y={{c}}x^{{{k}}}\\) appare come una retta. Quale pendenza ha?",
+   "explanation": "Passando ai logaritmi si ottiene \\(\\log y=\\log{{c}}+{{k}}\\log x\\), quindi la pendenza è l'esponente, cioè \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "c",
+     "why": "È il coefficiente, che sposta la retta senza inclinarla."
+    },
+    {
+     "value": "c*k",
+     "why": "Coefficiente ed esponente sono stati moltiplicati."
+    },
+    {
+     "value": "k+c",
+     "why": "Coefficiente ed esponente sono stati sommati."
+    },
+    {
+     "value": "pow(10,k)",
+     "why": "L'esponente è stato usato come potenza di dieci invece che come pendenza."
+    }
+   ]
+  },
+  {
+   "id": "mp06-frattali",
+   "topic": "frattali e dimensione di similitudine",
+   "concepts": [
+    "frattali e dimensione di similitudine",
+    "leggi di potenza e scale logaritmiche"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "s",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(s-1)",
+    "abs(d)",
+    "abs(pow(s,d)-s)",
+    "abs(pow(s,d)-d)",
+    "max(0,1000000-pow(s,d))"
+   ],
+   "answer": "d",
+   "check": "risposta-d",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una figura si scompone in \\({{pow(s,d)}}\\) copie ridotte di un fattore \\({{s}}\\). Qual è la sua dimensione di similitudine?",
+   "explanation": "La dimensione risolve \\({{s}}^D={{pow(s,d)}}\\), quindi \\(D=\\dfrac{\\log{{pow(s,d)}}}{\\log{{s}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(s,d)",
+     "why": "È il numero di copie invece della dimensione."
+    },
+    {
+     "value": "s",
+     "why": "È il fattore di riduzione invece della dimensione."
+    },
+    {
+     "value": "pow(s,d)/s",
+     "why": "È il rapporto fra copie e fattore invece del logaritmo."
+    },
+    {
+     "value": "d+1",
+     "why": "Una dimensione di troppo è stata contata."
+    }
+   ]
+  }
+ ]
+}

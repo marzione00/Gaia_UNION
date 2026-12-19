@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 331 su 18 unità delle 125 con moduli, per una riserva di 14.580.406 quesiti concreti. I concetti coperti sono 345 dei 345 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 349 su 19 unità delle 125 con moduli, per una riserva di 14.821.781 quesiti concreti. I concetti coperti sono 363 dei 363 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -26,6 +26,7 @@ Finora i modelli sono 331 su 18 unità delle 125 con moduli, per una riserva di 
 | math-p03 | 20 | 647.758 | 20 | 20 | nessuno |
 | math-p04 | 18 | 11.497 | 18 | 18 | nessuno |
 | math-p05 | 18 | 6883 | 18 | 18 | nessuno |
+| math-p06 | 18 | 241.375 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -483,3 +484,28 @@ Difficoltà: 0 base, 11 media, 7 alta.
 | `mp05-newton` | metodo di Newton in due distanze | alta | 115 | 37 | metodo di Newton in due distanze; sollevamento di Hensel |
 
 Difficoltà: 0 base, 4 media, 14 alta.
+
+## math-p06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp06-coniche` | coniche e forme quadratiche | media | 100 | 934 | coniche e forme quadratiche; punti razionali sulle coniche |
+| `mp06-voronoi` | celle di Voronoi | media | 95 | 240 | celle di Voronoi; piano proiettivo e punti all'infinito |
+| `mp06-retta-eulero` | retta di Eulero | media | 100 | 39 | retta di Eulero; coniche e forme quadratiche |
+| `mp06-punti-razionali` | punti razionali sulle coniche | alta | 115 | 55 | punti razionali sulle coniche; coniche e forme quadratiche |
+| `mp06-proiettivo` | piano proiettivo e punti all'infinito | alta | 110 | 22 | piano proiettivo e punti all'infinito; curve ellittiche su campi finiti e crittografia |
+| `mp06-ellittiche` | curve ellittiche e legge di gruppo | alta | 115 | 215 | curve ellittiche e legge di gruppo; punti razionali sulle coniche |
+| `mp06-hasse` | curve ellittiche su campi finiti e crittografia | alta | 120 | 28 | curve ellittiche su campi finiti e crittografia; piano proiettivo e punti all'infinito |
+| `mp06-bezier` | curve di Bézier e algoritmo di de Casteljau | media | 105 | 636 | curve di Bézier e algoritmo di de Casteljau; polinomi di Bernstein e raccordi |
+| `mp06-bernstein` | polinomi di Bernstein e raccordi | alta | 110 | 36 | polinomi di Bernstein e raccordi; curve di Bézier e algoritmo di de Casteljau |
+| `mp06-diedrale` | gruppi di simmetria e gruppo diedrale | media | 95 | 27 | gruppi di simmetria e gruppo diedrale; azioni, orbite e stabilizzatori |
+| `mp06-orbite` | azioni, orbite e stabilizzatori | alta | 110 | 28 | azioni, orbite e stabilizzatori; gruppi di simmetria e gruppo diedrale |
+| `mp06-chiralita` | orientazione e chiralità | media | 100 | 28 | orientazione e chiralità; gruppi di simmetria e gruppo diedrale |
+| `mp06-girard` | geometria sferica e formula di Girard | alta | 115 | 156.775 | geometria sferica e formula di Girard; formula di Eulero e caratteristica |
+| `mp06-caratteristica` | formula di Eulero e caratteristica | media | 105 | 2442 | formula di Eulero e caratteristica; geometria sferica e formula di Girard |
+| `mp06-mobius` | trasformazioni di Möbius e birapporto | alta | 120 | 79.756 | trasformazioni di Möbius e birapporto; piano proiettivo e punti all'infinito |
+| `mp06-poincare` | disco di Poincaré e geometria iperbolica | alta | 115 | 39 | disco di Poincaré e geometria iperbolica; trasformazioni di Möbius e birapporto |
+| `mp06-leggi-potenza` | leggi di potenza e scale logaritmiche | media | 105 | 49 | leggi di potenza e scale logaritmiche; frattali e dimensione di similitudine |
+| `mp06-frattali` | frattali e dimensione di similitudine | alta | 115 | 26 | frattali e dimensione di similitudine; leggi di potenza e scale logaritmiche |
+
+Difficoltà: 0 base, 8 media, 10 alta.
