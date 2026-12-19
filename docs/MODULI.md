@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 123 pianeti hanno i loro moduli: 2325 moduli di 24 tipi, 2.791.560 parole, di cui 416.471 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 124 pianeti hanno i loro moduli: 2345 moduli di 24 tipi, 2.819.719 parole, di cui 421.508 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -39,6 +39,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 106. Scoprire gli esopianeti | 20 | 18 | 6 | 26.367 | 18% | 70 | 1120 |
 | 107. Atmosfere degli esopianeti e JWST | 20 | 18 | 6 | 27.378 | 18% | 70 | 1120 |
 | 108. Biofirme e falsi positivi | 20 | 18 | 6 | 26.490 | 18% | 70 | 1120 |
+| 109. Panspermia e protezione planetaria | 20 | 18 | 6 | 28.159 | 18% | 70 | 1110 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -1084,6 +1085,35 @@ Concetti: biofirma; biofirma gassosa; biofirma di superficie; biofirma temporale
 | 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1114 | 219 | Cippus Rinza |
 | 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1266 | 214 | Sceletus Peton |
 | 20 | Problemi sulle biofirme | Banca di problemi | Applica | 65 | 1077 | 523 | Naufragium Loora |
+
+## 109. Panspermia e protezione planetaria
+
+*Una colonia su un pianeta caldo e quasi privo d'aria, dove i meteoriti si posano quasi intatti e si raccolgono a vista, con una collezione che comprende frammenti degli altri mondi del sistema, un banco per le prove d'urto e una camera pulita, perché il mondo abitato del sistema sta a poche settimane di volo* Pianeta B-34, area «Cercare la vita nella galassia». Voci: Rachele Donnini, curatrice della collezione di meteoriti, che classifica i frammenti e ne misura le età di esposizione; Oluwaseun Bamidele, responsabile della camera pulita, che conta le spore sulle superfici delle sonde; Ingrid Vollan, tecnica delle prove d'urto, che comprime campioni fra dischi di basalto; Dario Pellegrini, insegnante, che fa toccare alle classi fette di patata bollita prima di parlare di carico biologico.
+
+Concetti: panspermia; litopanspermia; espulsione; pressione d'urto; traversata; ingresso in atmosfera; dose decimale; dose annua; raggi cosmici galattici; vento solare; schermatura; protezione planetaria; contaminazione diretta; contaminazione inversa; categorie COSPAR; regioni speciali; carico biologico; sterilizzazione; camera pulita; ritorno con restrizioni; quarantena; velocità di fuga; energia specifica di fuga.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Rocce che viaggiano | Capitolo di campo | Base | 65 | 1787 | 213 | Appulsus Marca |
+| 02 | Sopravvivere nello spazio | Capitolo di campo | Applica | 70 | 1699 | 249 | base delle stazioni |
+| 03 | La protezione planetaria | Capitolo di campo | Approfondisci | 70 | 1508 | 231 | base delle stazioni |
+| 04 | Quanto è pulita una superficie | Esperimento sul campo | Base | 55 | 1679 | 201 | Domus vitreae Marel |
+| 05 | La collezione di meteoriti | Lettura di dati | Applica | 55 | 1834 | 223 | Lapis Quami |
+| 06 | La sonda come roccia artificiale | Analogia guidata | Base | 50 | 1210 | 220 | Bolis Padu |
+| 07 | Cinque errori sulla panspermia | Errore del colono | Base | 50 | 1077 | 221 | Excubitorium Dupa |
+| 08 | Il dibattito sulle regole | Dialogo | Approfondisci | 55 | 1229 | 242 | Observatorium Vermar |
+| 09 | La legge di sopravvivenza | Dimostrazione | Approfondisci | 55 | 1220 | 225 | Arcus Dater |
+| 10 | Beresheet e i tardigradi | Caso della colonia | Base | 50 | 1473 | 203 | Crater Coral |
+| 11 | La camera pulita e il conteggio delle spore | Biografia di uno strumento | Applica | 55 | 1656 | 215 | Statio tempestatum Tenel |
+| 12 | La probabilità di contaminare il vicino | Stima di Fermi | Applica | 55 | 1613 | 238 | Spelunca Peul |
+| 13 | Le spore sopravvissute al rientro | Storia di una scoperta | Approfondisci | 55 | 1128 | 215 | Crystalli Gios |
+| 14 | Verso le tecnofirme | Ponte fra discipline | Approfondisci | 50 | 1025 | 218 | Vena Tonsil |
+| 15 | Da Kelvin a Tianwen-3 | Cronaca della colonia | Base | 50 | 1424 | 218 | Pharus Ulmi |
+| 16 | Glossario della panspermia | Glossario ragionato | Base | 45 | 1510 | 201 | Terebra Zada |
+| 17 | La relazione sul rastrello di esposizione | Relazione di campo | Applica | 55 | 989 | 217 | Fodina Oradu |
+| 18 | Che cosa la panspermia non stabilisce | Modello e limiti | Approfondisci | 50 | 1542 | 207 | Cippus Silgi |
+| 19 | Sintesi del ciclo | Sintesi | Approfondisci | 50 | 1503 | 214 | Pharus Riar |
+| 20 | Problemi sulla panspermia | Banca di problemi | Applica | 70 | 1053 | 866 | Naufragium Verel |
 
 ## 51. Materia, proprietà e densità
 

@@ -23009,6 +23009,689 @@
     }
    ]
   },
+  "biology-34": {
+   "indice": 108,
+   "titolo": "Panspermia e protezione planetaria",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-34",
+   "colonia": "Appulsus Marca",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una colonia su un pianeta caldo e quasi privo d'aria, dove i meteoriti si posano quasi intatti e si raccolgono a vista, con una collezione che comprende frammenti degli altri mondi del sistema, un banco per le prove d'urto e una camera pulita, perché il mondo abitato del sistema sta a poche settimane di volo",
+    "filo": [
+     "B-34 ha raggio 5683 chilometri e massa 0,710 volte quella terrestre, da cui una gravità di 8,75 metri al secondo quadrato, pari a 0,892 volte quella terrestre. Orbita a 0,0382 unità astronomiche da M5V, una nana rossa con temperatura efficace di 3060 kelvin e luminosità 0,0030 volte quella solare. L'anno dura 6,7782 giorni terrestri e il giorno 26,21 ore.",
+     "L'atmosfera pesa 0,0113 bar, cioè 11,3 millibar, con una frazione di anidride carbonica del 70,3 per cento: la colonna d'aria sopra ogni metro quadrato ammonta a 129 chilogrammi, contro i 164 di Marte e i 10 300 della Terra. La temperatura superficiale è di 40,0 gradi, appena 6,6 kelvin sopra la temperatura di equilibrio, perché un'atmosfera tanto sottile produce un effetto serra trascurabile. L'orbita cade all'interno del limite interno della zona abitabile, che per M5V si trova a 0,0522 unità astronomiche.",
+     "La combinazione di atmosfera sottile, assenza di acqua e superficie antica rende B-34 un collettore di meteoriti. I frammenti arrivano con una decelerazione modesta, si posano quasi intatti e restano esposti per ere geologiche senza essere alterati dalle intemperie: la collezione della colonia conta 2 840 esemplari, di cui diciannove riconosciuti come frammenti di altri corpi dello stesso sistema. La velocità di fuga locale vale 9,97 chilometri al secondo, e l'energia specifica necessaria per sfuggire ammonta a cinquanta megajoule per chilogrammo.",
+     "Il lavoro del programma si articola su quattro fronti. Il primo è l'espulsione: quali pressioni d'urto un frammento subisca e quali organismi vi sopravvivano, misurato sul banco di prove. Il secondo è la traversata: quale dose di radiazione un organismo accumuli in un viaggio di milioni di anni, e quanta schermatura serva. Il terzo è l'ingresso: quanto calore penetri in una roccia che attraversa un'atmosfera di undici millibar. Il quarto è la protezione planetaria, perché il mondo abitato del sistema, con i suoi tappeti microbici, si trova a poche settimane di volo e la colonia costituisce una sorgente di contaminazione.",
+     "L'ultima questione dà al programma il suo carattere particolare. Altrove la protezione planetaria riguarda sonde che partono da un pianeta abitato verso mondi forse sterili; qui riguarda una colonia su un mondo sterile che potrebbe contaminare un mondo abitato da una biosfera diversa. Il registro della collezione annota che la direzione invertita cambia le priorità invece dei principi, e che le categorie stabilite dal Comitato per la ricerca spaziale si applicano senza modifiche sostanziali."
+    ]
+   },
+   "parole": 28159,
+   "autovalutazione": 5037,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-34/01-rocce-che-viaggiano.md",
+     "titolo": "Rocce che viaggiano",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1787,
+     "autovalutazione": 213,
+     "esercizi": 3,
+     "sezioni": [
+      "idea",
+      "fatto",
+      "espulsione",
+      "traversata",
+      "ingresso",
+      "collettore",
+      "confronto",
+      "archivio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Marca"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "espulsione",
+      "pressione d'urto",
+      "traversata",
+      "ingresso in atmosfera",
+      "velocità di fuga",
+      "energia specifica di fuga"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-34/02-sopravvivere-spazio.md",
+     "titolo": "Sopravvivere nello spazio",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1699,
+     "autovalutazione": 249,
+     "esercizi": 3,
+     "sezioni": [
+      "pericoli",
+      "vento",
+      "esperimenti",
+      "legge",
+      "trascura",
+      "locale",
+      "decimale",
+      "rastrello",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "dose decimale",
+      "dose annua",
+      "raggi cosmici galattici",
+      "vento solare",
+      "schermatura",
+      "traversata"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-34/03-protezione-planetaria.md",
+     "titolo": "La protezione planetaria",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1508,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "direzioni",
+      "categorie",
+      "carico",
+      "camere",
+      "oceanici",
+      "locale",
+      "ritorno",
+      "equipaggio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "protezione planetaria",
+      "contaminazione diretta",
+      "contaminazione inversa",
+      "categorie COSPAR",
+      "regioni speciali",
+      "carico biologico",
+      "sterilizzazione",
+      "camera pulita",
+      "ritorno con restrizioni",
+      "quarantena"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-34/04-esperimento-superficie.md",
+     "titolo": "Quanto è pulita una superficie",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1679,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "limiti",
+      "collegamento",
+      "quantitativa",
+      "patata",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Domus vitreae Marel"
+     },
+     "concetti": [
+      "carico biologico",
+      "sterilizzazione",
+      "camera pulita"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-34/05-dati-collezione.md",
+     "titolo": "La collezione di meteoriti",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1834,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "composizione",
+      "interni",
+      "pressioni",
+      "ingresso",
+      "significato",
+      "eta",
+      "campo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Lapis Quami"
+     },
+     "concetti": [
+      "traversata",
+      "ingresso in atmosfera",
+      "litopanspermia",
+      "pressione d'urto"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-34/06-analogia-sonda.md",
+     "titolo": "La sonda come roccia artificiale",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1210,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "nucleo",
+      "rompe",
+      "seconda",
+      "migliore",
+      "voli",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Bolis Padu"
+     },
+     "concetti": [
+      "litopanspermia",
+      "protezione planetaria",
+      "carico biologico",
+      "traversata"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-34/07-errori-panspermia.md",
+     "titolo": "Cinque errori sulla panspermia",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1077,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "origine",
+      "spazio",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Excubitorium Dupa"
+     },
+     "concetti": [
+      "panspermia",
+      "schermatura",
+      "vento solare",
+      "raggi cosmici galattici",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-34/08-dialogo-regole.md",
+     "titolo": "Il dibattito sulle regole",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1229,
+     "autovalutazione": 242,
+     "esercizi": 3,
+     "sezioni": [
+      "letteratura",
+      "asimmetria",
+      "posizioni",
+      "durata",
+      "costo",
+      "conclusione",
+      "tempo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Observatorium Vermar"
+     },
+     "concetti": [
+      "protezione planetaria",
+      "litopanspermia",
+      "contaminazione diretta",
+      "categorie COSPAR"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-34/09-dimostrazione-sopravvivenza.md",
+     "titolo": "La legge di sopravvivenza",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1220,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "implica",
+      "limiti",
+      "verifica",
+      "casi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arcus Dater"
+     },
+     "concetti": [
+      "dose decimale",
+      "dose annua",
+      "traversata",
+      "schermatura"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-34/10-caso-beresheet.md",
+     "titolo": "Beresheet e i tardigradi",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1473,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "fatti",
+      "importa",
+      "tardigradi",
+      "parallelo",
+      "inventario",
+      "resistenza",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crater Coral"
+     },
+     "concetti": [
+      "protezione planetaria",
+      "carico biologico",
+      "contaminazione diretta",
+      "categorie COSPAR"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-34/11-strumento-camera-pulita.md",
+     "titolo": "La camera pulita e il conteggio delle spore",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1656,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "fatta",
+      "classi",
+      "conteggio",
+      "estrapolazione",
+      "secco",
+      "laminare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Statio tempestatum Tenel"
+     },
+     "concetti": [
+      "camera pulita",
+      "carico biologico",
+      "sterilizzazione",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-34/12-stima-contaminare.md",
+     "titolo": "La probabilità di contaminare il vicino",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1613,
+     "autovalutazione": 238,
+     "esercizi": 3,
+     "sezioni": [
+      "catena",
+      "conto",
+      "requisito",
+      "incertezza",
+      "provenienza",
+      "inversa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 14,
+      "name": "Spelunca Peul"
+     },
+     "concetti": [
+      "contaminazione diretta",
+      "carico biologico",
+      "regioni speciali",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-34/13-scoperta-rientro.md",
+     "titolo": "Le spore sopravvissute al rientro",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1128,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "esperimento",
+      "terrestri",
+      "paradosso",
+      "stabilisce",
+      "bilancio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Crystalli Gios"
+     },
+     "concetti": [
+      "ingresso in atmosfera",
+      "litopanspermia",
+      "traversata",
+      "schermatura"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-34/14-ponte-tecnofirme.md",
+     "titolo": "Verso le tecnofirme",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1025,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "filo",
+      "lascerebbe",
+      "scala",
+      "successivo",
+      "percorso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Vena Tonsil"
+     },
+     "concetti": [
+      "protezione planetaria",
+      "contaminazione diretta",
+      "panspermia"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-34/15-cronaca-kelvin-tianwen.md",
+     "titolo": "Da Kelvin a Tianwen-3",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1424,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "prima",
+      "litopanspermia",
+      "regole",
+      "ritorno",
+      "sonde",
+      "controversia",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 28,
+      "name": "Pharus Ulmi"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "protezione planetaria",
+      "ritorno con restrizioni"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-34/16-glossario-panspermia.md",
+     "titolo": "Glossario della panspermia",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1510,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "trasferimento",
+      "sopravvivenza",
+      "regole",
+      "moto",
+      "coppie",
+      "categorie",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 27,
+      "name": "Terebra Zada"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "espulsione",
+      "pressione d'urto",
+      "dose decimale",
+      "carico biologico",
+      "quarantena"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-34/17-relazione-rastrello.md",
+     "titolo": "La relazione sul rastrello di esposizione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 989,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "struttura",
+      "dati",
+      "nodo",
+      "incertezza",
+      "controlli",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Fodina Oradu"
+     },
+     "concetti": [
+      "schermatura",
+      "dose annua",
+      "carico biologico",
+      "raggi cosmici galattici"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-34/18-limiti-panspermia.md",
+     "titolo": "Che cosa la panspermia non stabilisce",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1542,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "catena",
+      "meccanismi",
+      "servirebbe",
+      "osservazioni",
+      "indipendenza",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 19,
+      "name": "Cippus Silgi"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "espulsione",
+      "traversata",
+      "ingresso in atmosfera"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-34/19-sintesi-panspermia.md",
+     "titolo": "Sintesi del ciclo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1503,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "idee",
+      "numeri",
+      "cautele",
+      "filo",
+      "restano",
+      "collegamento",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Pharus Riar"
+     },
+     "concetti": [
+      "panspermia",
+      "litopanspermia",
+      "dose decimale",
+      "schermatura",
+      "protezione planetaria",
+      "contaminazione diretta",
+      "carico biologico"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-34/20-problemi-panspermia.md",
+     "titolo": "Problemi sulla panspermia",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1053,
+     "autovalutazione": 866,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "costanti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Naufragium Verel"
+     },
+     "concetti": [
+      "velocità di fuga",
+      "energia specifica di fuga",
+      "dose decimale",
+      "dose annua",
+      "schermatura",
+      "carico biologico",
+      "contaminazione diretta"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",
