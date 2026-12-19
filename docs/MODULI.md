@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 121 pianeti hanno i loro moduli: 2285 moduli di 24 tipi, 2.737.692 parole, di cui 406.876 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 122 pianeti hanno i loro moduli: 2305 moduli di 24 tipi, 2.765.070 parole, di cui 411.775 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -37,6 +37,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 104. Encelado e i suoi pennacchi | 20 | 18 | 6 | 26.261 | 18% | 70 | 1130 |
 | 105. Titano, la chimica senza acqua | 20 | 18 | 6 | 25.963 | 18% | 70 | 1120 |
 | 106. Scoprire gli esopianeti | 20 | 18 | 6 | 26.367 | 18% | 70 | 1120 |
+| 107. Atmosfere degli esopianeti e JWST | 20 | 18 | 6 | 27.378 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -1024,6 +1025,35 @@ Concetti: velocità radiale; effetto Doppler; semiampiezza; massa minima; transi
 | 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1173 | 223 | Cippus Osfen |
 | 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1269 | 229 | Sceletus Tersa |
 | 20 | Problemi sugli esopianeti | Banca di problemi | Applica | 65 | 1036 | 500 | Naufragium Rava |
+
+## 107. Atmosfere degli esopianeti e JWST
+
+*Una colonia su un pianeta appena fuori dalla zona abitabile, tenuto temperato da un effetto serra di cento kelvin, dove il programma misura lo spettro della propria atmosfera guardando la stella tramontare attraverso il lembo del pianeta e riproduce in una cella lunga le bande delle molecole alle pressioni e alle temperature locali* Pianeta B-32, area «Cercare la vita nella galassia». Voci: Eudora Vassilakis, spettroscopista, che misura le bande di assorbimento nella cella a lungo cammino; Kwame Osei-Bonsu, osservatore delle occultazioni, che segue la stella mentre tramonta dietro il lembo; Ilario Bevilacqua, tecnico dei rivelatori infrarossi, che tiene i sensori a quaranta kelvin; Sumire Takahashi, insegnante, che fa guardare alle classi una torcia attraverso un bicchiere di acqua e latte prima di parlare di spettri di trasmissione.
+
+Concetti: spettro di trasmissione; altezza di scala; massa molare media; anello atmosferico; terminatore; diffusione di Rayleigh; banda di assorbimento; eclissi secondaria; curva di fase; legge di Planck; temperatura di brillanza; inversione termica; contaminazione stellare; macchie e facole; nubi e foschie; inversione bayesiana; significatività; fotochimica; linea costiera cosmica; atmosfera secondaria; occultazione; rapporto segnale-rumore.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | La spettroscopia di trasmissione | Capitolo di campo | Base | 65 | 1887 | 243 | Appulsus Moliri |
+| 02 | Molecole e bande | Capitolo di campo | Applica | 70 | 1795 | 236 | base delle stazioni |
+| 03 | Emissione, eclissi secondarie e curve di fase | Capitolo di campo | Approfondisci | 70 | 1843 | 211 | base delle stazioni |
+| 04 | Il tramonto in un bicchiere | Esperimento sul campo | Base | 55 | 1401 | 240 | Domus vitreae Solva |
+| 05 | L'occultazione del tramonto | Lettura di dati | Applica | 55 | 1545 | 225 | Observatorium Duar |
+| 06 | L'eclissi di luna | Analogia guidata | Base | 50 | 1288 | 224 | Arcus Rinsil |
+| 07 | Cinque errori sulle atmosfere | Errore del colono | Base | 50 | 1285 | 264 | Excubitorium Loel |
+| 08 | Tre letture dello stesso spettro | Dialogo | Approfondisci | 55 | 1304 | 241 | Statio tempestatum Paca |
+| 09 | Il segnale di trasmissione | Dimostrazione | Approfondisci | 55 | 1272 | 247 | Vena Aller |
+| 10 | Il sodio del 2001 | Caso della colonia | Base | 50 | 1393 | 195 | Crustae Fenza |
+| 11 | Gli strumenti di JWST | Biografia di uno strumento | Applica | 55 | 1254 | 217 | Bolis Armo |
+| 12 | Quanti transiti servono | Stima di Fermi | Applica | 55 | 1248 | 241 | Spelunca Quanor |
+| 13 | L'anidride solforosa di WASP-39 b | Storia di una scoperta | Approfondisci | 55 | 1247 | 242 | Scaturigo Qualer |
+| 14 | Dalle atmosfere alle biofirme | Ponte fra discipline | Approfondisci | 55 | 1289 | 221 | Cippus Penor |
+| 15 | Dal sodio ai mondi rocciosi | Cronaca della colonia | Base | 50 | 1137 | 229 | Pharus Velqua |
+| 16 | Glossario degli spettri atmosferici | Glossario ragionato | Base | 45 | 1279 | 218 | Terebra Norfen |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1216 | 193 | Fodina Verli |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1301 | 234 | Lapis Giul |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1290 | 214 | Sceletus Peul |
+| 20 | Problemi sugli spettri atmosferici | Banca di problemi | Applica | 65 | 1104 | 564 | Naufragium Isne |
 
 ## 51. Materia, proprietà e densità
 

@@ -21675,6 +21675,674 @@
     }
    ]
   },
+  "biology-32": {
+   "indice": 106,
+   "titolo": "Atmosfere degli esopianeti e JWST",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-32",
+   "colonia": "Appulsus Moliri",
+   "villaggio": "Pagus Okokqe",
+   "carta": {
+    "angolo": "Una colonia su un pianeta appena fuori dalla zona abitabile, tenuto temperato da un effetto serra di cento kelvin, dove il programma misura lo spettro della propria atmosfera guardando la stella tramontare attraverso il lembo del pianeta e riproduce in una cella lunga le bande delle molecole alle pressioni e alle temperature locali",
+    "filo": [
+     "B-32 ha raggio 8008 chilometri e massa 1,987 volte quella terrestre, da cui una gravità di 12,33 metri al secondo quadrato, pari a 1,257 volte quella terrestre. Orbita a 0,0879 unità astronomiche da M5V, una nana rossa con temperatura efficace di 3060 kelvin e luminosità 0,0030 volte quella solare. L'anno dura 23,6674 giorni terrestri e il giorno 19,24 ore.",
+     "L'atmosfera pesa 1,552 bar al suolo, con una frazione di anidride carbonica del 76,3 per cento e il resto quasi tutto azoto, da cui una massa molare media di 40,2 grammi per mole. L'altezza di scala vale 5,11 chilometri, e la temperatura superficiale di 31,4 gradi supera di 100,0 kelvin la temperatura di equilibrio: l'orbita cade appena oltre il limite esterno della zona abitabile, a 0,0752 unità astronomiche, e l'effetto serra dell'anidride carbonica colma la differenza.",
+     "La colonia sorge sul bordo di un antico bacino, e il programma dispone di due impianti. Il primo è una cella a lungo cammino, con quarantadue metri di base e riflessioni multiple fino a milleduecento metri di percorso ottico, in cui si misurano le bande delle molecole fra 0,1 millibar e 2 bar e fra centottanta e trecentoquaranta kelvin. Il secondo è la stazione delle occultazioni, a seimila metri di quota, da cui si segue M5V mentre tramonta dietro il lembo del pianeta: la luce attraversa allora una corda tangente di circa cinquecentosettanta chilometri, nella stessa geometria in cui la luce di una stella attraversa l'atmosfera di un esopianeta durante un transito.",
+     "Il programma ha quattro questioni da affrontare. La prima è il segnale: l'anello atmosferico aggiunge al disco del pianeta una frazione calcolabile, e per B-32 vale 4,4 parti per milione per altezza di scala contro una profondità di transito di 3 449. La seconda è il riconoscimento delle molecole dalle loro bande, che si sovrappongono e richiedono intervalli spettrali ampi. La terza è l'emissione termica, misurabile durante l'eclissi secondaria, che per B-32 a quindici micrometri vale 57 parti per milione con l'atmosfera attuale e 25 per una roccia nuda. La quarta è la contaminazione stellare, perché le macchie di una nana rossa imprimono nello spettro bande che somigliano a quelle del pianeta.",
+     "Il confronto con i bersagli reali procede per ordini di grandezza. Un gioviano caldo con atmosfera di idrogeno produce segnali di centinaia di parti per milione; B-32 ne produrrebbe qualche unità; la Terra davanti al Sole 0,22. La differenza dipende quasi tutta da due grandezze, la massa molare media e il raggio della stella, e il registro delle occultazioni le riporta accanto a ogni misura."
+    ]
+   },
+   "parole": 27378,
+   "autovalutazione": 4899,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-32/01-spettroscopia-trasmissione.md",
+     "titolo": "La spettroscopia di trasmissione",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1887,
+     "autovalutazione": 243,
+     "esercizi": 3,
+     "sezioni": [
+      "geometria",
+      "segnale",
+      "massa",
+      "rumore",
+      "fuori",
+      "occultazione",
+      "costruzione",
+      "amplifica",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Appulsus Moliri"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "altezza di scala",
+      "massa molare media",
+      "anello atmosferico",
+      "terminatore"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-32/02-molecole-bande.md",
+     "titolo": "Molecole e bande",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1795,
+     "autovalutazione": 236,
+     "esercizi": 3,
+     "sezioni": [
+      "visibile",
+      "infrarosso",
+      "abitabile",
+      "nubi",
+      "risoluzione",
+      "cella",
+      "piu-bande",
+      "finestre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "diffusione di Rayleigh",
+      "nubi e foschie",
+      "spettro di trasmissione"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-32/03-emissione-eclissi.md",
+     "titolo": "Emissione, eclissi secondarie e curve di fase",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1843,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "eclissi",
+      "distingue",
+      "spettro",
+      "fase",
+      "rocciosi",
+      "locale",
+      "brillanza",
+      "contrasto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "eclissi secondaria",
+      "curva di fase",
+      "legge di Planck",
+      "temperatura di brillanza",
+      "inversione termica",
+      "linea costiera cosmica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-32/04-esperimento-tramonto.md",
+     "titolo": "Il tramonto in un bicchiere",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1401,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "collegamento",
+      "lembo",
+      "davvero",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Domus vitreae Solva"
+     },
+     "concetti": [
+      "diffusione di Rayleigh",
+      "nubi e foschie"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-32/05-dati-occultazione.md",
+     "titolo": "L'occultazione del tramonto",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1545,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "geometria",
+      "bande",
+      "profilo",
+      "confronto",
+      "correzioni",
+      "serie",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Observatorium Duar"
+     },
+     "concetti": [
+      "occultazione",
+      "spettro di trasmissione",
+      "terminatore",
+      "altezza di scala",
+      "banda di assorbimento"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-32/06-analogia-eclissi-luna.md",
+     "titolo": "L'eclissi di luna",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1288,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "terrestre",
+      "rende",
+      "ferma",
+      "locale",
+      "sequenza",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Rinsil"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "terminatore",
+      "diffusione di Rayleigh",
+      "banda di assorbimento"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-32/07-errori-atmosfere.md",
+     "titolo": "Cinque errori sulle atmosfere",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1285,
+     "autovalutazione": 264,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "copertura",
+      "piatto",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Excubitorium Loel"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "nubi e foschie",
+      "contaminazione stellare",
+      "inversione bayesiana",
+      "significatività"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-32/08-dialogo-k2-18b.md",
+     "titolo": "Tre letture dello stesso spettro",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1304,
+     "autovalutazione": 241,
+     "esercizi": 3,
+     "sezioni": [
+      "fatti",
+      "posizioni",
+      "ammoniaca",
+      "riduzione",
+      "conclusione",
+      "decidere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Statio tempestatum Paca"
+     },
+     "concetti": [
+      "inversione bayesiana",
+      "significatività",
+      "nubi e foschie",
+      "spettro di trasmissione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-32/09-dimostrazione-segnale.md",
+     "titolo": "Il segnale di trasmissione",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1272,
+     "autovalutazione": 247,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "esponenti",
+      "limiti",
+      "verifica",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 4,
+      "name": "Vena Aller"
+     },
+     "concetti": [
+      "anello atmosferico",
+      "altezza di scala",
+      "massa molare media",
+      "spettro di trasmissione"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-32/10-caso-sodio-2001.md",
+     "titolo": "Il sodio del 2001",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1393,
+     "autovalutazione": 195,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "sodio",
+      "insegna",
+      "odierni",
+      "pratica",
+      "obbligato",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crustae Fenza"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "spettro di trasmissione",
+      "significatività"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-32/11-strumenti-jwst.md",
+     "titolo": "Gli strumenti di JWST",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1254,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "telescopio",
+      "strumenti",
+      "misurato",
+      "ore",
+      "locali",
+      "limiti-strumento",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 18,
+      "name": "Bolis Armo"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "eclissi secondaria",
+      "rapporto segnale-rumore"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-32/12-stima-transiti.md",
+     "titolo": "Quanti transiti servono",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1248,
+     "autovalutazione": 241,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "numeri",
+      "eclissi",
+      "bersagli",
+      "trascura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Spelunca Quanor"
+     },
+     "concetti": [
+      "rapporto segnale-rumore",
+      "spettro di trasmissione",
+      "eclissi secondaria"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-32/13-scoperta-so2.md",
+     "titolo": "L'anidride solforosa di WASP-39 b",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1247,
+     "autovalutazione": 242,
+     "esercizi": 3,
+     "sezioni": [
+      "pianeta",
+      "sorprende",
+      "fornisce",
+      "solida",
+      "distinguere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Scaturigo Qualer"
+     },
+     "concetti": [
+      "fotochimica",
+      "banda di assorbimento",
+      "significatività",
+      "inversione bayesiana"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-32/14-ponte-biofirme.md",
+     "titolo": "Dalle atmosfere alle biofirme",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1289,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "domanda",
+      "casi",
+      "linea",
+      "successivo",
+      "bersagli",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 2,
+      "name": "Cippus Penor"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "significatività",
+      "fotochimica",
+      "linea costiera cosmica"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-32/15-cronaca-atmosfere.md",
+     "titolo": "Dal sodio ai mondi rocciosi",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1137,
+     "autovalutazione": 229,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "tempi",
+      "insegna",
+      "seguito",
+      "uso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Pharus Velqua"
+     },
+     "concetti": [
+      "banda di assorbimento",
+      "eclissi secondaria",
+      "curva di fase",
+      "linea costiera cosmica"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-32/16-glossario-atmosfere.md",
+     "titolo": "Glossario degli spettri atmosferici",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1279,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "trasmissione",
+      "emissione",
+      "limiti",
+      "relazioni",
+      "numeri",
+      "confusioni",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Terebra Norfen"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "altezza di scala",
+      "eclissi secondaria",
+      "temperatura di brillanza",
+      "inversione termica",
+      "contaminazione stellare",
+      "inversione bayesiana",
+      "significatività"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-32/17-relazione-stazione.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1216,
+     "autovalutazione": 193,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "verifiche",
+      "risorse",
+      "aperte",
+      "avvertenze",
+      "confronto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Fodina Verli"
+     },
+     "concetti": [
+      "occultazione",
+      "banda di assorbimento",
+      "spettro di trasmissione",
+      "rapporto segnale-rumore"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-32/18-limiti-spettri.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1301,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "stella",
+      "nubi",
+      "interpretazione",
+      "geometrico",
+      "locale",
+      "aperto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Lapis Giul"
+     },
+     "concetti": [
+      "contaminazione stellare",
+      "macchie e facole",
+      "nubi e foschie",
+      "inversione bayesiana",
+      "significatività"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-32/19-sintesi-atmosfere.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1290,
+     "autovalutazione": 214,
+     "esercizi": 3,
+     "sezioni": [
+      "relazioni",
+      "limiti",
+      "stabilito",
+      "soglia",
+      "posto",
+      "aggiunge",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Sceletus Peul"
+     },
+     "concetti": [
+      "spettro di trasmissione",
+      "eclissi secondaria",
+      "altezza di scala",
+      "contaminazione stellare",
+      "linea costiera cosmica"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-32/20-problemi-atmosfere.md",
+     "titolo": "Problemi sugli spettri atmosferici",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1104,
+     "autovalutazione": 564,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "impostazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 16,
+      "name": "Naufragium Isne"
+     },
+     "concetti": [
+      "altezza di scala",
+      "spettro di trasmissione",
+      "eclissi secondaria",
+      "legge di Planck",
+      "rapporto segnale-rumore"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",
