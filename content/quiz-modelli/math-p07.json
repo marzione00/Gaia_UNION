@@ -1,0 +1,1227 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p07",
+ "planet": 20,
+ "discipline": "Matematica",
+ "title": "Probabilità, informazione e fenomeni collettivi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp07-valore-atteso",
+   "topic": "valore atteso e linearità",
+   "concepts": [
+    "valore atteso e linearità",
+    "varianza e indipendenza"
+   ],
+   "difficulty": "base",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(f)",
+    "1-ceil(abs(n/f-round(n/f))-0.000001)",
+    "abs(n/f-n)",
+    "abs(n/f-f)"
+   ],
+   "answer": "n/f",
+   "check": "risposta*f-n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Si compiono \\({{n}}\\) prove indipendenti, ciascuna con probabilità \\(\\dfrac{1}{{{f}}}\\) di successo. Qual è il numero atteso di successi?",
+   "explanation": "La linearità del valore atteso somma i contributi delle singole prove: \\({{n}}\\cdot\\dfrac{1}{{{f}}}={{risposta}}\\), anche quando le prove non sono indipendenti.",
+   "distractors": [
+    {
+     "value": "n*f",
+     "why": "La probabilità è stata moltiplicata invece che applicata come frazione."
+    },
+    {
+     "value": "n",
+     "why": "La probabilità di successo è stata trascurata."
+    },
+    {
+     "value": "f",
+     "why": "È il reciproco della probabilità invece del numero atteso."
+    },
+    {
+     "value": "n-f",
+     "why": "Il denominatore è stato sottratto invece di dividere."
+    }
+   ]
+  },
+  {
+   "id": "mp07-varianza",
+   "topic": "varianza e indipendenza",
+   "concepts": [
+    "varianza e indipendenza",
+    "valore atteso e linearità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "v",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(v)",
+    "abs(n)",
+    "abs(v*n-v)",
+    "abs(v*n-n)",
+    "abs(v*n-v-n)"
+   ],
+   "answer": "v*n",
+   "check": "risposta-v*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Sommando \\({{n}}\\) variabili indipendenti, ciascuna di varianza \\({{v}}\\), quale varianza ha la somma?",
+   "explanation": "Per variabili indipendenti le varianze si sommano: \\({{n}}\\cdot{{v}}={{risposta}}\\), mentre le deviazioni standard crescono come \\(\\sqrt{{{n}}}\\).",
+   "distractors": [
+    {
+     "value": "v",
+     "why": "Il numero di variabili è stato trascurato."
+    },
+    {
+     "value": "v*n*n",
+     "why": "Il numero di variabili è stato contato due volte, come per una media."
+    },
+    {
+     "value": "v+n",
+     "why": "Varianza e numero sono stati sommati invece che moltiplicati."
+    },
+    {
+     "value": "v*n/2",
+     "why": "La somma delle varianze è stata dimezzata."
+    }
+   ]
+  },
+  {
+   "id": "mp07-passeggiata",
+   "topic": "passeggiata aleatoria",
+   "concepts": [
+    "passeggiata aleatoria",
+    "varianza e indipendenza"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      361,
+      400,
+      441,
+      484,
+      529,
+      576,
+      625,
+      676,
+      729,
+      784,
+      841,
+      900,
+      961,
+      1024,
+      1089,
+      1156,
+      1225,
+      1296,
+      1369,
+      1444,
+      1521,
+      1600,
+      1681,
+      1764,
+      1849,
+      1936,
+      2025,
+      2116,
+      2209,
+      2304,
+      2401,
+      2500,
+      2601,
+      2704,
+      2809,
+      2916,
+      3025,
+      3136,
+      3249,
+      3364,
+      3481,
+      3600,
+      3721,
+      3844,
+      3969,
+      4096,
+      4225,
+      4356,
+      4489,
+      4624,
+      4761,
+      4900,
+      5041,
+      5184,
+      5329,
+      5476,
+      5625,
+      5776,
+      5929,
+      6084,
+      6241,
+      6400,
+      6561,
+      6724,
+      6889,
+      7056,
+      7225,
+      7396,
+      7569,
+      7744,
+      7921,
+      8100,
+      8281,
+      8464,
+      8649,
+      8836,
+      9025,
+      9216,
+      9409,
+      9604,
+      9801,
+      10000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "1-ceil(abs(sqrt(k)-round(sqrt(k)))-0.000001)",
+    "abs(sqrt(k)-k)"
+   ],
+   "answer": "sqrt(k)",
+   "check": "risposta*risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Dopo \\({{k}}\\) passi di una passeggiata aleatoria simmetrica, quanto vale la distanza tipica dall'origine?",
+   "explanation": "La varianza cresce come il numero di passi, quindi la distanza tipica è la sua radice: \\(\\sqrt{{{k}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "k",
+     "why": "È il numero di passi invece della distanza tipica."
+    },
+    {
+     "value": "k/2",
+     "why": "Il numero di passi è stato dimezzato invece di estrarne la radice."
+    },
+    {
+     "value": "2*sqrt(k)",
+     "why": "La distanza tipica è stata raddoppiata."
+    },
+    {
+     "value": "k*k",
+     "why": "Il numero di passi è stato elevato al quadrato invece di estrarne la radice."
+    }
+   ]
+  },
+  {
+   "id": "mp07-generatori",
+   "topic": "polinomi generatori e convoluzione",
+   "concepts": [
+    "polinomi generatori e convoluzione",
+    "valore atteso e linearità"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "f",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(n-f)",
+    "abs(n*f-n)",
+    "abs(n*f-f)",
+    "abs(n*f-n-f)"
+   ],
+   "answer": "n*f",
+   "check": "risposta-n*f",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Due dadi hanno \\({{n}}\\) e \\({{f}}\\) facce. Quanti termini ha il prodotto dei loro polinomi generatori, prima di raccogliere i simili?",
+   "explanation": "La convoluzione combina ogni faccia del primo con ogni faccia del secondo, quindi i termini sono \\({{n}}\\cdot{{f}}={{risposta}}\\), che poi si raccolgono nelle somme possibili.",
+   "distractors": [
+    {
+     "value": "n+f",
+     "why": "Le facce sono state sommate invece che moltiplicate."
+    },
+    {
+     "value": "n+f-1",
+     "why": "È il numero di somme distinte invece dei termini del prodotto."
+    },
+    {
+     "value": "n",
+     "why": "È il numero di facce del primo dado."
+    },
+    {
+     "value": "n*f*2",
+     "why": "Il numero di termini è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp07-chebyshev",
+   "topic": "disuguaglianza di Chebyshev",
+   "concepts": [
+    "disuguaglianza di Chebyshev",
+    "legge dei grandi numeri"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(100/(k*k)-k)"
+   ],
+   "answer": "100/(k*k)",
+   "check": "risposta*k*k-100",
+   "format": "\\({{valore|2}}\\%\\)",
+   "prompt": "Secondo la disuguaglianza di Chebyshev, quale quota al massimo dei valori dista più di \\({{k}}\\) deviazioni standard dalla media?",
+   "explanation": "La disuguaglianza limita quella quota a \\(\\dfrac{1}{{{k}}^2}=\\dfrac{1}{{{k*k}}}\\), cioè il \\({{risposta|2}}\\%\\), qualunque sia la distribuzione.",
+   "distractors": [
+    {
+     "value": "100/k",
+     "why": "Il quadrato del numero di deviazioni è stato trascurato."
+    },
+    {
+     "value": "k*k",
+     "why": "È il quadrato del numero di deviazioni invece della quota."
+    },
+    {
+     "value": "100-100/(k*k)",
+     "why": "È la quota che resta entro le \\({{k}}\\) deviazioni."
+    },
+    {
+     "value": "100/(2*k)",
+     "why": "Il quadrato è stato sostituito da un raddoppio."
+    }
+   ]
+  },
+  {
+   "id": "mp07-grandi-numeri",
+   "topic": "legge dei grandi numeri",
+   "concepts": [
+    "legge dei grandi numeri",
+    "teorema centrale del limite"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      361,
+      400,
+      441,
+      484,
+      529,
+      576,
+      625,
+      676,
+      729,
+      784,
+      841,
+      900,
+      961,
+      1024,
+      1089,
+      1156,
+      1225,
+      1296,
+      1369,
+      1444,
+      1521,
+      1600,
+      1681,
+      1764,
+      1849,
+      1936,
+      2025,
+      2116,
+      2209,
+      2304,
+      2401,
+      2500,
+      2601,
+      2704,
+      2809,
+      2916,
+      3025,
+      3136,
+      3249,
+      3364,
+      3481,
+      3600,
+      3721,
+      3844,
+      3969,
+      4096,
+      4225,
+      4356,
+      4489,
+      4624,
+      4761,
+      4900,
+      5041,
+      5184,
+      5329,
+      5476,
+      5625,
+      5776,
+      5929,
+      6084,
+      6241,
+      6400,
+      6561,
+      6724,
+      6889,
+      7056,
+      7225,
+      7396,
+      7569,
+      7744,
+      7921,
+      8100,
+      8281,
+      8464,
+      8649,
+      8836,
+      9025,
+      9216,
+      9409,
+      9604,
+      9801,
+      10000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "1-ceil(abs(sqrt(n)-round(sqrt(n)))-0.000001)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Con \\({{n}}\\) prove, la media campionaria si avvicina al valore atteso. Che cosa dice la legge dei grandi numeri sulla velocità?",
+   "explanation": "La legge garantisce l'avvicinamento senza fissarne la velocità; è il teorema centrale del limite a indicare che lo scarto tipico cala come \\(\\dfrac{1}{\\sqrt{{{n}}}}\\), qui \\(\\dfrac{1}{{{sqrt(n)}}}\\).",
+   "choices": [
+    {
+     "text": "nulla: la velocità la indica il teorema centrale del limite",
+     "correct": true
+    },
+    {
+     "text": "che lo scarto cala come \\(\\dfrac{1}{{{n}}}\\)",
+     "why": "Quella sarebbe una convergenza assai più rapida di quella osservata."
+    },
+    {
+     "text": "che lo scarto si annulla dopo \\({{n}}\\) prove",
+     "why": "La convergenza è asintotica: nessun numero finito di prove azzera lo scarto."
+    },
+    {
+     "text": "che la media coincide con il valore atteso",
+     "why": "La media campionaria resta una variabile aleatoria, che fluttua attorno al valore atteso."
+    },
+    {
+     "text": "che la varianza cresce con \\({{n}}\\)",
+     "why": "La varianza della media cala con il numero di prove, invece di crescere."
+    }
+   ]
+  },
+  {
+   "id": "mp07-centrale",
+   "topic": "teorema centrale del limite",
+   "concepts": [
+    "teorema centrale del limite",
+    "legge dei grandi numeri"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "s",
+     "from": 2,
+     "to": 60
+    },
+    {
+     "name": "n",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      361,
+      400
+     ]
+    }
+   ],
+   "guards": [
+    "abs(s)",
+    "abs(n)",
+    "1-ceil(abs(sqrt(n)-round(sqrt(n)))-0.000001)",
+    "1-ceil(abs(s/sqrt(n)-round(s/sqrt(n)))-0.000001)",
+    "abs(s/sqrt(n)-s)"
+   ],
+   "answer": "s/sqrt(n)",
+   "check": "risposta*sqrt(n)-s",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Con deviazione standard \\({{s}}\\) e \\({{n}}\\) osservazioni, quale deviazione standard ha la media campionaria?",
+   "explanation": "L'errore standard divide per la radice del numero di osservazioni: \\(\\dfrac{{{s}}}{{{sqrt(n)}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "s",
+     "why": "Il numero di osservazioni è stato trascurato."
+    },
+    {
+     "value": "s/n",
+     "why": "La divisione è stata fatta per il numero invece che per la sua radice."
+    },
+    {
+     "value": "s*sqrt(n)",
+     "why": "La radice è stata moltiplicata invece che divisa."
+    },
+    {
+     "value": "sqrt(n)",
+     "why": "È la radice del numero di osservazioni invece dell'errore standard."
+    }
+   ]
+  },
+  {
+   "id": "mp07-markov",
+   "topic": "catene di Markov e distribuzione stazionaria",
+   "concepts": [
+    "catene di Markov e distribuzione stazionaria",
+    "aggiornamento bayesiano e probabilità predittiva"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "1-ceil(abs(100*b/(a+b)-round(100*b/(a+b)))-0.000001)",
+    "abs(100*b/(a+b)-a)",
+    "abs(100*b/(a+b)-b)"
+   ],
+   "answer": "100*b/(a+b)",
+   "check": "risposta*(a+b)-100*b",
+   "format": "\\({{valore}}\\%\\)",
+   "prompt": "Una catena a due stati passa dal primo al secondo con probabilità \\({{a/100|2}}\\) e dal secondo al primo con \\({{b/100|2}}\\). Quale quota del tempo passa nel primo stato?",
+   "explanation": "La distribuzione stazionaria bilancia i flussi: la quota del primo stato vale \\(\\dfrac{{{b}}}{{{a}}+{{b}}}\\), cioè il \\({{risposta}}\\%\\).",
+   "distractors": [
+    {
+     "value": "100*a/(a+b)",
+     "why": "È la quota del secondo stato invece del primo."
+    },
+    {
+     "value": "a",
+     "why": "È la probabilità di uscita invece della quota stazionaria."
+    },
+    {
+     "value": "b",
+     "why": "È la probabilità di rientro invece della quota stazionaria."
+    },
+    {
+     "value": "50",
+     "why": "Il bilancio è stato preso simmetrico, mentre le due probabilità differiscono."
+    }
+   ]
+  },
+  {
+   "id": "mp07-bayes",
+   "topic": "aggiornamento bayesiano e probabilità predittiva",
+   "concepts": [
+    "aggiornamento bayesiano e probabilità predittiva",
+    "catene di Markov e distribuzione stazionaria"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "s",
+     "from": 1,
+     "to": 60
+    },
+    {
+     "name": "f",
+     "from": 1,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(s-f)",
+    "abs(100*(s+1)/(s+f+2)-50)"
+   ],
+   "answer": "100*(s+1)/(s+f+2)",
+   "check": "risposta*(s+f+2)-100*(s+1)",
+   "format": "\\({{valore|1}}\\%\\)",
+   "prompt": "Dopo \\({{s}}\\) successi e \\({{f}}\\) insuccessi, quale probabilità assegna al successo successivo la regola di Laplace?",
+   "explanation": "La regola aggiunge un caso per esito: \\(\\dfrac{{{s}}+1}{{{s}}+{{f}}+2}=\\dfrac{{{s+1}}}{{{s+f+2}}}\\), cioè il \\({{risposta|1}}\\%\\).",
+   "distractors": [
+    {
+     "value": "100*s/(s+f)",
+     "why": "È la frequenza osservata, senza la correzione della regola."
+    },
+    {
+     "value": "100*(f+1)/(s+f+2)",
+     "why": "È la probabilità dell'insuccesso successivo."
+    },
+    {
+     "value": "50",
+     "why": "La stima è stata presa simmetrica, trascurando i dati osservati."
+    },
+    {
+     "value": "100*(s+1)/(s+f)",
+     "why": "La correzione è stata applicata al solo numeratore."
+    }
+   ]
+  },
+  {
+   "id": "mp07-bit",
+   "topic": "bit e codici di lunghezza fissa",
+   "concepts": [
+    "bit e codici di lunghezza fissa",
+    "autoinformazione ed entropia"
+   ],
+   "difficulty": "base",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 29
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "max(0,1000000000-pow(2,k))",
+    "abs(k-pow(2,k))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanti bit servono per distinguere \\({{pow(2,k)}}\\) messaggi con un codice di lunghezza fissa?",
+   "explanation": "Ogni bit raddoppia i messaggi distinguibili, quindi per \\({{pow(2,k)}}\\) ne servono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(2,k)",
+     "why": "È il numero di messaggi invece dei bit necessari."
+    },
+    {
+     "value": "pow(2,k)/2",
+     "why": "È la metà dei messaggi invece del numero di bit."
+    },
+    {
+     "value": "k+1",
+     "why": "Un bit di troppo è stato contato."
+    },
+    {
+     "value": "2*k",
+     "why": "Il numero di bit è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp07-entropia",
+   "topic": "autoinformazione ed entropia",
+   "concepts": [
+    "autoinformazione ed entropia",
+    "bit e codici di lunghezza fissa"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 29
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "max(0,1000000000-pow(2,k))",
+    "abs(k-pow(2,k))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un esito ha probabilità \\(\\dfrac{1}{{{pow(2,k)}}}\\). Quanti bit di autoinformazione porta?",
+   "explanation": "L'autoinformazione vale \\(\\log_2\\dfrac{1}{p}=\\log_2{{pow(2,k)}}={{risposta}}\\) bit: più l'esito è raro, più informazione porta.",
+   "distractors": [
+    {
+     "value": "pow(2,k)",
+     "why": "È il reciproco della probabilità invece del suo logaritmo."
+    },
+    {
+     "value": "k*2",
+     "why": "Il numero di bit è stato raddoppiato."
+    },
+    {
+     "value": "k-1",
+     "why": "Un bit è stato escluso dal conteggio."
+    },
+    {
+     "value": "pow(2,k)/2",
+     "why": "È la metà del reciproco della probabilità."
+    }
+   ]
+  },
+  {
+   "id": "mp07-huffman",
+   "topic": "codici prefissi e algoritmo di Huffman",
+   "concepts": [
+    "codici prefissi e algoritmo di Huffman",
+    "disuguaglianza di Kraft e limite dell'entropia"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-2)",
+    "abs(n-1-n)",
+    "abs(n-1-2)"
+   ],
+   "answer": "n-1",
+   "check": "risposta-(n-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "L'algoritmo di Huffman costruisce il codice per \\({{n}}\\) simboli. Quante fusioni di nodi compie?",
+   "explanation": "Ogni fusione riduce di uno il numero di nodi da combinare, e si parte da \\({{n}}\\) foglie per arrivare a una radice: le fusioni sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il numero di simboli invece delle fusioni."
+    },
+    {
+     "value": "n-2",
+     "why": "Una fusione è stata esclusa dal conteggio."
+    },
+    {
+     "value": "2*n-1",
+     "why": "È il numero totale di nodi dell'albero invece delle fusioni."
+    },
+    {
+     "value": "n+1",
+     "why": "Una fusione di troppo è stata contata."
+    }
+   ]
+  },
+  {
+   "id": "mp07-kraft",
+   "topic": "disuguaglianza di Kraft e limite dell'entropia",
+   "concepts": [
+    "disuguaglianza di Kraft e limite dell'entropia",
+    "codici prefissi e algoritmo di Huffman"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 29
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "max(0,1000000000-pow(2,k))"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un codice prefisso binario usa \\({{k}}\\) parole, tutte di lunghezza \\({{k}}\\). Che cosa garantisce la disuguaglianza di Kraft?",
+   "explanation": "La somma \\(\\sum2^{-\\ell_i}\\) vale \\(\\dfrac{{{k}}}{{{pow(2,k)}}}\\), ben sotto uno, quindi un codice prefisso con quelle lunghezze esiste e resta spazio per altre parole.",
+   "choices": [
+    {
+     "text": "che il codice esiste, con spazio ancora libero",
+     "correct": true
+    },
+    {
+     "text": "che il codice è ottimo",
+     "why": "L'esistenza non implica l'ottimalità, che dipende dalle probabilità dei simboli."
+    },
+    {
+     "text": "che nessun codice prefisso con quelle lunghezze esiste",
+     "why": "La somma resta sotto uno, quindi la condizione di Kraft è soddisfatta."
+    },
+    {
+     "text": "che le parole hanno lunghezza media minima",
+     "why": "La lunghezza media minima è garantita dall'algoritmo di Huffman, mentre la disuguaglianza riguarda l'esistenza del codice."
+    },
+    {
+     "text": "che il codice raggiunge l'entropia",
+     "why": "L'entropia è un limite inferiore, raggiunto soltanto in casi particolari."
+    }
+   ]
+  },
+  {
+   "id": "mp07-divergenza",
+   "topic": "divergenza relativa",
+   "concepts": [
+    "divergenza relativa",
+    "autoinformazione ed entropia"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "k",
+     "from": 1,
+     "to": 29
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "max(0,1000000000-pow(2,k))",
+    "abs(k-pow(2,k))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un esito certo viene codificato con un modello che gli assegna probabilità \\(\\dfrac{1}{{{pow(2,k)}}}\\). Quanti bit si sprecano per ogni osservazione?",
+   "explanation": "La divergenza relativa misura i bit in più dovuti al modello sbagliato: \\(\\log_2{{pow(2,k)}}={{risposta}}\\) bit a osservazione, perché un esito certo costerebbe zero bit.",
+   "distractors": [
+    {
+     "value": "pow(2,k)",
+     "why": "È il reciproco della probabilità invece del suo logaritmo."
+    },
+    {
+     "value": "0",
+     "why": "Lo spreco sarebbe nullo soltanto con un modello che assegna probabilità uno all'esito."
+    },
+    {
+     "value": "k+1",
+     "why": "Un bit di troppo è stato contato."
+    },
+    {
+     "value": "k*2",
+     "why": "Il numero di bit sprecati è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp07-bertrand",
+   "topic": "paradosso di Bertrand",
+   "concepts": [
+    "paradosso di Bertrand",
+    "funzione di distribuzione e densità"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Il paradosso di Bertrand chiede la probabilità che una corda sia più lunga del lato del triangolo inscritto. Perché le risposte differiscono?",
+   "explanation": "La domanda tace su come la corda venga scelta, e scelte diverse, per estremi, per punto medio o per distanza dal centro, definiscono distribuzioni diverse: la probabilità dipende dal meccanismo di estrazione.",
+   "choices": [
+    {
+     "text": "perché il meccanismo di estrazione della corda resta indeterminato",
+     "correct": true
+    },
+    {
+     "text": "perché il triangolo inscritto può essere scelto in molti modi",
+     "why": "Il triangolo equilatero inscritto ha sempre lo stesso lato, qualunque sia la sua posizione."
+    },
+    {
+     "text": "perché il calcolo richiede un integrale divergente",
+     "why": "Ogni versione del problema porta a un integrale convergente, con risultato proprio."
+    },
+    {
+     "text": "perché la lunghezza della corda non è misurabile",
+     "why": "La lunghezza è una funzione continua del punto medio, quindi perfettamente misurabile."
+    },
+    {
+     "text": "perché il cerchio ha area infinita",
+     "why": "Il cerchio è limitato, e la sua area entra nel calcolo senza difficoltà."
+    }
+   ]
+  },
+  {
+   "id": "mp07-distribuzione",
+   "topic": "funzione di distribuzione e densità",
+   "concepts": [
+    "funzione di distribuzione e densità",
+    "modelli di campionamento e simulazione"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      4,
+      5,
+      10,
+      20,
+      25,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(d)",
+    "1-ceil(abs(100/d-round(100/d))-0.000001)",
+    "abs(100/d-a)",
+    "abs(100/d-d)"
+   ],
+   "answer": "100/d",
+   "check": "risposta*d-100",
+   "format": "\\({{valore}}\\%\\)",
+   "prompt": "Una variabile è distribuita in modo uniforme su \\([{{a}};{{a+d}}]\\). Quale quota dei valori cade nel primo tratto di ampiezza unitaria?",
+   "explanation": "La densità è costante e vale \\(\\dfrac{1}{{{d}}}\\), quindi un tratto di ampiezza uno raccoglie \\(\\dfrac{1}{{{d}}}\\) dei valori, cioè il \\({{risposta}}\\%\\).",
+   "distractors": [
+    {
+     "value": "d",
+     "why": "È l'ampiezza dell'intervallo invece della quota."
+    },
+    {
+     "value": "100",
+     "why": "È l'intero insieme dei valori invece del primo tratto."
+    },
+    {
+     "value": "100*d",
+     "why": "La densità è stata moltiplicata invece che divisa."
+    },
+    {
+     "value": "100/(d+1)",
+     "why": "L'ampiezza è stata aumentata di un'unità nel calcolo."
+    }
+   ]
+  },
+  {
+   "id": "mp07-campionamento",
+   "topic": "modelli di campionamento e simulazione",
+   "concepts": [
+    "modelli di campionamento e simulazione",
+    "metodo Monte Carlo"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      361,
+      400,
+      441,
+      484,
+      529,
+      576,
+      625,
+      676,
+      729,
+      784,
+      841,
+      900,
+      961,
+      1024,
+      1089,
+      1156,
+      1225,
+      1296,
+      1369,
+      1444,
+      1521,
+      1600,
+      1681,
+      1764,
+      1849,
+      1936,
+      2025,
+      2116,
+      2209,
+      2304,
+      2401,
+      2500,
+      2601,
+      2704,
+      2809,
+      2916,
+      3025,
+      3136,
+      3249,
+      3364,
+      3481,
+      3600,
+      3721,
+      3844,
+      3969,
+      4096,
+      4225,
+      4356,
+      4489,
+      4624,
+      4761,
+      4900,
+      5041,
+      5184,
+      5329,
+      5476,
+      5625,
+      5776,
+      5929,
+      6084,
+      6241,
+      6400,
+      6561,
+      6724,
+      6889,
+      7056,
+      7225,
+      7396,
+      7569,
+      7744,
+      7921,
+      8100,
+      8281,
+      8464,
+      8649,
+      8836,
+      9025,
+      9216,
+      9409,
+      9604,
+      9801,
+      10000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "1-ceil(abs(sqrt(n)-round(sqrt(n)))-0.000001)",
+    "abs(100/sqrt(n)-sqrt(n))"
+   ],
+   "answer": "100/sqrt(n)",
+   "check": "risposta*sqrt(n)-100",
+   "format": "\\({{valore|2}}\\%\\)",
+   "prompt": "Una simulazione con \\({{n}}\\) estrazioni stima una proporzione. Quale incertezza relativa tipica porta, in punti percentuali, per una proporzione vicina a metà?",
+   "explanation": "L'errore tipico cala come \\(\\dfrac{1}{\\sqrt{{{n}}}}\\), quindi con \\({{n}}\\) estrazioni vale circa \\(\\dfrac{100}{{{sqrt(n)}}}={{risposta|2}}\\) punti percentuali.",
+   "distractors": [
+    {
+     "value": "100/n",
+     "why": "La divisione è stata fatta per il numero invece che per la sua radice."
+    },
+    {
+     "value": "sqrt(n)",
+     "why": "È la radice del numero di estrazioni invece dell'incertezza."
+    },
+    {
+     "value": "100/(2*sqrt(n))",
+     "why": "L'incertezza è stata dimezzata."
+    },
+    {
+     "value": "n/100",
+     "why": "Il rapporto risulta rovesciato."
+    }
+   ]
+  },
+  {
+   "id": "mp07-montecarlo",
+   "topic": "metodo Monte Carlo",
+   "concepts": [
+    "metodo Monte Carlo",
+    "modelli di campionamento e simulazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(r-1)",
+    "abs(r*r-2*r)",
+    "abs(r*r-r)"
+   ],
+   "answer": "r*r",
+   "check": "risposta-r*r",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per ridurre di \\({{r}}\\) volte l'errore di una stima Monte Carlo, di quale fattore vanno moltiplicate le estrazioni?",
+   "explanation": "L'errore cala come la radice del numero di estrazioni, quindi per dividerlo per \\({{r}}\\) servono \\({{r}}^2={{risposta}}\\) volte più estrazioni.",
+   "distractors": [
+    {
+     "value": "r",
+     "why": "Il fattore è stato preso uguale alla riduzione dell'errore, trascurando la radice."
+    },
+    {
+     "value": "2*r",
+     "why": "La riduzione è stata raddoppiata invece che elevata al quadrato."
+    },
+    {
+     "value": "r*r*r",
+     "why": "La riduzione è stata elevata al cubo."
+    },
+    {
+     "value": "r+r*r",
+     "why": "Riduzione e suo quadrato sono stati sommati."
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 349 su 19 unità delle 125 con moduli, per una riserva di 14.821.781 quesiti concreti. I concetti coperti sono 363 dei 363 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 367 su 20 unità delle 125 con moduli, per una riserva di 14.825.934 quesiti concreti. I concetti coperti sono 381 dei 381 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -27,6 +27,7 @@ Finora i modelli sono 349 su 19 unità delle 125 con moduli, per una riserva di 
 | math-p04 | 18 | 11.497 | 18 | 18 | nessuno |
 | math-p05 | 18 | 6883 | 18 | 18 | nessuno |
 | math-p06 | 18 | 241.375 | 18 | 18 | nessuno |
+| math-p07 | 18 | 4153 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -509,3 +510,28 @@ Difficoltà: 0 base, 4 media, 14 alta.
 | `mp06-frattali` | frattali e dimensione di similitudine | alta | 115 | 26 | frattali e dimensione di similitudine; leggi di potenza e scale logaritmiche |
 
 Difficoltà: 0 base, 8 media, 10 alta.
+
+## math-p07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp07-valore-atteso` | valore atteso e linearità | base | 85 | 45 | valore atteso e linearità; varianza e indipendenza |
+| `mp07-varianza` | varianza e indipendenza | media | 100 | 393 | varianza e indipendenza; valore atteso e linearità |
+| `mp07-passeggiata` | passeggiata aleatoria | media | 105 | 48 | passeggiata aleatoria; varianza e indipendenza |
+| `mp07-generatori` | polinomi generatori e convoluzione | alta | 115 | 110 | polinomi generatori e convoluzione; valore atteso e linearità |
+| `mp07-chebyshev` | disuguaglianza di Chebyshev | alta | 115 | 38 | disuguaglianza di Chebyshev; legge dei grandi numeri |
+| `mp07-grandi-numeri` | legge dei grandi numeri | media | 100 | 91 | legge dei grandi numeri; teorema centrale del limite |
+| `mp07-centrale` | teorema centrale del limite | alta | 115 | 20 | teorema centrale del limite; legge dei grandi numeri |
+| `mp07-markov` | catene di Markov e distribuzione stazionaria | alta | 120 | 36 | catene di Markov e distribuzione stazionaria; aggiornamento bayesiano e probabilità predittiva |
+| `mp07-bayes` | aggiornamento bayesiano e probabilità predittiva | alta | 120 | 3042 | aggiornamento bayesiano e probabilità predittiva; catene di Markov e distribuzione stazionaria |
+| `mp07-bit` | bit e codici di lunghezza fissa | base | 85 | 25 | bit e codici di lunghezza fissa; autoinformazione ed entropia |
+| `mp07-entropia` | autoinformazione ed entropia | media | 105 | 26 | autoinformazione ed entropia; bit e codici di lunghezza fissa |
+| `mp07-huffman` | codici prefissi e algoritmo di Huffman | alta | 120 | 37 | codici prefissi e algoritmo di Huffman; disuguaglianza di Kraft e limite dell'entropia |
+| `mp07-kraft` | disuguaglianza di Kraft e limite dell'entropia | alta | 120 | 28 | disuguaglianza di Kraft e limite dell'entropia; codici prefissi e algoritmo di Huffman |
+| `mp07-divergenza` | divergenza relativa | alta | 120 | 27 | divergenza relativa; autoinformazione ed entropia |
+| `mp07-bertrand` | paradosso di Bertrand | alta | 115 | 39 | paradosso di Bertrand; funzione di distribuzione e densità |
+| `mp07-distribuzione` | funzione di distribuzione e densità | media | 105 | 20 | funzione di distribuzione e densità; modelli di campionamento e simulazione |
+| `mp07-campionamento` | modelli di campionamento e simulazione | media | 110 | 90 | modelli di campionamento e simulazione; metodo Monte Carlo |
+| `mp07-montecarlo` | metodo Monte Carlo | alta | 115 | 38 | metodo Monte Carlo; modelli di campionamento e simulazione |
+
+Difficoltà: 2 base, 6 media, 10 alta.
