@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 96 su 5 unità delle 125 con moduli, per una riserva di 12.998.071 quesiti concreti. I concetti coperti sono 98 dei 98 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 116 su 6 unità delle 125 con moduli, per una riserva di 13.001.867 quesiti concreti. I concetti coperti sono 118 dei 118 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -13,6 +13,7 @@ Finora i modelli sono 96 su 5 unità delle 125 con moduli, per una riserva di 12
 | math-c03 | 19 | 178.647 | 19 | 19 | nessuno |
 | math-c04 | 25 | 12.501.981 | 19 | 19 | nessuno |
 | math-c05 | 17 | 124.099 | 19 | 19 | nessuno |
+| math-c06 | 20 | 3796 | 20 | 20 | nessuno |
 
 ## math-c01
 
@@ -144,3 +145,30 @@ Difficoltà: 7 base, 15 media, 3 alta.
 | `mc05-intervalli` | intersezione e unione di intervalli | base | 75 | 4585 | intervalli, intersezione e unione; ordine e verso della disuguaglianza |
 
 Difficoltà: 4 base, 9 media, 4 alta.
+
+## math-c06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc06-esponente-negativo` | potenze con esponente negativo | base | 65 | 26 | potenze con esponente intero, negativo e frazionario; proprietà delle potenze |
+| `mc06-proprieta-potenze` | proprietà delle potenze | base | 70 | 906 | proprietà delle potenze; potenze con esponente intero, negativo e frazionario |
+| `mc06-crescita` | crescita additiva e moltiplicativa | base | 80 | 312 | crescita additiva e crescita moltiplicativa; fattore di crescita e tasso percentuale |
+| `mc06-fattore-tasso` | fattore di crescita e tasso | base | 70 | 78 | fattore di crescita e tasso percentuale; crescita additiva e crescita moltiplicativa |
+| `mc06-raddoppio` | tempo di raddoppio | media | 85 | 138 | tempo di raddoppio; crescita additiva e crescita moltiplicativa |
+| `mc06-dimezzamento` | tempo di dimezzamento | media | 90 | 35 | tempo di dimezzamento; decadimento radioattivo e datazione |
+| `mc06-regola-70` | regola del 70 | media | 90 | 22 | regola del 70; tempo di raddoppio |
+| `mc06-logaritmo` | definizione di logaritmo | base | 65 | 24 | definizione di logaritmo; proprietà delle potenze |
+| `mc06-proprieta-logaritmi` | proprietà dei logaritmi | media | 90 | 194 | proprietà dei logaritmi; definizione di logaritmo |
+| `mc06-cambio-base` | cambiamento di base | media | 95 | 22 | cambiamento di base; definizione di logaritmo |
+| `mc06-equazione-esponenziale` | equazione esponenziale | media | 90 | 669 | equazioni esponenziali; proprietà delle potenze |
+| `mc06-numero-e` | numero e e crescita continua | media | 95 | 144 | numero e e crescita continua; logaritmo naturale |
+| `mc06-logaritmo-naturale` | logaritmo naturale | media | 85 | 103 | logaritmo naturale; numero e e crescita continua |
+| `mc06-semilogaritmico` | grafici semilogaritmici | media | 95 | 312 | grafici semilogaritmici; funzione esponenziale e suo grafico |
+| `mc06-decibel` | scale logaritmiche | media | 95 | 65 | scale logaritmiche (decibel, magnitudini, pH); definizione di logaritmo |
+| `mc06-datazione` | decadimento e datazione | alta | 110 | 40 | decadimento radioattivo e datazione; tempo di dimezzamento |
+| `mc06-beer-lambert` | legge di Beer e Lambert | alta | 105 | 169 | legge di Beer e Lambert; scale logaritmiche (decibel, magnitudini, pH) |
+| `mc06-altezza-scala` | atmosfera esponenziale | alta | 105 | 22 | atmosfera esponenziale e altezza di scala; numero e e crescita continua |
+| `mc06-logistica` | modello logistico | media | 100 | 291 | limiti della crescita esponenziale e modello logistico; funzione esponenziale e suo grafico |
+| `mc06-grafico-esponenziale` | grafico della funzione esponenziale | base | 75 | 224 | funzione esponenziale e suo grafico; potenze con esponente intero, negativo e frazionario |
+
+Difficoltà: 6 base, 11 media, 3 alta.

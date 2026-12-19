@@ -1,0 +1,1108 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c06",
+ "planet": 6,
+ "discipline": "Matematica",
+ "title": "Esponenziali e logaritmi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc06-esponente-negativo",
+   "topic": "potenze con esponente negativo",
+   "concepts": [
+    "potenze con esponente intero, negativo e frazionario",
+    "proprietà delle potenze"
+   ],
+   "difficulty": "base",
+   "seconds": 65,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(a-1)",
+    "abs(n)",
+    "max(0,100000-pow(a,n))",
+    "abs(pow(a,n)-a*n)"
+   ],
+   "answer": "pow(a,n)",
+   "check": "risposta-pow(a,n)",
+   "format": "\\(\\dfrac{1}{{{valore}}}\\)",
+   "prompt": "A quale frazione equivale \\({{a}}^{-{{n}}}\\)?",
+   "explanation": "L'esponente negativo indica il reciproco della potenza: \\({{a}}^{-{{n}}}=\\dfrac{1}{{{a}}^{{{n}}}}=\\dfrac{1}{{{risposta}}}\\).",
+   "distractors": [
+    {
+     "value": "a*n",
+     "why": "La base è stata moltiplicata per l'esponente invece di essere elevata a quella potenza."
+    },
+    {
+     "value": "pow(a,n+1)",
+     "why": "L'esponente è stato aumentato di un'unità."
+    },
+    {
+     "value": "pow(n,a)",
+     "why": "Base ed esponente sono stati scambiati."
+    },
+    {
+     "value": "pow(a,n-1)",
+     "why": "L'esponente è stato diminuito di un'unità."
+    }
+   ]
+  },
+  {
+   "id": "mc06-proprieta-potenze",
+   "topic": "proprietà delle potenze",
+   "concepts": [
+    "proprietà delle potenze",
+    "potenze con esponente intero, negativo e frazionario"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(m-n)",
+    "abs(m+n-k)",
+    "abs(m+n-k-m)",
+    "abs(m+n-k-n)",
+    "abs(m*n-k)"
+   ],
+   "answer": "m+n-k",
+   "check": "risposta-(m+n-k)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è l'esponente di \\(\\dfrac{a^{{{m}}}\\cdot a^{{{n}}}}{a^{{{k}}}}\\)?",
+   "explanation": "Il prodotto somma gli esponenti e il quoziente li sottrae: \\({{m}}+{{n}}-{{k}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m+n+k",
+     "why": "L'esponente del denominatore è stato sommato invece che sottratto."
+    },
+    {
+     "value": "m*n-k",
+     "why": "Gli esponenti del prodotto sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "m+n",
+     "why": "L'esponente del denominatore è stato trascurato."
+    },
+    {
+     "value": "m-n-k",
+     "why": "Il primo esponente è stato sottratto invece che sommato."
+    }
+   ]
+  },
+  {
+   "id": "mc06-crescita",
+   "topic": "crescita additiva e moltiplicativa",
+   "concepts": [
+    "crescita additiva e crescita moltiplicativa",
+    "fattore di crescita e tasso percentuale"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "p",
+     "values": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(p)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Una colonia conta \\({{a}}\\) unità e cresce del \\({{p}}\\%\\) a ogni ciclo. Di che tipo è la crescita?",
+   "explanation": "L'incremento è proporzionale al valore raggiunto, quindi a ogni ciclo si moltiplica per \\({{1+p/100|2}}\\): la crescita è moltiplicativa e porta a una legge esponenziale.",
+   "choices": [
+    {
+     "text": "moltiplicativa, con fattore \\({{1+p/100|2}}\\) a ciclo",
+     "correct": true
+    },
+    {
+     "text": "additiva, con incremento fisso di \\({{a*p/100|2}}\\) unità a ciclo",
+     "why": "L'incremento percentuale si calcola sul valore raggiunto, quindi cambia a ogni ciclo."
+    },
+    {
+     "text": "moltiplicativa, con fattore \\({{p}}\\) a ciclo",
+     "why": "Il fattore di crescita vale uno più il tasso in forma decimale, mentre qui compare il tasso da solo."
+    },
+    {
+     "text": "additiva, con incremento fisso di \\({{p}}\\) unità a ciclo",
+     "why": "Il \\({{p}}\\%\\) è una quota del valore raggiunto, diversa da un incremento fisso di \\({{p}}\\) unità."
+    },
+    {
+     "text": "moltiplicativa soltanto finché la colonia resta sotto \\({{a*2}}\\) unità",
+     "why": "La legge di crescita resta la stessa qualunque sia il valore raggiunto."
+    }
+   ]
+  },
+  {
+   "id": "mc06-fattore-tasso",
+   "topic": "fattore di crescita e tasso",
+   "concepts": [
+    "fattore di crescita e tasso percentuale",
+    "crescita additiva e crescita moltiplicativa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 80
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(p-100)",
+    "abs(2*p-100)"
+   ],
+   "answer": "p",
+   "check": "risposta-p",
+   "format": "\\({{valore}}\\%\\)",
+   "prompt": "A quale tasso percentuale di crescita corrisponde il fattore \\({{1+p/100|2}}\\)?",
+   "explanation": "Il fattore vale uno più il tasso in forma decimale, quindi il tasso è \\({{1+p/100|2}}-1={{p/100|2}}\\), cioè il \\({{risposta}}\\%\\).",
+   "distractors": [
+    {
+     "value": "100+p",
+     "why": "Il fattore è stato letto come percentuale senza togliere l'unità."
+    },
+    {
+     "value": "p+1",
+     "why": "L'unità del fattore è stata sommata al tasso invece di essere tolta nella conversione."
+    },
+    {
+     "value": "100-p",
+     "why": "Il tasso è stato sottratto da cento, come per un calo."
+    },
+    {
+     "value": "2*p",
+     "why": "Il tasso è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mc06-raddoppio",
+   "topic": "tempo di raddoppio",
+   "concepts": [
+    "tempo di raddoppio",
+    "crescita additiva e crescita moltiplicativa"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "t",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(t)",
+    "abs(k)",
+    "max(0,1000-pow(2,k))",
+    "abs(pow(2,k)-k*t)",
+    "abs(pow(2,k)-t)"
+   ],
+   "answer": "pow(2,k)",
+   "check": "risposta-pow(2,k)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una popolazione raddoppia ogni \\({{t}}\\) anni. Di quale fattore cresce in \\({{k*t}}\\) anni?",
+   "explanation": "In \\({{k*t}}\\) anni stanno \\({{k}}\\) tempi di raddoppio, quindi il fattore vale \\(2^{{{k}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2*k",
+     "why": "I raddoppi sono stati sommati invece di comporsi come potenza."
+    },
+    {
+     "value": "k",
+     "why": "È il numero di raddoppi invece del fattore di crescita."
+    },
+    {
+     "value": "k*t",
+     "why": "È l'intervallo in anni invece del fattore di crescita."
+    },
+    {
+     "value": "pow(2,k)/2",
+     "why": "Un raddoppio è stato escluso dal conteggio."
+    }
+   ]
+  },
+  {
+   "id": "mc06-dimezzamento",
+   "topic": "tempo di dimezzamento",
+   "concepts": [
+    "tempo di dimezzamento",
+    "decadimento radioattivo e datazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(k)",
+    "abs(m-k)",
+    "max(0,200-pow(2,k))",
+    "abs(m*pow(2,k)-m-k)"
+   ],
+   "answer": "m",
+   "check": "risposta-m",
+   "format": "\\({{valore}}\\) g",
+   "prompt": "Un campione di \\({{m*pow(2,k)}}\\) g attraversa \\({{k}}\\) tempi di dimezzamento. Quanta massa resta?",
+   "explanation": "Ogni tempo di dimezzamento divide la massa per due, quindi dopo \\({{k}}\\) passaggi resta \\(\\dfrac{{{m*pow(2,k)}}}{2^{{{k}}}}={{risposta}}\\) g.",
+   "distractors": [
+    {
+     "value": "m*pow(2,k)/2",
+     "why": "Un solo dimezzamento è stato applicato invece di \\({{k}}\\)."
+    },
+    {
+     "value": "m*pow(2,k)/(2*k)",
+     "why": "La massa è stata divisa per il doppio del numero di passaggi invece che per la potenza di due."
+    },
+    {
+     "value": "m*2",
+     "why": "Un dimezzamento di troppo è stato tolto dal conteggio."
+    },
+    {
+     "value": "m*pow(2,k)-2*k",
+     "why": "I dimezzamenti sono stati sottratti dalla massa invece di dividerla."
+    }
+   ]
+  },
+  {
+   "id": "mc06-regola-70",
+   "topic": "regola del 70",
+   "concepts": [
+    "regola del 70",
+    "tempo di raddoppio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      1,
+      2,
+      5,
+      7,
+      10,
+      14,
+      35
+     ]
+    },
+    {
+     "name": "j",
+     "from": 2,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(70/p-p)",
+    "abs(j*70/p-70/p)",
+    "abs(j*70/p-j*p)"
+   ],
+   "answer": "j*70/p",
+   "check": "risposta*p-j*70",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Con una crescita del \\({{p}}\\%\\) a ciclo, quanti cicli servono per moltiplicare la popolazione per \\(2^{{{j}}}\\), secondo la regola del 70?",
+   "explanation": "Un raddoppio chiede \\(\\dfrac{70}{{{p}}}={{70/p}}\\) cicli, e i raddoppi necessari sono \\({{j}}\\): in tutto \\({{j}}\\cdot{{70/p}}={{risposta}}\\) cicli.",
+   "distractors": [
+    {
+     "value": "70/p",
+     "why": "È il tempo di un solo raddoppio invece di \\({{j}}\\)."
+    },
+    {
+     "value": "70*p",
+     "why": "Il tasso è stato moltiplicato per settanta invece di dividerlo."
+    },
+    {
+     "value": "j*p",
+     "why": "Il numero di raddoppi è stato moltiplicato per il tasso invece che per il tempo di raddoppio."
+    },
+    {
+     "value": "70/p+j",
+     "why": "I raddoppi sono stati sommati al tempo di raddoppio invece di moltiplicarlo."
+    }
+   ]
+  },
+  {
+   "id": "mc06-logaritmo",
+   "topic": "definizione di logaritmo",
+   "concepts": [
+    "definizione di logaritmo",
+    "proprietà delle potenze"
+   ],
+   "difficulty": "base",
+   "seconds": 65,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(b-1)",
+    "abs(k)",
+    "max(0,100000-pow(b,k))",
+    "abs(b-k)"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(\\log_{{{b}}}{{{pow(b,k)}}}\\)?",
+   "explanation": "Il logaritmo chiede l'esponente da dare alla base per ottenere l'argomento: \\({{b}}^{{{k}}}={{pow(b,k)}}\\), quindi il valore è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(b,k)",
+     "why": "È l'argomento del logaritmo invece dell'esponente cercato."
+    },
+    {
+     "value": "b",
+     "why": "È la base del logaritmo invece dell'esponente cercato."
+    },
+    {
+     "value": "b*k",
+     "why": "Base ed esponente sono stati moltiplicati."
+    },
+    {
+     "value": "pow(b,k)/b",
+     "why": "Un fattore della potenza è stato tolto invece di contare gli esponenti."
+    }
+   ]
+  },
+  {
+   "id": "mc06-proprieta-logaritmi",
+   "topic": "proprietà dei logaritmi",
+   "concepts": [
+    "proprietà dei logaritmi",
+    "definizione di logaritmo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "m",
+     "from": 2,
+     "to": 8
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(b-1)",
+    "abs(m-n)",
+    "abs(m+n-m*n)",
+    "abs(m+n-b)"
+   ],
+   "answer": "m+n",
+   "check": "risposta-(m+n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(\\log_{{{b}}}{{{pow(b,m)}}}+\\log_{{{b}}}{{{pow(b,n)}}}\\)?",
+   "explanation": "La somma di due logaritmi con la stessa base è il logaritmo del prodotto, quindi vale \\(\\log_{{{b}}}{{{pow(b,m+n)}}}={{m}}+{{n}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m*n",
+     "why": "Gli esponenti sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "pow(b,m+n)",
+     "why": "È l'argomento del logaritmo somma invece del suo valore."
+    },
+    {
+     "value": "abs(m-n)",
+     "why": "Gli esponenti sono stati sottratti, come per un quoziente."
+    },
+    {
+     "value": "m+n+b",
+     "why": "La base è stata sommata agli esponenti."
+    }
+   ]
+  },
+  {
+   "id": "mc06-cambio-base",
+   "topic": "cambiamento di base",
+   "concepts": [
+    "cambiamento di base",
+    "definizione di logaritmo"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(b-1)",
+    "abs(k)",
+    "max(0,10000000-pow(b,2*k))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(\\log_{{{b*b}}}{{{pow(b,2*k)}}}\\)?",
+   "explanation": "Il cambiamento di base dà \\(\\dfrac{\\log_{{{b}}}{{{pow(b,2*k)}}}}{\\log_{{{b}}}{{{b*b}}}}=\\dfrac{{{2*k}}}{2}={{risposta}}\\), perché la base è il quadrato di \\({{b}}\\).",
+   "distractors": [
+    {
+     "value": "2*k",
+     "why": "È l'esponente rispetto alla base \\({{b}}\\), da dimezzare per la base \\({{b*b}}\\)."
+    },
+    {
+     "value": "pow(b,2*k)",
+     "why": "È l'argomento del logaritmo invece del suo valore."
+    },
+    {
+     "value": "pow(b,k)",
+     "why": "È la potenza con esponente dimezzato invece dell'esponente stesso."
+    },
+    {
+     "value": "b",
+     "why": "È la radice della base invece dell'esponente cercato."
+    }
+   ]
+  },
+  {
+   "id": "mc06-equazione-esponenziale",
+   "topic": "equazione esponenziale",
+   "concepts": [
+    "equazioni esponenziali",
+    "proprietà delle potenze"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "a",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(b-1)",
+    "abs(a)",
+    "abs(c-a)",
+    "max(0,1000000-pow(b,c))",
+    "abs(c-a-c)",
+    "abs(c-a-b)"
+   ],
+   "answer": "c-a",
+   "check": "risposta-(c-a)",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Qual è la soluzione di \\({{b}}^{x{{sign(a)}}}={{pow(b,c)}}\\)?",
+   "explanation": "Il secondo membro vale \\({{b}}^{{{c}}}\\), quindi gli esponenti coincidono: \\(x{{sign(a)}}={{c}}\\) porta a \\(x={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "c+a",
+     "why": "Il termine noto dell'esponente è stato sommato invece che sottratto."
+    },
+    {
+     "value": "c",
+     "why": "Il termine noto dell'esponente è stato trascurato."
+    },
+    {
+     "value": "pow(b,c)-a",
+     "why": "L'argomento è stato usato al posto del suo esponente."
+    },
+    {
+     "value": "a-c",
+     "why": "La differenza è stata presa nel verso opposto."
+    }
+   ]
+  },
+  {
+   "id": "mc06-numero-e",
+   "topic": "numero e e crescita continua",
+   "concepts": [
+    "numero e e crescita continua",
+    "logaritmo naturale"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "t",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(t)",
+    "abs(r-t)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Con capitalizzazione continua al tasso del \\({{r}}\\%\\) annuo, di quale fattore cresce un capitale in \\({{t}}\\) anni?",
+   "explanation": "La crescita continua moltiplica per \\(e^{rt}\\) con il tasso in forma decimale: l'esponente vale \\({{r/100|2}}\\cdot{{t}}={{r*t/100|2}}\\), quindi il fattore è \\(e^{{{r*t/100|2}}}\\).",
+   "choices": [
+    {
+     "text": "\\(e^{{{r*t/100|2}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(e^{{{r*t}}}\\)",
+     "why": "Il tasso va espresso in forma decimale, quindi l'esponente si divide per cento."
+    },
+    {
+     "text": "\\({{1+r*t/100|2}}\\)",
+     "why": "Quella è la crescita semplice, che trascura l'interesse maturato dentro il periodo."
+    },
+    {
+     "text": "\\(e^{{{r/100|2}}}\\)",
+     "why": "L'esponente comprende anche il tempo, qui \\({{t}}\\) anni."
+    },
+    {
+     "text": "\\({{r*t/100|2}}\\)",
+     "why": "Quello è l'esponente invece del fattore di crescita."
+    }
+   ]
+  },
+  {
+   "id": "mc06-logaritmo-naturale",
+   "topic": "logaritmo naturale",
+   "concepts": [
+    "logaritmo naturale",
+    "numero e e crescita continua"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "j",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(k-j)",
+    "abs(k+j-k*j)",
+    "abs(k+j-k)"
+   ],
+   "answer": "k+j",
+   "check": "risposta-(k+j)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(\\ln\\left(e^{{{k}}}\\cdot e^{{{j}}}\\right)\\)?",
+   "explanation": "Il prodotto di due potenze somma gli esponenti, quindi l'argomento vale \\(e^{{{k+j}}}\\) e il logaritmo naturale restituisce \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "k*j",
+     "why": "Gli esponenti sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "abs(k-j)",
+     "why": "Gli esponenti sono stati sottratti, come per un quoziente."
+    },
+    {
+     "value": "k",
+     "why": "Il secondo fattore è stato trascurato."
+    },
+    {
+     "value": "k+j+1",
+     "why": "Un'unità di troppo è stata aggiunta alla somma."
+    }
+   ]
+  },
+  {
+   "id": "mc06-semilogaritmico",
+   "topic": "grafici semilogaritmici",
+   "concepts": [
+    "grafici semilogaritmici",
+    "funzione esponenziale e suo grafico"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(b-1)",
+    "abs(a)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Come appare il grafico di \\(y={{a}}\\cdot{{b}}^x\\) su carta semilogaritmica, con l'asse verticale in scala logaritmica?",
+   "explanation": "Passando ai logaritmi si ottiene \\(\\log y=\\log{{a}}+x\\log{{b}}\\), una relazione lineare in \\(x\\): il grafico è una retta di pendenza \\(\\log{{b}}\\).",
+   "choices": [
+    {
+     "text": "una retta di pendenza \\(\\log{{b}}\\)",
+     "correct": true
+    },
+    {
+     "text": "una curva che sale sempre più ripida",
+     "why": "Quella è la forma su assi lineari, mentre la scala logaritmica raddrizza la curva."
+    },
+    {
+     "text": "una retta di pendenza \\({{b}}\\)",
+     "why": "La pendenza vale il logaritmo della base, mentre qui compare la base da sola."
+    },
+    {
+     "text": "una retta orizzontale",
+     "why": "Una retta orizzontale descriverebbe un valore costante, mentre qui \\(y\\) cresce con \\(x\\)."
+    },
+    {
+     "text": "una parabola con vertice in \\((0;{{a}})\\)",
+     "why": "La relazione fra \\(\\log y\\) e \\(x\\) è di primo grado, quindi il grafico resta una retta."
+    }
+   ]
+  },
+  {
+   "id": "mc06-decibel",
+   "topic": "scale logaritmiche",
+   "concepts": [
+    "scale logaritmiche (decibel, magnitudini, pH)",
+    "definizione di logaritmo"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 13
+    },
+    {
+     "name": "j",
+     "from": 1,
+     "to": 11
+    }
+   ],
+   "guards": [
+    "max(0,k-j)",
+    "abs(10*k-10*j-k)",
+    "abs(10*k-10*j-k-j)"
+   ],
+   "answer": "10*(k-j)",
+   "check": "risposta-10*(k-j)",
+   "format": "\\({{valore}}\\) dB",
+   "prompt": "Una sorgente ha intensità \\(10^{{{k}}}\\) volte quella di riferimento e un'altra \\(10^{{{j}}}\\) volte. Di quanti decibel differiscono i loro livelli?",
+   "explanation": "I livelli valgono \\(10\\cdot{{k}}={{10*k}}\\) dB e \\(10\\cdot{{j}}={{10*j}}\\) dB, quindi differiscono di \\({{risposta}}\\) dB: ogni potenza di dieci vale dieci decibel.",
+   "distractors": [
+    {
+     "value": "k-j",
+     "why": "È la differenza fra gli esponenti, da moltiplicare per dieci."
+    },
+    {
+     "value": "10*k",
+     "why": "È il livello della sola prima sorgente."
+    },
+    {
+     "value": "20*(k-j)",
+     "why": "Il fattore venti vale per le ampiezze, mentre per le intensità vale dieci."
+    },
+    {
+     "value": "10*(k+j)",
+     "why": "Gli esponenti sono stati sommati invece di sottratti."
+    }
+   ]
+  },
+  {
+   "id": "mc06-datazione",
+   "topic": "decadimento e datazione",
+   "concepts": [
+    "decadimento radioattivo e datazione",
+    "tempo di dimezzamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "T",
+     "values": [
+      5,
+      8,
+      12,
+      20,
+      25,
+      30,
+      50,
+      60,
+      100,
+      1250,
+      5730
+     ]
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(T)",
+    "abs(k)",
+    "abs(T*k-T)",
+    "abs(T*k-pow(2,k))"
+   ],
+   "answer": "T*k",
+   "check": "risposta-T*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un reperto conserva una frazione \\(\\dfrac{1}{2^{{{k}}}}\\) dell'isotopo iniziale, che ha tempo di dimezzamento \\({{T}}\\) anni. Quale età gli attribuisce la datazione?",
+   "explanation": "La frazione \\(\\dfrac{1}{2^{{{k}}}}\\) corrisponde a \\({{k}}\\) tempi di dimezzamento, quindi l'età vale \\({{k}}\\cdot{{T}}={{risposta}}\\) anni.",
+   "distractors": [
+    {
+     "value": "T",
+     "why": "È un solo tempo di dimezzamento invece di \\({{k}}\\)."
+    },
+    {
+     "value": "T*pow(2,k)",
+     "why": "Il tempo è stato moltiplicato per la frazione invertita invece che per il numero di dimezzamenti."
+    },
+    {
+     "value": "T*k/2",
+     "why": "Metà dei dimezzamenti è stata contata."
+    },
+    {
+     "value": "T+k",
+     "why": "Il numero di dimezzamenti è stato sommato al tempo invece di moltiplicarlo."
+    }
+   ]
+  },
+  {
+   "id": "mc06-beer-lambert",
+   "topic": "legge di Beer e Lambert",
+   "concepts": [
+    "legge di Beer e Lambert",
+    "scale logaritmiche (decibel, magnitudini, pH)"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "l",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(l)",
+    "abs(a*k-a)",
+    "abs(a*k-l)",
+    "abs(a*k-a-k)"
+   ],
+   "answer": "a*k",
+   "check": "risposta-a*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un campione di spessore \\({{l}}\\) cm ha assorbanza \\({{a}}\\). Quale assorbanza presenta lo stesso campione su uno spessore di \\({{l*k}}\\) cm?",
+   "explanation": "L'assorbanza cresce in proporzione al cammino ottico, quindi passa a \\({{k}}\\cdot{{a}}={{risposta}}\\); la luce trasmessa scende da \\(10^{-{{a}}}\\) a \\(10^{-{{a*k}}}\\).",
+   "distractors": [
+    {
+     "value": "a",
+     "why": "L'assorbanza è stata lasciata intatta, mentre il cammino è cresciuto."
+    },
+    {
+     "value": "a+k",
+     "why": "Il fattore di spessore è stato sommato invece che moltiplicato."
+    },
+    {
+     "value": "a*l",
+     "why": "L'assorbanza è stata moltiplicata per lo spessore iniziale invece che per il fattore."
+    },
+    {
+     "value": "pow(10,a)",
+     "why": "È il reciproco della trasmittanza iniziale invece della nuova assorbanza."
+    }
+   ]
+  },
+  {
+   "id": "mc06-altezza-scala",
+   "topic": "atmosfera esponenziale",
+   "concepts": [
+    "atmosfera esponenziale e altezza di scala",
+    "numero e e crescita continua"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "H",
+     "values": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15,
+      16,
+      20
+     ]
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(H)",
+    "abs(k)",
+    "abs(H*k-H)",
+    "abs(H*k-H-k)"
+   ],
+   "answer": "H*k",
+   "check": "risposta-H*k",
+   "format": "\\({{valore}}\\) km",
+   "prompt": "Con altezza di scala \\({{H}}\\) km, a quale quota la pressione scende a \\(\\dfrac{1}{e^{{{k}}}}\\) del valore al suolo?",
+   "explanation": "La legge \\(p=p_0e^{-h/H}\\) dà \\(\\dfrac{h}{{{H}}}={{k}}\\), quindi la quota vale \\({{k}}\\cdot{{H}}={{risposta}}\\) km.",
+   "distractors": [
+    {
+     "value": "H",
+     "why": "È l'altezza di scala, dove la pressione scende a una sola potenza di \\(e\\)."
+    },
+    {
+     "value": "H+k",
+     "why": "Il numero di altezze di scala è stato sommato invece che moltiplicato."
+    },
+    {
+     "value": "H/k",
+     "why": "L'altezza di scala è stata divisa invece che moltiplicata."
+    },
+    {
+     "value": "H*k*2",
+     "why": "La quota è stata raddoppiata."
+    }
+   ]
+  },
+  {
+   "id": "mc06-logistica",
+   "topic": "modello logistico",
+   "concepts": [
+    "limiti della crescita esponenziale e modello logistico",
+    "funzione esponenziale e suo grafico"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "K",
+     "values": [
+      200,
+      500,
+      800,
+      1000,
+      1500,
+      2000,
+      2500,
+      5000
+     ]
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(K)",
+    "abs(a)",
+    "max(0,K-10*a)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Una popolazione segue un modello logistico con capacità portante \\({{K}}\\) individui. Che cosa accade alla crescita avvicinandosi a \\({{K}}\\)?",
+   "explanation": "Il modello logistico frena la crescita in proporzione allo spazio che resta, quindi l'incremento per unità di tempo tende a zero e la curva si appiattisce verso \\({{K}}\\).",
+   "choices": [
+    {
+     "text": "rallenta, e la curva si appiattisce verso \\({{K}}\\)",
+     "correct": true
+    },
+    {
+     "text": "resta esponenziale, superando \\({{K}}\\)",
+     "why": "La capacità portante limita la popolazione, che si ferma al di sotto di quel valore."
+    },
+    {
+     "text": "si arresta di colpo al valore \\({{K}}\\)",
+     "why": "Il rallentamento è graduale, perché l'incremento dipende dallo spazio ancora disponibile."
+    },
+    {
+     "text": "diventa negativa appena superato \\({{a}}\\)",
+     "why": "La popolazione cresce finché resta sotto la capacità portante, qui \\({{K}}\\)."
+    },
+    {
+     "text": "oscilla indefinitamente intorno a \\({{K}}\\)",
+     "why": "Il modello logistico di base porta a un avvicinamento monotòno, privo di oscillazioni."
+    }
+   ]
+  },
+  {
+   "id": "mc06-grafico-esponenziale",
+   "topic": "grafico della funzione esponenziale",
+   "concepts": [
+    "funzione esponenziale e suo grafico",
+    "potenze con esponente intero, negativo e frazionario"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(b-1)",
+    "abs(a-1)",
+    "abs(a-b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Per quale punto passa il grafico di \\(y={{a}}\\cdot{{b}}^x\\) qualunque sia la base?",
+   "explanation": "Ponendo \\(x=0\\) la potenza vale uno, quindi \\(y={{a}}\\): il grafico passa per \\((0;{{a}})\\) qualunque sia la base.",
+   "choices": [
+    {
+     "text": "\\((0;{{a}})\\)",
+     "correct": true
+    },
+    {
+     "text": "\\((0;1)\\)",
+     "why": "Il coefficiente \\({{a}}\\) moltiplica la potenza, quindi in \\(x=0\\) il valore è \\({{a}}\\)."
+    },
+    {
+     "text": "\\((1;{{a}})\\)",
+     "why": "In \\(x=1\\) il valore dipende dalla base e vale \\({{a*b}}\\)."
+    },
+    {
+     "text": "\\(({{a}};0)\\)",
+     "why": "Una potenza con base positiva resta diversa da zero, quindi il grafico evita l'asse delle ascisse."
+    },
+    {
+     "text": "\\((0;{{a+b}})\\)",
+     "why": "In \\(x=0\\) la potenza vale uno e lascia il solo coefficiente \\({{a}}\\)."
+    }
+   ]
+  }
+ ]
+}
