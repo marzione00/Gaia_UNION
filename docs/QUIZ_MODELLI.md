@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 79 su 4 unità delle 125 con moduli, per una riserva di 12.873.972 quesiti concreti. I concetti coperti sono 79 dei 79 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 96 su 5 unità delle 125 con moduli, per una riserva di 12.998.071 quesiti concreti. I concetti coperti sono 98 dei 98 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -12,6 +12,7 @@ Finora i modelli sono 79 su 4 unità delle 125 con moduli, per una riserva di 12
 | math-c02 | 17 | 137.525 | 20 | 20 | nessuno |
 | math-c03 | 19 | 178.647 | 19 | 19 | nessuno |
 | math-c04 | 25 | 12.501.981 | 19 | 19 | nessuno |
+| math-c05 | 17 | 124.099 | 19 | 19 | nessuno |
 
 ## math-c01
 
@@ -119,3 +120,27 @@ Difficoltà: 4 base, 12 media, 3 alta.
 | `mc04-parametro-grado` | parametro che cambia il grado | media | 105 | 566 | parametro che cambia il grado; equazioni con parametro |
 
 Difficoltà: 7 base, 15 media, 3 alta.
+
+## math-c05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc05-verso` | verso di una disuguaglianza | base | 65 | 259 | trasformazioni che conservano o invertono il verso; ordine e verso della disuguaglianza |
+| `mc05-lineare` | disequazione lineare | base | 70 | 2886 | disequazioni lineari; ordine e verso della disuguaglianza |
+| `mc05-lineare-negativa` | disequazione con coefficiente negativo | media | 80 | 3356 | trasformazioni che conservano o invertono il verso; disequazioni lineari |
+| `mc05-segno-prodotto` | segno di un prodotto | media | 90 | 132 | segno di un prodotto; tabella dei segni |
+| `mc05-zeri-doppi` | zeri semplici e zeri doppi | media | 95 | 254 | zeri semplici e zeri doppi; tabella dei segni |
+| `mc05-secondo-grado` | disequazione di secondo grado | media | 95 | 45 | disequazioni di secondo grado; segno del trinomio e discriminante |
+| `mc05-discriminante` | segno del trinomio e discriminante | media | 95 | 492 | segno del trinomio e discriminante; disequazioni di secondo grado |
+| `mc05-fratta` | disequazione fratta | media | 95 | 132 | disequazioni fratte e punti esclusi; segno di un prodotto |
+| `mc05-valore-assoluto` | valore assoluto come distanza | base | 75 | 377 | valore assoluto come distanza; disequazioni con valore assoluto |
+| `mc05-assoluto-esterno` | disequazione con valore assoluto | media | 95 | 882 | disequazioni con valore assoluto; sistemi di disequazioni |
+| `mc05-irrazionale` | disequazione irrazionale | alta | 110 | 330 | disequazioni irrazionali; sistemi di disequazioni |
+| `mc05-sistema` | sistema di disequazioni | media | 95 | 107.571 | sistemi di disequazioni; intervalli, intersezione e unione |
+| `mc05-vincolo-geometrico` | vincoli geometrici | alta | 110 | 328 | vincoli geometrici; quantità discrete e soluzioni intere |
+| `mc05-regioni-piano` | regioni del piano | media | 95 | 2184 | regioni del piano e vincoli lineari; intervalli, intersezione e unione |
+| `mc05-disuguaglianze-notevoli` | disuguaglianze notevoli | alta | 115 | 27 | disuguaglianze notevoli; quantità discrete e soluzioni intere |
+| `mc05-parametro` | disequazione con parametro | alta | 110 | 259 | disequazioni con parametro; trasformazioni che conservano o invertono il verso |
+| `mc05-intervalli` | intersezione e unione di intervalli | base | 75 | 4585 | intervalli, intersezione e unione; ordine e verso della disuguaglianza |
+
+Difficoltà: 4 base, 9 media, 4 alta.
