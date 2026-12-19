@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 150 su 8 unità delle 125 con moduli, per una riserva di 13.279.165 quesiti concreti. I concetti coperti sono 156 dei 156 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 166 su 9 unità delle 125 con moduli, per una riserva di 13.283.412 quesiti concreti. I concetti coperti sono 175 dei 175 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -16,6 +16,7 @@ Finora i modelli sono 150 su 8 unità delle 125 con moduli, per una riserva di 1
 | math-c06 | 20 | 3796 | 20 | 20 | nessuno |
 | math-c07 | 16 | 35.784 | 19 | 19 | nessuno |
 | math-c08 | 18 | 241.637 | 19 | 19 | nessuno |
+| math-c09 | 16 | 4247 | 19 | 19 | nessuno |
 
 ## math-c01
 
@@ -222,3 +223,26 @@ Difficoltà: 4 base, 10 media, 2 alta.
 | `mc08-codominio` | dominio e codominio | media | 85 | 36.057 | funzione, dominio e codominio; immagine |
 
 Difficoltà: 4 base, 12 media, 2 alta.
+
+## math-c09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc09-angoli-orientati` | angoli orientati | base | 70 | 1020 | angoli orientati; circonferenza goniometrica |
+| `mc09-radianti` | radianti e lunghezza dell'arco | base | 80 | 308 | radianti e lunghezza dell'arco; circonferenza goniometrica |
+| `mc09-relazione-fondamentale` | relazione fondamentale | media | 95 | 50 | relazione fondamentale; seno e coseno |
+| `mc09-angoli-associati` | angoli associati | media | 90 | 70 | angoli associati; seno e coseno |
+| `mc09-triangolo-rettangolo` | triangolo rettangolo | media | 90 | 140 | triangolo rettangolo; seno e coseno |
+| `mc09-area-triangolo` | area di un triangolo | media | 95 | 20 | area di un triangolo; valori notevoli |
+| `mc09-teorema-seni` | teorema dei seni | alta | 105 | 47 | teorema dei seni; area di un triangolo |
+| `mc09-teorema-coseno` | teorema del coseno | alta | 110 | 330 | teorema del coseno; valori notevoli |
+| `mc09-addizione` | formule di addizione | alta | 105 | 1228 | formule di addizione; valori notevoli |
+| `mc09-duplicazione` | duplicazione e bisezione | alta | 105 | 36 | duplicazione e bisezione; relazione fondamentale |
+| `mc09-equazione` | equazioni goniometriche | media | 100 | 160 | equazioni goniometriche; selezione delle soluzioni in un intervallo |
+| `mc09-disequazione` | disequazioni goniometriche | alta | 110 | 70 | disequazioni goniometriche; circonferenza goniometrica |
+| `mc09-sinusoide` | sinusoidi, ampiezza, periodo e fase | media | 95 | 162 | sinusoidi, ampiezza, periodo e fase; radianti e lunghezza dell'arco |
+| `mc09-inverse` | funzioni goniometriche inverse | media | 95 | 237 | funzioni goniometriche inverse; valori notevoli |
+| `mc09-tangente` | tangente | media | 90 | 45 | tangente; relazione fondamentale |
+| `mc09-valori-notevoli` | valori notevoli | base | 80 | 324 | valori notevoli; circonferenza goniometrica |
+
+Difficoltà: 3 base, 8 media, 5 alta.

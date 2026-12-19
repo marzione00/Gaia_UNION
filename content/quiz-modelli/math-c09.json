@@ -1,0 +1,831 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c09",
+ "planet": 9,
+ "discipline": "Matematica",
+ "title": "Goniometria e trigonometria · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc09-angoli-orientati",
+   "topic": "angoli orientati",
+   "concepts": [
+    "angoli orientati",
+    "circonferenza goniometrica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 350
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(g-180)",
+    "abs(g-360*0)",
+    "abs(g+360*k-g)"
+   ],
+   "answer": "g",
+   "check": "risposta-g",
+   "format": "\\({{valore}}^\\circ\\)",
+   "prompt": "Quale angolo del primo giro è associato a \\({{g+360*k}}^\\circ\\)?",
+   "explanation": "Ogni giro completo vale \\(360^\\circ\\) e riporta allo stesso punto della circonferenza: togliendo \\({{k}}\\) giri da \\({{g+360*k}}^\\circ\\) resta \\({{risposta}}^\\circ\\).",
+   "distractors": [
+    {
+     "value": "g+360*k",
+     "why": "L'angolo è rimasto senza togliere i giri completi."
+    },
+    {
+     "value": "360-g",
+     "why": "L'angolo è stato sottratto da un giro invece di togliere i giri interi."
+    },
+    {
+     "value": "g+360",
+     "why": "Un giro di troppo è rimasto nel risultato."
+    },
+    {
+     "value": "360*k",
+     "why": "Sono stati contati i soli giri completi."
+    }
+   ]
+  },
+  {
+   "id": "mc09-radianti",
+   "topic": "radianti e lunghezza dell'arco",
+   "concepts": [
+    "radianti e lunghezza dell'arco",
+    "circonferenza goniometrica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(a)",
+    "abs(r*a-r)",
+    "abs(r*a-a)"
+   ],
+   "answer": "r*a",
+   "check": "risposta-r*a",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un arco sottende \\({{a}}\\) radianti su una circonferenza di raggio \\({{r}}\\). Quanto è lungo?",
+   "explanation": "La misura in radianti è il rapporto fra arco e raggio, quindi l'arco vale \\({{a}}\\cdot{{r}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a+r",
+     "why": "Ampiezza e raggio sono stati sommati invece che moltiplicati."
+    },
+    {
+     "value": "2*r*a",
+     "why": "L'arco è stato calcolato sul diametro invece che sul raggio."
+    },
+    {
+     "value": "a",
+     "why": "È l'ampiezza in radianti invece della lunghezza dell'arco."
+    },
+    {
+     "value": "r",
+     "why": "È il raggio invece della lunghezza dell'arco."
+    }
+   ]
+  },
+  {
+   "id": "mc09-relazione-fondamentale",
+   "topic": "relazione fondamentale",
+   "concepts": [
+    "relazione fondamentale",
+    "seno e coseno"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 11
+    }
+   ],
+   "guards": [
+    "max(0,m-n-1)",
+    "abs(m*m-n*n-2*m*n)",
+    "abs(m*n)"
+   ],
+   "answer": "2*m*n/(m*m+n*n)",
+   "check": "risposta*(m*m+n*n)-2*m*n",
+   "format": "\\({{frac(valore*(m*m+n*n),m*m+n*n)}}\\)",
+   "prompt": "Un angolo acuto ha \\(\\sin\\alpha=\\dfrac{{{m*m-n*n}}}{{{m*m+n*n}}}\\). Quanto vale \\(\\cos\\alpha\\)?",
+   "explanation": "La relazione fondamentale dà \\(\\cos^2\\alpha=1-\\dfrac{{{(m*m-n*n)*(m*m-n*n)}}}{{{(m*m+n*n)*(m*m+n*n)}}}=\\dfrac{{{4*m*m*n*n}}}{{{(m*m+n*n)*(m*m+n*n)}}}\\), e l'angolo acuto sceglie il valore positivo: \\(\\dfrac{{{2*m*n}}}{{{m*m+n*n}}}={{frac(2*m*n,m*m+n*n)}}\\).",
+   "distractors": [
+    {
+     "value": "(m*m-n*n)/(m*m+n*n)",
+     "why": "È il seno invece del coseno."
+    },
+    {
+     "value": "(2*n*n)/(m*m+n*n)",
+     "why": "Il quadrato è stato trascurato nella relazione fondamentale."
+    },
+    {
+     "value": "(m*n)/(m*m+n*n)",
+     "why": "Il fattore due del doppio prodotto è stato dimenticato."
+    },
+    {
+     "value": "(m*m-n*n+2*m*n)/(m*m+n*n)",
+     "why": "Seno e coseno sono stati sommati invece di ricavare il secondo dal primo."
+    }
+   ]
+  },
+  {
+   "id": "mc09-angoli-associati",
+   "topic": "angoli associati",
+   "concepts": [
+    "angoli associati",
+    "seno e coseno"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 80
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(g-45)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "A che cosa equivale \\(\\sin({{180-g}}^\\circ)\\)?",
+   "explanation": "L'angolo \\({{180-g}}^\\circ\\) è il supplementare di \\({{g}}^\\circ\\), quindi ha lo stesso seno: \\(\\sin({{180-g}}^\\circ)=\\sin({{g}}^\\circ)\\), mentre il coseno cambia segno.",
+   "choices": [
+    {
+     "text": "\\(\\sin({{g}}^\\circ)\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(-\\sin({{g}}^\\circ)\\)",
+     "why": "Il seno resta positivo nel secondo quadrante, quindi il segno non cambia."
+    },
+    {
+     "text": "\\(\\cos({{g}}^\\circ)\\)",
+     "why": "Il passaggio da seno a coseno riguarda gli angoli complementari, mentre qui il legame è di supplementarità."
+    },
+    {
+     "text": "\\(-\\cos({{g}}^\\circ)\\)",
+     "why": "Quel valore è il coseno dell'angolo supplementare, mentre la richiesta riguarda il seno."
+    },
+    {
+     "text": "\\(\\tan({{g}}^\\circ)\\)",
+     "why": "La tangente è il rapporto fra seno e coseno, diverso dal seno stesso."
+    }
+   ]
+  },
+  {
+   "id": "mc09-triangolo-rettangolo",
+   "topic": "triangolo rettangolo",
+   "concepts": [
+    "triangolo rettangolo",
+    "seno e coseno"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "max(0,m-n-1)",
+    "abs(k)",
+    "abs(m*m-n*n-2*m*n)",
+    "abs(k*(m*m+n*n)-k*(m*m-n*n))"
+   ],
+   "answer": "k*(m*m+n*n)",
+   "check": "risposta-k*(m*m+n*n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un triangolo rettangolo ha cateti \\({{k*(m*m-n*n)}}\\) e \\({{k*2*m*n}}\\). Quanto misura l'ipotenusa?",
+   "explanation": "I quadrati dei cateti sommano a \\({{k*k*(m*m+n*n)*(m*m+n*n)}}\\), quindi l'ipotenusa vale \\({{risposta}}\\): la terna nasce da \\({{m}}\\) e \\({{n}}\\) moltiplicata per \\({{k}}\\).",
+   "distractors": [
+    {
+     "value": "k*(m*m-n*n)+k*2*m*n",
+     "why": "I cateti sono stati sommati invece di comporsi con il teorema di Pitagora."
+    },
+    {
+     "value": "k*2*m*n",
+     "why": "È uno dei due cateti invece dell'ipotenusa."
+    },
+    {
+     "value": "k*k*(m*m+n*n)",
+     "why": "Il fattore di scala è stato applicato due volte."
+    },
+    {
+     "value": "k*(m*m-n*n)",
+     "why": "È l'altro cateto invece dell'ipotenusa."
+    }
+   ]
+  },
+  {
+   "id": "mc09-area-triangolo",
+   "topic": "area di un triangolo",
+   "concepts": [
+    "area di un triangolo",
+    "valori notevoli"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      24,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "1-ceil(abs(a*b/4-round(a*b/4))-0.000001)",
+    "abs(a*b/4-a)",
+    "abs(a*b/4-b)"
+   ],
+   "answer": "a*b/4",
+   "check": "4*risposta-a*b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Due lati di \\({{a}}\\) e \\({{b}}\\) formano un angolo di \\(30^\\circ\\). Qual è l'area del triangolo?",
+   "explanation": "L'area vale \\(\\dfrac{1}{2}ab\\sin\\gamma\\) e \\(\\sin30^\\circ=\\dfrac{1}{2}\\), quindi si ottiene \\(\\dfrac{{{a}}\\cdot{{b}}}{4}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*b/2",
+     "why": "È stato usato un seno uguale a uno invece di un mezzo."
+    },
+    {
+     "value": "a*b",
+     "why": "Il fattore un mezzo e il seno sono stati entrambi trascurati."
+    },
+    {
+     "value": "a*b/8",
+     "why": "Il seno è stato preso come un quarto invece che un mezzo."
+    },
+    {
+     "value": "(a+b)/4",
+     "why": "I lati sono stati sommati invece che moltiplicati."
+    }
+   ]
+  },
+  {
+   "id": "mc09-teorema-seni",
+   "topic": "teorema dei seni",
+   "concepts": [
+    "teorema dei seni",
+    "area di un triangolo"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(k)",
+    "abs(a*k-a)",
+    "abs(a*k-k)"
+   ],
+   "answer": "a*k",
+   "check": "risposta-a*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "In un triangolo il lato \\(a\\) misura \\({{a}}\\) e si ha \\(\\sin\\beta={{k}}\\sin\\alpha\\). Quanto misura il lato \\(b\\)?",
+   "explanation": "Il teorema dei seni dà \\(\\dfrac{a}{\\sin\\alpha}=\\dfrac{b}{\\sin\\beta}\\), quindi \\(b=a\\cdot\\dfrac{\\sin\\beta}{\\sin\\alpha}={{a}}\\cdot{{k}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a/k",
+     "why": "Il rapporto fra i seni è stato applicato al contrario."
+    },
+    {
+     "value": "a+k",
+     "why": "Il rapporto è stato sommato invece che moltiplicato."
+    },
+    {
+     "value": "a",
+     "why": "Il rapporto fra i seni è stato trascurato."
+    },
+    {
+     "value": "k",
+     "why": "È il solo rapporto fra i seni invece della misura del lato."
+    }
+   ]
+  },
+  {
+   "id": "mc09-teorema-coseno",
+   "topic": "teorema del coseno",
+   "concepts": [
+    "teorema del coseno",
+    "valori notevoli"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "max(0,ceil(abs(sqrt(a*a+b*b-a*b)-round(sqrt(a*a+b*b-a*b)))-0.000001))",
+    "abs(a*a+b*b-a*b)"
+   ],
+   "answer": "a*a+b*b-a*b",
+   "check": "risposta-(a*a+b*b-a*b)",
+   "format": "\\(\\sqrt{{{valore}}}\\)",
+   "prompt": "Due lati di \\({{a}}\\) e \\({{b}}\\) formano un angolo di \\(60^\\circ\\). Quanto misura il terzo lato?",
+   "explanation": "Il teorema del coseno dà \\(c^2={{a*a}}+{{b*b}}-2\\cdot{{a}}\\cdot{{b}}\\cdot\\dfrac{1}{2}={{risposta}}\\), quindi \\(c=\\sqrt{{{risposta}}}\\).",
+   "distractors": [
+    {
+     "value": "a*a+b*b",
+     "why": "Il termine con il coseno è stato trascurato."
+    },
+    {
+     "value": "a*a+b*b+a*b",
+     "why": "Il termine con il coseno è stato sommato invece che sottratto."
+    },
+    {
+     "value": "a*a+b*b-2*a*b",
+     "why": "Il coseno è stato preso uguale a uno invece che a un mezzo."
+    },
+    {
+     "value": "(a+b)*(a+b)",
+     "why": "I lati sono stati sommati prima di elevare al quadrato."
+    }
+   ]
+  },
+  {
+   "id": "mc09-addizione",
+   "topic": "formule di addizione",
+   "concepts": [
+    "formule di addizione",
+    "valori notevoli"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 50
+    },
+    {
+     "name": "h",
+     "from": 10,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(h)",
+    "abs(g-h)",
+    "abs(g+h-90)"
+   ],
+   "answer": "g+h",
+   "check": "risposta-(g+h)",
+   "format": "\\(\\sin({{valore}}^\\circ)\\)",
+   "prompt": "A che cosa equivale \\(\\sin({{g}}^\\circ)\\cos({{h}}^\\circ)+\\cos({{g}}^\\circ)\\sin({{h}}^\\circ)\\)?",
+   "explanation": "L'espressione è la formula di addizione del seno, quindi vale \\(\\sin({{g}}^\\circ+{{h}}^\\circ)=\\sin({{risposta}}^\\circ)\\).",
+   "distractors": [
+    {
+     "value": "abs(g-h)",
+     "why": "La formula di sottrazione richiede un segno meno fra i due prodotti."
+    },
+    {
+     "value": "g",
+     "why": "Il secondo angolo è stato trascurato."
+    },
+    {
+     "value": "g*h",
+     "why": "Gli angoli sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "2*g+h",
+     "why": "Il primo angolo è stato contato due volte."
+    }
+   ]
+  },
+  {
+   "id": "mc09-duplicazione",
+   "topic": "duplicazione e bisezione",
+   "concepts": [
+    "duplicazione e bisezione",
+    "relazione fondamentale"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 10
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "max(0,m-n-1)",
+    "abs(m*m-n*n-2*m*n)"
+   ],
+   "answer": "2*(m*m-n*n)*2*m*n/((m*m+n*n)*(m*m+n*n))",
+   "check": "risposta*(m*m+n*n)*(m*m+n*n)-4*m*n*(m*m-n*n)",
+   "format": "\\({{valore|3}}\\)",
+   "prompt": "Con \\(\\sin\\alpha=\\dfrac{{{m*m-n*n}}}{{{m*m+n*n}}}\\) e \\(\\cos\\alpha=\\dfrac{{{2*m*n}}}{{{m*m+n*n}}}\\), quanto vale \\(\\sin(2\\alpha)\\)?",
+   "explanation": "La formula di duplicazione dà \\(\\sin(2\\alpha)=2\\sin\\alpha\\cos\\alpha=\\dfrac{2\\cdot{{m*m-n*n}}\\cdot{{2*m*n}}}{{{(m*m+n*n)*(m*m+n*n)}}}={{risposta|3}}\\).",
+   "distractors": [
+    {
+     "value": "(m*m-n*n)*2*m*n/((m*m+n*n)*(m*m+n*n))",
+     "why": "Il fattore due della formula di duplicazione è stato trascurato."
+    },
+    {
+     "value": "2*(m*m-n*n)/(m*m+n*n)",
+     "why": "Il coseno è stato trascurato nel prodotto."
+    },
+    {
+     "value": "((2*m*n)*(2*m*n)-(m*m-n*n)*(m*m-n*n))/((m*m+n*n)*(m*m+n*n))",
+     "why": "È il coseno dell'angolo doppio invece del seno."
+    },
+    {
+     "value": "4*(m*m-n*n)*2*m*n/((m*m+n*n)*(m*m+n*n))",
+     "why": "Il fattore è stato raddoppiato una seconda volta."
+    }
+   ]
+  },
+  {
+   "id": "mc09-equazione",
+   "topic": "equazioni goniometriche",
+   "concepts": [
+    "equazioni goniometriche",
+    "selezione delle soluzioni in un intervallo"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 170
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(g-90)"
+   ],
+   "answer": "2",
+   "check": "risposta-2",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante soluzioni ha \\(\\sin x=\\sin({{g}}^\\circ)\\) nell'intervallo \\([0^\\circ;360^\\circ)\\)?",
+   "explanation": "Il seno assume lo stesso valore in un angolo e nel suo supplementare, quindi le soluzioni sono \\({{g}}^\\circ\\) e \\({{180-g}}^\\circ\\): sono due, perché il valore è diverso da zero e da uno.",
+   "distractors": [
+    {
+     "value": "1",
+     "why": "È stata contata la sola soluzione immediata, trascurando il supplementare."
+    },
+    {
+     "value": "4",
+     "why": "Il conteggio raddoppia per le equazioni in \\(\\sin(2x)\\), mentre qui l'argomento è \\(x\\)."
+    },
+    {
+     "value": "3",
+     "why": "Il seno assume un valore diverso da zero in due soli angoli del giro."
+    },
+    {
+     "value": "0",
+     "why": "L'angolo \\({{g}}^\\circ\\) risolve l'equazione per costruzione."
+    }
+   ]
+  },
+  {
+   "id": "mc09-disequazione",
+   "topic": "disequazioni goniometriche",
+   "concepts": [
+    "disequazioni goniometriche",
+    "circonferenza goniometrica"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 80
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(g-45)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Qual è l'insieme soluzione di \\(\\sin x>\\sin({{g}}^\\circ)\\) in \\([0^\\circ;360^\\circ)\\)?",
+   "explanation": "Sopra la quota \\(\\sin({{g}}^\\circ)\\) il seno resta fra l'angolo e il suo supplementare, quindi l'insieme è \\({{g}}^\\circ<x<{{180-g}}^\\circ\\).",
+   "choices": [
+    {
+     "text": "\\({{g}}^\\circ<x<{{180-g}}^\\circ\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(x>{{g}}^\\circ\\)",
+     "why": "Oltre \\({{180-g}}^\\circ\\) il seno scende sotto la quota richiesta."
+    },
+    {
+     "text": "\\(0^\\circ<x<{{g}}^\\circ\\)",
+     "why": "In quel tratto il seno resta sotto la quota \\(\\sin({{g}}^\\circ)\\)."
+    },
+    {
+     "text": "\\({{180-g}}^\\circ<x<{{180+g}}^\\circ\\)",
+     "why": "In quel tratto il seno attraversa lo zero e scende sotto la quota."
+    },
+    {
+     "text": "ogni \\(x\\) dell'intervallo",
+     "why": "Nel terzo e nel quarto quadrante il seno è negativo, quindi resta sotto la quota."
+    }
+   ]
+  },
+  {
+   "id": "mc09-sinusoide",
+   "topic": "sinusoidi, ampiezza, periodo e fase",
+   "concepts": [
+    "sinusoidi, ampiezza, periodo e fase",
+    "radianti e lunghezza dell'arco"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "A",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(A)",
+    "abs(k)",
+    "1-ceil(abs(360/k-round(360/k))-0.000001)",
+    "abs(360/k-A)",
+    "abs(360/k-k)"
+   ],
+   "answer": "360/k",
+   "check": "risposta*k-360",
+   "format": "\\({{valore}}^\\circ\\)",
+   "prompt": "Qual è il periodo di \\(y={{A}}\\sin({{k}}x)\\), misurato in gradi?",
+   "explanation": "Il periodo del seno si divide per il fattore della variabile: \\(\\dfrac{360^\\circ}{{{k}}}={{risposta}}^\\circ\\), mentre \\({{A}}\\) fissa soltanto l'ampiezza.",
+   "distractors": [
+    {
+     "value": "360*k",
+     "why": "Il fattore della variabile è stato moltiplicato invece che diviso."
+    },
+    {
+     "value": "A",
+     "why": "È l'ampiezza invece del periodo."
+    },
+    {
+     "value": "360",
+     "why": "È il periodo del seno senza il fattore della variabile."
+    },
+    {
+     "value": "k",
+     "why": "È il fattore della variabile invece del periodo."
+    }
+   ]
+  },
+  {
+   "id": "mc09-inverse",
+   "topic": "funzioni goniometriche inverse",
+   "concepts": [
+    "funzioni goniometriche inverse",
+    "valori notevoli"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 89
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(g-45)"
+   ],
+   "answer": "g",
+   "check": "risposta-g",
+   "format": "\\({{valore}}^\\circ\\)",
+   "prompt": "Quanto vale \\(\\arcsin\\left(\\sin({{g+360*k}}^\\circ)\\right)\\)?",
+   "explanation": "L'arcoseno restituisce l'angolo dell'intervallo \\([-90^\\circ;90^\\circ]\\) con quel seno: togliendo \\({{k}}\\) giri resta \\({{g}}^\\circ\\), che appartiene all'intervallo.",
+   "distractors": [
+    {
+     "value": "g+360*k",
+     "why": "L'arcoseno restituisce un angolo dell'intervallo principale, quindi i giri si tolgono."
+    },
+    {
+     "value": "180-g",
+     "why": "È il supplementare, che ha lo stesso seno ma resta fuori dall'intervallo principale."
+    },
+    {
+     "value": "360*k",
+     "why": "Sono stati contati i soli giri completi."
+    },
+    {
+     "value": "0-g",
+     "why": "Il segno dell'angolo risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mc09-tangente",
+   "topic": "tangente",
+   "concepts": [
+    "tangente",
+    "relazione fondamentale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 11
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "max(0,m-n-1)",
+    "abs(m*m-n*n-2*m*n)"
+   ],
+   "answer": "(m*m-n*n)/(2*m*n)",
+   "check": "risposta*2*m*n-(m*m-n*n)",
+   "format": "\\({{valore|3}}\\)",
+   "prompt": "Un angolo acuto ha \\(\\sin\\alpha=\\dfrac{{{m*m-n*n}}}{{{m*m+n*n}}}\\) e \\(\\cos\\alpha=\\dfrac{{{2*m*n}}}{{{m*m+n*n}}}\\). Quanto vale \\(\\tan\\alpha\\)?",
+   "explanation": "La tangente è il rapporto fra seno e coseno, e il denominatore comune si semplifica: \\(\\dfrac{{{m*m-n*n}}}{{{2*m*n}}}={{frac(m*m-n*n,2*m*n)}}={{risposta|3}}\\).",
+   "distractors": [
+    {
+     "value": "(2*m*n)/(m*m-n*n)",
+     "why": "Il rapporto risulta rovesciato, con il coseno al numeratore."
+    },
+    {
+     "value": "(m*m-n*n)/(m*m+n*n)",
+     "why": "È il seno invece della tangente."
+    },
+    {
+     "value": "(m*m-n*n)*2*m*n/((m*m+n*n)*(m*m+n*n))",
+     "why": "Seno e coseno sono stati moltiplicati invece che divisi."
+    },
+    {
+     "value": "(m*m+n*n)/(2*m*n)",
+     "why": "È il reciproco del coseno invece della tangente."
+    }
+   ]
+  },
+  {
+   "id": "mc09-valori-notevoli",
+   "topic": "valori notevoli",
+   "concepts": [
+    "valori notevoli",
+    "circonferenza goniometrica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a+b-a*b)",
+    "abs(a+b-a)",
+    "abs(a+b-b)"
+   ],
+   "answer": "a+b",
+   "check": "risposta-(a+b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\({{a}}\\tan(45^\\circ)+{{b}}\\sin(90^\\circ)\\)?",
+   "explanation": "I due valori notevoli valgono entrambi uno, perché la tangente di \\(45^\\circ\\) e il seno di \\(90^\\circ\\) toccano l'unità: resta \\({{a}}+{{b}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*b",
+     "why": "I due coefficienti sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "a",
+     "why": "Il secondo termine è stato trascurato, come se il seno di \\(90^\\circ\\) valesse zero."
+    },
+    {
+     "value": "b",
+     "why": "Il primo termine è stato trascurato, come se la tangente di \\(45^\\circ\\) valesse zero."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "I due termini sono stati sottratti invece che sommati."
+    }
+   ]
+  }
+ ]
+}
