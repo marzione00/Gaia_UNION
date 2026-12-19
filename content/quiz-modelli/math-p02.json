@@ -1,0 +1,1228 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p02",
+ "planet": 15,
+ "discipline": "Matematica",
+ "title": "Algebra lineare e ottimizzazione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp02-unita",
+   "topic": "grandezze, unità e scale",
+   "concepts": [
+    "grandezze, unità e scale",
+    "norme e distanze"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "v",
+     "from": 2,
+     "to": 60
+    },
+    {
+     "name": "k",
+     "values": [
+      10,
+      100,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(v)",
+    "abs(k)",
+    "abs(v*k-v-k)"
+   ],
+   "answer": "v*k",
+   "check": "risposta-v*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una misura vale \\({{v}}\\) unità su una scala, e la scala successiva è \\({{k}}\\) volte più fine. Quante unità della scala fine coprono la stessa grandezza?",
+   "explanation": "Passando a unità \\({{k}}\\) volte più piccole il numero cresce dello stesso fattore: \\({{v}}\\cdot{{k}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "v*k*k",
+     "why": "Il fattore di scala è stato applicato due volte."
+    },
+    {
+     "value": "v+k",
+     "why": "Il fattore è stato sommato invece che moltiplicato."
+    },
+    {
+     "value": "v",
+     "why": "Il cambio di scala è stato trascurato."
+    },
+    {
+     "value": "k",
+     "why": "È il solo fattore di scala invece della misura convertita."
+    }
+   ]
+  },
+  {
+   "id": "mp02-eliminazione",
+   "topic": "eliminazione e matrici",
+   "concepts": [
+    "eliminazione e matrici",
+    "nucleo e insieme delle soluzioni"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "x",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "y",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a*d-b*c)",
+    "abs(x)",
+    "abs(y)",
+    "abs(x-y)",
+    "abs(a*x+b*y)",
+    "abs(c*x+d*y)"
+   ],
+   "answer": "x",
+   "check": "risposta-x",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Nel sistema \\({{a}}x+{{b}}y={{a*x+b*y}}\\) e \\({{c}}x+{{d}}y={{c*x+d*y}}\\), quanto vale \\(x\\)?",
+   "explanation": "Eliminando \\(y\\) si ottiene \\(({{a*d-b*c}})x={{(a*x+b*y)*d-(c*x+d*y)*b}}\\), quindi \\(x={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "y",
+     "why": "È il valore della seconda incognita."
+    },
+    {
+     "value": "0-x",
+     "why": "Il segno della soluzione risulta invertito."
+    },
+    {
+     "value": "x+y",
+     "why": "Le due incognite sono state sommate."
+    },
+    {
+     "value": "a*x+b*y",
+     "why": "È il termine noto della prima equazione invece della soluzione."
+    }
+   ]
+  },
+  {
+   "id": "mp02-combinazioni",
+   "topic": "vettori e combinazioni lineari",
+   "concepts": [
+    "vettori e combinazioni lineari",
+    "basi e indipendenza lineare"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "b",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "p",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(p-q)",
+    "abs(p*a+q*b)",
+    "abs(p*a+q*b-a-b)"
+   ],
+   "answer": "p*a+q*b",
+   "check": "risposta-(p*a+q*b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Dati \\(\\vec u=({{a}};1)\\) e \\(\\vec v=({{b}};2)\\), qual è la prima componente di \\({{p}}\\vec u+{{q}}\\vec v\\)?",
+   "explanation": "La combinazione agisce componente per componente: \\({{p}}\\cdot({{a}})+{{q}}\\cdot({{b}})={{risposta}}\\), con i segni delle componenti conservati.",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "I coefficienti della combinazione sono stati trascurati."
+    },
+    {
+     "value": "p+q",
+     "why": "Sono stati sommati i soli coefficienti, senza le componenti."
+    },
+    {
+     "value": "p*a-q*b",
+     "why": "Il secondo termine è stato sottratto invece che sommato."
+    },
+    {
+     "value": "p*b+q*a",
+     "why": "I coefficienti sono stati scambiati fra i due vettori."
+    }
+   ]
+  },
+  {
+   "id": "mp02-indipendenza",
+   "topic": "basi e indipendenza lineare",
+   "concepts": [
+    "basi e indipendenza lineare",
+    "determinante come fattore di area"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "1-ceil(abs(b*c/a-round(b*c/a))-0.000001)",
+    "abs(b*c/a-a)",
+    "abs(b*c/a-b)",
+    "abs(b*c/a-c)"
+   ],
+   "answer": "b*c/a",
+   "check": "a*risposta-b*c",
+   "format": "\\(k={{valore}}\\)",
+   "prompt": "Per quale valore di \\(k\\) i vettori \\(({{a}};{{b}})\\) e \\(({{c}};k)\\) sono linearmente dipendenti?",
+   "explanation": "La dipendenza annulla il determinante: \\({{a}}k-{{b}}\\cdot{{c}}=0\\) dà \\(k=\\dfrac{{{b*c}}}{{{a}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "b+c",
+     "why": "I valori sono stati sommati invece di passare dal determinante."
+    },
+    {
+     "value": "b*c",
+     "why": "La divisione per la prima componente è stata omessa."
+    },
+    {
+     "value": "a*b*c",
+     "why": "Le tre componenti sono state moltiplicate fra loro."
+    },
+    {
+     "value": "b",
+     "why": "È la seconda componente del primo vettore, uguale a \\(k\\) soltanto quando i due vettori coincidono."
+    }
+   ]
+  },
+  {
+   "id": "mp02-determinante",
+   "topic": "determinante come fattore di area",
+   "concepts": [
+    "determinante come fattore di area",
+    "trasformazioni lineari del piano"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "d",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a*d-b*c)",
+    "abs(a)",
+    "abs(d)",
+    "abs(a*d-b*c-a*d)",
+    "abs(a*d-b*c-(a+d))"
+   ],
+   "answer": "a*d-b*c",
+   "check": "risposta-(a*d-b*c)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il determinante della matrice di righe \\(({{a}};{{b}})\\) e \\(({{c}};{{d}})\\)?",
+   "explanation": "Il determinante vale \\(({{a}})\\cdot({{d}})-({{b}})\\cdot({{c}})={{risposta}}\\), e il suo valore assoluto misura il fattore con cui le aree cambiano.",
+   "distractors": [
+    {
+     "value": "a*d+b*c",
+     "why": "I due prodotti sono stati sommati invece che sottratti."
+    },
+    {
+     "value": "a*b-c*d",
+     "why": "I prodotti sono stati formati per righe invece che per diagonali."
+    },
+    {
+     "value": "a+d",
+     "why": "È la traccia invece del determinante."
+    },
+    {
+     "value": "0-(a*d-b*c)",
+     "why": "Il segno del determinante risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mp02-trasformazione",
+   "topic": "trasformazioni lineari del piano",
+   "concepts": [
+    "trasformazioni lineari del piano",
+    "vettori e combinazioni lineari"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "b",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "x",
+     "from": -7,
+     "to": 7
+    },
+    {
+     "name": "y",
+     "from": -7,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(x)",
+    "abs(y)",
+    "abs(a*x+b*y)",
+    "abs(a*x+b*y-a*y-b*x)"
+   ],
+   "answer": "a*x+b*y",
+   "check": "risposta-(a*x+b*y)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "La trasformazione ha prima riga \\(({{a}};{{b}})\\). Qual è la prima componente dell'immagine di \\(({{x}};{{y}})\\)?",
+   "explanation": "La prima componente è il prodotto della prima riga per il vettore: \\(({{a}})\\cdot({{x}})+({{b}})\\cdot({{y}})={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*y+b*x",
+     "why": "Le componenti del vettore sono state scambiate."
+    },
+    {
+     "value": "a*x-b*y",
+     "why": "Il secondo prodotto è stato sottratto invece che sommato."
+    },
+    {
+     "value": "a+b+x+y",
+     "why": "Tutti i valori sono stati sommati invece di moltiplicati a coppie."
+    },
+    {
+     "value": "a*x",
+     "why": "Il secondo termine della riga è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mp02-nucleo",
+   "topic": "nucleo e insieme delle soluzioni",
+   "concepts": [
+    "nucleo e insieme delle soluzioni",
+    "rango"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(k)",
+    "abs(a-k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Una matrice \\(2\\times2\\) ha righe \\(({{a}};{{k}})\\) e \\(({{2*a}};{{2*k}})\\). Com'è fatto il suo nucleo?",
+   "explanation": "La seconda riga è il doppio della prima, quindi il rango vale uno e il nucleo è una retta per l'origine: le soluzioni del sistema omogeneo formano infiniti multipli di un vettore.",
+   "choices": [
+    {
+     "text": "una retta per l'origine",
+     "correct": true
+    },
+    {
+     "text": "il solo vettore nullo",
+     "why": "Il determinante si annulla, quindi esistono soluzioni diverse da zero."
+    },
+    {
+     "text": "tutto il piano",
+     "why": "La prima riga impone una condizione, quindi il nucleo resta di dimensione uno."
+    },
+    {
+     "text": "una retta che non passa per l'origine",
+     "why": "Il nucleo contiene sempre il vettore nullo, quindi passa per l'origine."
+    },
+    {
+     "text": "due rette distinte",
+     "why": "Il nucleo è un sottospazio, quindi è chiuso rispetto alla somma: due rette distinte non lo sarebbero."
+    }
+   ]
+  },
+  {
+   "id": "mp02-rango",
+   "topic": "rango",
+   "concepts": [
+    "rango",
+    "basi e indipendenza lineare"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(k-1)",
+    "abs(a-b)"
+   ],
+   "answer": "1",
+   "check": "risposta-1",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il rango della matrice di righe \\(({{a}};{{b}})\\) e \\(({{k*a}};{{k*b}})\\)?",
+   "explanation": "La seconda riga è \\({{k}}\\) volte la prima, quindi le righe indipendenti sono una sola: il rango vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2",
+     "why": "Le due righe sono state prese come indipendenti, mentre la seconda è un multiplo della prima."
+    },
+    {
+     "value": "k",
+     "why": "È il fattore di proporzionalità invece del rango."
+    },
+    {
+     "value": "0",
+     "why": "Il rango si annulla soltanto per la matrice nulla."
+    },
+    {
+     "value": "a",
+     "why": "È una componente della prima riga invece del rango."
+    }
+   ]
+  },
+  {
+   "id": "mp02-autovalori",
+   "topic": "autovettori e autovalori",
+   "concepts": [
+    "autovettori e autovalori",
+    "ricorrenze lineari"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "d",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-d)",
+    "abs(a+d)",
+    "abs(a)",
+    "abs(d)",
+    "abs(a+d-a*d)",
+    "abs(b)"
+   ],
+   "answer": "a+d",
+   "check": "risposta-(a+d)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale la somma degli autovalori della matrice di righe \\(({{a}};{{b}})\\) e \\((0;{{d}})\\)?",
+   "explanation": "La matrice è triangolare, quindi gli autovalori sono gli elementi diagonali \\({{a}}\\) e \\({{d}}\\): la loro somma è la traccia, \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*d",
+     "why": "È il prodotto degli autovalori, cioè il determinante."
+    },
+    {
+     "value": "a",
+     "why": "È un solo autovalore invece della somma."
+    },
+    {
+     "value": "a+d+b",
+     "why": "L'elemento fuori diagonale è stato sommato alla traccia."
+    },
+    {
+     "value": "0-(a+d)",
+     "why": "Il segno della traccia risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mp02-ricorrenze",
+   "topic": "ricorrenze lineari",
+   "concepts": [
+    "ricorrenze lineari",
+    "autovettori e autovalori"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 5
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "a0",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(r-1)",
+    "abs(n)",
+    "abs(a0)",
+    "max(0,1000000000-a0*pow(r,n))",
+    "abs(a0*pow(r,n)-a0*r*n)"
+   ],
+   "answer": "a0*pow(r,n)",
+   "check": "risposta-a0*pow(r,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una ricorrenza vale \\(a_{k+1}={{r}}a_k\\) con \\(a_0={{a0}}\\). Quanto vale \\(a_{{{n}}}\\)?",
+   "explanation": "Ogni passo moltiplica per \\({{r}}\\), quindi dopo \\({{n}}\\) passi il valore è \\({{a0}}\\cdot{{r}}^{{{n}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a0*r*n",
+     "why": "Il fattore è stato moltiplicato per il numero di passi invece di comparire come potenza."
+    },
+    {
+     "value": "a0+r*n",
+     "why": "Il fattore è stato sommato a ogni passo invece che moltiplicato."
+    },
+    {
+     "value": "pow(r,n)",
+     "why": "Il valore iniziale è stato trascurato."
+    },
+    {
+     "value": "a0*pow(r,n-1)",
+     "why": "Un passo della ricorrenza è stato saltato."
+    }
+   ]
+  },
+  {
+   "id": "mp02-convessita",
+   "topic": "regioni ammissibili e convessità",
+   "concepts": [
+    "regioni ammissibili e convessità",
+    "programmazione lineare e certificati"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 10,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(c)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "La regione definita da \\({{a}}x+{{b}}y\\le{{c}}\\), \\(x\\ge0\\) e \\(y\\ge0\\) è convessa. Che cosa ne segue per il massimo di una funzione lineare?",
+   "explanation": "Una funzione lineare su un poligono convesso raggiunge il massimo in un vertice, quindi basta confrontare i valori nei vertici invece di esplorare l'intera regione.",
+   "choices": [
+    {
+     "text": "si raggiunge in un vertice della regione",
+     "correct": true
+    },
+    {
+     "text": "si raggiunge sempre nel punto interno più lontano dall'origine",
+     "why": "Il massimo di una funzione lineare cade sul bordo, e fra i punti del bordo in un vertice."
+    },
+    {
+     "text": "può cadere ovunque nella regione",
+     "why": "Su una regione convessa e limitata il massimo di una funzione lineare cade su un vertice o su un intero lato."
+    },
+    {
+     "text": "esiste soltanto se la regione è illimitata",
+     "why": "La limitatezza garantisce l'esistenza del massimo, mentre l'illimitatezza può toglierla."
+    },
+    {
+     "text": "coincide con il baricentro della regione",
+     "why": "Il baricentro è interno, mentre una funzione lineare cresce fino al bordo."
+    }
+   ]
+  },
+  {
+   "id": "mp02-programmazione",
+   "topic": "programmazione lineare e certificati",
+   "concepts": [
+    "programmazione lineare e certificati",
+    "regioni ammissibili e convessità"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "p",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "values": [
+      12,
+      24,
+      36,
+      48,
+      60,
+      72,
+      84,
+      96
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(p-q)",
+    "1-ceil(abs(c/a-round(c/a))-0.000001)",
+    "abs(p*c/a-q*c/a)",
+    "abs(p*c/a-c)"
+   ],
+   "answer": "p*c/a",
+   "check": "a*risposta-p*c",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Massimizzando \\({{p}}x+{{q}}y\\) sul triangolo di vertici \\((0;0)\\), \\(({{c/a}};0)\\) e \\((0;{{c/a}})\\), quanto vale la funzione nel vertice sull'asse delle ascisse?",
+   "explanation": "Nel vertice \\(({{c/a}};0)\\) la funzione vale \\({{p}}\\cdot{{c/a}}={{risposta}}\\), e il confronto con gli altri vertici individua il massimo.",
+   "distractors": [
+    {
+     "value": "q*c/a",
+     "why": "È il valore nel vertice sull'asse delle ordinate."
+    },
+    {
+     "value": "p*c",
+     "why": "La divisione che individua il vertice è stata omessa."
+    },
+    {
+     "value": "p+q",
+     "why": "I coefficienti sono stati sommati senza valutare la funzione."
+    },
+    {
+     "value": "c/a",
+     "why": "È la coordinata del vertice invece del valore della funzione."
+    }
+   ]
+  },
+  {
+   "id": "mp02-media-geometrica",
+   "topic": "media aritmetica e media geometrica",
+   "concepts": [
+    "disuguaglianza fra media aritmetica e media geometrica",
+    "regioni ammissibili e convessità"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "s",
+     "values": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      92,
+      96,
+      100,
+      104,
+      108,
+      112,
+      116,
+      120,
+      124,
+      128,
+      132,
+      136,
+      140,
+      144,
+      148,
+      152,
+      156,
+      160,
+      164,
+      168,
+      172,
+      176,
+      180,
+      184,
+      188,
+      192,
+      196,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(s)",
+    "1-ceil(abs(s*s/4-round(s*s/4))-0.000001)",
+    "abs(s*s/4-s)",
+    "abs(s*s/4-s/2)"
+   ],
+   "answer": "s*s/4",
+   "check": "4*risposta-s*s",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Due numeri positivi hanno somma \\({{s}}\\). Qual è il loro prodotto massimo?",
+   "explanation": "La disuguaglianza fra media aritmetica e geometrica rende massimo il prodotto quando i due numeri sono uguali, cioè \\({{s/2}}\\) ciascuno: il prodotto vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "s*s",
+     "why": "I due numeri sono stati presi entrambi uguali alla somma."
+    },
+    {
+     "value": "s/2",
+     "why": "È il valore di ciascun numero invece del loro prodotto."
+    },
+    {
+     "value": "s*s/2",
+     "why": "Il prodotto è stato calcolato con un fattore uguale alla somma."
+    },
+    {
+     "value": "s",
+     "why": "È la somma invece del prodotto."
+    }
+   ]
+  },
+  {
+   "id": "mp02-norme",
+   "topic": "norme e distanze",
+   "concepts": [
+    "norme e distanze",
+    "grandezze, unità e scale"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      25,
+      28,
+      33,
+      35,
+      36,
+      39,
+      40,
+      44,
+      45,
+      48,
+      52,
+      55,
+      56,
+      60,
+      63,
+      65,
+      72,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      25,
+      28,
+      33,
+      35,
+      36,
+      39,
+      40,
+      44,
+      45,
+      48,
+      52,
+      55,
+      56,
+      60,
+      63,
+      65,
+      72,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "1-ceil(abs(sqrt(a*a+b*b)-round(sqrt(a*a+b*b)))-0.000001)",
+    "abs(a+b-sqrt(a*a+b*b))"
+   ],
+   "answer": "a+b",
+   "check": "risposta-(a+b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Uno spostamento vale \\(({{a}};{{b}})\\). Quanto misura secondo la norma che somma i valori assoluti delle componenti?",
+   "explanation": "La norma del taxi somma i valori assoluti: \\({{a}}+{{b}}={{risposta}}\\), mentre quella euclidea darebbe \\({{sqrt(a*a+b*b)}}\\).",
+   "distractors": [
+    {
+     "value": "sqrt(a*a+b*b)",
+     "why": "È la norma euclidea invece di quella che somma i valori assoluti."
+    },
+    {
+     "value": "a*b",
+     "why": "Le componenti sono state moltiplicate invece che sommate."
+    },
+    {
+     "value": "max(a,b)",
+     "why": "È la norma del massimo invece di quella della somma."
+    },
+    {
+     "value": "a*a+b*b",
+     "why": "È la somma dei quadrati invece dei valori assoluti."
+    }
+   ]
+  },
+  {
+   "id": "mp02-mediana",
+   "topic": "mediana e media come scelte ottime",
+   "concepts": [
+    "mediana e media come scelte ottime",
+    "norme e distanze"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      3,
+      5,
+      7,
+      9,
+      11
+     ]
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(a)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Fra \\({{n}}\\) punti su una retta si cerca la posizione che rende minima la somma delle distanze. Quale scelta la realizza?",
+   "explanation": "La somma delle distanze è minima nella mediana, perché spostandosi da essa si guadagna su un lato quanto si perde sull'altro, mentre la media minimizza la somma dei quadrati.",
+   "choices": [
+    {
+     "text": "la mediana dei punti",
+     "correct": true
+    },
+    {
+     "text": "la media aritmetica dei punti",
+     "why": "La media rende minima la somma dei quadrati delle distanze, criterio diverso."
+    },
+    {
+     "text": "il punto medio fra il primo e l'ultimo",
+     "why": "Quel punto trascura la distribuzione dei punti intermedi."
+    },
+    {
+     "text": "il punto più vicino all'origine",
+     "why": "La posizione dell'origine è arbitraria e non entra nel problema."
+    },
+    {
+     "text": "la moda dei punti",
+     "why": "Con punti distinti la moda non è definita, mentre la mediana esiste sempre."
+    }
+   ]
+  },
+  {
+   "id": "mp02-minimi-quadrati",
+   "topic": "minimi quadrati e proiezione ortogonale",
+   "concepts": [
+    "minimi quadrati e proiezione ortogonale",
+    "norme e distanze"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(k)",
+    "abs(a*a+b*b)",
+    "1-ceil(abs(k*(a*a+b*b)/(a*a+b*b)-round(k*(a*a+b*b)/(a*a+b*b)))-0.000001)",
+    "abs(k*a-k*b)"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Il vettore \\(({{k*a}};{{k*b}})\\) viene proiettato sulla retta generata da \\(({{a}};{{b}})\\). Qual è il coefficiente della proiezione?",
+   "explanation": "Il vettore è già multiplo del generatore, quindi la proiezione lo lascia intatto e il coefficiente vale \\(\\dfrac{{{k*a}}\\cdot{{a}}+{{k*b}}\\cdot{{b}}}{{{a*a+b*b}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "k*(a*a+b*b)",
+     "why": "La divisione per il quadrato della norma è stata omessa."
+    },
+    {
+     "value": "a*a+b*b",
+     "why": "È il quadrato della norma del generatore invece del coefficiente."
+    },
+    {
+     "value": "k*a",
+     "why": "È una componente del vettore invece del coefficiente."
+    },
+    {
+     "value": "2*k",
+     "why": "Il coefficiente è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp02-svd",
+   "topic": "decomposizione ai valori singolari",
+   "concepts": [
+    "decomposizione ai valori singolari",
+    "determinante come fattore di area"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "max(0,a-b-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Una trasformazione del piano ha valori singolari \\({{a}}\\) e \\({{b}}\\). Che cosa descrivono?",
+   "explanation": "I valori singolari sono i fattori di allungamento lungo due direzioni ortogonali: la trasformazione porta la circonferenza unitaria in un'ellisse di semiassi \\({{a}}\\) e \\({{b}}\\).",
+   "choices": [
+    {
+     "text": "i semiassi dell'ellisse immagine della circonferenza unitaria",
+     "correct": true
+    },
+    {
+     "text": "gli autovalori della trasformazione",
+     "why": "Gli autovalori riguardano le direzioni lasciate invariate, mentre i valori singolari misurano gli allungamenti su direzioni ortogonali."
+    },
+    {
+     "text": "le coordinate del vettore immagine",
+     "why": "I valori singolari dipendono dalla trasformazione e non da un particolare vettore."
+    },
+    {
+     "text": "i coefficienti del polinomio caratteristico",
+     "why": "Quei coefficienti sono traccia e determinante, legati agli autovalori."
+    },
+    {
+     "text": "le lunghezze delle righe della matrice",
+     "why": "Le righe hanno lunghezze proprie, diverse in generale dai fattori di allungamento."
+    }
+   ]
+  },
+  {
+   "id": "mp02-componenti",
+   "topic": "componenti principali",
+   "concepts": [
+    "componenti principali",
+    "decomposizione ai valori singolari"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      60,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95
+     ]
+    },
+    {
+     "name": "n",
+     "from": 3,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(n)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Su \\({{n}}\\) variabili, la prima componente principale spiega il \\({{p}}\\%\\) della varianza. Che cosa individua quella direzione?",
+   "explanation": "La prima componente principale è la direzione lungo la quale i dati si disperdono di più, quindi quella che conserva la quota maggiore di varianza, qui il \\({{p}}\\%\\).",
+   "choices": [
+    {
+     "text": "la direzione di massima varianza dei dati",
+     "correct": true
+    },
+    {
+     "text": "la direzione in cui i dati variano meno",
+     "why": "Quella è l'ultima componente, che raccoglie la quota minore di varianza."
+    },
+    {
+     "text": "la media delle \\({{n}}\\) variabili",
+     "why": "La media è un punto, mentre la componente principale è una direzione."
+    },
+    {
+     "text": "la variabile più correlata con le altre",
+     "why": "La componente è una combinazione delle variabili, mentre qui se ne indica una sola."
+    },
+    {
+     "text": "la direzione perpendicolare a tutti i dati",
+     "why": "Una direzione perpendicolare a tutti i dati lascerebbe varianza nulla."
+    }
+   ]
+  },
+  {
+   "id": "mp02-intervalli",
+   "topic": "aritmetica degli intervalli e scelte robuste",
+   "concepts": [
+    "aritmetica degli intervalli e scelte robuste",
+    "norme e distanze"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "e",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(d-e)",
+    "abs(a-b)",
+    "abs(d+e-d*e)",
+    "abs(d+e-a)"
+   ],
+   "answer": "d+e",
+   "check": "risposta-(d+e)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Sommando gli intervalli \\([{{a-d}};{{a+d}}]\\) e \\([{{b-e}};{{b+e}}]\\), quanto vale la semiampiezza del risultato?",
+   "explanation": "Le semiampiezze si sommano, perché gli estremi peggiori si combinano: \\({{d}}+{{e}}={{risposta}}\\), e il centro diventa \\({{a+b}}\\).",
+   "distractors": [
+    {
+     "value": "d*e",
+     "why": "Le semiampiezze sono state moltiplicate invece che sommate."
+    },
+    {
+     "value": "abs(d-e)",
+     "why": "Le semiampiezze sono state sottratte, come per una differenza di intervalli."
+    },
+    {
+     "value": "max(d,e)",
+     "why": "È stata presa la sola semiampiezza maggiore."
+    },
+    {
+     "value": "a+b",
+     "why": "È il centro del risultato invece della semiampiezza."
+    }
+   ]
+  }
+ ]
+}

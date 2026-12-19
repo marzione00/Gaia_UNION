@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 256 su 14 unità delle 125 con moduli, per una riserva di 13.468.080 quesiti concreti. I concetti coperti sono 270 dei 270 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 275 su 15 unità delle 125 con moduli, per una riserva di 13.914.268 quesiti concreti. I concetti coperti sono 289 dei 289 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -22,6 +22,7 @@ Finora i modelli sono 256 su 14 unità delle 125 con moduli, per una riserva di 
 | math-c10 | 18 | 3970 | 19 | 19 | nessuno |
 | math-c11 | 18 | 55.877 | 19 | 19 | nessuno |
 | math-p01 | 19 | 1108 | 19 | 19 | nessuno |
+| math-p02 | 19 | 446.188 | 19 | 19 | nessuno |
 
 ## math-a
 
@@ -376,3 +377,29 @@ Difficoltà: 6 base, 10 media, 2 alta.
 | `mp01-necessaria` | condizione necessaria e condizione sufficiente | media | 100 | 58 | condizione necessaria e condizione sufficiente; principio di induzione |
 
 Difficoltà: 0 base, 10 media, 9 alta.
+
+## math-p02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp02-unita` | grandezze, unità e scale | base | 75 | 176 | grandezze, unità e scale; norme e distanze |
+| `mp02-eliminazione` | eliminazione e matrici | media | 100 | 309.487 | eliminazione e matrici; nucleo e insieme delle soluzioni |
+| `mp02-combinazioni` | vettori e combinazioni lineari | media | 90 | 11.995 | vettori e combinazioni lineari; basi e indipendenza lineare |
+| `mp02-indipendenza` | basi e indipendenza lineare | media | 95 | 89 | basi e indipendenza lineare; determinante come fattore di area |
+| `mp02-determinante` | determinante come fattore di area | media | 90 | 77.541 | determinante come fattore di area; trasformazioni lineari del piano |
+| `mp02-trasformazione` | trasformazioni lineari del piano | media | 95 | 19.944 | trasformazioni lineari del piano; vettori e combinazioni lineari |
+| `mp02-nucleo` | nucleo e insieme delle soluzioni | media | 100 | 56 | nucleo e insieme delle soluzioni; rango |
+| `mp02-rango` | rango | media | 90 | 168 | rango; basi e indipendenza lineare |
+| `mp02-autovalori` | autovettori e autovalori | alta | 105 | 2162 | autovettori e autovalori; ricorrenze lineari |
+| `mp02-ricorrenze` | ricorrenze lineari | media | 95 | 281 | ricorrenze lineari; autovettori e autovalori |
+| `mp02-convessita` | regioni ammissibili e convessità | media | 95 | 2856 | regioni ammissibili e convessità; programmazione lineare e certificati |
+| `mp02-programmazione` | programmazione lineare e certificati | alta | 115 | 1833 | programmazione lineare e certificati; regioni ammissibili e convessità |
+| `mp02-media-geometrica` | media aritmetica e media geometrica | alta | 110 | 49 | disuguaglianza fra media aritmetica e media geometrica; regioni ammissibili e convessità |
+| `mp02-norme` | norme e distanze | media | 95 | 60 | norme e distanze; grandezze, unità e scale |
+| `mp02-mediana` | mediana e media come scelte ottime | alta | 110 | 195 | mediana e media come scelte ottime; norme e distanze |
+| `mp02-minimi-quadrati` | minimi quadrati e proiezione ortogonale | alta | 115 | 446 | minimi quadrati e proiezione ortogonale; norme e distanze |
+| `mp02-svd` | decomposizione ai valori singolari | alta | 115 | 45 | decomposizione ai valori singolari; determinante come fattore di area |
+| `mp02-componenti` | componenti principali | alta | 115 | 126 | componenti principali; decomposizione ai valori singolari |
+| `mp02-intervalli` | aritmetica degli intervalli e scelte robuste | media | 100 | 18.679 | aritmetica degli intervalli e scelte robuste; norme e distanze |
+
+Difficoltà: 1 base, 11 media, 7 alta.
