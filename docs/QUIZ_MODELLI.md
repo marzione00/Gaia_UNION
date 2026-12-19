@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 439 su 24 unità delle 125 con moduli, per una riserva di 14.873.643 quesiti concreti. I concetti coperti sono 453 dei 453 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 457 su 25 unità delle 125 con moduli, per una riserva di 14.879.471 quesiti concreti. I concetti coperti sono 471 dei 471 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -32,6 +32,7 @@ Finora i modelli sono 439 su 24 unità delle 125 con moduli, per una riserva di 
 | math-p09 | 18 | 19.006 | 18 | 18 | nessuno |
 | math-p10 | 18 | 7569 | 18 | 18 | nessuno |
 | math-p11 | 18 | 19.540 | 18 | 18 | nessuno |
+| math-p12 | 18 | 5828 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -637,5 +638,30 @@ Difficoltà: 1 base, 6 media, 11 alta.
 | `mp11-aree` | momento angolare e legge delle aree | alta | 115 | 27 | momento angolare e legge delle aree; orbite coniche ed eccentricità |
 | `mp11-eccentricita` | orbite coniche ed eccentricità | alta | 115 | 37 | orbite coniche ed eccentricità; energia orbitale, vis viva e legge dei periodi |
 | `mp11-periodi` | energia orbitale, vis viva e legge dei periodi | alta | 120 | 39 | energia orbitale, vis viva e legge dei periodi; momento angolare e legge delle aree |
+
+Difficoltà: 0 base, 7 media, 11 alta.
+
+## math-p12
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp12-armonica` | approssimazione armonica di un minimo | media | 105 | 200 | approssimazione armonica di un minimo; oscillatore armonico ed energia |
+| `mp12-oscillatore` | oscillatore armonico ed energia | media | 105 | 37 | oscillatore armonico ed energia; approssimazione armonica di un minimo |
+| `mp12-smorzamento` | smorzamento e risposta libera | alta | 115 | 174 | smorzamento e risposta libera; larghezza del picco e fattore di qualità |
+| `mp12-risonanza` | oscillazioni forzate e risonanza | alta | 115 | 1019 | oscillazioni forzate e risonanza; larghezza del picco e fattore di qualità |
+| `mp12-rlc` | circuito RLC e bilancio di energia | alta | 115 | 361 | circuito RLC e bilancio di energia; impedenza e fasori |
+| `mp12-impedenza` | impedenza e fasori | alta | 115 | 812 | impedenza e fasori; circuito RLC e bilancio di energia |
+| `mp12-qualita` | larghezza del picco e fattore di qualità | media | 110 | 1019 | larghezza del picco e fattore di qualità; smorzamento e risposta libera |
+| `mp12-modi-normali` | modi normali di oscillatori accoppiati | media | 110 | 38 | modi normali di oscillatori accoppiati; problema generalizzato e matrice delle masse |
+| `mp12-generalizzato` | problema generalizzato e matrice delle masse | alta | 120 | 39 | problema generalizzato e matrice delle masse; modi normali di oscillatori accoppiati |
+| `mp12-massa-ridotta` | massa ridotta ed effetto isotopico | alta | 115 | 1520 | massa ridotta ed effetto isotopico; oscillatore armonico ed energia |
+| `mp12-modi-vibrazionali` | conteggio dei modi vibrazionali | media | 110 | 36 | conteggio dei modi vibrazionali; modi normali di oscillatori accoppiati |
+| `mp12-stiramenti` | stiramenti simmetrico e antisimmetrico | alta | 115 | 28 | stiramenti simmetrico e antisimmetrico; attività infrarossa e derivata del dipolo |
+| `mp12-infrarosso` | attività infrarossa e derivata del dipolo | alta | 115 | 28 | attività infrarossa e derivata del dipolo; simmetria dei modi vibrazionali |
+| `mp12-simmetria` | simmetria dei modi vibrazionali | alta | 115 | 28 | simmetria dei modi vibrazionali; stiramenti simmetrico e antisimmetrico |
+| `mp12-onde-stazionarie` | onde stazionarie e condizioni al bordo | media | 110 | 248 | onde stazionarie e condizioni al bordo; particella in una scatola e livelli di energia |
+| `mp12-scatola` | particella in una scatola e livelli di energia | alta | 115 | 38 | particella in una scatola e livelli di energia; onde stazionarie e condizioni al bordo |
+| `mp12-born` | densità di probabilità e regola di Born | media | 110 | 44 | densità di probabilità e regola di Born; sovrapposizione di stati e fase temporale |
+| `mp12-sovrapposizione` | sovrapposizione di stati e fase temporale | alta | 120 | 159 | sovrapposizione di stati e fase temporale; densità di probabilità e regola di Born |
 
 Difficoltà: 0 base, 7 media, 11 alta.
