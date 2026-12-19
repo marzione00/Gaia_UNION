@@ -16286,6 +16286,730 @@
     }
    ]
   },
+  "biology-24": {
+   "indice": 98,
+   "titolo": "Abitabilità attorno alle nane rosse",
+   "area": "Pianeti abitabili",
+   "pianeta": "B-24",
+   "colonia": "Nova Mose",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta roccioso senza atmosfera, troppo vicino alla propria stella bianca per ospitare acqua, che il programma usa come osservatorio per studiare le nane rosse del settore, dove la zona abitabile sta a pochi centesimi di unità astronomica e i pianeti ruotano in modo sincrono",
+    "filo": [
+     "B-24 ha raggio 6097 chilometri e massa 0,88 volte quella terrestre, da cui una gravità di 9,38 metri al secondo quadrato, pari a 0,957 volte quella terrestre. Orbita a 2,565 unità astronomiche da A5V, una stella bianca di classe A con temperatura efficace di 8100 kelvin e luminosità 12,30 volte quella solare. L'anno dura 1094,3 giorni terrestri e il giorno 15,53 ore.",
+     "Il pianeta è privo di atmosfera e riceve il 187 per cento del flusso terrestre, quindi si trova dentro il bordo interno della zona abitabile di A5V. L'albedo vale 8,76 per cento, perché la superficie è basalto scurissimo privo di polvere chiara, e la temperatura di equilibrio coincide con la temperatura media, 44,9 gradi, perché nessun gas trattiene calore.",
+     "L'assenza di atmosfera è la ragione per cui la colonia si trova qui. Senza aria la radiazione arriva al suolo senza assorbimento né turbolenza, dall'ultravioletto lontano all'infrarosso, e il giorno breve di 15,53 ore consente di riprendere ogni bersaglio più volte in una rotazione. Nova Mose è quindi un osservatorio invece di un insediamento agricolo, e il suo compito è seguire le nane rosse del settore.",
+     "Il programma che vi lavora ha tre compiti. Il primo è censire le nane rosse entro quaranta anni luce e collocarne le zone abitabili, che per stelle di questo tipo cadono a pochi centesimi di unità astronomica. Il secondo è misurare l'attività di quelle stelle, cioè la frequenza e l'energia dei brillamenti, perché da essa dipende la sopravvivenza delle atmosfere dei loro pianeti. Il terzo è stimare, per ciascun pianeta noto, se possa aver conservato un'atmosfera attraverso la lunga fase di presequenza principale della propria stella.",
+     "Dagmar Hirschfeld ha aperto il registro delle nane, il quaderno in cui si annotano luminosità, periodi e brillamenti, con una nota che il programma ripete: le nane rosse sono le stelle più numerose, i loro pianeti i più facili da osservare e i più difficili da dichiarare abitabili, e le tre cose hanno la stessa causa."
+    ]
+   },
+   "parole": 24489,
+   "autovalutazione": 4388,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-24/01-nane-rosse-e-orbite.md",
+     "titolo": "Le nane rosse e le orbite dei loro pianeti",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1915,
+     "autovalutazione": 178,
+     "esercizi": 3,
+     "sezioni": [
+      "nane",
+      "riferimento",
+      "convezione",
+      "orbite",
+      "facili",
+      "censimento",
+      "luce",
+      "osservatorio",
+      "elenco",
+      "confronto",
+      "fioche",
+      "ventinove",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Mose"
+     },
+     "concetti": [
+      "nana rossa",
+      "tipo spettrale",
+      "massa stellare",
+      "luminosità",
+      "convezione completa",
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "zona abitabile",
+      "tempo di permanenza in sequenza principale"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-24/02-rotazione-sincrona.md",
+     "titolo": "La rotazione sincrona e le maree",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1646,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "meccanismo",
+      "tempo",
+      "comporta",
+      "collasso",
+      "caso",
+      "censiti",
+      "terminatore",
+      "misura",
+      "incerta",
+      "tempi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "rotazione sincrona",
+      "forze di marea",
+      "tempo di sincronizzazione",
+      "periodo orbitale",
+      "terza legge di Keplero",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-24/03-attivita-e-atmosfere.md",
+     "titolo": "Attività stellare, giovinezza e atmosfere",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1679,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "attive",
+      "brillamenti",
+      "altaenergia",
+      "giovinezza",
+      "bilancio",
+      "perdita",
+      "effetto",
+      "sole",
+      "espulsioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "attività stellare",
+      "brillamento",
+      "superbrillamento",
+      "radiazione ultravioletta",
+      "raggi X",
+      "fase di presequenza principale",
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-24/04-esperimento-sedia.md",
+     "titolo": "La sedia girevole e la rotazione sincrona",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1284,
+     "autovalutazione": 181,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "pianeta",
+      "varianti",
+      "tempi",
+      "varianti-2",
+      "limiti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Domus vitreae Loca"
+     },
+     "concetti": [
+      "rotazione sincrona",
+      "forze di marea",
+      "periodo orbitale"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-24/05-dati-brillamenti.md",
+     "titolo": "Il catalogo dei brillamenti",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1335,
+     "autovalutazione": 199,
+     "esercizi": 3,
+     "sezioni": [
+      "catalogo",
+      "energie",
+      "altaenergia",
+      "decide",
+      "stagioni",
+      "strumenti",
+      "riduzione",
+      "classi",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Statio tempestatum Orael"
+     },
+     "concetti": [
+      "attività stellare",
+      "brillamento",
+      "superbrillamento",
+      "radiazione ultravioletta",
+      "raggi X",
+      "nana rossa"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-24/06-analogia-stazione-radio.md",
+     "titolo": "L'analogia della stazione radio e del fulmine",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1066,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "fulmine",
+      "radio",
+      "rompono",
+      "cristalli",
+      "distribuzione",
+      "rottura",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Crystalli Ospe"
+     },
+     "concetti": [
+      "attività stellare",
+      "brillamento",
+      "superbrillamento",
+      "radiazione ultravioletta",
+      "raggi X"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-24/07-errore-nane-rosse.md",
+     "titolo": "Errori frequenti sulle nane rosse",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1286,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "numerosita",
+      "abitabilita",
+      "rotazione",
+      "tempo",
+      "osservabilita",
+      "correzione",
+      "verifica",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Elpa"
+     },
+     "concetti": [
+      "nana rossa",
+      "zona abitabile",
+      "rotazione sincrona",
+      "attività stellare",
+      "tempo di permanenza in sequenza principale",
+      "perdita atmosferica"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-24/08-dialogo-abitabilita.md",
+     "titolo": "Dialogo sull'abitabilità delle nane rosse",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1055,
+     "autovalutazione": 180,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "tempo",
+      "atmosfera",
+      "terza",
+      "priorita",
+      "escluso",
+      "undici",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Observatorium Risol"
+     },
+     "concetti": [
+      "nana rossa",
+      "attività stellare",
+      "perdita atmosferica",
+      "fase di presequenza principale",
+      "tempo di permanenza in sequenza principale",
+      "rotazione sincrona",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-24/09-dimostrazione-keplero.md",
+     "titolo": "Dalla terza legge di Keplero ai periodi di pochi giorni",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1068,
+     "autovalutazione": 162,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "derivazione",
+      "pratica",
+      "applicazione",
+      "verifica",
+      "ipotesi",
+      "controllo",
+      "pratica-2",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arcus Zagi"
+     },
+     "concetti": [
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "massa stellare",
+      "zona abitabile",
+      "nana rossa"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-24/10-caso-trappist.md",
+     "titolo": "Il caso di TRAPPIST-1",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1149,
+     "autovalutazione": 208,
+     "esercizi": 3,
+     "sezioni": [
+      "stella",
+      "sistema",
+      "osservazioni",
+      "atmosfere",
+      "risonanze",
+      "misurate",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crater Terton"
+     },
+     "concetti": [
+      "nana rossa",
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "zona abitabile",
+      "rotazione sincrona",
+      "perdita atmosferica"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-24/11-strumento-spettrografo.md",
+     "titolo": "Lo spettrografo in transito",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1254,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "falsa",
+      "senzaria",
+      "taratura",
+      "segnale",
+      "calibrazione",
+      "limite",
+      "bande",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Excubitorium Vaver"
+     },
+     "concetti": [
+      "perdita atmosferica",
+      "radiazione ultravioletta",
+      "attività stellare",
+      "nana rossa",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-24/12-stima-perdita.md",
+     "titolo": "Quanta atmosfera perde un pianeta di nana rossa",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1045,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "formula",
+      "conto",
+      "applicazione",
+      "ipotesi",
+      "censiti",
+      "limite",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Lapis Corton"
+     },
+     "concetti": [
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "radiazione ultravioletta",
+      "campo magnetico planetario",
+      "fase di presequenza principale"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-24/13-scoperta-doppia-atmosfera.md",
+     "titolo": "La scoperta delle due atmosfere",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1056,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "criterio",
+      "restava",
+      "rianalisi",
+      "modello",
+      "incerto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Vena Velfen"
+     },
+     "concetti": [
+      "perdita atmosferica",
+      "attività stellare",
+      "nana rossa",
+      "radiazione ultravioletta",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-24/14-ponte-popolazioni-stellari.md",
+     "titolo": "Dalle nane rosse alle popolazioni stellari",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1018,
+     "autovalutazione": 211,
+     "esercizi": 3,
+     "sezioni": [
+      "distribuzione",
+      "mondi",
+      "statistica",
+      "cambia",
+      "volume",
+      "funzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Monolithus Zasil"
+     },
+     "concetti": [
+      "nana rossa",
+      "massa stellare",
+      "luminosità",
+      "tempo di permanenza in sequenza principale",
+      "tipo spettrale"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-24/15-cronaca-primo-censimento.md",
+     "titolo": "Cronaca del primo censimento",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 951,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "arrivo",
+      "distanze",
+      "completo",
+      "resta",
+      "lezioni",
+      "intermedie",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "nana rossa",
+      "tipo spettrale",
+      "luminosità",
+      "massa stellare",
+      "attività stellare"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-24/16-glossario-nane.md",
+     "titolo": "Glossario delle nane rosse",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1092,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "stellari",
+      "orbitali",
+      "attivita",
+      "atmosfere",
+      "relazioni",
+      "confusioni",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 34,
+      "name": "Terebra Peler"
+     },
+     "concetti": [
+      "nana rossa",
+      "tipo spettrale",
+      "massa stellare",
+      "luminosità",
+      "convezione completa",
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "zona abitabile",
+      "rotazione sincrona",
+      "forze di marea",
+      "tempo di sincronizzazione",
+      "attività stellare",
+      "brillamento",
+      "superbrillamento",
+      "radiazione ultravioletta",
+      "raggi X",
+      "fase di presequenza principale",
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-24/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sulla sesta stagione di osservazione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1047,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "lavoro",
+      "rotazione",
+      "atmosfere",
+      "proposte",
+      "risorse",
+      "settima",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Bolis Lidu"
+     },
+     "concetti": [
+      "nana rossa",
+      "attività stellare",
+      "brillamento",
+      "perdita atmosferica",
+      "zona abitabile",
+      "periodo orbitale"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-24/18-limiti-del-modello.md",
+     "titolo": "I limiti dei modelli di abitabilità",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1230,
+     "autovalutazione": 192,
+     "esercizi": 3,
+     "sezioni": [
+      "contengono",
+      "eccezioni",
+      "brillamenti",
+      "servirebbe",
+      "nonmodellare",
+      "mancano",
+      "corretto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Spelunca Cornor"
+     },
+     "concetti": [
+      "zona abitabile",
+      "rotazione sincrona",
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "attività stellare",
+      "campo magnetico planetario",
+      "fase di presequenza principale"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-24/19-sintesi-nane.md",
+     "titolo": "Sintesi: la questione delle nane rosse",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1255,
+     "autovalutazione": 198,
+     "esercizi": 3,
+     "sezioni": [
+      "livelli",
+      "bilancio",
+      "misurato",
+      "altrove",
+      "aperte",
+      "confronto",
+      "stabilito",
+      "grandezze",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Saxum Alsil"
+     },
+     "concetti": [
+      "nana rossa",
+      "zona abitabile",
+      "rotazione sincrona",
+      "attività stellare",
+      "brillamento",
+      "perdita atmosferica",
+      "fase di presequenza principale",
+      "tempo di permanenza in sequenza principale",
+      "campo magnetico planetario"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-24/20-problemi-nane.md",
+     "titolo": "Problemi sulle nane rosse e sui loro pianeti",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1058,
+     "autovalutazione": 666,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "costanti",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Naufragium Arva"
+     },
+     "concetti": [
+      "terza legge di Keplero",
+      "periodo orbitale",
+      "zona abitabile",
+      "massa stellare",
+      "luminosità",
+      "rotazione sincrona",
+      "tempo di sincronizzazione",
+      "perdita atmosferica",
+      "fuga idrodinamica",
+      "brillamento"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",
