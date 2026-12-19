@@ -35,7 +35,9 @@ const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [
 export function frac(a, b) {
     if (!Number.isInteger(a) || !Number.isInteger(b) || b === 0) throw Error(`frac(${a},${b}) richiede interi con denominatore diverso da zero`);
     const s = b < 0 ? -1 : 1, g = gcd(a, b), p = s * a / g, q = Math.abs(b) / g;
-    return q === 1 ? String(p) : `\\dfrac{${p}}{${q}}`;
+    if (q === 1) return String(p);
+    // The sign goes in front of the fraction, where a reader expects it, instead of inside the numerator.
+    return (p < 0 ? '-' : '') + `\\dfrac{${Math.abs(p)}}{${q}}`;
 }
 /** A number in Italian, with `digits` decimals when asked and the comma as separator. */
 export function number(v, digits = null) {
@@ -46,7 +48,7 @@ export function number(v, digits = null) {
 /** Fills the placeholders of a text with the values of a draw. */
 export function fill(text, vars) {
     return String(text).replace(/\{\{([^}|{]+)(?:\|(-?\d+))?\}\}/g, (_, expr, digits) => {
-        const e = expr.trim(), m = e.match(/^frac\(([^,]+),([^)]+)\)$/), sg = e.match(/^sign\((.+)\)$/);
+        const e = expr.trim(), m = e.match(/^frac\(([^,]+),(.+)\)$/), sg = e.match(/^sign\((.+)\)$/);
         if (m) return frac(Math.round(evaluate(m[1], vars)), Math.round(evaluate(m[2], vars)));
         // «sign(expr)» writes the value with its sign always in front, so a coefficient joins a formula cleanly.
         if (sg) { const v = evaluate(sg[1], vars); if (!Number.isFinite(v)) throw Error(`Segnaposto non finito «${e}»`); return (v < 0 ? '-' : '+') + number(Math.abs(v), digits === undefined || digits === null ? null : Number(digits)); }
@@ -117,6 +119,9 @@ function attempt(t, rnd) {
     if (Number.isInteger(answer) && wrong.some(x => !Number.isInteger(x.value))) return null;
     const values = [answer, ...wrong.map(x => x.value)];
     for (let i = 0; i < values.length; i++) for (let j = i + 1; j < values.length; j++) if (Math.abs(values[i] - values[j]) < SAME) return null;
+    // The printed options must differ too: a format with few decimals can write two distinct values the same way.
+    let shown; try { shown = values.map(v => fill(t.format, { ...all, valore: v })); } catch { return null; }
+    if (new Set(shown.map(x => x.trim())).size !== shown.length) return null;
     return { vars: all, answer, wrong };
 }
 
@@ -163,6 +168,8 @@ export function reserveOf(t, cap = 20000) {
                 if (values.some(v => !Number.isFinite(v))) return;
                 if (Number.isInteger(answer) && values.slice(1).some(v => !Number.isInteger(v))) return;
                 for (let a = 0; a < values.length; a++) for (let b = a + 1; b < values.length; b++) if (Math.abs(values[a] - values[b]) < SAME) return;
+                let shown; try { shown = values.map(v => fill(t.format, { ...all, valore: v })); } catch { return; }
+                if (new Set(shown.map(x => x.trim())).size !== shown.length) return;
                 ok++; return;
             }
             const v = t.vars[i], list = Array.isArray(v.values) ? v.values : Array.from({ length: sizes[i] }, (_, k) => v.from + (v.step || 1) * k);

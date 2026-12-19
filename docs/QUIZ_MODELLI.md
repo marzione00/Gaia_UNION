@@ -4,12 +4,38 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 42 su 2 unità delle 125 con moduli, per una riserva di 12.639.506 quesiti concreti. I concetti coperti sono 39 dei 39 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 60 su 3 unità delle 125 con moduli, per una riserva di 12.695.325 quesiti concreti. I concetti coperti sono 60 dei 60 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
+| math-c01 | 18 | 55.819 | 21 | 21 | nessuno |
 | math-c02 | 17 | 137.525 | 20 | 20 | nessuno |
 | math-c04 | 25 | 12.501.981 | 19 | 19 | nessuno |
+
+## math-c01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc01-frazioni` | operazioni fra frazioni | base | 75 | 6573 | frazioni e operazioni; ordine delle operazioni |
+| `mc01-ordine-operazioni` | ordine delle operazioni | base | 70 | 773 | ordine delle operazioni; trasformazioni equivalenti |
+| `mc01-intervalli` | intersezione di intervalli | media | 85 | 19.892 | insiemi e intervalli; unione, intersezione e differenza |
+| `mc01-percentuali` | variazioni percentuali successive | media | 100 | 121 | percentuali e variazioni successive; approssimazione ed errore |
+| `mc01-dominio-espressione` | dominio di un'espressione | media | 80 | 24 | espressioni e dominio; funzione come dipendenza |
+| `mc01-funzione-valore` | funzione come dipendenza | base | 65 | 27.557 | funzione come dipendenza; espressioni e dominio |
+| `mc01-errore-relativo` | approssimazione ed errore | media | 95 | 31 | approssimazione ed errore; unità di misura e analisi dimensionale |
+| `mc01-insiemi-numerici` | insiemi numerici | base | 60 | 283 | insiemi numerici; frazioni e operazioni |
+| `mc01-enunciato-aperto` | proposizioni ed enunciati aperti | base | 70 | 231 | proposizioni ed enunciati aperti; quantificatori |
+| `mc01-tavole-verita` | connettivi e tavole di verità | media | 95 | 24 | connettivi e tavole di verità; proposizioni ed enunciati aperti |
+| `mc01-implicazione-falsa` | valore di verità dell'implicazione | media | 95 | 78 | implicazione e doppia implicazione; connettivi e tavole di verità |
+| `mc01-contronominale` | inversa e contronominale | media | 95 | 30 | inversa e contronominale; implicazione e doppia implicazione |
+| `mc01-necessaria-sufficiente` | condizioni necessarie e sufficienti | alta | 110 | 30 | condizioni necessarie e sufficienti; implicazione e doppia implicazione |
+| `mc01-negazione-quantificatore` | negazione con quantificatori | media | 95 | 39 | negazione con quantificatori; quantificatori |
+| `mc01-controesempio` | controesempio | media | 90 | 24 | controesempio; quantificatori |
+| `mc01-dimostrazione-diretta` | dimostrazione diretta | media | 100 | 29 | dimostrazione diretta; trasformazioni equivalenti |
+| `mc01-assurdo` | dimostrazione per assurdo | alta | 105 | 24 | dimostrazione per assurdo; negazione con quantificatori |
+| `mc01-dimensioni` | analisi dimensionale | media | 90 | 56 | unità di misura e analisi dimensionale; funzione come dipendenza |
+
+Difficoltà: 5 base, 11 media, 2 alta.
 
 ## math-c02
 

@@ -15,7 +15,7 @@ test('modelli: i segnaposti scrivono numeri, frazioni ridotte e segni espliciti'
     assert.equal(fill('x^2{{sign(-(p+s))}}x{{sign(p*s)}}=0', { p: 2, s: -7 }), 'x^2+5x-14=0');
     assert.equal(frac(16, 10), '\\dfrac{8}{5}');
     assert.equal(frac(4, 2), '2');
-    assert.equal(frac(3, -6), '\\dfrac{-1}{2}');
+    assert.equal(frac(3, -6), '-\\dfrac{1}{2}');
     assert.equal(number(2.5), '2,5');
     assert.equal(number(7), '7');
     assert.throws(() => frac(1, 0), /denominatore/);
