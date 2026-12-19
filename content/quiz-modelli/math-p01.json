@@ -1,0 +1,898 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p01",
+ "planet": 14,
+ "discipline": "Matematica",
+ "title": "Logica, induzione e conteggi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp01-booleana",
+   "topic": "algebra booleana",
+   "concepts": [
+    "algebra booleana",
+    "controllo esaustivo su un dominio finito"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 26
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-1)",
+    "max(0,1000000000-pow(2,n))"
+   ],
+   "answer": "pow(2,n-1)",
+   "check": "2*risposta-pow(2,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una tavola di verità ha \\({{n}}\\) variabili, quindi \\({{pow(2,n)}}\\) righe. Su quante risulta vera \\(x\\land(x\\lor y)\\), dove \\(x\\) è la prima variabile?",
+   "explanation": "La legge di assorbimento riduce la scrittura a \\(x\\), quindi risulta vera esattamente sulle righe con \\(x\\) vero, cioè la metà: \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(2,n)",
+     "why": "È il numero totale di righe, mentre con \\(x\\) falso la scrittura è falsa."
+    },
+    {
+     "value": "pow(2,n-2)",
+     "why": "È il conteggio delle righe con \\(x\\) e \\(y\\) entrambi veri, mentre \\(y\\) resta ininfluente."
+    },
+    {
+     "value": "n",
+     "why": "È il numero di variabili invece delle righe vere."
+    },
+    {
+     "value": "pow(2,n)-1",
+     "why": "È stata esclusa una sola riga invece della metà."
+    }
+   ]
+  },
+  {
+   "id": "mp01-sommatore",
+   "topic": "sommatore binario",
+   "concepts": [
+    "sommatore binario",
+    "algebra booleana"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n+1-2*n)"
+   ],
+   "answer": "n+1",
+   "check": "risposta-(n+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanti bit servono per rappresentare la somma di due numeri di \\({{n}}\\) bit?",
+   "explanation": "Il valore massimo è \\(2({{pow(2,n)}}-1)={{2*pow(2,n)-2}}\\), che richiede un bit in più del riporto: \\({{n}}+1={{risposta}}\\) bit.",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "Il bit di riporto è stato trascurato."
+    },
+    {
+     "value": "2*n",
+     "why": "Il numero di bit è stato raddoppiato, come per un prodotto."
+    },
+    {
+     "value": "n+2",
+     "why": "Due bit di riporto sono stati contati."
+    },
+    {
+     "value": "pow(2,n)",
+     "why": "È il numero di valori rappresentabili invece dei bit necessari."
+    }
+   ]
+  },
+  {
+   "id": "mp01-esaustivo",
+   "topic": "controllo esaustivo su un dominio finito",
+   "concepts": [
+    "controllo esaustivo su un dominio finito",
+    "algebra booleana"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-1)",
+    "abs(n)",
+    "max(0,1000000000-pow(a,n))",
+    "abs(pow(a,n)-a*n)"
+   ],
+   "answer": "pow(a,n)",
+   "check": "risposta-pow(a,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante assegnazioni distinte ha una formula con \\({{n}}\\) variabili che assumono \\({{a}}\\) valori ciascuna?",
+   "explanation": "Le scelte sono indipendenti, quindi le assegnazioni sono \\({{a}}^{{{n}}}={{risposta}}\\): il controllo esaustivo le percorre tutte.",
+   "distractors": [
+    {
+     "value": "a*n",
+     "why": "Le possibilità sono state moltiplicate per il numero di variabili invece di comporsi come potenza."
+    },
+    {
+     "value": "pow(n,a)",
+     "why": "Base ed esponente sono stati scambiati."
+    },
+    {
+     "value": "a+n",
+     "why": "Le possibilità sono state sommate."
+    },
+    {
+     "value": "pow(a,n)-1",
+     "why": "Un'assegnazione è stata esclusa dal conteggio."
+    }
+   ]
+  },
+  {
+   "id": "mp01-induzione",
+   "topic": "principio di induzione",
+   "concepts": [
+    "principio di induzione",
+    "definizione ricorsiva"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Nel dimostrare per induzione una proprietà valida da \\(n={{k}}\\) in poi, che cosa stabilisce il passo induttivo?",
+   "explanation": "Il passo induttivo stabilisce l'implicazione fra un caso e il successivo: ammessa la proprietà per \\(n\\), la si deduce per \\(n+1\\); insieme alla base in \\({{k}}\\) copre tutti i casi.",
+   "choices": [
+    {
+     "text": "che dalla proprietà per \\(n\\) segue quella per \\(n+1\\)",
+     "correct": true
+    },
+    {
+     "text": "che la proprietà vale per \\(n={{k}}\\)",
+     "why": "Quella è la base dell'induzione, distinta dal passo."
+    },
+    {
+     "text": "che la proprietà vale per ogni \\(n\\) maggiore di \\({{k}}\\)",
+     "why": "Quella è la conclusione, che segue da base e passo presi insieme."
+    },
+    {
+     "text": "che la proprietà vale per infiniti valori di \\(n\\)",
+     "why": "L'induzione copre tutti i casi da \\({{k}}\\) in poi, mentre infiniti casi sparsi non basterebbero."
+    },
+    {
+     "text": "che la proprietà vale per \\(n-1\\) ogni volta che vale per \\(n\\)",
+     "why": "Il passo procede in avanti, dal caso al successivo."
+    }
+   ]
+  },
+  {
+   "id": "mp01-induzione-forte",
+   "topic": "induzione forte",
+   "concepts": [
+    "induzione forte",
+    "principio di induzione"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "In che cosa l'induzione forte differisce da quella ordinaria, nel dimostrare una proprietà da \\({{k}}\\) in poi?",
+   "explanation": "L'induzione forte ammette la proprietà per tutti i casi precedenti, da \\({{k}}\\) fino a \\(n\\), e da quelli deduce il caso \\(n+1\\): è la forma adatta quando il caso successivo dipende da più casi anteriori.",
+   "choices": [
+    {
+     "text": "ammette la proprietà per tutti i casi precedenti, invece che per il solo \\(n\\)",
+     "correct": true
+    },
+    {
+     "text": "evita la base dell'induzione",
+     "why": "La base resta necessaria, perché senza di essa l'implicazione non si innesca."
+    },
+    {
+     "text": "dimostra la proprietà per i numeri pari e dispari separatamente",
+     "why": "Quella è una suddivisione in casi, indipendente dalla forma dell'ipotesi induttiva."
+    },
+    {
+     "text": "richiede due basi invece di una",
+     "why": "Il numero di basi dipende dalla ricorrenza, mentre la forma forte riguarda l'ipotesi induttiva."
+    },
+    {
+     "text": "vale soltanto per proprietà numeriche",
+     "why": "L'induzione forte si applica a ogni insieme ben ordinato, come quella ordinaria."
+    }
+   ]
+  },
+  {
+   "id": "mp01-ricorsiva",
+   "topic": "definizione ricorsiva",
+   "concepts": [
+    "definizione ricorsiva",
+    "principio di induzione"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 24
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,1000000000-pow(2,n))",
+    "abs(pow(2,n)-1-n)"
+   ],
+   "answer": "pow(2,n)-1",
+   "check": "risposta+1-pow(2,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una successione è definita da \\(a_1=1\\) e \\(a_{k+1}=2a_k+1\\). Quanto vale \\(a_{{{n}}}\\)?",
+   "explanation": "La ricorrenza raddoppia e aggiunge uno, quindi \\(a_k=2^k-1\\): per \\(k={{n}}\\) si ottiene \\({{pow(2,n)}}-1={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(2,n)",
+     "why": "Il termine costante della ricorrenza è stato trascurato."
+    },
+    {
+     "value": "2*n-1",
+     "why": "Il raddoppio è stato sostituito da un prodotto per due."
+    },
+    {
+     "value": "pow(2,n-1)-1",
+     "why": "Un passo della ricorrenza è stato saltato."
+    },
+    {
+     "value": "pow(2,n)+1",
+     "why": "Il termine costante è stato sommato invece che sottratto."
+    }
+   ]
+  },
+  {
+   "id": "mp01-hanoi",
+   "topic": "torri di Hanoi e ottimalità",
+   "concepts": [
+    "torri di Hanoi e ottimalità",
+    "definizione ricorsiva"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 24
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,1000000000-pow(2,n))",
+    "abs(pow(2,n)-1-2*n)"
+   ],
+   "answer": "pow(2,n)-1",
+   "check": "risposta+1-pow(2,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante mosse servono al minimo per spostare una torre di \\({{n}}\\) dischi?",
+   "explanation": "Spostare \\({{n}}\\) dischi richiede di spostarne \\({{n-1}}\\), muovere il più grande e rispostare gli altri: \\(2a_{{{n-1}}}+1=2^{{{n}}}-1={{risposta}}\\) mosse, e meno non bastano.",
+   "distractors": [
+    {
+     "value": "pow(2,n)",
+     "why": "La mossa del disco più grande è stata contata due volte."
+    },
+    {
+     "value": "2*n-1",
+     "why": "La crescita è stata presa lineare invece che esponenziale."
+    },
+    {
+     "value": "pow(2,n-1)-1",
+     "why": "È il numero di mosse per un disco in meno."
+    },
+    {
+     "value": "n*n",
+     "why": "La crescita è stata presa quadratica."
+    }
+   ]
+  },
+  {
+   "id": "mp01-invariante",
+   "topic": "invariante",
+   "concepts": [
+    "invariante",
+    "controllo esaustivo su un dominio finito"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Su una scacchiera \\({{n}}\\times{{n}}\\) una pedina si muove sempre in diagonale. Quale invariante impedisce di raggiungere una casella di colore diverso?",
+   "explanation": "Ogni mossa diagonale cambia riga e colonna di uno, quindi la somma delle coordinate cambia di due o resta invariata nella parità: il colore della casella, che dipende da quella parità, resta lo stesso.",
+   "choices": [
+    {
+     "text": "la parità della somma delle coordinate",
+     "correct": true
+    },
+    {
+     "text": "la distanza dal bordo della scacchiera",
+     "why": "Le mosse diagonali cambiano quella distanza, quindi non si conserva."
+    },
+    {
+     "text": "il numero di mosse effettuate",
+     "why": "Il conteggio delle mosse cresce a ogni passo invece di restare fisso."
+    },
+    {
+     "text": "la somma delle coordinate",
+     "why": "La somma cambia di due unità a ogni mossa, mentre resta fissa la sua parità."
+    },
+    {
+     "text": "la posizione della pedina lungo la diagonale principale",
+     "why": "La pedina può lasciare quella diagonale, quindi la posizione rispetto a essa cambia."
+    }
+   ]
+  },
+  {
+   "id": "mp01-albero-decisioni",
+   "topic": "albero delle decisioni e limite inferiore",
+   "concepts": [
+    "albero delle decisioni e limite inferiore",
+    "ricerca binaria e ordine di grandezza del costo"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 24
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "max(0,1000000000-pow(2,k))",
+    "abs(k-pow(2,k))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un albero delle decisioni binario deve distinguere \\({{pow(2,k)}}\\) esiti. Qual è la profondità minima?",
+   "explanation": "Ogni confronto raddoppia al più il numero di foglie raggiungibili, quindi con profondità \\(d\\) si distinguono al più \\(2^d\\) esiti: servono almeno \\({{k}}\\) confronti.",
+   "distractors": [
+    {
+     "value": "pow(2,k)",
+     "why": "È il numero di esiti invece della profondità dell'albero."
+    },
+    {
+     "value": "pow(2,k)/2",
+     "why": "È la metà degli esiti invece del numero di confronti."
+    },
+    {
+     "value": "k+1",
+     "why": "Un confronto di troppo è stato contato."
+    },
+    {
+     "value": "2*k",
+     "why": "Il numero di confronti è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp01-ricerca-binaria",
+   "topic": "ricerca binaria e ordine di grandezza del costo",
+   "concepts": [
+    "ricerca binaria e ordine di grandezza del costo",
+    "albero delle decisioni e limite inferiore"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "k",
+     "from": 3,
+     "to": 26
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "max(0,1000000000-pow(2,k))",
+    "abs(k-pow(2,k)+1)"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanti confronti bastano, nel caso peggiore, per cercare un elemento in un elenco ordinato di \\({{pow(2,k)-1}}\\) voci?",
+   "explanation": "Ogni confronto dimezza l'intervallo di ricerca, e da \\({{pow(2,k)-1}}={{2}}^{{{k}}}-1\\) voci bastano \\({{k}}\\) dimezzamenti per arrivare a una sola.",
+   "distractors": [
+    {
+     "value": "pow(2,k)-1",
+     "why": "È il numero di voci invece dei confronti necessari."
+    },
+    {
+     "value": "k-1",
+     "why": "Un confronto è stato escluso dal conteggio."
+    },
+    {
+     "value": "2*k",
+     "why": "Il numero di confronti è stato raddoppiato."
+    },
+    {
+     "value": "pow(2,k)/2",
+     "why": "È la metà delle voci invece del numero di confronti."
+    }
+   ]
+  },
+  {
+   "id": "mp01-catalan",
+   "topic": "numeri di Catalan",
+   "concepts": [
+    "numeri di Catalan",
+    "corrispondenza biunivoca"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quale formula conta i cammini di Dyck di semilunghezza \\({{n}}\\)?",
+   "explanation": "I cammini di Dyck di semilunghezza \\({{n}}\\) sono contati dal numero di Catalan \\(C_{{{n}}}=\\dfrac{1}{{{n}}+1}\\dbinom{2\\cdot{{n}}}{{{n}}}\\), che toglie dai cammini liberi quelli che scendono sotto l'asse.",
+   "choices": [
+    {
+     "text": "\\(\\dfrac{1}{{{n}}+1}\\dbinom{{{2*n}}}{{{n}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\dbinom{{{2*n}}}{{{n}}}\\)",
+     "why": "Quello conta tutti i cammini con \\({{n}}\\) passi per verso, compresi quelli che scendono sotto l'asse."
+    },
+    {
+     "text": "\\({{pow(2,n)}}\\)",
+     "why": "Quello conta le sequenze libere di \\({{n}}\\) scelte binarie, senza il vincolo sulle altezze."
+    },
+    {
+     "text": "\\(\\dbinom{{{2*n}}}{{{n}}}-1\\)",
+     "why": "I cammini da escludere sono molti più di uno: il principio di riflessione li conta tutti."
+    },
+    {
+     "text": "\\({{n}}!\\)",
+     "why": "Il fattoriale conta gli ordinamenti di \\({{n}}\\) oggetti distinti, problema diverso dai cammini."
+    }
+   ]
+  },
+  {
+   "id": "mp01-dyck",
+   "topic": "cammini di Dyck e principio di riflessione",
+   "concepts": [
+    "cammini di Dyck e principio di riflessione",
+    "numeri di Catalan"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Nel contare i cammini di Dyck di semilunghezza \\({{n}}\\), che cosa fa il principio di riflessione?",
+   "explanation": "Il principio di riflessione mette in corrispondenza biunivoca i cammini che toccano la quota \\(-1\\) con cammini liberi di estremi spostati, così da contarli e sottrarli dal totale.",
+   "choices": [
+    {
+     "text": "mette in corrispondenza i cammini proibiti con cammini liberi, per contarli",
+     "correct": true
+    },
+    {
+     "text": "scambia i passi in salita con quelli in discesa su tutto il cammino",
+     "why": "La riflessione agisce sulla parte che segue il primo tocco della quota proibita, lasciando intatta la precedente."
+    },
+    {
+     "text": "elimina i cammini che terminano sotto l'asse",
+     "why": "I cammini di Dyck terminano tutti sull'asse: il vincolo riguarda il percorso intermedio."
+    },
+    {
+     "text": "conta i cammini per induzione sulla semilunghezza",
+     "why": "L'induzione è una via alternativa, mentre la riflessione costruisce una corrispondenza diretta."
+    },
+    {
+     "text": "riduce il problema a un conteggio di permutazioni",
+     "why": "I passi in salita sono indistinguibili fra loro, quindi il conteggio non passa dalle permutazioni."
+    }
+   ]
+  },
+  {
+   "id": "mp01-biunivoca",
+   "topic": "corrispondenza biunivoca",
+   "concepts": [
+    "corrispondenza biunivoca",
+    "insiemi numerabili"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Perché i multipli di \\({{k}}\\) sono tanti quanti i numeri naturali, benché ne costituiscano una parte?",
+   "explanation": "La corrispondenza \\(n\\mapsto{{k}}n\\) associa a ogni naturale un multiplo diverso e li raggiunge tutti, quindi i due insiemi hanno la stessa cardinalità: per gli insiemi infiniti la parte può eguagliare il tutto.",
+   "choices": [
+    {
+     "text": "perché \\(n\\mapsto{{k}}n\\) è una corrispondenza biunivoca fra i due insiemi",
+     "correct": true
+    },
+    {
+     "text": "perché entrambi gli insiemi sono illimitati",
+     "why": "L'illimitatezza da sola lascia aperta la questione, perché anche i reali sono illimitati e hanno cardinalità maggiore."
+    },
+    {
+     "text": "perché una parte di un insieme infinito ha sempre la stessa dimensione",
+     "why": "La conclusione va dimostrata con una corrispondenza, e per i reali una simile affermazione cadrebbe."
+    },
+    {
+     "text": "perché ogni multiplo di \\({{k}}\\) si scrive come somma di naturali",
+     "why": "La scrittura come somma non stabilisce una corrispondenza uno a uno fra i due insiemi."
+    },
+    {
+     "text": "perché quei multipli hanno densità \\(\\dfrac{1}{{{k}}}\\) fra i naturali",
+     "why": "La densità misura la frequenza nei primi \\(N\\) numeri, mentre la cardinalità chiede una corrispondenza."
+    }
+   ]
+  },
+  {
+   "id": "mp01-serie-formali",
+   "topic": "serie formali",
+   "concepts": [
+    "serie formali",
+    "definizione ricorsiva"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n+1-2*n)",
+    "abs(n+1-n*n)"
+   ],
+   "answer": "n+1",
+   "check": "risposta-(n+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Nella serie formale \\(\\dfrac{1}{(1-x)^2}\\), quanto vale il coefficiente di \\(x^{{{n}}}\\)?",
+   "explanation": "Il quadrato di \\(1+x+x^2+\\ldots\\) conta le coppie di esponenti con somma \\({{n}}\\), che sono \\({{n}}+1={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "Una coppia è stata esclusa dal conteggio, quella con esponente nullo."
+    },
+    {
+     "value": "2*n",
+     "why": "Il coefficiente è stato raddoppiato."
+    },
+    {
+     "value": "n*n",
+     "why": "Le coppie sono state contate come scelte indipendenti invece che a somma fissata."
+    },
+    {
+     "value": "1",
+     "why": "È il coefficiente della serie di partenza invece del suo quadrato."
+    }
+   ]
+  },
+  {
+   "id": "mp01-numerabili",
+   "topic": "insiemi numerabili",
+   "concepts": [
+    "insiemi numerabili",
+    "corrispondenza biunivoca"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "I numeri razionali sono numerabili, e un elenco incontra \\(\\dfrac{1}{{{k}}}\\) dopo un numero finito di passi. Su quale costruzione poggia?",
+   "explanation": "Disponendo le frazioni in una tabella a doppia entrata e percorrendola per diagonali si incontra ogni razionale dopo un numero finito di passi, il che stabilisce la corrispondenza con i naturali.",
+   "choices": [
+    {
+     "text": "un percorso per diagonali di una tabella di frazioni",
+     "correct": true
+    },
+    {
+     "text": "l'ordinamento crescente dei razionali",
+     "why": "Fra due razionali ne cadono infiniti altri, quindi l'ordinamento crescente non produce un elenco."
+    },
+    {
+     "text": "l'argomento diagonale di Cantor",
+     "why": "Quell'argomento serve a mostrare che un insieme non è numerabile, come accade per i reali."
+    },
+    {
+     "text": "la densità dei razionali fra i reali",
+     "why": "La densità riguarda la distribuzione sulla retta, mentre la numerabilità chiede un elenco."
+    },
+    {
+     "text": "la rappresentazione decimale periodica",
+     "why": "La periodicità distingue i razionali dai reali, senza di per sé fornire l'elenco."
+    }
+   ]
+  },
+  {
+   "id": "mp01-diagonale",
+   "topic": "argomento diagonale",
+   "concepts": [
+    "argomento diagonale",
+    "insiemi numerabili"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un elenco di numeri reali assegna alla voce \\({{k}}\\)-esima la sua \\({{k}}\\)-esima cifra decimale. Che cosa costruisce l'argomento diagonale, applicato a un elenco di numeri reali?",
+   "explanation": "L'argomento costruisce un reale che differisce dal primo elenco nella prima cifra, dal secondo nella seconda e così via, quindi resta fuori dall'elenco: nessun elenco può esaurire i reali.",
+   "choices": [
+    {
+     "text": "un reale che differisce da ogni voce dell'elenco in almeno una cifra",
+     "correct": true
+    },
+    {
+     "text": "un reale che compare due volte nell'elenco",
+     "why": "La costruzione produce un numero nuovo, estraneo all'elenco."
+    },
+    {
+     "text": "una corrispondenza fra reali e naturali",
+     "why": "L'argomento mostra proprio che una simile corrispondenza non esiste."
+    },
+    {
+     "text": "il più piccolo reale assente dall'elenco",
+     "why": "La costruzione esibisce un numero assente, senza stabilire che sia il minimo fra quelli assenti."
+    },
+    {
+     "text": "un razionale che approssima ogni voce dell'elenco",
+     "why": "Il numero costruito differisce da ogni voce, invece di approssimarle."
+    }
+   ]
+  },
+  {
+   "id": "mp01-trascendenti",
+   "topic": "numeri algebrici e trascendenti",
+   "concepts": [
+    "numeri algebrici e trascendenti",
+    "descrizioni finite"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(a)",
+    "abs(a-n)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Il numero \\(\\sqrt[{{n}}]{{{a}}}\\) è algebrico. Perché?",
+   "explanation": "Quel numero annulla il polinomio \\(x^{{{n}}}-{{a}}\\), a coefficienti interi, e proprio l'esistenza di un simile polinomio definisce i numeri algebrici.",
+   "choices": [
+    {
+     "text": "perché annulla il polinomio \\(x^{{{n}}}-{{a}}\\) a coefficienti interi",
+     "correct": true
+    },
+    {
+     "text": "perché ha uno sviluppo decimale illimitato",
+     "why": "Lo sviluppo illimitato accomuna algebrici e trascendenti, quindi non distingue."
+    },
+    {
+     "text": "perché si approssima con numeri razionali",
+     "why": "Ogni reale si approssima con razionali, trascendenti compresi."
+    },
+    {
+     "text": "perché \\({{a}}\\) è intero",
+     "why": "L'essere intero del radicando aiuta a scrivere il polinomio, che resta il vero requisito."
+    },
+    {
+     "text": "perché è irrazionale",
+     "why": "L'irrazionalità lascia aperta la questione, perché \\(\\pi\\) è irrazionale e trascendente insieme."
+    }
+   ]
+  },
+  {
+   "id": "mp01-descrizioni",
+   "topic": "descrizioni finite",
+   "concepts": [
+    "descrizioni finite",
+    "insiemi numerabili"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Le descrizioni finite su un alfabeto di \\({{k}}\\) simboli sono numerabili. Quale conseguenza ne segue per i numeri reali?",
+   "explanation": "Le descrizioni finite formano un insieme numerabile, mentre i reali hanno cardinalità maggiore, quindi quasi tutti restano privi di una descrizione finita, benché ciascuno di essi esista.",
+   "choices": [
+    {
+     "text": "quasi tutti i reali restano privi di una descrizione finita",
+     "correct": true
+    },
+    {
+     "text": "ogni reale ammette una descrizione finita abbastanza lunga",
+     "why": "Le descrizioni finite sono numerabili, quindi troppo poche per coprire i reali."
+    },
+    {
+     "text": "i reali descrivibili sono densi e quindi esauriscono la retta",
+     "why": "La densità consente di approssimare ogni reale, senza coprire l'insieme."
+    },
+    {
+     "text": "i reali sono numerabili",
+     "why": "L'argomento diagonale esclude proprio questa conclusione."
+    },
+    {
+     "text": "le descrizioni finite sono più numerose dei razionali",
+     "why": "Entrambi gli insiemi sono numerabili, quindi hanno la stessa cardinalità."
+    }
+   ]
+  },
+  {
+   "id": "mp01-necessaria",
+   "topic": "condizione necessaria e condizione sufficiente",
+   "concepts": [
+    "condizione necessaria e condizione sufficiente",
+    "principio di induzione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Per un grafo con \\({{n}}\\) vertici, avere tutti i gradi pari è condizione necessaria per possedere un circuito euleriano. Che cosa significa?",
+   "explanation": "Significa che il circuito euleriano porta con sé i gradi pari, quindi gradi dispari lo escludono; la condizione basta soltanto aggiungendo la connessione delle parti con lati.",
+   "choices": [
+    {
+     "text": "ogni grafo con un circuito euleriano ha tutti i gradi pari",
+     "correct": true
+    },
+    {
+     "text": "ogni grafo con tutti i gradi pari ha un circuito euleriano",
+     "why": "Quella sarebbe la sufficienza, che qui manca: un grafo scollegato può avere gradi pari senza circuito."
+    },
+    {
+     "text": "i due fatti si equivalgono",
+     "why": "L'equivalenza chiede anche la connessione delle componenti con lati."
+    },
+    {
+     "text": "nessun grafo con gradi pari ha un circuito euleriano",
+     "why": "Molti grafi connessi con gradi pari possiedono proprio quel circuito."
+    },
+    {
+     "text": "la condizione riguarda soltanto i grafi con \\({{n}}\\) vertici",
+     "why": "L'enunciato vale per ogni numero di vertici, qui soltanto esemplificato."
+    }
+   ]
+  }
+ ]
+}

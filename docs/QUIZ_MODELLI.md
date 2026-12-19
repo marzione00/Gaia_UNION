@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 237 su 13 unità delle 125 con moduli, per una riserva di 13.466.972 quesiti concreti. I concetti coperti sono 251 dei 251 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 256 su 14 unità delle 125 con moduli, per una riserva di 13.468.080 quesiti concreti. I concetti coperti sono 270 dei 270 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -21,6 +21,7 @@ Finora i modelli sono 237 su 13 unità delle 125 con moduli, per una riserva di 
 | math-c09 | 16 | 4247 | 19 | 19 | nessuno |
 | math-c10 | 18 | 3970 | 19 | 19 | nessuno |
 | math-c11 | 18 | 55.877 | 19 | 19 | nessuno |
+| math-p01 | 19 | 1108 | 19 | 19 | nessuno |
 
 ## math-a
 
@@ -349,3 +350,29 @@ Difficoltà: 3 base, 9 media, 6 alta.
 | `mc11-pitagora` | teorema di Pitagora | base | 80 | 144 | teorema di Pitagora; teoremi di Euclide |
 
 Difficoltà: 6 base, 10 media, 2 alta.
+
+## math-p01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp01-booleana` | algebra booleana | media | 90 | 23 | algebra booleana; controllo esaustivo su un dominio finito |
+| `mp01-sommatore` | sommatore binario | media | 85 | 58 | sommatore binario; algebra booleana |
+| `mp01-esaustivo` | controllo esaustivo su un dominio finito | media | 90 | 74 | controllo esaustivo su un dominio finito; algebra booleana |
+| `mp01-induzione` | principio di induzione | media | 95 | 29 | principio di induzione; definizione ricorsiva |
+| `mp01-induzione-forte` | induzione forte | alta | 100 | 29 | induzione forte; principio di induzione |
+| `mp01-ricorsiva` | definizione ricorsiva | media | 95 | 21 | definizione ricorsiva; principio di induzione |
+| `mp01-hanoi` | torri di Hanoi e ottimalità | media | 95 | 21 | torri di Hanoi e ottimalità; definizione ricorsiva |
+| `mp01-invariante` | invariante | alta | 105 | 58 | invariante; controllo esaustivo su un dominio finito |
+| `mp01-albero-decisioni` | albero delle decisioni e limite inferiore | alta | 110 | 20 | albero delle decisioni e limite inferiore; ricerca binaria e ordine di grandezza del costo |
+| `mp01-ricerca-binaria` | ricerca binaria e ordine di grandezza del costo | media | 95 | 23 | ricerca binaria e ordine di grandezza del costo; albero delle decisioni e limite inferiore |
+| `mp01-catalan` | numeri di Catalan | alta | 110 | 48 | numeri di Catalan; corrispondenza biunivoca |
+| `mp01-dyck` | cammini di Dyck e principio di riflessione | alta | 115 | 48 | cammini di Dyck e principio di riflessione; numeri di Catalan |
+| `mp01-biunivoca` | corrispondenza biunivoca | media | 95 | 59 | corrispondenza biunivoca; insiemi numerabili |
+| `mp01-serie-formali` | serie formali | alta | 110 | 58 | serie formali; definizione ricorsiva |
+| `mp01-numerabili` | insiemi numerabili | media | 95 | 59 | insiemi numerabili; corrispondenza biunivoca |
+| `mp01-diagonale` | argomento diagonale | alta | 110 | 59 | argomento diagonale; insiemi numerabili |
+| `mp01-trascendenti` | numeri algebrici e trascendenti | alta | 110 | 304 | numeri algebrici e trascendenti; descrizioni finite |
+| `mp01-descrizioni` | descrizioni finite | alta | 115 | 59 | descrizioni finite; insiemi numerabili |
+| `mp01-necessaria` | condizione necessaria e condizione sufficiente | media | 100 | 58 | condizione necessaria e condizione sufficiente; principio di induzione |
+
+Difficoltà: 0 base, 10 media, 9 alta.
