@@ -4,11 +4,12 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 220 su 12 unità delle 125 con moduli, per una riserva di 13.408.587 quesiti concreti. I concetti coperti sono 232 dei 232 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 237 su 13 unità delle 125 con moduli, per una riserva di 13.466.972 quesiti concreti. I concetti coperti sono 251 dei 251 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
+| math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 55.819 | 21 | 21 | nessuno |
 | math-c02 | 17 | 137.402 | 20 | 20 | nessuno |
 | math-c03 | 19 | 178.647 | 19 | 19 | nessuno |
@@ -45,6 +46,30 @@ Finora i modelli sono 220 su 12 unità delle 125 con moduli, per una riserva di 
 | `ma-fondamentale` | teorema fondamentale dell'algebra | media | 90 | 29 | teorema fondamentale dell'algebra; molteplicità di uno zero |
 
 Difficoltà: 1 base, 11 media, 6 alta.
+
+## math-b
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mb-teorema-zeri` | teorema degli zeri | base | 80 | 56.865 | teorema degli zeri; esistenza di una radice |
+| `mb-continuita` | continuità come ipotesi | media | 90 | 90 | continuità come ipotesi; teorema degli zeri |
+| `mb-cambi-segno` | tabulazione e cambi di segno | media | 90 | 27 | tabulazione e cambi di segno; separazione delle radici |
+| `mb-unicita` | unicità e monotonia stretta | media | 90 | 131 | unicità e monotonia stretta; monotonia dimostrata senza derivate |
+| `mb-monotonia` | monotonia dimostrata senza derivate | alta | 105 | 110 | monotonia dimostrata senza derivate; unicità e monotonia stretta |
+| `mb-punto-medio` | metodo di bisezione | base | 75 | 267 | metodo di bisezione; intervallo che contiene la radice |
+| `mb-ampiezza` | intervallo che contiene la radice | media | 90 | 40 | intervallo che contiene la radice; metodo di bisezione |
+| `mb-errore-massimo` | errore massimo del punto medio | media | 95 | 31 | errore massimo del punto medio; intervallo che contiene la radice |
+| `mb-numero-passi` | numero di passi necessari | alta | 110 | 78 | numero di passi necessari; criterio di arresto |
+| `mb-criterio-arresto` | criterio di arresto | media | 95 | 95 | criterio di arresto; residuo |
+| `mb-segno-arrotondato` | segno calcolato con valori arrotondati | alta | 105 | 27 | segno calcolato con valori arrotondati; residuo |
+| `mb-residuo` | residuo | media | 95 | 80 | residuo; errore sulla radice |
+| `mb-errore-radice` | errore sulla radice | alta | 105 | 39 | errore sulla radice; residuo |
+| `mb-certificazione` | certificazione di un'approssimazione | alta | 105 | 76 | certificazione di un'approssimazione; intervallo che contiene la radice |
+| `mb-irrazionali` | approssimazioni di radici irrazionali | media | 90 | 371 | approssimazioni di radici irrazionali; separazione delle radici |
+| `mb-controllo` | controllo nelle equazioni di partenza | media | 95 | 29 | controllo nelle equazioni di partenza; certificazione di un'approssimazione |
+| `mb-confronto` | confronto fra metodi | alta | 105 | 29 | confronto fra metodi; numero di passi necessari |
+
+Difficoltà: 2 base, 9 media, 6 alta.
 
 ## math-c01
 
