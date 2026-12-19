@@ -166,3 +166,5 @@ La 1.113.0 apre il programma dei moduli di biologia e astrobiologia con il primo
 La 1.114.0 prosegue il programma dei moduli di biologia con il secondo lotto, dall'energia e dagli enzimi alla deriva genetica: sette pianeti, 140 moduli e 155 054 parole, che portano a quindici i pianeti di biologia con moduli nei loro luoghi.
 
 La 1.115.0 prosegue il programma dei moduli di biologia con il terzo lotto, dall'albero universale e LUCA alla crescita delle popolazioni microbiche: sette pianeti, 140 moduli e 156 339 parole, che portano a ventidue i pianeti di biologia con moduli nei loro luoghi.
+
+La 1.116.0 prosegue il programma dei moduli di biologia con il quarto lotto, dalla zona abitabile agli oceani sotto il ghiaccio di Europa: sei pianeti, 120 moduli e 152 595 parole, che portano a ventotto i pianeti di biologia con moduli nei loro luoghi.
