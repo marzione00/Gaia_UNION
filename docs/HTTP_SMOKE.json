@@ -1,5 +1,5 @@
 {
-  "version": "1.114.0",
+  "version": "1.115.0",
   "passed": 350,
   "checks": [
     {
@@ -1811,13 +1811,13 @@
     {
       "path": "content/moduli/index.json",
       "status": 200,
-      "bytes": 1826773,
+      "bytes": 1952172,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/moduli/ricerca.json",
       "status": 200,
-      "bytes": 487187,
+      "bytes": 498165,
       "type": "application/json; charset=utf-8"
     },
     {

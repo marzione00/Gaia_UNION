@@ -164,3 +164,5 @@ La 1.112.0 chiude il programma dei moduli di chimica con il terzo lotto, dalla v
 La 1.113.0 apre il programma dei moduli di biologia e astrobiologia con il primo lotto, da «Che cos'è la vita» alla sintesi prebiotica di Miller-Urey: sette pianeti, 140 moduli e 158 396 parole, che portano a otto i pianeti di biologia con moduli nei loro luoghi.
 
 La 1.114.0 prosegue il programma dei moduli di biologia con il secondo lotto, dall'energia e dagli enzimi alla deriva genetica: sette pianeti, 140 moduli e 155 054 parole, che portano a quindici i pianeti di biologia con moduli nei loro luoghi.
+
+La 1.115.0 prosegue il programma dei moduli di biologia con il terzo lotto, dall'albero universale e LUCA alla crescita delle popolazioni microbiche: sette pianeti, 140 moduli e 156 339 parole, che portano a ventidue i pianeti di biologia con moduli nei loro luoghi.

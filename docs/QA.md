@@ -1,21 +1,23 @@
-# Collaudo GAIA 1.114.0
+# Collaudo GAIA 1.115.0
 
-Eseguito il 16 dicembre 2026 sul ramo `feat/1.114.0-biologia-2`, costruito sopra il ramo della 1.113.0 (pull request #122), con Node.js 22.
+Eseguito il 19 dicembre 2026 sul ramo `feat/1.115.0-biologia-3`, costruito sopra il ramo della 1.114.0 (pull request #123), con Node.js 22.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
 | Test Node | `node --test tests/*.test.mjs` | 887 / 887 |
-| Moduli: tipi e famiglie, soglie dei centocinque pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 14 / 14 |
+| Moduli: tipi e famiglie, soglie dei centododici pianeti con moduli, intestazioni e segnaposti, esercizi, luoghi, rimandi al libro, stile, caratteri di controllo, frasi ripetute fra pianeti, indice e documento | `node --test tests/moduli.test.mjs` | 14 / 14 |
 | Indici aggiornati | `node scripts/ricerca.mjs --check` e `node scripts/moduli.mjs --check` | i file corrispondono al codice |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4360 / 4360 |
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 350 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Moduli in Chromium | biblioteca dei moduli e apertura di moduli di «Deriva genetica» (pianeta 88) e «Ereditarietà e selezione naturale» (pianeta 87) a 1280 × 800 e 390 × 844, di «Mutazioni e soglia d'errore» (pianeta 86) e «Il mondo a RNA» (pianeta 84): nessun segnaposto non risolto, formule rese, nessun errore in console | 4 casi |
+| Moduli in Chromium | biblioteca dei moduli e apertura di moduli di «Crescita delle popolazioni microbiche» (pianeta 95) e «Estremofili» (pianeta 92) a 1280 × 800, di «Fotosintesi e luce di altre stelle» (pianeta 94) e «L'albero universale e LUCA» (pianeta 89) a 390 × 844: nessun segnaposto non risolto, formule rese, nessun errore in console | 4 casi |
 
 Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`; elenco dei moduli in `MODULI.md` e guida editoriale in `GUIDA_MODULI.md`; misure in `ARRIVO.md`, `PRESTAZIONI_MONDI.md` e `VARIETA_MONDI.md`.
 
-La versione prosegue il programma dei moduli di biologia con il secondo lotto, dall'energia e dagli enzimi alla deriva genetica; è descritta nella sezione «Moduli di biologia, secondo lotto» di `GRAPHICS.md`.
+La versione prosegue il programma dei moduli di biologia con il terzo lotto, dall'albero universale e da LUCA alla crescita delle popolazioni microbiche; è descritta nella sezione «Moduli di biologia, terzo lotto» di `GRAPHICS.md`.
+
+Collaudo precedente, 1.114.0 (16 dicembre 2026, ramo `feat/1.114.0-biologia-2`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; secondo lotto dei moduli di biologia.
 
 Collaudo precedente, 1.113.0 (16 dicembre 2026, ramo `feat/1.113.0-biologia-1`): 887 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; primo lotto dei moduli di biologia.
 
