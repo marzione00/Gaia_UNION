@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 166 su 9 unità delle 125 con moduli, per una riserva di 13.283.412 quesiti concreti. I concetti coperti sono 175 dei 175 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 184 su 10 unità delle 125 con moduli, per una riserva di 13.287.383 quesiti concreti. I concetti coperti sono 194 dei 194 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -17,6 +17,7 @@ Finora i modelli sono 166 su 9 unità delle 125 con moduli, per una riserva di 1
 | math-c07 | 16 | 35.784 | 19 | 19 | nessuno |
 | math-c08 | 18 | 241.637 | 19 | 19 | nessuno |
 | math-c09 | 16 | 4247 | 19 | 19 | nessuno |
+| math-c10 | 18 | 3971 | 19 | 19 | nessuno |
 
 ## math-c01
 
@@ -246,3 +247,28 @@ Difficoltà: 4 base, 12 media, 2 alta.
 | `mc09-valori-notevoli` | valori notevoli | base | 80 | 324 | valori notevoli; circonferenza goniometrica |
 
 Difficoltà: 3 base, 8 media, 5 alta.
+
+## math-c10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc10-principio-prodotto` | principio del prodotto | base | 70 | 1067 | principio del prodotto; spazio campionario ed eventi |
+| `mc10-disposizioni` | disposizioni | media | 85 | 27 | disposizioni; principio del prodotto |
+| `mc10-permutazioni` | permutazioni | media | 90 | 22 | permutazioni; disposizioni |
+| `mc10-combinazioni` | combinazioni | media | 90 | 22 | combinazioni; binomio e triangolo di Tartaglia |
+| `mc10-permutazioni-ripetizione` | permutazioni con ripetizione | alta | 105 | 26 | permutazioni con ripetizione; permutazioni |
+| `mc10-probabilita-classica` | probabilità classica | base | 80 | 135 | probabilità classica; spazio campionario ed eventi |
+| `mc10-unione` | unione e complemento | media | 95 | 1452 | unione e complemento; probabilità classica |
+| `mc10-condizionata` | probabilità condizionata | media | 100 | 108 | probabilità condizionata; indipendenza |
+| `mc10-indipendenza` | indipendenza | media | 95 | 62 | indipendenza; probabilità condizionata |
+| `mc10-bayes` | formula di Bayes | alta | 120 | 104 | formula di Bayes; probabilità condizionata |
+| `mc10-binomiale` | distribuzione binomiale | alta | 115 | 21 | distribuzione binomiale; probabilità classica |
+| `mc10-media` | media, mediana e moda | base | 85 | 90 | media, mediana e moda; distribuzioni di frequenza e istogrammi |
+| `mc10-varianza` | varianza e deviazione standard | alta | 115 | 390 | varianza e deviazione standard; media, mediana e moda |
+| `mc10-frequenza` | frequenza relativa e legge dei grandi numeri | media | 90 | 122 | frequenza relativa e legge dei grandi numeri; probabilità classica |
+| `mc10-istogramma` | distribuzioni di frequenza e istogrammi | media | 90 | 24 | distribuzioni di frequenza e istogrammi; conclusioni proporzionate ai dati |
+| `mc10-conclusioni` | conclusioni proporzionate ai dati | alta | 105 | 251 | conclusioni proporzionate ai dati; frequenza relativa e legge dei grandi numeri |
+| `mc10-tartaglia` | binomio e triangolo di Tartaglia | media | 90 | 26 | binomio e triangolo di Tartaglia; combinazioni |
+| `mc10-combinazioni-ripetizione` | combinazioni con ripetizione | alta | 110 | 22 | combinazioni con ripetizione; combinazioni |
+
+Difficoltà: 3 base, 9 media, 6 alta.

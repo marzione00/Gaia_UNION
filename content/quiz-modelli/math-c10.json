@@ -1,0 +1,963 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c10",
+ "planet": 10,
+ "discipline": "Matematica",
+ "title": "Calcolo combinatorio, probabilità e statistica · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc10-principio-prodotto",
+   "topic": "principio del prodotto",
+   "concepts": [
+    "principio del prodotto",
+    "spazio campionario ed eventi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(b-c)",
+    "abs(a*b*c-a-b-c)",
+    "abs(a*b*c-a*b)"
+   ],
+   "answer": "a*b*c",
+   "check": "risposta-a*b*c",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una tuta si compone di \\({{a}}\\) caschi, \\({{b}}\\) guanti e \\({{c}}\\) stivali. Quante combinazioni sono possibili?",
+   "explanation": "Le scelte sono indipendenti, quindi il principio del prodotto dà \\({{a}}\\cdot{{b}}\\cdot{{c}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a+b+c",
+     "why": "Le possibilità sono state sommate invece che moltiplicate."
+    },
+    {
+     "value": "a*b",
+     "why": "Il terzo gruppo di scelte è stato trascurato."
+    },
+    {
+     "value": "a*b*c*3",
+     "why": "Il numero dei gruppi è stato moltiplicato al risultato."
+    },
+    {
+     "value": "(a+b)*c",
+     "why": "I primi due gruppi sono stati sommati invece che moltiplicati."
+    }
+   ]
+  },
+  {
+   "id": "mc10-disposizioni",
+   "topic": "disposizioni",
+   "concepts": [
+    "disposizioni",
+    "principio del prodotto"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 32
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-4)"
+   ],
+   "answer": "n*(n-1)*(n-2)",
+   "check": "risposta-n*(n-1)*(n-2)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "In quanti modi si possono assegnare tre incarichi distinti a \\({{n}}\\) coloni?",
+   "explanation": "Gli incarichi sono distinti e nessuno può ricoprirne due, quindi le disposizioni sono \\({{n}}\\cdot{{n-1}}\\cdot{{n-2}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "n*n*n",
+     "why": "Ogni incarico è stato assegnato liberamente, ammettendo ripetizioni."
+    },
+    {
+     "value": "n*(n-1)*(n-2)/6",
+     "why": "È il numero di gruppi di tre, che trascura la distinzione fra gli incarichi."
+    },
+    {
+     "value": "n*(n-1)",
+     "why": "È stato assegnato un incarico in meno."
+    },
+    {
+     "value": "3*n",
+     "why": "Il numero di incarichi è stato moltiplicato per quello dei coloni."
+    }
+   ]
+  },
+  {
+   "id": "mc10-permutazioni",
+   "topic": "permutazioni",
+   "concepts": [
+    "permutazioni",
+    "disposizioni"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 24
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-2)",
+    "abs(n+1-2*n)"
+   ],
+   "answer": "n+1",
+   "check": "risposta-(n+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante volte sono più numerose le permutazioni di \\({{n+1}}\\) coloni rispetto a quelle di \\({{n}}\\)?",
+   "explanation": "Il fattoriale cresce di un fattore pari al nuovo numero di elementi: \\(({{n+1}})!=({{n+1}})\\cdot{{n}}!\\), quindi il rapporto vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il numero di partenza invece del fattore di crescita."
+    },
+    {
+     "value": "2*n",
+     "why": "Il numero è stato raddoppiato invece di aumentato di uno."
+    },
+    {
+     "value": "n*(n+1)",
+     "why": "Il rapporto è stato moltiplicato per il numero di partenza."
+    },
+    {
+     "value": "2",
+     "why": "Il rapporto è stato preso come un raddoppio, indipendente dal numero di elementi."
+    }
+   ]
+  },
+  {
+   "id": "mc10-combinazioni",
+   "topic": "combinazioni",
+   "concepts": [
+    "combinazioni",
+    "binomio e triangolo di Tartaglia"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 26
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-3)"
+   ],
+   "answer": "n*(n-1)*(n-2)/6",
+   "check": "6*risposta-n*(n-1)*(n-2)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante squadre di tre persone si formano con \\({{n}}\\) coloni?",
+   "explanation": "L'ordine dentro la squadra conta nulla, quindi si dividono le disposizioni per le \\(6\\) permutazioni dei tre: \\(\\dfrac{{{n}}\\cdot{{n-1}}\\cdot{{n-2}}}{6}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "n*(n-1)*(n-2)",
+     "why": "È il numero di disposizioni, che distingue l'ordine dentro la squadra."
+    },
+    {
+     "value": "n*(n-1)/2",
+     "why": "È il numero di coppie invece che di terne."
+    },
+    {
+     "value": "n*(n-1)*(n-2)/3",
+     "why": "La divisione è stata fatta per tre invece che per sei."
+    },
+    {
+     "value": "(n+1)*n*(n-1)/6",
+     "why": "È il conteggio su un colono in più del gruppo."
+    }
+   ]
+  },
+  {
+   "id": "mc10-permutazioni-ripetizione",
+   "topic": "permutazioni con ripetizione",
+   "concepts": [
+    "permutazioni con ripetizione",
+    "permutazioni"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-2)",
+    "abs(n-2)"
+   ],
+   "answer": "n",
+   "check": "risposta-n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante sigle distinte si ottengono con \\({{n}}\\) lettere di cui \\({{n-1}}\\) uguali fra loro?",
+   "explanation": "Le permutazioni sarebbero \\({{n}}!\\), ma le \\({{n-1}}\\) lettere uguali si scambiano senza cambiare la sigla: \\(\\dfrac{{{n}}!}{({{n-1}})!}={{risposta}}\\), cioè le posizioni possibili della lettera diversa.",
+   "distractors": [
+    {
+     "value": "n*(n-1)",
+     "why": "Le lettere uguali sono state contate come distinguibili a coppie."
+    },
+    {
+     "value": "2*n",
+     "why": "Il numero di posizioni è stato raddoppiato."
+    },
+    {
+     "value": "n-1",
+     "why": "È il numero di lettere uguali invece delle posizioni della lettera diversa."
+    },
+    {
+     "value": "n*(n-1)/2",
+     "why": "È il numero di coppie di posizioni invece delle posizioni singole."
+    }
+   ]
+  },
+  {
+   "id": "mc10-probabilita-classica",
+   "topic": "probabilità classica",
+   "concepts": [
+    "probabilità classica",
+    "spazio campionario ed eventi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "from": 1,
+     "to": 30
+    },
+    {
+     "name": "k",
+     "from": 4,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(k)",
+    "max(0,k-f-1)",
+    "1-ceil(abs(100*f/k-round(100*f/k))-0.000001)"
+   ],
+   "answer": "f/k",
+   "check": "risposta*k-f",
+   "format": "\\({{valore|2}}\\)",
+   "prompt": "Un'urna contiene \\({{k}}\\) campioni, di cui \\({{f}}\\) contaminati. Qual è la probabilità di estrarne uno contaminato?",
+   "explanation": "I casi favorevoli sono \\({{f}}\\) sui \\({{k}}\\) possibili, tutti ugualmente probabili: \\(\\dfrac{{{f}}}{{{k}}}={{risposta|2}}\\).",
+   "distractors": [
+    {
+     "value": "(k-f)/k",
+     "why": "È la probabilità del complementare, cioè di un campione integro."
+    },
+    {
+     "value": "f/(k-f)",
+     "why": "Al denominatore sono finiti i soli casi sfavorevoli invece del totale."
+    },
+    {
+     "value": "k/f",
+     "why": "Il rapporto risulta rovesciato."
+    },
+    {
+     "value": "f/(k+f)",
+     "why": "I casi favorevoli sono stati sommati al totale al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "mc10-unione",
+   "topic": "unione e complemento",
+   "concepts": [
+    "unione e complemento",
+    "probabilità classica"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "i",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "k",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,a+b-i-1)",
+    "max(0,k-a-b+i-1)",
+    "abs(a-b)",
+    "1-ceil(abs(100*(a+b-i)/k-round(100*(a+b-i)/k))-0.000001)"
+   ],
+   "answer": "(a+b-i)/k",
+   "check": "risposta*k-(a+b-i)",
+   "format": "\\({{valore|2}}\\)",
+   "prompt": "Su \\({{k}}\\) spedizioni, \\({{a}}\\) hanno trovato acqua, \\({{b}}\\) minerali utili e \\({{i}}\\) entrambe le cose. Qual è la probabilità che una spedizione presa a caso abbia trovato almeno una delle due?",
+   "explanation": "Il principio di inclusione ed esclusione dà \\({{a}}+{{b}}-{{i}}={{a+b-i}}\\) spedizioni, quindi la probabilità vale \\(\\dfrac{{{a+b-i}}}{{{k}}}={{risposta|2}}\\).",
+   "distractors": [
+    {
+     "value": "(a+b)/k",
+     "why": "L'intersezione è stata contata due volte."
+    },
+    {
+     "value": "(a+b+i)/k",
+     "why": "L'intersezione è stata sommata invece che sottratta."
+    },
+    {
+     "value": "i/k",
+     "why": "È la probabilità di trovare entrambe le cose invece di almeno una."
+    },
+    {
+     "value": "(k-a-b+i)/k",
+     "why": "È la probabilità del complementare, cioè di non trovare nulla."
+    }
+   ]
+  },
+  {
+   "id": "mc10-condizionata",
+   "topic": "probabilità condizionata",
+   "concepts": [
+    "probabilità condizionata",
+    "indipendenza"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "i",
+     "from": 2,
+     "to": 24
+    },
+    {
+     "name": "b",
+     "from": 3,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "max(0,b-i-1)",
+    "1-ceil(abs(100*i/b-round(100*i/b))-0.000001)",
+    "abs(i-b)"
+   ],
+   "answer": "i/b",
+   "check": "risposta*b-i",
+   "format": "\\({{valore|2}}\\)",
+   "prompt": "Fra \\({{b}}\\) campioni che contengono carbonio, \\({{i}}\\) contengono anche azoto. Qual è la probabilità che un campione con carbonio contenga azoto?",
+   "explanation": "La probabilità condizionata restringe lo spazio ai \\({{b}}\\) campioni con carbonio: \\(\\dfrac{{{i}}}{{{b}}}={{risposta|2}}\\).",
+   "distractors": [
+    {
+     "value": "b/i",
+     "why": "Il rapporto risulta rovesciato."
+    },
+    {
+     "value": "(b-i)/b",
+     "why": "È la probabilità che il campione con carbonio sia privo di azoto."
+    },
+    {
+     "value": "i/(b-i)",
+     "why": "Al denominatore sono finiti i soli casi sfavorevoli."
+    },
+    {
+     "value": "i/(b+i)",
+     "why": "I casi con azoto sono stati sommati al totale al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "mc10-indipendenza",
+   "topic": "indipendenza",
+   "concepts": [
+    "indipendenza",
+    "probabilità condizionata"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      5,
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "q",
+     "values": [
+      5,
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "1-ceil(abs(p*q/10-round(p*q/10))-0.000001)",
+    "1-ceil(abs((100-p)*(100-q)/10-round((100-p)*(100-q)/10))-0.000001)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Due guasti indipendenti hanno probabilità \\({{p/100|2}}\\) e \\({{q/100|2}}\\). Qual è la probabilità che si presentino entrambi?",
+   "explanation": "L'indipendenza consente di moltiplicare le probabilità: \\({{p/100|2}}\\cdot{{q/100|2}}={{p*q/10000|3}}\\).",
+   "choices": [
+    {
+     "text": "\\({{p*q/10000|3}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{(p+q)/100|3}}\\)",
+     "why": "La somma vale per eventi che si escludono a vicenda, mentre qui si chiede la presenza di entrambi."
+    },
+    {
+     "text": "\\({{p/100|3}}\\)",
+     "why": "Quella è la probabilità del solo primo guasto."
+    },
+    {
+     "text": "\\({{(p+q-p*q/100)/100|3}}\\)",
+     "why": "Quella è la probabilità che si presenti almeno uno dei due guasti."
+    },
+    {
+     "text": "\\({{(100-p)*(100-q)/10000|3}}\\)",
+     "why": "Quella è la probabilità che nessuno dei due guasti si presenti."
+    }
+   ]
+  },
+  {
+   "id": "mc10-bayes",
+   "topic": "formula di Bayes",
+   "concepts": [
+    "formula di Bayes",
+    "probabilità condizionata"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "m",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "s",
+     "values": [
+      80,
+      90,
+      95
+     ]
+    },
+    {
+     "name": "k",
+     "values": [
+      100,
+      200,
+      500,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(s)",
+    "max(0,100-m-1)"
+   ],
+   "answer": "m*s/(m*s+(100-m)*(100-s))",
+   "check": "risposta*(m*s+(100-m)*(100-s))-m*s",
+   "format": "\\({{valore|3}}\\)",
+   "prompt": "Su \\({{k}}\\) campioni analizzati il \\({{m}}\\%\\) è contaminato. Un test corretto nel \\({{s}}\\%\\) dei casi, su entrambi i fronti, dà esito positivo su un campione. Qual è la probabilità che quel campione sia davvero contaminato?",
+   "explanation": "La formula di Bayes pesa i positivi veri sui positivi totali: \\(\\dfrac{{{m}}\\cdot{{s}}}{{{m}}\\cdot{{s}}+{{100-m}}\\cdot{{100-s}}}={{risposta|3}}\\), quindi i falsi positivi dominano quando la contaminazione è rara.",
+   "distractors": [
+    {
+     "value": "s/100",
+     "why": "È l'affidabilità del test invece della probabilità cercata."
+    },
+    {
+     "value": "m/100",
+     "why": "È la frequenza di base invece della probabilità aggiornata."
+    },
+    {
+     "value": "m*s/10000",
+     "why": "Il prodotto è rimasto senza la divisione per i positivi totali."
+    },
+    {
+     "value": "(100-m)*(100-s)/(m*s+(100-m)*(100-s))",
+     "why": "È la probabilità che il positivo sia un falso allarme."
+    }
+   ]
+  },
+  {
+   "id": "mc10-binomiale",
+   "topic": "distribuzione binomiale",
+   "concepts": [
+    "distribuzione binomiale",
+    "probabilità classica"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 10
+    },
+    {
+     "name": "p",
+     "values": [
+      10,
+      20,
+      25,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(p)"
+   ],
+   "answer": "n*(p/100)*pow(1-p/100,n-1)",
+   "check": "risposta-n*(p/100)*pow(1-p/100,n-1)",
+   "format": "\\({{valore|3}}\\)",
+   "prompt": "Su \\({{n}}\\) prove indipendenti con probabilità di successo \\({{p/100|2}}\\), qual è la probabilità di un solo successo?",
+   "explanation": "La formula binomiale con un successo dà \\({{n}}\\cdot{{p/100|2}}\\cdot({{1-p/100|2}})^{{{n-1}}}={{risposta|3}}\\): il fattore \\({{n}}\\) conta le posizioni possibili del successo.",
+   "distractors": [
+    {
+     "value": "(p/100)*pow(1-p/100,n-1)",
+     "why": "Il fattore che conta le posizioni del successo è stato trascurato."
+    },
+    {
+     "value": "pow(p/100,n)",
+     "why": "È la probabilità di avere successo in tutte le prove."
+    },
+    {
+     "value": "n*(p/100)",
+     "why": "Le prove senza successo sono state trascurate."
+    },
+    {
+     "value": "pow(1-p/100,n)",
+     "why": "È la probabilità di nessun successo."
+    }
+   ]
+  },
+  {
+   "id": "mc10-media",
+   "topic": "media, mediana e moda",
+   "concepts": [
+    "media, mediana e moda",
+    "distribuzioni di frequenza e istogrammi"
+   ],
+   "difficulty": "base",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "e",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(d-e)",
+    "1-ceil(abs((a+(a+d)+(a+e))/3-round((a+(a+d)+(a+e))/3))-0.000001)",
+    "abs(d+e)",
+    "abs((a+(a+d)+(a+e))/3-a)"
+   ],
+   "answer": "(a+(a+d)+(a+e))/3",
+   "check": "3*risposta-(3*a+d+e)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Tre misure valgono \\({{a}}\\), \\({{a+d}}\\) e \\({{a+e}}\\). Qual è la loro media aritmetica?",
+   "explanation": "La media somma i valori e divide per il loro numero: \\(\\dfrac{{{a}}+{{a+d}}+{{a+e}}}{3}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a+d+e",
+     "why": "La divisione per il numero di misure è stata omessa."
+    },
+    {
+     "value": "a",
+     "why": "È la prima misura invece della media."
+    },
+    {
+     "value": "a+(d+e)/2",
+     "why": "È la media delle sole due misure estreme."
+    },
+    {
+     "value": "(a+d+e)/3",
+     "why": "Le tre misure sono state confuse con i loro scarti."
+    }
+   ]
+  },
+  {
+   "id": "mc10-varianza",
+   "topic": "varianza e deviazione standard",
+   "concepts": [
+    "varianza e deviazione standard",
+    "media, mediana e moda"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(d)",
+    "abs(d*d-d)",
+    "abs(2*d*d/3-d)",
+    "1-ceil(abs(3*2*d*d/3-round(3*2*d*d/3))-0.000001)"
+   ],
+   "answer": "2*d*d/3",
+   "check": "3*risposta-2*d*d",
+   "format": "\\({{valore|2}}\\)",
+   "prompt": "Tre misure valgono \\({{a-d}}\\), \\({{a}}\\) e \\({{a+d}}\\). Quanto vale la varianza della popolazione?",
+   "explanation": "La media è \\({{a}}\\) e gli scarti valgono \\(-{{d}}\\), \\(0\\) e \\({{d}}\\): la varianza è \\(\\dfrac{{{d*d}}+0+{{d*d}}}{3}={{risposta|2}}\\).",
+   "distractors": [
+    {
+     "value": "d*d",
+     "why": "Gli scarti sono stati elevati al quadrato senza mediarli."
+    },
+    {
+     "value": "d",
+     "why": "È lo scarto massimo invece della varianza."
+    },
+    {
+     "value": "2*d*d",
+     "why": "La divisione per il numero di misure è stata omessa."
+    },
+    {
+     "value": "d*d/3",
+     "why": "Uno dei due scarti diversi da zero è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mc10-frequenza",
+   "topic": "frequenza relativa e legge dei grandi numeri",
+   "concepts": [
+    "frequenza relativa e legge dei grandi numeri",
+    "probabilità classica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      100,
+      200,
+      250,
+      500
+     ]
+    },
+    {
+     "name": "f",
+     "from": 2,
+     "to": 19
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(f)",
+    "max(0,k-f-1)",
+    "1-ceil(abs(1000*f/k-round(1000*f/k))-0.000001)"
+   ],
+   "answer": "f/k",
+   "check": "risposta*k-f",
+   "format": "\\({{valore|3}}\\)",
+   "prompt": "Su \\({{k}}\\) prove un esito si presenta \\({{f}}\\) volte. Qual è la sua frequenza relativa?",
+   "explanation": "La frequenza relativa è il rapporto fra le volte osservate e le prove: \\(\\dfrac{{{f}}}{{{k}}}={{risposta|3}}\\), e con molte prove si avvicina alla probabilità.",
+   "distractors": [
+    {
+     "value": "k/f",
+     "why": "Il rapporto risulta rovesciato."
+    },
+    {
+     "value": "f",
+     "why": "È la frequenza assoluta invece di quella relativa."
+    },
+    {
+     "value": "(k-f)/k",
+     "why": "È la frequenza relativa dell'esito opposto."
+    },
+    {
+     "value": "f/(k-f)",
+     "why": "Al denominatore sono finite le sole prove con esito diverso."
+    }
+   ]
+  },
+  {
+   "id": "mc10-istogramma",
+   "topic": "distribuzioni di frequenza e istogrammi",
+   "concepts": [
+    "distribuzioni di frequenza e istogrammi",
+    "conclusioni proporzionate ai dati"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      20,
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "c",
+     "from": 4,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(c)",
+    "1-ceil(abs(k-round(k))-0.000001)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un istogramma riporta \\({{k}}\\) misure in \\({{c}}\\) classi di uguale ampiezza. Che cosa indica l'altezza di una barra?",
+   "explanation": "In un istogramma a classi di uguale ampiezza l'altezza riporta quante misure cadono nella classe, quindi la somma delle altezze restituisce le \\({{k}}\\) misure.",
+   "choices": [
+    {
+     "text": "quante misure cadono in quella classe",
+     "correct": true
+    },
+    {
+     "text": "il valore medio delle misure della classe",
+     "why": "La media di classe è un altro indicatore, che un istogramma di frequenze non rappresenta con l'altezza."
+    },
+    {
+     "text": "il numero di classi coperte da quella misura",
+     "why": "Ogni misura cade in una sola classe, quindi l'altezza conta le misure."
+    },
+    {
+     "text": "la probabilità esatta della classe",
+     "why": "La frequenza osservata approssima la probabilità, senza coincidere con essa."
+    },
+    {
+     "text": "l'ampiezza della classe",
+     "why": "Le classi hanno qui tutte la stessa ampiezza, mentre le altezze differiscono."
+    }
+   ]
+  },
+  {
+   "id": "mc10-conclusioni",
+   "topic": "conclusioni proporzionate ai dati",
+   "concepts": [
+    "conclusioni proporzionate ai dati",
+    "frequenza relativa e legge dei grandi numeri"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "from": 8,
+     "to": 30
+    },
+    {
+     "name": "f",
+     "from": 5,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "max(0,k-f-1)",
+    "max(0,30-k-1)",
+    "abs(k-f)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Su sole \\({{k}}\\) osservazioni un esito compare \\({{f}}\\) volte. Quale conclusione è proporzionata ai dati?",
+   "explanation": "Con poche osservazioni la frequenza osservata resta soggetta a oscillazioni ampie, quindi si può indicare una stima provvisoria e riservarsi di raccogliere altri dati.",
+   "choices": [
+    {
+     "text": "una stima provvisoria, da confermare con altre osservazioni",
+     "correct": true
+    },
+    {
+     "text": "la probabilità vale esattamente \\({{f}}\\) su \\({{k}}\\)",
+     "why": "La frequenza osservata stima la probabilità, e con \\({{k}}\\) osservazioni l'incertezza resta ampia."
+    },
+    {
+     "text": "l'esito è certo nelle prossime prove",
+     "why": "Nessuna frequenza osservata rende certo un esito futuro."
+    },
+    {
+     "text": "i dati sono privi di informazione",
+     "why": "Poche osservazioni portano comunque un'indicazione, con un margine di incertezza da dichiarare."
+    },
+    {
+     "text": "l'esito opposto è impossibile",
+     "why": "L'esito opposto si è presentato \\({{k-f}}\\) volte su \\({{k}}\\)."
+    }
+   ]
+  },
+  {
+   "id": "mc10-tartaglia",
+   "topic": "binomio e triangolo di Tartaglia",
+   "concepts": [
+    "binomio e triangolo di Tartaglia",
+    "combinazioni"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 32
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-3)"
+   ],
+   "answer": "n*(n-1)/2",
+   "check": "2*risposta-n*(n-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Nello sviluppo di \\((a+b)^{{{n}}}\\), quanto vale il coefficiente del termine \\(a^{{{n-2}}}b^2\\)?",
+   "explanation": "Il coefficiente è il numero di modi di scegliere due fattori su \\({{n}}\\): \\(\\dfrac{{{n}}\\cdot{{n-1}}}{2}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il coefficiente del termine con un solo \\(b\\)."
+    },
+    {
+     "value": "n*(n-1)",
+     "why": "L'ordine dei due fattori scelti è stato contato due volte."
+    },
+    {
+     "value": "2*n",
+     "why": "Il numero di fattori è stato raddoppiato invece di contare le coppie."
+    },
+    {
+     "value": "n*(n-1)*(n-2)/6",
+     "why": "È il coefficiente del termine con tre fattori \\(b\\)."
+    }
+   ]
+  },
+  {
+   "id": "mc10-combinazioni-ripetizione",
+   "topic": "combinazioni con ripetizione",
+   "concepts": [
+    "combinazioni con ripetizione",
+    "combinazioni"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 26
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-2)"
+   ],
+   "answer": "n*(n+1)/2",
+   "check": "2*risposta-n*(n+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "In quanti modi si scelgono due razioni, con ripetizione ammessa, fra \\({{n}}\\) tipi disponibili?",
+   "explanation": "Le scelte con ripetizione di due elementi fra \\({{n}}\\) tipi sono \\(\\dfrac{{{n}}\\cdot{{n+1}}}{2}={{risposta}}\\), cioè le coppie distinte più i \\({{n}}\\) casi con due razioni uguali.",
+   "distractors": [
+    {
+     "value": "n*(n-1)/2",
+     "why": "Sono state contate le sole coppie di tipi diversi."
+    },
+    {
+     "value": "n*n",
+     "why": "L'ordine della scelta è stato contato, mentre le due razioni sono intercambiabili."
+    },
+    {
+     "value": "n*(n+1)",
+     "why": "L'ordine è stato contato due volte."
+    },
+    {
+     "value": "2*n",
+     "why": "Il numero di tipi è stato raddoppiato."
+    }
+   ]
+  }
+ ]
+}
