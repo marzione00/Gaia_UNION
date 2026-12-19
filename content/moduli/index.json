@@ -14848,6 +14848,727 @@
     }
    ]
   },
+  "biology-22": {
+   "indice": 96,
+   "titolo": "La zona abitabile",
+   "area": "Pianeti abitabili",
+   "pianeta": "B-22",
+   "colonia": "Statio Vaorari",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Un pianeta caldo e quasi senz'aria dentro il bordo interno della zona abitabile della propria stella, dove la colonia misura flussi, albedo e temperature di equilibrio per collocare i limiti della zona attorno a una stella bianca di classe A",
+    "filo": [
+     "B-22 ha raggio 5282 chilometri e massa 0,57 volte quella terrestre, da cui una gravità di 8,13 metri al secondo quadrato, pari a 0,829 volte quella terrestre. Orbita a 2,340 unità astronomiche da A5V, una stella bianca di classe A con temperatura efficace di 8100 kelvin e luminosità 12,30 volte quella solare. L'anno dura 953,6 giorni terrestri e il giorno 44,7 ore.",
+     "Il flusso che arriva al pianeta vale 3057 watt per metro quadrato, cioè 225 per cento di quello terrestre. L'albedo del 24,0 per cento lascia assorbire gran parte di quella radiazione, e la temperatura di equilibrio risulta di 318,2 kelvin. L'atmosfera vale 0,009 bar, con il 34,0 per cento di anidride carbonica, e aggiunge all'equilibrio meno di tre gradi, portando la media superficiale a 47,9 gradi.",
+     "La sottigliezza dell'atmosfera determina la condizione che questo capitolo illustra. Su B-22 l'effetto serra è quasi assente, quindi la temperatura superficiale coincide quasi con quella di equilibrio, e il pianeta offre un caso di studio raro: un corpo roccioso in cui il bilancio radiativo si legge senza la complicazione di un'atmosfera densa. L'acqua liquida esiste soltanto nei contenitori della colonia, perché a 0,009 bar l'acqua esposta evapora in pochi minuti.",
+     "Statio Vaorari sorge su un altopiano basaltico vicino all'equatore, in un sito scelto per l'orizzonte libero verso sud, dove l'osservatorio segue A5V e le stelle del settore. Il programma che vi lavora ha tre compiti: misurare il flusso e l'albedo del pianeta con precisione sufficiente a verificare la temperatura di equilibrio calcolata, collocare i limiti interno ed esterno della zona abitabile di A5V e confrontarli con l'orbita del pianeta, e seguire il flusso delle stelle vicine per stabilire dove le loro zone abitabili si trovino.",
+     "Il pianeta si trova dentro il bordo interno di quella zona, più vicino alla stella del limite di Venere recente, quindi nessuna atmosfera gli consentirebbe oceani stabili alla superficie. Hildegard Thalberg ha aperto il quaderno della zona, il registro in cui si annotano flussi e limiti, con una nota che il programma ripete: un pianeta dentro il bordo interno è il luogo migliore per misurare dove quel bordo passi, perché lo si vede dalla parte sbagliata."
+    ]
+   },
+   "parole": 24412,
+   "autovalutazione": 4350,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-22/01-flusso-e-equilibrio.md",
+     "titolo": "Il flusso di una stella e la temperatura di equilibrio",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 60,
+     "parole": 1693,
+     "autovalutazione": 148,
+     "esercizi": 3,
+     "sezioni": [
+      "flusso",
+      "inverso",
+      "bilancio",
+      "conto",
+      "misura",
+      "albedo",
+      "giorno",
+      "acqua",
+      "perche",
+      "fonti-dati",
+      "superfici",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Statio Vaorari"
+     },
+     "concetti": [
+      "luminosità",
+      "flusso stellare",
+      "legge dell'inverso del quadrato",
+      "albedo",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "bilancio radiativo"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-22/02-effetto-serra.md",
+     "titolo": "L'effetto serra e il modello a uno strato",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1783,
+     "autovalutazione": 191,
+     "esercizi": 3,
+     "sezioni": [
+      "modello",
+      "emissivita",
+      "pressione",
+      "diretta",
+      "nondescrive",
+      "base",
+      "irrilevante",
+      "piustrati",
+      "percorso",
+      "atmosfera",
+      "scaldare",
+      "sondaggio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "effetto serra",
+      "emissività",
+      "modello a uno strato",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "bilancio radiativo",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-22/03-limiti-della-zona.md",
+     "titolo": "I limiti della zona abitabile",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 60,
+     "parole": 1967,
+     "autovalutazione": 232,
+     "esercizi": 3,
+     "sezioni": [
+      "quattro",
+      "zona",
+      "larghezza",
+      "tempo",
+      "limiti",
+      "efficace",
+      "cambierebbe",
+      "sposta",
+      "tipi",
+      "altrove",
+      "vicine",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "zona abitabile",
+      "limite interno",
+      "limite esterno",
+      "serra umida",
+      "serra massima",
+      "flusso efficace",
+      "tipo spettrale",
+      "tempo di permanenza in sequenza principale",
+      "acqua liquida"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-22/04-esperimento-lastra.md",
+     "titolo": "La temperatura di equilibrio di una lastra",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1091,
+     "autovalutazione": 197,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "insegna",
+      "varianti",
+      "pianeta",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Domus vitreae Seto"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "bilancio radiativo",
+      "emissività"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-22/05-dati-radiometrici.md",
+     "titolo": "Un anno locale di misure radiometriche",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1199,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "serie",
+      "albedo",
+      "calcolo",
+      "decide",
+      "interruzioni",
+      "giornaliero",
+      "tempeste",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Statio tempestatum Raten"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "temperatura di equilibrio",
+      "bilancio radiativo",
+      "legge dell'inverso del quadrato"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-22/06-analogia-stufa.md",
+     "titolo": "L'analogia della stanza e della stufa",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1068,
+     "autovalutazione": 201,
+     "esercizi": 3,
+     "sezioni": [
+      "comune",
+      "numerico",
+      "serra",
+      "rompe",
+      "numeri",
+      "albedo-analogia",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Crystalli Nornor"
+     },
+     "concetti": [
+      "bilancio radiativo",
+      "temperatura di equilibrio",
+      "effetto serra",
+      "emissività",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-22/07-errore-zona-abitabile.md",
+     "titolo": "Errori frequenti sulla zona abitabile",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1137,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "dice",
+      "conti",
+      "serra",
+      "tempo",
+      "unita",
+      "direzione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Excubitorium Marse"
+     },
+     "concetti": [
+      "zona abitabile",
+      "limite interno",
+      "limite esterno",
+      "acqua liquida",
+      "temperatura di equilibrio",
+      "effetto serra",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-22/08-dialogo-bordo-interno.md",
+     "titolo": "Dialogo sul bordo interno",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1108,
+     "autovalutazione": 203,
+     "esercizi": 3,
+     "sezioni": [
+      "questione",
+      "incertezza",
+      "pressione",
+      "conclusione",
+      "misurare",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Observatorium Raca"
+     },
+     "concetti": [
+      "limite interno",
+      "serra umida",
+      "flusso efficace",
+      "zona abitabile",
+      "albedo",
+      "acqua liquida"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-22/09-dimostrazione-equilibrio.md",
+     "titolo": "Dalla legge di Stefan e Boltzmann alla temperatura di equilibrio",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1032,
+     "autovalutazione": 199,
+     "esercizi": 3,
+     "sezioni": [
+      "partenza",
+      "equilibrio",
+      "strato",
+      "limiti",
+      "verifica",
+      "lastre",
+      "uniforme",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 5,
+      "name": "Arcus Rinter"
+     },
+     "concetti": [
+      "legge di Stefan e Boltzmann",
+      "temperatura di equilibrio",
+      "bilancio radiativo",
+      "albedo",
+      "modello a uno strato",
+      "emissività"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-22/10-caso-venere.md",
+     "titolo": "Il caso di Venere e la serra fuggitiva",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1237,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "fuggitiva",
+      "confronto",
+      "insegna",
+      "soglia",
+      "somiglianze",
+      "tre",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Crater Corler"
+     },
+     "concetti": [
+      "limite interno",
+      "serra umida",
+      "effetto serra",
+      "albedo",
+      "temperatura di equilibrio",
+      "acqua liquida"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-22/11-strumento-radiometro.md",
+     "titolo": "Il radiometro a cavità e l'albedometro",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1036,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "cavita",
+      "albedometro",
+      "falsa",
+      "taratura",
+      "correzioni",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Excubitorium Nepa"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "bilancio radiativo",
+      "legge di Stefan e Boltzmann"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-22/12-stima-schermatura.md",
+     "titolo": "Quanta schermatura serve alle serre",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 40,
+     "parole": 1013,
+     "autovalutazione": 200,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "termico",
+      "ipotesi",
+      "terra",
+      "bilancio",
+      "decide",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Lapis Quafen"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "bilancio radiativo",
+      "temperatura di equilibrio"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-22/13-scoperta-argille.md",
+     "titolo": "La scoperta delle argille nel cratere",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1152,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "criterio",
+      "interpretazione",
+      "isotopi",
+      "revisione",
+      "datazione",
+      "metodo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 23,
+      "name": "Vena Fenda"
+     },
+     "concetti": [
+      "acqua liquida",
+      "serra umida",
+      "limite interno",
+      "zona abitabile",
+      "albedo"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-22/14-ponte-bilanci-radiativi.md",
+     "titolo": "Dal bilancio di un pianeta a quello di un corpo qualunque",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1157,
+     "autovalutazione": 210,
+     "esercizi": 3,
+     "sezioni": [
+      "oggetti",
+      "radiatori",
+      "vernice",
+      "astrobiologia",
+      "colonia",
+      "edificio",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Monolithus Rinsil"
+     },
+     "concetti": [
+      "bilancio radiativo",
+      "temperatura di equilibrio",
+      "albedo",
+      "emissività",
+      "legge di Stefan e Boltzmann"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-22/15-cronaca-prime-misure.md",
+     "titolo": "Cronaca delle prime misure radiometriche",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 997,
+     "autovalutazione": 217,
+     "esercizi": 3,
+     "sezioni": [
+      "arrivo",
+      "albedo",
+      "equilibrio",
+      "resta",
+      "seconda",
+      "eredita",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 0,
+      "name": "Castrum primae expeditionis"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "temperatura di equilibrio",
+      "bilancio radiativo",
+      "legge di Stefan e Boltzmann"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-22/16-glossario-zona.md",
+     "titolo": "Glossario della zona abitabile",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 35,
+     "parole": 1146,
+     "autovalutazione": 196,
+     "esercizi": 3,
+     "sezioni": [
+      "radiazione",
+      "temperature",
+      "limiti",
+      "stellari",
+      "locali",
+      "unita",
+      "strumenti",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Terebra Alsa"
+     },
+     "concetti": [
+      "luminosità",
+      "flusso stellare",
+      "legge dell'inverso del quadrato",
+      "albedo",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "effetto serra",
+      "emissività",
+      "modello a uno strato",
+      "zona abitabile",
+      "limite interno",
+      "limite esterno",
+      "serra umida",
+      "serra massima",
+      "flusso efficace",
+      "tipo spettrale",
+      "tempo di permanenza in sequenza principale",
+      "zona abitabile galattica"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-22/17-relazione-sesta-stagione.md",
+     "titolo": "Relazione sulla sesta stagione radiometrica",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 45,
+     "parole": 1186,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "misure",
+      "limiti",
+      "luminosita",
+      "proposte",
+      "precedenti",
+      "serre",
+      "catalogo",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Bolis Loora"
+     },
+     "concetti": [
+      "flusso stellare",
+      "albedo",
+      "temperatura di equilibrio",
+      "effetto serra",
+      "emissività",
+      "limite interno",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-22/18-limiti-del-concetto.md",
+     "titolo": "I limiti del concetto di zona abitabile",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 45,
+     "parole": 1089,
+     "autovalutazione": 182,
+     "esercizi": 3,
+     "sezioni": [
+      "presuppone",
+      "fuori",
+      "alternativi",
+      "servirebbe",
+      "lune",
+      "perforazione",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 20,
+      "name": "Spelunca Quanor"
+     },
+     "concetti": [
+      "zona abitabile",
+      "limite interno",
+      "limite esterno",
+      "acqua liquida",
+      "albedo",
+      "effetto serra",
+      "tipo spettrale"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-22/19-sintesi-abitabilita.md",
+     "titolo": "Sintesi: che cosa rende un pianeta abitabile",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 40,
+     "parole": 1259,
+     "autovalutazione": 190,
+     "esercizi": 3,
+     "sezioni": [
+      "livelli",
+      "condizioni",
+      "insegnato",
+      "altrove",
+      "aperte",
+      "bilancio",
+      "settore",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 4,
+      "name": "Saxum Norton"
+     },
+     "concetti": [
+      "zona abitabile",
+      "flusso stellare",
+      "temperatura di equilibrio",
+      "effetto serra",
+      "albedo",
+      "limite interno",
+      "limite esterno",
+      "acqua liquida",
+      "tempo di permanenza in sequenza principale"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-22/20-problemi-zona.md",
+     "titolo": "Problemi sulla zona abitabile",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1062,
+     "autovalutazione": 558,
+     "esercizi": 14,
+     "sezioni": [
+      "dati",
+      "efficaci",
+      "metodo",
+      "confronto",
+      "esercizi"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Naufragium Ismar"
+     },
+     "concetti": [
+      "flusso stellare",
+      "legge dell'inverso del quadrato",
+      "albedo",
+      "temperatura di equilibrio",
+      "legge di Stefan e Boltzmann",
+      "effetto serra",
+      "emissività",
+      "modello a uno strato",
+      "zona abitabile",
+      "flusso efficace"
+     ]
+    }
+   ]
+  },
   "biology-26": {
    "indice": 100,
    "titolo": "Marte: acqua e abitabilità passata",

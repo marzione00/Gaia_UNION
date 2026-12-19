@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 112 pianeti hanno i loro moduli: 2105 moduli di 24 tipi, 2.506.506 parole, di cui 365.654 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 113 pianeti hanno i loro moduli: 2125 moduli di 24 tipi, 2.530.918 parole, di cui 370.004 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -27,6 +27,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.037 | 17% | 71 | 905 |
 | 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.396 | 18% | 71 | 910 |
 | 96. Crescita delle popolazioni microbiche | 20 | 18 | 6 | 23.130 | 18% | 71 | 940 |
+| 97. La zona abitabile | 20 | 18 | 6 | 24.412 | 18% | 71 | 935 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -727,6 +728,35 @@ Concetti: scissione binaria; tempo di raddoppio; tasso specifico di crescita; cr
 | 18 | I limiti dei modelli di crescita | Modello e limiti | Approfondisci | 45 | 1312 | 179 | Spelunca Osler |
 | 19 | Sintesi: crescere come criterio | Sintesi | Approfondisci | 40 | 1137 | 179 | Saxum Sasa |
 | 20 | Problemi sulla crescita delle popolazioni | Banca di problemi | Applica | 60 | 989 | 616 | Naufragium Riar |
+
+## 97. La zona abitabile
+
+*Un pianeta caldo e quasi senz'aria dentro il bordo interno della zona abitabile della propria stella, dove la colonia misura flussi, albedo e temperature di equilibrio per collocare i limiti della zona attorno a una stella bianca di classe A* Pianeta B-22, area «Pianeti abitabili». Voci: Hildegard Thalberg, astronoma planetaria, che calcola i limiti della zona abitabile e diffida di ogni confine dichiarato senza la sua incertezza; Cosimo Baldracchi, climatologo, che misura albedo ed emissività e ricostruisce il bilancio radiativo del pianeta; Nkechi Obiora, ingegnere delle serre, che tiene le colture sotto un flusso doppio di quello terrestre; Perpetua Vannacci, insegnante, che fa misurare la temperatura di equilibrio di una lastra prima di scrivere la legge di Stefan e Boltzmann.
+
+Concetti: luminosità; flusso stellare; legge dell'inverso del quadrato; albedo; temperatura di equilibrio; legge di Stefan e Boltzmann; effetto serra; emissività; modello a uno strato; zona abitabile; limite interno; limite esterno; serra umida; serra massima; flusso efficace; tipo spettrale; tempo di permanenza in sequenza principale; zona abitabile galattica; acqua liquida; bilancio radiativo.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Il flusso di una stella e la temperatura di equilibrio | Capitolo di campo | Base | 60 | 1693 | 148 | Statio Vaorari |
+| 02 | L'effetto serra e il modello a uno strato | Capitolo di campo | Applica | 60 | 1783 | 191 | base delle stazioni |
+| 03 | I limiti della zona abitabile | Capitolo di campo | Approfondisci | 60 | 1967 | 232 | base delle stazioni |
+| 04 | La temperatura di equilibrio di una lastra | Esperimento sul campo | Base | 50 | 1091 | 197 | Domus vitreae Seto |
+| 05 | Un anno locale di misure radiometriche | Lettura di dati | Applica | 45 | 1199 | 202 | Statio tempestatum Raten |
+| 06 | L'analogia della stanza e della stufa | Analogia guidata | Base | 40 | 1068 | 201 | Crystalli Nornor |
+| 07 | Errori frequenti sulla zona abitabile | Errore del colono | Base | 40 | 1137 | 216 | Excubitorium Marse |
+| 08 | Dialogo sul bordo interno | Dialogo | Approfondisci | 45 | 1108 | 203 | Observatorium Raca |
+| 09 | Dalla legge di Stefan e Boltzmann alla temperatura di equilibrio | Dimostrazione | Approfondisci | 50 | 1032 | 199 | Arcus Rinter |
+| 10 | Il caso di Venere e la serra fuggitiva | Caso della colonia | Base | 45 | 1237 | 216 | Crater Corler |
+| 11 | Il radiometro a cavità e l'albedometro | Biografia di uno strumento | Applica | 45 | 1036 | 184 | Excubitorium Nepa |
+| 12 | Quanta schermatura serve alle serre | Stima di Fermi | Applica | 40 | 1013 | 200 | Lapis Quafen |
+| 13 | La scoperta delle argille nel cratere | Storia di una scoperta | Approfondisci | 45 | 1152 | 204 | Vena Fenda |
+| 14 | Dal bilancio di un pianeta a quello di un corpo qualunque | Ponte fra discipline | Approfondisci | 45 | 1157 | 210 | Monolithus Rinsil |
+| 15 | Cronaca delle prime misure radiometriche | Cronaca della colonia | Base | 40 | 997 | 217 | Castrum primae expeditionis |
+| 16 | Glossario della zona abitabile | Glossario ragionato | Base | 35 | 1146 | 196 | Terebra Alsa |
+| 17 | Relazione sulla sesta stagione radiometrica | Relazione di campo | Applica | 45 | 1186 | 204 | Bolis Loora |
+| 18 | I limiti del concetto di zona abitabile | Modello e limiti | Approfondisci | 45 | 1089 | 182 | Spelunca Quanor |
+| 19 | Sintesi: che cosa rende un pianeta abitabile | Sintesi | Approfondisci | 40 | 1259 | 190 | Saxum Norton |
+| 20 | Problemi sulla zona abitabile | Banca di problemi | Applica | 60 | 1062 | 558 | Naufragium Ismar |
 
 ## 101. Marte: acqua e abitabilità passata
 
