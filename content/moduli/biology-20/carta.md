@@ -1,0 +1,15 @@
+---
+angolo: Un pianeta caldo e luminosissimo sotto una stella bianca, coperto da nubi che ne riflettono due terzi della luce, dove le serre della colonia ricevono sette volte il flusso terrestre con uno spettro spostato verso il blu e il programma studia come la fotosintesi risponda a una luce diversa da quella per cui si è evoluta
+voci: Ragnhild Lindblad, fisiologa vegetale, che misura curve di risposta alla luce e diffida di ogni estrapolazione oltre i punti misurati; Ottilia Sollazzo, ingegnere delle serre, che progetta schermi e filtri per adattare lo spettro; Eustachio Ferranti, spettroscopista, che misura la luce che arriva al suolo lunghezza d'onda per lunghezza d'onda; Vittoria Ottaviani, insegnante, che fa galleggiare dischetti di foglia prima di nominare un solo pigmento
+concetti: fotosintesi; fase luminosa; fase oscura; fotone; energia del fotone; rendimento quantico; pigmento; clorofilla; carotenoide; spettro di assorbimento; curva di risposta alla luce; punto di compensazione; saturazione luminosa; fotoinibizione; legge di Wien; spettro stellare; bordo rosso; biosegnatura spettrale; radiazione fotosinteticamente attiva; indice di vegetazione
+c-gr: g/9.81
+c-albp: 100*albedo
+c-co2p: 100*co2
+---
+{{pianeta}} ha raggio {{R|0}} chilometri e massa {{MRel|2}} volte quella terrestre, da cui una gravità di {{g|2}} metri al secondo quadrato, pari a {{gr|3}} volte quella terrestre. Orbita a {{a|4}} unità astronomiche da {{stella}}, una stella bianca di classe F con temperatura di {{teff|0}} kelvin e luminosità {{Lstar|2}} volte quella solare, e riceve {{flux|2}} volte il flusso che arriva sulla Terra. L'anno dura {{year|1}} giorni terrestri e il giorno {{dayH|1}} ore.
+
+L'atmosfera vale {{pBar|3}} bar e la copertura nuvolosa è quasi continua, con un'albedo di {{albp|1}} per cento che riflette due terzi della luce in arrivo. Senza quelle nubi la superficie sarebbe inabitabile; con esse la temperatura media si ferma a {{Tc|1}} gradi, con il {{co2p|1}} per cento di anidride carbonica e un effetto serra di diciotto gradi.
+
+La luce che raggiunge il suolo è comunque abbondante e diversa da quella terrestre. Una stella di seimilacinquecento kelvin emette il proprio massimo attorno ai quattrocentoquaranta nanometri, nel blu, mentre il Sole lo emette a cinquecento, e lo spettro di {{stella}} contiene più ultravioletto e più blu a parità di energia totale.
+
+{{colonia}} occupa un complesso di serre pressurizzate sul versante ombreggiato del rilievo centrale, dove la copertura nuvolosa e l'orientamento riducono il carico luminoso. Il programma che vi lavora misura come le colture rispondano a uno spettro ricco di blu e a un'irradianza che in giornata limpida eccede di sette volte quella terrestre, e calcola che cosa la fotosintesi renda sotto stelle diverse. Ragnhild Lindblad ha scritto in apertura del quaderno della luce, il registro in cui si annotano le curve di risposta, che le piante portate dalla colonia sono adattate a una stella che qui non c'è, e che tutto il lavoro consiste nel misurare quanto questo conti.

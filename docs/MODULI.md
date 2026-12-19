@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 110 pianeti hanno i loro moduli: 2065 moduli di 24 tipi, 2.460.980 parole, di cui 357.541 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 111 pianeti hanno i loro moduli: 2085 moduli di 24 tipi, 2.483.376 parole, di cui 361.532 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -25,6 +25,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 92. Ossigeno, endosimbiosi e cellule complesse | 20 | 18 | 6 | 22.011 | 16% | 71 | 905 |
 | 93. Estremofili | 20 | 18 | 6 | 22.056 | 17% | 71 | 905 |
 | 94. Respirazione, fermentazione e chemiosintesi | 20 | 18 | 6 | 22.037 | 17% | 71 | 905 |
+| 95. Fotosintesi e luce di altre stelle | 20 | 18 | 6 | 22.396 | 18% | 71 | 910 |
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
@@ -667,6 +668,35 @@ Concetti: ossidoriduzione; coppia redox; potenziale di riduzione; energia libera
 | 18 | I limiti del programma delle rese | Modello e limiti | Approfondisci | 45 | 995 | 184 | Spelunca Rinda |
 | 19 | Sintesi del capitolo | Sintesi | Base | 40 | 988 | 183 | Monolithus Corbe |
 | 20 | Problemi | Banca di problemi | Applica | 70 | 979 | 461 | Naufragium Verse |
+
+## 95. Fotosintesi e luce di altre stelle
+
+*Un pianeta caldo e luminosissimo sotto una stella bianca, coperto da nubi che ne riflettono due terzi della luce, dove le serre della colonia ricevono sette volte il flusso terrestre con uno spettro spostato verso il blu e il programma studia come la fotosintesi risponda a una luce diversa da quella per cui si è evoluta* Pianeta B-20, area «Vita ai limiti». Voci: Ragnhild Lindblad, fisiologa vegetale, che misura curve di risposta alla luce e diffida di ogni estrapolazione oltre i punti misurati; Ottilia Sollazzo, ingegnere delle serre, che progetta schermi e filtri per adattare lo spettro; Eustachio Ferranti, spettroscopista, che misura la luce che arriva al suolo lunghezza d'onda per lunghezza d'onda; Vittoria Ottaviani, insegnante, che fa galleggiare dischetti di foglia prima di nominare un solo pigmento.
+
+Concetti: fotosintesi; fase luminosa; fase oscura; fotone; energia del fotone; rendimento quantico; pigmento; clorofilla; carotenoide; spettro di assorbimento; curva di risposta alla luce; punto di compensazione; saturazione luminosa; fotoinibizione; legge di Wien; spettro stellare; bordo rosso; biosegnatura spettrale; radiazione fotosinteticamente attiva; indice di vegetazione.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Le due fasi e il conto dei fotoni | Capitolo di campo | Base | 50 | 1641 | 150 | Vicus Vermarlo |
+| 02 | Pigmenti e curva di risposta alla luce | Capitolo di campo | Applica | 55 | 1653 | 168 | base delle stazioni |
+| 03 | La luce di altre stelle e il bordo rosso | Capitolo di campo | Approfondisci | 60 | 1642 | 186 | base delle stazioni |
+| 04 | I dischetti di foglia che galleggiano | Esperimento sul campo | Base | 45 | 1115 | 147 | Domus vitreae Elca |
+| 05 | Quattro stagioni di curve di risposta | Lettura di dati | Applica | 40 | 1069 | 161 | Statio tempestatum Ramar |
+| 06 | Pioggia, imbuti e pannelli | Analogia guidata | Base | 35 | 1012 | 154 | Crystalli Ossa |
+| 07 | Sette errori sulla fotosintesi | Errore del colono | Base | 40 | 1059 | 179 | Excubitorium Marel |
+| 08 | Dove cercare il bordo rosso | Dialogo | Approfondisci | 45 | 995 | 166 | Observatorium Ramar |
+| 09 | Da dove viene la curva di risposta | Dimostrazione | Approfondisci | 55 | 1035 | 175 | Arcus Pesil |
+| 10 | Il caso dei pigmenti di profondità | Caso della colonia | Base | 45 | 960 | 168 | Silva lapidea Velter |
+| 11 | Lo spettroradiometro dell'avamposto | Biografia di uno strumento | Applica | 45 | 995 | 154 | Excubitorium Neten |
+| 12 | Quanta superficie serve per nutrire una persona | Stima di Fermi | Applica | 40 | 982 | 166 | Lapis Norrin |
+| 13 | L'acclimatazione delle colture della serra quattro | Storia di una scoperta | Approfondisci | 45 | 992 | 172 | Vena Zafen |
+| 14 | Dalla fotosintesi alla chimica della luce | Ponte fra discipline | Approfondisci | 45 | 1216 | 218 | Arenae Lerter |
+| 15 | Cronaca della prima stagione colturale | Cronaca della colonia | Base | 40 | 1000 | 196 | Castrum primae expeditionis |
+| 16 | Glossario della luce e della fotosintesi | Glossario ragionato | Base | 35 | 984 | 188 | Terebra Osqua |
+| 17 | Relazione sulla quarta stagione colturale | Relazione di campo | Applica | 45 | 922 | 179 | Bolis Solten |
+| 18 | I limiti del modello di curva | Modello e limiti | Approfondisci | 45 | 968 | 178 | Spelunca Tonrin |
+| 19 | Sintesi: la luce come vincolo e come risorsa | Sintesi | Approfondisci | 40 | 1090 | 188 | Lacus ignis Velvel |
+| 20 | Problemi sulla luce e sulla fotosintesi | Banca di problemi | Applica | 60 | 1066 | 698 | Naufragium Elsol |
 
 ## 101. Marte: acqua e abitabilità passata
 
