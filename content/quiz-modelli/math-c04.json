@@ -1,0 +1,591 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c04",
+ "planet": 4,
+ "discipline": "Matematica",
+ "title": "Equazioni e sistemi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "mc04-primo-due-membri",
+   "topic": "equazioni di primo grado",
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "values": [
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "r",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(m-n)",
+    "1-ceil(abs((r-q)/(m-n)-round((r-q)/(m-n)))-0.000001)",
+    "abs(round((r-q)/(m-n)))"
+   ],
+   "answer": "(r-q)/(m-n)",
+   "check": "m*risposta+q-(n*risposta+r)",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Qual è la soluzione dell'equazione \\({{m}}x+{{q}}={{n}}x+{{r}}\\)?",
+   "explanation": "Portando le incognite al primo membro e i termini noti al secondo si ottiene \\(({{m}}-({{n}}))x={{r-q}}\\), quindi \\(x={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "(r+q)/(m-n)",
+     "why": "Si ottiene sommando i termini noti invece di sottrarli."
+    },
+    {
+     "value": "(r-q)/(m+n)",
+     "why": "Si ottiene sommando i coefficienti dell'incognita invece di sottrarli."
+    },
+    {
+     "value": "(q-r)/(m-n)",
+     "why": "Il segno del secondo membro risulta invertito."
+    },
+    {
+     "value": "(r-q)/(m-n)+1",
+     "why": "Si ottiene sbagliando di una unità la divisione finale."
+    }
+   ]
+  },
+  {
+   "id": "mc04-primo-frazioni",
+   "topic": "equazioni di primo grado",
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "x0",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "name": "a",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(b-d)",
+    "1-ceil(abs(((x0+a)/b-(x0-c)/d)*b*d-round(((x0+a)/b-(x0-c)/d)*b*d))-0.000001)",
+    "abs(x0)",
+    "abs(a)",
+    "abs(c)"
+   ],
+   "answer": "x0",
+   "check": "(risposta+a)/b-(risposta-c)/d-((x0+a)/b-(x0-c)/d)",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Qual è la soluzione di \\(\\dfrac{x{{sign(a)}}}{{{b}}}-\\dfrac{x{{sign(0-c)}}}{{{d}}}={{frac(((x0+a)/b-(x0-c)/d)*b*d,b*d)}}\\)?",
+   "explanation": "Moltiplicando per \\({{b*d}}\\) si ottiene \\({{d}}(x{{sign(a)}})-{{b}}(x{{sign(0-c)}})={{round(((x0+a)/b-(x0-c)/d)*b*d)}}\\), cioè \\({{d-b}}x={{round(((x0+a)/b-(x0-c)/d)*b*d)-(d*a+b*c)}}\\) e quindi \\(x={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "-x0",
+     "why": "Il segno della soluzione risulta invertito."
+    },
+    {
+     "value": "x0+b",
+     "why": "Si ottiene dimenticando di moltiplicare il secondo membro per il denominatore comune."
+    },
+    {
+     "value": "x0-d",
+     "why": "Si ottiene trascurando uno dei due numeratori nel passaggio al denominatore comune."
+    },
+    {
+     "value": "x0*2",
+     "why": "Si ottiene raddoppiando il coefficiente dell'incognita."
+    }
+   ]
+  },
+  {
+   "id": "mc04-secondo-radice-minore",
+   "topic": "equazioni di secondo grado",
+   "difficulty": "base",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "p",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "s",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(p-s)",
+    "abs(p)",
+    "abs(s)",
+    "abs(p+s)",
+    "abs(p*s)"
+   ],
+   "answer": "min(p,s)",
+   "check": "risposta*risposta-(p+s)*risposta+p*s",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Qual è la soluzione minore di \\(x^2{{sign(-(p+s))}}x{{sign(p*s)}}=0\\)?",
+   "explanation": "Il polinomio si fattorizza in \\((x-({{p}}))(x-({{s}}))\\), quindi le radici sono \\({{p}}\\) e \\({{s}}\\) e la minore vale \\({{min(p,s)}}\\).",
+   "distractors": [
+    {
+     "value": "max(p,s)",
+     "why": "È la radice maggiore invece della minore."
+    },
+    {
+     "value": "p+s",
+     "why": "È la somma delle due radici."
+    },
+    {
+     "value": "p*s",
+     "why": "È il prodotto delle due radici."
+    },
+    {
+     "value": "-min(p,s)",
+     "why": "Il segno della radice risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mc04-discriminante-segno",
+   "topic": "discriminante",
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "max(0,0-(b*b-4*a*c))"
+   ],
+   "answer": "b*b-4*a*c",
+   "check": "risposta-(b*b-4*a*c)",
+   "prompt": "Quante soluzioni reali ha l'equazione \\({{a}}x^2{{sign(b)}}x+{{c}}=0\\)?",
+   "explanation": "Il discriminante vale \\(\\Delta={{b}}^2-4\\cdot{{a}}\\cdot{{c}}={{risposta}}\\), negativo, quindi radici reali mancano.",
+   "choices": [
+    {
+     "text": "nessuna",
+     "correct": true
+    },
+    {
+     "text": "due distinte",
+     "why": "Due radici distinte richiedono un discriminante positivo, mentre qui vale \\({{risposta}}\\)."
+    },
+    {
+     "text": "due coincidenti",
+     "why": "Due radici coincidenti richiedono un discriminante nullo."
+    },
+    {
+     "text": "tre",
+     "why": "Un'equazione di secondo grado ha al massimo due radici."
+    },
+    {
+     "text": "una sola",
+     "why": "Una sola radice si avrebbe con il coefficiente di \\(x^2\\) nullo."
+    }
+   ]
+  },
+  {
+   "id": "mc04-vieta-somma",
+   "topic": "relazioni fra radici e coefficienti",
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -18,
+     "to": 18
+    },
+    {
+     "name": "c",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "a",
+    "abs(b)",
+    "abs(c)",
+    "max(0,b*b-4*a*c)",
+    "1-ceil(abs(b/a-round(b/a))-0.000001)",
+    "1-ceil(abs(c/a-round(c/a))-0.000001)"
+   ],
+   "answer": "-b/a",
+   "check": "a*risposta+b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale la somma delle radici di \\({{a}}x^2{{sign(b)}}x{{sign(c)}}=0\\)?",
+   "explanation": "Per \\(ax^2+bx+c=0\\) la somma delle radici vale \\(-\\dfrac{b}{a}\\), cioè \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "b/a",
+     "why": "Il segno risulta invertito rispetto alla formula della somma."
+    },
+    {
+     "value": "c/a",
+     "why": "È il prodotto delle radici invece della somma."
+    },
+    {
+     "value": "-c/a",
+     "why": "Ha il segno del prodotto delle radici, grandezza diversa dalla somma."
+    },
+    {
+     "value": "(0-b-c)/a",
+     "why": "Somma e prodotto delle radici sono stati sommati fra loro."
+    }
+   ]
+  },
+  {
+   "id": "mc04-radici-coincidenti",
+   "topic": "equazioni parametriche di secondo grado",
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "h",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(h)",
+    "abs(q)",
+    "abs(h-q)",
+    "abs(h+q)"
+   ],
+   "answer": "2*h-q",
+   "check": "(risposta+q)*(risposta+q)-4*h*h",
+   "format": "\\(k={{valore}}\\)",
+   "prompt": "Per quale valore positivo di \\(k\\) l'equazione \\(x^2-(k+{{q}})x+{{h*h}}=0\\) ha due radici coincidenti?",
+   "explanation": "La condizione è \\(\\Delta=(k+{{q}})^2-4\\cdot{{h*h}}=0\\), cioè \\((k+{{q}})^2={{4*h*h}}\\). Da \\(k+{{q}}={{2*h}}\\) discende \\(k={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2*h+q",
+     "why": "Il termine noto dentro il quadrato è stato sommato invece che sottratto."
+    },
+    {
+     "value": "h-q",
+     "why": "Si ottiene dimenticando il fattore quattro nel discriminante."
+    },
+    {
+     "value": "h*h-q",
+     "why": "Si ottiene uguagliando il quadrato al termine noto invece che al suo quadruplo."
+    },
+    {
+     "value": "0-2*h-q",
+     "why": "È la soluzione negativa dell'equazione in \\(k\\)."
+    }
+   ]
+  },
+  {
+   "id": "mc04-fratta",
+   "topic": "equazioni fratte",
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "c",
+     "from": -30,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "a+b",
+    "1-ceil(abs((c-p*(a-b))/(a+b)-round((c-p*(a-b))/(a+b)))-0.000001)",
+    "abs(round((c-p*(a-b))/(a+b))-p)",
+    "abs(round((c-p*(a-b))/(a+b))+p)",
+    "abs(round((c-p*(a-b))/(a+b)))"
+   ],
+   "answer": "(c-p*(a-b))/(a+b)",
+   "check": "a*(risposta+p)+b*(risposta-p)-c",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Risolvendo \\(\\dfrac{{{a}}}{x-{{p}}}+\\dfrac{{{b}}}{x+{{p}}}=\\dfrac{{{c}}}{x^2-{{p*p}}}\\) si trova:",
+   "explanation": "Le condizioni di esistenza escludono \\(x=\\pm{{p}}\\). Riducendo allo stesso denominatore si ottiene \\({{a}}(x+{{p}})+{{b}}(x-{{p}})={{c}}\\), cioè \\({{a+b}}x={{c+p*(a-b)}}\\) e quindi \\(x={{risposta}}\\), accettabile.",
+   "distractors": [
+    {
+     "value": "(c+p*(a-b))/(a+b)",
+     "why": "Il segno del termine con il parametro risulta invertito nel denominatore comune."
+    },
+    {
+     "value": "(c-p*(a-b))/(a+b)+p",
+     "why": "Il parametro è stato aggiunto alla soluzione invece che al numeratore."
+    },
+    {
+     "value": "c/(a+b)",
+     "why": "Il contributo del parametro è stato trascurato."
+    },
+    {
+     "value": "0-(c-p*(a-b))/(a+b)",
+     "why": "Il segno della soluzione finale risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mc04-valore-assoluto",
+   "topic": "equazioni con valore assoluto",
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 8
+    },
+    {
+     "name": "b",
+     "from": -15,
+     "to": 15
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 15
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(b+c)",
+    "abs(b-c)",
+    "1-ceil(abs((c-b)/a-round((c-b)/a))-0.000001)",
+    "1-ceil(abs((0-c-b)/a-round((0-c-b)/a))-0.000001)"
+   ],
+   "answer": "(c-b)/a+(0-c-b)/a",
+   "check": "a*risposta+2*b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale la somma delle soluzioni di \\(\\left|{{a}}x{{sign(b)}}\\right|={{c}}\\)?",
+   "explanation": "L'uguaglianza si spezza in \\({{a}}x{{sign(b)}}={{c}}\\) e \\({{a}}x{{sign(b)}}=-{{c}}\\), che danno \\(x={{(c-b)/a}}\\) e \\(x={{(0-c-b)/a}}\\). La loro somma vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "(c-b)/a",
+     "why": "È la sola soluzione con argomento positivo."
+    },
+    {
+     "value": "(0-c-b)/a",
+     "why": "È la sola soluzione con argomento negativo."
+    },
+    {
+     "value": "2*c/a",
+     "why": "Si ottiene sommando i due secondi membri invece delle due soluzioni."
+    },
+    {
+     "value": "2*b/a",
+     "why": "Il segno del termine noto resta quello di partenza invece di cambiare."
+    }
+   ]
+  },
+  {
+   "id": "mc04-biquadratica",
+   "topic": "equazioni biquadratiche",
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "u",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "v",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(u-v)",
+    "abs(u)",
+    "abs(v)"
+   ],
+   "answer": "4",
+   "check": "risposta-4",
+   "prompt": "Quante soluzioni reali ha \\(x^4-{{u*u+v*v}}x^2+{{u*u*v*v}}=0\\)?",
+   "explanation": "Posto \\(t=x^2\\) si ottiene \\(t^2-{{u*u+v*v}}t+{{u*u*v*v}}=0\\), con radici \\(t={{u*u}}\\) e \\(t={{v*v}}\\). Entrambe sono positive, quindi danno \\(x=\\pm{{u}}\\) e \\(x=\\pm{{v}}\\).",
+   "choices": [
+    {
+     "text": "quattro",
+     "correct": true
+    },
+    {
+     "text": "due",
+     "why": "Due soluzioni si avrebbero con una sola radice positiva in \\(t\\)."
+    },
+    {
+     "text": "tre",
+     "why": "Tre soluzioni richiederebbero una radice nulla in \\(t\\)."
+    },
+    {
+     "text": "nessuna",
+     "why": "Entrambe le radici in \\(t\\) valgono \\({{u*u}}\\) e \\({{v*v}}\\), positive."
+    },
+    {
+     "text": "una sola",
+     "why": "Una sola soluzione si avrebbe con un'unica radice in \\(t\\) uguale a zero."
+    }
+   ]
+  },
+  {
+   "id": "mc04-sistema-lineare",
+   "topic": "sistemi lineari",
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "x0",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "y0",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "b",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "d",
+     "from": -6,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "a*d-b*c",
+    "abs(x0)",
+    "abs(y0)",
+    "abs(x0-y0)",
+    "abs(b)",
+    "abs(d)"
+   ],
+   "answer": "x0",
+   "check": "a*risposta+b*y0-(a*x0+b*y0)",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Nel sistema \\(\\begin{cases}{{a}}x{{sign(b)}}y={{a*x0+b*y0}}\\\\ {{c}}x{{sign(d)}}y={{c*x0+d*y0}}\\end{cases}\\) quanto vale \\(x\\)?",
+   "explanation": "Il determinante dei coefficienti vale \\({{a}}\\cdot{{d}}-({{b}})\\cdot{{c}}={{a*d-b*c}}\\), diverso da zero, quindi la soluzione è unica e vale \\(x={{x0}}\\) con \\(y={{y0}}\\).",
+   "distractors": [
+    {
+     "value": "y0",
+     "why": "È il valore dell'altra incognita."
+    },
+    {
+     "value": "x0+y0",
+     "why": "È la somma delle due incognite."
+    },
+    {
+     "value": "0-x0",
+     "why": "Il segno risulta invertito."
+    },
+    {
+     "value": "x0*2",
+     "why": "Si ottiene dimenticando di dividere per il determinante."
+    }
+   ]
+  }
+ ]
+}
