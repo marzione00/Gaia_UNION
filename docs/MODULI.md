@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 118 pianeti hanno i loro moduli: 2225 moduli di 24 tipi, 2.659.101 parole, di cui 392.919 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 119 pianeti hanno i loro moduli: 2245 moduli di 24 tipi, 2.685.362 parole, di cui 397.588 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -34,6 +34,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 101. Marte: acqua e abitabilità passata | 18 | 16 | 6 | 22.492 | 16% | 53 | 675 |
 | 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.163 | 18% | 71 | 1150 |
 | 103. Europa e gli oceani sotto il ghiaccio | 20 | 18 | 6 | 26.836 | 18% | 71 | 1150 |
+| 104. Encelado e i suoi pennacchi | 20 | 18 | 6 | 26.261 | 18% | 70 | 1130 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -934,6 +935,35 @@ Concetti: mondo oceanico; satelliti galileiani; risonanza orbitale; riscaldament
 | 18 | Che cosa le missioni non potranno fare | Modello e limiti | Approfondisci | 55 | 1077 | 203 | Saxum Norton |
 | 19 | Sintesi del capitolo | Sintesi | Approfondisci | 55 | 1215 | 252 | Monolithus Corcor |
 | 20 | Problemi su ghiaccio, maree e pressione | Banca di problemi | Applica | 70 | 1384 | 755 | Naufragium Marmo |
+
+## 104. Encelado e i suoi pennacchi
+
+*Un pianeta temperato con atmosfera densa e sorgenti idrotermali che depositano travertino, dove la colonia campiona sul posto la chimica che su Encelado si raccoglie attraversando un pennacchio* Pianeta B-29, area «Mondi del sistema solare». Voci: Sigbjørn Haugland, geologo delle sorgenti, che misura portate e temperature delle risalite idrotermali; Folasade Adebanjo, geochimica, che analizza sali, silice e fosfati delle acque profonde; Ireneo Maltese, tecnico degli strumenti, che tiene in funzione spettrometri e campionatori sul bordo delle vasche; Anselma Brugnaro, insegnante, che fa aprire alle classi una bottiglia di acqua gassata prima di parlare di geyser.
+
+Concetti: criovulcanismo; pennacchio; strisce di tigre; velocità di fuga; velocità orbitale; risonanza orbitale; riscaldamento mareale; librazione; momento d'inerzia; oceano globale; crosta di ghiaccio; attività idrotermale; serpentinizzazione; silice colloidale; salinità; pH alcalino; fosfati; molecole organiche; metanogenesi; energia libera di reazione; quoziente di reazione; elementi essenziali; spettrometria di massa; analizzatore di polvere; protezione planetaria.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una piccola luna attiva | Capitolo di campo | Base | 90 | 1889 | 187 | Nova Movermo |
+| 02 | Le strisce di tigre e i pennacchi | Capitolo di campo | Applica | 90 | 1982 | 187 | base delle stazioni |
+| 03 | L'oceano e la sua chimica | Capitolo di campo | Approfondisci | 90 | 1919 | 227 | base delle stazioni |
+| 04 | Un geyser in bottiglia | Esperimento sul campo | Base | 50 | 1411 | 206 | Domus vitreae Vaten |
+| 05 | La composizione dei pennacchi | Lettura di dati | Applica | 60 | 1388 | 209 | Statio tempestatum Cael |
+| 06 | La valvola e la pentola | Analogia guidata | Base | 40 | 1231 | 237 | Scalae Terza |
+| 07 | Errori frequenti su Encelado | Errore del colono | Base | 45 | 1072 | 185 | Excubitorium Topa |
+| 08 | La riunione sul metano | Dialogo | Approfondisci | 55 | 1258 | 267 | Observatorium Vermo |
+| 09 | La velocità di fuga | Dimostrazione | Approfondisci | 55 | 1139 | 184 | Arcus Darin |
+| 10 | La scoperta del 2005 | Caso della colonia | Base | 50 | 1130 | 221 | Crustae Pegi |
+| 11 | Lo spettrometro e l'analizzatore di polvere | Biografia di uno strumento | Applica | 55 | 1248 | 234 | Bolis Cais |
+| 12 | Stimare l'energia della metanogenesi | Stima di Fermi | Applica | 50 | 1190 | 202 | Spelunca Daqua |
+| 13 | I fosfati del 2023 | Storia di una scoperta | Approfondisci | 55 | 1178 | 240 | Arenae Ulqua |
+| 14 | Dai pennacchi alla chimica senza acqua | Ponte fra discipline | Approfondisci | 50 | 1151 | 224 | Vena Lerza |
+| 15 | Da Herschel a Orbilander | Cronaca della colonia | Base | 45 | 1141 | 206 | Pharus Momar |
+| 16 | Glossario dei pennacchi | Glossario ragionato | Base | 40 | 1217 | 240 | Terebra Quaul |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 50 | 1154 | 213 | Fodina Orara |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 50 | 1150 | 234 | Cippus Norsil |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 50 | 1221 | 226 | Sceletus Mida |
+| 20 | Problemi sui pennacchi | Banca di problemi | Applica | 60 | 1192 | 540 | Naufragium Verpa |
 
 ## 51. Materia, proprietà e densità
 

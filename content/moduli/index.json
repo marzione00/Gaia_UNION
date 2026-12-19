@@ -19707,6 +19707,666 @@
     }
    ]
   },
+  "biology-29": {
+   "indice": 103,
+   "titolo": "Encelado e i suoi pennacchi",
+   "area": "Mondi del sistema solare",
+   "pianeta": "B-29",
+   "colonia": "Nova Movermo",
+   "villaggio": "Pagus Noqemo",
+   "carta": {
+    "angolo": "Un pianeta temperato con atmosfera densa e sorgenti idrotermali che depositano travertino, dove la colonia campiona sul posto la chimica che su Encelado si raccoglie attraversando un pennacchio",
+    "filo": [
+     "B-29 ha raggio 5014 chilometri e massa 0,488 volte quella terrestre, da cui una gravità di 7,72 metri al secondo quadrato, pari a 0,787 volte quella terrestre. Orbita a 0,927 unità astronomiche da G8V, una stella gialla con temperatura efficace di 5480 kelvin e luminosità 0,6761 volte quella solare. L'anno dura 336,2 giorni terrestri e il giorno 27,97 ore.",
+     "Il pianeta riceve il 78,7 per cento del flusso terrestre e si trova dentro la zona abitabile conservativa di G8V, che va da 0,7815 a 1,3781 unità astronomiche. L'atmosfera pesa 5,9088 bar, contiene il 7,86 per cento di anidride carbonica e trattiene 49,8 kelvin, quindi la temperatura media vale 20,46 gradi contro i 243,79 kelvin di equilibrio radiativo. L'albedo vale il 25,17 per cento.",
+     "Il pianeta è temperato e ha acqua liquida in superficie, e questo è il motivo della colonia. Lungo la fascia di fratture del settore orientale risalgono acque profonde a novanta gradi, che depositano terrazze di travertino e alimentano vasche alcaline dove crescono tappeti laminati. È un sistema idrotermale che si può campionare con un secchio e un termometro, mentre su Encelado la stessa chimica si raccoglie attraversando a chilometri al secondo un getto di vapore e granelli di ghiaccio.",
+     "Al programma che vi lavora spettano tre questioni. La prima è la fisica dei getti: come un liquido con gas disciolti risale in una frattura verso una regione a bassa pressione, con quale velocità esce e quanta parte del materiale ricade. La seconda è la chimica di un'acqua che ha soggiornato a lungo a contatto con la roccia: sali, silice, fosfati, idrogeno e molecole organiche, con le concentrazioni e il pH che ne derivano. La terza è il bilancio energetico della metanogenesi, calcolato qui su acque misurate e su Encelado su un campione raccolto in volo.",
+     "Il pianeta ospita anche un villaggio, Pagus Noqemo, i cui abitanti usano da generazioni le vasche calde e ne conoscono le variazioni stagionali. Il programma ne registra il conto con il consenso del villaggio e lo cita come serie indipendente dalle proprie misure.",
+     "Il limite del confronto è dichiarato. Qui la gravità vale 7,72 metri al secondo quadrato contro gli 0,113 di Encelado, l'atmosfera preme con 5,9088 bar invece che con nulla, e nessun getto raggiunge lo spazio: quello che si trasferisce sono i processi chimici e il metodo, invece dei valori.",
+     "Sigbjørn Haugland ha aperto il quaderno delle sorgenti, il registro in cui si annotano portate, temperature e analisi, con una nota che il programma ripete: un campione raccolto in volo porta con sé la propria storia di frammentazione, e il modo migliore per leggerlo è conoscere un sistema simile che si possa toccare."
+    ]
+   },
+   "parole": 26261,
+   "autovalutazione": 4669,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-29/01-una-luna-attiva.md",
+     "titolo": "Una piccola luna attiva",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 90,
+     "parole": 1889,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "attiva",
+      "struttura",
+      "superficie",
+      "confronto",
+      "lune",
+      "raro",
+      "sorgenti",
+      "villaggio",
+      "sorpresa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Movermo"
+     },
+     "concetti": [
+      "criovulcanismo",
+      "risonanza orbitale",
+      "riscaldamento mareale",
+      "velocità di fuga"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-29/02-pennacchi-e-strisce.md",
+     "titolo": "Le strisce di tigre e i pennacchi",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 90,
+     "parole": 1982,
+     "autovalutazione": 187,
+     "esercizi": 3,
+     "sezioni": [
+      "scoperta",
+      "fratture",
+      "flusso",
+      "marea",
+      "destini",
+      "vasche",
+      "portata",
+      "polo",
+      "durata",
+      "restano",
+      "gas",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "pennacchio",
+      "strisce di tigre",
+      "criovulcanismo",
+      "riscaldamento mareale"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-29/03-oceano-e-chimica.md",
+     "titolo": "L'oceano e la sua chimica",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 90,
+     "parole": 1919,
+     "autovalutazione": 227,
+     "esercizi": 3,
+     "sezioni": [
+      "prove",
+      "struttura",
+      "sali",
+      "silice",
+      "idrogeno",
+      "organiche",
+      "locali",
+      "nondice",
+      "ordine",
+      "leggere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "oceano globale",
+      "librazione",
+      "attività idrotermale",
+      "silice colloidale",
+      "salinità",
+      "pH alcalino",
+      "fosfati",
+      "molecole organiche",
+      "serpentinizzazione"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-29/04-esperimento-geyser.md",
+     "titolo": "Un geyser in bottiglia",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1411,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "risultati",
+      "encelado",
+      "cautele",
+      "varianti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Domus vitreae Vaten"
+     },
+     "concetti": [
+      "criovulcanismo",
+      "pennacchio"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-29/05-dati-pennacchi.md",
+     "titolo": "La composizione dei pennacchi",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1388,
+     "autovalutazione": 209,
+     "esercizi": 3,
+     "sezioni": [
+      "passaggi",
+      "gas",
+      "granelli",
+      "locali",
+      "ricostruzione",
+      "fuori",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Statio tempestatum Cael"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "analizzatore di polvere",
+      "salinità",
+      "molecole organiche",
+      "fosfati"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-29/06-analogia-valvola.md",
+     "titolo": "La valvola e la pentola",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1231,
+     "autovalutazione": 237,
+     "esercizi": 3,
+     "sezioni": [
+      "valvola",
+      "pentola",
+      "ingannano",
+      "migliore",
+      "funzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 2,
+      "name": "Scalae Terza"
+     },
+     "concetti": [
+      "pennacchio",
+      "criovulcanismo",
+      "riscaldamento mareale"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-29/07-errori-encelado.md",
+     "titolo": "Errori frequenti su Encelado",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1072,
+     "autovalutazione": 185,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "velocita",
+      "abitabilita",
+      "verifica",
+      "ricorrono",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 14,
+      "name": "Excubitorium Topa"
+     },
+     "concetti": [
+      "criovulcanismo",
+      "velocità di fuga",
+      "velocità orbitale",
+      "elementi essenziali"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-29/08-dialogo-metano.md",
+     "titolo": "La riunione sul metano",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1258,
+     "autovalutazione": 267,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "nodo",
+      "tecnico",
+      "conclusione",
+      "chiudere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Observatorium Vermo"
+     },
+     "concetti": [
+      "metanogenesi",
+      "energia libera di reazione",
+      "serpentinizzazione",
+      "molecole organiche"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-29/09-dimostrazione-fuga.md",
+     "titolo": "La velocità di fuga",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1139,
+     "autovalutazione": 184,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "orbitale",
+      "pennacchi",
+      "limiti",
+      "orbita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Arcus Darin"
+     },
+     "concetti": [
+      "velocità di fuga",
+      "velocità orbitale"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-29/10-caso-scoperta-2005.md",
+     "titolo": "La scoperta del 2005",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1130,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "anomalia",
+      "conferma",
+      "insegna",
+      "convincente",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Crustae Pegi"
+     },
+     "concetti": [
+      "pennacchio",
+      "criovulcanismo",
+      "strisce di tigre"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-29/11-strumenti-cassini.md",
+     "titolo": "Lo spettrometro e l'analizzatore di polvere",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1248,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "inms",
+      "cda",
+      "prove",
+      "servirebbe",
+      "oltre",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Bolis Cais"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "analizzatore di polvere",
+      "molecole organiche"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-29/12-stima-energia.md",
+     "titolo": "Stimare l'energia della metanogenesi",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1190,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "encelado",
+      "locali",
+      "flusso",
+      "ipotesi",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 8,
+      "name": "Spelunca Daqua"
+     },
+     "concetti": [
+      "metanogenesi",
+      "energia libera di reazione",
+      "quoziente di reazione"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-29/13-scoperta-fosfati.md",
+     "titolo": "I fosfati del 2023",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1178,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "raro",
+      "scoperta",
+      "spiegazione",
+      "stabilisce",
+      "passaggio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Arenae Ulqua"
+     },
+     "concetti": [
+      "fosfati",
+      "pH alcalino",
+      "elementi essenziali",
+      "salinità"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-29/14-ponte-titano.md",
+     "titolo": "Dai pennacchi alla chimica senza acqua",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1151,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "successivo",
+      "metodo",
+      "protezione",
+      "domande-nuove",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 12,
+      "name": "Vena Lerza"
+     },
+     "concetti": [
+      "molecole organiche",
+      "elementi essenziali",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-29/15-cronaca-encelado.md",
+     "titolo": "Da Herschel a Orbilander",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1141,
+     "autovalutazione": 206,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "fine",
+      "future",
+      "insegna",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 3,
+      "name": "Pharus Momar"
+     },
+     "concetti": [
+      "pennacchio",
+      "oceano globale",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-29/16-glossario-encelado.md",
+     "titolo": "Glossario dei pennacchi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 40,
+     "parole": 1217,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "termini",
+      "relazioni",
+      "confusioni",
+      "uso",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 6,
+      "name": "Terebra Quaul"
+     },
+     "concetti": [
+      "criovulcanismo",
+      "pennacchio",
+      "librazione",
+      "velocità di fuga",
+      "metanogenesi",
+      "attività idrotermale"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-29/17-relazione-sorgenti.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 50,
+     "parole": 1154,
+     "autovalutazione": 213,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "correlazioni",
+      "risorse",
+      "aperte",
+      "struttura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Fodina Orara"
+     },
+     "concetti": [
+      "attività idrotermale",
+      "salinità",
+      "pH alcalino",
+      "fosfati",
+      "metanogenesi"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-29/18-limiti-encelado.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1150,
+     "autovalutazione": 234,
+     "esercizi": 3,
+     "sezioni": [
+      "strumenti",
+      "campione",
+      "logico",
+      "dopo",
+      "dichiarare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 11,
+      "name": "Cippus Norsil"
+     },
+     "concetti": [
+      "molecole organiche",
+      "attività idrotermale",
+      "spettrometria di massa",
+      "elementi essenziali"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-29/19-sintesi-encelado.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 50,
+     "parole": 1221,
+     "autovalutazione": 226,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "distinzioni",
+      "aperta",
+      "collegamenti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Sceletus Mida"
+     },
+     "concetti": [
+      "oceano globale",
+      "attività idrotermale",
+      "elementi essenziali",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-29/20-problemi-encelado.md",
+     "titolo": "Problemi sui pennacchi",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 60,
+     "parole": 1192,
+     "autovalutazione": 540,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "impostazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 15,
+      "name": "Naufragium Verpa"
+     },
+     "concetti": [
+      "velocità di fuga",
+      "velocità orbitale",
+      "metanogenesi",
+      "energia libera di reazione",
+      "salinità",
+      "fosfati",
+      "pennacchio"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",
