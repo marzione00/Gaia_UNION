@@ -1,0 +1,969 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c02",
+ "planet": 2,
+ "discipline": "Matematica",
+ "title": "Algebra · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc02-grado-monomio",
+   "topic": "grado di un monomio",
+   "concepts": [
+    "monomi e grado"
+   ],
+   "difficulty": "base",
+   "seconds": 45,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "i",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "j",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "l",
+     "from": 2,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(i-j)",
+    "abs(j-l)",
+    "abs(i-l)",
+    "abs(k)"
+   ],
+   "answer": "i+j+l",
+   "check": "risposta-(i+j+l)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il grado del monomio \\({{k}}a^{{{i}}}b^{{{j}}}c^{{{l}}}\\)?",
+   "explanation": "Il grado di un monomio è la somma degli esponenti delle sue lettere: \\({{i}}+{{j}}+{{l}}={{risposta}}\\). Il coefficiente \\({{k}}\\) non vi contribuisce.",
+   "distractors": [
+    {
+     "value": "k",
+     "why": "È il coefficiente numerico invece del grado."
+    },
+    {
+     "value": "max(i,max(j,l))",
+     "why": "È l'esponente maggiore invece della somma degli esponenti."
+    },
+    {
+     "value": "i+j+l+k",
+     "why": "Il coefficiente è stato sommato agli esponenti."
+    },
+    {
+     "value": "i*j*l",
+     "why": "Gli esponenti sono stati moltiplicati invece che sommati."
+    }
+   ]
+  },
+  {
+   "id": "mc02-prodotto-monomi",
+   "topic": "prodotto di monomi",
+   "concepts": [
+    "operazioni fra monomi e polinomi",
+    "monomi e grado"
+   ],
+   "difficulty": "base",
+   "seconds": 55,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "i",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "j",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(i-j)",
+    "abs(p*q)"
+   ],
+   "answer": "p*q",
+   "check": "risposta-(p*q)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il coefficiente del prodotto \\({{p}}x^{{{i}}}y\\cdot{{q}}x y^{{{j}}}\\)?",
+   "explanation": "I coefficienti si moltiplicano e gli esponenti delle stesse lettere si sommano: il prodotto vale \\({{p*q}}x^{{{i+1}}}y^{{{j+1}}}\\), quindi il coefficiente è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "p+q",
+     "why": "I coefficienti sono stati sommati invece che moltiplicati."
+    },
+    {
+     "value": "p*q*(i+j)",
+     "why": "Gli esponenti sono stati moltiplicati per il coefficiente."
+    },
+    {
+     "value": "p",
+     "why": "È il coefficiente del solo primo fattore."
+    },
+    {
+     "value": "q",
+     "why": "È il coefficiente del solo secondo fattore."
+    }
+   ]
+  },
+  {
+   "id": "mc02-mcm-monomi",
+   "topic": "minimo comune multiplo di monomi",
+   "concepts": [
+    "MCD e mcm di monomi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "i",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "j",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "h",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "l",
+     "from": 2,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(i-h)",
+    "abs(j-l)",
+    "abs(max(i,h)+max(j,l))"
+   ],
+   "answer": "max(i,h)+max(j,l)",
+   "check": "risposta-(max(i,h)+max(j,l))",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il grado del minimo comune multiplo fra \\(x^{{{i}}}y^{{{j}}}\\) e \\(x^{{{h}}}y^{{{l}}}\\)?",
+   "explanation": "Il minimo comune multiplo prende per ogni lettera l'esponente maggiore, cioè \\(x^{{{max(i,h)}}}y^{{{max(j,l)}}}\\), di grado \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "min(i,h)+min(j,l)",
+     "why": "Sono stati presi gli esponenti minori, che danno il massimo comune divisore."
+    },
+    {
+     "value": "i+j+h+l",
+     "why": "Gli esponenti sono stati sommati tutti e quattro."
+    },
+    {
+     "value": "max(i,h)*max(j,l)",
+     "why": "Gli esponenti maggiori sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "max(i+j,h+l)",
+     "why": "È il grado del monomio di grado maggiore fra i due."
+    }
+   ]
+  },
+  {
+   "id": "mc02-quadrato-binomio",
+   "topic": "prodotti notevoli",
+   "concepts": [
+    "prodotti notevoli",
+    "proprietà distributiva"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(a-b)",
+    "abs(a+b)"
+   ],
+   "answer": "2*a*b",
+   "check": "risposta-2*a*b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Nello sviluppo di \\(({{a}}x{{sign(b)}})^2\\), quanto vale il coefficiente di \\(x\\)?",
+   "explanation": "Il quadrato di un binomio vale il quadrato del primo, più il doppio prodotto, più il quadrato del secondo: il doppio prodotto è \\(2\\cdot{{a}}\\cdot({{b}})={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*b",
+     "why": "Il fattore due del doppio prodotto è stato dimenticato."
+    },
+    {
+     "value": "b*b",
+     "why": "È il quadrato del secondo termine, cioè il termine noto."
+    },
+    {
+     "value": "a*a",
+     "why": "È il quadrato del primo termine, cioè il coefficiente di \\(x^2\\)."
+    },
+    {
+     "value": "0-2*a*b",
+     "why": "Il segno del doppio prodotto risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mc02-differenza-quadrati",
+   "topic": "prodotti notevoli",
+   "concepts": [
+    "prodotti notevoli",
+    "identità e verifica per sviluppo"
+   ],
+   "difficulty": "base",
+   "seconds": 55,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a)",
+    "abs(b)"
+   ],
+   "answer": "0-b*b",
+   "check": "risposta+b*b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il termine noto dello sviluppo di \\(({{a}}x+{{b}})({{a}}x-{{b}})\\)?",
+   "explanation": "Il prodotto della somma per la differenza vale la differenza dei quadrati: \\({{a*a}}x^2-{{b*b}}\\), quindi il termine noto è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "b*b",
+     "why": "Il segno del termine noto risulta invertito."
+    },
+    {
+     "value": "a*a",
+     "why": "È il coefficiente di \\(x^2\\) invece del termine noto."
+    },
+    {
+     "value": "2*a*b",
+     "why": "È il doppio prodotto, che in questo sviluppo si annulla."
+    },
+    {
+     "value": "0-a*a",
+     "why": "Ha il segno giusto e il quadrato sbagliato, dato che va elevato il secondo termine."
+    }
+   ]
+  },
+  {
+   "id": "mc02-tartaglia",
+   "topic": "potenze di un binomio",
+   "concepts": [
+    "triangolo di Tartaglia e potenze di un binomio",
+    "prodotti notevoli"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 9
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(n-a)"
+   ],
+   "answer": "n*(n-1)/2*a*a",
+   "check": "risposta-n*(n-1)/2*a*a",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Nello sviluppo di \\((x+{{a}})^{{{n}}}\\), quanto vale il coefficiente di \\(x^{{{n-2}}}\\)?",
+   "explanation": "Il termine con \\(x^{{{n-2}}}\\) ha coefficiente binomiale \\(\\binom{{{n}}}{2}={{n*(n-1)/2}}\\) moltiplicato per \\({{a}}^2={{a*a}}\\), quindi vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "n*a*a",
+     "why": "Il coefficiente binomiale è stato preso uguale a \\({{n}}\\) invece che a \\({{n*(n-1)/2}}\\)."
+    },
+    {
+     "value": "n*(n-1)/2*a",
+     "why": "La potenza del secondo termine è stata presa di grado uno invece che due."
+    },
+    {
+     "value": "n*(n-1)/2",
+     "why": "Il contributo del secondo termine è stato trascurato."
+    },
+    {
+     "value": "n*(n-1)*a*a",
+     "why": "Manca la divisione per due nel coefficiente binomiale."
+    }
+   ]
+  },
+  {
+   "id": "mc02-teorema-resto",
+   "topic": "teorema del resto",
+   "concepts": [
+    "teorema del resto",
+    "divisione fra polinomi"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "p",
+     "from": -7,
+     "to": 7
+    },
+    {
+     "name": "q",
+     "from": -7,
+     "to": 7
+    },
+    {
+     "name": "r",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(p)",
+    "abs(a*a*a+p*a*a+q*a+r)"
+   ],
+   "answer": "a*a*a+p*a*a+q*a+r",
+   "check": "risposta-(a*a*a+p*a*a+q*a+r)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il resto della divisione di \\(x^3{{sign(p)}}x^2{{sign(q)}}x{{sign(r)}}\\) per \\(x{{sign(0-a)}}\\)?",
+   "explanation": "Per il teorema del resto il resto vale il valore del polinomio in \\({{a}}\\), cioè \\({{a}}^3{{sign(p)}}\\cdot{{a}}^2{{sign(q)}}\\cdot{{a}}{{sign(r)}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "0-(a*a*a+p*a*a+q*a+r)",
+     "why": "Il segno del valore sostituito risulta invertito."
+    },
+    {
+     "value": "r",
+     "why": "È il solo termine noto del polinomio."
+    },
+    {
+     "value": "0-a*a*a-p*a*a-q*a+r",
+     "why": "Il polinomio è stato calcolato in \\({{0-a}}\\) invece che in \\({{a}}\\)."
+    },
+    {
+     "value": "1+p+q+r",
+     "why": "Il polinomio è stato calcolato in uno invece che in \\({{a}}\\)."
+    }
+   ]
+  },
+  {
+   "id": "mc02-ruffini",
+   "topic": "regola di Ruffini",
+   "concepts": [
+    "regola di Ruffini",
+    "radici razionali di un polinomio"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "p",
+     "from": -7,
+     "to": 7
+    },
+    {
+     "name": "q",
+     "from": -7,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(p)",
+    "abs(q)",
+    "abs(a+p)",
+    "abs(a*(a+p)+q)"
+   ],
+   "answer": "a+p",
+   "check": "risposta-(a+p)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Dividendo \\(x^3{{sign(p)}}x^2{{sign(q)}}x{{sign(0-a*(a*(a+p)+q))}}\\) per \\(x{{sign(0-a)}}\\) con la regola di Ruffini, qual è il coefficiente di \\(x\\) nel quoziente?",
+   "explanation": "La regola di Ruffini abbassa i coefficienti \\(1\\), \\({{p}}\\), \\({{q}}\\): il primo resta \\(1\\), il secondo diventa \\(1\\cdot{{a}}{{sign(p)}}={{a+p}}\\), quindi il quoziente è \\(x^2{{sign(a+p)}}x{{sign(a*(a+p)+q)}}\\) e il coefficiente di \\(x\\) vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "p",
+     "why": "È il coefficiente di \\(x^2\\) del dividendo, prima del passaggio di Ruffini."
+    },
+    {
+     "value": "a*(a+p)+q",
+     "why": "È il termine noto del quoziente invece del coefficiente di \\(x\\)."
+    },
+    {
+     "value": "0-(a+p)",
+     "why": "Il segno risulta invertito, come se si dividesse per \\(x{{sign(a)}}\\)."
+    },
+    {
+     "value": "a*p",
+     "why": "I due valori sono stati moltiplicati invece che sommati."
+    }
+   ]
+  },
+  {
+   "id": "mc02-monomi-simili",
+   "topic": "riduzione di monomi simili",
+   "concepts": [
+    "monomi simili e riduzione",
+    "operazioni fra monomi e polinomi"
+   ],
+   "difficulty": "base",
+   "seconds": 55,
+   "vars": [
+    {
+     "name": "p",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "r",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "i",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "j",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(q)",
+    "abs(r)",
+    "abs(p+q+r)",
+    "abs(i-j)",
+    "abs(p+q)"
+   ],
+   "answer": "p+q+r",
+   "check": "risposta-(p+q+r)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Riducendo \\({{p}}x^{{{i}}}y^{{{j}}}{{sign(q)}}x^{{{i}}}y^{{{j}}}{{sign(r)}}x^{{{i}}}y^{{{j}}}\\), qual è il coefficiente del monomio che resta?",
+   "explanation": "I tre monomi sono simili, perché hanno le stesse lettere con gli stessi esponenti, quindi si sommano i coefficienti: \\({{p}}{{sign(q)}}{{sign(r)}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "p*q*r",
+     "why": "I coefficienti sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "p",
+     "why": "È il coefficiente del solo primo monomio."
+    },
+    {
+     "value": "0-(p+q+r)",
+     "why": "Il segno della somma risulta invertito."
+    },
+    {
+     "value": "p+q",
+     "why": "Il terzo monomio è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mc02-grado-polinomio",
+   "topic": "grado di un polinomio",
+   "concepts": [
+    "polinomi e grado"
+   ],
+   "difficulty": "base",
+   "seconds": 50,
+   "vars": [
+    {
+     "name": "i",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "j",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "h",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(i-j)",
+    "max(0,i+j-h)",
+    "abs(h-i)",
+    "abs(h-j)"
+   ],
+   "answer": "i+j",
+   "check": "risposta-(i+j)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il grado del polinomio \\({{k}}x^{{{i}}}y^{{{j}}}+x^{{{h}}}-{{k}}y\\)?",
+   "explanation": "Il grado di un polinomio è il grado maggiore fra i suoi monomi. Qui i gradi valgono \\({{i+j}}\\), \\({{h}}\\) e \\(1\\), quindi il grado del polinomio è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "h",
+     "why": "È il grado del secondo monomio invece del maggiore."
+    },
+    {
+     "value": "i+j+h",
+     "why": "I gradi dei monomi sono stati sommati fra loro."
+    },
+    {
+     "value": "max(i,j)",
+     "why": "È l'esponente maggiore di una sola lettera."
+    },
+    {
+     "value": "i+j+1",
+     "why": "Il grado del monomio di primo grado è stato sommato al maggiore."
+    }
+   ]
+  },
+  {
+   "id": "mc02-raccoglimento",
+   "topic": "raccoglimento a fattore comune",
+   "concepts": [
+    "raccoglimento totale e parziale",
+    "MCD e mcm di monomi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "u",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "i",
+     "from": 2,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(u)"
+   ],
+   "answer": "g",
+   "check": "risposta-g",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Nel raccoglimento totale di \\({{g*u}}x^{{{i+1}}}+{{g*(u+1)}}x^{{{i}}}\\), qual è il coefficiente del fattore raccolto \\(x^{{{i}}}\\)?",
+   "explanation": "I coefficienti \\({{g*u}}\\) e \\({{g*(u+1)}}\\) hanno massimo comune divisore \\({{g}}\\), dato che \\({{u}}\\) e \\({{u+1}}\\) sono consecutivi e quindi privi di fattori comuni; la potenza comune è \\(x^{{{i}}}\\), quindi si raccoglie \\({{g}}x^{{{i}}}\\) e resta \\({{u}}x+{{u+1}}\\).",
+   "distractors": [
+    {
+     "value": "g*u",
+     "why": "È il coefficiente del primo termine invece del fattore comune."
+    },
+    {
+     "value": "g*(u+1)",
+     "why": "È il coefficiente del secondo termine invece del fattore comune."
+    },
+    {
+     "value": "g*u+g*(u+1)",
+     "why": "I due coefficienti sono stati sommati invece di cercarne il divisore comune."
+    },
+    {
+     "value": "u+u+1",
+     "why": "Il fattore comune è stato diviso via due volte."
+    }
+   ]
+  },
+  {
+   "id": "mc02-trinomio",
+   "topic": "scomposizione di un trinomio",
+   "concepts": [
+    "trinomio di secondo grado",
+    "scomposizione con i prodotti notevoli"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(p)",
+    "abs(q)",
+    "abs(p+q)",
+    "abs(p*q)"
+   ],
+   "answer": "p*q",
+   "check": "risposta-p*q",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Scomponendo \\(x^2{{sign(0-(p+q))}}x{{sign(p*q)}}\\) in \\((x-\\alpha)(x-\\beta)\\), quanto vale il prodotto \\(\\alpha\\beta\\)?",
+   "explanation": "Il trinomio si scompone in \\((x-({{p}}))(x-({{q}}))\\), quindi il prodotto delle due radici vale \\({{p}}\\cdot{{q}}={{risposta}}\\), cioè il termine noto.",
+   "distractors": [
+    {
+     "value": "p+q",
+     "why": "È la somma delle due radici invece del prodotto."
+    },
+    {
+     "value": "0-(p+q)",
+     "why": "È il coefficiente di \\(x\\), cioè l'opposto della somma."
+    },
+    {
+     "value": "0-p*q",
+     "why": "Il segno del prodotto risulta invertito."
+    },
+    {
+     "value": "p*q+p+q",
+     "why": "Somma e prodotto sono stati sommati fra loro."
+    }
+   ]
+  },
+  {
+   "id": "mc02-scomposizione-notevole",
+   "topic": "scomposizione con i prodotti notevoli",
+   "concepts": [
+    "scomposizione con i prodotti notevoli",
+    "prodotti notevoli"
+   ],
+   "difficulty": "media",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a)",
+    "abs(b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Come si scompone \\({{a*a}}x^2-{{b*b}}\\)?",
+   "explanation": "Si riconosce una differenza di quadrati, dato che \\({{a*a}}x^2=({{a}}x)^2\\) e \\({{b*b}}={{b}}^2\\), quindi la scomposizione è \\(({{a}}x+{{b}})({{a}}x-{{b}})\\).",
+   "choices": [
+    {
+     "text": "\\(({{a}}x+{{b}})({{a}}x-{{b}})\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(({{a}}x-{{b}})^2\\)",
+     "why": "Lo sviluppo di quel quadrato porterebbe il doppio prodotto \\(-{{2*a*b}}x\\), assente dal polinomio."
+    },
+    {
+     "text": "\\(({{a}}x+{{b}})^2\\)",
+     "why": "Lo sviluppo di quel quadrato porterebbe il doppio prodotto \\({{2*a*b}}x\\), assente dal polinomio."
+    },
+    {
+     "text": "\\(({{a*a}}x+{{b*b}})(x-1)\\)",
+     "why": "Svolgendo quel prodotto comparirebbe un termine in \\(x\\), assente dal polinomio."
+    },
+    {
+     "text": "non è scomponibile fra i numeri interi",
+     "why": "La differenza di due quadrati è sempre scomponibile come somma per differenza."
+    }
+   ]
+  },
+  {
+   "id": "mc02-frazione-dominio",
+   "topic": "dominio di una frazione algebrica",
+   "concepts": [
+    "frazioni algebriche e dominio",
+    "legge di annullamento del prodotto"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "p",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(p)",
+    "abs(q)",
+    "abs(p+q)",
+    "abs(p*q)"
+   ],
+   "answer": "p+q",
+   "check": "risposta-(p+q)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "La frazione algebrica \\(\\dfrac{x+1}{x^2{{sign(0-(p+q))}}x{{sign(p*q)}}}\\) perde significato per due valori di \\(x\\). Quanto vale la loro somma?",
+   "explanation": "Il denominatore si annulla dove \\((x-({{p}}))(x-({{q}}))=0\\), cioè per \\(x={{p}}\\) e \\(x={{q}}\\); la loro somma vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "p*q",
+     "why": "È il prodotto dei due valori esclusi invece della somma."
+    },
+    {
+     "value": "0-(p+q)",
+     "why": "È il coefficiente di \\(x\\) al denominatore, cioè l'opposto della somma."
+    },
+    {
+     "value": "p",
+     "why": "È uno solo dei due valori esclusi."
+    },
+    {
+     "value": "p+q-1",
+     "why": "Il valore che annulla il numeratore è stato sottratto dalla somma."
+    }
+   ]
+  },
+  {
+   "id": "mc02-somma-frazioni",
+   "topic": "somma di frazioni algebriche",
+   "concepts": [
+    "operazioni fra frazioni algebriche",
+    "frazioni algebriche e dominio"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(p)",
+    "abs(a+b)"
+   ],
+   "answer": "a+b",
+   "check": "risposta-(a+b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Sommando \\(\\dfrac{{{a}}}{x-{{p}}}+\\dfrac{{{b}}}{x+{{p}}}\\), qual è il coefficiente di \\(x\\) al numeratore?",
+   "explanation": "Il denominatore comune è \\(x^2-{{p*p}}\\) e il numeratore diventa \\({{a}}(x+{{p}})+{{b}}(x-{{p}})=({{a}}+{{b}})x+{{p*(a-b)}}\\), quindi il coefficiente di \\(x\\) vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a-b",
+     "why": "I due coefficienti sono stati sottratti invece che sommati."
+    },
+    {
+     "value": "p*(a-b)",
+     "why": "È il termine noto del numeratore invece del coefficiente di \\(x\\)."
+    },
+    {
+     "value": "a*b",
+     "why": "I due coefficienti sono stati moltiplicati."
+    },
+    {
+     "value": "a+b+p",
+     "why": "Il parametro è stato sommato ai coefficienti."
+    }
+   ]
+  },
+  {
+   "id": "mc02-molteplicita",
+   "topic": "zeri e molteplicità",
+   "concepts": [
+    "zeri e molteplicità",
+    "legge di annullamento del prodotto"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 5
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "a",
+     "from": -6,
+     "to": 6
+    },
+    {
+     "name": "b",
+     "from": -6,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a)",
+    "abs(b)",
+    "abs(m-n)"
+   ],
+   "answer": "m+n",
+   "check": "risposta-(m+n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il grado del polinomio \\((x{{sign(0-a)}})^{{{m}}}(x{{sign(0-b)}})^{{{n}}}\\), e quindi il numero di zeri contati con la loro molteplicità?",
+   "explanation": "Il grado vale la somma degli esponenti, \\({{m}}+{{n}}={{risposta}}\\). Gli zeri sono \\(x={{a}}\\) con molteplicità \\({{m}}\\) e \\(x={{b}}\\) con molteplicità \\({{n}}\\), che insieme danno \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2",
+     "why": "È il numero di zeri distinti, senza contare la molteplicità."
+    },
+    {
+     "value": "m*n",
+     "why": "Gli esponenti sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "max(m,n)",
+     "why": "È la molteplicità maggiore invece della loro somma."
+    },
+    {
+     "value": "m+n+2",
+     "why": "Gli zeri distinti sono stati sommati al grado."
+    }
+   ]
+  },
+  {
+   "id": "mc02-annullamento",
+   "topic": "legge di annullamento del prodotto",
+   "concepts": [
+    "legge di annullamento del prodotto",
+    "identità e verifica per sviluppo"
+   ],
+   "difficulty": "base",
+   "seconds": 65,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(b-c)",
+    "abs(a-c)"
+   ],
+   "answer": "3",
+   "check": "risposta-3",
+   "prompt": "Quante soluzioni distinte ha l'equazione \\((x-{{a}})(x+{{b}})(x-{{c}})=0\\)?",
+   "explanation": "Un prodotto si annulla quando si annulla almeno un fattore, quindi le soluzioni sono \\(x={{a}}\\), \\(x={{0-b}}\\) e \\(x={{c}}\\), tutte distinte.",
+   "choices": [
+    {
+     "text": "tre",
+     "correct": true
+    },
+    {
+     "text": "una sola",
+     "why": "Ciascuno dei tre fattori si annulla per un valore proprio di \\(x\\)."
+    },
+    {
+     "text": "due",
+     "why": "I tre valori \\({{a}}\\), \\({{0-b}}\\) e \\({{c}}\\) sono distinti fra loro."
+    },
+    {
+     "text": "nessuna",
+     "why": "Il valore \\(x={{a}}\\) annulla il primo fattore e quindi il prodotto."
+    },
+    {
+     "text": "infinite",
+     "why": "Un polinomio di terzo grado ha al massimo tre radici."
+    }
+   ]
+  }
+ ]
+}

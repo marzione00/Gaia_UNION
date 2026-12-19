@@ -4,11 +4,36 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 25 su 1 unità delle 125 con moduli, per una riserva di 12.501.981 quesiti concreti. I concetti coperti sono 19 dei 19 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 42 su 2 unità delle 125 con moduli, per una riserva di 12.639.506 quesiti concreti. I concetti coperti sono 39 dei 39 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
+| math-c02 | 17 | 137.525 | 20 | 20 | nessuno |
 | math-c04 | 25 | 12.501.981 | 19 | 19 | nessuno |
+
+## math-c02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc02-grado-monomio` | grado di un monomio | base | 45 | 834 | monomi e grado |
+| `mc02-prodotto-monomi` | prodotto di monomi | base | 55 | 1120 | operazioni fra monomi e polinomi; monomi e grado |
+| `mc02-mcm-monomi` | minimo comune multiplo di monomi | media | 80 | 446 | MCD e mcm di monomi |
+| `mc02-quadrato-binomio` | prodotti notevoli | base | 60 | 220 | prodotti notevoli; proprietà distributiva |
+| `mc02-differenza-quadrati` | prodotti notevoli | base | 55 | 100 | prodotti notevoli; identità e verifica per sviluppo |
+| `mc02-tartaglia` | potenze di un binomio | media | 95 | 38 | triangolo di Tartaglia e potenze di un binomio; prodotti notevoli |
+| `mc02-teorema-resto` | teorema del resto | media | 90 | 35.957 | teorema del resto; divisione fra polinomi |
+| `mc02-ruffini` | regola di Ruffini | media | 110 | 1714 | regola di Ruffini; radici razionali di un polinomio |
+| `mc02-monomi-simili` | riduzione di monomi simili | base | 55 | 93.625 | monomi simili e riduzione; operazioni fra monomi e polinomi |
+| `mc02-grado-polinomio` | grado di un polinomio | base | 50 | 848 | polinomi e grado |
+| `mc02-raccoglimento` | raccoglimento a fattore comune | media | 80 | 244 | raccoglimento totale e parziale; MCD e mcm di monomi |
+| `mc02-trinomio` | scomposizione di un trinomio | media | 90 | 284 | trinomio di secondo grado; scomposizione con i prodotti notevoli |
+| `mc02-scomposizione-notevole` | scomposizione con i prodotti notevoli | media | 75 | 56 | scomposizione con i prodotti notevoli; prodotti notevoli |
+| `mc02-frazione-dominio` | dominio di una frazione algebrica | media | 85 | 249 | frazioni algebriche e dominio; legge di annullamento del prodotto |
+| `mc02-somma-frazioni` | somma di frazioni algebriche | alta | 120 | 530 | operazioni fra frazioni algebriche; frazioni algebriche e dominio |
+| `mc02-molteplicita` | zeri e molteplicità | media | 85 | 924 | zeri e molteplicità; legge di annullamento del prodotto |
+| `mc02-annullamento` | legge di annullamento del prodotto | base | 65 | 336 | legge di annullamento del prodotto; identità e verifica per sviluppo |
+
+Difficoltà: 7 base, 9 media, 1 alta.
 
 ## math-c04
 
