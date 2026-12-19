@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 119 pianeti hanno i loro moduli: 2245 moduli di 24 tipi, 2.685.362 parole, di cui 397.588 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 120 pianeti hanno i loro moduli: 2265 moduli di 24 tipi, 2.711.325 parole, di cui 402.184 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -35,6 +35,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 102. Cercare la vita su Marte | 20 | 18 | 6 | 27.163 | 18% | 71 | 1150 |
 | 103. Europa e gli oceani sotto il ghiaccio | 20 | 18 | 6 | 26.836 | 18% | 71 | 1150 |
 | 104. Encelado e i suoi pennacchi | 20 | 18 | 6 | 26.261 | 18% | 70 | 1130 |
+| 105. Titano, la chimica senza acqua | 20 | 18 | 6 | 25.963 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -964,6 +965,35 @@ Concetti: criovulcanismo; pennacchio; strisce di tigre; velocità di fuga; veloc
 | 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 50 | 1150 | 234 | Cippus Norsil |
 | 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 50 | 1221 | 226 | Sceletus Mida |
 | 20 | Problemi sui pennacchi | Banca di problemi | Applica | 60 | 1192 | 540 | Naufragium Verpa |
+
+## 105. Titano, la chimica senza acqua
+
+*Un pianeta grande e freddo con atmosfera sottile e pesante, dove la colonia studia pozze di idrocarburi liquidi a cielo aperto e tiene una camera fredda che scende a novanta kelvin, per capire che cosa possa accadere in un solvente privo di acqua* Pianeta B-30, area «Mondi del sistema solare». Voci: Oddveig Sandnes, geologa delle pozze, che misura estensioni, profondità e viscosità delle risalite di idrocarburi; Chidinma Okorie, chimica dei solventi, che confronta le solubilità in acqua, in bitume liquido e in metano liquido; Fulvio Baraldi, tecnico della camera fredda, che tiene in funzione il criostato e gli spettrometri a bassa temperatura; Rosalba Tinelli, insegnante, che fa versare alle classi olio e acqua in uno stesso bicchiere prima di parlare di laghi di metano.
+
+Concetti: altezza di scala; atmosfera di azoto; fotochimica; radicale; tholin; nebbia organica; effetto serra; effetto anti-serra; ciclo del metano; laghi di idrocarburi; dune organiche; solvente apolare; legge di Arrhenius; energia di attivazione; legge di van 't Hoff; costante di equilibrio; numero di Love; ghiaccio ad alta pressione; chiralità; spettrometria di massa; volo rotorico; densità dell'atmosfera; velocità di fuga; cratere da impatto; protezione planetaria.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Una luna con un'atmosfera | Capitolo di campo | Base | 65 | 1527 | 248 | Portus Sollidu |
+| 02 | Fotochimica e nebbie organiche | Capitolo di campo | Applica | 70 | 1659 | 251 | base delle stazioni |
+| 03 | Serra, anti-serra e il ciclo del metano | Capitolo di campo | Approfondisci | 70 | 1704 | 250 | base delle stazioni |
+| 04 | Che cosa scioglie che cosa | Esperimento sul campo | Base | 55 | 1283 | 215 | Domus vitreae Tosol |
+| 05 | I dati di Huygens | Lettura di dati | Applica | 55 | 1250 | 231 | Statio tempestatum Liten |
+| 06 | Le pozze e i laghi | Analogia guidata | Base | 50 | 1168 | 177 | Saxum Quada |
+| 07 | Cinque errori su Titano | Errore del colono | Base | 50 | 1199 | 219 | Excubitorium Caca |
+| 08 | Una vita in un altro solvente | Dialogo | Approfondisci | 55 | 1378 | 207 | Observatorium Solse |
+| 09 | L'altezza di scala | Dimostrazione | Approfondisci | 55 | 1198 | 204 | Arcus Ternor |
+| 10 | L'atterraggio del 2005 | Caso della colonia | Base | 50 | 1256 | 188 | Silva lapidea Fenul |
+| 11 | Gli strumenti di Dragonfly | Biografia di uno strumento | Applica | 55 | 1348 | 228 | Bolis Tenora |
+| 12 | La potenza per volare | Stima di Fermi | Applica | 55 | 1330 | 220 | Spelunca Velgi |
+| 13 | L'interno rianalizzato | Storia di una scoperta | Approfondisci | 55 | 1354 | 212 | Crystalli Dacor |
+| 14 | Dalla chimica senza acqua alle biofirme | Ponte fra discipline | Approfondisci | 55 | 1413 | 223 | Vena Osbe |
+| 15 | Da Huygens a Dragonfly | Cronaca della colonia | Base | 50 | 1301 | 189 | Pharus Rais |
+| 16 | Glossario della chimica senza acqua | Glossario ragionato | Base | 45 | 1339 | 202 | Terebra Giton |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1214 | 194 | Fodina Riel |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1232 | 237 | Cippus Zape |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1125 | 257 | Sceletus Tonda |
+| 20 | Problemi su Titano | Banca di problemi | Applica | 65 | 685 | 444 | Naufragium Arto |
 
 ## 51. Materia, proprietà e densità
 

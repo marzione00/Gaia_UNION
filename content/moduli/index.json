@@ -20367,6 +20367,654 @@
     }
    ]
   },
+  "biology-30": {
+   "indice": 104,
+   "titolo": "Titano, la chimica senza acqua",
+   "area": "Mondi del sistema solare",
+   "pianeta": "B-30",
+   "colonia": "Portus Sollidu",
+   "villaggio": "Pagus Shaqeok",
+   "carta": {
+    "angolo": "Un pianeta grande e freddo con atmosfera sottile e pesante, dove la colonia studia pozze di idrocarburi liquidi a cielo aperto e tiene una camera fredda che scende a novanta kelvin, per capire che cosa possa accadere in un solvente privo di acqua",
+    "filo": [
+     "B-30 ha raggio 8059 chilometri e massa 2,026 volte quella terrestre, da cui una gravità di 12,41 metri al secondo quadrato, pari a 1,265 volte quella terrestre. Orbita a 1,065 unità astronomiche da G8V, una stella gialla con temperatura efficace di 5480 kelvin e luminosità 0,6761 volte quella solare. L'anno dura 414,3 giorni terrestri e il giorno 26,73 ore.",
+     "L'atmosfera è sottile e pesante: 0,412 bar di pressione al suolo, con una frazione di anidride carbonica del 87,7 per cento e il resto quasi tutto azoto. La massa molare media della miscela risulta attorno ai quarantadue grammi per mole, e insieme alla gravità elevata produce un'atmosfera schiacciata, in cui la pressione dimezza ogni tre chilometri di quota. La temperatura al suolo è di 12,7 gradi, con un effetto serra di 62,0 kelvin sopra la temperatura di equilibrio.",
+     "A quattordici chilometri dal porto si stende un campo di pozze di idrocarburi liquidi, alimentate da risalite che attraversano una formazione sedimentaria ricca di materia organica. Ventitré pozze sono state censite, la maggiore con una superficie di millequattrocento metri quadrati e una profondità massima di nove metri. Il liquido è una miscela di idrocarburi saturi, aromatici e resine, con una viscosità che varia di tre ordini di grandezza secondo la temperatura del giorno. Attorno alle pozze si forma una crosta di materiale organico indurito, che il vento sbriciola e trasporta in piccole dune sottovento.",
+     "Al programma che vi lavora spettano quattro questioni. La prima è la chimica di un solvente privo di acqua, dove si sciolgono gli idrocarburi e quasi nulla dei sali e delle molecole polari. La seconda è la velocità delle reazioni al freddo, studiata nella camera fredda che scende a novanta kelvin, dove il metano resta liquido. La terza è il destino del materiale organico depositato, che qui si indurisce in croste e dune come su Titano. La quarta è il volo con rotori in un'atmosfera di densità diversa da quella terrestre, questione pratica per i droni della colonia e analoga a quella della missione Dragonfly.",
+     "Il confronto con Titano procede per differenze oltre che per somiglianze. Qui l'atmosfera è sottile e schiacciata, lì densa e alta; qui il solvente non acquoso è un bitume a temperatura mite, lì è metano a novantaquattro kelvin; qui il volo richiede quasi il doppio della potenza terrestre, lì ne richiede quaranta volte meno. Il registro delle pozze riporta ogni misura locale accanto al valore corrispondente di Titano, affinché la distanza fra i due sistemi resti visibile."
+    ]
+   },
+   "parole": 25963,
+   "autovalutazione": 4596,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-30/01-una-luna-con-aria.md",
+     "titolo": "Una luna con un'atmosfera",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1527,
+     "autovalutazione": 248,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "resta",
+      "altezza",
+      "massa",
+      "composizione",
+      "prepara",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Portus Sollidu"
+     },
+     "concetti": [
+      "atmosfera di azoto",
+      "altezza di scala",
+      "densità dell'atmosfera",
+      "velocità di fuga"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-30/02-fotochimica-nebbie.md",
+     "titolo": "Fotochimica e nebbie organiche",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1659,
+     "autovalutazione": 251,
+     "esercizi": 3,
+     "sezioni": [
+      "reagenti",
+      "crescita",
+      "tholin",
+      "destino",
+      "prebiotica",
+      "misura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "fotochimica",
+      "radicale",
+      "tholin",
+      "nebbia organica",
+      "spettrometria di massa"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-30/03-clima-e-laghi.md",
+     "titolo": "Serra, anti-serra e il ciclo del metano",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1704,
+     "autovalutazione": 250,
+     "esercizi": 3,
+     "sezioni": [
+      "bilancio",
+      "profilo",
+      "ciclo",
+      "dune",
+      "aperto",
+      "radar",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "effetto serra",
+      "effetto anti-serra",
+      "ciclo del metano",
+      "laghi di idrocarburi",
+      "dune organiche"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-30/04-esperimento-solventi.md",
+     "titolo": "Che cosa scioglie che cosa",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1283,
+     "autovalutazione": 215,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "locale",
+      "titano",
+      "prima",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Domus vitreae Tosol"
+     },
+     "concetti": [
+      "solvente apolare",
+      "chiralità"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-30/05-dati-huygens.md",
+     "titolo": "I dati di Huygens",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1250,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "discesa",
+      "suolo",
+      "composizione",
+      "immagini",
+      "fuori",
+      "profilo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 7,
+      "name": "Statio tempestatum Liten"
+     },
+     "concetti": [
+      "altezza di scala",
+      "densità dell'atmosfera",
+      "spettrometria di massa"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-30/06-analogia-pozze.md",
+     "titolo": "Le pozze e i laghi",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1168,
+     "autovalutazione": 177,
+     "esercizi": 3,
+     "sezioni": [
+      "condividono",
+      "rompe",
+      "terza",
+      "usa",
+      "viscosita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Saxum Quada"
+     },
+     "concetti": [
+      "solvente apolare",
+      "laghi di idrocarburi",
+      "dune organiche"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-30/07-errori-titano.md",
+     "titolo": "Cinque errori su Titano",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1199,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "colore",
+      "freddo",
+      "equilibrio",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Excubitorium Caca"
+     },
+     "concetti": [
+      "nebbia organica",
+      "legge di Arrhenius",
+      "costante di equilibrio",
+      "numero di Love"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-30/08-dialogo-solventi.md",
+     "titolo": "Una vita in un altro solvente",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1378,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "ostacoli",
+      "favore",
+      "verificabile",
+      "camera",
+      "conclusione",
+      "limiti",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 12,
+      "name": "Observatorium Solse"
+     },
+     "concetti": [
+      "solvente apolare",
+      "chiralità",
+      "energia di attivazione"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-30/09-dimostrazione-altezza.md",
+     "titolo": "L'altezza di scala",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1198,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "significato",
+      "limiti",
+      "verifica",
+      "massa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 6,
+      "name": "Arcus Ternor"
+     },
+     "concetti": [
+      "altezza di scala",
+      "densità dell'atmosfera"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-30/10-caso-atterraggio.md",
+     "titolo": "L'atterraggio del 2005",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1256,
+     "autovalutazione": 188,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "canale",
+      "insegna",
+      "locale",
+      "discesa",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 1,
+      "name": "Silva lapidea Fenul"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "nebbia organica"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-30/11-strumenti-dragonfly.md",
+     "titolo": "Gli strumenti di Dragonfly",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1348,
+     "autovalutazione": 228,
+     "esercizi": 3,
+     "sezioni": [
+      "missione",
+      "strumenti",
+      "chiralita",
+      "drone",
+      "limiti",
+      "sito",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Bolis Tenora"
+     },
+     "concetti": [
+      "spettrometria di massa",
+      "chiralità",
+      "volo rotorico",
+      "cratere da impatto"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-30/12-stima-volo.md",
+     "titolo": "La potenza per volare",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1330,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "confronto",
+      "verifica",
+      "autonomia",
+      "trascura",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 26,
+      "name": "Spelunca Velgi"
+     },
+     "concetti": [
+      "volo rotorico",
+      "densità dell'atmosfera"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-30/13-scoperta-interno.md",
+     "titolo": "L'interno rianalizzato",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1354,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "rianalisi",
+      "modello",
+      "abitabilita",
+      "decidera",
+      "ritardo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 7,
+      "name": "Crystalli Dacor"
+     },
+     "concetti": [
+      "numero di Love",
+      "ghiaccio ad alta pressione"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-30/14-ponte-biofirme.md",
+     "titolo": "Dalla chimica senza acqua alle biofirme",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1413,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "biofirme",
+      "falsi",
+      "protezione",
+      "successivo",
+      "errore",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 9,
+      "name": "Vena Osbe"
+     },
+     "concetti": [
+      "fotochimica",
+      "nebbia organica",
+      "effetto anti-serra",
+      "chiralità",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-30/15-cronaca-titano.md",
+     "titolo": "Da Huygens a Dragonfly",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1301,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "voyager",
+      "fine",
+      "dragonfly",
+      "insegna",
+      "archivio",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Pharus Rais"
+     },
+     "concetti": [
+      "nebbia organica",
+      "ciclo del metano",
+      "numero di Love"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-30/16-glossario-titano.md",
+     "titolo": "Glossario della chimica senza acqua",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1339,
+     "autovalutazione": 202,
+     "esercizi": 3,
+     "sezioni": [
+      "atmosfera",
+      "chimica",
+      "interno",
+      "relazioni",
+      "numeri",
+      "confusioni",
+      "costruzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 29,
+      "name": "Terebra Giton"
+     },
+     "concetti": [
+      "altezza di scala",
+      "effetto anti-serra",
+      "solvente apolare",
+      "fotochimica",
+      "radicale",
+      "tholin",
+      "legge di van 't Hoff",
+      "numero di Love"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-30/17-relazione-stagione.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1214,
+     "autovalutazione": 194,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "cinetiche",
+      "risorse",
+      "aperte",
+      "avvertenze",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 8,
+      "name": "Fodina Riel"
+     },
+     "concetti": [
+      "solvente apolare",
+      "energia di attivazione",
+      "dune organiche"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-30/18-limiti-titano.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1232,
+     "autovalutazione": 237,
+     "esercizi": 3,
+     "sezioni": [
+      "osservazione",
+      "campionamento",
+      "temporale",
+      "logico",
+      "dichiarare",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 25,
+      "name": "Cippus Zape"
+     },
+     "concetti": [
+      "nebbia organica",
+      "spettrometria di massa",
+      "numero di Love",
+      "ciclo del metano"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-30/19-sintesi-titano.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1125,
+     "autovalutazione": 257,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "distinzioni",
+      "aperto",
+      "posto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 10,
+      "name": "Sceletus Tonda"
+     },
+     "concetti": [
+      "altezza di scala",
+      "fotochimica",
+      "ciclo del metano",
+      "solvente apolare",
+      "protezione planetaria"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-30/20-problemi-titano.md",
+     "titolo": "Problemi su Titano",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 685,
+     "autovalutazione": 444,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 1,
+      "name": "Naufragium Arto"
+     },
+     "concetti": [
+      "altezza di scala",
+      "densità dell'atmosfera",
+      "legge di Arrhenius",
+      "legge di van 't Hoff",
+      "volo rotorico",
+      "effetto serra"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",
