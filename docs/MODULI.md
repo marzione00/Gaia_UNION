@@ -2,7 +2,7 @@
 
 Questo file è generato da `node scripts/moduli.mjs` a partire da `content/moduli/`; `tests/moduli.test.mjs` controlla che corrisponda ai file dei moduli. La guida editoriale è in `docs/GUIDA_MODULI.md`.
 
-Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 120 pianeti hanno i loro moduli: 2265 moduli di 24 tipi, 2.711.325 parole, di cui 402.184 negli esercizi e nelle domande di autovalutazione (15%).
+Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famiglie. Finora 121 pianeti hanno i loro moduli: 2285 moduli di 24 tipi, 2.737.692 parole, di cui 406.876 negli esercizi e nelle domande di autovalutazione (15%).
 
 | Pianeta | Moduli | Tipi | Famiglie | Parole | Autovalutazione | Esercizi | Minuti |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -36,6 +36,7 @@ Dalla versione 1.82.0 i pianeti ospitano moduli didattici di 24 tipi in 6 famigl
 | 103. Europa e gli oceani sotto il ghiaccio | 20 | 18 | 6 | 26.836 | 18% | 71 | 1150 |
 | 104. Encelado e i suoi pennacchi | 20 | 18 | 6 | 26.261 | 18% | 70 | 1130 |
 | 105. Titano, la chimica senza acqua | 20 | 18 | 6 | 25.963 | 18% | 70 | 1120 |
+| 106. Scoprire gli esopianeti | 20 | 18 | 6 | 26.367 | 18% | 70 | 1120 |
 | 51. Materia, proprietà e densità | 19 | 17 | 6 | 22.302 | 16% | 48 | 755 |
 | 52. Atomi, isotopi e massa media | 20 | 18 | 6 | 22.604 | 14% | 48 | 800 |
 | 53. Mole e quantità di sostanza | 20 | 18 | 6 | 22.267 | 13% | 50 | 810 |
@@ -994,6 +995,35 @@ Concetti: altezza di scala; atmosfera di azoto; fotochimica; radicale; tholin; n
 | 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1232 | 237 | Cippus Zape |
 | 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1125 | 257 | Sceletus Tonda |
 | 20 | Problemi su Titano | Banca di problemi | Applica | 65 | 685 | 444 | Naufragium Arto |
+
+## 106. Scoprire gli esopianeti
+
+*Una colonia su un pianeta caldo e nuvoloso che gira in due giorni e mezzo attorno a una nana rossa, con una specola d'alta quota sopra il mantello di nubi, dove il programma misura i transiti dei mondi vicini e calcola che aspetto avrebbe il proprio pianeta visto da fuori* Pianeta B-31, area «Cercare la vita nella galassia». Voci: Ileana Scordato, astronoma dei transiti, che misura curve di luce e ne stima le profondità; Taavi Rinne, tecnico degli spettrografi, che mantiene stabile lo strumento delle velocità radiali; Awa Diagne, statistica delle popolazioni planetarie, che corregge i conteggi per le preferenze dei metodi; Bruno Zaccagnini, insegnante, che fa oscillare alle classi una pallina davanti a una lampada prima di parlare di transiti.
+
+Concetti: velocità radiale; effetto Doppler; semiampiezza; massa minima; transito; profondità del transito; durata del transito; probabilità di transito; curva di luce; oscuramento al bordo; falso positivo; validazione statistica; densità media; microlente gravitazionale; immagine diretta; coronografo; astrometria; gioviano caldo; super-Terra; valle dei raggi; zona abitabile; preferenze di un metodo; astrosismologia; contrasto.
+
+| N. | Titolo | Tipo | Livello | Minuti | Parole | Autovalutazione | Luogo |
+|---:|---|---|---|---:|---:|---:|---|
+| 01 | Perché è difficile vederli | Capitolo di campo | Base | 65 | 1668 | 220 | Nova Lira |
+| 02 | Le velocità radiali | Capitolo di campo | Applica | 70 | 1700 | 230 | base delle stazioni |
+| 03 | I transiti | Capitolo di campo | Approfondisci | 70 | 1614 | 221 | base delle stazioni |
+| 04 | Un transito sul tavolo | Esperimento sul campo | Base | 55 | 1262 | 218 | Domus vitreae Pasol |
+| 05 | B-31 visto da fuori | Lettura di dati | Applica | 55 | 1275 | 232 | Observatorium Cato |
+| 06 | La lucciola e il faro | Analogia guidata | Base | 50 | 1287 | 221 | Pharus Tenver |
+| 07 | Cinque errori sugli esopianeti | Errore del colono | Base | 50 | 1254 | 224 | Excubitorium Solra |
+| 08 | Quanti mondi come il nostro | Dialogo | Approfondisci | 55 | 1337 | 231 | Statio tempestatum Cari |
+| 09 | La semiampiezza della velocità radiale | Dimostrazione | Approfondisci | 55 | 1210 | 212 | Arcus Zaton |
+| 10 | 51 Pegasi b, 1995 | Caso della colonia | Base | 50 | 1436 | 207 | Silva lapidea Silter |
+| 11 | Dagli spettrografi a PLATO | Biografia di uno strumento | Applica | 55 | 1244 | 189 | Bolis Duse |
+| 12 | La probabilità di transito | Stima di Fermi | Applica | 55 | 1227 | 225 | Spelunca Lernor |
+| 13 | La valle dei raggi | Storia di una scoperta | Approfondisci | 55 | 1245 | 240 | Crystalli Peal |
+| 14 | Dalla scoperta alla caratterizzazione | Ponte fra discipline | Approfondisci | 55 | 1219 | 231 | Vena Lergi |
+| 15 | Da Wolszczan a Roman | Cronaca della colonia | Base | 50 | 1139 | 216 | Pharus Tonda |
+| 16 | Glossario della ricerca dei mondi | Glossario ragionato | Base | 45 | 1536 | 204 | Terebra Norcor |
+| 17 | La relazione della quarta stagione | Relazione di campo | Applica | 55 | 1236 | 219 | Fodina Arca |
+| 18 | I limiti di quel che sappiamo | Modello e limiti | Approfondisci | 55 | 1173 | 223 | Cippus Osfen |
+| 19 | Che cosa resta del capitolo | Sintesi | Approfondisci | 55 | 1269 | 229 | Sceletus Tersa |
+| 20 | Problemi sugli esopianeti | Banca di problemi | Applica | 65 | 1036 | 500 | Naufragium Rava |
 
 ## 51. Materia, proprietà e densità
 

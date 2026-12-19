@@ -21015,6 +21015,666 @@
     }
    ]
   },
+  "biology-31": {
+   "indice": 105,
+   "titolo": "Scoprire gli esopianeti",
+   "area": "Cercare la vita nella galassia",
+   "pianeta": "B-31",
+   "colonia": "Nova Lira",
+   "villaggio": "",
+   "carta": {
+    "angolo": "Una colonia su un pianeta caldo e nuvoloso che gira in due giorni e mezzo attorno a una nana rossa, con una specola d'alta quota sopra il mantello di nubi, dove il programma misura i transiti dei mondi vicini e calcola che aspetto avrebbe il proprio pianeta visto da fuori",
+    "filo": [
+     "B-31 ha raggio 7008 chilometri e massa 1,331 volte quella terrestre, da cui una gravità di 10,79 metri al secondo quadrato, pari a 1,100 volte quella terrestre. Orbita a 0,0204 unità astronomiche da M5V, una nana rossa con temperatura efficace di 3060 kelvin e luminosità 0,0030 volte quella solare. L'anno dura 2,6408 giorni terrestri e il giorno 17,04 ore, quindi un anno contiene poco meno di quattro giorni locali.",
+     "L'atmosfera pesa 21,58 bar al suolo, con pochissima anidride carbonica e il resto quasi tutto azoto, e un mantello di nubi riflette il 68,8 per cento della luce che arriva. La temperatura superficiale è di 86,4 gradi, appena 18,0 kelvin sopra la temperatura di equilibrio, perché l'albedo elevata compensa in parte la vicinanza alla stella. Il flusso ricevuto vale 727 volte cento quello terrestre, e la zona abitabile della stella comincia a 0,0522 unità astronomiche, cioè due volte e mezzo più lontano dell'orbita della colonia.",
+     "La specola del programma sorge a quattordici chilometri di quota, sulla cresta del massiccio vulcanico a est del porto, dove la pressione scende a 5,2 bar e il mantello di nubi resta al di sotto. Da lì si misurano le curve di luce delle stelle vicine, i transiti degli altri due pianeti del sistema e le velocità radiali con uno spettrografo sotto vuoto, che la colonia mantiene stabile al decimo di grado.",
+     "Il programma che vi lavora ha quattro questioni da affrontare. La prima è il contrasto: un pianeta brilla miliardi di volte meno della propria stella, e le misure indirette aggirano questo ostacolo invece di vincerlo. La seconda è la geometria: un transito richiede un allineamento che capita di rado, e la probabilità si calcola. La terza è la selezione: ogni metodo trova con facilità alcuni tipi di pianeti, quindi i cataloghi descrivono gli strumenti oltre che la Galassia. La quarta è la verifica: un calo periodico di luce può venire da una coppia di stelle invece che da un pianeta.",
+     "B-31 stesso serve da caso di studio. Visto da lontano produrrebbe un transito profondo 2 641 parti per milione, trentuno volte quello della Terra davanti al Sole, con una durata di cinquantaquattro minuti e una probabilità di allineamento del 4,5 per cento. La velocità radiale della stella oscillerebbe con semiampiezza di 2,07 metri al secondo, ventitré volte il valore che la Terra impone al Sole. Il programma usa questi numeri in ogni modulo, perché mostrano con un esempio concreto perché i mondi attorno alle nane rosse siano i più facili da trovare."
+    ]
+   },
+   "parole": 26367,
+   "autovalutazione": 4692,
+   "moduli": [
+    {
+     "id": "m01",
+     "file": "content/moduli/biology-31/01-perche-difficile.md",
+     "titolo": "Perché è difficile vederli",
+     "tipo": "capitolo",
+     "livello": "base",
+     "minuti": 65,
+     "parole": 1668,
+     "autovalutazione": 220,
+     "esercizi": 3,
+     "sezioni": [
+      "contrasto",
+      "separazione",
+      "indiretti",
+      "centro",
+      "prepara",
+      "indiretti-limiti",
+      "specola",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "settlement",
+      "index": 0,
+      "name": "Nova Lira"
+     },
+     "concetti": [
+      "contrasto",
+      "immagine diretta",
+      "coronografo",
+      "astrometria"
+     ]
+    },
+    {
+     "id": "m02",
+     "file": "content/moduli/biology-31/02-velocita-radiali.md",
+     "titolo": "Le velocità radiali",
+     "tipo": "capitolo",
+     "livello": "applica",
+     "minuti": 70,
+     "parole": 1700,
+     "autovalutazione": 230,
+     "esercizi": 3,
+     "sezioni": [
+      "principio",
+      "ordini",
+      "misure",
+      "stella",
+      "indispensabile",
+      "curva",
+      "forma",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "velocità radiale",
+      "effetto Doppler",
+      "semiampiezza",
+      "massa minima"
+     ]
+    },
+    {
+     "id": "m03",
+     "file": "content/moduli/biology-31/03-transiti.md",
+     "titolo": "I transiti",
+     "tipo": "capitolo",
+     "livello": "approfondisci",
+     "minuti": 70,
+     "parole": 1614,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "grandezze",
+      "forma",
+      "falsi",
+      "densita",
+      "missioni",
+      "durata",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "base",
+      "index": 0,
+      "name": "Base delle stazioni"
+     },
+     "concetti": [
+      "transito",
+      "profondità del transito",
+      "durata del transito",
+      "probabilità di transito",
+      "curva di luce",
+      "oscuramento al bordo",
+      "falso positivo",
+      "validazione statistica"
+     ]
+    },
+    {
+     "id": "m04",
+     "file": "content/moduli/biology-31/04-esperimento-transito.md",
+     "titolo": "Un transito sul tavolo",
+     "tipo": "esperimento",
+     "livello": "base",
+     "minuti": 55,
+     "parole": 1262,
+     "autovalutazione": 218,
+     "esercizi": 3,
+     "sezioni": [
+      "misura",
+      "protocollo",
+      "esiti",
+      "collegamento",
+      "utilita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 6,
+      "name": "Domus vitreae Pasol"
+     },
+     "concetti": [
+      "transito",
+      "profondità del transito",
+      "oscuramento al bordo"
+     ]
+    },
+    {
+     "id": "m05",
+     "file": "content/moduli/biology-31/05-dati-nostro-pianeta.md",
+     "titolo": "B-31 visto da fuori",
+     "tipo": "dati",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1275,
+     "autovalutazione": 232,
+     "esercizi": 3,
+     "sezioni": [
+      "dati",
+      "quattro",
+      "contrasto",
+      "sbaglierebbe",
+      "altri",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 11,
+      "name": "Observatorium Cato"
+     },
+     "concetti": [
+      "profondità del transito",
+      "durata del transito",
+      "probabilità di transito",
+      "semiampiezza",
+      "contrasto"
+     ]
+    },
+    {
+     "id": "m06",
+     "file": "content/moduli/biology-31/06-analogia-lucciola.md",
+     "titolo": "La lucciola e il faro",
+     "tipo": "analogia",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1287,
+     "autovalutazione": 221,
+     "esercizi": 3,
+     "sezioni": [
+      "immagine",
+      "regge",
+      "inganna",
+      "migliore",
+      "terzo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 4,
+      "name": "Pharus Tenver"
+     },
+     "concetti": [
+      "contrasto",
+      "immagine diretta",
+      "coronografo"
+     ]
+    },
+    {
+     "id": "m07",
+     "file": "content/moduli/biology-31/07-errori-esopianeti.md",
+     "titolo": "Cinque errori sugli esopianeti",
+     "tipo": "errore",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1254,
+     "autovalutazione": 224,
+     "esercizi": 3,
+     "sezioni": [
+      "cinque",
+      "cataloghi",
+      "massa",
+      "ultimi",
+      "correzione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 13,
+      "name": "Excubitorium Solra"
+     },
+     "concetti": [
+      "massa minima",
+      "profondità del transito",
+      "zona abitabile",
+      "contrasto",
+      "preferenze di un metodo"
+     ]
+    },
+    {
+     "id": "m08",
+     "file": "content/moduli/biology-31/08-dialogo-eta-terra.md",
+     "titolo": "Quanti mondi come il nostro",
+     "tipo": "dialogo",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1337,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "posizioni",
+      "definizione",
+      "correzione",
+      "nodo",
+      "conclusione",
+      "nane",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 9,
+      "name": "Statio tempestatum Cari"
+     },
+     "concetti": [
+      "preferenze di un metodo",
+      "zona abitabile",
+      "validazione statistica"
+     ]
+    },
+    {
+     "id": "m09",
+     "file": "content/moduli/biology-31/09-dimostrazione-semiampiezza.md",
+     "titolo": "La semiampiezza della velocità radiale",
+     "tipo": "dimostrazione",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1210,
+     "autovalutazione": 212,
+     "esercizi": 3,
+     "sezioni": [
+      "enunciato",
+      "passi",
+      "esponenti",
+      "limiti",
+      "verifica",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 0,
+      "name": "Arcus Zaton"
+     },
+     "concetti": [
+      "semiampiezza",
+      "velocità radiale",
+      "massa minima"
+     ]
+    },
+    {
+     "id": "m10",
+     "file": "content/moduli/biology-31/10-caso-51-pegasi.md",
+     "titolo": "51 Pegasi b, 1995",
+     "tipo": "caso",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1436,
+     "autovalutazione": 207,
+     "esercizi": 3,
+     "sezioni": [
+      "annuncio",
+      "previsto",
+      "resistenza",
+      "insegna",
+      "seguito",
+      "ancora",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 3,
+      "name": "Silva lapidea Silter"
+     },
+     "concetti": [
+      "gioviano caldo",
+      "velocità radiale",
+      "semiampiezza"
+     ]
+    },
+    {
+     "id": "m11",
+     "file": "content/moduli/biology-31/11-strumenti-missioni.md",
+     "titolo": "Dagli spettrografi a PLATO",
+     "tipo": "strumento",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1244,
+     "autovalutazione": 189,
+     "esercizi": 3,
+     "sezioni": [
+      "spettrografi",
+      "fotometri",
+      "altri",
+      "coronografi",
+      "prossima",
+      "limiti-spettrografo",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 5,
+      "name": "Bolis Duse"
+     },
+     "concetti": [
+      "astrosismologia",
+      "microlente gravitazionale",
+      "astrometria",
+      "coronografo"
+     ]
+    },
+    {
+     "id": "m12",
+     "file": "content/moduli/biology-31/12-stima-probabilita.md",
+     "titolo": "La probabilità di transito",
+     "tipo": "stima",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1227,
+     "autovalutazione": 225,
+     "esercizi": 3,
+     "sezioni": [
+      "schema",
+      "numeri",
+      "correzione",
+      "verifica",
+      "durata",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 16,
+      "name": "Spelunca Lernor"
+     },
+     "concetti": [
+      "probabilità di transito",
+      "preferenze di un metodo"
+     ]
+    },
+    {
+     "id": "m13",
+     "file": "content/moduli/biology-31/13-scoperta-valle.md",
+     "titolo": "La valle dei raggi",
+     "tipo": "scoperta",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1245,
+     "autovalutazione": 240,
+     "esercizi": 3,
+     "sezioni": [
+      "scoperta",
+      "spiegazione",
+      "masse",
+      "conta",
+      "atmosfere",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "rare",
+      "index": 8,
+      "name": "Crystalli Peal"
+     },
+     "concetti": [
+      "valle dei raggi",
+      "super-Terra",
+      "densità media",
+      "astrosismologia"
+     ]
+    },
+    {
+     "id": "m14",
+     "file": "content/moduli/biology-31/14-ponte-atmosfere.md",
+     "titolo": "Dalla scoperta alla caratterizzazione",
+     "tipo": "ponte",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1219,
+     "autovalutazione": 231,
+     "esercizi": 3,
+     "sezioni": [
+      "stabilito",
+      "condizioni",
+      "bersagli",
+      "lavoro",
+      "strumento",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 7,
+      "name": "Vena Lergi"
+     },
+     "concetti": [
+      "profondità del transito",
+      "contrasto",
+      "preferenze di un metodo",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m15",
+     "file": "content/moduli/biology-31/15-cronaca-esopianeti.md",
+     "titolo": "Da Wolszczan a Roman",
+     "tipo": "cronaca",
+     "livello": "base",
+     "minuti": 50,
+     "parole": 1139,
+     "autovalutazione": 216,
+     "esercizi": 3,
+     "sezioni": [
+      "sequenza",
+      "tempi",
+      "insegna",
+      "seguito",
+      "locale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 18,
+      "name": "Pharus Tonda"
+     },
+     "concetti": [
+      "gioviano caldo",
+      "microlente gravitazionale",
+      "astrometria",
+      "valle dei raggi"
+     ]
+    },
+    {
+     "id": "m16",
+     "file": "content/moduli/biology-31/16-glossario-esopianeti.md",
+     "titolo": "Glossario della ricerca dei mondi",
+     "tipo": "glossario",
+     "livello": "base",
+     "minuti": 45,
+     "parole": 1536,
+     "autovalutazione": 204,
+     "esercizi": 3,
+     "sezioni": [
+      "metodi",
+      "popolazioni",
+      "verifica",
+      "relazioni",
+      "numeri",
+      "confusioni",
+      "costruzione",
+      "unita",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 15,
+      "name": "Terebra Norcor"
+     },
+     "concetti": [
+      "velocità radiale",
+      "massa minima",
+      "transito",
+      "profondità del transito",
+      "oscuramento al bordo",
+      "falso positivo",
+      "gioviano caldo",
+      "valle dei raggi"
+     ]
+    },
+    {
+     "id": "m17",
+     "file": "content/moduli/biology-31/17-relazione-specola.md",
+     "titolo": "La relazione della quarta stagione",
+     "tipo": "relazione",
+     "livello": "applica",
+     "minuti": 55,
+     "parole": 1236,
+     "autovalutazione": 219,
+     "esercizi": 3,
+     "sezioni": [
+      "risultati",
+      "periodi",
+      "risorse",
+      "aperte",
+      "avvertenze",
+      "confronto",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 10,
+      "name": "Fodina Arca"
+     },
+     "concetti": [
+      "falso positivo",
+      "validazione statistica",
+      "curva di luce",
+      "preferenze di un metodo"
+     ]
+    },
+    {
+     "id": "m18",
+     "file": "content/moduli/biology-31/18-limiti-ricerca.md",
+     "titolo": "I limiti di quel che sappiamo",
+     "tipo": "limiti",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1173,
+     "autovalutazione": 223,
+     "esercizi": 3,
+     "sezioni": [
+      "selezione",
+      "stellari",
+      "conferme",
+      "logico",
+      "locale",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 17,
+      "name": "Cippus Osfen"
+     },
+     "concetti": [
+      "preferenze di un metodo",
+      "massa minima",
+      "validazione statistica",
+      "zona abitabile"
+     ]
+    },
+    {
+     "id": "m19",
+     "file": "content/moduli/biology-31/19-sintesi-esopianeti.md",
+     "titolo": "Che cosa resta del capitolo",
+     "tipo": "sintesi",
+     "livello": "approfondisci",
+     "minuti": 55,
+     "parole": 1269,
+     "autovalutazione": 229,
+     "esercizi": 3,
+     "sezioni": [
+      "relazioni",
+      "distinzioni",
+      "statistica",
+      "coprire",
+      "posto",
+      "aggiunge",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "find",
+      "index": 13,
+      "name": "Sceletus Tersa"
+     },
+     "concetti": [
+      "transito",
+      "velocità radiale",
+      "massa minima",
+      "valle dei raggi",
+      "preferenze di un metodo"
+     ]
+    },
+    {
+     "id": "m20",
+     "file": "content/moduli/biology-31/20-problemi-esopianeti.md",
+     "titolo": "Problemi sugli esopianeti",
+     "tipo": "problemi",
+     "livello": "applica",
+     "minuti": 65,
+     "parole": 1036,
+     "autovalutazione": 500,
+     "esercizi": 13,
+     "sezioni": [
+      "dati",
+      "avvertenze",
+      "impostazione",
+      "esercizi",
+      "fonti"
+     ],
+     "luogo": {
+      "type": "site",
+      "index": 2,
+      "name": "Naufragium Rava"
+     },
+     "concetti": [
+      "profondità del transito",
+      "durata del transito",
+      "probabilità di transito",
+      "semiampiezza",
+      "densità media",
+      "massa minima"
+     ]
+    }
+   ]
+  },
   "chemistry-01": {
    "indice": 50,
    "titolo": "Materia, proprietà e densità",
