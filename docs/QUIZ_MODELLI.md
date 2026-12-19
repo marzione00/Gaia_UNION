@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 132 su 7 unità delle 125 con moduli, per una riserva di 13.037.651 quesiti concreti. I concetti coperti sono 137 dei 137 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 150 su 8 unità delle 125 con moduli, per una riserva di 13.279.288 quesiti concreti. I concetti coperti sono 156 dei 156 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -15,6 +15,7 @@ Finora i modelli sono 132 su 7 unità delle 125 con moduli, per una riserva di 1
 | math-c05 | 17 | 124.099 | 19 | 19 | nessuno |
 | math-c06 | 20 | 3796 | 20 | 20 | nessuno |
 | math-c07 | 16 | 35.784 | 19 | 19 | nessuno |
+| math-c08 | 18 | 241.637 | 19 | 19 | nessuno |
 
 ## math-c01
 
@@ -196,3 +197,28 @@ Difficoltà: 6 base, 11 media, 3 alta.
 | `mc07-retta-equazione` | equazione della retta | base | 75 | 6472 | equazione della retta; coefficiente angolare e intercetta |
 
 Difficoltà: 4 base, 10 media, 2 alta.
+
+## math-c08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc08-dominio-naturale` | dominio naturale | base | 75 | 290 | dominio naturale; funzione, dominio e codominio |
+| `mc08-immagine` | immagine di una funzione | base | 75 | 212 | immagine; massimi e minimi |
+| `mc08-zeri` | zeri di una funzione | media | 85 | 241 | zeri e segno; immagine |
+| `mc08-intersezioni` | intersezioni fra grafici | media | 90 | 2820 | intersezioni fra grafici; funzioni elementari |
+| `mc08-pari-dispari` | funzioni pari e dispari | media | 85 | 44 | funzioni pari e dispari; grafico di una funzione |
+| `mc08-traslazione` | traslazioni e riflessioni | media | 85 | 504 | traslazioni e riflessioni; grafico di una funzione |
+| `mc08-dilatazione` | dilatazioni | media | 90 | 36 | dilatazioni; traslazioni e riflessioni |
+| `mc08-vertice` | massimi e minimi | media | 95 | 140 | massimi e minimi; crescita e decrescenza |
+| `mc08-iniettivita` | iniettività e suriettività | media | 95 | 198 | iniettività e suriettività; funzione inversa |
+| `mc08-inversa` | funzione inversa | media | 90 | 1508 | funzione inversa; iniettività e suriettività |
+| `mc08-composizione` | composizione di funzioni | media | 95 | 13.178 | composizione di funzioni; funzioni elementari |
+| `mc08-tratti` | funzioni definite a tratti | media | 95 | 10.225 | funzioni definite a tratti; grafico di una funzione |
+| `mc08-gradini` | funzioni a gradini | media | 95 | 13.912 | funzioni a gradini; funzioni definite a tratti |
+| `mc08-ottimizzazione` | ottimizzazione con vincoli | alta | 110 | 26 | ottimizzazione con vincoli; massimi e minimi |
+| `mc08-ricostruzione` | ricostruzione della legge dai dati | alta | 115 | 162.055 | ricostruzione della legge dai dati; intersezioni fra grafici |
+| `mc08-crescita` | crescita e decrescenza | base | 80 | 152 | crescita e decrescenza; massimi e minimi |
+| `mc08-funzioni-elementari` | funzioni elementari | base | 80 | 39 | funzioni elementari; grafico di una funzione |
+| `mc08-codominio` | dominio e codominio | media | 85 | 36.057 | funzione, dominio e codominio; immagine |
+
+Difficoltà: 4 base, 12 media, 2 alta.
