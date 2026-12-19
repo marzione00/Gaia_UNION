@@ -1,0 +1,1065 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c03",
+ "planet": 3,
+ "discipline": "Matematica",
+ "title": "Radicali · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc03-radice-nesima",
+   "topic": "radice n-esima di una potenza",
+   "concepts": [
+    "radice quadrata e radice n-esima",
+    "potenze con esponente razionale"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "from": 3,
+     "to": 5
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(n-k)",
+    "abs(b-1)",
+    "max(0,1000000-pow(b,k*n))"
+   ],
+   "answer": "pow(b,k)",
+   "check": "pow(risposta,n)-pow(b,k*n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(\\sqrt[{{n}}]{{{pow(b,k*n)}}}\\)?",
+   "explanation": "Il radicando vale \\({{b}}^{{{k*n}}}\\), quindi la radice \\({{n}}\\)-esima lascia \\({{b}}^{{{k}}}={{risposta}}\\), dato che l'esponente si divide per l'indice.",
+   "distractors": [
+    {
+     "value": "pow(b,k*n)",
+     "why": "Il radicando è stato riportato senza estrarre la radice."
+    },
+    {
+     "value": "pow(b,k)*n",
+     "why": "L'indice è stato moltiplicato invece di dividere l'esponente."
+    },
+    {
+     "value": "pow(b,k+n)",
+     "why": "L'indice è stato sommato all'esponente invece di dividerlo."
+    },
+    {
+     "value": "pow(b,k)+b",
+     "why": "Una copia della base è stata aggiunta al risultato."
+    }
+   ]
+  },
+  {
+   "id": "mc03-indice-pari",
+   "topic": "indice pari e indice dispari",
+   "concepts": [
+    "indice pari e indice dispari",
+    "dominio di un radicale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "n",
+     "values": [
+      3,
+      5,
+      7
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(n)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quale fra queste scritture indica un numero reale?",
+   "explanation": "Con indice dispari il radicando negativo è ammesso, perché una potenza dispari conserva il segno: \\(\\sqrt[{{n}}]{-{{a}}}\\) vale l'opposto di \\(\\sqrt[{{n}}]{{{a}}}\\). Con indice pari il radicando negativo esce dai reali.",
+   "choices": [
+    {
+     "text": "\\(\\sqrt[{{n}}]{-{{a}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\sqrt{-{{a}}}\\)",
+     "why": "L'indice pari richiede radicando maggiore o uguale a zero, perché ogni quadrato reale è positivo o nullo."
+    },
+    {
+     "text": "\\(\\sqrt[{{n+1}}]{-{{a}}}\\)",
+     "why": "L'indice \\({{n+1}}\\) è pari, quindi il radicando negativo esce dai reali."
+    },
+    {
+     "text": "\\(\\sqrt[4]{-{{a}}}\\)",
+     "why": "L'indice quattro è pari, quindi il radicando negativo esce dai reali."
+    },
+    {
+     "text": "\\(\\sqrt[{{n}}]{-{{a}}}\\) soltanto per \\({{a}}\\) quadrato perfetto",
+     "why": "La radice di indice dispari esiste per ogni radicando reale, quadrato perfetto o meno."
+    }
+   ]
+  },
+  {
+   "id": "mc03-dominio-radicale",
+   "topic": "dominio di un radicale",
+   "concepts": [
+    "dominio di un radicale",
+    "indice pari e indice dispari"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": -24,
+     "to": 24
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "1-ceil(abs(b/a-round(b/a))-0.000001)",
+    "abs(b/a)"
+   ],
+   "answer": "0-b/a",
+   "check": "a*risposta+b",
+   "format": "\\(x\\ge{{valore}}\\)",
+   "prompt": "Qual è il dominio di \\(\\sqrt{{{a}}x{{sign(b)}}}\\)?",
+   "explanation": "L'indice pari impone radicando positivo o nullo: da \\({{a}}x{{sign(b)}}\\ge0\\) segue \\(x\\ge{{risposta}}\\), dato che \\({{a}}\\) è positivo e lascia il verso intatto.",
+   "distractors": [
+    {
+     "value": "b/a",
+     "why": "Il termine noto è stato portato al secondo membro conservandone il segno."
+    },
+    {
+     "value": "0-b*a",
+     "why": "Il termine noto è stato moltiplicato per il coefficiente invece di dividerlo."
+    },
+    {
+     "value": "0-b",
+     "why": "Il termine noto è stato cambiato di segno senza dividere per il coefficiente."
+    },
+    {
+     "value": "0-b/a-1",
+     "why": "Un'unità di troppo è stata sottratta all'estremo."
+    }
+   ]
+  },
+  {
+   "id": "mc03-radice-quadrato",
+   "topic": "radice di un quadrato e valore assoluto",
+   "concepts": [
+    "radice di un quadrato e valore assoluto",
+    "verifica di forme equivalenti"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 24
+    }
+   ],
+   "guards": [
+    "abs(k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Per ogni \\(x\\) reale, a che cosa equivale \\(\\sqrt{(x-{{k}})^2}\\)?",
+   "explanation": "La radice quadrata restituisce il valore positivo o nullo, quindi vale \\(|x-{{k}}|\\): per \\(x<{{k}}\\) la differenza è negativa e la radice ne dà l'opposto.",
+   "choices": [
+    {
+     "text": "\\(|x-{{k}}|\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(x-{{k}}\\)",
+     "why": "Per \\(x<{{k}}\\) la differenza è negativa, mentre la radice quadrata dà un valore positivo o nullo."
+    },
+    {
+     "text": "\\({{k}}-x\\)",
+     "why": "Per \\(x>{{k}}\\) quella differenza è negativa, mentre la radice quadrata dà un valore positivo o nullo."
+    },
+    {
+     "text": "\\(x^2-{{k*k}}\\)",
+     "why": "Elevare al quadrato la differenza dà \\(x^2-{{2*k}}x+{{k*k}}\\), diverso da quella scrittura."
+    },
+    {
+     "text": "\\(x+{{k}}\\)",
+     "why": "Lo sviluppo del quadrato di \\(x-{{k}}\\) conserva il segno meno, che quella scrittura perde."
+    }
+   ]
+  },
+  {
+   "id": "mc03-prodotto-radicali",
+   "topic": "prodotto di radicali",
+   "concepts": [
+    "proprietà del prodotto e del quoziente",
+    "estrazione e trasporto di fattori"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "max(0,ceil(abs(sqrt(a*b)-round(sqrt(a*b)))-0.000001))",
+    "max(0,ceil(abs(sqrt(a)-round(sqrt(a)))-0.000001))",
+    "max(0,ceil(abs(sqrt(b)-round(sqrt(b)))-0.000001))"
+   ],
+   "answer": "a*b",
+   "check": "risposta-a*b",
+   "format": "\\(\\sqrt{{{valore}}}\\)",
+   "prompt": "Quanto vale \\(\\sqrt{{{a}}}\\cdot\\sqrt{{{b}}}\\)?",
+   "explanation": "Radicali con lo stesso indice si moltiplicano sotto un'unica radice: \\(\\sqrt{{{a}}\\cdot{{b}}}=\\sqrt{{{risposta}}}\\).",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "I radicandi sono stati sommati invece che moltiplicati."
+    },
+    {
+     "value": "a*b*a*b",
+     "why": "Il prodotto dei radicandi è stato elevato al quadrato."
+    },
+    {
+     "value": "a*a*b",
+     "why": "Un fattore è stato contato due volte."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "I radicandi sono stati sottratti invece che moltiplicati."
+    }
+   ]
+  },
+  {
+   "id": "mc03-trasporto",
+   "topic": "trasporto di un fattore sotto radice",
+   "concepts": [
+    "estrazione e trasporto di fattori",
+    "proprietà del prodotto e del quoziente"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "r",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13,
+      14,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c)",
+    "abs(r)"
+   ],
+   "answer": "c*c*r",
+   "check": "risposta-c*c*r",
+   "format": "\\(\\sqrt{{{valore}}}\\)",
+   "prompt": "Portando il fattore sotto radice, a che cosa equivale \\({{c}}\\sqrt{{{r}}}\\)?",
+   "explanation": "Il fattore esterno entra elevato al quadrato, dato che l'indice vale due: \\(\\sqrt{{{c*c}}\\cdot{{r}}}=\\sqrt{{{risposta}}}\\).",
+   "distractors": [
+    {
+     "value": "c*r",
+     "why": "Il fattore è entrato senza essere elevato al quadrato."
+    },
+    {
+     "value": "c*c*c*r",
+     "why": "Il fattore è entrato elevato al cubo invece che al quadrato."
+    },
+    {
+     "value": "c*c+r",
+     "why": "Il quadrato del fattore è stato sommato al radicando invece che moltiplicato."
+    },
+    {
+     "value": "c*r*r",
+     "why": "Il radicando è stato elevato al quadrato al posto del fattore esterno."
+    }
+   ]
+  },
+  {
+   "id": "mc03-radicali-simili",
+   "topic": "somma di radicali simili",
+   "concepts": [
+    "radicali simili",
+    "estrazione e trasporto di fattori"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13
+     ]
+    },
+    {
+     "name": "p",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(r)",
+    "abs(p*p-q*q)"
+   ],
+   "answer": "p+q",
+   "check": "risposta-(p+q)",
+   "format": "\\({{valore}}\\sqrt{{{r}}}\\)",
+   "prompt": "Quanto vale \\(\\sqrt{{{p*p*r}}}+\\sqrt{{{q*q*r}}}\\)?",
+   "explanation": "Estraendo i fattori si ottengono radicali simili, \\({{p}}\\sqrt{{{r}}}\\) e \\({{q}}\\sqrt{{{r}}}\\), che si sommano nei coefficienti: \\({{risposta}}\\sqrt{{{r}}}\\).",
+   "distractors": [
+    {
+     "value": "p*q",
+     "why": "I coefficienti estratti sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "p*p+q*q",
+     "why": "I radicandi sono stati sommati senza estrarre i fattori."
+    },
+    {
+     "value": "abs(p-q)",
+     "why": "I due coefficienti sono stati sottratti invece che sommati."
+    },
+    {
+     "value": "p+q+r",
+     "why": "Il radicando è stato sommato ai coefficienti."
+    }
+   ]
+  },
+  {
+   "id": "mc03-esponente-razionale",
+   "topic": "potenze con esponente razionale",
+   "concepts": [
+    "potenze con esponente razionale",
+    "radice quadrata e radice n-esima"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 5
+    },
+    {
+     "name": "m",
+     "from": 1,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(n-m)",
+    "abs(b-1)",
+    "max(0,1000000-pow(b,m*n))"
+   ],
+   "answer": "pow(b,m)",
+   "check": "pow(risposta,n)-pow(b,m*n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(({{pow(b,m*n)}})^{\\frac{1}{{{n}}}}\\)?",
+   "explanation": "L'esponente \\(\\frac{1}{{{n}}}\\) è la radice \\({{n}}\\)-esima, quindi l'esponente del radicando si divide per \\({{n}}\\): \\({{b}}^{{{m*n}}/{{n}}}={{b}}^{{{m}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(b,m*n)",
+     "why": "La potenza è stata riportata senza applicare l'esponente frazionario."
+    },
+    {
+     "value": "pow(b,n)",
+     "why": "La base è stata elevata all'indice invece che al quoziente degli esponenti."
+    },
+    {
+     "value": "pow(b,m+n)",
+     "why": "L'esponente del radicando è stato sommato all'indice."
+    },
+    {
+     "value": "pow(b,m)*n",
+     "why": "Il risultato è stato moltiplicato per l'indice."
+    }
+   ]
+  },
+  {
+   "id": "mc03-razionalizzazione",
+   "topic": "razionalizzazione di un denominatore",
+   "concepts": [
+    "razionalizzazione",
+    "proprietà del prodotto e del quoziente"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "r",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(r)",
+    "max(0,ceil(abs(p/r-round(p/r))-0.000001))",
+    "abs(p-r)"
+   ],
+   "answer": "p/r",
+   "check": "risposta*r-p",
+   "format": "\\(\\dfrac{{{frac(round(valore*r),r)}}\\sqrt{{{r}}}}{1}\\)",
+   "prompt": "Razionalizzando \\(\\dfrac{{{p}}}{\\sqrt{{{r}}}}\\), qual è il coefficiente di \\(\\sqrt{{{r}}}\\) nel risultato?",
+   "explanation": "Moltiplicando numeratore e denominatore per \\(\\sqrt{{{r}}}\\) si ottiene \\(\\dfrac{{{p}}\\sqrt{{{r}}}}{{{r}}}\\), quindi il coefficiente vale \\(\\dfrac{{{p}}}{{{r}}}\\).",
+   "distractors": [
+    {
+     "value": "p*r",
+     "why": "Il numeratore è stato moltiplicato per il radicando invece di dividerlo."
+    },
+    {
+     "value": "r/p",
+     "why": "Numeratore e radicando sono stati scambiati nel rapporto."
+    },
+    {
+     "value": "p/(r*r)",
+     "why": "Il denominatore è stato elevato al quadrato nella divisione."
+    },
+    {
+     "value": "p",
+     "why": "Il denominatore razionalizzato è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mc03-pitagora",
+   "topic": "teorema di Pitagora e distanze",
+   "concepts": [
+    "teorema di Pitagora e distanze",
+    "radice quadrata e radice n-esima"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "max(0,ceil(abs(sqrt(a*a+b*b)-round(sqrt(a*a+b*b)))-0.000001))",
+    "abs(a*a-b*b)",
+    "abs(a+b-a*a-b*b)"
+   ],
+   "answer": "a*a+b*b",
+   "check": "risposta-(a*a+b*b)",
+   "format": "\\(\\sqrt{{{valore}}}\\)",
+   "prompt": "Un triangolo rettangolo ha cateti \\({{a}}\\) e \\({{b}}\\). Quanto misura l'ipotenusa?",
+   "explanation": "Il teorema di Pitagora dà \\(\\sqrt{{{a}}^2+{{b}}^2}=\\sqrt{{{a*a}}+{{b*b}}}=\\sqrt{{{risposta}}}\\), e il radicando resta privo di una radice intera, quindi la misura è irrazionale.",
+   "distractors": [
+    {
+     "value": "(a+b)*(a+b)",
+     "why": "I cateti sono stati sommati prima di elevare al quadrato."
+    },
+    {
+     "value": "abs(a*a-b*b)",
+     "why": "I quadrati dei cateti sono stati sottratti invece che sommati."
+    },
+    {
+     "value": "2*a*b",
+     "why": "È il doppio prodotto dei cateti, che compare semmai nello sviluppo di un quadrato di binomio."
+    },
+    {
+     "value": "a+b",
+     "why": "La somma dei cateti è finita sotto radice senza passare dai quadrati."
+    }
+   ]
+  },
+  {
+   "id": "mc03-stima",
+   "topic": "stima di un radicale",
+   "concepts": [
+    "stima e confronto di radicali",
+    "approssimazione e cifre significative"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 10,
+     "to": 400
+    }
+   ],
+   "guards": [
+    "max(0,ceil(abs(sqrt(a)-round(sqrt(a)))-0.000001))",
+    "max(0,a-11)"
+   ],
+   "answer": "floor(sqrt(a))",
+   "check": "max(0,risposta*risposta-a)+max(0,a-(risposta+1)*(risposta+1))",
+   "format": "\\({{valore}}\\) e \\({{valore+1}}\\)",
+   "prompt": "Fra quali interi consecutivi cade \\(\\sqrt{{{a}}}\\)?",
+   "explanation": "I quadrati che racchiudono \\({{a}}\\) sono \\({{floor(sqrt(a))*floor(sqrt(a))}}\\) e \\({{(floor(sqrt(a))+1)*(floor(sqrt(a))+1)}}\\), quindi la radice cade fra \\({{risposta}}\\) e \\({{risposta+1}}\\).",
+   "distractors": [
+    {
+     "value": "floor(sqrt(a))-1",
+     "why": "L'estremo inferiore è stato abbassato di un'unità."
+    },
+    {
+     "value": "floor(sqrt(a))+1",
+     "why": "È stato indicato l'estremo superiore come inferiore."
+    },
+    {
+     "value": "round(a/2)",
+     "why": "Il radicando è stato dimezzato invece di cercarne la radice."
+    },
+    {
+     "value": "floor(sqrt(a))*2",
+     "why": "La radice intera è stata raddoppiata."
+    }
+   ]
+  },
+  {
+   "id": "mc03-irrazionali",
+   "topic": "riconoscere un numero irrazionale",
+   "concepts": [
+    "numeri irrazionali",
+    "stima e confronto di radicali"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+     ]
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "r",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(q-r)",
+    "max(0,ceil(abs(sqrt(p)-round(sqrt(p)))-0.000001))",
+    "abs(p-q)",
+    "abs(p-r)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quale fra questi numeri è irrazionale?",
+   "explanation": "Il radicando \\({{p}}\\) è privo di una radice quadrata intera, quindi \\(\\sqrt{{{p}}}\\) sfugge a ogni rapporto fra interi; gli altri numeri elencati si scrivono come rapporti.",
+   "choices": [
+    {
+     "text": "\\(\\sqrt{{{p}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\sqrt{{{q*q}}}\\)",
+     "why": "Il radicando è il quadrato di \\({{q}}\\), quindi la radice vale l'intero \\({{q}}\\)."
+    },
+    {
+     "text": "\\(\\dfrac{{{p}}}{{{q}}}\\)",
+     "why": "Un rapporto fra due interi è razionale per definizione."
+    },
+    {
+     "text": "\\({{q}},\\overline{{{r}}}\\)",
+     "why": "Un decimale periodico si scrive sempre come frazione generatrice, quindi è razionale."
+    },
+    {
+     "text": "\\(\\sqrt{{{q*q*r*r}}}\\)",
+     "why": "Il radicando è il quadrato di \\({{q*r}}\\), quindi la radice vale l'intero \\({{q*r}}\\)."
+    }
+   ]
+  },
+  {
+   "id": "mc03-invariantiva",
+   "topic": "proprietà invariantiva",
+   "concepts": [
+    "proprietà invariantiva",
+    "potenze con esponente razionale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13,
+      15
+     ]
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 4
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(n-k)",
+    "abs(a)",
+    "max(0,10000-pow(a,k))"
+   ],
+   "answer": "pow(a,k)",
+   "check": "pow(risposta,n)-pow(a,n*k)",
+   "format": "\\(\\sqrt[{{n*k}}]{{{valore}}}\\)",
+   "prompt": "Moltiplicando indice ed esponente per \\({{k}}\\), a che cosa equivale \\(\\sqrt[{{n}}]{{{a}}}\\)?",
+   "explanation": "La proprietà invariantiva moltiplica indice ed esponente per lo stesso numero: l'indice diventa \\({{n*k}}\\) e il radicando \\({{a}}^{{{k}}}={{risposta}}\\), lasciando il valore intatto.",
+   "distractors": [
+    {
+     "value": "a*k",
+     "why": "Il radicando è stato moltiplicato per \\({{k}}\\) invece di essere elevato a quella potenza."
+    },
+    {
+     "value": "pow(a,n)",
+     "why": "Il radicando è stato elevato all'indice di partenza invece che al fattore."
+    },
+    {
+     "value": "pow(a,n*k)",
+     "why": "Il radicando è stato elevato al nuovo indice invece che al fattore."
+    },
+    {
+     "value": "a",
+     "why": "Il radicando è rimasto intatto, mentre il solo indice è cambiato."
+    }
+   ]
+  },
+  {
+   "id": "mc03-radicali-doppi",
+   "topic": "radicali doppi",
+   "concepts": [
+    "radicali doppi",
+    "verifica di forme equivalenti"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "m",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m-n)",
+    "max(0,ceil(abs(sqrt(m)-round(sqrt(m)))-0.000001))",
+    "max(0,ceil(abs(sqrt(n)-round(sqrt(n)))-0.000001))",
+    "max(0,ceil(abs(sqrt(m*n)-round(sqrt(m*n)))-0.000001))"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "A quale somma equivale il radicale doppio \\(\\sqrt{{{m+n}}+2\\sqrt{{{m*n}}}}\\)?",
+   "explanation": "Lo sviluppo di \\((\\sqrt{{{m}}}+\\sqrt{{{n}}})^2\\) dà \\({{m}}+{{n}}+2\\sqrt{{{m*n}}}\\), che coincide con il radicando, quindi il radicale doppio vale \\(\\sqrt{{{m}}}+\\sqrt{{{n}}}\\).",
+   "choices": [
+    {
+     "text": "\\(\\sqrt{{{m}}}+\\sqrt{{{n}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\sqrt{{{m+n}}}\\)",
+     "why": "Elevando al quadrato resterebbe \\({{m+n}}\\), privo del doppio prodotto presente nel radicando."
+    },
+    {
+     "text": "\\(\\sqrt{{{m}}}\\cdot\\sqrt{{{n}}}\\)",
+     "why": "Quel prodotto vale \\(\\sqrt{{{m*n}}}\\), cioè il solo radicale interno."
+    },
+    {
+     "text": "\\({{m}}+{{n}}\\)",
+     "why": "Il quadrato di quella somma vale \\({{(m+n)*(m+n)}}\\), diverso dal radicando."
+    },
+    {
+     "text": "\\(\\sqrt{{{m}}}-\\sqrt{{{n}}}\\)",
+     "why": "Il quadrato di quella differenza porta \\(-2\\sqrt{{{m*n}}}\\), di segno opposto al radicando."
+    }
+   ]
+  },
+  {
+   "id": "mc03-equazione-irrazionale",
+   "topic": "equazione irrazionale",
+   "concepts": [
+    "equazioni irrazionali e soluzioni estranee",
+    "verifica di forme equivalenti"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": -20,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(b*b-a)",
+    "abs(b*b-a-b)"
+   ],
+   "answer": "b*b-a",
+   "check": "risposta+a-b*b",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Qual è la soluzione di \\(\\sqrt{x{{sign(a)}}}={{b}}\\)?",
+   "explanation": "Elevando al quadrato si ottiene \\(x{{sign(a)}}={{b*b}}\\), cioè \\(x={{risposta}}\\); la verifica nell'equazione di partenza conferma il valore, perché il membro destro \\({{b}}\\) è positivo.",
+   "distractors": [
+    {
+     "value": "b*b+a",
+     "why": "Il termine noto è stato sommato invece che sottratto nel passaggio al secondo membro."
+    },
+    {
+     "value": "b-a",
+     "why": "Il secondo membro è rimasto senza quadrato."
+    },
+    {
+     "value": "(b-a)*(b-a)",
+     "why": "Il termine noto è entrato dentro il quadrato."
+    },
+    {
+     "value": "b*b",
+     "why": "Il termine noto del radicando è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mc03-soluzioni-estranee",
+   "topic": "soluzioni estranee",
+   "concepts": [
+    "equazioni irrazionali e soluzioni estranee",
+    "indice pari e indice dispari"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": -15,
+     "to": 15
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quante soluzioni ha \\(\\sqrt{x{{sign(a)}}}=-{{b}}\\)?",
+   "explanation": "Una radice quadrata restituisce un valore positivo o nullo, mentre il secondo membro vale \\(-{{b}}\\), quindi l'equazione è priva di soluzioni; elevando al quadrato comparirebbe \\(x={{b*b-a}}\\), una soluzione estranea.",
+   "choices": [
+    {
+     "text": "nessuna",
+     "correct": true
+    },
+    {
+     "text": "una, cioè \\(x={{b*b-a}}\\)",
+     "why": "Quel valore nasce dall'elevamento al quadrato e rende il primo membro uguale a \\({{b}}\\), di segno opposto al secondo."
+    },
+    {
+     "text": "una, cioè \\(x={{0-b*b-a}}\\)",
+     "why": "Quel valore rende negativo il radicando, che con indice pari esce dai reali."
+    },
+    {
+     "text": "due, opposte fra loro",
+     "why": "L'equazione contiene una sola potenza di \\(x\\), quindi l'elevamento al quadrato produce al più un valore."
+    },
+    {
+     "text": "infinite",
+     "why": "Il primo membro cresce con \\(x\\), quindi assume un valore fissato al più una volta."
+    }
+   ]
+  },
+  {
+   "id": "mc03-leggi-scala",
+   "topic": "leggi di scala",
+   "concepts": [
+    "leggi di scala",
+    "teorema di Pitagora e distanze"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "L",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k-1)",
+    "abs(L)",
+    "abs(k*k-k)"
+   ],
+   "answer": "k*k",
+   "check": "risposta-k*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Le lunghezze di una figura vengono moltiplicate per \\({{k}}\\). Per quale fattore si moltiplica l'area?",
+   "explanation": "L'area dipende dal prodotto di due lunghezze, quindi il fattore compare due volte: \\({{k}}^2={{risposta}}\\). Un quadrato di lato \\({{L}}\\) passa da \\({{L*L}}\\) a \\({{k*k*L*L}}\\).",
+   "distractors": [
+    {
+     "value": "k",
+     "why": "È il fattore delle lunghezze, che l'area eleva al quadrato."
+    },
+    {
+     "value": "k*k*k",
+     "why": "È il fattore dei volumi, che moltiplica tre lunghezze."
+    },
+    {
+     "value": "2*k",
+     "why": "Il fattore è stato raddoppiato invece di elevato al quadrato."
+    },
+    {
+     "value": "k+2",
+     "why": "Il due è stato sommato invece di comparire come esponente."
+    }
+   ]
+  },
+  {
+   "id": "mc03-erone",
+   "topic": "metodo di Erone",
+   "concepts": [
+    "metodo di Erone",
+    "stima e confronto di radicali"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "1-ceil(abs((p+q)/2-round((p+q)/2))-0.000001)",
+    "abs(p*q-(p+q)/2)",
+    "max(0,ceil(abs(sqrt(p*q)-round(sqrt(p*q)))-0.000001))"
+   ],
+   "answer": "(p+q)/2",
+   "check": "2*risposta-p-q",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Partendo da \\(x_0={{p}}\\), quanto vale il primo passo del metodo di Erone per \\(\\sqrt{{{p*q}}}\\)?",
+   "explanation": "Il passo di Erone media la stima con il quoziente: \\(x_1=\\dfrac{1}{2}\\left({{p}}+\\dfrac{{{p*q}}}{{{p}}}\\right)=\\dfrac{{{p}}+{{q}}}{2}={{risposta}}\\), più vicino alla radice del valore di partenza.",
+   "distractors": [
+    {
+     "value": "p*q/p",
+     "why": "Il quoziente è stato preso senza mediarlo con la stima di partenza."
+    },
+    {
+     "value": "p+q",
+     "why": "La media è stata omessa, lasciando la somma dei due termini."
+    },
+    {
+     "value": "p",
+     "why": "La stima di partenza è rimasta intatta."
+    },
+    {
+     "value": "(p*q+p)/2",
+     "why": "Il radicando è stato mediato con la stima invece del quoziente."
+    }
+   ]
+  },
+  {
+   "id": "mc03-cifre-significative",
+   "topic": "cifre significative",
+   "concepts": [
+    "approssimazione e cifre significative",
+    "numeri irrazionali"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 100,
+     "to": 99999
+    },
+    {
+     "name": "e",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "max(0,ceil(abs(a/10-round(a/10))-0.000001))",
+    "abs(e)"
+   ],
+   "answer": "floor(log10(a))+1",
+   "check": "max(0,pow(10,risposta-1)-a)+max(0,a-pow(10,risposta)+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante cifre significative ha la misura \\({{a}}\\cdot10^{-{{e}}}\\) m?",
+   "explanation": "La potenza di dieci sposta la virgola e lascia intatto il conteggio, quindi le cifre significative sono quelle di \\({{a}}\\), cioè \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "floor(log10(a))+1+e",
+     "why": "L'esponente della potenza di dieci è stato sommato alle cifre."
+    },
+    {
+     "value": "e",
+     "why": "È l'esponente della potenza di dieci invece del numero di cifre."
+    },
+    {
+     "value": "floor(log10(a))",
+     "why": "Una cifra è stata esclusa dal conteggio."
+    },
+    {
+     "value": "floor(log10(a))+1+1",
+     "why": "Una cifra di troppo è stata aggiunta al conteggio."
+    }
+   ]
+  }
+ ]
+}

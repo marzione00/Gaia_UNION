@@ -4,12 +4,13 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 60 su 3 unità delle 125 con moduli, per una riserva di 12.695.325 quesiti concreti. I concetti coperti sono 60 dei 60 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 79 su 4 unità delle 125 con moduli, per una riserva di 12.873.972 quesiti concreti. I concetti coperti sono 79 dei 79 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | math-c01 | 18 | 55.819 | 21 | 21 | nessuno |
 | math-c02 | 17 | 137.525 | 20 | 20 | nessuno |
+| math-c03 | 19 | 178.647 | 19 | 19 | nessuno |
 | math-c04 | 25 | 12.501.981 | 19 | 19 | nessuno |
 
 ## math-c01
@@ -60,6 +61,32 @@ Difficoltà: 5 base, 11 media, 2 alta.
 | `mc02-annullamento` | legge di annullamento del prodotto | base | 65 | 336 | legge di annullamento del prodotto; identità e verifica per sviluppo |
 
 Difficoltà: 7 base, 9 media, 1 alta.
+
+## math-c03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc03-radice-nesima` | radice n-esima di una potenza | base | 60 | 45 | radice quadrata e radice n-esima; potenze con esponente razionale |
+| `mc03-indice-pari` | indice pari e indice dispari | base | 70 | 78 | indice pari e indice dispari; dominio di un radicale |
+| `mc03-dominio-radicale` | dominio di un radicale | media | 85 | 95 | dominio di un radicale; indice pari e indice dispari |
+| `mc03-radice-quadrato` | radice di un quadrato e valore assoluto | media | 90 | 23 | radice di un quadrato e valore assoluto; verifica di forme equivalenti |
+| `mc03-prodotto-radicali` | prodotto di radicali | media | 85 | 68 | proprietà del prodotto e del quoziente; estrazione e trasporto di fattori |
+| `mc03-trasporto` | trasporto di un fattore sotto radice | media | 90 | 75 | estrazione e trasporto di fattori; proprietà del prodotto e del quoziente |
+| `mc03-radicali-simili` | somma di radicali simili | media | 95 | 428 | radicali simili; estrazione e trasporto di fattori |
+| `mc03-esponente-razionale` | potenze con esponente razionale | media | 85 | 32 | potenze con esponente razionale; radice quadrata e radice n-esima |
+| `mc03-razionalizzazione` | razionalizzazione di un denominatore | alta | 110 | 68 | razionalizzazione; proprietà del prodotto e del quoziente |
+| `mc03-pitagora` | teorema di Pitagora e distanze | media | 90 | 294 | teorema di Pitagora e distanze; radice quadrata e radice n-esima |
+| `mc03-stima` | stima di un radicale | base | 70 | 371 | stima e confronto di radicali; approssimazione e cifre significative |
+| `mc03-irrazionali` | riconoscere un numero irrazionale | media | 80 | 2020 | numeri irrazionali; stima e confronto di radicali |
+| `mc03-invariantiva` | proprietà invariantiva | media | 90 | 42 | proprietà invariantiva; potenze con esponente razionale |
+| `mc03-radicali-doppi` | radicali doppi | alta | 120 | 56 | radicali doppi; verifica di forme equivalenti |
+| `mc03-equazione-irrazionale` | equazione irrazionale | media | 95 | 379 | equazioni irrazionali e soluzioni estranee; verifica di forme equivalenti |
+| `mc03-soluzioni-estranee` | soluzioni estranee | media | 90 | 330 | equazioni irrazionali e soluzioni estranee; indice pari e indice dispari |
+| `mc03-leggi-scala` | leggi di scala | media | 85 | 290 | leggi di scala; teorema di Pitagora e distanze |
+| `mc03-erone` | metodo di Erone | alta | 115 | 377 | metodo di Erone; stima e confronto di radicali |
+| `mc03-cifre-significative` | cifre significative | base | 70 | 173.576 | approssimazione e cifre significative; numeri irrazionali |
+
+Difficoltà: 4 base, 12 media, 3 alta.
 
 ## math-c04
 
