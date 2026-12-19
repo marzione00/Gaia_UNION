@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 295 su 16 unità delle 125 con moduli, per una riserva di 14.562.026 quesiti concreti. I concetti coperti sono 309 dei 309 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 313 su 17 unità delle 125 con moduli, per una riserva di 14.573.523 quesiti concreti. I concetti coperti sono 327 dei 327 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -24,6 +24,7 @@ Finora i modelli sono 295 su 16 unità delle 125 con moduli, per una riserva di 
 | math-p01 | 19 | 1108 | 19 | 19 | nessuno |
 | math-p02 | 19 | 446.188 | 19 | 19 | nessuno |
 | math-p03 | 20 | 647.758 | 20 | 20 | nessuno |
+| math-p04 | 18 | 11.497 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -431,3 +432,28 @@ Difficoltà: 1 base, 11 media, 7 alta.
 | `mp03-mcd-polinomi` | MCD di polinomi e campi finiti | alta | 110 | 107 | MCD di polinomi e campi finiti; algoritmo di Euclide |
 
 Difficoltà: 1 base, 10 media, 9 alta.
+
+## math-p04
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp04-tolleranza` | convergenza e tolleranza | media | 90 | 32 | convergenza e tolleranza; limite di una funzione |
+| `mp04-limite` | limite di una funzione | media | 95 | 6530 | limite di una funzione; convergenza e tolleranza |
+| `mp04-completezza` | completezza dei reali | alta | 105 | 39 | completezza dei reali; limite di una funzione |
+| `mp04-valori-intermedi` | continuità e teorema dei valori intermedi | media | 95 | 399 | continuità e teorema dei valori intermedi; completezza dei reali |
+| `mp04-estremi` | massimi e minimi su un intervallo chiuso | media | 100 | 560 | massimi e minimi su un intervallo chiuso; derivata seconda e convessità |
+| `mp04-derivata-lineare` | derivata come approssimazione lineare | media | 100 | 392 | derivata come approssimazione lineare; regole di derivazione e regola della catena |
+| `mp04-catena` | regola della catena | media | 100 | 68 | regole di derivazione e regola della catena; derivata come approssimazione lineare |
+| `mp04-valor-medio` | teorema del valor medio e stime | media | 100 | 321 | teorema del valor medio e stime; derivata come approssimazione lineare |
+| `mp04-convessita` | derivata seconda e convessità | media | 95 | 144 | derivata seconda e convessità; massimi e minimi su un intervallo chiuso |
+| `mp04-taylor` | formula di Taylor e ordine dell'errore | alta | 110 | 26 | formula di Taylor e ordine dell'errore; derivata come approssimazione lineare |
+| `mp04-esponenziale` | esponenziale e legge di composizione | media | 95 | 105 | esponenziale e legge di composizione; regole di derivazione e regola della catena |
+| `mp04-riemann` | somme di Riemann e integrale | media | 100 | 75 | somme di Riemann e integrale; teorema fondamentale del calcolo |
+| `mp04-fondamentale` | teorema fondamentale del calcolo | media | 100 | 42 | teorema fondamentale del calcolo; somme di Riemann e integrale |
+| `mp04-parti` | sostituzione e integrazione per parti | alta | 115 | 74 | sostituzione e integrazione per parti; teorema fondamentale del calcolo |
+| `mp04-primo-ordine` | equazioni differenziali del primo ordine | alta | 110 | 880 | equazioni differenziali del primo ordine; esponenziale e legge di composizione |
+| `mp04-separabili` | equazioni separabili, esistenza e unicità | alta | 115 | 39 | equazioni separabili, esistenza e unicità; equazioni differenziali del primo ordine |
+| `mp04-oscillazioni` | oscillazioni ed equazioni del secondo ordine | alta | 110 | 30 | oscillazioni ed equazioni del secondo ordine; equazioni differenziali del primo ordine |
+| `mp04-gradiente` | derivate parziali e gradiente | alta | 110 | 1741 | derivate parziali e gradiente; regole di derivazione e regola della catena |
+
+Difficoltà: 0 base, 11 media, 7 alta.
