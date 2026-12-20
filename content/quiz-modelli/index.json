@@ -462,6 +462,17 @@
    "modelli": 15,
    "concetti": 16,
    "riserva": 1125
+  },
+  {
+   "unit": "physics-18",
+   "planet": 42,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Gas e teoria cinetica · modelli parametrici",
+   "path": "content/quiz-modelli/physics-18.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 3041
   }
  ]
 }

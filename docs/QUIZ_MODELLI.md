@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 755 su 42 unità delle 125 con moduli, per una riserva di 9.131.801 quesiti concreti. I concetti coperti sono 768 dei 768 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 771 su 43 unità delle 125 con moduli, per una riserva di 9.134.842 quesiti concreti. I concetti coperti sono 784 dei 784 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -50,6 +50,7 @@ Finora i modelli sono 755 su 42 unità delle 125 con moduli, per una riserva di 
 | physics-15 | 16 | 2633 | 16 | 16 | nessuno |
 | physics-16 | 20 | 1380 | 20 | 20 | nessuno |
 | physics-17 | 15 | 1125 | 16 | 16 | nessuno |
+| physics-18 | 16 | 3041 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1099,3 +1100,26 @@ Difficoltà: 3 base, 11 media, 6 alta.
 | `pf17-campionamento` | analisi di Fourier e campionamento | media | 120 | 65 | analisi di Fourier e campionamento |
 
 Difficoltà: 2 base, 7 media, 6 alta.
+
+## physics-18
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf18-principio-zero` | temperatura e principio zero | media | 100 | 74 | temperatura e principio zero |
+| `pf18-kelvin` | scale termometriche | base | 70 | 123 | scale termometriche |
+| `pf18-dilatazione` | dilatazione termica | media | 100 | 272 | dilatazione termica |
+| `pf18-gas-ideale` | equazione del gas ideale | alta | 120 | 1648 | equazione del gas ideale |
+| `pf18-legge-boyle` | leggi dei gas | media | 100 | 320 | leggi dei gas; equazione del gas ideale |
+| `pf18-mole` | mole e numero di Avogadro | base | 80 | 57 | mole e numero di Avogadro |
+| `pf18-pressioni-parziali` | pressioni parziali | media | 100 | 54 | pressioni parziali |
+| `pf18-pressione-cinetica` | teoria cinetica della pressione | alta | 130 | 96 | teoria cinetica della pressione |
+| `pf18-equipartizione` | equipartizione dell’energia | alta | 120 | 37 | equipartizione dell'energia |
+| `pf18-velocita-quadratica` | velocità quadratica media | alta | 130 | 24 | velocità quadratica media; teoria cinetica della pressione |
+| `pf18-maxwell` | distribuzione di Maxwell-Boltzmann | media | 110 | 70 | distribuzione di Maxwell-Boltzmann |
+| `pf18-cammino-libero` | cammino libero medio | alta | 130 | 25 | cammino libero medio |
+| `pf18-diffusione` | diffusione | alta | 130 | 33 | diffusione |
+| `pf18-barometrica` | distribuzione barometrica | alta | 130 | 60 | distribuzione barometrica |
+| `pf18-gas-reali` | gas reali | media | 120 | 98 | gas reali |
+| `pf18-limite-classico` | limite classico | alta | 130 | 50 | limite classico |
+
+Difficoltà: 2 base, 6 media, 8 alta.
