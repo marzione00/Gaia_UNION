@@ -8,14 +8,38 @@
    "descrizione": "Lo stesso modello, una forza di richiamo proporzionale allo spostamento, descrive una molla, un circuito, una molecola e i livelli di un atomo. Il percorso segue l'oscillatore armonico dalla meccanica alla quantizzazione, passando per la risonanza e per i modi normali.",
    "prerequisiti": "le leggi di Newton, le funzioni seno e coseno e l'idea di derivata.",
    "tappe": [
-    { "modulo": "physics-16/m01", "perche": "La forza di richiamo, la legge di Hooke e l'equazione del moto armonico." },
-    { "modulo": "physics-16/m02", "perche": "L'energia che passa dalla forma cinetica a quella elastica e il ritratto di fase." },
-    { "modulo": "math-p12/m01", "perche": "Perché ogni minimo di energia diventa una molla, con lo smorzamento e la risonanza." },
-    { "modulo": "physics-34/m02", "perche": "Lo stesso oscillatore in un circuito: carica e corrente al posto di posizione e velocità." },
-    { "modulo": "physics-17/m03", "perche": "Molti oscillatori in fila diventano un'onda, e le onde stazionarie scelgono i loro modi." },
-    { "modulo": "math-p12/m03", "perche": "I modi normali di una molecola e le bande infrarosse dell'anidride carbonica." },
-    { "modulo": "math-p12/m04", "perche": "Un'analogia fra le onde di una vasca, le note di una corda e i livelli di una scatola." },
-    { "modulo": "physics-37/m01", "perche": "I livelli dell'atomo di idrogeno letti nelle righe degli spettri." }
+    {
+     "modulo": "physics-16/m01",
+     "perche": "La forza di richiamo, la legge di Hooke e l'equazione del moto armonico."
+    },
+    {
+     "modulo": "physics-16/m02",
+     "perche": "L'energia che passa dalla forma cinetica a quella elastica e il ritratto di fase."
+    },
+    {
+     "modulo": "math-p12/m01",
+     "perche": "Perché ogni minimo di energia diventa una molla, con lo smorzamento e la risonanza."
+    },
+    {
+     "modulo": "physics-34/m02",
+     "perche": "Lo stesso oscillatore in un circuito: carica e corrente al posto di posizione e velocità."
+    },
+    {
+     "modulo": "physics-17/m03",
+     "perche": "Molti oscillatori in fila diventano un'onda, e le onde stazionarie scelgono i loro modi."
+    },
+    {
+     "modulo": "math-p12/m03",
+     "perche": "I modi normali di una molecola e le bande infrarosse dell'anidride carbonica."
+    },
+    {
+     "modulo": "math-p12/m04",
+     "perche": "Un'analogia fra le onde di una vasca, le note di una corda e i livelli di una scatola."
+    },
+    {
+     "modulo": "physics-37/m01",
+     "perche": "I livelli dell'atomo di idrogeno letti nelle righe degli spettri."
+    }
    ]
   },
   {
@@ -24,14 +48,38 @@
    "descrizione": "Una mela che cade e una luna che gira obbediscono alla stessa legge. Il percorso parte dalla gravitazione universale, arriva alle leggi di Keplero e alle coniche, e usa l'energia per capire le orbite legate e la fuga.",
    "prerequisiti": "le leggi di Newton, il moto circolare uniforme e le potenze con esponente negativo.",
    "tappe": [
-    { "modulo": "physics-12/m01", "perche": "La legge di gravitazione universale e il valore della costante di gravitazione." },
-    { "modulo": "physics-13/m01", "perche": "Un'orbita circolare come una caduta che non finisce mai, con la sua velocità e il suo periodo." },
-    { "modulo": "physics-13/m02", "perche": "Le tre leggi di Keplero, le ellissi e il legame fra periodo e semiasse maggiore." },
-    { "modulo": "math-c07/m15", "perche": "Ellissi, fuochi ed eccentricità: la geometria che descrive le orbite." },
-    { "modulo": "math-p11/m03", "perche": "Dalla legge delle aree all'equazione della traiettoria, con le coniche ricavate dal moto." },
-    { "modulo": "physics-12/m03", "perche": "Il potenziale gravitazionale e la velocità di fuga." },
-    { "modulo": "physics-13/m03", "perche": "L'energia di un'orbita, il legame con il pianeta e il costo di un cambio di quota." },
-    { "modulo": "physics-12/m06", "perche": "Una stima della massa della stella a partire dal moto del pianeta." }
+    {
+     "modulo": "physics-12/m01",
+     "perche": "La legge di gravitazione universale e il valore della costante di gravitazione."
+    },
+    {
+     "modulo": "physics-13/m01",
+     "perche": "Un'orbita circolare come una caduta che non finisce mai, con la sua velocità e il suo periodo."
+    },
+    {
+     "modulo": "physics-13/m02",
+     "perche": "Le tre leggi di Keplero, le ellissi e il legame fra periodo e semiasse maggiore."
+    },
+    {
+     "modulo": "math-c07/m15",
+     "perche": "Ellissi, fuochi ed eccentricità: la geometria che descrive le orbite."
+    },
+    {
+     "modulo": "math-p11/m03",
+     "perche": "Dalla legge delle aree all'equazione della traiettoria, con le coniche ricavate dal moto."
+    },
+    {
+     "modulo": "physics-12/m03",
+     "perche": "Il potenziale gravitazionale e la velocità di fuga."
+    },
+    {
+     "modulo": "physics-13/m03",
+     "perche": "L'energia di un'orbita, il legame con il pianeta e il costo di un cambio di quota."
+    },
+    {
+     "modulo": "physics-12/m06",
+     "perche": "Una stima della massa della stella a partire dal moto del pianeta."
+    }
    ]
   },
   {
@@ -40,14 +88,38 @@
    "descrizione": "La probabilità nasce per descrivere giochi e decisioni e diventa la lingua della fisica dei gas e del secondo principio. Il percorso va dagli eventi alla formula di Bayes, dal valore atteso all'entropia dell'informazione e infine all'entropia di Boltzmann.",
    "prerequisiti": "le frazioni, le potenze e il logaritmo.",
    "tappe": [
-    { "modulo": "math-c10/m02", "perche": "Spazio campionario, eventi e probabilità classica in un caso concreto." },
-    { "modulo": "math-c10/m03", "perche": "La probabilità condizionata, la formula di Bayes e la distribuzione binomiale." },
-    { "modulo": "math-p07/m01", "perche": "Valore atteso, varianza e indipendenza, fino alla passeggiata aleatoria." },
-    { "modulo": "math-p07/m06", "perche": "Una stima che usa valore atteso e varianza su eventi rari." },
-    { "modulo": "math-p07/m02", "perche": "Le catene di Markov e l'aggiornamento bayesiano delle previsioni." },
-    { "modulo": "math-p07/m03", "perche": "Bit, codici ed entropia: quanta informazione porta un messaggio." },
-    { "modulo": "physics-18/m03", "perche": "La pressione di un gas come media degli urti di molte molecole." },
-    { "modulo": "physics-20/m03", "perche": "Il secondo principio e l'entropia, dalla definizione di Clausius a quella statistica di Boltzmann." }
+    {
+     "modulo": "math-c10/m02",
+     "perche": "Spazio campionario, eventi e probabilità classica in un caso concreto."
+    },
+    {
+     "modulo": "math-c10/m03",
+     "perche": "La probabilità condizionata, la formula di Bayes e la distribuzione binomiale."
+    },
+    {
+     "modulo": "math-p07/m01",
+     "perche": "Valore atteso, varianza e indipendenza, fino alla passeggiata aleatoria."
+    },
+    {
+     "modulo": "math-p07/m06",
+     "perche": "Una stima che usa valore atteso e varianza su eventi rari."
+    },
+    {
+     "modulo": "math-p07/m02",
+     "perche": "Le catene di Markov e l'aggiornamento bayesiano delle previsioni."
+    },
+    {
+     "modulo": "math-p07/m03",
+     "perche": "Bit, codici ed entropia: quanta informazione porta un messaggio."
+    },
+    {
+     "modulo": "physics-18/m03",
+     "perche": "La pressione di un gas come media degli urti di molte molecole."
+    },
+    {
+     "modulo": "physics-20/m03",
+     "perche": "Il secondo principio e l'entropia, dalla definizione di Clausius a quella statistica di Boltzmann."
+    }
    ]
   },
   {
@@ -56,14 +128,38 @@
    "descrizione": "Ogni numero di laboratorio porta con sé un'incertezza, e ogni calcolo ne aggiunge. Il percorso insegna a esprimere una misura, a stimarne l'errore, a riassumere molti dati, a controllare un calcolo numerico e a verificare che una legge sia scritta con le dimensioni giuste.",
    "prerequisiti": "le operazioni con i numeri decimali e la notazione scientifica.",
    "tappe": [
-    { "modulo": "physics-01/m01", "perche": "Grandezze, unità di misura e ordini di grandezza." },
-    { "modulo": "physics-01/m02", "perche": "Errori casuali e sistematici, risoluzione e taratura di uno strumento." },
-    { "modulo": "physics-01/m03", "perche": "Come le incertezze si propagano e come una retta riassume una serie di misure." },
-    { "modulo": "math-c10/m05", "perche": "Istogrammi, media, mediana e deviazione standard su un campione reale." },
-    { "modulo": "physics-01/m05", "perche": "Venti misure dello stesso oggetto e il confronto fra due risultati." },
-    { "modulo": "math-b/m05", "perche": "Un intervallo che contiene sicuramente la soluzione e l'errore massimo che garantisce." },
-    { "modulo": "math-p08/m03", "perche": "La precisione finita dei calcolatori e i numeri che si cancellano." },
-    { "modulo": "math-p11/m01", "perche": "L'analisi delle dimensioni come controllo di ogni legge e come guida per costruirne di nuove." }
+    {
+     "modulo": "physics-01/m01",
+     "perche": "Grandezze, unità di misura e ordini di grandezza."
+    },
+    {
+     "modulo": "physics-01/m02",
+     "perche": "Errori casuali e sistematici, risoluzione e taratura di uno strumento."
+    },
+    {
+     "modulo": "physics-01/m03",
+     "perche": "Come le incertezze si propagano e come una retta riassume una serie di misure."
+    },
+    {
+     "modulo": "math-c10/m05",
+     "perche": "Istogrammi, media, mediana e deviazione standard su un campione reale."
+    },
+    {
+     "modulo": "physics-01/m05",
+     "perche": "Venti misure dello stesso oggetto e il confronto fra due risultati."
+    },
+    {
+     "modulo": "math-b/m05",
+     "perche": "Un intervallo che contiene sicuramente la soluzione e l'errore massimo che garantisce."
+    },
+    {
+     "modulo": "math-p08/m03",
+     "perche": "La precisione finita dei calcolatori e i numeri che si cancellano."
+    },
+    {
+     "modulo": "math-p11/m01",
+     "perche": "L'analisi delle dimensioni come controllo di ogni legge e come guida per costruirne di nuove."
+    }
    ]
   },
   {
@@ -72,14 +168,38 @@
    "descrizione": "Popolazioni, interessi, nuclei instabili e reazioni chimiche cambiano a un ritmo proporzionale a quanto ce n'è. Il percorso costruisce l'esponenziale e il logaritmo, li ritrova nel decadimento radioattivo e nella cinetica, e mostra che cosa accade quando la crescita trova un limite.",
    "prerequisiti": "le potenze e l'idea di funzione.",
    "tappe": [
-    { "modulo": "math-c06/m01", "perche": "La crescita per moltiplicazione e le proprietà delle potenze." },
-    { "modulo": "math-c06/m03", "perche": "Il numero e, la crescita continua e il logaritmo naturale." },
-    { "modulo": "math-c06/m04", "perche": "Un esperimento con dei dadi che imitano il decadimento radioattivo." },
-    { "modulo": "math-p04/m05", "perche": "Il raffreddamento di una roccia e l'esponenziale come soluzione di un'equazione differenziale." },
-    { "modulo": "physics-38/m02", "perche": "La legge del decadimento, il tempo di dimezzamento e l'attività di una sorgente." },
-    { "modulo": "physics-38/m03", "perche": "La datazione radiometrica di una roccia e di un resto organico." },
-    { "modulo": "math-p11/m05", "perche": "Dadi che decadono e fogli che assorbono la luce: tempo di dimezzamento e legge di Beer e Lambert." },
-    { "modulo": "math-p08/m02", "perche": "La mappa logistica: una crescita che trova un limite può stabilizzarsi, oscillare o diventare caotica." }
+    {
+     "modulo": "math-c06/m01",
+     "perche": "La crescita per moltiplicazione e le proprietà delle potenze."
+    },
+    {
+     "modulo": "math-c06/m03",
+     "perche": "Il numero e, la crescita continua e il logaritmo naturale."
+    },
+    {
+     "modulo": "math-c06/m04",
+     "perche": "Un esperimento con dei dadi che imitano il decadimento radioattivo."
+    },
+    {
+     "modulo": "math-p04/m05",
+     "perche": "Il raffreddamento di una roccia e l'esponenziale come soluzione di un'equazione differenziale."
+    },
+    {
+     "modulo": "physics-38/m02",
+     "perche": "La legge del decadimento, il tempo di dimezzamento e l'attività di una sorgente."
+    },
+    {
+     "modulo": "physics-38/m03",
+     "perche": "La datazione radiometrica di una roccia e di un resto organico."
+    },
+    {
+     "modulo": "math-p11/m05",
+     "perche": "Dadi che decadono e fogli che assorbono la luce: tempo di dimezzamento e legge di Beer e Lambert."
+    },
+    {
+     "modulo": "math-p08/m02",
+     "perche": "La mappa logistica: una crescita che trova un limite può stabilizzarsi, oscillare o diventare caotica."
+    }
    ]
   },
   {
@@ -88,13 +208,34 @@
    "descrizione": "Le frecce degli spostamenti diventano colonne di numeri, poi matrici che trasformano, infine campi che riempiono lo spazio. Il percorso collega la geometria dei vettori all'algebra lineare e al flusso di un campo.",
    "prerequisiti": "il piano cartesiano e un po' di trigonometria.",
    "tappe": [
-    { "modulo": "physics-02/m01", "perche": "Grandezze scalari e vettoriali, componenti cartesiane." },
-    { "modulo": "physics-02/m02", "perche": "Somma di spostamenti e di velocità, coordinate polari e rotte." },
-    { "modulo": "math-p02/m01", "perche": "Combinazioni lineari, eliminazione e matrici per risolvere un sistema." },
-    { "modulo": "math-p02/m03", "perche": "Autovettori e autovalori: le direzioni che una matrice non ruota." },
-    { "modulo": "math-p12/m05", "perche": "Autovalori al lavoro in un laboratorio con due carrelli e tre molle." },
-    { "modulo": "physics-31/m01", "perche": "Il flusso di un campo attraverso una superficie e la legge di Gauss." },
-    { "modulo": "physics-31/m03", "perche": "La legge di Gauss per la gravità e il campo all'interno di un pianeta." }
+    {
+     "modulo": "physics-02/m01",
+     "perche": "Grandezze scalari e vettoriali, componenti cartesiane."
+    },
+    {
+     "modulo": "physics-02/m02",
+     "perche": "Somma di spostamenti e di velocità, coordinate polari e rotte."
+    },
+    {
+     "modulo": "math-p02/m01",
+     "perche": "Combinazioni lineari, eliminazione e matrici per risolvere un sistema."
+    },
+    {
+     "modulo": "math-p02/m03",
+     "perche": "Autovettori e autovalori: le direzioni che una matrice non ruota."
+    },
+    {
+     "modulo": "math-p12/m05",
+     "perche": "Autovalori al lavoro in un laboratorio con due carrelli e tre molle."
+    },
+    {
+     "modulo": "physics-31/m01",
+     "perche": "Il flusso di un campo attraverso una superficie e la legge di Gauss."
+    },
+    {
+     "modulo": "physics-31/m03",
+     "perche": "La legge di Gauss per la gravità e il campo all'interno di un pianeta."
+    }
    ]
   },
   {
@@ -103,14 +244,38 @@
    "descrizione": "Un circuito è una rete in cui la carica si conserva in ogni nodo. Il percorso passa dalla legge di Ohm ai grafi e alle passeggiate casuali, poi aggiunge condensatori e induttori fino ai circuiti che scelgono una sola frequenza.",
    "prerequisiti": "le equazioni di primo grado e i sistemi lineari.",
    "tappe": [
-    { "modulo": "physics-23/m01", "perche": "Corrente, velocità di deriva e legge di Ohm." },
-    { "modulo": "physics-23/m02", "perche": "Resistori in serie e in parallelo e leggi di Kirchhoff." },
-    { "modulo": "math-p10/m01", "perche": "Una rete elettrica letta come un grafo, con la sua matrice laplaciana." },
-    { "modulo": "math-p10/m05", "perche": "La resistenza di un cubo di resistori calcolata con una passeggiata casuale." },
-    { "modulo": "physics-23/m03", "perche": "I transitori dei condensatori e degli induttori." },
-    { "modulo": "physics-34/m01", "perche": "L'induzione elettromagnetica: Faraday e Lenz." },
-    { "modulo": "physics-34/m02", "perche": "Le oscillazioni di un circuito con induttore e condensatore e la risonanza." },
-    { "modulo": "math-p12/m02", "perche": "Fasori, impedenza e fattore di qualità sul circuito di un vecchio faro radio." }
+    {
+     "modulo": "physics-23/m01",
+     "perche": "Corrente, velocità di deriva e legge di Ohm."
+    },
+    {
+     "modulo": "physics-23/m02",
+     "perche": "Resistori in serie e in parallelo e leggi di Kirchhoff."
+    },
+    {
+     "modulo": "math-p10/m01",
+     "perche": "Una rete elettrica letta come un grafo, con la sua matrice laplaciana."
+    },
+    {
+     "modulo": "math-p10/m05",
+     "perche": "La resistenza di un cubo di resistori calcolata con una passeggiata casuale."
+    },
+    {
+     "modulo": "physics-23/m03",
+     "perche": "I transitori dei condensatori e degli induttori."
+    },
+    {
+     "modulo": "physics-34/m01",
+     "perche": "L'induzione elettromagnetica: Faraday e Lenz."
+    },
+    {
+     "modulo": "physics-34/m02",
+     "perche": "Le oscillazioni di un circuito con induttore e condensatore e la risonanza."
+    },
+    {
+     "modulo": "math-p12/m02",
+     "perche": "Fasori, impedenza e fattore di qualità sul circuito di un vecchio faro radio."
+    }
    ]
   },
   {
@@ -119,14 +284,38 @@
    "descrizione": "La luce si può descrivere con raggi che si riflettono e si rifrangono, oppure con onde che interferiscono e si diffrangono. Il percorso passa da un modello all'altro e arriva agli strumenti che leggono la composizione e la temperatura delle stelle.",
    "prerequisiti": "la trigonometria del triangolo rettangolo e le onde.",
    "tappe": [
-    { "modulo": "physics-27/m01", "perche": "Riflessione, rifrazione e legge di Snell." },
-    { "modulo": "physics-27/m02", "perche": "Le lenti sottili, i punti coniugati e l'ingrandimento." },
-    { "modulo": "physics-28/m01", "perche": "Le frange di interferenza, la differenza di cammino e la coerenza." },
-    { "modulo": "physics-28/m07", "perche": "La dimostrazione della somma di due onde e l'intensità delle frange." },
-    { "modulo": "physics-29/m01", "perche": "La diffrazione da una fenditura e il limite della risoluzione." },
-    { "modulo": "physics-29/m03", "perche": "I reticoli di diffrazione e gli spettrografi." },
-    { "modulo": "math-p09/m03", "perche": "La legge di Bragg e le somme di fasori che descrivono un cristallo." },
-    { "modulo": "physics-30/m02", "perche": "Il corpo nero, la legge di Planck e i colori delle stelle." }
+    {
+     "modulo": "physics-27/m01",
+     "perche": "Riflessione, rifrazione e legge di Snell."
+    },
+    {
+     "modulo": "physics-27/m02",
+     "perche": "Le lenti sottili, i punti coniugati e l'ingrandimento."
+    },
+    {
+     "modulo": "physics-28/m01",
+     "perche": "Le frange di interferenza, la differenza di cammino e la coerenza."
+    },
+    {
+     "modulo": "physics-28/m07",
+     "perche": "La dimostrazione della somma di due onde e l'intensità delle frange."
+    },
+    {
+     "modulo": "physics-29/m01",
+     "perche": "La diffrazione da una fenditura e il limite della risoluzione."
+    },
+    {
+     "modulo": "physics-29/m03",
+     "perche": "I reticoli di diffrazione e gli spettrografi."
+    },
+    {
+     "modulo": "math-p09/m03",
+     "perche": "La legge di Bragg e le somme di fasori che descrivono un cristallo."
+    },
+    {
+     "modulo": "physics-30/m02",
+     "perche": "Il corpo nero, la legge di Planck e i colori delle stelle."
+    }
    ]
   },
   {
@@ -135,14 +324,38 @@
    "descrizione": "L'energia si trasforma senza crearsi né distruggersi, e alcune trasformazioni restano comunque impossibili. Il percorso va dal lavoro di una forza alle macchine termiche, poi all'equivalenza fra massa ed energia che fa brillare le stelle.",
    "prerequisiti": "le leggi di Newton e il prodotto scalare.",
    "tappe": [
-    { "modulo": "physics-08/m01", "perche": "Il lavoro di una forza costante e di una forza variabile." },
-    { "modulo": "physics-08/m02", "perche": "Energia cinetica, forze conservative ed energia potenziale." },
-    { "modulo": "physics-08/m03", "perche": "Forze dissipative, potenza e rendimento." },
-    { "modulo": "physics-09/m02", "perche": "La conservazione della quantità di moto e il centro di massa." },
-    { "modulo": "physics-20/m01", "perche": "Il primo principio della termodinamica: calore e lavoro nello stesso bilancio." },
-    { "modulo": "physics-20/m02", "perche": "I cicli, i motori termici e il limite di Carnot." },
-    { "modulo": "physics-36/m06", "perche": "Una stima dell'equivalenza fra massa ed energia." },
-    { "modulo": "physics-39/m06", "perche": "Quanta massa la stella trasforma in luce ogni secondo." }
+    {
+     "modulo": "physics-08/m01",
+     "perche": "Il lavoro di una forza costante e di una forza variabile."
+    },
+    {
+     "modulo": "physics-08/m02",
+     "perche": "Energia cinetica, forze conservative ed energia potenziale."
+    },
+    {
+     "modulo": "physics-08/m03",
+     "perche": "Forze dissipative, potenza e rendimento."
+    },
+    {
+     "modulo": "physics-09/m02",
+     "perche": "La conservazione della quantità di moto e il centro di massa."
+    },
+    {
+     "modulo": "physics-20/m01",
+     "perche": "Il primo principio della termodinamica: calore e lavoro nello stesso bilancio."
+    },
+    {
+     "modulo": "physics-20/m02",
+     "perche": "I cicli, i motori termici e il limite di Carnot."
+    },
+    {
+     "modulo": "physics-36/m06",
+     "perche": "Una stima dell'equivalenza fra massa ed energia."
+    },
+    {
+     "modulo": "physics-39/m06",
+     "perche": "Quanta massa la stella trasforma in luce ogni secondo."
+    }
    ]
   },
   {
@@ -151,14 +364,262 @@
    "descrizione": "La luce di una stella racconta la sua temperatura, la sua energia e la sua età, e la luce delle galassie racconta la storia dell'universo. Il percorso parte dall'irraggiamento, entra nel cuore delle stelle e arriva ai primi minuti del cosmo.",
    "prerequisiti": "le potenze, il logaritmo e il concetto di energia.",
    "tappe": [
-    { "modulo": "physics-30/m01", "perche": "L'irraggiamento, il corpo nero e la legge di Stefan e Boltzmann." },
-    { "modulo": "physics-30/m03", "perche": "Il bilancio di energia di un pianeta e la sua temperatura di equilibrio." },
-    { "modulo": "physics-39/m02", "perche": "La barriera elettrica fra i nuclei e l'effetto tunnel che permette la fusione." },
-    { "modulo": "physics-39/m03", "perche": "La struttura interna di una stella e la sua durata." },
-    { "modulo": "physics-36/m01", "perche": "I postulati della relatività e la dilatazione dei tempi." },
-    { "modulo": "physics-40/m02", "perche": "L'espansione dell'universo e la legge di Hubble e Lemaître." },
-    { "modulo": "physics-40/m03", "perche": "La nucleosintesi dei primi minuti e la radiazione di fondo." },
-    { "modulo": "physics-40/m06", "perche": "Una stima dei fotoni del fondo cosmico in ogni metro cubo di spazio." }
+    {
+     "modulo": "physics-30/m01",
+     "perche": "L'irraggiamento, il corpo nero e la legge di Stefan e Boltzmann."
+    },
+    {
+     "modulo": "physics-30/m03",
+     "perche": "Il bilancio di energia di un pianeta e la sua temperatura di equilibrio."
+    },
+    {
+     "modulo": "physics-39/m02",
+     "perche": "La barriera elettrica fra i nuclei e l'effetto tunnel che permette la fusione."
+    },
+    {
+     "modulo": "physics-39/m03",
+     "perche": "La struttura interna di una stella e la sua durata."
+    },
+    {
+     "modulo": "physics-36/m01",
+     "perche": "I postulati della relatività e la dilatazione dei tempi."
+    },
+    {
+     "modulo": "physics-40/m02",
+     "perche": "L'espansione dell'universo e la legge di Hubble e Lemaître."
+    },
+    {
+     "modulo": "physics-40/m03",
+     "perche": "La nucleosintesi dei primi minuti e la radiazione di fondo."
+    },
+    {
+     "modulo": "physics-40/m06",
+     "perche": "Una stima dei fotoni del fondo cosmico in ogni metro cubo di spazio."
+    }
+   ]
+  },
+  {
+   "id": "atomo-molecola",
+   "titolo": "Dall'atomo alla molecola",
+   "descrizione": "La struttura della materia si costruisce in quattro passaggi: i livelli di un atomo, la carica che gli elettroni esterni sentono davvero, la coppia condivisa che tiene insieme due nuclei e le forze deboli che fanno di molte molecole un liquido. Il percorso segue questa catena dalla riga spettrale fino al legame a idrogeno dell'acqua.",
+   "prerequisiti": "la quantizzazione dell'energia, la nozione di carica elettrica e la legge di Coulomb.",
+   "tappe": [
+    {
+     "modulo": "chemistry-04/m09",
+     "perche": "I livelli di un atomo ricavati dalla stessa condizione che fissa i modi di una corda vibrante."
+    },
+    {
+     "modulo": "chemistry-05/m02",
+     "perche": "Perché un elettrone esterno sente soltanto una parte della carica del nucleo, e come si calcola quella parte."
+    },
+    {
+     "modulo": "chemistry-05/m09",
+     "perche": "Il conto completo per l'elio, dove la schermatura passa da nozione qualitativa a numero."
+    },
+    {
+     "modulo": "chemistry-07/m01",
+     "perche": "Dalla struttura dell'atomo singolo alla coppia condivisa che lega due nuclei."
+    },
+    {
+     "modulo": "chemistry-07/m09",
+     "perche": "L'energia di legame letta come una molla, che collega la chimica all'oscillatore armonico."
+    },
+    {
+     "modulo": "chemistry-08/m03",
+     "perche": "Dalla forza del legame alla forma della molecola, e dalla forma alla sua polarità."
+    },
+    {
+     "modulo": "chemistry-09/m09",
+     "perche": "Perché due molecole neutre si attraggono, con la dipendenza dalla sesta potenza della distanza ricavata per intero."
+    },
+    {
+     "modulo": "chemistry-09/m02",
+     "perche": "Il caso in cui queste forze decidono le proprietà di un intero pianeta, cioè l'acqua."
+    }
+   ]
+  },
+  {
+   "id": "equilibrio-chimico",
+   "titolo": "L'equilibrio e la sua rottura",
+   "descrizione": "Una reazione che si ferma prima di consumare i reagenti obbedisce a una sola costante, e quella costante compare poi nella solubilità di un sale, nel pH di un'acqua e nella capacità di un tampone. Il percorso ricava la costante dalle velocità, la perturba con la pressione e la temperatura, e la ritrova in tre contesti diversi.",
+   "prerequisiti": "la stechiometria, il concetto di concentrazione e la velocità di reazione.",
+   "tappe": [
+    {
+     "modulo": "chemistry-19/m01",
+     "perche": "Il fatto da spiegare: una reazione che si arresta con entrambi i versi ancora attivi."
+    },
+    {
+     "modulo": "chemistry-19/m09",
+     "perche": "La costante di equilibrio ricavata come rapporto fra le costanti di velocità dei due versi."
+    },
+    {
+     "modulo": "chemistry-20/m01",
+     "perche": "Che cosa succede quando si sposta una delle condizioni, enunciato come regola."
+    },
+    {
+     "modulo": "chemistry-20/m09",
+     "perche": "La stessa regola ricavata per la temperatura, con l'equazione di van 't Hoff."
+    },
+    {
+     "modulo": "chemistry-13/m02",
+     "perche": "La costante applicata a un solido che si scioglie, dove diventa un prodotto di solubilità."
+    },
+    {
+     "modulo": "chemistry-21/m09",
+     "perche": "La costante applicata all'acqua e agli acidi deboli, da cui discendono le formule del pH."
+    },
+    {
+     "modulo": "chemistry-22/m02",
+     "perche": "L'ultima applicazione della catena: una soluzione che resiste all'aggiunta di acido."
+    }
+   ]
+  },
+  {
+   "id": "calore-velocita",
+   "titolo": "Il calore e la velocità delle reazioni",
+   "descrizione": "Quanto calore dà una reazione e quanto in fretta avviene sono due domande distinte, con due apparati di formule che si incontrano nell'energia di attivazione e nei potenziali delle pile. Il percorso tiene separate le due grandezze e mostra dove si legano.",
+   "prerequisiti": "il primo principio della termodinamica, la funzione esponenziale e i logaritmi.",
+   "tappe": [
+    {
+     "modulo": "chemistry-16/m01",
+     "perche": "Il conto che tiene insieme calore e lavoro, da cui parte ogni bilancio termochimico."
+    },
+    {
+     "modulo": "chemistry-16/m09",
+     "perche": "Perché esista una grandezza che misura il calore a pressione costante, ricavata dal bilancio."
+    },
+    {
+     "modulo": "chemistry-17/m02",
+     "perche": "La velocità come grandezza propria, con la legge che la lega alle concentrazioni."
+    },
+    {
+     "modulo": "chemistry-18/m09",
+     "perche": "Da dove viene la dipendenza esponenziale dalla temperatura, cioè la frazione di urti abbastanza energici."
+    },
+    {
+     "modulo": "chemistry-18/m03",
+     "perche": "Come un catalizzatore cambia la velocità senza toccare l'equilibrio."
+    },
+    {
+     "modulo": "chemistry-23/m09",
+     "perche": "L'energia di una reazione letta come differenza di potenziale, con l'equazione di Nernst ricavata."
+    },
+    {
+     "modulo": "chemistry-23/m14",
+     "perche": "Il ponte fra il potenziale di una pila e il pH di un tampone, due forme della stessa relazione."
+    }
+   ]
+  },
+  {
+   "id": "chimica-cellula",
+   "titolo": "Dalla chimica alla cellula",
+   "descrizione": "Gli atomi della vita nascono nelle stelle, si organizzano in scheletri di carbonio, diventano polimeri, si chiudono in una membrana e cominciano a copiarsi. Il percorso attraversa il confine fra chimica e biologia seguendo quella sequenza, un passaggio alla volta.",
+   "prerequisiti": "il legame covalente, i gruppi funzionali e la nozione di catalisi.",
+   "tappe": [
+    {
+     "modulo": "biology-04/m01",
+     "perche": "Dove si formano gli elementi di cui la vita è fatta, prima di qualunque chimica prebiotica."
+    },
+    {
+     "modulo": "chemistry-24/m03",
+     "perche": "Le proprietà dello scheletro di carbonio che rendono possibile una chimica tanto varia."
+    },
+    {
+     "modulo": "chemistry-25/m14",
+     "perche": "Il passaggio dai monomeri alle catene, con il confronto fra polimeri naturali e sintetici."
+    },
+    {
+     "modulo": "biology-07/m01",
+     "perche": "L'esperimento che mostrò come i mattoni si formino da gas semplici e una scarica."
+    },
+    {
+     "modulo": "biology-03/m01",
+     "perche": "Come una molecola con due facce costruisce da sola il confine di una cellula."
+    },
+    {
+     "modulo": "biology-08/m02",
+     "perche": "Perché una reazione sfavorevole possa avvenire se accoppiata a una favorevole."
+    },
+    {
+     "modulo": "biology-10/m01",
+     "perche": "La molecola che fa insieme da informazione e da catalizzatore, cioè il primo replicatore plausibile."
+    }
+   ]
+  },
+  {
+   "id": "tempo-vita",
+   "titolo": "Il tempo della vita",
+   "descrizione": "Datare una roccia, ricostruire un albero filogenetico e seguire una popolazione che cresce sono tre usi della stessa matematica: un decadimento esponenziale e il tempo che se ne ricava. Il percorso segue questa matematica dall'orologio radioattivo fino alla curva logistica di una coltura.",
+   "prerequisiti": "la funzione esponenziale, i logaritmi e la nozione di probabilità.",
+   "tappe": [
+    {
+     "modulo": "biology-16/m01",
+     "perche": "Il decadimento radioattivo come orologio, con il tempo di dimezzamento come unità naturale."
+    },
+    {
+     "modulo": "biology-16/m09",
+     "perche": "La formula dell'età ricavata per intero, con le ipotesi su cui si regge."
+    },
+    {
+     "modulo": "biology-15/m03",
+     "perche": "Lo stesso tipo di conto applicato alle sequenze, per collocare la radice dell'albero universale."
+    },
+    {
+     "modulo": "biology-17/m01",
+     "perche": "L'evento che quelle datazioni hanno collocato nel tempo, cioè la comparsa dell'ossigeno."
+    },
+    {
+     "modulo": "biology-13/m09",
+     "perche": "La variazione di una frequenza allelica, ricavata come bilancio fra nascite e morti."
+    },
+    {
+     "modulo": "biology-14/m09",
+     "perche": "Il decadimento dell'eterozigosi, un esponenziale che discende dal caso invece che dalla fisica."
+    },
+    {
+     "modulo": "biology-21/m09",
+     "perche": "Dove l'esponenziale si ferma, cioè la curva logistica di una popolazione con risorse limitate."
+    }
+   ]
+  },
+  {
+   "id": "vita-altrove",
+   "titolo": "Cercare la vita altrove",
+   "descrizione": "La domanda sulla vita fuori dalla Terra si scompone in misure: dove l'acqua può restare liquida, come si scopre un pianeta, come si legge la sua atmosfera, quali gas indicano una biosfera e quali segni indicherebbero una tecnologia. Il percorso attraversa l'intero arco dell'astrobiologia, dal bilancio radiativo di un pianeta all'equazione di Drake.",
+   "prerequisiti": "la legge di Stefan e Boltzmann, le orbite kepleriane e la spettroscopia di base.",
+   "tappe": [
+    {
+     "modulo": "biology-22/m09",
+     "perche": "Il conto da cui parte tutto, cioè la temperatura di equilibrio di un pianeta dal flusso che riceve."
+    },
+    {
+     "modulo": "biology-22/m18",
+     "perche": "Quanto quel conto permette di concludere davvero sull'abitabilità."
+    },
+    {
+     "modulo": "biology-28/m02",
+     "perche": "Un caso in cui l'acqua liquida sta fuori dalla zona abitabile, sotto una crosta di ghiaccio."
+    },
+    {
+     "modulo": "biology-31/m09",
+     "perche": "Come si scopre un pianeta che non si vede, con l'ampiezza della velocità radiale ricavata."
+    },
+    {
+     "modulo": "biology-32/m09",
+     "perche": "Come si misura l'atmosfera di quel pianeta, con il segnale di trasmissione ricavato."
+    },
+    {
+     "modulo": "biology-33/m03",
+     "perche": "Quali gas indicherebbero una biosfera e perché ogni candidato ammette spiegazioni abiotiche."
+    },
+    {
+     "modulo": "biology-34/m09",
+     "perche": "Se la vita possa viaggiare fra i pianeti, con la legge di sopravvivenza alla radiazione."
+    },
+    {
+     "modulo": "biology-35/m03",
+     "perche": "La stessa domanda posta alla scala della galassia, scomposta nei fattori dell'equazione di Drake."
+    }
    ]
   }
  ]
