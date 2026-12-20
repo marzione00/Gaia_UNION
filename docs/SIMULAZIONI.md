@@ -1,7 +1,9 @@
 # Simulazioni: la console dei test
 
-La pagina SIMULAZIONI del catalogo apre una console a riga di comando dove lo studente sostiene una prova a risposta
-multipla con il cronometro, la consegna e la valutazione in centesimi. I quesiti vengono estratti al momento dai
+La voce SIMULAZIONI della barra del sito apre una console a riga di comando dove lo studente sostiene una prova a
+risposta multipla con il cronometro, la consegna e la valutazione in centesimi. Alla console si arriva da quattro
+parti: la barra del sito su ogni pagina, il menù del telefono, la prima scelta del benvenuto e il pulsante della
+scheda di una unità, che apre subito la prova su quell'unità. I quesiti vengono estratti al momento dai
 modelli parametrici descritti in `docs/QUIZ_MODELLI.md`, quindi due prove non portano gli stessi numeri.
 
 Il codice sta in cinque file, nessuno dei quali tocca il canvas tranne l'ultimo:
@@ -16,10 +18,20 @@ Il codice sta in cinque file, nessuno dei quali tocca il canvas tranne l'ultimo:
 
 ## La prova
 
-La lunghezza segue i test reali: trenta quesiti per una unità, sessanta per una disciplina. Il tempo è la somma dei
-secondi dichiarati dai modelli estratti, quindi dipende dai quesiti usciti: una prova di unità dura dai 38 ai 57
-minuti, con mediana 51, e una prova di matematica cento minuti. Il cronometro resta scritto sopra il prompt e alla
-scadenza la prova si consegna da sé.
+Le prove sono due, e la console lo dice all'avvio, nei suoi primi due pulsanti e in due comandi che le spiegano per
+esteso. `SIM <codice unità>`, per esempio `SIM math-c04`, prova una sola unità con venti quesiti presi dai suoi
+modelli; `UNITA` elenca i codici e rimanda ad `AMBITI` per averli tutti. `SIM <disciplina>`, per esempio `SIM fisica`,
+è la prova complessiva: quaranta quesiti presi a turno da tutte le unità di quella materia, e `DISCIPLINE` elenca le
+materie con quante unità e quanti modelli portano. `SIM tutto` mescola le discipline. Alla prova di una sola unità si
+arriva anche dalla sua scheda, dove il pulsante PROVA DI QUESTA UNITÀ la avvia già puntata su quell'unità. Chi vuole
+una prova più lunga aggiunge il numero: `SIM <ambito> <quanti>`, fino alla riserva dell'ambito.
+
+La prova non ha scadenza. Il cronometro sopra il prompt conta da quanto si è alla prova, la barra dice a che punto si
+è arrivati, e `STOP` consegna quando lo studente decide. Resta il tempo indicativo, cioè la somma dei secondi
+dichiarati dai modelli estratti: la console lo annuncia all'avvio, `TEMPO` lo ripete accanto al tempo già speso e il
+referto confronta i due. Per una unità di matematica sono dai 25 ai 38 minuti, con mediana 33; per una di fisica dai
+26 ai 46, con mediana 39, perché un problema di fisica chiede più tempo di un calcolo algebrico; per una disciplina
+intera sono 62 minuti in matematica e 75 in fisica.
 
 La composizione gira a turno fra le unità dell'ambito e, dentro ciascuna, fra i concetti della carta editoriale, così
 le prime domande si distribuiscono sulla carta invece di addensarsi su un argomento. A parità di concetto prende il
@@ -47,19 +59,19 @@ alle discipline dove la divisione non corre lungo i capitoli.
 
 ## I comandi
 
-`SIM <ambito> [n]` avvia la prova, `A`–`E` registrano la risposta e passano avanti, `SKIP` e `BACK` si muovono fra i
-quesiti, `TIME` dice quanto resta, `STOP` consegna, `REVIEW` ripassa gli errori, `SEED <n> [ambito] [quesiti]` ripete
-una prova identica, `LAST` ristampa l'ultima valutazione, `SCOPES` elenca gli ambiti, `CLEAR` pulisce lo schermo,
-`HELP` elenca tutto. Valgono anche le parole italiane: `AIUTO`, `AMBITI`, `SALTA`, `INDIETRO`, `TEMPO`, `CONSEGNA`,
-`RIPASSA`, `ESITO`.
+`UNITA` e `DISCIPLINE` spiegano le due prove, `SIM <ambito> [n]` ne avvia una, `A`–`E` registrano la risposta e
+passano avanti, `SKIP` e `BACK` si muovono fra i quesiti, `TIME` dice da quanto si è alla prova, `STOP` consegna,
+`REVIEW` ripassa gli errori, `SEED <n> [ambito] [quesiti]` ripete una prova identica, `LAST` ristampa l'ultima
+valutazione, `SCOPES` elenca gli ambiti, `CLEAR` pulisce lo schermo, `HELP` elenca tutto. Valgono anche le parole
+italiane: `AIUTO`, `AMBITI`, `SALTA`, `INDIETRO`, `TEMPO`, `CONSEGNA`, `RIPASSA`, `ESITO`.
 
 ## La console sullo schermo
 
 Il pannello tiene una colonna di lettura invece di allargarsi a tutto lo schermo, al massimo 104 caratteri, e usa due
 corpi del carattere a spaziatura fissa: 18 pixel da 760 pixel di larghezza in su, 15 sotto, così un telefono conserva
 una quarantina di colonne. In cima sta una striscia con l'ambito e l'argomento a sinistra, il numero del quesito, le
-risposte date e il cronometro a destra, e una barra sottile che consuma il tempo della prova, verde finché il tempo
-abbonda, ambra sotto un terzo, rossa sotto un sesto. Quando la riga non ci sta, l'intestazione si accorcia da sé.
+risposte date e il cronometro a destra, e una barra sottile che cresce con i quesiti affrontati. Quando la riga non
+ci sta, l'intestazione si accorcia da sé.
 
 Il quesito sullo schermo sta dentro una fascia più chiara con una barra di colore a sinistra, e le righe scritte prima
 restano in secondo piano, così l'occhio trova subito dove rispondere. Ogni alternativa ha la sua lettera in una
@@ -74,10 +86,28 @@ quel momento: le cinque lettere e la consegna durante la prova, l'avvio, gli amb
 non ce n'è una in corso. Le frecce e PagSu/PagGiù scorrono il registro, Esc lascia la console. La guida dei tasti (H)
 ha la sua voce «Console delle simulazioni».
 
+## L'aspetto della console
+
+Lo sfondo del pannello porta una pioggia di caratteri verdi che scende colonna per colonna, come nei terminali del
+cinema: i glifi si accendono in cima alla loro colonna, sbiadiscono mentre scendono e si spengono in fondo. La pioggia
+resta nello spazio vuoto, perché ogni cella confronta la propria colonna con la lunghezza della riga scritta a quella
+altezza e si cancella dove il testo arriva, mentre la fascia del quesito in corso la esclude del tutto; il registro
+resta quindi leggibile a ogni larghezza. Sopra la scena passa una trama di righe scure alte due pixel, nello stile
+del fosforo di uno schermo a tubo, e accanto all'intestazione un punto rosso pulsa finché la prova è aperta.
+
+Le righe nuove arrivano come da una telescrivente, circa 1400 caratteri al secondo distribuiti sulle righe ancora da
+scrivere, quindi una conferma breve compare subito e un referto intero si stende in meno di un secondo. Il referto
+della prova sta dentro una cornice, verde da sessanta centesimi in su e ambra sotto quella soglia.
+
+La pioggia e la telescrivente si fermano da sé quando il sistema chiede movimento ridotto e quando il sito è in
+pausa, e la console torna al disegno essenziale senza perdere un comando. Sulla grafica leggera la pioggia resta,
+diradata a una colonna ogni due, perché costa poche decine di glifi di testo.
+
 ## Il caricamento delle banche
 
-Le banche pesano 704 kilobyte per la sola matematica e cresceranno con le altre tre discipline, quindi la pagina non
-le scarica tutte. La console legge prima il registro `content/quiz-modelli/index.json`, 6452 byte, generato da
+Le banche pesano 1,8 megabyte per matematica, fisica e la prima unità di chimica, e cresceranno con il resto della
+chimica e con la biologia, quindi la pagina non le scarica tutte. La console legge prima il registro
+`content/quiz-modelli/index.json`, 18295 byte, generato da
 `node scripts/quiz-modelli.mjs` insieme a `docs/QUIZ_MODELLI.md`: per ogni banca dichiara unità, pianeta, disciplina,
 titolo, percorso, numero di modelli, numero di concetti e riserva. Da quel solo registro `AMBITI` elenca tutte le
 unità e le discipline. I file delle banche arrivano al primo comando che ne ha bisogno, soltanto quelli dell'ambito
@@ -87,7 +117,7 @@ scelto, e restano in memoria per la sessione (`src/quiz/banche.js`).
 
 Il diario conserva la prova aperta come ambito, seme, lunghezza, indice e risposte date: i quesiti non vengono
 salvati, perché lo stesso seme li ricostruisce uguali, e il diario resta piccolo. Rientrando nella console la prova
-riprende dal quesito dove era rimasta, con il tempo che nel frattempo è passato. Gli esiti consegnati finiscono nella
+riprende dal quesito dove era rimasta, e il cronometro conta anche il tempo passato fuori. Gli esiti consegnati finiscono nella
 scheda TACCUINO del diario, le ultime dodici prove, ciascuna con ambito, valutazione, conteggi e seme.
 
 L'indirizzo porta `ambito`, `seme` e `quesiti` della prova in corso, quindi un docente può consegnare alla classe lo
@@ -97,7 +127,7 @@ identica su qualunque dispositivo.
 ## I test
 
 `tests/simulazione.test.mjs` (11) controlla composizione, giri, punteggio e ripasso; `tests/terminale.test.mjs` (13) i
-comandi, la scadenza del tempo e la ripresa dal diario; `tests/testo.test.mjs` (5) che nessun comando TeX sopravviva
+comandi, il cronometro che sale e la ripresa dal diario; `tests/testo.test.mjs` (5) che nessun comando TeX sopravviva
 nel testo letto a spaziatura fissa e che ogni consegna stia in poche righe; `tests/vista.test.mjs` (7) la griglia, lo
 scorrimento, la riga di stato, i pulsanti e i rettangoli delle alternative; `tests/banche.test.mjs` (6) che si scarichi solo quello che serve;
 `tests/console.test.mjs` (8) la scena dentro il sito, i tasti, l'indirizzo, i campi del diario e la divisione fra

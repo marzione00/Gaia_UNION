@@ -1,0 +1,891 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-40",
+ "planet": 64,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Particelle e cosmologia · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf40-antiparticelle",
+   "topic": "particelle e antiparticelle",
+   "concepts": [
+    "particelle e antiparticelle"
+   ],
+   "difficulty": "base",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "carica",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "massa",
+     "values": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      105,
+      120,
+      140,
+      200,
+      250,
+      300,
+      400,
+      494,
+      500,
+      600,
+      750,
+      800,
+      938,
+      940,
+      1000,
+      1200,
+      1500,
+      1777,
+      2000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(carica)",
+    "abs(massa)",
+    "abs(carica-massa)",
+    "abs(massa-2*carica)"
+   ],
+   "answer": "0-carica",
+   "check": "risposta+carica",
+   "prompt": "Una particella ha carica \\({{carica}}\\) in unità elementari e massa \\({{massa}}\\) megaelettronvolt. Quanto vale la carica della sua antiparticella?",
+   "explanation": "L’antiparticella ha carica opposta e massa uguale: \\(-{{carica}}={{risposta}}\\) unità elementari.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "carica",
+     "why": "L’antiparticella ha carica opposta."
+    },
+    {
+     "value": "massa",
+     "why": "Quella è la massa, in megaelettronvolt."
+    },
+    {
+     "value": "0-massa",
+     "why": "La massa dell’antiparticella resta uguale e positiva."
+    },
+    {
+     "value": "carica*2",
+     "why": "La carica cambia segno senza raddoppiare."
+    }
+   ]
+  },
+  {
+   "id": "pf40-annichilazione",
+   "topic": "annichilazione e produzione di coppie",
+   "concepts": [
+    "annichilazione e produzione di coppie"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "massa",
+     "values": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      105,
+      120,
+      140,
+      200,
+      250,
+      300,
+      400,
+      494,
+      500,
+      600,
+      750,
+      800,
+      938,
+      940,
+      1000,
+      1200,
+      1500,
+      1777,
+      2000
+     ]
+    },
+    {
+     "name": "fotoni",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(massa)",
+    "abs(fotoni)",
+    "abs(massa-1)",
+    "abs(massa*2-massa)",
+    "abs(massa*2-massa*4)",
+    "abs(massa*2-fotoni)"
+   ],
+   "answer": "massa*2",
+   "check": "risposta-massa*2",
+   "prompt": "Una particella di massa \\({{massa}}\\) megaelettronvolt annichila con la sua antiparticella, entrambe ferme, producendo \\({{fotoni}}\\) fotoni. Quanta energia portano in tutto, in megaelettronvolt?",
+   "explanation": "Tutta la massa diventa energia: \\(2\\cdot{{massa}}={{risposta}}\\) megaelettronvolt, divisi fra almeno due fotoni perché la quantità di moto si conservi.",
+   "format": "\\({{valore}}\\ \\mathrm{MeV}\\)",
+   "distractors": [
+    {
+     "value": "massa",
+     "why": "Anche l’antiparticella porta la sua massa."
+    },
+    {
+     "value": "massa*4",
+     "why": "Le particelle che annichilano sono due."
+    },
+    {
+     "value": "massa/2",
+     "why": "L’energia totale supera la massa di una sola particella."
+    },
+    {
+     "value": "fotoni",
+     "why": "Quello è il numero dei fotoni emessi."
+    }
+   ]
+  },
+  {
+   "id": "pf40-conservazione",
+   "topic": "leptoni, adroni e leggi di conservazione",
+   "concepts": [
+    "leptoni, adroni e leggi di conservazione"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "q1",
+     "from": -3,
+     "to": 3,
+     "step": 1
+    },
+    {
+     "name": "q2",
+     "from": -3,
+     "to": 3,
+     "step": 1
+    },
+    {
+     "name": "q3",
+     "from": -3,
+     "to": 3,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(q1)",
+    "abs(q2)",
+    "abs(q1+q2)",
+    "abs(q1+q2-q3)",
+    "abs(q1+q2+q3-q1-q2)",
+    "abs(q3)"
+   ],
+   "answer": "q1+q2-q3",
+   "check": "risposta-q1-q2+q3",
+   "prompt": "In una reazione entrano particelle con carica \\({{q1}}\\) e \\({{q2}}\\) e ne esce una con carica \\({{q3}}\\), più un’altra. Quanto vale la carica di quest’ultima?",
+   "explanation": "La carica si conserva: \\({{q1}}{{sign(q2)}}-({{q3}})={{risposta}}\\) unità elementari.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "q1+q2+q3",
+     "why": "La carica già uscita va sottratta a quella entrata."
+    },
+    {
+     "value": "q1+q2",
+     "why": "Anche la particella già uscita entra nel bilancio."
+    },
+    {
+     "value": "q3",
+     "why": "Quella è la carica della particella già uscita."
+    },
+    {
+     "value": "q1-q2-q3",
+     "why": "Le cariche entranti si sommano fra loro."
+    }
+   ]
+  },
+  {
+   "id": "pf40-stranezza",
+   "topic": "stranezza e multipletti",
+   "concepts": [
+    "stranezza e multipletti"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "s1",
+     "from": -6,
+     "to": 6,
+     "step": 1
+    },
+    {
+     "name": "s2",
+     "from": -6,
+     "to": 6,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(s1)",
+    "abs(s2)",
+    "abs(s1+s2)",
+    "abs(s1-s2)",
+    "abs(s1+s2-s1)",
+    "abs(s1+s2-s2)"
+   ],
+   "answer": "s1+s2",
+   "check": "risposta-s1-s2",
+   "prompt": "Due particelle hanno stranezza \\({{s1}}\\) e \\({{s2}}\\). Quanto vale la stranezza totale dello stato, che l’interazione forte conserva?",
+   "explanation": "La stranezza totale vale \\({{s1}}{{sign(s2)}}={{risposta}}\\), conservata dall’interazione forte e violata da quella debole.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "s1-s2",
+     "why": "Le stranezze si sommano con il loro segno."
+    },
+    {
+     "value": "s1",
+     "why": "Anche la seconda particella contribuisce."
+    },
+    {
+     "value": "s2",
+     "why": "Anche la prima particella contribuisce."
+    },
+    {
+     "value": "s1*s2",
+     "why": "Le stranezze si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pf40-quark",
+   "topic": "quark e confinamento",
+   "concepts": [
+    "quark e confinamento"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "su",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "name": "giu",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(su+giu)",
+    "abs(su-giu)",
+    "abs(2*su-giu-su-giu)",
+    "abs(2*su-giu)",
+    "abs(2*su-giu-su)",
+    "abs(2*su-giu-giu)"
+   ],
+   "answer": "2*su-giu",
+   "check": "risposta-2*su+giu",
+   "prompt": "Un adrone contiene \\({{su}}\\) quark su, ciascuno di carica due terzi, e \\({{giu}}\\) quark giù, ciascuno di carica meno un terzo. Quanto vale la sua carica, in terzi di carica elementare?",
+   "explanation": "La carica vale \\(2\\cdot{{su}}-{{giu}}={{risposta}}\\) terzi: i quark restano confinati, e si osservano solo combinazioni di carica intera.",
+   "format": "\\({{valore}}\\) terzi",
+   "distractors": [
+    {
+     "value": "su+giu",
+     "why": "I quark su e giù portano cariche di segno opposto."
+    },
+    {
+     "value": "su-giu",
+     "why": "Il quark su porta due terzi, quindi conta doppio in questa somma."
+    },
+    {
+     "value": "su",
+     "why": "Anche i quark giù entrano nel conto."
+    },
+    {
+     "value": "giu",
+     "why": "Anche i quark su entrano nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf40-mediatori",
+   "topic": "mediatori e modello standard",
+   "concepts": [
+    "mediatori e modello standard"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "fermioni",
+     "values": [
+      6,
+      8,
+      12,
+      16,
+      18,
+      24,
+      30,
+      36,
+      48
+     ]
+    },
+    {
+     "name": "mediatori",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      13,
+      16,
+      18
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fermioni)",
+    "abs(mediatori)",
+    "abs(fermioni-mediatori)",
+    "abs(fermioni+mediatori-fermioni)"
+   ],
+   "answer": "fermioni+mediatori",
+   "check": "risposta-fermioni-mediatori",
+   "prompt": "Un conteggio del modello standard elenca \\({{fermioni}}\\) fermioni e \\({{mediatori}}\\) mediatori. Quante particelle conta in tutto quell’elenco?",
+   "explanation": "Il totale vale \\({{fermioni}}+{{mediatori}}={{risposta}}\\): i fermioni formano la materia e i mediatori trasmettono le interazioni.",
+   "format": "\\({{valore}}\\) particelle",
+   "distractors": [
+    {
+     "value": "fermioni",
+     "why": "Anche i mediatori entrano nel conto."
+    },
+    {
+     "value": "mediatori",
+     "why": "Anche i fermioni entrano nel conto."
+    },
+    {
+     "value": "fermioni-mediatori",
+     "why": "Le due famiglie si sommano."
+    },
+    {
+     "value": "fermioni*mediatori",
+     "why": "Le due famiglie si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pf40-hubble",
+   "topic": "espansione e legge di Hubble-Lemaître",
+   "concepts": [
+    "espansione e legge di Hubble-Lemaître"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "h0",
+     "values": [
+      67,
+      68,
+      70,
+      72,
+      73,
+      74
+     ]
+    },
+    {
+     "name": "dist",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(h0)",
+    "abs(dist)",
+    "abs(h0-dist)",
+    "abs(h0*dist-h0)",
+    "abs(h0*dist-dist)",
+    "abs(dist-1)"
+   ],
+   "answer": "h0*dist",
+   "check": "risposta-h0*dist",
+   "prompt": "Una galassia sta a \\({{dist}}\\) megaparsec e la costante di Hubble vale \\({{h0}}\\) chilometri al secondo per megaparsec. A quale velocità si allontana?",
+   "explanation": "La legge di Hubble-Lemaître dà \\(v=H_0d={{h0}}\\cdot{{dist}}={{risposta}}\\) chilometri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{km/s}\\)",
+   "distractors": [
+    {
+     "value": "h0",
+     "why": "Quella è la costante di Hubble."
+    },
+    {
+     "value": "dist",
+     "why": "Quella è la distanza, in megaparsec."
+    },
+    {
+     "value": "h0+dist",
+     "why": "Costante e distanza si moltiplicano."
+    },
+    {
+     "value": "h0*dist/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf40-redshift",
+   "topic": "spostamento verso il rosso cosmologico",
+   "concepts": [
+    "spostamento verso il rosso cosmologico"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "lam0",
+     "values": [
+      100,
+      120,
+      121,
+      150,
+      200,
+      250,
+      300,
+      400,
+      500,
+      600,
+      656,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "z",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam0)",
+    "abs(z)",
+    "abs(lam0-z)",
+    "abs(lam0*(1+z)-lam0)",
+    "abs(lam0*(1+z)-lam0*z)",
+    "abs(z-1)"
+   ],
+   "answer": "lam0*(1+z)",
+   "check": "risposta-lam0*(1+z)",
+   "prompt": "Una riga emessa a \\({{lam0}}\\) nanometri arriva da una galassia con spostamento verso il rosso \\({{z}}\\). A quale lunghezza d’onda si osserva?",
+   "explanation": "La lunghezza d’onda si allunga del fattore \\(1+z\\): \\({{lam0}}\\cdot({{1+z}})={{risposta}}\\) nanometri, perché lo spazio stesso si è espanso durante il viaggio.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "lam0*z",
+     "why": "Il fattore di allungamento vale uno più zeta."
+    },
+    {
+     "value": "lam0",
+     "why": "Lo spostamento verso il rosso allunga la lunghezza d’onda."
+    },
+    {
+     "value": "lam0/(1+z)",
+     "why": "La lunghezza d’onda osservata supera quella emessa."
+    },
+    {
+     "value": "z",
+     "why": "Quello è lo spostamento verso il rosso, un numero puro."
+    }
+   ]
+  },
+  {
+   "id": "pf40-fondo-cosmico",
+   "topic": "radiazione cosmica di fondo",
+   "concepts": [
+    "radiazione cosmica di fondo",
+    "spostamento verso il rosso cosmologico"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "t0",
+     "values": [
+      2700,
+      2710,
+      2720,
+      2725,
+      2730,
+      2740,
+      2750,
+      2800,
+      3000
+     ]
+    },
+    {
+     "name": "z",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      14,
+      19,
+      24,
+      29,
+      49,
+      99,
+      199,
+      499,
+      999,
+      1099
+     ]
+    }
+   ],
+   "guards": [
+    "abs(t0)",
+    "abs(z)",
+    "abs(t0-z)",
+    "abs(t0*(1+z)-t0)",
+    "abs(t0*(1+z)-t0*z)",
+    "abs(z-1)"
+   ],
+   "answer": "t0*(1+z)",
+   "check": "risposta-t0*(1+z)",
+   "prompt": "Oggi il fondo cosmico sta a \\({{t0}}\\) millesimi di kelvin per mille, cioè a quella temperatura in millikelvin. Quanto valeva a spostamento verso il rosso \\({{z}}\\)?",
+   "explanation": "La temperatura del fondo cresce come \\(1+z\\): \\({{t0}}\\cdot({{1+z}})={{risposta}}\\) nelle stesse unità, perché l’espansione ha raffreddato la radiazione.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "t0*z",
+     "why": "Il fattore vale uno più zeta."
+    },
+    {
+     "value": "t0",
+     "why": "A spostamento verso il rosso maggiore il fondo era più caldo."
+    },
+    {
+     "value": "t0/(1+z)",
+     "why": "L’espansione raffredda, quindi in passato il fondo era più caldo."
+    },
+    {
+     "value": "z",
+     "why": "Quello è lo spostamento verso il rosso."
+    }
+   ]
+  },
+  {
+   "id": "pf40-nucleosintesi",
+   "topic": "nucleosintesi primordiale",
+   "concepts": [
+    "nucleosintesi primordiale"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "totale",
+     "values": [
+      100,
+      120,
+      125,
+      150,
+      200,
+      240,
+      250,
+      300,
+      375,
+      400,
+      500,
+      600,
+      625,
+      750,
+      800,
+      1000,
+      1200,
+      1250,
+      1500,
+      2000
+     ]
+    },
+    {
+     "name": "elio",
+     "values": [
+      20,
+      24,
+      25,
+      30,
+      32,
+      40,
+      50,
+      60,
+      70,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(totale)",
+    "abs(elio)",
+    "abs(elio-100)",
+    "max(0,1-abs(totale*elio-round(totale*elio/100)*100))",
+    "abs(totale*elio/100-totale*(100-elio)/100)",
+    "abs(totale*elio/100-totale)",
+    "abs(totale*elio/100-elio)"
+   ],
+   "answer": "totale*(100-elio)/100",
+   "check": "risposta*100-totale*(100-elio)",
+   "prompt": "Un gas primordiale di \\({{totale}}\\) unità di massa contiene il \\({{elio}}\\) per cento di elio. Quanta massa resta di idrogeno, trascurando gli altri elementi?",
+   "explanation": "Resta il \\({{100-elio}}\\) per cento: \\({{risposta}}\\) unità di idrogeno, e le abbondanze primordiali confermano il modello.",
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "totale*elio/100",
+     "why": "Quella è la massa dell’elio."
+    },
+    {
+     "value": "totale",
+     "why": "Una parte della massa è elio."
+    },
+    {
+     "value": "elio",
+     "why": "Quella è la percentuale di elio."
+    },
+    {
+     "value": "totale*100/elio",
+     "why": "La percentuale moltiplica la massa totale."
+    }
+   ]
+  },
+  {
+   "id": "pf40-materia-oscura",
+   "topic": "materia oscura ed energia oscura",
+   "concepts": [
+    "materia oscura ed energia oscura"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "oscura",
+     "values": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+     ]
+    },
+    {
+     "name": "energia",
+     "values": [
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72
+     ]
+    },
+    {
+     "name": "totale",
+     "values": [
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(oscura)",
+    "abs(energia)",
+    "abs(totale)",
+    "max(0,totale-oscura-energia)",
+    "abs(totale-oscura-energia-oscura)",
+    "abs(totale-oscura-energia-energia)"
+   ],
+   "answer": "totale-oscura-energia",
+   "check": "risposta-totale+oscura+energia",
+   "prompt": "Nel bilancio cosmico la materia oscura vale il \\({{oscura}}\\) per cento e l’energia oscura il \\({{energia}}\\) per cento del totale, che vale \\({{totale}}\\). Quanta parte resta alla materia ordinaria?",
+   "explanation": "Alla materia ordinaria resta \\({{totale}}-{{oscura}}-{{energia}}={{risposta}}\\) per cento: tutto quello che vediamo sta in quella fetta.",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "oscura",
+     "why": "Quella è la frazione di materia oscura."
+    },
+    {
+     "value": "energia",
+     "why": "Quella è la frazione di energia oscura."
+    },
+    {
+     "value": "oscura+energia",
+     "why": "Quella è la somma delle due componenti oscure."
+    },
+    {
+     "value": "totale-oscura",
+     "why": "Anche l’energia oscura va sottratta."
+    }
+   ]
+  },
+  {
+   "id": "pf40-tensione-hubble",
+   "topic": "tensione sulla costante di Hubble",
+   "concepts": [
+    "tensione sulla costante di Hubble"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "vicino",
+     "values": [
+      724,
+      726,
+      728,
+      730,
+      732,
+      735,
+      738,
+      740,
+      742,
+      745,
+      748,
+      750
+     ]
+    },
+    {
+     "name": "lontano",
+     "values": [
+      665,
+      668,
+      670,
+      672,
+      673,
+      675,
+      678,
+      680,
+      682,
+      685
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vicino)",
+    "abs(lontano)",
+    "max(0,vicino-lontano)",
+    "abs(vicino-2*lontano)",
+    "abs(vicino-lontano-lontano)"
+   ],
+   "answer": "vicino-lontano",
+   "check": "risposta-vicino+lontano",
+   "prompt": "Le misure locali danno una costante di Hubble di \\({{vicino/10|1}}\\) e quelle dal fondo cosmico \\({{lontano/10|1}}\\), in decimi nelle unità consuete. Di quanto differiscono, in decimi?",
+   "explanation": "La differenza vale \\({{vicino}}-{{lontano}}={{risposta}}\\) decimi: è questa la tensione sulla costante di Hubble, ancora senza spiegazione condivisa.",
+   "format": "\\({{valore}}\\) decimi",
+   "distractors": [
+    {
+     "value": "vicino+lontano",
+     "why": "La tensione nasce da una differenza fra le due misure."
+    },
+    {
+     "value": "vicino",
+     "why": "Quella è la misura locale."
+    },
+    {
+     "value": "lontano",
+     "why": "Quella è la misura dal fondo cosmico."
+    },
+    {
+     "value": "lontano-vicino",
+     "why": "La misura locale risulta la maggiore."
+    }
+   ]
+  }
+ ]
+}

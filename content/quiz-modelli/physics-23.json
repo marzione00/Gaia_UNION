@@ -1,0 +1,1367 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-23",
+ "planet": 47,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Corrente e circuiti · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf23-corrente",
+   "topic": "corrente elettrica",
+   "concepts": [
+    "corrente elettrica e densità di corrente"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240,
+      300
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(t)",
+    "abs(q-t)",
+    "max(0,1-abs(q-round(q/t)*t))",
+    "abs(q/t-q)",
+    "abs(q/t-t)",
+    "abs(q/t-q*t)",
+    "abs(q/t-1)"
+   ],
+   "answer": "q/t",
+   "check": "risposta*t-q",
+   "prompt": "Attraverso una sezione passano \\({{q}}\\) coulomb in \\({{t}}\\) secondi. Quanto vale la corrente?",
+   "explanation": "La corrente è la carica per unità di tempo: \\({{q}}/{{t}}={{risposta}}\\) ampere.",
+   "format": "\\({{valore}}\\ \\mathrm{A}\\)",
+   "distractors": [
+    {
+     "value": "q*t",
+     "why": "Carica e tempo si dividono."
+    },
+    {
+     "value": "q",
+     "why": "Quella è la carica, in coulomb."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo, in secondi."
+    },
+    {
+     "value": "q/t*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf23-densita-corrente",
+   "topic": "densità di corrente",
+   "concepts": [
+    "corrente elettrica e densità di corrente",
+    "corrente elettrica e densità di corrente"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "corr",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(corr)",
+    "abs(area)",
+    "abs(corr-area)",
+    "max(0,1-abs(corr-round(corr/area)*area))",
+    "abs(corr/area-corr)",
+    "abs(corr/area-area)",
+    "abs(corr/area-corr*area)",
+    "abs(corr/area-1)"
+   ],
+   "answer": "corr/area",
+   "check": "risposta*area-corr",
+   "prompt": "Un filo di sezione \\({{area}}\\) millimetri quadrati porta \\({{corr}}\\) ampere. Quanto vale la densità di corrente?",
+   "explanation": "La densità vale \\(J=I/A={{corr}}/{{area}}={{risposta}}\\) ampere al millimetro quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{A/mm^2}\\)",
+   "distractors": [
+    {
+     "value": "corr*area",
+     "why": "Corrente e sezione si dividono."
+    },
+    {
+     "value": "corr",
+     "why": "Quella è la corrente, in ampere."
+    },
+    {
+     "value": "area",
+     "why": "Quella è la sezione, in millimetri quadrati."
+    },
+    {
+     "value": "corr/area*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf23-velocita-deriva",
+   "topic": "velocità di deriva",
+   "concepts": [
+    "velocità di deriva"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "j",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "nq",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(j)",
+    "abs(nq)",
+    "abs(j-nq)",
+    "max(0,1-abs(j-round(j/nq)*nq))",
+    "abs(j/nq-j)",
+    "abs(j/nq-nq)",
+    "abs(j/nq-j*nq)",
+    "abs(j/nq-1)"
+   ],
+   "answer": "j/nq",
+   "check": "risposta*nq-j",
+   "prompt": "In un conduttore la densità di corrente vale \\({{j}}\\) unità e il prodotto fra densità dei portatori e carica elementare vale \\({{nq}}\\) nelle stesse unità. Quanto vale la velocità di deriva?",
+   "explanation": "La velocità di deriva vale \\(v=J/(nq)={{j}}/{{nq}}={{risposta}}\\): piccolissima, mentre il segnale elettrico corre quasi alla velocità della luce.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "j*nq",
+     "why": "Densità di corrente e portatori si dividono."
+    },
+    {
+     "value": "j",
+     "why": "Quella è la densità di corrente."
+    },
+    {
+     "value": "nq",
+     "why": "Quello è il prodotto fra densità dei portatori e carica."
+    },
+    {
+     "value": "j/nq*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf23-continuita",
+   "topic": "equazione di continuità",
+   "concepts": [
+    "equazione di continuità"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "i1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "i2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "i3",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(i1)",
+    "abs(i2)",
+    "abs(i3)",
+    "max(0,i1+i2-i3)",
+    "abs(i1+i2-i3-i1)",
+    "abs(i1+i2-i3-i2)",
+    "abs(i1-i2)"
+   ],
+   "answer": "i1+i2-i3",
+   "check": "risposta-i1-i2+i3",
+   "prompt": "In un nodo entrano \\({{i1}}\\) e \\({{i2}}\\) ampere ed esce un ramo da \\({{i3}}\\). Quanta corrente porta il secondo ramo in uscita?",
+   "explanation": "La carica si conserva nel nodo: \\({{i1}}+{{i2}}-{{i3}}={{risposta}}\\) ampere.",
+   "format": "\\({{valore}}\\ \\mathrm{A}\\)",
+   "distractors": [
+    {
+     "value": "i1+i2+i3",
+     "why": "Il ramo già noto porta via una parte della corrente entrante."
+    },
+    {
+     "value": "i1+i2",
+     "why": "Anche il primo ramo in uscita entra nel bilancio."
+    },
+    {
+     "value": "i3",
+     "why": "Quella è la corrente del ramo già noto."
+    },
+    {
+     "value": "i1-i2+i3",
+     "why": "Le due correnti entranti si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pf23-ohm",
+   "topic": "legge di Ohm",
+   "concepts": [
+    "legge di Ohm e resistenza"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "volt",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "res",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(volt)",
+    "abs(res)",
+    "abs(volt-res)",
+    "max(0,1-abs(volt-round(volt/res)*res))",
+    "abs(volt/res-volt)",
+    "abs(volt/res-res)",
+    "abs(volt/res-volt*res)",
+    "abs(volt/res-1)"
+   ],
+   "answer": "volt/res",
+   "check": "risposta*res-volt",
+   "prompt": "Una resistenza di \\({{res}}\\) ohm sta sotto \\({{volt}}\\) volt. Quanta corrente la attraversa?",
+   "explanation": "La legge di Ohm dà \\(I=V/R={{volt}}/{{res}}={{risposta}}\\) ampere.",
+   "format": "\\({{valore}}\\ \\mathrm{A}\\)",
+   "distractors": [
+    {
+     "value": "volt*res",
+     "why": "Tensione e resistenza si dividono."
+    },
+    {
+     "value": "volt",
+     "why": "Quella è la tensione, in volt."
+    },
+    {
+     "value": "res",
+     "why": "Quella è la resistenza, in ohm."
+    },
+    {
+     "value": "volt/res*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf23-resistivita",
+   "topic": "resistività",
+   "concepts": [
+    "resistività e sua dipendenza dalla temperatura"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "rho",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "lung",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(rho)",
+    "abs(lung)",
+    "abs(area)",
+    "max(0,1-abs(rho*lung-round(rho*lung/area)*area))",
+    "abs(rho*lung/area-rho*lung)",
+    "abs(rho*lung/area-rho*area/lung)",
+    "abs(rho*lung/area-rho)",
+    "abs(rho*lung/area-lung)"
+   ],
+   "answer": "rho*lung/area",
+   "check": "risposta*area-rho*lung",
+   "prompt": "Un filo di resistività \\({{rho}}\\) unità, lungo \\({{lung}}\\) metri e di sezione \\({{area}}\\) millimetri quadrati. Quanto vale la sua resistenza, nelle stesse unità?",
+   "explanation": "La resistenza vale \\(\\rho L/A={{rho}}\\cdot{{lung}}/{{area}}={{risposta}}\\): cresce con la lunghezza e cala con la sezione.",
+   "format": "\\({{valore}}\\ \\mathrm{\\Omega}\\)",
+   "distractors": [
+    {
+     "value": "rho*lung",
+     "why": "La sezione sta al denominatore."
+    },
+    {
+     "value": "rho*area/lung",
+     "why": "Lunghezza e sezione vanno scambiate nel rapporto."
+    },
+    {
+     "value": "rho",
+     "why": "Quella è la resistività, in unità del materiale."
+    },
+    {
+     "value": "lung/area",
+     "why": "Anche la resistività entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf23-serie-parallelo",
+   "topic": "resistori in serie e in parallelo",
+   "concepts": [
+    "resistori in serie e in parallelo"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "r1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "r2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r1)",
+    "abs(r2)",
+    "max(0,1-abs(r1*r2-round(r1*r2/(r1+r2))*(r1+r2)))",
+    "abs(r1*r2/(r1+r2)-r1-r2)",
+    "abs(r1*r2/(r1+r2)-r1)",
+    "abs(r1*r2/(r1+r2)-r2)",
+    "abs(r1*r2/(r1+r2)-r1*r2)"
+   ],
+   "answer": "r1*r2/(r1+r2)",
+   "check": "risposta*(r1+r2)-r1*r2",
+   "prompt": "Due resistori di \\({{r1}}\\) e \\({{r2}}\\) ohm sono collegati in parallelo. Quanto vale la resistenza equivalente?",
+   "explanation": "In parallelo si sommano gli inversi: \\(R={{r1}}\\cdot{{r2}}/({{r1}}+{{r2}})={{risposta}}\\) ohm, minore di ciascuna.",
+   "format": "\\({{valore}}\\ \\mathrm{\\Omega}\\)",
+   "distractors": [
+    {
+     "value": "r1+r2",
+     "why": "Quella è la resistenza equivalente in serie."
+    },
+    {
+     "value": "r1*r2",
+     "why": "Il prodotto va diviso per la somma."
+    },
+    {
+     "value": "r1",
+     "why": "In parallelo la resistenza scende sotto entrambe."
+    },
+    {
+     "value": "r2",
+     "why": "In parallelo la resistenza scende sotto entrambe."
+    }
+   ]
+  },
+  {
+   "id": "pf23-partitore",
+   "topic": "partitore di tensione",
+   "concepts": [
+    "partitore di tensione"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "volt",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120
+     ]
+    },
+    {
+     "name": "r1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "r2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(volt)",
+    "abs(r1)",
+    "abs(r2)",
+    "abs(r1-r2)",
+    "max(0,1-abs(volt*r2-round(volt*r2/(r1+r2))*(r1+r2)))",
+    "abs(volt*r2/(r1+r2)-volt*r1/(r1+r2))",
+    "abs(volt*r2/(r1+r2)-volt)",
+    "abs(volt*r2/(r1+r2)-volt/2)"
+   ],
+   "answer": "volt*r2/(r1+r2)",
+   "check": "risposta*(r1+r2)-volt*r2",
+   "prompt": "Un partitore con resistori di \\({{r1}}\\) e \\({{r2}}\\) ohm in serie sta sotto \\({{volt}}\\) volt. Quanta tensione cade sul secondo resistore?",
+   "explanation": "La tensione si ripartisce in proporzione alle resistenze: \\({{volt}}\\cdot{{r2}}/({{r1}}+{{r2}})={{risposta}}\\) volt.",
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "volt*r1/(r1+r2)",
+     "why": "Quella è la tensione sul primo resistore."
+    },
+    {
+     "value": "volt/2",
+     "why": "La metà esatta vale soltanto per resistenze uguali."
+    },
+    {
+     "value": "volt",
+     "why": "La tensione si divide fra i due resistori."
+    },
+    {
+     "value": "volt*r2",
+     "why": "La somma delle resistenze sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf23-kirchhoff",
+   "topic": "leggi di Kirchhoff",
+   "concepts": [
+    "leggi di Kirchhoff"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "e1",
+     "from": -24,
+     "to": 24,
+     "step": 2
+    },
+    {
+     "name": "e2",
+     "from": -24,
+     "to": 24,
+     "step": 2
+    },
+    {
+     "name": "res",
+     "values": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e1)",
+    "abs(e2)",
+    "abs(res)",
+    "abs(e1+e2)",
+    "abs(e1-e2)",
+    "max(0,1-abs(e1+e2-round((e1+e2)/res)*res))",
+    "abs((e1+e2)/res-e1-e2)",
+    "abs((e1+e2)/res-e1)",
+    "abs((e1+e2)/res-e2)"
+   ],
+   "answer": "(e1+e2)/res",
+   "check": "risposta*res-e1-e2",
+   "prompt": "In una maglia due generatori danno \\({{e1}}\\) e \\({{e2}}\\) volt, concordi nel verso scelto, su una resistenza totale di \\({{res}}\\) ohm. Quanta corrente scorre?",
+   "explanation": "La seconda legge di Kirchhoff somma le forze elettromotrici e le cadute: \\(({{e1}}{{sign(e2)}})/{{res}}={{risposta}}\\) ampere.",
+   "format": "\\({{valore}}\\ \\mathrm{A}\\)",
+   "distractors": [
+    {
+     "value": "e1+e2",
+     "why": "Quella è la somma delle forze elettromotrici, in volt."
+    },
+    {
+     "value": "(e1-e2)/res",
+     "why": "I due generatori sono concordi nel verso scelto."
+    },
+    {
+     "value": "e1/res",
+     "why": "Anche il secondo generatore entra nella maglia."
+    },
+    {
+     "value": "e2/res",
+     "why": "Anche il primo generatore entra nella maglia."
+    }
+   ]
+  },
+  {
+   "id": "pf23-resistenza-interna",
+   "topic": "forza elettromotrice e resistenza interna",
+   "concepts": [
+    "forza elettromotrice e resistenza interna"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "fem",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120
+     ]
+    },
+    {
+     "name": "rint",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "name": "rest",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fem)",
+    "abs(rint)",
+    "abs(rest)",
+    "max(0,1-abs(fem-round(fem/(rint+rest))*(rint+rest)))",
+    "abs(fem/(rint+rest)-fem/rest)",
+    "abs(fem/(rint+rest)-fem)",
+    "abs(fem/(rint+rest)-fem/rint)"
+   ],
+   "answer": "fem/(rint+rest)",
+   "check": "risposta*(rint+rest)-fem",
+   "prompt": "Una pila di forza elettromotrice \\({{fem}}\\) volt ha resistenza interna \\({{rint}}\\) ohm e alimenta un carico da \\({{rest}}\\) ohm. Quanta corrente scorre nel circuito?",
+   "explanation": "La corrente vale \\(I=\\varepsilon/(r+R)={{fem}}/({{rint}}+{{rest}})={{risposta}}\\) ampere: la resistenza interna abbassa la corrente e la tensione ai morsetti.",
+   "format": "\\({{valore}}\\ \\mathrm{A}\\)",
+   "distractors": [
+    {
+     "value": "fem/rest",
+     "why": "Anche la resistenza interna limita la corrente."
+    },
+    {
+     "value": "fem/rint",
+     "why": "Anche il carico esterno limita la corrente."
+    },
+    {
+     "value": "fem",
+     "why": "Quella è la forza elettromotrice, in volt."
+    },
+    {
+     "value": "fem/(rint+rest)*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf23-joule",
+   "topic": "potenza ed effetto Joule",
+   "concepts": [
+    "potenza ed effetto Joule"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "corr",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "res",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(corr)",
+    "abs(res)",
+    "abs(corr-1)",
+    "abs(res*corr*corr-res*corr)",
+    "abs(res*corr*corr-res)",
+    "abs(corr-2)"
+   ],
+   "answer": "res*corr*corr",
+   "check": "risposta-res*corr*corr",
+   "prompt": "Una resistenza di \\({{res}}\\) ohm è attraversata da \\({{corr}}\\) ampere. Quanta potenza dissipa?",
+   "explanation": "L’effetto Joule dissipa \\(RI^2={{res}}\\cdot{{corr}}^2={{risposta}}\\) watt.",
+   "format": "\\({{valore}}\\ \\mathrm{W}\\)",
+   "distractors": [
+    {
+     "value": "res*corr",
+     "why": "Quella è la tensione, in volt."
+    },
+    {
+     "value": "res*corr*corr*2",
+     "why": "La formula vale senza fattori."
+    },
+    {
+     "value": "res",
+     "why": "Quella è la resistenza, in ohm."
+    },
+    {
+     "value": "corr*corr",
+     "why": "Anche la resistenza entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf23-rc",
+   "topic": "transitori RC",
+   "concepts": [
+    "transitori RC"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "res",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "cap",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(res)",
+    "abs(cap)",
+    "abs(res-cap)",
+    "abs(res*cap-res-cap)",
+    "abs(cap-2)",
+    "abs(res*cap-2*res)"
+   ],
+   "answer": "res*cap",
+   "check": "risposta-res*cap",
+   "prompt": "Un circuito RC ha resistenza \\({{res}}\\) kiloohm e capacità \\({{cap}}\\) microfarad. Quanto vale la costante di tempo, in millisecondi?",
+   "explanation": "La costante di tempo vale \\(\\tau=RC={{res}}\\cdot{{cap}}={{risposta}}\\) millisecondi: dopo una costante il condensatore ha quasi due terzi della carica finale.",
+   "format": "\\({{valore}}\\ \\mathrm{ms}\\)",
+   "distractors": [
+    {
+     "value": "res+cap",
+     "why": "Resistenza e capacità si moltiplicano."
+    },
+    {
+     "value": "res",
+     "why": "Quella è la resistenza, in kiloohm."
+    },
+    {
+     "value": "cap",
+     "why": "Quella è la capacità, in microfarad."
+    },
+    {
+     "value": "res*cap/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf23-rl",
+   "topic": "transitori RL",
+   "concepts": [
+    "transitori RL"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "ind",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "res",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ind)",
+    "abs(res)",
+    "abs(ind-res)",
+    "max(0,1-abs(ind-round(ind/res)*res))",
+    "abs(ind/res-ind*res)",
+    "abs(ind/res-ind)",
+    "abs(ind/res-res)",
+    "abs(ind/res-1)"
+   ],
+   "answer": "ind/res",
+   "check": "risposta*res-ind",
+   "prompt": "Un circuito RL ha induttanza \\({{ind}}\\) millihenry e resistenza \\({{res}}\\) ohm. Quanto vale la costante di tempo, in millisecondi?",
+   "explanation": "La costante di tempo vale \\(\\tau=L/R={{ind}}/{{res}}={{risposta}}\\) millisecondi: più l’induttanza è grande, più lentamente la corrente sale.",
+   "format": "\\({{valore}}\\ \\mathrm{ms}\\)",
+   "distractors": [
+    {
+     "value": "ind*res",
+     "why": "Induttanza e resistenza si dividono."
+    },
+    {
+     "value": "ind",
+     "why": "Quella è l’induttanza, in millihenry."
+    },
+    {
+     "value": "res",
+     "why": "Quella è la resistenza, in ohm."
+    },
+    {
+     "value": "ind/res*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf23-rlc",
+   "topic": "circuito RLC, impedenza e risonanza",
+   "concepts": [
+    "circuito RLC, impedenza e risonanza"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "xl",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      28,
+      30,
+      35,
+      40
+     ]
+    },
+    {
+     "name": "xc",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      28,
+      30,
+      35,
+      40
+     ]
+    },
+    {
+     "name": "res",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      28,
+      30,
+      35,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "abs(xl)",
+    "abs(xc)",
+    "abs(res)",
+    "abs(xl-xc)",
+    "max(0,1-abs(res*res+(xl-xc)*(xl-xc)-round(sqrt(res*res+(xl-xc)*(xl-xc)))*round(sqrt(res*res+(xl-xc)*(xl-xc)))))",
+    "abs(sqrt(res*res+(xl-xc)*(xl-xc))-res)",
+    "abs(sqrt(res*res+(xl-xc)*(xl-xc))-abs(xl-xc))",
+    "abs(sqrt(res*res+(xl-xc)*(xl-xc))-res-abs(xl-xc))"
+   ],
+   "answer": "sqrt(res*res+(xl-xc)*(xl-xc))",
+   "check": "risposta*risposta-res*res-(xl-xc)*(xl-xc)",
+   "prompt": "Un circuito RLC in serie ha resistenza \\({{res}}\\) ohm, reattanza induttiva \\({{xl}}\\) e capacitiva \\({{xc}}\\). Quanto vale l’impedenza?",
+   "explanation": "L’impedenza vale \\(\\sqrt{R^2+(X_L-X_C)^2}={{risposta}}\\) ohm, e alla risonanza le due reattanze si annullano lasciando la sola resistenza.",
+   "format": "\\({{valore}}\\ \\mathrm{\\Omega}\\)",
+   "distractors": [
+    {
+     "value": "res+abs(xl-xc)",
+     "why": "Resistenza e reattanza si compongono con il teorema di Pitagora."
+    },
+    {
+     "value": "res",
+     "why": "La differenza fra le reattanze contribuisce all’impedenza."
+    },
+    {
+     "value": "abs(xl-xc)",
+     "why": "Anche la resistenza contribuisce all’impedenza."
+    },
+    {
+     "value": "res+xl+xc",
+     "why": "Le due reattanze si sottraggono fra loro."
+    }
+   ]
+  },
+  {
+   "id": "pf23-drude",
+   "topic": "modello di Drude",
+   "concepts": [
+    "modello di Drude"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "tau",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tau)",
+    "abs(campo)",
+    "abs(tau-campo)",
+    "abs(tau*campo-tau-campo)",
+    "abs(campo-2)",
+    "abs(tau*campo-2*tau)"
+   ],
+   "answer": "tau*campo",
+   "check": "risposta-tau*campo",
+   "prompt": "Nel modello di Drude la velocità di deriva vale il prodotto fra tempo medio fra gli urti e campo, in unità scelte. Con tempo \\({{tau}}\\) e campo \\({{campo}}\\), quanto vale?",
+   "explanation": "La velocità di deriva vale \\({{tau}}\\cdot{{campo}}={{risposta}}\\) nelle unità scelte: gli urti limitano l’accelerazione dei portatori e danno la legge di Ohm.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "tau+campo",
+     "why": "Tempo e campo si moltiplicano."
+    },
+    {
+     "value": "tau",
+     "why": "Quello è il tempo medio fra gli urti."
+    },
+    {
+     "value": "campo",
+     "why": "Quello è il campo applicato, nelle unità scelte."
+    },
+    {
+     "value": "tau*campo/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf23-sommerfeld",
+   "topic": "gas di Fermi di Sommerfeld",
+   "concepts": [
+    "gas di Fermi di Sommerfeld"
+   ],
+   "difficulty": "alta",
+   "seconds": 150,
+   "vars": [
+    {
+     "name": "ef",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "kt",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      100,
+      125,
+      200,
+      250,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ef)",
+    "abs(kt)",
+    "abs(ef-kt)",
+    "abs(ef*kt-ef-kt)",
+    "abs(kt-2)",
+    "abs(ef*kt-2*ef)"
+   ],
+   "answer": "ef*kt",
+   "check": "risposta-ef*kt",
+   "prompt": "In un metallo l’energia di Fermi vale \\({{ef}}\\) elettronvolt e la temperatura dà \\(kT\\) pari a un \\({{kt}}\\)esimo di elettronvolt. Quante volte l’energia di Fermi supera \\(kT\\)?",
+   "explanation": "Il rapporto vale \\({{ef}}\\cdot{{kt}}={{risposta}}\\): soltanto gli elettroni entro \\(kT\\) dal livello di Fermi partecipano, e il calore specifico elettronico resta piccolo.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\) volte",
+   "distractors": [
+    {
+     "value": "ef+kt",
+     "why": "I due valori si moltiplicano, perché uno è un inverso."
+    },
+    {
+     "value": "ef",
+     "why": "Quella è l’energia di Fermi, in elettronvolt."
+    },
+    {
+     "value": "kt",
+     "why": "Quello è il denominatore che esprime \\(kT\\) in elettronvolt."
+    },
+    {
+     "value": "ef*kt/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf23-plasma",
+   "topic": "frequenza di plasma e profondità di pelle",
+   "concepts": [
+    "frequenza di plasma e profondità di pelle"
+   ],
+   "difficulty": "alta",
+   "seconds": 150,
+   "vars": [
+    {
+     "name": "fp",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40,
+      50,
+      60
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fp)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "abs(fp*fat-fp)",
+    "abs(fp*fat-fat)",
+    "abs(fp-1)"
+   ],
+   "answer": "fp*fat",
+   "check": "risposta-fp*fat",
+   "prompt": "Un plasma ha frequenza di plasma \\({{fp}}\\) megahertz. Quanto vale per un plasma con densità di elettroni \\({{fat}}\\) volte maggiore al quadrato, cioè con frequenza proporzionale a quel fattore?",
+   "explanation": "La frequenza di plasma cresce con la radice della densità: qui il fattore vale \\({{fat}}\\), quindi \\({{fp}}\\cdot{{fat}}={{risposta}}\\) megahertz; sotto quella frequenza l’onda resta riflessa.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{MHz}\\)",
+   "distractors": [
+    {
+     "value": "fp/fat",
+     "why": "Una densità maggiore alza la frequenza di plasma."
+    },
+    {
+     "value": "fp",
+     "why": "La densità diversa cambia la frequenza."
+    },
+    {
+     "value": "fat",
+     "why": "Quello è il fattore di crescita."
+    },
+    {
+     "value": "fp*fat*fat",
+     "why": "Il fattore entra una volta sola."
+    }
+   ]
+  }
+ ]
+}

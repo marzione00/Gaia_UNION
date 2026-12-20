@@ -43,9 +43,11 @@ async def main():
             check(f'{label}: AIUTO elenca i comandi', 'COMANDI' in righe and 'CONSEGNA' in righe)
             await type_line('SIM math-c04 5')
             await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
-            run = await page.evaluate('({ n: GAIA.state.terminal.run.questions.length, scope: GAIA.state.terminal.run.scope, secondi: Math.round((GAIA.state.terminal.run.deadline - GAIA.state.terminal.run.startedAt) / 1000) })')
+            run = await page.evaluate('({ n: GAIA.state.terminal.run.questions.length, scope: GAIA.state.terminal.run.scope, scadenza: GAIA.state.terminal.run.deadline ?? null, indicativo: GAIA.state.terminal.run.indicativo })')
             check(f'{label}: la prova parte con i suoi quesiti', run['n'] == 5 and run['scope'] == 'math-c04', str(run))
-            check(f'{label}: il cronometro ha un tempo proprio', 60 < run['secondi'] < 3600, str(run['secondi']))
+            # 2.2.0: nessuna scadenza; resta il tempo indicativo, che il referto confronta con quello impiegato.
+            check(f'{label}: la prova non ha scadenza', run['scadenza'] is None, str(run))
+            check(f'{label}: il tempo indicativo è dichiarato', 60 < run['indicativo'] < 3600, str(run['indicativo']))
             for letter in ['A', 'B', 'C', 'D', 'E']:
                 await type_line(letter)
             date = await page.evaluate('Object.keys(GAIA.state.terminal.run.answers).length')
@@ -78,7 +80,13 @@ async def main():
             # The register alone answers about the scopes, with no bank of another discipline downloaded.
             await type_line('AMBITI')
             ambiti = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
-            check(f'{label}: AMBITI elenca le unità di base', 'math-c11' in ambiti and 'Matematica' in ambiti and 'math-p12' not in ambiti, ambiti[-200:])
+            check(f'{label}: AMBITI elenca le unità di base', 'math-c11' in ambiti and 'matematica' in ambiti and 'math-p12' not in ambiti, ambiti[-200:])
+            # 2.2.0: le due strade sono scritte per esteso, una unità oppure una disciplina intera.
+            await type_line('UNITA')
+            await type_line('DISCIPLINE')
+            strade = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
+            check(f'{label}: UNITA spiega la prova di una sola unità', 'PROVA DI UNA SOLA UNITÀ' in strade and 'SIM <codice unità>' in strade, strade[-200:])
+            check(f'{label}: DISCIPLINE spiega la prova complessiva', 'PROVA COMPLESSIVA DI UNA DISCIPLINA' in strade and 'SIM matematica' in strade, strade[-200:])
             # Gli argomenti avanzati entrano soltanto quando lo studente li include.
             await type_line('AVANZATI')
             await type_line('AMBITI')
@@ -97,11 +105,31 @@ async def main():
             vive = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).map(b => b.id)")
             check(f'{label}: una sola copia del quesito resta viva', len(vive) == len(set(vive)) == 5, str(vive))
             prima = await page.evaluate('GAIA.state.terminal.run.index')
-            await page.evaluate("() => { const b = GAIA.buttons.find(b => b.id === 'term-scelta-C'); b.action(); }")
+            # Un tocco vero nel centro dell'alternativa, come lo dà un dito: chiamare l'azione a mano non si accorgeva
+            # che il rettangolo della console stava sopra le alternative e ne prendeva il tocco (2.2.0).
+            centro = await page.evaluate("() => { const b = GAIA.buttons.find(b => b.id === 'term-scelta-C'); return [b.x + b.w / 2, b.y + b.h / 2]; }")
+            sotto = await page.evaluate("([x, y]) => { const l = GAIA.buttons.filter(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h && !b.disabled); return l.at(-1)?.id; }", centro)
+            check(f'{label}: il tocco sull’alternativa arriva all’alternativa', sotto == 'term-scelta-C', str(sotto))
+            await page.mouse.click(centro[0], centro[1])
             await wait()
             dopo = await page.evaluate('({ index: GAIA.state.terminal.run.index, risposte: Object.values(GAIA.state.terminal.run.answers) })')
             check(f'{label}: toccare l’alternativa registra la risposta', dopo['index'] == prima + 1 and dopo['risposte'] == ['C'], str(dopo))
             await type_line('CONSEGNA')
+            # La pioggia di glifi vive nello spazio vuoto e la telescrivente finisce di scrivere il referto.
+            await wait(1500)
+            scena = await page.evaluate('''({
+                pioggia: !!GAIA.state.termPioggia,
+                colonne: GAIA.state.termPioggia ? GAIA.state.termPioggia.colonne.length : 0,
+                righePioggia: GAIA.state.termPioggia ? GAIA.state.termPioggia.righe : 0,
+                righeTesto: GAIA.state.termGrid ? GAIA.state.termGrid.height : 0,
+                finito: GAIA.state.termGrid ? GAIA.state.termGrid.finito : null,
+                svela: !!GAIA.state.termSvela,
+                esito: GAIA.state.terminal.lines.filter(l => l.esito).length,
+            })''')
+            check(f'{label}: la pioggia di glifi gira sulla griglia del testo',
+                  scena['pioggia'] and scena['colonne'] > 4 and scena['righePioggia'] == scena['righeTesto'], str(scena))
+            check(f'{label}: la telescrivente finisce il referto', scena['finito'] is True and not scena['svela'], str(scena))
+            check(f'{label}: il referto resta dentro la sua cornice', scena['esito'] >= 4, str(scena))
             await type_line('AVANZATI NO')
             check(f'{label}: nessun errore in console', not errors, '; '.join(errors[:3]))
             await page.close()

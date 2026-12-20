@@ -1,0 +1,966 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-28",
+ "planet": 52,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Interferenza e interferometri · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf28-sovrapposizione",
+   "topic": "sovrapposizione e fase",
+   "concepts": [
+    "sovrapposizione e fase"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "a2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a1)",
+    "abs(a2)",
+    "abs(a1-a2)",
+    "abs(a1+a2-a1)",
+    "abs(a1+a2-a2)",
+    "abs(a1+a2-2*a1)"
+   ],
+   "answer": "a1+a2",
+   "check": "risposta-a1-a2",
+   "prompt": "Due onde in fase, di ampiezza \\({{a1}}\\) e \\({{a2}}\\) unità, si sovrappongono. Quanto vale l’ampiezza risultante?",
+   "explanation": "In fase le ampiezze si sommano: \\({{a1}}+{{a2}}={{risposta}}\\) unità.",
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "abs(a1-a2)",
+     "why": "La differenza vale per onde in opposizione di fase."
+    },
+    {
+     "value": "a1",
+     "why": "Anche la seconda onda contribuisce."
+    },
+    {
+     "value": "a2",
+     "why": "Anche la prima onda contribuisce."
+    },
+    {
+     "value": "a1*a2",
+     "why": "Le ampiezze si sommano, perché la sovrapposizione è lineare."
+    }
+   ]
+  },
+  {
+   "id": "pf28-opposizione",
+   "topic": "sovrapposizione in opposizione di fase",
+   "concepts": [
+    "sovrapposizione e fase",
+    "differenza di cammino"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a1",
+     "values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      24,
+      30,
+      36,
+      40
+     ]
+    },
+    {
+     "name": "a2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a1)",
+    "abs(a2)",
+    "max(0,a1-a2)",
+    "abs(a1-2*a2)",
+    "abs(a1-a2-a2)"
+   ],
+   "answer": "a1-a2",
+   "check": "risposta-a1+a2",
+   "prompt": "Due onde in opposizione di fase, di ampiezza \\({{a1}}\\) e \\({{a2}}\\) unità, si sovrappongono. Quanto vale l’ampiezza risultante?",
+   "explanation": "In opposizione di fase le ampiezze si sottraggono: \\({{a1}}-{{a2}}={{risposta}}\\) unità, e sono uguali quando l’annullamento è completo.",
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "a1+a2",
+     "why": "La somma vale per onde in fase."
+    },
+    {
+     "value": "a1",
+     "why": "Anche la seconda onda contribuisce."
+    },
+    {
+     "value": "a2",
+     "why": "Anche la prima onda contribuisce."
+    },
+    {
+     "value": "a1*a2",
+     "why": "Le ampiezze si sottraggono in opposizione di fase."
+    }
+   ]
+  },
+  {
+   "id": "pf28-differenza-cammino",
+   "topic": "differenza di cammino",
+   "concepts": [
+    "differenza di cammino"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      400,
+      420,
+      440,
+      450,
+      460,
+      480,
+      500,
+      520,
+      540,
+      550,
+      560,
+      580,
+      600,
+      620,
+      640,
+      650,
+      660,
+      680,
+      700
+     ]
+    },
+    {
+     "name": "ordine",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(ordine)",
+    "abs(lam-ordine)",
+    "abs(lam*ordine-lam)",
+    "abs(lam*ordine-ordine)",
+    "abs(ordine-1)"
+   ],
+   "answer": "lam*ordine",
+   "check": "risposta-lam*ordine",
+   "prompt": "Due cammini differiscono di un numero intero di lunghezze d’onda, con \\({{lam}}\\) nanometri di lunghezza d’onda e ordine \\({{ordine}}\\). Quanto vale la differenza di cammino?",
+   "explanation": "L’interferenza costruttiva chiede differenze multiple della lunghezza d’onda: \\({{ordine}}\\cdot{{lam}}={{risposta}}\\) nanometri.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "lam",
+     "why": "Quella è la differenza del primo ordine."
+    },
+    {
+     "value": "ordine",
+     "why": "Quello è l’ordine, un numero puro."
+    },
+    {
+     "value": "lam+ordine",
+     "why": "L’ordine moltiplica la lunghezza d’onda."
+    },
+    {
+     "value": "lam*ordine*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf28-coerenza",
+   "topic": "coerenza",
+   "concepts": [
+    "coerenza"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700
+     ]
+    },
+    {
+     "name": "righe",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "scala",
+     "values": [
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(righe)",
+    "abs(scala)",
+    "max(0,1-abs(lam*scala-round(lam*scala/righe)*righe))",
+    "abs(lam*scala/righe-lam)",
+    "abs(lam*scala/righe-righe)",
+    "abs(lam*scala/righe-lam*righe)"
+   ],
+   "answer": "lam*scala/righe",
+   "check": "risposta*righe-lam*scala",
+   "prompt": "Una sorgente emette a \\({{lam}}\\) nanometri con larghezza di riga pari a un \\({{righe}}\\)esimo millesimo della lunghezza d’onda. Quanto vale la lunghezza di coerenza, in nanometri?",
+   "explanation": "La lunghezza di coerenza vale \\(\\lambda^2/\\Delta\\lambda\\), cioè la lunghezza d’onda divisa per la larghezza relativa: \\({{risposta}}\\) nanometri.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "righe",
+     "why": "Quello è il denominatore della larghezza relativa."
+    },
+    {
+     "value": "lam*righe",
+     "why": "La larghezza relativa sta al denominatore."
+    },
+    {
+     "value": "lam*scala/righe*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf28-young",
+   "topic": "esperimento di Young",
+   "concepts": [
+    "esperimento di Young"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      400,
+      450,
+      500,
+      600,
+      750
+     ]
+    },
+    {
+     "name": "dist",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "passo",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(dist)",
+    "abs(passo)",
+    "max(0,1-abs(lam*dist-round(lam*dist/passo)*passo))",
+    "abs(lam*dist/passo-lam*dist)",
+    "abs(lam*dist/passo-lam/passo)",
+    "abs(lam*dist/passo-dist*passo)"
+   ],
+   "answer": "lam*dist/passo",
+   "check": "risposta*passo-lam*dist",
+   "prompt": "In un esperimento di Young la luce vale \\({{lam}}\\) nanometri, lo schermo sta a \\({{dist}}\\) metri e le fenditure distano \\({{passo}}\\) millimetri. Quanto vale la distanza fra due frange, in micrometri?",
+   "explanation": "La distanza fra le frange vale \\(\\lambda L/d={{lam}}\\cdot{{dist}}/{{passo}}={{risposta}}\\) micrometri nelle unità scelte.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu m}\\)",
+   "distractors": [
+    {
+     "value": "lam*dist",
+     "why": "La distanza fra le fenditure sta al denominatore."
+    },
+    {
+     "value": "lam/passo",
+     "why": "Anche la distanza dello schermo entra nel conto."
+    },
+    {
+     "value": "dist*passo",
+     "why": "Anche la lunghezza d’onda entra nel conto."
+    },
+    {
+     "value": "lam*dist/passo*2",
+     "why": "La formula si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf28-intensita-frange",
+   "topic": "intensità delle frange",
+   "concepts": [
+    "intensità delle frange"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "i0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "lam",
+     "values": [
+      400,
+      450,
+      500,
+      550,
+      600,
+      650
+     ]
+    }
+   ],
+   "guards": [
+    "abs(i0)",
+    "abs(lam)",
+    "abs(i0*4-i0*2)",
+    "abs(i0*4-i0)",
+    "abs(i0-1)",
+    "abs(i0*4-lam)"
+   ],
+   "answer": "i0*4",
+   "check": "risposta-i0*4",
+   "prompt": "Due fasci coerenti di uguale intensità \\({{i0}}\\) unità, a \\({{lam}}\\) nanometri, interferiscono. Quanta intensità si misura nel massimo?",
+   "explanation": "Nel massimo le ampiezze si sommano e l’intensità va con il loro quadrato: \\(4I_0=4\\cdot{{i0}}={{risposta}}\\) unità, mentre nei minimi resta zero.",
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "i0*2",
+     "why": "Le ampiezze si sommano prima di passare al quadrato."
+    },
+    {
+     "value": "i0",
+     "why": "Quella è l’intensità di un solo fascio."
+    },
+    {
+     "value": "i0*8",
+     "why": "Il fattore vale quattro, dal quadrato della somma delle ampiezze."
+    },
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    }
+   ]
+  },
+  {
+   "id": "pf28-film-sottili",
+   "topic": "interferenza nei film sottili",
+   "concepts": [
+    "interferenza nei film sottili"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      400,
+      440,
+      480,
+      500,
+      520,
+      560,
+      600,
+      640,
+      680,
+      720
+     ]
+    },
+    {
+     "name": "n10",
+     "values": [
+      12,
+      13,
+      15,
+      16,
+      20,
+      24,
+      25
+     ]
+    },
+    {
+     "name": "ordine",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(n10)",
+    "abs(ordine)",
+    "max(0,1-abs(lam*ordine*10-round(lam*ordine*10/(4*n10))*4*n10))",
+    "abs(lam*ordine*10/(4*n10)-lam*ordine*10/(2*n10))",
+    "abs(lam*ordine*10/(4*n10)-lam)"
+   ],
+   "answer": "lam*ordine*10/(4*n10)",
+   "check": "risposta*4*n10-lam*ordine*10",
+   "prompt": "Un film di indice \\({{n10/10|1}}\\) dà interferenza costruttiva in riflessione a \\({{lam}}\\) nanometri, con ordine \\({{ordine}}\\). Quanto vale lo spessore corrispondente, in nanometri?",
+   "explanation": "La condizione in riflessione con uno sfasamento vale \\(2nt=(m-1/2)\\lambda\\) e in forma equivalente lo spessore vale \\({{risposta}}\\) nanometri nelle convenzioni scelte.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "lam*ordine*10/(2*n10)",
+     "why": "Nel cammino il raggio attraversa il film due volte."
+    },
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "n10",
+     "why": "Quello è l’indice del film, in decimi."
+    },
+    {
+     "value": "lam*ordine",
+     "why": "Anche l’indice del film entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf28-antiriflesso",
+   "topic": "strati antiriflesso",
+   "concepts": [
+    "strati antiriflesso e specchi dielettrici"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      400,
+      440,
+      480,
+      520,
+      560,
+      600,
+      640,
+      680,
+      720
+     ]
+    },
+    {
+     "name": "n10",
+     "values": [
+      10,
+      12,
+      13,
+      15,
+      16,
+      20,
+      24,
+      25,
+      30,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(n10)",
+    "max(0,1-abs(lam*10-round(lam*10/(4*n10))*4*n10))",
+    "abs(lam*10/(4*n10)-lam*10/(2*n10))",
+    "abs(lam*10/(4*n10)-lam)",
+    "abs(lam*10/(4*n10)-n10)",
+    "max(0,1-abs(lam-round(lam/4)*4))",
+    "abs(lam*10/(4*n10)-lam/4)",
+    "abs(lam/4-lam*10/(2*n10))"
+   ],
+   "answer": "lam*10/(4*n10)",
+   "check": "risposta*4*n10-lam*10",
+   "prompt": "Uno strato antiriflesso di indice \\({{n10/10|1}}\\) va calcolato per \\({{lam}}\\) nanometri. Quanto deve essere spesso, in nanometri?",
+   "explanation": "Lo strato vale un quarto della lunghezza d’onda nel materiale: \\(\\lambda/(4n)={{lam}}/(4\\cdot{{n10/10|1}})={{risposta}}\\) nanometri.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "lam*10/(2*n10)",
+     "why": "Lo strato antiriflesso misura un quarto d’onda nel materiale."
+    },
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda nel vuoto."
+    },
+    {
+     "value": "n10",
+     "why": "Quello è l’indice dello strato, in decimi."
+    },
+    {
+     "value": "lam/4",
+     "why": "Lo spessore va misurato dentro il materiale, quindi l’indice entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf28-michelson",
+   "topic": "interferometro di Michelson",
+   "concepts": [
+    "interferometro di Michelson"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700
+     ]
+    },
+    {
+     "name": "frange",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(frange)",
+    "max(0,1-abs(lam*frange-round(lam*frange/2)*2))",
+    "abs(lam*frange/2-lam*frange)",
+    "abs(lam*frange/2-lam)",
+    "abs(lam*frange/2-frange)"
+   ],
+   "answer": "lam*frange/2",
+   "check": "risposta*2-lam*frange",
+   "prompt": "In un interferometro di Michelson passano \\({{frange}}\\) frange mentre uno specchio si sposta, con luce a \\({{lam}}\\) nanometri. Di quanto si è spostato lo specchio, in nanometri?",
+   "explanation": "Ogni frangia vale mezza lunghezza d’onda di spostamento, perché la luce percorre due volte il braccio: \\({{frange}}\\cdot{{lam}}/2={{risposta}}\\) nanometri.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "lam*frange",
+     "why": "Il raggio percorre il braccio due volte, quindi ogni frangia vale mezza lunghezza d’onda."
+    },
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "frange",
+     "why": "Quello è il numero delle frange."
+    },
+    {
+     "value": "lam*frange/4",
+     "why": "Ogni frangia vale mezza lunghezza d’onda."
+    }
+   ]
+  },
+  {
+   "id": "pf28-misure-lunghezza",
+   "topic": "misure di lunghezza con la luce",
+   "concepts": [
+    "misure di lunghezza con la luce"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      400,
+      500,
+      600,
+      632,
+      700
+     ]
+    },
+    {
+     "name": "precisione",
+     "values": [
+      10,
+      20,
+      25,
+      50,
+      100,
+      200,
+      250,
+      500,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(precisione)",
+    "max(0,1-abs(lam*100-round(lam*100/precisione)*precisione))",
+    "abs(lam*100/precisione-lam)",
+    "abs(lam*100/precisione-precisione)",
+    "abs(lam*100/precisione-lam*precisione)"
+   ],
+   "answer": "lam*100/precisione",
+   "check": "risposta*precisione-lam*100",
+   "prompt": "Un interferometro legge le frange con precisione pari a un \\({{precisione}}\\)esimo di frangia, con luce a \\({{lam}}\\) nanometri. Quanto vale la risoluzione sulla lunghezza, in centesimi di nanometro?",
+   "explanation": "La risoluzione vale la lunghezza d’onda divisa per la frazione di frangia leggibile: \\({{risposta}}\\) centesimi di nanometro.",
+   "format": "\\({{valore}}\\) centesimi di nm",
+   "distractors": [
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "precisione",
+     "why": "Quello è il denominatore della frazione di frangia."
+    },
+    {
+     "value": "lam*precisione",
+     "why": "La frazione di frangia sta al denominatore."
+    },
+    {
+     "value": "lam*100/precisione*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf28-onde-gravitazionali",
+   "topic": "onde gravitazionali",
+   "concepts": [
+    "onde gravitazionali"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "braccio",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40
+     ]
+    },
+    {
+     "name": "h",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(braccio)",
+    "abs(h)",
+    "abs(braccio-h)",
+    "abs(braccio*h-braccio-h)",
+    "abs(h-1)",
+    "abs(braccio*h-2*braccio)"
+   ],
+   "answer": "braccio*h",
+   "check": "risposta-braccio*h",
+   "prompt": "Un interferometro ha bracci di \\({{braccio}}\\) chilometri e un’onda gravitazionale produce una deformazione relativa di \\({{h}}\\) parti su dieci alla ventidue. Di quanto cambia la lunghezza del braccio, nelle stesse unità moltiplicate per chilometro?",
+   "explanation": "La variazione vale deformazione per lunghezza: \\({{h}}\\cdot{{braccio}}={{risposta}}\\) nelle unità scelte: miliardesimi di miliardesimo di metro, che l’interferometro riesce a leggere.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "braccio+h",
+     "why": "Deformazione relativa e lunghezza si moltiplicano."
+    },
+    {
+     "value": "braccio",
+     "why": "Quella è la lunghezza del braccio, in chilometri."
+    },
+    {
+     "value": "h",
+     "why": "Quella è la deformazione relativa."
+    },
+    {
+     "value": "braccio*h/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf28-interferometri-astronomici",
+   "topic": "interferometri astronomici",
+   "concepts": [
+    "interferometri astronomici"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      500,
+      600,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500
+     ]
+    },
+    {
+     "name": "base",
+     "values": [
+      10,
+      20,
+      25,
+      50,
+      100,
+      125,
+      200,
+      250,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(base)",
+    "max(0,1-abs(lam*1000-round(lam*1000/base)*base))",
+    "abs(lam*1000/base-lam)",
+    "abs(lam*1000/base-base)",
+    "abs(lam*1000/base-lam*base)"
+   ],
+   "answer": "lam*1000/base",
+   "check": "risposta*base-lam*1000",
+   "prompt": "Due telescopi distano \\({{base}}\\) metri e osservano a \\({{lam}}\\) nanometri. Quanto vale la risoluzione angolare, in milionesimi di secondo d’arco nelle unità scelte?",
+   "explanation": "La risoluzione va come il rapporto fra lunghezza d’onda e base: \\({{risposta}}\\) nelle unità scelte, e allungare la base la migliora.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "base",
+     "why": "Quella è la base, in metri."
+    },
+    {
+     "value": "lam*base",
+     "why": "La base sta al denominatore."
+    },
+    {
+     "value": "lam*1000/base*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf28-colori-strutturali",
+   "topic": "colori strutturali",
+   "concepts": [
+    "colori strutturali",
+    "interferenza nei film sottili"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "passo",
+     "values": [
+      200,
+      220,
+      240,
+      250,
+      260,
+      280,
+      300,
+      320,
+      350,
+      400
+     ]
+    },
+    {
+     "name": "n10",
+     "values": [
+      10,
+      12,
+      13,
+      15,
+      16,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(passo)",
+    "abs(n10)",
+    "max(0,1-abs(passo*n10*2-round(passo*n10*2/10)*10))",
+    "abs(passo*n10*2/10-passo*n10/10)",
+    "abs(passo*n10*2/10-passo)",
+    "abs(passo*n10*2/10-n10)"
+   ],
+   "answer": "passo*n10*2/10",
+   "check": "risposta*10-passo*n10*2",
+   "prompt": "Una struttura periodica di passo \\({{passo}}\\) nanometri in un materiale di indice \\({{n10/10|1}}\\) riflette per interferenza. Quale lunghezza d’onda esalta al primo ordine, in nanometri?",
+   "explanation": "La condizione del primo ordine dà \\(\\lambda=2n d=2\\cdot{{n10/10|1}}\\cdot{{passo}}={{risposta}}\\) nanometri: il colore nasce dalla struttura invece che da un pigmento.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "passo*n10/10",
+     "why": "Il cammino attraversa lo strato due volte."
+    },
+    {
+     "value": "passo",
+     "why": "Quello è il passo della struttura, in nanometri."
+    },
+    {
+     "value": "n10",
+     "why": "Quello è l’indice, in decimi."
+    },
+    {
+     "value": "passo*n10*4/10",
+     "why": "Il fattore vale due, dal doppio passaggio."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1154 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-26",
+ "planet": 50,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Luce, radiazione e vele solari · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf26-campi-propagano",
+   "topic": "campi che si propagano",
+   "concepts": [
+    "campi che si propagano",
+    "velocità della luce e costanti del vuoto"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "dist",
+     "values": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      36,
+      42,
+      45,
+      54,
+      60,
+      75,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      300,
+      360,
+      450,
+      600,
+      750,
+      900,
+      1200,
+      1500
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dist)",
+    "abs(c)",
+    "max(0,1-abs(dist-round(dist/c)*c))",
+    "abs(dist/c-dist)",
+    "abs(dist/c-c)",
+    "abs(dist/c-dist*c)",
+    "abs(dist/c-1)"
+   ],
+   "answer": "dist/c",
+   "check": "risposta*c-dist",
+   "prompt": "Un segnale elettromagnetico percorre \\({{dist}}\\) centinaia di migliaia di chilometri, con la luce che viaggia a \\({{c}}\\) centinaia di migliaia di chilometri al secondo. Quanti secondi impiega?",
+   "explanation": "Il campo si propaga a velocità finita: \\({{dist}}/{{c}}={{risposta}}\\) secondi, e nessun segnale arriva prima.",
+   "format": "\\({{valore}}\\ \\mathrm{s}\\)",
+   "distractors": [
+    {
+     "value": "dist*c",
+     "why": "Distanza e velocità si dividono."
+    },
+    {
+     "value": "dist",
+     "why": "Quella è la distanza percorsa."
+    },
+    {
+     "value": "c",
+     "why": "Quella è la velocità della luce."
+    },
+    {
+     "value": "dist/c*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf26-spettro",
+   "topic": "spettro elettromagnetico",
+   "concepts": [
+    "spettro elettromagnetico"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "freq",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      50,
+      60,
+      75,
+      100,
+      150
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      300
+     ]
+    },
+    {
+     "name": "ampiezza",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(freq)",
+    "abs(c)",
+    "abs(ampiezza)",
+    "abs(c/freq-ampiezza)",
+    "max(0,1-abs(c-round(c/freq)*freq))",
+    "abs(c/freq-c)",
+    "abs(c/freq-freq)",
+    "abs(c/freq-c*freq)",
+    "abs(c/freq-1)"
+   ],
+   "answer": "c/freq",
+   "check": "risposta*freq-c",
+   "prompt": "Una radiazione di ampiezza \\({{ampiezza}}\\) millivolt al metro ha frequenza \\({{freq}}\\) megahertz. Quanto vale la sua lunghezza d’onda in metri, con la luce a \\({{c}}\\) milioni di metri al secondo?",
+   "explanation": "Dalla relazione \\(c=\\lambda f\\) segue \\(\\lambda={{c}}/{{freq}}={{risposta}}\\) metri: le onde radio stanno dalla parte lunga dello spettro.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "c*freq",
+     "why": "Velocità e frequenza si dividono."
+    },
+    {
+     "value": "freq",
+     "why": "Quella è la frequenza, in megahertz."
+    },
+    {
+     "value": "ampiezza",
+     "why": "Quella è l’ampiezza del campo, in millivolt al metro."
+    },
+    {
+     "value": "c/freq*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf26-finestre",
+   "topic": "finestre dell’atmosfera",
+   "concepts": [
+    "finestre dell'atmosfera"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "arrivo",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "trasm",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80,
+      90
+     ]
+    }
+   ],
+   "guards": [
+    "abs(arrivo)",
+    "abs(trasm)",
+    "abs(trasm-100)",
+    "max(0,1-abs(arrivo*trasm-round(arrivo*trasm/100)*100))",
+    "abs(arrivo*trasm/100-arrivo*(100-trasm)/100)",
+    "abs(arrivo*trasm/100-arrivo)",
+    "abs(arrivo*trasm/100-trasm)"
+   ],
+   "answer": "arrivo*trasm/100",
+   "check": "risposta*100-arrivo*trasm",
+   "prompt": "Su un pianeta arrivano \\({{arrivo}}\\) watt al metro quadrato a una certa lunghezza d’onda, e l’atmosfera ne lascia passare il \\({{trasm}}\\) per cento. Quanta radiazione raggiunge il suolo?",
+   "explanation": "La finestra atmosferica lascia passare \\({{trasm}}\\) per cento: \\({{arrivo}}\\cdot{{trasm}}/100={{risposta}}\\) watt al metro quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{W/m^2}\\)",
+   "distractors": [
+    {
+     "value": "arrivo*(100-trasm)/100",
+     "why": "Quella è la parte assorbita o riflessa."
+    },
+    {
+     "value": "arrivo",
+     "why": "L’atmosfera trattiene una parte della radiazione."
+    },
+    {
+     "value": "trasm",
+     "why": "Quella è la trasmissione, in percentuale."
+    },
+    {
+     "value": "arrivo*100/trasm",
+     "why": "La percentuale moltiplica la radiazione in arrivo."
+    }
+   ]
+  },
+  {
+   "id": "pf26-poynting",
+   "topic": "intensità e vettore di Poynting",
+   "concepts": [
+    "intensità e vettore di Poynting"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "pot",
+     "values": [
+      120,
+      180,
+      240,
+      300,
+      360,
+      480,
+      600,
+      720,
+      900,
+      1200,
+      1800,
+      2400
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(pot)",
+    "abs(area)",
+    "abs(pot-area)",
+    "max(0,1-abs(pot-round(pot/area)*area))",
+    "abs(pot/area-pot)",
+    "abs(pot/area-area)",
+    "abs(pot/area-pot*area)",
+    "abs(pot/area-1)"
+   ],
+   "answer": "pot/area",
+   "check": "risposta*area-pot",
+   "prompt": "Una sorgente irraggia \\({{pot}}\\) watt su una superficie di \\({{area}}\\) metri quadrati, perpendicolarmente. Quanto vale l’intensità?",
+   "explanation": "L’intensità è la potenza per unità di area, cioè il modulo medio del vettore di Poynting: \\({{pot}}/{{area}}={{risposta}}\\) watt al metro quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{W/m^2}\\)",
+   "distractors": [
+    {
+     "value": "pot*area",
+     "why": "Potenza e area si dividono."
+    },
+    {
+     "value": "pot",
+     "why": "Quella è la potenza, in watt."
+    },
+    {
+     "value": "area",
+     "why": "Quella è l’area, in metri quadrati."
+    },
+    {
+     "value": "pot/area*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf26-inverso-quadrato",
+   "topic": "legge dell’inverso del quadrato",
+   "concepts": [
+    "legge dell'inverso del quadrato"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "i0",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      144,
+      180,
+      200,
+      225,
+      400,
+      900
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(i0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(i0-round(i0/(fat*fat))*fat*fat))",
+    "abs(i0/(fat*fat)-i0/fat)",
+    "abs(i0/(fat*fat)-i0)",
+    "abs(i0/(fat*fat)-fat)"
+   ],
+   "answer": "i0/(fat*fat)",
+   "check": "risposta*fat*fat-i0",
+   "prompt": "Una sorgente dà \\({{i0}}\\) watt al metro quadrato a una certa distanza. Quanto dà a una distanza \\({{fat}}\\) volte maggiore?",
+   "explanation": "L’intensità si sparge su una sfera di superficie \\({{fat}}^2\\) volte maggiore: \\({{i0}}/{{fat}}^2={{risposta}}\\) watt al metro quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{W/m^2}\\)",
+   "distractors": [
+    {
+     "value": "i0/fat",
+     "why": "La distanza entra al quadrato."
+    },
+    {
+     "value": "i0",
+     "why": "L’intensità cala allontanandosi dalla sorgente."
+    },
+    {
+     "value": "i0*fat",
+     "why": "L’intensità cala allontanandosi dalla sorgente."
+    },
+    {
+     "value": "i0*fat*fat",
+     "why": "L’intensità cala allontanandosi dalla sorgente."
+    }
+   ]
+  },
+  {
+   "id": "pf26-costante-solare",
+   "topic": "costante solare e flusso dei pianeti",
+   "concepts": [
+    "costante solare e flusso dei pianeti",
+    "legge dell'inverso del quadrato"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "s0",
+     "values": [
+      1600,
+      3200,
+      4800,
+      6400,
+      8000,
+      9600,
+      11200,
+      12800,
+      16000,
+      19200,
+      22400,
+      25600,
+      32000,
+      48000,
+      64000
+     ]
+    },
+    {
+     "name": "dist",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(s0)",
+    "abs(dist)",
+    "abs(dist-1)",
+    "max(0,1-abs(s0-round(s0/(dist*dist))*dist*dist))",
+    "abs(s0/(dist*dist)-s0/dist)",
+    "abs(s0/(dist*dist)-s0)",
+    "abs(s0/(dist*dist)-dist)"
+   ],
+   "answer": "s0/(dist*dist)",
+   "check": "risposta*dist*dist-s0",
+   "prompt": "La costante solare vale \\({{s0}}\\) watt al metro quadrato a una unità astronomica. Quanto vale il flusso su un pianeta a \\({{dist}}\\) unità astronomiche?",
+   "explanation": "Il flusso va come l’inverso del quadrato della distanza: \\({{s0}}/{{dist}}^2={{risposta}}\\) watt al metro quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{W/m^2}\\)",
+   "distractors": [
+    {
+     "value": "s0/dist",
+     "why": "La distanza entra al quadrato."
+    },
+    {
+     "value": "s0",
+     "why": "Il flusso cala allontanandosi dalla stella."
+    },
+    {
+     "value": "s0*dist",
+     "why": "Il flusso cala allontanandosi dalla stella."
+    },
+    {
+     "value": "s0*dist*dist",
+     "why": "Il flusso cala allontanandosi dalla stella."
+    }
+   ]
+  },
+  {
+   "id": "pf26-quantita-moto-luce",
+   "topic": "quantità di moto della luce",
+   "concepts": [
+    "quantità di moto della luce"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "ener",
+     "values": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      36,
+      42,
+      45,
+      54,
+      60,
+      75,
+      90,
+      120,
+      150,
+      180,
+      240,
+      300,
+      450,
+      600,
+      900
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ener)",
+    "abs(c)",
+    "max(0,1-abs(ener-round(ener/c)*c))",
+    "abs(ener/c-ener)",
+    "abs(ener/c-c)",
+    "abs(ener/c-ener*c)",
+    "abs(ener/c-1)"
+   ],
+   "answer": "ener/c",
+   "check": "risposta*c-ener",
+   "prompt": "Un impulso luminoso porta \\({{ener}}\\) unità di energia, con la velocità della luce pari a \\({{c}}\\) nelle stesse unità. Quanta quantità di moto trasporta?",
+   "explanation": "Per la luce vale \\(p=E/c={{ener}}/{{c}}={{risposta}}\\): piccola rispetto all’energia, perché la velocità della luce è grande.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ener*c",
+     "why": "Energia e velocità della luce si dividono."
+    },
+    {
+     "value": "ener",
+     "why": "Quella è l’energia dell’impulso."
+    },
+    {
+     "value": "c",
+     "why": "Quella è la velocità della luce."
+    },
+    {
+     "value": "ener/c*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf26-pressione-radiazione",
+   "topic": "pressione di radiazione",
+   "concepts": [
+    "pressione di radiazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "inten",
+     "values": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      36,
+      42,
+      45,
+      54,
+      60,
+      75,
+      90,
+      120,
+      150,
+      180,
+      240,
+      300,
+      450,
+      600,
+      900,
+      1200
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      3
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(inten)",
+    "abs(c)",
+    "abs(area)",
+    "max(0,1-abs(inten-round(inten/c)*c))",
+    "abs(inten/c-area)",
+    "abs(inten/c-inten/(2*c))",
+    "abs(inten/c-inten)",
+    "abs(inten/c-c)"
+   ],
+   "answer": "inten/c",
+   "check": "risposta*c-inten",
+   "prompt": "Una superficie perfettamente assorbente di \\({{area}}\\) metri quadrati riceve \\({{inten}}\\) unità di intensità, con la velocità della luce pari a \\({{c}}\\) nelle stesse unità. Quanto vale la pressione di radiazione?",
+   "explanation": "Su una superficie assorbente la pressione vale \\(I/c={{inten}}/{{c}}={{risposta}}\\); uno specchio perfetto ne riceve il doppio.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "inten*c",
+     "why": "Intensità e velocità della luce si dividono."
+    },
+    {
+     "value": "inten",
+     "why": "Quella è l’intensità."
+    },
+    {
+     "value": "area",
+     "why": "Quella è l’area della superficie, in metri quadrati."
+    },
+    {
+     "value": "inten/c*4",
+     "why": "Lo specchio perfetto raddoppia la pressione, senza quadruplicarla."
+    }
+   ]
+  },
+  {
+   "id": "pf26-pressione-specchio",
+   "topic": "pressione su uno specchio",
+   "concepts": [
+    "pressione di radiazione",
+    "vele solari"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "inten",
+     "values": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      36,
+      42,
+      45,
+      54,
+      60,
+      75,
+      90,
+      120,
+      150,
+      180,
+      240,
+      300,
+      450,
+      600,
+      750,
+      900
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      3
+     ]
+    },
+    {
+     "name": "lato",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(inten)",
+    "abs(c)",
+    "abs(lato)",
+    "max(0,1-abs(inten-round(inten/c)*c))",
+    "abs(2*inten/c-lato)",
+    "abs(2*inten/c-inten/c)",
+    "abs(2*inten/c-inten)",
+    "abs(2*inten/c-c)"
+   ],
+   "answer": "2*inten/c",
+   "check": "risposta*c-2*inten",
+   "prompt": "Una vela quadrata perfettamente riflettente di lato \\({{lato}}\\) metri riceve \\({{inten}}\\) unità di intensità, con la velocità della luce pari a \\({{c}}\\). Quanto vale la pressione di radiazione sulla vela?",
+   "explanation": "Lo specchio inverte la quantità di moto dei fotoni, quindi la pressione raddoppia: \\(2I/c={{risposta}}\\) nelle unità scelte.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "inten/c",
+     "why": "Quella è la pressione su una superficie assorbente."
+    },
+    {
+     "value": "inten*c",
+     "why": "Intensità e velocità della luce si dividono."
+    },
+    {
+     "value": "lato",
+     "why": "Quello è il lato della vela, in metri."
+    },
+    {
+     "value": "2*inten*c",
+     "why": "La velocità della luce sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf26-luce-gravita",
+   "topic": "rapporto fra pressione della luce e gravità",
+   "concepts": [
+    "rapporto fra pressione della luce e gravità"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "forzaluce",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "peso",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600
+     ]
+    }
+   ],
+   "guards": [
+    "abs(forzaluce)",
+    "abs(peso)",
+    "max(0,peso-forzaluce)",
+    "max(0,1-abs(forzaluce*1000-round(forzaluce*1000/peso)*peso))",
+    "abs(forzaluce*1000/peso-forzaluce)",
+    "abs(forzaluce*1000/peso-peso)",
+    "abs(forzaluce*1000/peso-1000)"
+   ],
+   "answer": "forzaluce*1000/peso",
+   "check": "risposta*peso-forzaluce*1000",
+   "prompt": "Su una sonda la spinta della luce vale \\({{forzaluce}}\\) micronewton e il peso \\({{peso}}\\) millinewton. Quanto vale il rapporto fra le due, in milionesimi?",
+   "explanation": "Il rapporto vale \\({{forzaluce}}/{{peso}}\\) in unità mille volte diverse, cioè \\({{risposta}}\\) milionesimi: la luce spinge pochissimo accanto alla gravità.",
+   "format": "\\({{valore}}\\) milionesimi",
+   "distractors": [
+    {
+     "value": "peso*1000/forzaluce",
+     "why": "Il rapporto chiesto ha la spinta della luce al numeratore."
+    },
+    {
+     "value": "forzaluce",
+     "why": "Quella è la spinta della luce, in micronewton."
+    },
+    {
+     "value": "peso",
+     "why": "Quello è il peso, in millinewton."
+    },
+    {
+     "value": "forzaluce*1000/peso*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf26-vela-solare",
+   "topic": "vele solari",
+   "concepts": [
+    "vele solari"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "press",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000,
+      1250,
+      2000
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(press)",
+    "abs(area)",
+    "abs(mas)",
+    "max(0,1-abs(press*area-round(press*area/mas)*mas))",
+    "abs(press*area/mas-press*area)",
+    "abs(press*area/mas-press/mas)",
+    "abs(press*area/mas-area/mas)"
+   ],
+   "answer": "press*area/mas",
+   "check": "risposta*mas-press*area",
+   "prompt": "Una vela solare di \\({{area}}\\) metri quadrati riceve una pressione di \\({{press}}\\) micropascal e la sonda pesa \\({{mas}}\\) chilogrammi. Quanto vale la sua accelerazione, in micrometri al secondo quadrato?",
+   "explanation": "La spinta vale \\({{press}}\\cdot{{area}}={{press*area}}\\) micronewton, quindi l’accelerazione vale \\({{risposta}}\\) micrometri al secondo quadrato: piccola, ma costante e senza propellente.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "press*area",
+     "why": "Quella è la spinta, ancora da dividere per la massa."
+    },
+    {
+     "value": "press/mas",
+     "why": "Anche l’area della vela entra nel conto."
+    },
+    {
+     "value": "area/mas",
+     "why": "Anche la pressione di radiazione entra nel conto."
+    },
+    {
+     "value": "press*area*mas",
+     "why": "La massa sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf26-polarizzazione",
+   "topic": "polarizzazione",
+   "concepts": [
+    "polarizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "i0",
+     "values": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      72,
+      80,
+      88,
+      96,
+      100,
+      120,
+      160,
+      200,
+      240,
+      320,
+      400
+     ]
+    },
+    {
+     "name": "lam",
+     "values": [
+      400,
+      450,
+      500,
+      550,
+      600,
+      650
+     ]
+    }
+   ],
+   "guards": [
+    "abs(i0)",
+    "abs(lam)",
+    "max(0,1-abs(i0-round(i0/2)*2))",
+    "abs(i0/2-i0)",
+    "abs(i0/2-i0/4)",
+    "abs(i0-2)",
+    "abs(i0/2-lam)"
+   ],
+   "answer": "i0/2",
+   "check": "risposta*2-i0",
+   "prompt": "Luce di \\({{lam}}\\) nanometri senza direzione privilegiata, di intensità \\({{i0}}\\) unità, attraversa un polarizzatore ideale. Quanta intensità esce?",
+   "explanation": "Davanti a luce senza direzione privilegiata il polarizzatore ne lascia passare metà: \\({{i0}}/2={{risposta}}\\) unità, e quella che esce è polarizzata.",
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "i0",
+     "why": "Il polarizzatore ferma una parte della luce."
+    },
+    {
+     "value": "i0/4",
+     "why": "La media del quadrato del coseno vale un mezzo."
+    },
+    {
+     "value": "i0*2",
+     "why": "Un polarizzatore riduce l’intensità."
+    },
+    {
+     "value": "i0*4",
+     "why": "Un polarizzatore riduce l’intensità della luce che lo attraversa."
+    }
+   ]
+  },
+  {
+   "id": "pf26-malus",
+   "topic": "legge di Malus",
+   "concepts": [
+    "legge di Malus"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "i0",
+     "values": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      80,
+      88,
+      96,
+      100,
+      120,
+      160,
+      200,
+      240,
+      320,
+      400,
+      480,
+      600
+     ]
+    },
+    {
+     "name": "ang",
+     "values": [
+      60
+     ]
+    },
+    {
+     "name": "lam",
+     "values": [
+      400,
+      450,
+      500,
+      550,
+      600,
+      650
+     ]
+    }
+   ],
+   "guards": [
+    "abs(i0)",
+    "abs(ang)",
+    "abs(lam)",
+    "max(0,1-abs(i0-round(i0/4)*4))",
+    "abs(i0/4-i0/2)",
+    "abs(i0/4-i0)",
+    "abs(i0/4-ang)",
+    "abs(i0/4-lam)"
+   ],
+   "answer": "i0/4",
+   "check": "risposta*4-i0",
+   "prompt": "Luce polarizzata di \\({{lam}}\\) nanometri e intensità \\({{i0}}\\) unità incontra un secondo polarizzatore ruotato di \\({{ang}}\\) gradi. Quanta intensità esce?",
+   "explanation": "La legge di Malus dà \\(I_0\\cos^2\\theta\\), e il coseno di sessanta gradi vale un mezzo: \\({{i0}}/4={{risposta}}\\) unità.",
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "i0/2",
+     "why": "Il coseno va elevato al quadrato."
+    },
+    {
+     "value": "i0",
+     "why": "Il polarizzatore ruotato ferma una parte della luce."
+    },
+    {
+     "value": "i0*3/4",
+     "why": "Il quadrato del coseno di sessanta gradi vale un quarto."
+    },
+    {
+     "value": "i0*2",
+     "why": "Un polarizzatore riduce l’intensità."
+    }
+   ]
+  },
+  {
+   "id": "pf26-luminosita",
+   "topic": "luminosità delle stelle",
+   "concepts": [
+    "luminosità delle stelle",
+    "legge dell'inverso del quadrato"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "flusso",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "dist",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(flusso)",
+    "abs(dist)",
+    "abs(dist-1)",
+    "abs(flusso*dist*dist-flusso*dist)",
+    "abs(flusso*dist*dist-flusso)",
+    "abs(flusso-1)"
+   ],
+   "answer": "flusso*dist*dist",
+   "check": "risposta-flusso*dist*dist",
+   "prompt": "Da una stella arrivano \\({{flusso}}\\) unità di flusso e la sua distanza vale \\({{dist}}\\) unità. Quanto vale la sua luminosità, nelle stesse unità?",
+   "explanation": "La luminosità vale il flusso per il quadrato della distanza: \\({{flusso}}\\cdot{{dist}}^2={{risposta}}\\), perché la luce si sparge su una sfera.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "flusso*dist",
+     "why": "La distanza entra al quadrato."
+    },
+    {
+     "value": "flusso",
+     "why": "Quello è il flusso misurato qui."
+    },
+    {
+     "value": "flusso+dist*dist",
+     "why": "Flusso e quadrato della distanza si moltiplicano."
+    },
+    {
+     "value": "dist*dist",
+     "why": "Anche il flusso entra nel conto."
+    }
+   ]
+  }
+ ]
+}

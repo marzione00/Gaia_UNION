@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "passed": 360,
+  "version": "2.2.0",
+  "passed": 361,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1649,7 +1649,7 @@
     {
       "path": "content/quiz-modelli/index.json",
       "status": 200,
-      "bytes": 7050,
+      "bytes": 18295,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1679,13 +1679,13 @@
     {
       "path": "src/quiz/simulazione.js",
       "status": 200,
-      "bytes": 7824,
+      "bytes": 7956,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 14059,
+      "bytes": 17245,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1697,13 +1697,19 @@
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 9334,
+      "bytes": 12683,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/banche.js",
       "status": 200,
-      "bytes": 3548,
+      "bytes": 3574,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/quiz/pioggia.js",
+      "status": 200,
+      "bytes": 2883,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1739,7 +1745,7 @@
     {
       "path": "src/navigation/ricerca.js",
       "status": 200,
-      "bytes": 11284,
+      "bytes": 11508,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1955,7 +1961,7 @@
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 49683,
+      "bytes": 50354,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1973,7 +1979,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 463970,
+      "bytes": 466219,
       "type": "text/javascript; charset=utf-8"
     },
     {

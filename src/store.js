@@ -76,7 +76,7 @@ export function cleanRun(v) {
     if (v.answers && typeof v.answers === 'object' && !Array.isArray(v.answers))
         for (const [k, a] of Object.entries(v.answers).slice(0, 400))
             if (word(k) && ['A', 'B', 'C', 'D', 'E'].includes(a) && !['__proto__', 'constructor', 'prototype'].includes(k)) answers[k] = a;
-    return { scope, seed, avanzati: v.avanzati === true, length, index: whole(v.index, 400) ?? 0, answers, startedAt: whole(v.startedAt, 1e15) ?? 0, deadline: whole(v.deadline, 1e15) ?? 0 };
+    return { scope, seed, avanzati: v.avanzati === true, length, index: whole(v.index, 400) ?? 0, answers, startedAt: whole(v.startedAt, 1e15) ?? 0, indicativo: whole(v.indicativo, 1e6) ?? 0 };
 }
 /** One result in the short history of the console (2.1.0). */
 export function cleanResult(v) {

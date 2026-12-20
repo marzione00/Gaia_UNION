@@ -1,0 +1,1276 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-11",
+ "planet": 35,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Statica ed equilibrio del corpo rigido · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf11-momento-forza",
+   "topic": "momento di una forza",
+   "concepts": [
+    "momento di una forza",
+    "braccio e retta d'azione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(b)",
+    "abs(f-b)",
+    "abs(f*b-f-b)",
+    "abs(b-2)",
+    "abs(f*b-2*f)"
+   ],
+   "answer": "f*b",
+   "check": "risposta-f*b",
+   "prompt": "Una forza di \\({{f}}\\) newton agisce perpendicolarmente a una chiave con braccio \\({{b}}\\) metri. Quanto vale il momento rispetto al perno?",
+   "explanation": "Il momento vale \\(M=Fb={{f}}\\cdot{{b}}={{risposta}}\\) newton per metro.",
+   "format": "\\({{valore}}\\ \\mathrm{N\\,m}\\)",
+   "distractors": [
+    {
+     "value": "f+b",
+     "why": "Forza e braccio si moltiplicano, perché il momento misura newton per metro."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "b",
+     "why": "Quello è il braccio, in metri."
+    },
+    {
+     "value": "f*b*2",
+     "why": "Il momento vale il prodotto, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf11-braccio",
+   "topic": "braccio e retta d’azione",
+   "concepts": [
+    "braccio e retta d'azione",
+    "momento di una forza"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "alt",
+     "values": [
+      3,
+      4,
+      6,
+      8,
+      5,
+      12
+     ]
+    },
+    {
+     "name": "bas",
+     "values": [
+      3,
+      4,
+      6,
+      8,
+      5,
+      12
+     ]
+    },
+    {
+     "name": "ipo",
+     "values": [
+      5,
+      10,
+      13
+     ]
+    },
+    {
+     "name": "dist",
+     "values": [
+      5,
+      10,
+      13,
+      15,
+      20,
+      25,
+      26,
+      30,
+      39,
+      40,
+      50,
+      52,
+      65
+     ]
+    },
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(dist)",
+    "abs(alt-bas)",
+    "max(0,1-abs(alt*alt+bas*bas-ipo*ipo))",
+    "max(0,1-abs(dist*alt-round(dist*alt/ipo)*ipo))",
+    "abs(dist*alt/ipo-dist)",
+    "abs(dist*alt/ipo-f)",
+    "abs(f*dist*alt/ipo-f*dist)"
+   ],
+   "answer": "f*dist*alt/ipo",
+   "check": "risposta*ipo-f*dist*alt",
+   "prompt": "Una forza di \\({{f}}\\) newton agisce su un’asta a \\({{dist}}\\) metri dal perno, inclinata in modo che il rapporto fra il cateto opposto e l’ipotenusa valga \\({{alt}}/{{ipo}}\\). Quanto vale il momento rispetto al perno?",
+   "explanation": "Il braccio è la distanza fra il perno e la retta d’azione, cioè \\({{dist}}\\cdot{{alt}}/{{ipo}}={{dist*alt/ipo}}\\) metri, quindi il momento vale \\({{risposta}}\\) newton per metro.",
+   "format": "\\({{valore}}\\ \\mathrm{N\\,m}\\)",
+   "distractors": [
+    {
+     "value": "f*dist",
+     "why": "Quel valore varrebbe con la forza perpendicolare all’asta."
+    },
+    {
+     "value": "dist*alt/ipo",
+     "why": "Quello è il braccio, in metri, ancora da moltiplicare per la forza."
+    },
+    {
+     "value": "f*dist*2*alt/ipo",
+     "why": "Il braccio entra nel momento una volta sola."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    }
+   ]
+  },
+  {
+   "id": "pf11-prodotto-vettoriale",
+   "topic": "momento come prodotto vettoriale",
+   "concepts": [
+    "momento come prodotto vettoriale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "x",
+     "from": -10,
+     "to": 10,
+     "step": 1
+    },
+    {
+     "name": "y",
+     "from": -10,
+     "to": 10,
+     "step": 1
+    },
+    {
+     "name": "fx",
+     "from": -10,
+     "to": 10,
+     "step": 1
+    },
+    {
+     "name": "fy",
+     "from": -10,
+     "to": 10,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(x)",
+    "abs(y)",
+    "abs(fx)",
+    "abs(fy)",
+    "abs(x*fy-y*fx)",
+    "abs(x*fy+y*fx)",
+    "abs(x*fy-y*fx-x*fx+y*fy)",
+    "abs(x*fy-y*fx-x*fy)",
+    "abs(x*fy-y*fx+y*fx)"
+   ],
+   "answer": "x*fy-y*fx",
+   "check": "risposta-x*fy+y*fx",
+   "prompt": "Una forza di componenti \\(({{fx}};{{fy}})\\) newton agisce nel punto \\(({{x}};{{y}})\\) metri rispetto al polo. Quanto vale il momento rispetto al polo?",
+   "explanation": "Nel piano il momento ha una sola componente: \\(({{x}})({{fy}})-({{y}})({{fx}})={{risposta}}\\) newton per metro, positiva in verso antiorario.",
+   "format": "\\({{valore}}\\ \\mathrm{N\\,m}\\)",
+   "distractors": [
+    {
+     "value": "x*fy+y*fx",
+     "why": "I due prodotti si sottraggono, perché il momento nasce da un prodotto vettoriale."
+    },
+    {
+     "value": "x*fx-y*fy",
+     "why": "Il prodotto vettoriale incrocia le componenti."
+    },
+    {
+     "value": "x*fy",
+     "why": "Anche la seconda coppia di componenti contribuisce."
+    },
+    {
+     "value": "y*fx",
+     "why": "Anche la prima coppia di componenti contribuisce."
+    }
+   ]
+  },
+  {
+   "id": "pf11-coppia",
+   "topic": "coppia di forze",
+   "concepts": [
+    "coppia di forze",
+    "scelta del polo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(d)",
+    "abs(f-d)",
+    "abs(f*d-f-d)",
+    "abs(d-2)",
+    "max(0,1-abs(f*d-round(f*d/2)*2))"
+   ],
+   "answer": "f*d",
+   "check": "risposta-f*d",
+   "prompt": "Due forze opposte di \\({{f}}\\) newton agiscono su una barra lungo rette parallele distanti \\({{d}}\\) metri. Quanto vale il momento della coppia?",
+   "explanation": "Il momento della coppia vale \\(Fd={{f}}\\cdot{{d}}={{risposta}}\\) newton per metro, lo stesso rispetto a qualunque polo.",
+   "format": "\\({{valore}}\\ \\mathrm{N\\,m}\\)",
+   "distractors": [
+    {
+     "value": "f*d/2",
+     "why": "Il momento della coppia usa la distanza intera fra le due rette."
+    },
+    {
+     "value": "f*d*2",
+     "why": "Le due forze danno insieme il prodotto fra forza e distanza."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "d",
+     "why": "Quella è la distanza, in metri."
+    }
+   ]
+  },
+  {
+   "id": "pf11-momento-angolare-punto",
+   "topic": "momento angolare di un punto",
+   "concepts": [
+    "momento angolare di un punto"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(vel)",
+    "abs(b)",
+    "abs(mas*vel*b-mas*vel)",
+    "abs(mas*vel*b-vel*b)",
+    "abs(b-1)",
+    "abs(vel-1)"
+   ],
+   "answer": "mas*vel*b",
+   "check": "risposta-mas*vel*b",
+   "prompt": "Un corpo di \\({{mas}}\\) chilogrammi passa a \\({{vel}}\\) metri al secondo lungo una retta che dista \\({{b}}\\) metri dal polo. Quanto vale il suo momento angolare rispetto al polo?",
+   "explanation": "Il momento angolare vale \\(L=mvb={{mas}}\\cdot{{vel}}\\cdot{{b}}={{risposta}}\\) chilogrammi per metro quadrato al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{kg\\,m^2/s}\\)",
+   "distractors": [
+    {
+     "value": "mas*vel",
+     "why": "Quella è la quantità di moto, ancora da moltiplicare per il braccio."
+    },
+    {
+     "value": "vel*b",
+     "why": "Anche la massa entra nel conto."
+    },
+    {
+     "value": "mas*b",
+     "why": "Anche la velocità entra nel conto."
+    },
+    {
+     "value": "mas*vel*b*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf11-equilibrio-corpo-rigido",
+   "topic": "condizioni di equilibrio",
+   "concepts": [
+    "condizioni di equilibrio del corpo rigido",
+    "reazioni vincolari"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "peso",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      60,
+      72,
+      80,
+      90,
+      100,
+      120,
+      150,
+      180,
+      200
+     ]
+    },
+    {
+     "name": "lung",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "dist",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(peso)",
+    "abs(lung)",
+    "abs(dist)",
+    "max(0,lung-dist)",
+    "max(0,1-abs(peso*(lung-dist)-round(peso*(lung-dist)/lung)*lung))",
+    "max(0,1-abs(peso*dist-round(peso*dist/lung)*lung))",
+    "abs(peso*(lung-dist)/lung-peso*dist/lung)",
+    "abs(peso*(lung-dist)/lung-peso)",
+    "abs(peso*(lung-dist)/lung-peso/2)"
+   ],
+   "answer": "peso*(lung-dist)/lung",
+   "check": "risposta*lung-peso*(lung-dist)",
+   "prompt": "Una trave appoggiata a due sostegni lunga \\({{lung}}\\) metri porta un carico di \\({{peso}}\\) newton a \\({{dist}}\\) metri dal sostegno di sinistra. Quanto vale la reazione del sostegno di sinistra?",
+   "explanation": "Prendendo come polo il sostegno di destra, l’equilibrio dei momenti dà \\(R_s={{peso}}({{lung}}-{{dist}})/{{lung}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "peso*dist/lung",
+     "why": "Quella è la reazione del sostegno di destra, più vicino al carico quando la distanza cresce."
+    },
+    {
+     "value": "peso/2",
+     "why": "Le due reazioni si dividono il carico a metà soltanto se sta nel mezzo."
+    },
+    {
+     "value": "peso",
+     "why": "Il carico si ripartisce fra i due sostegni."
+    },
+    {
+     "value": "peso*lung/dist",
+     "why": "La reazione resta minore del carico."
+    }
+   ]
+  },
+  {
+   "id": "pf11-scelta-polo",
+   "topic": "scelta del polo",
+   "concepts": [
+    "scelta del polo",
+    "condizioni di equilibrio del corpo rigido"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "f1",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      36,
+      40,
+      50,
+      60
+     ]
+    },
+    {
+     "name": "d1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "d2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f1)",
+    "abs(d1)",
+    "abs(d2)",
+    "abs(d1-d2)",
+    "max(0,1-abs(f1*d1-round(f1*d1/d2)*d2))",
+    "abs(f1*d1/d2-f1)",
+    "abs(f1*d1/d2-d1)",
+    "abs(f1*d1/d2-f1*d1)",
+    "abs(f1*d1/d2-f1*d2/d1)"
+   ],
+   "answer": "f1*d1/d2",
+   "check": "risposta*d2-f1*d1",
+   "prompt": "Un’asta imperniata resta ferma con una forza di \\({{f1}}\\) newton applicata a \\({{d1}}\\) metri dal perno da una parte. Quanto vale la forza applicata a \\({{d2}}\\) metri dall’altra parte?",
+   "explanation": "Prendendo il perno come polo i momenti si bilanciano: \\({{f1}}\\cdot{{d1}}=F\\cdot{{d2}}\\), quindi \\(F={{risposta}}\\) newton, e qualunque altro polo darebbe lo stesso risultato.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "f1*d2/d1",
+     "why": "I bracci vanno scambiati, perché il braccio maggiore chiede meno forza."
+    },
+    {
+     "value": "f1",
+     "why": "Le due forze stanno a bracci diversi."
+    },
+    {
+     "value": "f1*d1",
+     "why": "Quello è il momento, in newton per metro."
+    },
+    {
+     "value": "f1*d1*d2",
+     "why": "Il secondo braccio sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf11-mensola",
+   "topic": "travi e mensole",
+   "concepts": [
+    "travi e mensole",
+    "momento di una forza"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "peso",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      250,
+      300,
+      400,
+      500,
+      600,
+      750,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "lung",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(peso)",
+    "abs(lung)",
+    "abs(peso-lung)",
+    "max(0,1-abs(peso*lung-round(peso*lung/2)*2))",
+    "abs(peso*lung-peso*lung/2)",
+    "abs(peso*lung-peso)",
+    "abs(peso*lung-lung)",
+    "abs(peso*lung-peso*lung*2)"
+   ],
+   "answer": "peso*lung",
+   "check": "risposta-peso*lung",
+   "prompt": "Una mensola orizzontale incastrata nel muro è lunga \\({{lung}}\\) metri e porta un carico di \\({{peso}}\\) newton all’estremità libera. Quanto vale il momento che il muro deve sostenere?",
+   "explanation": "Il momento all’incastro vale \\({{peso}}\\cdot{{lung}}={{risposta}}\\) newton per metro: cresce con la lunghezza della mensola.",
+   "format": "\\({{valore}}\\ \\mathrm{N\\,m}\\)",
+   "distractors": [
+    {
+     "value": "peso*lung/2",
+     "why": "Il carico sta all’estremità, quindi il braccio è la lunghezza intera."
+    },
+    {
+     "value": "peso",
+     "why": "Quello è il carico, in newton."
+    },
+    {
+     "value": "lung",
+     "why": "Quella è la lunghezza, in metri."
+    },
+    {
+     "value": "peso*lung*2",
+     "why": "Il momento vale il prodotto, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf11-leva-vantaggio",
+   "topic": "leve e vantaggio meccanico",
+   "concepts": [
+    "leve e vantaggio meccanico"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "bp",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      60,
+      72,
+      80,
+      90,
+      100,
+      120
+     ]
+    },
+    {
+     "name": "br",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(bp)",
+    "abs(br)",
+    "max(0,bp-br)",
+    "max(0,1-abs(bp-round(bp/br)*br))",
+    "abs(bp/br-bp)",
+    "abs(bp/br-br)",
+    "abs(bp/br-bp*br)",
+    "abs(bp/br-1)"
+   ],
+   "answer": "bp/br",
+   "check": "risposta*br-bp",
+   "prompt": "Una leva ha braccio della potenza \\({{bp}}\\) centimetri e braccio della resistenza \\({{br}}\\) centimetri. Quanto vale il vantaggio meccanico?",
+   "explanation": "Il vantaggio meccanico è il rapporto fra i bracci: \\({{bp}}/{{br}}={{risposta}}\\), cioè la resistenza vinta per ogni newton di potenza.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "bp+br",
+     "why": "Il vantaggio nasce dal rapporto fra i bracci."
+    },
+    {
+     "value": "bp-br",
+     "why": "Il vantaggio nasce dal rapporto fra i bracci; la differenza dipende dalle unità scelte."
+    },
+    {
+     "value": "bp",
+     "why": "Quello è il braccio della potenza, in centimetri."
+    },
+    {
+     "value": "bp*br",
+     "why": "Il braccio della resistenza sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf11-generi-leva",
+   "topic": "generi di leva",
+   "concepts": [
+    "generi di leva",
+    "leve e vantaggio meccanico"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "res",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      60,
+      72,
+      80,
+      90,
+      100,
+      120,
+      150,
+      180,
+      200
+     ]
+    },
+    {
+     "name": "br",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "bp",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(res)",
+    "abs(br)",
+    "abs(bp)",
+    "abs(bp-br)",
+    "max(0,1-abs(res*br-round(res*br/bp)*bp))",
+    "abs(res*br/bp-res)",
+    "abs(res*br/bp-br)",
+    "abs(res*br/bp-bp)",
+    "abs(res*br/bp-res*bp/br)"
+   ],
+   "answer": "res*br/bp",
+   "check": "risposta*bp-res*br",
+   "prompt": "Una carriola, leva di secondo genere, porta una resistenza di \\({{res}}\\) newton a \\({{br}}\\) decimetri dalla ruota, mentre le mani stanno a \\({{bp}}\\) decimetri. Quale potenza serve per tenerla in equilibrio?",
+   "explanation": "L’equilibrio dei momenti rispetto alla ruota dà \\(P={{res}}\\cdot{{br}}/{{bp}}={{risposta}}\\) newton: il braccio più lungo della potenza rende la leva vantaggiosa.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "res*bp/br",
+     "why": "I bracci vanno scambiati, perché la potenza agisce sul braccio più lungo."
+    },
+    {
+     "value": "res",
+     "why": "La leva di secondo genere riduce la forza da applicare."
+    },
+    {
+     "value": "res*br",
+     "why": "Quello è il momento della resistenza, in newton per decimetro."
+    },
+    {
+     "value": "res/2",
+     "why": "La ripartizione dipende dai due bracci."
+    }
+   ]
+  },
+  {
+   "id": "pf11-baricentro",
+   "topic": "baricentro",
+   "concepts": [
+    "baricentro"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "p2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      6,
+      8,
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      30,
+      36,
+      40,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p1)",
+    "abs(p2)",
+    "abs(d)",
+    "abs(p1-p2)",
+    "max(0,1-abs(p2*d-round(p2*d/(p1+p2))*(p1+p2)))",
+    "abs(p2*d/(p1+p2)-d)",
+    "abs(p2*d/(p1+p2)-d/2)",
+    "abs(p2*d/(p1+p2)-p1)",
+    "abs(p2*d/(p1+p2)-p2)"
+   ],
+   "answer": "p2*d/(p1+p2)",
+   "check": "risposta*(p1+p2)-p2*d",
+   "prompt": "Un’asta leggera lunga \\({{d}}\\) metri porta due pesi di \\({{p1}}\\) e \\({{p2}}\\) newton alle estremità. A quale distanza dal primo peso cade il baricentro?",
+   "explanation": "Il baricentro divide l’asta in parti inverse ai pesi: \\({{p2}}\\cdot{{d}}/({{p1}}+{{p2}})={{risposta}}\\) metri dal primo.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "p1*d/(p1+p2)",
+     "why": "Il baricentro sta più vicino al peso maggiore."
+    },
+    {
+     "value": "d/2",
+     "why": "Il punto di mezzo vale per pesi uguali."
+    },
+    {
+     "value": "d",
+     "why": "Quella è la lunghezza dell’asta."
+    },
+    {
+     "value": "p2*d/p1",
+     "why": "Al denominatore sta la somma dei due pesi."
+    }
+   ]
+  },
+  {
+   "id": "pf11-ribaltamento",
+   "topic": "stabilità e ribaltamento",
+   "concepts": [
+    "stabilità e ribaltamento",
+    "baricentro"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "peso",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "base",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "alt",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(peso)",
+    "abs(base)",
+    "abs(alt)",
+    "max(0,alt-base)",
+    "max(0,1-abs(peso*base-round(peso*base/(2*alt))*2*alt))",
+    "abs(peso*base/(2*alt)-peso)",
+    "abs(peso*base/(2*alt)-peso*base/alt)",
+    "abs(peso*base/(2*alt)-base)",
+    "abs(peso*base/(2*alt)-peso*alt/(2*base))"
+   ],
+   "answer": "peso*base/(2*alt)",
+   "check": "risposta*2*alt-peso*base",
+   "prompt": "Un armadio di \\({{peso}}\\) newton è largo \\({{base}}\\) metri e alto \\({{alt}}\\) metri, con il baricentro al centro. Quale forza orizzontale applicata in cima lo porta sul punto di ribaltare?",
+   "explanation": "Il ribaltamento comincia quando il momento della spinta eguaglia quello del peso rispetto allo spigolo: \\(F\\cdot{{alt}}={{peso}}\\cdot{{base}}/2\\), quindi \\(F={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "peso*base/alt",
+     "why": "Il peso agisce al centro, quindi il suo braccio vale metà della base."
+    },
+    {
+     "value": "peso",
+     "why": "La spinta necessaria dipende dal rapporto fra base e altezza."
+    },
+    {
+     "value": "peso*alt/(2*base)",
+     "why": "Base e altezza vanno scambiate nel rapporto."
+    },
+    {
+     "value": "peso*base",
+     "why": "Quello è il momento, ancora da dividere per l’altezza."
+    }
+   ]
+  },
+  {
+   "id": "pf11-equilibrio-stabile",
+   "topic": "equilibrio stabile, instabile e indifferente",
+   "concepts": [
+    "equilibrio stabile, instabile e indifferente"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "peso",
+     "values": [
+      20,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "salita",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "giro",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(peso)",
+    "abs(salita)",
+    "abs(giro)",
+    "abs(salita-giro)",
+    "abs(peso*salita-peso*giro)",
+    "abs(peso*salita-peso-salita)",
+    "abs(salita-1)"
+   ],
+   "answer": "peso*salita",
+   "check": "risposta-peso*salita",
+   "prompt": "Un corpo di \\({{peso}}\\) newton in equilibrio stabile alza il proprio baricentro di \\({{salita}}\\) centimetri quando lo si inclina. Quanto lavoro serve per portarlo in quella posizione, in newton per centimetro?",
+   "explanation": "Il lavoro vale \\({{peso}}\\cdot{{salita}}={{risposta}}\\): un equilibrio stabile chiede lavoro per allontanarsene, e il corpo vi ritorna da sé.",
+   "format": "\\({{valore}}\\ \\mathrm{N\\,cm}\\)",
+   "distractors": [
+    {
+     "value": "peso*giro",
+     "why": "Conta la salita del baricentro, che misura la stabilità."
+    },
+    {
+     "value": "peso",
+     "why": "Quello è il peso, in newton."
+    },
+    {
+     "value": "salita",
+     "why": "Quella è la salita del baricentro, in centimetri."
+    },
+    {
+     "value": "peso*salita*2",
+     "why": "Il lavoro vale il prodotto, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf11-attrito-equilibrio",
+   "topic": "attrito nell’equilibrio",
+   "concepts": [
+    "attrito nell'equilibrio"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "peso",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250
+     ]
+    },
+    {
+     "name": "ms100",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "spinta",
+     "values": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(peso)",
+    "abs(ms100)",
+    "abs(spinta)",
+    "abs(ms100-100)",
+    "max(0,1-abs(peso*ms100-round(peso*ms100/100)*100))",
+    "max(0,peso*ms100/100-spinta)",
+    "abs(peso*ms100/100-spinta-peso)",
+    "abs(peso*ms100/100-spinta-spinta)",
+    "abs(peso*ms100/100-spinta-peso*ms100/100)"
+   ],
+   "answer": "peso*ms100/100-spinta",
+   "check": "risposta-peso*ms100/100+spinta",
+   "prompt": "Una cassa che pesa \\({{peso}}\\) newton sta ferma su un piano con coefficiente di attrito statico \\({{ms100/100|2}}\\), spinta in orizzontale con \\({{spinta}}\\) newton. Quanta forza manca ancora per farla scorrere?",
+   "explanation": "La soglia vale \\({{ms100/100|2}}\\cdot{{peso}}={{peso*ms100/100}}\\) newton, quindi mancano \\({{peso*ms100/100}}-{{spinta}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "peso*ms100/100",
+     "why": "Quella è la soglia intera, mentre una parte è già applicata."
+    },
+    {
+     "value": "peso*ms100/100+spinta",
+     "why": "La spinta già applicata va sottratta alla soglia."
+    },
+    {
+     "value": "spinta",
+     "why": "Quella è la spinta già applicata."
+    },
+    {
+     "value": "peso-spinta",
+     "why": "Il peso entra nel conto attraverso il coefficiente di attrito."
+    }
+   ]
+  },
+  {
+   "id": "pf11-muscoli",
+   "topic": "muscoli e articolazioni",
+   "concepts": [
+    "muscoli e articolazioni",
+    "generi di leva"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "carico",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "dc",
+     "values": [
+      20,
+      24,
+      25,
+      30,
+      32,
+      35,
+      36,
+      40
+     ]
+    },
+    {
+     "name": "dm",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(carico)",
+    "abs(dc)",
+    "abs(dm)",
+    "max(0,dc-dm)",
+    "max(0,1-abs(carico*dc-round(carico*dc/dm)*dm))",
+    "abs(carico*dc/dm-carico)",
+    "abs(carico*dc/dm-dc)",
+    "abs(carico*dc/dm-carico*dm/dc)",
+    "abs(carico*dc/dm-carico*dc)"
+   ],
+   "answer": "carico*dc/dm",
+   "check": "risposta*dm-carico*dc",
+   "prompt": "Una mano regge un carico di \\({{carico}}\\) newton a \\({{dc}}\\) centimetri dal gomito, mentre il bicipite si attacca a \\({{dm}}\\) centimetri dallo stesso gomito. Quale forza esercita il muscolo?",
+   "explanation": "L’equilibrio dei momenti rispetto al gomito dà \\(F={{carico}}\\cdot{{dc}}/{{dm}}={{risposta}}\\) newton: il braccio corto del muscolo costa forza e guadagna velocità.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "carico",
+     "why": "Il braccio del muscolo è assai più corto di quello del carico."
+    },
+    {
+     "value": "carico*dm/dc",
+     "why": "I bracci vanno scambiati, perché il muscolo lavora sul braccio corto."
+    },
+    {
+     "value": "carico*dc",
+     "why": "Quello è il momento del carico, in newton per centimetro."
+    },
+    {
+     "value": "carico*dc*dm",
+     "why": "Il braccio del muscolo sta al denominatore."
+    }
+   ]
+  }
+ ]
+}

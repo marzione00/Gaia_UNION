@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { newTerminal, execute, current, remaining, snapshot, resume, tick, PROMPT, BUFFER } from '../src/quiz/terminale.js';
+import { newTerminal, execute, current, trascorso, snapshot, resume, tick, PROMPT, BUFFER } from '../src/quiz/terminale.js';
 
 const banks = fs.readdirSync('content/quiz-modelli')
     .filter(f => f.endsWith('.json') && f !== 'index.json')
@@ -17,8 +17,15 @@ test('terminale: apre con le istruzioni e risponde a HELP e SCOPES', () => {
     assert.match(text(t), /SIM <ambito>/);
     assert.match(text(t), /SEED <n>/);
     execute(t, 'SCOPES', { banks, now: T0 });
-    assert.match(text(t), /Matematica/);
+    assert.match(text(t), /matematica · \d+ unità/);
     assert.match(text(t), /math-c04/);
+    // 2.2.0: le due strade della prova, una unità oppure una disciplina intera.
+    execute(t, 'UNITA', { banks, now: T0 });
+    assert.match(text(t), /PROVA DI UNA SOLA UNITÀ/);
+    assert.match(text(t), /SIM <codice unità>/);
+    execute(t, 'DISCIPLINE', { banks, now: T0 });
+    assert.match(text(t), /PROVA COMPLESSIVA DI UNA DISCIPLINA/);
+    assert.match(text(t), /SIM matematica/);
 });
 
 test('terminale: ogni comando viene riscritto dopo il prompt', () => {
@@ -34,7 +41,7 @@ test('terminale: SIM avvia la prova, stampa il quesito e le cinque alternative',
     assert.ok(q);
     assert.equal(t.run.questions.length, 5);
     assert.equal(t.run.scope, 'math-c04');
-    assert.ok(remaining(t, T0) > 0);
+    assert.equal(trascorso(t, T0), 0);
     const opts = tones(t, 'opt');
     assert.equal(opts.length, 5);
     // La lettera sta nel marcatore della riga, non nel testo: la console la disegna come pastiglia.
@@ -69,7 +76,7 @@ test('terminale: SKIP e BACK scorrono la prova senza uscire dai margini', () => 
     assert.equal(t.run.index, 2);
     execute(t, 'SKIP', { banks, now: T0 });
     assert.equal(t.run.index, 2);
-    assert.match(text(t), /STOP consegna/);
+    assert.match(text(t), /CONSEGNA chiude la prova/);
 });
 
 test('terminale: STOP consegna, calcola la valutazione e indica i concetti deboli', () => {
@@ -122,17 +129,21 @@ test('terminale: SEED ripete la stessa prova e LAST ristampa l’esito', () => {
     assert.deepEqual(t.run.questions.slice(0, consegne.length).map(q => q.id), consegne);
 });
 
-test('terminale: il tempo esaurito consegna la prova da solo', () => {
+test('terminale: la prova non scade e il cronometro sale', () => {
     const t = newTerminal();
     execute(t, 'SIM math-c04 5', { banks, now: T0 });
-    const scadenza = t.run.deadline;
-    assert.equal(tick(t, T0 + 1000), false);
-    assert.equal(tick(t, scadenza + 1), true);
+    assert.equal(trascorso(t, T0 + 3600000), 3600);
+    // 2.2.0: nessuna scadenza, quindi dopo ore la prova è ancora aperta e accetta le risposte.
+    assert.equal(tick(t, T0 + 36000000), false);
+    assert.ok(!t.run.ended);
+    execute(t, 'A', { banks, now: T0 + 36000000 });
+    assert.ok(!t.run.ended, 'la risposta è stata accettata');
+    assert.equal(Object.keys(t.run.answers).length, 1);
+    execute(t, 'TEMPO', { banks, now: T0 + 36000000 });
+    assert.match(text(t), /Sei alla prova da/);
+    execute(t, 'STOP', { banks, now: T0 + 36000000 });
     assert.ok(t.run.ended);
-    assert.match(text(t), /Tempo esaurito/);
-    assert.equal(tick(t, scadenza + 2), false);
-    execute(t, 'A', { banks, now: scadenza + 3 });
-    assert.match(text(t), /Nessuna prova in corso/);
+    assert.match(text(t), /tempo impiegato 10:00:00|tempo impiegato 600:00/);
 });
 
 test('terminale: la prova in corso si riprende dal seme senza salvare i quesiti', () => {

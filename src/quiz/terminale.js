@@ -1,6 +1,6 @@
 // The console of the simulations (2.1.0): a buffer of lines, a command line and the state of the run.
 // No drawing and no DOM here, so the whole behaviour of the terminal can be exercised in the tests.
-import { compose, score, mistakes, scopesOf, banksOf, defaultLength, SCORING } from './simulazione.js';
+import { compose, score, mistakes, scopesOf, banksOf, defaultLength, SCORING, PER_UNIT, PER_DISCIPLINE } from './simulazione.js';
 import { plain } from './testo.js';
 
 export const PROMPT = 'gaia:~$';
@@ -11,8 +11,15 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 /** A new console, with the opening lines. */
 export function newTerminal() {
     const t = { lines: [], history: [], input: '', run: null, report: null, review: null, saved: null, avanzati: false };
+    // L'avvio si scrive riga per riga, come l'accensione di una macchina (2.2.0).
     say(t, 'GAIA · TERMINALE DELLE SIMULAZIONI', 'title');
-    say(t, 'Digita HELP per l’elenco dei comandi, SCOPES per gli ambiti disponibili.', 'note');
+    say(t, '[ok] registro dei modelli parametrici', 'good');
+    say(t, '[ok] generatore dei quesiti', 'good');
+    say(t, '[ok] cronometro e registro delle risposte', 'good');
+    say(t, '');
+    say(t, 'Due prove: SIM <codice unità> su una sola unità, SIM <disciplina> su una materia intera.', 'note');
+    say(t, 'UNITA e DISCIPLINE spiegano le due strade, AMBITI elenca i codici, AIUTO i comandi.', 'note');
+    say(t, 'Nessun limite di tempo; il cronometro conta e CONSEGNA chiude la prova quando vuoi.', 'note');
     return t;
 }
 
@@ -22,18 +29,20 @@ function say(t, text, tone = 'out', meta = null) {
     return t;
 }
 
-/** The time left in the run, in seconds; a run without questions has none. */
-export function remaining(t, now) {
+/** The time spent on the run, in seconds. 2.2.0: the prova has no deadline, so the clock counts up. */
+export function trascorso(t, now) {
     if (!t.run || t.run.ended) return 0;
-    return Math.max(0, Math.round((t.run.deadline - now) / 1000));
+    return Math.max(0, Math.round((now - t.run.startedAt) / 1000));
 }
 
 /** Un numero scritto all'italiana, con la virgola decimale. */
 export const num = v => String(v).replace('.', ',');
 
 function clock(seconds) {
-    const m = Math.floor(Math.abs(seconds) / 60), s = Math.abs(seconds) % 60;
-    return `${m}:${String(s).padStart(2, '0')}`;
+    const tot = Math.abs(seconds), h = Math.floor(tot / 3600), m = Math.floor(tot / 60) % 60, s = tot % 60;
+    // 2.2.0: senza scadenza una prova può durare ore, quindi oltre l'ora il conto le scrive.
+    if (h) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    return `${Math.floor(tot / 60)}:${String(s).padStart(2, '0')}`;
 }
 
 /** The question on screen, with its number, or nothing when the run is over. */
@@ -60,33 +69,33 @@ function showReport(t) {
     const r = t.report;
     if (!r) return;
     say(t, '');
-    say(t, 'ESITO DELLA SIMULAZIONE', 'title');
-    say(t, `Ambito: ${r.scope} · ${r.total} quesiti · seme ${r.seed}`);
-    say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`);
-    say(t, `Punteggio grezzo ${num(r.raw)} su ${r.total} (${num(SCORING.corretta)} / ${num(SCORING.omessa)} / ${num(SCORING.errata)})`, r.centesimi >= 60 ? 'good' : 'bad');
-    say(t, `Valutazione ${num(r.centesimi)} su 100 · tempo impiegato ${clock(r.impiegato)}`, r.centesimi >= 60 ? 'good' : 'bad');
+    say(t, 'ESITO DELLA SIMULAZIONE', 'title', { esito: true });
+    say(t, `Ambito: ${r.scope} · ${r.total} quesiti · seme ${r.seed}`, 'out', { esito: true });
+    say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`, 'out', { esito: true });
+    say(t, `Punteggio grezzo ${num(r.raw)} su ${r.total} (${num(SCORING.corretta)} / ${num(SCORING.omessa)} / ${num(SCORING.errata)})`, r.centesimi >= 60 ? 'good' : 'bad', { esito: true });
+    say(t, `Valutazione ${num(r.centesimi)} su 100 · tempo impiegato ${clock(r.impiegato)}`, r.centesimi >= 60 ? 'good' : 'bad', { esito: true });
     if (r.difficolta.length) say(t, 'Per difficoltà: ' + r.difficolta.map(d => `${d.livello} ${d.correct}/${d.total}`).join(' · '));
     const deboli = r.concetti.filter(c => c.correct < c.total).slice(0, 6);
     if (deboli.length) {
         say(t, 'Concetti da riprendere:');
         for (const c of deboli) say(t, `  ${c.concetto} · ${c.correct}/${c.total}`, 'bad');
     } else say(t, 'Nessun concetto lasciato indietro.', 'good');
-    say(t, r.sbagliati ? `REVIEW ripercorre i ${r.sbagliati} quesiti sbagliati; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
+    say(t, r.sbagliati ? `RIPASSA ripercorre ${r.sbagliati === 1 ? 'il quesito sbagliato' : `i ${r.sbagliati} quesiti sbagliati`}; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
 }
 
-function finish(t, now, reason = 'consegna') {
+function finish(t, now) {
     const run = t.run;
     run.ended = true;
     const g = score(run.questions, run.answers);
     const wrong = mistakes(run.questions, run.answers);
     t.report = {
-        ...g, scope: run.scope, seed: run.seed, avanzati: !!run.avanzati, impiegato: Math.round((Math.min(now, run.deadline) - run.startedAt) / 1000),
+        ...g, scope: run.scope, seed: run.seed, avanzati: !!run.avanzati, impiegato: Math.max(0, Math.round((now - run.startedAt) / 1000)),
         sbagliati: wrong.length, elenco: wrong.map(q => q.id)
     };
     t.review = null;
     t.saved = null;
     say(t, '');
-    say(t, reason === 'tempo' ? 'Tempo esaurito: la prova viene consegnata.' : 'Prova consegnata.', 'note');
+    say(t, 'Prova consegnata.', 'note');
     showReport(t);
 }
 
@@ -94,7 +103,7 @@ function finish(t, now, reason = 'consegna') {
 export function snapshot(t) {
     if (!t.run || t.run.ended) return null;
     const r = t.run;
-    return { scope: r.scope, seed: r.seed, avanzati: !!r.avanzati, length: r.questions.length, index: r.index, answers: r.answers, startedAt: r.startedAt, deadline: r.deadline };
+    return { scope: r.scope, seed: r.seed, avanzati: !!r.avanzati, length: r.questions.length, index: r.index, answers: r.answers, startedAt: r.startedAt, indicativo: r.indicativo };
 }
 
 /** A run rebuilt from a snapshot: the seed gives back the same questions. */
@@ -104,8 +113,8 @@ export function resume(t, saved, banks, now) {
         const avanzati = !!saved.avanzati;
         const sim = compose(banks, { scope: saved.scope, length: saved.length, seed: saved.seed, avanzati });
         t.avanzati = avanzati || t.avanzati;
-        t.run = { scope: saved.scope, seed: saved.seed, avanzati, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, deadline: saved.deadline, ended: false };
-        say(t, `Ripresa della prova su ${saved.scope}, seme ${saved.seed}: restano ${clock(remaining(t, now))}.`, 'note');
+        t.run = { scope: saved.scope, seed: saved.seed, avanzati, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, indicativo: saved.indicativo || sim.secondi, ended: false };
+        say(t, `Ripresa della prova su ${saved.scope}, seme ${saved.seed}: ne hai già fatti ${clock(trascorso(t, now))}.`, 'note');
         showQuestion(t);
         return true;
     } catch { return false; }
@@ -113,11 +122,12 @@ export function resume(t, saved, banks, now) {
 
 function start(t, banks, scope, length, seed, now, avanzati = false) {
     const sim = compose(banks, { scope, length, seed, avanzati });
-    t.run = { scope, seed, avanzati, questions: sim.questions, index: 0, answers: {}, startedAt: now, deadline: now + sim.secondi * 1000, ended: false };
+    t.run = { scope, seed, avanzati, questions: sim.questions, index: 0, answers: {}, startedAt: now, indicativo: sim.secondi, ended: false };
     t.report = null; t.review = null;
-    say(t, `Simulazione su ${scope}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, ${clock(sim.secondi)} di tempo, seme ${seed}.`, 'title');
+    say(t, `Simulazione su ${scope}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, seme ${seed}.`, 'title');
+    say(t, `Nessun limite di tempo; a un test di ammissione serviresti ${clock(sim.secondi)}, e il cronometro conta quanto ne impieghi.`, 'note');
     say(t, avanzati ? 'Argomenti avanzati inclusi.' : 'Soltanto gli argomenti di base; AVANZATI include anche gli altri.', 'note');
-    say(t, 'Rispondi con una lettera. SKIP passa oltre, BACK torna indietro, STOP consegna.', 'note');
+    say(t, 'Rispondi con una lettera. SALTA passa oltre, INDIETRO torna al quesito prima, CONSEGNA chiude la prova.', 'note');
     showQuestion(t);
 }
 
@@ -125,10 +135,12 @@ export function help(t) {
     say(t, '');
     say(t, 'COMANDI', 'title');
     for (const [c, d] of [
-        ['SIM <ambito> [n]', 'avvia una simulazione; l’ambito è un’unità, una disciplina o «tutto»'],
+        ['UNITA', 'come si fa la prova di una sola unità'],
+        ['DISCIPLINE', 'come si fa la prova complessiva di una disciplina'],
+        ['SIM <ambito> [n]', 'avvia la prova; l’ambito è un’unità, una disciplina o «tutto»'],
         ['A … E', 'registra la risposta e passa al quesito successivo'],
         ['SKIP / BACK', 'passa oltre senza rispondere, oppure torna al quesito precedente'],
-        ['TIME', 'quanto tempo resta'],
+        ['TIME', 'da quanto sei alla prova'],
         ['STOP', 'consegna la prova e mostra la valutazione'],
         ['REVIEW', 'ripercorre i quesiti sbagliati con la spiegazione'],
         ['SEED <n> [ambito]', 'ripete la prova di quel seme; un terzo numero fissa quanti quesiti'],
@@ -139,6 +151,43 @@ export function help(t) {
     ]) say(t, `  ${c.padEnd(18)} ${d}`);
     say(t, '');
     say(t, 'Valgono anche le parole italiane: AIUTO, AMBITI, SALTA, INDIETRO, TEMPO, CONSEGNA, RIPASSA, ESITO.', 'note');
+    say(t, 'La prova resta aperta finché vuoi; il cronometro dice quanto dura e STOP la consegna.', 'note');
+    return t;
+}
+
+/**
+ * 2.2.0: due comandi dicono per esteso come si sceglie che cosa provare, perché la differenza fra la prova di una
+ * sola unità e quella di una disciplina intera è la prima cosa che serve sapere.
+ */
+const ORDINE = ['matematica', 'fisica', 'chimica', 'biologia'];
+/** Le discipline nell'ordine del programma, invece di quello in cui il registro le ha incontrate. */
+const ordinate = elenco => [...elenco].sort((a, b) => {
+    const ia = ORDINE.indexOf(String(a.key).toLowerCase()), ib = ORDINE.indexOf(String(b.key).toLowerCase());
+    return (ia < 0 ? ORDINE.length : ia) - (ib < 0 ? ORDINE.length : ib);
+});
+
+function unita(t, banks, catalogo) {
+    const s = catalogo || scopesOf(banks);
+    const peso = u => { const i = ORDINE.indexOf(String(u.discipline || '').toLowerCase()); return i < 0 ? ORDINE.length : i; };
+    const elenco = [...s.units].sort((a, b) => peso(a) - peso(b)).slice(0, 8).map(u => u.key);
+    say(t, '');
+    say(t, 'PROVA DI UNA SOLA UNITÀ', 'title');
+    say(t, `  SIM <codice unità> · ${PER_UNIT} quesiti su quella sola unità`);
+    say(t, `  per esempio: SIM ${elenco[0] || 'math-c04'}`);
+    say(t, `  codici: ${elenco.join(' ')}${s.units.length > elenco.length ? ' …' : ''}`, 'note');
+    say(t, '  AMBITI elenca tutti i codici; la scheda di una unità ha il suo pulsante per la prova.', 'note');
+    say(t, '  DISCIPLINE spiega invece la prova complessiva di una materia.', 'note');
+    return t;
+}
+
+function discipline(t, banks, catalogo) {
+    const s = catalogo || scopesOf(banks);
+    say(t, '');
+    say(t, 'PROVA COMPLESSIVA DI UNA DISCIPLINA', 'title');
+    say(t, `  SIM <disciplina> · ${PER_DISCIPLINE} quesiti presi a turno da tutte le sue unità`);
+    for (const d of ordinate(s.discipline)) say(t, `  SIM ${d.key.toLowerCase()} · ${d.unita} unità · ${d.templates} modelli`);
+    say(t, `  SIM tutto · ${s.tutto.unita} unità di ogni disciplina`);
+    say(t, '  UNITA spiega invece la prova di una sola unità.', 'note');
     return t;
 }
 
@@ -146,8 +195,8 @@ function scopes(t, banks, catalogo) {
     const s = catalogo || scopesOf(banks);
     say(t, '');
     say(t, 'AMBITI', 'title');
-    say(t, `  tutto             ${s.tutto.unita} unità · ${s.tutto.templates} modelli`);
-    for (const d of s.discipline) say(t, `  ${d.key.padEnd(18)}${d.unita} unità · ${d.templates} modelli`);
+    say(t, `  tutto · ${s.tutto.unita} unità · ${s.tutto.templates} modelli`);
+    for (const d of ordinate(s.discipline)) say(t, `  ${d.key.toLowerCase()} · ${d.unita} unità · ${d.templates} modelli`);
     say(t, '  unità: ' + s.units.map(u => u.key).join(' '), 'note');
     say(t, t.avanzati ? '  Gli argomenti avanzati sono inclusi: AVANZATI NO li lascia fuori.' : '  Elenco senza gli argomenti avanzati; AVANZATI li aggiunge.', 'note');
     return t;
@@ -164,7 +213,7 @@ function reviewStep(t) {
     say(t, `Hai risposto ${given}: ${plain(q.distractors[given] || 'risposta errata.')}`, 'bad');
     say(t, `Esatta ${q.correctOptionId}) ${plain(q.options.find(o => o.id === q.correctOptionId).text)}`, 'good');
     say(t, plain(q.explanation));
-    say(t, list.queue.length ? `Restano ${list.queue.length} quesiti: REVIEW prosegue.` : 'Era l’ultimo.', 'note');
+    say(t, list.queue.length ? `${list.queue.length === 1 ? 'Resta un quesito' : `Restano ${list.queue.length} quesiti`}; RIPASSA prosegue.` : 'Era l’ultimo.', 'note');
     return t;
 }
 
@@ -177,15 +226,13 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
     if (raw) { t.history.push(raw); if (t.history.length > 50) t.history.shift(); }
     say(t, `${PROMPT} ${raw}`, 'cmd');
     if (!raw) return t;
-    // A run whose time is over is handed in before the command is read, so no answer slips past the deadline.
-    if (t.run && !t.run.ended && now >= t.run.deadline) finish(t, now, 'tempo');
     const [head, ...rest] = raw.split(/\s+/);
     const cmd = head.toUpperCase();
     const q = current(t);
     if (LETTERS.includes(cmd) && cmd.length === 1) {
         if (!q) { say(t, 'Nessuna prova in corso: avviala con SIM.', 'note'); return t; }
         t.run.answers[q.id] = cmd;
-        if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Ultimo quesito registrato: STOP consegna la prova.', 'note'); return t; }
+        if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Ultimo quesito registrato; CONSEGNA chiude la prova.', 'note'); return t; }
         t.run.index++;
         showQuestion(t);
         return t;
@@ -193,6 +240,8 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
     switch (cmd) {
         case 'HELP': case 'AIUTO': return help(t);
         case 'SCOPES': case 'AMBITI': return scopes(t, banks, catalogo);
+        case 'UNITA': case 'UNITÀ': case 'UNIT': return unita(t, banks, catalogo);
+        case 'DISCIPLINE': case 'DISCIPLINA': return discipline(t, banks, catalogo);
         case 'CLEAR': t.lines = []; return t;
         case 'AVANZATI': case 'ADVANCED': {
             // Gli argomenti avanzati restano fuori finché lo studente non li chiede; la scelta vale dalla prova seguente.
@@ -223,7 +272,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
         }
         case 'SKIP': case 'SALTA':
             if (!q) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
-            if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Era l’ultimo quesito: STOP consegna la prova.', 'note'); return t; }
+            if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Era l’ultimo quesito; CONSEGNA chiude la prova.', 'note'); return t; }
             t.run.index++; showQuestion(t); return t;
         case 'BACK': case 'INDIETRO':
             if (!q) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
@@ -231,7 +280,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             t.run.index--; showQuestion(t); return t;
         case 'TIME': case 'TEMPO':
             if (!t.run || t.run.ended) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
-            say(t, `Restano ${clock(remaining(t, now))} su ${clock(Math.round((t.run.deadline - t.run.startedAt) / 1000))}.`);
+            say(t, `Sei alla prova da ${clock(trascorso(t, now))}; il tempo indicativo è ${clock(t.run.indicativo || 0)}.`);
             return t;
         case 'STOP': case 'CONSEGNA': case 'FINE':
             if (!t.run || t.run.ended) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
@@ -252,8 +301,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
     }
 }
 
-/** The clock checked between one command and the next, so a run closes by itself when the time is over. */
-export function tick(t, now) {
-    if (t.run && !t.run.ended && now >= t.run.deadline) { finish(t, now, 'tempo'); return true; }
+/** 2.2.0: la prova non ha scadenza, quindi fra un comando e l'altro non c'è niente da chiudere da sé. */
+export function tick() {
     return false;
 }

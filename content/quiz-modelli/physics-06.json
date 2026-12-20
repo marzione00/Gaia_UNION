@@ -1,0 +1,1933 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-06",
+ "planet": 30,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Forze e leggi di Newton · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf06-risultante-allineate",
+   "topic": "risultante di forze allineate",
+   "concepts": [
+    "forza come vettore e risultante",
+    "forza come interazione"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f1",
+     "values": [
+      6,
+      8,
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40,
+      45,
+      50,
+      60
+     ]
+    },
+    {
+     "name": "f2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      22
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f1-f2)",
+    "abs(f1-2*f2)",
+    "abs(f2-2*f1)",
+    "abs(f1+f2-2*f1)"
+   ],
+   "answer": "f1-f2",
+   "check": "risposta-f1+f2",
+   "prompt": "Su una cassa agiscono due forze opposte lungo la stessa retta, di \\({{f1}}\\) e \\({{f2}}\\) newton. Quanto vale la forza risultante?",
+   "explanation": "Due forze opposte si sottraggono in modulo: \\({{f1}}-{{f2}}={{risposta}}\\) newton, nel verso della più intensa.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "f1+f2",
+     "why": "La somma dei moduli vale per forze concordi; qui i versi sono opposti."
+    },
+    {
+     "value": "f2-f1",
+     "why": "Il verso della risultante è quello della forza più intensa."
+    },
+    {
+     "value": "f1",
+     "why": "La seconda forza riduce la prima e va sottratta."
+    },
+    {
+     "value": "f2",
+     "why": "La forza più intensa decide il modulo della risultante."
+    }
+   ]
+  },
+  {
+   "id": "pf06-risultante-perpendicolari",
+   "topic": "risultante di forze perpendicolari",
+   "concepts": [
+    "forza come vettore e risultante"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "fx",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      28,
+      30,
+      35,
+      40
+     ]
+    },
+    {
+     "name": "fy",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      28,
+      30,
+      35,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fx)",
+    "abs(fy)",
+    "abs(fx-fy)",
+    "max(0,1-abs(fx*fx+fy*fy-round(sqrt(fx*fx+fy*fy))*round(sqrt(fx*fx+fy*fy))))",
+    "abs(sqrt(fx*fx+fy*fy)-fx-fy)",
+    "abs(sqrt(fx*fx+fy*fy)-abs(fx-fy))"
+   ],
+   "answer": "sqrt(fx*fx+fy*fy)",
+   "check": "risposta*risposta-fx*fx-fy*fy",
+   "prompt": "Due forze perpendicolari di \\({{fx}}\\) e \\({{fy}}\\) newton agiscono sullo stesso punto. Quanto vale il modulo della risultante?",
+   "explanation": "Le forze perpendicolari si compongono con il teorema di Pitagora: \\(\\sqrt{{{fx}}^2+{{fy}}^2}=\\sqrt{{{fx*fx+fy*fy}}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "fx+fy",
+     "why": "La somma dei moduli vale soltanto per forze concordi e allineate."
+    },
+    {
+     "value": "abs(fx-fy)",
+     "why": "La differenza vale per forze opposte lungo la stessa retta."
+    },
+    {
+     "value": "fx",
+     "why": "Entrambe le componenti contribuiscono al modulo."
+    },
+    {
+     "value": "fy",
+     "why": "Entrambe le componenti contribuiscono al modulo."
+    }
+   ]
+  },
+  {
+   "id": "pf06-inerzia",
+   "topic": "primo principio",
+   "concepts": [
+    "primo principio e inerzia",
+    "sistemi di riferimento inerziali"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "v0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(v0)",
+    "abs(t)",
+    "abs(v0-t)",
+    "abs(v0*t-v0-t)",
+    "abs(t-2)",
+    "abs(v0*t-v0*v0)"
+   ],
+   "answer": "v0*t",
+   "check": "risposta-v0*t",
+   "prompt": "Una sonda viaggia a \\({{v0}}\\) metri al secondo in una zona dove la risultante delle forze è nulla. Quanto spazio percorre in \\({{t}}\\) secondi?",
+   "explanation": "Con risultante nulla la velocità resta quella di partenza, quindi lo spazio vale \\({{v0}}\\cdot{{t}}={{risposta}}\\) metri.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "v0*t/2",
+     "why": "Lo spazio dimezzato vale per un moto che parte da fermo e accelera."
+    },
+    {
+     "value": "v0",
+     "why": "Quella è la velocità, in metri al secondo."
+    },
+    {
+     "value": "v0+t",
+     "why": "Velocità e tempo si moltiplicano, perché le unità devono dare metri."
+    },
+    {
+     "value": "v0*t*2",
+     "why": "La velocità resta costante e lo spazio cresce in proporzione al tempo."
+    }
+   ]
+  },
+  {
+   "id": "pf06-secondo-principio",
+   "topic": "seconda legge di Newton",
+   "concepts": [
+    "secondo principio della dinamica",
+    "massa inerziale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "a",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(a)",
+    "abs(mas-a)",
+    "abs(mas*a-mas-a)",
+    "abs(mas-2)",
+    "abs(a-2)"
+   ],
+   "answer": "mas*a",
+   "check": "risposta-mas*a",
+   "prompt": "Un carrello di \\({{mas}}\\) chilogrammi accelera a \\({{a}}\\) metri al secondo quadrato. Quanto vale la forza risultante su di esso?",
+   "explanation": "La seconda legge dà \\(F=ma={{mas}}\\cdot{{a}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "mas+a",
+     "why": "Massa e accelerazione si moltiplicano, perché il newton vale un chilogrammo per metro al secondo quadrato."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in chilogrammi."
+    },
+    {
+     "value": "a",
+     "why": "Quella è l’accelerazione, in metri al secondo quadrato."
+    },
+    {
+     "value": "mas*a*2",
+     "why": "La legge non raddoppia il prodotto."
+    }
+   ]
+  },
+  {
+   "id": "pf06-accelerazione-da-forza",
+   "topic": "accelerazione da forza e massa",
+   "concepts": [
+    "secondo principio della dinamica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      40,
+      48,
+      50,
+      54,
+      60,
+      72,
+      80,
+      90,
+      96,
+      100,
+      120,
+      144,
+      150,
+      180,
+      200
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(mas)",
+    "max(0,1-abs(f-round(f/mas)*mas))",
+    "abs(f/mas-1)",
+    "abs(f/mas-mas)",
+    "abs(f/mas-f)",
+    "abs(f-mas)",
+    "abs(f*mas-f/mas)"
+   ],
+   "answer": "f/mas",
+   "check": "risposta*mas-f",
+   "prompt": "Una forza risultante di \\({{f}}\\) newton agisce su un corpo di \\({{mas}}\\) chilogrammi. Quanto vale la sua accelerazione?",
+   "explanation": "La seconda legge si inverte: \\(a=F/m={{f}}/{{mas}}={{risposta}}\\) metri al secondo quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "f*mas",
+     "why": "Forza e massa si dividono, perché l’accelerazione cresce con la forza e cala con la massa."
+    },
+    {
+     "value": "f-mas",
+     "why": "Grandezze di unità diverse non si sottraggono."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in chilogrammi."
+    }
+   ]
+  },
+  {
+   "id": "pf06-massa-da-forza",
+   "topic": "massa da forza e accelerazione",
+   "concepts": [
+    "massa inerziale",
+    "secondo principio della dinamica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      40,
+      48,
+      54,
+      60,
+      72,
+      80,
+      90,
+      96,
+      108,
+      120,
+      144,
+      160,
+      180,
+      200,
+      240
+     ]
+    },
+    {
+     "name": "a",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(a)",
+    "max(0,1-abs(f-round(f/a)*a))",
+    "abs(f/a-1)",
+    "abs(f/a-a)",
+    "abs(f/a-f)",
+    "abs(f-a)",
+    "abs(f*a-f/a)"
+   ],
+   "answer": "f/a",
+   "check": "risposta*a-f",
+   "prompt": "Una forza risultante di \\({{f}}\\) newton imprime a un corpo un’accelerazione di \\({{a}}\\) metri al secondo quadrato. Quanto vale la massa del corpo?",
+   "explanation": "Dalla seconda legge \\(m=F/a={{f}}/{{a}}={{risposta}}\\) chilogrammi.",
+   "format": "\\({{valore}}\\ \\mathrm{kg}\\)",
+   "distractors": [
+    {
+     "value": "f*a",
+     "why": "La massa si ottiene dividendo, perché a parità di forza una massa maggiore accelera meno."
+    },
+    {
+     "value": "a/1",
+     "why": "Quella è l’accelerazione, in metri al secondo quadrato."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "f-a",
+     "why": "Grandezze di unità diverse non si sottraggono."
+    }
+   ]
+  },
+  {
+   "id": "pf06-componenti-indipendenti",
+   "topic": "componenti indipendenti",
+   "concepts": [
+    "forza come vettore e risultante",
+    "secondo principio della dinamica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "fx",
+     "values": [
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      24,
+      30,
+      32,
+      40,
+      45,
+      48,
+      60
+     ]
+    },
+    {
+     "name": "fy",
+     "values": [
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      24,
+      30,
+      32,
+      40,
+      45,
+      48,
+      60
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fx)",
+    "abs(fy)",
+    "abs(mas)",
+    "abs(fx-fy)",
+    "max(0,1-abs(fx*fx+fy*fy-round(sqrt(fx*fx+fy*fy))*round(sqrt(fx*fx+fy*fy))))",
+    "max(0,1-abs(round(sqrt(fx*fx+fy*fy))-round(sqrt(fx*fx+fy*fy)/mas)*mas))",
+    "abs(sqrt(fx*fx+fy*fy)/mas-1)",
+    "abs(sqrt(fx*fx+fy*fy)/mas-mas)",
+    "abs(sqrt(fx*fx+fy*fy)/mas-fx)",
+    "abs(sqrt(fx*fx+fy*fy)/mas-fy)"
+   ],
+   "answer": "sqrt(fx*fx+fy*fy)/mas",
+   "check": "risposta*risposta*mas*mas-fx*fx-fy*fy",
+   "prompt": "Su un corpo di \\({{mas}}\\) chilogrammi agiscono due forze perpendicolari di \\({{fx}}\\) e \\({{fy}}\\) newton. Quanto vale il modulo della sua accelerazione?",
+   "explanation": "Prima la risultante, \\(\\sqrt{{{fx}}^2+{{fy}}^2}={{sqrt(fx*fx+fy*fy)}}\\) newton, poi la seconda legge: \\({{sqrt(fx*fx+fy*fy)}}/{{mas}}={{risposta}}\\) metri al secondo quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "(fx+fy)/mas",
+     "why": "Le forze perpendicolari si compongono con il teorema di Pitagora."
+    },
+    {
+     "value": "fx/mas",
+     "why": "Entrambe le componenti contribuiscono alla risultante."
+    },
+    {
+     "value": "fy/mas",
+     "why": "Entrambe le componenti contribuiscono alla risultante."
+    },
+    {
+     "value": "sqrt(fx*fx+fy*fy)",
+     "why": "Quella è la forza risultante, ancora da dividere per la massa."
+    }
+   ]
+  },
+  {
+   "id": "pf06-peso",
+   "topic": "peso e campo gravitazionale",
+   "concepts": [
+    "peso e massa"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      18,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      16,
+      24,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(mas-g)",
+    "abs(mas*g-mas-g)",
+    "abs(g-2)",
+    "abs(mas-2)"
+   ],
+   "answer": "mas*g",
+   "check": "risposta-mas*g",
+   "prompt": "Un modulo di \\({{mas}}\\) chilogrammi sta su un pianeta dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto pesa?",
+   "explanation": "Il peso vale \\(P=mg={{mas}}\\cdot{{g}}={{risposta}}\\) newton, mentre la massa resta \\({{mas}}\\) chilogrammi ovunque.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "mas+g",
+     "why": "Massa e campo si moltiplicano, perché il peso è una forza."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, che non cambia da un pianeta all’altro."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo gravitazionale, in newton al chilogrammo."
+    },
+    {
+     "value": "mas*g*2",
+     "why": "Il peso vale il prodotto, senza alcun fattore due."
+    }
+   ]
+  },
+  {
+   "id": "pf06-massa-invariante",
+   "topic": "massa e peso",
+   "concepts": [
+    "peso e massa",
+    "massa inerziale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      80,
+      90,
+      100,
+      120,
+      144,
+      150,
+      180,
+      200,
+      240,
+      300
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(g)",
+    "max(0,1-abs(p-round(p/g)*g))",
+    "abs(p/g-1)",
+    "abs(p/g-g)",
+    "abs(p/g-p)",
+    "abs(p-g)",
+    "abs(p*g-p/g)"
+   ],
+   "answer": "p/g",
+   "check": "risposta*g-p",
+   "prompt": "Un contenitore pesa \\({{p}}\\) newton dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale la sua massa?",
+   "explanation": "La massa si ricava dal peso: \\(m=P/g={{p}}/{{g}}={{risposta}}\\) chilogrammi, e resta la stessa su ogni pianeta.",
+   "format": "\\({{valore}}\\ \\mathrm{kg}\\)",
+   "distractors": [
+    {
+     "value": "p*g",
+     "why": "Il peso già contiene il campo, che va diviso per tornare alla massa."
+    },
+    {
+     "value": "p",
+     "why": "Quello è il peso, in newton."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo gravitazionale, in newton al chilogrammo."
+    },
+    {
+     "value": "p-g",
+     "why": "Grandezze di unità diverse non si sottraggono."
+    }
+   ]
+  },
+  {
+   "id": "pf06-normale-orizzontale",
+   "topic": "reazione normale",
+   "concepts": [
+    "forza normale",
+    "diagramma di corpo libero"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "spinta",
+     "values": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(spinta)",
+    "abs(mas*g-spinta)",
+    "abs(mas*g+spinta-2*mas*g)",
+    "abs(spinta-mas)",
+    "abs(spinta-g)"
+   ],
+   "answer": "mas*g+spinta",
+   "check": "risposta-mas*g-spinta",
+   "prompt": "Una cassa di \\({{mas}}\\) chilogrammi sta ferma su un ripiano orizzontale, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo, e viene premuta verso il basso con \\({{spinta}}\\) newton. Quanto vale la reazione normale del ripiano?",
+   "explanation": "Il corpo resta fermo, quindi la reazione bilancia peso e spinta: \\({{mas}}\\cdot{{g}}+{{spinta}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "mas*g-spinta",
+     "why": "La spinta verso il basso si aggiunge al peso e la reazione cresce."
+    },
+    {
+     "value": "mas*g",
+     "why": "Senza la spinta la reazione varrebbe il solo peso."
+    },
+    {
+     "value": "spinta",
+     "why": "Anche il peso grava sul ripiano."
+    },
+    {
+     "value": "mas*g*2",
+     "why": "La reazione bilancia il peso e la spinta, che vale per conto suo."
+    }
+   ]
+  },
+  {
+   "id": "pf06-ascensore",
+   "topic": "peso apparente",
+   "concepts": [
+    "peso apparente",
+    "forza normale",
+    "sistemi di riferimento inerziali"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      40,
+      50,
+      60,
+      70,
+      75,
+      80,
+      90,
+      100
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "a",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(a)",
+    "abs(g-a)",
+    "abs(mas*a-mas*g)",
+    "abs(mas*(g+a)-2*mas*g)",
+    "abs(a-1)"
+   ],
+   "answer": "mas*(g+a)",
+   "check": "risposta-mas*g-mas*a",
+   "prompt": "Una persona di \\({{mas}}\\) chilogrammi sta in un ascensore che accelera verso l’alto a \\({{a}}\\) metri al secondo quadrato, con campo gravitazionale \\({{g}}\\) newton al chilogrammo. Quanto vale la forza con cui il pavimento la sostiene?",
+   "explanation": "La risultante deve puntare verso l’alto: \\(N-mg=ma\\), quindi \\(N={{mas}}({{g}}+{{a}})={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "mas*(g-a)",
+     "why": "Quel valore vale per un ascensore che accelera verso il basso."
+    },
+    {
+     "value": "mas*g",
+     "why": "Con accelerazione la reazione si discosta dal peso."
+    },
+    {
+     "value": "mas*a",
+     "why": "Il pavimento sostiene anche il peso, oltre a imprimere l’accelerazione."
+    },
+    {
+     "value": "mas*g*2",
+     "why": "La reazione cresce del prodotto fra massa e accelerazione."
+    }
+   ]
+  },
+  {
+   "id": "pf06-tensione-due-masse",
+   "topic": "tensione fra due corpi",
+   "concepts": [
+    "tensione di fili e funi",
+    "sistemi di corpi collegati"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "name": "m2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "name": "f",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      42,
+      48,
+      60,
+      72,
+      84,
+      90,
+      120
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m1)",
+    "abs(m2)",
+    "abs(f)",
+    "abs(m1-m2)",
+    "max(0,1-abs(f-round(f/(m1+m2))*(m1+m2)))",
+    "abs(f*m2/(m1+m2)-f)",
+    "abs(f*m2/(m1+m2)-m2)",
+    "abs(f*m2/(m1+m2)-f/(m1+m2))",
+    "abs(f*m2/(m1+m2)-f*m1/(m1+m2))"
+   ],
+   "answer": "f*m2/(m1+m2)",
+   "check": "risposta*(m1+m2)-f*m2",
+   "prompt": "Due carrelli collegati da un cavo, di \\({{m1}}\\) e \\({{m2}}\\) chilogrammi, scorrono senza attrito mentre una forza di \\({{f}}\\) newton tira il primo. Quanto vale la tensione del cavo?",
+   "explanation": "Il sistema accelera di \\(a=F/(m_1+m_2)={{f/(m1+m2)}}\\) metri al secondo quadrato, e il cavo tira il secondo carrello con \\({{m2}}\\cdot{{f/(m1+m2)}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "f",
+     "why": "La forza applicata muove entrambi i carrelli, e il cavo ne trasmette una parte."
+    },
+    {
+     "value": "f*m1/(m1+m2)",
+     "why": "La tensione accelera il carrello di dietro, quindi dipende dalla sua massa."
+    },
+    {
+     "value": "f/(m1+m2)",
+     "why": "Quella è l’accelerazione, in metri al secondo quadrato."
+    },
+    {
+     "value": "f/2",
+     "why": "La ripartizione dipende dalle due masse, che in generale differiscono."
+    }
+   ]
+  },
+  {
+   "id": "pf06-terzo-principio",
+   "topic": "terzo principio",
+   "concepts": [
+    "terzo principio e coppie di interazione",
+    "forza come interazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      8,
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40,
+      45,
+      50,
+      60,
+      72,
+      80,
+      90,
+      100
+     ]
+    },
+    {
+     "name": "ma",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "mb",
+     "values": [
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(ma)",
+    "abs(mb)",
+    "abs(ma-mb)",
+    "abs(mb-2*ma)",
+    "abs(f-ma)",
+    "abs(f-mb)"
+   ],
+   "answer": "f",
+   "check": "risposta-f",
+   "prompt": "Nello spazio un astronauta di \\({{ma}}\\) chilogrammi spinge una capsula di \\({{mb}}\\) chilogrammi con una forza di \\({{f}}\\) newton. Quanto vale la forza con cui la capsula spinge l’astronauta?",
+   "explanation": "Le due forze di un’interazione hanno lo stesso modulo e versi opposti, quindi la capsula risponde con \\({{f}}\\) newton, applicati però all’astronauta.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "f*ma/mb",
+     "why": "Il rapporto fra le masse riguarda le accelerazioni, che differiscono, e lascia uguali le forze."
+    },
+    {
+     "value": "f*mb/ma",
+     "why": "La massa maggiore riceve un’accelerazione minore, mentre le forze restano uguali."
+    },
+    {
+     "value": "f*2",
+     "why": "Le due forze dell’interazione hanno lo stesso modulo."
+    },
+    {
+     "value": "f/2",
+     "why": "Le due forze dell’interazione hanno lo stesso modulo."
+    }
+   ]
+  },
+  {
+   "id": "pf06-rinculo",
+   "topic": "accelerazioni reciproche",
+   "concepts": [
+    "terzo principio e coppie di interazione",
+    "secondo principio della dinamica"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120
+     ]
+    },
+    {
+     "name": "ma",
+     "values": [
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "name": "mb",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(ma)",
+    "abs(mb)",
+    "abs(ma-mb)",
+    "max(0,1-abs(f-round(f/ma)*ma))",
+    "max(0,1-abs(f-round(f/mb)*mb))",
+    "abs(f/ma-f/mb)",
+    "abs(f/ma-1)",
+    "abs(f/ma-ma)",
+    "abs(f/ma-mb)",
+    "abs(f/ma-f)"
+   ],
+   "answer": "f/ma",
+   "check": "risposta*ma-f",
+   "prompt": "Un astronauta di \\({{ma}}\\) chilogrammi spinge una capsula di \\({{mb}}\\) chilogrammi con \\({{f}}\\) newton. Quanto vale l’accelerazione dell’astronauta?",
+   "explanation": "La capsula risponde con la stessa forza, quindi l’astronauta accelera di \\({{f}}/{{ma}}={{risposta}}\\) metri al secondo quadrato, molto più della capsula.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "f/mb",
+     "why": "Quella è l’accelerazione della capsula, che ha massa diversa."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "f/ma+f/mb",
+     "why": "Le due accelerazioni riguardano corpi diversi e restano separate."
+    },
+    {
+     "value": "f*ma",
+     "why": "Forza e massa si dividono per ottenere l’accelerazione."
+    }
+   ]
+  },
+  {
+   "id": "pf06-hooke-forza",
+   "topic": "legge di Hooke",
+   "concepts": [
+    "forza elastica e legge di Hooke"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      400,
+      500
+     ]
+    },
+    {
+     "name": "x",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(x)",
+    "abs(k-x)",
+    "max(0,1-abs(k*x-round(k*x/100)*100))",
+    "abs(k+x-k*x/100)",
+    "abs(k+x-k*x/50)",
+    "abs(k+x-k*x/10)",
+    "abs(k+x-k*x)"
+   ],
+   "answer": "k*x/100",
+   "check": "risposta*100-k*x",
+   "prompt": "Una molla di costante elastica \\({{k}}\\) newton al metro viene allungata di \\({{x}}\\) centimetri. Quanto vale la forza elastica di richiamo?",
+   "explanation": "L’allungamento vale \\({{x}}/100={{x/100|2}}\\) metri, quindi la forza di richiamo vale \\({{k}}\\cdot{{x/100|2}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "k*x",
+     "why": "L’allungamento va portato in metri prima di moltiplicarlo per la costante."
+    },
+    {
+     "value": "k*x/10",
+     "why": "Un centimetro vale un centesimo di metro, quindi la divisione è per cento."
+    },
+    {
+     "value": "k*x/50",
+     "why": "Un centimetro vale un centesimo di metro, quindi la divisione è per cento."
+    },
+    {
+     "value": "k+x",
+     "why": "La legge di Hooke moltiplica la costante per l’allungamento."
+    }
+   ]
+  },
+  {
+   "id": "pf06-hooke-costante",
+   "topic": "costante elastica",
+   "concepts": [
+    "forza elastica e legge di Hooke"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40,
+      45,
+      50,
+      60
+     ]
+    },
+    {
+     "name": "x",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(x)",
+    "abs(f-x)",
+    "max(0,1-abs(f*100-round(f*100/x)*x))",
+    "abs(f*100/x-f)",
+    "abs(f*100/x-x)",
+    "abs(f*100/x-f*x)",
+    "abs(f*100/x-f/x)"
+   ],
+   "answer": "f*100/x",
+   "check": "risposta*x-f*100",
+   "prompt": "Una forza di \\({{f}}\\) newton allunga una molla di \\({{x}}\\) centimetri. Quanto vale la costante elastica della molla?",
+   "explanation": "La costante vale \\(k=F/x={{f}}/{{x/100|2}}={{risposta}}\\) newton al metro, con l’allungamento espresso in metri.",
+   "format": "\\({{valore}}\\ \\mathrm{N/m}\\)",
+   "distractors": [
+    {
+     "value": "f/x",
+     "why": "L’allungamento va portato in metri, quindi il rapporto va moltiplicato per cento."
+    },
+    {
+     "value": "f*x",
+     "why": "La costante si ottiene dividendo la forza per l’allungamento."
+    },
+    {
+     "value": "f*10/x",
+     "why": "Un centimetro vale un centesimo di metro."
+    },
+    {
+     "value": "f*1000/x",
+     "why": "Un centimetro vale un centesimo di metro."
+    }
+   ]
+  },
+  {
+   "id": "pf06-attrito-radente",
+   "topic": "attrito radente",
+   "concepts": [
+    "attrito statico e dinamico",
+    "forza normale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "mu100",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(mu100)",
+    "abs(mu100-100)",
+    "max(0,1-abs(mas*g*mu100-round(mas*g*mu100/100)*100))",
+    "abs(mas*g*mu100/100-mas*g)",
+    "abs(mas*g*mu100/100-mas)",
+    "abs(mas*g*mu100/100-g)",
+    "abs(mas*g*mu100/100-mu100)"
+   ],
+   "answer": "mas*g*mu100/100",
+   "check": "risposta*100-mas*g*mu100",
+   "prompt": "Una cassa di \\({{mas}}\\) chilogrammi striscia su un piano orizzontale con coefficiente di attrito dinamico \\({{mu100/100|2}}\\), dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale la forza di attrito?",
+   "explanation": "La reazione normale vale \\({{mas}}\\cdot{{g}}={{mas*g}}\\) newton, quindi l’attrito vale \\({{mu100/100|2}}\\cdot{{mas*g}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "mas*g",
+     "why": "Quella è la reazione normale, ancora da moltiplicare per il coefficiente."
+    },
+    {
+     "value": "mas*mu100/100",
+     "why": "La forza di attrito nasce dalla reazione normale, che contiene il campo gravitazionale."
+    },
+    {
+     "value": "g*mu100/100",
+     "why": "La forza di attrito nasce dalla reazione normale, che contiene la massa."
+    },
+    {
+     "value": "mas*g*100/mu100",
+     "why": "Il coefficiente moltiplica la reazione normale."
+    }
+   ]
+  },
+  {
+   "id": "pf06-corpo-libero",
+   "topic": "diagramma di corpo libero",
+   "concepts": [
+    "diagramma di corpo libero",
+    "strategia per risolvere un problema di dinamica"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      15,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "tiro",
+     "values": [
+      12,
+      15,
+      18,
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      50,
+      60,
+      72,
+      80,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(tiro)",
+    "abs(tiro-mas*g)",
+    "max(0,1-abs(tiro-mas*g-round((tiro-mas*g)/mas)*mas))",
+    "abs((tiro-mas*g)/mas-g)",
+    "abs((tiro-mas*g)/mas-tiro)",
+    "abs((tiro-mas*g)/mas-mas)",
+    "abs((tiro-mas*g)/mas-tiro/mas)"
+   ],
+   "answer": "(tiro-mas*g)/mas",
+   "check": "risposta*mas-tiro+mas*g",
+   "prompt": "Un cavo tira verso l’alto una cassa di \\({{mas}}\\) chilogrammi con \\({{tiro}}\\) newton, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale l’accelerazione della cassa?",
+   "explanation": "Sul diagramma restano due forze opposte: la risultante vale \\({{tiro}}-{{mas}}\\cdot{{g}}={{tiro-mas*g}}\\) newton e l’accelerazione \\({{tiro-mas*g}}/{{mas}}={{risposta}}\\) metri al secondo quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "tiro/mas",
+     "why": "Il peso agisce comunque e va sottratto alla tensione."
+    },
+    {
+     "value": "(tiro+mas*g)/mas",
+     "why": "Tensione e peso hanno versi opposti."
+    },
+    {
+     "value": "tiro-mas*g",
+     "why": "Quella è la risultante, in newton, ancora da dividere per la massa."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo gravitazionale, in newton al chilogrammo."
+    }
+   ]
+  },
+  {
+   "id": "pf06-quantita-di-moto",
+   "topic": "quantità di moto",
+   "concepts": [
+    "secondo principio della dinamica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(vel)",
+    "abs(mas-vel)",
+    "abs(mas*vel-mas-vel)",
+    "abs(vel-2)",
+    "abs(mas-2)"
+   ],
+   "answer": "mas*vel",
+   "check": "risposta-mas*vel",
+   "prompt": "Una sonda di \\({{mas}}\\) chilogrammi viaggia a \\({{vel}}\\) metri al secondo. Quanto vale la sua quantità di moto?",
+   "explanation": "La quantità di moto vale \\(p=mv={{mas}}\\cdot{{vel}}={{risposta}}\\) chilogrammi per metro al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{kg\\,m/s}\\)",
+   "distractors": [
+    {
+     "value": "mas+vel",
+     "why": "Massa e velocità si moltiplicano, perché l’unità è il chilogrammo per metro al secondo."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in chilogrammi."
+    },
+    {
+     "value": "vel",
+     "why": "Quella è la velocità, in metri al secondo."
+    },
+    {
+     "value": "mas*vel/2",
+     "why": "Il fattore un mezzo compare nell’energia cinetica, calcolata sul quadrato della velocità."
+    }
+   ]
+  },
+  {
+   "id": "pf06-forza-da-quantita-di-moto",
+   "topic": "forza e variazione della quantità di moto",
+   "concepts": [
+    "secondo principio della dinamica",
+    "strategia per risolvere un problema di dinamica"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      20
+     ]
+    },
+    {
+     "name": "vi",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "vf",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(vi)",
+    "abs(vf)",
+    "abs(t)",
+    "abs(vf-vi)",
+    "max(0,1-abs(mas*(vf-vi)-round(mas*(vf-vi)/t)*t))",
+    "abs(mas*(vf-vi)/t-mas)",
+    "abs(mas*(vf-vi)/t-t)",
+    "abs(mas*(vf-vi)/t-(vf-vi))",
+    "abs(mas*(vf-vi)/t-mas*(vf-vi))",
+    "abs(mas*(vf-vi)/t-(vf-vi)/t)"
+   ],
+   "answer": "mas*(vf-vi)/t",
+   "check": "risposta*t-mas*(vf-vi)",
+   "prompt": "Un carrello di \\({{mas}}\\) chilogrammi passa da \\({{vi}}\\) a \\({{vf}}\\) metri al secondo in \\({{t}}\\) secondi. Quanto vale la forza risultante media su di esso?",
+   "explanation": "La quantità di moto varia di \\({{mas}}({{vf}}-{{vi}})={{mas*(vf-vi)}}\\) chilogrammi per metro al secondo, e la forza media vale quella variazione divisa per \\({{t}}\\) secondi: \\({{risposta}}\\) newton.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "mas*(vf-vi)",
+     "why": "Quella è la variazione della quantità di moto, ancora da dividere per il tempo."
+    },
+    {
+     "value": "(vf-vi)/t",
+     "why": "Quella è l’accelerazione, in metri al secondo quadrato."
+    },
+    {
+     "value": "mas*(vf+vi)/t",
+     "why": "La variazione è la differenza fra la velocità finale e quella iniziale."
+    },
+    {
+     "value": "mas*vf/t",
+     "why": "Anche la velocità iniziale conta, perché la forza dipende dalla variazione."
+    }
+   ]
+  },
+  {
+   "id": "pf06-velocita-limite",
+   "topic": "resistenza del mezzo",
+   "concepts": [
+    "resistenza del mezzo",
+    "secondo principio della dinamica"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(b)",
+    "abs(mas*g-b)",
+    "max(0,1-abs(mas*g-round(mas*g/b)*b))",
+    "abs(mas*g/b-mas)",
+    "abs(mas*g/b-g)",
+    "abs(mas*g/b-b)",
+    "abs(mas*g/b-mas*g)",
+    "abs(mas*g/b-1)"
+   ],
+   "answer": "mas*g/b",
+   "check": "risposta*b-mas*g",
+   "prompt": "Una sonda di \\({{mas}}\\) chilogrammi cade in un’atmosfera che le oppone una resistenza proporzionale alla velocità, con coefficiente \\({{b}}\\) newton per metro al secondo, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale la velocità limite?",
+   "explanation": "La velocità limite arriva quando la resistenza eguaglia il peso: \\(bv=mg\\), quindi \\(v={{mas}}\\cdot{{g}}/{{b}}={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "b/mas",
+     "why": "Il rapporto va scritto con il peso al numeratore, perché una resistenza maggiore abbassa la velocità limite."
+    },
+    {
+     "value": "mas*g",
+     "why": "Quello è il peso, in newton."
+    },
+    {
+     "value": "mas*g*b",
+     "why": "La resistenza cresce con la velocità, quindi il coefficiente va al denominatore."
+    },
+    {
+     "value": "g*b",
+     "why": "Anche la massa conta, perché il peso dipende da essa."
+    }
+   ]
+  },
+  {
+   "id": "pf06-piano-inclinato",
+   "topic": "piano inclinato con attrito",
+   "concepts": [
+    "piano inclinato con attrito",
+    "attrito statico e dinamico",
+    "diagramma di corpo libero"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "alt",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      12
+     ]
+    },
+    {
+     "name": "bas",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      12
+     ]
+    },
+    {
+     "name": "ipo",
+     "values": [
+      5,
+      10,
+      13
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      5,
+      10,
+      13,
+      20,
+      25,
+      26,
+      30,
+      39,
+      40,
+      50,
+      52,
+      65
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      10
+     ]
+    },
+    {
+     "name": "mu100",
+     "values": [
+      20,
+      25,
+      50,
+      75
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(alt-bas)",
+    "max(0,1-abs(alt*alt+bas*bas-ipo*ipo))",
+    "max(0,100*alt-mu100*bas)",
+    "max(0,1-abs(mas*g*(100*alt-mu100*bas)-round(mas*g*(100*alt-mu100*bas)/(100*ipo))*100*ipo))",
+    "abs(mas*g*(100*alt-mu100*bas)/(100*ipo)-mas*g*alt/ipo)",
+    "abs(mas*g*(100*alt-mu100*bas)/(100*ipo)-mas*g)",
+    "abs(mas*g*(100*alt-mu100*bas)/(100*ipo)-mas*g*mu100*bas/(100*ipo))"
+   ],
+   "answer": "mas*g*(100*alt-mu100*bas)/(100*ipo)",
+   "check": "risposta*100*ipo-mas*g*(100*alt-mu100*bas)",
+   "prompt": "Una cassa di \\({{mas}}\\) chilogrammi scende lungo un piano inclinato alto \\({{alt}}\\) metri, di base \\({{bas}}\\) metri e lungo \\({{ipo}}\\) metri, con coefficiente di attrito dinamico \\({{mu100/100|2}}\\) e campo gravitazionale \\({{g}}\\) newton al chilogrammo. Quanto vale la forza risultante lungo il piano?",
+   "explanation": "Lungo il piano il peso dà \\({{mas}}\\cdot{{g}}\\cdot{{alt}}/{{ipo}}={{mas*g*alt/ipo}}\\) newton e l’attrito ne toglie \\({{mu100/100|2}}\\cdot{{mas}}\\cdot{{g}}\\cdot{{bas}}/{{ipo}}={{mas*g*mu100*bas/(100*ipo)}}\\), quindi restano \\({{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "mas*g*alt/ipo",
+     "why": "Quella è la sola componente del peso, senza l’attrito che la contrasta."
+    },
+    {
+     "value": "mas*g*mu100*bas/(100*ipo)",
+     "why": "Quella è la sola forza di attrito."
+    },
+    {
+     "value": "mas*g",
+     "why": "Quello è il peso intero, mentre lungo il piano agisce la sua componente."
+    },
+    {
+     "value": "mas*g*(100*alt+mu100*bas)/(100*ipo)",
+     "why": "L’attrito si oppone al moto e va sottratto."
+    }
+   ]
+  },
+  {
+   "id": "pf06-limiti-newtoniano",
+   "topic": "limiti del modello newtoniano",
+   "concepts": [
+    "limiti del modello newtoniano"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "vel",
+     "from": 3000,
+     "to": 150000,
+     "step": 3000
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(vel-3000)",
+    "abs(vel/3000-10)",
+    "abs(vel/3000-100+vel/3000)",
+    "abs(vel/3000-vel/300)"
+   ],
+   "answer": "vel/3000",
+   "check": "risposta*3000-vel",
+   "prompt": "Una sonda viaggia a \\({{vel}}\\) chilometri al secondo, mentre la luce nel vuoto viaggia a \\(300\\,000\\) chilometri al secondo. A quale percentuale della velocità della luce si muove la sonda?",
+   "explanation": "Il rapporto vale \\({{vel}}/300\\,000\\), cioè \\({{risposta}}\\) per cento: oltre il dieci per cento circa la meccanica newtoniana si discosta dalle misure e serve la relatività ristretta.",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "vel/300",
+     "why": "La percentuale si ottiene dividendo per trecentomila e moltiplicando per cento."
+    },
+    {
+     "value": "100-vel/3000",
+     "why": "La domanda chiede la frazione raggiunta, calcolata dal rapporto diretto."
+    },
+    {
+     "value": "vel/3000*2",
+     "why": "Il rapporto va preso una volta sola."
+    },
+    {
+     "value": "vel/3000+10",
+     "why": "Il rapporto si legge direttamente, senza aggiunte."
+    }
+   ]
+  }
+ ]
+}

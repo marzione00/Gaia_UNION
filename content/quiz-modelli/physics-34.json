@@ -1,0 +1,962 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-34",
+ "planet": 58,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Induzione, circuiti oscillanti e radio · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf34-faraday",
+   "topic": "legge di Faraday",
+   "concepts": [
+    "legge di Faraday"
+   ],
+   "difficulty": "base",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dflusso",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240,
+      360
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dflusso)",
+    "abs(t)",
+    "abs(dflusso-t)",
+    "max(0,1-abs(dflusso-round(dflusso/t)*t))",
+    "abs(dflusso/t-dflusso)",
+    "abs(dflusso/t-t)",
+    "abs(dflusso/t-dflusso*t)",
+    "abs(dflusso/t-1)"
+   ],
+   "answer": "dflusso/t",
+   "check": "risposta*t-dflusso",
+   "prompt": "Il flusso attraverso una spira cambia di \\({{dflusso}}\\) milliweber in \\({{t}}\\) millisecondi. Quanto vale la forza elettromotrice indotta, in volt?",
+   "explanation": "La legge di Faraday dà \\(\\varepsilon=\\Delta\\Phi/\\Delta t={{dflusso}}/{{t}}={{risposta}}\\) volt.",
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "dflusso*t",
+     "why": "Variazione di flusso e tempo si dividono."
+    },
+    {
+     "value": "dflusso",
+     "why": "Quella è la variazione di flusso, in milliweber."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo, in millisecondi."
+    },
+    {
+     "value": "dflusso/t*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf34-lenz",
+   "topic": "legge di Lenz",
+   "concepts": [
+    "legge di Lenz",
+    "legge di Faraday"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "dflusso",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dflusso)",
+    "abs(t)",
+    "abs(dflusso-t)",
+    "max(0,1-abs(dflusso-round(dflusso/t)*t))",
+    "abs(dflusso/t-dflusso)",
+    "abs(dflusso/t-t)",
+    "abs(dflusso/t-1)"
+   ],
+   "answer": "0-dflusso/t",
+   "check": "risposta*t+dflusso",
+   "prompt": "Il flusso attraverso una spira cresce di \\({{dflusso}}\\) milliweber in \\({{t}}\\) millisecondi. Quanto vale la forza elettromotrice indotta, con il segno della legge di Lenz?",
+   "explanation": "La legge di Lenz porta il segno meno: \\(-{{dflusso}}/{{t}}={{risposta}}\\) volt, perché la corrente indotta si oppone alla variazione che la genera.",
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "dflusso/t",
+     "why": "La corrente indotta si oppone alla variazione, quindi il segno è negativo."
+    },
+    {
+     "value": "0-dflusso*t",
+     "why": "Variazione di flusso e tempo si dividono."
+    },
+    {
+     "value": "0-dflusso",
+     "why": "Quella è la variazione di flusso, in milliweber."
+    },
+    {
+     "value": "0-t",
+     "why": "Quello è il tempo, in millisecondi."
+    }
+   ]
+  },
+  {
+   "id": "pf34-campi-indotti",
+   "topic": "campi elettrici indotti",
+   "concepts": [
+    "campi elettrici indotti"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "fem",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "perimetro",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fem)",
+    "abs(perimetro)",
+    "max(0,1-abs(fem-round(fem/perimetro)*perimetro))",
+    "abs(fem/perimetro-fem)",
+    "abs(fem/perimetro-perimetro)",
+    "abs(fem/perimetro-fem*perimetro)",
+    "abs(fem/perimetro-1)"
+   ],
+   "answer": "fem/perimetro",
+   "check": "risposta*perimetro-fem",
+   "prompt": "Un campo magnetico variabile induce \\({{fem}}\\) volt lungo un anello di perimetro \\({{perimetro}}\\) metri. Quanto vale il campo elettrico indotto lungo l’anello?",
+   "explanation": "Il campo indotto vale la forza elettromotrice divisa per il percorso: \\({{fem}}/{{perimetro}}={{risposta}}\\) volt al metro, e le sue linee si chiudono su sé stesse.",
+   "format": "\\({{valore}}\\ \\mathrm{V/m}\\)",
+   "distractors": [
+    {
+     "value": "fem*perimetro",
+     "why": "Forza elettromotrice e percorso si dividono."
+    },
+    {
+     "value": "fem",
+     "why": "Quella è la forza elettromotrice, in volt."
+    },
+    {
+     "value": "perimetro",
+     "why": "Quello è il perimetro, in metri."
+    },
+    {
+     "value": "fem/perimetro*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf34-fem-moto",
+   "topic": "forza elettromotrice di moto",
+   "concepts": [
+    "forza elettromotrice di moto"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "lung",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(campo)",
+    "abs(lung)",
+    "abs(vel)",
+    "abs(campo*lung*vel-campo*lung)",
+    "abs(campo*lung*vel-lung*vel)",
+    "abs(vel-1)",
+    "abs(lung-1)"
+   ],
+   "answer": "campo*lung*vel",
+   "check": "risposta-campo*lung*vel",
+   "prompt": "Una sbarra lunga \\({{lung}}\\) decimetri scorre a \\({{vel}}\\) metri al secondo dentro un campo di \\({{campo}}\\) millitesla perpendicolare. Quanto vale la forza elettromotrice di moto, nelle unità scelte?",
+   "explanation": "La forza elettromotrice vale \\(Blv={{campo}}\\cdot{{lung}}\\cdot{{vel}}={{risposta}}\\) nelle unità scelte.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "campo*lung",
+     "why": "Anche la velocità entra nel conto."
+    },
+    {
+     "value": "lung*vel",
+     "why": "Anche il campo magnetico entra nel conto."
+    },
+    {
+     "value": "campo*vel",
+     "why": "Anche la lunghezza della sbarra entra nel conto."
+    },
+    {
+     "value": "campo*lung*vel/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf34-induttanza",
+   "topic": "induttanza e circuiti RL",
+   "concepts": [
+    "induttanza e circuiti RL"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "ind",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "res",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ind)",
+    "abs(res)",
+    "abs(ind-res)",
+    "max(0,1-abs(ind-round(ind/res)*res))",
+    "abs(ind/res-ind*res)",
+    "abs(ind/res-ind)",
+    "abs(ind/res-res)",
+    "abs(ind/res-1)"
+   ],
+   "answer": "ind/res",
+   "check": "risposta*res-ind",
+   "prompt": "Un circuito RL ha induttanza \\({{ind}}\\) millihenry e resistenza \\({{res}}\\) ohm. Quanto vale la costante di tempo, in millisecondi?",
+   "explanation": "La costante di tempo vale \\(\\tau=L/R={{ind}}/{{res}}={{risposta}}\\) millisecondi: dopo una costante la corrente ha quasi due terzi del valore finale.",
+   "format": "\\({{valore}}\\ \\mathrm{ms}\\)",
+   "distractors": [
+    {
+     "value": "ind*res",
+     "why": "Induttanza e resistenza si dividono."
+    },
+    {
+     "value": "ind",
+     "why": "Quella è l’induttanza, in millihenry."
+    },
+    {
+     "value": "res",
+     "why": "Quella è la resistenza, in ohm."
+    },
+    {
+     "value": "ind/res*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf34-energia-magnetica",
+   "topic": "energia del campo magnetico",
+   "concepts": [
+    "energia del campo magnetico"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "ind",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "corr",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ind)",
+    "abs(corr)",
+    "abs(corr-1)",
+    "max(0,1-abs(ind*corr*corr-round(ind*corr*corr/2)*2))",
+    "abs(ind*corr*corr/2-ind*corr)",
+    "abs(ind*corr*corr/2-ind*corr*corr)",
+    "abs(ind*corr*corr/2-ind)"
+   ],
+   "answer": "ind*corr*corr/2",
+   "check": "risposta*2-ind*corr*corr",
+   "prompt": "Un’induttanza da \\({{ind}}\\) millihenry porta \\({{corr}}\\) ampere. Quanta energia immagazzina il campo magnetico, in millijoule?",
+   "explanation": "L’energia vale \\(LI^2/2={{ind}}\\cdot{{corr}}^2/2={{risposta}}\\) millijoule.",
+   "format": "\\({{valore}}\\ \\mathrm{mJ}\\)",
+   "distractors": [
+    {
+     "value": "ind*corr*corr",
+     "why": "Il fattore un mezzo accompagna l’energia dell’induttanza."
+    },
+    {
+     "value": "ind*corr",
+     "why": "Quello è il flusso concatenato, in milliweber."
+    },
+    {
+     "value": "ind*corr/2",
+     "why": "La corrente entra al quadrato."
+    },
+    {
+     "value": "corr*corr/2",
+     "why": "Anche l’induttanza entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf34-mutua",
+   "topic": "mutua induttanza e trasformatori",
+   "concepts": [
+    "mutua induttanza e trasformatori"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "v1",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      220,
+      240
+     ]
+    },
+    {
+     "name": "n1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "n2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(v1)",
+    "abs(n1)",
+    "abs(n2)",
+    "abs(n1-n2)",
+    "max(0,1-abs(v1*n2-round(v1*n2/n1)*n1))",
+    "abs(v1*n2/n1-v1)",
+    "abs(v1*n2/n1-v1*n1/n2)",
+    "abs(v1*n2/n1-n2)"
+   ],
+   "answer": "v1*n2/n1",
+   "check": "risposta*n1-v1*n2",
+   "prompt": "Un trasformatore ideale ha \\({{n1}}\\) spire al primario e \\({{n2}}\\) al secondario, con \\({{v1}}\\) volt in entrata. Quanta tensione esce?",
+   "explanation": "Le tensioni stanno come le spire: \\({{v1}}\\cdot{{n2}}/{{n1}}={{risposta}}\\) volt, e la mutua induttanza trasferisce la potenza fra i due avvolgimenti.",
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "v1*n1/n2",
+     "why": "Il rapporto fra le spire va preso con il secondario al numeratore."
+    },
+    {
+     "value": "v1",
+     "why": "Il rapporto fra le spire cambia la tensione."
+    },
+    {
+     "value": "v1*n2",
+     "why": "Le spire del primario stanno al denominatore."
+    },
+    {
+     "value": "n2",
+     "why": "Quelle sono le spire del secondario."
+    }
+   ]
+  },
+  {
+   "id": "pf34-lc",
+   "topic": "oscillazioni LC",
+   "concepts": [
+    "oscillazioni LC"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "ind",
+     "values": [
+      2,
+      8,
+      18,
+      32,
+      50,
+      72,
+      98,
+      128,
+      162,
+      200,
+      242,
+      288,
+      450,
+      512
+     ]
+    },
+    {
+     "name": "cap",
+     "values": [
+      1,
+      2,
+      4,
+      8,
+      9,
+      16,
+      18,
+      25,
+      32,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ind)",
+    "abs(cap)",
+    "abs(ind-cap)",
+    "max(0,1-abs(ind-round(sqrt(ind/cap))*round(sqrt(ind/cap))*cap))",
+    "abs(sqrt(ind/cap)-1)",
+    "abs(sqrt(ind/cap)-ind)",
+    "abs(sqrt(ind/cap)-cap)",
+    "abs(sqrt(ind/cap)-ind/cap)"
+   ],
+   "answer": "sqrt(ind/cap)",
+   "check": "risposta*risposta*cap-ind",
+   "prompt": "Un circuito LC ha induttanza \\({{ind}}\\) unità e capacità \\({{cap}}\\) unità. Quanto vale la radice del loro rapporto, che dà l’impedenza caratteristica?",
+   "explanation": "L’impedenza caratteristica vale \\(\\sqrt{L/C}=\\sqrt{{{ind}}/{{cap}}}={{risposta}}\\) nelle unità scelte, mentre la pulsazione di oscillazione vale l’inverso della radice del prodotto.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ind/cap",
+     "why": "Il rapporto va estratto sotto radice."
+    },
+    {
+     "value": "ind*cap",
+     "why": "Il prodotto entra nella pulsazione, mentre qui serve il rapporto."
+    },
+    {
+     "value": "ind",
+     "why": "Quella è l’induttanza."
+    },
+    {
+     "value": "cap",
+     "why": "Quella è la capacità."
+    }
+   ]
+  },
+  {
+   "id": "pf34-qualita",
+   "topic": "risonanza e fattore di qualità",
+   "concepts": [
+    "risonanza e fattore di qualità"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "f0",
+     "values": [
+      120,
+      180,
+      240,
+      300,
+      360,
+      480,
+      600,
+      720,
+      900,
+      1200,
+      1800,
+      2400
+     ]
+    },
+    {
+     "name": "larghezza",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f0)",
+    "abs(larghezza)",
+    "max(0,f0-larghezza)",
+    "max(0,1-abs(f0-round(f0/larghezza)*larghezza))",
+    "abs(f0/larghezza-f0)",
+    "abs(f0/larghezza-larghezza)",
+    "abs(f0/larghezza-f0*larghezza)"
+   ],
+   "answer": "f0/larghezza",
+   "check": "risposta*larghezza-f0",
+   "prompt": "Un circuito risuona a \\({{f0}}\\) kilohertz con larghezza di banda \\({{larghezza}}\\) kilohertz. Quanto vale il fattore di qualità?",
+   "explanation": "Il fattore di qualità vale \\(Q=f_0/\\Delta f={{f0}}/{{larghezza}}={{risposta}}\\): più è alto, più la risonanza è stretta.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "f0*larghezza",
+     "why": "Frequenza e larghezza di banda si dividono."
+    },
+    {
+     "value": "f0",
+     "why": "Quella è la frequenza di risonanza, in kilohertz."
+    },
+    {
+     "value": "larghezza",
+     "why": "Quella è la larghezza di banda, in kilohertz."
+    },
+    {
+     "value": "f0/larghezza*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf34-impedenza",
+   "topic": "corrente alternata e impedenza",
+   "concepts": [
+    "corrente alternata e impedenza"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "res",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      28,
+      30,
+      35,
+      40
+     ]
+    },
+    {
+     "name": "reat",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      28,
+      30,
+      35,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "abs(res)",
+    "abs(reat)",
+    "abs(res-reat)",
+    "max(0,1-abs(res*res+reat*reat-round(sqrt(res*res+reat*reat))*round(sqrt(res*res+reat*reat))))",
+    "abs(sqrt(res*res+reat*reat)-res-reat)",
+    "abs(sqrt(res*res+reat*reat)-abs(res-reat))"
+   ],
+   "answer": "sqrt(res*res+reat*reat)",
+   "check": "risposta*risposta-res*res-reat*reat",
+   "prompt": "Un circuito in alternata ha resistenza \\({{res}}\\) ohm e reattanza netta \\({{reat}}\\) ohm. Quanto vale l’impedenza?",
+   "explanation": "Resistenza e reattanza si compongono con il teorema di Pitagora: \\(\\sqrt{{{res}}^2+{{reat}}^2}={{risposta}}\\) ohm.",
+   "format": "\\({{valore}}\\ \\mathrm{\\Omega}\\)",
+   "distractors": [
+    {
+     "value": "res+reat",
+     "why": "Resistenza e reattanza stanno in quadratura, quindi si compongono con Pitagora."
+    },
+    {
+     "value": "abs(res-reat)",
+     "why": "La differenza riguarda le due reattanze fra loro."
+    },
+    {
+     "value": "res",
+     "why": "Anche la reattanza contribuisce all’impedenza."
+    },
+    {
+     "value": "reat",
+     "why": "Anche la resistenza contribuisce all’impedenza."
+    }
+   ]
+  },
+  {
+   "id": "pf34-radio",
+   "topic": "ricevitori radio",
+   "concepts": [
+    "ricevitori radio"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "freq",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      50,
+      60,
+      75,
+      100,
+      150
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      300
+     ]
+    },
+    {
+     "name": "canale",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(freq)",
+    "abs(c)",
+    "abs(canale)",
+    "abs(c/freq-canale)",
+    "max(0,1-abs(c-round(c/freq)*freq))",
+    "abs(c/freq-c)",
+    "abs(c/freq-freq)",
+    "abs(c/freq-c*freq)",
+    "abs(c/freq-1)"
+   ],
+   "answer": "c/freq",
+   "check": "risposta*freq-c",
+   "prompt": "Un ricevitore si sintonizza sul canale \\({{canale}}\\), a \\({{freq}}\\) megahertz. Quanto vale la lunghezza d’onda ricevuta, in metri, con la luce a \\({{c}}\\) milioni di metri al secondo?",
+   "explanation": "La lunghezza d’onda vale \\({{c}}/{{freq}}={{risposta}}\\) metri, e l’antenna si dimensiona su una sua frazione.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "c*freq",
+     "why": "Velocità e frequenza si dividono."
+    },
+    {
+     "value": "freq",
+     "why": "Quella è la frequenza, in megahertz."
+    },
+    {
+     "value": "canale",
+     "why": "Quello è il numero del canale."
+    },
+    {
+     "value": "c/freq*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf34-sondaggi",
+   "topic": "sondaggi a induzione",
+   "concepts": [
+    "sondaggi a induzione"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "segnale",
+     "values": [
+      96,
+      120,
+      128,
+      160,
+      192,
+      240,
+      256,
+      320,
+      384,
+      480,
+      512,
+      576,
+      640,
+      768,
+      960,
+      1024,
+      1152,
+      1280,
+      1536,
+      1920,
+      2560,
+      3840
+     ]
+    },
+    {
+     "name": "dim",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(segnale)",
+    "abs(dim)",
+    "max(0,1-abs(segnale-round(segnale/pow(2,dim))*pow(2,dim)))",
+    "abs(segnale/pow(2,dim)-segnale)",
+    "abs(segnale/pow(2,dim)-segnale/dim)",
+    "abs(segnale/pow(2,dim)-dim)"
+   ],
+   "answer": "segnale/pow(2,dim)",
+   "check": "risposta*pow(2,dim)-segnale",
+   "prompt": "Un sondaggio a induzione legge \\({{segnale}}\\) unità in superficie, e ogni profondità di dimezzamento riduce il segnale a metà. Quanto resta dopo \\({{dim}}\\) profondità di dimezzamento?",
+   "explanation": "Il segnale cala in modo esponenziale con la profondità: \\({{segnale}}/2^{{dim}}={{risposta}}\\) unità, e la profondità di pelle dipende dalla conducibilità del terreno.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "segnale/dim",
+     "why": "Il calo è esponenziale, quindi ogni profondità dimezza il valore precedente."
+    },
+    {
+     "value": "segnale",
+     "why": "Il segnale cala scendendo in profondità."
+    },
+    {
+     "value": "segnale*pow(2,dim)",
+     "why": "Il segnale cala scendendo in profondità."
+    },
+    {
+     "value": "dim",
+     "why": "Quello è il numero delle profondità di dimezzamento."
+    }
+   ]
+  }
+ ]
+}

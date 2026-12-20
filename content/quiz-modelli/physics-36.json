@@ -1,0 +1,967 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-36",
+ "planet": 60,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Relatività ristretta · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf36-postulati",
+   "topic": "postulati della relatività",
+   "concepts": [
+    "postulati della relatività"
+   ],
+   "difficulty": "base",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80,
+      90,
+      95,
+      99
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      300000
+     ]
+    },
+    {
+     "name": "dist",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(c)",
+    "abs(dist)",
+    "abs(vel-100)",
+    "abs(c-vel)",
+    "abs(c*vel-c)",
+    "abs(c-dist)"
+   ],
+   "answer": "c",
+   "check": "risposta-c",
+   "prompt": "Una sonda a \\({{dist}}\\) unità astronomiche viaggia al \\({{vel}}\\) per cento della velocità della luce e accende un faro in avanti. A quale velocità misura la luce del faro chi sta a terra, in chilometri al secondo?",
+   "explanation": "Il secondo postulato dà a tutti la stessa velocità della luce: \\({{risposta}}\\) chilometri al secondo, qualunque sia il moto della sorgente.",
+   "format": "\\({{valore}}\\ \\mathrm{km/s}\\)",
+   "distractors": [
+    {
+     "value": "c+c*vel/100",
+     "why": "La velocità della luce resta la stessa in ogni riferimento inerziale."
+    },
+    {
+     "value": "c-c*vel/100",
+     "why": "La velocità della luce resta la stessa in ogni riferimento inerziale."
+    },
+    {
+     "value": "c*vel/100",
+     "why": "Quella è la velocità della sonda."
+    },
+    {
+     "value": "dist",
+     "why": "Quella è la distanza della sonda, in unità astronomiche."
+    }
+   ]
+  },
+  {
+   "id": "pf36-simultaneita",
+   "topic": "relatività della simultaneità",
+   "concepts": [
+    "relatività della simultaneità"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "lung",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "beta",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      300
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lung)",
+    "abs(beta)",
+    "abs(c)",
+    "max(0,1-abs(lung*beta*1000-round(lung*beta*1000/(c*100))*c*100))",
+    "abs(lung*beta*1000/(c*100)-lung)",
+    "abs(lung*beta*1000/(c*100)-beta)"
+   ],
+   "answer": "lung*beta*1000/(c*100)",
+   "check": "risposta*c*100-lung*beta*1000",
+   "prompt": "Due eventi simultanei in un riferimento distano \\({{lung}}\\) chilometri lungo il moto, e un secondo riferimento viaggia al \\({{beta}}\\) per cento della luce. Di quanto risultano sfasati nel tempo, in microsecondi, con la luce a \\({{c}}\\) migliaia di chilometri al secondo?",
+   "explanation": "Lo sfasamento vale \\(\\gamma v L/c^2\\) e nelle unità scelte, trascurando il fattore gamma, dà \\({{risposta}}\\) microsecondi: la simultaneità dipende dal riferimento.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu s}\\)",
+   "distractors": [
+    {
+     "value": "lung",
+     "why": "Quella è la distanza fra gli eventi, in chilometri."
+    },
+    {
+     "value": "beta",
+     "why": "Quella è la velocità, in percentuale della luce."
+    },
+    {
+     "value": "lung*beta",
+     "why": "Anche la velocità della luce entra nel conto."
+    },
+    {
+     "value": "lung*beta*1000/(c*100)*2",
+     "why": "Lo sfasamento si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf36-dilatazione-tempi",
+   "topic": "dilatazione dei tempi",
+   "concepts": [
+    "dilatazione dei tempi"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "proprio",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "gamma",
+     "values": [
+      120,
+      125,
+      150,
+      175,
+      200,
+      250,
+      300,
+      400,
+      500,
+      625
+     ]
+    }
+   ],
+   "guards": [
+    "abs(proprio)",
+    "abs(gamma)",
+    "max(0,1-abs(proprio*gamma-round(proprio*gamma/100)*100))",
+    "abs(proprio*gamma/100-proprio)",
+    "abs(proprio*gamma/100-gamma)",
+    "abs(proprio*gamma/100-proprio*100/gamma)"
+   ],
+   "answer": "proprio*gamma/100",
+   "check": "risposta*100-proprio*gamma",
+   "prompt": "Un orologio in moto segna \\({{proprio}}\\) secondi di tempo proprio, con fattore di Lorentz \\({{gamma/100|2}}\\). Quanto tempo misura chi lo vede passare?",
+   "explanation": "Il tempo si dilata: \\(\\gamma\\tau={{gamma/100|2}}\\cdot{{proprio}}={{risposta}}\\) secondi.",
+   "format": "\\({{valore}}\\ \\mathrm{s}\\)",
+   "distractors": [
+    {
+     "value": "proprio*100/gamma",
+     "why": "Il tempo misurato da fuori supera quello proprio."
+    },
+    {
+     "value": "proprio",
+     "why": "Il fattore di Lorentz allunga il tempo misurato da fuori."
+    },
+    {
+     "value": "gamma",
+     "why": "Quello è il fattore di Lorentz, in centesimi."
+    },
+    {
+     "value": "proprio*gamma",
+     "why": "Il fattore di Lorentz si legge in centesimi."
+    }
+   ]
+  },
+  {
+   "id": "pf36-contrazione",
+   "topic": "contrazione delle lunghezze",
+   "concepts": [
+    "contrazione delle lunghezze"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "propria",
+     "values": [
+      100,
+      120,
+      125,
+      150,
+      175,
+      200,
+      250,
+      300,
+      350,
+      400,
+      500,
+      600,
+      625,
+      700,
+      750,
+      800,
+      1000,
+      1200,
+      1250,
+      1500,
+      2000,
+      2500,
+      3000
+     ]
+    },
+    {
+     "name": "gamma",
+     "values": [
+      120,
+      125,
+      150,
+      175,
+      200,
+      250,
+      300,
+      400,
+      500,
+      625
+     ]
+    }
+   ],
+   "guards": [
+    "abs(propria)",
+    "abs(gamma)",
+    "max(0,1-abs(propria*100-round(propria*100/gamma)*gamma))",
+    "abs(propria*100/gamma-propria)",
+    "abs(propria*100/gamma-gamma)",
+    "abs(propria*100/gamma-propria*gamma/100)"
+   ],
+   "answer": "propria*100/gamma",
+   "check": "risposta*gamma-propria*100",
+   "prompt": "Un’astronave lunga \\({{propria}}\\) metri nel proprio riferimento viaggia con fattore di Lorentz \\({{gamma/100|2}}\\). Quanto la misura lunga chi la vede passare?",
+   "explanation": "La lunghezza si contrae: \\(L_0/\\gamma={{propria}}/{{gamma/100|2}}={{risposta}}\\) metri.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "propria*gamma/100",
+     "why": "Chi vede l’astronave passare la misura più corta."
+    },
+    {
+     "value": "propria",
+     "why": "Il fattore di Lorentz accorcia la lunghezza misurata."
+    },
+    {
+     "value": "gamma",
+     "why": "Quello è il fattore di Lorentz, in centesimi."
+    },
+    {
+     "value": "propria*100/gamma*2",
+     "why": "La contrazione si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf36-lorentz",
+   "topic": "trasformazioni di Lorentz",
+   "concepts": [
+    "trasformazioni di Lorentz"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "x",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "gamma",
+     "values": [
+      125,
+      200,
+      250,
+      500
+     ]
+    },
+    {
+     "name": "beta",
+     "values": [
+      60,
+      75,
+      80,
+      96
+     ]
+    }
+   ],
+   "guards": [
+    "abs(x)",
+    "abs(gamma)",
+    "abs(beta)",
+    "max(0,1-abs(x*gamma-round(x*gamma/100)*100))",
+    "abs(x*gamma/100-x)",
+    "abs(x*gamma/100-x*100/gamma)",
+    "abs(x*gamma/100-beta)"
+   ],
+   "answer": "x*gamma/100",
+   "check": "risposta*100-x*gamma",
+   "prompt": "Un evento sta a \\({{x}}\\) metri dall’origine in un riferimento, al tempo zero, e un secondo riferimento si muove al \\({{beta}}\\) per cento della luce con fattore di Lorentz \\({{gamma/100|2}}\\). Quanto vale la coordinata dell’evento nel secondo riferimento?",
+   "explanation": "Le trasformazioni di Lorentz al tempo zero danno \\(x'=\\gamma x={{gamma/100|2}}\\cdot{{x}}={{risposta}}\\) metri.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "x*100/gamma",
+     "why": "Al tempo zero la coordinata si moltiplica per il fattore di Lorentz."
+    },
+    {
+     "value": "x",
+     "why": "Il cambio di riferimento cambia la coordinata."
+    },
+    {
+     "value": "beta",
+     "why": "Quella è la velocità, in percentuale della luce."
+    },
+    {
+     "value": "gamma",
+     "why": "Quello è il fattore di Lorentz, in centesimi."
+    }
+   ]
+  },
+  {
+   "id": "pf36-intervallo",
+   "topic": "intervallo e diagramma di Minkowski",
+   "concepts": [
+    "intervallo e diagramma di Minkowski"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "ct",
+     "values": [
+      5,
+      10,
+      13,
+      15,
+      17,
+      20,
+      25,
+      26,
+      29,
+      30,
+      34,
+      35,
+      37,
+      39,
+      40,
+      41,
+      45,
+      50,
+      51,
+      53,
+      55,
+      58,
+      60,
+      61,
+      65
+     ]
+    },
+    {
+     "name": "x",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      25,
+      28,
+      30,
+      33,
+      35,
+      36,
+      39,
+      40,
+      44,
+      45,
+      48,
+      52,
+      56,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ct)",
+    "abs(x)",
+    "max(0,ct-x)",
+    "max(0,1-abs(ct*ct-x*x-round(sqrt(ct*ct-x*x))*round(sqrt(ct*ct-x*x))))",
+    "abs(sqrt(ct*ct-x*x)-ct)",
+    "abs(sqrt(ct*ct-x*x)-x)",
+    "abs(sqrt(ct*ct-x*x)-ct+x)"
+   ],
+   "answer": "sqrt(ct*ct-x*x)",
+   "check": "risposta*risposta-ct*ct+x*x",
+   "prompt": "Due eventi distano \\({{x}}\\) unità nello spazio e \\({{ct}}\\) unità nel tempo moltiplicato per la velocità della luce. Quanto vale l’intervallo invariante?",
+   "explanation": "L’intervallo vale \\(\\sqrt{(ct)^2-x^2}=\\sqrt{{{ct*ct-x*x}}}={{risposta}}\\) unità, lo stesso per tutti i riferimenti inerziali.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ct-x",
+     "why": "L’intervallo nasce dalla differenza dei quadrati."
+    },
+    {
+     "value": "ct",
+     "why": "Anche la separazione spaziale entra nel conto."
+    },
+    {
+     "value": "x",
+     "why": "Anche la separazione temporale entra nel conto."
+    },
+    {
+     "value": "sqrt(ct*ct-x*x)*2",
+     "why": "L’intervallo si legge direttamente dalla radice."
+    }
+   ]
+  },
+  {
+   "id": "pf36-composizione",
+   "topic": "composizione delle velocità",
+   "concepts": [
+    "composizione delle velocità"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "u",
+     "values": [
+      10,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70,
+      75,
+      80,
+      90
+     ]
+    },
+    {
+     "name": "v",
+     "values": [
+      10,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      70,
+      75,
+      80,
+      90
+     ]
+    }
+   ],
+   "guards": [
+    "abs(u)",
+    "abs(v)",
+    "abs(u-v)",
+    "abs(10000+u*v-u*v)",
+    "abs(10000+u*v-u-v)",
+    "abs(10000+u*v-10000)"
+   ],
+   "answer": "10000+u*v",
+   "check": "risposta-10000-u*v",
+   "prompt": "Una sonda viaggia al \\({{u}}\\) per cento della luce e ne lancia un’altra al \\({{v}}\\) per cento rispetto a sé. Quanto vale il denominatore \\(1+uv/c^2\\) della composizione relativistica, in diecimillesimi?",
+   "explanation": "Il denominatore vale \\(1+{{u}}\\cdot{{v}}/10000\\), cioè \\({{risposta}}\\) diecimillesimi: è questo termine a tenere il risultato sotto la velocità della luce, mentre la somma classica la supererebbe.",
+   "format": "\\({{valore}}\\) diecimillesimi",
+   "distractors": [
+    {
+     "value": "u*v",
+     "why": "Al prodotto delle due velocità va aggiunta l’unità, cioè diecimila diecimillesimi."
+    },
+    {
+     "value": "10000",
+     "why": "Il prodotto delle due velocità si aggiunge all’unità."
+    },
+    {
+     "value": "10000+u+v",
+     "why": "Nel denominatore compare il prodotto delle due velocità."
+    },
+    {
+     "value": "(u+v)*100",
+     "why": "Quella è la somma classica delle velocità, in centesimi."
+    }
+   ]
+  },
+  {
+   "id": "pf36-doppler",
+   "topic": "effetto Doppler relativistico",
+   "concepts": [
+    "effetto Doppler relativistico"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "f0",
+     "values": [
+      100,
+      120,
+      125,
+      150,
+      200,
+      240,
+      250,
+      300,
+      400,
+      500,
+      600,
+      750,
+      1000
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(f0-round(f0/fat)*fat))",
+    "abs(f0/fat-f0*fat)",
+    "abs(f0/fat-f0)",
+    "abs(f0/fat-fat)"
+   ],
+   "answer": "f0/fat",
+   "check": "risposta*fat-f0",
+   "prompt": "Una sorgente che si allontana emette a \\({{f0}}\\) megahertz e il fattore Doppler relativistico vale \\({{fat}}\\). Quale frequenza si riceve?",
+   "explanation": "Allontanandosi la frequenza si abbassa del fattore Doppler: \\({{f0}}/{{fat}}={{risposta}}\\) megahertz.",
+   "format": "\\({{valore}}\\ \\mathrm{MHz}\\)",
+   "distractors": [
+    {
+     "value": "f0*fat",
+     "why": "Una sorgente che si allontana abbassa la frequenza ricevuta."
+    },
+    {
+     "value": "f0",
+     "why": "Il moto della sorgente cambia la frequenza ricevuta."
+    },
+    {
+     "value": "fat",
+     "why": "Quello è il fattore Doppler."
+    },
+    {
+     "value": "f0/fat*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf36-quantita-moto",
+   "topic": "quantità di moto ed energia relativistiche",
+   "concepts": [
+    "quantità di moto ed energia relativistiche"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "p0",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "gamma",
+     "values": [
+      120,
+      125,
+      150,
+      175,
+      200,
+      250,
+      300,
+      400,
+      500,
+      625
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p0)",
+    "abs(gamma)",
+    "max(0,1-abs(p0*gamma-round(p0*gamma/100)*100))",
+    "abs(p0*gamma/100-p0)",
+    "abs(p0*gamma/100-gamma)",
+    "abs(p0*gamma/100-p0*100/gamma)"
+   ],
+   "answer": "p0*gamma/100",
+   "check": "risposta*100-p0*gamma",
+   "prompt": "Una particella avrebbe quantità di moto \\({{p0}}\\) unità secondo la meccanica classica, e il suo fattore di Lorentz vale \\({{gamma/100|2}}\\). Quanto vale la quantità di moto relativistica?",
+   "explanation": "La quantità di moto relativistica vale \\(\\gamma m v={{gamma/100|2}}\\cdot{{p0}}={{risposta}}\\) unità, e cresce senza limite avvicinandosi alla velocità della luce.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "p0",
+     "why": "Il fattore di Lorentz aumenta la quantità di moto."
+    },
+    {
+     "value": "p0*100/gamma",
+     "why": "Il fattore di Lorentz moltiplica la quantità di moto classica."
+    },
+    {
+     "value": "gamma",
+     "why": "Quello è il fattore di Lorentz, in centesimi."
+    },
+    {
+     "value": "p0*gamma",
+     "why": "Il fattore di Lorentz si legge in centesimi."
+    }
+   ]
+  },
+  {
+   "id": "pf36-massa-energia",
+   "topic": "equivalenza fra massa ed energia",
+   "concepts": [
+    "equivalenza fra massa ed energia"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "massa",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      22,
+      24,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "c2",
+     "values": [
+      9
+     ]
+    },
+    {
+     "name": "ore",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      24
+     ]
+    }
+   ],
+   "guards": [
+    "abs(massa)",
+    "abs(c2)",
+    "abs(ore)",
+    "abs(massa-c2)",
+    "abs(massa*c2-massa)",
+    "abs(massa*c2-c2)",
+    "abs(massa-1)",
+    "abs(massa*c2-ore)"
+   ],
+   "answer": "massa*c2",
+   "check": "risposta-massa*c2",
+   "prompt": "Una massa di \\({{massa}}\\) grammi si converte interamente in energia in \\({{ore}}\\) ore, con il quadrato della velocità della luce pari a \\({{c2}}\\) in unità di dieci alla sedici. Quanta energia si libera, nelle stesse unità moltiplicate per grammo?",
+   "explanation": "L’equivalenza dà \\(E=mc^2={{massa}}\\cdot{{c2}}={{risposta}}\\) nelle unità scelte: pochi grammi valgono quanto una centrale per ore.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "massa",
+     "why": "Quella è la massa, in grammi."
+    },
+    {
+     "value": "c2",
+     "why": "Quello è il quadrato della velocità della luce, nelle unità scelte."
+    },
+    {
+     "value": "massa+c2",
+     "why": "Massa e quadrato della velocità della luce si moltiplicano."
+    },
+    {
+     "value": "ore",
+     "why": "Quelle sono le ore impiegate dalla conversione."
+    }
+   ]
+  },
+  {
+   "id": "pf36-gemelli",
+   "topic": "paradosso dei gemelli",
+   "concepts": [
+    "paradosso dei gemelli"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "proprio",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "gamma",
+     "values": [
+      125,
+      200,
+      250,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(proprio)",
+    "abs(gamma)",
+    "max(0,1-abs(proprio*gamma-round(proprio*gamma/100)*100))",
+    "max(0,proprio*gamma/100-proprio)",
+    "abs(proprio*gamma/100-proprio-proprio)",
+    "abs(proprio*gamma/100-proprio-gamma)"
+   ],
+   "answer": "proprio*gamma/100-proprio",
+   "check": "risposta*100-proprio*gamma+proprio*100",
+   "prompt": "Un gemello viaggia e torna dopo \\({{proprio}}\\) anni del proprio orologio, con fattore di Lorentz \\({{gamma/100|2}}\\) durante il viaggio. Di quanti anni risulta più giovane dell’altro al ritorno?",
+   "explanation": "Il gemello a casa invecchia di \\({{proprio*gamma/100}}\\) anni, quindi la differenza vale \\({{risposta}}\\) anni: a rompere la simmetria è l’accelerazione di chi torna indietro.",
+   "format": "\\({{valore}}\\) anni",
+   "distractors": [
+    {
+     "value": "proprio*gamma/100",
+     "why": "Quello è il tempo trascorso per il gemello rimasto a casa."
+    },
+    {
+     "value": "proprio",
+     "why": "Quello è il tempo proprio del viaggiatore."
+    },
+    {
+     "value": "gamma",
+     "why": "Quello è il fattore di Lorentz, in centesimi."
+    },
+    {
+     "value": "proprio*gamma/100+proprio",
+     "why": "La differenza nasce da una sottrazione."
+    }
+   ]
+  },
+  {
+   "id": "pf36-satellitare",
+   "topic": "relatività e navigazione satellitare",
+   "concepts": [
+    "relatività e navigazione satellitare"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "scarto",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      38,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "giorni",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      20,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(scarto)",
+    "abs(giorni)",
+    "abs(scarto-giorni)",
+    "abs(scarto*giorni-scarto)",
+    "abs(scarto*giorni-giorni)",
+    "abs(giorni-1)"
+   ],
+   "answer": "scarto*giorni",
+   "check": "risposta-scarto*giorni",
+   "prompt": "Gli orologi di un satellite accumulano \\({{scarto}}\\) microsecondi di scarto al giorno rispetto a terra. Quanto scarto si accumula in \\({{giorni}}\\) giorni, senza correzione?",
+   "explanation": "Lo scarto cresce con il tempo: \\({{scarto}}\\cdot{{giorni}}={{risposta}}\\) microsecondi, che in posizione valgono centinaia di metri al giorno.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu s}\\)",
+   "distractors": [
+    {
+     "value": "scarto",
+     "why": "Quello è lo scarto di un solo giorno."
+    },
+    {
+     "value": "giorni",
+     "why": "Quello è il numero dei giorni."
+    },
+    {
+     "value": "scarto+giorni",
+     "why": "Lo scarto giornaliero va moltiplicato per i giorni."
+    },
+    {
+     "value": "scarto*giorni/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  }
+ ]
+}

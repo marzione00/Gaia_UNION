@@ -1,0 +1,1554 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-08",
+ "planet": 32,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Lavoro ed energia · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf08-lavoro-costante",
+   "topic": "lavoro di una forza costante",
+   "concepts": [
+    "lavoro di una forza costante"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "s",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(s)",
+    "abs(f-s)",
+    "abs(f*s-f-s)",
+    "abs(s-2)",
+    "abs(f*s-2*f)"
+   ],
+   "answer": "f*s",
+   "check": "risposta-f*s",
+   "prompt": "Una forza costante di \\({{f}}\\) newton spinge una cassa per \\({{s}}\\) metri nella stessa direzione del moto. Quanto lavoro compie?",
+   "explanation": "Con forza e spostamento concordi il lavoro vale \\(W=Fs={{f}}\\cdot{{s}}={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "f+s",
+     "why": "Forza e spostamento si moltiplicano, perché il joule vale un newton per metro."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "s",
+     "why": "Quello è lo spostamento, in metri."
+    },
+    {
+     "value": "f*s*2",
+     "why": "Il lavoro vale il prodotto, senza alcun fattore due."
+    }
+   ]
+  },
+  {
+   "id": "pf08-prodotto-scalare",
+   "topic": "lavoro come prodotto scalare",
+   "concepts": [
+    "lavoro come prodotto scalare",
+    "lavoro di una forza costante"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "fx",
+     "from": -12,
+     "to": 12,
+     "step": 1
+    },
+    {
+     "name": "fy",
+     "from": -12,
+     "to": 12,
+     "step": 1
+    },
+    {
+     "name": "sx",
+     "from": -10,
+     "to": 10,
+     "step": 1
+    },
+    {
+     "name": "sy",
+     "from": -10,
+     "to": 10,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(fx)",
+    "abs(fy)",
+    "abs(sx)",
+    "abs(sy)",
+    "abs(fx*sx+fy*sy)",
+    "abs(fx*sx-fy*sy)",
+    "abs(fx*sx+fy*sy-fx*sy-fy*sx)",
+    "abs(fx*sx+fy*sy-fx*sx)",
+    "abs(fx*sx+fy*sy-fy*sy)"
+   ],
+   "answer": "fx*sx+fy*sy",
+   "check": "risposta-fx*sx-fy*sy",
+   "prompt": "Una forza di componenti \\(({{fx}};{{fy}})\\) newton agisce mentre il punto di applicazione si sposta di \\(({{sx}};{{sy}})\\) metri. Quanto lavoro compie?",
+   "explanation": "Il lavoro è il prodotto scalare: \\(({{fx}})({{sx}})+({{fy}})({{sy}})={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "fx*sy+fy*sx",
+     "why": "Il prodotto scalare accoppia le componenti omologhe."
+    },
+    {
+     "value": "fx*sx-fy*sy",
+     "why": "I due prodotti si sommano con il loro segno."
+    },
+    {
+     "value": "fx*sx",
+     "why": "Anche la seconda coppia di componenti contribuisce."
+    },
+    {
+     "value": "fy*sy",
+     "why": "Anche la prima coppia di componenti contribuisce."
+    }
+   ]
+  },
+  {
+   "id": "pf08-lavoro-molla",
+   "topic": "lavoro di una forza variabile",
+   "concepts": [
+    "lavoro di una forza variabile",
+    "energia potenziale elastica"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "kappa",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      18,
+      20,
+      24,
+      32,
+      50,
+      72,
+      98,
+      128,
+      200
+     ]
+    },
+    {
+     "name": "x",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kappa)",
+    "abs(x)",
+    "abs(kappa-x)",
+    "max(0,1-abs(kappa*x*x-round(kappa*x*x/2)*2))",
+    "abs(kappa*x*x/2-kappa*x)",
+    "abs(kappa*x*x/2-kappa*x*x)",
+    "abs(kappa*x*x/2-kappa)",
+    "abs(kappa*x*x/2-x)"
+   ],
+   "answer": "kappa*x*x/2",
+   "check": "risposta*2-kappa*x*x",
+   "prompt": "Una molla di costante \\({{kappa}}\\) newton al metro viene allungata di \\({{x}}\\) metri partendo dalla lunghezza di riposo. Quanto lavoro compie la forza che la allunga?",
+   "explanation": "La forza cresce con l’allungamento, quindi il lavoro vale l’area del triangolo: \\(kx^2/2={{kappa}}\\cdot{{x}}^2/2={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "kappa*x*x",
+     "why": "La forza cresce da zero al valore finale, quindi conta il valore medio."
+    },
+    {
+     "value": "kappa*x",
+     "why": "Quella è la forza finale, in newton."
+    },
+    {
+     "value": "kappa*x/2",
+     "why": "Il lavoro dipende dal quadrato dell’allungamento."
+    },
+    {
+     "value": "kappa",
+     "why": "Quella è la costante elastica, in newton al metro."
+    }
+   ]
+  },
+  {
+   "id": "pf08-energia-cinetica",
+   "topic": "energia cinetica",
+   "concepts": [
+    "energia cinetica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(vel)",
+    "abs(vel-1)",
+    "max(0,1-abs(mas*vel*vel-round(mas*vel*vel/2)*2))",
+    "abs(mas*vel*vel/2-mas*vel)",
+    "abs(mas*vel*vel/2-mas*vel*vel)",
+    "abs(mas*vel*vel/2-mas)",
+    "abs(mas*vel*vel/2-vel*vel/2)"
+   ],
+   "answer": "mas*vel*vel/2",
+   "check": "risposta*2-mas*vel*vel",
+   "prompt": "Una sonda di \\({{mas}}\\) chilogrammi viaggia a \\({{vel}}\\) metri al secondo. Quanto vale la sua energia cinetica?",
+   "explanation": "L’energia cinetica vale \\(mv^2/2={{mas}}\\cdot{{vel}}^2/2={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas*vel*vel",
+     "why": "Il fattore un mezzo compare nella formula dell’energia cinetica."
+    },
+    {
+     "value": "mas*vel",
+     "why": "Quella è la quantità di moto, in chilogrammi per metro al secondo."
+    },
+    {
+     "value": "mas*vel/2",
+     "why": "La velocità entra al quadrato."
+    },
+    {
+     "value": "vel*vel/2",
+     "why": "Anche la massa entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf08-teorema-energia-cinetica",
+   "topic": "teorema dell’energia cinetica",
+   "concepts": [
+    "teorema dell'energia cinetica",
+    "energia cinetica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      20,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "vi",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20
+     ]
+    },
+    {
+     "name": "vf",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(vi)",
+    "abs(vf)",
+    "abs(vf-vi)",
+    "abs(vf*vf-vi*vi)",
+    "max(0,1-abs(mas*(vf*vf-vi*vi)-round(mas*(vf*vf-vi*vi)/2)*2))",
+    "abs(mas*(vf*vf-vi*vi)/2-mas*(vf-vi))",
+    "abs(mas*(vf*vf-vi*vi)/2-mas*(vf*vf-vi*vi))",
+    "abs(mas*(vf*vf-vi*vi)/2-mas*(vf*vf+vi*vi)/2)"
+   ],
+   "answer": "mas*(vf*vf-vi*vi)/2",
+   "check": "risposta*2-mas*(vf*vf-vi*vi)",
+   "prompt": "Un carrello di \\({{mas}}\\) chilogrammi passa da \\({{vi}}\\) a \\({{vf}}\\) metri al secondo. Quanto lavoro ha compiuto su di esso la forza risultante?",
+   "explanation": "Il lavoro della risultante eguaglia la variazione di energia cinetica: \\({{mas}}({{vf}}^2-{{vi}}^2)/2={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas*(vf-vi)",
+     "why": "Nel teorema entrano i quadrati delle velocità."
+    },
+    {
+     "value": "mas*(vf*vf-vi*vi)",
+     "why": "Il fattore un mezzo accompagna l’energia cinetica."
+    },
+    {
+     "value": "mas*(vf*vf+vi*vi)/2",
+     "why": "La variazione è una differenza fra stato finale e iniziale."
+    },
+    {
+     "value": "mas*vf*vf/2",
+     "why": "Anche l’energia cinetica iniziale entra nel bilancio."
+    }
+   ]
+  },
+  {
+   "id": "pf08-forze-conservative",
+   "topic": "forze conservative",
+   "concepts": [
+    "forze conservative",
+    "lavoro di una forza costante"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "h",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(h)",
+    "abs(mas*g*h-mas*g)",
+    "abs(mas*g*h-mas*h)",
+    "abs(h-1)",
+    "abs(g-1)"
+   ],
+   "answer": "0-mas*g*h",
+   "check": "risposta+mas*g*h",
+   "prompt": "Una cassa di \\({{mas}}\\) chilogrammi sale di \\({{h}}\\) metri dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto lavoro compie la forza peso durante la salita?",
+   "explanation": "La forza peso punta verso il basso mentre lo spostamento sale, quindi il lavoro vale \\(-mgh=-{{mas*g*h}}={{risposta}}\\) joule, indipendente dal percorso.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas*g*h",
+     "why": "Forza e spostamento hanno versi opposti, quindi il lavoro è negativo."
+    },
+    {
+     "value": "mas*g",
+     "why": "Quello è il peso, in newton."
+    },
+    {
+     "value": "mas*h",
+     "why": "Anche il campo gravitazionale entra nel conto."
+    },
+    {
+     "value": "g*h",
+     "why": "Anche la massa entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf08-potenziale-gravitazionale",
+   "topic": "energia potenziale gravitazionale",
+   "concepts": [
+    "energia potenziale gravitazionale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      80
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "h",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(h)",
+    "abs(mas*g*h-mas*g)",
+    "abs(mas*g*h-mas*h)",
+    "abs(mas*g*h-g*h)",
+    "abs(h-1)"
+   ],
+   "answer": "mas*g*h",
+   "check": "risposta-mas*g*h",
+   "prompt": "Un contenitore di \\({{mas}}\\) chilogrammi sta a \\({{h}}\\) metri dal suolo, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale la sua energia potenziale gravitazionale rispetto al suolo?",
+   "explanation": "L’energia potenziale vale \\(mgh={{mas}}\\cdot{{g}}\\cdot{{h}}={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas*g",
+     "why": "Quello è il peso, in newton, ancora da moltiplicare per la quota."
+    },
+    {
+     "value": "mas*h",
+     "why": "Anche il campo gravitazionale entra nel conto."
+    },
+    {
+     "value": "g*h",
+     "why": "Anche la massa entra nel conto."
+    },
+    {
+     "value": "mas*g*h*2",
+     "why": "L’energia vale il prodotto, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf08-potenziale-elastica",
+   "topic": "energia potenziale elastica",
+   "concepts": [
+    "energia potenziale elastica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "kappa",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      18,
+      20,
+      24,
+      32,
+      50,
+      72,
+      98,
+      128,
+      200,
+      242,
+      288
+     ]
+    },
+    {
+     "name": "x",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kappa)",
+    "abs(x)",
+    "abs(kappa-x)",
+    "max(0,1-abs(kappa*x*x-round(kappa*x*x/2)*2))",
+    "abs(kappa*x*x/2-kappa*x)",
+    "abs(kappa*x*x/2-kappa*x*x)",
+    "abs(kappa*x*x/2-kappa)",
+    "abs(kappa*x*x/2-x*x/2)"
+   ],
+   "answer": "kappa*x*x/2",
+   "check": "risposta*2-kappa*x*x",
+   "prompt": "Una molla di costante \\({{kappa}}\\) newton al metro è compressa di \\({{x}}\\) metri. Quanta energia potenziale elastica immagazzina?",
+   "explanation": "L’energia elastica vale \\(kx^2/2={{kappa}}\\cdot{{x}}^2/2={{risposta}}\\) joule, indipendente dal verso della deformazione.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "kappa*x*x",
+     "why": "Il fattore un mezzo accompagna l’energia elastica."
+    },
+    {
+     "value": "kappa*x",
+     "why": "Quella è la forza di richiamo, in newton."
+    },
+    {
+     "value": "kappa*x/2",
+     "why": "La deformazione entra al quadrato."
+    },
+    {
+     "value": "x*x/2",
+     "why": "Anche la costante elastica entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf08-conservazione",
+   "topic": "conservazione dell’energia meccanica",
+   "concepts": [
+    "conservazione dell'energia meccanica",
+    "energia cinetica"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      40,
+      45,
+      50
+     ]
+    },
+    {
+     "name": "h",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      36,
+      40,
+      45,
+      49,
+      50,
+      64,
+      72,
+      80,
+      98,
+      100,
+      121,
+      125,
+      128,
+      144,
+      160,
+      180,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(h)",
+    "max(0,1-abs(2*g*h-round(sqrt(2*g*h))*round(sqrt(2*g*h))))",
+    "abs(sqrt(2*g*h)-1)",
+    "abs(sqrt(2*g*h)-g)",
+    "abs(sqrt(2*g*h)-h)",
+    "abs(sqrt(2*g*h)-g*h)",
+    "abs(sqrt(2*g*h)-2*g*h)"
+   ],
+   "answer": "sqrt(2*g*h)",
+   "check": "risposta*risposta-2*g*h",
+   "prompt": "Un corpo parte da fermo e scende di \\({{h}}\\) metri senza attrito, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Con quale velocità arriva in fondo?",
+   "explanation": "L’energia potenziale diventa cinetica: \\(mgh=mv^2/2\\), quindi \\(v=\\sqrt{2gh}=\\sqrt{{{2*g*h}}}={{risposta}}\\) metri al secondo, indipendente dalla massa.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "2*g*h",
+     "why": "Il risultato va estratto sotto radice, perché l’energia cinetica contiene il quadrato della velocità."
+    },
+    {
+     "value": "g*h",
+     "why": "Il prodotto va raddoppiato e poi estratto sotto radice."
+    },
+    {
+     "value": "h",
+     "why": "Quella è la quota, in metri."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo gravitazionale, in newton al chilogrammo."
+    }
+   ]
+  },
+  {
+   "id": "pf08-dissipative",
+   "topic": "lavoro delle forze dissipative",
+   "concepts": [
+    "lavoro delle forze dissipative",
+    "conservazione dell'energia meccanica"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      4,
+      5,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "h",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(h)",
+    "abs(vel)",
+    "max(0,1-abs(mas*vel*vel-round(mas*vel*vel/2)*2))",
+    "max(0,2*mas*g*h-mas*vel*vel)",
+    "abs(mas*g*h-mas*vel*vel/2-mas*g*h)",
+    "abs(mas*g*h-mas*vel*vel/2-mas*vel*vel/2)",
+    "abs(mas*g*h-mas*vel*vel/2-mas*g)"
+   ],
+   "answer": "mas*g*h-mas*vel*vel/2",
+   "check": "risposta*2-2*mas*g*h+mas*vel*vel",
+   "prompt": "Una cassa di \\({{mas}}\\) chilogrammi scende di \\({{h}}\\) metri lungo uno scivolo con attrito, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo, e arriva in fondo a \\({{vel}}\\) metri al secondo partendo da ferma. Quanta energia ha dissipato l’attrito?",
+   "explanation": "Dei \\({{mas*g*h}}\\) joule di energia potenziale ne restano \\({{mas*vel*vel/2}}\\) come cinetica, quindi l’attrito ne ha dissipati \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas*g*h",
+     "why": "Una parte dell’energia è diventata cinetica e resta al corpo."
+    },
+    {
+     "value": "mas*vel*vel/2",
+     "why": "Quella è l’energia cinetica finale, che l’attrito ha lasciato."
+    },
+    {
+     "value": "mas*g*h+mas*vel*vel/2",
+     "why": "L’energia dissipata è la parte mancante all’arrivo."
+    },
+    {
+     "value": "mas*g*h*2-mas*vel*vel/2",
+     "why": "Il bilancio parte dalla sola energia potenziale iniziale."
+    }
+   ]
+  },
+  {
+   "id": "pf08-potenza",
+   "topic": "potenza",
+   "concepts": [
+    "potenza"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "lav",
+     "values": [
+      120,
+      150,
+      180,
+      200,
+      240,
+      300,
+      360,
+      400,
+      450,
+      480,
+      600,
+      720,
+      900,
+      1200,
+      1500,
+      1800,
+      2400,
+      3000
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      30,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lav)",
+    "abs(t)",
+    "abs(lav-t)",
+    "max(0,1-abs(lav-round(lav/t)*t))",
+    "abs(lav/t-lav)",
+    "abs(lav/t-t)",
+    "abs(lav/t-lav*t)",
+    "abs(lav/t-1)"
+   ],
+   "answer": "lav/t",
+   "check": "risposta*t-lav",
+   "prompt": "Un motore compie \\({{lav}}\\) joule di lavoro in \\({{t}}\\) secondi. Quanta potenza eroga?",
+   "explanation": "La potenza vale \\(P=W/t={{lav}}/{{t}}={{risposta}}\\) watt.",
+   "format": "\\({{valore}}\\ \\mathrm{W}\\)",
+   "distractors": [
+    {
+     "value": "lav*t",
+     "why": "Lavoro e tempo si dividono, perché il watt vale un joule al secondo."
+    },
+    {
+     "value": "lav",
+     "why": "Quello è il lavoro, in joule."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo, in secondi."
+    },
+    {
+     "value": "lav/t*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf08-potenza-velocita",
+   "topic": "potenza e velocità",
+   "concepts": [
+    "potenza",
+    "lavoro di una forza costante"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250,
+      300
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(vel)",
+    "abs(f-vel)",
+    "abs(f*vel-f-vel)",
+    "abs(vel-2)",
+    "abs(f*vel-2*f)"
+   ],
+   "answer": "f*vel",
+   "check": "risposta-f*vel",
+   "prompt": "Un veicolo avanza a \\({{vel}}\\) metri al secondo mentre il motore esercita una forza di \\({{f}}\\) newton. Quanta potenza sta erogando?",
+   "explanation": "A velocità costante la potenza vale \\(P=Fv={{f}}\\cdot{{vel}}={{risposta}}\\) watt.",
+   "format": "\\({{valore}}\\ \\mathrm{W}\\)",
+   "distractors": [
+    {
+     "value": "f/vel",
+     "why": "Forza e velocità si moltiplicano, perché il watt vale un newton per metro al secondo."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "vel",
+     "why": "Quella è la velocità, in metri al secondo."
+    },
+    {
+     "value": "f*vel/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf08-rendimento",
+   "topic": "rendimento",
+   "concepts": [
+    "rendimento",
+    "potenza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "entra",
+     "values": [
+      200,
+      250,
+      400,
+      500,
+      600,
+      800,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      4000
+     ]
+    },
+    {
+     "name": "res",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(entra)",
+    "abs(res)",
+    "abs(res-100)",
+    "max(0,1-abs(entra*res-round(entra*res/100)*100))",
+    "abs(entra*res/100-entra)",
+    "abs(entra*res/100-res)",
+    "abs(entra*res/100-entra*(100-res)/100)"
+   ],
+   "answer": "entra*res/100",
+   "check": "risposta*100-entra*res",
+   "prompt": "Un motore assorbe \\({{entra}}\\) joule e ha rendimento del \\({{res}}\\) per cento. Quanta energia restituisce come lavoro utile?",
+   "explanation": "Il rendimento è la frazione utile: \\({{entra}}\\cdot{{res}}/100={{risposta}}\\) joule, mentre il resto si disperde.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "entra*(100-res)/100",
+     "why": "Quella è la parte dispersa."
+    },
+    {
+     "value": "entra",
+     "why": "Soltanto una frazione dell’energia assorbita diventa lavoro utile."
+    },
+    {
+     "value": "res",
+     "why": "Quello è il rendimento, in percentuale."
+    },
+    {
+     "value": "entra*100/res",
+     "why": "Il rendimento moltiplica l’energia assorbita."
+    }
+   ]
+  },
+  {
+   "id": "pf08-costo-energetico",
+   "topic": "costo energetico",
+   "concepts": [
+    "costo energetico",
+    "potenza"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "pot",
+     "values": [
+      100,
+      125,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000,
+      1250,
+      1500,
+      2000,
+      2500
+     ]
+    },
+    {
+     "name": "ore",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24
+     ]
+    },
+    {
+     "name": "cent",
+     "values": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(pot)",
+    "abs(ore)",
+    "abs(cent)",
+    "max(0,1-abs(pot*ore-round(pot*ore/1000)*1000))",
+    "abs(pot*ore*cent/1000-pot*ore/1000)",
+    "abs(pot*ore*cent/1000-cent)",
+    "abs(pot*ore*cent/1000-ore)",
+    "abs(pot*ore*cent/1000-pot*ore*cent/100)"
+   ],
+   "answer": "pot*ore*cent/1000",
+   "check": "risposta*1000-pot*ore*cent",
+   "prompt": "Un apparecchio da \\({{pot}}\\) watt resta acceso \\({{ore}}\\) ore, con l’energia pagata \\({{cent}}\\) centesimi al chilowattora. Quanto costa il suo funzionamento, in centesimi?",
+   "explanation": "Il consumo vale \\({{pot}}\\cdot{{ore}}/1000={{pot*ore/1000}}\\) chilowattora, quindi la spesa vale \\({{pot*ore/1000}}\\cdot{{cent}}={{risposta}}\\) centesimi.",
+   "format": "\\({{valore}}\\) centesimi",
+   "distractors": [
+    {
+     "value": "pot*ore/1000",
+     "why": "Quello è il consumo in chilowattora, ancora da moltiplicare per la tariffa."
+    },
+    {
+     "value": "pot*ore*cent/100",
+     "why": "Un chilowattora vale mille wattora."
+    },
+    {
+     "value": "cent",
+     "why": "Quella è la tariffa, in centesimi al chilowattora."
+    },
+    {
+     "value": "pot*ore/1000+cent",
+     "why": "Consumo e tariffa si moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pf08-diagramma-potenziale",
+   "topic": "diagrammi di energia potenziale",
+   "concepts": [
+    "diagrammi di energia potenziale",
+    "conservazione dell'energia meccanica"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "tot",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      50,
+      60,
+      72,
+      80,
+      90,
+      100,
+      120
+     ]
+    },
+    {
+     "name": "pot",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tot)",
+    "abs(pot)",
+    "max(0,tot-pot)",
+    "abs(tot-2*pot)",
+    "abs(tot-pot-pot)",
+    "abs(pot-2)"
+   ],
+   "answer": "tot-pot",
+   "check": "risposta-tot+pot",
+   "prompt": "Sul diagramma dell’energia potenziale un corpo ha energia totale \\({{tot}}\\) joule e si trova dove la curva segna \\({{pot}}\\) joule. Quanto vale la sua energia cinetica in quel punto?",
+   "explanation": "La distanza fra la retta dell’energia totale e la curva dà la cinetica: \\({{tot}}-{{pot}}={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "tot+pot",
+     "why": "La curva segna la parte potenziale, che va tolta al totale."
+    },
+    {
+     "value": "pot",
+     "why": "Quella è l’energia potenziale letta sulla curva."
+    },
+    {
+     "value": "tot",
+     "why": "Parte dell’energia totale sta nella forma potenziale."
+    },
+    {
+     "value": "tot*2-pot",
+     "why": "Il bilancio sottrae la potenziale al totale una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf08-punti-inversione",
+   "topic": "punti di inversione",
+   "concepts": [
+    "punti di inversione",
+    "diagrammi di energia potenziale"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "kappa",
+     "values": [
+      2,
+      8,
+      18,
+      32,
+      50,
+      72,
+      98,
+      128,
+      162,
+      200,
+      242,
+      288,
+      338,
+      392,
+      450,
+      512
+     ]
+    },
+    {
+     "name": "tot",
+     "values": [
+      1,
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      361,
+      400
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kappa)",
+    "abs(tot)",
+    "abs(mas)",
+    "max(0,1-abs(2*tot-round(sqrt(2*tot/kappa))*round(sqrt(2*tot/kappa))*kappa))",
+    "abs(sqrt(2*tot/kappa)-1)",
+    "abs(sqrt(2*tot/kappa)-kappa)",
+    "abs(sqrt(2*tot/kappa)-tot)",
+    "abs(sqrt(2*tot/kappa)-2*tot/kappa)",
+    "abs(sqrt(2*tot/kappa)*2-2*tot/kappa)",
+    "abs(sqrt(2*tot/kappa)*2-tot)",
+    "abs(sqrt(2*tot/kappa)*2-kappa)"
+   ],
+   "answer": "sqrt(2*tot/kappa)",
+   "check": "risposta*risposta*kappa-2*tot",
+   "prompt": "Una massa di \\({{mas}}\\) chilogrammi attaccata a una molla di costante \\({{kappa}}\\) newton al metro oscilla con energia totale \\({{tot}}\\) joule. A quale allungamento si ferma e inverte il moto?",
+   "explanation": "Nel punto di inversione l’energia è tutta elastica: \\(kx^2/2=E\\), quindi \\(x=\\sqrt{2E/k}=\\sqrt{{{2*tot}}/{{kappa}}}={{risposta}}\\) metri, qualunque sia la massa appesa.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "2*tot/kappa",
+     "why": "Il rapporto va estratto sotto radice, perché l’energia contiene il quadrato dell’allungamento."
+    },
+    {
+     "value": "sqrt(2*tot/kappa)*2",
+     "why": "L’ampiezza si legge direttamente dalla radice, senza fattori."
+    },
+    {
+     "value": "tot",
+     "why": "Quella è l’energia, in joule."
+    },
+    {
+     "value": "kappa",
+     "why": "Quella è la costante elastica, in newton al metro."
+    }
+   ]
+  },
+  {
+   "id": "pf08-velocita-fuga",
+   "topic": "velocità di fuga",
+   "concepts": [
+    "energia potenziale gravitazionale e velocità di fuga"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      40,
+      45,
+      50
+     ]
+    },
+    {
+     "name": "rag",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      36,
+      40,
+      45,
+      49,
+      50,
+      64,
+      72,
+      80,
+      98,
+      100,
+      125,
+      128,
+      144,
+      160,
+      180,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(rag)",
+    "max(0,1-abs(2*g*rag-round(sqrt(2*g*rag))*round(sqrt(2*g*rag))))",
+    "abs(sqrt(2*g*rag)-1)",
+    "abs(sqrt(2*g*rag)-g)",
+    "abs(sqrt(2*g*rag)-rag)",
+    "abs(sqrt(2*g*rag)-2*g*rag)",
+    "abs(sqrt(2*g*rag)-g*rag)"
+   ],
+   "answer": "sqrt(2*g*rag)",
+   "check": "risposta*risposta-2*g*rag",
+   "prompt": "Su un planetoide il campo gravitazionale alla superficie vale \\({{g}}\\) newton al chilogrammo e il raggio misura \\({{rag}}\\) metri. Quanto vale la velocità di fuga dalla superficie?",
+   "explanation": "La velocità di fuga vale \\(v=\\sqrt{2gR}=\\sqrt{{{2*g*rag}}}={{risposta}}\\) metri al secondo, e come l’energia potenziale cresce con il raggio.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "2*g*rag",
+     "why": "Il prodotto va estratto sotto radice."
+    },
+    {
+     "value": "g*rag",
+     "why": "Il prodotto va raddoppiato e poi estratto sotto radice."
+    },
+    {
+     "value": "rag",
+     "why": "Quello è il raggio, in metri."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo gravitazionale, in newton al chilogrammo."
+    }
+   ]
+  },
+  {
+   "id": "pf08-scelta-sistema",
+   "topic": "scelta del sistema",
+   "concepts": [
+    "scelta del sistema nei bilanci energetici",
+    "lavoro delle forze dissipative"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      4,
+      5,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "h",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "res",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(h)",
+    "abs(res)",
+    "abs(res-100)",
+    "max(0,1-abs(mas*g*h*res-round(mas*g*h*res/100)*100))",
+    "abs(mas*g*h*res/100-mas*g*h)",
+    "abs(mas*g*h*res/100-mas*g*h*(100-res)/100)",
+    "abs(mas*g*h*res/100-res)"
+   ],
+   "answer": "mas*g*h*res/100",
+   "check": "risposta*100-mas*g*h*res",
+   "prompt": "Un argano solleva un carico di \\({{mas}}\\) chilogrammi per \\({{h}}\\) metri dove il campo vale \\({{g}}\\) newton al chilogrammo, e il \\({{res}}\\) per cento dell’energia spesa resta al carico. Quanta energia ha ricevuto il carico?",
+   "explanation": "Contando il solo carico come sistema, l’energia ricevuta vale \\({{res}}\\) per cento di \\({{mas*g*h}}\\) joule, cioè \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas*g*h",
+     "why": "Una parte dell’energia resta fuori dal sistema scelto."
+    },
+    {
+     "value": "mas*g*h*(100-res)/100",
+     "why": "Quella è la parte dispersa fuori dal carico."
+    },
+    {
+     "value": "res",
+     "why": "Quella è la frazione, in percentuale."
+    },
+    {
+     "value": "mas*g*h*100/res",
+     "why": "La frazione moltiplica l’energia potenziale acquistata."
+    }
+   ]
+  }
+ ]
+}

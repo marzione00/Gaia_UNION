@@ -1,0 +1,1924 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-02",
+ "planet": 26,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Vettori e sistemi di riferimento · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf02-modulo",
+   "topic": "modulo di un vettore",
+   "concepts": [
+    "modulo, direzione e verso",
+    "componenti cartesiane"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48,
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "max(0,1-abs(a*a+b*b-round(sqrt(a*a+b*b))*round(sqrt(a*a+b*b))))",
+    "abs(a-b)"
+   ],
+   "answer": "sqrt(a*a+b*b)",
+   "check": "risposta*risposta-(a*a+b*b)",
+   "prompt": "Un vettore ha componenti \\(({{a}};{{b}})\\). Quanto vale il suo modulo?",
+   "explanation": "Il modulo vale \\(\\sqrt{{{a}}^2+{{b}}^2}=\\sqrt{{{a*a+b*b}}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "La somma delle componenti sopravvaluta il modulo, che segue il teorema di Pitagora."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "La differenza delle componenti descrive uno sbilanciamento, mentre il modulo le combina in quadratura."
+    },
+    {
+     "value": "max(a,b)",
+     "why": "La componente maggiore da sola trascura il contributo dell'altra."
+    },
+    {
+     "value": "(a+b)/2",
+     "why": "La media delle componenti non ha relazione con la lunghezza del vettore."
+    }
+   ]
+  },
+  {
+   "id": "pf02-componenti",
+   "topic": "componenti da modulo e angolo",
+   "concepts": [
+    "componenti cartesiane",
+    "coordinate polari e angoli di rotta",
+    "trigonometria e radianti"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150
+     ]
+    },
+    {
+     "name": "ang",
+     "values": [
+      30,
+      60,
+      120,
+      150,
+      210,
+      240,
+      300,
+      330
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(ang)",
+    "abs(cos(ang*3.14159265358979/180))-0.001"
+   ],
+   "answer": "r*cos(ang*3.14159265358979/180)",
+   "check": "risposta-r*cos(ang*3.14159265358979/180)",
+   "prompt": "Un vettore ha modulo \\({{r}}\\) e forma un angolo di \\({{ang}}^\\circ\\) con l'asse delle ascisse. Quanto vale la sua componente lungo quell'asse?",
+   "explanation": "La componente orizzontale vale \\(r\\cos\\theta={{r}}\\cos {{ang}}^\\circ={{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "r*sin(ang*3.14159265358979/180)",
+     "why": "Il seno dà la componente perpendicolare all'asse delle ascisse."
+    },
+    {
+     "value": "r*tan(ang*3.14159265358979/180)",
+     "why": "La tangente è il rapporto fra le due componenti, mentre qui serve una sola."
+    },
+    {
+     "value": "r*cos(ang*3.14159265358979/180)/2",
+     "why": "Il fattore due resta estraneo alla proiezione di un vettore."
+    },
+    {
+     "value": "r*cos(ang*3.14159265358979/180)*2",
+     "why": "La proiezione vale al massimo quanto il modulo."
+    }
+   ]
+  },
+  {
+   "id": "pf02-somma",
+   "topic": "somma di vettori",
+   "concepts": [
+    "somma e differenza di vettori",
+    "componenti cartesiane"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "ax",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "ay",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "bx",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "by",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(ax+bx)",
+    "abs(ay+by)",
+    "abs(ax)",
+    "abs(bx)",
+    "abs(ax+bx-(ay+by))",
+    "abs(ax-bx)"
+   ],
+   "answer": "ax+bx",
+   "check": "risposta-(ax+bx)",
+   "prompt": "Due vettori valgono \\(({{ax}};{{ay}})\\) e \\(({{bx}};{{by}})\\). Quanto vale la prima componente della loro somma?",
+   "explanation": "Le componenti si sommano una per una: \\({{ax}}{{sign(bx)}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ax-bx",
+     "why": "La sottrazione appartiene alla differenza dei due vettori."
+    },
+    {
+     "value": "ay+by",
+     "why": "Quella è la seconda componente della somma."
+    },
+    {
+     "value": "ax*bx",
+     "why": "Le componenti di una somma si sommano invece di moltiplicarsi."
+    },
+    {
+     "value": "ax+by",
+     "why": "Ogni componente si somma con quella dello stesso asse."
+    }
+   ]
+  },
+  {
+   "id": "pf02-scalare",
+   "topic": "prodotto scalare",
+   "concepts": [
+    "prodotto scalare",
+    "invarianza del modulo e del prodotto scalare"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ax",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "ay",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "bx",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "by",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(ax*bx+ay*by)",
+    "abs(ax)",
+    "abs(by)",
+    "abs(ax*bx-ay*by)",
+    "abs(ax*bx+ay*by-(ax*by+ay*bx))"
+   ],
+   "answer": "ax*bx+ay*by",
+   "check": "risposta-(ax*bx+ay*by)",
+   "prompt": "Quanto vale il prodotto scalare fra \\(({{ax}};{{ay}})\\) e \\(({{bx}};{{by}})\\)?",
+   "explanation": "Il prodotto scalare somma i prodotti delle componenti omologhe: \\(({{ax}})({{bx}})+({{ay}})({{by}})={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ax*by+ay*bx",
+     "why": "I prodotti vanno presi fra componenti dello stesso asse."
+    },
+    {
+     "value": "ax*bx-ay*by",
+     "why": "Il prodotto scalare somma i due contributi."
+    },
+    {
+     "value": "ax*by-ay*bx",
+     "why": "Quella combinazione dà la componente del prodotto vettoriale."
+    },
+    {
+     "value": "(ax+ay)*(bx+by)",
+     "why": "Il prodotto delle somme aggiunge termini misti estranei al prodotto scalare."
+    }
+   ]
+  },
+  {
+   "id": "pf02-vettoriale",
+   "topic": "prodotto vettoriale",
+   "concepts": [
+    "prodotto vettoriale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ax",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "ay",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "bx",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "by",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(ax*by-ay*bx)",
+    "abs(ax)",
+    "abs(by)",
+    "abs(ax*by-ay*bx-(ax*bx+ay*by))",
+    "abs(ax*by+ay*bx-(ax*by-ay*bx))"
+   ],
+   "answer": "ax*by-ay*bx",
+   "check": "risposta-(ax*by-ay*bx)",
+   "prompt": "Due vettori del piano valgono \\(({{ax}};{{ay}})\\) e \\(({{bx}};{{by}})\\). Quanto vale la componente del loro prodotto vettoriale perpendicolare al piano?",
+   "explanation": "Nel piano il prodotto vettoriale ha una sola componente: \\(({{ax}})({{by}})-({{ay}})({{bx}})={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ay*bx-ax*by",
+     "why": "Il verso del prodotto vettoriale segue l'ordine dei fattori."
+    },
+    {
+     "value": "ax*bx+ay*by",
+     "why": "Quella somma è il prodotto scalare."
+    },
+    {
+     "value": "ax*by+ay*bx",
+     "why": "I due termini entrano con segni opposti."
+    },
+    {
+     "value": "ax*bx-ay*by",
+     "why": "I prodotti incrociati sono quelli fra assi diversi."
+    }
+   ]
+  },
+  {
+   "id": "pf02-versore",
+   "topic": "versori",
+   "concepts": [
+    "versori e prodotto per uno scalare",
+    "modulo, direzione e verso"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48,
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48
+     ]
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "max(0,1-abs(a*a+b*b-round(sqrt(a*a+b*b))*round(sqrt(a*a+b*b))))",
+    "abs(k-1)",
+    "abs(k-round(sqrt(a*a+b*b)))",
+    "abs(k*k-k*round(sqrt(a*a+b*b)))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "prompt": "Un vettore di componenti \\(({{a}};{{b}})\\) viene ridotto al proprio versore e poi moltiplicato per \\({{k}}\\). Quanto vale il modulo del risultato?",
+   "explanation": "Il versore ha modulo uno, quindi moltiplicandolo per \\({{k}}\\) si ottiene un vettore di modulo \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "k*round(sqrt(a*a+b*b))",
+     "why": "Ridurre al versore cancella il modulo di partenza."
+    },
+    {
+     "value": "round(sqrt(a*a+b*b))",
+     "why": "Il fattore di scala moltiplica il versore, che ha modulo uno."
+    },
+    {
+     "value": "k+round(sqrt(a*a+b*b))",
+     "why": "Il modulo di partenza esce dal conto quando si passa al versore."
+    },
+    {
+     "value": "k*k",
+     "why": "Il fattore di scala entra una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf02-momento",
+   "topic": "momento di una forza",
+   "concepts": [
+    "momento di una forza",
+    "prodotto vettoriale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "F",
+     "values": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "ang",
+     "values": [
+      30,
+      90,
+      150
+     ]
+    }
+   ],
+   "guards": [
+    "abs(F)",
+    "abs(d)",
+    "abs(sin(ang*3.14159265358979/180))-0.01"
+   ],
+   "answer": "F*d*sin(ang*3.14159265358979/180)/100",
+   "check": "risposta*100-F*d*sin(ang*3.14159265358979/180)",
+   "prompt": "Una forza di \\({{F}}\\) newton agisce a \\({{d}}\\) centimetri dal perno, con un angolo di \\({{ang}}^\\circ\\) rispetto al braccio. Quanto vale il momento, in newton metro?",
+   "explanation": "Il momento vale \\(M=Fd\\sin\\theta={{F}}\\cdot{{d/100|2}}\\ \\mathrm{m}\\cdot\\sin {{ang}}^\\circ={{risposta|2}}\\) newton metro.",
+   "format": "\\({{valore|2}}\\ \\mathrm{N\\,m}\\)",
+   "distractors": [
+    {
+     "value": "F*d/100",
+     "why": "Soltanto la componente perpendicolare della forza fa ruotare il corpo."
+    },
+    {
+     "value": "F*d*cos(ang*3.14159265358979/180)/100",
+     "why": "Il coseno dà la componente lungo il braccio, che spinge senza far ruotare."
+    },
+    {
+     "value": "F*d*sin(ang*3.14159265358979/180)",
+     "why": "I centimetri vanno portati in metri prima del conto."
+    },
+    {
+     "value": "F*sin(ang*3.14159265358979/180)/100",
+     "why": "Il braccio moltiplica la forza nel momento."
+    }
+   ]
+  },
+  {
+   "id": "pf02-equilibrio",
+   "topic": "equilibrio di forze",
+   "concepts": [
+    "equilibrio di forze",
+    "somma e differenza di vettori"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "fx",
+     "from": -40,
+     "to": 40,
+     "step": 4
+    },
+    {
+     "name": "fy",
+     "from": -40,
+     "to": 40,
+     "step": 4
+    },
+    {
+     "name": "gx",
+     "from": -40,
+     "to": 40,
+     "step": 4
+    },
+    {
+     "name": "gy",
+     "from": -40,
+     "to": 40,
+     "step": 4
+    }
+   ],
+   "guards": [
+    "abs(fx+gx)",
+    "abs(fy+gy)",
+    "abs(fx)",
+    "abs(gy)",
+    "abs(fx+gx-(fy+gy))"
+   ],
+   "answer": "0-(fx+gx)",
+   "check": "risposta+(fx+gx)",
+   "prompt": "Su un corpo in equilibrio agiscono \\(({{fx}};{{fy}})\\) e \\(({{gx}};{{gy}})\\) newton, più una terza forza. Quanto vale la prima componente della terza forza?",
+   "explanation": "La terza forza annulla la somma delle prime due: la sua prima componente vale \\(-({{fx}}{{sign(gx)}})={{risposta}}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "fx+gx",
+     "why": "La terza forza deve annullare la somma, quindi ne cambia il segno."
+    },
+    {
+     "value": "0-(fy+gy)",
+     "why": "Quella è la seconda componente della forza equilibrante."
+    },
+    {
+     "value": "0-fx",
+     "why": "L'equilibrio riguarda la somma di tutte le forze, quindi entrambe pesano."
+    },
+    {
+     "value": "fx-gx",
+     "why": "La differenza delle due forze non ha ruolo nell'equilibrio."
+    }
+   ]
+  },
+  {
+   "id": "pf02-spostamento",
+   "topic": "spostamento e distanza",
+   "concepts": [
+    "spostamento e distanza percorsa",
+    "navigazione stimata"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48,
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "max(0,1-abs(a*a+b*b-round(sqrt(a*a+b*b))*round(sqrt(a*a+b*b))))",
+    "abs(a-b)"
+   ],
+   "answer": "sqrt(a*a+b*b)",
+   "check": "risposta*risposta-(a*a+b*b)",
+   "prompt": "Un rover percorre \\({{a}}\\) chilometri verso est e poi \\({{b}}\\) verso nord. Quanto vale il modulo del suo spostamento, in chilometri?",
+   "explanation": "Lo spostamento è il segmento che unisce partenza e arrivo: \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\) chilometri, meno dei \\({{a+b}}\\) percorsi.",
+   "format": "\\({{valore}}\\ \\mathrm{km}\\)",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "La somma dei due tratti è la distanza percorsa, mentre lo spostamento taglia in diagonale."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "La differenza dei due tratti non misura la diagonale del rettangolo."
+    },
+    {
+     "value": "max(a,b)",
+     "why": "Il tratto maggiore da solo trascura l'altro."
+    },
+    {
+     "value": "(a+b)/2",
+     "why": "La media dei due tratti non ha relazione con la diagonale."
+    }
+   ]
+  },
+  {
+   "id": "pf02-velocita-relativa",
+   "topic": "velocità relativa",
+   "concepts": [
+    "velocità relativa",
+    "sistemi di riferimento"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48,
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "max(0,1-abs(a*a+b*b-round(sqrt(a*a+b*b))*round(sqrt(a*a+b*b))))",
+    "abs(a-b)"
+   ],
+   "answer": "sqrt(a*a+b*b)",
+   "check": "risposta*risposta-(a*a+b*b)",
+   "prompt": "Una navetta vola a \\({{a}}\\) metri al secondo rispetto all'aria, che a sua volta si muove a \\({{b}}\\) metri al secondo in direzione perpendicolare. Quanto vale la velocità rispetto al suolo?",
+   "explanation": "Le due velocità sono perpendicolari, quindi si compongono in quadratura: \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "Le due velocità si sommerebbero così se avessero la stessa direzione."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "La differenza vale per velocità opposte, mentre qui sono perpendicolari."
+    },
+    {
+     "value": "max(a,b)",
+     "why": "La maggiore delle due trascura il contributo dell'altra."
+    },
+    {
+     "value": "(a+b)/2",
+     "why": "La media delle due velocità non compone alcun moto."
+    }
+   ]
+  },
+  {
+   "id": "pf02-rotazione",
+   "topic": "cambio di assi",
+   "concepts": [
+    "cambio di assi e rotazioni",
+    "invarianza del modulo e del prodotto scalare"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48,
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      4,
+      12,
+      8,
+      24,
+      15,
+      12,
+      40,
+      24,
+      60,
+      16,
+      35,
+      48,
+      20,
+      36,
+      30,
+      24,
+      21,
+      48,
+      28,
+      32,
+      45,
+      60,
+      36,
+      45,
+      40,
+      60,
+      44,
+      56,
+      48,
+      52,
+      42,
+      56,
+      60,
+      55,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      9,
+      10,
+      11,
+      12,
+      12,
+      14,
+      15,
+      15,
+      16,
+      18,
+      20,
+      20,
+      21,
+      24,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      33,
+      33,
+      36,
+      39,
+      40,
+      42,
+      45,
+      48
+     ]
+    },
+    {
+     "name": "ang",
+     "values": [
+      15,
+      30,
+      45,
+      60,
+      75,
+      90
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "max(0,1-abs(a*a+b*b-round(sqrt(a*a+b*b))*round(sqrt(a*a+b*b))))",
+    "abs(ang)"
+   ],
+   "answer": "sqrt(a*a+b*b)",
+   "check": "risposta*risposta-(a*a+b*b)",
+   "prompt": "Un vettore di componenti \\(({{a}};{{b}})\\) viene riscritto in assi ruotati di \\({{ang}}^\\circ\\). Quanto vale il suo modulo nei nuovi assi?",
+   "explanation": "Una rotazione degli assi cambia le componenti e lascia il modulo: resta \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "a",
+     "why": "Le singole componenti cambiano con la rotazione, mentre il modulo resta."
+    },
+    {
+     "value": "b",
+     "why": "Le singole componenti cambiano con la rotazione, mentre il modulo resta."
+    },
+    {
+     "value": "a+b",
+     "why": "La somma delle componenti cambia con gli assi e sopravvaluta il modulo."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "La differenza delle componenti cambia con gli assi e sottovaluta il modulo."
+    }
+   ]
+  },
+  {
+   "id": "pf02-obliqua",
+   "topic": "scomposizione obliqua",
+   "concepts": [
+    "scomposizione lungo direzioni oblique",
+    "trigonometria e radianti"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "P",
+     "values": [
+      20,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "ang",
+     "values": [
+      15,
+      30,
+      45,
+      60,
+      75
+     ]
+    }
+   ],
+   "guards": [
+    "abs(P)",
+    "abs(sin(ang*3.14159265358979/180))-0.01"
+   ],
+   "answer": "P*sin(ang*3.14159265358979/180)",
+   "check": "risposta-P*sin(ang*3.14159265358979/180)",
+   "prompt": "Un corpo di peso \\({{P}}\\) newton sta su un piano inclinato di \\({{ang}}^\\circ\\). Quanto vale la componente del peso parallela al piano?",
+   "explanation": "La componente lungo il piano vale \\(P\\sin\\theta={{P}}\\cdot\\sin {{ang}}^\\circ={{risposta|2}}\\) newton.",
+   "format": "\\({{valore|2}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "P*cos(ang*3.14159265358979/180)",
+     "why": "Il coseno dà la componente premuta contro il piano."
+    },
+    {
+     "value": "P*tan(ang*3.14159265358979/180)",
+     "why": "La tangente è il rapporto fra le due componenti."
+    },
+    {
+     "value": "P",
+     "why": "Soltanto su un piano verticale il peso scivolerebbe per intero."
+    },
+    {
+     "value": "P/sin(ang*3.14159265358979/180)",
+     "why": "La proiezione riduce il peso invece di aumentarlo."
+    }
+   ]
+  },
+  {
+   "id": "pf02-scalari-vettori",
+   "topic": "scalari e vettori",
+   "concepts": [
+    "grandezze scalari e grandezze vettoriali"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "values": [
+      12,
+      18,
+      24,
+      36,
+      48
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      3,
+      5,
+      8,
+      12,
+      15
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      4,
+      6,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(T)",
+    "abs(d)",
+    "abs(t-1)"
+   ],
+   "answer": "d",
+   "check": "risposta-d",
+   "prompt": "Durante una traversata si registrano una temperatura di \\({{T}}\\) gradi, uno spostamento di \\({{d}}\\) chilometri verso nord e una durata di \\({{t}}\\) ore. Quale delle tre è una grandezza vettoriale?",
+   "explanation": "La temperatura è uno scalare, mentre lo spostamento di \\({{d}}\\) chilometri porta con sé una direzione e un verso.",
+   "choices": [
+    {
+     "text": "lo spostamento di \\({{d}}\\) chilometri verso nord",
+     "correct": true
+    },
+    {
+     "text": "la temperatura di \\({{T}}\\) gradi",
+     "why": "La temperatura si descrive con un numero e la sua unità, senza alcuna direzione."
+    },
+    {
+     "text": "la durata di \\({{t}}\\) ore",
+     "why": "Il tempo trascorso si descrive con un numero e la sua unità, senza alcuna direzione."
+    },
+    {
+     "text": "tutte e tre, perché hanno un'unità di misura",
+     "why": "Avere un'unità di misura accomuna scalari e vettori, mentre la direzione distingue."
+    },
+    {
+     "text": "nessuna, perché nessuna ha un segno",
+     "why": "Il segno distingue i versi su una retta, mentre un vettore porta una direzione nello spazio."
+    }
+   ]
+  },
+  {
+   "id": "pf02-lorentz",
+   "topic": "forza di Lorentz",
+   "concepts": [
+    "campo magnetico e forza di Lorentz",
+    "prodotto vettoriale"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "Bm",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "ang",
+     "values": [
+      30,
+      90,
+      150
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(vel)",
+    "abs(Bm)",
+    "abs(sin(ang*3.14159265358979/180))-0.01"
+   ],
+   "answer": "q*vel*Bm*sin(ang*3.14159265358979/180)/1000",
+   "check": "risposta*1000-q*vel*Bm*sin(ang*3.14159265358979/180)",
+   "prompt": "Una carica di \\({{q}}\\) millicoulomb viaggia a \\({{vel}}\\) metri al secondo in un campo di \\({{Bm}}\\) tesla, con un angolo di \\({{ang}}^\\circ\\) fra velocità e campo. Quanto vale la forza magnetica, in newton?",
+   "explanation": "La forza vale \\(F=qvB\\sin\\theta={{q}}\\cdot 10^{-3}\\ \\mathrm{C}\\cdot{{vel}}\\ \\mathrm{m/s}\\cdot{{Bm}}\\ \\mathrm{T}\\cdot\\sin {{ang}}^\\circ={{risposta|2}}\\) newton.",
+   "format": "\\({{valore|2}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "q*vel*Bm/1000",
+     "why": "Soltanto la componente della velocità perpendicolare al campo genera forza."
+    },
+    {
+     "value": "q*vel*Bm*cos(ang*3.14159265358979/180)/1000",
+     "why": "Il coseno annullerebbe la forza quando velocità e campo sono perpendicolari."
+    },
+    {
+     "value": "q*vel*Bm*sin(ang*3.14159265358979/180)",
+     "why": "I millicoulomb vanno portati in coulomb prima del conto."
+    },
+    {
+     "value": "q*Bm*sin(ang*3.14159265358979/180)/1000",
+     "why": "La velocità entra nel prodotto, perché una carica ferma non sente forza magnetica."
+    }
+   ]
+  },
+  {
+   "id": "pf02-radianti",
+   "topic": "radianti",
+   "concepts": [
+    "trigonometria e radianti"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      10,
+      15,
+      20,
+      24,
+      30,
+      36,
+      40,
+      45,
+      50,
+      60,
+      72,
+      75,
+      80,
+      90,
+      100,
+      108,
+      120,
+      135,
+      140,
+      144,
+      150,
+      160,
+      200,
+      210,
+      225,
+      240,
+      270,
+      300,
+      315,
+      330,
+      350,
+      360
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(g-180)"
+   ],
+   "answer": "g*3.14159265358979/180",
+   "check": "risposta*180-g*3.14159265358979",
+   "prompt": "Quanto vale \\({{g}}^\\circ\\) in radianti?",
+   "explanation": "Mezzo giro vale \\(\\pi\\) radianti, quindi \\({{g}}^\\circ={{g}}\\pi/180={{risposta|3}}\\) radianti.",
+   "format": "\\({{valore|3}}\\ \\mathrm{rad}\\)",
+   "distractors": [
+    {
+     "value": "g*180/3.14159265358979",
+     "why": "Quel conto riporta i radianti in gradi, nel verso opposto."
+    },
+    {
+     "value": "g/180",
+     "why": "Il fattore \\(\\pi\\) accompagna la conversione in radianti."
+    },
+    {
+     "value": "g*3.14159265358979/360",
+     "why": "Mezzo giro vale \\(\\pi\\), quindi al denominatore sta centottanta."
+    },
+    {
+     "value": "g*2*3.14159265358979/180",
+     "why": "Il fattore due raddoppierebbe l'angolo."
+    }
+   ]
+  },
+  {
+   "id": "pf02-rotta",
+   "topic": "angoli di rotta",
+   "concepts": [
+    "coordinate polari e angoli di rotta",
+    "navigazione stimata"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "rotta",
+     "values": [
+      30,
+      60,
+      120,
+      150,
+      210,
+      240,
+      300,
+      330
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(rotta)",
+    "abs(cos(rotta*3.14159265358979/180))-0.001"
+   ],
+   "answer": "r*cos(rotta*3.14159265358979/180)",
+   "check": "risposta-r*cos(rotta*3.14159265358979/180)",
+   "prompt": "Un rover percorre \\({{r}}\\) chilometri con rotta \\({{rotta}}^\\circ\\), misurata dal nord in senso orario. Di quanto si sposta verso nord?",
+   "explanation": "La rotta si misura dal nord in senso orario, quindi lo spostamento verso nord vale \\(r\\cos\\theta={{r}}\\cos {{rotta}}^\\circ={{risposta|2}}\\) chilometri.",
+   "format": "\\({{valore|2}}\\ \\mathrm{km}\\)",
+   "distractors": [
+    {
+     "value": "r*sin(rotta*3.14159265358979/180)",
+     "why": "Il seno della rotta dà lo spostamento verso est."
+    },
+    {
+     "value": "r",
+     "why": "Soltanto con rotta zero tutto lo spostamento andrebbe a nord."
+    },
+    {
+     "value": "r*cos(rotta*3.14159265358979/180)/2",
+     "why": "La proiezione non va dimezzata."
+    },
+    {
+     "value": "r*tan(rotta*3.14159265358979/180)",
+     "why": "La tangente è il rapporto fra le due proiezioni."
+    }
+   ]
+  },
+  {
+   "id": "pf02-incertezza-vettore",
+   "topic": "incertezza di un vettore",
+   "concepts": [
+    "incertezza delle misure vettoriali",
+    "componenti cartesiane"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "ua",
+     "values": [
+      3,
+      4,
+      6,
+      8,
+      12,
+      5,
+      9
+     ]
+    },
+    {
+     "name": "ub",
+     "values": [
+      4,
+      3,
+      8,
+      6,
+      5,
+      12,
+      16
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ua)",
+    "abs(ub)",
+    "abs(ua-ub)"
+   ],
+   "answer": "sqrt(ua*ua+ub*ub)",
+   "check": "risposta*risposta-(ua*ua+ub*ub)",
+   "prompt": "Le due componenti di uno spostamento sono note con incertezze di \\({{ua}}\\) e \\({{ub}}\\) metri. Con quale incertezza si conosce il modulo, quando le due componenti sono uguali fra loro?",
+   "explanation": "Le due componenti sono indipendenti, quindi le incertezze si combinano in quadratura: \\(\\sqrt{{{ua}}^2+{{ub}}^2}={{risposta|2}}\\) metri.",
+   "format": "\\({{valore|2}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "ua+ub",
+     "why": "La somma diretta vale per il caso peggiore, mentre componenti indipendenti si combinano in quadratura."
+    },
+    {
+     "value": "max(ua,ub)",
+     "why": "La maggiore delle due trascura il contributo dell'altra."
+    },
+    {
+     "value": "abs(ua-ub)",
+     "why": "La differenza sottostima l'incertezza, che cresce combinando due misure."
+    },
+    {
+     "value": "(ua+ub)/2",
+     "why": "La media delle due incertezze non ha giustificazione statistica."
+    }
+   ]
+  },
+  {
+   "id": "pf02-riferimento",
+   "topic": "sistemi di riferimento",
+   "concepts": [
+    "sistemi di riferimento",
+    "velocità relativa"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "vt",
+     "values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "vp",
+     "values": [
+      1,
+      2,
+      3,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vt)",
+    "abs(vp)",
+    "abs(vt-vp)",
+    "abs(vt-2*vp)"
+   ],
+   "answer": "vt+vp",
+   "check": "risposta-(vt+vp)",
+   "prompt": "Un nastro trasportatore scorre a \\({{vt}}\\) metri al secondo e un tecnico ci cammina sopra a \\({{vp}}\\) metri al secondo nello stesso verso. Quanto vale la sua velocità rispetto al suolo?",
+   "explanation": "Chi sta a terra vede la somma delle due velocità: \\({{vt}}+{{vp}}={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "vt-vp",
+     "why": "La differenza vale quando il tecnico cammina nel verso opposto."
+    },
+    {
+     "value": "vp",
+     "why": "Quella è la velocità rispetto al nastro, che a sua volta si muove."
+    },
+    {
+     "value": "vt",
+     "why": "Quella è la velocità del nastro, senza il passo del tecnico."
+    },
+    {
+     "value": "vt*vp",
+     "why": "Le velocità si compongono per somma invece che per prodotto."
+    }
+   ]
+  },
+  {
+   "id": "pf02-stimata",
+   "topic": "navigazione stimata",
+   "concepts": [
+    "navigazione stimata",
+    "somma e differenza di vettori"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "d1",
+     "values": [
+      12,
+      16,
+      20,
+      24,
+      30,
+      36,
+      40
+     ]
+    },
+    {
+     "name": "d2",
+     "values": [
+      9,
+      15,
+      21,
+      27,
+      33,
+      45
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d1)",
+    "abs(d2)",
+    "abs(t-1)",
+    "abs(d1-d2)"
+   ],
+   "answer": "(d1+d2)/t",
+   "check": "risposta*t-(d1+d2)",
+   "prompt": "Un rover percorre \\({{d1}}\\) chilometri verso est e poi \\({{d2}}\\) verso nord, in \\({{t}}\\) ore. Quanto vale la sua velocità media lungo il percorso, in chilometri all'ora?",
+   "explanation": "La distanza percorsa vale \\({{d1}}+{{d2}}={{d1+d2}}\\) chilometri e il tempo \\({{t}}\\) ore, quindi la velocità media vale \\({{risposta|2}}\\) chilometri all'ora.",
+   "format": "\\({{valore|2}}\\ \\mathrm{km/h}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(d1*d1+d2*d2)/t",
+     "why": "Quel conto usa lo spostamento, mentre la velocità media lungo il percorso usa la distanza percorsa."
+    },
+    {
+     "value": "(d1+d2)*t",
+     "why": "Il tempo va al denominatore, perché una velocità è una distanza divisa per un tempo."
+    },
+    {
+     "value": "d1/t",
+     "why": "Il percorso comprende entrambi i tratti."
+    },
+    {
+     "value": "(d1+d2)/(2*t)",
+     "why": "Il tempo totale è già quello dichiarato, senza raddoppiarlo."
+    }
+   ]
+  }
+ ]
+}

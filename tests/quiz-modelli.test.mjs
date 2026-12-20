@@ -105,6 +105,16 @@ test('modelli: i vincoli tengono i numeri puliti', () => {
     }
 });
 
+test('modelli: il quesito chiede e la spiegazione risponde', () => {
+    for (const { file, bank } of banks) for (const t of bank.templates) {
+        // Testo e spiegazione si scambiano con facilità, e lo scambio porterebbe la risposta dentro la domanda.
+        assert.ok(!/\{\{\s*risposta\s*(\|[^}]*)?\}\}/.test(t.prompt), `${file} ${t.id}: la risposta compare nel testo del quesito`);
+        assert.ok(/\{\{/.test(t.explanation) || t.choices, `${file} ${t.id}: la spiegazione non usa alcun segnaposto`);
+        if (t.explanation.trim().endsWith('?'))
+            assert.ok(t.prompt.trim().endsWith('?'), `${file} ${t.id}: la spiegazione è scritta come domanda`);
+    }
+});
+
 test('modelli: le espressioni usano il motore dei moduli', () => {
     assert.equal(evaluate('2+3*4'), 14);
     assert.equal(evaluate('a*b', { a: 3, b: 4 }), 12);

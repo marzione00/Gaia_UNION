@@ -33,14 +33,15 @@ test('vista: la riga di stato dice ambito, posizione e tempo', () => {
     assert.match(status(t, 0), /nessuna prova in corso/);
     execute(t, 'SIM matematica 5', { banks, now: 0 });
     const s = status(t, 0);
-    assert.match(s, /^matematica · .+ · (quesito )?1\/5( · date 0)? · \d\d:\d\d$/);
+    assert.match(s, /^matematica · .+ · (quesito )?1\/5( · risposte 0)? · \d\d:\d\d$/);
     execute(t, 'A', { banks, now: 1000 });
     assert.match(status(t, 1000), /2\/5/);
     // Su una griglia stretta la stessa riga si accorcia, perché la console non la manda a capo.
     for (const cols of [60, 40, 28, 20]) assert.ok(status(t, 0, cols).length <= cols, `${cols}: ${status(t, 0, cols)}`);
     assert.match(status(t, 0, 40), /^matematica · \d+\/5 · \d\d:\d\d$/);
-    const tempo = status(t, 0).match(/(\d\d):(\d\d)/);
-    assert.ok(Number(tempo[1]) * 60 + Number(tempo[2]) > 0, 'il tempo deve essere positivo all’inizio');
+    // 2.2.0: il cronometro conta quanto dura la prova, quindi parte da zero e sale.
+    assert.match(status(t, 0), /00:00/);
+    assert.match(status(t, 95000), /01:35/);
     execute(t, 'STOP', { banks, now: 2000 });
     assert.match(status(t, 2000), /^esito \d+(,\d)?\/100 · matematica/i);
     assert.ok(!status(t, 2000).includes('.'), 'i numeri si scrivono con la virgola');
@@ -49,7 +50,9 @@ test('vista: la riga di stato dice ambito, posizione e tempo', () => {
 
 test('vista: i pulsanti seguono lo stato della console', () => {
     const t = newTerminal();
-    assert.deepEqual(keys(t).map(k => k[1]), ['SIM matematica', 'SCOPES', 'AVANZATI', 'HELP']);
+    // 2.2.0: a console ferma i due pulsanti dicono le due strade, una unità oppure una disciplina intera.
+    assert.deepEqual(keys(t).map(k => k[1]), ['UNITA', 'DISCIPLINE', 'AVANZATI', 'HELP']);
+    for (const [etichetta] of keys(t)) assert.ok(etichetta.length <= 14, `etichetta lunga: ${etichetta}`);
     assert.equal(keys(t).find(k => k[1] === 'AVANZATI')[0], 'AVANZATI', 'di norma gli avanzati sono fuori');
     t.avanzati = true;
     assert.equal(keys(t).find(k => k[1] === 'AVANZATI')[0], 'SOLO BASE', 'inclusi, il pulsante li toglie');

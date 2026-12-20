@@ -1,0 +1,1288 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-10",
+ "planet": 34,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Rotazioni e corpo rigido · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf10-velocita-angolare",
+   "topic": "velocità angolare",
+   "concepts": [
+    "posizione e velocità angolare"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "ang",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      40,
+      48,
+      60,
+      72,
+      90,
+      120,
+      144,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ang)",
+    "abs(t)",
+    "abs(ang-t)",
+    "max(0,1-abs(ang-round(ang/t)*t))",
+    "abs(ang/t-ang)",
+    "abs(ang/t-t)",
+    "abs(ang/t-ang*t)",
+    "abs(ang/t-1)"
+   ],
+   "answer": "ang/t",
+   "check": "risposta*t-ang",
+   "prompt": "Un disco ruota di \\({{ang}}\\) radianti in \\({{t}}\\) secondi, con velocità costante. Quanto vale la sua velocità angolare?",
+   "explanation": "La velocità angolare vale \\(\\omega=\\Delta\\theta/\\Delta t={{ang}}/{{t}}={{risposta}}\\) radianti al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{rad/s}\\)",
+   "distractors": [
+    {
+     "value": "ang*t",
+     "why": "Angolo e tempo si dividono, perché il risultato misura radianti al secondo."
+    },
+    {
+     "value": "ang",
+     "why": "Quello è l’angolo percorso, in radianti."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo, in secondi."
+    },
+    {
+     "value": "ang/t*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf10-accelerazione-angolare",
+   "topic": "accelerazione angolare",
+   "concepts": [
+    "accelerazione angolare"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "wi",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "wf",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(wi)",
+    "abs(wf)",
+    "abs(t)",
+    "abs(wf-wi)",
+    "max(0,1-abs(wf-wi-round((wf-wi)/t)*t))",
+    "abs((wf-wi)/t-wf-wi)",
+    "abs((wf-wi)/t-wf+wi)",
+    "abs((wf-wi)/t-t)",
+    "abs((wf-wi)/t-(wf+wi)/t)"
+   ],
+   "answer": "(wf-wi)/t",
+   "check": "risposta*t-wf+wi",
+   "prompt": "Una ruota passa da \\({{wi}}\\) a \\({{wf}}\\) radianti al secondo in \\({{t}}\\) secondi. Quanto vale la sua accelerazione angolare?",
+   "explanation": "L’accelerazione angolare vale \\(({{wf}}-{{wi}})/{{t}}={{risposta}}\\) radianti al secondo quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{rad/s^2}\\)",
+   "distractors": [
+    {
+     "value": "(wf+wi)/t",
+     "why": "La variazione è una differenza fra stato finale e iniziale."
+    },
+    {
+     "value": "wf-wi",
+     "why": "Quella è la variazione, ancora da dividere per il tempo."
+    },
+    {
+     "value": "wf/t",
+     "why": "Anche la velocità angolare iniziale entra nel conto."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo, in secondi."
+    }
+   ]
+  },
+  {
+   "id": "pf10-angolari-lineari",
+   "topic": "grandezze angolari e lineari",
+   "concepts": [
+    "relazione fra grandezze angolari e lineari"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "rag",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(rag)",
+    "abs(w-rag)",
+    "abs(w*rag-w-rag)",
+    "abs(rag-2)",
+    "abs(w*rag-2*w)",
+    "abs(w+rag-2*w*rag)"
+   ],
+   "answer": "w*rag",
+   "check": "risposta-w*rag",
+   "prompt": "Un punto sta a \\({{rag}}\\) metri dall’asse di un disco che ruota a \\({{w}}\\) radianti al secondo. Quanto vale la sua velocità lineare?",
+   "explanation": "La velocità lineare vale \\(v=\\omega r={{w}}\\cdot{{rag}}={{risposta}}\\) metri al secondo: cresce con la distanza dall’asse.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "w+rag",
+     "why": "Velocità angolare e raggio si moltiplicano."
+    },
+    {
+     "value": "w",
+     "why": "Quella è la velocità angolare, in radianti al secondo."
+    },
+    {
+     "value": "rag",
+     "why": "Quello è il raggio, in metri."
+    },
+    {
+     "value": "w*rag*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf10-corpo-rigido",
+   "topic": "corpo rigido",
+   "concepts": [
+    "corpo rigido",
+    "relazione fra grandezze angolari e lineari"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "r1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "r2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(r1)",
+    "abs(r2)",
+    "abs(r1-r2)",
+    "abs(w*r2-w*r1)",
+    "abs(w*r2-r2)",
+    "abs(w*r2-w-r2)"
+   ],
+   "answer": "w*r2",
+   "check": "risposta-w*r2",
+   "prompt": "Su un corpo rigido in rotazione un punto a \\({{r1}}\\) metri dall’asse viaggia a \\({{w*r1}}\\) metri al secondo. Quanto vale la velocità di un punto a \\({{r2}}\\) metri dall’asse?",
+   "explanation": "Tutti i punti condividono la velocità angolare \\({{w*r1}}/{{r1}}={{w}}\\) radianti al secondo, quindi il secondo punto viaggia a \\({{w}}\\cdot{{r2}}={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "w*r1",
+     "why": "Quella è la velocità del primo punto."
+    },
+    {
+     "value": "w",
+     "why": "Quella è la velocità angolare, condivisa da tutto il corpo."
+    },
+    {
+     "value": "r2",
+     "why": "Quello è il raggio, in metri."
+    },
+    {
+     "value": "w*r1*r2",
+     "why": "La velocità angolare si ricava dal primo punto e moltiplica il nuovo raggio."
+    }
+   ]
+  },
+  {
+   "id": "pf10-momento-inerzia",
+   "topic": "momento d’inerzia",
+   "concepts": [
+    "momento d'inerzia",
+    "corpo rigido"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "rag",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(rag)",
+    "abs(rag-1)",
+    "abs(mas*rag*rag-mas*rag)",
+    "abs(mas*rag*rag-mas)",
+    "abs(mas-rag)"
+   ],
+   "answer": "mas*rag*rag",
+   "check": "risposta-mas*rag*rag",
+   "prompt": "Una massa di \\({{mas}}\\) chilogrammi gira all’estremità di un’asta leggera lunga \\({{rag}}\\) metri. Quanto vale il momento d’inerzia rispetto all’asse?",
+   "explanation": "Per una massa puntiforme \\(I=mr^2={{mas}}\\cdot{{rag}}^2={{risposta}}\\) chilogrammi per metro quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{kg\\,m^2}\\)",
+   "distractors": [
+    {
+     "value": "mas*rag",
+     "why": "Il raggio entra al quadrato."
+    },
+    {
+     "value": "mas*rag*rag/2",
+     "why": "Il fattore un mezzo vale per un disco pieno."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in chilogrammi."
+    },
+    {
+     "value": "rag*rag",
+     "why": "Anche la massa entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf10-inerzia-notevoli",
+   "topic": "momenti d’inerzia notevoli",
+   "concepts": [
+    "momenti d'inerzia notevoli"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "rag",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(rag)",
+    "abs(rag-1)",
+    "max(0,1-abs(mas*rag*rag-round(mas*rag*rag/2)*2))",
+    "abs(mas*rag*rag/2-mas*rag*rag)",
+    "abs(mas*rag*rag/2-mas*rag)",
+    "abs(mas*rag*rag/2-mas)"
+   ],
+   "answer": "mas*rag*rag/2",
+   "check": "risposta*2-mas*rag*rag",
+   "prompt": "Un disco pieno omogeneo di \\({{mas}}\\) chilogrammi ha raggio \\({{rag}}\\) metri. Quanto vale il suo momento d’inerzia rispetto all’asse centrale?",
+   "explanation": "Per il disco pieno \\(I=mr^2/2={{mas}}\\cdot{{rag}}^2/2={{risposta}}\\) chilogrammi per metro quadrato, la metà di un anello di pari massa e raggio.",
+   "format": "\\({{valore}}\\ \\mathrm{kg\\,m^2}\\)",
+   "distractors": [
+    {
+     "value": "mas*rag*rag",
+     "why": "Quel valore vale per un anello, con tutta la massa sul bordo."
+    },
+    {
+     "value": "mas*rag/2",
+     "why": "Il raggio entra al quadrato."
+    },
+    {
+     "value": "mas*rag*rag/4",
+     "why": "Il coefficiente del disco pieno vale un mezzo."
+    },
+    {
+     "value": "mas*rag",
+     "why": "Il raggio entra al quadrato."
+    }
+   ]
+  },
+  {
+   "id": "pf10-assi-paralleli",
+   "topic": "teorema degli assi paralleli",
+   "concepts": [
+    "teorema degli assi paralleli",
+    "momento d'inerzia"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "icm",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(icm)",
+    "abs(mas)",
+    "abs(d)",
+    "abs(d-1)",
+    "abs(icm-mas*d*d)",
+    "abs(icm+mas*d*d-2*icm)",
+    "abs(mas*d*d-mas*d)"
+   ],
+   "answer": "icm+mas*d*d",
+   "check": "risposta-icm-mas*d*d",
+   "prompt": "Un corpo di \\({{mas}}\\) chilogrammi ha momento d’inerzia \\({{icm}}\\) chilogrammi per metro quadrato rispetto a un asse per il centro di massa. Quanto vale rispetto a un asse parallelo a \\({{d}}\\) metri di distanza?",
+   "explanation": "Il teorema degli assi paralleli aggiunge \\(md^2={{mas}}\\cdot{{d}}^2={{mas*d*d}}\\), quindi \\(I={{icm}}+{{mas*d*d}}={{risposta}}\\) chilogrammi per metro quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{kg\\,m^2}\\)",
+   "distractors": [
+    {
+     "value": "icm-mas*d*d",
+     "why": "Spostare l’asse aumenta sempre il momento d’inerzia."
+    },
+    {
+     "value": "icm",
+     "why": "Il teorema aggiunge un termine quando l’asse si sposta."
+    },
+    {
+     "value": "mas*d*d",
+     "why": "Anche il momento rispetto al centro di massa resta nel conto."
+    },
+    {
+     "value": "icm+mas*d",
+     "why": "La distanza entra al quadrato."
+    }
+   ]
+  },
+  {
+   "id": "pf10-momento-forza",
+   "topic": "momento di una forza",
+   "concepts": [
+    "momento di una forza e accelerazione angolare",
+    "accelerazione angolare"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mom",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      144,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "inerzia",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mom)",
+    "abs(inerzia)",
+    "abs(mom-inerzia)",
+    "max(0,1-abs(mom-round(mom/inerzia)*inerzia))",
+    "abs(mom/inerzia-mom)",
+    "abs(mom/inerzia-inerzia)",
+    "abs(mom/inerzia-mom*inerzia)",
+    "abs(mom/inerzia-1)"
+   ],
+   "answer": "mom/inerzia",
+   "check": "risposta*inerzia-mom",
+   "prompt": "Un momento di \\({{mom}}\\) newton per metro agisce su un corpo con momento d’inerzia \\({{inerzia}}\\) chilogrammi per metro quadrato. Quanto vale l’accelerazione angolare?",
+   "explanation": "La seconda legge per le rotazioni dà \\(\\alpha=M/I={{mom}}/{{inerzia}}={{risposta}}\\) radianti al secondo quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{rad/s^2}\\)",
+   "distractors": [
+    {
+     "value": "mom*inerzia",
+     "why": "Momento e inerzia si dividono, come forza e massa nella traslazione."
+    },
+    {
+     "value": "mom",
+     "why": "Quello è il momento, in newton per metro."
+    },
+    {
+     "value": "inerzia",
+     "why": "Quello è il momento d’inerzia."
+    },
+    {
+     "value": "mom/inerzia*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf10-energia-rotazione",
+   "topic": "energia cinetica di rotazione",
+   "concepts": [
+    "energia cinetica di rotazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "inerzia",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(inerzia)",
+    "abs(w)",
+    "abs(w-1)",
+    "max(0,1-abs(inerzia*w*w-round(inerzia*w*w/2)*2))",
+    "abs(inerzia*w*w/2-inerzia*w)",
+    "abs(inerzia*w*w/2-inerzia*w*w)",
+    "abs(inerzia*w*w/2-inerzia)"
+   ],
+   "answer": "inerzia*w*w/2",
+   "check": "risposta*2-inerzia*w*w",
+   "prompt": "Un volano con momento d’inerzia \\({{inerzia}}\\) chilogrammi per metro quadrato gira a \\({{w}}\\) radianti al secondo. Quanta energia cinetica di rotazione possiede?",
+   "explanation": "L’energia di rotazione vale \\(I\\omega^2/2={{inerzia}}\\cdot{{w}}^2/2={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "inerzia*w*w",
+     "why": "Il fattore un mezzo accompagna l’energia cinetica."
+    },
+    {
+     "value": "inerzia*w",
+     "why": "Quello è il momento angolare."
+    },
+    {
+     "value": "inerzia*w/2",
+     "why": "La velocità angolare entra al quadrato."
+    },
+    {
+     "value": "w*w/2",
+     "why": "Anche il momento d’inerzia entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf10-momento-angolare",
+   "topic": "momento angolare",
+   "concepts": [
+    "momento angolare"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "inerzia",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(inerzia)",
+    "abs(w)",
+    "abs(inerzia-w)",
+    "abs(inerzia*w-inerzia-w)",
+    "abs(w-2)",
+    "abs(inerzia*w-2*inerzia)",
+    "abs(inerzia*w*w/2-inerzia-w)",
+    "abs(inerzia*w*w-2*inerzia*w)"
+   ],
+   "answer": "inerzia*w",
+   "check": "risposta-inerzia*w",
+   "prompt": "Un corpo con momento d’inerzia \\({{inerzia}}\\) chilogrammi per metro quadrato gira a \\({{w}}\\) radianti al secondo. Quanto vale il suo momento angolare?",
+   "explanation": "Il momento angolare vale \\(L=I\\omega={{inerzia}}\\cdot{{w}}={{risposta}}\\) chilogrammi per metro quadrato al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{kg\\,m^2/s}\\)",
+   "distractors": [
+    {
+     "value": "inerzia+w",
+     "why": "Inerzia e velocità angolare si moltiplicano."
+    },
+    {
+     "value": "inerzia*w*w/2",
+     "why": "Quella è l’energia cinetica di rotazione."
+    },
+    {
+     "value": "inerzia",
+     "why": "Quello è il momento d’inerzia."
+    },
+    {
+     "value": "w",
+     "why": "Quella è la velocità angolare, in radianti al secondo."
+    }
+   ]
+  },
+  {
+   "id": "pf10-conservazione-momento-angolare",
+   "topic": "conservazione del momento angolare",
+   "concepts": [
+    "conservazione del momento angolare",
+    "momento angolare"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "i1",
+     "values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      48,
+      60
+     ]
+    },
+    {
+     "name": "i2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "w1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(i1)",
+    "abs(i2)",
+    "abs(w1)",
+    "max(0,i1-i2)",
+    "max(0,1-abs(i1*w1-round(i1*w1/i2)*i2))",
+    "abs(i1*w1/i2-w1)",
+    "abs(i1*w1/i2-i1*w1)",
+    "abs(i1*w1/i2-i2*w1/i1)",
+    "abs(i1*w1/i2-i1)"
+   ],
+   "answer": "i1*w1/i2",
+   "check": "risposta*i2-i1*w1",
+   "prompt": "Una pattinatrice gira a \\({{w1}}\\) radianti al secondo con momento d’inerzia \\({{i1}}\\) chilogrammi per metro quadrato, poi raccoglie le braccia e scende a \\({{i2}}\\). A quale velocità angolare gira allora?",
+   "explanation": "Senza momenti esterni il momento angolare resta: \\({{i1}}\\cdot{{w1}}={{i2}}\\omega\\), quindi \\(\\omega={{risposta}}\\) radianti al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{rad/s}\\)",
+   "distractors": [
+    {
+     "value": "w1",
+     "why": "Un momento d’inerzia minore chiede una rotazione più rapida."
+    },
+    {
+     "value": "i2*w1/i1",
+     "why": "Il rapporto fra i momenti d’inerzia va preso al contrario."
+    },
+    {
+     "value": "i1*w1",
+     "why": "Quello è il momento angolare, ancora da dividere per il nuovo momento d’inerzia."
+    },
+    {
+     "value": "i1*w1/i2*2",
+     "why": "La conservazione si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf10-rotolamento",
+   "topic": "rotolamento senza strisciamento",
+   "concepts": [
+    "rotolamento senza strisciamento"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "rag",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "giri",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(rag)",
+    "abs(giri)",
+    "abs(w)",
+    "abs(rag-w)",
+    "abs(w*rag-giri)",
+    "abs(w*rag-w-rag)",
+    "abs(rag-1)"
+   ],
+   "answer": "w*rag",
+   "check": "risposta-w*rag",
+   "prompt": "Una ruota di raggio \\({{rag}}\\) metri rotola senza strisciare girando a \\({{w}}\\) radianti al secondo. A quale velocità avanza il suo centro?",
+   "explanation": "Nel rotolamento puro il centro avanza a \\(v=\\omega R={{w}}\\cdot{{rag}}={{risposta}}\\) metri al secondo, mentre il punto a contatto resta fermo per un istante.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "w/rag",
+     "why": "Velocità angolare e raggio si moltiplicano."
+    },
+    {
+     "value": "w*rag*2",
+     "why": "Quella è la velocità del punto più alto della ruota."
+    },
+    {
+     "value": "w",
+     "why": "Quella è la velocità angolare, in radianti al secondo."
+    },
+    {
+     "value": "rag",
+     "why": "Quello è il raggio, in metri."
+    }
+   ]
+  },
+  {
+   "id": "pf10-energia-rotolamento",
+   "topic": "energia nel rotolamento",
+   "concepts": [
+    "energia nel rotolamento",
+    "energia cinetica di rotazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      60,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(vel)",
+    "abs(vel-1)",
+    "max(0,1-abs(3*mas*vel*vel-round(3*mas*vel*vel/4)*4))",
+    "abs(3*mas*vel*vel/4-mas*vel*vel/2)",
+    "abs(3*mas*vel*vel/4-mas*vel*vel)",
+    "abs(3*mas*vel*vel/4-mas*vel*vel/4)",
+    "abs(3*mas*vel*vel/4-mas*vel)"
+   ],
+   "answer": "3*mas*vel*vel/4",
+   "check": "risposta*4-3*mas*vel*vel",
+   "prompt": "Un disco pieno di \\({{mas}}\\) chilogrammi rotola senza strisciare a \\({{vel}}\\) metri al secondo. Quanta energia cinetica possiede in tutto?",
+   "explanation": "Alla traslazione \\(mv^2/2={{mas*vel*vel/2}}\\) joule si aggiunge la rotazione \\(mv^2/4={{mas*vel*vel/4}}\\), quindi in tutto \\({{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas*vel*vel/2",
+     "why": "Quella è la sola parte di traslazione."
+    },
+    {
+     "value": "mas*vel*vel/4",
+     "why": "Quella è la sola parte di rotazione."
+    },
+    {
+     "value": "mas*vel*vel",
+     "why": "Per un disco pieno la rotazione aggiunge la metà della traslazione."
+    },
+    {
+     "value": "mas*vel",
+     "why": "Quella è la quantità di moto, in chilogrammi per metro al secondo."
+    }
+   ]
+  },
+  {
+   "id": "pf10-volano",
+   "topic": "volani e accumulo di energia",
+   "concepts": [
+    "volani e accumulo di energia",
+    "energia cinetica di rotazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "inerzia",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      20,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "w",
+     "values": [
+      10,
+      12,
+      20,
+      30,
+      40,
+      50,
+      60,
+      100
+     ]
+    },
+    {
+     "name": "pot",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      1000,
+      1250,
+      2000,
+      2500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(inerzia)",
+    "abs(w)",
+    "abs(pot)",
+    "max(0,1-abs(inerzia*w*w-round(inerzia*w*w/2)*2))",
+    "max(0,1-abs(inerzia*w*w-round(inerzia*w*w/(2*pot))*2*pot))",
+    "abs(inerzia*w*w/(2*pot)-inerzia*w*w/2)",
+    "abs(inerzia*w*w/(2*pot)-pot)",
+    "abs(inerzia*w*w/(2*pot)-w)",
+    "abs(inerzia*w*w/(2*pot)-inerzia)"
+   ],
+   "answer": "inerzia*w*w/(2*pot)",
+   "check": "risposta*2*pot-inerzia*w*w",
+   "prompt": "Un volano con momento d’inerzia \\({{inerzia}}\\) chilogrammi per metro quadrato gira a \\({{w}}\\) radianti al secondo e alimenta una macchina da \\({{pot}}\\) watt. Per quanti secondi la sostiene, cedendo tutta l’energia accumulata?",
+   "explanation": "Il volano accumula \\(I\\omega^2/2={{inerzia*w*w/2}}\\) joule, che a \\({{pot}}\\) watt durano \\({{risposta}}\\) secondi.",
+   "format": "\\({{valore}}\\ \\mathrm{s}\\)",
+   "distractors": [
+    {
+     "value": "inerzia*w*w/2",
+     "why": "Quella è l’energia accumulata, in joule."
+    },
+    {
+     "value": "pot",
+     "why": "Quella è la potenza, in watt."
+    },
+    {
+     "value": "inerzia*w*w/pot",
+     "why": "Il fattore un mezzo accompagna l’energia di rotazione."
+    },
+    {
+     "value": "inerzia*w/pot",
+     "why": "La velocità angolare entra al quadrato."
+    }
+   ]
+  },
+  {
+   "id": "pf10-precessione",
+   "topic": "giroscopi e precessione",
+   "concepts": [
+    "giroscopi e precessione",
+    "momento angolare"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "mom",
+     "values": [
+      10,
+      12,
+      20,
+      24,
+      30,
+      40,
+      48,
+      60,
+      80,
+      120
+     ]
+    },
+    {
+     "name": "inerzia",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      10
+     ]
+    },
+    {
+     "name": "w",
+     "values": [
+      2,
+      4,
+      5,
+      10,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mom)",
+    "abs(inerzia)",
+    "abs(w)",
+    "max(0,1-abs(mom*100-round(mom*100/(inerzia*w))*inerzia*w))",
+    "max(0,1-abs(mom*100-round(mom*100/inerzia)*inerzia))",
+    "max(0,1-abs(inerzia*w*100-round(inerzia*w*100/mom)*mom))",
+    "abs(mom/(inerzia*w)-mom)",
+    "abs(mom/(inerzia*w)-inerzia*w)",
+    "abs(mom/(inerzia*w)-w)",
+    "abs(mom/(inerzia*w)-mom/inerzia)"
+   ],
+   "answer": "mom/(inerzia*w)",
+   "check": "risposta*inerzia*w-mom",
+   "prompt": "Un giroscopio con momento d’inerzia \\({{inerzia}}\\) chilogrammi per metro quadrato gira a \\({{w}}\\) radianti al secondo mentre un momento esterno di \\({{mom}}\\) newton per metro agisce sull’asse. Quanto vale la velocità di precessione?",
+   "explanation": "La precessione vale \\(\\Omega=M/(I\\omega)={{mom}}/({{inerzia}}\\cdot{{w}})={{risposta}}\\) radianti al secondo: più il giroscopio gira veloce, più lenta è la precessione.",
+   "format": "\\({{valore}}\\ \\mathrm{rad/s}\\)",
+   "distractors": [
+    {
+     "value": "mom/inerzia",
+     "why": "Anche la velocità angolare del giroscopio entra al denominatore."
+    },
+    {
+     "value": "mom*inerzia*w",
+     "why": "Il momento angolare sta al denominatore."
+    },
+    {
+     "value": "inerzia*w/mom",
+     "why": "Il rapporto chiesto ha il momento esterno al numeratore."
+    },
+    {
+     "value": "mom",
+     "why": "Quello è il momento esterno, in newton per metro."
+    }
+   ]
+  },
+  {
+   "id": "pf10-rotazione-pianeta",
+   "topic": "rotazione del pianeta",
+   "concepts": [
+    "rotazione del pianeta",
+    "posizione e velocità angolare"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "ore",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      30,
+      36,
+      40,
+      45,
+      60,
+      72,
+      90,
+      120
+     ]
+    },
+    {
+     "name": "lat",
+     "values": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ore)",
+    "abs(lat-100)",
+    "max(0,1-abs(360-round(360/ore)*ore))",
+    "abs(360/ore-ore)",
+    "abs(360/ore-360)",
+    "abs(360/ore-180/ore)",
+    "abs(360/ore-24)"
+   ],
+   "answer": "360/ore",
+   "check": "risposta*ore-360",
+   "prompt": "Un pianeta compie un giro completo su sé stesso in \\({{ore}}\\) ore. Di quanti gradi ruota in un’ora?",
+   "explanation": "Il giro vale 360 gradi, quindi in un’ora il pianeta ruota di \\(360/{{ore}}={{risposta}}\\) gradi.",
+   "format": "\\({{valore}}^\\circ\\)",
+   "distractors": [
+    {
+     "value": "180/ore",
+     "why": "Il giro completo vale trecentosessanta gradi."
+    },
+    {
+     "value": "ore",
+     "why": "Quella è la durata del giorno, in ore."
+    },
+    {
+     "value": "360",
+     "why": "Quello è il giro completo, percorso in tutto il giorno."
+    },
+    {
+     "value": "24",
+     "why": "La durata del giorno cambia da un pianeta all’altro."
+    }
+   ]
+  }
+ ]
+}

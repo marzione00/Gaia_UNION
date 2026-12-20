@@ -2,15 +2,16 @@
 // balanced over the units and the concepts of their cards, and the grade that follows from the answers.
 import { drawQuestion, DIFFICULTIES, random, seedOf } from './modelli.js';
 
-/** The length of a simulation: one unit answers with a short test, a discipline with a long one. */
-export const PER_UNIT = 30;
-export const PER_DISCIPLINE = 60;
+/** The length of a simulation: one unit answers with a short test, a discipline with a long one.
+ *  2.2.0: twenty questions on a unit and forty on a discipline, so a prova stays inside a study session. */
+export const PER_UNIT = 20;
+export const PER_DISCIPLINE = 40;
 /** The scoring of the simulations, as the banks declare it: a wrong answer costs, an omitted one does not. */
 export const SCORING = { corretta: 1, omessa: 0, errata: -0.25 };
 
 /** The scopes a simulation can take: one unit, one discipline, or the whole programme. */
 export function scopesOf(banks) {
-    const units = banks.map(b => ({ kind: 'unita', key: b.unit, title: b.title, templates: b.templates.length }));
+    const units = banks.map(b => ({ kind: 'unita', key: b.unit, title: b.title, templates: b.templates.length, discipline: b.discipline }));
     const byDiscipline = new Map();
     for (const b of banks) {
         const d = byDiscipline.get(b.discipline) || { kind: 'disciplina', key: b.discipline, title: b.discipline, templates: 0, unita: 0 };
@@ -41,7 +42,7 @@ export function templatesOf(bank, avanzati = false) {
 export function defaultLength(banks, scope, avanzati = false) {
     const chosen = banksOf(banks, scope, avanzati);
     if (!chosen.length) return 0;
-    // The length of the real tests: 30 questions for a unit, 60 for a discipline, whatever the number of models,
+    // The length of the real tests: 20 questions for a unit, 40 for a discipline, whatever the number of models,
     // since a prova longer than its models opens another round with other seeds (2.1.0).
     return chosen.length === 1 ? PER_UNIT : PER_DISCIPLINE;
 }

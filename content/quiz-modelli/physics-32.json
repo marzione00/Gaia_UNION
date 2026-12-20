@@ -1,0 +1,916 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-32",
+ "planet": 56,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Cariche nei campi magnetici · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf32-lorentz",
+   "topic": "forza di Lorentz",
+   "concepts": [
+    "forza di Lorentz"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(vel)",
+    "abs(campo)",
+    "abs(q*vel*campo-q*vel)",
+    "abs(q*vel*campo-vel*campo)",
+    "abs(campo-1)",
+    "abs(vel-1)"
+   ],
+   "answer": "q*vel*campo",
+   "check": "risposta-q*vel*campo",
+   "prompt": "Una carica di \\({{q}}\\) unità attraversa perpendicolarmente un campo di \\({{campo}}\\) unità a \\({{vel}}\\) unità di velocità. Quanto vale la forza di Lorentz?",
+   "explanation": "La forza vale \\(qvB={{q}}\\cdot{{vel}}\\cdot{{campo}}={{risposta}}\\) nelle unità scelte, perpendicolare alla velocità e al campo.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "q*vel",
+     "why": "Anche il campo magnetico entra nel conto."
+    },
+    {
+     "value": "vel*campo",
+     "why": "Anche la carica entra nel conto."
+    },
+    {
+     "value": "q*campo",
+     "why": "Anche la velocità entra nel conto."
+    },
+    {
+     "value": "q*vel*campo*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf32-selettore",
+   "topic": "selettore di velocità",
+   "concepts": [
+    "selettore di velocità"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "campoe",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "campob",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(campoe)",
+    "abs(campob)",
+    "max(0,1-abs(campoe-round(campoe/campob)*campob))",
+    "abs(campoe/campob-campoe)",
+    "abs(campoe/campob-campob)",
+    "abs(campoe/campob-campoe*campob)",
+    "abs(campoe/campob-1)"
+   ],
+   "answer": "campoe/campob",
+   "check": "risposta*campob-campoe",
+   "prompt": "In un selettore di velocità il campo elettrico vale \\({{campoe}}\\) unità e quello magnetico \\({{campob}}\\). Quale velocità passa indisturbata?",
+   "explanation": "Le due forze si bilanciano quando \\(v=E/B={{campoe}}/{{campob}}={{risposta}}\\) nelle unità scelte, indipendentemente dalla carica.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "campoe*campob",
+     "why": "I due campi si dividono."
+    },
+    {
+     "value": "campoe",
+     "why": "Quello è il campo elettrico."
+    },
+    {
+     "value": "campob",
+     "why": "Quello è il campo magnetico."
+    },
+    {
+     "value": "campoe/campob*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf32-hall",
+   "topic": "effetto Hall",
+   "concepts": [
+    "effetto Hall"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "corr",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "spessore",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(corr)",
+    "abs(campo)",
+    "abs(spessore)",
+    "max(0,1-abs(corr*campo-round(corr*campo/spessore)*spessore))",
+    "abs(corr*campo/spessore-corr*campo)",
+    "abs(corr*campo/spessore-corr/spessore)",
+    "abs(corr*campo/spessore-campo)"
+   ],
+   "answer": "corr*campo/spessore",
+   "check": "risposta*spessore-corr*campo",
+   "prompt": "Una lamina spessa \\({{spessore}}\\) unità porta \\({{corr}}\\) unità di corrente dentro un campo di \\({{campo}}\\) unità. Quanto vale la tensione di Hall, nelle unità dove la densità dei portatori e la carica valgono uno?",
+   "explanation": "La tensione di Hall vale \\(IB/(n q t)={{corr}}\\cdot{{campo}}/{{spessore}}={{risposta}}\\) nelle unità scelte, e il suo segno rivela il segno dei portatori.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "corr*campo",
+     "why": "Lo spessore della lamina sta al denominatore."
+    },
+    {
+     "value": "corr/spessore",
+     "why": "Anche il campo magnetico entra nel conto."
+    },
+    {
+     "value": "campo",
+     "why": "Quello è il campo magnetico."
+    },
+    {
+     "value": "corr*campo*spessore",
+     "why": "Lo spessore sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf32-ciclotrone",
+   "topic": "frequenza di ciclotrone",
+   "concepts": [
+    "frequenza di ciclotrone"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "qb",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(qb)",
+    "abs(mas)",
+    "max(0,1-abs(qb-round(qb/mas)*mas))",
+    "abs(qb/mas-qb)",
+    "abs(qb/mas-mas)",
+    "abs(qb/mas-qb*mas)",
+    "abs(qb/mas-1)"
+   ],
+   "answer": "qb/mas",
+   "check": "risposta*mas-qb",
+   "prompt": "Il prodotto fra carica e campo vale \\({{qb}}\\) unità e la massa della particella \\({{mas}}\\). Quanto vale la pulsazione di ciclotrone?",
+   "explanation": "La pulsazione vale \\(\\omega=qB/m={{qb}}/{{mas}}={{risposta}}\\) nelle unità scelte, indipendente dalla velocità della particella.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "qb*mas",
+     "why": "Il prodotto va diviso per la massa."
+    },
+    {
+     "value": "qb",
+     "why": "Quello è il prodotto fra carica e campo."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa della particella."
+    },
+    {
+     "value": "qb/mas*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf32-larmor",
+   "topic": "raggio di Larmor",
+   "concepts": [
+    "raggio di Larmor"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "mv",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      180,
+      240,
+      360
+     ]
+    },
+    {
+     "name": "qb",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mv)",
+    "abs(qb)",
+    "max(0,1-abs(mv-round(mv/qb)*qb))",
+    "abs(mv/qb-mv)",
+    "abs(mv/qb-qb)",
+    "abs(mv/qb-mv*qb)",
+    "abs(mv/qb-1)"
+   ],
+   "answer": "mv/qb",
+   "check": "risposta*qb-mv",
+   "prompt": "Una particella ha quantità di moto \\({{mv}}\\) unità e il prodotto fra carica e campo vale \\({{qb}}\\). Quanto vale il raggio di Larmor?",
+   "explanation": "Il raggio vale \\(r=mv/(qB)={{mv}}/{{qb}}={{risposta}}\\) nelle unità scelte: un campo più intenso stringe la spirale.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "mv*qb",
+     "why": "I due valori si dividono."
+    },
+    {
+     "value": "mv",
+     "why": "Quella è la quantità di moto."
+    },
+    {
+     "value": "qb",
+     "why": "Quello è il prodotto fra carica e campo."
+    },
+    {
+     "value": "mv/qb*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf32-elicoidale",
+   "topic": "moto elicoidale",
+   "concepts": [
+    "moto elicoidale"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "vpar",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "periodo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vpar)",
+    "abs(periodo)",
+    "abs(vpar-periodo)",
+    "abs(vpar*periodo-vpar-periodo)",
+    "abs(periodo-1)",
+    "abs(vpar*periodo-2*vpar)"
+   ],
+   "answer": "vpar*periodo",
+   "check": "risposta-vpar*periodo",
+   "prompt": "Una particella percorre un’elica con velocità parallela al campo di \\({{vpar}}\\) unità e periodo di ciclotrone \\({{periodo}}\\). Quanto vale il passo dell’elica?",
+   "explanation": "Il passo vale la velocità parallela per il periodo: \\({{vpar}}\\cdot{{periodo}}={{risposta}}\\) nelle unità scelte, mentre la componente perpendicolare disegna la circonferenza.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "vpar+periodo",
+     "why": "Velocità parallela e periodo si moltiplicano."
+    },
+    {
+     "value": "vpar",
+     "why": "Quella è la velocità parallela al campo."
+    },
+    {
+     "value": "periodo",
+     "why": "Quello è il periodo di ciclotrone."
+    },
+    {
+     "value": "vpar*periodo/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf32-rigidita",
+   "topic": "rigidità magnetica",
+   "concepts": [
+    "rigidità magnetica"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "rag",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(campo)",
+    "abs(rag)",
+    "abs(campo-rag)",
+    "abs(campo*rag-campo-rag)",
+    "abs(rag-1)",
+    "abs(campo*rag-2*campo)"
+   ],
+   "answer": "campo*rag",
+   "check": "risposta-campo*rag",
+   "prompt": "Un fascio percorre una curva di raggio \\({{rag}}\\) unità dentro un campo di \\({{campo}}\\) unità. Quanto vale la sua rigidità magnetica?",
+   "explanation": "La rigidità vale \\(B\\rho={{campo}}\\cdot{{rag}}={{risposta}}\\) nelle unità scelte, e misura quanta quantità di moto per unità di carica porta il fascio.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "campo+rag",
+     "why": "Campo e raggio si moltiplicano."
+    },
+    {
+     "value": "campo",
+     "why": "Quello è il campo magnetico."
+    },
+    {
+     "value": "rag",
+     "why": "Quello è il raggio della curva."
+    },
+    {
+     "value": "campo*rag/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf32-spettrometro",
+   "topic": "spettrometri di massa",
+   "concepts": [
+    "spettrometri di massa"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "rag",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "qb",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(rag)",
+    "abs(qb)",
+    "abs(vel)",
+    "max(0,1-abs(rag*qb-round(rag*qb/vel)*vel))",
+    "abs(rag*qb/vel-rag*qb)",
+    "abs(rag*qb/vel-rag/vel)",
+    "abs(rag*qb/vel-qb)"
+   ],
+   "answer": "rag*qb/vel",
+   "check": "risposta*vel-rag*qb",
+   "prompt": "In uno spettrometro uno ione descrive un raggio di \\({{rag}}\\) unità con il prodotto fra carica e campo pari a \\({{qb}}\\) e velocità \\({{vel}}\\). Quanto vale la sua massa?",
+   "explanation": "Dal raggio di Larmor segue \\(m=rqB/v={{rag}}\\cdot{{qb}}/{{vel}}={{risposta}}\\) nelle unità scelte: gli isotopi si separano per massa.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "rag*qb",
+     "why": "La velocità sta al denominatore."
+    },
+    {
+     "value": "rag/vel",
+     "why": "Anche il prodotto fra carica e campo entra nel conto."
+    },
+    {
+     "value": "qb",
+     "why": "Quello è il prodotto fra carica e campo."
+    },
+    {
+     "value": "rag*qb*vel",
+     "why": "La velocità sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf32-acceleratori",
+   "topic": "acceleratori circolari",
+   "concepts": [
+    "acceleratori circolari",
+    "rigidità magnetica"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "rigidita",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      180,
+      240,
+      360
+     ]
+    },
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(rigidita)",
+    "abs(campo)",
+    "max(0,1-abs(rigidita-round(rigidita/campo)*campo))",
+    "abs(rigidita/campo-rigidita)",
+    "abs(rigidita/campo-campo)",
+    "abs(rigidita/campo-rigidita*campo)",
+    "abs(rigidita/campo-1)"
+   ],
+   "answer": "rigidita/campo",
+   "check": "risposta*campo-rigidita",
+   "prompt": "Un acceleratore circolare tiene un fascio di rigidità \\({{rigidita}}\\) unità con magneti da \\({{campo}}\\) unità. Quanto vale il raggio dell’anello?",
+   "explanation": "Il raggio vale rigidità su campo: \\({{rigidita}}/{{campo}}={{risposta}}\\) nelle unità scelte, e magneti più forti permettono anelli più piccoli.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "rigidita*campo",
+     "why": "Rigidità e campo si dividono."
+    },
+    {
+     "value": "rigidita",
+     "why": "Quella è la rigidità del fascio."
+    },
+    {
+     "value": "campo",
+     "why": "Quello è il campo dei magneti."
+    },
+    {
+     "value": "rigidita/campo*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf32-magnetosfera",
+   "topic": "vento stellare e magnetosfera",
+   "concepts": [
+    "vento stellare e magnetosfera"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "press",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(press)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(press*fat*fat-round(press*fat*fat/2)*2))",
+    "abs(press*fat*fat-press*fat)",
+    "abs(press*fat*fat-press)",
+    "abs(press-1)"
+   ],
+   "answer": "press*fat*fat",
+   "check": "risposta-press*fat*fat",
+   "prompt": "Il vento stellare preme sulla magnetosfera con \\({{press}}\\) unità. Quanto preme se la sua velocità diventa \\({{fat}}\\) volte maggiore, a parità di densità?",
+   "explanation": "La pressione dinamica va con il quadrato della velocità: \\({{press}}\\cdot{{fat}}^2={{risposta}}\\) unità, e la magnetopausa si avvicina al pianeta.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "press*fat",
+     "why": "La velocità entra al quadrato nella pressione dinamica."
+    },
+    {
+     "value": "press",
+     "why": "Una velocità diversa cambia la pressione."
+    },
+    {
+     "value": "press*fat*fat*fat",
+     "why": "L’esponente vale due."
+    },
+    {
+     "value": "fat*fat",
+     "why": "Anche la pressione iniziale entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf32-specchi-magnetici",
+   "topic": "specchi magnetici e fasce di radiazione",
+   "concepts": [
+    "specchi magnetici e fasce di radiazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "bmin",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "rapporto",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(bmin)",
+    "abs(rapporto)",
+    "abs(rapporto-1)",
+    "abs(bmin*rapporto-bmin)",
+    "abs(bmin*rapporto-rapporto)",
+    "abs(bmin-1)"
+   ],
+   "answer": "bmin*rapporto",
+   "check": "risposta-bmin*rapporto",
+   "prompt": "Una bottiglia magnetica ha campo minimo \\({{bmin}}\\) unità al centro e rapporto di specchio \\({{rapporto}}\\). Quanto vale il campo ai tappi?",
+   "explanation": "Il rapporto di specchio moltiplica il campo minimo: \\({{bmin}}\\cdot{{rapporto}}={{risposta}}\\) unità, e le particelle con piccolo angolo di lancio sfuggono dal cono di perdita.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "bmin",
+     "why": "Quello è il campo al centro della bottiglia."
+    },
+    {
+     "value": "rapporto",
+     "why": "Quello è il rapporto di specchio, un numero puro."
+    },
+    {
+     "value": "bmin+rapporto",
+     "why": "Il rapporto moltiplica il campo minimo."
+    },
+    {
+     "value": "bmin*rapporto*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf32-aurore",
+   "topic": "aurore e raggi cosmici",
+   "concepts": [
+    "aurore e raggi cosmici"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "energia",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "flusso",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      1000,
+      2000,
+      2500,
+      5000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(energia)",
+    "abs(flusso)",
+    "abs(energia-flusso)",
+    "abs(energia*flusso-energia-flusso)",
+    "abs(energia-1)",
+    "abs(energia*flusso-2*flusso)"
+   ],
+   "answer": "energia*flusso",
+   "check": "risposta-energia*flusso",
+   "prompt": "Sulle regioni aurorali arrivano \\({{flusso}}\\) particelle per unità di tempo e area, ciascuna con \\({{energia}}\\) unità di energia. Quanta energia depositano, nelle stesse unità?",
+   "explanation": "L’energia depositata vale flusso per energia: \\({{flusso}}\\cdot{{energia}}={{risposta}}\\) nelle unità scelte, e la magnetosfera guida le particelle verso i poli.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "energia+flusso",
+     "why": "Flusso ed energia si moltiplicano."
+    },
+    {
+     "value": "energia",
+     "why": "Quella è l’energia di una particella."
+    },
+    {
+     "value": "flusso",
+     "why": "Quello è il flusso di particelle."
+    },
+    {
+     "value": "energia*flusso/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  }
+ ]
+}

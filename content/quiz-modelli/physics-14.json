@@ -1,0 +1,1237 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-14",
+ "planet": 38,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Fluidi in quiete e in moto · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf14-pressione",
+   "topic": "pressione",
+   "concepts": [
+    "pressione",
+    "principio di Pascal"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240,
+      300,
+      360,
+      480,
+      600
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(area)",
+    "abs(f-area)",
+    "max(0,1-abs(f-round(f/area)*area))",
+    "abs(f/area-f)",
+    "abs(f/area-area)",
+    "abs(f/area-f*area)",
+    "abs(f/area-1)"
+   ],
+   "answer": "f/area",
+   "check": "risposta*area-f",
+   "prompt": "Una forza di \\({{f}}\\) newton preme perpendicolarmente su una superficie di \\({{area}}\\) metri quadrati. Quanto vale la pressione?",
+   "explanation": "La pressione vale \\(p=F/A={{f}}/{{area}}={{risposta}}\\) pascal.",
+   "format": "\\({{valore}}\\ \\mathrm{Pa}\\)",
+   "distractors": [
+    {
+     "value": "f*area",
+     "why": "Forza e area si dividono, perché il pascal vale un newton al metro quadrato."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "area",
+     "why": "Quella è l’area, in metri quadrati."
+    },
+    {
+     "value": "f/area*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf14-stevino",
+   "topic": "legge di Stevino",
+   "concepts": [
+    "legge di Stevino"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "dens",
+     "values": [
+      800,
+      1000,
+      1030,
+      1200,
+      1300,
+      2000,
+      2500,
+      13600
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      5,
+      10
+     ]
+    },
+    {
+     "name": "prof",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dens)",
+    "abs(g)",
+    "abs(prof)",
+    "abs(dens*g*prof-dens*g)",
+    "abs(dens*g*prof-dens*prof)",
+    "abs(prof-1)"
+   ],
+   "answer": "dens*g*prof",
+   "check": "risposta-dens*g*prof",
+   "prompt": "Un liquido di densità \\({{dens}}\\) chilogrammi al metro cubo riempie un recipiente, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale la pressione idrostatica a \\({{prof}}\\) metri di profondità?",
+   "explanation": "La legge di Stevino dà \\(p=\\rho g h={{dens}}\\cdot{{g}}\\cdot{{prof}}={{risposta}}\\) pascal, indipendente dalla forma del recipiente.",
+   "format": "\\({{valore}}\\ \\mathrm{Pa}\\)",
+   "distractors": [
+    {
+     "value": "dens*g",
+     "why": "Anche la profondità entra nel conto."
+    },
+    {
+     "value": "dens*prof",
+     "why": "Anche il campo gravitazionale entra nel conto."
+    },
+    {
+     "value": "g*prof",
+     "why": "Anche la densità entra nel conto."
+    },
+    {
+     "value": "dens*g*prof*2",
+     "why": "La pressione vale il prodotto, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf14-assoluta-relativa",
+   "topic": "pressione assoluta e relativa",
+   "concepts": [
+    "pressione assoluta e relativa",
+    "pressione atmosferica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "rel",
+     "values": [
+      1000,
+      2000,
+      2500,
+      4000,
+      5000,
+      8000,
+      10000,
+      12000,
+      15000,
+      20000,
+      25000,
+      40000,
+      50000
+     ]
+    },
+    {
+     "name": "atm",
+     "values": [
+      95000,
+      98000,
+      100000,
+      101000,
+      102000,
+      105000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(rel)",
+    "abs(atm)",
+    "abs(rel-atm)",
+    "abs(rel+atm-2*rel)",
+    "abs(rel+atm-2*atm)",
+    "abs(atm-rel-rel)"
+   ],
+   "answer": "rel+atm",
+   "check": "risposta-rel-atm",
+   "prompt": "Un manometro segna \\({{rel}}\\) pascal mentre la pressione atmosferica vale \\({{atm}}\\) pascal. Quanto vale la pressione assoluta?",
+   "explanation": "La pressione assoluta somma quella atmosferica alla relativa: \\({{rel}}+{{atm}}={{risposta}}\\) pascal.",
+   "format": "\\({{valore}}\\ \\mathrm{Pa}\\)",
+   "distractors": [
+    {
+     "value": "atm-rel",
+     "why": "Il manometro misura quanto la pressione supera quella atmosferica."
+    },
+    {
+     "value": "rel",
+     "why": "Quella è la pressione relativa, letta sul manometro."
+    },
+    {
+     "value": "atm",
+     "why": "Quella è la sola pressione atmosferica."
+    },
+    {
+     "value": "rel*atm",
+     "why": "Le due pressioni si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pf14-vasi-comunicanti",
+   "topic": "vasi comunicanti",
+   "concepts": [
+    "vasi comunicanti",
+    "legge di Stevino"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "d1",
+     "values": [
+      800,
+      900,
+      1000,
+      1200,
+      1250,
+      1500,
+      2000,
+      2500
+     ]
+    },
+    {
+     "name": "d2",
+     "values": [
+      800,
+      900,
+      1000,
+      1200,
+      1250,
+      1500,
+      2000,
+      2500
+     ]
+    },
+    {
+     "name": "h1",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d1)",
+    "abs(d2)",
+    "abs(h1)",
+    "abs(d1-d2)",
+    "max(0,1-abs(d1*h1-round(d1*h1/d2)*d2))",
+    "abs(d1*h1/d2-h1)",
+    "abs(d1*h1/d2-d2*h1/d1)",
+    "abs(d1*h1/d2-d1)",
+    "abs(d1*h1/d2-d2)"
+   ],
+   "answer": "d1*h1/d2",
+   "check": "risposta*d2-d1*h1",
+   "prompt": "In un tubo a U stanno due liquidi che non si mescolano, di densità \\({{d1}}\\) e \\({{d2}}\\) chilogrammi al metro cubo. Se la colonna del primo è alta \\({{h1}}\\) centimetri, quanto è alta quella del secondo sopra la superficie di separazione?",
+   "explanation": "All’equilibrio le pressioni si eguagliano: \\({{d1}}\\cdot{{h1}}={{d2}}h\\), quindi \\(h={{risposta}}\\) centimetri; il liquido più leggero forma la colonna più alta.",
+   "format": "\\({{valore}}\\ \\mathrm{cm}\\)",
+   "distractors": [
+    {
+     "value": "d2*h1/d1",
+     "why": "Le altezze stanno in rapporto inverso alle densità."
+    },
+    {
+     "value": "h1",
+     "why": "Le due colonne hanno la stessa altezza soltanto a densità uguali."
+    },
+    {
+     "value": "d1*h1",
+     "why": "Quello è il prodotto fra densità e altezza, ancora da dividere."
+    },
+    {
+     "value": "h1*2",
+     "why": "Il rapporto dipende dalle due densità."
+    }
+   ]
+  },
+  {
+   "id": "pf14-manometro",
+   "topic": "manometri e barometri",
+   "concepts": [
+    "manometri e barometri",
+    "legge di Stevino"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dens",
+     "values": [
+      800,
+      1000,
+      1200,
+      13600
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      5,
+      10
+     ]
+    },
+    {
+     "name": "disl",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      76
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dens)",
+    "abs(g)",
+    "abs(disl)",
+    "max(0,1-abs(dens*g*disl-round(dens*g*disl/100)*100))",
+    "abs(dens*g*disl/100-dens*g*disl)",
+    "abs(dens*g*disl/100-dens*disl/100)",
+    "abs(dens*g*disl/100-disl)"
+   ],
+   "answer": "dens*g*disl/100",
+   "check": "risposta*100-dens*g*disl",
+   "prompt": "Un manometro a liquido di densità \\({{dens}}\\) chilogrammi al metro cubo segna un dislivello di \\({{disl}}\\) centimetri, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale la pressione misurata?",
+   "explanation": "Il dislivello vale \\({{disl}}/100={{disl/100|2}}\\) metri, quindi la pressione vale \\({{dens}}\\cdot{{g}}\\cdot{{disl/100|2}}={{risposta}}\\) pascal.",
+   "format": "\\({{valore}}\\ \\mathrm{Pa}\\)",
+   "distractors": [
+    {
+     "value": "dens*g*disl",
+     "why": "Il dislivello va portato in metri."
+    },
+    {
+     "value": "dens*disl/100",
+     "why": "Anche il campo gravitazionale entra nel conto."
+    },
+    {
+     "value": "disl",
+     "why": "Quello è il dislivello, in centimetri."
+    },
+    {
+     "value": "dens*g*disl/10",
+     "why": "Un centimetro vale un centesimo di metro."
+    }
+   ]
+  },
+  {
+   "id": "pf14-pascal",
+   "topic": "principio di Pascal",
+   "concepts": [
+    "principio di Pascal",
+    "pressione assoluta e relativa"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p0",
+     "values": [
+      20000,
+      25000,
+      40000,
+      50000,
+      80000,
+      100000,
+      120000,
+      150000
+     ]
+    },
+    {
+     "name": "agg",
+     "values": [
+      5000,
+      8000,
+      10000,
+      12000,
+      15000,
+      20000,
+      25000,
+      40000,
+      50000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p0)",
+    "abs(agg)",
+    "abs(p0-agg)",
+    "abs(p0+agg-2*p0)",
+    "abs(p0+agg-2*agg)",
+    "abs(p0-2*agg)"
+   ],
+   "answer": "p0+agg",
+   "check": "risposta-p0-agg",
+   "prompt": "Un liquido chiuso sta a \\({{p0}}\\) pascal; un pistone aggiunge \\({{agg}}\\) pascal su una parte della superficie. Quanto vale la pressione in un altro punto del liquido, alla stessa quota?",
+   "explanation": "Il principio di Pascal trasmette l’aumento a ogni punto del fluido: \\({{p0}}+{{agg}}={{risposta}}\\) pascal.",
+   "format": "\\({{valore}}\\ \\mathrm{Pa}\\)",
+   "distractors": [
+    {
+     "value": "p0",
+     "why": "L’aumento si trasmette a tutto il fluido."
+    },
+    {
+     "value": "agg",
+     "why": "Alla pressione aggiunta si somma quella che c’era."
+    },
+    {
+     "value": "p0-agg",
+     "why": "Il pistone aumenta la pressione."
+    },
+    {
+     "value": "p0+agg*2",
+     "why": "L’aumento si trasmette una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf14-torchio",
+   "topic": "macchine idrauliche",
+   "concepts": [
+    "macchine idrauliche",
+    "principio di Pascal"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "f1",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150
+     ]
+    },
+    {
+     "name": "a1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "a2",
+     "values": [
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f1)",
+    "abs(a1)",
+    "abs(a2)",
+    "max(0,a2-a1)",
+    "max(0,1-abs(f1*a2-round(f1*a2/a1)*a1))",
+    "abs(f1*a2/a1-f1)",
+    "abs(f1*a2/a1-f1*a1/a2)",
+    "abs(f1*a2/a1-a2)",
+    "abs(f1*a2/a1-f1*a2)"
+   ],
+   "answer": "f1*a2/a1",
+   "check": "risposta*a1-f1*a2",
+   "prompt": "In un torchio idraulico una forza di \\({{f1}}\\) newton agisce sul pistone piccolo di \\({{a1}}\\) centimetri quadrati. Quanta forza compare sul pistone grande di \\({{a2}}\\) centimetri quadrati?",
+   "explanation": "La pressione è la stessa nei due rami, quindi \\(F_2=F_1A_2/A_1={{f1}}\\cdot{{a2}}/{{a1}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "f1*a1/a2",
+     "why": "Il pistone grande riceve una forza maggiore."
+    },
+    {
+     "value": "f1",
+     "why": "Le due aree diverse cambiano la forza."
+    },
+    {
+     "value": "f1*a2",
+     "why": "L’area del pistone piccolo sta al denominatore."
+    },
+    {
+     "value": "f1*2",
+     "why": "Il rapporto fra le aree decide il guadagno."
+    }
+   ]
+  },
+  {
+   "id": "pf14-viscosita",
+   "topic": "viscosità",
+   "concepts": [
+    "viscosità"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "eta100",
+     "values": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20
+     ]
+    },
+    {
+     "name": "dist",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(eta100)",
+    "abs(area)",
+    "abs(vel)",
+    "abs(dist)",
+    "max(0,1-abs(eta100*area*vel-round(eta100*area*vel/(100*dist))*100*dist))",
+    "abs(eta100*area*vel/(100*dist)-eta100*area*vel/100)",
+    "abs(eta100*area*vel/(100*dist)-area*vel/dist)",
+    "abs(eta100*area*vel/(100*dist)-eta100/100)"
+   ],
+   "answer": "eta100*area*vel/(100*dist)",
+   "check": "risposta*100*dist-eta100*area*vel",
+   "prompt": "Due lastre di area \\({{area}}\\) metri quadrati scorrono una sull’altra a \\({{vel}}\\) metri al secondo, separate da \\({{dist}}\\) millimetri di fluido con viscosità \\({{eta100/100|2}}\\) pascal per secondo. Quanta forza serve per mantenere lo scorrimento?",
+   "explanation": "La forza viscosa vale \\(\\eta Av/d={{eta100/100|2}}\\cdot{{area}}\\cdot{{vel}}/{{dist}}={{risposta}}\\) newton, in millimetri coerenti con la viscosità data.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "eta100*area*vel/100",
+     "why": "La distanza fra le lastre sta al denominatore."
+    },
+    {
+     "value": "area*vel/dist",
+     "why": "Anche la viscosità entra nel conto."
+    },
+    {
+     "value": "eta100*area*vel*dist/100",
+     "why": "La distanza sta al denominatore."
+    },
+    {
+     "value": "eta100/100",
+     "why": "Quella è la viscosità, in pascal per secondo."
+    }
+   ]
+  },
+  {
+   "id": "pf14-reynolds",
+   "topic": "numero di Reynolds",
+   "concepts": [
+    "numero di Reynolds"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "dens",
+     "values": [
+      800,
+      1000,
+      1200,
+      1500,
+      2000
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20
+     ]
+    },
+    {
+     "name": "diam",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      50
+     ]
+    },
+    {
+     "name": "eta1000",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dens)",
+    "abs(vel)",
+    "abs(diam)",
+    "abs(eta1000)",
+    "max(0,1-abs(dens*vel*diam-round(dens*vel*diam/(eta1000*1000/1000))*eta1000))",
+    "max(0,1-abs(dens*vel*diam*1000-round(dens*vel*diam*1000/eta1000)*eta1000))",
+    "abs(dens*vel*diam*1000/eta1000-dens*vel*diam)",
+    "abs(dens*vel*diam*1000/eta1000-dens*vel/eta1000)"
+   ],
+   "answer": "dens*vel*diam*1000/eta1000",
+   "check": "risposta*eta1000-dens*vel*diam*1000",
+   "prompt": "Un fluido di densità \\({{dens}}\\) chilogrammi al metro cubo scorre a \\({{vel}}\\) metri al secondo in un tubo di diametro \\({{diam}}\\) metri, con viscosità \\({{eta1000/1000|3}}\\) pascal per secondo. Quanto vale il numero di Reynolds?",
+   "explanation": "Il numero di Reynolds vale \\(\\rho v d/\\eta={{dens}}\\cdot{{vel}}\\cdot{{diam}}/{{eta1000/1000|3}}={{risposta}}\\), un numero puro.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "dens*vel*diam",
+     "why": "La viscosità sta al denominatore."
+    },
+    {
+     "value": "dens*vel*1000/eta1000",
+     "why": "Anche il diametro entra nel conto."
+    },
+    {
+     "value": "vel*diam*1000/eta1000",
+     "why": "Anche la densità entra nel conto."
+    },
+    {
+     "value": "dens*vel*diam*eta1000/1000",
+     "why": "La viscosità sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf14-laminare-turbolento",
+   "topic": "moto laminare e turbolento",
+   "concepts": [
+    "moto laminare e turbolento",
+    "numero di Reynolds"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "soglia",
+     "values": [
+      2000,
+      2300,
+      2500
+     ]
+    },
+    {
+     "name": "volte",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(soglia)",
+    "abs(volte)",
+    "abs(volte-1)",
+    "abs(soglia*volte-soglia-volte)",
+    "abs(soglia*volte-2*soglia)"
+   ],
+   "answer": "soglia*volte",
+   "check": "risposta-soglia*volte",
+   "prompt": "In un condotto il moto diventa turbolento oltre un numero di Reynolds di \\({{soglia}}\\). Un flusso lo supera di \\({{volte}}\\) volte. Quanto vale il suo numero di Reynolds?",
+   "explanation": "Il numero di Reynolds vale \\({{soglia}}\\cdot{{volte}}={{risposta}}\\): ben oltre la soglia, quindi il moto è turbolento e la resistenza cresce con il quadrato della velocità.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "soglia+volte",
+     "why": "Il superamento è un rapporto, quindi i due numeri si moltiplicano."
+    },
+    {
+     "value": "soglia",
+     "why": "Quella è la soglia del passaggio alla turbolenza."
+    },
+    {
+     "value": "volte",
+     "why": "Quello è il rapporto con la soglia."
+    },
+    {
+     "value": "soglia*volte*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf14-continuita",
+   "topic": "portata ed equazione di continuità",
+   "concepts": [
+    "portata ed equazione di continuità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "v1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "a2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a1)",
+    "abs(v1)",
+    "abs(a2)",
+    "abs(a1-a2)",
+    "max(0,1-abs(a1*v1-round(a1*v1/a2)*a2))",
+    "abs(a1*v1/a2-v1)",
+    "abs(a1*v1/a2-a2*v1/a1)",
+    "abs(a1*v1/a2-a1*v1)",
+    "abs(a1*v1/a2-a1)"
+   ],
+   "answer": "a1*v1/a2",
+   "check": "risposta*a2-a1*v1",
+   "prompt": "Un condotto di sezione \\({{a1}}\\) centimetri quadrati porta un fluido a \\({{v1}}\\) metri al secondo e si restringe a \\({{a2}}\\) centimetri quadrati. Quanto vale la velocità nella parte stretta?",
+   "explanation": "La portata si conserva: \\({{a1}}\\cdot{{v1}}={{a2}}v\\), quindi \\(v={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "a2*v1/a1",
+     "why": "Nella sezione stretta il fluido accelera."
+    },
+    {
+     "value": "v1",
+     "why": "La sezione cambia, quindi la velocità cambia."
+    },
+    {
+     "value": "a1*v1",
+     "why": "Quella è la portata, in centimetri quadrati per metro al secondo."
+    },
+    {
+     "value": "v1*2",
+     "why": "Il rapporto fra le sezioni decide il fattore."
+    }
+   ]
+  },
+  {
+   "id": "pf14-bernoulli",
+   "topic": "equazione di Bernoulli",
+   "concepts": [
+    "equazione di Bernoulli"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "dens",
+     "values": [
+      800,
+      1000,
+      1200,
+      2000
+     ]
+    },
+    {
+     "name": "v1",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "v2",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dens)",
+    "abs(v1)",
+    "abs(v2)",
+    "max(0,v2-v1)",
+    "max(0,1-abs(dens*(v2*v2-v1*v1)-round(dens*(v2*v2-v1*v1)/2)*2))",
+    "abs(dens*(v2*v2-v1*v1)/2-dens*(v2-v1))",
+    "abs(dens*(v2*v2-v1*v1)/2-dens*(v2*v2-v1*v1))",
+    "abs(dens*(v2*v2-v1*v1)/2-dens*(v2*v2+v1*v1)/2)"
+   ],
+   "answer": "dens*(v2*v2-v1*v1)/2",
+   "check": "risposta*2-dens*(v2*v2-v1*v1)",
+   "prompt": "Un fluido di densità \\({{dens}}\\) chilogrammi al metro cubo passa da \\({{v1}}\\) a \\({{v2}}\\) metri al secondo lungo un condotto orizzontale. Di quanto cala la pressione?",
+   "explanation": "L’equazione di Bernoulli dà \\(\\Delta p=\\rho(v_2^2-v_1^2)/2={{risposta}}\\) pascal: dove il fluido accelera la pressione scende.",
+   "format": "\\({{valore}}\\ \\mathrm{Pa}\\)",
+   "distractors": [
+    {
+     "value": "dens*(v2-v1)",
+     "why": "Nel termine di Bernoulli le velocità entrano al quadrato."
+    },
+    {
+     "value": "dens*(v2*v2-v1*v1)",
+     "why": "Il fattore un mezzo accompagna il termine cinetico."
+    },
+    {
+     "value": "dens*(v2*v2+v1*v1)/2",
+     "why": "Conta la differenza fra i quadrati delle velocità."
+    },
+    {
+     "value": "dens*v2*v2/2",
+     "why": "Anche la velocità iniziale entra nel bilancio."
+    }
+   ]
+  },
+  {
+   "id": "pf14-venturi",
+   "topic": "effetto Venturi",
+   "concepts": [
+    "effetto Venturi",
+    "equazione di Bernoulli"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "dens",
+     "values": [
+      800,
+      1000,
+      1200,
+      2000
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dens)",
+    "abs(vel)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(dens*vel*vel*(fat*fat-1)-round(dens*vel*vel*(fat*fat-1)/2)*2))",
+    "abs(dens*vel*vel*(fat*fat-1)/2-dens*vel*vel/2)",
+    "abs(dens*vel*vel*(fat*fat-1)/2-dens*vel*vel*fat*fat/2)"
+   ],
+   "answer": "dens*vel*vel*(fat*fat-1)/2",
+   "check": "risposta*2-dens*vel*vel*(fat*fat-1)",
+   "prompt": "In una strozzatura la velocità di un fluido di densità \\({{dens}}\\) chilogrammi al metro cubo passa da \\({{vel}}\\) metri al secondo a \\({{fat}}\\) volte tanto. Di quanto cala la pressione rispetto al tratto largo?",
+   "explanation": "Il calo vale \\(\\rho(v^2{{fat}}^2-v^2)/2={{risposta}}\\) pascal: la strozzatura accelera il fluido e ne abbassa la pressione.",
+   "format": "\\({{valore}}\\ \\mathrm{Pa}\\)",
+   "distractors": [
+    {
+     "value": "dens*vel*vel*fat*fat/2",
+     "why": "Conta la differenza fra i quadrati delle due velocità."
+    },
+    {
+     "value": "dens*vel*vel/2",
+     "why": "Quello è il termine cinetico del tratto largo."
+    },
+    {
+     "value": "dens*vel*fat/2",
+     "why": "Le velocità entrano al quadrato."
+    },
+    {
+     "value": "dens*vel*vel*(fat-1)/2",
+     "why": "Le velocità entrano al quadrato, quindi conta il quadrato del fattore."
+    }
+   ]
+  },
+  {
+   "id": "pf14-efflusso",
+   "topic": "velocità di efflusso",
+   "concepts": [
+    "velocità di efflusso",
+    "equazione di Bernoulli"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      40,
+      45,
+      50
+     ]
+    },
+    {
+     "name": "h",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      36,
+      40,
+      45,
+      49,
+      50,
+      64,
+      72,
+      80,
+      98,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(h)",
+    "max(0,1-abs(2*g*h-round(sqrt(2*g*h))*round(sqrt(2*g*h))))",
+    "abs(sqrt(2*g*h)-1)",
+    "abs(sqrt(2*g*h)-g)",
+    "abs(sqrt(2*g*h)-h)",
+    "abs(sqrt(2*g*h)-2*g*h)",
+    "abs(sqrt(2*g*h)-g*h)"
+   ],
+   "answer": "sqrt(2*g*h)",
+   "check": "risposta*risposta-2*g*h",
+   "prompt": "Un serbatoio aperto ha un foro \\({{h}}\\) metri sotto il pelo libero, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. A quale velocità esce il liquido?",
+   "explanation": "Il teorema di Torricelli dà \\(v=\\sqrt{2gh}=\\sqrt{{{2*g*h}}}={{risposta}}\\) metri al secondo, come un corpo lasciato cadere da quella quota.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "2*g*h",
+     "why": "Il prodotto va estratto sotto radice."
+    },
+    {
+     "value": "g*h",
+     "why": "Il prodotto va raddoppiato e poi estratto sotto radice."
+    },
+    {
+     "value": "h",
+     "why": "Quella è la profondità del foro, in metri."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo gravitazionale, in newton al chilogrammo."
+    }
+   ]
+  },
+  {
+   "id": "pf14-limiti-fluido-ideale",
+   "topic": "limiti del fluido ideale",
+   "concepts": [
+    "limiti del fluido ideale"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "ideale",
+     "values": [
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250
+     ]
+    },
+    {
+     "name": "perso",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ideale)",
+    "abs(perso)",
+    "abs(perso-100)",
+    "max(0,1-abs(ideale*perso-round(ideale*perso/100)*100))",
+    "abs(ideale*(100-perso)/100-ideale*perso/100)",
+    "abs(ideale*(100-perso)/100-ideale)",
+    "abs(ideale*(100-perso)/100-perso)"
+   ],
+   "answer": "ideale*(100-perso)/100",
+   "check": "risposta*100-ideale*(100-perso)",
+   "prompt": "Il modello del fluido ideale prevede una portata di \\({{ideale}}\\) litri al minuto, mentre viscosità e turbolenza ne tolgono il \\({{perso}}\\) per cento. Quanta portata resta?",
+   "explanation": "Resta il \\({{100-perso}}\\) per cento del valore ideale: \\({{ideale}}\\cdot{{100-perso}}/100={{risposta}}\\) litri al minuto.",
+   "format": "\\({{valore}}\\ \\mathrm{L/min}\\)",
+   "distractors": [
+    {
+     "value": "ideale*perso/100",
+     "why": "Quella è la parte perduta."
+    },
+    {
+     "value": "ideale",
+     "why": "Il modello ideale sovrastima la portata."
+    },
+    {
+     "value": "perso",
+     "why": "Quella è la percentuale perduta."
+    },
+    {
+     "value": "ideale*(100+perso)/100",
+     "why": "Gli attriti riducono la portata."
+    }
+   ]
+  }
+ ]
+}

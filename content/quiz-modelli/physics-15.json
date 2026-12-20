@@ -1,0 +1,1285 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-15",
+ "planet": 39,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Galleggiamento e spinta di Archimede · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf15-spinta",
+   "topic": "spinta di Archimede",
+   "concepts": [
+    "spinta di Archimede",
+    "volume spostato"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "dens",
+     "values": [
+      800,
+      1000,
+      1030,
+      1200,
+      1300,
+      2000
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      5,
+      10
+     ]
+    },
+    {
+     "name": "vol",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dens)",
+    "abs(g)",
+    "abs(vol)",
+    "abs(dens*g*vol-dens*g)",
+    "abs(dens*g*vol-dens*vol)",
+    "abs(vol-1)"
+   ],
+   "answer": "dens*g*vol",
+   "check": "risposta-dens*g*vol",
+   "prompt": "Un corpo immerso sposta \\({{vol}}\\) metri cubi di un liquido di densità \\({{dens}}\\) chilogrammi al metro cubo, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale la spinta di Archimede?",
+   "explanation": "La spinta vale il peso del liquido spostato: \\({{dens}}\\cdot{{g}}\\cdot{{vol}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "dens*vol",
+     "why": "Anche il campo gravitazionale entra nel peso del liquido spostato."
+    },
+    {
+     "value": "dens*g",
+     "why": "Anche il volume spostato entra nel conto."
+    },
+    {
+     "value": "g*vol",
+     "why": "Anche la densità del liquido entra nel conto."
+    },
+    {
+     "value": "dens*g*vol*2",
+     "why": "La spinta vale il prodotto, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf15-volume-spostato",
+   "topic": "volume spostato",
+   "concepts": [
+    "volume spostato",
+    "spinta di Archimede"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "spinta",
+     "values": [
+      2000,
+      4000,
+      5000,
+      8000,
+      10000,
+      20000,
+      25000,
+      40000,
+      50000,
+      80000,
+      100000
+     ]
+    },
+    {
+     "name": "dens",
+     "values": [
+      800,
+      1000,
+      1250,
+      2000,
+      2500
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(spinta)",
+    "abs(dens)",
+    "abs(g)",
+    "max(0,1-abs(spinta-round(spinta/(dens*g))*dens*g))",
+    "abs(spinta/(dens*g)-spinta/dens)",
+    "abs(spinta/(dens*g)-spinta/g)",
+    "abs(spinta/(dens*g)-spinta)"
+   ],
+   "answer": "spinta/(dens*g)",
+   "check": "risposta*dens*g-spinta",
+   "prompt": "Una boa riceve una spinta di \\({{spinta}}\\) newton in un liquido di densità \\({{dens}}\\) chilogrammi al metro cubo, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto liquido sposta?",
+   "explanation": "Dalla spinta si risale al volume: \\(V=S/(\\rho g)={{spinta}}/({{dens}}\\cdot{{g}})={{risposta}}\\) metri cubi.",
+   "format": "\\({{valore}}\\ \\mathrm{m^3}\\)",
+   "distractors": [
+    {
+     "value": "spinta/dens",
+     "why": "Anche il campo gravitazionale sta al denominatore."
+    },
+    {
+     "value": "spinta/g",
+     "why": "Anche la densità sta al denominatore."
+    },
+    {
+     "value": "spinta",
+     "why": "Quella è la spinta, in newton."
+    },
+    {
+     "value": "spinta*dens*g",
+     "why": "Densità e campo stanno al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf15-origine-pressione",
+   "topic": "origine della spinta dalla pressione",
+   "concepts": [
+    "origine della spinta dalla pressione"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "dp",
+     "values": [
+      200,
+      400,
+      500,
+      800,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      4000,
+      5000
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dp)",
+    "abs(area)",
+    "abs(dp-area)",
+    "abs(dp*area-dp-area)",
+    "abs(area-1)",
+    "abs(dp*area-2*dp)"
+   ],
+   "answer": "dp*area",
+   "check": "risposta-dp*area",
+   "prompt": "Un blocco a facce orizzontali di area \\({{area}}\\) metri quadrati è immerso, e fra la faccia inferiore e quella superiore corrono \\({{dp}}\\) pascal di differenza. Quanto vale la spinta che ne risulta?",
+   "explanation": "La spinta nasce dalla differenza di pressione sulle due facce: \\({{dp}}\\cdot{{area}}={{risposta}}\\) newton verso l’alto.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "dp/area",
+     "why": "Pressione e area si moltiplicano per dare una forza."
+    },
+    {
+     "value": "dp",
+     "why": "Quella è la differenza di pressione, in pascal."
+    },
+    {
+     "value": "area",
+     "why": "Quella è l’area delle facce, in metri quadrati."
+    },
+    {
+     "value": "dp*area/2",
+     "why": "La differenza agisce sull’intera faccia."
+    }
+   ]
+  },
+  {
+   "id": "pf15-peso-apparente",
+   "topic": "peso apparente",
+   "concepts": [
+    "peso apparente",
+    "spinta di Archimede"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "peso",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "spinta",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250
+     ]
+    }
+   ],
+   "guards": [
+    "abs(peso)",
+    "abs(spinta)",
+    "max(0,peso-spinta)",
+    "abs(peso-2*spinta)",
+    "abs(peso-spinta-spinta)"
+   ],
+   "answer": "peso-spinta",
+   "check": "risposta-peso+spinta",
+   "prompt": "Un blocco che pesa \\({{peso}}\\) newton nell’aria riceve in acqua una spinta di \\({{spinta}}\\) newton. Quanto segna il dinamometro che lo regge immerso?",
+   "explanation": "Il peso apparente vale \\({{peso}}-{{spinta}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "peso+spinta",
+     "why": "La spinta è diretta verso l’alto e alleggerisce il blocco."
+    },
+    {
+     "value": "peso",
+     "why": "Immerso, il blocco pesa meno."
+    },
+    {
+     "value": "spinta",
+     "why": "Quella è la spinta, mentre il dinamometro regge il resto."
+    },
+    {
+     "value": "peso*2-spinta",
+     "why": "Il peso entra nel conto una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf15-peso-efficace",
+   "topic": "peso efficace",
+   "concepts": [
+    "peso efficace",
+    "peso apparente"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "vol",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "dc",
+     "values": [
+      2000,
+      2500,
+      3000,
+      4000,
+      5000,
+      8000
+     ]
+    },
+    {
+     "name": "df",
+     "values": [
+      800,
+      1000,
+      1200,
+      2000
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vol)",
+    "abs(dc)",
+    "abs(df)",
+    "abs(g)",
+    "max(0,dc-df)",
+    "abs(vol*g*(dc-df)-vol*g*dc)",
+    "abs(vol*g*(dc-df)-vol*g*df)",
+    "abs(vol*g*(dc-df)-vol*(dc-df))"
+   ],
+   "answer": "vol*g*(dc-df)",
+   "check": "risposta-vol*g*(dc-df)",
+   "prompt": "Un blocco di \\({{vol}}\\) metri cubi e densità \\({{dc}}\\) chilogrammi al metro cubo sta immerso in un fluido di densità \\({{df}}\\), dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale il suo peso efficace?",
+   "explanation": "Il peso efficace è il peso meno la spinta: \\({{vol}}\\cdot{{g}}({{dc}}-{{df}})={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "vol*g*dc",
+     "why": "La spinta del fluido alleggerisce il blocco."
+    },
+    {
+     "value": "vol*g*df",
+     "why": "Quella è la spinta, mentre il peso efficace è la differenza."
+    },
+    {
+     "value": "vol*g*(dc+df)",
+     "why": "La spinta si sottrae al peso."
+    },
+    {
+     "value": "vol*(dc-df)",
+     "why": "Anche il campo gravitazionale entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf15-galleggiamento",
+   "topic": "galleggiamento",
+   "concepts": [
+    "galleggiamento",
+    "densità relativa"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dc",
+     "values": [
+      200,
+      240,
+      250,
+      300,
+      360,
+      400,
+      480,
+      500,
+      600,
+      625,
+      720,
+      750,
+      800,
+      900,
+      960,
+      1000,
+      1200,
+      1250,
+      1500,
+      1600,
+      1800,
+      2000,
+      2400
+     ]
+    },
+    {
+     "name": "df",
+     "values": [
+      1000,
+      1200,
+      1250,
+      2000,
+      2400,
+      2500,
+      3000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dc)",
+    "abs(df)",
+    "max(0,df-dc)",
+    "max(0,1-abs(dc*100-round(dc*100/df)*df))",
+    "abs(dc*100/df-100)",
+    "abs(dc*100/df-df*100/dc)",
+    "abs(dc*100/df-dc)"
+   ],
+   "answer": "dc*100/df",
+   "check": "risposta*df-dc*100",
+   "prompt": "Un corpo di densità \\({{dc}}\\) chilogrammi al metro cubo galleggia in un fluido di densità \\({{df}}\\). Quale percentuale del suo volume resta immersa?",
+   "explanation": "All’equilibrio la frazione immersa vale il rapporto fra le densità: \\({{dc}}/{{df}}\\), cioè \\({{risposta}}\\) per cento.",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "df*100/dc",
+     "why": "Il rapporto chiesto ha la densità del corpo al numeratore."
+    },
+    {
+     "value": "dc",
+     "why": "Quella è la densità del corpo, in chilogrammi al metro cubo."
+    },
+    {
+     "value": "100-dc*100/df",
+     "why": "Quella è la parte che resta fuori dal fluido."
+    },
+    {
+     "value": "dc*100/df*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf15-frazione-emersa",
+   "topic": "frazione immersa",
+   "concepts": [
+    "frazione immersa",
+    "galleggiamento"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dc",
+     "values": [
+      200,
+      240,
+      250,
+      300,
+      360,
+      400,
+      480,
+      500,
+      600,
+      720,
+      750,
+      800,
+      900,
+      960,
+      1000,
+      1200,
+      1500,
+      1600
+     ]
+    },
+    {
+     "name": "df",
+     "values": [
+      1000,
+      1200,
+      1250,
+      2000,
+      2500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dc)",
+    "abs(df)",
+    "max(0,df-dc)",
+    "max(0,1-abs(dc*100-round(dc*100/df)*df))",
+    "abs(100-dc*100/df-dc*100/df)",
+    "abs(100-dc*100/df-100)",
+    "abs(100-dc*100/df-dc)"
+   ],
+   "answer": "100-dc*100/df",
+   "check": "risposta*df-100*df+dc*100",
+   "prompt": "Un blocco di densità \\({{dc}}\\) chilogrammi al metro cubo galleggia in un fluido di densità \\({{df}}\\). Quale percentuale del volume resta fuori dal fluido?",
+   "explanation": "La parte immersa vale \\({{dc}}/{{df}}\\), quindi fuori resta il complemento: \\({{risposta}}\\) per cento.",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "dc*100/df",
+     "why": "Quella è la parte immersa."
+    },
+    {
+     "value": "100",
+     "why": "Una parte del blocco sta sotto la superficie."
+    },
+    {
+     "value": "df*100/dc",
+     "why": "Il rapporto fra le densità va preso con quella del corpo al numeratore."
+    },
+    {
+     "value": "dc",
+     "why": "Quella è la densità del corpo, in chilogrammi al metro cubo."
+    }
+   ]
+  },
+  {
+   "id": "pf15-densita-relativa",
+   "topic": "densità relativa",
+   "concepts": [
+    "densità relativa"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d1",
+     "values": [
+      800,
+      1200,
+      1500,
+      2000,
+      2400,
+      2500,
+      3000,
+      3600,
+      4000,
+      5000,
+      6000,
+      7000,
+      7500,
+      8000,
+      10000,
+      11000,
+      12000
+     ]
+    },
+    {
+     "name": "d2",
+     "values": [
+      1000,
+      1200,
+      1250,
+      2000,
+      2500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d1)",
+    "abs(d2)",
+    "abs(d1-d2)",
+    "max(0,1-abs(d1*100-round(d1*100/d2)*d2))",
+    "abs(d1*100/d2-100)",
+    "abs(d1*100/d2-d1)",
+    "abs(d1*100/d2-d2*100/d1)"
+   ],
+   "answer": "d1*100/d2",
+   "check": "risposta*d2-d1*100",
+   "prompt": "Un materiale ha densità \\({{d1}}\\) chilogrammi al metro cubo e il fluido di riferimento \\({{d2}}\\). Quanto vale la densità relativa, in centesimi?",
+   "explanation": "La densità relativa è il rapporto fra le due densità: \\({{d1}}/{{d2}}\\), cioè \\({{risposta}}\\) centesimi, un numero puro.",
+   "format": "\\({{valore}}\\) centesimi",
+   "distractors": [
+    {
+     "value": "d1+d2",
+     "why": "La densità relativa nasce da un rapporto fra le due densità."
+    },
+    {
+     "value": "d1",
+     "why": "Quella è la densità assoluta, in chilogrammi al metro cubo."
+    },
+    {
+     "value": "d1-d2",
+     "why": "La densità relativa nasce da un rapporto, che resta un numero puro."
+    },
+    {
+     "value": "d1*100/d2*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf15-misura-densita",
+   "topic": "misure di densità",
+   "concepts": [
+    "misure di densità"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      120,
+      150,
+      200,
+      240,
+      300,
+      360,
+      400,
+      480,
+      500,
+      600,
+      750,
+      900,
+      1000,
+      1200
+     ]
+    },
+    {
+     "name": "vol",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(vol)",
+    "abs(mas-vol)",
+    "max(0,1-abs(mas-round(mas/vol)*vol))",
+    "abs(mas/vol-mas)",
+    "abs(mas/vol-vol)",
+    "abs(mas/vol-mas*vol)",
+    "abs(mas/vol-1)"
+   ],
+   "answer": "mas/vol",
+   "check": "risposta*vol-mas",
+   "prompt": "Un campione di \\({{mas}}\\) grammi occupa \\({{vol}}\\) centimetri cubi. Quanto vale la sua densità?",
+   "explanation": "La densità vale massa su volume: \\({{mas}}/{{vol}}={{risposta}}\\) grammi al centimetro cubo.",
+   "format": "\\({{valore}}\\ \\mathrm{g/cm^3}\\)",
+   "distractors": [
+    {
+     "value": "mas*vol",
+     "why": "Massa e volume si dividono."
+    },
+    {
+     "value": "mas-vol",
+     "why": "La densità nasce da un rapporto fra massa e volume."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in grammi."
+    },
+    {
+     "value": "vol",
+     "why": "Quello è il volume, in centimetri cubi."
+    }
+   ]
+  },
+  {
+   "id": "pf15-densimetro",
+   "topic": "densimetro",
+   "concepts": [
+    "densimetro",
+    "frazione immersa"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "h0",
+     "values": [
+      12,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40,
+      45,
+      50,
+      60
+     ]
+    },
+    {
+     "name": "d0",
+     "values": [
+      1000,
+      1200
+     ]
+    },
+    {
+     "name": "d1",
+     "values": [
+      800,
+      1000,
+      1200,
+      1250,
+      1500,
+      2000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(h0)",
+    "abs(d0)",
+    "abs(d1)",
+    "abs(d0-d1)",
+    "max(0,1-abs(h0*d0-round(h0*d0/d1)*d1))",
+    "abs(h0*d0/d1-h0)",
+    "abs(h0*d0/d1-h0*d1/d0)",
+    "abs(h0*d0/d1-d1)"
+   ],
+   "answer": "h0*d0/d1",
+   "check": "risposta*d1-h0*d0",
+   "prompt": "Un densimetro affonda \\({{h0}}\\) millimetri in un liquido di densità \\({{d0}}\\) chilogrammi al metro cubo. Quanto affonda in un liquido di densità \\({{d1}}\\)?",
+   "explanation": "Il densimetro sposta sempre lo stesso peso, quindi l’affondamento va come l’inverso della densità: \\({{h0}}\\cdot{{d0}}/{{d1}}={{risposta}}\\) millimetri.",
+   "format": "\\({{valore}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "h0*d1/d0",
+     "why": "In un liquido più denso il densimetro affonda meno."
+    },
+    {
+     "value": "h0",
+     "why": "La densità diversa cambia l’affondamento."
+    },
+    {
+     "value": "h0*d0",
+     "why": "Il prodotto va diviso per la nuova densità."
+    },
+    {
+     "value": "h0*2",
+     "why": "Il rapporto fra le densità decide il fattore."
+    }
+   ]
+  },
+  {
+   "id": "pf15-spinta-gas",
+   "topic": "galleggiamento nei gas",
+   "concepts": [
+    "galleggiamento nei gas"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "vol",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000,
+      1200,
+      1500,
+      2000
+     ]
+    },
+    {
+     "name": "daria",
+     "values": [
+      12,
+      13
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vol)",
+    "abs(daria)",
+    "abs(g)",
+    "max(0,1-abs(vol*daria*g-round(vol*daria*g/10)*10))",
+    "abs(vol*daria*g/10-vol*daria)",
+    "abs(vol*daria*g/10-vol*g)",
+    "abs(vol*daria*g/10-vol)"
+   ],
+   "answer": "vol*daria*g/10",
+   "check": "risposta*10-vol*daria*g",
+   "prompt": "Un pallone occupa \\({{vol}}\\) metri cubi in un’aria di densità \\({{daria/10|1}}\\) chilogrammi al metro cubo, dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale la spinta che riceve?",
+   "explanation": "Anche i gas spingono: \\({{daria/10|1}}\\cdot{{g}}\\cdot{{vol}}={{risposta}}\\) newton, il peso dell’aria spostata.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "vol*daria",
+     "why": "Anche il campo gravitazionale entra nel conto."
+    },
+    {
+     "value": "vol*g",
+     "why": "Anche la densità dell’aria entra nel conto."
+    },
+    {
+     "value": "vol",
+     "why": "Quello è il volume, in metri cubi."
+    },
+    {
+     "value": "vol*daria*g",
+     "why": "La densità dell’aria si legge in decimi di chilogrammo al metro cubo."
+    }
+   ]
+  },
+  {
+   "id": "pf15-aerostato",
+   "topic": "aerostati",
+   "concepts": [
+    "aerostati",
+    "galleggiamento nei gas"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "vol",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000,
+      1200,
+      2000
+     ]
+    },
+    {
+     "name": "daria",
+     "values": [
+      12,
+      13
+     ]
+    },
+    {
+     "name": "dgas",
+     "values": [
+      1,
+      2,
+      9
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vol)",
+    "abs(daria)",
+    "abs(dgas)",
+    "abs(g)",
+    "max(0,daria-dgas)",
+    "max(0,1-abs(vol*(daria-dgas)*g-round(vol*(daria-dgas)*g/10)*10))",
+    "abs(vol*(daria-dgas)*g/10-vol*daria*g/10)",
+    "abs(vol*(daria-dgas)*g/10-vol*dgas*g/10)"
+   ],
+   "answer": "vol*(daria-dgas)*g/10",
+   "check": "risposta*10-vol*(daria-dgas)*g",
+   "prompt": "Un aerostato di \\({{vol}}\\) metri cubi è riempito di un gas di densità \\({{dgas/10|1}}\\) chilogrammi al metro cubo in un’aria di densità \\({{daria/10|1}}\\), dove il campo vale \\({{g}}\\) newton al chilogrammo. Quanto vale la forza ascensionale, senza contare l’involucro?",
+   "explanation": "La spinta meno il peso del gas lascia \\({{vol}}({{daria/10|1}}-{{dgas/10|1}}){{g}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "vol*daria*g/10",
+     "why": "Anche il gas interno pesa e va sottratto."
+    },
+    {
+     "value": "vol*dgas*g/10",
+     "why": "Quello è il peso del gas, mentre la spinta viene dall’aria spostata."
+    },
+    {
+     "value": "vol*(daria+dgas)*g/10",
+     "why": "Il peso del gas si sottrae alla spinta."
+    },
+    {
+     "value": "vol*(daria-dgas)/10",
+     "why": "Anche il campo gravitazionale entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf15-centro-spinta",
+   "topic": "baricentro e centro di spinta",
+   "concepts": [
+    "baricentro e centro di spinta"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "hb",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      60,
+      72,
+      80,
+      90,
+      100,
+      120
+     ]
+    },
+    {
+     "name": "hs",
+     "values": [
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      30,
+      36,
+      40,
+      45,
+      50,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(hb)",
+    "abs(hs)",
+    "max(0,hb-hs)",
+    "abs(hb-2*hs)",
+    "abs(hb-hs-hs)"
+   ],
+   "answer": "hb-hs",
+   "check": "risposta-hb+hs",
+   "prompt": "Su uno scafo il baricentro sta a \\({{hb}}\\) centimetri dalla chiglia e il centro di spinta a \\({{hs}}\\). Quanto vale la distanza fra i due punti?",
+   "explanation": "La distanza vale \\({{hb}}-{{hs}}={{risposta}}\\) centimetri, con il baricentro sopra il centro di spinta.",
+   "format": "\\({{valore}}\\ \\mathrm{cm}\\)",
+   "distractors": [
+    {
+     "value": "hb+hs",
+     "why": "La distanza nasce da una differenza di quote."
+    },
+    {
+     "value": "hb",
+     "why": "Quella è la quota del baricentro."
+    },
+    {
+     "value": "hs",
+     "why": "Quella è la quota del centro di spinta."
+    },
+    {
+     "value": "hs-hb",
+     "why": "Il baricentro sta più in alto del centro di spinta."
+    }
+   ]
+  },
+  {
+   "id": "pf15-metacentro",
+   "topic": "metacentro",
+   "concepts": [
+    "metacentro",
+    "stabilità del galleggiamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "bm",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      60,
+      72,
+      80,
+      90,
+      100,
+      120,
+      150
+     ]
+    },
+    {
+     "name": "bg",
+     "values": [
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      30,
+      36,
+      40,
+      45,
+      50,
+      60,
+      75
+     ]
+    }
+   ],
+   "guards": [
+    "abs(bm)",
+    "abs(bg)",
+    "max(0,bm-bg)",
+    "abs(bm-2*bg)",
+    "abs(bm-bg-bg)"
+   ],
+   "answer": "bm-bg",
+   "check": "risposta-bm+bg",
+   "prompt": "Su uno scafo il metacentro sta \\({{bm}}\\) centimetri sopra il centro di spinta e il baricentro \\({{bg}}\\) centimetri sopra lo stesso punto. Quanto vale l’altezza metacentrica?",
+   "explanation": "L’altezza metacentrica vale \\({{bm}}-{{bg}}={{risposta}}\\) centimetri: positiva, quindi lo scafo raddrizza da sé un’inclinazione.",
+   "format": "\\({{valore}}\\ \\mathrm{cm}\\)",
+   "distractors": [
+    {
+     "value": "bm+bg",
+     "why": "L’altezza metacentrica nasce da una differenza."
+    },
+    {
+     "value": "bm",
+     "why": "Quella è la quota del metacentro sopra il centro di spinta."
+    },
+    {
+     "value": "bg",
+     "why": "Quella è la quota del baricentro sopra il centro di spinta."
+    },
+    {
+     "value": "bg-bm",
+     "why": "Con il metacentro sopra il baricentro la differenza resta positiva."
+    }
+   ]
+  },
+  {
+   "id": "pf15-stabilita-galleggiamento",
+   "topic": "stabilità del galleggiamento",
+   "concepts": [
+    "stabilità del galleggiamento",
+    "metacentro"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "peso",
+     "values": [
+      1000,
+      1200,
+      1500,
+      2000,
+      2400,
+      3000,
+      4000,
+      5000,
+      6000,
+      8000,
+      10000
+     ]
+    },
+    {
+     "name": "gm",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "ang",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(peso)",
+    "abs(gm)",
+    "abs(ang)",
+    "max(0,1-abs(peso*gm*ang-round(peso*gm*ang/100)*100))",
+    "abs(peso*gm*ang/100-peso*gm/100)",
+    "abs(peso*gm*ang/100-peso*ang/100)",
+    "abs(peso*gm*ang/100-gm*ang)"
+   ],
+   "answer": "peso*gm*ang/100",
+   "check": "risposta*100-peso*gm*ang",
+   "prompt": "Uno scafo che pesa \\({{peso}}\\) newton ha altezza metacentrica \\({{gm/100|2}}\\) metri e si inclina di un angolo il cui seno vale \\({{ang/100|2}}\\). Quanto vale il momento raddrizzante?",
+   "explanation": "Il momento raddrizzante vale \\(P\\cdot GM\\sin\\theta={{peso}}\\cdot{{gm/100|2}}\\cdot{{ang/100|2}}={{risposta}}\\) newton per metro.",
+   "format": "\\({{valore}}\\ \\mathrm{N\\,m}\\)",
+   "distractors": [
+    {
+     "value": "peso*gm/100",
+     "why": "Anche l’inclinazione entra nel momento."
+    },
+    {
+     "value": "peso*ang/100",
+     "why": "Anche l’altezza metacentrica entra nel momento."
+    },
+    {
+     "value": "gm*ang",
+     "why": "Anche il peso dello scafo entra nel momento."
+    },
+    {
+     "value": "peso*gm*ang/10",
+     "why": "I due valori si leggono in centesimi."
+    }
+   ]
+  },
+  {
+   "id": "pf15-velocita-limite-immerso",
+   "topic": "velocità limite di un corpo immerso",
+   "concepts": [
+    "velocità limite di un corpo immerso",
+    "peso efficace"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "vol",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20
+     ]
+    },
+    {
+     "name": "dc",
+     "values": [
+      2000,
+      2500,
+      3000,
+      4000,
+      5000
+     ]
+    },
+    {
+     "name": "df",
+     "values": [
+      1000,
+      1200,
+      2000
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      10
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vol)",
+    "abs(dc)",
+    "abs(df)",
+    "abs(g)",
+    "abs(b)",
+    "max(0,dc-df)",
+    "max(0,1-abs(vol*g*(dc-df)-round(vol*g*(dc-df)/b)*b))",
+    "abs(vol*g*(dc-df)/b-vol*g*(dc-df))",
+    "abs(vol*g*(dc-df)/b-vol*g*dc/b)",
+    "abs(vol*g*(dc-df)/b-b)"
+   ],
+   "answer": "vol*g*(dc-df)/b",
+   "check": "risposta*b-vol*g*(dc-df)",
+   "prompt": "Un corpo di \\({{vol}}\\) metri cubi e densità \\({{dc}}\\) chilogrammi al metro cubo affonda in un fluido di densità \\({{df}}\\) che oppone una resistenza di \\({{b}}\\) newton per metro al secondo, con campo \\({{g}}\\) newton al chilogrammo. Quanto vale la velocità limite di discesa?",
+   "explanation": "La velocità limite arriva quando la resistenza eguaglia il peso efficace: \\(v={{vol}}\\cdot{{g}}({{dc}}-{{df}})/{{b}}={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "vol*g*dc/b",
+     "why": "La spinta del fluido alleggerisce il corpo."
+    },
+    {
+     "value": "vol*g*(dc-df)",
+     "why": "Quello è il peso efficace, ancora da dividere per il coefficiente."
+    },
+    {
+     "value": "vol*g*(dc+df)/b",
+     "why": "La spinta si sottrae al peso."
+    },
+    {
+     "value": "b",
+     "why": "Quello è il coefficiente di resistenza."
+    }
+   ]
+  }
+ ]
+}

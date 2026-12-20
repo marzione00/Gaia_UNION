@@ -1,0 +1,1220 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-20",
+ "planet": 44,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Termodinamica ed entropia · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf20-primo-principio",
+   "topic": "primo principio",
+   "concepts": [
+    "primo principio della termodinamica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      20,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250,
+      300
+     ]
+    },
+    {
+     "name": "lav",
+     "values": [
+      10,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(lav)",
+    "abs(q-lav)",
+    "abs(q-2*lav)",
+    "abs(q-lav-lav)"
+   ],
+   "answer": "q-lav",
+   "check": "risposta-q+lav",
+   "prompt": "Un gas assorbe \\({{q}}\\) joule di calore e compie \\({{lav}}\\) joule di lavoro sull’ambiente. Di quanto cambia la sua energia interna?",
+   "explanation": "Il primo principio dà \\(\\Delta U=Q-L={{q}}-{{lav}}={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "q+lav",
+     "why": "Il lavoro compiuto dal gas esce dal bilancio dell’energia interna."
+    },
+    {
+     "value": "q",
+     "why": "Una parte del calore se ne va come lavoro."
+    },
+    {
+     "value": "lav",
+     "why": "Quello è il lavoro, mentre l’energia interna raccoglie il resto."
+    },
+    {
+     "value": "lav-q",
+     "why": "Il calore assorbito entra con il segno più."
+    }
+   ]
+  },
+  {
+   "id": "pf20-lavoro-isobara",
+   "topic": "lavoro termodinamico",
+   "concepts": [
+    "lavoro termodinamico",
+    "trasformazioni isobare e isocore"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "pres",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      250,
+      300,
+      400,
+      500
+     ]
+    },
+    {
+     "name": "v1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "v2",
+     "values": [
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(pres)",
+    "abs(v1)",
+    "abs(v2)",
+    "max(0,v2-v1)",
+    "abs(pres*(v2-v1)-pres*v2)",
+    "abs(pres*(v2-v1)-pres)",
+    "abs(v2-2*v1)"
+   ],
+   "answer": "pres*(v2-v1)",
+   "check": "risposta-pres*(v2-v1)",
+   "prompt": "Un gas si espande a pressione costante di \\({{pres}}\\) kilopascal da \\({{v1}}\\) a \\({{v2}}\\) litri. Quanto lavoro compie?",
+   "explanation": "A pressione costante il lavoro vale \\(p\\Delta V={{pres}}({{v2}}-{{v1}})={{risposta}}\\) joule, con il volume in litri e la pressione in kilopascal.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "pres*v2",
+     "why": "Nel lavoro entra la variazione di volume fra i due stati."
+    },
+    {
+     "value": "pres*v1",
+     "why": "Nel lavoro entra la differenza fra volume finale e iniziale."
+    },
+    {
+     "value": "pres*(v2+v1)",
+     "why": "Il lavoro dipende dalla differenza fra i volumi."
+    },
+    {
+     "value": "v2-v1",
+     "why": "Anche la pressione entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf20-isocora",
+   "topic": "trasformazioni isocore",
+   "concepts": [
+    "trasformazioni isobare e isocore",
+    "primo principio della termodinamica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      20,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250,
+      300
+     ]
+    },
+    {
+     "name": "v1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(v1)",
+    "abs(q-v1)",
+    "abs(q-2*v1)",
+    "abs(q-v1-v1)"
+   ],
+   "answer": "q",
+   "check": "risposta-q",
+   "prompt": "Un gas chiuso in un recipiente rigido da \\({{v1}}\\) litri assorbe \\({{q}}\\) joule di calore. Di quanto cambia la sua energia interna?",
+   "explanation": "A volume fermo il gas resta senza lavoro da compiere, quindi tutto il calore diventa energia interna: \\({{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "0-q",
+     "why": "Il calore assorbito alza l’energia interna."
+    },
+    {
+     "value": "q*v1",
+     "why": "Il volume resta fermo e non entra nel bilancio."
+    },
+    {
+     "value": "v1",
+     "why": "Quello è il volume, in litri."
+    },
+    {
+     "value": "q/2",
+     "why": "Senza lavoro il calore entra per intero nell’energia interna."
+    }
+   ]
+  },
+  {
+   "id": "pf20-isoterma",
+   "topic": "trasformazioni isoterme",
+   "concepts": [
+    "trasformazioni isoterme",
+    "primo principio della termodinamica"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      20,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250,
+      300
+     ]
+    },
+    {
+     "name": "temp",
+     "values": [
+      200,
+      250,
+      300,
+      400,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(temp)",
+    "abs(q-temp)",
+    "abs(q-2*temp)",
+    "abs(q*2-temp)"
+   ],
+   "answer": "q",
+   "check": "risposta-q",
+   "prompt": "Un gas ideale si espande a temperatura costante assorbendo \\({{q}}\\) joule di calore a \\({{temp}}\\) kelvin. Quanto lavoro compie?",
+   "explanation": "In un gas ideale l’energia interna dipende dalla sola temperatura, quindi a temperatura costante il lavoro eguaglia il calore: \\({{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "0-q",
+     "why": "Il gas che si espande compie lavoro positivo."
+    },
+    {
+     "value": "q/2",
+     "why": "A temperatura costante tutto il calore diventa lavoro."
+    },
+    {
+     "value": "q*temp",
+     "why": "La temperatura resta costante e non moltiplica il calore."
+    },
+    {
+     "value": "temp",
+     "why": "Quella è la temperatura, in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pf20-adiabatica",
+   "topic": "trasformazioni adiabatiche",
+   "concepts": [
+    "trasformazioni adiabatiche",
+    "primo principio della termodinamica"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "lav",
+     "values": [
+      20,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250,
+      300
+     ]
+    },
+    {
+     "name": "temp",
+     "values": [
+      200,
+      250,
+      300,
+      400,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lav)",
+    "abs(temp)",
+    "abs(lav-temp)",
+    "abs(lav-2*temp)",
+    "abs(lav*2-temp)"
+   ],
+   "answer": "0-lav",
+   "check": "risposta+lav",
+   "prompt": "Un gas si espande senza scambiare calore e compie \\({{lav}}\\) joule di lavoro, partendo da \\({{temp}}\\) kelvin. Di quanto cambia la sua energia interna?",
+   "explanation": "Senza calore scambiato il primo principio dà \\(\\Delta U=-L=-{{lav}}={{risposta}}\\) joule: il gas si raffredda espandendosi.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "lav",
+     "why": "Il lavoro compiuto dal gas abbassa la sua energia interna."
+    },
+    {
+     "value": "0-lav*2",
+     "why": "Il lavoro entra nel bilancio una volta sola."
+    },
+    {
+     "value": "temp",
+     "why": "Quella è la temperatura iniziale, in kelvin."
+    },
+    {
+     "value": "0-temp",
+     "why": "Nel bilancio entra il lavoro, in joule."
+    }
+   ]
+  },
+  {
+   "id": "pf20-ciclo",
+   "topic": "cicli termodinamici",
+   "concepts": [
+    "cicli termodinamici",
+    "primo principio della termodinamica"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "qa",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "qc",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250
+     ]
+    }
+   ],
+   "guards": [
+    "abs(qa)",
+    "abs(qc)",
+    "max(0,qa-qc)",
+    "abs(qa-2*qc)",
+    "abs(qa-qc-qc)"
+   ],
+   "answer": "qa-qc",
+   "check": "risposta-qa+qc",
+   "prompt": "In un ciclo una macchina assorbe \\({{qa}}\\) joule dalla sorgente calda e ne cede \\({{qc}}\\) a quella fredda. Quanto lavoro compie in un giro?",
+   "explanation": "Su un ciclo l’energia interna torna al punto di partenza, quindi \\(L=Q_a-Q_c={{qa}}-{{qc}}={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "qa+qc",
+     "why": "Il calore ceduto esce dal sistema e va sottratto."
+    },
+    {
+     "value": "qa",
+     "why": "Una parte del calore assorbito viene ceduta alla sorgente fredda."
+    },
+    {
+     "value": "qc",
+     "why": "Quello è il calore ceduto, mentre il lavoro è la differenza."
+    },
+    {
+     "value": "qc-qa",
+     "why": "Il calore assorbito supera quello ceduto in una macchina termica."
+    }
+   ]
+  },
+  {
+   "id": "pf20-rendimento",
+   "topic": "motori termici e rendimento",
+   "concepts": [
+    "motori termici e rendimento",
+    "cicli termodinamici"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "qa",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "lav",
+     "values": [
+      10,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(qa)",
+    "abs(lav)",
+    "max(0,qa-lav)",
+    "max(0,1-abs(lav*100-round(lav*100/qa)*qa))",
+    "abs(lav*100/qa-100)",
+    "abs(lav*100/qa-lav)",
+    "abs(lav*100/qa-qa*100/lav)"
+   ],
+   "answer": "lav*100/qa",
+   "check": "risposta*qa-lav*100",
+   "prompt": "Un motore assorbe \\({{qa}}\\) joule e ne restituisce \\({{lav}}\\) come lavoro. Quanto vale il suo rendimento, in percentuale?",
+   "explanation": "Il rendimento vale \\(L/Q_a={{lav}}/{{qa}}\\), cioè \\({{risposta}}\\) per cento.",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "qa*100/lav",
+     "why": "Il rapporto chiesto ha il lavoro al numeratore."
+    },
+    {
+     "value": "qa-lav",
+     "why": "Quello è il calore ceduto, in joule."
+    },
+    {
+     "value": "lav",
+     "why": "Quello è il lavoro, in joule."
+    },
+    {
+     "value": "lav*100/qa*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf20-carnot",
+   "topic": "ciclo di Carnot",
+   "concepts": [
+    "ciclo di Carnot",
+    "motori termici e rendimento"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "tc",
+     "values": [
+      200,
+      250,
+      300,
+      320,
+      400,
+      500,
+      600,
+      625,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "tf",
+     "values": [
+      100,
+      120,
+      125,
+      150,
+      160,
+      180,
+      200,
+      240,
+      250,
+      300,
+      320,
+      375,
+      400,
+      480,
+      500,
+      600
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tc)",
+    "abs(tf)",
+    "max(0,tc-tf)",
+    "max(0,1-abs((tc-tf)*100-round((tc-tf)*100/tc)*tc))",
+    "abs((tc-tf)*100/tc-100)",
+    "abs((tc-tf)*100/tc-tf*100/tc)",
+    "abs((tc-tf)*100/tc-tc)"
+   ],
+   "answer": "(tc-tf)*100/tc",
+   "check": "risposta*tc-(tc-tf)*100",
+   "prompt": "Una macchina di Carnot lavora fra \\({{tc}}\\) e \\({{tf}}\\) kelvin. Quanto vale il suo rendimento, in percentuale?",
+   "explanation": "Il rendimento di Carnot vale \\(1-T_f/T_c=({{tc}}-{{tf}})/{{tc}}\\), cioè \\({{risposta}}\\) per cento: il massimo possibile fra quelle due sorgenti.",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "tf*100/tc",
+     "why": "Quella è la frazione di calore ceduta alla sorgente fredda."
+    },
+    {
+     "value": "tc-tf",
+     "why": "Quella è la differenza di temperatura, in kelvin."
+    },
+    {
+     "value": "tc*100/tf",
+     "why": "Il rendimento resta sotto il cento per cento."
+    },
+    {
+     "value": "100",
+     "why": "Nessuna macchina termica raggiunge il cento per cento."
+    }
+   ]
+  },
+  {
+   "id": "pf20-frigorifero",
+   "topic": "frigoriferi e pompe di calore",
+   "concepts": [
+    "frigoriferi e pompe di calore"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "qf",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000,
+      1200
+     ]
+    },
+    {
+     "name": "lav",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250
+     ]
+    }
+   ],
+   "guards": [
+    "abs(qf)",
+    "abs(lav)",
+    "max(0,qf-lav)",
+    "max(0,1-abs(qf-round(qf/lav)*lav))",
+    "abs(qf/lav-qf)",
+    "abs(qf/lav-lav)",
+    "abs(qf/lav-qf*lav)",
+    "abs(qf/lav-1)"
+   ],
+   "answer": "qf/lav",
+   "check": "risposta*lav-qf",
+   "prompt": "Un frigorifero toglie \\({{qf}}\\) joule dalla cella spendendo \\({{lav}}\\) joule di lavoro. Quanto vale il suo coefficiente di prestazione?",
+   "explanation": "Il coefficiente di prestazione vale \\(Q_f/L={{qf}}/{{lav}}={{risposta}}\\), e può superare uno senza violare alcun principio.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "qf+lav",
+     "why": "Il coefficiente di prestazione nasce da un rapporto."
+    },
+    {
+     "value": "qf-lav",
+     "why": "Quello è il calore ceduto all’ambiente, in joule."
+    },
+    {
+     "value": "qf",
+     "why": "Quello è il calore tolto, in joule."
+    },
+    {
+     "value": "qf/lav*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf20-secondo-principio",
+   "topic": "secondo principio",
+   "concepts": [
+    "secondo principio",
+    "ciclo di Carnot"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "tc",
+     "values": [
+      300,
+      400,
+      500,
+      600,
+      800
+     ]
+    },
+    {
+     "name": "tf",
+     "values": [
+      100,
+      150,
+      200,
+      240,
+      250,
+      300,
+      400
+     ]
+    },
+    {
+     "name": "dichiarato",
+     "values": [
+      60,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tc)",
+    "abs(tf)",
+    "abs(dichiarato)",
+    "max(0,tc-tf)",
+    "max(0,1-abs((tc-tf)*100-round((tc-tf)*100/tc)*tc))",
+    "max(0,dichiarato-(tc-tf)*100/tc)",
+    "abs(dichiarato-(tc-tf)*100/tc-(tc-tf)*100/tc)"
+   ],
+   "answer": "dichiarato-(tc-tf)*100/tc",
+   "check": "risposta*tc-dichiarato*tc+(tc-tf)*100",
+   "prompt": "Un costruttore dichiara un rendimento del \\({{dichiarato}}\\) per cento per una macchina fra \\({{tc}}\\) e \\({{tf}}\\) kelvin. Di quanti punti percentuali la dichiarazione supera il limite di Carnot?",
+   "explanation": "Il limite di Carnot vale \\({{(tc-tf)*100/tc}}\\) per cento, quindi la dichiarazione lo supera di \\({{risposta}}\\) punti: il secondo principio la esclude.",
+   "format": "\\({{valore}}\\) punti",
+   "distractors": [
+    {
+     "value": "dichiarato",
+     "why": "Il confronto va fatto con il limite di Carnot."
+    },
+    {
+     "value": "(tc-tf)*100/tc",
+     "why": "Quello è il limite di Carnot."
+    },
+    {
+     "value": "dichiarato+(tc-tf)*100/tc",
+     "why": "Lo scarto nasce da una differenza."
+    },
+    {
+     "value": "100-dichiarato",
+     "why": "Il confronto va fatto con il limite di Carnot."
+    }
+   ]
+  },
+  {
+   "id": "pf20-entropia-clausius",
+   "topic": "entropia di Clausius",
+   "concepts": [
+    "entropia di Clausius"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      200,
+      240,
+      300,
+      400,
+      480,
+      600,
+      800,
+      1000,
+      1200,
+      1500,
+      2000
+     ]
+    },
+    {
+     "name": "temp",
+     "values": [
+      200,
+      240,
+      250,
+      300,
+      400,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(temp)",
+    "max(0,1-abs(q*100-round(q*100/temp)*temp))",
+    "abs(q*100/temp-q)",
+    "abs(q*100/temp-temp)",
+    "abs(q*100/temp-temp*100/q)"
+   ],
+   "answer": "q*100/temp",
+   "check": "risposta*temp-q*100",
+   "prompt": "Un sistema assorbe \\({{q}}\\) joule di calore a temperatura costante di \\({{temp}}\\) kelvin. Di quanto cresce la sua entropia, in centesimi di joule al kelvin?",
+   "explanation": "La definizione di Clausius dà \\(\\Delta S=Q/T={{q}}/{{temp}}\\), cioè \\({{risposta}}\\) centesimi di joule al kelvin.",
+   "format": "\\({{valore}}\\) centesimi di J/K",
+   "distractors": [
+    {
+     "value": "temp*100/q",
+     "why": "Il rapporto chiesto ha il calore al numeratore."
+    },
+    {
+     "value": "q*temp",
+     "why": "Calore e temperatura si dividono."
+    },
+    {
+     "value": "q",
+     "why": "Quello è il calore, in joule."
+    },
+    {
+     "value": "temp",
+     "why": "Quella è la temperatura, in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pf20-entropia-boltzmann",
+   "topic": "entropia statistica di Boltzmann",
+   "concepts": [
+    "entropia statistica di Boltzmann",
+    "entropia di Clausius"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "part",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "stati",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(part)",
+    "abs(stati)",
+    "abs(part-stati)",
+    "abs(pow(stati,part)-stati*part)",
+    "abs(pow(stati,part)-part)",
+    "abs(part-1)"
+   ],
+   "answer": "pow(stati,part)",
+   "check": "risposta-pow(stati,part)",
+   "prompt": "Un sistema di \\({{part}}\\) particelle lascia a ciascuna \\({{stati}}\\) stati. Quante configurazioni conta la molteplicità che entra nell’entropia di Boltzmann?",
+   "explanation": "La molteplicità vale \\({{stati}}^{{part}}={{risposta}}\\), e l’entropia ne prende il logaritmo moltiplicato per la costante di Boltzmann.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "stati*part",
+     "why": "Le scelte delle particelle si moltiplicano fra loro."
+    },
+    {
+     "value": "pow(part,stati)",
+     "why": "La base è il numero degli stati e l’esponente quello delle particelle."
+    },
+    {
+     "value": "stati",
+     "why": "Quello è il numero degli stati di una particella."
+    },
+    {
+     "value": "part",
+     "why": "Quello è il numero delle particelle."
+    }
+   ]
+  },
+  {
+   "id": "pf20-entropia-mescolamento",
+   "topic": "entropia di mescolamento",
+   "concepts": [
+    "entropia di mescolamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "part",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "scomparti",
+     "values": [
+      2,
+      4,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(part)",
+    "abs(scomparti)",
+    "abs(part-scomparti)",
+    "abs(pow(scomparti,part)-scomparti*part)",
+    "abs(part-1)"
+   ],
+   "answer": "pow(scomparti,part)",
+   "check": "risposta-pow(scomparti,part)",
+   "prompt": "Si toglie il setto fra \\({{scomparti}}\\) scomparti e \\({{part}}\\) particelle possono stare in ciascuno. Di quante volte cresce la molteplicità del sistema?",
+   "explanation": "Ogni particella guadagna \\({{scomparti}}\\) possibilità, quindi la molteplicità cresce di \\({{scomparti}}^{{part}}={{risposta}}\\) volte: ecco l’entropia di mescolamento.",
+   "format": "\\({{valore}}\\) volte",
+   "distractors": [
+    {
+     "value": "scomparti*part",
+     "why": "Le possibilità di ciascuna particella si moltiplicano fra loro."
+    },
+    {
+     "value": "pow(part,scomparti)",
+     "why": "La base è il numero degli scomparti e l’esponente quello delle particelle."
+    },
+    {
+     "value": "scomparti",
+     "why": "Quello è il numero degli scomparti."
+    },
+    {
+     "value": "part",
+     "why": "Quello è il numero delle particelle."
+    }
+   ]
+  },
+  {
+   "id": "pf20-produzione-entropia",
+   "topic": "produzione di entropia",
+   "concepts": [
+    "produzione di entropia e qualità dell'energia"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      200,
+      240,
+      300,
+      400,
+      480,
+      600,
+      800,
+      1000,
+      1200
+     ]
+    },
+    {
+     "name": "tc",
+     "values": [
+      400,
+      500,
+      600,
+      800
+     ]
+    },
+    {
+     "name": "tf",
+     "values": [
+      200,
+      240,
+      250,
+      300
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(tc)",
+    "abs(tf)",
+    "max(0,tc-tf)",
+    "max(0,1-abs(q*100-round(q*100/tf)*tf))",
+    "max(0,1-abs(q*100-round(q*100/tc)*tc))",
+    "abs(q*100/tf-q*100/tc-q*100/tc)",
+    "abs(q*100/tf-q*100/tc-q)"
+   ],
+   "answer": "q*100/tf-q*100/tc",
+   "check": "risposta*tc*tf-q*100*tc+q*100*tf",
+   "prompt": "Calore per \\({{q}}\\) joule passa da una sorgente a \\({{tc}}\\) kelvin a una a \\({{tf}}\\) kelvin. Quanta entropia produce il passaggio, in centesimi di joule al kelvin?",
+   "explanation": "La sorgente calda perde \\({{q*100/tc}}\\) e quella fredda guadagna \\({{q*100/tf}}\\), quindi restano \\({{risposta}}\\) centesimi di joule al kelvin: l’energia resta, la qualità cala.",
+   "format": "\\({{valore}}\\) centesimi di J/K",
+   "distractors": [
+    {
+     "value": "q*100/tc",
+     "why": "Quella è l’entropia perduta dalla sorgente calda."
+    },
+    {
+     "value": "q*100/tf",
+     "why": "Quella è l’entropia guadagnata dalla sorgente fredda."
+    },
+    {
+     "value": "q*100/tf+q*100/tc",
+     "why": "Il bilancio sottrae l’entropia perduta a quella guadagnata."
+    },
+    {
+     "value": "q",
+     "why": "Quello è il calore, in joule."
+    }
+   ]
+  },
+  {
+   "id": "pf20-helmholtz",
+   "topic": "energia libera di Helmholtz",
+   "concepts": [
+    "energia libera di Helmholtz"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "u",
+     "values": [
+      200,
+      240,
+      300,
+      400,
+      480,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "temp",
+     "values": [
+      200,
+      250,
+      300,
+      400,
+      500
+     ]
+    },
+    {
+     "name": "s",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(u)",
+    "abs(temp)",
+    "abs(s)",
+    "abs(u-temp*s)",
+    "abs(u-temp)",
+    "abs(temp*s-u-temp)"
+   ],
+   "answer": "u-temp*s",
+   "check": "risposta-u+temp*s",
+   "prompt": "Un sistema ha energia interna \\({{u}}\\) joule a \\({{temp}}\\) kelvin, con entropia \\({{s}}\\) joule al kelvin. Quanto vale la sua energia libera di Helmholtz?",
+   "explanation": "L’energia libera vale \\(F=U-TS={{u}}-{{temp}}\\cdot{{s}}={{risposta}}\\) joule: la parte di energia che può diventare lavoro a temperatura costante.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "u+temp*s",
+     "why": "Il termine entropico va sottratto."
+    },
+    {
+     "value": "u",
+     "why": "Il termine entropico abbassa la parte utilizzabile."
+    },
+    {
+     "value": "temp*s",
+     "why": "Quella è la parte legata all’entropia."
+    },
+    {
+     "value": "u-temp",
+     "why": "Nel termine entropico entra anche l’entropia."
+    }
+   ]
+  },
+  {
+   "id": "pf20-gibbs",
+   "topic": "entalpia ed energia libera di Gibbs",
+   "concepts": [
+    "entalpia ed energia libera di Gibbs"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "u",
+     "values": [
+      200,
+      240,
+      300,
+      400,
+      480,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "pres",
+     "values": [
+      100,
+      120,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "vol",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "temp",
+     "values": [
+      200,
+      250,
+      300,
+      400
+     ]
+    },
+    {
+     "name": "s",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(u)",
+    "abs(pres)",
+    "abs(vol)",
+    "abs(temp)",
+    "abs(s)",
+    "abs(u+pres*vol-temp*s-u)",
+    "abs(u+pres*vol-temp*s-u-pres*vol)",
+    "abs(u+pres*vol-temp*s-temp*s)",
+    "abs(pres*vol-temp*s)"
+   ],
+   "answer": "u+pres*vol-temp*s",
+   "check": "risposta-u-pres*vol+temp*s",
+   "prompt": "Un sistema ha energia interna \\({{u}}\\) joule, pressione \\({{pres}}\\) kilopascal, volume \\({{vol}}\\) litri, temperatura \\({{temp}}\\) kelvin ed entropia \\({{s}}\\) joule al kelvin. Quanto vale la sua energia libera di Gibbs?",
+   "explanation": "L’entalpia vale \\(U+pV={{u+pres*vol}}\\) joule e l’energia libera di Gibbs toglie \\(TS\\): \\({{risposta}}\\) joule.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "u+pres*vol",
+     "why": "Quella è l’entalpia, ancora da ridurre del termine entropico."
+    },
+    {
+     "value": "u-temp*s",
+     "why": "Quella è l’energia libera di Helmholtz, senza il termine di pressione e volume."
+    },
+    {
+     "value": "u+pres*vol+temp*s",
+     "why": "Il termine entropico va sottratto."
+    },
+    {
+     "value": "pres*vol-temp*s",
+     "why": "Anche l’energia interna entra nel conto."
+    }
+   ]
+  }
+ ]
+}

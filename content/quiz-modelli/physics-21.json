@@ -1,0 +1,1127 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-21",
+ "planet": 45,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Carica, campo elettrico e legge di Gauss · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf21-conservazione-carica",
+   "topic": "conservazione della carica",
+   "concepts": [
+    "carica elettrica e sua conservazione"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "q1",
+     "from": -20,
+     "to": 20,
+     "step": 2
+    },
+    {
+     "name": "q2",
+     "from": -20,
+     "to": 20,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(q1)",
+    "abs(q2)",
+    "abs(q1+q2)",
+    "abs(q1-q2)",
+    "max(0,1-abs(q1+q2-round((q1+q2)/2)*2))",
+    "abs((q1+q2)/2-q1)",
+    "abs((q1+q2)/2-q2)",
+    "abs((q1+q2)/2-q1-q2)"
+   ],
+   "answer": "(q1+q2)/2",
+   "check": "risposta*2-q1-q2",
+   "prompt": "Due sfere conduttrici uguali portano \\({{q1}}\\) e \\({{q2}}\\) nanocoulomb, poi si toccano e vengono separate. Quanta carica resta su ciascuna?",
+   "explanation": "La carica totale si conserva e si divide a metà fra sfere uguali: \\(({{q1}}{{sign(q2)}})/2={{risposta}}\\) nanocoulomb.",
+   "format": "\\({{valore}}\\ \\mathrm{nC}\\)",
+   "distractors": [
+    {
+     "value": "q1+q2",
+     "why": "La carica totale si divide fra le due sfere uguali."
+    },
+    {
+     "value": "q1",
+     "why": "Il contatto ridistribuisce la carica fra le due sfere."
+    },
+    {
+     "value": "q2",
+     "why": "Il contatto ridistribuisce la carica fra le due sfere."
+    },
+    {
+     "value": "q1-q2",
+     "why": "Le cariche si sommano con il loro segno prima di dividersi."
+    }
+   ]
+  },
+  {
+   "id": "pf21-quantizzazione",
+   "topic": "quantizzazione della carica",
+   "concepts": [
+    "quantizzazione della carica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30,
+      32,
+      36,
+      40,
+      45,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "e10",
+     "values": [
+      16
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(e10)",
+    "abs(n-1)",
+    "abs(n*e10-e10)",
+    "abs(n*e10-n)",
+    "abs(n*e10-2*n)"
+   ],
+   "answer": "n*e10",
+   "check": "risposta-n*e10",
+   "prompt": "Un corpo porta \\({{n}}\\) elettroni in eccesso, con la carica elementare arrotondata a \\({{e10/10|1}}\\) decimi di attocoulomb. Quanto vale la carica in decimi di attocoulomb?",
+   "explanation": "La carica è un multiplo intero di quella elementare: \\({{n}}\\cdot{{e10}}={{risposta}}\\) decimi di attocoulomb.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "Quello è il numero degli elettroni."
+    },
+    {
+     "value": "e10",
+     "why": "Quella è la carica di un solo elettrone."
+    },
+    {
+     "value": "n*e10*2",
+     "why": "Il prodotto vale senza fattori."
+    },
+    {
+     "value": "n+e10",
+     "why": "Numero di elettroni e carica elementare si moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pf21-conduttori-isolanti",
+   "topic": "conduttori e isolanti",
+   "concepts": [
+    "conduttori e isolanti",
+    "elettrizzazione per strofinio e per induzione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120
+     ]
+    },
+    {
+     "name": "parti",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(parti)",
+    "abs(parti-1)",
+    "max(0,1-abs(q-round(q/parti)*parti))",
+    "abs(q/parti-q)",
+    "abs(q/parti-parti)",
+    "abs(q/parti-q*parti)",
+    "abs(q/parti-1)"
+   ],
+   "answer": "q/parti",
+   "check": "risposta*parti-q",
+   "prompt": "Una carica di \\({{q}}\\) nanocoulomb su un conduttore viene ripartita fra \\({{parti}}\\) sfere conduttrici identiche messe a contatto. Quanta carica porta ciascuna?",
+   "explanation": "In un conduttore la carica si muove e si distribuisce: \\({{q}}/{{parti}}={{risposta}}\\) nanocoulomb per sfera, mentre su un isolante resterebbe dove è stata posta.",
+   "format": "\\({{valore}}\\ \\mathrm{nC}\\)",
+   "distractors": [
+    {
+     "value": "q*parti",
+     "why": "La carica si divide fra le sfere."
+    },
+    {
+     "value": "q",
+     "why": "La carica si divide fra tutte le sfere a contatto."
+    },
+    {
+     "value": "parti",
+     "why": "Quello è il numero delle sfere."
+    },
+    {
+     "value": "q/parti*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf21-induzione",
+   "topic": "elettrizzazione per induzione",
+   "concepts": [
+    "elettrizzazione per strofinio e per induzione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "parte",
+     "values": [
+      2,
+      4,
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(parte)",
+    "abs(parte-1)",
+    "max(0,1-abs(q-round(q/parte)*parte))",
+    "abs(q/parte-q)",
+    "abs(q/parte-parte)",
+    "abs(q/parte-q*parte)"
+   ],
+   "answer": "0-q/parte",
+   "check": "risposta*parte+q",
+   "prompt": "Una bacchetta con \\({{q}}\\) nanocoulomb positivi avvicinata a un conduttore neutro vi richiama, sulla faccia vicina, una carica indotta pari a un \\({{parte}}\\)esimo della sua. Quanto vale quella carica indotta?",
+   "explanation": "L’induzione separa le cariche e richiama il segno opposto: \\(-{{q}}/{{parte}}={{risposta}}\\) nanocoulomb sulla faccia vicina, mentre la lontana resta positiva.",
+   "format": "\\({{valore}}\\ \\mathrm{nC}\\)",
+   "distractors": [
+    {
+     "value": "q/parte",
+     "why": "La faccia vicina alla bacchetta positiva si carica negativamente."
+    },
+    {
+     "value": "0-q",
+     "why": "La carica indotta vale una frazione di quella della bacchetta."
+    },
+    {
+     "value": "q",
+     "why": "La faccia vicina si carica con il segno opposto."
+    },
+    {
+     "value": "0-q*parte",
+     "why": "La carica indotta resta minore di quella della bacchetta."
+    }
+   ]
+  },
+  {
+   "id": "pf21-coulomb",
+   "topic": "legge di Coulomb",
+   "concepts": [
+    "legge di Coulomb"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "f0",
+     "values": [
+      4,
+      8,
+      9,
+      12,
+      16,
+      18,
+      20,
+      24,
+      25,
+      32,
+      36,
+      40,
+      48,
+      50,
+      64,
+      72,
+      100,
+      144,
+      180,
+      200
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(f0-round(f0/(fat*fat))*fat*fat))",
+    "abs(f0/(fat*fat)-f0/fat)",
+    "abs(f0/(fat*fat)-f0)",
+    "abs(f0/(fat*fat)-fat)"
+   ],
+   "answer": "f0/(fat*fat)",
+   "check": "risposta*fat*fat-f0",
+   "prompt": "Due cariche si respingono con \\({{f0}}\\) micronewton. Quanto vale la forza se la distanza diventa \\({{fat}}\\) volte maggiore?",
+   "explanation": "La legge di Coulomb va come l’inverso del quadrato della distanza: \\({{f0}}/{{fat}}^2={{risposta}}\\) micronewton.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu N}\\)",
+   "distractors": [
+    {
+     "value": "f0/fat",
+     "why": "La distanza entra al quadrato."
+    },
+    {
+     "value": "f0*fat",
+     "why": "Una distanza maggiore indebolisce la forza."
+    },
+    {
+     "value": "f0*fat*fat",
+     "why": "Una distanza maggiore indebolisce la forza."
+    },
+    {
+     "value": "f0",
+     "why": "La forza cambia quando cambia la distanza."
+    }
+   ]
+  },
+  {
+   "id": "pf21-sovrapposizione",
+   "topic": "principio di sovrapposizione",
+   "concepts": [
+    "principio di sovrapposizione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "e1",
+     "from": -30,
+     "to": 30,
+     "step": 3
+    },
+    {
+     "name": "e2",
+     "from": -30,
+     "to": 30,
+     "step": 3
+    }
+   ],
+   "guards": [
+    "abs(e1)",
+    "abs(e2)",
+    "abs(e1+e2)",
+    "abs(e1-e2)",
+    "abs(e1+e2-e1)",
+    "abs(e1+e2-e2)"
+   ],
+   "answer": "e1+e2",
+   "check": "risposta-e1-e2",
+   "prompt": "In un punto due cariche producono campi lungo la stessa retta, di \\({{e1}}\\) e \\({{e2}}\\) kilovolt al metro contando positivo un verso. Quanto vale il campo risultante?",
+   "explanation": "I campi si sommano come vettori: \\({{e1}}{{sign(e2)}}={{risposta}}\\) kilovolt al metro.",
+   "format": "\\({{valore}}\\ \\mathrm{kV/m}\\)",
+   "distractors": [
+    {
+     "value": "e1-e2",
+     "why": "I due campi vanno sommati con il loro segno."
+    },
+    {
+     "value": "e1",
+     "why": "Anche la seconda carica contribuisce."
+    },
+    {
+     "value": "e2",
+     "why": "Anche la prima carica contribuisce."
+    },
+    {
+     "value": "e1*e2",
+     "why": "I campi si sommano, perché la sovrapposizione è lineare."
+    }
+   ]
+  },
+  {
+   "id": "pf21-campo-elettrico",
+   "topic": "campo elettrico",
+   "concepts": [
+    "campo elettrico"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "q",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(q)",
+    "abs(f-q)",
+    "max(0,1-abs(f-round(f/q)*q))",
+    "abs(f/q-f)",
+    "abs(f/q-q)",
+    "abs(f/q-f*q)",
+    "abs(f/q-1)"
+   ],
+   "answer": "f/q",
+   "check": "risposta*q-f",
+   "prompt": "Una carica di prova di \\({{q}}\\) microcoulomb subisce una forza di \\({{f}}\\) millinewton. Quanto vale il campo elettrico nel punto?",
+   "explanation": "Il campo è la forza per unità di carica: \\({{f}}/{{q}}={{risposta}}\\) kilovolt al metro, indipendente dalla carica di prova.",
+   "format": "\\({{valore}}\\ \\mathrm{kV/m}\\)",
+   "distractors": [
+    {
+     "value": "f*q",
+     "why": "Il campo si ottiene dividendo la forza per la carica di prova."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in millinewton."
+    },
+    {
+     "value": "q",
+     "why": "Quella è la carica di prova, in microcoulomb."
+    },
+    {
+     "value": "f/q*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf21-linee-campo",
+   "topic": "linee di campo",
+   "concepts": [
+    "linee di campo",
+    "campo elettrico"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "linee",
+     "values": [
+      8,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      60,
+      80
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(linee)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(linee-round(linee/fat)*fat))",
+    "abs(linee*fat-linee/fat)",
+    "abs(linee*fat-linee)",
+    "abs(linee*fat-fat)"
+   ],
+   "answer": "linee*fat",
+   "check": "risposta-linee*fat",
+   "prompt": "Una carica genera \\({{linee}}\\) linee di campo. Quante ne genera una carica \\({{fat}}\\) volte maggiore, con la stessa convenzione di disegno?",
+   "explanation": "Il numero delle linee è proporzionale alla carica: \\({{linee}}\\cdot{{fat}}={{risposta}}\\) linee, e la loro densità dice quanto è intenso il campo.",
+   "format": "\\({{valore}}\\) linee",
+   "distractors": [
+    {
+     "value": "linee/fat",
+     "why": "Una carica maggiore emette più linee."
+    },
+    {
+     "value": "linee",
+     "why": "Il numero delle linee segue la carica."
+    },
+    {
+     "value": "fat",
+     "why": "Quello è il fattore di crescita della carica."
+    },
+    {
+     "value": "linee*fat*fat",
+     "why": "Il legame fra carica e numero di linee è diretto."
+    }
+   ]
+  },
+  {
+   "id": "pf21-dipolo",
+   "topic": "dipolo elettrico",
+   "concepts": [
+    "dipolo elettrico"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(d)",
+    "abs(q-d)",
+    "abs(q*d-q-d)",
+    "abs(d-2)",
+    "abs(q*d-2*q)"
+   ],
+   "answer": "q*d",
+   "check": "risposta-q*d",
+   "prompt": "Due cariche opposte di \\({{q}}\\) nanocoulomb stanno a \\({{d}}\\) millimetri una dall’altra. Quanto vale il momento di dipolo, in unità di nanocoulomb per millimetro?",
+   "explanation": "Il momento di dipolo vale carica per distanza: \\({{q}}\\cdot{{d}}={{risposta}}\\), orientato dalla carica negativa a quella positiva.",
+   "format": "\\({{valore}}\\ \\mathrm{nC\\,mm}\\)",
+   "distractors": [
+    {
+     "value": "q+d",
+     "why": "Carica e distanza si moltiplicano."
+    },
+    {
+     "value": "q",
+     "why": "Quella è la carica, in nanocoulomb."
+    },
+    {
+     "value": "d",
+     "why": "Quella è la distanza, in millimetri."
+    },
+    {
+     "value": "q*d/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf21-flusso",
+   "topic": "flusso del campo elettrico",
+   "concepts": [
+    "flusso del campo elettrico"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(campo)",
+    "abs(area)",
+    "abs(campo-area)",
+    "abs(campo*area-campo-area)",
+    "abs(area-2)",
+    "abs(campo*area-2*campo)"
+   ],
+   "answer": "campo*area",
+   "check": "risposta-campo*area",
+   "prompt": "Un campo uniforme di \\({{campo}}\\) kilovolt al metro attraversa perpendicolarmente una superficie di \\({{area}}\\) metri quadrati. Quanto vale il flusso?",
+   "explanation": "Con campo perpendicolare il flusso vale \\(EA={{campo}}\\cdot{{area}}={{risposta}}\\) kilovolt per metro.",
+   "format": "\\({{valore}}\\ \\mathrm{kV\\,m}\\)",
+   "distractors": [
+    {
+     "value": "campo+area",
+     "why": "Campo e area si moltiplicano."
+    },
+    {
+     "value": "campo",
+     "why": "Quello è il campo, in kilovolt al metro."
+    },
+    {
+     "value": "area",
+     "why": "Quella è l’area, in metri quadrati."
+    },
+    {
+     "value": "campo*area/2",
+     "why": "Con campo perpendicolare il flusso vale il prodotto intero."
+    }
+   ]
+  },
+  {
+   "id": "pf21-gauss",
+   "topic": "legge di Gauss",
+   "concepts": [
+    "legge di Gauss",
+    "flusso del campo elettrico"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      16,
+      20,
+      25,
+      40,
+      50,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "qfuori",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      50
+     ]
+    },
+    {
+     "name": "eps",
+     "values": [
+      1
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(qfuori)",
+    "abs(eps)",
+    "abs(q-qfuori)",
+    "abs(q+qfuori-q)",
+    "abs(q-2*qfuori)"
+   ],
+   "answer": "q",
+   "check": "risposta-q",
+   "prompt": "Una superficie chiusa racchiude \\({{q}}\\) nanocoulomb, mentre \\({{qfuori}}\\) nanocoulomb stanno fuori. Quale carica decide il flusso attraverso la superficie, nelle unità scelte?",
+   "explanation": "La legge di Gauss conta la sola carica interna: \\({{risposta}}\\) nanocoulomb; le cariche esterne danno flusso entrante e uscente che si annulla.",
+   "format": "\\({{valore}}\\ \\mathrm{nC}\\)",
+   "distractors": [
+    {
+     "value": "q+qfuori",
+     "why": "Le cariche esterne danno flusso complessivo nullo."
+    },
+    {
+     "value": "qfuori",
+     "why": "Conta la carica racchiusa dalla superficie."
+    },
+    {
+     "value": "q-qfuori",
+     "why": "Le cariche esterne restano fuori dal conto."
+    },
+    {
+     "value": "q*2",
+     "why": "La carica interna entra una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf21-distribuzioni-simmetriche",
+   "topic": "campo di distribuzioni simmetriche",
+   "concepts": [
+    "campo di distribuzioni simmetriche",
+    "legge di Gauss"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "e0",
+     "values": [
+      12,
+      18,
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      60,
+      72,
+      80,
+      90,
+      96,
+      120,
+      144,
+      180,
+      200,
+      240,
+      300,
+      360,
+      400,
+      480,
+      600,
+      720
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(e0-round(e0/fat)*fat))",
+    "abs(e0/fat-e0/(fat*fat))",
+    "abs(e0/fat-e0)",
+    "abs(e0/fat-fat)"
+   ],
+   "answer": "e0/fat",
+   "check": "risposta*fat-e0",
+   "prompt": "Attorno a un filo carico rettilineo il campo vale \\({{e0}}\\) kilovolt al metro a una certa distanza. Quanto vale a una distanza \\({{fat}}\\) volte maggiore?",
+   "explanation": "Per simmetria cilindrica il campo va come l’inverso della distanza: \\({{e0}}/{{fat}}={{risposta}}\\) kilovolt al metro, mentre attorno a una carica puntiforme calerebbe con il quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{kV/m}\\)",
+   "distractors": [
+    {
+     "value": "e0/(fat*fat)",
+     "why": "La legge dell’inverso del quadrato vale per la carica puntiforme."
+    },
+    {
+     "value": "e0",
+     "why": "Il campo cala allontanandosi dal filo."
+    },
+    {
+     "value": "e0*fat",
+     "why": "Il campo cala allontanandosi dal filo."
+    },
+    {
+     "value": "e0*fat*fat",
+     "why": "Il campo cala allontanandosi dal filo."
+    }
+   ]
+  },
+  {
+   "id": "pf21-schermatura",
+   "topic": "conduttori in equilibrio e schermatura",
+   "concepts": [
+    "conduttori in equilibrio e schermatura"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "esterno",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "spessore",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(esterno)",
+    "abs(spessore)",
+    "abs(esterno-spessore)",
+    "abs(esterno-2*spessore)"
+   ],
+   "answer": "0*esterno",
+   "check": "risposta",
+   "prompt": "Un campo esterno di \\({{esterno}}\\) kilovolt al metro investe una scatola conduttrice chiusa di spessore \\({{spessore}}\\) millimetri, in equilibrio elettrostatico. Quanto vale il campo dentro la cavità vuota?",
+   "explanation": "In equilibrio le cariche si dispongono sulla superficie e annullano il campo dentro il conduttore e nella cavità: \\({{risposta}}\\) kilovolt al metro.",
+   "format": "\\({{valore}}\\ \\mathrm{kV/m}\\)",
+   "distractors": [
+    {
+     "value": "esterno",
+     "why": "La scatola conduttrice schermata annulla il campo nella cavità."
+    },
+    {
+     "value": "esterno/spessore",
+     "why": "La schermatura non dipende dallo spessore della parete."
+    },
+    {
+     "value": "esterno/2",
+     "why": "La schermatura è completa in equilibrio elettrostatico."
+    },
+    {
+     "value": "spessore",
+     "why": "Quello è lo spessore della parete, in millimetri."
+    }
+   ]
+  },
+  {
+   "id": "pf21-gradiente",
+   "topic": "derivate parziali e gradiente",
+   "concepts": [
+    "derivate parziali e gradiente"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "dx",
+     "from": -24,
+     "to": 24,
+     "step": 1
+    },
+    {
+     "name": "dy",
+     "from": -24,
+     "to": 24,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(dx)",
+    "abs(dy)",
+    "abs(dx-dy)",
+    "max(0,1-abs(dx*dx+dy*dy-round(sqrt(dx*dx+dy*dy))*round(sqrt(dx*dx+dy*dy))))",
+    "abs(sqrt(dx*dx+dy*dy)-abs(dx)-abs(dy))",
+    "abs(sqrt(dx*dx+dy*dy)-abs(dx-dy))"
+   ],
+   "answer": "sqrt(dx*dx+dy*dy)",
+   "check": "risposta*risposta-dx*dx-dy*dy",
+   "prompt": "Un potenziale ha derivate parziali \\({{dx}}\\) e \\({{dy}}\\) volt al metro lungo i due assi. Quanto vale il modulo del suo gradiente?",
+   "explanation": "Il gradiente raccoglie le derivate parziali in un vettore, di modulo \\(\\sqrt{{{dx*dx+dy*dy}}}={{risposta}}\\) volt al metro, diretto dove il potenziale cresce più in fretta.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{V/m}\\)",
+   "distractors": [
+    {
+     "value": "abs(dx)+abs(dy)",
+     "why": "Le componenti si compongono con il teorema di Pitagora."
+    },
+    {
+     "value": "abs(dx-dy)",
+     "why": "Le componenti si compongono con il teorema di Pitagora."
+    },
+    {
+     "value": "abs(dx)",
+     "why": "Entrambe le derivate parziali contribuiscono."
+    },
+    {
+     "value": "abs(dy)",
+     "why": "Entrambe le derivate parziali contribuiscono."
+    }
+   ]
+  },
+  {
+   "id": "pf21-divergenza",
+   "topic": "divergenza e rotore",
+   "concepts": [
+    "divergenza e rotore"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "a",
+     "from": -10,
+     "to": 10,
+     "step": 1
+    },
+    {
+     "name": "b",
+     "from": -10,
+     "to": 10,
+     "step": 1
+    },
+    {
+     "name": "c",
+     "from": -10,
+     "to": 10,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(a+b+c)",
+    "abs(a+b-c)",
+    "abs(a+b+c-a-b)",
+    "abs(a-b)"
+   ],
+   "answer": "a+b+c",
+   "check": "risposta-a-b-c",
+   "prompt": "Un campo ha derivate parziali \\({{a}}\\), \\({{b}}\\) e \\({{c}}\\) delle tre componenti lungo i rispettivi assi. Quanto vale la sua divergenza?",
+   "explanation": "La divergenza somma le tre derivate: \\({{a}}{{sign(b)}}{{sign(c)}}={{risposta}}\\); il rotore invece raccoglie le derivate incrociate.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "a+b-c",
+     "why": "Le tre derivate entrano tutte con il segno più."
+    },
+    {
+     "value": "a*b*c",
+     "why": "La divergenza somma le derivate."
+    },
+    {
+     "value": "a",
+     "why": "Anche le altre due derivate entrano nella somma."
+    },
+    {
+     "value": "a+b",
+     "why": "Anche la terza derivata entra nella somma."
+    }
+   ]
+  },
+  {
+   "id": "pf21-integrali-linea",
+   "topic": "integrali di linea e teoremi integrali",
+   "concepts": [
+    "integrali di linea e teoremi integrali",
+    "flusso del campo elettrico"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "lato",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(campo)",
+    "abs(lato)",
+    "abs(campo-lato)",
+    "abs(campo*lato-campo-lato)",
+    "abs(lato-2)"
+   ],
+   "answer": "0*campo*lato",
+   "check": "risposta",
+   "prompt": "Un campo elettrostatico uniforme di \\({{campo}}\\) volt al metro viene percorso lungo il contorno chiuso di un quadrato di lato \\({{lato}}\\) metri. Quanto vale l’integrale di linea su quel contorno?",
+   "explanation": "Il campo elettrostatico è conservativo, quindi il suo integrale su un percorso chiuso vale \\({{risposta}}\\); il teorema di Stokes lega quell’integrale al rotore, che qui si annulla.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "campo*lato",
+     "why": "Il percorso chiuso torna al punto di partenza."
+    },
+    {
+     "value": "campo*lato*4",
+     "why": "Il percorso chiuso torna al punto di partenza."
+    },
+    {
+     "value": "campo",
+     "why": "Quello è il campo, in volt al metro."
+    },
+    {
+     "value": "lato",
+     "why": "Quello è il lato, in metri."
+    }
+   ]
+  }
+ ]
+}

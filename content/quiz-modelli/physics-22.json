@@ -1,0 +1,1191 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-22",
+ "planet": 46,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Potenziale elettrico e condensatori · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf22-lavoro-campo",
+   "topic": "lavoro del campo",
+   "concepts": [
+    "lavoro del campo e forza conservativa"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "dv",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(dv)",
+    "abs(q-dv)",
+    "abs(q*dv-q-dv)",
+    "abs(dv-2)",
+    "abs(q*dv-2*q)"
+   ],
+   "answer": "q*dv",
+   "check": "risposta-q*dv",
+   "prompt": "Una carica di \\({{q}}\\) microcoulomb si sposta fra due punti con \\({{dv}}\\) volt di differenza di potenziale, scendendo verso il potenziale minore. Quanto lavoro compie il campo?",
+   "explanation": "Il lavoro del campo vale \\(W=q\\Delta V={{q}}\\cdot{{dv}}={{risposta}}\\) microjoule, e dipende dai due estremi invece che dal percorso.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu J}\\)",
+   "distractors": [
+    {
+     "value": "q+dv",
+     "why": "Carica e differenza di potenziale si moltiplicano."
+    },
+    {
+     "value": "q",
+     "why": "Quella è la carica, in microcoulomb."
+    },
+    {
+     "value": "dv",
+     "why": "Quella è la differenza di potenziale, in volt."
+    },
+    {
+     "value": "q*dv/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf22-energia-potenziale",
+   "topic": "energia potenziale elettrica",
+   "concepts": [
+    "energia potenziale elettrica",
+    "potenziale e differenza di potenziale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "pot",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(pot)",
+    "abs(q-pot)",
+    "abs(q*pot-q-pot)",
+    "abs(pot-2)",
+    "abs(q*pot-2*q)"
+   ],
+   "answer": "q*pot",
+   "check": "risposta-q*pot",
+   "prompt": "Una carica di \\({{q}}\\) microcoulomb sta in un punto a potenziale \\({{pot}}\\) volt. Quanto vale la sua energia potenziale elettrica?",
+   "explanation": "L’energia potenziale vale \\(U=qV={{q}}\\cdot{{pot}}={{risposta}}\\) microjoule.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu J}\\)",
+   "distractors": [
+    {
+     "value": "q+pot",
+     "why": "Carica e potenziale si moltiplicano."
+    },
+    {
+     "value": "q",
+     "why": "Quella è la carica, in microcoulomb."
+    },
+    {
+     "value": "pot",
+     "why": "Quello è il potenziale, in volt."
+    },
+    {
+     "value": "q*pot*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf22-differenza-potenziale",
+   "topic": "potenziale e differenza di potenziale",
+   "concepts": [
+    "potenziale e differenza di potenziale"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "va",
+     "from": -60,
+     "to": 60,
+     "step": 5
+    },
+    {
+     "name": "vb",
+     "from": -60,
+     "to": 60,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(va)",
+    "abs(vb)",
+    "abs(va-vb)",
+    "abs(va+vb)",
+    "abs(va-vb-va)",
+    "abs(va-vb-vb)"
+   ],
+   "answer": "va-vb",
+   "check": "risposta-va+vb",
+   "prompt": "Due punti stanno a \\({{va}}\\) e \\({{vb}}\\) volt. Quanto vale la differenza di potenziale fra il primo e il secondo?",
+   "explanation": "La differenza vale \\({{va}}-({{vb}})={{risposta}}\\) volt, e decide il lavoro per unità di carica fra i due punti.",
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "va+vb",
+     "why": "La differenza sottrae il secondo potenziale al primo."
+    },
+    {
+     "value": "vb-va",
+     "why": "L’ordine dei due punti decide il segno."
+    },
+    {
+     "value": "va",
+     "why": "Anche il secondo punto entra nella differenza."
+    },
+    {
+     "value": "vb",
+     "why": "Anche il primo punto entra nella differenza."
+    }
+   ]
+  },
+  {
+   "id": "pf22-potenziale-puntiforme",
+   "topic": "potenziale di cariche puntiformi",
+   "concepts": [
+    "potenziale di cariche puntiformi"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "v0",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      144,
+      180,
+      240,
+      360
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(v0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(v0-round(v0/fat)*fat))",
+    "abs(v0/fat-v0/(fat*fat))",
+    "abs(v0/fat-v0)",
+    "abs(v0/fat-fat)"
+   ],
+   "answer": "v0/fat",
+   "check": "risposta*fat-v0",
+   "prompt": "Il potenziale di una carica puntiforme vale \\({{v0}}\\) volt a una certa distanza. Quanto vale a una distanza \\({{fat}}\\) volte maggiore?",
+   "explanation": "Il potenziale di una carica puntiforme va come l’inverso della distanza: \\({{v0}}/{{fat}}={{risposta}}\\) volt, mentre il campo cala con il quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "v0/(fat*fat)",
+     "why": "L’inverso del quadrato vale per il campo."
+    },
+    {
+     "value": "v0",
+     "why": "Il potenziale cala allontanandosi dalla carica."
+    },
+    {
+     "value": "v0*fat",
+     "why": "Il potenziale cala allontanandosi dalla carica."
+    },
+    {
+     "value": "v0*fat*fat",
+     "why": "Il potenziale cala allontanandosi dalla carica."
+    }
+   ]
+  },
+  {
+   "id": "pf22-equipotenziali",
+   "topic": "superfici equipotenziali",
+   "concepts": [
+    "superfici equipotenziali",
+    "potenziale e differenza di potenziale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "pot",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "q",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(pot)",
+    "abs(q)",
+    "abs(pot-q)",
+    "abs(pot*q-pot-q)",
+    "abs(q-2)"
+   ],
+   "answer": "0*pot*q",
+   "check": "risposta",
+   "prompt": "Una carica di \\({{q}}\\) microcoulomb si sposta lungo una superficie equipotenziale a \\({{pot}}\\) volt. Quanto lavoro compie il campo elettrico?",
+   "explanation": "Lungo una superficie equipotenziale la differenza di potenziale resta nulla, quindi il lavoro vale \\({{risposta}}\\) microjoule e il campo resta perpendicolare al cammino.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu J}\\)",
+   "distractors": [
+    {
+     "value": "q*pot",
+     "why": "Lungo una superficie equipotenziale il potenziale resta lo stesso."
+    },
+    {
+     "value": "pot",
+     "why": "Quello è il potenziale, in volt."
+    },
+    {
+     "value": "q",
+     "why": "Quella è la carica, in microcoulomb."
+    },
+    {
+     "value": "q*pot/2",
+     "why": "Lungo una superficie equipotenziale il potenziale resta lo stesso."
+    }
+   ]
+  },
+  {
+   "id": "pf22-campo-gradiente",
+   "topic": "campo come gradiente del potenziale",
+   "concepts": [
+    "campo come gradiente del potenziale"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "dv",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dv)",
+    "abs(d)",
+    "abs(dv-d)",
+    "max(0,1-abs(dv-round(dv/d)*d))",
+    "abs(dv/d-dv)",
+    "abs(dv/d-d)",
+    "abs(dv/d-dv*d)",
+    "abs(dv/d-1)"
+   ],
+   "answer": "dv/d",
+   "check": "risposta*d-dv",
+   "prompt": "Fra due piastre distanti \\({{d}}\\) millimetri corrono \\({{dv}}\\) volt. Quanto vale il campo elettrico uniforme fra loro, in kilovolt al metro?",
+   "explanation": "Il campo è il gradiente del potenziale: \\({{dv}}/{{d}}={{risposta}}\\) kilovolt al metro, diretto verso i potenziali minori.",
+   "format": "\\({{valore}}\\ \\mathrm{kV/m}\\)",
+   "distractors": [
+    {
+     "value": "dv*d",
+     "why": "Differenza di potenziale e distanza si dividono."
+    },
+    {
+     "value": "dv",
+     "why": "Quella è la differenza di potenziale, in volt."
+    },
+    {
+     "value": "d",
+     "why": "Quella è la distanza, in millimetri."
+    },
+    {
+     "value": "dv/d*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf22-elettronvolt",
+   "topic": "elettronvolt",
+   "concepts": [
+    "elettronvolt"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "carica",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      20
+     ]
+    },
+    {
+     "name": "volt",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      50,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(carica)",
+    "abs(volt)",
+    "abs(carica-volt)",
+    "abs(carica*volt-carica-volt)",
+    "abs(volt-2)",
+    "abs(carica*volt-2*carica)"
+   ],
+   "answer": "carica*volt",
+   "check": "risposta-carica*volt",
+   "prompt": "Uno ione con carica pari a \\({{carica}}\\) volte quella elementare attraversa una differenza di potenziale di \\({{volt}}\\) volt. Quanta energia acquista, in elettronvolt?",
+   "explanation": "Un elettronvolt è l’energia di una carica elementare attraverso un volt, quindi qui \\({{carica}}\\cdot{{volt}}={{risposta}}\\) elettronvolt.",
+   "format": "\\({{valore}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "volt",
+     "why": "Anche la carica dello ione entra nel conto."
+    },
+    {
+     "value": "carica",
+     "why": "Anche la differenza di potenziale entra nel conto."
+    },
+    {
+     "value": "carica+volt",
+     "why": "Carica e differenza di potenziale si moltiplicano."
+    },
+    {
+     "value": "carica*volt*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf22-potere-punte",
+   "topic": "conduttori in equilibrio e potere delle punte",
+   "concepts": [
+    "conduttori in equilibrio e potere delle punte"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "e0",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    {
+     "name": "r1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "r2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e0)",
+    "abs(r1)",
+    "abs(r2)",
+    "max(0,r1-r2)",
+    "max(0,1-abs(e0*r1-round(e0*r1/r2)*r2))",
+    "abs(e0*r1/r2-e0)",
+    "abs(e0*r1/r2-e0*r2/r1)",
+    "abs(e0*r1/r2-r1)"
+   ],
+   "answer": "e0*r1/r2",
+   "check": "risposta*r2-e0*r1",
+   "prompt": "Due sfere conduttrici collegate, di raggio \\({{r1}}\\) e \\({{r2}}\\) centimetri, stanno allo stesso potenziale; sulla prima il campo superficiale vale \\({{e0}}\\) kilovolt al metro. Quanto vale sulla seconda?",
+   "explanation": "A potenziale uguale il campo superficiale va come l’inverso del raggio: \\({{e0}}\\cdot{{r1}}/{{r2}}={{risposta}}\\) kilovolt al metro, ed è questo il potere delle punte.",
+   "format": "\\({{valore}}\\ \\mathrm{kV/m}\\)",
+   "distractors": [
+    {
+     "value": "e0*r2/r1",
+     "why": "Sulla sfera più piccola il campo risulta più intenso."
+    },
+    {
+     "value": "e0",
+     "why": "I due raggi diversi danno campi diversi."
+    },
+    {
+     "value": "e0*r1",
+     "why": "Il raggio della seconda sfera sta al denominatore."
+    },
+    {
+     "value": "e0*2",
+     "why": "Il rapporto fra i raggi decide il fattore."
+    }
+   ]
+  },
+  {
+   "id": "pf22-capacita",
+   "topic": "capacità",
+   "concepts": [
+    "capacità"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "volt",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(volt)",
+    "abs(q-volt)",
+    "max(0,1-abs(q-round(q/volt)*volt))",
+    "abs(q/volt-q)",
+    "abs(q/volt-volt)",
+    "abs(q/volt-q*volt)",
+    "abs(q/volt-1)"
+   ],
+   "answer": "q/volt",
+   "check": "risposta*volt-q",
+   "prompt": "Un condensatore porta \\({{q}}\\) nanocoulomb con \\({{volt}}\\) volt fra le armature. Quanto vale la sua capacità?",
+   "explanation": "La capacità vale \\(C=Q/V={{q}}/{{volt}}={{risposta}}\\) nanofarad, e dipende dalla geometria invece che dalla carica.",
+   "format": "\\({{valore}}\\ \\mathrm{nF}\\)",
+   "distractors": [
+    {
+     "value": "q*volt",
+     "why": "Carica e tensione si dividono."
+    },
+    {
+     "value": "q",
+     "why": "Quella è la carica, in nanocoulomb."
+    },
+    {
+     "value": "volt",
+     "why": "Quella è la tensione, in volt."
+    },
+    {
+     "value": "q/volt*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf22-condensatore-piano",
+   "topic": "condensatore piano",
+   "concepts": [
+    "condensatore piano",
+    "capacità"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "c0",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      96,
+      120,
+      144,
+      180,
+      192,
+      240,
+      288,
+      360,
+      480,
+      600,
+      720
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(c0-round(c0/fat)*fat))",
+    "abs(c0/fat-c0*fat)",
+    "abs(c0/fat-c0)",
+    "abs(c0/fat-fat)"
+   ],
+   "answer": "c0/fat",
+   "check": "risposta*fat-c0",
+   "prompt": "Un condensatore piano ha capacità \\({{c0}}\\) picofarad. Quanto vale se la distanza fra le armature diventa \\({{fat}}\\) volte maggiore, a parità di superficie?",
+   "explanation": "La capacità di un condensatore piano va come l’inverso della distanza: \\({{c0}}/{{fat}}={{risposta}}\\) picofarad.",
+   "format": "\\({{valore}}\\ \\mathrm{pF}\\)",
+   "distractors": [
+    {
+     "value": "c0*fat",
+     "why": "Allontanare le armature abbassa la capacità."
+    },
+    {
+     "value": "c0",
+     "why": "La distanza diversa cambia la capacità."
+    },
+    {
+     "value": "c0/(fat*fat)",
+     "why": "La capacità va come l’inverso della sola distanza."
+    },
+    {
+     "value": "fat",
+     "why": "Quello è il fattore di allontanamento."
+    }
+   ]
+  },
+  {
+   "id": "pf22-serie-parallelo",
+   "topic": "condensatori in serie e in parallelo",
+   "concepts": [
+    "condensatori in serie e in parallelo"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "c1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "c2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c1)",
+    "abs(c2)",
+    "max(0,1-abs(c1*c2-round(c1*c2/(c1+c2))*(c1+c2)))",
+    "abs(c1*c2/(c1+c2)-c1-c2)",
+    "abs(c1*c2/(c1+c2)-c1)",
+    "abs(c1*c2/(c1+c2)-c2)",
+    "abs(c1*c2/(c1+c2)-c1*c2)"
+   ],
+   "answer": "c1*c2/(c1+c2)",
+   "check": "risposta*(c1+c2)-c1*c2",
+   "prompt": "Due condensatori di \\({{c1}}\\) e \\({{c2}}\\) nanofarad vengono collegati in serie. Quanto vale la capacità equivalente?",
+   "explanation": "In serie si sommano gli inversi: \\(C={{c1}}\\cdot{{c2}}/({{c1}}+{{c2}})={{risposta}}\\) nanofarad, minore di ciascuna delle due.",
+   "format": "\\({{valore}}\\ \\mathrm{nF}\\)",
+   "distractors": [
+    {
+     "value": "c1+c2",
+     "why": "Quella è la capacità equivalente in parallelo."
+    },
+    {
+     "value": "c1*c2",
+     "why": "Il prodotto va diviso per la somma."
+    },
+    {
+     "value": "c1",
+     "why": "In serie la capacità scende sotto entrambe."
+    },
+    {
+     "value": "c2",
+     "why": "In serie la capacità scende sotto entrambe."
+    }
+   ]
+  },
+  {
+   "id": "pf22-energia-condensatore",
+   "topic": "energia del condensatore",
+   "concepts": [
+    "energia del condensatore"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "cap",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "volt",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cap)",
+    "abs(volt)",
+    "abs(volt-1)",
+    "max(0,1-abs(cap*volt*volt-round(cap*volt*volt/2)*2))",
+    "abs(cap*volt*volt/2-cap*volt)",
+    "abs(cap*volt*volt/2-cap*volt*volt)",
+    "abs(cap*volt*volt/2-cap)"
+   ],
+   "answer": "cap*volt*volt/2",
+   "check": "risposta*2-cap*volt*volt",
+   "prompt": "Un condensatore da \\({{cap}}\\) nanofarad è carico a \\({{volt}}\\) volt. Quanta energia immagazzina, in nanojoule?",
+   "explanation": "L’energia vale \\(CV^2/2={{cap}}\\cdot{{volt}}^2/2={{risposta}}\\) nanojoule.",
+   "format": "\\({{valore}}\\ \\mathrm{nJ}\\)",
+   "distractors": [
+    {
+     "value": "cap*volt*volt",
+     "why": "Il fattore un mezzo accompagna l’energia del condensatore."
+    },
+    {
+     "value": "cap*volt",
+     "why": "Quella è la carica, in nanocoulomb."
+    },
+    {
+     "value": "cap*volt/2",
+     "why": "La tensione entra al quadrato."
+    },
+    {
+     "value": "volt*volt/2",
+     "why": "Anche la capacità entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf22-densita-energia",
+   "topic": "densità di energia del campo elettrico",
+   "concepts": [
+    "densità di energia del campo elettrico"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "u0",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      16,
+      20,
+      25,
+      40,
+      50,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(u0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "abs(u0*fat*fat-u0*fat)",
+    "abs(u0*fat*fat-u0)",
+    "abs(u0-1)"
+   ],
+   "answer": "u0*fat*fat",
+   "check": "risposta-u0*fat*fat",
+   "prompt": "In una regione la densità di energia del campo elettrico vale \\({{u0}}\\) millijoule al metro cubo. Quanto vale se il campo diventa \\({{fat}}\\) volte più intenso?",
+   "explanation": "La densità di energia va con il quadrato del campo: \\({{u0}}\\cdot{{fat}}^2={{risposta}}\\) millijoule al metro cubo.",
+   "format": "\\({{valore}}\\ \\mathrm{mJ/m^3}\\)",
+   "distractors": [
+    {
+     "value": "u0*fat",
+     "why": "Il campo entra al quadrato."
+    },
+    {
+     "value": "u0",
+     "why": "Un campo diverso cambia la densità di energia."
+    },
+    {
+     "value": "u0*fat*fat*fat",
+     "why": "L’esponente vale due."
+    },
+    {
+     "value": "fat",
+     "why": "Quello è il fattore di crescita del campo."
+    }
+   ]
+  },
+  {
+   "id": "pf22-dielettrico",
+   "topic": "dielettrici e costante dielettrica",
+   "concepts": [
+    "dielettrici e costante dielettrica"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "c0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "kappa",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c0)",
+    "abs(kappa)",
+    "abs(kappa-1)",
+    "abs(c0*kappa-c0)",
+    "abs(c0*kappa-kappa)",
+    "abs(c0-1)"
+   ],
+   "answer": "c0*kappa",
+   "check": "risposta-c0*kappa",
+   "prompt": "Un condensatore da \\({{c0}}\\) nanofarad viene riempito con un dielettrico di costante relativa \\({{kappa}}\\). Quanto vale la nuova capacità?",
+   "explanation": "Il dielettrico moltiplica la capacità per la costante relativa: \\({{c0}}\\cdot{{kappa}}={{risposta}}\\) nanofarad.",
+   "format": "\\({{valore}}\\ \\mathrm{nF}\\)",
+   "distractors": [
+    {
+     "value": "c0/kappa",
+     "why": "Il dielettrico alza la capacità."
+    },
+    {
+     "value": "c0",
+     "why": "Il dielettrico cambia la capacità."
+    },
+    {
+     "value": "kappa",
+     "why": "Quella è la costante dielettrica relativa."
+    },
+    {
+     "value": "c0+kappa",
+     "why": "La costante relativa moltiplica la capacità."
+    }
+   ]
+  },
+  {
+   "id": "pf22-polarizzazione",
+   "topic": "polarizzazione e campo di spostamento",
+   "concepts": [
+    "polarizzazione e campo di spostamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "e0",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "kappa",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e0)",
+    "abs(kappa)",
+    "abs(kappa-1)",
+    "max(0,1-abs(e0-round(e0/kappa)*kappa))",
+    "abs(e0/kappa-e0)",
+    "abs(e0/kappa-kappa)",
+    "abs(e0/kappa-e0*kappa)"
+   ],
+   "answer": "e0/kappa",
+   "check": "risposta*kappa-e0",
+   "prompt": "Un campo di \\({{e0}}\\) kilovolt al metro entra in un dielettrico di costante relativa \\({{kappa}}\\). Quanto vale il campo dentro il materiale?",
+   "explanation": "La polarizzazione del materiale indebolisce il campo: \\({{e0}}/{{kappa}}={{risposta}}\\) kilovolt al metro, mentre il campo di spostamento resta quello di prima.",
+   "format": "\\({{valore}}\\ \\mathrm{kV/m}\\)",
+   "distractors": [
+    {
+     "value": "e0*kappa",
+     "why": "Il dielettrico indebolisce il campo al proprio interno."
+    },
+    {
+     "value": "e0",
+     "why": "Il dielettrico cambia il campo interno."
+    },
+    {
+     "value": "kappa",
+     "why": "Quella è la costante dielettrica relativa."
+    },
+    {
+     "value": "e0/kappa*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf22-rigidita",
+   "topic": "rigidità dielettrica e scarica nei gas",
+   "concepts": [
+    "rigidità dielettrica e scarica nei gas"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "rigid",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(rigid)",
+    "abs(d)",
+    "abs(rigid-d)",
+    "abs(rigid*d-rigid-d)",
+    "abs(d-2)",
+    "abs(rigid*d-2*rigid)"
+   ],
+   "answer": "rigid*d",
+   "check": "risposta-rigid*d",
+   "prompt": "Un isolante ha rigidità dielettrica \\({{rigid}}\\) kilovolt al millimetro e spessore \\({{d}}\\) millimetri. Quale tensione sopporta prima della scarica?",
+   "explanation": "La tensione di scarica vale rigidità per spessore: \\({{rigid}}\\cdot{{d}}={{risposta}}\\) kilovolt.",
+   "format": "\\({{valore}}\\ \\mathrm{kV}\\)",
+   "distractors": [
+    {
+     "value": "rigid+d",
+     "why": "Rigidità e spessore si moltiplicano."
+    },
+    {
+     "value": "rigid",
+     "why": "Quella è la rigidità, in kilovolt al millimetro."
+    },
+    {
+     "value": "d",
+     "why": "Quello è lo spessore, in millimetri."
+    },
+    {
+     "value": "rigid*d/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  }
+ ]
+}

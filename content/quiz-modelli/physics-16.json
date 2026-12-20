@@ -1,0 +1,1560 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-16",
+ "planet": 40,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Oscillazioni · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf16-forza-richiamo",
+   "topic": "forza di richiamo",
+   "concepts": [
+    "forza di richiamo e posizione di equilibrio",
+    "legge di Hooke e costante elastica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "kappa",
+     "values": [
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250,
+      300
+     ]
+    },
+    {
+     "name": "x",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kappa)",
+    "abs(x)",
+    "abs(kappa-x)",
+    "max(0,1-abs(kappa*x-round(kappa*x/100)*100))",
+    "abs(kappa*x/100-kappa*x/10)",
+    "abs(kappa*x/100-kappa)",
+    "abs(kappa*x/100-x)",
+    "abs(kappa+x-kappa*x/100)"
+   ],
+   "answer": "0-kappa*x/100",
+   "check": "risposta*100+kappa*x",
+   "prompt": "Una massa attaccata a una molla di costante \\({{kappa}}\\) newton al metro viene spostata di \\({{x}}\\) centimetri dalla posizione di equilibrio. Quanto vale la forza di richiamo?",
+   "explanation": "La forza di richiamo punta verso l’equilibrio: \\(-k x=-{{kappa}}\\cdot{{x/100|2}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "kappa*x/100",
+     "why": "La forza di richiamo punta verso la posizione di equilibrio, quindi ha segno opposto allo spostamento."
+    },
+    {
+     "value": "0-kappa*x/10",
+     "why": "Un centimetro vale un centesimo di metro."
+    },
+    {
+     "value": "0-kappa*x",
+     "why": "Lo spostamento va portato in metri."
+    },
+    {
+     "value": "0-kappa-x",
+     "why": "Costante e spostamento si moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pf16-costante-elastica",
+   "topic": "costante elastica",
+   "concepts": [
+    "legge di Hooke e costante elastica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      6,
+      8,
+      9,
+      10,
+      12,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40,
+      45,
+      50
+     ]
+    },
+    {
+     "name": "x",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(x)",
+    "abs(f-x)",
+    "max(0,1-abs(f*100-round(f*100/x)*x))",
+    "abs(f*100/x-f)",
+    "abs(f*100/x-x)",
+    "abs(f*100/x-f*x)",
+    "abs(f*100/x-f*10/x)"
+   ],
+   "answer": "f*100/x",
+   "check": "risposta*x-f*100",
+   "prompt": "Una forza di \\({{f}}\\) newton allunga una molla di \\({{x}}\\) centimetri. Quanto vale la costante elastica?",
+   "explanation": "La costante vale \\(k=F/x={{f}}/{{x/100|2}}={{risposta}}\\) newton al metro.",
+   "format": "\\({{valore}}\\ \\mathrm{N/m}\\)",
+   "distractors": [
+    {
+     "value": "f*10/x",
+     "why": "Un centimetro vale un centesimo di metro."
+    },
+    {
+     "value": "f*x",
+     "why": "Forza e allungamento si dividono."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "x",
+     "why": "Quello è l’allungamento, in centimetri."
+    }
+   ]
+  },
+  {
+   "id": "pf16-equazione-armonica",
+   "topic": "equazione del moto armonico",
+   "concepts": [
+    "equazione del moto armonico",
+    "velocità e accelerazione nel moto armonico"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "x",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(x)",
+    "abs(w-x)",
+    "abs(w*w*x-w*x)",
+    "abs(w*w*x-x)",
+    "abs(w-1)"
+   ],
+   "answer": "0-w*w*x",
+   "check": "risposta+w*w*x",
+   "prompt": "Un oscillatore armonico ha pulsazione \\({{w}}\\) radianti al secondo e si trova a \\({{x}}\\) metri dall’equilibrio. Quanto vale la sua accelerazione?",
+   "explanation": "L’equazione del moto armonico dà \\(a=-\\omega^2x=-{{w}}^2\\cdot{{x}}={{risposta}}\\) metri al secondo quadrato, sempre verso l’equilibrio.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "w*w*x",
+     "why": "L’accelerazione punta verso la posizione di equilibrio."
+    },
+    {
+     "value": "0-w*x",
+     "why": "La pulsazione entra al quadrato."
+    },
+    {
+     "value": "0-x",
+     "why": "Anche la pulsazione entra nel conto."
+    },
+    {
+     "value": "0-w*w",
+     "why": "Anche la distanza dall’equilibrio entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf16-velocita-massima",
+   "topic": "ampiezza, pulsazione, fase",
+   "concepts": [
+    "ampiezza, pulsazione, fase",
+    "velocità e accelerazione nel moto armonico"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "amp",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(amp)",
+    "abs(w-amp)",
+    "abs(w*amp-w-amp)",
+    "abs(amp-2)",
+    "abs(w*amp-w*w*amp)"
+   ],
+   "answer": "w*amp",
+   "check": "risposta-w*amp",
+   "prompt": "Un oscillatore di ampiezza \\({{amp}}\\) metri ha pulsazione \\({{w}}\\) radianti al secondo. Quanto vale la sua velocità massima?",
+   "explanation": "La velocità massima vale \\(v_{max}=\\omega A={{w}}\\cdot{{amp}}={{risposta}}\\) metri al secondo, raggiunta nel passaggio per l’equilibrio.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "w*w*amp",
+     "why": "Quella è l’accelerazione massima, in metri al secondo quadrato."
+    },
+    {
+     "value": "amp",
+     "why": "Quella è l’ampiezza, in metri."
+    },
+    {
+     "value": "w",
+     "why": "Quella è la pulsazione, in radianti al secondo."
+    },
+    {
+     "value": "w+amp",
+     "why": "Pulsazione e ampiezza si moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pf16-accelerazione-massima",
+   "topic": "accelerazione massima",
+   "concepts": [
+    "velocità e accelerazione nel moto armonico",
+    "equazione del moto armonico"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "amp",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(amp)",
+    "abs(w-amp)",
+    "abs(w*w*amp-w*amp)",
+    "abs(w*w*amp-amp)",
+    "abs(w-1)"
+   ],
+   "answer": "w*w*amp",
+   "check": "risposta-w*w*amp",
+   "prompt": "Un oscillatore di ampiezza \\({{amp}}\\) metri ha pulsazione \\({{w}}\\) radianti al secondo. Quanto vale la sua accelerazione massima?",
+   "explanation": "L’accelerazione massima vale \\(\\omega^2A={{w}}^2\\cdot{{amp}}={{risposta}}\\) metri al secondo quadrato, raggiunta agli estremi.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "w*amp",
+     "why": "Quella è la velocità massima, in metri al secondo."
+    },
+    {
+     "value": "amp",
+     "why": "Quella è l’ampiezza, in metri."
+    },
+    {
+     "value": "w*w",
+     "why": "Anche l’ampiezza entra nel conto."
+    },
+    {
+     "value": "w*w*amp*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf16-periodo-frequenza",
+   "topic": "periodo e frequenza",
+   "concepts": [
+    "periodo e frequenza"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "tms",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100,
+      125,
+      200,
+      250,
+      500
+     ]
+    },
+    {
+     "name": "amp",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tms)",
+    "abs(amp)",
+    "abs(tms-1)",
+    "max(0,1-abs(1000-round(1000/tms)*tms))",
+    "abs(1000/tms-tms)",
+    "abs(1000/tms-2000/tms)",
+    "abs(1000/tms-1000)",
+    "abs(1000/tms-amp)"
+   ],
+   "answer": "1000/tms",
+   "check": "risposta*tms-1000",
+   "prompt": "Un oscillatore di ampiezza \\({{amp}}\\) millimetri compie un’oscillazione completa in \\({{tms}}\\) millisecondi. Quanto vale la sua frequenza?",
+   "explanation": "La frequenza è l’inverso del periodo: \\(1/{{tms/1000|3}}={{risposta}}\\) hertz.",
+   "format": "\\({{valore}}\\ \\mathrm{Hz}\\)",
+   "distractors": [
+    {
+     "value": "2000/tms",
+     "why": "Il periodo dato è già quello di un’oscillazione completa."
+    },
+    {
+     "value": "tms",
+     "why": "Quello è il periodo, in millisecondi."
+    },
+    {
+     "value": "amp",
+     "why": "Quella è l’ampiezza, in millimetri."
+    },
+    {
+     "value": "tms*2",
+     "why": "La frequenza è l’inverso del periodo, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf16-isocronismo",
+   "topic": "isocronismo",
+   "concepts": [
+    "isocronismo",
+    "periodo e frequenza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "tms",
+     "values": [
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000,
+      1250,
+      2000
+     ]
+    },
+    {
+     "name": "amp1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "amp2",
+     "values": [
+      12,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tms)",
+    "abs(amp1)",
+    "abs(amp2)",
+    "max(0,amp2-amp1)",
+    "abs(tms-amp1)",
+    "abs(tms-amp2)",
+    "abs(tms*amp2-tms*amp1)",
+    "abs(tms-tms*amp2/amp1)"
+   ],
+   "answer": "tms",
+   "check": "risposta-tms",
+   "prompt": "Un oscillatore armonico di ampiezza \\({{amp1}}\\) centimetri ha periodo \\({{tms}}\\) millisecondi. Quanto vale il periodo se l’ampiezza passa a \\({{amp2}}\\) centimetri, restando piccola?",
+   "explanation": "Nel moto armonico il periodo resta \\({{risposta}}\\) millisecondi a ogni ampiezza piccola, e questo è l’isocronismo.",
+   "format": "\\({{valore}}\\ \\mathrm{ms}\\)",
+   "distractors": [
+    {
+     "value": "tms*amp2/amp1",
+     "why": "Il periodo di un oscillatore armonico resta uguale al variare dell’ampiezza."
+    },
+    {
+     "value": "tms*amp1/amp2",
+     "why": "Il periodo di un oscillatore armonico resta uguale al variare dell’ampiezza."
+    },
+    {
+     "value": "tms*2",
+     "why": "L’ampiezza maggiore porta velocità maggiori, e il periodo resta uguale."
+    },
+    {
+     "value": "amp2",
+     "why": "Quella è l’ampiezza nuova, in centimetri."
+    }
+   ]
+  },
+  {
+   "id": "pf16-soluzione-coseno",
+   "topic": "soluzione x(t)",
+   "concepts": [
+    "soluzione x(t) = A cos(ωt + φ)",
+    "ampiezza, pulsazione, fase"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "amp",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      100
+     ]
+    },
+    {
+     "name": "grad",
+     "values": [
+      60,
+      120,
+      180
+     ]
+    }
+   ],
+   "guards": [
+    "abs(amp)",
+    "abs(grad)",
+    "max(0,1-abs(amp-round(amp/2)*2))",
+    "abs(amp/2-amp)",
+    "abs(amp/2-grad)",
+    "abs(amp/2-amp/4)"
+   ],
+   "answer": "amp/2",
+   "check": "risposta*2-amp",
+   "prompt": "Un oscillatore segue \\(x(t)=A\\cos(\\omega t)\\) con ampiezza \\({{amp}}\\) centimetri. Quanto vale lo spostamento quando la fase vale 60 gradi?",
+   "explanation": "Il coseno di 60 gradi vale un mezzo, quindi \\(x={{amp}}/2={{risposta}}\\) centimetri.",
+   "format": "\\({{valore}}\\ \\mathrm{cm}\\)",
+   "distractors": [
+    {
+     "value": "amp",
+     "why": "L’ampiezza si raggiunge a fase nulla."
+    },
+    {
+     "value": "0-amp/2",
+     "why": "Il coseno di sessanta gradi è positivo."
+    },
+    {
+     "value": "amp/4",
+     "why": "Il coseno di sessanta gradi vale un mezzo."
+    },
+    {
+     "value": "amp*2",
+     "why": "Lo spostamento resta entro l’ampiezza."
+    }
+   ]
+  },
+  {
+   "id": "pf16-energia-oscillatore",
+   "topic": "energia dell’oscillatore",
+   "concepts": [
+    "energia cinetica e potenziale elastica",
+    "legge di Hooke e costante elastica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "kappa",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50,
+      72,
+      98,
+      128,
+      200
+     ]
+    },
+    {
+     "name": "amp",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kappa)",
+    "abs(amp)",
+    "abs(amp-1)",
+    "max(0,1-abs(kappa*amp*amp-round(kappa*amp*amp/2)*2))",
+    "abs(kappa*amp*amp/2-kappa*amp)",
+    "abs(kappa*amp*amp/2-kappa*amp*amp)",
+    "abs(kappa*amp*amp/2-kappa)"
+   ],
+   "answer": "kappa*amp*amp/2",
+   "check": "risposta*2-kappa*amp*amp",
+   "prompt": "Un oscillatore con molla di costante \\({{kappa}}\\) newton al metro oscilla con ampiezza \\({{amp}}\\) metri. Quanta energia meccanica possiede?",
+   "explanation": "L’energia vale quella elastica agli estremi: \\(kA^2/2={{kappa}}\\cdot{{amp}}^2/2={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "kappa*amp*amp",
+     "why": "Il fattore un mezzo accompagna l’energia elastica."
+    },
+    {
+     "value": "kappa*amp",
+     "why": "Quella è la forza di richiamo agli estremi, in newton."
+    },
+    {
+     "value": "kappa*amp/2",
+     "why": "L’ampiezza entra al quadrato."
+    },
+    {
+     "value": "kappa",
+     "why": "Quella è la costante elastica, in newton al metro."
+    }
+   ]
+  },
+  {
+   "id": "pf16-ritratto-fase",
+   "topic": "conservazione dell’energia e ritratto di fase",
+   "concepts": [
+    "conservazione dell'energia e ritratto di fase",
+    "energia cinetica e potenziale elastica"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "amp",
+     "values": [
+      5,
+      10,
+      13,
+      15,
+      20,
+      25,
+      26,
+      30,
+      39,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "x",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(amp)",
+    "abs(x)",
+    "max(0,amp-x)",
+    "max(0,1-abs(amp*amp-x*x-round(sqrt(amp*amp-x*x))*round(sqrt(amp*amp-x*x))))",
+    "abs(w*sqrt(amp*amp-x*x)-w*amp)",
+    "abs(w*sqrt(amp*amp-x*x)-w*x)",
+    "abs(w*sqrt(amp*amp-x*x)-w*(amp-x))"
+   ],
+   "answer": "w*sqrt(amp*amp-x*x)",
+   "check": "risposta*risposta-w*w*(amp*amp-x*x)",
+   "prompt": "Un oscillatore di ampiezza \\({{amp}}\\) centimetri e pulsazione \\({{w}}\\) radianti al secondo passa per il punto a \\({{x}}\\) centimetri dall’equilibrio. Quanto vale la sua velocità, in centimetri al secondo?",
+   "explanation": "La conservazione dell’energia dà \\(v=\\omega\\sqrt{A^2-x^2}={{w}}\\sqrt{{{amp*amp-x*x}}}={{risposta}}\\) centimetri al secondo: il ritratto di fase è un’ellisse.",
+   "format": "\\({{valore}}\\ \\mathrm{cm/s}\\)",
+   "distractors": [
+    {
+     "value": "w*amp",
+     "why": "Quella è la velocità massima, raggiunta nell’equilibrio."
+    },
+    {
+     "value": "w*(amp-x)",
+     "why": "Nella conservazione dell’energia compaiono i quadrati."
+    },
+    {
+     "value": "w*x",
+     "why": "La velocità cala allontanandosi dall’equilibrio."
+    },
+    {
+     "value": "w*sqrt(amp*amp-x*x)*2",
+     "why": "La relazione si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf16-pendolo",
+   "topic": "pendolo semplice",
+   "concepts": [
+    "pendolo semplice",
+    "dipendenza del periodo da g e dalla lunghezza"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      36,
+      40,
+      45,
+      50,
+      72,
+      80,
+      90,
+      98,
+      100,
+      128,
+      160,
+      180,
+      200
+     ]
+    },
+    {
+     "name": "lung",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      40,
+      45,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(lung)",
+    "abs(g-lung)",
+    "max(0,1-abs(g-round(sqrt(g/lung))*round(sqrt(g/lung))*lung))",
+    "abs(sqrt(g/lung)-1)",
+    "abs(sqrt(g/lung)-g)",
+    "abs(sqrt(g/lung)-lung)",
+    "abs(sqrt(g/lung)-g/lung)",
+    "abs(sqrt(g/lung)-g*lung)",
+    "abs(g/lung-g*lung)"
+   ],
+   "answer": "sqrt(g/lung)",
+   "check": "risposta*risposta*lung-g",
+   "prompt": "Un pendolo lungo \\({{lung}}\\) metri oscilla dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto vale la pulsazione delle sue piccole oscillazioni?",
+   "explanation": "Per il pendolo semplice \\(\\omega=\\sqrt{g/L}=\\sqrt{{{g}}/{{lung}}}={{risposta}}\\) radianti al secondo, indipendente dalla massa appesa.",
+   "format": "\\({{valore}}\\ \\mathrm{rad/s}\\)",
+   "distractors": [
+    {
+     "value": "g/lung",
+     "why": "Il rapporto va estratto sotto radice."
+    },
+    {
+     "value": "g*lung",
+     "why": "Il rapporto chiesto divide il campo per la lunghezza, sotto radice."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo gravitazionale, in newton al chilogrammo."
+    },
+    {
+     "value": "lung",
+     "why": "Quella è la lunghezza, in metri."
+    }
+   ]
+  },
+  {
+   "id": "pf16-piccoli-angoli",
+   "topic": "approssimazione dei piccoli angoli",
+   "concepts": [
+    "approssimazione dei piccoli angoli"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "mrad",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      80,
+      100,
+      125,
+      200,
+      250,
+      400,
+      500,
+      625,
+      800
+     ]
+    },
+    {
+     "name": "scarto",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mrad)",
+    "abs(scarto)",
+    "abs(mrad-scarto)",
+    "max(0,1-abs(mrad*scarto-round(mrad*scarto/100)*100))",
+    "abs(mrad*scarto/100-mrad)",
+    "abs(mrad*scarto/100-scarto)",
+    "abs(mrad*scarto/100-mrad*scarto)"
+   ],
+   "answer": "mrad*scarto/100",
+   "check": "risposta*100-mrad*scarto",
+   "prompt": "A un angolo di \\({{mrad}}\\) milliradianti l’approssimazione che scambia il seno con l’angolo sbaglia dello \\({{scarto}}\\) per cento. Di quanti milliradianti è lo scarto?",
+   "explanation": "Lo scarto vale \\({{scarto}}\\) per cento di \\({{mrad}}\\), cioè \\({{risposta}}\\) milliradianti: per piccoli angoli resta trascurabile.",
+   "format": "\\({{valore}}\\ \\mathrm{mrad}\\)",
+   "distractors": [
+    {
+     "value": "mrad*scarto",
+     "why": "La percentuale va divisa per cento."
+    },
+    {
+     "value": "mrad",
+     "why": "Quello è l’angolo, in milliradianti."
+    },
+    {
+     "value": "scarto",
+     "why": "Quella è la percentuale di scarto."
+    },
+    {
+     "value": "mrad+scarto",
+     "why": "La percentuale moltiplica l’angolo e poi si divide per cento."
+    }
+   ]
+  },
+  {
+   "id": "pf16-dipendenza-periodo",
+   "topic": "dipendenza del periodo da g e dalla lunghezza",
+   "concepts": [
+    "dipendenza del periodo da g e dalla lunghezza"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "t0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      4,
+      9,
+      16,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(t0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(fat-round(sqrt(fat))*round(sqrt(fat))))",
+    "abs(t0*sqrt(fat)-t0*fat)",
+    "abs(t0*sqrt(fat)-t0)",
+    "abs(t0*sqrt(fat)-fat)"
+   ],
+   "answer": "t0*sqrt(fat)",
+   "check": "risposta*risposta-t0*t0*fat",
+   "prompt": "Un pendolo ha periodo \\({{t0}}\\) secondi. Quanto dura il periodo se la lunghezza diventa \\({{fat}}\\) volte maggiore, a parità di campo gravitazionale?",
+   "explanation": "Il periodo va come la radice della lunghezza: \\({{t0}}\\sqrt{{{fat}}}={{risposta}}\\) secondi.",
+   "format": "\\({{valore}}\\ \\mathrm{s}\\)",
+   "distractors": [
+    {
+     "value": "t0*fat",
+     "why": "Il periodo cresce come la radice della lunghezza."
+    },
+    {
+     "value": "t0",
+     "why": "Una lunghezza diversa cambia il periodo."
+    },
+    {
+     "value": "t0*fat*fat",
+     "why": "Il periodo cresce come la radice della lunghezza."
+    },
+    {
+     "value": "fat",
+     "why": "Quello è il fattore di allungamento."
+    }
+   ]
+  },
+  {
+   "id": "pf16-misura-g",
+   "topic": "misura di g con un pendolo",
+   "concepts": [
+    "misura di g con un pendolo"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "name": "lung",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(lung)",
+    "abs(w-lung)",
+    "abs(w*w*lung-w*lung)",
+    "abs(w*w*lung-lung)",
+    "abs(w-1)"
+   ],
+   "answer": "w*w*lung",
+   "check": "risposta-w*w*lung",
+   "prompt": "Un pendolo lungo \\({{lung}}\\) metri oscilla con pulsazione \\({{w}}\\) radianti al secondo. Quanto vale il campo gravitazionale del luogo?",
+   "explanation": "Dalla relazione del pendolo \\(g=\\omega^2L={{w}}^2\\cdot{{lung}}={{risposta}}\\) newton al chilogrammo.",
+   "format": "\\({{valore}}\\ \\mathrm{N/kg}\\)",
+   "distractors": [
+    {
+     "value": "w*lung",
+     "why": "La pulsazione entra al quadrato."
+    },
+    {
+     "value": "w*w",
+     "why": "Anche la lunghezza entra nel conto."
+    },
+    {
+     "value": "lung",
+     "why": "Quella è la lunghezza, in metri."
+    },
+    {
+     "value": "w*w*lung*2",
+     "why": "La relazione si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf16-incertezza",
+   "topic": "incertezza di una misura di tempo",
+   "concepts": [
+    "incertezza di una misura di tempo"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "osc",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      100,
+      200,
+      250
+     ]
+    },
+    {
+     "name": "errms",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "tot",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      100,
+      200,
+      250,
+      400,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(osc)",
+    "abs(errms)",
+    "abs(tot)",
+    "max(0,1-abs(errms-round(errms/osc)*osc))",
+    "abs(errms/osc-errms)",
+    "abs(errms/osc-osc)",
+    "abs(errms/osc-tot)",
+    "abs(errms/osc-errms*osc)"
+   ],
+   "answer": "errms/osc",
+   "check": "risposta*osc-errms",
+   "prompt": "Chi cronometra sbaglia di \\({{errms}}\\) millisecondi sul tempo totale di \\({{osc}}\\) oscillazioni. Di quanto risulta incerto il periodo di una sola oscillazione?",
+   "explanation": "L’errore si divide fra le oscillazioni contate: \\({{errms}}/{{osc}}={{risposta}}\\) millisecondi, e contarne di più riduce l’incertezza.",
+   "format": "\\({{valore}}\\ \\mathrm{ms}\\)",
+   "distractors": [
+    {
+     "value": "errms",
+     "why": "L’errore riguarda il tempo totale, diviso fra tutte le oscillazioni."
+    },
+    {
+     "value": "errms*osc",
+     "why": "Contare più oscillazioni riduce l’incertezza sul singolo periodo."
+    },
+    {
+     "value": "osc",
+     "why": "Quello è il numero delle oscillazioni."
+    },
+    {
+     "value": "tot",
+     "why": "Quello è un altro dato del problema."
+    }
+   ]
+  },
+  {
+   "id": "pf16-armonico-circolare",
+   "topic": "moto armonico e moto circolare uniforme",
+   "concepts": [
+    "moto armonico e moto circolare uniforme"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "rag",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      100
+     ]
+    },
+    {
+     "name": "w",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(rag)",
+    "abs(w)",
+    "abs(rag-w)",
+    "max(0,1-abs(rag-round(rag/2)*2))",
+    "abs(rag/2-rag)",
+    "abs(rag/2-w)",
+    "abs(rag/2-w*rag)",
+    "abs(rag/2-w*rag/2)"
+   ],
+   "answer": "rag/2",
+   "check": "risposta*2-rag",
+   "prompt": "Un punto percorre una circonferenza di raggio \\({{rag}}\\) centimetri a \\({{w}}\\) radianti al secondo. La sua ombra su un diametro compie un moto armonico: quanto vale lo spostamento dell’ombra quando il punto ha percorso 60 gradi dall’asse?",
+   "explanation": "L’ombra segue \\(x=R\\cos\\theta\\), e il coseno di 60 gradi vale un mezzo: \\({{rag}}/2={{risposta}}\\) centimetri.",
+   "format": "\\({{valore}}\\ \\mathrm{cm}\\)",
+   "distractors": [
+    {
+     "value": "rag",
+     "why": "A sessanta gradi l’ombra ha già lasciato l’estremo."
+    },
+    {
+     "value": "w*rag",
+     "why": "Quella è la velocità del punto, in centimetri al secondo."
+    },
+    {
+     "value": "rag/4",
+     "why": "Il coseno di sessanta gradi vale un mezzo."
+    },
+    {
+     "value": "w*rag/2",
+     "why": "La domanda chiede uno spostamento, in centimetri."
+    }
+   ]
+  },
+  {
+   "id": "pf16-limiti-modello",
+   "topic": "limiti del modello ideale",
+   "concepts": [
+    "limiti del modello ideale (grandi ampiezze, attrito)"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "amp",
+     "values": [
+      20,
+      24,
+      30,
+      40,
+      48,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "calo",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75
+     ]
+    }
+   ],
+   "guards": [
+    "abs(amp)",
+    "abs(calo)",
+    "abs(calo-100)",
+    "max(0,1-abs(amp*calo-round(amp*calo/100)*100))",
+    "abs(amp*(100-calo)/100-amp*calo/100)",
+    "abs(amp*(100-calo)/100-amp)",
+    "abs(amp*(100-calo)/100-calo)"
+   ],
+   "answer": "amp*(100-calo)/100",
+   "check": "risposta*100-amp*(100-calo)",
+   "prompt": "L’attrito toglie il \\({{calo}}\\) per cento dell’ampiezza a ogni serie di oscillazioni, partendo da \\({{amp}}\\) millimetri. Quanto vale l’ampiezza dopo una serie?",
+   "explanation": "Resta il \\({{100-calo}}\\) per cento: \\({{amp}}\\cdot{{100-calo}}/100={{risposta}}\\) millimetri; il modello ideale, che conserva l’ampiezza, vale soltanto per tempi brevi.",
+   "format": "\\({{valore}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "amp*calo/100",
+     "why": "Quella è la parte perduta."
+    },
+    {
+     "value": "amp",
+     "why": "L’attrito riduce l’ampiezza."
+    },
+    {
+     "value": "calo",
+     "why": "Quella è la percentuale perduta."
+    },
+    {
+     "value": "amp*(100+calo)/100",
+     "why": "L’attrito riduce l’ampiezza."
+    }
+   ]
+  },
+  {
+   "id": "pf16-risonanza",
+   "topic": "frequenza propria e risonanza",
+   "concepts": [
+    "frequenza propria e risonanza"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "kappa",
+     "values": [
+      2,
+      8,
+      18,
+      32,
+      50,
+      72,
+      98,
+      128,
+      162,
+      200,
+      242,
+      288,
+      450,
+      512
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      1,
+      2,
+      4,
+      8,
+      9,
+      16,
+      18,
+      25,
+      32,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kappa)",
+    "abs(mas)",
+    "abs(kappa-mas)",
+    "max(0,1-abs(kappa-round(sqrt(kappa/mas))*round(sqrt(kappa/mas))*mas))",
+    "abs(sqrt(kappa/mas)-1)",
+    "abs(sqrt(kappa/mas)-kappa)",
+    "abs(sqrt(kappa/mas)-mas)",
+    "abs(sqrt(kappa/mas)-kappa/mas)"
+   ],
+   "answer": "sqrt(kappa/mas)",
+   "check": "risposta*risposta*mas-kappa",
+   "prompt": "Una struttura di massa \\({{mas}}\\) chilogrammi ha rigidezza \\({{kappa}}\\) newton al metro. A quale pulsazione una forzante la porta in risonanza?",
+   "explanation": "La risonanza arriva alla pulsazione propria \\(\\sqrt{k/m}=\\sqrt{{{kappa}}/{{mas}}}={{risposta}}\\) radianti al secondo, dove l’ampiezza cresce di più.",
+   "format": "\\({{valore}}\\ \\mathrm{rad/s}\\)",
+   "distractors": [
+    {
+     "value": "kappa/mas",
+     "why": "Il rapporto va estratto sotto radice."
+    },
+    {
+     "value": "kappa*mas",
+     "why": "La massa sta al denominatore."
+    },
+    {
+     "value": "kappa",
+     "why": "Quella è la rigidezza, in newton al metro."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in chilogrammi."
+    }
+   ]
+  },
+  {
+   "id": "pf16-oscillazioni-molecolari",
+   "topic": "oscillazioni molecolari",
+   "concepts": [
+    "oscillazioni molecolari",
+    "frequenza propria e risonanza"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      12,
+      16,
+      20,
+      24,
+      30,
+      36,
+      48,
+      60
+     ]
+    },
+    {
+     "name": "m2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      12,
+      16,
+      20,
+      24,
+      30,
+      36,
+      48,
+      60,
+      80,
+      96,
+      120
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m1)",
+    "abs(m2)",
+    "max(0,1-abs(m1*m2-round(m1*m2/(m1+m2))*(m1+m2)))",
+    "abs(m1*m2/(m1+m2)-m1)",
+    "abs(m1*m2/(m1+m2)-m2)",
+    "abs(m1*m2/(m1+m2)-(m1+m2))",
+    "abs(m1*m2/(m1+m2)-m1*m2)"
+   ],
+   "answer": "m1*m2/(m1+m2)",
+   "check": "risposta*(m1+m2)-m1*m2",
+   "prompt": "Due atomi di massa \\({{m1}}\\) e \\({{m2}}\\) unità vibrano legati come due masse e una molla. Quanto vale la massa ridotta che entra nella pulsazione di vibrazione?",
+   "explanation": "La massa ridotta vale \\(m_1m_2/(m_1+m_2)={{m1}}\\cdot{{m2}}/{{m1+m2}}={{risposta}}\\) unità, sempre minore della più piccola delle due.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "m1+m2",
+     "why": "La massa ridotta resta minore di entrambe le masse."
+    },
+    {
+     "value": "m1*m2",
+     "why": "La somma delle masse sta al denominatore."
+    },
+    {
+     "value": "m1",
+     "why": "Anche la seconda massa entra nel conto."
+    },
+    {
+     "value": "m2",
+     "why": "Anche la prima massa entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf16-orologi",
+   "topic": "orologi, dal pendolo al quarzo",
+   "concepts": [
+    "orologi, dal pendolo al quarzo e all'atomo"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "ppm",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "giorni",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      10,
+      20,
+      25,
+      50,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ppm)",
+    "abs(giorni)",
+    "abs(ppm-giorni)",
+    "max(0,1-abs(ppm*864*giorni-round(ppm*864*giorni/10)*10))",
+    "abs(ppm*864*giorni/10-ppm*864/10)",
+    "abs(ppm*864*giorni/10-giorni)",
+    "abs(ppm*864*giorni/10-ppm)"
+   ],
+   "answer": "ppm*864*giorni/10",
+   "check": "risposta*10-ppm*864*giorni",
+   "prompt": "Un orologio al quarzo sbaglia di \\({{ppm}}\\) parti per milione. Di quanti millisecondi si scosta in \\({{giorni}}\\) giorni, sapendo che un giorno dura 86 400 secondi?",
+   "explanation": "Un giorno porta \\({{ppm}}\\cdot 86{,}4={{ppm*864/10}}\\) millisecondi di scarto, quindi in \\({{giorni}}\\) giorni si accumulano \\({{risposta}}\\) millisecondi.",
+   "format": "\\({{valore}}\\ \\mathrm{ms}\\)",
+   "distractors": [
+    {
+     "value": "ppm*864/10",
+     "why": "Quello è lo scarto di un solo giorno."
+    },
+    {
+     "value": "ppm*giorni",
+     "why": "Il conto passa per la durata del giorno in secondi."
+    },
+    {
+     "value": "giorni",
+     "why": "Quello è il numero dei giorni."
+    },
+    {
+     "value": "ppm*864*giorni",
+     "why": "Lo scarto si legge in millisecondi, con la durata del giorno in decimi."
+    }
+   ]
+  }
+ ]
+}

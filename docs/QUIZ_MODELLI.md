@@ -4,10 +4,11 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 457 su 25 unità delle 125 con moduli, per una riserva di 8.378.694 quesiti concreti. I concetti coperti sono 471 dei 471 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1084 su 66 unità delle 125 con moduli, per una riserva di 9.183.011 quesiti concreti. I concetti coperti sono 1098 dei 1098 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
+| chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -33,6 +34,70 @@ Finora i modelli sono 457 su 25 unità delle 125 con moduli, per una riserva di 
 | math-p10 | 18 | 7569 | 18 | 18 | nessuno |
 | math-p11 | 18 | 19.540 | 18 | 18 | nessuno |
 | math-p12 | 18 | 5828 | 18 | 18 | nessuno |
+| physics-01 | 20 | 3816 | 18 | 18 | nessuno |
+| physics-02 | 19 | 370.769 | 20 | 20 | nessuno |
+| physics-03 | 18 | 2474 | 18 | 18 | nessuno |
+| physics-04 | 18 | 1486 | 18 | 18 | nessuno |
+| physics-05 | 17 | 1566 | 18 | 18 | nessuno |
+| physics-06 | 23 | 3738 | 19 | 19 | nessuno |
+| physics-07 | 19 | 2393 | 19 | 19 | nessuno |
+| physics-08 | 18 | 202.040 | 17 | 17 | nessuno |
+| physics-09 | 17 | 10.290 | 18 | 18 | nessuno |
+| physics-10 | 16 | 1958 | 16 | 16 | nessuno |
+| physics-11 | 15 | 138.739 | 16 | 16 | nessuno |
+| physics-12 | 16 | 1980 | 16 | 16 | nessuno |
+| physics-13 | 16 | 1707 | 16 | 16 | nessuno |
+| physics-14 | 15 | 5013 | 16 | 16 | nessuno |
+| physics-15 | 16 | 2633 | 16 | 16 | nessuno |
+| physics-16 | 20 | 1380 | 20 | 20 | nessuno |
+| physics-17 | 15 | 1125 | 16 | 16 | nessuno |
+| physics-18 | 16 | 3041 | 16 | 16 | nessuno |
+| physics-19 | 16 | 6264 | 16 | 16 | nessuno |
+| physics-20 | 16 | 4002 | 16 | 16 | nessuno |
+| physics-21 | 16 | 7559 | 16 | 16 | nessuno |
+| physics-22 | 16 | 1465 | 16 | 16 | nessuno |
+| physics-23 | 17 | 2517 | 16 | 16 | nessuno |
+| physics-24 | 16 | 2192 | 16 | 16 | nessuno |
+| physics-25 | 16 | 1253 | 16 | 16 | nessuno |
+| physics-26 | 14 | 1322 | 14 | 14 | nessuno |
+| physics-27 | 12 | 1121 | 12 | 12 | nessuno |
+| physics-28 | 13 | 1059 | 12 | 12 | nessuno |
+| physics-29 | 12 | 1197 | 12 | 12 | nessuno |
+| physics-30 | 12 | 988 | 12 | 12 | nessuno |
+| physics-31 | 12 | 983 | 12 | 12 | nessuno |
+| physics-32 | 12 | 1322 | 12 | 12 | nessuno |
+| physics-33 | 12 | 2946 | 12 | 12 | nessuno |
+| physics-34 | 12 | 1604 | 12 | 12 | nessuno |
+| physics-35 | 12 | 1115 | 12 | 12 | nessuno |
+| physics-36 | 12 | 904 | 12 | 12 | nessuno |
+| physics-37 | 12 | 1027 | 12 | 12 | nessuno |
+| physics-38 | 12 | 1012 | 12 | 12 | nessuno |
+| physics-39 | 12 | 1467 | 12 | 12 | nessuno |
+| physics-40 | 12 | 957 | 12 | 12 | nessuno |
+
+## chemistry-01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc01-massa-peso` | materia, massa e peso | base | 80 | 145 | materia, massa e peso |
+| `pc01-densita` | definizione di densità | base | 90 | 142 | definizione di densità |
+| `pc01-intensive-estensive` | proprietà intensive ed estensive | media | 100 | 74 | proprietà intensive ed estensive; definizione di densità |
+| `pc01-conversioni` | unità di misura e conversioni | media | 100 | 21 | unità di misura e conversioni |
+| `pc01-densita-temperatura` | densità e temperatura | media | 110 | 36 | densità e temperatura |
+| `pc01-anomalia-acqua` | anomalia dell’acqua | media | 110 | 448 | anomalia dell'acqua |
+| `pc01-densita-gas` | densità dei gas | media | 110 | 102 | densità dei gas |
+| `pc01-misura-densita` | misura della densità di solidi e liquidi | media | 110 | 99 | misura della densità di solidi e liquidi |
+| `pc01-archimede` | principio di Archimede | media | 110 | 109 | principio di Archimede |
+| `pc01-galleggiamento` | galleggiamento e densità relativa | media | 110 | 52 | galleggiamento e densità relativa |
+| `pc01-cifre-significative` | incertezza e cifre significative | media | 110 | 32 | incertezza e cifre significative |
+| `pc01-propagazione` | propagazione dell’incertezza in un rapporto | alta | 130 | 78 | propagazione dell'incertezza in un rapporto |
+| `pc01-miscugli` | sostanze pure e miscugli | media | 110 | 61 | sostanze pure e miscugli |
+| `pc01-omogenei` | miscugli omogenei ed eterogenei | media | 110 | 77 | miscugli omogenei ed eterogenei; tecniche di separazione |
+| `pc01-densita-miscugli` | densità dei miscugli | alta | 130 | 486 | densità dei miscugli |
+| `pc01-conservazione-massa` | conservazione della massa | base | 100 | 1270 | conservazione della massa; trasformazioni fisiche e chimiche |
+| `pc01-stati-aggregazione` | stati di aggregazione | base | 90 | 661 | stati di aggregazione; proprietà fisiche e chimiche |
+
+Difficoltà: 4 base, 11 media, 2 alta.
 
 ## math-a
 
@@ -665,3 +730,893 @@ Difficoltà: 0 base, 7 media, 11 alta.
 | `mp12-sovrapposizione` | sovrapposizione di stati e fase temporale | alta | 120 | 159 | sovrapposizione di stati e fase temporale; densità di probabilità e regola di Born |
 
 Difficoltà: 0 base, 7 media, 11 alta.
+
+## physics-01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf01-conversione-velocita` | conversione di unità | base | 60 | 21 | conversione di unità; grandezze fisiche e unità di misura |
+| `pf01-ordine-grandezza` | notazione scientifica | base | 60 | 426 | notazione scientifica e ordini di grandezza |
+| `pf01-cifre-prodotto` | cifre significative | base | 70 | 30 | cifre significative |
+| `pf01-dimensionale` | analisi dimensionale | media | 90 | 26 | analisi dimensionale |
+| `pf01-media` | media delle misure | base | 70 | 2272 | media, deviazione standard e incertezza della media |
+| `pf01-incertezza-media` | incertezza della media | media | 80 | 26 | media, deviazione standard e incertezza della media |
+| `pf01-propagazione-somma` | propagazione delle incertezze | media | 90 | 24 | propagazione delle incertezze |
+| `pf01-relativa` | incertezza relativa | base | 70 | 21 | incertezza relativa |
+| `pf01-compatibilita` | compatibilità fra misure | media | 90 | 29 | compatibilità fra misure |
+| `pf01-risoluzione` | risoluzione dello strumento | base | 70 | 24 | risoluzione, sensibilità e taratura |
+| `pf01-casuali-sistematici` | errori casuali e sistematici | media | 90 | 48 | errori casuali ed errori sistematici; media, deviazione standard e incertezza della media |
+| `pf01-taratura` | taratura | media | 90 | 100 | risoluzione, sensibilità e taratura |
+| `pf01-minimi-quadrati` | retta dei minimi quadrati | media | 90 | 165 | linearizzazione e retta dei minimi quadrati |
+| `pf01-potenza-log` | leggi di potenza | alta | 90 | 31 | leggi di potenza e grafici logaritmici |
+| `pf01-fermi` | stime di Fermi | media | 100 | 75 | stime di Fermi |
+| `pf01-riferibilita` | riferibilità | alta | 100 | 320 | riferibilità delle misure; propagazione delle incertezze |
+| `pf01-dilatazione` | dilatazione termica | alta | 100 | 42 | dilatazione termica degli strumenti |
+| `pf01-tempo-frequenza` | tempo e frequenza | base | 70 | 55 | tempo e frequenza |
+| `pf01-unita-derivata` | unità derivate | media | 90 | 30 | grandezze fisiche e unità di misura; Sistema internazionale e costanti di definizione |
+| `pf01-propagazione-prodotto` | propagazione in un prodotto | alta | 100 | 51 | propagazione delle incertezze; incertezza relativa |
+
+Difficoltà: 7 base, 9 media, 4 alta.
+
+## physics-02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf02-modulo` | modulo di un vettore | base | 70 | 172 | modulo, direzione e verso; componenti cartesiane |
+| `pf02-componenti` | componenti da modulo e angolo | media | 80 | 80 | componenti cartesiane; coordinate polari e angoli di rotta; trigonometria e radianti |
+| `pf02-somma` | somma di vettori | base | 70 | 75.782 | somma e differenza di vettori; componenti cartesiane |
+| `pf02-scalare` | prodotto scalare | media | 80 | 83.405 | prodotto scalare; invarianza del modulo e del prodotto scalare |
+| `pf02-vettoriale` | prodotto vettoriale | media | 80 | 79.300 | prodotto vettoriale |
+| `pf02-versore` | versori | base | 70 | 3366 | versori e prodotto per uno scalare; modulo, direzione e verso |
+| `pf02-momento` | momento di una forza | media | 80 | 160 | momento di una forza; prodotto vettoriale |
+| `pf02-equilibrio` | equilibrio di forze | base | 70 | 124.760 | equilibrio di forze; somma e differenza di vettori |
+| `pf02-spostamento` | spostamento e distanza | base | 70 | 172 | spostamento e distanza percorsa; navigazione stimata |
+| `pf02-velocita-relativa` | velocità relativa | media | 80 | 172 | velocità relativa; sistemi di riferimento |
+| `pf02-rotazione` | cambio di assi | alta | 90 | 2150 | cambio di assi e rotazioni; invarianza del modulo e del prodotto scalare |
+| `pf02-obliqua` | scomposizione obliqua | media | 90 | 36 | scomposizione lungo direzioni oblique; trigonometria e radianti |
+| `pf02-scalari-vettori` | scalari e vettori | base | 70 | 100 | grandezze scalari e grandezze vettoriali |
+| `pf02-lorentz` | forza di Lorentz | alta | 100 | 784 | campo magnetico e forza di Lorentz; prodotto vettoriale |
+| `pf02-radianti` | radianti | base | 60 | 32 | trigonometria e radianti |
+| `pf02-rotta` | angoli di rotta | media | 80 | 64 | coordinate polari e angoli di rotta; navigazione stimata |
+| `pf02-incertezza-vettore` | incertezza di un vettore | alta | 90 | 35 | incertezza delle misure vettoriali; componenti cartesiane |
+| `pf02-riferimento` | sistemi di riferimento | media | 80 | 23 | sistemi di riferimento; velocità relativa |
+| `pf02-stimata` | navigazione stimata | alta | 100 | 176 | navigazione stimata; somma e differenza di vettori |
+
+Difficoltà: 7 base, 8 media, 4 alta.
+
+## physics-03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf03-velocita-media` | velocità media | base | 60 | 49 | velocità media; spostamento e distanza percorsa sulla retta |
+| `pf03-legge-oraria` | legge oraria | base | 70 | 1056 | legge oraria e traiettoria; moto rettilineo uniforme; posizione e origine sulla retta |
+| `pf03-pendenza` | grafico posizione-tempo | base | 70 | 476 | grafico posizione-tempo e pendenza; velocità istantanea |
+| `pf03-area` | grafico velocità-tempo | base | 70 | 25 | grafico velocità-tempo e area; spostamento e distanza percorsa sulla retta |
+| `pf03-incontro` | incontro di due corpi | media | 90 | 53 | incontro e sorpasso di due corpi; moto relativo sulla retta |
+| `pf03-sorpasso` | sorpasso | media | 90 | 39 | incontro e sorpasso di due corpi; moto relativo sulla retta |
+| `pf03-conversione` | unità di velocità | base | 60 | 21 | unità di velocità e conversioni |
+| `pf03-suono` | moto uniforme del suono | media | 80 | 23 | moti uniformi del suono e della luce; velocità media |
+| `pf03-eco` | eco e distanza | media | 90 | 28 | moti uniformi del suono e della luce; spostamento e distanza percorsa sulla retta |
+| `pf03-differenze` | differenze finite | media | 90 | 24 | campionamento e differenze finite; velocità istantanea; limite e derivata |
+| `pf03-rumore` | rumore e derivata numerica | alta | 100 | 64 | rumore e derivata numerica; campionamento e differenze finite |
+| `pf03-minimi-quadrati` | minimi quadrati | media | 90 | 107 | retta dei minimi quadrati per la legge oraria; grafico posizione-tempo e pendenza |
+| `pf03-relativo` | moto relativo sulla retta | media | 80 | 37 | moto relativo sulla retta; velocità media |
+| `pf03-distanza-spostamento` | distanza e spostamento | base | 80 | 79 | spostamento e distanza percorsa sulla retta; posizione e origine sulla retta |
+| `pf03-orario` | diagrammi orari | media | 90 | 131 | diagrammi spazio-tempo e orari; legge oraria e traiettoria |
+| `pf03-luce` | moto uniforme della luce | alta | 90 | 40 | moti uniformi del suono e della luce; modelli e dominio di validità |
+| `pf03-dominio` | dominio di validità | media | 90 | 168 | modelli e dominio di validità; moto rettilineo uniforme |
+| `pf03-limite` | limite e derivata | alta | 100 | 54 | limite e derivata; velocità istantanea |
+
+Difficoltà: 6 base, 9 media, 3 alta.
+
+## physics-04
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf04-accelerazione-media` | accelerazione media | base | 60 | 51 | accelerazione media |
+| `pf04-legge-velocita` | legge della velocità | base | 70 | 274 | legge della velocità; moto uniformemente accelerato |
+| `pf04-legge-oraria` | legge oraria accelerata | media | 80 | 303 | legge oraria del moto accelerato; moto uniformemente accelerato |
+| `pf04-torricelli` | velocità e spostamento | media | 90 | 63 | relazione fra velocità e spostamento |
+| `pf04-trapezio` | area del trapezio | media | 80 | 165 | grafico velocità-tempo e area del trapezio |
+| `pf04-caduta` | caduta libera | base | 70 | 40 | caduta libera e accelerazione di gravità |
+| `pf04-lancio` | lancio verso l'alto | media | 90 | 20 | lancio verso l'alto; caduta libera e accelerazione di gravità |
+| `pf04-altezza-max` | altezza massima | media | 90 | 20 | lancio verso l'alto; relazione fra velocità e spostamento |
+| `pf04-arresto` | distanza di arresto | alta | 100 | 90 | tempo di reazione e distanza di arresto; decelerazione e segno dell'accelerazione |
+| `pf04-decelerazione` | segno dell'accelerazione | base | 70 | 26 | decelerazione e segno dell'accelerazione |
+| `pf04-numeri-dispari` | regola dei numeri dispari | alta | 100 | 40 | piano inclinato e regola dei numeri dispari; legge oraria del moto accelerato |
+| `pf04-integrazione` | integrazione passo per passo | alta | 100 | 27 | integrazione passo per passo; moti a tratti |
+| `pf04-velocita-limite` | velocità limite | alta | 100 | 91 | resistenza dell'aria e velocità limite |
+| `pf04-accelerometro` | accelerometri | media | 90 | 45 | accelerometri e misura dell'accelerazione |
+| `pf04-sopportabili` | accelerazioni sopportabili | media | 90 | 29 | accelerazioni sopportabili dal corpo |
+| `pf04-tratti` | moti a tratti | media | 90 | 90 | moti a tratti; grafico velocità-tempo e area del trapezio |
+| `pf04-accelerazione-istantanea` | accelerazione istantanea | alta | 90 | 40 | accelerazione istantanea; accelerazione media |
+| `pf04-parabola` | grafico parabolico | media | 90 | 72 | grafico posizione-tempo parabolico; legge oraria del moto accelerato |
+
+Difficoltà: 4 base, 9 media, 5 alta.
+
+## physics-05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf05-indipendenza` | indipendenza dei moti | base | 70 | 372 | indipendenza dei moti orizzontale e verticale; composizione di moti |
+| `pf05-lancio-orizzontale` | lancio orizzontale | media | 90 | 36 | lancio orizzontale; tempo di volo |
+| `pf05-gittata` | gittata | media | 90 | 320 | gittata; lancio orizzontale |
+| `pf05-traiettoria` | equazione della traiettoria | alta | 100 | 121 | equazione della traiettoria; moto parabolico |
+| `pf05-tempo-volo` | tempo di volo obliquo | media | 90 | 48 | tempo di volo; moto parabolico; angolo di lancio e gittata massima |
+| `pf05-altezza-max` | altezza massima | media | 90 | 154 | altezza massima; moto parabolico |
+| `pf05-gittata-massima` | angolo di gittata massima | media | 80 | 21 | angolo di lancio e gittata massima |
+| `pf05-velocita-traiettoria` | velocità lungo la traiettoria | media | 90 | 24 | velocità lungo la traiettoria; composizione di moti |
+| `pf05-periodo` | periodo e frequenza | base | 70 | 57 | periodo, frequenza e velocità angolare; moto circolare uniforme |
+| `pf05-centripeta` | accelerazione centripeta | media | 90 | 32 | accelerazione centripeta; moto circolare uniforme |
+| `pf05-angolare` | velocità angolare | media | 80 | 72 | periodo, frequenza e velocità angolare; moto circolare uniforme |
+| `pf05-tangenziale` | componenti dell'accelerazione | alta | 100 | 62 | componenti tangenziale e normale dell'accelerazione |
+| `pf05-relativo-lanci` | moto relativo nei lanci | media | 90 | 53 | moto relativo nei lanci; composizione di moti |
+| `pf05-resistenza` | resistenza dell'aria | media | 90 | 38 | resistenza dell'aria nelle traiettorie; limiti delle idealizzazioni cinematiche |
+| `pf05-sensibilita` | sensibilità della gittata | alta | 100 | 20 | incertezza e sensibilità della gittata |
+| `pf05-idealizzazioni` | limiti delle idealizzazioni | media | 90 | 30 | limiti delle idealizzazioni cinematiche; resistenza dell'aria nelle traiettorie |
+| `pf05-composizione` | composizione di moti | base | 80 | 106 | composizione di moti; indipendenza dei moti orizzontale e verticale |
+
+Difficoltà: 3 base, 11 media, 3 alta.
+
+## physics-06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf06-risultante-allineate` | risultante di forze allineate | base | 60 | 193 | forza come vettore e risultante; forza come interazione |
+| `pf06-risultante-perpendicolari` | risultante di forze perpendicolari | media | 90 | 30 | forza come vettore e risultante |
+| `pf06-inerzia` | primo principio | base | 70 | 103 | primo principio e inerzia; sistemi di riferimento inerziali |
+| `pf06-secondo-principio` | seconda legge di Newton | base | 70 | 101 | secondo principio della dinamica; massa inerziale |
+| `pf06-accelerazione-da-forza` | accelerazione da forza e massa | base | 70 | 99 | secondo principio della dinamica |
+| `pf06-massa-da-forza` | massa da forza e accelerazione | media | 80 | 106 | massa inerziale; secondo principio della dinamica |
+| `pf06-componenti-indipendenti` | componenti indipendenti | media | 100 | 32 | forza come vettore e risultante; secondo principio della dinamica |
+| `pf06-peso` | peso e campo gravitazionale | base | 60 | 180 | peso e massa |
+| `pf06-massa-invariante` | massa e peso | media | 80 | 97 | peso e massa; massa inerziale |
+| `pf06-normale-orizzontale` | reazione normale | media | 80 | 534 | forza normale; diagramma di corpo libero |
+| `pf06-ascensore` | peso apparente | alta | 110 | 112 | peso apparente; forza normale; sistemi di riferimento inerziali |
+| `pf06-tensione-due-masse` | tensione fra due corpi | alta | 120 | 80 | tensione di fili e funi; sistemi di corpi collegati |
+| `pf06-terzo-principio` | terzo principio | media | 90 | 204 | terzo principio e coppie di interazione; forza come interazione |
+| `pf06-rinculo` | accelerazioni reciproche | alta | 110 | 72 | terzo principio e coppie di interazione; secondo principio della dinamica |
+| `pf06-hooke-forza` | legge di Hooke | base | 70 | 71 | forza elastica e legge di Hooke |
+| `pf06-hooke-costante` | costante elastica | media | 90 | 37 | forza elastica e legge di Hooke |
+| `pf06-attrito-radente` | attrito radente | media | 90 | 68 | attrito statico e dinamico; forza normale |
+| `pf06-corpo-libero` | diagramma di corpo libero | alta | 110 | 208 | diagramma di corpo libero; strategia per risolvere un problema di dinamica |
+| `pf06-quantita-di-moto` | quantità di moto | media | 80 | 88 | secondo principio della dinamica |
+| `pf06-forza-da-quantita-di-moto` | forza e variazione della quantità di moto | alta | 120 | 1129 | secondo principio della dinamica; strategia per risolvere un problema di dinamica |
+| `pf06-velocita-limite` | resistenza del mezzo | alta | 110 | 21 | resistenza del mezzo; secondo principio della dinamica |
+| `pf06-piano-inclinato` | piano inclinato con attrito | alta | 140 | 127 | piano inclinato con attrito; attrito statico e dinamico; diagramma di corpo libero |
+| `pf06-limiti-newtoniano` | limiti del modello newtoniano | media | 90 | 46 | limiti del modello newtoniano |
+
+Difficoltà: 6 base, 10 media, 7 alta.
+
+## physics-07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf07-dinamometro` | misura delle forze | base | 70 | 71 | misura delle forze; forze di contatto e forze di campo |
+| `pf07-reazione-vincolare` | reazioni vincolari | base | 80 | 288 | reazioni vincolari; forze di contatto e forze di campo |
+| `pf07-attrito-statico-soglia` | soglia di scorrimento | media | 90 | 63 | attrito statico e soglia di scorrimento; reazioni vincolari |
+| `pf07-attrito-dinamico` | attrito dinamico | media | 100 | 352 | attrito dinamico; reazioni vincolari |
+| `pf07-attrito-volvente` | attrito volvente | media | 90 | 123 | attrito volvente; lubrificazione e limiti del modello di Coulomb |
+| `pf07-lubrificazione` | lubrificazione | media | 90 | 58 | lubrificazione e limiti del modello di Coulomb; attrito dinamico |
+| `pf07-resistenza-viscosa` | resistenza viscosa | base | 70 | 90 | resistenza viscosa |
+| `pf07-resistenza-quadratica` | resistenza quadratica | media | 80 | 87 | resistenza quadratica |
+| `pf07-velocita-limite-quadratica` | velocità limite | alta | 120 | 50 | velocità limite; resistenza quadratica |
+| `pf07-calcolo-per-passi` | calcolo per passi | alta | 130 | 334 | calcolo per passi; resistenza viscosa |
+| `pf07-equilibrio-tre-forze` | condizione di equilibrio | base | 80 | 330 | condizione di equilibrio; reazioni vincolari |
+| `pf07-stabilita` | stabilità dell’equilibrio | media | 90 | 22 | stabilità dell'equilibrio; condizione di equilibrio |
+| `pf07-oscillazione-molla` | oscillazioni di una massa su una molla | alta | 120 | 35 | oscillazioni di una massa su una molla; condizione di equilibrio |
+| `pf07-piano-inclinato-scomposizione` | piano inclinato | media | 100 | 37 | piano inclinato e scomposizione delle forze; reazioni vincolari |
+| `pf07-carrucola` | corpi collegati e carrucole | alta | 130 | 26 | corpi collegati da fili e carrucole; condizione di equilibrio |
+| `pf07-forza-centripeta` | forza centripeta | media | 100 | 247 | forza centripeta |
+| `pf07-curva-sopraelevata` | curve sopraelevate | alta | 140 | 42 | curve sopraelevate; forza centripeta |
+| `pf07-forze-apparenti` | riferimenti accelerati | alta | 130 | 77 | riferimenti accelerati e forze apparenti; piano inclinato e scomposizione delle forze |
+| `pf07-contatto-campo` | forze di contatto e forze di campo | base | 70 | 61 | forze di contatto e forze di campo; misura delle forze |
+
+Difficoltà: 5 base, 8 media, 6 alta.
+
+## physics-08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf08-lavoro-costante` | lavoro di una forza costante | base | 60 | 117 | lavoro di una forza costante |
+| `pf08-prodotto-scalare` | lavoro come prodotto scalare | media | 90 | 196.383 | lavoro come prodotto scalare; lavoro di una forza costante |
+| `pf08-lavoro-molla` | lavoro di una forza variabile | alta | 110 | 124 | lavoro di una forza variabile; energia potenziale elastica |
+| `pf08-energia-cinetica` | energia cinetica | base | 70 | 80 | energia cinetica |
+| `pf08-teorema-energia-cinetica` | teorema dell’energia cinetica | media | 100 | 576 | teorema dell'energia cinetica; energia cinetica |
+| `pf08-forze-conservative` | forze conservative | media | 90 | 468 | forze conservative; lavoro di una forza costante |
+| `pf08-potenziale-gravitazionale` | energia potenziale gravitazionale | base | 70 | 741 | energia potenziale gravitazionale |
+| `pf08-potenziale-elastica` | energia potenziale elastica | media | 90 | 66 | energia potenziale elastica |
+| `pf08-conservazione` | conservazione dell’energia meccanica | alta | 120 | 85 | conservazione dell'energia meccanica; energia cinetica |
+| `pf08-dissipative` | lavoro delle forze dissipative | alta | 120 | 798 | lavoro delle forze dissipative; conservazione dell'energia meccanica |
+| `pf08-potenza` | potenza | base | 70 | 167 | potenza |
+| `pf08-potenza-velocita` | potenza e velocità | media | 90 | 60 | potenza; lavoro di una forza costante |
+| `pf08-rendimento` | rendimento | media | 90 | 63 | rendimento; potenza |
+| `pf08-costo-energetico` | costo energetico | media | 100 | 421 | costo energetico; potenza |
+| `pf08-diagramma-potenziale` | diagrammi di energia potenziale | alta | 120 | 168 | diagrammi di energia potenziale; conservazione dell'energia meccanica |
+| `pf08-punti-inversione` | punti di inversione | alta | 120 | 128 | punti di inversione; diagrammi di energia potenziale |
+| `pf08-velocita-fuga` | velocità di fuga | alta | 140 | 80 | energia potenziale gravitazionale e velocità di fuga |
+| `pf08-scelta-sistema` | scelta del sistema | media | 100 | 1515 | scelta del sistema nei bilanci energetici; lavoro delle forze dissipative |
+
+Difficoltà: 4 base, 8 media, 6 alta.
+
+## physics-09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf09-quantita-di-moto` | quantità di moto | base | 60 | 97 | quantità di moto |
+| `pf09-impulso` | impulso di una forza | base | 70 | 29 | impulso di una forza |
+| `pf09-teorema-impulso` | teorema dell’impulso | media | 90 | 145 | teorema dell'impulso; impulso di una forza |
+| `pf09-forza-media` | forza media in un urto | media | 100 | 478 | forza media in un urto |
+| `pf09-conservazione` | conservazione della quantità di moto | media | 100 | 71 | conservazione della quantità di moto; sistemi isolati e forze esterne |
+| `pf09-forze-esterne` | sistemi isolati e forze esterne | media | 90 | 759 | sistemi isolati e forze esterne; impulso di una forza |
+| `pf09-centro-di-massa` | centro di massa | media | 100 | 99 | centro di massa |
+| `pf09-moto-centro-di-massa` | moto del centro di massa | alta | 110 | 3514 | moto del centro di massa; centro di massa |
+| `pf09-urto-elastico` | urti elastici | alta | 130 | 132 | urti elastici |
+| `pf09-urto-anelastico-energia` | urti anelastici | alta | 130 | 41 | urti anelastici; energia cinetica negli urti |
+| `pf09-urto-completamente-anelastico` | urti completamente anelastici | alta | 120 | 3683 | urti completamente anelastici; conservazione della quantità di moto |
+| `pf09-restituzione` | coefficiente di restituzione | media | 100 | 29 | coefficiente di restituzione |
+| `pf09-urto-due-dimensioni` | urti in due dimensioni | alta | 130 | 28 | urti in due dimensioni; conservazione della quantità di moto |
+| `pf09-pendolo-balistico` | pendolo balistico | alta | 150 | 796 | pendolo balistico; urti completamente anelastici |
+| `pf09-rinculo` | rinculo e propulsione | media | 110 | 274 | rinculo e propulsione |
+| `pf09-massa-variabile` | sistemi a massa variabile | alta | 120 | 84 | sistemi a massa variabile; rinculo e propulsione |
+| `pf09-equazione-razzo` | equazione del razzo | alta | 150 | 31 | equazione del razzo; sistemi a massa variabile |
+
+Difficoltà: 2 base, 7 media, 8 alta.
+
+## physics-10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf10-velocita-angolare` | velocità angolare | base | 70 | 63 | posizione e velocità angolare |
+| `pf10-accelerazione-angolare` | accelerazione angolare | base | 80 | 118 | accelerazione angolare |
+| `pf10-angolari-lineari` | grandezze angolari e lineari | base | 70 | 99 | relazione fra grandezze angolari e lineari |
+| `pf10-corpo-rigido` | corpo rigido | media | 90 | 438 | corpo rigido; relazione fra grandezze angolari e lineari |
+| `pf10-momento-inerzia` | momento d’inerzia | base | 80 | 54 | momento d'inerzia; corpo rigido |
+| `pf10-inerzia-notevoli` | momenti d’inerzia notevoli | media | 90 | 50 | momenti d'inerzia notevoli |
+| `pf10-assi-paralleli` | teorema degli assi paralleli | alta | 110 | 398 | teorema degli assi paralleli; momento d'inerzia |
+| `pf10-momento-forza` | momento di una forza | media | 100 | 59 | momento di una forza e accelerazione angolare; accelerazione angolare |
+| `pf10-energia-rotazione` | energia cinetica di rotazione | media | 90 | 52 | energia cinetica di rotazione |
+| `pf10-momento-angolare` | momento angolare | base | 80 | 90 | momento angolare |
+| `pf10-conservazione-momento-angolare` | conservazione del momento angolare | alta | 120 | 95 | conservazione del momento angolare; momento angolare |
+| `pf10-rotolamento` | rotolamento senza strisciamento | media | 90 | 118 | rotolamento senza strisciamento |
+| `pf10-energia-rotolamento` | energia nel rotolamento | alta | 130 | 84 | energia nel rotolamento; energia cinetica di rotazione |
+| `pf10-volano` | volani e accumulo di energia | alta | 120 | 93 | volani e accumulo di energia; energia cinetica di rotazione |
+| `pf10-precessione` | giroscopi e precessione | alta | 140 | 57 | giroscopi e precessione; momento angolare |
+| `pf10-rotazione-pianeta` | rotazione del pianeta | media | 100 | 90 | rotazione del pianeta; posizione e velocità angolare |
+
+Difficoltà: 5 base, 6 media, 5 alta.
+
+## physics-11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf11-momento-forza` | momento di una forza | base | 70 | 117 | momento di una forza; braccio e retta d'azione |
+| `pf11-braccio` | braccio e retta d’azione | media | 100 | 439 | braccio e retta d'azione; momento di una forza |
+| `pf11-prodotto-vettoriale` | momento come prodotto vettoriale | media | 100 | 135.553 | momento come prodotto vettoriale |
+| `pf11-coppia` | coppia di forze | media | 90 | 81 | coppia di forze; scelta del polo |
+| `pf11-momento-angolare-punto` | momento angolare di un punto | media | 100 | 392 | momento angolare di un punto |
+| `pf11-equilibrio-corpo-rigido` | condizioni di equilibrio | alta | 120 | 256 | condizioni di equilibrio del corpo rigido; reazioni vincolari |
+| `pf11-scelta-polo` | scelta del polo | media | 110 | 248 | scelta del polo; condizioni di equilibrio del corpo rigido |
+| `pf11-mensola` | travi e mensole | media | 100 | 78 | travi e mensole; momento di una forza |
+| `pf11-leva-vantaggio` | leve e vantaggio meccanico | media | 90 | 64 | leve e vantaggio meccanico |
+| `pf11-generi-leva` | generi di leva | media | 100 | 421 | generi di leva; leve e vantaggio meccanico |
+| `pf11-baricentro` | baricentro | media | 110 | 99 | baricentro |
+| `pf11-ribaltamento` | stabilità e ribaltamento | alta | 120 | 196 | stabilità e ribaltamento; baricentro |
+| `pf11-equilibrio-stabile` | equilibrio stabile, instabile e indifferente | media | 110 | 380 | equilibrio stabile, instabile e indifferente |
+| `pf11-attrito-equilibrio` | attrito nell’equilibrio | media | 110 | 245 | attrito nell'equilibrio |
+| `pf11-muscoli` | muscoli e articolazioni | alta | 120 | 170 | muscoli e articolazioni; generi di leva |
+
+Difficoltà: 1 base, 11 media, 3 alta.
+
+## physics-12
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf12-legge-distanza` | legge di gravitazione universale | media | 90 | 31 | legge di gravitazione universale; costante di gravitazione |
+| `pf12-legge-masse` | dipendenza dalle masse | media | 90 | 168 | legge di gravitazione universale |
+| `pf12-sovrapposizione` | sovrapposizione dei campi | media | 100 | 350 | sovrapposizione dei campi |
+| `pf12-campo-gravitazionale` | campo gravitazionale | base | 70 | 73 | campo gravitazionale; massa e peso |
+| `pf12-massa-peso` | massa e peso | base | 70 | 135 | massa e peso |
+| `pf12-masse-uguali` | massa inerziale e massa gravitazionale | media | 90 | 111 | massa inerziale e massa gravitazionale |
+| `pf12-teorema-gusci` | teorema dei gusci | alta | 110 | 59 | teorema dei gusci; sovrapposizione dei campi |
+| `pf12-gravita-superficiale` | gravità superficiale | alta | 110 | 260 | gravità superficiale; campo gravitazionale |
+| `pf12-campo-quota` | variazione del campo con la quota | alta | 120 | 25 | variazione del campo con la quota; gravità superficiale |
+| `pf12-campo-interno` | campo all’interno di un pianeta | alta | 120 | 42 | campo all'interno di un pianeta; teorema dei gusci |
+| `pf12-potenziale` | potenziale gravitazionale | alta | 110 | 24 | potenziale gravitazionale; energia potenziale gravitazionale |
+| `pf12-energia-potenziale` | energia potenziale gravitazionale | media | 100 | 96 | energia potenziale gravitazionale; potenziale gravitazionale |
+| `pf12-velocita-fuga` | velocità di fuga | alta | 130 | 75 | velocità di fuga; gravità superficiale |
+| `pf12-maree` | maree | alta | 130 | 21 | maree; legge di gravitazione universale |
+| `pf12-equivalenza` | principio di equivalenza | media | 100 | 441 | principio di equivalenza; massa inerziale e massa gravitazionale |
+| `pf12-limiti-newton` | limiti della gravitazione newtoniana | media | 110 | 69 | limiti della gravitazione newtoniana |
+
+Difficoltà: 2 base, 7 media, 7 alta.
+
+## physics-13
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf13-caduta-continua` | orbita come caduta continua | alta | 120 | 76 | orbita come caduta continua; velocità orbitale circolare |
+| `pf13-velocita-orbitale` | velocità orbitale circolare | media | 100 | 126 | velocità orbitale circolare |
+| `pf13-periodo` | periodo orbitale | media | 100 | 126 | periodo orbitale; velocità orbitale circolare |
+| `pf13-seconda-keplero` | leggi di Keplero | alta | 120 | 481 | leggi di Keplero |
+| `pf13-terza-keplero` | terza legge di Keplero | alta | 130 | 36 | terza legge di Keplero |
+| `pf13-energia-orbita` | energia di un’orbita circolare | alta | 120 | 71 | energia di un'orbita circolare; energia di legame |
+| `pf13-energia-legame` | energia di legame | media | 110 | 70 | energia di legame |
+| `pf13-velocita-fuga-orbita` | velocità di fuga | alta | 130 | 104 | velocità di fuga; velocità orbitale circolare |
+| `pf13-tipo-orbita` | orbite ellittiche, paraboliche e iperboliche | alta | 130 | 164 | orbite ellittiche, paraboliche e iperboliche; energia di legame |
+| `pf13-potenziale-efficace` | potenziale efficace | alta | 140 | 140 | potenziale efficace |
+| `pf13-orbite-basse` | orbite basse | media | 110 | 38 | orbite basse; periodo orbitale |
+| `pf13-orbita-sincrona` | orbita sincrona | alta | 140 | 28 | orbita sincrona; terza legge di Keplero |
+| `pf13-hohmann` | trasferimento di Hohmann | alta | 130 | 87 | trasferimento di Hohmann |
+| `pf13-incontro` | incontro in orbita | alta | 140 | 26 | incontro in orbita; periodo orbitale |
+| `pf13-perturbazioni` | perturbazioni e problema dei tre corpi | alta | 130 | 60 | perturbazioni e problema dei tre corpi |
+| `pf13-lagrange` | punti di Lagrange | alta | 150 | 74 | punti di Lagrange |
+
+Difficoltà: 0 base, 4 media, 12 alta.
+
+## physics-14
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf14-pressione` | pressione | base | 70 | 105 | pressione; principio di Pascal |
+| `pf14-stevino` | legge di Stevino | media | 90 | 176 | legge di Stevino |
+| `pf14-assoluta-relativa` | pressione assoluta e relativa | base | 80 | 77 | pressione assoluta e relativa; pressione atmosferica |
+| `pf14-vasi-comunicanti` | vasi comunicanti | alta | 120 | 78 | vasi comunicanti; legge di Stevino |
+| `pf14-manometro` | manometri e barometri | media | 100 | 112 | manometri e barometri; legge di Stevino |
+| `pf14-pascal` | principio di Pascal | media | 90 | 63 | principio di Pascal; pressione assoluta e relativa |
+| `pf14-torchio` | macchine idrauliche | alta | 110 | 337 | macchine idrauliche; principio di Pascal |
+| `pf14-viscosita` | viscosità | alta | 120 | 1371 | viscosità |
+| `pf14-reynolds` | numero di Reynolds | alta | 130 | 2282 | numero di Reynolds |
+| `pf14-laminare-turbolento` | moto laminare e turbolento | media | 100 | 33 | moto laminare e turbolento; numero di Reynolds |
+| `pf14-continuita` | portata ed equazione di continuità | media | 100 | 70 | portata ed equazione di continuità |
+| `pf14-bernoulli` | equazione di Bernoulli | alta | 140 | 132 | equazione di Bernoulli |
+| `pf14-venturi` | effetto Venturi | alta | 130 | 68 | effetto Venturi; equazione di Bernoulli |
+| `pf14-efflusso` | velocità di efflusso | alta | 120 | 60 | velocità di efflusso; equazione di Bernoulli |
+| `pf14-limiti-fluido-ideale` | limiti del fluido ideale | media | 110 | 49 | limiti del fluido ideale |
+
+Difficoltà: 2 base, 6 media, 7 alta.
+
+## physics-15
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf15-spinta` | spinta di Archimede | base | 80 | 132 | spinta di Archimede; volume spostato |
+| `pf15-volume-spostato` | volume spostato | media | 100 | 45 | volume spostato; spinta di Archimede |
+| `pf15-origine-pressione` | origine della spinta dalla pressione | alta | 120 | 59 | origine della spinta dalla pressione |
+| `pf15-peso-apparente` | peso apparente | media | 100 | 109 | peso apparente; spinta di Archimede |
+| `pf15-peso-efficace` | peso efficace | alta | 110 | 378 | peso efficace; peso apparente |
+| `pf15-galleggiamento` | galleggiamento | media | 100 | 34 | galleggiamento; densità relativa |
+| `pf15-frazione-emersa` | frazione immersa | media | 100 | 21 | frazione immersa; galleggiamento |
+| `pf15-densita-relativa` | densità relativa | base | 80 | 73 | densità relativa |
+| `pf15-misura-densita` | misure di densità | media | 90 | 122 | misure di densità |
+| `pf15-densimetro` | densimetro | alta | 120 | 29 | densimetro; frazione immersa |
+| `pf15-spinta-gas` | galleggiamento nei gas | media | 110 | 24 | galleggiamento nei gas |
+| `pf15-aerostato` | aerostati | alta | 130 | 54 | aerostati; galleggiamento nei gas |
+| `pf15-centro-spinta` | baricentro e centro di spinta | media | 110 | 99 | baricentro e centro di spinta |
+| `pf15-metacentro` | metacentro | alta | 130 | 115 | metacentro; stabilità del galleggiamento |
+| `pf15-stabilita-galleggiamento` | stabilità del galleggiamento | alta | 130 | 619 | stabilità del galleggiamento; metacentro |
+| `pf15-velocita-limite-immerso` | velocità limite di un corpo immerso | alta | 130 | 720 | velocità limite di un corpo immerso; peso efficace |
+
+Difficoltà: 2 base, 7 media, 7 alta.
+
+## physics-16
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf16-forza-richiamo` | forza di richiamo | base | 70 | 77 | forza di richiamo e posizione di equilibrio; legge di Hooke e costante elastica |
+| `pf16-costante-elastica` | costante elastica | media | 90 | 78 | legge di Hooke e costante elastica |
+| `pf16-equazione-armonica` | equazione del moto armonico | media | 100 | 71 | equazione del moto armonico; velocità e accelerazione nel moto armonico |
+| `pf16-velocita-massima` | ampiezza, pulsazione, fase | base | 80 | 91 | ampiezza, pulsazione, fase; velocità e accelerazione nel moto armonico |
+| `pf16-accelerazione-massima` | accelerazione massima | media | 90 | 62 | velocità e accelerazione nel moto armonico; equazione del moto armonico |
+| `pf16-periodo-frequenza` | periodo e frequenza | base | 70 | 120 | periodo e frequenza |
+| `pf16-isocronismo` | isocronismo | media | 90 | 132 | isocronismo; periodo e frequenza |
+| `pf16-soluzione-coseno` | soluzione x(t) | media | 110 | 27 | soluzione x(t) = A cos(ωt + φ); ampiezza, pulsazione, fase |
+| `pf16-energia-oscillatore` | energia dell’oscillatore | media | 100 | 128 | energia cinetica e potenziale elastica; legge di Hooke e costante elastica |
+| `pf16-ritratto-fase` | conservazione dell’energia e ritratto di fase | alta | 130 | 133 | conservazione dell'energia e ritratto di fase; energia cinetica e potenziale elastica |
+| `pf16-pendolo` | pendolo semplice | alta | 120 | 29 | pendolo semplice; dipendenza del periodo da g e dalla lunghezza |
+| `pf16-piccoli-angoli` | approssimazione dei piccoli angoli | media | 110 | 58 | approssimazione dei piccoli angoli |
+| `pf16-dipendenza-periodo` | dipendenza del periodo da g e dalla lunghezza | alta | 120 | 35 | dipendenza del periodo da g e dalla lunghezza |
+| `pf16-misura-g` | misura di g con un pendolo | alta | 130 | 82 | misura di g con un pendolo |
+| `pf16-incertezza` | incertezza di una misura di tempo | media | 110 | 56 | incertezza di una misura di tempo |
+| `pf16-armonico-circolare` | moto armonico e moto circolare uniforme | media | 110 | 48 | moto armonico e moto circolare uniforme |
+| `pf16-limiti-modello` | limiti del modello ideale | media | 110 | 47 | limiti del modello ideale (grandi ampiezze, attrito) |
+| `pf16-risonanza` | frequenza propria e risonanza | alta | 130 | 26 | frequenza propria e risonanza |
+| `pf16-oscillazioni-molecolari` | oscillazioni molecolari | alta | 140 | 30 | oscillazioni molecolari; frequenza propria e risonanza |
+| `pf16-orologi` | orologi, dal pendolo al quarzo | media | 120 | 50 | orologi, dal pendolo al quarzo e all'atomo |
+
+Difficoltà: 3 base, 11 media, 6 alta.
+
+## physics-17
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf17-onda-meccanica` | onda meccanica | base | 70 | 22 | onda meccanica; onde trasversali e longitudinali |
+| `pf17-lunghezza-onda` | lunghezza d’onda, frequenza e velocità | base | 80 | 133 | lunghezza d'onda, frequenza e velocità |
+| `pf17-velocita-corda` | velocità su una corda | alta | 120 | 28 | velocità su una corda |
+| `pf17-potenza-onda` | energia e potenza di un’onda | media | 110 | 110 | energia e potenza di un'onda |
+| `pf17-interferenza` | sovrapposizione e interferenza | media | 100 | 78 | sovrapposizione e interferenza |
+| `pf17-riflessione` | riflessione | media | 100 | 41 | riflessione; onda meccanica |
+| `pf17-onde-stazionarie` | onde stazionarie e modi normali | alta | 120 | 221 | onde stazionarie e modi normali |
+| `pf17-velocita-suono` | velocità del suono | media | 100 | 43 | velocità del suono |
+| `pf17-livello-sonoro` | intensità e livello sonoro | alta | 130 | 27 | intensità e livello sonoro |
+| `pf17-colonne-aria` | colonne d’aria e armoniche | alta | 130 | 100 | colonne d'aria e armoniche; onde stazionarie e modi normali |
+| `pf17-doppler` | effetto Doppler | alta | 140 | 60 | effetto Doppler |
+| `pf17-mach` | onde d’urto e numero di Mach | media | 110 | 25 | onde d'urto e numero di Mach |
+| `pf17-dispersione` | dispersione, velocità di fase e di gruppo | alta | 130 | 113 | dispersione, velocità di fase e di gruppo |
+| `pf17-impedenza` | impedenza | media | 110 | 59 | impedenza |
+| `pf17-campionamento` | analisi di Fourier e campionamento | media | 120 | 65 | analisi di Fourier e campionamento |
+
+Difficoltà: 2 base, 7 media, 6 alta.
+
+## physics-18
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf18-principio-zero` | temperatura e principio zero | media | 100 | 74 | temperatura e principio zero |
+| `pf18-kelvin` | scale termometriche | base | 70 | 123 | scale termometriche |
+| `pf18-dilatazione` | dilatazione termica | media | 100 | 272 | dilatazione termica |
+| `pf18-gas-ideale` | equazione del gas ideale | alta | 120 | 1648 | equazione del gas ideale |
+| `pf18-legge-boyle` | leggi dei gas | media | 100 | 320 | leggi dei gas; equazione del gas ideale |
+| `pf18-mole` | mole e numero di Avogadro | base | 80 | 57 | mole e numero di Avogadro |
+| `pf18-pressioni-parziali` | pressioni parziali | media | 100 | 54 | pressioni parziali |
+| `pf18-pressione-cinetica` | teoria cinetica della pressione | alta | 130 | 96 | teoria cinetica della pressione |
+| `pf18-equipartizione` | equipartizione dell’energia | alta | 120 | 37 | equipartizione dell'energia |
+| `pf18-velocita-quadratica` | velocità quadratica media | alta | 130 | 24 | velocità quadratica media; teoria cinetica della pressione |
+| `pf18-maxwell` | distribuzione di Maxwell-Boltzmann | media | 110 | 70 | distribuzione di Maxwell-Boltzmann |
+| `pf18-cammino-libero` | cammino libero medio | alta | 130 | 25 | cammino libero medio |
+| `pf18-diffusione` | diffusione | alta | 130 | 33 | diffusione |
+| `pf18-barometrica` | distribuzione barometrica | alta | 130 | 60 | distribuzione barometrica |
+| `pf18-gas-reali` | gas reali | media | 120 | 98 | gas reali |
+| `pf18-limite-classico` | limite classico | alta | 130 | 50 | limite classico |
+
+Difficoltà: 2 base, 6 media, 8 alta.
+
+## physics-19
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf19-calore-temperatura` | calore e temperatura | base | 80 | 65 | calore e temperatura; calore specifico e capacità termica |
+| `pf19-calore-specifico` | calore specifico | media | 100 | 480 | calore specifico e capacità termica |
+| `pf19-capacita-molari` | capacità molari | alta | 120 | 42 | capacità molari a volume e a pressione costanti |
+| `pf19-calorimetria` | calorimetria e bilancio energetico | alta | 130 | 146 | calorimetria e bilancio energetico |
+| `pf19-calore-latente` | calore latente | media | 100 | 76 | calore latente e cambiamenti di fase |
+| `pf19-curva-riscaldamento` | curve di riscaldamento | alta | 130 | 1218 | curve di riscaldamento; calore latente e cambiamenti di fase |
+| `pf19-inerzia-termica` | inerzia termica | media | 110 | 367 | inerzia termica |
+| `pf19-microstati` | microstati e molteplicità | alta | 130 | 34 | microstati e molteplicità |
+| `pf19-boltzmann` | fattore di Boltzmann | alta | 140 | 76 | fattore di Boltzmann; microstati e molteplicità |
+| `pf19-dulong-petit` | legge di Dulong-Petit | media | 110 | 63 | legge di Dulong-Petit |
+| `pf19-einstein` | modello di Einstein | alta | 140 | 24 | modello di Einstein; legge di Dulong-Petit |
+| `pf19-debye` | modello di Debye e fononi | alta | 140 | 40 | modello di Debye e fononi |
+| `pf19-conduzione` | conduzione termica | alta | 130 | 2840 | conduzione termica |
+| `pf19-convezione` | convezione | media | 120 | 708 | convezione |
+| `pf19-irraggiamento` | irraggiamento termico | alta | 140 | 22 | irraggiamento termico |
+| `pf19-raffreddamento` | raffreddamento di Newton | alta | 130 | 63 | raffreddamento di Newton |
+
+Difficoltà: 1 base, 5 media, 10 alta.
+
+## physics-20
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf20-primo-principio` | primo principio | base | 80 | 110 | primo principio della termodinamica |
+| `pf20-lavoro-isobara` | lavoro termodinamico | media | 100 | 312 | lavoro termodinamico; trasformazioni isobare e isocore |
+| `pf20-isocora` | trasformazioni isocore | media | 90 | 95 | trasformazioni isobare e isocore; primo principio della termodinamica |
+| `pf20-isoterma` | trasformazioni isoterme | media | 110 | 53 | trasformazioni isoterme; primo principio della termodinamica |
+| `pf20-adiabatica` | trasformazioni adiabatiche | media | 110 | 53 | trasformazioni adiabatiche; primo principio della termodinamica |
+| `pf20-ciclo` | cicli termodinamici | media | 110 | 109 | cicli termodinamici; primo principio della termodinamica |
+| `pf20-rendimento` | motori termici e rendimento | media | 110 | 40 | motori termici e rendimento; cicli termodinamici |
+| `pf20-carnot` | ciclo di Carnot | alta | 130 | 24 | ciclo di Carnot; motori termici e rendimento |
+| `pf20-frigorifero` | frigoriferi e pompe di calore | alta | 130 | 72 | frigoriferi e pompe di calore |
+| `pf20-secondo-principio` | secondo principio | alta | 130 | 93 | secondo principio; ciclo di Carnot |
+| `pf20-entropia-clausius` | entropia di Clausius | media | 120 | 21 | entropia di Clausius |
+| `pf20-entropia-boltzmann` | entropia statistica di Boltzmann | alta | 140 | 42 | entropia statistica di Boltzmann; entropia di Clausius |
+| `pf20-entropia-mescolamento` | entropia di mescolamento | alta | 140 | 31 | entropia di mescolamento |
+| `pf20-produzione-entropia` | produzione di entropia | alta | 140 | 77 | produzione di entropia e qualità dell'energia |
+| `pf20-helmholtz` | energia libera di Helmholtz | alta | 130 | 127 | energia libera di Helmholtz |
+| `pf20-gibbs` | entalpia ed energia libera di Gibbs | alta | 140 | 2743 | entalpia ed energia libera di Gibbs |
+
+Difficoltà: 1 base, 7 media, 8 alta.
+
+## physics-21
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf21-conservazione-carica` | conservazione della carica | base | 80 | 344 | carica elettrica e sua conservazione |
+| `pf21-quantizzazione` | quantizzazione della carica | media | 90 | 29 | quantizzazione della carica |
+| `pf21-conduttori-isolanti` | conduttori e isolanti | media | 100 | 29 | conduttori e isolanti; elettrizzazione per strofinio e per induzione |
+| `pf21-induzione` | elettrizzazione per induzione | media | 100 | 33 | elettrizzazione per strofinio e per induzione |
+| `pf21-coulomb` | legge di Coulomb | media | 110 | 29 | legge di Coulomb |
+| `pf21-sovrapposizione` | principio di sovrapposizione | media | 100 | 350 | principio di sovrapposizione |
+| `pf21-campo-elettrico` | campo elettrico | base | 90 | 66 | campo elettrico |
+| `pf21-linee-campo` | linee di campo | media | 100 | 23 | linee di campo; campo elettrico |
+| `pf21-dipolo` | dipolo elettrico | media | 110 | 64 | dipolo elettrico |
+| `pf21-flusso` | flusso del campo elettrico | media | 110 | 79 | flusso del campo elettrico |
+| `pf21-gauss` | legge di Gauss | alta | 130 | 65 | legge di Gauss; flusso del campo elettrico |
+| `pf21-distribuzioni-simmetriche` | campo di distribuzioni simmetriche | alta | 130 | 50 | campo di distribuzioni simmetriche; legge di Gauss |
+| `pf21-schermatura` | conduttori in equilibrio e schermatura | media | 110 | 29 | conduttori in equilibrio e schermatura |
+| `pf21-gradiente` | derivate parziali e gradiente | alta | 130 | 44 | derivate parziali e gradiente |
+| `pf21-divergenza` | divergenza e rotore | alta | 140 | 6262 | divergenza e rotore |
+| `pf21-integrali-linea` | integrali di linea e teoremi integrali | alta | 140 | 63 | integrali di linea e teoremi integrali; flusso del campo elettrico |
+
+Difficoltà: 2 base, 9 media, 5 alta.
+
+## physics-22
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf22-lavoro-campo` | lavoro del campo | media | 100 | 79 | lavoro del campo e forza conservativa |
+| `pf22-energia-potenziale` | energia potenziale elettrica | media | 100 | 133 | energia potenziale elettrica; potenziale e differenza di potenziale |
+| `pf22-differenza-potenziale` | potenziale e differenza di potenziale | base | 90 | 504 | potenziale e differenza di potenziale |
+| `pf22-potenziale-puntiforme` | potenziale di cariche puntiformi | media | 110 | 25 | potenziale di cariche puntiformi |
+| `pf22-equipotenziali` | superfici equipotenziali | media | 100 | 93 | superfici equipotenziali; potenziale e differenza di potenziale |
+| `pf22-campo-gradiente` | campo come gradiente del potenziale | media | 110 | 66 | campo come gradiente del potenziale |
+| `pf22-elettronvolt` | elettronvolt | base | 90 | 100 | elettronvolt |
+| `pf22-potere-punte` | conduttori in equilibrio e potere delle punte | alta | 120 | 73 | conduttori in equilibrio e potere delle punte |
+| `pf22-capacita` | capacità | base | 90 | 66 | capacità |
+| `pf22-condensatore-piano` | condensatore piano | media | 120 | 45 | condensatore piano; capacità |
+| `pf22-serie-parallelo` | condensatori in serie e in parallelo | alta | 130 | 26 | condensatori in serie e in parallelo |
+| `pf22-energia-condensatore` | energia del condensatore | media | 120 | 62 | energia del condensatore |
+| `pf22-densita-energia` | densità di energia del campo elettrico | alta | 130 | 45 | densità di energia del campo elettrico |
+| `pf22-dielettrico` | dielettrici e costante dielettrica | media | 120 | 29 | dielettrici e costante dielettrica |
+| `pf22-polarizzazione` | polarizzazione e campo di spostamento | alta | 130 | 37 | polarizzazione e campo di spostamento |
+| `pf22-rigidita` | rigidità dielettrica e scarica nei gas | media | 120 | 82 | rigidità dielettrica e scarica nei gas |
+
+Difficoltà: 3 base, 9 media, 4 alta.
+
+## physics-23
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf23-corrente` | corrente elettrica | base | 80 | 85 | corrente elettrica e densità di corrente |
+| `pf23-densita-corrente` | densità di corrente | media | 100 | 66 | corrente elettrica e densità di corrente; corrente elettrica e densità di corrente |
+| `pf23-velocita-deriva` | velocità di deriva | alta | 130 | 61 | velocità di deriva |
+| `pf23-continuita` | equazione di continuità | media | 110 | 459 | equazione di continuità |
+| `pf23-ohm` | legge di Ohm | base | 90 | 70 | legge di Ohm e resistenza |
+| `pf23-resistivita` | resistività | media | 120 | 71 | resistività e sua dipendenza dalla temperatura |
+| `pf23-serie-parallelo` | resistori in serie e in parallelo | alta | 130 | 26 | resistori in serie e in parallelo |
+| `pf23-partitore` | partitore di tensione | media | 120 | 273 | partitore di tensione |
+| `pf23-kirchhoff` | leggi di Kirchhoff | alta | 130 | 688 | leggi di Kirchhoff |
+| `pf23-resistenza-interna` | forza elettromotrice e resistenza interna | alta | 130 | 64 | forza elettromotrice e resistenza interna |
+| `pf23-joule` | potenza ed effetto Joule | media | 110 | 76 | potenza ed effetto Joule |
+| `pf23-rc` | transitori RC | alta | 130 | 79 | transitori RC |
+| `pf23-rl` | transitori RL | alta | 130 | 65 | transitori RL |
+| `pf23-rlc` | circuito RLC, impedenza e risonanza | alta | 140 | 246 | circuito RLC, impedenza e risonanza |
+| `pf23-drude` | modello di Drude | alta | 140 | 79 | modello di Drude |
+| `pf23-sommerfeld` | gas di Fermi di Sommerfeld | alta | 150 | 65 | gas di Fermi di Sommerfeld |
+| `pf23-plasma` | frequenza di plasma e profondità di pelle | alta | 150 | 44 | frequenza di plasma e profondità di pelle |
+
+Difficoltà: 2 base, 5 media, 10 alta.
+
+## physics-24
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf24-lorentz` | forza di Lorentz | base | 90 | 504 | campo magnetico e forza di Lorentz |
+| `pf24-raggio-ciclotrone` | moto di cariche nel campo magnetico | alta | 120 | 55 | moto di cariche nel campo magnetico |
+| `pf24-forza-corrente` | forze magnetiche sulle correnti | media | 100 | 250 | forze magnetiche sulle correnti |
+| `pf24-ampere` | legge di Ampère | media | 110 | 45 | sorgenti del campo e legge di Ampère |
+| `pf24-materiali-magnetici` | materiali magnetici | media | 110 | 104 | materiali magnetici e magnetizzazione |
+| `pf24-faraday` | flusso magnetico e legge di Faraday | media | 110 | 66 | flusso magnetico e legge di Faraday |
+| `pf24-lenz` | legge di Lenz | media | 120 | 66 | legge di Lenz e correnti parassite; flusso magnetico e legge di Faraday |
+| `pf24-trasformatore` | autoinduzione e trasformatori | media | 120 | 610 | autoinduzione e trasformatori |
+| `pf24-alternata` | generatori e corrente alternata | media | 120 | 24 | generatori e corrente alternata |
+| `pf24-corrente-spostamento` | corrente di spostamento | alta | 130 | 84 | corrente di spostamento |
+| `pf24-maxwell` | equazioni di Maxwell | media | 120 | 77 | equazioni di Maxwell; corrente di spostamento |
+| `pf24-onde-em` | onde elettromagnetiche | media | 110 | 109 | onde elettromagnetiche |
+| `pf24-poynting` | energia e vettore di Poynting | alta | 130 | 64 | energia e vettore di Poynting |
+| `pf24-rifrazione` | riflessione e rifrazione | alta | 130 | 50 | riflessione, rifrazione e principio di Fermat |
+| `pf24-interferenza` | interferenza e diffrazione | alta | 130 | 59 | interferenza e diffrazione |
+| `pf24-malus` | polarizzazione | media | 120 | 25 | polarizzazione |
+
+Difficoltà: 1 base, 10 media, 5 alta.
+
+## physics-25
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf25-planck` | ipotesi di Planck | media | 110 | 78 | radiazione di corpo nero e ipotesi di Planck |
+| `pf25-fotoelettrico` | effetto fotoelettrico | media | 120 | 144 | effetto fotoelettrico |
+| `pf25-energia-fotone` | energia e quantità di moto del fotone | media | 110 | 54 | energia e quantità di moto del fotone |
+| `pf25-compton` | effetto Compton | alta | 130 | 80 | effetto Compton |
+| `pf25-spettri` | spettri atomici e livelli d’energia | media | 120 | 177 | spettri atomici e livelli d'energia |
+| `pf25-bohr` | modello di Bohr | alta | 130 | 45 | modello di Bohr |
+| `pf25-de-broglie` | onde di materia di de Broglie | media | 120 | 66 | onde di materia di de Broglie |
+| `pf25-indeterminazione` | principio di indeterminazione | alta | 130 | 101 | principio di indeterminazione |
+| `pf25-funzione-onda` | funzione d’onda e probabilità | media | 120 | 62 | funzione d'onda e probabilità |
+| `pf25-schrodinger` | equazione di Schrödinger e stati stazionari | alta | 130 | 82 | equazione di Schrödinger e stati stazionari |
+| `pf25-buca` | buca di potenziale e quantizzazione | alta | 130 | 122 | buca di potenziale e quantizzazione |
+| `pf25-tunnel` | effetto tunnel | alta | 140 | 66 | effetto tunnel |
+| `pf25-oscillatore` | oscillatore armonico quantistico | alta | 130 | 55 | oscillatore armonico quantistico |
+| `pf25-idrogeno` | atomo di idrogeno e numeri quantici | alta | 130 | 24 | atomo di idrogeno e numeri quantici |
+| `pf25-spin` | spin e principio di esclusione | media | 120 | 31 | spin e principio di esclusione |
+| `pf25-bande` | bande nei solidi | media | 120 | 66 | bande nei solidi e tecnologie quantistiche |
+
+Difficoltà: 0 base, 8 media, 8 alta.
+
+## physics-26
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf26-campi-propagano` | campi che si propagano | media | 110 | 28 | campi che si propagano; velocità della luce e costanti del vuoto |
+| `pf26-spettro` | spettro elettromagnetico | media | 110 | 109 | spettro elettromagnetico |
+| `pf26-finestre` | finestre dell’atmosfera | media | 110 | 54 | finestre dell'atmosfera |
+| `pf26-poynting` | intensità e vettore di Poynting | media | 110 | 105 | intensità e vettore di Poynting |
+| `pf26-inverso-quadrato` | legge dell’inverso del quadrato | media | 110 | 26 | legge dell'inverso del quadrato |
+| `pf26-costante-solare` | costante solare e flusso dei pianeti | alta | 130 | 75 | costante solare e flusso dei pianeti; legge dell'inverso del quadrato |
+| `pf26-quantita-moto-luce` | quantità di moto della luce | media | 120 | 23 | quantità di moto della luce |
+| `pf26-pressione-radiazione` | pressione di radiazione | alta | 130 | 141 | pressione di radiazione |
+| `pf26-pressione-specchio` | pressione su uno specchio | alta | 130 | 145 | pressione di radiazione; vele solari |
+| `pf26-luce-gravita` | rapporto fra pressione della luce e gravità | alta | 140 | 48 | rapporto fra pressione della luce e gravità |
+| `pf26-vela-solare` | vele solari | alta | 140 | 157 | vele solari |
+| `pf26-polarizzazione` | polarizzazione | media | 110 | 162 | polarizzazione |
+| `pf26-malus` | legge di Malus | media | 120 | 174 | legge di Malus |
+| `pf26-luminosita` | luminosità delle stelle | alta | 140 | 75 | luminosità delle stelle; legge dell'inverso del quadrato |
+
+Difficoltà: 0 base, 8 media, 6 alta.
+
+## physics-27
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf27-specchio-piano` | riflessione e specchi piani | base | 90 | 82 | riflessione e specchi piani |
+| `pf27-snell` | rifrazione e legge di Snell | media | 120 | 50 | rifrazione e legge di Snell |
+| `pf27-indice` | indice di rifrazione e dispersione | media | 110 | 346 | indice di rifrazione e dispersione |
+| `pf27-riflessione-totale` | riflessione totale | alta | 130 | 25 | riflessione totale; rifrazione e legge di Snell |
+| `pf27-specchio-sferico` | specchi sferici | media | 120 | 75 | specchi sferici |
+| `pf27-lenti-sottili` | lenti sottili e punti coniugati | alta | 140 | 40 | lenti sottili e punti coniugati |
+| `pf27-ingrandimento` | ingrandimento | media | 120 | 81 | ingrandimento; lenti sottili e punti coniugati |
+| `pf27-telescopio-rifrattore` | telescopio rifrattore | media | 120 | 85 | telescopio rifrattore |
+| `pf27-telescopio-riflettore` | telescopio riflettore | media | 120 | 69 | telescopio riflettore; specchi sferici |
+| `pf27-raccolta-luce` | raccolta della luce e magnitudine limite | alta | 130 | 114 | raccolta della luce e magnitudine limite |
+| `pf27-aberrazioni` | aberrazioni | media | 120 | 90 | aberrazioni |
+| `pf27-occhio` | occhio come strumento ottico | alta | 130 | 64 | occhio come strumento ottico |
+
+Difficoltà: 1 base, 7 media, 4 alta.
+
+## physics-28
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf28-sovrapposizione` | sovrapposizione e fase | base | 90 | 116 | sovrapposizione e fase |
+| `pf28-opposizione` | sovrapposizione in opposizione di fase | media | 100 | 80 | sovrapposizione e fase; differenza di cammino |
+| `pf28-differenza-cammino` | differenza di cammino | media | 110 | 209 | differenza di cammino |
+| `pf28-coerenza` | coerenza | media | 110 | 63 | coerenza |
+| `pf28-young` | esperimento di Young | alta | 130 | 98 | esperimento di Young |
+| `pf28-intensita-frange` | intensità delle frange | media | 120 | 83 | intensità delle frange |
+| `pf28-film-sottili` | interferenza nei film sottili | alta | 130 | 100 | interferenza nei film sottili |
+| `pf28-antiriflesso` | strati antiriflesso | alta | 130 | 27 | strati antiriflesso e specchi dielettrici |
+| `pf28-michelson` | interferometro di Michelson | alta | 130 | 50 | interferometro di Michelson |
+| `pf28-misure-lunghezza` | misure di lunghezza con la luce | alta | 130 | 26 | misure di lunghezza con la luce |
+| `pf28-onde-gravitazionali` | onde gravitazionali | alta | 140 | 85 | onde gravitazionali |
+| `pf28-interferometri-astronomici` | interferometri astronomici | alta | 140 | 62 | interferometri astronomici |
+| `pf28-colori-strutturali` | colori strutturali | media | 130 | 60 | colori strutturali; interferenza nei film sottili |
+
+Difficoltà: 1 base, 5 media, 7 alta.
+
+## physics-29
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf29-fenditura` | diffrazione da una fenditura | media | 120 | 169 | diffrazione da una fenditura |
+| `pf29-babinet` | principio di Babinet | media | 120 | 50 | principio di Babinet; diffrazione da una fenditura |
+| `pf29-airy` | disco di Airy | alta | 130 | 77 | disco di Airy |
+| `pf29-rayleigh` | criterio di Rayleigh | alta | 130 | 494 | criterio di Rayleigh; disco di Airy |
+| `pf29-risoluzione-occhio` | risoluzione dell’occhio e degli strumenti | media | 130 | 81 | risoluzione dell'occhio e degli strumenti |
+| `pf29-turbolenza` | turbolenza e ottica adattiva | alta | 130 | 28 | turbolenza e ottica adattiva |
+| `pf29-pixel` | campionamento e pixel | media | 120 | 22 | campionamento e pixel |
+| `pf29-coronografo` | coronografi e pianeti extrasolari | alta | 140 | 24 | coronografi e pianeti extrasolari |
+| `pf29-reticolo` | reticoli di diffrazione | alta | 130 | 103 | reticoli di diffrazione |
+| `pf29-potere-risolutivo` | potere risolutivo di un reticolo | media | 120 | 30 | potere risolutivo di un reticolo |
+| `pf29-velocita-radiali` | spettrografi e velocità radiali | alta | 140 | 77 | spettrografi e velocità radiali |
+| `pf29-bragg` | legge di Bragg e raggi X | alta | 130 | 42 | legge di Bragg e raggi X |
+
+Difficoltà: 0 base, 5 media, 7 alta.
+
+## physics-30
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf30-emissivita` | irraggiamento ed emissività | media | 110 | 61 | irraggiamento ed emissività |
+| `pf30-corpo-nero` | corpo nero | media | 120 | 72 | corpo nero; legge di Stefan-Boltzmann |
+| `pf30-planck` | legge di Planck e quanti | media | 120 | 52 | legge di Planck e quanti |
+| `pf30-wien` | legge di Wien | media | 120 | 56 | legge di Wien |
+| `pf30-stefan` | legge di Stefan-Boltzmann | alta | 130 | 79 | legge di Stefan-Boltzmann; corpo nero |
+| `pf30-fotoni-sorgente` | fotoni di una sorgente | alta | 130 | 105 | fotoni di una sorgente |
+| `pf30-luminosita-stella` | temperatura, raggio e luminosità delle stelle | alta | 140 | 71 | temperatura, raggio e luminosità delle stelle |
+| `pf30-indice-colore` | indice di colore e classi spettrali | media | 130 | 102 | indice di colore e classi spettrali |
+| `pf30-hr` | diagramma di Hertzsprung-Russell | alta | 140 | 56 | diagramma di Hertzsprung-Russell |
+| `pf30-temperatura-equilibrio` | temperatura di equilibrio dei pianeti | alta | 140 | 192 | temperatura di equilibrio dei pianeti |
+| `pf30-serra` | effetto serra | media | 130 | 72 | effetto serra |
+| `pf30-fondo-cosmico` | fondo cosmico di microonde | alta | 140 | 70 | fondo cosmico di microonde |
+
+Difficoltà: 0 base, 6 media, 6 alta.
+
+## physics-31
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf31-flusso` | flusso di un campo | base | 90 | 82 | flusso di un campo |
+| `pf31-gauss` | legge di Gauss | media | 110 | 89 | legge di Gauss |
+| `pf31-gabbia` | conduttori e gabbia di Faraday | media | 110 | 35 | conduttori e gabbia di Faraday |
+| `pf31-punte` | potere delle punte | alta | 130 | 329 | potere delle punte |
+| `pf31-filo-piano-sfera` | campo di filo, piano e sfera | alta | 130 | 27 | campo di filo, piano e sfera; legge di Gauss |
+| `pf31-gauss-gravita` | legge di Gauss per la gravità | alta | 130 | 25 | legge di Gauss per la gravità |
+| `pf31-gravita-interna` | gravità all’interno dei pianeti | alta | 130 | 27 | gravità all'interno dei pianeti |
+| `pf31-struttura-pianeti` | massa e struttura dei pianeti | alta | 140 | 108 | massa e struttura dei pianeti |
+| `pf31-capacita` | capacità e condensatori | media | 110 | 66 | capacità e condensatori |
+| `pf31-energia-campo` | energia nel campo elettrico | media | 120 | 62 | energia nel campo elettrico |
+| `pf31-dielettrici` | dielettrici | media | 120 | 91 | dielettrici |
+| `pf31-circuito-globale` | circuito elettrico globale | alta | 140 | 42 | circuito elettrico globale |
+
+Difficoltà: 1 base, 5 media, 6 alta.
+
+## physics-32
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf32-lorentz` | forza di Lorentz | base | 90 | 504 | forza di Lorentz |
+| `pf32-selettore` | selettore di velocità | media | 120 | 66 | selettore di velocità |
+| `pf32-hall` | effetto Hall | alta | 130 | 119 | effetto Hall |
+| `pf32-ciclotrone` | frequenza di ciclotrone | alta | 130 | 55 | frequenza di ciclotrone |
+| `pf32-larmor` | raggio di Larmor | alta | 130 | 69 | raggio di Larmor |
+| `pf32-elicoidale` | moto elicoidale | alta | 130 | 50 | moto elicoidale |
+| `pf32-rigidita` | rigidità magnetica | alta | 130 | 79 | rigidità magnetica |
+| `pf32-spettrometro` | spettrometri di massa | alta | 140 | 119 | spettrometri di massa |
+| `pf32-acceleratori` | acceleratori circolari | alta | 140 | 62 | acceleratori circolari; rigidità magnetica |
+| `pf32-magnetosfera` | vento stellare e magnetosfera | alta | 140 | 55 | vento stellare e magnetosfera |
+| `pf32-specchi-magnetici` | specchi magnetici e fasce di radiazione | alta | 140 | 63 | specchi magnetici e fasce di radiazione |
+| `pf32-aurore` | aurore e raggi cosmici | alta | 140 | 81 | aurore e raggi cosmici |
+
+Difficoltà: 1 base, 1 media, 10 alta.
+
+## physics-33
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf33-biot-savart` | legge di Biot-Savart | media | 110 | 27 | legge di Biot-Savart |
+| `pf33-filo-spira` | campo di un filo e di una spira | media | 120 | 664 | campo di un filo e di una spira |
+| `pf33-forze-correnti` | forze fra correnti | alta | 130 | 524 | forze fra correnti |
+| `pf33-ampere` | legge di Ampère | media | 120 | 102 | legge di Ampère |
+| `pf33-solenoide` | solenoidi e toroidi | media | 120 | 575 | solenoidi e toroidi |
+| `pf33-momento-magnetico` | momento magnetico e momento torcente | media | 120 | 504 | momento magnetico e momento torcente |
+| `pf33-campo-dipolo` | campo di dipolo | alta | 130 | 20 | campo di dipolo |
+| `pf33-orientamento-satelliti` | orientamento magnetico dei satelliti | alta | 130 | 82 | orientamento magnetico dei satelliti; momento magnetico e momento torcente |
+| `pf33-variazione-secolare` | campo del pianeta e variazione secolare | media | 130 | 242 | campo del pianeta e variazione secolare |
+| `pf33-paleomagnetismo` | inversioni e paleomagnetismo | media | 130 | 61 | inversioni e paleomagnetismo |
+| `pf33-dinamo` | dinamo planetaria | alta | 140 | 104 | dinamo planetaria |
+| `pf33-magnetosfere-pianeti` | campi e magnetosfere dei pianeti | alta | 140 | 41 | campi e magnetosfere dei pianeti; campo di dipolo |
+
+Difficoltà: 0 base, 7 media, 5 alta.
+
+## physics-34
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf34-faraday` | legge di Faraday | base | 100 | 74 | legge di Faraday |
+| `pf34-lenz` | legge di Lenz | media | 110 | 66 | legge di Lenz; legge di Faraday |
+| `pf34-campi-indotti` | campi elettrici indotti | alta | 130 | 61 | campi elettrici indotti |
+| `pf34-fem-moto` | forza elettromotrice di moto | media | 120 | 339 | forza elettromotrice di moto |
+| `pf34-induttanza` | induttanza e circuiti RL | media | 120 | 61 | induttanza e circuiti RL |
+| `pf34-energia-magnetica` | energia del campo magnetico | media | 120 | 52 | energia del campo magnetico |
+| `pf34-mutua` | mutua induttanza e trasformatori | media | 120 | 610 | mutua induttanza e trasformatori |
+| `pf34-lc` | oscillazioni LC | alta | 130 | 26 | oscillazioni LC |
+| `pf34-qualita` | risonanza e fattore di qualità | alta | 130 | 105 | risonanza e fattore di qualità |
+| `pf34-impedenza` | corrente alternata e impedenza | alta | 130 | 26 | corrente alternata e impedenza |
+| `pf34-radio` | ricevitori radio | media | 130 | 112 | ricevitori radio |
+| `pf34-sondaggi` | sondaggi a induzione | alta | 140 | 72 | sondaggi a induzione |
+
+Difficoltà: 1 base, 6 media, 5 alta.
+
+## physics-35
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf35-gauss-magnetismo` | legge di Gauss per il magnetismo | media | 110 | 77 | legge di Gauss per il magnetismo |
+| `pf35-monopoli` | monopoli magnetici | media | 120 | 90 | monopoli magnetici |
+| `pf35-corrente-spostamento` | corrente di spostamento | alta | 130 | 102 | corrente di spostamento |
+| `pf35-maxwell` | equazioni di Maxwell | media | 120 | 38 | equazioni di Maxwell |
+| `pf35-velocita-luce` | velocità della luce dalle costanti | alta | 130 | 33 | velocità della luce dalle costanti |
+| `pf35-momento-elettrone` | momento magnetico dell’elettrone | alta | 130 | 288 | momento magnetico dell'elettrone |
+| `pf35-diamagnetismo` | diamagnetismo | media | 120 | 103 | diamagnetismo |
+| `pf35-curie` | paramagnetismo e legge di Curie | alta | 130 | 70 | paramagnetismo e legge di Curie |
+| `pf35-ferromagnetismo` | ferromagnetismo e domini | media | 120 | 84 | ferromagnetismo e domini |
+| `pf35-isteresi` | isteresi e temperatura di Curie | alta | 130 | 76 | isteresi e temperatura di Curie |
+| `pf35-paleomagnetismo` | paleomagnetismo | media | 130 | 54 | paleomagnetismo |
+| `pf35-magnetismo-fossile` | magnetismo fossile dei pianeti | alta | 140 | 100 | magnetismo fossile dei pianeti |
+
+Difficoltà: 0 base, 6 media, 6 alta.
+
+## physics-36
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf36-postulati` | postulati della relatività | base | 100 | 100 | postulati della relatività |
+| `pf36-simultaneita` | relatività della simultaneità | media | 120 | 30 | relatività della simultaneità |
+| `pf36-dilatazione-tempi` | dilatazione dei tempi | alta | 130 | 76 | dilatazione dei tempi |
+| `pf36-contrazione` | contrazione delle lunghezze | alta | 130 | 98 | contrazione delle lunghezze |
+| `pf36-lorentz` | trasformazioni di Lorentz | alta | 140 | 74 | trasformazioni di Lorentz |
+| `pf36-intervallo` | intervallo e diagramma di Minkowski | alta | 140 | 51 | intervallo e diagramma di Minkowski |
+| `pf36-composizione` | composizione delle velocità | alta | 140 | 100 | composizione delle velocità |
+| `pf36-doppler` | effetto Doppler relativistico | alta | 140 | 28 | effetto Doppler relativistico |
+| `pf36-quantita-moto` | quantità di moto ed energia relativistiche | alta | 140 | 76 | quantità di moto ed energia relativistiche |
+| `pf36-massa-energia` | equivalenza fra massa ed energia | alta | 140 | 187 | equivalenza fra massa ed energia |
+| `pf36-gemelli` | paradosso dei gemelli | alta | 140 | 20 | paradosso dei gemelli |
+| `pf36-satellitare` | relatività e navigazione satellitare | alta | 140 | 64 | relatività e navigazione satellitare |
+
+Difficoltà: 1 base, 1 media, 10 alta.
+
+## physics-37
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf37-de-broglie` | onde di materia e diffrazione degli elettroni | media | 120 | 91 | onde di materia e diffrazione degli elettroni |
+| `pf37-larghezza-righe` | indeterminazione e larghezza delle righe | alta | 130 | 89 | principio di indeterminazione e larghezza delle righe |
+| `pf37-buca` | particella in una buca e punti quantici | alta | 130 | 97 | particella in una buca e punti quantici |
+| `pf37-idrogeno` | livelli dell’atomo di idrogeno | alta | 130 | 80 | livelli dell'atomo di idrogeno |
+| `pf37-rydberg` | serie spettrali e formula di Rydberg | alta | 140 | 80 | serie spettrali e formula di Rydberg |
+| `pf37-esclusione` | principio di esclusione e tavola periodica | media | 120 | 44 | principio di esclusione e tavola periodica |
+| `pf37-zeeman` | effetto Zeeman | alta | 130 | 64 | effetto Zeeman |
+| `pf37-moseley` | raggi X e legge di Moseley | alta | 140 | 121 | raggi X e legge di Moseley |
+| `pf37-laser` | emissione stimolata e laser | alta | 130 | 65 | emissione stimolata e laser |
+| `pf37-maser` | maser e laser naturali | alta | 140 | 166 | maser e laser naturali |
+| `pf37-righe-stelle` | righe delle stelle e temperatura | alta | 140 | 76 | righe delle stelle e temperatura |
+| `pf37-righe-proibite` | righe proibite e aurore | alta | 140 | 54 | righe proibite e aurore |
+
+Difficoltà: 0 base, 2 media, 10 alta.
+
+## physics-38
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf38-rutherford` | scoperta del nucleo e diffusione di Rutherford | media | 120 | 100 | scoperta del nucleo e diffusione di Rutherford |
+| `pf38-raggio-nucleo` | raggio e densità dei nuclei | alta | 130 | 75 | raggio e densità dei nuclei |
+| `pf38-isotopi` | isotopi e valle di stabilità | base | 110 | 134 | isotopi e valle di stabilità |
+| `pf38-energia-legame` | energia di legame e curva per nucleone | media | 120 | 84 | energia di legame e curva per nucleone |
+| `pf38-decadimento` | legge del decadimento e tempo di dimezzamento | media | 120 | 56 | legge del decadimento e tempo di dimezzamento |
+| `pf38-attivita` | attività e catene di decadimento | media | 120 | 54 | attività e catene di decadimento |
+| `pf38-alfa` | decadimento alfa ed effetto tunnel | media | 120 | 63 | decadimento alfa ed effetto tunnel |
+| `pf38-beta` | decadimento beta e neutrini | media | 120 | 70 | decadimento beta e neutrini |
+| `pf38-datazione` | datazione radiometrica | alta | 130 | 139 | datazione radiometrica |
+| `pf38-carbonio` | carbonio-14 e isotopi cosmogenici | alta | 130 | 53 | carbonio-14 e isotopi cosmogenici |
+| `pf38-dose` | dose di radiazione e protezione | media | 130 | 141 | dose di radiazione e protezione |
+| `pf38-goccia` | modello a goccia e numeri magici | alta | 140 | 43 | modello a goccia e numeri magici |
+
+Difficoltà: 1 base, 7 media, 4 alta.
+
+## physics-39
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf39-fissione` | fissione e reazione a catena | media | 120 | 63 | fissione e reazione a catena |
+| `pf39-reattore` | reattore nucleare e neutroni ritardati | alta | 130 | 108 | reattore nucleare e neutroni ritardati |
+| `pf39-oklo` | reattore naturale di Oklo | alta | 140 | 100 | reattore naturale di Oklo |
+| `pf39-barriera` | barriera coulombiana ed effetto tunnel | alta | 140 | 880 | barriera coulombiana ed effetto tunnel |
+| `pf39-gamow` | picco di Gamow | alta | 140 | 42 | picco di Gamow |
+| `pf39-protone-protone` | catena protone-protone | media | 130 | 20 | catena protone-protone |
+| `pf39-cno` | ciclo CNO | alta | 140 | 30 | ciclo CNO |
+| `pf39-struttura-stelle` | struttura interna delle stelle | alta | 140 | 54 | struttura interna delle stelle |
+| `pf39-neutrini` | neutrini solari e oscillazioni | alta | 140 | 28 | neutrini solari e oscillazioni |
+| `pf39-massa-luminosita` | massa, luminosità e durata delle stelle | alta | 140 | 38 | massa, luminosità e durata delle stelle |
+| `pf39-elio` | fusione dell’elio e nucleosintesi | media | 130 | 22 | fusione dell'elio e nucleosintesi |
+| `pf39-lawson` | fusione controllata e criterio di Lawson | alta | 140 | 82 | fusione controllata e criterio di Lawson |
+
+Difficoltà: 0 base, 3 media, 9 alta.
+
+## physics-40
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf40-antiparticelle` | particelle e antiparticelle | base | 110 | 75 | particelle e antiparticelle |
+| `pf40-annichilazione` | annichilazione e produzione di coppie | media | 120 | 64 | annichilazione e produzione di coppie |
+| `pf40-conservazione` | leptoni, adroni e leggi di conservazione | media | 120 | 108 | leptoni, adroni e leggi di conservazione |
+| `pf40-stranezza` | stranezza e multipletti | media | 120 | 95 | stranezza e multipletti |
+| `pf40-quark` | quark e confinamento | media | 120 | 48 | quark e confinamento |
+| `pf40-mediatori` | mediatori e modello standard | media | 120 | 78 | mediatori e modello standard |
+| `pf40-hubble` | espansione e legge di Hubble-Lemaître | alta | 130 | 110 | espansione e legge di Hubble-Lemaître |
+| `pf40-redshift` | spostamento verso il rosso cosmologico | alta | 130 | 30 | spostamento verso il rosso cosmologico |
+| `pf40-fondo-cosmico` | radiazione cosmica di fondo | alta | 140 | 62 | radiazione cosmica di fondo; spostamento verso il rosso cosmologico |
+| `pf40-nucleosintesi` | nucleosintesi primordiale | alta | 140 | 92 | nucleosintesi primordiale |
+| `pf40-materia-oscura` | materia oscura ed energia oscura | media | 130 | 75 | materia oscura ed energia oscura |
+| `pf40-tensione-hubble` | tensione sulla costante di Hubble | alta | 140 | 120 | tensione sulla costante di Hubble |
+
+Difficoltà: 1 base, 6 media, 5 alta.
