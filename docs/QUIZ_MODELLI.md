@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 868 su 49 unità delle 125 con moduli, per una riserva di 9.158.841 quesiti concreti. I concetti coperti sono 880 dei 880 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 884 su 50 unità delle 125 con moduli, per una riserva di 9.160.094 quesiti concreti. I concetti coperti sono 896 dei 896 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -57,6 +57,7 @@ Finora i modelli sono 868 su 49 unità delle 125 con moduli, per una riserva di 
 | physics-22 | 16 | 1465 | 16 | 16 | nessuno |
 | physics-23 | 17 | 2517 | 16 | 16 | nessuno |
 | physics-24 | 16 | 2192 | 16 | 16 | nessuno |
+| physics-25 | 16 | 1253 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1268,3 +1269,26 @@ Difficoltà: 2 base, 5 media, 10 alta.
 | `pf24-malus` | polarizzazione | media | 120 | 25 | polarizzazione |
 
 Difficoltà: 1 base, 10 media, 5 alta.
+
+## physics-25
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf25-planck` | ipotesi di Planck | media | 110 | 78 | radiazione di corpo nero e ipotesi di Planck |
+| `pf25-fotoelettrico` | effetto fotoelettrico | media | 120 | 144 | effetto fotoelettrico |
+| `pf25-energia-fotone` | energia e quantità di moto del fotone | media | 110 | 54 | energia e quantità di moto del fotone |
+| `pf25-compton` | effetto Compton | alta | 130 | 80 | effetto Compton |
+| `pf25-spettri` | spettri atomici e livelli d’energia | media | 120 | 177 | spettri atomici e livelli d'energia |
+| `pf25-bohr` | modello di Bohr | alta | 130 | 45 | modello di Bohr |
+| `pf25-de-broglie` | onde di materia di de Broglie | media | 120 | 66 | onde di materia di de Broglie |
+| `pf25-indeterminazione` | principio di indeterminazione | alta | 130 | 101 | principio di indeterminazione |
+| `pf25-funzione-onda` | funzione d’onda e probabilità | media | 120 | 62 | funzione d'onda e probabilità |
+| `pf25-schrodinger` | equazione di Schrödinger e stati stazionari | alta | 130 | 82 | equazione di Schrödinger e stati stazionari |
+| `pf25-buca` | buca di potenziale e quantizzazione | alta | 130 | 122 | buca di potenziale e quantizzazione |
+| `pf25-tunnel` | effetto tunnel | alta | 140 | 66 | effetto tunnel |
+| `pf25-oscillatore` | oscillatore armonico quantistico | alta | 130 | 55 | oscillatore armonico quantistico |
+| `pf25-idrogeno` | atomo di idrogeno e numeri quantici | alta | 130 | 24 | atomo di idrogeno e numeri quantici |
+| `pf25-spin` | spin e principio di esclusione | media | 120 | 31 | spin e principio di esclusione |
+| `pf25-bande` | bande nei solidi | media | 120 | 66 | bande nei solidi e tecnologie quantistiche |
+
+Difficoltà: 0 base, 8 media, 8 alta.

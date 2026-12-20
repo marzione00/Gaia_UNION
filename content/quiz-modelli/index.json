@@ -539,6 +539,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 2192
+  },
+  {
+   "unit": "physics-25",
+   "planet": 49,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Fisica quantistica · modelli parametrici",
+   "path": "content/quiz-modelli/physics-25.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 1253
   }
  ]
 }

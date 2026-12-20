@@ -1,0 +1,1184 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-25",
+ "planet": 49,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Fisica quantistica · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf25-planck",
+   "topic": "ipotesi di Planck",
+   "concepts": [
+    "radiazione di corpo nero e ipotesi di Planck"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "freq",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(freq)",
+    "abs(n)",
+    "abs(freq-n)",
+    "abs(freq*n-freq-n)",
+    "abs(n-1)",
+    "abs(freq*n-2*freq)"
+   ],
+   "answer": "freq*n",
+   "check": "risposta-freq*n",
+   "prompt": "Un oscillatore scambia energia in quanti pari alla frequenza \\({{freq}}\\), in unità dove la costante di Planck vale uno. Quanta energia porta uno scambio di \\({{n}}\\) quanti?",
+   "explanation": "L’ipotesi di Planck dà energie multiple del quanto: \\({{n}}\\cdot{{freq}}={{risposta}}\\) nelle stesse unità.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "freq+n",
+     "why": "Il numero dei quanti moltiplica l’energia del singolo quanto."
+    },
+    {
+     "value": "freq",
+     "why": "Quella è l’energia di un solo quanto."
+    },
+    {
+     "value": "n",
+     "why": "Quello è il numero dei quanti."
+    },
+    {
+     "value": "freq*n*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf25-fotoelettrico",
+   "topic": "effetto fotoelettrico",
+   "concepts": [
+    "effetto fotoelettrico"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "fotone",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      22,
+      24,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "lavoro",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fotone)",
+    "abs(lavoro)",
+    "max(0,fotone-lavoro)",
+    "abs(fotone-2*lavoro)",
+    "abs(fotone-lavoro-lavoro)"
+   ],
+   "answer": "fotone-lavoro",
+   "check": "risposta-fotone+lavoro",
+   "prompt": "Un fotone da \\({{fotone}}\\) elettronvolt colpisce un metallo con lavoro di estrazione \\({{lavoro}}\\) elettronvolt. Quanta energia cinetica massima porta l’elettrone emesso?",
+   "explanation": "L’equazione di Einstein dà \\(K=h f-W={{fotone}}-{{lavoro}}={{risposta}}\\) elettronvolt: sotto la soglia nessun elettrone esce, per quanto intensa sia la luce.",
+   "format": "\\({{valore}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "fotone+lavoro",
+     "why": "Il lavoro di estrazione va sottratto all’energia del fotone."
+    },
+    {
+     "value": "fotone",
+     "why": "Una parte dell’energia serve a strappare l’elettrone."
+    },
+    {
+     "value": "lavoro",
+     "why": "Quello è il lavoro di estrazione, in elettronvolt."
+    },
+    {
+     "value": "fotone*lavoro",
+     "why": "Le due energie si sottraggono."
+    }
+   ]
+  },
+  {
+   "id": "pf25-energia-fotone",
+   "topic": "energia e quantità di moto del fotone",
+   "concepts": [
+    "energia e quantità di moto del fotone"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      31,
+      40,
+      62,
+      124,
+      155,
+      248,
+      310,
+      496,
+      620
+     ]
+    },
+    {
+     "name": "hc",
+     "values": [
+      1240,
+      2480,
+      3720,
+      4960
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(hc)",
+    "max(0,1-abs(hc-round(hc/lam)*lam))",
+    "abs(hc/lam-hc)",
+    "abs(hc/lam-lam)",
+    "abs(hc/lam-hc*lam)",
+    "abs(hc/lam-1)"
+   ],
+   "answer": "hc/lam",
+   "check": "risposta*lam-hc",
+   "prompt": "Un fotone ha lunghezza d’onda \\({{lam}}\\) nanometri, con il prodotto fra costante di Planck e velocità della luce pari a \\({{hc}}\\) elettronvolt per nanometro. Quanta energia porta?",
+   "explanation": "L’energia vale \\(E=hc/\\lambda={{hc}}/{{lam}}={{risposta}}\\) elettronvolt, e la quantità di moto vale quell’energia divisa per la velocità della luce.",
+   "format": "\\({{valore}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "hc*lam",
+     "why": "Il prodotto va diviso per la lunghezza d’onda."
+    },
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "hc",
+     "why": "Quello è il prodotto fra costante di Planck e velocità della luce."
+    },
+    {
+     "value": "hc/lam*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf25-compton",
+   "topic": "effetto Compton",
+   "concepts": [
+    "effetto Compton"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "lam0",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      100
+     ]
+    },
+    {
+     "name": "spost",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam0)",
+    "abs(spost)",
+    "abs(lam0-spost)",
+    "abs(lam0+spost-lam0)",
+    "abs(lam0-2*spost)"
+   ],
+   "answer": "lam0+spost",
+   "check": "risposta-lam0-spost",
+   "prompt": "Un fotone di lunghezza d’onda \\({{lam0}}\\) picometri diffonde su un elettrone e la sua lunghezza d’onda cresce di \\({{spost}}\\) picometri. Quanto vale la lunghezza d’onda dopo l’urto?",
+   "explanation": "Nell’effetto Compton il fotone cede energia e la sua lunghezza d’onda cresce: \\({{lam0}}+{{spost}}={{risposta}}\\) picometri.",
+   "format": "\\({{valore}}\\ \\mathrm{pm}\\)",
+   "distractors": [
+    {
+     "value": "lam0-spost",
+     "why": "Il fotone cede energia, quindi la lunghezza d’onda cresce."
+    },
+    {
+     "value": "lam0",
+     "why": "L’urto cambia la lunghezza d’onda del fotone."
+    },
+    {
+     "value": "spost",
+     "why": "Quello è lo spostamento, in picometri."
+    },
+    {
+     "value": "lam0*spost",
+     "why": "Lo spostamento si somma alla lunghezza d’onda."
+    }
+   ]
+  },
+  {
+   "id": "pf25-spettri",
+   "topic": "spettri atomici e livelli d’energia",
+   "concepts": [
+    "spettri atomici e livelli d'energia"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "e2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      22,
+      24,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "e1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e2)",
+    "abs(e1)",
+    "max(0,e2-e1)",
+    "abs(e2-2*e1)",
+    "abs(e2-e1-e1)"
+   ],
+   "answer": "e2-e1",
+   "check": "risposta-e2+e1",
+   "prompt": "Un atomo passa da un livello a \\({{e2}}\\) elettronvolt a uno a \\({{e1}}\\). Quanta energia porta il fotone emesso?",
+   "explanation": "Il fotone porta la differenza fra i livelli: \\({{e2}}-{{e1}}={{risposta}}\\) elettronvolt, e lo spettro risulta a righe invece che continuo.",
+   "format": "\\({{valore}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "e2+e1",
+     "why": "Il fotone porta la differenza fra i due livelli."
+    },
+    {
+     "value": "e2",
+     "why": "Anche il livello di arrivo entra nel conto."
+    },
+    {
+     "value": "e1",
+     "why": "Anche il livello di partenza entra nel conto."
+    },
+    {
+     "value": "e2*e1",
+     "why": "I livelli si sottraggono."
+    }
+   ]
+  },
+  {
+   "id": "pf25-bohr",
+   "topic": "modello di Bohr",
+   "concepts": [
+    "modello di Bohr"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "e0",
+     "values": [
+      144,
+      360,
+      576,
+      720,
+      900,
+      1440,
+      1800,
+      2880,
+      3600,
+      5040,
+      7200
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e0)",
+    "abs(n)",
+    "abs(n-1)",
+    "max(0,1-abs(e0-round(e0/(n*n))*n*n))",
+    "abs(e0/(n*n)-e0/n)",
+    "abs(e0/(n*n)-e0)",
+    "abs(e0/(n*n)-n)"
+   ],
+   "answer": "0-e0/(n*n)",
+   "check": "risposta*n*n+e0",
+   "prompt": "Nel modello di Bohr il livello fondamentale sta a \\(-{{e0}}\\) decimi di elettronvolt. A quanto sta il livello di numero quantico \\({{n}}\\)?",
+   "explanation": "I livelli vanno come l’inverso del quadrato del numero quantico: \\(-{{e0}}/{{n}}^2={{risposta}}\\) decimi di elettronvolt.",
+   "format": "\\({{valore}}\\) decimi di eV",
+   "distractors": [
+    {
+     "value": "0-e0/n",
+     "why": "Il numero quantico entra al quadrato."
+    },
+    {
+     "value": "0-e0",
+     "why": "Quello è il livello fondamentale."
+    },
+    {
+     "value": "e0/(n*n)",
+     "why": "I livelli legati restano negativi."
+    },
+    {
+     "value": "0-e0*n*n",
+     "why": "I livelli salgono verso zero al crescere del numero quantico."
+    }
+   ]
+  },
+  {
+   "id": "pf25-de-broglie",
+   "topic": "onde di materia di de Broglie",
+   "concepts": [
+    "onde di materia di de Broglie"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "h",
+     "values": [
+      600,
+      1200,
+      2400,
+      3600,
+      4800,
+      7200
+     ]
+    },
+    {
+     "name": "p",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(h)",
+    "abs(p)",
+    "max(0,1-abs(h-round(h/p)*p))",
+    "abs(h/p-h)",
+    "abs(h/p-p)",
+    "abs(h/p-h*p)",
+    "abs(h/p-1)"
+   ],
+   "answer": "h/p",
+   "check": "risposta*p-h",
+   "prompt": "Una particella ha quantità di moto \\({{p}}\\) unità, con la costante di Planck pari a \\({{h}}\\) nelle stesse unità. Quanto vale la sua lunghezza d’onda di de Broglie?",
+   "explanation": "La relazione di de Broglie dà \\(\\lambda=h/p={{h}}/{{p}}={{risposta}}\\): più la particella è veloce, più l’onda è corta.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "h*p",
+     "why": "Costante di Planck e quantità di moto si dividono."
+    },
+    {
+     "value": "p",
+     "why": "Quella è la quantità di moto."
+    },
+    {
+     "value": "h",
+     "why": "Quella è la costante di Planck."
+    },
+    {
+     "value": "h/p*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf25-indeterminazione",
+   "topic": "principio di indeterminazione",
+   "concepts": [
+    "principio di indeterminazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "hbar",
+     "values": [
+      100,
+      200,
+      400,
+      500,
+      800,
+      1000,
+      2000,
+      2500,
+      4000,
+      5000,
+      10000
+     ]
+    },
+    {
+     "name": "dx",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100,
+      125,
+      200,
+      250
+     ]
+    }
+   ],
+   "guards": [
+    "abs(hbar)",
+    "abs(dx)",
+    "max(0,1-abs(hbar-round(hbar/(2*dx))*2*dx))",
+    "abs(hbar/(2*dx)-hbar/dx)",
+    "abs(hbar/(2*dx)-hbar)",
+    "abs(hbar/(2*dx)-dx)"
+   ],
+   "answer": "hbar/(2*dx)",
+   "check": "risposta*2*dx-hbar",
+   "prompt": "Una particella è localizzata entro \\({{dx}}\\) unità di lunghezza, con la costante di Planck ridotta pari a \\({{hbar}}\\). Quanto vale almeno l’indeterminazione sulla quantità di moto?",
+   "explanation": "Il principio di indeterminazione dà \\(\\Delta p\\ge\\hbar/(2\\Delta x)={{hbar}}/(2\\cdot{{dx}})={{risposta}}\\): stringere la posizione allarga la quantità di moto.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "hbar/dx",
+     "why": "Nella disuguaglianza compare un fattore due al denominatore."
+    },
+    {
+     "value": "hbar*dx",
+     "why": "La lunghezza sta al denominatore."
+    },
+    {
+     "value": "dx",
+     "why": "Quella è l’indeterminazione sulla posizione."
+    },
+    {
+     "value": "hbar",
+     "why": "Quella è la costante di Planck ridotta."
+    }
+   ]
+  },
+  {
+   "id": "pf25-funzione-onda",
+   "topic": "funzione d’onda e probabilità",
+   "concepts": [
+    "funzione d'onda e probabilità"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "amp",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "vol",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(amp)",
+    "abs(vol)",
+    "abs(amp-vol)",
+    "abs(amp*amp*vol-amp*vol)",
+    "abs(amp*amp*vol-amp*amp)",
+    "abs(vol-1)"
+   ],
+   "answer": "amp*amp*vol",
+   "check": "risposta-amp*amp*vol",
+   "prompt": "In una regione la funzione d’onda ha modulo \\({{amp}}\\) nelle unità scelte, su un volume di \\({{vol}}\\) unità. Quanto vale la probabilità relativa di trovarvi la particella?",
+   "explanation": "La probabilità segue il modulo quadro: \\({{amp}}^2\\cdot{{vol}}={{risposta}}\\) nelle unità scelte.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "amp*vol",
+     "why": "Il modulo della funzione d’onda entra al quadrato."
+    },
+    {
+     "value": "amp*amp",
+     "why": "Anche il volume della regione entra nel conto."
+    },
+    {
+     "value": "amp",
+     "why": "Quello è il modulo della funzione d’onda."
+    },
+    {
+     "value": "vol",
+     "why": "Quello è il volume della regione."
+    }
+   ]
+  },
+  {
+   "id": "pf25-schrodinger",
+   "topic": "equazione di Schrödinger e stati stazionari",
+   "concepts": [
+    "equazione di Schrödinger e stati stazionari"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "cin",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "pot",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cin)",
+    "abs(pot)",
+    "abs(cin-pot)",
+    "abs(cin+pot-cin)",
+    "abs(cin+pot-pot)",
+    "abs(cin-2*pot)"
+   ],
+   "answer": "cin+pot",
+   "check": "risposta-cin-pot",
+   "prompt": "In uno stato stazionario il valor medio dell’energia cinetica vale \\({{cin}}\\) elettronvolt e quello dell’energia potenziale \\({{pot}}\\). Quanto vale l’autovalore dell’energia?",
+   "explanation": "L’equazione di Schrödinger stazionaria dà un’energia totale definita: \\({{cin}}+{{pot}}={{risposta}}\\) elettronvolt, costante nel tempo.",
+   "format": "\\({{valore}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "cin-pot",
+     "why": "Le due parti si sommano nell’energia totale."
+    },
+    {
+     "value": "cin",
+     "why": "Anche l’energia potenziale entra nel totale."
+    },
+    {
+     "value": "pot",
+     "why": "Anche l’energia cinetica entra nel totale."
+    },
+    {
+     "value": "cin*pot",
+     "why": "Le due parti si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pf25-buca",
+   "topic": "buca di potenziale e quantizzazione",
+   "concepts": [
+    "buca di potenziale e quantizzazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "e1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e1)",
+    "abs(n)",
+    "abs(n-1)",
+    "abs(e1*n*n-e1*n)",
+    "abs(e1*n*n-e1)",
+    "abs(e1-1)"
+   ],
+   "answer": "e1*n*n",
+   "check": "risposta-e1*n*n",
+   "prompt": "In una buca infinita il livello fondamentale vale \\({{e1}}\\) elettronvolt. Quanto vale il livello di numero quantico \\({{n}}\\)?",
+   "explanation": "I livelli della buca infinita vanno con il quadrato: \\({{e1}}\\cdot{{n}}^2={{risposta}}\\) elettronvolt.",
+   "format": "\\({{valore}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "e1*n",
+     "why": "Il numero quantico entra al quadrato."
+    },
+    {
+     "value": "e1",
+     "why": "Quello è il livello fondamentale."
+    },
+    {
+     "value": "e1+n*n",
+     "why": "Il livello fondamentale moltiplica il quadrato del numero quantico."
+    },
+    {
+     "value": "n*n",
+     "why": "Anche il livello fondamentale entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf25-tunnel",
+   "topic": "effetto tunnel",
+   "concepts": [
+    "effetto tunnel"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "t0",
+     "values": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      65536,
+      960,
+      1920,
+      3840,
+      7680,
+      15360,
+      30720,
+      61440,
+      2400,
+      4800,
+      9600,
+      19200,
+      38400,
+      76800
+     ]
+    },
+    {
+     "name": "raddoppi",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(t0)",
+    "abs(raddoppi)",
+    "max(0,1-abs(t0-round(t0/pow(2,raddoppi))*pow(2,raddoppi)))",
+    "abs(t0/pow(2,raddoppi)-t0)",
+    "abs(t0/pow(2,raddoppi)-t0/raddoppi)",
+    "abs(t0/pow(2,raddoppi)-raddoppi)"
+   ],
+   "answer": "t0/pow(2,raddoppi)",
+   "check": "risposta*pow(2,raddoppi)-t0",
+   "prompt": "Una barriera lascia passare una frazione di \\({{t0}}\\) milionesimi delle particelle, e ogni passo di allargamento dimezza quella frazione. Quanto resta dopo \\({{raddoppi}}\\) passi?",
+   "explanation": "La probabilità di tunnel cala in modo esponenziale con la larghezza: \\({{t0}}/2^{{raddoppi}}={{risposta}}\\) milionesimi.",
+   "format": "\\({{valore}}\\) milionesimi",
+   "distractors": [
+    {
+     "value": "t0/raddoppi",
+     "why": "Il calo è esponenziale, quindi ogni passo dimezza il valore precedente."
+    },
+    {
+     "value": "t0",
+     "why": "Allargare la barriera riduce il passaggio."
+    },
+    {
+     "value": "t0*pow(2,raddoppi)",
+     "why": "Allargare la barriera riduce il passaggio."
+    },
+    {
+     "value": "raddoppi",
+     "why": "Quello è il numero dei passi."
+    }
+   ]
+  },
+  {
+   "id": "pf25-oscillatore",
+   "topic": "oscillatore armonico quantistico",
+   "concepts": [
+    "oscillatore armonico quantistico"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "quanto",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(quanto)",
+    "abs(quanto-2)",
+    "max(0,1-abs(quanto-round(quanto/2)*2))",
+    "abs(quanto*(2*n+1)/2-quanto*n)",
+    "abs(quanto*(2*n+1)/2-quanto/2)",
+    "abs(quanto*(2*n+1)/2-quanto*n-quanto)"
+   ],
+   "answer": "quanto*(2*n+1)/2",
+   "check": "risposta*2-quanto*(2*n+1)",
+   "prompt": "Un oscillatore armonico quantistico ha quanto di energia \\({{quanto}}\\) millielettronvolt. Quanto vale il livello di numero \\({{n}}\\)?",
+   "explanation": "I livelli valgono \\((n+1/2)\\hbar\\omega\\), quindi \\(({{n}}+1/2)\\cdot{{quanto}}={{risposta}}\\) millielettronvolt: anche lo stato fondamentale porta mezzo quanto.",
+   "format": "\\({{valore}}\\ \\mathrm{meV}\\)",
+   "distractors": [
+    {
+     "value": "quanto*n",
+     "why": "Lo stato fondamentale porta mezzo quanto di energia."
+    },
+    {
+     "value": "quanto/2",
+     "why": "Quello è il livello fondamentale."
+    },
+    {
+     "value": "quanto*n+quanto",
+     "why": "Il termine aggiuntivo vale mezzo quanto."
+    },
+    {
+     "value": "quanto",
+     "why": "Quello è il quanto di energia."
+    }
+   ]
+  },
+  {
+   "id": "pf25-idrogeno",
+   "topic": "atomo di idrogeno e numeri quantici",
+   "concepts": [
+    "atomo di idrogeno e numeri quantici"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "name": "carica",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(carica)",
+    "abs(n-carica)",
+    "abs(n*n-2*n)",
+    "abs(n*n-carica)",
+    "abs(n-1)"
+   ],
+   "answer": "n*n",
+   "check": "risposta-n*n",
+   "prompt": "Nel livello di numero quantico principale \\({{n}}\\) di un atomo con carica nucleare \\({{carica}}\\), quanti stati orbitali distinti esistono, contando i valori del numero quantico azimutale e di quello magnetico?",
+   "explanation": "Gli stati orbitali di un livello sono \\(n^2={{n}}^2={{risposta}}\\), e lo spin li raddoppia.",
+   "format": "\\({{valore}}\\) stati",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "Quello è il numero quantico principale."
+    },
+    {
+     "value": "n*n*2",
+     "why": "Quello è il conto con lo spin già incluso."
+    },
+    {
+     "value": "carica",
+     "why": "Quella è la carica nucleare."
+    },
+    {
+     "value": "n*carica",
+     "why": "Il conto degli stati orbitali dipende dal solo numero quantico principale."
+    }
+   ]
+  },
+  {
+   "id": "pf25-spin",
+   "topic": "spin e principio di esclusione",
+   "concepts": [
+    "spin e principio di esclusione"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "name": "elettroni",
+     "values": [
+      2,
+      8,
+      18,
+      32,
+      50,
+      72
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(elettroni)",
+    "abs(n*n*2-elettroni)",
+    "abs(n*n*2-n*n)",
+    "abs(n-1)"
+   ],
+   "answer": "n*n*2",
+   "check": "risposta-2*n*n",
+   "prompt": "Quanti elettroni ospita al massimo il livello di numero quantico principale \\({{n}}\\), secondo il principio di esclusione?",
+   "explanation": "Gli stati orbitali sono \\(n^2\\) e lo spin li raddoppia: \\(2\\cdot{{n}}^2={{risposta}}\\) elettroni al massimo.",
+   "format": "\\({{valore}}\\) elettroni",
+   "distractors": [
+    {
+     "value": "n*n",
+     "why": "Lo spin raddoppia il conto degli stati orbitali."
+    },
+    {
+     "value": "n*2",
+     "why": "Gli stati orbitali vanno come il quadrato del numero quantico principale."
+    },
+    {
+     "value": "elettroni",
+     "why": "Quello è un altro dato del problema."
+    },
+    {
+     "value": "n*n*4",
+     "why": "Lo spin raddoppia, senza quadruplicare."
+    }
+   ]
+  },
+  {
+   "id": "pf25-bande",
+   "topic": "bande nei solidi",
+   "concepts": [
+    "bande nei solidi e tecnologie quantistiche"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "gap10",
+     "values": [
+      10,
+      16,
+      20,
+      25,
+      31,
+      40,
+      50,
+      62,
+      80,
+      100,
+      124,
+      155,
+      200,
+      248
+     ]
+    },
+    {
+     "name": "spessore",
+     "values": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(gap10)",
+    "abs(spessore)",
+    "max(0,1-abs(12400-round(12400/gap10)*gap10))",
+    "abs(12400/gap10-gap10)",
+    "abs(12400/gap10-spessore)",
+    "abs(12400/gap10-1)"
+   ],
+   "answer": "12400/gap10",
+   "check": "risposta*gap10-12400",
+   "prompt": "Un film semiconduttore spesso \\({{spessore}}\\) micrometri ha banda proibita di \\({{gap10/10|1}}\\) elettronvolt, con il prodotto fra costante di Planck e velocità della luce pari a 1240 elettronvolt per nanometro. Quale lunghezza d’onda massima riesce ad assorbire?",
+   "explanation": "La soglia sta dove il fotone porta l’energia della banda proibita: \\(1240/{{gap10/10|1}}={{risposta}}\\) nanometri.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "gap10",
+     "why": "Quella è la banda proibita, in decimi di elettronvolt."
+    },
+    {
+     "value": "12400/gap10*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    },
+    {
+     "value": "gap10*spessore",
+     "why": "La lunghezza d’onda nasce dal rapporto fra il prodotto di Planck e la banda proibita."
+    },
+    {
+     "value": "spessore",
+     "why": "Quello è lo spessore del film, in micrometri."
+    }
+   ]
+  }
+ ]
+}
