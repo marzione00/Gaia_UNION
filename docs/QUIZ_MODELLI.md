@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1262 su 75 unità delle 125 con moduli, per una riserva di 9.402.903 quesiti concreti. I concetti coperti sono 1262 dei 1262 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1284 su 76 unità delle 125 con moduli, per una riserva di 9.410.580 quesiti concreti. I concetti coperti sono 1278 dei 1278 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -18,6 +18,7 @@ Finora i modelli sono 1262 su 75 unità delle 125 con moduli, per una riserva di
 | chemistry-08 | 17 | 979 | 17 | 17 | nessuno |
 | chemistry-09 | 21 | 1950 | 15 | 15 | nessuno |
 | chemistry-10 | 19 | 87.086 | 16 | 16 | nessuno |
+| chemistry-11 | 22 | 7677 | 16 | 16 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -348,6 +349,35 @@ Difficoltà: 8 base, 11 media, 2 alta.
 | `pc10-ordini` | ordini di grandezza | media | 100 | 150 | ordini di grandezza |
 
 Difficoltà: 7 base, 10 media, 2 alta.
+
+## chemistry-11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc11-stati` | stati e grado di ordine | base | 70 | 200 | stati della materia e grado di ordine |
+| `pc11-amorfi` | solidi cristallini e amorfi | base | 70 | 112 | solidi cristallini e amorfi |
+| `pc11-ionico` | classi di solidi | base | 80 | 66 | classi di solidi |
+| `pc11-molecolare` | classi di solidi | base | 80 | 48 | classi di solidi |
+| `pc11-tensione` | tensione di vapore | media | 90 | 490 | evaporazione e tensione di vapore |
+| `pc11-ebollizione` | ebollizione e pressione esterna | base | 90 | 24 | ebollizione e pressione esterna |
+| `pc11-montagna` | ebollizione e pressione esterna | base | 70 | 465 | ebollizione e pressione esterna |
+| `pc11-latente` | calore latente | base | 80 | 98 | calore latente |
+| `pc11-riscaldamento` | curva di riscaldamento | media | 120 | 1080 | curve di riscaldamento e di raffreddamento; calore latente |
+| `pc11-sottoraffreddamento` | fusione e sottoraffreddamento | media | 80 | 340 | fusione e sottoraffreddamento |
+| `pc11-sublimazione` | sublimazione | base | 80 | 1363 | sublimazione e brinamento |
+| `pc11-brina` | brina e punto di brina | base | 80 | 135 | umidità e punto di brina; sublimazione e brinamento |
+| `pc11-diagramma-acqua` | diagramma di stato dell’acqua | media | 90 | 60 | diagramma di stato dell'acqua |
+| `pc11-clapeyron` | pendenza della curva di fusione | alta | 130 | 40 | diagramma di stato dell'acqua |
+| `pc11-punto-triplo` | punto triplo | media | 80 | 147 | punto triplo |
+| `pc11-co2` | diagramma di stato dell’anidride carbonica | media | 80 | 34 | diagramma di stato dell'anidride carbonica |
+| `pc11-supercritico` | punto critico e fluidi supercritici | media | 80 | 120 | punto critico e fluidi supercritici |
+| `pc11-umidita` | umidità relativa | media | 90 | 90 | umidità e punto di brina |
+| `pc11-ordini` | ordini di grandezza | media | 100 | 45 | ordini di grandezza; stati della materia e grado di ordine |
+| `pc11-cc-pressione` | equazione di Clausius e Clapeyron | alta | 140 | 2646 | equazione di Clausius e Clapeyron |
+| `pc11-cc-entalpia` | equazione di Clausius e Clapeyron | alta | 140 | 50 | equazione di Clausius e Clapeyron |
+| `pc11-pentola` | pentola a pressione | alta | 140 | 24 | equazione di Clausius e Clapeyron; ebollizione e pressione esterna |
+
+Difficoltà: 9 base, 9 media, 4 alta.
 
 ## math-a
 

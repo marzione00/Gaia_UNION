@@ -112,6 +112,17 @@
    "riserva": 87086
   },
   {
+   "unit": "chemistry-11",
+   "planet": 60,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Stati della materia e transizioni · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-11.json",
+   "modelli": 22,
+   "concetti": 16,
+   "riserva": 7677
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
