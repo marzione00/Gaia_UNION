@@ -26,9 +26,11 @@ class Banca:
         }
 
     def modello(self, id, topic, concepts, difficulty, seconds, vars, guards, answer, check, prompt, explanation,
-                format=None, distractors=None, choices=None):
+                format=None, distractors=None, choices=None, avanzato=False):
         t = {'id': id, 'topic': topic, 'concepts': list(concepts), 'difficulty': difficulty, 'seconds': seconds,
              'vars': vars, 'guards': guards, 'answer': answer, 'check': check, 'prompt': prompt, 'explanation': explanation}
+        # Un argomento che il liceo non affronta resta fuori dalle prove di base, anche dentro un'unità di base.
+        if avanzato: t['avanzato'] = True
         if choices is not None:
             t['choices'] = [{'text': c[0], 'correct': True} if c[1] is None else {'text': c[0], 'why': c[1]} for c in choices]
         else:

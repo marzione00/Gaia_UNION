@@ -953,6 +953,7 @@
    "check": "risposta*risposta-(a*a+b*b+c*c)",
    "prompt": "La catena che rende riferibile un calibro ha tre anelli, con incertezze di {{a}}, {{b}} e {{c}} micrometri. Quanto vale l'incertezza in fondo alla catena?",
    "explanation": "Gli anelli sono indipendenti, quindi le incertezze si combinano in quadratura: \\(\\sqrt{{{a}}^2+{{b}}^2+{{c}}^2}=\\sqrt{{{a*a+b*b+c*c}}}={{risposta}}\\) micrometri.",
+   "avanzato": true,
    "format": "\\({{valore|2}}\\ \\mathrm{\\mu m}\\)",
    "distractors": [
     {

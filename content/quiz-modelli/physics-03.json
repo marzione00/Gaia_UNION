@@ -811,6 +811,7 @@
    "check": "risposta*dt-sqrt(2)*u*1000",
    "prompt": "Le due posizioni portano ciascuna la propria incertezza, che si combina in quadratura: \\(\\sqrt{2}\\cdot{{u}}\\ \\mathrm{mm}/{{dt}}\\ \\mathrm{ms}={{risposta|1}}\\) millimetri al secondo.",
    "explanation": "Due posizioni misurate a \\({{dt}}\\) millisecondi di distanza hanno ciascuna un'incertezza di \\({{u}}\\) millimetri. Con quale incertezza si conosce la velocità, in millimetri al secondo?",
+   "avanzato": true,
    "format": "\\({{valore|1}}\\ \\mathrm{mm/s}\\)",
    "distractors": [
     {

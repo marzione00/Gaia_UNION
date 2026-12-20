@@ -152,7 +152,8 @@ m('pf02-rotazione', 'cambio di assi', ['cambio di assi e rotazioni', 'invarianza
   distractors=[('a', 'Le singole componenti cambiano con la rotazione, mentre il modulo resta.'),
                ('b', 'Le singole componenti cambiano con la rotazione, mentre il modulo resta.'),
                ('a+b', 'La somma delle componenti cambia con gli assi e sopravvaluta il modulo.'),
-               ('abs(a-b)', 'La differenza delle componenti cambia con gli assi e sottovaluta il modulo.')])
+               ('abs(a-b)', 'La differenza delle componenti cambia con gli assi e sottovaluta il modulo.')],
+  avanzato=True)
 
 m('pf02-obliqua', 'scomposizione obliqua', ['scomposizione lungo direzioni oblique', 'trigonometria e radianti'],
   'media', 90,

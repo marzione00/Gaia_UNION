@@ -147,7 +147,8 @@ m('pf03-rumore', 'rumore e derivata numerica', ['rumore e derivata numerica', 'c
   distractors=[('u*1000/dt', 'Le posizioni che entrano nella differenza sono due, quindi le incertezze si combinano.'),
                ('2*u*1000/dt', 'La somma diretta vale per il caso peggiore, mentre misure indipendenti si combinano in quadratura.'),
                ('sqrt(2)*u/dt', 'I millisecondi vanno portati in secondi prima del conto.'),
-               ('sqrt(2)*u*1000/(2*dt)', 'L\'intervallo fra i due campioni è già quello dichiarato.')])
+               ('sqrt(2)*u*1000/(2*dt)', 'L\'intervallo fra i due campioni è già quello dichiarato.')],
+  avanzato=True)
 
 m('pf03-minimi-quadrati', 'minimi quadrati', ['retta dei minimi quadrati per la legge oraria', 'grafico posizione-tempo e pendenza'],
   'media', 90,

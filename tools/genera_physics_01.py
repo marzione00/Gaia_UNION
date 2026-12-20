@@ -6,11 +6,12 @@ T = []
 
 
 def modello(id, topic, concepts, difficulty, seconds, vars, guards, answer, check, uno, due,
-            format=None, distractors=None, choices=None):
+            format=None, distractors=None, choices=None, avanzato=False):
     # La consegna è la stringa che pone la domanda; l'altra è la spiegazione.
     prompt, explanation = (uno, due) if uno.rstrip().endswith('?') else (due, uno)
     t = {'id': id, 'topic': topic, 'concepts': concepts, 'difficulty': difficulty, 'seconds': seconds,
          'vars': vars, 'guards': guards, 'answer': answer, 'check': check, 'prompt': prompt, 'explanation': explanation}
+    if avanzato: t['avanzato'] = True
     if choices is not None:
         t['choices'] = [c if isinstance(c, dict) else ({'text': c[0], 'correct': True} if c[1] is None else {'text': c[0], 'why': c[1]}) for c in choices]
     else:
@@ -254,7 +255,8 @@ modello('pf01-riferibilita', 'riferibilità', ['riferibilità delle misure', 'pr
         distractors=[('a+b+c', 'La somma diretta vale per il caso peggiore, mentre anelli indipendenti si combinano in quadratura.'),
                      ('max(max(a,b),c)', "L'anello maggiore domina senza cancellare il contributo degli altri due."),
                      ('(a+b+c)/3', 'La media delle tre incertezze non ha giustificazione statistica.'),
-                     ('sqrt(a*a+b*b)', 'La catena ha tre anelli, quindi nel conto entrano tutti e tre.')])
+                     ('sqrt(a*a+b*b)', 'La catena ha tre anelli, quindi nel conto entrano tutti e tre.')],
+  avanzato=True)
 
 
 # 17. Dilatazione termica dello strumento.

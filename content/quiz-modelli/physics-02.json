@@ -1337,6 +1337,7 @@
    "check": "risposta*risposta-(a*a+b*b)",
    "prompt": "Una rotazione degli assi cambia le componenti e lascia il modulo: resta \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\).",
    "explanation": "Un vettore di componenti \\(({{a}};{{b}})\\) viene riscritto in assi ruotati di \\({{ang}}^\\circ\\). Quanto vale il suo modulo nei nuovi assi?",
+   "avanzato": true,
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
