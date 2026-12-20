@@ -528,6 +528,17 @@
    "modelli": 17,
    "concetti": 16,
    "riserva": 2517
+  },
+  {
+   "unit": "physics-24",
+   "planet": 48,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Magnetismo, induzione e onde elettromagnetiche · modelli parametrici",
+   "path": "content/quiz-modelli/physics-24.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 2192
   }
  ]
 }

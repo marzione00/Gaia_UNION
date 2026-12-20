@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 852 su 48 unità delle 125 con moduli, per una riserva di 9.156.649 quesiti concreti. I concetti coperti sono 864 dei 864 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 868 su 49 unità delle 125 con moduli, per una riserva di 9.158.841 quesiti concreti. I concetti coperti sono 880 dei 880 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -56,6 +56,7 @@ Finora i modelli sono 852 su 48 unità delle 125 con moduli, per una riserva di 
 | physics-21 | 16 | 7559 | 16 | 16 | nessuno |
 | physics-22 | 16 | 1465 | 16 | 16 | nessuno |
 | physics-23 | 17 | 2517 | 16 | 16 | nessuno |
+| physics-24 | 16 | 2192 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1244,3 +1245,26 @@ Difficoltà: 3 base, 9 media, 4 alta.
 | `pf23-plasma` | frequenza di plasma e profondità di pelle | alta | 150 | 44 | frequenza di plasma e profondità di pelle |
 
 Difficoltà: 2 base, 5 media, 10 alta.
+
+## physics-24
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf24-lorentz` | forza di Lorentz | base | 90 | 504 | campo magnetico e forza di Lorentz |
+| `pf24-raggio-ciclotrone` | moto di cariche nel campo magnetico | alta | 120 | 55 | moto di cariche nel campo magnetico |
+| `pf24-forza-corrente` | forze magnetiche sulle correnti | media | 100 | 250 | forze magnetiche sulle correnti |
+| `pf24-ampere` | legge di Ampère | media | 110 | 45 | sorgenti del campo e legge di Ampère |
+| `pf24-materiali-magnetici` | materiali magnetici | media | 110 | 104 | materiali magnetici e magnetizzazione |
+| `pf24-faraday` | flusso magnetico e legge di Faraday | media | 110 | 66 | flusso magnetico e legge di Faraday |
+| `pf24-lenz` | legge di Lenz | media | 120 | 66 | legge di Lenz e correnti parassite; flusso magnetico e legge di Faraday |
+| `pf24-trasformatore` | autoinduzione e trasformatori | media | 120 | 610 | autoinduzione e trasformatori |
+| `pf24-alternata` | generatori e corrente alternata | media | 120 | 24 | generatori e corrente alternata |
+| `pf24-corrente-spostamento` | corrente di spostamento | alta | 130 | 84 | corrente di spostamento |
+| `pf24-maxwell` | equazioni di Maxwell | media | 120 | 77 | equazioni di Maxwell; corrente di spostamento |
+| `pf24-onde-em` | onde elettromagnetiche | media | 110 | 109 | onde elettromagnetiche |
+| `pf24-poynting` | energia e vettore di Poynting | alta | 130 | 64 | energia e vettore di Poynting |
+| `pf24-rifrazione` | riflessione e rifrazione | alta | 130 | 50 | riflessione, rifrazione e principio di Fermat |
+| `pf24-interferenza` | interferenza e diffrazione | alta | 130 | 59 | interferenza e diffrazione |
+| `pf24-malus` | polarizzazione | media | 120 | 25 | polarizzazione |
+
+Difficoltà: 1 base, 10 media, 5 alta.

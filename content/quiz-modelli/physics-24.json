@@ -1,0 +1,1272 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-24",
+ "planet": 48,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Magnetismo, induzione e onde elettromagnetiche · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf24-lorentz",
+   "topic": "forza di Lorentz",
+   "concepts": [
+    "campo magnetico e forza di Lorentz"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(vel)",
+    "abs(campo)",
+    "abs(q*vel*campo-q*vel)",
+    "abs(q*vel*campo-vel*campo)",
+    "abs(campo-1)",
+    "abs(vel-1)"
+   ],
+   "answer": "q*vel*campo",
+   "check": "risposta-q*vel*campo",
+   "prompt": "Una carica di \\({{q}}\\) microcoulomb attraversa perpendicolarmente un campo magnetico di \\({{campo}}\\) millitesla a \\({{vel}}\\) chilometri al secondo. Quanto vale la forza di Lorentz, in micronewton?",
+   "explanation": "La forza vale \\(qvB={{q}}\\cdot{{vel}}\\cdot{{campo}}={{risposta}}\\) micronewton, perpendicolare sia alla velocità sia al campo.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu N}\\)",
+   "distractors": [
+    {
+     "value": "q*vel",
+     "why": "Anche il campo magnetico entra nel conto."
+    },
+    {
+     "value": "vel*campo",
+     "why": "Anche la carica entra nel conto."
+    },
+    {
+     "value": "q*campo",
+     "why": "Anche la velocità entra nel conto."
+    },
+    {
+     "value": "q*vel*campo*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf24-raggio-ciclotrone",
+   "topic": "moto di cariche nel campo magnetico",
+   "concepts": [
+    "moto di cariche nel campo magnetico"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "mv",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "qb",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mv)",
+    "abs(qb)",
+    "abs(mv-qb)",
+    "max(0,1-abs(mv-round(mv/qb)*qb))",
+    "abs(mv/qb-mv)",
+    "abs(mv/qb-qb)",
+    "abs(mv/qb-mv*qb)",
+    "abs(mv/qb-1)"
+   ],
+   "answer": "mv/qb",
+   "check": "risposta*qb-mv",
+   "prompt": "Una particella entra perpendicolarmente in un campo magnetico; il prodotto fra la sua massa e la velocità vale \\({{mv}}\\) unità e quello fra carica e campo \\({{qb}}\\). Quanto vale il raggio della traiettoria?",
+   "explanation": "La forza di Lorentz fa da forza centripeta: \\(r=mv/(qB)={{mv}}/{{qb}}={{risposta}}\\) nelle unità scelte, e la traiettoria si chiude in una circonferenza.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "mv*qb",
+     "why": "I due prodotti si dividono."
+    },
+    {
+     "value": "mv",
+     "why": "Quello è il prodotto fra massa e velocità."
+    },
+    {
+     "value": "qb",
+     "why": "Quello è il prodotto fra carica e campo."
+    },
+    {
+     "value": "mv/qb*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf24-forza-corrente",
+   "topic": "forze magnetiche sulle correnti",
+   "concepts": [
+    "forze magnetiche sulle correnti"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "corr",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "lung",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(corr)",
+    "abs(lung)",
+    "abs(campo)",
+    "abs(corr*lung*campo-corr*lung)",
+    "abs(corr*lung*campo-lung*campo)",
+    "abs(campo-1)",
+    "abs(lung-1)"
+   ],
+   "answer": "corr*lung*campo",
+   "check": "risposta-corr*lung*campo",
+   "prompt": "Un filo lungo \\({{lung}}\\) decimetri porta \\({{corr}}\\) ampere dentro un campo di \\({{campo}}\\) millitesla perpendicolare. Quanto vale la forza, in millinewton?",
+   "explanation": "La forza vale \\(BIL={{campo}}\\cdot{{corr}}\\cdot{{lung}}={{risposta}}\\) millinewton nelle unità scelte.",
+   "format": "\\({{valore}}\\ \\mathrm{mN}\\)",
+   "distractors": [
+    {
+     "value": "corr*lung",
+     "why": "Anche il campo magnetico entra nel conto."
+    },
+    {
+     "value": "lung*campo",
+     "why": "Anche la corrente entra nel conto."
+    },
+    {
+     "value": "corr*campo",
+     "why": "Anche la lunghezza del tratto entra nel conto."
+    },
+    {
+     "value": "corr*lung*campo/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf24-ampere",
+   "topic": "legge di Ampère",
+   "concepts": [
+    "sorgenti del campo e legge di Ampère"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "b0",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      96,
+      120,
+      144,
+      180,
+      192,
+      240,
+      288,
+      360,
+      480,
+      600,
+      720
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(b0-round(b0/fat)*fat))",
+    "abs(b0/fat-b0/(fat*fat))",
+    "abs(b0/fat-b0)",
+    "abs(b0/fat-fat)"
+   ],
+   "answer": "b0/fat",
+   "check": "risposta*fat-b0",
+   "prompt": "Attorno a un filo rettilineo percorso da corrente il campo vale \\({{b0}}\\) microtesla a una certa distanza. Quanto vale a una distanza \\({{fat}}\\) volte maggiore?",
+   "explanation": "La legge di Ampère dà un campo che va come l’inverso della distanza: \\({{b0}}/{{fat}}={{risposta}}\\) microtesla.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu T}\\)",
+   "distractors": [
+    {
+     "value": "b0/(fat*fat)",
+     "why": "L’inverso del quadrato vale per il campo di una carica puntiforme."
+    },
+    {
+     "value": "b0",
+     "why": "Il campo cala allontanandosi dal filo."
+    },
+    {
+     "value": "b0*fat",
+     "why": "Il campo cala allontanandosi dal filo."
+    },
+    {
+     "value": "b0*fat*fat",
+     "why": "Il campo cala allontanandosi dal filo."
+    }
+   ]
+  },
+  {
+   "id": "pf24-materiali-magnetici",
+   "topic": "materiali magnetici",
+   "concepts": [
+    "materiali magnetici e magnetizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "b0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "mur",
+     "values": [
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      200,
+      500,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b0)",
+    "abs(mur)",
+    "abs(mur-1)",
+    "abs(b0*mur-b0)",
+    "abs(b0*mur-mur)",
+    "abs(b0-1)"
+   ],
+   "answer": "b0*mur",
+   "check": "risposta-b0*mur",
+   "prompt": "Un solenoide produce \\({{b0}}\\) millitesla nel vuoto. Quanto vale il campo se lo si riempie con un materiale di permeabilità relativa \\({{mur}}\\)?",
+   "explanation": "Il materiale moltiplica il campo per la permeabilità relativa: \\({{b0}}\\cdot{{mur}}={{risposta}}\\) millitesla.",
+   "format": "\\({{valore}}\\ \\mathrm{mT}\\)",
+   "distractors": [
+    {
+     "value": "b0+mur",
+     "why": "La permeabilità relativa moltiplica il campo invece di sommarsi."
+    },
+    {
+     "value": "b0",
+     "why": "Il materiale cambia il campo dentro il solenoide."
+    },
+    {
+     "value": "mur",
+     "why": "Quella è la permeabilità relativa, un numero puro."
+    },
+    {
+     "value": "b0*mur*2",
+     "why": "La permeabilità entra nel prodotto una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf24-faraday",
+   "topic": "flusso magnetico e legge di Faraday",
+   "concepts": [
+    "flusso magnetico e legge di Faraday"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "dflusso",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dflusso)",
+    "abs(t)",
+    "abs(dflusso-t)",
+    "max(0,1-abs(dflusso-round(dflusso/t)*t))",
+    "abs(dflusso/t-dflusso)",
+    "abs(dflusso/t-t)",
+    "abs(dflusso/t-dflusso*t)",
+    "abs(dflusso/t-1)"
+   ],
+   "answer": "dflusso/t",
+   "check": "risposta*t-dflusso",
+   "prompt": "Il flusso magnetico attraverso una spira cambia di \\({{dflusso}}\\) milliweber in \\({{t}}\\) millisecondi. Quanto vale la forza elettromotrice indotta, in volt?",
+   "explanation": "La legge di Faraday dà \\(\\varepsilon=\\Delta\\Phi/\\Delta t={{dflusso}}/{{t}}={{risposta}}\\) volt.",
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "dflusso*t",
+     "why": "Variazione di flusso e tempo si dividono."
+    },
+    {
+     "value": "dflusso",
+     "why": "Quella è la variazione di flusso, in milliweber."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo, in millisecondi."
+    },
+    {
+     "value": "dflusso/t*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf24-lenz",
+   "topic": "legge di Lenz",
+   "concepts": [
+    "legge di Lenz e correnti parassite",
+    "flusso magnetico e legge di Faraday"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "dflusso",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dflusso)",
+    "abs(t)",
+    "abs(dflusso-t)",
+    "max(0,1-abs(dflusso-round(dflusso/t)*t))",
+    "abs(dflusso/t-dflusso)",
+    "abs(dflusso/t-t)",
+    "abs(dflusso/t-1)"
+   ],
+   "answer": "0-dflusso/t",
+   "check": "risposta*t+dflusso",
+   "prompt": "Il flusso attraverso una spira cresce di \\({{dflusso}}\\) milliweber in \\({{t}}\\) millisecondi. Quanto vale la forza elettromotrice indotta, con il segno che la legge di Lenz prescrive?",
+   "explanation": "La legge di Lenz dà il segno meno: \\(-\\Delta\\Phi/\\Delta t=-{{dflusso}}/{{t}}={{risposta}}\\) volt, perché la corrente indotta si oppone alla variazione.",
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "dflusso/t",
+     "why": "La corrente indotta si oppone alla variazione, quindi il segno è negativo."
+    },
+    {
+     "value": "0-dflusso*t",
+     "why": "Variazione di flusso e tempo si dividono."
+    },
+    {
+     "value": "0-dflusso",
+     "why": "Quella è la variazione di flusso, in milliweber."
+    },
+    {
+     "value": "0-t",
+     "why": "Quello è il tempo, in millisecondi."
+    }
+   ]
+  },
+  {
+   "id": "pf24-trasformatore",
+   "topic": "autoinduzione e trasformatori",
+   "concepts": [
+    "autoinduzione e trasformatori"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "v1",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      220,
+      240
+     ]
+    },
+    {
+     "name": "n1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "n2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(v1)",
+    "abs(n1)",
+    "abs(n2)",
+    "abs(n1-n2)",
+    "max(0,1-abs(v1*n2-round(v1*n2/n1)*n1))",
+    "abs(v1*n2/n1-v1)",
+    "abs(v1*n2/n1-v1*n1/n2)",
+    "abs(v1*n2/n1-n2)"
+   ],
+   "answer": "v1*n2/n1",
+   "check": "risposta*n1-v1*n2",
+   "prompt": "Un trasformatore ideale ha \\({{n1}}\\) spire al primario e \\({{n2}}\\) al secondario, con \\({{v1}}\\) volt in entrata. Quanta tensione esce dal secondario?",
+   "explanation": "Le tensioni stanno come le spire: \\({{v1}}\\cdot{{n2}}/{{n1}}={{risposta}}\\) volt.",
+   "format": "\\({{valore}}\\ \\mathrm{V}\\)",
+   "distractors": [
+    {
+     "value": "v1*n1/n2",
+     "why": "Il rapporto fra le spire va preso con il secondario al numeratore."
+    },
+    {
+     "value": "v1",
+     "why": "Il rapporto fra le spire cambia la tensione."
+    },
+    {
+     "value": "v1*n2",
+     "why": "Le spire del primario stanno al denominatore."
+    },
+    {
+     "value": "n2",
+     "why": "Quelle sono le spire del secondario."
+    }
+   ]
+  },
+  {
+   "id": "pf24-alternata",
+   "topic": "generatori e corrente alternata",
+   "concepts": [
+    "generatori e corrente alternata"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "veff",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      110,
+      220
+     ]
+    },
+    {
+     "name": "freq",
+     "values": [
+      50,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(veff)",
+    "abs(freq)",
+    "abs(veff-1)",
+    "abs(veff*veff*2-veff*veff)",
+    "abs(veff*veff*2-2*veff)",
+    "abs(veff-2)"
+   ],
+   "answer": "veff*veff*2",
+   "check": "risposta-2*veff*veff",
+   "prompt": "Una tensione alternata a \\({{freq}}\\) hertz ha valore efficace \\({{veff}}\\) volt. Quanto vale il quadrato del suo valore massimo?",
+   "explanation": "Il valore massimo supera quello efficace di un fattore radice di due, quindi il suo quadrato vale \\(2\\cdot{{veff}}^2={{risposta}}\\) volt quadrati.",
+   "format": "\\({{valore}}\\ \\mathrm{V^2}\\)",
+   "distractors": [
+    {
+     "value": "veff*veff",
+     "why": "Quello è il quadrato del valore efficace."
+    },
+    {
+     "value": "veff*2",
+     "why": "Il quadrato del massimo vale il doppio del quadrato dell’efficace."
+    },
+    {
+     "value": "veff*veff*4",
+     "why": "Il fattore fra i quadrati vale due."
+    },
+    {
+     "value": "freq",
+     "why": "Quella è la frequenza, in hertz."
+    }
+   ]
+  },
+  {
+   "id": "pf24-corrente-spostamento",
+   "topic": "corrente di spostamento",
+   "concepts": [
+    "corrente di spostamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "cond",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "spost",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cond)",
+    "abs(spost)",
+    "abs(cond-spost)",
+    "abs(cond+spost-cond)",
+    "abs(cond+spost-spost)",
+    "abs(cond-2*spost)"
+   ],
+   "answer": "cond+spost",
+   "check": "risposta-cond-spost",
+   "prompt": "In un condensatore che si carica la corrente di conduzione nei fili vale \\({{cond}}\\) milliampere e quella di spostamento fra le armature \\({{spost}}\\). Quanto vale la corrente totale che la legge di Ampère-Maxwell considera?",
+   "explanation": "La corrente totale somma le due: \\({{cond}}+{{spost}}={{risposta}}\\) milliampere, e la corrente di spostamento mantiene la continuità attraverso il condensatore.",
+   "format": "\\({{valore}}\\ \\mathrm{mA}\\)",
+   "distractors": [
+    {
+     "value": "cond-spost",
+     "why": "Le due correnti si sommano nella legge di Ampère-Maxwell."
+    },
+    {
+     "value": "cond",
+     "why": "Anche la corrente di spostamento entra nel conto."
+    },
+    {
+     "value": "spost",
+     "why": "Anche la corrente di conduzione entra nel conto."
+    },
+    {
+     "value": "cond*spost",
+     "why": "Le due correnti si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pf24-maxwell",
+   "topic": "equazioni di Maxwell",
+   "concepts": [
+    "equazioni di Maxwell",
+    "corrente di spostamento"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "flusso",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120
+     ]
+    },
+    {
+     "name": "entra",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(flusso)",
+    "abs(entra)",
+    "abs(flusso-entra)",
+    "abs(flusso-2*entra)"
+   ],
+   "answer": "0*flusso",
+   "check": "risposta",
+   "prompt": "Attraverso una superficie chiusa escono \\({{flusso}}\\) milliweber di flusso magnetico da una parte ed entrano \\({{entra}}\\) dall’altra. Quanto vale il flusso magnetico totale uscente, secondo le equazioni di Maxwell?",
+   "explanation": "Senza monopoli magnetici il flusso attraverso ogni superficie chiusa vale \\({{risposta}}\\): le linee del campo magnetico si chiudono su sé stesse.",
+   "format": "\\({{valore}}\\ \\mathrm{mWb}\\)",
+   "distractors": [
+    {
+     "value": "flusso",
+     "why": "Il flusso magnetico attraverso una superficie chiusa vale sempre zero."
+    },
+    {
+     "value": "flusso-entra",
+     "why": "Il flusso magnetico attraverso una superficie chiusa vale sempre zero."
+    },
+    {
+     "value": "flusso+entra",
+     "why": "Il flusso magnetico attraverso una superficie chiusa vale sempre zero."
+    },
+    {
+     "value": "entra",
+     "why": "Il flusso magnetico attraverso una superficie chiusa vale sempre zero."
+    }
+   ]
+  },
+  {
+   "id": "pf24-onde-em",
+   "topic": "onde elettromagnetiche",
+   "concepts": [
+    "onde elettromagnetiche"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "freq",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      50,
+      60,
+      75,
+      100,
+      150
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      300
+     ]
+    },
+    {
+     "name": "ampiezza",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(freq)",
+    "abs(c)",
+    "abs(ampiezza)",
+    "abs(c/freq-ampiezza)",
+    "max(0,1-abs(c-round(c/freq)*freq))",
+    "abs(c/freq-c)",
+    "abs(c/freq-freq)",
+    "abs(c/freq-c*freq)",
+    "abs(c/freq-1)"
+   ],
+   "answer": "c/freq",
+   "check": "risposta*freq-c",
+   "prompt": "Un’onda elettromagnetica di ampiezza \\({{ampiezza}}\\) volt al metro ha frequenza \\({{freq}}\\) megahertz e viaggia nel vuoto a \\({{c}}\\) milioni di metri al secondo. Quanto vale la sua lunghezza d’onda, in metri?",
+   "explanation": "Dalla relazione \\(c=\\lambda f\\) segue \\(\\lambda={{c}}/{{freq}}={{risposta}}\\) metri.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "c*freq",
+     "why": "Velocità e frequenza si dividono."
+    },
+    {
+     "value": "freq",
+     "why": "Quella è la frequenza, in megahertz."
+    },
+    {
+     "value": "ampiezza",
+     "why": "Quella è l’ampiezza del campo, in volt al metro."
+    },
+    {
+     "value": "c/freq*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf24-poynting",
+   "topic": "energia e vettore di Poynting",
+   "concepts": [
+    "energia e vettore di Poynting"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "campoe",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "campoh",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(campoe)",
+    "abs(campoh)",
+    "abs(campoe-campoh)",
+    "abs(campoe*campoh-campoe-campoh)",
+    "abs(campoh-2)",
+    "abs(campoe*campoh-2*campoe)"
+   ],
+   "answer": "campoe*campoh",
+   "check": "risposta-campoe*campoh",
+   "prompt": "In un’onda elettromagnetica il campo elettrico vale \\({{campoe}}\\) volt al metro e quello magnetico \\({{campoh}}\\) ampere al metro. Quanto vale il modulo del vettore di Poynting?",
+   "explanation": "Il vettore di Poynting vale il prodotto dei due campi: \\({{campoe}}\\cdot{{campoh}}={{risposta}}\\) watt al metro quadrato, diretto dove l’onda avanza.",
+   "format": "\\({{valore}}\\ \\mathrm{W/m^2}\\)",
+   "distractors": [
+    {
+     "value": "campoe+campoh",
+     "why": "I due campi si moltiplicano."
+    },
+    {
+     "value": "campoe",
+     "why": "Quello è il campo elettrico, in volt al metro."
+    },
+    {
+     "value": "campoh",
+     "why": "Quello è il campo magnetico, in ampere al metro."
+    },
+    {
+     "value": "campoe*campoh/2",
+     "why": "Il prodotto istantaneo vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf24-rifrazione",
+   "topic": "riflessione e rifrazione",
+   "concepts": [
+    "riflessione, rifrazione e principio di Fermat"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "n1",
+     "values": [
+      10,
+      13,
+      15,
+      20,
+      24,
+      25,
+      30,
+      33,
+      40
+     ]
+    },
+    {
+     "name": "n2",
+     "values": [
+      10,
+      13,
+      15,
+      20,
+      24,
+      25,
+      30,
+      33,
+      40
+     ]
+    },
+    {
+     "name": "sen1",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n1)",
+    "abs(n2)",
+    "abs(sen1)",
+    "abs(n1-n2)",
+    "max(0,1-abs(n1*sen1-round(n1*sen1/n2)*n2))",
+    "max(0,100-n1*sen1/n2)",
+    "abs(n1*sen1/n2-sen1)",
+    "abs(n1*sen1/n2-n2*sen1/n1)"
+   ],
+   "answer": "n1*sen1/n2",
+   "check": "risposta*n2-n1*sen1",
+   "prompt": "Un raggio passa da un mezzo di indice \\({{n1/10|1}}\\) a uno di indice \\({{n2/10|1}}\\), con seno dell’angolo di incidenza pari a \\({{sen1/100|2}}\\). Quanto vale il seno dell’angolo di rifrazione, in centesimi?",
+   "explanation": "La legge di Snell dà \\(n_1\\sin\\theta_1=n_2\\sin\\theta_2\\), quindi il seno cercato vale \\({{risposta}}\\) centesimi.",
+   "format": "\\({{valore}}\\) centesimi",
+   "distractors": [
+    {
+     "value": "n2*sen1/n1",
+     "why": "Gli indici vanno scambiati nel rapporto."
+    },
+    {
+     "value": "sen1",
+     "why": "Il cambio di mezzo piega il raggio."
+    },
+    {
+     "value": "n1*sen1",
+     "why": "L’indice del secondo mezzo sta al denominatore."
+    },
+    {
+     "value": "sen1*2",
+     "why": "Il rapporto fra gli indici decide il fattore."
+    }
+   ]
+  },
+  {
+   "id": "pf24-interferenza",
+   "topic": "interferenza e diffrazione",
+   "concepts": [
+    "interferenza e diffrazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "passo",
+     "values": [
+      10,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40,
+      48,
+      50,
+      60,
+      72,
+      75,
+      80,
+      90,
+      100,
+      120,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "lam",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20
+     ]
+    },
+    {
+     "name": "ordine",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(passo)",
+    "abs(lam)",
+    "abs(ordine)",
+    "max(0,1-abs(ordine*lam*100-round(ordine*lam*100/passo)*passo))",
+    "max(0,100-ordine*lam*100/passo)",
+    "abs(ordine*lam*100/passo-lam*100/passo)",
+    "abs(ordine*lam*100/passo-ordine*lam)"
+   ],
+   "answer": "ordine*lam*100/passo",
+   "check": "risposta*passo-ordine*lam*100",
+   "prompt": "Un reticolo con passo \\({{passo}}\\) micrometri riceve luce di lunghezza d’onda \\({{lam}}\\) micrometri. Quanto vale il seno dell’angolo del massimo di ordine \\({{ordine}}\\), in centesimi?",
+   "explanation": "I massimi stanno dove \\(d\\sin\\theta=m\\lambda\\), quindi il seno vale \\({{ordine}}\\cdot{{lam}}/{{passo}}\\), cioè \\({{risposta}}\\) centesimi.",
+   "format": "\\({{valore}}\\) centesimi",
+   "distractors": [
+    {
+     "value": "lam*100/passo",
+     "why": "Quello è il seno del massimo di primo ordine."
+    },
+    {
+     "value": "ordine*lam",
+     "why": "Anche il passo del reticolo entra nel conto."
+    },
+    {
+     "value": "ordine*lam*200/passo",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    },
+    {
+     "value": "ordine*100/passo",
+     "why": "Anche la lunghezza d’onda entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf24-malus",
+   "topic": "polarizzazione",
+   "concepts": [
+    "polarizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "i0",
+     "values": [
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      60,
+      64,
+      72,
+      80,
+      88,
+      96,
+      100,
+      120,
+      160,
+      200,
+      240,
+      320,
+      400
+     ]
+    },
+    {
+     "name": "ang",
+     "values": [
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(i0)",
+    "abs(ang)",
+    "max(0,1-abs(i0-round(i0/4)*4))",
+    "abs(i0/4-i0/2)",
+    "abs(i0/4-i0)",
+    "abs(i0/4-ang)"
+   ],
+   "answer": "i0/4",
+   "check": "risposta*4-i0",
+   "prompt": "Luce polarizzata di intensità \\({{i0}}\\) unità attraversa un polarizzatore ruotato di \\({{ang}}\\) gradi rispetto alla direzione di polarizzazione. Quanta intensità esce?",
+   "explanation": "La legge di Malus dà \\(I_0\\cos^2\\theta\\), e il coseno di sessanta gradi vale un mezzo: \\({{i0}}/4={{risposta}}\\) unità.",
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "i0/2",
+     "why": "Il coseno va elevato al quadrato."
+    },
+    {
+     "value": "i0",
+     "why": "Il polarizzatore ruotato lascia passare una parte della luce."
+    },
+    {
+     "value": "i0*3/4",
+     "why": "Il coseno di sessanta gradi vale un mezzo, e il suo quadrato un quarto."
+    },
+    {
+     "value": "i0*2",
+     "why": "Un polarizzatore riduce l’intensità della luce che lo attraversa."
+    }
+   ]
+  }
+ ]
+}
