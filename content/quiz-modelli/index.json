@@ -550,6 +550,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 1253
+  },
+  {
+   "unit": "physics-26",
+   "planet": 50,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Luce, radiazione e vele solari · modelli parametrici",
+   "path": "content/quiz-modelli/physics-26.json",
+   "modelli": 14,
+   "concetti": 14,
+   "riserva": 1322
   }
  ]
 }

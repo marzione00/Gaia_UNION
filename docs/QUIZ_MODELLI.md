@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 884 su 50 unità delle 125 con moduli, per una riserva di 9.160.094 quesiti concreti. I concetti coperti sono 896 dei 896 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 898 su 51 unità delle 125 con moduli, per una riserva di 9.161.416 quesiti concreti. I concetti coperti sono 910 dei 910 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -58,6 +58,7 @@ Finora i modelli sono 884 su 50 unità delle 125 con moduli, per una riserva di 
 | physics-23 | 17 | 2517 | 16 | 16 | nessuno |
 | physics-24 | 16 | 2192 | 16 | 16 | nessuno |
 | physics-25 | 16 | 1253 | 16 | 16 | nessuno |
+| physics-26 | 14 | 1322 | 14 | 14 | nessuno |
 
 ## math-a
 
@@ -1292,3 +1293,24 @@ Difficoltà: 1 base, 10 media, 5 alta.
 | `pf25-bande` | bande nei solidi | media | 120 | 66 | bande nei solidi e tecnologie quantistiche |
 
 Difficoltà: 0 base, 8 media, 8 alta.
+
+## physics-26
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf26-campi-propagano` | campi che si propagano | media | 110 | 28 | campi che si propagano; velocità della luce e costanti del vuoto |
+| `pf26-spettro` | spettro elettromagnetico | media | 110 | 109 | spettro elettromagnetico |
+| `pf26-finestre` | finestre dell’atmosfera | media | 110 | 54 | finestre dell'atmosfera |
+| `pf26-poynting` | intensità e vettore di Poynting | media | 110 | 105 | intensità e vettore di Poynting |
+| `pf26-inverso-quadrato` | legge dell’inverso del quadrato | media | 110 | 26 | legge dell'inverso del quadrato |
+| `pf26-costante-solare` | costante solare e flusso dei pianeti | alta | 130 | 75 | costante solare e flusso dei pianeti; legge dell'inverso del quadrato |
+| `pf26-quantita-moto-luce` | quantità di moto della luce | media | 120 | 23 | quantità di moto della luce |
+| `pf26-pressione-radiazione` | pressione di radiazione | alta | 130 | 141 | pressione di radiazione |
+| `pf26-pressione-specchio` | pressione su uno specchio | alta | 130 | 145 | pressione di radiazione; vele solari |
+| `pf26-luce-gravita` | rapporto fra pressione della luce e gravità | alta | 140 | 48 | rapporto fra pressione della luce e gravità |
+| `pf26-vela-solare` | vele solari | alta | 140 | 157 | vele solari |
+| `pf26-polarizzazione` | polarizzazione | media | 110 | 162 | polarizzazione |
+| `pf26-malus` | legge di Malus | media | 120 | 174 | legge di Malus |
+| `pf26-luminosita` | luminosità delle stelle | alta | 140 | 75 | luminosità delle stelle; legge dell'inverso del quadrato |
+
+Difficoltà: 0 base, 8 media, 6 alta.
