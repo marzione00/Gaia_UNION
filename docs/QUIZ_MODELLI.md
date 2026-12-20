@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1031 su 62 unità delle 125 con moduli, per una riserva di 9.175.682 quesiti concreti. I concetti coperti sono 1042 dei 1042 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1043 su 63 unità delle 125 con moduli, per una riserva di 9.176.694 quesiti concreti. I concetti coperti sono 1054 dei 1054 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -70,6 +70,7 @@ Finora i modelli sono 1031 su 62 unità delle 125 con moduli, per una riserva di
 | physics-35 | 12 | 1115 | 12 | 12 | nessuno |
 | physics-36 | 12 | 904 | 12 | 12 | nessuno |
 | physics-37 | 12 | 1027 | 12 | 12 | nessuno |
+| physics-38 | 12 | 1012 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1535,3 +1536,22 @@ Difficoltà: 1 base, 1 media, 10 alta.
 | `pf37-righe-proibite` | righe proibite e aurore | alta | 140 | 54 | righe proibite e aurore |
 
 Difficoltà: 0 base, 2 media, 10 alta.
+
+## physics-38
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf38-rutherford` | scoperta del nucleo e diffusione di Rutherford | media | 120 | 100 | scoperta del nucleo e diffusione di Rutherford |
+| `pf38-raggio-nucleo` | raggio e densità dei nuclei | alta | 130 | 75 | raggio e densità dei nuclei |
+| `pf38-isotopi` | isotopi e valle di stabilità | base | 110 | 134 | isotopi e valle di stabilità |
+| `pf38-energia-legame` | energia di legame e curva per nucleone | media | 120 | 84 | energia di legame e curva per nucleone |
+| `pf38-decadimento` | legge del decadimento e tempo di dimezzamento | media | 120 | 56 | legge del decadimento e tempo di dimezzamento |
+| `pf38-attivita` | attività e catene di decadimento | media | 120 | 54 | attività e catene di decadimento |
+| `pf38-alfa` | decadimento alfa ed effetto tunnel | media | 120 | 63 | decadimento alfa ed effetto tunnel |
+| `pf38-beta` | decadimento beta e neutrini | media | 120 | 70 | decadimento beta e neutrini |
+| `pf38-datazione` | datazione radiometrica | alta | 130 | 139 | datazione radiometrica |
+| `pf38-carbonio` | carbonio-14 e isotopi cosmogenici | alta | 130 | 53 | carbonio-14 e isotopi cosmogenici |
+| `pf38-dose` | dose di radiazione e protezione | media | 130 | 141 | dose di radiazione e protezione |
+| `pf38-goccia` | modello a goccia e numeri magici | alta | 140 | 43 | modello a goccia e numeri magici |
+
+Difficoltà: 1 base, 7 media, 4 alta.

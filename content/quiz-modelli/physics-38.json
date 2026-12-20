@@ -1,0 +1,924 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-38",
+ "planet": 62,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Nuclei e radioattività · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf38-rutherford",
+   "topic": "scoperta del nucleo e diffusione di Rutherford",
+   "concepts": [
+    "scoperta del nucleo e diffusione di Rutherford"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "particelle",
+     "values": [
+      1000,
+      2000,
+      2500,
+      4000,
+      5000,
+      8000,
+      10000,
+      16000,
+      20000,
+      25000,
+      40000,
+      50000,
+      80000,
+      100000,
+      200000,
+      250000,
+      400000,
+      500000,
+      1000000
+     ]
+    },
+    {
+     "name": "rap",
+     "values": [
+      1000,
+      2000,
+      2500,
+      4000,
+      5000,
+      8000,
+      10000,
+      20000,
+      25000,
+      50000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(particelle)",
+    "abs(rap)",
+    "max(0,1-abs(particelle-round(particelle/rap)*rap))",
+    "abs(particelle/rap-particelle)",
+    "abs(particelle/rap-rap)",
+    "abs(particelle/rap-particelle*rap)"
+   ],
+   "answer": "particelle/rap",
+   "check": "risposta*rap-particelle",
+   "prompt": "Su una lamina arrivano \\({{particelle}}\\) particelle alfa e una su \\({{rap}}\\) torna indietro. Quante tornano indietro?",
+   "explanation": "Le particelle respinte sono \\({{particelle}}/{{rap}}={{risposta}}\\): poche, ma abbastanza da rivelare un nucleo piccolo e massiccio.",
+   "format": "\\({{valore}}\\) particelle",
+   "distractors": [
+    {
+     "value": "particelle*rap",
+     "why": "Il numero totale va diviso per il rapporto."
+    },
+    {
+     "value": "particelle",
+     "why": "Quello è il numero delle particelle incidenti."
+    },
+    {
+     "value": "rap",
+     "why": "Quello è il rapporto fra incidenti e respinte."
+    },
+    {
+     "value": "particelle/rap*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf38-raggio-nucleo",
+   "topic": "raggio e densità dei nuclei",
+   "concepts": [
+    "raggio e densità dei nuclei"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "r0",
+     "values": [
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30,
+      32,
+      35,
+      36,
+      40,
+      45,
+      48,
+      50,
+      60,
+      70,
+      72,
+      80,
+      90,
+      100,
+      120
+     ]
+    },
+    {
+     "name": "a",
+     "values": [
+      8,
+      27,
+      64,
+      125,
+      216,
+      343,
+      512,
+      729,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r0)",
+    "abs(a)",
+    "max(0,1-abs(a-round(pow(a,1/3))*round(pow(a,1/3))*round(pow(a,1/3))))",
+    "max(0,1-abs(r0*round(pow(a,1/3))-round(r0*round(pow(a,1/3))/10)*10))",
+    "abs(r0*round(pow(a,1/3))/10-r0)",
+    "abs(r0*round(pow(a,1/3))/10-a)"
+   ],
+   "answer": "r0*round(pow(a,1/3))/10",
+   "check": "risposta*10-r0*round(pow(a,1/3))",
+   "prompt": "Il raggio di un nucleo vale la costante \\({{r0/10|1}}\\) femtometri per la radice cubica del numero di massa. Quanto misura il raggio di un nucleo con \\({{a}}\\) nucleoni?",
+   "explanation": "La radice cubica di \\({{a}}\\) vale \\({{round(pow(a,1/3))}}\\), quindi il raggio vale \\({{r0/10|1}}\\cdot{{round(pow(a,1/3))}}={{risposta}}\\) femtometri: la densità nucleare resta quasi la stessa per tutti i nuclei.",
+   "format": "\\({{valore}}\\ \\mathrm{fm}\\)",
+   "distractors": [
+    {
+     "value": "r0*a/10",
+     "why": "Nel raggio entra la radice cubica del numero di massa."
+    },
+    {
+     "value": "r0/10",
+     "why": "Quella è la costante, in femtometri."
+    },
+    {
+     "value": "a",
+     "why": "Quello è il numero di massa."
+    },
+    {
+     "value": "r0*round(pow(a,1/3))/5",
+     "why": "La costante si legge in decimi di femtometro."
+    }
+   ]
+  },
+  {
+   "id": "pf38-isotopi",
+   "topic": "isotopi e valle di stabilità",
+   "concepts": [
+    "isotopi e valle di stabilità"
+   ],
+   "difficulty": "base",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      12,
+      14,
+      16,
+      23,
+      27,
+      32,
+      40,
+      56,
+      63,
+      108,
+      127,
+      197,
+      207,
+      238
+     ]
+    },
+    {
+     "name": "z",
+     "values": [
+      6,
+      7,
+      8,
+      11,
+      13,
+      16,
+      20,
+      26,
+      29,
+      47,
+      53,
+      79,
+      82,
+      92
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(z)",
+    "max(0,a-z)",
+    "abs(a-2*z)",
+    "abs(a-z-z)"
+   ],
+   "answer": "a-z",
+   "check": "risposta-a+z",
+   "prompt": "Un nucleo ha numero di massa \\({{a}}\\) e numero atomico \\({{z}}\\). Quanti neutroni contiene?",
+   "explanation": "I neutroni sono \\(A-Z={{a}}-{{z}}={{risposta}}\\), e il loro rapporto con i protoni cresce lungo la valle di stabilità.",
+   "format": "\\({{valore}}\\) neutroni",
+   "distractors": [
+    {
+     "value": "a+z",
+     "why": "I neutroni si ottengono sottraendo i protoni al numero di massa."
+    },
+    {
+     "value": "a",
+     "why": "Quello è il numero di massa, che conta anche i protoni."
+    },
+    {
+     "value": "z",
+     "why": "Quello è il numero dei protoni."
+    },
+    {
+     "value": "z-a",
+     "why": "Il numero di massa supera il numero atomico."
+    }
+   ]
+  },
+  {
+   "id": "pf38-energia-legame",
+   "topic": "energia di legame e curva per nucleone",
+   "concepts": [
+    "energia di legame e curva per nucleone"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "per",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "name": "a",
+     "values": [
+      4,
+      12,
+      16,
+      20,
+      24,
+      27,
+      32,
+      40,
+      56,
+      63,
+      108,
+      127,
+      197,
+      207,
+      238
+     ]
+    }
+   ],
+   "guards": [
+    "abs(per)",
+    "abs(a)",
+    "abs(per-a)",
+    "abs(per*a-per)",
+    "abs(per*a-a)",
+    "abs(per-1)"
+   ],
+   "answer": "per*a",
+   "check": "risposta-per*a",
+   "prompt": "Un nucleo con \\({{a}}\\) nucleoni ha energia di legame di \\({{per}}\\) megaelettronvolt per nucleone. Quanta energia di legame ha in tutto?",
+   "explanation": "L’energia totale vale \\({{per}}\\cdot{{a}}={{risposta}}\\) megaelettronvolt, e la curva per nucleone ha il massimo attorno al ferro.",
+   "format": "\\({{valore}}\\ \\mathrm{MeV}\\)",
+   "distractors": [
+    {
+     "value": "per",
+     "why": "Quella è l’energia per un solo nucleone."
+    },
+    {
+     "value": "a",
+     "why": "Quello è il numero dei nucleoni."
+    },
+    {
+     "value": "per+a",
+     "why": "Energia per nucleone e numero di nucleoni si moltiplicano."
+    },
+    {
+     "value": "per*a/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf38-decadimento",
+   "topic": "legge del decadimento e tempo di dimezzamento",
+   "concepts": [
+    "legge del decadimento e tempo di dimezzamento"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n0",
+     "values": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768,
+      960,
+      1920,
+      3840,
+      7680,
+      15360,
+      2400,
+      4800,
+      9600,
+      19200
+     ]
+    },
+    {
+     "name": "dim",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n0)",
+    "abs(dim)",
+    "max(0,1-abs(n0-round(n0/pow(2,dim))*pow(2,dim)))",
+    "abs(n0/pow(2,dim)-n0)",
+    "abs(n0/pow(2,dim)-n0/dim)",
+    "abs(n0/pow(2,dim)-dim)"
+   ],
+   "answer": "n0/pow(2,dim)",
+   "check": "risposta*pow(2,dim)-n0",
+   "prompt": "Un campione parte con \\({{n0}}\\) nuclei. Quanti ne restano dopo \\({{dim}}\\) tempi di dimezzamento?",
+   "explanation": "Ogni tempo di dimezzamento dimezza i nuclei: \\({{n0}}/2^{{dim}}={{risposta}}\\) nuclei.",
+   "format": "\\({{valore}}\\) nuclei",
+   "distractors": [
+    {
+     "value": "n0/dim",
+     "why": "Il decadimento è esponenziale, quindi ogni tempo dimezza il numero."
+    },
+    {
+     "value": "n0",
+     "why": "Il campione decade con il tempo."
+    },
+    {
+     "value": "n0*pow(2,dim)",
+     "why": "Il numero dei nuclei cala."
+    },
+    {
+     "value": "dim",
+     "why": "Quello è il numero dei tempi di dimezzamento."
+    }
+   ]
+  },
+  {
+   "id": "pf38-attivita",
+   "topic": "attività e catene di decadimento",
+   "concepts": [
+    "attività e catene di decadimento"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "a0",
+     "values": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      960,
+      1920,
+      3840,
+      7680,
+      2400,
+      4800,
+      9600,
+      19200,
+      38400
+     ]
+    },
+    {
+     "name": "dim",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a0)",
+    "abs(dim)",
+    "max(0,1-abs(a0-round(a0/pow(2,dim))*pow(2,dim)))",
+    "abs(a0/pow(2,dim)-a0)",
+    "abs(a0/pow(2,dim)-a0/dim)",
+    "abs(a0/pow(2,dim)-dim)"
+   ],
+   "answer": "a0/pow(2,dim)",
+   "check": "risposta*pow(2,dim)-a0",
+   "prompt": "Una sorgente ha attività \\({{a0}}\\) becquerel. Quanto vale dopo \\({{dim}}\\) tempi di dimezzamento?",
+   "explanation": "L’attività segue gli stessi dimezzamenti del numero dei nuclei: \\({{a0}}/2^{{dim}}={{risposta}}\\) becquerel.",
+   "format": "\\({{valore}}\\ \\mathrm{Bq}\\)",
+   "distractors": [
+    {
+     "value": "a0/dim",
+     "why": "Il calo è esponenziale, quindi ogni tempo dimezza l’attività."
+    },
+    {
+     "value": "a0",
+     "why": "L’attività cala con il tempo."
+    },
+    {
+     "value": "a0*pow(2,dim)",
+     "why": "L’attività cala con il tempo."
+    },
+    {
+     "value": "dim",
+     "why": "Quello è il numero dei tempi di dimezzamento."
+    }
+   ]
+  },
+  {
+   "id": "pf38-alfa",
+   "topic": "decadimento alfa ed effetto tunnel",
+   "concepts": [
+    "decadimento alfa ed effetto tunnel"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      210,
+      212,
+      214,
+      218,
+      222,
+      226,
+      230,
+      234,
+      238
+     ]
+    },
+    {
+     "name": "z",
+     "values": [
+      82,
+      83,
+      84,
+      86,
+      88,
+      90,
+      92
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(z)",
+    "max(0,a-z)",
+    "abs(a-4-z+2)",
+    "abs(a-2*z)"
+   ],
+   "answer": "a-4",
+   "check": "risposta-a+4",
+   "prompt": "Un nucleo con numero di massa \\({{a}}\\) e numero atomico \\({{z}}\\) emette una particella alfa. Quanto vale il numero di massa del nucleo figlio?",
+   "explanation": "La particella alfa porta via due protoni e due neutroni: \\({{a}}-4={{risposta}}\\), e il tunnel quantistico spiega come riesca a uscire dalla barriera.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "a-2",
+     "why": "La particella alfa porta via quattro nucleoni in tutto."
+    },
+    {
+     "value": "a",
+     "why": "Il numero di massa cala di quattro."
+    },
+    {
+     "value": "z-2",
+     "why": "Quello è il numero atomico del figlio."
+    },
+    {
+     "value": "a+4",
+     "why": "Il numero di massa cala."
+    }
+   ]
+  },
+  {
+   "id": "pf38-beta",
+   "topic": "decadimento beta e neutrini",
+   "concepts": [
+    "decadimento beta e neutrini"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      14,
+      32,
+      40,
+      60,
+      90,
+      131,
+      137,
+      210,
+      234
+     ]
+    },
+    {
+     "name": "z",
+     "values": [
+      1,
+      6,
+      15,
+      19,
+      27,
+      38,
+      53,
+      55,
+      82,
+      90
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(z)",
+    "max(0,a-z)",
+    "abs(z+1-z)",
+    "abs(a-z-1)"
+   ],
+   "answer": "z+1",
+   "check": "risposta-z-1",
+   "prompt": "Un nucleo con numero di massa \\({{a}}\\) e numero atomico \\({{z}}\\) subisce un decadimento beta meno. Quanto vale il numero atomico del figlio?",
+   "explanation": "Un neutrone diventa protone, quindi \\(Z\\) sale di uno: \\({{z}}+1={{risposta}}\\), mentre il numero di massa resta \\({{a}}\\) e un antineutrino porta via parte dell’energia.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "z-1",
+     "why": "Nel beta meno il numero atomico sale."
+    },
+    {
+     "value": "z",
+     "why": "Il decadimento beta cambia il numero atomico."
+    },
+    {
+     "value": "a",
+     "why": "Quello è il numero di massa, che resta uguale."
+    },
+    {
+     "value": "a-z",
+     "why": "Quello è il numero dei neutroni prima del decadimento."
+    }
+   ]
+  },
+  {
+   "id": "pf38-datazione",
+   "topic": "datazione radiometrica",
+   "concepts": [
+    "datazione radiometrica"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "tempo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      100,
+      125,
+      150,
+      200,
+      250,
+      300,
+      500,
+      700,
+      1000,
+      1250,
+      1300,
+      4500
+     ]
+    },
+    {
+     "name": "dim",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tempo)",
+    "abs(dim)",
+    "abs(tempo-dim)",
+    "abs(tempo*dim-tempo)",
+    "abs(tempo*dim-dim)",
+    "abs(dim-1)"
+   ],
+   "answer": "tempo*dim",
+   "check": "risposta-tempo*dim",
+   "prompt": "Un isotopo ha tempo di dimezzamento di \\({{tempo}}\\) milioni di anni e una roccia mostra \\({{dim}}\\) dimezzamenti già avvenuti. Quanti anni ha la roccia, in milioni?",
+   "explanation": "L’età vale il tempo di dimezzamento per il numero dei dimezzamenti: \\({{tempo}}\\cdot{{dim}}={{risposta}}\\) milioni di anni.",
+   "format": "\\({{valore}}\\) milioni di anni",
+   "distractors": [
+    {
+     "value": "tempo",
+     "why": "Quello è un solo tempo di dimezzamento."
+    },
+    {
+     "value": "dim",
+     "why": "Quello è il numero dei dimezzamenti."
+    },
+    {
+     "value": "tempo+dim",
+     "why": "Il tempo di dimezzamento va moltiplicato per il numero dei dimezzamenti."
+    },
+    {
+     "value": "tempo*dim/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf38-carbonio",
+   "topic": "carbonio-14 e isotopi cosmogenici",
+   "concepts": [
+    "carbonio-14 e isotopi cosmogenici"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "tempo",
+     "values": [
+      5730
+     ]
+    },
+    {
+     "name": "dim",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "name": "frazione",
+     "values": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tempo)",
+    "abs(dim)",
+    "abs(frazione)",
+    "abs(tempo*dim-tempo)",
+    "abs(tempo*dim-dim)",
+    "abs(dim-1)"
+   ],
+   "answer": "tempo*dim",
+   "check": "risposta-tempo*dim",
+   "prompt": "Un reperto conserva una frazione di carbonio-14 pari a un \\({{frazione}}\\)esimo di quella iniziale, dopo \\({{dim}}\\) dimezzamenti da \\({{tempo}}\\) anni ciascuno. Quanti anni ha?",
+   "explanation": "L’età vale \\({{tempo}}\\cdot{{dim}}={{risposta}}\\) anni, e oltre una quarantina di migliaia di anni il carbonio-14 diventa troppo scarso da misurare.",
+   "format": "\\({{valore}}\\) anni",
+   "distractors": [
+    {
+     "value": "tempo",
+     "why": "Quello è un solo tempo di dimezzamento."
+    },
+    {
+     "value": "dim",
+     "why": "Quello è il numero dei dimezzamenti."
+    },
+    {
+     "value": "frazione",
+     "why": "Quello è il denominatore della frazione rimasta."
+    },
+    {
+     "value": "tempo*frazione",
+     "why": "L’età dipende dal numero dei dimezzamenti."
+    }
+   ]
+  },
+  {
+   "id": "pf38-dose",
+   "topic": "dose di radiazione e protezione",
+   "concepts": [
+    "dose di radiazione e protezione"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "dose",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      100,
+      120,
+      150,
+      200
+     ]
+    },
+    {
+     "name": "spessori",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dose)",
+    "abs(spessori)",
+    "max(0,1-abs(dose*pow(2,spessori)-round(dose*pow(2,spessori)/pow(2,spessori))*pow(2,spessori)))",
+    "abs(dose*pow(2,spessori)-dose)",
+    "abs(dose*pow(2,spessori)-spessori)"
+   ],
+   "answer": "dose*pow(2,spessori)",
+   "check": "risposta-dose*pow(2,spessori)",
+   "prompt": "Dietro \\({{spessori}}\\) spessori dimezzanti la dose misurata vale \\({{dose}}\\) microsievert all’ora. Quanto varrebbe senza schermatura?",
+   "explanation": "Ogni spessore dimezzante riduce la dose a metà, quindi senza schermo si avrebbe \\({{dose}}\\cdot2^{{spessori}}={{risposta}}\\) microsievert all’ora.",
+   "format": "\\({{valore}}\\ \\mathrm{\\mu Sv/h}\\)",
+   "distractors": [
+    {
+     "value": "dose",
+     "why": "Quella è la dose già schermata."
+    },
+    {
+     "value": "dose*spessori",
+     "why": "Ogni spessore dimezza, quindi la crescita è esponenziale."
+    },
+    {
+     "value": "spessori",
+     "why": "Quello è il numero degli spessori."
+    },
+    {
+     "value": "dose*pow(2,spessori)*2",
+     "why": "Gli spessori sono già contati tutti."
+    }
+   ]
+  },
+  {
+   "id": "pf38-goccia",
+   "topic": "modello a goccia e numeri magici",
+   "concepts": [
+    "modello a goccia e numeri magici"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      4,
+      16,
+      40,
+      48,
+      56,
+      90,
+      118,
+      120,
+      126,
+      208
+     ]
+    },
+    {
+     "name": "magici",
+     "values": [
+      2,
+      8,
+      20,
+      28,
+      50,
+      82,
+      126
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(magici)",
+    "max(0,a-magici)",
+    "abs(a-2*magici)",
+    "abs(a-magici-magici)"
+   ],
+   "answer": "a-magici",
+   "check": "risposta-a+magici",
+   "prompt": "Un nucleo ha \\({{a}}\\) nucleoni e ne contiene \\({{magici}}\\) di un tipo, in numero magico. Quanti nucleoni restano dell’altro tipo?",
+   "explanation": "I restanti sono \\({{a}}-{{magici}}={{risposta}}\\): il modello a goccia spiega l’andamento generale dell’energia di legame, mentre i numeri magici chiedono il modello a strati.",
+   "format": "\\({{valore}}\\) nucleoni",
+   "distractors": [
+    {
+     "value": "a+magici",
+     "why": "I nucleoni del secondo tipo si ottengono per differenza."
+    },
+    {
+     "value": "a",
+     "why": "Quello è il numero totale dei nucleoni."
+    },
+    {
+     "value": "magici",
+     "why": "Quello è il numero magico dato."
+    },
+    {
+     "value": "magici-a",
+     "why": "Il numero totale supera quello dei soli nucleoni magici."
+    }
+   ]
+  }
+ ]
+}
