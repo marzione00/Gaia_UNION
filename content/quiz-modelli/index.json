@@ -319,6 +319,17 @@
    "modelli": 18,
    "concetti": 18,
    "riserva": 1486
+  },
+  {
+   "unit": "physics-05",
+   "planet": 29,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Traiettorie e lanci · modelli parametrici",
+   "path": "content/quiz-modelli/physics-05.json",
+   "modelli": 17,
+   "concetti": 18,
+   "riserva": 1566
   }
  ]
 }

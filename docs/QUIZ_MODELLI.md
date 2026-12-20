@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 532 su 29 unità delle 125 con moduli, per una riserva di 8.757.239 quesiti concreti. I concetti coperti sono 545 dei 545 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 549 su 30 unità delle 125 con moduli, per una riserva di 8.758.805 quesiti concreti. I concetti coperti sono 563 dei 563 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -37,6 +37,7 @@ Finora i modelli sono 532 su 29 unità delle 125 con moduli, per una riserva di 
 | physics-02 | 19 | 370.769 | 20 | 20 | nessuno |
 | physics-03 | 18 | 2474 | 18 | 18 | nessuno |
 | physics-04 | 18 | 1486 | 18 | 18 | nessuno |
+| physics-05 | 17 | 1566 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -772,3 +773,27 @@ Difficoltà: 6 base, 9 media, 3 alta.
 | `pf04-parabola` | grafico parabolico | media | 90 | 72 | grafico posizione-tempo parabolico; legge oraria del moto accelerato |
 
 Difficoltà: 4 base, 9 media, 5 alta.
+
+## physics-05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf05-indipendenza` | indipendenza dei moti | base | 70 | 372 | indipendenza dei moti orizzontale e verticale; composizione di moti |
+| `pf05-lancio-orizzontale` | lancio orizzontale | media | 90 | 36 | lancio orizzontale; tempo di volo |
+| `pf05-gittata` | gittata | media | 90 | 320 | gittata; lancio orizzontale |
+| `pf05-traiettoria` | equazione della traiettoria | alta | 100 | 121 | equazione della traiettoria; moto parabolico |
+| `pf05-tempo-volo` | tempo di volo obliquo | media | 90 | 48 | tempo di volo; moto parabolico; angolo di lancio e gittata massima |
+| `pf05-altezza-max` | altezza massima | media | 90 | 154 | altezza massima; moto parabolico |
+| `pf05-gittata-massima` | angolo di gittata massima | media | 80 | 21 | angolo di lancio e gittata massima |
+| `pf05-velocita-traiettoria` | velocità lungo la traiettoria | media | 90 | 24 | velocità lungo la traiettoria; composizione di moti |
+| `pf05-periodo` | periodo e frequenza | base | 70 | 57 | periodo, frequenza e velocità angolare; moto circolare uniforme |
+| `pf05-centripeta` | accelerazione centripeta | media | 90 | 32 | accelerazione centripeta; moto circolare uniforme |
+| `pf05-angolare` | velocità angolare | media | 80 | 72 | periodo, frequenza e velocità angolare; moto circolare uniforme |
+| `pf05-tangenziale` | componenti dell'accelerazione | alta | 100 | 62 | componenti tangenziale e normale dell'accelerazione |
+| `pf05-relativo-lanci` | moto relativo nei lanci | media | 90 | 53 | moto relativo nei lanci; composizione di moti |
+| `pf05-resistenza` | resistenza dell'aria | media | 90 | 38 | resistenza dell'aria nelle traiettorie; limiti delle idealizzazioni cinematiche |
+| `pf05-sensibilita` | sensibilità della gittata | alta | 100 | 20 | incertezza e sensibilità della gittata |
+| `pf05-idealizzazioni` | limiti delle idealizzazioni | media | 90 | 30 | limiti delle idealizzazioni cinematiche; resistenza dell'aria nelle traiettorie |
+| `pf05-composizione` | composizione di moti | base | 80 | 106 | composizione di moti; indipendenza dei moti orizzontale e verticale |
+
+Difficoltà: 3 base, 11 media, 3 alta.
