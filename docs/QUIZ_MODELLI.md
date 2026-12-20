@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 959 su 56 unità delle 125 con moduli, per una riserva di 9.166.764 quesiti concreti. I concetti coperti sono 970 dei 970 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 971 su 57 unità delle 125 con moduli, per una riserva di 9.168.086 quesiti concreti. I concetti coperti sono 982 dei 982 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -64,6 +64,7 @@ Finora i modelli sono 959 su 56 unità delle 125 con moduli, per una riserva di 
 | physics-29 | 12 | 1197 | 12 | 12 | nessuno |
 | physics-30 | 12 | 988 | 12 | 12 | nessuno |
 | physics-31 | 12 | 983 | 12 | 12 | nessuno |
+| physics-32 | 12 | 1322 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1415,3 +1416,22 @@ Difficoltà: 0 base, 6 media, 6 alta.
 | `pf31-circuito-globale` | circuito elettrico globale | alta | 140 | 42 | circuito elettrico globale |
 
 Difficoltà: 1 base, 5 media, 6 alta.
+
+## physics-32
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf32-lorentz` | forza di Lorentz | base | 90 | 504 | forza di Lorentz |
+| `pf32-selettore` | selettore di velocità | media | 120 | 66 | selettore di velocità |
+| `pf32-hall` | effetto Hall | alta | 130 | 119 | effetto Hall |
+| `pf32-ciclotrone` | frequenza di ciclotrone | alta | 130 | 55 | frequenza di ciclotrone |
+| `pf32-larmor` | raggio di Larmor | alta | 130 | 69 | raggio di Larmor |
+| `pf32-elicoidale` | moto elicoidale | alta | 130 | 50 | moto elicoidale |
+| `pf32-rigidita` | rigidità magnetica | alta | 130 | 79 | rigidità magnetica |
+| `pf32-spettrometro` | spettrometri di massa | alta | 140 | 119 | spettrometri di massa |
+| `pf32-acceleratori` | acceleratori circolari | alta | 140 | 62 | acceleratori circolari; rigidità magnetica |
+| `pf32-magnetosfera` | vento stellare e magnetosfera | alta | 140 | 55 | vento stellare e magnetosfera |
+| `pf32-specchi-magnetici` | specchi magnetici e fasce di radiazione | alta | 140 | 63 | specchi magnetici e fasce di radiazione |
+| `pf32-aurore` | aurore e raggi cosmici | alta | 140 | 81 | aurore e raggi cosmici |
+
+Difficoltà: 1 base, 1 media, 10 alta.

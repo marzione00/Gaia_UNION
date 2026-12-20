@@ -616,6 +616,17 @@
    "modelli": 12,
    "concetti": 12,
    "riserva": 983
+  },
+  {
+   "unit": "physics-32",
+   "planet": 56,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Cariche nei campi magnetici · modelli parametrici",
+   "path": "content/quiz-modelli/physics-32.json",
+   "modelli": 12,
+   "concetti": 12,
+   "riserva": 1322
   }
  ]
 }
