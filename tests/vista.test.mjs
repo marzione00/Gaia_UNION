@@ -33,7 +33,7 @@ test('vista: la riga di stato dice ambito, posizione e tempo', () => {
     assert.match(status(t, 0), /nessuna prova in corso/);
     execute(t, 'SIM matematica 5', { banks, now: 0 });
     const s = status(t, 0);
-    assert.match(s, /^matematica · .+ · (quesito )?1\/5( · date 0)? · \d\d:\d\d$/);
+    assert.match(s, /^matematica · .+ · (quesito )?1\/5( · risposte 0)? · \d\d:\d\d$/);
     execute(t, 'A', { banks, now: 1000 });
     assert.match(status(t, 1000), /2\/5/);
     // Su una griglia stretta la stessa riga si accorcia, perché la console non la manda a capo.

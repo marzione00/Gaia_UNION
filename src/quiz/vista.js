@@ -72,7 +72,7 @@ export function heading(t, now = Date.now(), cols = MAX_COLS) {
     const q = current(t), tot = t.run.questions.length, n = Math.min(t.run.index + 1, tot);
     const s = remaining(t, now), mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
     const totale = Math.max(1, Math.round((t.run.deadline - t.run.startedAt) / 1000));
-    const lungo = `quesito ${n}/${tot} · date ${Object.keys(t.run.answers).length} · ${mm}:${ss}`;
+    const lungo = `quesito ${n}/${tot} · risposte ${Object.keys(t.run.answers).length} · ${mm}:${ss}`;
     const corto = `${n}/${tot} · ${mm}:${ss}`;
     const sinistra = `${t.run.scope}${q ? ' · ' + q.topic : ''}`;
     const scelta = sinistra.length + lungo.length + 3 <= cols ? stringa(sinistra, lungo, t.run.scope) : stringa(sinistra, corto, t.run.scope);
