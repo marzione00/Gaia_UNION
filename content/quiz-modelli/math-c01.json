@@ -378,7 +378,8 @@
     "abs(b)",
     "abs(c)",
     "abs(x0)",
-    "abs(a*x0*x0+b*x0+c)"
+    "abs(a*x0*x0+b*x0+c)",
+    "abs(b*b-1)"
    ],
    "answer": "a*x0*x0+b*x0+c",
    "check": "risposta-(a*x0*x0+b*x0+c)",

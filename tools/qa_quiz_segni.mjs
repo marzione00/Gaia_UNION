@@ -35,3 +35,25 @@ for (const f of fs.readdirSync('content/quiz-modelli').filter(x => x.endsWith('.
 }
 
 console.log(bad ? `Segni accostati possibili: ${bad}.` : 'Nessun segno accostato possibile nei modelli.');
+
+// A coefficient drawn as ±1 would be printed in full («1x»), which betrays the generation: the plain
+// form of every question is read over many seeds, as the console of the simulations would write it.
+import { drawQuestion } from '../src/quiz/modelli.js';
+import { plain } from '../src/quiz/testo.js';
+const unit = /(?:^|[^0-9A-Za-zα-ω.,])1(?=[a-z][^a-z])/u;
+let ones = 0;
+for (const f of fs.readdirSync('content/quiz-modelli').filter(x => x.endsWith('.json') && x !== 'index.json')) {
+    const d = JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8'));
+    for (const t of d.templates) {
+        let found = null;
+        for (let seed = 1; seed <= 40 && !found; seed++) {
+            const q = drawQuestion(t, seed);
+            for (const s of [q.prompt, q.explanation, ...q.options.map(o => o.text)]) {
+                const p = plain(s), m = p.match(unit);
+                if (m) { found = p.slice(Math.max(0, m.index - 8), m.index + 30); break; }
+            }
+        }
+        if (found) { ones++; console.log(`${d.unit}  ${t.id.padEnd(28)} coefficiente unitario «${found.trim()}»`); }
+    }
+}
+console.log(ones ? `Coefficienti unitari: ${ones}.` : 'Nessun coefficiente unitario scritto per esteso.');

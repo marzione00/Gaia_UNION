@@ -1,0 +1,237 @@
+// The console of the simulations (2.1.0): a buffer of lines, a command line and the state of the run.
+// No drawing and no DOM here, so the whole behaviour of the terminal can be exercised in the tests.
+import { compose, score, mistakes, scopesOf, banksOf, defaultLength, SCORING } from './simulazione.js';
+
+export const PROMPT = 'gaia:~$';
+/** The lines the buffer keeps: beyond this the oldest scroll away. */
+export const BUFFER = 400;
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+/** A new console, with the opening lines. */
+export function newTerminal() {
+    const t = { lines: [], history: [], input: '', run: null, report: null, review: null, saved: null };
+    say(t, 'GAIA · TERMINALE DELLE SIMULAZIONI', 'title');
+    say(t, 'Digita HELP per l’elenco dei comandi, SCOPES per gli ambiti disponibili.', 'note');
+    return t;
+}
+
+function say(t, text, tone = 'out') {
+    for (const line of String(text).split('\n')) t.lines.push({ text: line, tone });
+    while (t.lines.length > BUFFER) t.lines.shift();
+    return t;
+}
+
+/** The time left in the run, in seconds; a run without questions has none. */
+export function remaining(t, now) {
+    if (!t.run || t.run.ended) return 0;
+    return Math.max(0, Math.round((t.run.deadline - now) / 1000));
+}
+
+function clock(seconds) {
+    const m = Math.floor(Math.abs(seconds) / 60), s = Math.abs(seconds) % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+/** The question on screen, with its number, or nothing when the run is over. */
+export function current(t) {
+    if (!t.run || t.run.ended) return null;
+    return t.run.questions[t.run.index] || null;
+}
+
+function showQuestion(t) {
+    const q = current(t);
+    if (!q) return;
+    const n = t.run.index + 1, tot = t.run.questions.length;
+    say(t, '');
+    say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty}`, 'note');
+    say(t, q.prompt, 'ask');
+    for (const o of q.options) say(t, `  ${o.id}) ${o.text}`, 'opt');
+    const given = t.run.answers[q.id];
+    if (given) say(t, `Risposta registrata: ${given}. Scrivi un’altra lettera per cambiarla.`, 'note');
+}
+
+/** The report of a finished run: the grade, where it stands and what went wrong. */
+function showReport(t) {
+    const r = t.report;
+    if (!r) return;
+    say(t, '');
+    say(t, '── ESITO DELLA SIMULAZIONE ──', 'title');
+    say(t, `Ambito: ${r.scope} · ${r.total} quesiti · seme ${r.seed}`);
+    say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`);
+    say(t, `Punteggio grezzo ${r.raw} su ${r.total} (${SCORING.corretta} / ${SCORING.omessa} / ${SCORING.errata})`, r.centesimi >= 60 ? 'good' : 'bad');
+    say(t, `Valutazione ${r.centesimi} su 100 · tempo impiegato ${clock(r.impiegato)}`, r.centesimi >= 60 ? 'good' : 'bad');
+    if (r.difficolta.length) say(t, 'Per difficoltà: ' + r.difficolta.map(d => `${d.livello} ${d.correct}/${d.total}`).join(' · '));
+    const deboli = r.concetti.filter(c => c.correct < c.total).slice(0, 6);
+    if (deboli.length) {
+        say(t, 'Concetti da riprendere:');
+        for (const c of deboli) say(t, `  ${c.concetto} — ${c.correct}/${c.total}`, 'bad');
+    } else say(t, 'Nessun concetto lasciato indietro.', 'good');
+    say(t, r.sbagliati ? `REVIEW ripercorre i ${r.sbagliati} quesiti sbagliati; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
+}
+
+function finish(t, now, reason = 'consegna') {
+    const run = t.run;
+    run.ended = true;
+    const g = score(run.questions, run.answers);
+    const wrong = mistakes(run.questions, run.answers);
+    t.report = {
+        ...g, scope: run.scope, seed: run.seed, impiegato: Math.round((Math.min(now, run.deadline) - run.startedAt) / 1000),
+        sbagliati: wrong.length, elenco: wrong.map(q => q.id)
+    };
+    t.review = null;
+    t.saved = null;
+    say(t, '');
+    say(t, reason === 'tempo' ? 'Tempo esaurito: la prova viene consegnata.' : 'Prova consegnata.', 'note');
+    showReport(t);
+}
+
+/** The run in progress, in the few fields that rebuild it from the seed. */
+export function snapshot(t) {
+    if (!t.run || t.run.ended) return null;
+    const r = t.run;
+    return { scope: r.scope, seed: r.seed, length: r.questions.length, index: r.index, answers: r.answers, startedAt: r.startedAt, deadline: r.deadline };
+}
+
+/** A run rebuilt from a snapshot: the seed gives back the same questions. */
+export function resume(t, saved, banks, now) {
+    if (!saved || !banks?.length) return false;
+    try {
+        const sim = compose(banks, { scope: saved.scope, length: saved.length, seed: saved.seed });
+        t.run = { scope: saved.scope, seed: saved.seed, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, deadline: saved.deadline, ended: false };
+        say(t, `Ripresa della prova su ${saved.scope}, seme ${saved.seed}: restano ${clock(remaining(t, now))}.`, 'note');
+        showQuestion(t);
+        return true;
+    } catch { return false; }
+}
+
+function start(t, banks, scope, length, seed, now) {
+    const sim = compose(banks, { scope, length, seed });
+    t.run = { scope, seed, questions: sim.questions, index: 0, answers: {}, startedAt: now, deadline: now + sim.secondi * 1000, ended: false };
+    t.report = null; t.review = null;
+    say(t, `Simulazione su ${scope}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, ${clock(sim.secondi)} di tempo, seme ${seed}.`, 'title');
+    say(t, 'Rispondi con una lettera. SKIP passa oltre, BACK torna indietro, STOP consegna.', 'note');
+    showQuestion(t);
+}
+
+export function help(t) {
+    say(t, '');
+    say(t, 'COMANDI', 'title');
+    for (const [c, d] of [
+        ['SIM <ambito> [n]', 'avvia una simulazione; l’ambito è un’unità, una disciplina o «tutto»'],
+        ['A … E', 'registra la risposta e passa al quesito successivo'],
+        ['SKIP / BACK', 'passa oltre senza rispondere, oppure torna al quesito precedente'],
+        ['TIME', 'quanto tempo resta'],
+        ['STOP', 'consegna la prova e mostra la valutazione'],
+        ['REVIEW', 'ripercorre i quesiti sbagliati con la spiegazione'],
+        ['SEED <n>', 'ripete la prova di quel seme sullo stesso ambito'],
+        ['LAST', 'ristampa l’ultima valutazione'],
+        ['SCOPES', 'elenca gli ambiti disponibili'],
+        ['CLEAR', 'pulisce lo schermo']
+    ]) say(t, `  ${c.padEnd(18)} ${d}`);
+    return t;
+}
+
+function scopes(t, banks) {
+    const s = scopesOf(banks);
+    say(t, '');
+    say(t, 'AMBITI', 'title');
+    say(t, `  tutto             ${s.tutto.unita} unità · ${s.tutto.templates} modelli`);
+    for (const d of s.discipline) say(t, `  ${d.key.padEnd(18)}${d.unita} unità · ${d.templates} modelli`);
+    say(t, '  unità: ' + s.units.map(u => u.key).join(' '), 'note');
+    return t;
+}
+
+function reviewStep(t) {
+    const list = t.review;
+    if (!list || !list.queue.length) { say(t, 'Ripasso concluso.', 'note'); t.review = null; return t; }
+    const q = list.queue.shift();
+    const given = list.answers[q.id];
+    say(t, '');
+    say(t, `${q.unita} · ${q.topic}`, 'note');
+    say(t, q.prompt, 'ask');
+    say(t, `Hai risposto ${given}: ${q.distractors[given] || 'risposta errata.'}`, 'bad');
+    say(t, `Esatta ${q.correctOptionId}) ${q.options.find(o => o.id === q.correctOptionId).text}`, 'good');
+    say(t, q.explanation);
+    say(t, list.queue.length ? `Restano ${list.queue.length} quesiti: REVIEW prosegue.` : 'Era l’ultimo.', 'note');
+    return t;
+}
+
+/**
+ * One line typed at the prompt. `ctx` carries the banks and the clock, so the terminal stays free of
+ * globals: every command answers in the buffer, and nothing is thrown at the person.
+ */
+export function execute(t, input, { banks = [], now = Date.now() } = {}) {
+    const raw = String(input || '').trim();
+    if (raw) { t.history.push(raw); if (t.history.length > 50) t.history.shift(); }
+    say(t, `${PROMPT} ${raw}`, 'cmd');
+    if (!raw) return t;
+    // A run whose time is over is handed in before the command is read, so no answer slips past the deadline.
+    if (t.run && !t.run.ended && now >= t.run.deadline) finish(t, now, 'tempo');
+    const [head, ...rest] = raw.split(/\s+/);
+    const cmd = head.toUpperCase();
+    const q = current(t);
+    if (LETTERS.includes(cmd) && cmd.length === 1) {
+        if (!q) { say(t, 'Nessuna prova in corso: avviala con SIM.', 'note'); return t; }
+        t.run.answers[q.id] = cmd;
+        if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Ultimo quesito registrato: STOP consegna la prova.', 'note'); return t; }
+        t.run.index++;
+        showQuestion(t);
+        return t;
+    }
+    switch (cmd) {
+        case 'HELP': case 'AIUTO': return help(t);
+        case 'SCOPES': case 'AMBITI': return scopes(t, banks);
+        case 'CLEAR': t.lines = []; return t;
+        case 'SIM': {
+            if (!banks.length) { say(t, 'Nessuna banca di modelli caricata.', 'bad'); return t; }
+            const scope = rest[0] || 'tutto';
+            const n = Number(rest[1]);
+            if (!banksOf(banks, scope).length) { say(t, `Ambito sconosciuto: ${scope}. SCOPES elenca quelli disponibili.`, 'bad'); return t; }
+            const seed = Math.floor(now / 1000) % 100000;
+            start(t, banks, scope, Number.isFinite(n) && n > 0 ? Math.floor(n) : defaultLength(banks, scope), seed, now);
+            return t;
+        }
+        case 'SEED': {
+            const seed = Number(rest[0]);
+            if (!Number.isFinite(seed)) { say(t, 'Indica il seme: SEED 12345.', 'bad'); return t; }
+            const scope = rest[1] || t.report?.scope || t.run?.scope || 'tutto';
+            if (!banksOf(banks, scope).length) { say(t, `Ambito sconosciuto: ${scope}.`, 'bad'); return t; }
+            start(t, banks, scope, defaultLength(banks, scope), Math.floor(seed), now);
+            return t;
+        }
+        case 'SKIP': case 'SALTA':
+            if (!q) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
+            if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Era l’ultimo quesito: STOP consegna la prova.', 'note'); return t; }
+            t.run.index++; showQuestion(t); return t;
+        case 'BACK': case 'INDIETRO':
+            if (!q) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
+            if (!t.run.index) { say(t, 'Sei al primo quesito.', 'note'); return t; }
+            t.run.index--; showQuestion(t); return t;
+        case 'TIME': case 'TEMPO':
+            if (!t.run || t.run.ended) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
+            say(t, `Restano ${clock(remaining(t, now))} su ${clock(Math.round((t.run.deadline - t.run.startedAt) / 1000))}.`);
+            return t;
+        case 'STOP': case 'CONSEGNA': case 'FINE':
+            if (!t.run || t.run.ended) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
+            finish(t, now); return t;
+        case 'REVIEW': case 'RIPASSA': {
+            if (t.review) return reviewStep(t);
+            if (!t.report?.sbagliati) { say(t, 'Nessun errore da ripassare.', 'note'); return t; }
+            const run = t.run;
+            t.review = { queue: mistakes(run.questions, run.answers), answers: run.answers };
+            return reviewStep(t);
+        }
+        case 'LAST': case 'ESITO':
+            if (!t.report) { say(t, 'Nessuna valutazione in archivio.', 'note'); return t; }
+            showReport(t); return t;
+        default:
+            say(t, `Comando sconosciuto: ${head}. HELP elenca i comandi.`, 'bad');
+            return t;
+    }
+}
+
+/** The clock checked between one command and the next, so a run closes by itself when the time is over. */
+export function tick(t, now) {
+    if (t.run && !t.run.ended && now >= t.run.deadline) { finish(t, now, 'tempo'); return true; }
+    return false;
+}

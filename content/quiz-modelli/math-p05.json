@@ -614,7 +614,8 @@
     "abs(a-b)",
     "abs(a*a+b*b)",
     "abs(a*a+b*b-a-b)",
-    "abs(a*a+b*b-2*a*b)"
+    "abs(a*a+b*b-2*a*b)",
+    "abs(b-1)"
    ],
    "answer": "a*a+b*b",
    "check": "risposta-(a*a+b*b)",

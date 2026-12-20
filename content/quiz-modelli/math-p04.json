@@ -94,7 +94,8 @@
     "1-ceil(abs(a/b-round(a/b))-0.000001)",
     "abs(a/b-a)",
     "abs(a/b-b)",
-    "abs(c-d)"
+    "abs(c-d)",
+    "abs(c*c-1)"
    ],
    "answer": "a/b",
    "check": "risposta*b-a",
@@ -470,7 +471,8 @@
    ],
    "guards": [
     "abs(a)",
-    "abs(b)"
+    "abs(b)",
+    "abs(b*b-1)"
    ],
    "answer": "0",
    "check": "risposta",

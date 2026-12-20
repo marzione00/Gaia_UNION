@@ -369,7 +369,9 @@
    "guards": [
     "abs(a)",
     "abs(p)",
-    "abs(a*a*a+p*a*a+q*a+r)"
+    "abs(a*a*a+p*a*a+q*a+r)",
+    "abs(p*p-1)",
+    "abs(q*q-1)"
    ],
    "answer": "a*a*a+p*a*a+q*a+r",
    "check": "risposta-(a*a*a+p*a*a+q*a+r)",
@@ -426,7 +428,10 @@
     "abs(p)",
     "abs(q)",
     "abs(a+p)",
-    "abs(a*(a+p)+q)"
+    "abs(a*(a+p)+q)",
+    "abs(p*p-1)",
+    "abs(q*q-1)",
+    "abs((a+p)*(a+p)-1)"
    ],
    "answer": "a+p",
    "check": "risposta-(a+p)",
@@ -494,7 +499,10 @@
     "abs(r)",
     "abs(p+q+r)",
     "abs(i-j)",
-    "abs(p+q)"
+    "abs(p+q)",
+    "abs(p*p-1)",
+    "abs(q*q-1)",
+    "abs(r*r-1)"
    ],
    "answer": "p+q+r",
    "check": "risposta-(p+q+r)",
@@ -660,7 +668,8 @@
     "abs(p)",
     "abs(q)",
     "abs(p+q)",
-    "abs(p*q)"
+    "abs(p*q)",
+    "abs((p+q)*(p+q)-1)"
    ],
    "answer": "p*q",
    "check": "risposta-p*q",
@@ -765,7 +774,8 @@
     "abs(p)",
     "abs(q)",
     "abs(p+q)",
-    "abs(p*q)"
+    "abs(p*q)",
+    "abs((p+q)*(p+q)-1)"
    ],
    "answer": "p+q",
    "check": "risposta-(p+q)",

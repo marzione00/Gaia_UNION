@@ -129,7 +129,8 @@
     "1-ceil(abs(((x0+a)/b-(x0-c)/d)*b*d-round(((x0+a)/b-(x0-c)/d)*b*d))-0.000001)",
     "abs(x0)",
     "abs(a)",
-    "abs(c)"
+    "abs(c)",
+    "abs((d-b)*(d-b)-1)"
    ],
    "answer": "x0",
    "check": "(risposta+a)/b-(risposta-c)/d-((x0+a)/b-(x0-c)/d)",
@@ -181,7 +182,8 @@
     "abs(p)",
     "abs(s)",
     "abs(p+s)",
-    "abs(p*s)"
+    "abs(p*s)",
+    "abs((p+s)*(p+s)-1)"
    ],
    "answer": "min(p,s)",
    "check": "risposta*risposta-(p+s)*risposta+p*s",
@@ -233,7 +235,9 @@
     }
    ],
    "guards": [
-    "max(0,0-(b*b-4*a*c))"
+    "max(0,0-(b*b-4*a*c))",
+    "abs(a-1)",
+    "abs(b*b-1)"
    ],
    "answer": "b*b-4*a*c",
    "check": "risposta-(b*b-4*a*c)",
@@ -592,7 +596,11 @@
     "abs(y0)",
     "abs(x0-y0)",
     "abs(b)",
-    "abs(d)"
+    "abs(d)",
+    "abs(a-1)",
+    "abs(c-1)",
+    "abs(b*b-1)",
+    "abs(d*d-1)"
    ],
    "answer": "x0",
    "check": "a*risposta+b*y0-(a*x0+b*y0)",
@@ -651,7 +659,9 @@
     "abs(q)",
     "abs(r)",
     "abs(p+q+r)",
-    "abs(p*q*r)"
+    "abs(p*q*r)",
+    "abs((p+q+r)*(p+q+r)-1)",
+    "abs((p*q+p*r+q*r)*(p*q+p*r+q*r)-1)"
    ],
    "answer": "p+q+r",
    "check": "risposta-(p+q+r)",
@@ -953,7 +963,8 @@
     "abs(u)",
     "abs(v)",
     "abs(u+v)",
-    "abs(u*v)"
+    "abs(u*v)",
+    "abs((u+v)*(u+v)-1)"
    ],
    "answer": "min(u,v)",
    "check": "risposta*risposta-(u+v)*risposta+u*v",
@@ -1209,7 +1220,8 @@
     "abs(m-qq)",
     "max(0,m-qq)",
     "1-ceil(abs(n*(qq-1)/(m-qq)-round(n*(qq-1)/(m-qq)))-0.000001)",
-    "max(0,n*(qq-1)/(m-qq)-5)"
+    "max(0,n*(qq-1)/(m-qq)-5)",
+    "abs((m-qq)*(m-qq)-1)"
    ],
    "answer": "n*(qq-1)/(m-qq)",
    "check": "m*risposta+n-qq*(risposta+n)",
@@ -1440,7 +1452,11 @@
     "abs(b)",
     "abs(c)",
     "abs(d)",
-    "abs(a*d)-abs(b*c)+100"
+    "abs(a*d)-abs(b*c)+100",
+    "abs(a*a-1)",
+    "abs(b*b-1)",
+    "abs(c*c-1)",
+    "abs(d*d-1)"
    ],
    "answer": "a*d-b*c",
    "check": "risposta-(a*d-b*c)",
@@ -1498,7 +1514,8 @@
     "abs(c)",
     "abs(a-b)",
     "abs(a-c)",
-    "abs(b-c)"
+    "abs(b-c)",
+    "abs(b-1)"
    ],
    "answer": "a",
    "check": "risposta-a",

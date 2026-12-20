@@ -29,7 +29,7 @@
    "path": "content/quiz-modelli/math-c01.json",
    "modelli": 18,
    "concetti": 21,
-   "riserva": 55819
+   "riserva": 52215
   },
   {
    "unit": "math-c02",
@@ -39,7 +39,7 @@
    "path": "content/quiz-modelli/math-c02.json",
    "modelli": 17,
    "concetti": 20,
-   "riserva": 137402
+   "riserva": 100315
   },
   {
    "unit": "math-c03",
@@ -59,7 +59,7 @@
    "path": "content/quiz-modelli/math-c04.json",
    "modelli": 25,
    "concetti": 19,
-   "riserva": 12501981
+   "riserva": 6215726
   },
   {
    "unit": "math-c05",
@@ -89,7 +89,7 @@
    "path": "content/quiz-modelli/math-c07.json",
    "modelli": 16,
    "concetti": 19,
-   "riserva": 35784
+   "riserva": 35125
   },
   {
    "unit": "math-c08",
@@ -99,7 +99,7 @@
    "path": "content/quiz-modelli/math-c08.json",
    "modelli": 18,
    "concetti": 19,
-   "riserva": 241637
+   "riserva": 240355
   },
   {
    "unit": "math-c09",
@@ -149,7 +149,7 @@
    "path": "content/quiz-modelli/math-p02.json",
    "modelli": 19,
    "concetti": 19,
-   "riserva": 446188
+   "riserva": 293199
   },
   {
    "unit": "math-p03",
@@ -159,7 +159,7 @@
    "path": "content/quiz-modelli/math-p03.json",
    "modelli": 20,
    "concetti": 20,
-   "riserva": 647758
+   "riserva": 629839
   },
   {
    "unit": "math-p04",
@@ -169,7 +169,7 @@
    "path": "content/quiz-modelli/math-p04.json",
    "modelli": 18,
    "concetti": 18,
-   "riserva": 11497
+   "riserva": 10804
   },
   {
    "unit": "math-p05",
@@ -179,7 +179,7 @@
    "path": "content/quiz-modelli/math-p05.json",
    "modelli": 18,
    "concetti": 18,
-   "riserva": 6883
+   "riserva": 6871
   },
   {
    "unit": "math-p06",
@@ -189,7 +189,7 @@
    "path": "content/quiz-modelli/math-p06.json",
    "modelli": 18,
    "concetti": 18,
-   "riserva": 241375
+   "riserva": 241098
   },
   {
    "unit": "math-p07",

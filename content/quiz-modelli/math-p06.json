@@ -37,7 +37,10 @@
     "abs(c)",
     "abs(b*b-4*a*c)",
     "abs(b*b-4*a*c-b*b)",
-    "abs(b*b-4*a*c-(a+c))"
+    "abs(b*b-4*a*c-(a+c))",
+    "abs(a-1)",
+    "abs(b-1)",
+    "abs(c-1)"
    ],
    "answer": "b*b-4*a*c",
    "check": "risposta-(b*b-4*a*c)",
@@ -305,7 +308,8 @@
    "guards": [
     "abs(a)",
     "abs(b)",
-    "abs(4*a*a*a+27*b*b)"
+    "abs(4*a*a*a+27*b*b)",
+    "abs(a*a-1)"
    ],
    "answer": "0",
    "check": "risposta",

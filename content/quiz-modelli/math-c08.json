@@ -135,7 +135,8 @@
     "abs(q)",
     "abs(p+q)",
     "abs(p*q)",
-    "abs(p+q-p*q)"
+    "abs(p+q-p*q)",
+    "abs((p+q)*(p+q)-1)"
    ],
    "answer": "p+q",
    "check": "risposta-(p+q)",
@@ -198,7 +199,9 @@
     "1-ceil(abs((r-q)/(m-n)-round((r-q)/(m-n)))-0.000001)",
     "abs((r-q)/(m-n))",
     "abs(q)",
-    "abs(r)"
+    "abs(r)",
+    "abs(m*m-1)",
+    "abs(n*n-1)"
    ],
    "answer": "(r-q)/(m-n)",
    "check": "risposta*(m-n)-(r-q)",

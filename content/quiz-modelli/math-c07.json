@@ -969,7 +969,8 @@
     "abs(x0)",
     "abs(m*x0+q)",
     "abs(m*x0+q-m)",
-    "abs(m*x0+q-q)"
+    "abs(m*x0+q-q)",
+    "abs(m*m-1)"
    ],
    "answer": "m*x0+q",
    "check": "risposta-(m*x0+q)",

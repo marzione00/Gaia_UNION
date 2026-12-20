@@ -12,7 +12,9 @@ fonts={
  'mini':('/usr/share/fonts/opentype/inter/Inter-SemiBold.otf',14,3),
  'micro':('/usr/share/fonts/opentype/inter/Inter-Medium.otf',13,3),
  'number':('/usr/share/fonts/opentype/inter/InterDisplay-Light.otf',42,2.5),
- 'serif':('/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf',20,3)
+ 'serif':('/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf',20,3),
+ # 2.1.0: the console of the simulations needs a face whose characters all take the same width.
+ 'mono':('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',15,3)
 }
 chars=''.join(chr(i) for i in range(32,127))+'àèéìíîòùúÀÈÉÌÒÙ°²³μλπτΔΣ∑∂∇∞≈≠≤≥→↗←↑↓×·•◌●◯✦☼☾∈ΩβαγδεηθρφψωΓΛΠΦΨ↔⁰¹₂₃₄₅₆₇₈₉⋅—–«»…✓□◈'
 chars+='’‘“”−◂▸⚙αβγδΓΛΞΠΣΦΨΩ₀₁₊₋₌∅∩∪∀∃⊂⊆∉⇒⇔√⁴⁵'
@@ -45,10 +47,11 @@ def font(file,sz):
   # Noto Serif is not installed everywhere; the serif style is unused by the interface.
   return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf' if 'Serif' in file else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',sz)
 for style,(file,css,scale) in fonts.items():
- if append:scale=all_metrics[style].get('scale',1)
+ fresh=append and style not in all_metrics
+ if append and not fresh:scale=all_metrics[style].get('scale',1)
  sz=round(css*scale);f=font(file,sz);own=covered(file)
- m=all_metrics[style]['glyphs'] if append else {}; ascent,descent=f.getmetrics()
- if append:ascent,descent=all_metrics[style]['ascent']*scale,all_metrics[style]['descent']*scale
+ m=all_metrics[style]['glyphs'] if append and not fresh else {}; ascent,descent=f.getmetrics()
+ if append and not fresh:ascent,descent=all_metrics[style]['ascent']*scale,all_metrics[style]['descent']*scale
  for c in chars:
   if c in m:continue
   # The style's own face draws every character it covers, so superscripts and arrows share its

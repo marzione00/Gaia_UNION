@@ -586,7 +586,9 @@
     "abs(c)",
     "abs(d)",
     "abs(a*c-b*d)",
-    "abs(a*c-b*d-(a*d+b*c))"
+    "abs(a*c-b*d-(a*d+b*c))",
+    "abs(b*b-1)",
+    "abs(d*d-1)"
    ],
    "answer": "a*c-b*d",
    "check": "risposta-(a*c-b*d)",
