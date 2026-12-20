@@ -297,6 +297,17 @@
    "modelli": 19,
    "concetti": 20,
    "riserva": 370769
+  },
+  {
+   "unit": "physics-03",
+   "planet": 27,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Moto rettilineo uniforme · modelli parametrici",
+   "path": "content/quiz-modelli/physics-03.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 2474
   }
  ]
 }

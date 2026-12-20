@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 496 su 27 unità delle 125 con moduli, per una riserva di 8.753.279 quesiti concreti. I concetti coperti sono 509 dei 509 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 514 su 28 unità delle 125 con moduli, per una riserva di 8.755.753 quesiti concreti. I concetti coperti sono 527 dei 527 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -35,6 +35,7 @@ Finora i modelli sono 496 su 27 unità delle 125 con moduli, per una riserva di 
 | math-p12 | 18 | 5828 | 18 | 18 | nessuno |
 | physics-01 | 20 | 3816 | 18 | 18 | nessuno |
 | physics-02 | 19 | 370.769 | 20 | 20 | nessuno |
+| physics-03 | 18 | 2474 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -720,3 +721,28 @@ Difficoltà: 7 base, 9 media, 4 alta.
 | `pf02-stimata` | navigazione stimata | alta | 100 | 176 | navigazione stimata; somma e differenza di vettori |
 
 Difficoltà: 7 base, 8 media, 4 alta.
+
+## physics-03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf03-velocita-media` | velocità media | base | 60 | 49 | velocità media; spostamento e distanza percorsa sulla retta |
+| `pf03-legge-oraria` | legge oraria | base | 70 | 1056 | legge oraria e traiettoria; moto rettilineo uniforme; posizione e origine sulla retta |
+| `pf03-pendenza` | grafico posizione-tempo | base | 70 | 476 | grafico posizione-tempo e pendenza; velocità istantanea |
+| `pf03-area` | grafico velocità-tempo | base | 70 | 25 | grafico velocità-tempo e area; spostamento e distanza percorsa sulla retta |
+| `pf03-incontro` | incontro di due corpi | media | 90 | 53 | incontro e sorpasso di due corpi; moto relativo sulla retta |
+| `pf03-sorpasso` | sorpasso | media | 90 | 39 | incontro e sorpasso di due corpi; moto relativo sulla retta |
+| `pf03-conversione` | unità di velocità | base | 60 | 21 | unità di velocità e conversioni |
+| `pf03-suono` | moto uniforme del suono | media | 80 | 23 | moti uniformi del suono e della luce; velocità media |
+| `pf03-eco` | eco e distanza | media | 90 | 28 | moti uniformi del suono e della luce; spostamento e distanza percorsa sulla retta |
+| `pf03-differenze` | differenze finite | media | 90 | 24 | campionamento e differenze finite; velocità istantanea; limite e derivata |
+| `pf03-rumore` | rumore e derivata numerica | alta | 100 | 64 | rumore e derivata numerica; campionamento e differenze finite |
+| `pf03-minimi-quadrati` | minimi quadrati | media | 90 | 107 | retta dei minimi quadrati per la legge oraria; grafico posizione-tempo e pendenza |
+| `pf03-relativo` | moto relativo sulla retta | media | 80 | 37 | moto relativo sulla retta; velocità media |
+| `pf03-distanza-spostamento` | distanza e spostamento | base | 80 | 79 | spostamento e distanza percorsa sulla retta; posizione e origine sulla retta |
+| `pf03-orario` | diagrammi orari | media | 90 | 131 | diagrammi spazio-tempo e orari; legge oraria e traiettoria |
+| `pf03-luce` | moto uniforme della luce | alta | 90 | 40 | moti uniformi del suono e della luce; modelli e dominio di validità |
+| `pf03-dominio` | dominio di validità | media | 90 | 168 | modelli e dominio di validità; moto rettilineo uniforme |
+| `pf03-limite` | limite e derivata | alta | 100 | 54 | limite e derivata; velocità istantanea |
+
+Difficoltà: 6 base, 9 media, 3 alta.

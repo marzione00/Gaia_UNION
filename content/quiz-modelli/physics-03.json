@@ -1,0 +1,1372 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-03",
+ "planet": 27,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Moto rettilineo uniforme · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf03-velocita-media",
+   "topic": "velocità media",
+   "concepts": [
+    "velocità media",
+    "spostamento e distanza percorsa sulla retta"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "d",
+     "values": [
+      12,
+      18,
+      24,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      144,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(t-1)",
+    "abs(d/t-t)",
+    "max(0,1-abs(d-round(d/t)*t))"
+   ],
+   "answer": "d/t",
+   "check": "risposta*t-d",
+   "prompt": "La velocità media è lo spostamento diviso il tempo: \\({{d}}/{{t}}={{risposta}}\\) metri al secondo.",
+   "explanation": "Un carrello percorre \\({{d}}\\) metri in \\({{t}}\\) secondi, sempre nello stesso verso. Quanto vale la sua velocità media?",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "d*t",
+     "why": "Il tempo va al denominatore, perché una velocità è uno spostamento diviso un tempo."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo impiegato, espresso in secondi."
+    },
+    {
+     "value": "d",
+     "why": "Quello è lo spostamento, espresso in metri."
+    },
+    {
+     "value": "d/(2*t)",
+     "why": "Il tempo è già quello totale, senza raddoppiarlo."
+    }
+   ]
+  },
+  {
+   "id": "pf03-legge-oraria",
+   "topic": "legge oraria",
+   "concepts": [
+    "legge oraria e traiettoria",
+    "moto rettilineo uniforme",
+    "posizione e origine sulla retta"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x0",
+     "from": -40,
+     "to": 40,
+     "step": 5
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(x0)",
+    "abs(vel)",
+    "abs(t-1)",
+    "abs(x0+vel*t)",
+    "abs(x0-vel)",
+    "abs(vel*t)"
+   ],
+   "answer": "x0+vel*t",
+   "check": "risposta-(x0+vel*t)",
+   "prompt": "La legge oraria del moto uniforme vale \\(x=x_0+vt={{x0}}{{sign(vel*t)}}={{risposta}}\\) metri.",
+   "explanation": "Un carrello parte dalla posizione \\({{x0}}\\) metri e viaggia a \\({{vel}}\\) metri al secondo. Dove si trova dopo \\({{t}}\\) secondi?",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "vel*t",
+     "why": "La posizione di partenza va sommata allo spostamento."
+    },
+    {
+     "value": "x0-vel*t",
+     "why": "Il verso del moto è quello della velocità, che qui somma."
+    },
+    {
+     "value": "x0+vel",
+     "why": "Lo spostamento cresce con il tempo trascorso."
+    },
+    {
+     "value": "x0*vel*t",
+     "why": "La posizione iniziale si somma invece di moltiplicare."
+    }
+   ]
+  },
+  {
+   "id": "pf03-pendenza",
+   "topic": "grafico posizione-tempo",
+   "concepts": [
+    "grafico posizione-tempo e pendenza",
+    "velocità istantanea"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x1",
+     "from": -30,
+     "to": 30,
+     "step": 5
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      15
+     ]
+    },
+    {
+     "name": "t1",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "dt",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(dt)",
+    "abs(x1)",
+    "abs(vel-dt)",
+    "abs(x1+vel*dt)"
+   ],
+   "answer": "vel",
+   "check": "risposta*dt-((x1+vel*dt)-x1)",
+   "prompt": "La pendenza del grafico posizione-tempo è la velocità: \\((({{x1+vel*dt}})-({{x1}}))/{{dt}}={{risposta}}\\) metri al secondo.",
+   "explanation": "In un grafico posizione-tempo un carrello passa da \\({{x1}}\\) metri all'istante \\({{t1}}\\) secondi a \\({{x1+vel*dt}}\\) metri \\({{dt}}\\) secondi dopo. Quanto vale la sua velocità?",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "x1+vel*dt",
+     "why": "Quella è la posizione di arrivo, mentre la velocità è una pendenza."
+    },
+    {
+     "value": "vel*dt",
+     "why": "Quello è lo spostamento, che va diviso per il tempo."
+    },
+    {
+     "value": "(x1+vel*dt)/dt",
+     "why": "Nella pendenza entra la differenza delle posizioni, senza la sola posizione finale."
+    },
+    {
+     "value": "vel*2",
+     "why": "La differenza delle posizioni va divisa per la differenza dei tempi una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf03-area",
+   "topic": "grafico velocità-tempo",
+   "concepts": [
+    "grafico velocità-tempo e area",
+    "spostamento e distanza percorsa sulla retta"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      22,
+      25
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(t-1)",
+    "abs(vel-t)",
+    "abs(vel*t-vel-t)"
+   ],
+   "answer": "vel*t",
+   "check": "risposta-vel*t",
+   "prompt": "Nel grafico velocità-tempo lo spostamento è l'area del rettangolo: \\({{vel}}\\cdot{{t}}={{risposta}}\\) metri.",
+   "explanation": "Un carrello tiene la velocità costante di \\({{vel}}\\) metri al secondo per \\({{t}}\\) secondi. Quanto vale lo spostamento, cioè l'area sotto il grafico?",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "vel/t",
+     "why": "L'area di un rettangolo è il prodotto dei due lati."
+    },
+    {
+     "value": "vel+t",
+     "why": "La somma di una velocità e di un tempo non ha significato fisico."
+    },
+    {
+     "value": "vel*t/2",
+     "why": "Il triangolo vale per una velocità che cresce, mentre qui resta costante."
+    },
+    {
+     "value": "vel*t*2",
+     "why": "L'area del rettangolo si conta una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf03-incontro",
+   "topic": "incontro di due corpi",
+   "concepts": [
+    "incontro e sorpasso di due corpi",
+    "moto relativo sulla retta"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "D",
+     "values": [
+      120,
+      180,
+      240,
+      300,
+      360,
+      420,
+      480,
+      600
+     ]
+    },
+    {
+     "name": "va",
+     "values": [
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "name": "vb",
+     "values": [
+      4,
+      9,
+      14,
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(va+vb)",
+    "abs(va-vb)",
+    "max(0,1-abs(D-round(D/(va+vb))*(va+vb)))",
+    "abs(D/(va+vb)-1)"
+   ],
+   "answer": "D/(va+vb)",
+   "check": "risposta*(va+vb)-D",
+   "prompt": "I due si avvicinano a \\({{va}}+{{vb}}={{va+vb}}\\) metri al secondo, quindi coprono i \\({{D}}\\) metri in \\({{risposta}}\\) secondi.",
+   "explanation": "Due rover distanti \\({{D}}\\) metri si muovono l'uno verso l'altro a \\({{va}}\\) e \\({{vb}}\\) metri al secondo. Dopo quanti secondi si incontrano?",
+   "format": "\\({{valore}}\\ \\mathrm{s}\\)",
+   "distractors": [
+    {
+     "value": "D/va",
+     "why": "Nel moto di avvicinamento contano entrambe le velocità."
+    },
+    {
+     "value": "D/abs(va-vb)",
+     "why": "La differenza vale quando i due vanno nello stesso verso."
+    },
+    {
+     "value": "D*(va+vb)",
+     "why": "Il tempo si ottiene dividendo la distanza per la velocità di avvicinamento."
+    },
+    {
+     "value": "D/(va+vb)/2",
+     "why": "La distanza da coprire è già quella fra i due."
+    }
+   ]
+  },
+  {
+   "id": "pf03-sorpasso",
+   "topic": "sorpasso",
+   "concepts": [
+    "incontro e sorpasso di due corpi",
+    "moto relativo sulla retta"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "D",
+     "values": [
+      60,
+      72,
+      84,
+      90,
+      96,
+      108,
+      120,
+      132,
+      144,
+      150,
+      168,
+      180,
+      216,
+      240,
+      288,
+      300,
+      360
+     ]
+    },
+    {
+     "name": "va",
+     "values": [
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      21,
+      24,
+      27,
+      30
+     ]
+    },
+    {
+     "name": "vb",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14
+     ]
+    }
+   ],
+   "guards": [
+    "abs(va-vb)",
+    "max(0,1-abs(D-round(D/(va-vb))*(va-vb)))",
+    "max(0,va-vb-1)",
+    "abs(D/(va-vb)-1)"
+   ],
+   "answer": "D/(va-vb)",
+   "check": "risposta*(va-vb)-D",
+   "prompt": "Il più veloce guadagna \\({{va}}-{{vb}}={{va-vb}}\\) metri al secondo, quindi recupera i \\({{D}}\\) metri in \\({{risposta}}\\) secondi.",
+   "explanation": "Un rover a \\({{va}}\\) metri al secondo insegue un altro a \\({{vb}}\\) metri al secondo, con \\({{D}}\\) metri di distacco. Dopo quanti secondi lo raggiunge?",
+   "format": "\\({{valore}}\\ \\mathrm{s}\\)",
+   "distractors": [
+    {
+     "value": "D/(va+vb)",
+     "why": "La somma vale quando i due si muovono l'uno verso l'altro."
+    },
+    {
+     "value": "D/va",
+     "why": "Il distacco si chiude con la differenza delle velocità, perché anche il primo avanza."
+    },
+    {
+     "value": "D/vb",
+     "why": "Il distacco si chiude con la differenza delle velocità, perché l'inseguitore è più rapido."
+    },
+    {
+     "value": "D*(va-vb)",
+     "why": "Il tempo si ottiene dividendo il distacco per la velocità di avvicinamento."
+    }
+   ]
+  },
+  {
+   "id": "pf03-conversione",
+   "topic": "unità di velocità",
+   "concepts": [
+    "unità di velocità e conversioni"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      9,
+      27,
+      45,
+      63,
+      81,
+      99,
+      117,
+      135,
+      153,
+      171,
+      189,
+      207,
+      225,
+      243,
+      261,
+      279,
+      297,
+      315,
+      333,
+      351,
+      369
+     ]
+    }
+   ],
+   "guards": [
+    "abs(k)"
+   ],
+   "answer": "k/3.6",
+   "check": "risposta*3.6-k",
+   "prompt": "Un chilometro all'ora vale \\(1/3{,}6\\) metri al secondo, quindi \\({{k}}/3{,}6={{risposta|2}}\\) metri al secondo.",
+   "explanation": "Un rover viaggia a \\({{k}}\\) chilometri all'ora. Quanto vale la sua velocità in metri al secondo?",
+   "format": "\\({{valore|2}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "k*3.6",
+     "why": "Il fattore 3,6 va diviso, perché un metro al secondo vale 3,6 chilometri all'ora."
+    },
+    {
+     "value": "k/3",
+     "why": "Il fattore corretto è 3,6, che viene da 3600 secondi e 1000 metri."
+    },
+    {
+     "value": "k/36",
+     "why": "Dividere per 36 sposta la virgola di una cifra in più del dovuto."
+    },
+    {
+     "value": "k/6",
+     "why": "Il fattore 6 confonde i minuti con le ore."
+    }
+   ]
+  },
+  {
+   "id": "pf03-suono",
+   "topic": "moto uniforme del suono",
+   "concepts": [
+    "moti uniformi del suono e della luce",
+    "velocità media"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      18,
+      20
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      320,
+      325,
+      330,
+      335,
+      340,
+      345,
+      350,
+      355
+     ]
+    }
+   ],
+   "guards": [
+    "abs(t)",
+    "abs(c)",
+    "abs(c*t-c-t)"
+   ],
+   "answer": "c*t",
+   "check": "risposta-c*t",
+   "prompt": "Il suono percorre \\(vt={{c}}\\cdot{{t}}={{risposta}}\\) metri, perché nell'aria viaggia a velocità quasi costante.",
+   "explanation": "In un habitat il suono viaggia a \\({{c}}\\) metri al secondo. Quanto spazio percorre in \\({{t}}\\) secondi?",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "c/t",
+     "why": "Lo spazio percorso è il prodotto fra velocità e tempo."
+    },
+    {
+     "value": "c+t",
+     "why": "La somma di una velocità e di un tempo non ha significato fisico."
+    },
+    {
+     "value": "c*t/2",
+     "why": "Il percorso di andata e ritorno si dimezza, mentre qui il tragitto è uno solo."
+    },
+    {
+     "value": "c*t*2",
+     "why": "Il tratto percorso si conta una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf03-eco",
+   "topic": "eco e distanza",
+   "concepts": [
+    "moti uniformi del suono e della luce",
+    "spostamento e distanza percorsa sulla retta"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      320,
+      324,
+      328,
+      330,
+      334,
+      340,
+      344,
+      350,
+      354,
+      360
+     ]
+    }
+   ],
+   "guards": [
+    "abs(t)",
+    "abs(c)",
+    "abs(c*t/2-c)"
+   ],
+   "answer": "c*t/2",
+   "check": "risposta*2-c*t",
+   "prompt": "Il suono percorre andata e ritorno, quindi la parete sta a metà strada: \\({{c}}\\cdot{{t}}/2={{risposta}}\\) metri.",
+   "explanation": "Un tecnico batte un colpo e sente l'eco dopo \\({{t}}\\) secondi. Con il suono a \\({{c}}\\) metri al secondo, quanto dista la parete?",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "c*t",
+     "why": "Quel tratto comprende andata e ritorno, mentre la parete sta a metà."
+    },
+    {
+     "value": "c/t",
+     "why": "La distanza è il prodotto fra velocità e tempo, diviso due."
+    },
+    {
+     "value": "c*t/4",
+     "why": "Il percorso si divide in due tratti uguali, andata e ritorno."
+    },
+    {
+     "value": "c*t*2",
+     "why": "Il tempo misurato comprende già il ritorno."
+    }
+   ]
+  },
+  {
+   "id": "pf03-differenze",
+   "topic": "differenze finite",
+   "concepts": [
+    "campionamento e differenze finite",
+    "velocità istantanea",
+    "limite e derivata"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "dt",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      10,
+      20
+     ]
+    },
+    {
+     "name": "x0",
+     "from": -20,
+     "to": 20,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(dt)",
+    "abs(x0)",
+    "abs(vel-dt)",
+    "abs(vel*dt)"
+   ],
+   "answer": "vel",
+   "check": "risposta*dt-vel*dt",
+   "prompt": "La differenza finita fra due campioni vale \\(\\Delta x/\\Delta t={{vel*dt}}/{{dt}}={{risposta}}\\) metri al secondo, che per un moto uniforme coincide con la velocità istantanea.",
+   "explanation": "Un sensore campiona la posizione ogni \\({{dt}}\\) centesimi di secondo e registra uno scarto di \\({{vel*dt}}\\) centimetri fra due campioni. Quanto vale la velocità, in metri al secondo?",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "vel*dt",
+     "why": "Quello è lo scarto fra due campioni, che va diviso per l'intervallo."
+    },
+    {
+     "value": "vel/dt",
+     "why": "Lo scarto contiene già l'intervallo, che compare una volta sola."
+    },
+    {
+     "value": "dt",
+     "why": "Quello è l'intervallo di campionamento, espresso in centesimi di secondo."
+    },
+    {
+     "value": "vel*2",
+     "why": "Il rapporto fra scarto e intervallo si calcola una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf03-rumore",
+   "topic": "rumore e derivata numerica",
+   "concepts": [
+    "rumore e derivata numerica",
+    "campionamento e differenze finite"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "u",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "dt",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(u)",
+    "abs(dt)",
+    "abs(sqrt(2)*u*1000/dt-u)"
+   ],
+   "answer": "sqrt(2)*u*1000/dt",
+   "check": "risposta*dt-sqrt(2)*u*1000",
+   "prompt": "Le due posizioni portano ciascuna la propria incertezza, che si combina in quadratura: \\(\\sqrt{2}\\cdot{{u}}\\ \\mathrm{mm}/{{dt}}\\ \\mathrm{ms}={{risposta|1}}\\) millimetri al secondo.",
+   "explanation": "Due posizioni misurate a \\({{dt}}\\) millisecondi di distanza hanno ciascuna un'incertezza di \\({{u}}\\) millimetri. Con quale incertezza si conosce la velocità, in millimetri al secondo?",
+   "format": "\\({{valore|1}}\\ \\mathrm{mm/s}\\)",
+   "distractors": [
+    {
+     "value": "u*1000/dt",
+     "why": "Le posizioni che entrano nella differenza sono due, quindi le incertezze si combinano."
+    },
+    {
+     "value": "2*u*1000/dt",
+     "why": "La somma diretta vale per il caso peggiore, mentre misure indipendenti si combinano in quadratura."
+    },
+    {
+     "value": "sqrt(2)*u/dt",
+     "why": "I millisecondi vanno portati in secondi prima del conto."
+    },
+    {
+     "value": "sqrt(2)*u*1000/(2*dt)",
+     "why": "L'intervallo fra i due campioni è già quello dichiarato."
+    }
+   ]
+  },
+  {
+   "id": "pf03-minimi-quadrati",
+   "topic": "minimi quadrati",
+   "concepts": [
+    "retta dei minimi quadrati per la legge oraria",
+    "grafico posizione-tempo e pendenza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "name": "x0",
+     "from": -30,
+     "to": 30,
+     "step": 5
+    },
+    {
+     "name": "t1",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "t2",
+     "values": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(t2-t1)",
+    "abs(x0)",
+    "abs(x0+vel*t1)",
+    "abs(x0+vel*t2)",
+    "abs(vel-(t2-t1))"
+   ],
+   "answer": "vel",
+   "check": "risposta*(t2-t1)-((x0+vel*t2)-(x0+vel*t1))",
+   "prompt": "La pendenza della retta interpolante vale \\((({{x0+vel*t2}})-({{x0+vel*t1}}))/({{t2}}-{{t1}})={{risposta}}\\) metri al secondo.",
+   "explanation": "Una serie di misure di posizione sta su una retta che passa per \\(({{t1}};{{x0+vel*t1}})\\) e \\(({{t2}};{{x0+vel*t2}})\\), con i tempi in secondi. Quanto vale la velocità?",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "x0",
+     "why": "Quella è la posizione all'istante zero, cioè l'intercetta."
+    },
+    {
+     "value": "vel+1",
+     "why": "La pendenza è esattamente il rapporto fra le due differenze."
+    },
+    {
+     "value": "(x0+vel*t2)/t2",
+     "why": "Il rapporto fra posizione e tempo dà la pendenza soltanto se la retta passa per l'origine."
+    },
+    {
+     "value": "vel*2",
+     "why": "Il rapporto fra le differenze si calcola una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf03-relativo",
+   "topic": "moto relativo sulla retta",
+   "concepts": [
+    "moto relativo sulla retta",
+    "velocità media"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "va",
+     "values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "vb",
+     "values": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      9
+     ]
+    }
+   ],
+   "guards": [
+    "abs(va-vb)",
+    "abs(vb)",
+    "abs(va-2*vb)",
+    "abs(va+vb-(va-vb))"
+   ],
+   "answer": "va-vb",
+   "check": "risposta-(va-vb)",
+   "prompt": "Nel riferimento del secondo rover il primo avanza alla differenza delle velocità: \\({{va}}-{{vb}}={{risposta}}\\) metri al secondo.",
+   "explanation": "Due rover viaggiano nello stesso verso a \\({{va}}\\) e \\({{vb}}\\) metri al secondo. Con quale velocità il primo si allontana dal secondo?",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "va+vb",
+     "why": "La somma vale quando i due vanno in versi opposti."
+    },
+    {
+     "value": "va",
+     "why": "Quella è la velocità rispetto al suolo, mentre qui il riferimento è l'altro rover."
+    },
+    {
+     "value": "vb",
+     "why": "Quella è la velocità dell'altro rover rispetto al suolo."
+    },
+    {
+     "value": "va*vb",
+     "why": "Le velocità si compongono per somma algebrica invece che per prodotto."
+    }
+   ]
+  },
+  {
+   "id": "pf03-distanza-spostamento",
+   "topic": "distanza e spostamento",
+   "concepts": [
+    "spostamento e distanza percorsa sulla retta",
+    "posizione e origine sulla retta"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      45,
+      50,
+      54,
+      60,
+      72,
+      80,
+      90,
+      100,
+      120
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      5,
+      8,
+      10,
+      12,
+      15,
+      18,
+      22,
+      25,
+      28,
+      35,
+      42,
+      45
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "max(0,a-b-1)",
+    "abs(a-2*b)"
+   ],
+   "answer": "a-b",
+   "check": "risposta-(a-b)",
+   "prompt": "Lo spostamento conta la posizione finale rispetto a quella iniziale: \\({{a}}-{{b}}={{risposta}}\\) metri, mentre la distanza percorsa vale \\({{a+b}}\\).",
+   "explanation": "Un tecnico cammina \\({{a}}\\) metri verso destra e poi \\({{b}}\\) verso sinistra. Quanto vale il suo spostamento?",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "Quella è la distanza percorsa, che somma i due tratti."
+    },
+    {
+     "value": "a",
+     "why": "Il secondo tratto riporta indietro il tecnico e va sottratto."
+    },
+    {
+     "value": "b",
+     "why": "Il primo tratto conta nello spostamento."
+    },
+    {
+     "value": "(a-b)/2",
+     "why": "Lo spostamento è la differenza intera fra i due tratti."
+    }
+   ]
+  },
+  {
+   "id": "pf03-orario",
+   "topic": "diagrammi orari",
+   "concepts": [
+    "diagrammi spazio-tempo e orari",
+    "legge oraria e traiettoria"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "D",
+     "values": [
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      600
+     ]
+    },
+    {
+     "name": "p",
+     "values": [
+      10,
+      15,
+      20,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(D)",
+    "abs(p)",
+    "max(0,1-abs(D-round(D/vel)*vel))",
+    "abs(D/vel-p)"
+   ],
+   "answer": "D/vel*60+p",
+   "check": "risposta-(D/vel*60+p)",
+   "prompt": "Il viaggio dura \\({{D}}/{{vel}}={{D/vel}}\\) ore, cioè \\({{D/vel*60}}\\) minuti, a cui si aggiungono i \\({{p}}\\) di sosta: in tutto \\({{risposta}}\\) minuti.",
+   "explanation": "Un convoglio copre \\({{D}}\\) chilometri a \\({{vel}}\\) chilometri all'ora e si ferma \\({{p}}\\) minuti a metà strada. Quanto dura il viaggio, in minuti?",
+   "format": "\\({{valore}}\\ \\mathrm{min}\\)",
+   "distractors": [
+    {
+     "value": "D/vel*60",
+     "why": "La sosta allunga il viaggio e va sommata."
+    },
+    {
+     "value": "D/vel+p",
+     "why": "Le ore di viaggio vanno portate in minuti prima di sommare la sosta."
+    },
+    {
+     "value": "D/vel*60-p",
+     "why": "La sosta aggiunge tempo invece di toglierlo."
+    },
+    {
+     "value": "D/vel*60+p*2",
+     "why": "La sosta è una sola e dura quanto dichiarato."
+    }
+   ]
+  },
+  {
+   "id": "pf03-luce",
+   "topic": "moto uniforme della luce",
+   "concepts": [
+    "moti uniformi del suono e della luce",
+    "modelli e dominio di validità"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "d",
+     "values": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30,
+      33,
+      36,
+      39,
+      42,
+      45,
+      48,
+      51,
+      54,
+      57,
+      60,
+      63,
+      66,
+      69,
+      72,
+      75,
+      78,
+      81,
+      84,
+      87,
+      90,
+      93,
+      96,
+      99,
+      102,
+      105,
+      108,
+      111,
+      114,
+      117,
+      120
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(d*10/3-d*3)",
+    "abs(d*10/3-d*30)"
+   ],
+   "answer": "d*10/3",
+   "check": "risposta*3-d*10",
+   "prompt": "La luce copre \\(3\\cdot 10^8\\) metri al secondo, quindi \\({{d}}\\cdot 10^9\\ \\mathrm{m}\\) richiedono \\({{d}}\\cdot 10/3={{risposta|2}}\\) secondi.",
+   "explanation": "Un segnale radio deve coprire \\({{d}}\\) milioni di chilometri fino alla sonda. Quanti secondi impiega, con la luce a \\(3\\cdot 10^8\\) metri al secondo?",
+   "format": "\\({{valore}}\\ \\mathrm{s}\\)",
+   "distractors": [
+    {
+     "value": "d*3",
+     "why": "Il tempo si ottiene dividendo la distanza per la velocità, senza invertire il rapporto."
+    },
+    {
+     "value": "d*10/3/2",
+     "why": "Il tragitto è di sola andata, quindi si conta per intero."
+    },
+    {
+     "value": "d*10/3*2",
+     "why": "La domanda riguarda l'andata, senza il ritorno del segnale."
+    },
+    {
+     "value": "d*30",
+     "why": "Un milione di chilometri vale \\(10^9\\) metri, quindi il fattore è dieci."
+    }
+   ]
+  },
+  {
+   "id": "pf03-dominio",
+   "topic": "dominio di validità",
+   "concepts": [
+    "modelli e dominio di validità",
+    "moto rettilineo uniforme"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      5,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      10,
+      20,
+      30,
+      50,
+      100,
+      200
+     ]
+    },
+    {
+     "name": "err",
+     "values": [
+      2,
+      5,
+      10,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(t)",
+    "abs(err)",
+    "abs(vel*t-err)"
+   ],
+   "answer": "vel*t",
+   "check": "risposta-vel*t",
+   "prompt": "Il modello uniforme dà \\({{vel}}\\cdot{{t}}={{risposta}}\\) metri, valido finché la velocità resta costante entro l'incertezza dichiarata.",
+   "explanation": "Un modello di moto uniforme a \\({{vel}}\\) metri al secondo viene usato per \\({{t}}\\) secondi. Quale spostamento prevede?",
+   "choices": [
+    {
+     "text": "\\({{risposta}}\\) metri, con la velocità costante per tutto l'intervallo",
+     "correct": true
+    },
+    {
+     "text": "\\({{vel*t/2}}\\) metri, perché la velocità cala a metà",
+     "why": "Il modello uniforme tiene la velocità costante per tutto l'intervallo."
+    },
+    {
+     "text": "\\({{vel*t*2}}\\) metri, perché la velocità raddoppia",
+     "why": "Una velocità che cambia richiede il modello accelerato."
+    },
+    {
+     "text": "\\({{vel+t}}\\) metri, sommando velocità e tempo",
+     "why": "Una velocità e un tempo si moltiplicano per dare uno spostamento."
+    },
+    {
+     "text": "\\({{vel/t|2}}\\) metri, dividendo la velocità per il tempo",
+     "why": "Il rapporto fra velocità e tempo darebbe un'accelerazione."
+    }
+   ]
+  },
+  {
+   "id": "pf03-limite",
+   "topic": "limite e derivata",
+   "concepts": [
+    "limite e derivata",
+    "velocità istantanea"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(t)",
+    "abs(2*k*t-k)",
+    "abs(2*k*t-t)",
+    "abs(k*t*t-2*k*t)",
+    "abs(k*t-2*k)",
+    "abs(k+t-2*k*t)",
+    "abs(k*t*t-k*t)",
+    "abs(k*t-k-t)",
+    "abs(k*t*t-k-t)",
+    "abs(2*k-k-t)"
+   ],
+   "answer": "2*k*t",
+   "check": "risposta-2*k*t",
+   "prompt": "La velocità istantanea è la derivata della legge oraria: da \\(x={{k}}t^2\\) discende \\(v=2\\cdot{{k}}t={{risposta}}\\) metri al secondo.",
+   "explanation": "Un corpo segue la legge oraria \\(x={{k}}t^2\\), con i metri e i secondi. Quanto vale la sua velocità all'istante \\({{t}}\\) secondi?",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "k*t*t",
+     "why": "Quella è la posizione raggiunta, mentre la velocità è la sua derivata."
+    },
+    {
+     "value": "k*t",
+     "why": "La derivata di \\(t^2\\) porta un fattore due davanti."
+    },
+    {
+     "value": "2*k",
+     "why": "La derivata conserva il tempo, perché la velocità cresce con esso."
+    },
+    {
+     "value": "k+t",
+     "why": "La derivata moltiplica il coefficiente per il tempo invece di sommarli."
+    }
+   ]
+  }
+ ]
+}
