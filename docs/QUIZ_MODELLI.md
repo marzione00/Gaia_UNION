@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 935 su 54 unità delle 125 con moduli, per una riserva di 9.164.793 quesiti concreti. I concetti coperti sono 946 dei 946 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 947 su 55 unità delle 125 con moduli, per una riserva di 9.165.781 quesiti concreti. I concetti coperti sono 958 dei 958 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -62,6 +62,7 @@ Finora i modelli sono 935 su 54 unità delle 125 con moduli, per una riserva di 
 | physics-27 | 12 | 1121 | 12 | 12 | nessuno |
 | physics-28 | 13 | 1059 | 12 | 12 | nessuno |
 | physics-29 | 12 | 1197 | 12 | 12 | nessuno |
+| physics-30 | 12 | 988 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1375,3 +1376,22 @@ Difficoltà: 1 base, 5 media, 7 alta.
 | `pf29-bragg` | legge di Bragg e raggi X | alta | 130 | 42 | legge di Bragg e raggi X |
 
 Difficoltà: 0 base, 5 media, 7 alta.
+
+## physics-30
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf30-emissivita` | irraggiamento ed emissività | media | 110 | 61 | irraggiamento ed emissività |
+| `pf30-corpo-nero` | corpo nero | media | 120 | 72 | corpo nero; legge di Stefan-Boltzmann |
+| `pf30-planck` | legge di Planck e quanti | media | 120 | 52 | legge di Planck e quanti |
+| `pf30-wien` | legge di Wien | media | 120 | 56 | legge di Wien |
+| `pf30-stefan` | legge di Stefan-Boltzmann | alta | 130 | 79 | legge di Stefan-Boltzmann; corpo nero |
+| `pf30-fotoni-sorgente` | fotoni di una sorgente | alta | 130 | 105 | fotoni di una sorgente |
+| `pf30-luminosita-stella` | temperatura, raggio e luminosità delle stelle | alta | 140 | 71 | temperatura, raggio e luminosità delle stelle |
+| `pf30-indice-colore` | indice di colore e classi spettrali | media | 130 | 102 | indice di colore e classi spettrali |
+| `pf30-hr` | diagramma di Hertzsprung-Russell | alta | 140 | 56 | diagramma di Hertzsprung-Russell |
+| `pf30-temperatura-equilibrio` | temperatura di equilibrio dei pianeti | alta | 140 | 192 | temperatura di equilibrio dei pianeti |
+| `pf30-serra` | effetto serra | media | 130 | 72 | effetto serra |
+| `pf30-fondo-cosmico` | fondo cosmico di microonde | alta | 140 | 70 | fondo cosmico di microonde |
+
+Difficoltà: 0 base, 6 media, 6 alta.

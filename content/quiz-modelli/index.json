@@ -594,6 +594,17 @@
    "modelli": 12,
    "concetti": 12,
    "riserva": 1197
+  },
+  {
+   "unit": "physics-30",
+   "planet": 54,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Corpo nero, stelle e temperature planetarie · modelli parametrici",
+   "path": "content/quiz-modelli/physics-30.json",
+   "modelli": 12,
+   "concetti": 12,
+   "riserva": 988
   }
  ]
 }

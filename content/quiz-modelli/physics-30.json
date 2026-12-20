@@ -1,0 +1,917 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-30",
+ "planet": 54,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Corpo nero, stelle e temperature planetarie · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf30-emissivita",
+   "topic": "irraggiamento ed emissività",
+   "concepts": [
+    "irraggiamento ed emissività"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "nero",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000,
+      1200
+     ]
+    },
+    {
+     "name": "eps",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80,
+      90
+     ]
+    }
+   ],
+   "guards": [
+    "abs(nero)",
+    "abs(eps)",
+    "abs(eps-100)",
+    "max(0,1-abs(nero*eps-round(nero*eps/100)*100))",
+    "abs(nero*eps/100-nero*(100-eps)/100)",
+    "abs(nero*eps/100-nero)",
+    "abs(nero*eps/100-eps)"
+   ],
+   "answer": "nero*eps/100",
+   "check": "risposta*100-nero*eps",
+   "prompt": "Una superficie con emissività del \\({{eps}}\\) per cento sta a una temperatura dove un corpo nero irraggerebbe \\({{nero}}\\) watt al metro quadrato. Quanto irraggia?",
+   "explanation": "L’emissività riduce l’irraggiamento: \\({{nero}}\\cdot{{eps}}/100={{risposta}}\\) watt al metro quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{W/m^2}\\)",
+   "distractors": [
+    {
+     "value": "nero*(100-eps)/100",
+     "why": "Quella è la parte che la superficie non irraggia."
+    },
+    {
+     "value": "nero",
+     "why": "Soltanto un corpo nero perfetto irraggia quel valore."
+    },
+    {
+     "value": "eps",
+     "why": "Quella è l’emissività, in percentuale."
+    },
+    {
+     "value": "nero*100/eps",
+     "why": "L’emissività moltiplica l’irraggiamento del corpo nero."
+    }
+   ]
+  },
+  {
+   "id": "pf30-corpo-nero",
+   "topic": "corpo nero",
+   "concepts": [
+    "corpo nero",
+    "legge di Stefan-Boltzmann"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "p0",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250,
+      400,
+      500
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "abs(p0*fat*fat*fat*fat-p0*fat*fat)",
+    "abs(p0*fat*fat*fat*fat-p0*fat)",
+    "abs(p0-1)"
+   ],
+   "answer": "p0*fat*fat*fat*fat",
+   "check": "risposta-p0*fat*fat*fat*fat",
+   "prompt": "Un corpo nero irraggia \\({{p0}}\\) watt al metro quadrato a una certa temperatura assoluta. Quanto irraggia a \\({{fat}}\\) volte quella temperatura?",
+   "explanation": "La legge di Stefan-Boltzmann va con la quarta potenza della temperatura assoluta: \\({{p0}}\\cdot{{fat}}^4={{risposta}}\\) watt al metro quadrato.",
+   "format": "\\({{valore}}\\ \\mathrm{W/m^2}\\)",
+   "distractors": [
+    {
+     "value": "p0*fat",
+     "why": "L’esponente della legge di Stefan-Boltzmann vale quattro."
+    },
+    {
+     "value": "p0*fat*fat",
+     "why": "L’esponente della legge di Stefan-Boltzmann vale quattro."
+    },
+    {
+     "value": "p0*fat*fat*fat",
+     "why": "L’esponente della legge di Stefan-Boltzmann vale quattro."
+    },
+    {
+     "value": "p0",
+     "why": "Una temperatura diversa cambia l’irraggiamento."
+    }
+   ]
+  },
+  {
+   "id": "pf30-planck",
+   "topic": "legge di Planck e quanti",
+   "concepts": [
+    "legge di Planck e quanti"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "hc",
+     "values": [
+      1240,
+      2480,
+      3720,
+      4960
+     ]
+    },
+    {
+     "name": "lam",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      31,
+      40,
+      62,
+      124,
+      155,
+      248,
+      310,
+      620
+     ]
+    }
+   ],
+   "guards": [
+    "abs(hc)",
+    "abs(lam)",
+    "max(0,1-abs(hc-round(hc/lam)*lam))",
+    "abs(hc/lam-hc)",
+    "abs(hc/lam-lam)",
+    "abs(hc/lam-hc*lam)",
+    "abs(hc/lam-1)"
+   ],
+   "answer": "hc/lam",
+   "check": "risposta*lam-hc",
+   "prompt": "La legge di Planck descrive lo spettro in quanti di energia. Quanta energia porta un quanto a \\({{lam}}\\) nanometri, con il prodotto fra costante di Planck e velocità della luce pari a \\({{hc}}\\) elettronvolt per nanometro?",
+   "explanation": "Il quanto vale \\(hc/\\lambda={{hc}}/{{lam}}={{risposta}}\\) elettronvolt, e la quantizzazione evita la catastrofe ultravioletta.",
+   "format": "\\({{valore}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "hc*lam",
+     "why": "Il prodotto va diviso per la lunghezza d’onda."
+    },
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "hc",
+     "why": "Quello è il prodotto fra costante di Planck e velocità della luce."
+    },
+    {
+     "value": "hc/lam*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf30-wien",
+   "topic": "legge di Wien",
+   "concepts": [
+    "legge di Wien"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "b",
+     "values": [
+      2900,
+      5800,
+      8700,
+      11600
+     ]
+    },
+    {
+     "name": "temp",
+     "values": [
+      2,
+      4,
+      5,
+      10,
+      20,
+      25,
+      29,
+      50,
+      58,
+      100,
+      116,
+      145,
+      290,
+      580
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b)",
+    "abs(temp)",
+    "max(0,1-abs(b*1000-round(b*1000/temp)*temp))",
+    "abs(b*1000/temp-b)",
+    "abs(b*1000/temp-temp)",
+    "abs(b*1000/temp-b*temp)"
+   ],
+   "answer": "b*1000/temp",
+   "check": "risposta*temp-b*1000",
+   "prompt": "Una stella ha temperatura \\({{temp}}\\) centinaia di kelvin e la costante di Wien vale \\({{b}}\\) micrometri per kelvin nelle unità scelte. Quanto vale la lunghezza d’onda del massimo, in nanometri?",
+   "explanation": "La legge di Wien dà \\(\\lambda_{max}=b/T={{risposta}}\\) nanometri: più la stella è calda, più il massimo si sposta verso il blu.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "b*temp",
+     "why": "Costante di Wien e temperatura si dividono."
+    },
+    {
+     "value": "temp",
+     "why": "Quella è la temperatura, in centinaia di kelvin."
+    },
+    {
+     "value": "b",
+     "why": "Quella è la costante di Wien, nelle unità scelte."
+    },
+    {
+     "value": "b*1000/temp*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf30-stefan",
+   "topic": "legge di Stefan-Boltzmann",
+   "concepts": [
+    "legge di Stefan-Boltzmann",
+    "corpo nero"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "flusso",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(flusso)",
+    "abs(area)",
+    "abs(flusso-area)",
+    "abs(flusso*area-flusso-area)",
+    "abs(area-1)",
+    "abs(flusso*area-2*flusso)"
+   ],
+   "answer": "flusso*area",
+   "check": "risposta-flusso*area",
+   "prompt": "Un corpo nero irraggia \\({{flusso}}\\) kilowatt al metro quadrato da una superficie di \\({{area}}\\) metri quadrati. Quanta potenza emette in tutto?",
+   "explanation": "La potenza vale flusso per area: \\({{flusso}}\\cdot{{area}}={{risposta}}\\) kilowatt.",
+   "format": "\\({{valore}}\\ \\mathrm{kW}\\)",
+   "distractors": [
+    {
+     "value": "flusso+area",
+     "why": "Flusso e area si moltiplicano."
+    },
+    {
+     "value": "flusso",
+     "why": "Quello è il flusso, in kilowatt al metro quadrato."
+    },
+    {
+     "value": "area",
+     "why": "Quella è l’area, in metri quadrati."
+    },
+    {
+     "value": "flusso*area/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf30-fotoni-sorgente",
+   "topic": "fotoni di una sorgente",
+   "concepts": [
+    "fotoni di una sorgente"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "pot",
+     "values": [
+      120,
+      180,
+      240,
+      300,
+      360,
+      480,
+      600,
+      720,
+      900,
+      1200,
+      1800,
+      2400
+     ]
+    },
+    {
+     "name": "energia",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(pot)",
+    "abs(energia)",
+    "max(0,1-abs(pot-round(pot/energia)*energia))",
+    "abs(pot/energia-pot)",
+    "abs(pot/energia-energia)",
+    "abs(pot/energia-pot*energia)",
+    "abs(pot/energia-1)"
+   ],
+   "answer": "pot/energia",
+   "check": "risposta*energia-pot",
+   "prompt": "Una sorgente emette \\({{pot}}\\) unità di potenza con fotoni da \\({{energia}}\\) unità di energia ciascuno. Quanti fotoni emette al secondo, nelle stesse unità?",
+   "explanation": "Il numero dei fotoni vale potenza su energia del singolo fotone: \\({{pot}}/{{energia}}={{risposta}}\\) al secondo.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "pot*energia",
+     "why": "Potenza ed energia del fotone si dividono."
+    },
+    {
+     "value": "pot",
+     "why": "Quella è la potenza, nelle unità scelte."
+    },
+    {
+     "value": "energia",
+     "why": "Quella è l’energia di un fotone."
+    },
+    {
+     "value": "pot/energia*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf30-luminosita-stella",
+   "topic": "temperatura, raggio e luminosità delle stelle",
+   "concepts": [
+    "temperatura, raggio e luminosità delle stelle"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "rag",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "temp",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(rag)",
+    "abs(temp)",
+    "abs(temp-1)",
+    "abs(rag*rag*temp*temp*temp*temp-rag*rag)",
+    "abs(rag-1)",
+    "abs(rag*rag*temp*temp*temp*temp-rag*temp)"
+   ],
+   "answer": "rag*rag*temp*temp*temp*temp",
+   "check": "risposta-rag*rag*temp*temp*temp*temp",
+   "prompt": "Una stella ha raggio \\({{rag}}\\) volte quello del Sole e temperatura \\({{temp}}\\) volte tanto. Quante volte il Sole è luminosa?",
+   "explanation": "La luminosità va come \\(R^2T^4\\): \\({{rag}}^2\\cdot{{temp}}^4={{risposta}}\\) volte quella del Sole.",
+   "format": "\\({{valore}}\\) volte",
+   "distractors": [
+    {
+     "value": "rag*rag",
+     "why": "Anche la temperatura entra, con la quarta potenza."
+    },
+    {
+     "value": "temp*temp*temp*temp",
+     "why": "Anche il raggio entra, con il quadrato."
+    },
+    {
+     "value": "rag*temp",
+     "why": "Raggio e temperatura entrano con esponenti diversi."
+    },
+    {
+     "value": "rag*rag*temp*temp",
+     "why": "La temperatura entra con la quarta potenza."
+    }
+   ]
+  },
+  {
+   "id": "pf30-indice-colore",
+   "topic": "indice di colore e classi spettrali",
+   "concepts": [
+    "indice di colore e classi spettrali"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "blu",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      60,
+      72,
+      80,
+      100,
+      120
+     ]
+    },
+    {
+     "name": "giallo",
+     "values": [
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      30,
+      36,
+      40,
+      50,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(blu)",
+    "abs(giallo)",
+    "abs(blu-giallo)",
+    "abs(blu-2*giallo)",
+    "abs(blu-giallo-giallo)"
+   ],
+   "answer": "blu-giallo",
+   "check": "risposta-blu+giallo",
+   "prompt": "Una stella ha magnitudine \\({{blu}}\\) centesimi nel blu e \\({{giallo}}\\) centesimi nel visibile. Quanto vale il suo indice di colore, in centesimi?",
+   "explanation": "L’indice di colore vale la differenza fra le due magnitudini: \\({{blu}}-{{giallo}}={{risposta}}\\) centesimi; più è grande, più la stella è fredda.",
+   "format": "\\({{valore}}\\) centesimi",
+   "distractors": [
+    {
+     "value": "blu+giallo",
+     "why": "L’indice di colore nasce da una differenza."
+    },
+    {
+     "value": "blu",
+     "why": "Quella è la magnitudine nel blu."
+    },
+    {
+     "value": "giallo",
+     "why": "Quella è la magnitudine nel visibile."
+    },
+    {
+     "value": "giallo-blu",
+     "why": "L’ordine della differenza decide il segno."
+    }
+   ]
+  },
+  {
+   "id": "pf30-hr",
+   "topic": "diagramma di Hertzsprung-Russell",
+   "concepts": [
+    "diagramma di Hertzsprung-Russell"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "lum",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      400,
+      441,
+      484,
+      576,
+      625,
+      729,
+      900,
+      1024,
+      1225,
+      1600,
+      2500
+     ]
+    },
+    {
+     "name": "temp",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lum)",
+    "abs(temp)",
+    "max(0,1-abs(lum-round(sqrt(lum))*round(sqrt(lum))))",
+    "abs(sqrt(lum)-lum)",
+    "abs(sqrt(lum)-temp)",
+    "abs(sqrt(lum)-1)"
+   ],
+   "answer": "sqrt(lum)",
+   "check": "risposta*risposta-lum",
+   "prompt": "Sul diagramma di Hertzsprung-Russell una stella sta \\({{lum}}\\) volte sopra il Sole in luminosità, con la stessa temperatura superficiale. Quante volte è più grande in raggio?",
+   "explanation": "A parità di temperatura la luminosità va con il quadrato del raggio: \\(\\sqrt{{{lum}}}={{risposta}}\\) volte il raggio del Sole.",
+   "format": "\\({{valore}}\\) volte",
+   "distractors": [
+    {
+     "value": "lum",
+     "why": "Quella è la luminosità, che va con il quadrato del raggio."
+    },
+    {
+     "value": "lum/2",
+     "why": "Il raggio si ottiene con la radice quadrata della luminosità."
+    },
+    {
+     "value": "temp",
+     "why": "Quello è il fattore di temperatura."
+    },
+    {
+     "value": "sqrt(lum)*2",
+     "why": "La radice si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf30-temperatura-equilibrio",
+   "topic": "temperatura di equilibrio dei pianeti",
+   "concepts": [
+    "temperatura di equilibrio dei pianeti"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "t0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      22,
+      24,
+      25,
+      28,
+      30,
+      36,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(t0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(fat-round(sqrt(fat))*round(sqrt(fat))))",
+    "abs(t0*sqrt(fat)-t0*fat)",
+    "abs(t0*sqrt(fat)-t0)",
+    "abs(t0-1)"
+   ],
+   "answer": "t0*sqrt(fat)",
+   "check": "risposta*risposta-t0*t0*fat",
+   "prompt": "Un pianeta ha temperatura di equilibrio \\({{t0}}\\) decine di kelvin. Quanto varrebbe se il flusso ricevuto diventasse \\({{fat}}\\) volte maggiore?",
+   "explanation": "La temperatura di equilibrio va come la radice quarta del flusso: un flusso \\({{fat}}\\) volte maggiore la moltiplica per \\(\\sqrt[4]{{{fat}}}\\), cioè \\({{risposta}}\\) decine di kelvin nelle convenzioni scelte.",
+   "format": "\\({{valore}}\\) decine di K",
+   "distractors": [
+    {
+     "value": "t0*fat",
+     "why": "La temperatura cresce assai più lentamente del flusso."
+    },
+    {
+     "value": "t0",
+     "why": "Un flusso diverso cambia la temperatura di equilibrio."
+    },
+    {
+     "value": "t0*fat*fat",
+     "why": "La temperatura cresce assai più lentamente del flusso."
+    },
+    {
+     "value": "t0*sqrt(fat)*2",
+     "why": "Il fattore si legge direttamente dalla radice."
+    }
+   ]
+  },
+  {
+   "id": "pf30-serra",
+   "topic": "effetto serra",
+   "concepts": [
+    "effetto serra"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "senza",
+     "values": [
+      200,
+      210,
+      220,
+      240,
+      250,
+      255,
+      260,
+      280,
+      300
+     ]
+    },
+    {
+     "name": "salita",
+     "values": [
+      10,
+      20,
+      25,
+      30,
+      33,
+      40,
+      50,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(senza)",
+    "abs(salita)",
+    "abs(senza-salita)",
+    "abs(senza+salita-senza)",
+    "abs(senza-2*salita)"
+   ],
+   "answer": "senza+salita",
+   "check": "risposta-senza-salita",
+   "prompt": "Senza atmosfera un pianeta starebbe a \\({{senza}}\\) kelvin, e l’effetto serra alza la temperatura di \\({{salita}}\\) kelvin. Quanto vale la temperatura al suolo?",
+   "explanation": "La temperatura al suolo vale \\({{senza}}+{{salita}}={{risposta}}\\) kelvin, mentre quella di equilibrio vista da fuori resta la prima.",
+   "format": "\\({{valore}}\\ \\mathrm{K}\\)",
+   "distractors": [
+    {
+     "value": "senza-salita",
+     "why": "L’effetto serra alza la temperatura al suolo."
+    },
+    {
+     "value": "senza",
+     "why": "Quella è la temperatura senza atmosfera."
+    },
+    {
+     "value": "salita",
+     "why": "Quello è l’aumento dovuto all’effetto serra."
+    },
+    {
+     "value": "senza*salita",
+     "why": "L’aumento si somma alla temperatura di equilibrio."
+    }
+   ]
+  },
+  {
+   "id": "pf30-fondo-cosmico",
+   "topic": "fondo cosmico di microonde",
+   "concepts": [
+    "fondo cosmico di microonde"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "b",
+     "values": [
+      2900,
+      5800,
+      8700,
+      11600,
+      14500,
+      17400
+     ]
+    },
+    {
+     "name": "temp",
+     "values": [
+      10,
+      20,
+      25,
+      29,
+      50,
+      58,
+      100,
+      116,
+      145,
+      174,
+      232,
+      290,
+      290,
+      348,
+      580
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b)",
+    "abs(temp)",
+    "max(0,1-abs(b*100-round(b*100/temp)*temp))",
+    "abs(b*100/temp-b)",
+    "abs(b*100/temp-temp)",
+    "abs(b*100/temp-b*temp)"
+   ],
+   "answer": "b*100/temp",
+   "check": "risposta*temp-b*100",
+   "prompt": "Il fondo cosmico ha temperatura \\({{temp}}\\) centesimi di kelvin per dieci, con la costante di Wien pari a \\({{b}}\\) nelle unità scelte. Quanto vale la lunghezza d’onda del suo massimo, nelle stesse unità?",
+   "explanation": "La legge di Wien dà \\(\\lambda_{max}=b/T={{risposta}}\\) nelle unità scelte: il massimo cade nelle microonde, perché il fondo è freddissimo.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "b*temp",
+     "why": "Costante di Wien e temperatura si dividono."
+    },
+    {
+     "value": "temp",
+     "why": "Quella è la temperatura del fondo."
+    },
+    {
+     "value": "b",
+     "why": "Quella è la costante di Wien."
+    },
+    {
+     "value": "b*100/temp*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  }
+ ]
+}
