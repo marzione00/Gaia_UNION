@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1185 su 71 unità delle 125 con moduli, per una riserva di 9.257.930 quesiti concreti. I concetti coperti sono 1198 dei 1198 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1205 su 72 unità delle 125 con moduli, per una riserva di 9.312.888 quesiti concreti. I concetti coperti sono 1214 dei 1214 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -14,6 +14,7 @@ Finora i modelli sono 1185 su 71 unità delle 125 con moduli, per una riserva di
 | chemistry-04 | 23 | 1232 | 23 | 23 | nessuno |
 | chemistry-05 | 21 | 1619 | 21 | 21 | nessuno |
 | chemistry-06 | 17 | 30.516 | 18 | 18 | nessuno |
+| chemistry-07 | 20 | 54.958 | 16 | 16 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -239,6 +240,33 @@ Difficoltà: 7 base, 10 media, 4 alta.
 | `pc06-ordini` | ordini di grandezza | media | 100 | 144 | ordini di grandezza; stechiometria dei composti ionici |
 
 Difficoltà: 7 base, 7 media, 3 alta.
+
+## chemistry-07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc07-condivisione` | elettroni condivisi | base | 80 | 58 | legame covalente e condivisione di elettroni |
+| `pc07-lunghezza` | lunghezza di legame | base | 80 | 234 | curva di energia potenziale e lunghezza di legame |
+| `pc07-punto-zero` | energia di punto zero | media | 90 | 2214 | energia di dissociazione ed energia di punto zero; curva di energia potenziale e lunghezza di legame |
+| `pc07-elettroni-lewis` | elettroni di valenza di una struttura di Lewis | base | 90 | 90 | strutture di Lewis |
+| `pc07-coppie-solitarie` | coppie solitarie | media | 100 | 107 | strutture di Lewis; legami multipli e ordine di legame |
+| `pc07-pi-greco` | energia del legame π | media | 100 | 103 | legami multipli e ordine di legame; legami sigma e pi greco |
+| `pc07-carica-formale` | carica formale | media | 110 | 32 | carica formale |
+| `pc07-risonanza` | risonanza e ordine medio | media | 100 | 36 | risonanza e delocalizzazione |
+| `pc07-eccezioni` | eccezioni alla regola dell’ottetto | media | 100 | 30 | eccezioni alla regola dell'ottetto |
+| `pc07-carica-parziale` | carica parziale dal momento dipolare | alta | 120 | 30 | legame covalente polare e momento dipolare |
+| `pc07-momento` | momento dipolare | media | 100 | 59 | legame covalente polare e momento dipolare |
+| `pc07-morse` | funzione di Morse | alta | 130 | 152 | funzione di Morse e vibrazione molecolare |
+| `pc07-isotopi` | massa ridotta ed energia di punto zero | alta | 120 | 32 | funzione di Morse e vibrazione molecolare; energia di dissociazione ed energia di punto zero |
+| `pc07-entalpia` | entalpie di legame | media | 110 | 48.115 | entalpie di legame ed entalpie di reazione |
+| `pc07-idrogenazione` | entalpia di idrogenazione | alta | 130 | 3456 | entalpie di legame ed entalpie di reazione; legami multipli e ordine di legame |
+| `pc07-valenza` | teoria del legame di valenza | media | 90 | 30 | teoria del legame di valenza |
+| `pc07-sigma-pi` | legami sigma e pi greco | base | 80 | 48 | legami sigma e pi greco |
+| `pc07-orbitali` | ordine di legame dagli orbitali molecolari | alta | 120 | 22 | orbitali molecolari e ordine di legame |
+| `pc07-ossigeno` | paramagnetismo dell’ossigeno | alta | 110 | 24 | paramagnetismo dell'ossigeno; orbitali molecolari e ordine di legame |
+| `pc07-ordini` | ordini di grandezza | media | 90 | 86 | ordini di grandezza |
+
+Difficoltà: 4 base, 10 media, 6 alta.
 
 ## math-a
 

@@ -1,0 +1,1120 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-07",
+ "planet": 56,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Legame covalente ed energia di legame · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc07-condivisione",
+   "topic": "elettroni condivisi",
+   "concepts": [
+    "legame covalente e condivisione di elettroni"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "d",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "t",
+     "from": 0,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "d+t"
+   ],
+   "answer": "2*(s+2*d+3*t)",
+   "check": "risposta-2*(s+2*d+3*t)",
+   "prompt": "Questi sono i legami di una molecola: semplici \\({{s}}\\), doppi \\({{d}}\\), tripli \\({{t}}\\). Quanti elettroni sono condivisi in tutto nei suoi legami?",
+   "explanation": "Ogni legame semplice condivide una coppia, un doppio due, un triplo tre: le coppie sono \\({{s+2*d+3*t}}\\) e gli elettroni \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "s+2*d+3*t",
+     "why": "Quelle sono le coppie condivise; ogni coppia porta due elettroni."
+    },
+    {
+     "value": "2*(s+d+t)",
+     "why": "Un legame doppio o triplo condivide più di una coppia."
+    },
+    {
+     "value": "s+d+t",
+     "why": "Quello è il numero dei legami fra coppie di atomi."
+    },
+    {
+     "value": "2*s+2*d+2*t+d+2*t",
+     "why": "I legami multipli condividono due elettroni per ogni coppia in più."
+    }
+   ]
+  },
+  {
+   "id": "pc07-lunghezza",
+   "topic": "lunghezza di legame",
+   "concepts": [
+    "curva di energia potenziale e lunghezza di legame"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ra",
+     "from": 30,
+     "to": 140,
+     "step": 5
+    },
+    {
+     "name": "rb",
+     "from": 30,
+     "to": 140,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(ra-rb)"
+   ],
+   "answer": "ra+rb",
+   "check": "risposta-ra-rb",
+   "prompt": "Il raggio covalente di un atomo A vale \\({{ra}}\\) picometri, quello di un atomo B \\({{rb}}\\). Quale lunghezza ha, in prima approssimazione, il legame semplice A-B, cioè la distanza fra i nuclei nel minimo della curva di energia?",
+   "explanation": "Nel minimo della curva i nuclei distano circa la somma dei raggi covalenti: \\({{ra}}+{{rb}}={{risposta}}\\) picometri.",
+   "format": "\\({{valore}}\\ \\mathrm{pm}\\)",
+   "distractors": [
+    {
+     "value": "abs(ra-rb)",
+     "why": "I raggi si sommano: ciascuno va dal nucleo a metà del legame."
+    },
+    {
+     "value": "(ra+rb)/2",
+     "why": "La media dei raggi è metà della distanza fra i nuclei."
+    },
+    {
+     "value": "2*ra",
+     "why": "Quella è la lunghezza del legame A-A."
+    },
+    {
+     "value": "2*rb",
+     "why": "Quella è la lunghezza del legame B-B."
+    }
+   ]
+  },
+  {
+   "id": "pc07-punto-zero",
+   "topic": "energia di punto zero",
+   "concepts": [
+    "energia di dissociazione ed energia di punto zero",
+    "curva di energia potenziale e lunghezza di legame"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "De",
+     "from": 150,
+     "to": 960,
+     "step": 10
+    },
+    {
+     "name": "zp",
+     "from": 4,
+     "to": 30,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(De-4*zp)"
+   ],
+   "answer": "De-zp",
+   "check": "risposta-De+zp",
+   "prompt": "La buca di energia di una molecola biatomica è profonda \\(D_e={{De}}\\ \\mathrm{kJ/mol}\\) e l’energia di punto zero della vibrazione vale \\({{zp}}\\ \\mathrm{kJ/mol}\\). Quanto vale l’energia di dissociazione \\(D_0\\), misurata dal livello più basso?",
+   "explanation": "Anche allo zero assoluto la molecola vibra e sta \\({{zp}}\\) kilojoule alla mole sopra il minimo: \\(D_0={{De}}-{{zp}}={{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "De+zp",
+     "why": "Il livello più basso sta sopra il minimo della buca, quindi serve meno energia."
+    },
+    {
+     "value": "De",
+     "why": "Quella è la profondità della buca, misurata dal minimo."
+    },
+    {
+     "value": "De-2*zp",
+     "why": "L’energia di punto zero si toglie una volta."
+    },
+    {
+     "value": "zp",
+     "why": "Quella è l’energia di punto zero."
+    }
+   ]
+  },
+  {
+   "id": "pc07-elettroni-lewis",
+   "topic": "elettroni di valenza di una struttura di Lewis",
+   "concepts": [
+    "strutture di Lewis"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "ga",
+     "values": [
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "name": "gx",
+     "values": [
+      16,
+      17
+     ]
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 4
+    },
+    {
+     "name": "q",
+     "from": -2,
+     "to": 1
+    }
+   ],
+   "guards": [
+    "abs(q)"
+   ],
+   "answer": "(ga-10)+n*(gx-10)-q",
+   "check": "risposta-(ga-10)-n*(gx-10)+q",
+   "prompt": "Uno ione \\(\\mathrm{AX_{{{n}}}}\\) ha carica \\({{sign(q)}}\\); l’atomo A sta nel gruppo \\({{ga}}\\) e ogni atomo X nel gruppo \\({{gx}}\\). Quanti elettroni di valenza vanno distribuiti nella sua struttura di Lewis?",
+   "explanation": "Si sommano gli elettroni di valenza degli atomi e si toglie la carica dello ione, cioè si aggiunge un elettrone per ogni carica negativa: \\({{(ga-10)}}+{{n}}\\cdot{{(gx-10)}}-({{q}})={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "(ga-10)+n*(gx-10)",
+     "why": "Anche la carica dello ione conta: una carica negativa è un elettrone in più."
+    },
+    {
+     "value": "(ga-10)+n*(gx-10)+q",
+     "why": "Il segno è invertito: uno ione negativo ha elettroni in più."
+    },
+    {
+     "value": "(ga-10)+(gx-10)-q",
+     "why": "Gli atomi X sono più di uno."
+    },
+    {
+     "value": "ga+n*gx-q",
+     "why": "Dal gruppo 13 in poi gli elettroni di valenza sono il numero del gruppo meno dieci."
+    }
+   ]
+  },
+  {
+   "id": "pc07-coppie-solitarie",
+   "topic": "coppie solitarie",
+   "concepts": [
+    "strutture di Lewis",
+    "legami multipli e ordine di legame"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "T",
+     "from": 8,
+     "to": 32,
+     "step": 2
+    },
+    {
+     "name": "s",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "max(0,T-2*s-4*d)"
+   ],
+   "answer": "(T-2*s-4*d)/2",
+   "check": "risposta-(T-2*s-4*d)/2",
+   "prompt": "La struttura di Lewis di una molecola distribuisce \\({{T}}\\) elettroni di valenza e contiene questi legami: semplici \\({{s}}\\), doppi \\({{d}}\\). Quante coppie solitarie contiene?",
+   "explanation": "I legami usano \\(2\\cdot{{s}}+4\\cdot{{d}}={{2*s+4*d}}\\) elettroni; i \\({{T-2*s-4*d}}\\) restanti formano \\({{risposta}}\\) coppie solitarie.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "T-2*s-4*d",
+     "why": "Quelli sono gli elettroni non condivisi; una coppia ne contiene due."
+    },
+    {
+     "value": "(T-2*s-2*d)/2",
+     "why": "Un legame doppio usa quattro elettroni."
+    },
+    {
+     "value": "(T-2*s)/2",
+     "why": "Anche i legami doppi usano elettroni: quattro ciascuno."
+    },
+    {
+     "value": "T/2",
+     "why": "Quelle sono tutte le coppie, comprese quelle di legame."
+    }
+   ]
+  },
+  {
+   "id": "pc07-pi-greco",
+   "topic": "energia del legame π",
+   "concepts": [
+    "legami multipli e ordine di legame",
+    "legami sigma e pi greco"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "E1",
+     "from": 140,
+     "to": 420,
+     "step": 10
+    },
+    {
+     "name": "f",
+     "from": 15,
+     "to": 19,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(E1)"
+   ],
+   "answer": "E1*f/10-E1",
+   "check": "risposta-E1*f/10+E1",
+   "prompt": "Fra due stessi atomi il legame semplice vale \\({{E1}}\\ \\mathrm{kJ/mol}\\) e il doppio \\({{E1*f/10}}\\ \\mathrm{kJ/mol}\\). Quanta energia si attribuisce al legame \\(\\pi\\) del doppio legame?",
+   "explanation": "Il doppio legame contiene un legame \\(\\sigma\\), simile al semplice, e un legame \\(\\pi\\): la differenza \\({{E1*f/10}}-{{E1}}={{risposta}}\\ \\mathrm{kJ/mol}\\) misura il secondo, più debole del primo.",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "E1*f/20",
+     "why": "Le due parti del doppio legame sono diverse: il legame π è più debole."
+    },
+    {
+     "value": "E1",
+     "why": "Quello è il legame σ; il π vale meno."
+    },
+    {
+     "value": "E1*f/10",
+     "why": "Quello è l’intero doppio legame."
+    },
+    {
+     "value": "E1*f/10+E1",
+     "why": "Il legame π è la differenza fra doppio e semplice."
+    }
+   ]
+  },
+  {
+   "id": "pc07-carica-formale",
+   "topic": "carica formale",
+   "concepts": [
+    "carica formale"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "V",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "name": "s",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "name": "d",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "name": "l",
+     "from": 0,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "s+d",
+    "min(1,max(0,9-2*s-4*d-2*l))",
+    "min(1,max(0,3-abs(V-2*l-s-2*d)))"
+   ],
+   "answer": "V-2*l-s-2*d",
+   "check": "risposta-V+2*l+s+2*d",
+   "prompt": "In una struttura di Lewis un atomo con \\({{V}}\\) elettroni di valenza ha legami semplici \\({{s}}\\), legami doppi \\({{d}}\\) e coppie solitarie \\({{l}}\\). Qual è la sua carica formale?",
+   "explanation": "Alla carica formale si arriva togliendo dagli elettroni di valenza i due elettroni di ogni coppia solitaria e metà degli elettroni condivisi: \\({{V}}-{{2*l}}-{{s+2*d}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "V-2*l-2*s-4*d",
+     "why": "Degli elettroni condivisi se ne conta la metà."
+    },
+    {
+     "value": "V-l-s-2*d",
+     "why": "Ogni coppia solitaria porta due elettroni."
+    },
+    {
+     "value": "V-s-2*d",
+     "why": "Anche gli elettroni delle coppie solitarie appartengono all’atomo."
+    },
+    {
+     "value": "2*l+s+2*d",
+     "why": "Quelli sono gli elettroni attribuiti all’atomo; vanno sottratti dagli elettroni di valenza."
+    }
+   ]
+  },
+  {
+   "id": "pc07-risonanza",
+   "topic": "risonanza e ordine medio",
+   "concepts": [
+    "risonanza e delocalizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 4
+    },
+    {
+     "name": "dd",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "max(0,n-dd)"
+   ],
+   "answer": "(n+dd)/n",
+   "check": "risposta*n-n-dd",
+   "prompt": "Uno ione ha \\({{n}}\\) atomi di ossigeno equivalenti legati all’atomo centrale (esempio \\({{ctx}}\\)). Ogni struttura di Lewis ha \\({{dd}}\\) legami doppi e gli altri semplici, e le strutture di risonanza scambiano le posizioni dei doppi. Qual è l’ordine medio di ciascun legame con l’ossigeno?",
+   "explanation": "Le coppie di legame fra l’atomo centrale e gli ossigeni sono \\({{n+dd}}\\), ripartite su \\({{n}}\\) legami: l’ordine medio vale \\({{frac(n+dd,n)}}\\).",
+   "format": "\\({{frac(round(valore*420),420)}}\\)",
+   "distractors": [
+    {
+     "value": "1",
+     "why": "La risonanza distribuisce i legami doppi su tutti gli ossigeni."
+    },
+    {
+     "value": "2",
+     "why": "Ogni legame ha il doppio legame soltanto in una parte delle strutture."
+    },
+    {
+     "value": "n/(n+dd)",
+     "why": "Il rapporto è rovesciato: le coppie si dividono per i legami."
+    },
+    {
+     "value": "dd/n",
+     "why": "Quella è la sola parte π; ogni legame ha anche il suo legame σ."
+    }
+   ]
+  },
+  {
+   "id": "pc07-eccezioni",
+   "topic": "eccezioni alla regola dell’ottetto",
+   "concepts": [
+    "eccezioni alla regola dell'ottetto"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      2,
+      13,
+      15,
+      16,
+      17,
+      18
+     ]
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs((g-10*min(1,max(0,g-12)))+b-8)",
+    "min(1,max(0,(g-10*min(1,max(0,g-12)))-b+1))",
+    "1-abs((g-10*min(1,max(0,g-12)))-b-2*round(((g-10*min(1,max(0,g-12)))-b)/2))"
+   ],
+   "answer": "(g-10*min(1,max(0,g-12)))+b",
+   "check": "risposta-(g-10*min(1,max(0,g-12)))-b",
+   "prompt": "Un atomo centrale del gruppo \\({{g}}\\) forma \\({{b}}\\) legami semplici con atomi di fluoro e porta come coppie solitarie gli elettroni di valenza che restano (esempio \\({{ctx}}\\)). Quanti elettroni ha attorno?",
+   "explanation": "Le coppie di legame danno \\({{2*b}}\\) elettroni e le solitarie \\({{(g-10*min(1,max(0,g-12)))-b}}\\): in tutto \\({{risposta}}\\). Il numero è diverso da otto, quindi la molecola è un’eccezione alla regola dell’ottetto.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "8",
+     "why": "Questa molecola è un’eccezione alla regola dell’ottetto, e si contano gli elettroni davvero presenti."
+    },
+    {
+     "value": "(g-10*min(1,max(0,g-12)))-b",
+     "why": "Quelli sono gli elettroni delle sole coppie solitarie; vanno aggiunti quelli di legame."
+    },
+    {
+     "value": "b",
+     "why": "Quello è il numero dei legami; ognuno porta due elettroni attorno all’atomo centrale."
+    },
+    {
+     "value": "(g-10*min(1,max(0,g-12)))+2*b",
+     "why": "Di ogni legame l’atomo centrale mette un elettrone, e il fluoro l’altro."
+    }
+   ]
+  },
+  {
+   "id": "pc07-carica-parziale",
+   "topic": "carica parziale dal momento dipolare",
+   "concepts": [
+    "legame covalente polare e momento dipolare"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "delta",
+     "values": [
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      120,
+      150,
+      200,
+      250,
+      300
+     ]
+    }
+   ],
+   "guards": [
+    "abs(delta)"
+   ],
+   "answer": "delta",
+   "check": "risposta-delta",
+   "prompt": "Una molecola biatomica ha momento dipolare di \\({{delta*0.048*d}}\\ \\mathrm{D}\\) e lunghezza di legame di \\({{d}}\\ \\mathrm{pm}\\). Un elettrone e un protone a \\(100\\ \\mathrm{pm}\\) formerebbero un dipolo di \\(4{,}80\\ \\mathrm{D}\\). Quale carica parziale, in unità della carica elementare, porta ciascun atomo?",
+   "explanation": "Una carica intera alla distanza di \\({{d}}\\ \\mathrm{pm}\\) darebbe \\(4{,}80\\cdot{{d}}/100={{0.048*d}}\\ \\mathrm{D}\\); il rapporto con il momento misurato dà \\(\\delta={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "delta*d/100",
+     "why": "Il dipolo di riferimento cresce con la distanza: \\(4{,}80\\ \\mathrm{D}\\) vale per \\(100\\ \\mathrm{pm}\\)."
+    },
+    {
+     "value": "1-delta",
+     "why": "Quella è la parte che manca alla carica intera."
+    },
+    {
+     "value": "2*delta",
+     "why": "Ciascun atomo porta la carica \\(\\delta\\), senza raddoppiarla."
+    },
+    {
+     "value": "delta/2",
+     "why": "Il momento dipolare è carica per distanza, senza dividere fra i due atomi."
+    }
+   ]
+  },
+  {
+   "id": "pc07-momento",
+   "topic": "momento dipolare",
+   "concepts": [
+    "legame covalente polare e momento dipolare"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "delta",
+     "values": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      90,
+      110,
+      125,
+      140,
+      150,
+      160,
+      175,
+      200,
+      225,
+      250
+     ]
+    }
+   ],
+   "guards": [
+    "abs(delta)"
+   ],
+   "answer": "delta*4.8*d/100",
+   "check": "risposta-delta*4.8*d/100",
+   "prompt": "In un legame lungo \\({{d}}\\ \\mathrm{pm}\\) gli atomi portano cariche parziali \\(\\pm{{delta}}\\,e\\). Quanto vale il momento dipolare, sapendo che una carica elementare a \\(100\\ \\mathrm{pm}\\) dà \\(4{,}80\\ \\mathrm{D}\\)?",
+   "explanation": "Il momento è carica per distanza: \\({{delta}}\\cdot4{,}80\\cdot{{d}}/100={{risposta}}\\ \\mathrm{D}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{D}\\)",
+   "distractors": [
+    {
+     "value": "delta*4.8",
+     "why": "Il riferimento vale per \\(100\\ \\mathrm{pm}\\); qui la distanza è diversa."
+    },
+    {
+     "value": "4.8*d/100",
+     "why": "Quello sarebbe il momento di una carica intera."
+    },
+    {
+     "value": "2*delta*4.8*d/100",
+     "why": "Le due cariche formano un solo dipolo: \\(\\mu=q\\,d\\)."
+    },
+    {
+     "value": "4.8*d/100*(1-delta)",
+     "why": "Il momento è proporzionale alla carica parziale."
+    }
+   ]
+  },
+  {
+   "id": "pc07-morse",
+   "topic": "funzione di Morse",
+   "concepts": [
+    "funzione di Morse e vibrazione molecolare"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "De",
+     "from": 300,
+     "to": 600,
+     "step": 20
+    },
+    {
+     "name": "y",
+     "values": [
+      0.1,
+      0.2,
+      0.25,
+      0.4,
+      0.5,
+      0.6,
+      0.75,
+      0.8,
+      1.2,
+      1.5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(y-1)"
+   ],
+   "answer": "De*((1-y)*(1-y)-1)",
+   "check": "risposta-De*((1-y)*(1-y)-1)",
+   "prompt": "Nella funzione di Morse \\(V(r)=D_e[1-e^{-a(r-r_e)}]^2-D_e\\) la profondità della buca vale \\(D_e={{De}}\\ \\mathrm{kJ/mol}\\). A una certa distanza l’esponenziale vale \\(e^{-a(r-r_e)}={{y}}\\). Quanto vale l’energia \\(V\\)?",
+   "explanation": "Si sostituisce: \\({{De}}\\cdot(1-{{y}})^2-{{De}}={{risposta}}\\ \\mathrm{kJ/mol}\\). La funzione vale \\(-D_e\\) nel minimo, dove l’esponenziale vale uno, e tende a zero a grande distanza.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "De*(1-y)*(1-y)",
+     "why": "Manca il termine \\(-D_e\\), che porta a zero l’energia degli atomi separati."
+    },
+    {
+     "value": "-De",
+     "why": "Quello è il valore nel minimo, dove l’esponenziale vale uno."
+    },
+    {
+     "value": "De*((1-y)-1)",
+     "why": "La parentesi va elevata al quadrato."
+    },
+    {
+     "value": "-De*(1-y)*(1-y)",
+     "why": "La funzione è \\(D_e[\\dots]^2-D_e\\): il quadrato ha segno positivo."
+    }
+   ]
+  },
+  {
+   "id": "pc07-isotopi",
+   "topic": "massa ridotta ed energia di punto zero",
+   "concepts": [
+    "funzione di Morse e vibrazione molecolare",
+    "energia di dissociazione ed energia di punto zero"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "E",
+     "from": 8,
+     "to": 40,
+     "step": 4
+    },
+    {
+     "name": "f",
+     "values": [
+      4,
+      16,
+      25,
+      100
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(E)"
+   ],
+   "answer": "E/sqrt(f)",
+   "check": "risposta-E/sqrt(f)",
+   "prompt": "L’energia di punto zero di una molecola biatomica vale \\({{E}}\\ \\mathrm{kJ/mol}\\). In un’altra molecola (esempio \\({{ctx}}\\)) la curva di energia è la stessa e la massa ridotta è \\({{f}}\\) volte più grande. Quanto vale la sua energia di punto zero, \\(\\tfrac12\\hbar\\sqrt{k/m_\\mathrm{r}}\\)?",
+   "explanation": "La costante elastica resta la stessa e la pulsazione va come \\(1/\\sqrt{m_\\mathrm{r}}\\): \\({{E}}/\\sqrt{{{f}}}={{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "E/f",
+     "why": "La pulsazione va come la radice dell’inverso della massa."
+    },
+    {
+     "value": "E*sqrt(f)",
+     "why": "Una massa più grande vibra più lentamente."
+    },
+    {
+     "value": "E",
+     "why": "La curva è la stessa, ma la massa cambia la vibrazione."
+    },
+    {
+     "value": "E/(2*sqrt(f))",
+     "why": "Il fattore un mezzo è già nell’energia di partenza."
+    }
+   ]
+  },
+  {
+   "id": "pc07-entalpia",
+   "topic": "entalpie di legame",
+   "concepts": [
+    "entalpie di legame ed entalpie di reazione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Daa",
+     "from": 150,
+     "to": 500,
+     "step": 10
+    },
+    {
+     "name": "Dbb",
+     "from": 150,
+     "to": 500,
+     "step": 10
+    },
+    {
+     "name": "Dab",
+     "from": 200,
+     "to": 570,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(Daa+Dbb-2*Dab)"
+   ],
+   "answer": "Daa+Dbb-2*Dab",
+   "check": "risposta-Daa-Dbb+2*Dab",
+   "prompt": "Per la reazione in fase gassosa \\(\\mathrm{A_2}+\\mathrm{B_2}\\to2\\,\\mathrm{AB}\\) le energie di legame valgono \\(D(\\mathrm{A{-}A})={{Daa}}\\), \\(D(\\mathrm{B{-}B})={{Dbb}}\\) e \\(D(\\mathrm{A{-}B})={{Dab}}\\ \\mathrm{kJ/mol}\\). Quanto vale l’entalpia di reazione?",
+   "explanation": "Si spende l’energia dei legami rotti e si recupera quella dei legami formati: \\({{Daa}}+{{Dbb}}-2\\cdot{{Dab}}={{risposta}}\\ \\mathrm{kJ}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "2*Dab-Daa-Dbb",
+     "why": "Il segno è invertito: i legami rotti costano energia."
+    },
+    {
+     "value": "Daa+Dbb-Dab",
+     "why": "Si formano due legami A-B."
+    },
+    {
+     "value": "Daa-2*Dab",
+     "why": "Si rompe anche il legame B-B."
+    },
+    {
+     "value": "Daa+Dbb+2*Dab",
+     "why": "La formazione di un legame libera energia."
+    }
+   ]
+  },
+  {
+   "id": "pc07-idrogenazione",
+   "topic": "entalpia di idrogenazione",
+   "concepts": [
+    "entalpie di legame ed entalpie di reazione",
+    "legami multipli e ordine di legame"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "Ccd",
+     "from": 600,
+     "to": 630,
+     "step": 2
+    },
+    {
+     "name": "Hh",
+     "from": 430,
+     "to": 440,
+     "step": 2
+    },
+    {
+     "name": "Cc",
+     "from": 340,
+     "to": 356,
+     "step": 2
+    },
+    {
+     "name": "Ch",
+     "from": 405,
+     "to": 420,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(Ccd)"
+   ],
+   "answer": "Ccd+Hh-Cc-2*Ch",
+   "check": "risposta-Ccd-Hh+Cc+2*Ch",
+   "prompt": "Nell’idrogenazione dell’etilene, \\(\\mathrm{C_2H_4}+\\mathrm{H_2}\\to\\mathrm{C_2H_6}\\), si rompono un legame \\(\\mathrm{C{=}C}\\) da \\({{Ccd}}\\) e un legame \\(\\mathrm{H{-}H}\\) da \\({{Hh}}\\), e si formano un legame \\(\\mathrm{C{-}C}\\) da \\({{Cc}}\\) e due legami \\(\\mathrm{C{-}H}\\) da \\({{Ch}}\\ \\mathrm{kJ/mol}\\). Quanto vale l’entalpia di reazione?",
+   "explanation": "Il bilancio è \\({{Ccd}}+{{Hh}}-{{Cc}}-2\\cdot{{Ch}}={{risposta}}\\ \\mathrm{kJ/mol}\\): la reazione libera energia perché il legame \\(\\pi\\) rotto vale meno dei due legami \\(\\mathrm{C{-}H}\\) formati.",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "Ccd+Hh-Cc-Ch",
+     "why": "Si formano due legami C-H."
+    },
+    {
+     "value": "Cc+2*Ch-Ccd-Hh",
+     "why": "Il segno è invertito: i legami rotti costano energia."
+    },
+    {
+     "value": "Ccd-Cc",
+     "why": "Anche il legame H-H e i due C-H entrano nel bilancio."
+    },
+    {
+     "value": "Ccd+Hh-2*Ch",
+     "why": "Si forma anche il legame semplice C-C."
+    }
+   ]
+  },
+  {
+   "id": "pc07-valenza",
+   "topic": "teoria del legame di valenza",
+   "concepts": [
+    "teoria del legame di valenza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "u",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "c",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "min(1,max(0,5-u-c))",
+    "abs(c)"
+   ],
+   "answer": "u",
+   "check": "risposta-u",
+   "prompt": "Nel guscio di valenza di un atomo (esempio \\({{ctx}}\\)) gli orbitali con un elettrone sono \\({{u}}\\) su \\({{u+c}}\\); gli altri contengono una coppia. Secondo la teoria del legame di valenza, senza promozione di elettroni, quanti legami covalenti semplici può formare?",
+   "explanation": "Un legame nasce dalla sovrapposizione di due orbitali occupati da un elettrone ciascuno, con spin opposti: si legano soltanto gli orbitali semioccupati, \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "u+c",
+     "why": "Un orbitale già pieno ha la coppia completa e non forma un legame per sovrapposizione."
+    },
+    {
+     "value": "u+2*c",
+     "why": "Quelli sono tutti gli elettroni di valenza."
+    },
+    {
+     "value": "2*(u+c)",
+     "why": "Quella è la capienza degli orbitali occupati, in elettroni."
+    },
+    {
+     "value": "0",
+     "why": "Gli orbitali semioccupati formano legami anche senza promozione."
+    }
+   ]
+  },
+  {
+   "id": "pc07-sigma-pi",
+   "topic": "legami sigma e pi greco",
+   "concepts": [
+    "legami sigma e pi greco"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "d",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "t",
+     "from": 0,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "d+t"
+   ],
+   "answer": "d+2*t",
+   "check": "risposta-d-2*t",
+   "prompt": "Questi sono i legami di una molecola: semplici \\({{s}}\\), doppi \\({{d}}\\), tripli \\({{t}}\\). Quanti legami \\(\\pi\\) contiene?",
+   "explanation": "Ogni legame multiplo ha un solo legame \\(\\sigma\\): il doppio aggiunge un legame \\(\\pi\\), il triplo due. In tutto \\({{d}}+2\\cdot{{t}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "s+d+t",
+     "why": "Quelli sono i legami σ, uno per ogni coppia di atomi legati."
+    },
+    {
+     "value": "d+t",
+     "why": "Il triplo legame contiene due legami π."
+    },
+    {
+     "value": "2*d+3*t",
+     "why": "Il primo legame fra due atomi è sempre σ."
+    },
+    {
+     "value": "s+2*d+3*t",
+     "why": "Quelle sono tutte le coppie di legame."
+    }
+   ]
+  },
+  {
+   "id": "pc07-orbitali",
+   "topic": "ordine di legame dagli orbitali molecolari",
+   "concepts": [
+    "orbitali molecolari e ordine di legame"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      1,
+      2,
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
+    },
+    {
+     "name": "q",
+     "from": -1,
+     "to": 1
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "max(0,(((min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6)))-((2*(g-10*min(1,max(0,g-12)))-q)-(min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6))))/2)"
+   ],
+   "answer": "(((min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6)))-((2*(g-10*min(1,max(0,g-12)))-q)-(min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6))))/2",
+   "check": "risposta-(((min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6)))-((2*(g-10*min(1,max(0,g-12)))-q)-(min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6))))/2",
+   "prompt": "La specie biatomica \\(\\mathrm{X_2}\\), con X elemento del periodo 2 e del gruppo \\({{g}}\\), ha carica \\({{q}}\\) (esempio \\({{ctx}}\\)). Quale ordine di legame prevede la teoria degli orbitali molecolari formati dagli orbitali 2s e 2p?",
+   "explanation": "Gli elettroni di valenza sono \\({{(2*(g-10*min(1,max(0,g-12)))-q)}}\\): \\({{(min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6))}}\\) negli orbitali di legame e \\({{(2*(g-10*min(1,max(0,g-12)))-q)-(min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6))}}\\) in quelli di antilegame. L’ordine di legame è la metà della differenza, \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "(min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6))/2",
+     "why": "Gli elettroni di antilegame tolgono legame e vanno sottratti."
+    },
+    {
+     "value": "2*(((min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6)))-((2*(g-10*min(1,max(0,g-12)))-q)-(min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6))))/2",
+     "why": "L’ordine di legame è la metà della differenza."
+    },
+    {
+     "value": "(2*(g-10*min(1,max(0,g-12)))-q)/2",
+     "why": "Quelle sono tutte le coppie di valenza, comprese quelle di antilegame."
+    },
+    {
+     "value": "((2*(g-10*min(1,max(0,g-12)))-q)-(min((2*(g-10*min(1,max(0,g-12)))-q),2)+min(max(0,(2*(g-10*min(1,max(0,g-12)))-q)-4),6)))/2",
+     "why": "Quella è la metà degli elettroni di antilegame."
+    }
+   ]
+  },
+  {
+   "id": "pc07-ossigeno",
+   "topic": "paramagnetismo dell’ossigeno",
+   "concepts": [
+    "paramagnetismo dell'ossigeno",
+    "orbitali molecolari e ordine di legame"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "q2",
+     "from": 11,
+     "to": 14
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "(2-abs(12-q2))",
+   "check": "risposta-(2-abs(12-q2))",
+   "prompt": "Una specie biatomica dell’ossigeno (esempio \\({{ctx}}\\)) ha \\({{q2}}\\) elettroni di valenza: dopo \\(\\sigma_{2s}\\), \\(\\sigma^*_{2s}\\), \\(\\sigma_{2p}\\) e i due \\(\\pi_{2p}\\), pieni, i restanti occupano i due orbitali \\(\\pi^*_{2p}\\), di uguale energia. Quanti elettroni spaiati ha?",
+   "explanation": "Nei \\(\\pi^*\\) vanno gli ultimi \\({{q2-10}}\\) elettroni, che per la regola di Hund occupano prima orbitali diversi con spin paralleli. Gli spaiati sono \\({{risposta}}\\), e la specie è paramagnetica quando il numero è diverso da zero, come nella molecola \\(\\mathrm{O_2}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "(2-abs(12-q2))+1-5*floor(((2-abs(12-q2))+1)/5)",
+     "why": "Nei due orbitali π* vanno {{q2-10}} elettroni; per la regola di Hund occupano prima orbitali diversi, con spin paralleli."
+    },
+    {
+     "value": "(2-abs(12-q2))+2-5*floor(((2-abs(12-q2))+2)/5)",
+     "why": "Nei due orbitali π* vanno {{q2-10}} elettroni; per la regola di Hund occupano prima orbitali diversi, con spin paralleli."
+    },
+    {
+     "value": "(2-abs(12-q2))+3-5*floor(((2-abs(12-q2))+3)/5)",
+     "why": "Nei due orbitali π* vanno {{q2-10}} elettroni; per la regola di Hund occupano prima orbitali diversi, con spin paralleli."
+    },
+    {
+     "value": "(2-abs(12-q2))+4-5*floor(((2-abs(12-q2))+4)/5)",
+     "why": "Nei due orbitali π* vanno {{q2-10}} elettroni; per la regola di Hund occupano prima orbitali diversi, con spin paralleli."
+    }
+   ]
+  },
+  {
+   "id": "pc07-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "E",
+     "from": 150,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(E)"
+   ],
+   "answer": "floor(log10(E*1000/6.02e23))",
+   "check": "risposta-floor(log10(E*1000/6.02e23))",
+   "prompt": "Un legame ha energia di \\({{E}}\\ \\mathrm{kJ/mol}\\). Qual è l’ordine di grandezza, in joule, dell’energia necessaria a spezzarlo in una sola molecola?",
+   "explanation": "Si porta in joule e si divide per la costante di Avogadro: \\({{E}}\\cdot10^3/6{,}02\\cdot10^{23}\\) è dell’ordine di \\(10^{{{risposta}}}\\ \\mathrm{J}\\), qualche elettronvolt.",
+   "format": "\\(10^{{{valore}}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(E*1000/6.02e23))+1",
+     "why": "Il conto va rifatto: la divisione per la costante di Avogadro dà un ordine più piccolo."
+    },
+    {
+     "value": "floor(log10(E*1000/6.02e23))-1",
+     "why": "Il conto va rifatto con l’energia data."
+    },
+    {
+     "value": "floor(log10(E/6.02e23))",
+     "why": "I kilojoule vanno portati in joule."
+    },
+    {
+     "value": "floor(log10(E*1000))",
+     "why": "Quella è l’energia di una mole di legami."
+    }
+   ]
+  }
+ ]
+}

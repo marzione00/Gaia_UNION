@@ -68,6 +68,17 @@
    "riserva": 30516
   },
   {
+   "unit": "chemistry-07",
+   "planet": 56,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Legame covalente ed energia di legame · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-07.json",
+   "modelli": 20,
+   "concetti": 16,
+   "riserva": 54958
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
