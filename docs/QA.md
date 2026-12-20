@@ -1,3 +1,30 @@
+# Collaudo GAIA 2.1.0
+
+Eseguito il 20 dicembre 2026 sul ramo `feat/2.1.0-quiz`, costruito sopra la 2.0.0 (pull request #127), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 948 / 948 |
+| Modelli parametrici: segnaposti, estrazioni, riserva, numeri puliti, copertura dei concetti | `node --test tests/quiz-modelli.test.mjs` | 7 / 7 |
+| Simulazioni: composizione, giri, punteggio, ripasso | `node --test tests/simulazione.test.mjs` | 11 / 11 |
+| Console: comandi, cronometro, ripresa dal diario | `node --test tests/terminale.test.mjs` | 13 / 13 |
+| Testo delle formule, vista a spaziatura fissa, caricamento delle banche, scena dentro il sito | `node --test tests/testo.test.mjs tests/vista.test.mjs tests/banche.test.mjs tests/console.test.mjs` | 21 / 21 |
+| Segni accostati e coefficienti unitari nei modelli | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` e `node scripts/quiz-modelli.mjs --check` | i file corrispondono al codice |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4381 / 4381 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 360 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 30 controlli |
+
+La console in Chromium sostiene una prova intera: apre la pagina, chiede l'aiuto, avvia la simulazione, risponde alle cinque lettere, consegna, legge il referto, ripassa un errore, controlla che l'indirizzo porti la prova e che il diario ne conservi l'esito, poi ricarica la pagina e verifica che la prova aperta riprenda dal quesito giusto, ricostruita dal seme. Gli stessi trenta controlli passano sui sorgenti e sulla cartella `dist/`.
+
+I modelli sono descritti in `QUIZ_MODELLI.md` e la console in `SIMULAZIONI.md`.
+
+Log: `TEST_NODE.log`, `CHECK.log`, `BUILD.log`, `CHECK.json`, `HTTP_SMOKE.json`.
+
+Collaudo precedente, 2.0.0 (19 dicembre 2026, ramo `feat/2.0.0-collaudo-moduli`): 891 test Node, 4360 controlli di riferimenti e risorse, 350 controlli HTTP, 283 flussi applicativi, 23 controlli dell'atlante; collaudo del programma dei moduli, misure di varietà e guida per il docente.
+
 # Collaudo GAIA 2.0.0
 
 Eseguito il 19 dicembre 2026 sul ramo `feat/2.0.0-collaudo-moduli`, costruito sopra la 1.117.0 (pull request #126), con Node.js 22.
