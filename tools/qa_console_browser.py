@@ -92,6 +92,10 @@ async def main():
             # La risposta si dà anche toccando l'alternativa nella console.
             scelte = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).map(b => b.id)")
             check(f'{label}: le cinque alternative sono pulsanti', len(scelte) == 5, str(scelte))
+            # Dopo INDIETRO il registro porta due copie dello stesso quesito: viva resta l'ultima scritta.
+            await type_line('INDIETRO')
+            vive = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).map(b => b.id)")
+            check(f'{label}: una sola copia del quesito resta viva', len(vive) == len(set(vive)) == 5, str(vive))
             prima = await page.evaluate('GAIA.state.terminal.run.index')
             await page.evaluate("() => { const b = GAIA.buttons.find(b => b.id === 'term-scelta-C'); b.action(); }")
             await wait()

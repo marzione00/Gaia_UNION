@@ -2,7 +2,7 @@
 // grid and draws them. The logic of the commands lives in terminale.js and knows nothing of the canvas; here there
 // is no state, so the same rows can be measured in a test.
 import { wrapLines } from './testo.js';
-import { PROMPT, remaining, current } from './terminale.js';
+import { PROMPT, remaining, current, num } from './terminale.js';
 
 export const MONO = 'mono';
 /** The colour of each tone of line, resolved against the palette of the site by the caller. */
@@ -32,7 +32,7 @@ export function maxScroll(rows, height) { return Math.max(0, rows.length - Math.
 export function status(t, now = Date.now(), cols = 80) {
     const stretta = cols < 52;
     if (!t.run || t.run.ended) return t.report
-        ? (stretta ? `esito ${t.report.centesimi}/100 · SIM o RIPASSA` : `esito ${t.report.centesimi}/100 · ${t.report.scope} · SIM per una nuova prova · REVIEW per gli errori`)
+        ? (stretta ? `esito ${num(t.report.centesimi)}/100 · SIM o RIPASSA` : `esito ${num(t.report.centesimi)}/100 · ${t.report.scope} · SIM per una nuova prova · REVIEW per gli errori`)
         : (stretta ? `SIM comincia · ${t.avanzati ? 'avanzati inclusi' : 'solo base'}` : `nessuna simulazione in corso · SIM per cominciare · ${t.avanzati ? 'argomenti avanzati inclusi' : 'soltanto argomenti di base'}`);
     const s = remaining(t, now), mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
     const q = current(t), date = Object.keys(t.run.answers).length, n = Math.min(t.run.index + 1, t.run.questions.length);

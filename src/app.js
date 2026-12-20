@@ -3276,8 +3276,11 @@ function terminaleUI() {
     });
     // Le alternative del quesito in corso si scelgono con un tocco, oltre che con la lettera (2.1.0).
     const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
+    // Il registro può portare lo stesso quesito più volte, per esempio dopo INDIETRO: vale l'ultima copia scritta.
+    const ultime = new Map();
+    for (const s of S.termGrid.scelte) if (!ultime.has(s.answer) || ultime.get(s.answer).y < s.y) ultime.set(s.answer, s);
     for (const s of S.termGrid.scelte) {
-        const viva = corrente && s.question === corrente.id;
+        const viva = corrente && s.question === corrente.id && ultime.get(s.answer) === s;
         if (viva && data === s.answer) R.roundRect(s.x, s.y, s.w, s.h, 6, color('#50afa0', .14), C.lime, 2);
         else if (viva && U.hover === 'term-scelta-' + s.answer) R.roundRect(s.x, s.y, s.w, s.h, 6, color('#8ab8ff', .1));
         if (!viva) continue;

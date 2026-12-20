@@ -28,6 +28,9 @@ export function remaining(t, now) {
     return Math.max(0, Math.round((t.run.deadline - now) / 1000));
 }
 
+/** Un numero scritto all'italiana, con la virgola decimale. */
+export const num = v => String(v).replace('.', ',');
+
 function clock(seconds) {
     const m = Math.floor(Math.abs(seconds) / 60), s = Math.abs(seconds) % 60;
     return `${m}:${String(s).padStart(2, '0')}`;
@@ -60,8 +63,8 @@ function showReport(t) {
     say(t, '==== ESITO DELLA SIMULAZIONE ====', 'title');
     say(t, `Ambito: ${r.scope} · ${r.total} quesiti · seme ${r.seed}`);
     say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`);
-    say(t, `Punteggio grezzo ${r.raw} su ${r.total} (${SCORING.corretta} / ${SCORING.omessa} / ${SCORING.errata})`, r.centesimi >= 60 ? 'good' : 'bad');
-    say(t, `Valutazione ${r.centesimi} su 100 · tempo impiegato ${clock(r.impiegato)}`, r.centesimi >= 60 ? 'good' : 'bad');
+    say(t, `Punteggio grezzo ${num(r.raw)} su ${r.total} (${num(SCORING.corretta)} / ${num(SCORING.omessa)} / ${num(SCORING.errata)})`, r.centesimi >= 60 ? 'good' : 'bad');
+    say(t, `Valutazione ${num(r.centesimi)} su 100 · tempo impiegato ${clock(r.impiegato)}`, r.centesimi >= 60 ? 'good' : 'bad');
     if (r.difficolta.length) say(t, 'Per difficoltà: ' + r.difficolta.map(d => `${d.livello} ${d.correct}/${d.total}`).join(' · '));
     const deboli = r.concetti.filter(c => c.correct < c.total).slice(0, 6);
     if (deboli.length) {

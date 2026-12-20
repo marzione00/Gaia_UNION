@@ -16,9 +16,9 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.1.0-quiz`, costruito sopra la 2.0.
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 360 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 40 controlli |
+| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 42 controlli |
 
-La console in Chromium sostiene una prova intera: apre la pagina, chiede l'aiuto, avvia la simulazione, risponde alle cinque lettere, consegna, legge il referto, ripassa un errore, controlla che l'indirizzo porti la prova e che il diario ne conservi l'esito, poi ricarica la pagina e verifica che la prova aperta riprenda dal quesito giusto, ricostruita dal seme. Controlla anche la divisione fra le due parti della dispensa, cioè che gli ambiti elenchino le sole unità di base finché `AVANZATI` non aggiunge la parte seconda, e che toccare un'alternativa registri la risposta e passi al quesito seguente. Gli stessi quaranta controlli passano sui sorgenti e sulla cartella `dist/`.
+La console in Chromium sostiene una prova intera: apre la pagina, chiede l'aiuto, avvia la simulazione, risponde alle cinque lettere, consegna, legge il referto, ripassa un errore, controlla che l'indirizzo porti la prova e che il diario ne conservi l'esito, poi ricarica la pagina e verifica che la prova aperta riprenda dal quesito giusto, ricostruita dal seme. Controlla anche la divisione fra le due parti della dispensa, cioè che gli ambiti elenchino le sole unità di base finché `AVANZATI` non aggiunge la parte seconda, e che toccare un'alternativa registri la risposta e passi al quesito seguente. Gli stessi quarantadue controlli passano sui sorgenti e sulla cartella `dist/`. `tools/preview_quiz.py` raccoglie le schermate delle pagine dei quiz alle due misure.
 
 I modelli sono descritti in `QUIZ_MODELLI.md` e la console in `SIMULAZIONI.md`.
 
