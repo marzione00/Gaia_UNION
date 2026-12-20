@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 689 su 38 unità delle 125 con moduli, per una riserva di 9.121.650 quesiti concreti. I concetti coperti sono 700 dei 700 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 704 su 39 unità delle 125 con moduli, per una riserva di 9.126.663 quesiti concreti. I concetti coperti sono 716 dei 716 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -46,6 +46,7 @@ Finora i modelli sono 689 su 38 unità delle 125 con moduli, per una riserva di 
 | physics-11 | 15 | 138.739 | 16 | 16 | nessuno |
 | physics-12 | 16 | 1980 | 16 | 16 | nessuno |
 | physics-13 | 16 | 1707 | 16 | 16 | nessuno |
+| physics-14 | 15 | 5013 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1001,3 +1002,25 @@ Difficoltà: 2 base, 7 media, 7 alta.
 | `pf13-lagrange` | punti di Lagrange | alta | 150 | 74 | punti di Lagrange |
 
 Difficoltà: 0 base, 4 media, 12 alta.
+
+## physics-14
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf14-pressione` | pressione | base | 70 | 105 | pressione; principio di Pascal |
+| `pf14-stevino` | legge di Stevino | media | 90 | 176 | legge di Stevino |
+| `pf14-assoluta-relativa` | pressione assoluta e relativa | base | 80 | 77 | pressione assoluta e relativa; pressione atmosferica |
+| `pf14-vasi-comunicanti` | vasi comunicanti | alta | 120 | 78 | vasi comunicanti; legge di Stevino |
+| `pf14-manometro` | manometri e barometri | media | 100 | 112 | manometri e barometri; legge di Stevino |
+| `pf14-pascal` | principio di Pascal | media | 90 | 63 | principio di Pascal; pressione assoluta e relativa |
+| `pf14-torchio` | macchine idrauliche | alta | 110 | 337 | macchine idrauliche; principio di Pascal |
+| `pf14-viscosita` | viscosità | alta | 120 | 1371 | viscosità |
+| `pf14-reynolds` | numero di Reynolds | alta | 130 | 2282 | numero di Reynolds |
+| `pf14-laminare-turbolento` | moto laminare e turbolento | media | 100 | 33 | moto laminare e turbolento; numero di Reynolds |
+| `pf14-continuita` | portata ed equazione di continuità | media | 100 | 70 | portata ed equazione di continuità |
+| `pf14-bernoulli` | equazione di Bernoulli | alta | 140 | 132 | equazione di Bernoulli |
+| `pf14-venturi` | effetto Venturi | alta | 130 | 68 | effetto Venturi; equazione di Bernoulli |
+| `pf14-efflusso` | velocità di efflusso | alta | 120 | 60 | velocità di efflusso; equazione di Bernoulli |
+| `pf14-limiti-fluido-ideale` | limiti del fluido ideale | media | 110 | 49 | limiti del fluido ideale |
+
+Difficoltà: 2 base, 6 media, 7 alta.

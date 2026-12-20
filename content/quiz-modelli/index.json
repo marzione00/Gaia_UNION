@@ -418,6 +418,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 1707
+  },
+  {
+   "unit": "physics-14",
+   "planet": 38,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Fluidi in quiete e in moto · modelli parametrici",
+   "path": "content/quiz-modelli/physics-14.json",
+   "modelli": 15,
+   "concetti": 16,
+   "riserva": 5013
   }
  ]
 }
