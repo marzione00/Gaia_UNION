@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1243 su 74 unità delle 125 con moduli, per una riserva di 9.315.817 quesiti concreti. I concetti coperti sono 1246 dei 1246 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1262 su 75 unità delle 125 con moduli, per una riserva di 9.402.903 quesiti concreti. I concetti coperti sono 1262 dei 1262 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -17,6 +17,7 @@ Finora i modelli sono 1243 su 74 unità delle 125 con moduli, per una riserva di
 | chemistry-07 | 20 | 54.958 | 16 | 16 | nessuno |
 | chemistry-08 | 17 | 979 | 17 | 17 | nessuno |
 | chemistry-09 | 21 | 1950 | 15 | 15 | nessuno |
+| chemistry-10 | 19 | 87.086 | 16 | 16 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -321,6 +322,32 @@ Difficoltà: 4 base, 10 media, 3 alta.
 | `pc09-ordini` | ordini di grandezza | media | 90 | 100 | ordini di grandezza |
 
 Difficoltà: 8 base, 11 media, 2 alta.
+
+## chemistry-10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc10-unita` | unità di pressione | base | 80 | 40 | pressione e sue unità |
+| `pc10-boyle` | legge di Boyle | base | 90 | 12.425 | legge di Boyle |
+| `pc10-charles` | legge di Charles | base | 90 | 1280 | legge di Charles e temperatura assoluta |
+| `pc10-avogadro` | volume molare | base | 90 | 489 | legge di Avogadro e volume molare |
+| `pc10-stato` | equazione di stato | media | 110 | 51.974 | equazione di stato dei gas ideali |
+| `pc10-densita` | densità e massa molare | media | 110 | 14.703 | densità e massa molare dei gas |
+| `pc10-elettrolisi` | stechiometria dei gas | media | 110 | 99 | stechiometria dei gas |
+| `pc10-volumi` | rapporti fra volumi | base | 80 | 58 | stechiometria dei gas; legge di Avogadro e volume molare |
+| `pc10-parziali` | pressioni parziali | media | 100 | 1726 | pressioni parziali e frazioni molari |
+| `pc10-vapore` | gas raccolto su acqua | media | 90 | 51 | pressioni parziali e frazioni molari |
+| `pc10-cinetica` | modello cinetico e temperatura | media | 90 | 61 | modello cinetico e temperatura |
+| `pc10-velocita` | velocità molecolari | media | 110 | 200 | velocità molecolari |
+| `pc10-graham` | legge di Graham | media | 90 | 36 | effusione e legge di Graham |
+| `pc10-cammino` | cammino libero medio | alta | 130 | 351 | diffusione e cammino libero medio |
+| `pc10-z` | fattore di compressibilità | media | 110 | 2093 | gas reali e fattore di compressibilità |
+| `pc10-z-significato` | fattore di compressibilità | base | 80 | 54 | gas reali e fattore di compressibilità |
+| `pc10-van-der-waals` | equazione di van der Waals | alta | 140 | 924 | equazione di van der Waals |
+| `pc10-critica` | temperatura critica | base | 80 | 372 | temperatura critica e liquefazione |
+| `pc10-ordini` | ordini di grandezza | media | 100 | 150 | ordini di grandezza |
+
+Difficoltà: 7 base, 10 media, 2 alta.
 
 ## math-a
 

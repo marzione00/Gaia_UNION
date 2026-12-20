@@ -101,6 +101,17 @@
    "riserva": 1950
   },
   {
+   "unit": "chemistry-10",
+   "planet": 59,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Gas e stato aeriforme · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-10.json",
+   "modelli": 19,
+   "concetti": 16,
+   "riserva": 87086
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
