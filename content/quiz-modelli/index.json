@@ -451,6 +451,17 @@
    "modelli": 20,
    "concetti": 20,
    "riserva": 1380
+  },
+  {
+   "unit": "physics-17",
+   "planet": 41,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Onde e suono · modelli parametrici",
+   "path": "content/quiz-modelli/physics-17.json",
+   "modelli": 15,
+   "concetti": 16,
+   "riserva": 1125
   }
  ]
 }

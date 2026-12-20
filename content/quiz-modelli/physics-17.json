@@ -1,0 +1,1152 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-17",
+ "planet": 41,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Onde e suono · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf17-onda-meccanica",
+   "topic": "onda meccanica",
+   "concepts": [
+    "onda meccanica",
+    "onde trasversali e longitudinali"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "freq",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(freq)",
+    "abs(lam-freq)",
+    "abs(lam*freq-lam-freq)",
+    "abs(freq-2)",
+    "abs(lam*freq-2*lam)"
+   ],
+   "answer": "lam*freq",
+   "check": "risposta-lam*freq",
+   "prompt": "Un’onda meccanica di lunghezza d’onda \\({{lam}}\\) metri oscilla a \\({{freq}}\\) hertz. A quale velocità avanza la perturbazione?",
+   "explanation": "La velocità vale \\(v=\\lambda f={{lam}}\\cdot{{freq}}={{risposta}}\\) metri al secondo; a muoversi è la perturbazione, mentre il mezzo oscilla sul posto.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "lam/freq",
+     "why": "Lunghezza d’onda e frequenza si moltiplicano."
+    },
+    {
+     "value": "lam",
+     "why": "Quella è la lunghezza d’onda, in metri."
+    },
+    {
+     "value": "freq",
+     "why": "Quella è la frequenza, in hertz."
+    },
+    {
+     "value": "lam*freq/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf17-lunghezza-onda",
+   "topic": "lunghezza d’onda, frequenza e velocità",
+   "concepts": [
+    "lunghezza d'onda, frequenza e velocità"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      120,
+      180,
+      240,
+      300,
+      330,
+      340,
+      360,
+      480,
+      600,
+      720,
+      900,
+      1200,
+      1500
+     ]
+    },
+    {
+     "name": "freq",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      30,
+      40,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(freq)",
+    "abs(vel-freq)",
+    "max(0,1-abs(vel-round(vel/freq)*freq))",
+    "abs(vel/freq-vel)",
+    "abs(vel/freq-freq)",
+    "abs(vel/freq-vel*freq)",
+    "abs(vel/freq-1)"
+   ],
+   "answer": "vel/freq",
+   "check": "risposta*freq-vel",
+   "prompt": "Un’onda viaggia a \\({{vel}}\\) metri al secondo con frequenza \\({{freq}}\\) hertz. Quanto vale la sua lunghezza d’onda?",
+   "explanation": "Dalla relazione \\(v=\\lambda f\\) segue \\(\\lambda={{vel}}/{{freq}}={{risposta}}\\) metri.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "vel*freq",
+     "why": "Velocità e frequenza si dividono per ottenere una lunghezza."
+    },
+    {
+     "value": "vel",
+     "why": "Quella è la velocità, in metri al secondo."
+    },
+    {
+     "value": "freq",
+     "why": "Quella è la frequenza, in hertz."
+    },
+    {
+     "value": "vel/freq*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf17-velocita-corda",
+   "topic": "velocità su una corda",
+   "concepts": [
+    "velocità su una corda"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "tens",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      36,
+      40,
+      45,
+      50,
+      72,
+      80,
+      98,
+      100,
+      128,
+      160,
+      180,
+      200
+     ]
+    },
+    {
+     "name": "mu",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      40,
+      45,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tens)",
+    "abs(mu)",
+    "abs(tens-mu)",
+    "max(0,1-abs(tens-round(sqrt(tens/mu))*round(sqrt(tens/mu))*mu))",
+    "abs(sqrt(tens/mu)-1)",
+    "abs(sqrt(tens/mu)-tens)",
+    "abs(sqrt(tens/mu)-mu)",
+    "abs(sqrt(tens/mu)-tens/mu)",
+    "abs(sqrt(tens/mu)-tens*mu)",
+    "abs(tens/mu-tens*mu)"
+   ],
+   "answer": "sqrt(tens/mu)",
+   "check": "risposta*risposta*mu-tens",
+   "prompt": "Una corda tesa con \\({{tens}}\\) newton ha densità lineare \\({{mu}}\\) chilogrammi al metro. A quale velocità corre un’onda trasversale lungo la corda?",
+   "explanation": "La velocità vale \\(v=\\sqrt{T/\\mu}=\\sqrt{{{tens}}/{{mu}}}={{risposta}}\\) metri al secondo: tendere la corda la rende più rapida.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "tens/mu",
+     "why": "Il rapporto va estratto sotto radice."
+    },
+    {
+     "value": "tens*mu",
+     "why": "La densità lineare sta al denominatore."
+    },
+    {
+     "value": "tens",
+     "why": "Quella è la tensione, in newton."
+    },
+    {
+     "value": "mu",
+     "why": "Quella è la densità lineare, in chilogrammi al metro."
+    }
+   ]
+  },
+  {
+   "id": "pf17-potenza-onda",
+   "topic": "energia e potenza di un’onda",
+   "concepts": [
+    "energia e potenza di un'onda"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "ener",
+     "values": [
+      120,
+      150,
+      180,
+      200,
+      240,
+      300,
+      360,
+      400,
+      480,
+      600,
+      720,
+      900,
+      1200
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ener)",
+    "abs(t)",
+    "abs(ener-t)",
+    "max(0,1-abs(ener-round(ener/t)*t))",
+    "abs(ener/t-ener)",
+    "abs(ener/t-t)",
+    "abs(ener/t-ener*t)",
+    "abs(ener/t-1)"
+   ],
+   "answer": "ener/t",
+   "check": "risposta*t-ener",
+   "prompt": "Un’onda trasporta \\({{ener}}\\) joule attraverso una sezione in \\({{t}}\\) secondi. Quanta potenza porta?",
+   "explanation": "La potenza vale \\({{ener}}/{{t}}={{risposta}}\\) watt, proporzionale al quadrato dell’ampiezza dell’onda.",
+   "format": "\\({{valore}}\\ \\mathrm{W}\\)",
+   "distractors": [
+    {
+     "value": "ener*t",
+     "why": "Energia e tempo si dividono."
+    },
+    {
+     "value": "ener",
+     "why": "Quella è l’energia, in joule."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo, in secondi."
+    },
+    {
+     "value": "ener/t*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf17-interferenza",
+   "topic": "sovrapposizione e interferenza",
+   "concepts": [
+    "sovrapposizione e interferenza"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "a2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a1)",
+    "abs(a2)",
+    "abs(a1-a2)",
+    "abs(a1+a2-a1)",
+    "abs(a1+a2-a2)",
+    "abs(a1+a2-2*a1)"
+   ],
+   "answer": "a1+a2",
+   "check": "risposta-a1-a2",
+   "prompt": "Due onde della stessa frequenza, di ampiezza \\({{a1}}\\) e \\({{a2}}\\) millimetri, arrivano in fase nello stesso punto. Quanto vale l’ampiezza risultante?",
+   "explanation": "In fase le ampiezze si sommano: \\({{a1}}+{{a2}}={{risposta}}\\) millimetri, interferenza costruttiva.",
+   "format": "\\({{valore}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "abs(a1-a2)",
+     "why": "La differenza vale per onde in opposizione di fase."
+    },
+    {
+     "value": "a1",
+     "why": "Anche la seconda onda contribuisce."
+    },
+    {
+     "value": "a2",
+     "why": "Anche la prima onda contribuisce."
+    },
+    {
+     "value": "a1*a2",
+     "why": "Le ampiezze si sommano, perché la sovrapposizione è lineare."
+    }
+   ]
+  },
+  {
+   "id": "pf17-riflessione",
+   "topic": "riflessione",
+   "concepts": [
+    "riflessione",
+    "onda meccanica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dist",
+     "values": [
+      120,
+      150,
+      180,
+      200,
+      240,
+      300,
+      340,
+      400,
+      480,
+      600,
+      680,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      300,
+      320,
+      330,
+      340,
+      350,
+      400,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dist)",
+    "abs(vel)",
+    "max(0,1-abs(2*dist*1000-round(2*dist*1000/vel)*vel))",
+    "abs(2*dist*1000/vel-dist*1000/vel)",
+    "abs(2*dist*1000/vel-vel)",
+    "abs(2*dist*1000/vel-dist)"
+   ],
+   "answer": "2*dist*1000/vel",
+   "check": "risposta*vel-2000*dist",
+   "prompt": "Un suono parte verso una parete a \\({{dist}}\\) metri e torna indietro, viaggiando a \\({{vel}}\\) metri al secondo. Dopo quanti millisecondi si sente l’eco?",
+   "explanation": "Il suono percorre il doppio della distanza: \\(2\\cdot{{dist}}/{{vel}}={{risposta}}\\) millisecondi.",
+   "format": "\\({{valore}}\\ \\mathrm{ms}\\)",
+   "distractors": [
+    {
+     "value": "dist*1000/vel",
+     "why": "Il suono percorre il tragitto di andata e quello di ritorno."
+    },
+    {
+     "value": "dist",
+     "why": "Quella è la distanza, in metri."
+    },
+    {
+     "value": "vel",
+     "why": "Quella è la velocità del suono, in metri al secondo."
+    },
+    {
+     "value": "2*dist*1000/vel*2",
+     "why": "Il doppio percorso è già contato."
+    }
+   ]
+  },
+  {
+   "id": "pf17-onde-stazionarie",
+   "topic": "onde stazionarie e modi normali",
+   "concepts": [
+    "onde stazionarie e modi normali"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "lung",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      12,
+      20,
+      24,
+      30,
+      40,
+      48,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      240
+     ]
+    },
+    {
+     "name": "modo",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lung)",
+    "abs(vel)",
+    "abs(modo)",
+    "max(0,1-abs(vel*modo-round(vel*modo/(2*lung))*2*lung))",
+    "abs(vel*modo/(2*lung)-vel/(2*lung))",
+    "abs(vel*modo/(2*lung)-vel*modo/lung)",
+    "abs(vel*modo/(2*lung)-modo)"
+   ],
+   "answer": "vel*modo/(2*lung)",
+   "check": "risposta*2*lung-vel*modo",
+   "prompt": "Una corda lunga \\({{lung}}\\) metri, fissata agli estremi, porta onde a \\({{vel}}\\) metri al secondo. Quanto vale la frequenza del modo normale numero \\({{modo}}\\)?",
+   "explanation": "I modi normali hanno frequenza \\(nv/(2L)={{modo}}\\cdot{{vel}}/(2\\cdot{{lung}})={{risposta}}\\) hertz.",
+   "format": "\\({{valore}}\\ \\mathrm{Hz}\\)",
+   "distractors": [
+    {
+     "value": "vel/(2*lung)",
+     "why": "Quella è la frequenza del modo fondamentale."
+    },
+    {
+     "value": "vel*modo/lung",
+     "why": "La corda fissata agli estremi porta mezza lunghezza d’onda nel fondamentale."
+    },
+    {
+     "value": "vel*modo",
+     "why": "Anche la lunghezza della corda entra nel conto."
+    },
+    {
+     "value": "modo",
+     "why": "Quello è il numero del modo."
+    }
+   ]
+  },
+  {
+   "id": "pf17-velocita-suono",
+   "topic": "velocità del suono",
+   "concepts": [
+    "velocità del suono"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      300,
+      320,
+      330,
+      340,
+      350,
+      400,
+      500,
+      1500
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(t)",
+    "abs(vel-t)",
+    "abs(vel*t-vel-t)",
+    "abs(t-2)",
+    "abs(vel*t-2*vel)"
+   ],
+   "answer": "vel*t",
+   "check": "risposta-vel*t",
+   "prompt": "Il suono viaggia a \\({{vel}}\\) metri al secondo in un mezzo. Quanta strada percorre in \\({{t}}\\) secondi?",
+   "explanation": "Lo spazio vale \\({{vel}}\\cdot{{t}}={{risposta}}\\) metri: la velocità del suono dipende dal mezzo e dalla sua temperatura.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "vel/t",
+     "why": "Velocità e tempo si moltiplicano."
+    },
+    {
+     "value": "vel",
+     "why": "Quella è la velocità, in metri al secondo."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo, in secondi."
+    },
+    {
+     "value": "vel*t/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf17-livello-sonoro",
+   "topic": "intensità e livello sonoro",
+   "concepts": [
+    "intensità e livello sonoro"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "decadi",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "name": "rif",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(decadi)",
+    "abs(rif)",
+    "abs(decadi-1)",
+    "abs(decadi*10-rif)",
+    "abs(decadi*10-2*rif)"
+   ],
+   "answer": "decadi*10",
+   "check": "risposta-decadi*10",
+   "prompt": "Un suono ha intensità pari a dieci elevato a \\({{decadi}}\\) volte quella di riferimento. Quanto vale il suo livello sonoro?",
+   "explanation": "Il livello vale dieci volte il logaritmo decimale del rapporto: \\(10\\cdot{{decadi}}={{risposta}}\\) decibel.",
+   "format": "\\({{valore}}\\ \\mathrm{dB}\\)",
+   "distractors": [
+    {
+     "value": "decadi",
+     "why": "Il livello in decibel vale dieci volte il logaritmo del rapporto."
+    },
+    {
+     "value": "decadi*20",
+     "why": "Il fattore venti vale per i rapporti fra ampiezze di pressione."
+    },
+    {
+     "value": "rif",
+     "why": "Quello è un altro dato del problema."
+    },
+    {
+     "value": "decadi*100",
+     "why": "Il fattore che moltiplica il logaritmo vale dieci."
+    }
+   ]
+  },
+  {
+   "id": "pf17-colonne-aria",
+   "topic": "colonne d’aria e armoniche",
+   "concepts": [
+    "colonne d'aria e armoniche",
+    "onde stazionarie e modi normali"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "lung",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      17,
+      20,
+      25,
+      34,
+      40,
+      50,
+      68,
+      85,
+      100
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      320,
+      330,
+      340,
+      400,
+      500
+     ]
+    },
+    {
+     "name": "arm",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lung)",
+    "abs(vel)",
+    "abs(arm)",
+    "max(0,1-abs(vel*arm*100-round(vel*arm*100/(4*lung))*4*lung))",
+    "abs(vel*arm*100/(4*lung)-vel*100/(4*lung))",
+    "abs(vel*arm*100/(4*lung)-vel*arm*100/(2*lung))"
+   ],
+   "answer": "vel*arm*100/(4*lung)",
+   "check": "risposta*4*lung-vel*arm*100",
+   "prompt": "Una canna chiusa a un estremo è lunga \\({{lung}}\\) centimetri e porta un suono che viaggia a \\({{vel}}\\) metri al secondo. Quanto vale la frequenza dell’armonica numero \\({{arm}}\\), fra quelle che la canna lascia passare?",
+   "explanation": "Una canna chiusa ospita le sole armoniche dispari, con frequenza \\(nv/(4L)={{arm}}\\cdot{{vel}}/(4\\cdot{{lung/100|2}})={{risposta}}\\) hertz.",
+   "format": "\\({{valore}}\\ \\mathrm{Hz}\\)",
+   "distractors": [
+    {
+     "value": "vel*100/(4*lung)",
+     "why": "Quella è la frequenza fondamentale della canna."
+    },
+    {
+     "value": "vel*arm*100/(2*lung)",
+     "why": "La canna chiusa ospita un quarto di lunghezza d’onda nel fondamentale."
+    },
+    {
+     "value": "vel*arm",
+     "why": "Anche la lunghezza della canna entra nel conto."
+    },
+    {
+     "value": "arm",
+     "why": "Quello è il numero dell’armonica."
+    }
+   ]
+  },
+  {
+   "id": "pf17-doppler",
+   "topic": "effetto Doppler",
+   "concepts": [
+    "effetto Doppler"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "f0",
+     "values": [
+      600,
+      720,
+      900,
+      1200,
+      1440,
+      1800,
+      2400,
+      3600,
+      4800,
+      7200
+     ]
+    },
+    {
+     "name": "vs",
+     "values": [
+      20,
+      40,
+      50,
+      60,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "vsuono",
+     "values": [
+      300,
+      320,
+      340,
+      400,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f0)",
+    "abs(vs)",
+    "abs(vsuono)",
+    "max(0,vsuono-vs)",
+    "max(0,1-abs(f0*vsuono-round(f0*vsuono/(vsuono-vs))*(vsuono-vs)))",
+    "abs(f0*vsuono/(vsuono-vs)-f0)",
+    "abs(f0*vsuono/(vsuono-vs)-f0*vsuono/(vsuono+vs))",
+    "abs(f0*vsuono/(vsuono-vs)-f0*vs/vsuono)"
+   ],
+   "answer": "f0*vsuono/(vsuono-vs)",
+   "check": "risposta*(vsuono-vs)-f0*vsuono",
+   "prompt": "Una sorgente che emette a \\({{f0}}\\) hertz si avvicina a \\({{vs}}\\) metri al secondo, con il suono che viaggia a \\({{vsuono}}\\). Quale frequenza misura chi sta fermo davanti?",
+   "explanation": "Con sorgente in avvicinamento \\(f=f_0v/(v-v_s)={{f0}}\\cdot{{vsuono}}/({{vsuono}}-{{vs}})={{risposta}}\\) hertz: il suono sale.",
+   "format": "\\({{valore}}\\ \\mathrm{Hz}\\)",
+   "distractors": [
+    {
+     "value": "f0*vsuono/(vsuono+vs)",
+     "why": "Quella è la frequenza di una sorgente che si allontana."
+    },
+    {
+     "value": "f0",
+     "why": "Il moto della sorgente cambia la frequenza ricevuta."
+    },
+    {
+     "value": "f0*vs/vsuono",
+     "why": "La formula di Doppler rapporta la velocità del suono alla sua differenza con quella della sorgente."
+    },
+    {
+     "value": "f0*2",
+     "why": "Lo scostamento dipende dal rapporto fra le velocità."
+    }
+   ]
+  },
+  {
+   "id": "pf17-mach",
+   "topic": "onde d’urto e numero di Mach",
+   "concepts": [
+    "onde d'urto e numero di Mach"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      340,
+      400,
+      500,
+      600,
+      680,
+      800,
+      1000,
+      1020,
+      1200,
+      1360,
+      1700,
+      2040
+     ]
+    },
+    {
+     "name": "vsuono",
+     "values": [
+      320,
+      330,
+      340,
+      400,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(vsuono)",
+    "max(0,vel-vsuono)",
+    "max(0,1-abs(vel*100-round(vel*100/vsuono)*vsuono))",
+    "abs(vel*100/vsuono-100)",
+    "abs(vel*100/vsuono-vel)",
+    "abs(vel*100/vsuono-vsuono)",
+    "abs(vel-vsuono-vel*100/vsuono)"
+   ],
+   "answer": "vel*100/vsuono",
+   "check": "risposta*vsuono-vel*100",
+   "prompt": "Un velivolo viaggia a \\({{vel}}\\) metri al secondo dove il suono corre a \\({{vsuono}}\\). Quanto vale il suo numero di Mach, in centesimi?",
+   "explanation": "Il numero di Mach è il rapporto fra le due velocità: \\({{vel}}/{{vsuono}}\\), cioè \\({{risposta}}\\) centesimi; sopra cento nasce l’onda d’urto.",
+   "format": "\\({{valore}}\\) centesimi",
+   "distractors": [
+    {
+     "value": "vsuono",
+     "why": "Il rapporto chiesto ha la velocità del velivolo al numeratore."
+    },
+    {
+     "value": "vel",
+     "why": "Quella è la velocità, in metri al secondo."
+    },
+    {
+     "value": "vel-vsuono",
+     "why": "Il numero di Mach nasce da un rapporto."
+    },
+    {
+     "value": "vel*100/vsuono*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf17-dispersione",
+   "topic": "dispersione, velocità di fase e di gruppo",
+   "concepts": [
+    "dispersione, velocità di fase e di gruppo"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "fase",
+     "values": [
+      20,
+      24,
+      30,
+      36,
+      40,
+      48,
+      60,
+      72,
+      80,
+      90,
+      100,
+      120
+     ]
+    },
+    {
+     "name": "scarto",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fase)",
+    "abs(scarto)",
+    "max(0,fase-scarto)",
+    "abs(fase-2*scarto)",
+    "abs(fase-scarto-scarto)"
+   ],
+   "answer": "fase-scarto",
+   "check": "risposta-fase+scarto",
+   "prompt": "In un mezzo dispersivo la velocità di fase vale \\({{fase}}\\) metri al secondo e quella di gruppo le sta sotto di \\({{scarto}}\\). Quanto vale la velocità di gruppo?",
+   "explanation": "La velocità di gruppo vale \\({{fase}}-{{scarto}}={{risposta}}\\) metri al secondo, ed è quella con cui viaggia l’energia del pacchetto.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "fase+scarto",
+     "why": "La velocità di gruppo sta sotto quella di fase, nel caso descritto."
+    },
+    {
+     "value": "fase",
+     "why": "Quella è la velocità di fase."
+    },
+    {
+     "value": "scarto",
+     "why": "Quello è lo scarto fra le due velocità."
+    },
+    {
+     "value": "fase*2-scarto",
+     "why": "La velocità di fase entra nel conto una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf17-impedenza",
+   "topic": "impedenza",
+   "concepts": [
+    "impedenza"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "dens",
+     "values": [
+      800,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      300,
+      340,
+      400,
+      500,
+      1000,
+      1500,
+      2000,
+      3000,
+      5000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dens)",
+    "abs(vel)",
+    "abs(dens-vel)",
+    "abs(dens*vel-dens-vel)",
+    "abs(dens*vel-2*dens)",
+    "abs(dens+vel-dens*vel/2)"
+   ],
+   "answer": "dens*vel",
+   "check": "risposta-dens*vel",
+   "prompt": "Un mezzo ha densità \\({{dens}}\\) chilogrammi al metro cubo e vi si propaga il suono a \\({{vel}}\\) metri al secondo. Quanto vale la sua impedenza acustica?",
+   "explanation": "L’impedenza acustica vale \\(\\rho v={{dens}}\\cdot{{vel}}={{risposta}}\\) unità del sistema internazionale: il salto fra due impedenze decide quanta onda si riflette.",
+   "format": "\\({{valore}}\\ \\mathrm{kg/(m^2 s)}\\)",
+   "distractors": [
+    {
+     "value": "dens+vel",
+     "why": "Densità e velocità si moltiplicano."
+    },
+    {
+     "value": "dens",
+     "why": "Quella è la densità, in chilogrammi al metro cubo."
+    },
+    {
+     "value": "vel",
+     "why": "Quella è la velocità, in metri al secondo."
+    },
+    {
+     "value": "dens*vel/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf17-campionamento",
+   "topic": "analisi di Fourier e campionamento",
+   "concepts": [
+    "analisi di Fourier e campionamento"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "fmax",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      1000,
+      2000,
+      2500,
+      4000,
+      5000,
+      8000,
+      10000,
+      20000
+     ]
+    },
+    {
+     "name": "durata",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fmax)",
+    "abs(durata)",
+    "abs(fmax-durata)",
+    "abs(fmax*2-fmax)",
+    "abs(fmax*2-durata)",
+    "abs(durata-1)"
+   ],
+   "answer": "fmax*2",
+   "check": "risposta-fmax*2",
+   "prompt": "Un segnale contiene componenti di Fourier fino a \\({{fmax}}\\) hertz e va campionato per \\({{durata}}\\) secondi. Quale frequenza di campionamento serve come minimo?",
+   "explanation": "Il teorema del campionamento chiede almeno il doppio della frequenza massima: \\(2\\cdot{{fmax}}={{risposta}}\\) campioni al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{Hz}\\)",
+   "distractors": [
+    {
+     "value": "fmax",
+     "why": "Campionare alla frequenza massima lascia confondere le componenti."
+    },
+    {
+     "value": "fmax*durata",
+     "why": "La durata decide quanti campioni servono in tutto, mentre la soglia dipende dalla frequenza massima."
+    },
+    {
+     "value": "fmax/2",
+     "why": "La soglia di campionamento sta sopra la frequenza massima del segnale."
+    },
+    {
+     "value": "durata",
+     "why": "Quella è la durata, in secondi."
+    }
+   ]
+  }
+ ]
+}

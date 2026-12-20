@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 740 su 41 unità delle 125 con moduli, per una riserva di 9.130.676 quesiti concreti. I concetti coperti sono 752 dei 752 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 755 su 42 unità delle 125 con moduli, per una riserva di 9.131.801 quesiti concreti. I concetti coperti sono 768 dei 768 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -49,6 +49,7 @@ Finora i modelli sono 740 su 41 unità delle 125 con moduli, per una riserva di 
 | physics-14 | 15 | 5013 | 16 | 16 | nessuno |
 | physics-15 | 16 | 2633 | 16 | 16 | nessuno |
 | physics-16 | 20 | 1380 | 20 | 20 | nessuno |
+| physics-17 | 15 | 1125 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1076,3 +1077,25 @@ Difficoltà: 2 base, 7 media, 7 alta.
 | `pf16-orologi` | orologi, dal pendolo al quarzo | media | 120 | 50 | orologi, dal pendolo al quarzo e all'atomo |
 
 Difficoltà: 3 base, 11 media, 6 alta.
+
+## physics-17
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf17-onda-meccanica` | onda meccanica | base | 70 | 22 | onda meccanica; onde trasversali e longitudinali |
+| `pf17-lunghezza-onda` | lunghezza d’onda, frequenza e velocità | base | 80 | 133 | lunghezza d'onda, frequenza e velocità |
+| `pf17-velocita-corda` | velocità su una corda | alta | 120 | 28 | velocità su una corda |
+| `pf17-potenza-onda` | energia e potenza di un’onda | media | 110 | 110 | energia e potenza di un'onda |
+| `pf17-interferenza` | sovrapposizione e interferenza | media | 100 | 78 | sovrapposizione e interferenza |
+| `pf17-riflessione` | riflessione | media | 100 | 41 | riflessione; onda meccanica |
+| `pf17-onde-stazionarie` | onde stazionarie e modi normali | alta | 120 | 221 | onde stazionarie e modi normali |
+| `pf17-velocita-suono` | velocità del suono | media | 100 | 43 | velocità del suono |
+| `pf17-livello-sonoro` | intensità e livello sonoro | alta | 130 | 27 | intensità e livello sonoro |
+| `pf17-colonne-aria` | colonne d’aria e armoniche | alta | 130 | 100 | colonne d'aria e armoniche; onde stazionarie e modi normali |
+| `pf17-doppler` | effetto Doppler | alta | 140 | 60 | effetto Doppler |
+| `pf17-mach` | onde d’urto e numero di Mach | media | 110 | 25 | onde d'urto e numero di Mach |
+| `pf17-dispersione` | dispersione, velocità di fase e di gruppo | alta | 130 | 113 | dispersione, velocità di fase e di gruppo |
+| `pf17-impedenza` | impedenza | media | 110 | 59 | impedenza |
+| `pf17-campionamento` | analisi di Fourier e campionamento | media | 120 | 65 | analisi di Fourier e campionamento |
+
+Difficoltà: 2 base, 7 media, 6 alta.
