@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1284 su 76 unità delle 125 con moduli, per una riserva di 9.410.580 quesiti concreti. I concetti coperti sono 1278 dei 1278 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1304 su 77 unità delle 125 con moduli, per una riserva di 9.481.249 quesiti concreti. I concetti coperti sono 1293 dei 1293 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -19,6 +19,7 @@ Finora i modelli sono 1284 su 76 unità delle 125 con moduli, per una riserva di
 | chemistry-09 | 21 | 1950 | 15 | 15 | nessuno |
 | chemistry-10 | 19 | 87.086 | 16 | 16 | nessuno |
 | chemistry-11 | 22 | 7677 | 16 | 16 | nessuno |
+| chemistry-12 | 20 | 70.669 | 15 | 15 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -378,6 +379,33 @@ Difficoltà: 7 base, 10 media, 2 alta.
 | `pc11-pentola` | pentola a pressione | alta | 140 | 24 | equazione di Clausius e Clapeyron; ebollizione e pressione esterna |
 
 Difficoltà: 9 base, 9 media, 4 alta.
+
+## chemistry-12
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc12-solvente` | soluti e solventi | base | 60 | 270 | soluzioni, soluti e solventi |
+| `pc12-ioni` | dissociazione e ioni in soluzione | base | 80 | 32 | dissoluzione e idratazione degli ioni |
+| `pc12-dielettrica` | idratazione e costante dielettrica | media | 90 | 75 | dissoluzione e idratazione degli ioni |
+| `pc12-elettroliti` | elettroliti forti, deboli e non elettroliti | base | 70 | 50 | elettroliti forti, deboli e non elettroliti |
+| `pc12-molarita` | molarità | base | 90 | 8565 | molarità |
+| `pc12-preparazione` | preparazione di una soluzione | base | 90 | 1225 | preparazione di una soluzione |
+| `pc12-diluizione` | diluizione | base | 90 | 1073 | diluizione |
+| `pc12-serie` | diluizioni in serie | alta | 100 | 22 | diluizione |
+| `pc12-reazioni` | reazioni in soluzione | media | 110 | 3136 | reazioni in soluzione e stechiometria |
+| `pc12-percentuale` | percentuali in massa | media | 110 | 35.600 | percentuali in massa e in volume |
+| `pc12-volume` | percentuali in volume e massa su volume | base | 80 | 103 | percentuali in massa e in volume |
+| `pc12-ppm` | parti per milione | base | 80 | 1398 | parti per milione e per miliardo |
+| `pc12-molalita` | molalità | media | 100 | 6723 | frazione molare e molalità |
+| `pc12-frazione` | frazione molare | media | 100 | 165 | frazione molare e molalità |
+| `pc12-satura` | solubilità e soluzioni sature | media | 90 | 1005 | solubilità e soluzioni sature |
+| `pc12-cristallizzazione` | curve di solubilità e temperatura | media | 100 | 10.749 | curve di solubilità e temperatura |
+| `pc12-soprassatura` | soluzioni soprassature | base | 70 | 48 | soluzioni soprassature e cristallizzazione |
+| `pc12-henry` | legge di Henry | media | 100 | 154 | solubilità dei gas e legge di Henry |
+| `pc12-gas-temperatura` | solubilità dei gas e temperatura | base | 70 | 176 | solubilità dei gas e legge di Henry |
+| `pc12-ordini` | ordini di grandezza | media | 100 | 100 | ordini di grandezza; diluizione |
+
+Difficoltà: 10 base, 9 media, 1 alta.
 
 ## math-a
 

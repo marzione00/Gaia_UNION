@@ -123,6 +123,17 @@
    "riserva": 7677
   },
   {
+   "unit": "chemistry-12",
+   "planet": 61,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Soluzioni e concentrazione · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-12.json",
+   "modelli": 20,
+   "concetti": 15,
+   "riserva": 70669
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
