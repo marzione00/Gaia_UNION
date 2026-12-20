@@ -374,6 +374,17 @@
    "modelli": 17,
    "concetti": 18,
    "riserva": 10290
+  },
+  {
+   "unit": "physics-10",
+   "planet": 34,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Rotazioni e corpo rigido · modelli parametrici",
+   "path": "content/quiz-modelli/physics-10.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 2055
   }
  ]
 }

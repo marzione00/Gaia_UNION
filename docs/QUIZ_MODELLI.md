@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 626 su 34 unità delle 125 con moduli, per una riserva di 8.977.266 quesiti concreti. I concetti coperti sono 636 dei 636 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 642 su 35 unità delle 125 con moduli, per una riserva di 8.979.321 quesiti concreti. I concetti coperti sono 652 dei 652 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -42,6 +42,7 @@ Finora i modelli sono 626 su 34 unità delle 125 con moduli, per una riserva di 
 | physics-07 | 19 | 2393 | 19 | 19 | nessuno |
 | physics-08 | 18 | 202.040 | 17 | 17 | nessuno |
 | physics-09 | 17 | 10.290 | 18 | 18 | nessuno |
+| physics-10 | 16 | 2055 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -906,3 +907,26 @@ Difficoltà: 4 base, 8 media, 6 alta.
 | `pf09-equazione-razzo` | equazione del razzo | alta | 150 | 31 | equazione del razzo; sistemi a massa variabile |
 
 Difficoltà: 2 base, 7 media, 8 alta.
+
+## physics-10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf10-velocita-angolare` | velocità angolare | base | 70 | 63 | posizione e velocità angolare |
+| `pf10-accelerazione-angolare` | accelerazione angolare | base | 80 | 118 | accelerazione angolare |
+| `pf10-angolari-lineari` | grandezze angolari e lineari | base | 70 | 99 | relazione fra grandezze angolari e lineari |
+| `pf10-corpo-rigido` | corpo rigido | media | 90 | 438 | corpo rigido; relazione fra grandezze angolari e lineari |
+| `pf10-momento-inerzia` | momento d’inerzia | base | 80 | 54 | momento d'inerzia; corpo rigido |
+| `pf10-inerzia-notevoli` | momenti d’inerzia notevoli | media | 90 | 50 | momenti d'inerzia notevoli |
+| `pf10-assi-paralleli` | teorema degli assi paralleli | alta | 110 | 398 | teorema degli assi paralleli; momento d'inerzia |
+| `pf10-momento-forza` | momento di una forza | media | 100 | 59 | momento di una forza e accelerazione angolare; accelerazione angolare |
+| `pf10-energia-rotazione` | energia cinetica di rotazione | media | 90 | 52 | energia cinetica di rotazione |
+| `pf10-momento-angolare` | momento angolare | base | 80 | 90 | momento angolare |
+| `pf10-conservazione-momento-angolare` | conservazione del momento angolare | alta | 120 | 95 | conservazione del momento angolare; momento angolare |
+| `pf10-rotolamento` | rotolamento senza strisciamento | media | 90 | 118 | rotolamento senza strisciamento |
+| `pf10-energia-rotolamento` | energia nel rotolamento | alta | 130 | 84 | energia nel rotolamento; energia cinetica di rotazione |
+| `pf10-volano` | volani e accumulo di energia | alta | 120 | 93 | volani e accumulo di energia; energia cinetica di rotazione |
+| `pf10-precessione` | giroscopi e precessione | alta | 140 | 154 | giroscopi e precessione; momento angolare |
+| `pf10-rotazione-pianeta` | rotazione del pianeta | media | 100 | 90 | rotazione del pianeta; posizione e velocità angolare |
+
+Difficoltà: 5 base, 6 media, 5 alta.
