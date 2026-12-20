@@ -59,9 +59,10 @@ test('banche: si scaricano solo i file dell’ambito, una volta sola', async () 
     await s.need(unit);
     assert.equal(log.length, 2, 'una banca già in memoria non si riscarica');
     await s.need('matematica');
-    assert.equal(s.loaded().length, mateBase.length, 'si scaricano le sole unità di base');
+    const matePrese = () => s.loaded().filter(b => b.discipline === 'Matematica').length;
+    assert.equal(matePrese(), mateBase.length, 'si scaricano le sole unità di base');
     await s.need('matematica', true);
-    assert.equal(s.loaded().length, mate.length, 'gli avanzati arrivano quando li si include');
+    assert.equal(matePrese(), mate.length, 'gli avanzati arrivano quando li si include');
 });
 
 test('banche: la console lavora sulle banche caricate', async () => {

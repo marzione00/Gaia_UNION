@@ -17,9 +17,10 @@ Il codice sta in cinque file, nessuno dei quali tocca il canvas tranne l'ultimo:
 ## La prova
 
 La lunghezza segue i test reali: trenta quesiti per una unità, sessanta per una disciplina. Il tempo è la somma dei
-secondi dichiarati dai modelli estratti, quindi dipende dai quesiti usciti: una prova di unità dura dai 38 ai 57
-minuti, con mediana 51, e una prova di matematica cento minuti. Il cronometro resta scritto sopra il prompt e alla
-scadenza la prova si consegna da sé.
+secondi dichiarati dai modelli estratti, quindi dipende dai quesiti usciti: una prova su una unità di matematica
+dura dai 37 ai 57 minuti, con mediana 50, e una di fisica dai 39 ai 68, con mediana 59, perché un problema di fisica
+chiede più tempo di un calcolo algebrico. Una prova di disciplina intera sta sui 92 minuti in matematica e sui 112 in
+fisica. Il cronometro resta scritto sopra il prompt e alla scadenza la prova si consegna da sé.
 
 La composizione gira a turno fra le unità dell'ambito e, dentro ciascuna, fra i concetti della carta editoriale, così
 le prime domande si distribuiscono sulla carta invece di addensarsi su un argomento. A parità di concetto prende il
@@ -93,8 +94,9 @@ diradata a una colonna ogni due, perché costa poche decine di glifi di testo.
 
 ## Il caricamento delle banche
 
-Le banche pesano 704 kilobyte per la sola matematica e cresceranno con le altre tre discipline, quindi la pagina non
-le scarica tutte. La console legge prima il registro `content/quiz-modelli/index.json`, 6452 byte, generato da
+Le banche pesano 1,8 megabyte per matematica, fisica e la prima unità di chimica, e cresceranno con il resto della
+chimica e con la biologia, quindi la pagina non le scarica tutte. La console legge prima il registro
+`content/quiz-modelli/index.json`, 18295 byte, generato da
 `node scripts/quiz-modelli.mjs` insieme a `docs/QUIZ_MODELLI.md`: per ogni banca dichiara unità, pianeta, disciplina,
 titolo, percorso, numero di modelli, numero di concetti e riserva. Da quel solo registro `AMBITI` elenca tutte le
 unità e le discipline. I file delle banche arrivano al primo comando che ne ha bisogno, soltanto quelli dell'ambito

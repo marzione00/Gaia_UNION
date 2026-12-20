@@ -4,9 +4,11 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.2.0-fisica`, costruito sopra la 2.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 958 / 958 |
+| Test Node | `node --test tests/*.test.mjs` | 959 / 959 |
 | Pioggia di glifi: seme ripetibile, celle dentro la griglia, rientro dall'alto, diradamento | `node --test tests/pioggia.test.mjs` | 4 / 4 |
 | Vista della console, comandi, scena dentro il sito | `node --test tests/vista.test.mjs tests/terminale.test.mjs tests/console.test.mjs` | 29 / 29 |
+| Modelli parametrici: ogni estrazione verificata, testo e spiegazione al loro posto | `node --test tests/quiz-modelli.test.mjs` | 8 / 8 |
+| Banche di fisica e chimica: concetti coperti, riserva, distrattori distinti | `node scripts/quiz-modelli.mjs --check` | 66 banche, 1084 modelli, 9.183.011 quesiti |
 | Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` e `node scripts/quiz-modelli.mjs --check` | i file corrispondono al codice |
 | Segni accostati e coefficienti unitari nei modelli | `node tools/qa_quiz_segni.mjs` | nessuno |
 | Riferimenti e risorse | `node scripts/check.mjs` | 4410 / 4410 |
@@ -19,6 +21,14 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.2.0-fisica`, costruito sopra la 2.
 I sei controlli nuovi della console riguardano la scena: la pioggia di glifi gira sulla stessa griglia del testo,
 quindi nessun glifo cade dove una riga è scritta; la telescrivente arriva in fondo al referto entro un secondo e
 mezzo; il referto resta dentro la sua cornice. Passano alle due misure, sui sorgenti e sulla cartella `dist/`.
+
+Le quaranta banche di fisica sono verificate una per una: il generatore estrae quattromila volte da ciascun modello,
+scarta i parametri che violano i vincoli e conta le estrazioni valide, quindi un modello entra nel registro soltanto
+se ne regge almeno venti e una banca soltanto se la sua riserva supera i novecento quesiti. Per ogni estrazione la
+verifica indipendente si annulla sulla risposta, le cinque alternative restano distinte come valore e come testo, i
+numeri non portano più di due decimali e la spiegazione di ciascun distrattore nomina l'errore da cui nasce. Il
+controllo della copertura confronta i concetti citati dai modelli con quelli dichiarati dalla carta editoriale
+dell'unità: tutte e quaranta le unità li coprono per intero, e così la prima unità di chimica.
 
 # Collaudo GAIA 2.1.0
 

@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "passed": 361,
   "checks": [
     {
@@ -1649,7 +1649,7 @@
     {
       "path": "content/quiz-modelli/index.json",
       "status": 200,
-      "bytes": 8413,
+      "bytes": 18295,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1697,7 +1697,7 @@
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 12351,
+      "bytes": 12355,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1979,7 +1979,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 465636,
+      "bytes": 465631,
       "type": "text/javascript; charset=utf-8"
     },
     {

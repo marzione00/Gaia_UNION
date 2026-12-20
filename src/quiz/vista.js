@@ -134,7 +134,8 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     const esiti = shown.map((r, i) => (r.esito ? i : -1)).filter(i => i >= 0);
     if (esiti.length) {
         const a0 = esiti[0], b0 = esiti.at(-1), buono = t.report && t.report.centesimi >= 60;
-        R.roundRect(rect.x + pad / 2, y0 + a0 * riga - 5, rect.w - pad, (b0 - a0 + 1) * riga + 9, 8, color(buono ? '#0b2a20' : '#2a1a10', .7), buono ? C.lime : C.amber, 1);
+        // La cornice si chiude sopra la riga seguente, quindi il bordo non taglia il testo che viene dopo il referto.
+        R.roundRect(rect.x + pad / 2, y0 + a0 * riga - 5, rect.w - pad, (b0 - a0 + 1) * riga + 1, 8, color(buono ? '#0b2a20' : '#2a1a10', .7), buono ? C.lime : C.amber, 1);
     }
 
     // Il quesito sullo schermo sta dentro una fascia, con una barra di colore a sinistra.
