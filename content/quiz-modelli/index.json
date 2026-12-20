@@ -583,6 +583,17 @@
    "modelli": 13,
    "concetti": 12,
    "riserva": 1059
+  },
+  {
+   "unit": "physics-29",
+   "planet": 53,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Diffrazione e potere risolutivo · modelli parametrici",
+   "path": "content/quiz-modelli/physics-29.json",
+   "modelli": 12,
+   "concetti": 12,
+   "riserva": 1197
   }
  ]
 }

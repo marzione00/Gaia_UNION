@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 923 su 53 unità delle 125 con moduli, per una riserva di 9.163.596 quesiti concreti. I concetti coperti sono 934 dei 934 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 935 su 54 unità delle 125 con moduli, per una riserva di 9.164.793 quesiti concreti. I concetti coperti sono 946 dei 946 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -61,6 +61,7 @@ Finora i modelli sono 923 su 53 unità delle 125 con moduli, per una riserva di 
 | physics-26 | 14 | 1322 | 14 | 14 | nessuno |
 | physics-27 | 12 | 1121 | 12 | 12 | nessuno |
 | physics-28 | 13 | 1059 | 12 | 12 | nessuno |
+| physics-29 | 12 | 1197 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1355,3 +1356,22 @@ Difficoltà: 1 base, 7 media, 4 alta.
 | `pf28-colori-strutturali` | colori strutturali | media | 130 | 60 | colori strutturali; interferenza nei film sottili |
 
 Difficoltà: 1 base, 5 media, 7 alta.
+
+## physics-29
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf29-fenditura` | diffrazione da una fenditura | media | 120 | 169 | diffrazione da una fenditura |
+| `pf29-babinet` | principio di Babinet | media | 120 | 50 | principio di Babinet; diffrazione da una fenditura |
+| `pf29-airy` | disco di Airy | alta | 130 | 77 | disco di Airy |
+| `pf29-rayleigh` | criterio di Rayleigh | alta | 130 | 494 | criterio di Rayleigh; disco di Airy |
+| `pf29-risoluzione-occhio` | risoluzione dell’occhio e degli strumenti | media | 130 | 81 | risoluzione dell'occhio e degli strumenti |
+| `pf29-turbolenza` | turbolenza e ottica adattiva | alta | 130 | 28 | turbolenza e ottica adattiva |
+| `pf29-pixel` | campionamento e pixel | media | 120 | 22 | campionamento e pixel |
+| `pf29-coronografo` | coronografi e pianeti extrasolari | alta | 140 | 24 | coronografi e pianeti extrasolari |
+| `pf29-reticolo` | reticoli di diffrazione | alta | 130 | 103 | reticoli di diffrazione |
+| `pf29-potere-risolutivo` | potere risolutivo di un reticolo | media | 120 | 30 | potere risolutivo di un reticolo |
+| `pf29-velocita-radiali` | spettrografi e velocità radiali | alta | 140 | 77 | spettrografi e velocità radiali |
+| `pf29-bragg` | legge di Bragg e raggi X | alta | 130 | 42 | legge di Bragg e raggi X |
+
+Difficoltà: 0 base, 5 media, 7 alta.
