@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 704 su 39 unità delle 125 con moduli, per una riserva di 9.126.663 quesiti concreti. I concetti coperti sono 716 dei 716 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 720 su 40 unità delle 125 con moduli, per una riserva di 9.129.296 quesiti concreti. I concetti coperti sono 732 dei 732 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -47,6 +47,7 @@ Finora i modelli sono 704 su 39 unità delle 125 con moduli, per una riserva di 
 | physics-12 | 16 | 1980 | 16 | 16 | nessuno |
 | physics-13 | 16 | 1707 | 16 | 16 | nessuno |
 | physics-14 | 15 | 5013 | 16 | 16 | nessuno |
+| physics-15 | 16 | 2633 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1024,3 +1025,26 @@ Difficoltà: 0 base, 4 media, 12 alta.
 | `pf14-limiti-fluido-ideale` | limiti del fluido ideale | media | 110 | 49 | limiti del fluido ideale |
 
 Difficoltà: 2 base, 6 media, 7 alta.
+
+## physics-15
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf15-spinta` | spinta di Archimede | base | 80 | 132 | spinta di Archimede; volume spostato |
+| `pf15-volume-spostato` | volume spostato | media | 100 | 45 | volume spostato; spinta di Archimede |
+| `pf15-origine-pressione` | origine della spinta dalla pressione | alta | 120 | 59 | origine della spinta dalla pressione |
+| `pf15-peso-apparente` | peso apparente | media | 100 | 109 | peso apparente; spinta di Archimede |
+| `pf15-peso-efficace` | peso efficace | alta | 110 | 378 | peso efficace; peso apparente |
+| `pf15-galleggiamento` | galleggiamento | media | 100 | 34 | galleggiamento; densità relativa |
+| `pf15-frazione-emersa` | frazione immersa | media | 100 | 21 | frazione immersa; galleggiamento |
+| `pf15-densita-relativa` | densità relativa | base | 80 | 73 | densità relativa |
+| `pf15-misura-densita` | misure di densità | media | 90 | 122 | misure di densità |
+| `pf15-densimetro` | densimetro | alta | 120 | 29 | densimetro; frazione immersa |
+| `pf15-spinta-gas` | galleggiamento nei gas | media | 110 | 24 | galleggiamento nei gas |
+| `pf15-aerostato` | aerostati | alta | 130 | 54 | aerostati; galleggiamento nei gas |
+| `pf15-centro-spinta` | baricentro e centro di spinta | media | 110 | 99 | baricentro e centro di spinta |
+| `pf15-metacentro` | metacentro | alta | 130 | 115 | metacentro; stabilità del galleggiamento |
+| `pf15-stabilita-galleggiamento` | stabilità del galleggiamento | alta | 130 | 619 | stabilità del galleggiamento; metacentro |
+| `pf15-velocita-limite-immerso` | velocità limite di un corpo immerso | alta | 130 | 720 | velocità limite di un corpo immerso; peso efficace |
+
+Difficoltà: 2 base, 7 media, 7 alta.

@@ -429,6 +429,17 @@
    "modelli": 15,
    "concetti": 16,
    "riserva": 5013
+  },
+  {
+   "unit": "physics-15",
+   "planet": 39,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Galleggiamento e spinta di Archimede · modelli parametrici",
+   "path": "content/quiz-modelli/physics-15.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 2633
   }
  ]
 }
