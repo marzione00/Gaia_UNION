@@ -1,0 +1,1220 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-01",
+ "planet": 25,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Misure, unità e incertezza · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf01-conversione-velocita",
+   "topic": "conversione di unità",
+   "concepts": [
+    "conversione di unità",
+    "grandezze fisiche e unità di misura"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      9,
+      27,
+      45,
+      63,
+      81,
+      99,
+      117,
+      135,
+      153,
+      171,
+      189,
+      207,
+      225,
+      243,
+      261,
+      279,
+      297,
+      315,
+      333,
+      351,
+      369
+     ]
+    }
+   ],
+   "guards": [
+    "abs(k)"
+   ],
+   "answer": "k/3.6",
+   "check": "risposta*3.6-k",
+   "prompt": "Una sonda viaggia a \\({{k}}\\) chilometri all'ora. Quanto vale la sua velocità in metri al secondo?",
+   "explanation": "Un chilometro all'ora vale \\(1000/3600\\) metri al secondo, cioè \\(1/3{,}6\\): quindi \\({{k}}/3{,}6={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore|1}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "k*3.6",
+     "why": "Il fattore 3,6 va diviso, perché un metro al secondo vale 3,6 chilometri all'ora."
+    },
+    {
+     "value": "k/3",
+     "why": "Il fattore corretto è 3,6, che viene da 3600 secondi e 1000 metri."
+    },
+    {
+     "value": "k/36",
+     "why": "Dividere per 36 sposta la virgola di una cifra in più del dovuto."
+    },
+    {
+     "value": "k/6",
+     "why": "Il fattore 6 confonde i minuti con le ore."
+    }
+   ]
+  },
+  {
+   "id": "pf01-ordine-grandezza",
+   "topic": "notazione scientifica",
+   "concepts": [
+    "notazione scientifica e ordini di grandezza"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "p",
+     "from": 3,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a*b-10)",
+    "max(0,10-a*b)",
+    "abs(p-q)"
+   ],
+   "answer": "p+q+1",
+   "check": "risposta-(p+q+1)",
+   "prompt": "Il prodotto \\({{a}}\\cdot 10^{{{p}}}\\) per \\({{b}}\\cdot 10^{{{q}}}\\), scritto in notazione scientifica, ha quale esponente?",
+   "explanation": "Il prodotto delle mantisse vale \\({{a}}\\cdot{{b}}={{a*b}}\\), maggiore di dieci, quindi porta una potenza in più: l'esponente diventa \\({{p}}+{{q}}+1={{risposta}}\\).",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "p+q",
+     "why": "Il prodotto delle mantisse supera dieci, quindi all'esponente va aggiunta una unità."
+    },
+    {
+     "value": "p*q",
+     "why": "Gli esponenti di un prodotto si sommano invece di moltiplicarsi."
+    },
+    {
+     "value": "p+q+2",
+     "why": "Il prodotto delle mantisse resta sotto cento, quindi una sola unità in più."
+    },
+    {
+     "value": "p-q",
+     "why": "La differenza degli esponenti vale per il quoziente."
+    }
+   ]
+  },
+  {
+   "id": "pf01-cifre-prodotto",
+   "topic": "cifre significative",
+   "concepts": [
+    "cifre significative"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "na",
+     "from": 2,
+     "to": 8
+    },
+    {
+     "name": "nb",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(na-nb)",
+    "abs(abs(na-nb)-1)"
+   ],
+   "answer": "min(na,nb)",
+   "check": "risposta-min(na,nb)",
+   "prompt": "Una misura ha {{na}} cifre significative, un'altra ne ha {{nb}}. Quante cifre significative ha il loro prodotto?",
+   "explanation": "Il risultato di una moltiplicazione porta tante cifre significative quante ne ha il fattore che ne ha meno: qui \\(\\min({{na}},{{nb}})={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "max(na,nb)",
+     "why": "Il fattore più preciso resta limitato dall'altro, che comanda il risultato."
+    },
+    {
+     "value": "na+nb",
+     "why": "Le cifre significative di un prodotto restano quelle del fattore più povero."
+    },
+    {
+     "value": "min(na,nb)+1",
+     "why": "Una cifra in più suggerirebbe una precisione che i dati non hanno."
+    },
+    {
+     "value": "max(na,nb)+1",
+     "why": "Il prodotto non può essere più preciso del fattore meno preciso."
+    }
+   ]
+  },
+  {
+   "id": "pf01-dimensionale",
+   "topic": "analisi dimensionale",
+   "concepts": [
+    "analisi dimensionale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 0,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(a+2-b)",
+    "abs(a*2-(a+2))",
+    "abs(a+1-(a+2))"
+   ],
+   "answer": "a+2",
+   "check": "risposta-(a+2)",
+   "prompt": "L'energia ha dimensioni \\(ML^2T^{-2}\\). Una grandezza si ottiene moltiplicando un'energia per una lunghezza elevata a {{a}} e dividendo per un tempo elevato a {{b}}. Quanto vale l'esponente della lunghezza nelle sue dimensioni?",
+   "explanation": "L'energia porta \\(L^2\\); moltiplicare per \\(L^{{{a}}}\\) aggiunge \\({{a}}\\) lunghezze e dividere per un tempo non ne tocca nessuna, quindi l'esponente vale \\(2+{{a}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "a",
+     "why": "L'energia porta già due lunghezze, che vanno aggiunte all'esponente."
+    },
+    {
+     "value": "a+2-b",
+     "why": "Il tempo cambia l'esponente di \\(T\\) e lascia stare quello di \\(L\\)."
+    },
+    {
+     "value": "a*2",
+     "why": "Gli esponenti di un prodotto si sommano invece di moltiplicarsi."
+    },
+    {
+     "value": "a+1",
+     "why": "L'energia porta due lunghezze, perché nasce da una forza per uno spostamento."
+    }
+   ]
+  },
+  {
+   "id": "pf01-media",
+   "topic": "media delle misure",
+   "concepts": [
+    "media, deviazione standard e incertezza della media"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "m",
+     "from": 20,
+     "to": 90
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "from": 3,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(n-1)"
+   ],
+   "answer": "m",
+   "check": "risposta-m",
+   "prompt": "Quattro letture di una lunghezza danno \\({{m-d}}\\), \\({{m}}\\), \\({{m}}\\) e \\({{m+d}}\\) millimetri. Quanto vale la media?",
+   "explanation": "Le letture sono distribuite simmetricamente attorno a {{m}}: gli scarti \\(+{{d}}\\) e \\(-{{d}}\\) si cancellano e la media vale \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "m+d",
+     "why": "Il valore più alto è una lettura singola, mentre la media sta al centro."
+    },
+    {
+     "value": "m-d",
+     "why": "Il valore più basso è una lettura singola, mentre la media sta al centro."
+    },
+    {
+     "value": "m+1",
+     "why": "Gli scarti opposti si cancellano, quindi la media resta il valore centrale."
+    },
+    {
+     "value": "m-1",
+     "why": "Gli scarti opposti si cancellano, quindi la media resta il valore centrale."
+    }
+   ]
+  },
+  {
+   "id": "pf01-incertezza-media",
+   "topic": "incertezza della media",
+   "concepts": [
+    "media, deviazione standard e incertezza della media"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36
+     ]
+    }
+   ],
+   "guards": [
+    "abs(s)",
+    "abs(n-1)"
+   ],
+   "answer": "s/sqrt(n)",
+   "check": "risposta*sqrt(n)-s",
+   "prompt": "Su \\({{n}}\\) misure ripetute la deviazione standard vale \\({{s}}\\) millimetri. Quanto vale l'incertezza della media?",
+   "explanation": "L'incertezza della media vale \\(\\sigma/\\sqrt{N}={{s}}/\\sqrt{{{n}}}={{s}}/{{sqrt(n)}}={{risposta}}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "s/n",
+     "why": "La media migliora come la radice del numero di misure, quindi la radice resta."
+    },
+    {
+     "value": "s*sqrt(n)",
+     "why": "Ripetere le misure riduce l'incertezza della media invece di aumentarla."
+    },
+    {
+     "value": "s",
+     "why": "La deviazione standard descrive la dispersione delle letture singole, mentre la media è più stabile."
+    },
+    {
+     "value": "s/sqrt(n)*2",
+     "why": "Il fattore due appartiene a un intervallo di confidenza più largo, estraneo alla formula."
+    }
+   ]
+  },
+  {
+   "id": "pf01-propagazione-somma",
+   "topic": "propagazione delle incertezze",
+   "concepts": [
+    "propagazione delle incertezze"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      4,
+      6,
+      8,
+      12,
+      5
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      4,
+      3,
+      8,
+      6,
+      5,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(a-b)"
+   ],
+   "answer": "sqrt(a*a+b*b)",
+   "check": "risposta*risposta-(a*a+b*b)",
+   "prompt": "Due lunghezze indipendenti valgono \\((120\\pm{{a}})\\) e \\((85\\pm{{b}})\\) millimetri. Quanto vale l'incertezza della loro somma?",
+   "explanation": "Per una somma le incertezze assolute si combinano in quadratura: \\(\\sqrt{{{a}}^2+{{b}}^2}=\\sqrt{{{a*a+b*b}}}={{risposta}}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "La somma diretta vale per il caso peggiore, mentre misure indipendenti si combinano in quadratura."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "La differenza sottostima l'incertezza, che cresce comunque sommando due misure."
+    },
+    {
+     "value": "max(a,b)",
+     "why": "La maggiore delle due trascura il contributo dell'altra."
+    },
+    {
+     "value": "(a+b)/2",
+     "why": "La media delle due incertezze non ha giustificazione statistica."
+    }
+   ]
+  },
+  {
+   "id": "pf01-relativa",
+   "topic": "incertezza relativa",
+   "concepts": [
+    "incertezza relativa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      80,
+      100,
+      125,
+      200,
+      250,
+      400,
+      500,
+      800
+     ]
+    },
+    {
+     "name": "u",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(x)",
+    "abs(u)",
+    "abs(100*u/x-1)"
+   ],
+   "answer": "100*u/x",
+   "check": "risposta*x-100*u",
+   "prompt": "Una massa vale \\(({{x}}\\pm{{u}})\\) grammi. Quanto vale la sua incertezza relativa, in percento?",
+   "explanation": "L'incertezza relativa vale \\(u/x={{u}}/{{x}}\\), cioè \\({{risposta}}\\) per cento.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*x/u",
+     "why": "Il rapporto va preso fra incertezza e valore, nell'ordine."
+    },
+    {
+     "value": "u/x",
+     "why": "Il rapporto va moltiplicato per cento per avere una percentuale."
+    },
+    {
+     "value": "100*u/(x+u)",
+     "why": "Al denominatore va il valore misurato, senza aggiungere l'incertezza."
+    },
+    {
+     "value": "10*u/x",
+     "why": "Il fattore cento trasforma il rapporto in percentuale, mentre dieci lo lascia a metà strada."
+    }
+   ]
+  },
+  {
+   "id": "pf01-compatibilita",
+   "topic": "compatibilità fra misure",
+   "concepts": [
+    "compatibilità fra misure"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "d",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      12
+     ]
+    },
+    {
+     "name": "ua",
+     "values": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "ub",
+     "values": [
+      4,
+      3,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(ua)",
+    "abs(ub)",
+    "abs(sqrt(ua*ua+ub*ub)-d)"
+   ],
+   "answer": "d/sqrt(ua*ua+ub*ub)",
+   "check": "risposta*sqrt(ua*ua+ub*ub)-d",
+   "prompt": "Due laboratori misurano la stessa lunghezza e trovano valori che differiscono di \\({{d}}\\) millimetri, con incertezze \\({{ua}}\\) e \\({{ub}}\\) millimetri. Quante incertezze combinate separa i due risultati?",
+   "explanation": "La discrepanza vale \\({{d}}\\) e l'incertezza combinata \\(\\sqrt{{{ua}}^2+{{ub}}^2}={{sqrt(ua*ua+ub*ub)|2}}\\): il rapporto vale \\({{risposta}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "d/(ua+ub)",
+     "why": "Le due incertezze si combinano in quadratura, con la somma dei quadrati."
+    },
+    {
+     "value": "d/ua",
+     "why": "Il confronto tiene conto di entrambe le incertezze, perché entrambe pesano sulla discrepanza."
+    },
+    {
+     "value": "d/max(ua,ub)",
+     "why": "Prendere la maggiore trascura il contributo dell'altra misura."
+    },
+    {
+     "value": "sqrt(ua*ua+ub*ub)/d",
+     "why": "Il rapporto va costruito con la discrepanza al numeratore."
+    }
+   ]
+  },
+  {
+   "id": "pf01-risoluzione",
+   "topic": "risoluzione dello strumento",
+   "concepts": [
+    "risoluzione, sensibilità e taratura"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "div",
+     "values": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50
+     ]
+    },
+    {
+     "name": "L",
+     "values": [
+      48,
+      63,
+      95,
+      124,
+      156,
+      187,
+      210,
+      243
+     ]
+    }
+   ],
+   "guards": [
+    "abs(div)",
+    "abs(L)"
+   ],
+   "answer": "div/2",
+   "check": "risposta*2-div",
+   "prompt": "Una riga con divisioni da \\({{div}}\\) decimi di millimetro misura una barra di circa \\({{L}}\\) millimetri. Quale incertezza di lettura si assume, in decimi di millimetro?",
+   "explanation": "Con una lettura a vista si assume metà divisione: \\({{div}}/2={{risposta}}\\) decimi di millimetro.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "div",
+     "why": "La divisione intera sovrastima la lettura, che si apprezza fino a metà tacca."
+    },
+    {
+     "value": "div*2",
+     "why": "Il doppio della divisione non ha relazione con la risoluzione dello strumento."
+    },
+    {
+     "value": "div/4",
+     "why": "Un quarto di divisione presume una lettura più fine di quella possibile a vista."
+    },
+    {
+     "value": "div/10",
+     "why": "Un decimo di divisione richiede un nonio, assente da una riga semplice."
+    }
+   ]
+  },
+  {
+   "id": "pf01-casuali-sistematici",
+   "topic": "errori casuali e sistematici",
+   "concepts": [
+    "errori casuali ed errori sistematici",
+    "media, deviazione standard e incertezza della media"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "z",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "values": [
+      5,
+      10,
+      20,
+      25,
+      50,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(z)",
+    "abs(n-1)",
+    "abs(z*n-n)"
+   ],
+   "answer": "z",
+   "check": "risposta-z",
+   "prompt": "Una bilancia segna {{z}} grammi con il piatto vuoto. Si pesano {{n}} campioni e se ne fa la media: di quanto risulta sbagliata la media?",
+   "explanation": "Lo zero spostato aggiunge {{z}} grammi a ogni pesata, quindi la media resta sbagliata di \\({{risposta}}\\) grammi per quante pesate si facciano.",
+   "choices": [
+    {
+     "text": "di \\({{z}}\\) grammi, quanto vale lo zero spostato",
+     "correct": true
+    },
+    {
+     "text": "di zero grammi, perché la media elimina gli errori",
+     "why": "La media cancella gli errori casuali, mentre uno zero spostato agisce sempre nello stesso verso."
+    },
+    {
+     "text": "di \\({{z/n|2}}\\) grammi, cioè lo zero diviso per il numero di pesate",
+     "why": "Ripetere le pesate riduce la dispersione, mentre lo scarto dello zero resta intero."
+    },
+    {
+     "text": "di \\({{z*n}}\\) grammi, cioè lo zero per il numero di pesate",
+     "why": "Gli errori si accumulano nella somma, mentre la media li riporta al valore del singolo scarto."
+    },
+    {
+     "text": "di \\({{z/sqrt(n)|2}}\\) grammi, come l'incertezza della media",
+     "why": "La radice del numero di misure governa gli errori casuali, mentre questo è sistematico."
+    }
+   ]
+  },
+  {
+   "id": "pf01-taratura",
+   "topic": "taratura",
+   "concepts": [
+    "risoluzione, sensibilità e taratura"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "off",
+     "values": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75
+     ]
+    },
+    {
+     "name": "L",
+     "values": [
+      12,
+      25,
+      37,
+      48,
+      56,
+      63,
+      74,
+      85,
+      96,
+      108
+     ]
+    }
+   ],
+   "guards": [
+    "abs(off)",
+    "abs(L)"
+   ],
+   "answer": "L-off/1000",
+   "check": "risposta+off/1000-L",
+   "prompt": "Il certificato di taratura di un calibro dice che segna {{off}} micrometri in più del campione. Una lettura di \\({{L}}\\) millimetri a quanto va corretta?",
+   "explanation": "Il certificato dice che lo strumento legge in eccesso, quindi la correzione si sottrae: \\({{L}}-{{off}}\\cdot 10^{-3}\\ \\mathrm{mm}={{risposta}}\\) millimetri.",
+   "format": "\\({{valore|3}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "L+off/1000",
+     "why": "Lo strumento legge in eccesso, quindi la correzione va sottratta."
+    },
+    {
+     "value": "L-off",
+     "why": "Il certificato parla di micrometri, cioè di millesimi di millimetro."
+    },
+    {
+     "value": "L-off/100",
+     "why": "Un micrometro vale un millesimo di millimetro, quindi il fattore è mille."
+    },
+    {
+     "value": "L-off/10000",
+     "why": "Il fattore mille porta i micrometri in millimetri, senza uno zero in più."
+    }
+   ]
+  },
+  {
+   "id": "pf01-minimi-quadrati",
+   "topic": "retta dei minimi quadrati",
+   "concepts": [
+    "linearizzazione e retta dei minimi quadrati"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "q",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "x1",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "x2",
+     "from": 6,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(x2-x1)",
+    "abs(m*m-1)"
+   ],
+   "answer": "m",
+   "check": "risposta*(x2-x1)-((m*x2+q)-(m*x1+q))",
+   "prompt": "Due punti allineati di una serie di misure valgono \\(({{x1}};{{m*x1+q}})\\) e \\(({{x2}};{{m*x2+q}})\\). Quanto vale la pendenza della retta che li unisce?",
+   "explanation": "La pendenza vale \\((y_2-y_1)/(x_2-x_1)=({{m*x2+q}}-({{m*x1+q}}))/({{x2}}-{{x1}})={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "m+1",
+     "why": "La pendenza è il rapporto fra le due differenze, senza aggiunte."
+    },
+    {
+     "value": "0-m",
+     "why": "Il segno della pendenza segue il verso di crescita delle ordinate."
+    },
+    {
+     "value": "m*2",
+     "why": "Il rapporto fra le differenze va calcolato una volta sola."
+    },
+    {
+     "value": "(m*x2+q)/x2",
+     "why": "Il rapporto fra un'ordinata e la sua ascissa dà la pendenza soltanto se la retta passa per l'origine."
+    }
+   ]
+  },
+  {
+   "id": "pf01-potenza-log",
+   "topic": "leggi di potenza",
+   "concepts": [
+    "leggi di potenza e grafici logaritmici"
+   ],
+   "difficulty": "alta",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4,
+      -1,
+      -2,
+      5
+     ]
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(k)",
+    "abs(n*n-1)"
+   ],
+   "answer": "n",
+   "check": "risposta-n",
+   "prompt": "Due grandezze seguono la legge \\(y={{k}}x^{{{n}}}\\). In un grafico con entrambi gli assi logaritmici, quanto vale la pendenza?",
+   "explanation": "Prendendo il logaritmo di \\(y=kx^{{{n}}}\\) si ottiene \\(\\log y=\\log k{{sign(n)}}\\log x\\): la pendenza del grafico logaritmico vale \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "k",
+     "why": "Il coefficiente davanti alla potenza sposta la retta in alto o in basso, mentre la pendenza viene dall'esponente."
+    },
+    {
+     "value": "n+1",
+     "why": "La pendenza vale esattamente l'esponente della legge di potenza."
+    },
+    {
+     "value": "0-n",
+     "why": "Il segno della pendenza è quello dell'esponente."
+    },
+    {
+     "value": "n*k",
+     "why": "Il prodotto fra esponente e coefficiente non compare nella forma logaritmica."
+    }
+   ]
+  },
+  {
+   "id": "pf01-fermi",
+   "topic": "stime di Fermi",
+   "concepts": [
+    "stime di Fermi"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "q",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(g)",
+    "abs(q)",
+    "max(0,p-g-1)",
+    "abs(q-g)"
+   ],
+   "answer": "p-g",
+   "check": "risposta-(p-g)",
+   "prompt": "Una colonia ha circa \\(10^{{{p}}}\\) abitanti e ogni serra nutre circa \\(10^{{{g}}}\\) persone. Quante serre servono, in ordine di grandezza?",
+   "explanation": "La stima vale \\(10^{{{p}}}/10^{{{g}}}=10^{{{risposta}}}\\): si dividono le quantità e si sottraggono gli esponenti.",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "p+g",
+     "why": "Dividendo due potenze di dieci gli esponenti si sottraggono."
+    },
+    {
+     "value": "g-p",
+     "why": "Il verso della divisione è abitanti diviso capienza, quindi la differenza va presa nell'altro ordine."
+    },
+    {
+     "value": "p",
+     "why": "Ignorare la capienza di una serra equivale a una serra per persona."
+    },
+    {
+     "value": "p-g+1",
+     "why": "La sottrazione degli esponenti non lascia potenze in più."
+    }
+   ]
+  },
+  {
+   "id": "pf01-riferibilita",
+   "topic": "riferibilità",
+   "concepts": [
+    "riferibilità delle misure",
+    "propagazione delle incertezze"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(a-b)",
+    "abs(b-c)",
+    "abs(a-c)"
+   ],
+   "answer": "sqrt(a*a+b*b+c*c)",
+   "check": "risposta*risposta-(a*a+b*b+c*c)",
+   "prompt": "La catena che rende riferibile un calibro ha tre anelli, con incertezze di {{a}}, {{b}} e {{c}} micrometri. Quanto vale l'incertezza in fondo alla catena?",
+   "explanation": "Gli anelli sono indipendenti, quindi le incertezze si combinano in quadratura: \\(\\sqrt{{{a}}^2+{{b}}^2+{{c}}^2}=\\sqrt{{{a*a+b*b+c*c}}}={{risposta}}\\) micrometri.",
+   "format": "\\({{valore|2}}\\ \\mathrm{\\mu m}\\)",
+   "distractors": [
+    {
+     "value": "a+b+c",
+     "why": "La somma diretta vale per il caso peggiore, mentre anelli indipendenti si combinano in quadratura."
+    },
+    {
+     "value": "max(max(a,b),c)",
+     "why": "L'anello maggiore domina senza cancellare il contributo degli altri due."
+    },
+    {
+     "value": "(a+b+c)/3",
+     "why": "La media delle tre incertezze non ha giustificazione statistica."
+    },
+    {
+     "value": "sqrt(a*a+b*b)",
+     "why": "La catena ha tre anelli, quindi nel conto entrano tutti e tre."
+    }
+   ]
+  },
+  {
+   "id": "pf01-dilatazione",
+   "topic": "dilatazione termica",
+   "concepts": [
+    "dilatazione termica degli strumenti"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "L",
+     "values": [
+      100,
+      200,
+      250,
+      500,
+      1000
+     ]
+    },
+    {
+     "name": "alpha",
+     "values": [
+      12,
+      17,
+      23,
+      11
+     ]
+    },
+    {
+     "name": "dT",
+     "from": 5,
+     "to": 40,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(L)",
+    "abs(alpha)",
+    "abs(dT)"
+   ],
+   "answer": "L*alpha*dT/1000",
+   "check": "risposta*1000-L*alpha*dT",
+   "prompt": "Una riga d'acciaio lunga \\({{L}}\\) millimetri, con coefficiente di dilatazione \\({{alpha}}\\cdot 10^{-6}\\ \\mathrm{K}^{-1}\\), si scalda di \\({{dT}}\\) kelvin. Di quanto si allunga, in micrometri?",
+   "explanation": "La dilatazione vale \\(\\Delta L=\\alpha L\\Delta T={{alpha}}\\cdot 10^{-6}\\cdot{{L}}\\ \\mathrm{mm}\\cdot{{dT}}\\ \\mathrm{K}={{risposta}}\\) micrometri.",
+   "format": "\\({{valore|1}}\\ \\mathrm{\\mu m}\\)",
+   "distractors": [
+    {
+     "value": "L*alpha/1000",
+     "why": "La dilatazione è proporzionale anche al salto di temperatura."
+    },
+    {
+     "value": "L*dT/1000",
+     "why": "Senza il coefficiente di dilatazione il risultato vale per qualunque materiale."
+    },
+    {
+     "value": "alpha*dT/1000",
+     "why": "La dilatazione cresce con la lunghezza iniziale dello strumento."
+    },
+    {
+     "value": "L*alpha*dT/100",
+     "why": "Il fattore mille viene dal coefficiente, espresso in milionesimi per kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pf01-tempo-frequenza",
+   "topic": "tempo e frequenza",
+   "concepts": [
+    "tempo e frequenza"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "values": [
+      2,
+      4,
+      5,
+      10,
+      20,
+      25,
+      50,
+      100,
+      125,
+      250,
+      500
+     ]
+    },
+    {
+     "name": "N",
+     "from": 2,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(T)",
+    "abs(N-1)",
+    "abs(1000/T-T)"
+   ],
+   "answer": "1000/T",
+   "check": "risposta*T-1000",
+   "prompt": "Un orologio della colonia batte {{N}} volte in \\({{T*N}}\\) millisecondi. Quanto vale la sua frequenza, in hertz?",
+   "explanation": "Un battito dura \\({{T*N}}/{{N}}={{T}}\\) millisecondi, quindi la frequenza vale \\(1000/{{T}}={{risposta}}\\) hertz.",
+   "format": "\\({{valore}}\\ \\mathrm{Hz}\\)",
+   "distractors": [
+    {
+     "value": "T",
+     "why": "Quel numero è la durata di un battito in millisecondi, mentre la frequenza è il suo inverso."
+    },
+    {
+     "value": "1000*N/T",
+     "why": "Il numero di battiti serve a trovare la durata di uno solo, poi esce dal conto."
+    },
+    {
+     "value": "2000/T",
+     "why": "Il secondo vale mille millisecondi, quindi al numeratore va mille."
+    },
+    {
+     "value": "60000/T",
+     "why": "Il fattore sessantamila darebbe battiti al minuto invece che al secondo."
+    }
+   ]
+  },
+  {
+   "id": "pf01-unita-derivata",
+   "topic": "unità derivate",
+   "concepts": [
+    "grandezze fisiche e unità di misura",
+    "Sistema internazionale e costanti di definizione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 8
+    },
+    {
+     "name": "m",
+     "from": 0,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(n-1)",
+    "abs(n-2-m)",
+    "abs(n*n-1)"
+   ],
+   "answer": "n-1",
+   "check": "risposta-(n-1)",
+   "prompt": "Una grandezza si ottiene moltiplicando una pressione per una lunghezza elevata a {{n}} e dividendo per un tempo elevato a {{m}}. Come si scrive con le unità di base?",
+   "explanation": "La pressione vale chilogrammo per metro alla meno uno diviso secondo al quadrato: moltiplicando per \\(L^{{{n}}}\\) l'esponente del metro diventa \\({{n}}-1={{risposta}}\\) e il secondo arriva a \\(2+{{m}}\\).",
+   "choices": [
+    {
+     "text": "chilogrammo per metro alla \\({{n-1}}\\) diviso secondo alla \\({{2+m}}\\)",
+     "correct": true
+    },
+    {
+     "text": "chilogrammo per metro alla \\({{n}}\\) diviso secondo alla \\({{2+m}}\\)",
+     "why": "La pressione porta già un metro al denominatore, che abbassa di uno l'esponente."
+    },
+    {
+     "text": "chilogrammo per metro alla \\({{n-1}}\\) diviso secondo alla \\({{m}}\\)",
+     "why": "La pressione porta due secondi al denominatore, che restano nel conto."
+    },
+    {
+     "text": "chilogrammo per metro alla \\({{n+1}}\\) diviso secondo alla \\({{2+m}}\\)",
+     "why": "Il metro della pressione sta al denominatore, quindi l'esponente scende."
+    },
+    {
+     "text": "chilogrammo al quadrato per metro alla \\({{n-1}}\\) diviso secondo alla \\({{2+m}}\\)",
+     "why": "La massa compare una volta sola, perché la pressione è lineare in essa."
+    }
+   ]
+  },
+  {
+   "id": "pf01-propagazione-prodotto",
+   "topic": "propagazione in un prodotto",
+   "concepts": [
+    "propagazione delle incertezze",
+    "incertezza relativa"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "ra",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15
+     ]
+    },
+    {
+     "name": "rb",
+     "values": [
+      4,
+      3,
+      8,
+      6,
+      5,
+      12,
+      16,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ra)",
+    "abs(rb)",
+    "abs(ra-rb)"
+   ],
+   "answer": "sqrt(ra*ra+rb*rb)",
+   "check": "risposta*risposta-(ra*ra+rb*rb)",
+   "prompt": "Una base è nota al \\({{ra}}\\) per cento e un'altezza al \\({{rb}}\\) per cento. Con quale incertezza relativa si conosce l'area, in percento?",
+   "explanation": "In un prodotto si combinano le incertezze relative: \\(\\sqrt{{{ra}}^2+{{rb}}^2}={{risposta}}\\) per cento.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "ra+rb",
+     "why": "La somma diretta vale per il caso peggiore, mentre misure indipendenti si combinano in quadratura."
+    },
+    {
+     "value": "ra*rb",
+     "why": "Le incertezze relative si combinano per somma di quadrati."
+    },
+    {
+     "value": "max(ra,rb)",
+     "why": "La maggiore delle due trascura il contributo dell'altra."
+    },
+    {
+     "value": "(ra+rb)/2",
+     "why": "La media delle due incertezze non ha giustificazione statistica."
+    }
+   ]
+  }
+ ]
+}

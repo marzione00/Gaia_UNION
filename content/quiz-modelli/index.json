@@ -275,6 +275,17 @@
    "modelli": 18,
    "concetti": 18,
    "riserva": 5828
+  },
+  {
+   "unit": "physics-01",
+   "planet": 25,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Misure, unità e incertezza · modelli parametrici",
+   "path": "content/quiz-modelli/physics-01.json",
+   "modelli": 20,
+   "concetti": 18,
+   "riserva": 3816
   }
  ]
 }

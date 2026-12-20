@@ -1,0 +1,78 @@
+# Aiuti per scrivere una banca di modelli parametrici (2.2.0): gli stessi campi che
+# src/quiz/modelli.js controlla, più la scrittura del file e il conto dei modelli.
+import json, pathlib, subprocess, sys
+
+RADICE = pathlib.Path(__file__).resolve().parents[1]
+
+
+def v(name, a, b, step=None):
+    d = {'name': name, 'from': a, 'to': b}
+    if step: d['step'] = step
+    return d
+
+
+def vs(name, values):
+    return {'name': name, 'values': list(values)}
+
+
+class Banca:
+    def __init__(self, unit, planet, discipline, livello, title):
+        self.dati = {
+            'schemaVersion': 1, 'unit': unit, 'planet': planet, 'discipline': discipline,
+            'livello': livello, 'title': title,
+            'nota': 'Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, '
+                    'una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.',
+            'templates': []
+        }
+
+    def modello(self, id, topic, concepts, difficulty, seconds, vars, guards, answer, check, prompt, explanation,
+                format=None, distractors=None, choices=None):
+        t = {'id': id, 'topic': topic, 'concepts': list(concepts), 'difficulty': difficulty, 'seconds': seconds,
+             'vars': vars, 'guards': guards, 'answer': answer, 'check': check, 'prompt': prompt, 'explanation': explanation}
+        if choices is not None:
+            t['choices'] = [{'text': c[0], 'correct': True} if c[1] is None else {'text': c[0], 'why': c[1]} for c in choices]
+        else:
+            t['format'] = format
+            t['distractors'] = [{'value': d[0], 'why': d[1]} for d in distractors]
+        self.dati['templates'].append(t)
+
+    def scrivi(self):
+        p = RADICE / 'content/quiz-modelli' / (self.dati['unit'] + '.json')
+        p.write_text(json.dumps(self.dati, ensure_ascii=False, indent=1) + '\n')
+        return p
+
+
+def controlla(unit):
+    """Riserva, segni accostati, coefficienti unitari e stile di una banca appena scritta."""
+    codice = '''
+const fs = require('fs');
+Promise.all([import('./src/quiz/modelli.js'), import('./src/quiz/testo.js')]).then(([M, X]) => {
+    const b = JSON.parse(fs.readFileSync('content/quiz-modelli/%s.json', 'utf8'));
+    const unit = /(?:^|[^0-9A-Za-zà-ù.,])1(?=[a-z][^a-z])/u;
+    let guai = 0;
+    for (const t of b.templates) {
+        const r = M.reserveOf(t);
+        if (r.valid < 20) { console.log('RISERVA', t.id, r.valid); guai++; }
+        for (let seme = 1; seme <= 25; seme++) {
+            let q; try { q = M.drawQuestion(t, seme); } catch (e) { console.log('ESTRAZIONE', t.id, String(e.message).slice(0, 80)); guai++; break; }
+            if (!q) continue;
+            for (const s of [q.prompt, q.explanation, ...q.options.map(o => o.text)]) {
+                const p = X.plain(s);
+                if (/\\+-|--|\\+\\+/.test(p)) { console.log('SEGNI', t.id, p.slice(0, 70)); guai++; }
+                const m = p.match(unit);
+                if (m) { console.log('UNITARIO', t.id, p.slice(Math.max(0, m.index - 10), m.index + 24)); guai++; }
+                if (p.includes('\\\\')) { console.log('COMANDO', t.id, p.slice(0, 70)); guai++; }
+            }
+        }
+    }
+    console.log(guai ? 'guai: ' + guai : 'banca pulita');
+});
+''' % unit
+    r = subprocess.run(['node', '-e', codice], cwd=RADICE, capture_output=True, text=True)
+    righe = [l for l in (r.stdout + r.stderr).split('\n') if l.strip()]
+    visti = set()
+    for l in righe[:40]:
+        if l in visti: continue
+        visti.add(l)
+        print(l)
+    return 'banca pulita' in r.stdout

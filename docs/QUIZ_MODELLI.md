@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 457 su 25 unità delle 125 con moduli, per una riserva di 8.378.694 quesiti concreti. I concetti coperti sono 471 dei 471 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 477 su 26 unità delle 125 con moduli, per una riserva di 8.382.510 quesiti concreti. I concetti coperti sono 489 dei 489 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -33,6 +33,7 @@ Finora i modelli sono 457 su 25 unità delle 125 con moduli, per una riserva di 
 | math-p10 | 18 | 7569 | 18 | 18 | nessuno |
 | math-p11 | 18 | 19.540 | 18 | 18 | nessuno |
 | math-p12 | 18 | 5828 | 18 | 18 | nessuno |
+| physics-01 | 20 | 3816 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -665,3 +666,30 @@ Difficoltà: 0 base, 7 media, 11 alta.
 | `mp12-sovrapposizione` | sovrapposizione di stati e fase temporale | alta | 120 | 159 | sovrapposizione di stati e fase temporale; densità di probabilità e regola di Born |
 
 Difficoltà: 0 base, 7 media, 11 alta.
+
+## physics-01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf01-conversione-velocita` | conversione di unità | base | 60 | 21 | conversione di unità; grandezze fisiche e unità di misura |
+| `pf01-ordine-grandezza` | notazione scientifica | base | 60 | 426 | notazione scientifica e ordini di grandezza |
+| `pf01-cifre-prodotto` | cifre significative | base | 70 | 30 | cifre significative |
+| `pf01-dimensionale` | analisi dimensionale | media | 90 | 26 | analisi dimensionale |
+| `pf01-media` | media delle misure | base | 70 | 2272 | media, deviazione standard e incertezza della media |
+| `pf01-incertezza-media` | incertezza della media | media | 80 | 26 | media, deviazione standard e incertezza della media |
+| `pf01-propagazione-somma` | propagazione delle incertezze | media | 90 | 24 | propagazione delle incertezze |
+| `pf01-relativa` | incertezza relativa | base | 70 | 21 | incertezza relativa |
+| `pf01-compatibilita` | compatibilità fra misure | media | 90 | 29 | compatibilità fra misure |
+| `pf01-risoluzione` | risoluzione dello strumento | base | 70 | 24 | risoluzione, sensibilità e taratura |
+| `pf01-casuali-sistematici` | errori casuali e sistematici | media | 90 | 48 | errori casuali ed errori sistematici; media, deviazione standard e incertezza della media |
+| `pf01-taratura` | taratura | media | 90 | 100 | risoluzione, sensibilità e taratura |
+| `pf01-minimi-quadrati` | retta dei minimi quadrati | media | 90 | 165 | linearizzazione e retta dei minimi quadrati |
+| `pf01-potenza-log` | leggi di potenza | alta | 90 | 31 | leggi di potenza e grafici logaritmici |
+| `pf01-fermi` | stime di Fermi | media | 100 | 75 | stime di Fermi |
+| `pf01-riferibilita` | riferibilità | alta | 100 | 320 | riferibilità delle misure; propagazione delle incertezze |
+| `pf01-dilatazione` | dilatazione termica | alta | 100 | 42 | dilatazione termica degli strumenti |
+| `pf01-tempo-frequenza` | tempo e frequenza | base | 70 | 55 | tempo e frequenza |
+| `pf01-unita-derivata` | unità derivate | media | 90 | 30 | grandezze fisiche e unità di misura; Sistema internazionale e costanti di definizione |
+| `pf01-propagazione-prodotto` | propagazione in un prodotto | alta | 100 | 51 | propagazione delle incertezze; incertezza relativa |
+
+Difficoltà: 7 base, 9 media, 4 alta.
