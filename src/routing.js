@@ -43,7 +43,8 @@ export function resolveRoute(hash, modules, lessonIds) {
     const craftModel = scene === 'craft' && (/^s\d{2}-\d{1,3}$/.test(q.get('model') || '') || /^(m\d{1,3}-(s\d{1,2}|[cv]-[a-z]{2,12}|n)|colono-(tuta|maschera|leggero)-(adulto|zaino|bambino)-[0-3]|rover-(sigillato|simbiotico|adattato))$/.test(q.get('model') || '')) ? q.get('model') : null;
     if(scene==='system' && q.has('system')){system=integer('system',system,0,SYSTEM_COUNT-1);if(systemForPlanet(selected)!==system)selected=indicesForSystem(system)[0];}
     // A shared simulation (2.1.0): scope, seed and number of questions, so the same prova can be opened by anybody.
-    const ambito = scene === 'terminale' && /^[A-Za-z][A-Za-z0-9-]{1,30}$/.test(q.get('ambito') || '') ? q.get('ambito') : null;
+    // 2.3.0: l'ambito può essere un elenco di unità separate da virgole, fino a una sessantina di codici.
+    const ambito = scene === 'terminale' && /^[A-Za-z][A-Za-z0-9-]{1,30}(,[A-Za-z][A-Za-z0-9-]{1,30}){0,59}$/.test(q.get('ambito') || '') ? q.get('ambito') : null;
     const seme = ambito ? integer('seme', null, 0, 999999) : null;
     const quesiti = ambito ? integer('quesiti', null, 1, 200) : null;
     const avanzati = ambito ? q.get('avanzati') === '1' : false;

@@ -1,6 +1,6 @@
 // The console of the simulations (2.1.0): a buffer of lines, a command line and the state of the run.
 // No drawing and no DOM here, so the whole behaviour of the terminal can be exercised in the tests.
-import { compose, score, mistakes, scopesOf, banksOf, defaultLength, SCORING, PER_UNIT, PER_DISCIPLINE } from './simulazione.js';
+import { compose, score, mistakes, scopesOf, banksOf, defaultLength, scopeLabel, unitsOf, SCORING, PER_UNIT, PER_DISCIPLINE } from './simulazione.js';
 import { plain } from './testo.js';
 
 export const PROMPT = 'gaia:~$';
@@ -18,7 +18,7 @@ export function newTerminal() {
     say(t, '[ok] cronometro e registro delle risposte', 'good');
     say(t, '');
     say(t, 'Due prove: SIM <codice unità> su una sola unità, SIM <disciplina> su una materia intera.', 'note');
-    say(t, 'UNITA e DISCIPLINE spiegano le due strade, AMBITI elenca i codici, AIUTO i comandi.', 'note');
+    say(t, 'SCEGLI apre la scelta delle unità; UNITA e DISCIPLINE spiegano le due strade, AIUTO i comandi.', 'note');
     say(t, 'Nessun limite di tempo; il cronometro conta e CONSEGNA chiude la prova quando vuoi.', 'note');
     return t;
 }
@@ -70,7 +70,7 @@ function showReport(t) {
     if (!r) return;
     say(t, '');
     say(t, 'ESITO DELLA SIMULAZIONE', 'title', { esito: true });
-    say(t, `Ambito: ${r.scope} · ${r.total} quesiti · seme ${r.seed}`, 'out', { esito: true });
+    say(t, `Ambito: ${scopeLabel(r.scope)} · ${r.total} quesiti · seme ${r.seed}`, 'out', { esito: true });
     say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`, 'out', { esito: true });
     say(t, `Punteggio grezzo ${num(r.raw)} su ${r.total} (${num(SCORING.corretta)} / ${num(SCORING.omessa)} / ${num(SCORING.errata)})`, r.centesimi >= 60 ? 'good' : 'bad', { esito: true });
     say(t, `Valutazione ${num(r.centesimi)} su 100 · tempo impiegato ${clock(r.impiegato)}`, r.centesimi >= 60 ? 'good' : 'bad', { esito: true });
@@ -114,7 +114,7 @@ export function resume(t, saved, banks, now) {
         const sim = compose(banks, { scope: saved.scope, length: saved.length, seed: saved.seed, avanzati });
         t.avanzati = avanzati || t.avanzati;
         t.run = { scope: saved.scope, seed: saved.seed, avanzati, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, indicativo: saved.indicativo || sim.secondi, ended: false };
-        say(t, `Ripresa della prova su ${saved.scope}, seme ${saved.seed}: ne hai già fatti ${clock(trascorso(t, now))}.`, 'note');
+        say(t, `Ripresa della prova su ${scopeLabel(saved.scope)}, seme ${saved.seed}: ne hai già fatti ${clock(trascorso(t, now))}.`, 'note');
         showQuestion(t);
         return true;
     } catch { return false; }
@@ -124,7 +124,7 @@ function start(t, banks, scope, length, seed, now, avanzati = false) {
     const sim = compose(banks, { scope, length, seed, avanzati });
     t.run = { scope, seed, avanzati, questions: sim.questions, index: 0, answers: {}, startedAt: now, indicativo: sim.secondi, ended: false };
     t.report = null; t.review = null;
-    say(t, `Simulazione su ${scope}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, seme ${seed}.`, 'title');
+    say(t, `Simulazione su ${scopeLabel(scope)}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, seme ${seed}.`, 'title');
     say(t, `Nessun limite di tempo; a un test di ammissione serviresti ${clock(sim.secondi)}, e il cronometro conta quanto ne impieghi.`, 'note');
     say(t, avanzati ? 'Argomenti avanzati inclusi.' : 'Soltanto gli argomenti di base; AVANZATI include anche gli altri.', 'note');
     say(t, 'Rispondi con una lettera. SALTA passa oltre, INDIETRO torna al quesito prima, CONSEGNA chiude la prova.', 'note');
@@ -135,6 +135,7 @@ export function help(t) {
     say(t, '');
     say(t, 'COMANDI', 'title');
     for (const [c, d] of [
+        ['SCEGLI', 'apre la scelta: una disciplina, e le sue unità una per una'],
         ['UNITA', 'come si fa la prova di una sola unità'],
         ['DISCIPLINE', 'come si fa la prova complessiva di una disciplina'],
         ['SIM <ambito> [n]', 'avvia la prova; l’ambito è un’unità, una disciplina o «tutto»'],
@@ -241,6 +242,10 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
         case 'HELP': case 'AIUTO': return help(t);
         case 'SCOPES': case 'AMBITI': return scopes(t, banks, catalogo);
         case 'UNITA': case 'UNITÀ': case 'UNIT': return unita(t, banks, catalogo);
+        // 2.3.0: la scelta della prova si apre sulla pagina; qui la console segna soltanto la richiesta.
+        case 'SCEGLI': case 'SCELTA': case 'CHOOSE':
+            if (t.run && !t.run.ended) { say(t, 'C’è una prova in corso: CONSEGNA la chiude, poi SCEGLI apre la scelta.', 'note'); return t; }
+            t.scegli = true; return t;
         case 'DISCIPLINE': case 'DISCIPLINA': return discipline(t, banks, catalogo);
         case 'CLEAR': t.lines = []; return t;
         case 'AVANZATI': case 'ADVANCED': {
@@ -255,7 +260,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             if (!banks.length) { say(t, 'Nessuna banca di modelli caricata.', 'bad'); return t; }
             const scope = rest[0] || 'tutto';
             const n = Number(rest[1]);
-            if (!banksOf(banks, scope, t.avanzati).length) { say(t, `Ambito sconosciuto: ${scope}. SCOPES elenca quelli disponibili.`, 'bad'); return t; }
+            if (!banksOf(banks, scope, t.avanzati).length) { say(t, unitsOf(scope) ? `Fra le unità scritte ce n'è una sconosciuta: ${scope}. AMBITI elenca i codici.` : `Ambito sconosciuto: ${scope}. AMBITI elenca quelli disponibili.`, 'bad'); return t; }
             const seed = Math.floor(now / 1000) % 100000;
             start(t, banks, scope, Number.isFinite(n) && n > 0 ? Math.floor(n) : defaultLength(banks, scope, t.avanzati), seed, now, t.avanzati);
             return t;

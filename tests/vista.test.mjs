@@ -50,9 +50,9 @@ test('vista: la riga di stato dice ambito, posizione e tempo', () => {
 
 test('vista: i pulsanti seguono lo stato della console', () => {
     const t = newTerminal();
-    // 2.2.0: a console ferma i due pulsanti dicono le due strade, una unità oppure una disciplina intera.
-    assert.deepEqual(keys(t).map(k => k[1]), ['UNITA', 'DISCIPLINE', 'AVANZATI', 'HELP']);
-    for (const [etichetta] of keys(t)) assert.ok(etichetta.length <= 14, `etichetta lunga: ${etichetta}`);
+    // 2.3.0: a console ferma il primo pulsante apre la scelta di una disciplina e delle sue unità.
+    assert.deepEqual(keys(t).map(k => k[1]), ['SCEGLI', 'AVANZATI', 'HELP']);
+    for (const [etichetta] of keys(t)) assert.ok(etichetta.length <= 15, `etichetta lunga: ${etichetta}`);
     assert.equal(keys(t).find(k => k[1] === 'AVANZATI')[0], 'AVANZATI', 'di norma gli avanzati sono fuori');
     t.avanzati = true;
     assert.equal(keys(t).find(k => k[1] === 'AVANZATI')[0], 'SOLO BASE', 'inclusi, il pulsante li toglie');

@@ -1,20 +1,38 @@
 # Simulazioni: la console dei test
 
-La voce SIMULAZIONI della barra del sito apre una console a riga di comando dove lo studente sostiene una prova a
-risposta multipla con il cronometro, la consegna e la valutazione in centesimi. Alla console si arriva da quattro
+La voce SIMULAZIONI della barra del sito apre la scelta della prova e poi una console a riga di comando dove lo
+studente sostiene una prova a risposta multipla con il cronometro, la consegna e la valutazione in centesimi. Alla console si arriva da quattro
 parti: la barra del sito su ogni pagina, il menù del telefono, la prima scelta del benvenuto e il pulsante della
 scheda di una unità, che apre subito la prova su quell'unità. I quesiti vengono estratti al momento dai
 modelli parametrici descritti in `docs/QUIZ_MODELLI.md`, quindi due prove non portano gli stessi numeri.
 
-Il codice sta in cinque file, nessuno dei quali tocca il canvas tranne l'ultimo:
+Il codice sta in otto file, nessuno dei quali tocca il canvas tranne `vista.js`:
 
 | File | Che cosa fa |
 |---|---|
 | `src/quiz/modelli.js` | estrae un quesito concreto da un modello e da un seme |
 | `src/quiz/simulazione.js` | compone la prova, la corregge e elenca gli errori |
+| `src/quiz/scelta.js` | tiene la scelta di una disciplina e delle sue unità, e ne ricava l'ambito della prova |
 | `src/quiz/terminale.js` | i comandi della console, il cronometro e il referto |
 | `src/quiz/testo.js` | riduce le formule a testo per la griglia a spaziatura fissa |
 | `src/quiz/vista.js` | dispone le righe sullo schermo e disegna il prompt |
+| `src/quiz/banche.js` | legge il registro e scarica soltanto le banche dell'ambito chiesto |
+| `src/quiz/pioggia.js` | tiene lo stato della pioggia di glifi dietro il registro |
+
+## La scelta della prova
+
+La pagina si apre sulla scelta. In alto stanno le quattro discipline, ciascuna con il numero delle unità che hanno
+una banca; una disciplina senza banche resta spenta e dice che è in preparazione. Sotto stanno le unità della
+disciplina in vista, nell'ordine del catalogo, ciascuna con una casella: all'inizio sono prese tutte, e un tocco
+toglie o rimette una unità. Dalla scelta nasce l'ambito della prova. Con tutte le unità prese l'ambito è il nome
+della disciplina, quindi la prova è quella complessiva della materia; con una sola è il codice di quell'unità; con
+alcune è l'elenco dei loro codici separati da virgole, come `math-c01,math-c04`, e la prova pesca a turno soltanto
+da quelle. Una riga sopra le caselle dice quale delle tre prove partirà e quanti quesiti avrà.
+
+In fondo, AVVIA LA PROVA la fa partire, TUTTE e NESSUNA prendono o lasciano l'intera disciplina, AVANZATI aggiunge le
+unità avanzate già prese e TERMINALE torna ai comandi scritti. La scelta resta in memoria finché la pagina è aperta:
+il pulsante SCEGLI LA PROVA o il comando `SCEGLI` la riapre come era. Una prova in corso la chiude. Sul telefono le
+unità stanno a pagine di sei e i pulsanti in fondo su due righe.
 
 ## La prova
 

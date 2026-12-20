@@ -21,10 +21,33 @@ export function scopesOf(banks) {
     return { units, discipline: [...byDiscipline.values()], tutto: all };
 }
 
-/** The banks a scope selects: an exact unit id, a discipline name, or everything. */
+/**
+ * 2.3.0: un ambito può essere un elenco di unità scelte una per una, scritte con la virgola: `math-c01,math-c04`.
+ * Restituisce l'elenco senza ripetizioni, oppure null se l'ambito è un nome solo.
+ */
+export function unitsOf(scope) {
+    const testo = String(scope || '');
+    if (!testo.includes(',')) return null;
+    return [...new Set(testo.split(',').map(x => x.trim()).filter(Boolean))];
+}
+
+/** Come si scrive un ambito in una riga: il nome solo, oppure quante unità e quali. */
+export function scopeLabel(scope, breve = false) {
+    const elenco = unitsOf(scope);
+    if (!elenco) return String(scope);
+    return breve ? `${elenco.length} unità` : `${elenco.length} unità (${elenco.join(', ')})`;
+}
+
+/** The banks a scope selects: an exact unit id, a list of unit ids, a discipline name, or everything. */
 export function banksOf(banks, scope, avanzati = false) {
     // Chiedere un'unità per nome vale come sceglierla, quindi un'unità avanzata risponde comunque; una disciplina o
     // l'intero programma portano le unità avanzate soltanto se lo studente le ha incluse (2.1.0).
+    const elenco = unitsOf(scope);
+    if (elenco) {
+        // Un codice sbagliato fa cadere tutta la richiesta, invece di dare una prova diversa da quella chiesta.
+        const scelte = elenco.map(u => banks.find(b => b.unit === u));
+        return scelte.every(Boolean) ? scelte : [];
+    }
     const unit = banks.filter(b => b.unit === scope);
     if (unit.length) return unit;
     const aperte = avanzati ? banks : banks.filter(b => b.livello !== 'avanzato');

@@ -26,6 +26,14 @@ test('terminale: apre con le istruzioni e risponde a HELP e SCOPES', () => {
     execute(t, 'DISCIPLINE', { banks, now: T0 });
     assert.match(text(t), /PROVA COMPLESSIVA DI UNA DISCIPLINA/);
     assert.match(text(t), /SIM matematica/);
+    // 2.3.0: SCEGLI segna la richiesta, che la pagina trasforma nella scelta; durante una prova la rifiuta.
+    execute(t, 'SCEGLI', { banks, now: T0 });
+    assert.equal(t.scegli, true);
+    t.scegli = false;
+    execute(t, 'SIM math-c04 3', { banks, now: T0 });
+    execute(t, 'SCEGLI', { banks, now: T0 });
+    assert.ok(!t.scegli, 'la scelta non si apre sopra una prova in corso');
+    assert.match(text(t), /prova in corso/);
 });
 
 test('terminale: ogni comando viene riscritto dopo il prompt', () => {

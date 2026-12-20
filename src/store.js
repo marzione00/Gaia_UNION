@@ -66,11 +66,13 @@ export function cleanExplore(value) {
 }
 /** The simulation left open in the console (2.1.0): scope, seed, length and the answers given, from which the same
  * questions are drawn again. The questions themselves are never kept, so the diary stays small. */
+/** 2.3.0: an ambito is a name or a list of unit codes joined by commas, so it may be longer than a word. */
+export const cleanScope = x => typeof x === 'string' && x.length <= 1600 && /^[A-Za-z0-9àèéìòù][A-Za-z0-9àèéìòù,-]*$/.test(x) ? x : null;
 export function cleanRun(v) {
     if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
     const word = x => typeof x === 'string' && x.length < 40 ? x : null;
     const whole = (x, most) => Number.isFinite(x) && x >= 0 && x <= most ? Math.floor(x) : null;
-    const scope = word(v.scope), seed = whole(v.seed, 1e9), length = whole(v.length, 400);
+    const scope = cleanScope(v.scope), seed = whole(v.seed, 1e9), length = whole(v.length, 400);
     if (!scope || seed === null || !length) return null;
     const answers = {};
     if (v.answers && typeof v.answers === 'object' && !Array.isArray(v.answers))
@@ -81,7 +83,7 @@ export function cleanRun(v) {
 /** One result in the short history of the console (2.1.0). */
 export function cleanResult(v) {
     if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
-    const scope = typeof v.scope === 'string' && v.scope.length < 40 ? v.scope : null;
+    const scope = cleanScope(v.scope);
     const num = (x, most) => Number.isFinite(x) && x >= 0 && x <= most ? Math.round(x * 10) / 10 : null;
     const centesimi = num(v.centesimi, 100), total = num(v.total, 400);
     if (!scope || centesimi === null || !total) return null;
