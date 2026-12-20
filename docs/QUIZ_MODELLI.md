@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 642 su 35 unità delle 125 con moduli, per una riserva di 8.979.224 quesiti concreti. I concetti coperti sono 652 dei 652 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 657 su 36 unità delle 125 con moduli, per una riserva di 9.117.963 quesiti concreti. I concetti coperti sono 668 dei 668 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -43,6 +43,7 @@ Finora i modelli sono 642 su 35 unità delle 125 con moduli, per una riserva di 
 | physics-08 | 18 | 202.040 | 17 | 17 | nessuno |
 | physics-09 | 17 | 10.290 | 18 | 18 | nessuno |
 | physics-10 | 16 | 1958 | 16 | 16 | nessuno |
+| physics-11 | 15 | 138.739 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -930,3 +931,25 @@ Difficoltà: 2 base, 7 media, 8 alta.
 | `pf10-rotazione-pianeta` | rotazione del pianeta | media | 100 | 90 | rotazione del pianeta; posizione e velocità angolare |
 
 Difficoltà: 5 base, 6 media, 5 alta.
+
+## physics-11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf11-momento-forza` | momento di una forza | base | 70 | 117 | momento di una forza; braccio e retta d'azione |
+| `pf11-braccio` | braccio e retta d’azione | media | 100 | 439 | braccio e retta d'azione; momento di una forza |
+| `pf11-prodotto-vettoriale` | momento come prodotto vettoriale | media | 100 | 135.553 | momento come prodotto vettoriale |
+| `pf11-coppia` | coppia di forze | media | 90 | 81 | coppia di forze; scelta del polo |
+| `pf11-momento-angolare-punto` | momento angolare di un punto | media | 100 | 392 | momento angolare di un punto |
+| `pf11-equilibrio-corpo-rigido` | condizioni di equilibrio | alta | 120 | 256 | condizioni di equilibrio del corpo rigido; reazioni vincolari |
+| `pf11-scelta-polo` | scelta del polo | media | 110 | 248 | scelta del polo; condizioni di equilibrio del corpo rigido |
+| `pf11-mensola` | travi e mensole | media | 100 | 78 | travi e mensole; momento di una forza |
+| `pf11-leva-vantaggio` | leve e vantaggio meccanico | media | 90 | 64 | leve e vantaggio meccanico |
+| `pf11-generi-leva` | generi di leva | media | 100 | 421 | generi di leva; leve e vantaggio meccanico |
+| `pf11-baricentro` | baricentro | media | 110 | 99 | baricentro |
+| `pf11-ribaltamento` | stabilità e ribaltamento | alta | 120 | 196 | stabilità e ribaltamento; baricentro |
+| `pf11-equilibrio-stabile` | equilibrio stabile, instabile e indifferente | media | 110 | 380 | equilibrio stabile, instabile e indifferente |
+| `pf11-attrito-equilibrio` | attrito nell’equilibrio | media | 110 | 245 | attrito nell'equilibrio |
+| `pf11-muscoli` | muscoli e articolazioni | alta | 120 | 170 | muscoli e articolazioni; generi di leva |
+
+Difficoltà: 1 base, 11 media, 3 alta.

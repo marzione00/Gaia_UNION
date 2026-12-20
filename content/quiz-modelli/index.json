@@ -385,6 +385,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 1958
+  },
+  {
+   "unit": "physics-11",
+   "planet": 35,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Statica ed equilibrio del corpo rigido · modelli parametrici",
+   "path": "content/quiz-modelli/physics-11.json",
+   "modelli": 15,
+   "concetti": 16,
+   "riserva": 138739
   }
  ]
 }
