@@ -4,11 +4,12 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1084 su 66 unità delle 125 con moduli, per una riserva di 9.183.011 quesiti concreti. I concetti coperti sono 1098 dei 1098 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1106 su 67 unità delle 125 con moduli, per una riserva di 9.222.787 quesiti concreti. I concetti coperti sono 1118 dei 1118 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
+| chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -98,6 +99,35 @@ Finora i modelli sono 1084 su 66 unità delle 125 con moduli, per una riserva di
 | `pc01-stati-aggregazione` | stati di aggregazione | base | 90 | 661 | stati di aggregazione; proprietà fisiche e chimiche |
 
 Difficoltà: 4 base, 11 media, 2 alta.
+
+## chemistry-02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc02-lavoisier` | conservazione della massa | base | 80 | 1501 | leggi ponderali |
+| `pc02-proporzioni-definite` | composizione costante | base | 90 | 833 | leggi ponderali |
+| `pc02-proporzioni-multiple` | legge delle proporzioni multiple | media | 120 | 336 | legge delle proporzioni multiple |
+| `pc02-dalton` | postulati di Dalton | media | 90 | 320 | teoria atomica di Dalton; isotopi |
+| `pc02-millikan` | carica elementare | base | 80 | 224 | scoperta dell'elettrone |
+| `pc02-rutherford` | modello nucleare | base | 90 | 27 | modello nucleare; dimensioni dell'atomo e del nucleo |
+| `pc02-raggi` | atomo e nucleo a confronto | media | 100 | 47 | dimensioni dell'atomo e del nucleo; modello nucleare |
+| `pc02-particelle` | protoni, neutroni ed elettroni | base | 70 | 915 | protoni, neutroni ed elettroni; numero atomico e numero di massa |
+| `pc02-neutroni` | numero di neutroni | base | 60 | 4305 | numero atomico e numero di massa |
+| `pc02-notazione` | notazione dei nuclidi | base | 70 | 446 | notazione dei nuclidi |
+| `pc02-isotopi` | isotopi di un elemento | media | 80 | 13.339 | isotopi; numero atomico e numero di massa |
+| `pc02-ioni` | ioni | base | 70 | 5724 | ioni; protoni, neutroni ed elettroni |
+| `pc02-uma` | unità di massa atomica | media | 90 | 119 | unità di massa atomica |
+| `pc02-spettrometria` | spettrometria di massa | media | 90 | 59 | spettrometria di massa |
+| `pc02-abbondanza` | abbondanza isotopica | base | 80 | 158 | abbondanza isotopica; isotopi |
+| `pc02-massa-media` | massa atomica media | media | 110 | 480 | massa atomica media; abbondanza isotopica |
+| `pc02-difetto` | difetto di massa ed energia di legame | alta | 120 | 150 | difetto di massa ed energia di legame |
+| `pc02-decadimento-z` | decadimenti alfa e beta | media | 110 | 4914 | radioattività e decadimenti |
+| `pc02-decadimento-a` | decadimenti e numero di massa | media | 100 | 4563 | radioattività e decadimenti |
+| `pc02-dimezzamento` | tempo di dimezzamento | media | 110 | 454 | tempo di dimezzamento |
+| `pc02-delta` | frazionamento isotopico | alta | 120 | 120 | frazionamento isotopico |
+| `pc02-traccianti` | isotopi come traccianti | alta | 120 | 742 | isotopi come traccianti |
+
+Difficoltà: 9 base, 10 media, 3 alta.
 
 ## math-a
 

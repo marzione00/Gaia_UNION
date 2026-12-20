@@ -13,6 +13,17 @@
    "riserva": 3893
   },
   {
+   "unit": "chemistry-02",
+   "planet": 51,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Atomi, isotopi e massa media · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-02.json",
+   "modelli": 22,
+   "concetti": 20,
+   "riserva": 39776
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
