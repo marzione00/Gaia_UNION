@@ -3,6 +3,7 @@
  "unit": "math-p08",
  "planet": 21,
  "discipline": "Matematica",
+ "livello": "avanzato",
  "title": "Iterazioni, stabilità e precisione numerica · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
  "templates": [

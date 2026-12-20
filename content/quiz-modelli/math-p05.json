@@ -3,6 +3,7 @@
  "unit": "math-p05",
  "planet": 18,
  "discipline": "Matematica",
+ "livello": "avanzato",
  "title": "Radici, campi e nuovi sistemi numerici · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
  "templates": [

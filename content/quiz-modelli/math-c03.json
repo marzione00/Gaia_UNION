@@ -3,6 +3,7 @@
  "unit": "math-c03",
  "planet": 3,
  "discipline": "Matematica",
+ "livello": "base",
  "title": "Radicali · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
  "templates": [

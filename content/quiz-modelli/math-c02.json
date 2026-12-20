@@ -3,6 +3,7 @@
  "unit": "math-c02",
  "planet": 2,
  "discipline": "Matematica",
+ "livello": "base",
  "title": "Algebra · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
  "templates": [

@@ -28,6 +28,7 @@ export function readTemplates(file) {
     const b = JSON.parse(read(DIR + file)), unit = file.slice(0, -5);
     if (b.schemaVersion !== 1) throw Error(file + ': schemaVersion deve valere 1');
     if (b.unit !== unit) throw Error(file + ": l'unità non corrisponde al nome del file");
+    if (!['base', 'avanzato'].includes(b.livello)) throw Error(file + ': il livello deve valere «base» o «avanzato»');
     const concepts = conceptsOf(unit), ids = new Set();
     for (const t of b.templates) { checkTemplate(t, concepts); if (ids.has(t.id)) throw Error(file + ': modello ripetuto ' + t.id); ids.add(t.id); }
     const covered = new Set(b.templates.flatMap(t => t.concepts));
@@ -72,7 +73,7 @@ export function index(banks) {
     return JSON.stringify({
         schemaVersion: 1,
         banche: banks.map(b => ({
-            unit: b.unit, planet: b.bank.planet, discipline: b.bank.discipline, title: b.bank.title,
+            unit: b.unit, planet: b.bank.planet, discipline: b.bank.discipline, livello: b.bank.livello, title: b.bank.title,
             path: 'content/quiz-modelli/' + b.file, modelli: b.bank.templates.length, concetti: b.concepts.length,
             riserva: b.bank.templates.reduce((t, x) => t + reserveOf(x).valid, 0)
         }))

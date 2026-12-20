@@ -40,7 +40,7 @@ async def main():
  if selected:
   docs=[d for d in docs if d['key'] in selected];allmeta=json.loads((root/'assets/reader/index.json').read_text())
  async with async_playwright() as p:
-  browser=await p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
+  browser=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN','/usr/bin/chromium'),headless=True,args=['--no-sandbox'])
   page=await browser.new_page(viewport={'width':800,'height':1000},device_scale_factor=1.5)
   template=(root/'scripts/reader-template.html').read_text();template=template.replace('<script src="../vendor/mathjax/tex-svg.js"></script>','');await page.set_content(template);await page.add_script_tag(content=(root/'vendor/mathjax/tex-svg.js').read_text());await page.evaluate('MathJax.startup.promise')
   for i,d in enumerate(docs):

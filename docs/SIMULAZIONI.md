@@ -31,6 +31,20 @@ Il punteggio è quello dei test di ammissione: un punto alla risposta corretta, 
 all'errata. Il referto riporta il grezzo, la valutazione in centesimi, il tempo impiegato, la resa per difficoltà e i
 concetti dove la prova è andata peggio; `REVIEW` ripercorre i quesiti sbagliati uno per uno con la spiegazione.
 
+## Argomenti di base e argomenti avanzati
+
+La dispensa «Matematica di base» ha due parti: il corso principale, con gli undici capitoli e le appendici A e B, e
+gli argomenti avanzati P01-P12. Le prove seguono la stessa divisione. Chiedere una disciplina o «tutto» porta
+soltanto le unità del corso principale; `AVANZATI` le aggiunge, `AVANZATI NO` le toglie, e il pulsante sotto la
+console fa lo stesso. Chiedere un'unità avanzata per nome, come `SIM math-p04`, vale come sceglierla, quindi
+risponde comunque.
+
+La scelta vale dalla prova seguente, resta nel diario fra una visita e l'altra e viaggia nell'indirizzo, così un
+compito che include gli avanzati si ripete uguale su un altro dispositivo. Ogni banca dichiara il proprio livello,
+`base` o `avanzato`, e il registro lo riporta: le banche avanzate non si scaricano nemmeno, finché non le si
+include. Un singolo modello può dichiarare `avanzato` per restare fuori dentro un'unità di base, il che servirà
+alle discipline dove la divisione non corre lungo i capitoli.
+
 ## I comandi
 
 `SIM <ambito> [n]` avvia la prova, `A`–`E` registrano la risposta e passano avanti, `SKIP` e `BACK` si muovono fra i
@@ -40,8 +54,10 @@ una prova identica, `LAST` ristampa l'ultima valutazione, `SCOPES` elenca gli am
 `RIPASSA`, `ESITO`.
 
 Si scrive con la tastiera; la riga passa per l'area di testo nascosta del sito, la stessa della ricerca e degli
-appunti, così un telefono apre la sua tastiera sul prompt. Sotto la console stanno gli stessi comandi come pulsanti,
-nell'ordine che serve in quel momento: le cinque lettere e la consegna durante la prova, l'avvio e gli ambiti quando
+appunti, così un telefono apre la sua tastiera sul prompt. Le alternative del quesito in corso si scelgono anche con
+un tocco: ogni riga della console che porta una lettera è un pulsante, e la risposta registrata resta segnata finché
+si torna indietro con `INDIETRO`. Sotto la console stanno gli stessi comandi come pulsanti, nell'ordine che serve in
+quel momento: le cinque lettere e la consegna durante la prova, l'avvio, gli ambiti e gli argomenti avanzati quando
 non ce n'è una in corso. Le frecce e PagSu/PagGiù scorrono il registro, Esc lascia la console. La guida dei tasti (H)
 ha la sua voce «Console delle simulazioni».
 
@@ -69,6 +85,7 @@ identica su qualunque dispositivo.
 
 `tests/simulazione.test.mjs` (11) controlla composizione, giri, punteggio e ripasso; `tests/terminale.test.mjs` (13) i
 comandi, la scadenza del tempo e la ripresa dal diario; `tests/testo.test.mjs` (5) che nessun comando TeX sopravviva
-nel testo letto a spaziatura fissa e che ogni consegna stia in poche righe; `tests/vista.test.mjs` (5) la griglia, lo
-scorrimento, la riga di stato e i pulsanti; `tests/banche.test.mjs` (5) che si scarichi solo quello che serve;
-`tests/console.test.mjs` (5) la scena dentro il sito, i tasti, l'indirizzo e i campi del diario.
+nel testo letto a spaziatura fissa e che ogni consegna stia in poche righe; `tests/vista.test.mjs` (7) la griglia, lo
+scorrimento, la riga di stato, i pulsanti e i rettangoli delle alternative; `tests/banche.test.mjs` (6) che si scarichi solo quello che serve;
+`tests/console.test.mjs` (8) la scena dentro il sito, i tasti, l'indirizzo, i campi del diario e la divisione fra
+argomenti di base e avanzati.

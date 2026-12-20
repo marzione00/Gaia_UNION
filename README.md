@@ -31,7 +31,7 @@ Il server di sviluppo ascolta soltanto su `127.0.0.1`. Per una porta differente 
 | Ambito | Copertura |
 |---|---|
 | Galassia | 1.000.000 di punti 3D effettivi, 30 sistemi navigabili, 5–12 pianeti per sistema, da tre a sei esplorabili |
-| Matematica | 25 unità del catalogo della dispensa; fonte integrale di 769 pagine consultabile in WebGL |
+| Matematica | 25 unità del catalogo della dispensa; fonte integrale di 793 pagine consultabile in WebGL |
 | Dispensa di fisica | «Fisica generale e moderna», bozza revisionata del 25 ottobre 2026: 726 pagine consultabili in WebGL; ogni unità di fisica rimanda alle sezioni corrispondenti |
 | Mondi dei pianeti | Catalogo di 125 fenomeni, uno per pianeta, in `docs/MONDI.md`; quattro prototipi 3D in superficie: Daisyworld, laghi del cobalto, maree di una luna vicina, branco con la mappa logistica |
 | Carte d’identità dei pianeti | 125 carte generate in `content/worlds/genomes.json` (terreno, mare, stella, atmosfera, gravità, colori, eventi), tabella in `docs/CARTE_IDENTITA.md`, controllo automatico della diversità |

@@ -3,6 +3,7 @@
  "unit": "math-p06",
  "planet": 19,
  "discipline": "Matematica",
+ "livello": "avanzato",
  "title": "Geometrie, trasformazioni e simmetrie · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
  "templates": [

@@ -3,6 +3,7 @@
  "unit": "math-p03",
  "planet": 16,
  "discipline": "Matematica",
+ "livello": "avanzato",
  "title": "Aritmetica modulare, numeri complessi e codici · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
  "templates": [

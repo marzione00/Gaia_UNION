@@ -46,7 +46,8 @@ export function resolveRoute(hash, modules, lessonIds) {
     const ambito = scene === 'terminale' && /^[A-Za-z][A-Za-z0-9-]{1,30}$/.test(q.get('ambito') || '') ? q.get('ambito') : null;
     const seme = ambito ? integer('seme', null, 0, 999999) : null;
     const quesiti = ambito ? integer('quesiti', null, 1, 200) : null;
+    const avanzati = ambito ? q.get('avanzati') === '1' : false;
     // An open teaching module (1.106.0): its key in the address, so that it can be saved, shared and reloaded.
     const modulo = /^[a-z]+-[a-z0-9]{1,4}\/m\d{2}$/.test(q.get('modulo') || '') ? q.get('modulo') : null;
-    return { modulo, ambito, seme, quesiti, scene, selected, system, reader, section: integer('section', 0, 0, 100), pdfDoc, pdfPage, lab, courseStage, explore: scene === 'surface' && q.get('mode') === 'esplora', bookSection: scene === 'libro' && /^[\w-]{1,80}$/.test(q.get('sezione') || '') ? q.get('sezione') : null, craftModel };
+    return { modulo, ambito, seme, quesiti, avanzati, scene, selected, system, reader, section: integer('section', 0, 0, 100), pdfDoc, pdfPage, lab, courseStage, explore: scene === 'surface' && q.get('mode') === 'esplora', bookSection: scene === 'libro' && /^[\w-]{1,80}$/.test(q.get('sezione') || '') ? q.get('sezione') : null, craftModel };
 }

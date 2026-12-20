@@ -21,17 +21,25 @@ export function scopesOf(banks) {
 }
 
 /** The banks a scope selects: an exact unit id, a discipline name, or everything. */
-export function banksOf(banks, scope) {
-    if (!scope || scope === 'tutto') return banks;
+export function banksOf(banks, scope, avanzati = false) {
+    // Chiedere un'unità per nome vale come sceglierla, quindi un'unità avanzata risponde comunque; una disciplina o
+    // l'intero programma portano le unità avanzate soltanto se lo studente le ha incluse (2.1.0).
     const unit = banks.filter(b => b.unit === scope);
     if (unit.length) return unit;
+    const aperte = avanzati ? banks : banks.filter(b => b.livello !== 'avanzato');
+    if (!scope || scope === 'tutto') return aperte;
     const lower = String(scope).toLowerCase();
-    return banks.filter(b => String(b.discipline).toLowerCase() === lower);
+    return aperte.filter(b => String(b.discipline).toLowerCase() === lower);
+}
+
+/** I modelli di una banca che la prova può estrarre: i modelli avanzati restano fuori finché non li si include. */
+export function templatesOf(bank, avanzati = false) {
+    return avanzati ? bank.templates : bank.templates.filter(t => !t.avanzato);
 }
 
 /** The default length of a simulation: short on a single unit, long on a discipline or on the whole programme. */
-export function defaultLength(banks, scope) {
-    const chosen = banksOf(banks, scope);
+export function defaultLength(banks, scope, avanzati = false) {
+    const chosen = banksOf(banks, scope, avanzati);
     if (!chosen.length) return 0;
     // The length of the real tests: 30 questions for a unit, 60 for a discipline, whatever the number of models,
     // since a prova longer than its models opens another round with other seeds (2.1.0).
@@ -46,9 +54,9 @@ function shuffled(list, rnd) {
 }
 
 /** The templates of a unit grouped by the concepts of its card, so no concept is favoured over the others. */
-function conceptGroups(bank, rnd) {
+function conceptGroups(bank, rnd, avanzati = false) {
     const groups = new Map();
-    for (const t of bank.templates) for (const c of t.concepts || []) {
+    for (const t of templatesOf(bank, avanzati)) for (const c of t.concepts || []) {
         if (!groups.has(c)) groups.set(c, []);
         groups.get(c).push(t);
     }
@@ -60,12 +68,12 @@ function conceptGroups(bank, rnd) {
  * so a short test still touches the breadth of the programme. A template never appears twice in the same
  * simulation, and the difficulty least represented so far breaks the ties.
  */
-export function compose(banks, { scope = 'tutto', length = null, seed = 1 } = {}) {
-    const chosen = banksOf(banks, scope);
+export function compose(banks, { scope = 'tutto', length = null, seed = 1, avanzati = false } = {}) {
+    const chosen = banksOf(banks, scope, avanzati);
     if (!chosen.length) throw Error(`Ambito sconosciuto: ${scope}`);
-    const rnd = random(seedOf(String(scope), seed));
-    const want = Math.max(1, Math.min(length || defaultLength(banks, scope), 400));
-    const queues = shuffled(chosen, rnd).map(bank => ({ bank, groups: conceptGroups(bank, rnd), turn: 0 }));
+    const rnd = random(seedOf(String(scope) + (avanzati ? '+avanzati' : ''), seed));
+    const want = Math.max(1, Math.min(length || defaultLength(banks, scope, avanzati), 400));
+    const queues = shuffled(chosen, rnd).map(bank => ({ bank, groups: conceptGroups(bank, rnd, avanzati), turn: 0 }));
     const used = new Set(), picked = [], count = Object.fromEntries(DIFFICULTIES.map(d => [d, 0]));
     // A prova longer than the templates of its scope opens a new round: a model returns with another seed, so the
     // question is another one, and no model comes back before all the others have been through (2.1.0).
@@ -96,7 +104,7 @@ export function compose(banks, { scope = 'tutto', length = null, seed = 1 } = {}
         unita: bank.unit, disciplina: bank.discipline, concetti: template.concepts || []
     }));
     return {
-        scope, seed, questions,
+        scope, seed, avanzati: !!avanzati, questions,
         unita: [...new Set(questions.map(q => q.unita))],
         secondi: questions.reduce((n, q) => n + (q.seconds || 90), 0)
     };

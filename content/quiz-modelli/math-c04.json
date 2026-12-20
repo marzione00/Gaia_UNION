@@ -3,6 +3,7 @@
  "unit": "math-c04",
  "planet": 4,
  "discipline": "Matematica",
+ "livello": "base",
  "title": "Equazioni e sistemi · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
  "templates": [

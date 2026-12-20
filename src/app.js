@@ -86,7 +86,7 @@ const store = openStore();
 setShip(store.data.preferences.ship);
 const S = { scene: 'galaxy', selected: 7, system: systemForPlanet(7), hoveredTarget: null, observedBody: null, sector: -1, node: 0, station: 0, quality: MIN_STARS, graphics: startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet, matchMedia('(pointer: coarse)').matches, Math.min(globalThis.innerWidth || 1280, globalThis.innerHeight || 800)), yaw: 0, pitch: .45, distance: 60, time: 0, paused: !store.data.preferences.motion || matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: 0, maxScroll: 0, reader: 'math-c08', section: 0, light: false, pdfPage: 245, pdfZoom: 1, lab: 'daisyworld', lum: 1, death: .3, sim: null, sweep: null, labValues: { p: 80, x: 13, base: 'quadratic', a: 1, b: 1, h: 0, k: 0, index: 2, mode: 'root', m1: 1, q1: 0, m2: -1, q2: 5, initial: 100, loss: .1, t: 10, zeroA: -2, zeroB: 1, pole: 3 }, labCompare: null, quizIndex: 0, quizFilter: null, quizMode: 'training', examSubmitted: false, exam: {}, quizSolution: false, catalogPage: 0, query: '', editing: null, journalTab: 'general', menu: false, settings: false, popup: null, loaded: false, contextLost: false, lastFrameMs: 0, toast: '', toastUntil: 0, focusId: null, explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreTarget: null, exploreBlend: 0,
     // The console of the simulations (2.1.0): the typed line, how far the buffer is scrolled back, and the pending reading of a bank.
-    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null };
+    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: false };
 let education, pilotEducation, atlas;
 /** State of the graphics that adapt to the device (1.77.0). */
 const adaptive = {};
@@ -231,13 +231,13 @@ function updateHash(mode = 'replace') {
         q.set('page', String(S.pdfPage));
     }
     // The simulation in progress travels in the address (2.1.0), so the same prova can be shared or reopened.
-    if (S.scene === 'terminale' && S.terminal?.run) { q.set('ambito', S.terminal.run.scope); q.set('seme', String(S.terminal.run.seed)); q.set('quesiti', String(S.terminal.run.questions.length)); }
+    if (S.scene === 'terminale' && S.terminal?.run) { q.set('ambito', S.terminal.run.scope); q.set('seme', String(S.terminal.run.seed)); q.set('quesiti', String(S.terminal.run.questions.length)); if (S.terminal.run.avanzati) q.set('avanzati', '1'); }
     if (moduleShelf?.open && moduleShelf.moduleId) q.set('modulo', moduleKey(moduleShelf.unit, moduleShelf.moduleId));
     const hash = `#/${S.scene}?${q}`;
     if (location.hash !== hash)
         history[mode === 'push' ? 'pushState' : 'replaceState'](null, '', hash);
 }
-function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (WORLD_SCENES.includes(p.scene)) S.back = []; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} openModuleOfHash(p.modulo); if (p.scene === 'terminale' && p.ambito) S.termQueue = `SEED ${p.seme ?? Math.floor(Date.now() / 1000) % 100000} ${p.ambito}` + (p.quesiti ? ' ' + p.quesiti : ''); }
+function parseHash() { const p = resolveRoute(location.hash, data.modules, Object.keys(lessons)), was = S.explore; if (WORLD_SCENES.includes(p.scene)) S.back = []; if (was && !p.explore && S.scene === 'surface' && p.scene === 'surface') saveExplorer(); const moved = navigation.move(S,p.scene,p); if (W) leaveView(moved, p); hover.clear(); S.hoveredTarget=null; S.section = clamp(S.section, 0, (lessons[S.reader]?.sections.length || 1) - 1); if(education && p.courseStage!==null){education.select(selected().id);education.setStage(p.courseStage);} openModuleOfHash(p.modulo); if (p.scene === 'terminale' && p.ambito) { S.termAvanzati = !!p.avanzati; S.termQueue = `SEED ${p.seme ?? Math.floor(Date.now() / 1000) % 100000} ${p.ambito}` + (p.quesiti ? ' ' + p.quesiti : ''); } }
 /** The module named by the address (1.106.0), opened once the shelf of the modules exists. */
 let pendingModule = null;
 function openModuleOfHash(key) { if (!key) return; if (!moduleShelf) { pendingModule = key; return; } if (moduleShelf.open && moduleKey(moduleShelf.unit, moduleShelf.moduleId) === key) return; moduleShelf.openModule(key, { from: 'ricerca' }); }
@@ -3218,6 +3218,8 @@ const banche = bankStore(json);
 function openTerminal() {
     if (S.terminal) { startEdit('terminale'); return; }
     S.terminal = newTerminal();
+    // La scelta sugli argomenti avanzati resta quella dell'ultima volta (2.1.0).
+    S.terminal.avanzati = !!store.data.preferences.avanzati;
     S.termInput = '';
     S.termScroll = 0;
     banche.register().then(() => {
@@ -3232,6 +3234,7 @@ function saveRun() {
     const t = S.terminal;
     if (!t) return;
     store.data.simulazione = t.run && !t.run.ended ? termSnapshot(t) : null;
+    store.data.preferences.avanzati = !!t.avanzati;
     const r = t.report;
     if (r && store.data.simulazioni.at(-1)?.seed !== r.seed)
         store.data.simulazioni = [...store.data.simulazioni, { scope: r.scope, centesimi: r.centesimi, total: r.total, correct: r.correct, wrong: r.wrong, unanswered: r.unanswered, seed: r.seed, at: new Date().toISOString().slice(0, 10) }].slice(-12);
@@ -3243,16 +3246,16 @@ async function termCommand(text) {
     if (!t || S.termBusy) return;
     const parts = String(text).trim().split(/\s+/), head = (parts[0] || '').toUpperCase();
     S.termScroll = 0;
-    if (['SIM', 'SEED', 'SCOPES', 'AMBITI'].includes(head)) {
+    if (['SIM', 'SEED', 'SCOPES', 'AMBITI', 'AVANZATI', 'ADVANCED'].includes(head)) {
         S.termBusy = true;
         try {
-            if (head === 'SCOPES' || head === 'AMBITI') await banche.register();
-            else await banche.need(head === 'SIM' ? (parts[1] || 'tutto') : (parts[2] || t.run?.scope || t.report?.scope || 'tutto'));
+            if (['SCOPES', 'AMBITI', 'AVANZATI', 'ADVANCED'].includes(head)) await banche.register();
+            else await banche.need(head === 'SIM' ? (parts[1] || 'tutto') : (parts[2] || t.run?.scope || t.report?.scope || 'tutto'), t.avanzati);
         } catch { say('Banca dei modelli non raggiungibile.'); }
         S.termBusy = false;
     }
     const prima = t.run?.seed ?? null;
-    runCommand(t, text, { banks: banche.loaded(), catalogo: banche.registerData ? scopesFromRegister(banche.registerData) : null, now: Date.now() });
+    runCommand(t, text, { banks: banche.loaded(), catalogo: banche.registerData ? scopesFromRegister(banche.registerData, t.avanzati) : null, now: Date.now() });
     saveRun();
     // A prova that begins or ends changes the address, so the link always points at the prova on screen (2.1.0).
     if ((t.run?.seed ?? null) !== prima && S.scene === 'terminale') updateHash();
@@ -3262,7 +3265,7 @@ function openSimulation(scope) { S.termQueue = 'SIM ' + scope; route('terminale'
 function terminaleUI() {
     const w = R.w, h = R.h, mobile = w < 850, t = S.terminal;
     if (!t) { openTerminal(); return; }
-    if (S.termQueue && !S.termBusy) { const line = S.termQueue; S.termQueue = null; termCommand(line); }
+    if (S.termQueue && !S.termBusy) { const line = S.termQueue; S.termQueue = null; if (S.termAvanzati) { t.avanzati = true; S.termAvanzati = false; } termCommand(line); }
     if (tickTerminal(t, Date.now())) saveRun();
     const run = t.run && !t.run.ended;
     title('SIMULAZIONI / CONSOLE', 'TERMINALE', mobile ? '' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM avvia una simulazione, AMBITI elenca unità e discipline, AIUTO elenca i comandi.');
@@ -3271,6 +3274,15 @@ function terminaleUI() {
     S.termGrid = paintConsole(R, C, color, { x, y, w: w - x * 2, h: Math.max(160, by - y - 14) }, t, {
         input: S.termInput, caret: S.editing === 'terminale' && Math.floor(performance.now() / 500) % 2 === 0, scroll: S.termScroll, now: Date.now()
     });
+    // Le alternative del quesito in corso si scelgono con un tocco, oltre che con la lettera (2.1.0).
+    const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
+    for (const s of S.termGrid.scelte) {
+        const viva = corrente && s.question === corrente.id;
+        if (viva && data === s.answer) R.roundRect(s.x, s.y, s.w, s.h, 6, color('#50afa0', .14), C.lime, 2);
+        else if (viva && U.hover === 'term-scelta-' + s.answer) R.roundRect(s.x, s.y, s.w, s.h, 6, color('#8ab8ff', .1));
+        if (!viva) continue;
+        U.buttons.push({ id: 'term-scelta-' + s.answer, label: 'Risposta ' + s.answer, x: s.x, y: s.y, w: s.w, h: s.h, action: () => { termCommand(s.answer); startEdit('terminale'); } });
+    }
     const list = consoleKeys(t), per = Math.ceil(list.length / rows), bw = (w - x * 2 - (per - 1) * 8) / per;
     list.forEach(([label, command], i) => {
         const r = Math.floor(i / per), c = i % per;

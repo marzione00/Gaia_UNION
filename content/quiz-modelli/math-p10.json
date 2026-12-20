@@ -3,6 +3,7 @@
  "unit": "math-p10",
  "planet": 23,
  "discipline": "Matematica",
+ "livello": "avanzato",
  "title": "Reti, conservazione e strategie · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
  "templates": [

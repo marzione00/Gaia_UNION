@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { layout, visible, maxScroll, status, keys, TONE } from '../src/quiz/vista.js';
+import { layout, visible, maxScroll, status, keys, paint, TONE } from '../src/quiz/vista.js';
 import { newTerminal, execute, help, PROMPT } from '../src/quiz/terminale.js';
 
 const banks = fs.readdirSync('content/quiz-modelli')
@@ -48,7 +48,11 @@ test('vista: la riga di stato dice ambito, posizione e tempo', () => {
 
 test('vista: i pulsanti seguono lo stato della console', () => {
     const t = newTerminal();
-    assert.deepEqual(keys(t).map(k => k[1]), ['SIM matematica', 'SCOPES', 'HELP']);
+    assert.deepEqual(keys(t).map(k => k[1]), ['SIM matematica', 'SCOPES', 'AVANZATI', 'HELP']);
+    assert.equal(keys(t).find(k => k[1] === 'AVANZATI')[0], 'AVANZATI', 'di norma gli avanzati sono fuori');
+    t.avanzati = true;
+    assert.equal(keys(t).find(k => k[1] === 'AVANZATI')[0], 'SOLO BASE', 'inclusi, il pulsante li toglie');
+    t.avanzati = false;
     execute(t, 'SIM matematica 5', { banks, now: 0 });
     const durante = keys(t).map(k => k[1]);
     assert.deepEqual(durante.slice(0, 5), ['A', 'B', 'C', 'D', 'E']);
@@ -85,4 +89,19 @@ test('vista: ogni carattere che la console scrive esiste nell’atlante a spazia
         }
     }
     assert.ok(letti > 10000, `caratteri letti: ${letti}`);
+});
+
+test('vista: un’alternativa su più righe resta un solo pulsante', () => {
+    const t = newTerminal();
+    execute(t, 'SIM math-c04 5', { banks, now: 0 });
+    // Una griglia stretta manda a capo le alternative: i rettangoli devono restare cinque.
+    const R = {
+        w: 320, textWidth: () => 9.031, text: () => {}, roundRect: () => {}
+    };
+    const C = new Proxy({}, { get: () => [1, 1, 1, 1] });
+    const g = paint(R, C, () => [0, 0, 0, 1], { x: 0, y: 0, w: 320, h: 600 }, t, { now: 0 });
+    const lettere = g.scelte.map(s => s.answer);
+    assert.deepEqual(lettere, ['A', 'B', 'C', 'D', 'E'], `rettangoli: ${lettere.join(' ')}`);
+    for (const s of g.scelte) assert.ok(s.h >= 20, 'un rettangolo deve coprire le righe della sua alternativa');
+    assert.ok(g.scelte.every(s => s.question === t.run.questions[0].id));
 });

@@ -3,6 +3,7 @@
  "unit": "math-c08",
  "planet": 8,
  "discipline": "Matematica",
+ "livello": "base",
  "title": "Funzioni e trasformazioni · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
  "templates": [

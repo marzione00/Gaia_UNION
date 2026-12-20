@@ -3,6 +3,7 @@
  "unit": "math-c10",
  "planet": 10,
  "discipline": "Matematica",
+ "livello": "base",
  "title": "Calcolo combinatorio, probabilità e statistica · modelli parametrici",
  "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
  "templates": [

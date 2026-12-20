@@ -10,14 +10,14 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
 /** A new console, with the opening lines. */
 export function newTerminal() {
-    const t = { lines: [], history: [], input: '', run: null, report: null, review: null, saved: null };
+    const t = { lines: [], history: [], input: '', run: null, report: null, review: null, saved: null, avanzati: false };
     say(t, 'GAIA · TERMINALE DELLE SIMULAZIONI', 'title');
     say(t, 'Digita HELP per l’elenco dei comandi, SCOPES per gli ambiti disponibili.', 'note');
     return t;
 }
 
-function say(t, text, tone = 'out') {
-    for (const line of String(text).split('\n')) t.lines.push({ text: line, tone });
+function say(t, text, tone = 'out', meta = null) {
+    for (const line of String(text).split('\n')) t.lines.push(meta ? { text: line, tone, ...meta } : { text: line, tone });
     while (t.lines.length > BUFFER) t.lines.shift();
     return t;
 }
@@ -46,7 +46,8 @@ function showQuestion(t) {
     say(t, '');
     say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty}`, 'note');
     say(t, plain(q.prompt), 'ask');
-    for (const o of q.options) say(t, `  ${o.id}) ${plain(o.text)}`, 'opt');
+    // Each alternative carries its letter and its question, so the page can turn the line into a button (2.1.0).
+    for (const o of q.options) say(t, `  ${o.id}) ${plain(o.text)}`, 'opt', { answer: o.id, question: q.id });
     const given = t.run.answers[q.id];
     if (given) say(t, `Risposta registrata: ${given}. Scrivi un’altra lettera per cambiarla.`, 'note');
 }
@@ -76,7 +77,7 @@ function finish(t, now, reason = 'consegna') {
     const g = score(run.questions, run.answers);
     const wrong = mistakes(run.questions, run.answers);
     t.report = {
-        ...g, scope: run.scope, seed: run.seed, impiegato: Math.round((Math.min(now, run.deadline) - run.startedAt) / 1000),
+        ...g, scope: run.scope, seed: run.seed, avanzati: !!run.avanzati, impiegato: Math.round((Math.min(now, run.deadline) - run.startedAt) / 1000),
         sbagliati: wrong.length, elenco: wrong.map(q => q.id)
     };
     t.review = null;
@@ -90,26 +91,29 @@ function finish(t, now, reason = 'consegna') {
 export function snapshot(t) {
     if (!t.run || t.run.ended) return null;
     const r = t.run;
-    return { scope: r.scope, seed: r.seed, length: r.questions.length, index: r.index, answers: r.answers, startedAt: r.startedAt, deadline: r.deadline };
+    return { scope: r.scope, seed: r.seed, avanzati: !!r.avanzati, length: r.questions.length, index: r.index, answers: r.answers, startedAt: r.startedAt, deadline: r.deadline };
 }
 
 /** A run rebuilt from a snapshot: the seed gives back the same questions. */
 export function resume(t, saved, banks, now) {
     if (!saved || !banks?.length) return false;
     try {
-        const sim = compose(banks, { scope: saved.scope, length: saved.length, seed: saved.seed });
-        t.run = { scope: saved.scope, seed: saved.seed, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, deadline: saved.deadline, ended: false };
+        const avanzati = !!saved.avanzati;
+        const sim = compose(banks, { scope: saved.scope, length: saved.length, seed: saved.seed, avanzati });
+        t.avanzati = avanzati || t.avanzati;
+        t.run = { scope: saved.scope, seed: saved.seed, avanzati, questions: sim.questions, index: Math.min(saved.index || 0, sim.questions.length - 1), answers: { ...(saved.answers || {}) }, startedAt: saved.startedAt, deadline: saved.deadline, ended: false };
         say(t, `Ripresa della prova su ${saved.scope}, seme ${saved.seed}: restano ${clock(remaining(t, now))}.`, 'note');
         showQuestion(t);
         return true;
     } catch { return false; }
 }
 
-function start(t, banks, scope, length, seed, now) {
-    const sim = compose(banks, { scope, length, seed });
-    t.run = { scope, seed, questions: sim.questions, index: 0, answers: {}, startedAt: now, deadline: now + sim.secondi * 1000, ended: false };
+function start(t, banks, scope, length, seed, now, avanzati = false) {
+    const sim = compose(banks, { scope, length, seed, avanzati });
+    t.run = { scope, seed, avanzati, questions: sim.questions, index: 0, answers: {}, startedAt: now, deadline: now + sim.secondi * 1000, ended: false };
     t.report = null; t.review = null;
     say(t, `Simulazione su ${scope}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, ${clock(sim.secondi)} di tempo, seme ${seed}.`, 'title');
+    say(t, avanzati ? 'Argomenti avanzati inclusi.' : 'Soltanto gli argomenti di base; AVANZATI include anche gli altri.', 'note');
     say(t, 'Rispondi con una lettera. SKIP passa oltre, BACK torna indietro, STOP consegna.', 'note');
     showQuestion(t);
 }
@@ -126,6 +130,7 @@ export function help(t) {
         ['REVIEW', 'ripercorre i quesiti sbagliati con la spiegazione'],
         ['SEED <n> [ambito]', 'ripete la prova di quel seme; un terzo numero fissa quanti quesiti'],
         ['LAST', 'ristampa l’ultima valutazione'],
+        ['AVANZATI [SI|NO]', 'include o esclude gli argomenti avanzati, esclusi all’inizio'],
         ['SCOPES', 'elenca gli ambiti disponibili'],
         ['CLEAR', 'pulisce lo schermo']
     ]) say(t, `  ${c.padEnd(18)} ${d}`);
@@ -141,6 +146,7 @@ function scopes(t, banks, catalogo) {
     say(t, `  tutto             ${s.tutto.unita} unità · ${s.tutto.templates} modelli`);
     for (const d of s.discipline) say(t, `  ${d.key.padEnd(18)}${d.unita} unità · ${d.templates} modelli`);
     say(t, '  unità: ' + s.units.map(u => u.key).join(' '), 'note');
+    say(t, t.avanzati ? '  Gli argomenti avanzati sono inclusi: AVANZATI NO li lascia fuori.' : '  Elenco senza gli argomenti avanzati; AVANZATI li aggiunge.', 'note');
     return t;
 }
 
@@ -185,23 +191,31 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
         case 'HELP': case 'AIUTO': return help(t);
         case 'SCOPES': case 'AMBITI': return scopes(t, banks, catalogo);
         case 'CLEAR': t.lines = []; return t;
+        case 'AVANZATI': case 'ADVANCED': {
+            // Gli argomenti avanzati restano fuori finché lo studente non li chiede; la scelta vale dalla prova seguente.
+            const parola = (rest[0] || '').toUpperCase();
+            t.avanzati = parola === 'NO' ? false : parola === 'SI' || parola === 'SÌ' ? true : !t.avanzati;
+            say(t, t.avanzati ? 'Argomenti avanzati inclusi nelle prove seguenti.' : 'Argomenti avanzati esclusi: restano le unità di base.', 'note');
+            if (t.run && !t.run.ended) say(t, 'La prova in corso resta com’è; la scelta vale dalla prossima.', 'note');
+            return t;
+        }
         case 'SIM': {
             if (!banks.length) { say(t, 'Nessuna banca di modelli caricata.', 'bad'); return t; }
             const scope = rest[0] || 'tutto';
             const n = Number(rest[1]);
-            if (!banksOf(banks, scope).length) { say(t, `Ambito sconosciuto: ${scope}. SCOPES elenca quelli disponibili.`, 'bad'); return t; }
+            if (!banksOf(banks, scope, t.avanzati).length) { say(t, `Ambito sconosciuto: ${scope}. SCOPES elenca quelli disponibili.`, 'bad'); return t; }
             const seed = Math.floor(now / 1000) % 100000;
-            start(t, banks, scope, Number.isFinite(n) && n > 0 ? Math.floor(n) : defaultLength(banks, scope), seed, now);
+            start(t, banks, scope, Number.isFinite(n) && n > 0 ? Math.floor(n) : defaultLength(banks, scope, t.avanzati), seed, now, t.avanzati);
             return t;
         }
         case 'SEED': {
             const seed = Number(rest[0]);
             if (!Number.isFinite(seed)) { say(t, 'Indica il seme: SEED 12345.', 'bad'); return t; }
             const scope = rest[1] || t.report?.scope || t.run?.scope || 'tutto';
-            if (!banksOf(banks, scope).length) { say(t, `Ambito sconosciuto: ${scope}.`, 'bad'); return t; }
+            if (!banksOf(banks, scope, t.avanzati).length) { say(t, `Ambito sconosciuto: ${scope}.`, 'bad'); return t; }
             // A third number repeats a prova of a given length, which is how a shared address reopens it (2.1.0).
             const quanti = Number(rest[2]);
-            start(t, banks, scope, Number.isFinite(quanti) && quanti > 0 ? Math.floor(quanti) : defaultLength(banks, scope), Math.floor(seed), now);
+            start(t, banks, scope, Number.isFinite(quanti) && quanti > 0 ? Math.floor(quanti) : defaultLength(banks, scope, t.avanzati), Math.floor(seed), now, t.avanzati);
             return t;
         }
         case 'SKIP': case 'SALTA':

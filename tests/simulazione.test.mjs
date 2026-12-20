@@ -14,8 +14,11 @@ test('simulazione: gli ambiti coprono unità, discipline e intero programma', ()
     assert.equal(s.tutto.templates, banks.reduce((n, b) => n + b.templates.length, 0));
     for (const d of s.discipline) assert.equal(d.templates, banks.filter(b => b.discipline === d.key).reduce((n, b) => n + b.templates.length, 0));
     assert.equal(banksOf(banks, banks[0].unit).length, 1);
-    assert.equal(banksOf(banks, 'tutto').length, banks.length);
-    assert.equal(banksOf(banks, banks[0].discipline).length, banks.filter(b => b.discipline === banks[0].discipline).length);
+    assert.equal(banksOf(banks, 'tutto', true).length, banks.length);
+    assert.equal(banksOf(banks, banks[0].discipline, true).length, banks.filter(b => b.discipline === banks[0].discipline).length);
+    // Senza includerli, la parte avanzata della dispensa resta fuori da disciplina e «tutto».
+    assert.equal(banksOf(banks, 'tutto').length, banks.filter(b => b.livello !== 'avanzato').length);
+    assert.ok(banksOf(banks, 'tutto').every(b => b.livello !== 'avanzato'));
 });
 
 test('simulazione: la lunghezza segue l’ambito come nei test reali', () => {

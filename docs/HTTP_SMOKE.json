@@ -1649,25 +1649,25 @@
     {
       "path": "content/quiz-modelli/index.json",
       "status": 200,
-      "bytes": 6452,
+      "bytes": 7050,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/quiz-modelli/math-a.json",
       "status": 200,
-      "bytes": 25989,
+      "bytes": 26009,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/quiz-modelli/math-c04.json",
       "status": 200,
-      "bytes": 37111,
+      "bytes": 37131,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "content/quiz-modelli/math-p12.json",
       "status": 200,
-      "bytes": 24297,
+      "bytes": 24321,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1679,13 +1679,13 @@
     {
       "path": "src/quiz/simulazione.js",
       "status": 200,
-      "bytes": 7086,
+      "bytes": 7824,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 12341,
+      "bytes": 13865,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1697,13 +1697,13 @@
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 4206,
+      "bytes": 4676,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/banche.js",
       "status": 200,
-      "bytes": 3149,
+      "bytes": 3548,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1973,7 +1973,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 461967,
+      "bytes": 463183,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2087,13 +2087,13 @@
     {
       "path": "assets/reader/index.json",
       "status": 200,
-      "bytes": 333832,
+      "bytes": 333840,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "assets/pdf/index.json",
       "status": 200,
-      "bytes": 1397792,
+      "bytes": 1422992,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -2105,7 +2105,7 @@
     {
       "path": "materials/matematica-di-base.pdf",
       "status": 200,
-      "bytes": 5084020,
+      "bytes": 8108421,
       "type": "application/pdf"
     },
     {

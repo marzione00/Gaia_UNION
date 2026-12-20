@@ -10,21 +10,36 @@ function reader(log = []) {
     return path => { log.push(path); return Promise.resolve(JSON.parse(fs.readFileSync(path, 'utf8'))); };
 }
 
+const base = register.banche.filter(b => b.livello !== 'avanzato');
+
 test('banche: il registro dice gli ambiti senza aprire una banca', () => {
     const s = scopesFromRegister(register);
-    assert.equal(s.units.length, register.banche.length);
+    assert.equal(s.units.length, base.length, 'di norma gli ambiti sono quelli di base');
     assert.ok(s.discipline.some(d => d.key === 'Matematica'));
-    assert.equal(s.tutto.unita, register.banche.length);
-    assert.equal(s.tutto.templates, register.banche.reduce((n, b) => n + b.modelli, 0));
+    assert.equal(s.tutto.unita, base.length);
+    assert.equal(s.tutto.templates, base.reduce((n, b) => n + b.modelli, 0));
+    const tutti = scopesFromRegister(register, true);
+    assert.equal(tutti.units.length, register.banche.length, 'con gli avanzati ci sono tutte');
+    assert.ok(tutti.units.length > base.length, 'la dispensa ha una parte avanzata');
     assert.equal(scopesFromRegister(null).units.length, 0);
+});
+
+test('banche: la parte avanzata della dispensa resta fuori finché non la si chiede', () => {
+    const avanzate = register.banche.filter(b => b.livello === 'avanzato').map(b => b.unit);
+    assert.deepEqual(avanzate, Array.from({ length: 12 }, (_, i) => `math-p${String(i + 1).padStart(2, '0')}`));
+    assert.equal(entriesFor(register, 'Matematica').length, base.length);
+    assert.equal(entriesFor(register, 'Matematica', true).length, register.banche.length);
+    // Chiedere un'unità avanzata per nome vale come includerla.
+    assert.equal(entriesFor(register, 'math-p04').length, 1);
+    assert.ok(knownScope(register, 'math-p04'));
 });
 
 test('banche: un ambito sceglie un’unità, una disciplina o tutto', () => {
     const unit = register.banche[0].unit;
     assert.deepEqual(entriesFor(register, unit).map(b => b.unit), [unit]);
-    assert.equal(entriesFor(register, 'Matematica').length, register.banche.filter(b => b.discipline === 'Matematica').length);
+    assert.equal(entriesFor(register, 'Matematica', true).length, register.banche.filter(b => b.discipline === 'Matematica').length);
     assert.equal(entriesFor(register, 'MATEMATICA').length, entriesFor(register, 'matematica').length, 'la disciplina si riconosce comunque sia scritta');
-    assert.equal(entriesFor(register, 'tutto').length, register.banche.length);
+    assert.equal(entriesFor(register, 'tutto', true).length, register.banche.length);
     assert.equal(entriesFor(register, 'astronomia').length, 0);
     assert.ok(knownScope(register, unit) && knownScope(register, 'tutto'));
     assert.equal(knownScope(register, 'astronomia'), false);
@@ -42,7 +57,9 @@ test('banche: si scaricano solo i file dell’ambito, una volta sola', async () 
     await s.need(unit);
     assert.equal(log.length, 2, 'una banca già in memoria non si riscarica');
     await s.need('matematica');
-    assert.equal(s.loaded().length, register.banche.filter(b => b.discipline === 'Matematica').length);
+    assert.equal(s.loaded().length, base.length, 'si scaricano le sole unità di base');
+    await s.need('matematica', true);
+    assert.equal(s.loaded().length, register.banche.length, 'gli avanzati arrivano quando li si include');
 });
 
 test('banche: la console lavora sulle banche caricate', async () => {
@@ -57,7 +74,7 @@ test('banche: la console lavora sulle banche caricate', async () => {
 
 test('banche: AMBITI elenca tutto il registro anche senza banche in memoria', () => {
     const t = newTerminal();
-    execute(t, 'AMBITI', { banks: [], catalogo: scopesFromRegister(register), now: 0 });
+    execute(t, 'AMBITI', { banks: [], catalogo: scopesFromRegister(register, true), now: 0 });
     const testo = t.lines.map(l => l.text).join('\n');
     for (const b of register.banche) assert.ok(testo.includes(b.unit), `manca l’unità ${b.unit}`);
     assert.match(testo, /Matematica\s+\d+ unità/);

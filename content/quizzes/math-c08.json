@@ -62,10 +62,10 @@
         "D": "Non basta avere coppie ordinate per definire una funzione."
       },
       "source": {
-        "printedPage": 248,
-        "pdfPage": 260,
-        "solutionPrintedPage": 257,
-        "solutionPdfPage": 269
+        "printedPage": 260,
+        "pdfPage": 272,
+        "solutionPrintedPage": 269,
+        "solutionPdfPage": 281
       },
       "tags": [
         "definizione"
@@ -100,10 +100,10 @@
         "C": "È il dominio."
       },
       "source": {
-        "printedPage": 248,
-        "pdfPage": 260,
-        "solutionPrintedPage": 257,
-        "solutionPdfPage": 269
+        "printedPage": 260,
+        "pdfPage": 272,
+        "solutionPrintedPage": 269,
+        "solutionPdfPage": 281
       },
       "tags": [
         "immagine",
@@ -139,10 +139,10 @@
         "D": "Il denominatore può essere negativo: non occorre restringere il dominio ai soli intervalli esterni."
       },
       "source": {
-        "printedPage": 248,
-        "pdfPage": 260,
-        "solutionPrintedPage": 257,
-        "solutionPdfPage": 269
+        "printedPage": 260,
+        "pdfPage": 272,
+        "solutionPrintedPage": 269,
+        "solutionPdfPage": 281
       },
       "tags": [
         "dominio",
@@ -178,10 +178,10 @@
         "D": "Dominio e immagine sono stati scambiati."
       },
       "source": {
-        "printedPage": 248,
-        "pdfPage": 260,
-        "solutionPrintedPage": 257,
-        "solutionPdfPage": 269
+        "printedPage": 260,
+        "pdfPage": 272,
+        "solutionPrintedPage": 269,
+        "solutionPdfPage": 281
       },
       "tags": [
         "dominio",
@@ -218,10 +218,10 @@
         "C": "Il radicando nullo è ammesso: −1 deve essere incluso."
       },
       "source": {
-        "printedPage": 248,
-        "pdfPage": 260,
-        "solutionPrintedPage": 258,
-        "solutionPdfPage": 270
+        "printedPage": 260,
+        "pdfPage": 272,
+        "solutionPrintedPage": 270,
+        "solutionPdfPage": 282
       },
       "tags": [
         "dominio",
@@ -257,10 +257,10 @@
         "D": "Fra gli zeri il grafico è sotto l’asse."
       },
       "source": {
-        "printedPage": 249,
-        "pdfPage": 261,
-        "solutionPrintedPage": 258,
-        "solutionPdfPage": 270
+        "printedPage": 261,
+        "pdfPage": 273,
+        "solutionPrintedPage": 270,
+        "solutionPdfPage": 282
       },
       "tags": [
         "grafici",
@@ -302,10 +302,10 @@
         "D": "L’identità \\(f(-x)=f(x)\\) vale su tutto il dominio."
       },
       "source": {
-        "printedPage": 249,
-        "pdfPage": 261,
-        "solutionPrintedPage": 258,
-        "solutionPdfPage": 270
+        "printedPage": 261,
+        "pdfPage": 273,
+        "solutionPrintedPage": 270,
+        "solutionPdfPage": 282
       },
       "tags": [
         "simmetria",
@@ -341,10 +341,10 @@
         "D": "Entrambi i termini cambiano segno."
       },
       "source": {
-        "printedPage": 249,
-        "pdfPage": 261,
-        "solutionPrintedPage": 258,
-        "solutionPdfPage": 270
+        "printedPage": 261,
+        "pdfPage": 273,
+        "solutionPrintedPage": 271,
+        "solutionPdfPage": 283
       },
       "tags": [
         "simmetria",
@@ -380,10 +380,10 @@
         "D": "Il valore in zero non determina la monotonia."
       },
       "source": {
-        "printedPage": 249,
-        "pdfPage": 261,
-        "solutionPrintedPage": 259,
-        "solutionPdfPage": 271
+        "printedPage": 261,
+        "pdfPage": 273,
+        "solutionPrintedPage": 271,
+        "solutionPdfPage": 283
       },
       "tags": [
         "monotonia",
@@ -419,10 +419,10 @@
         "D": "Per 1 < 2 le uscite sono 1 < 4."
       },
       "source": {
-        "printedPage": 250,
-        "pdfPage": 262,
-        "solutionPrintedPage": 259,
-        "solutionPdfPage": 271
+        "printedPage": 262,
+        "pdfPage": 274,
+        "solutionPrintedPage": 271,
+        "solutionPdfPage": 283
       },
       "tags": [
         "monotonia",
@@ -458,10 +458,10 @@
         "D": "Gli spostamenti orizzontale e verticale sono scambiati."
       },
       "source": {
-        "printedPage": 250,
-        "pdfPage": 262,
-        "solutionPrintedPage": 259,
-        "solutionPdfPage": 271
+        "printedPage": 262,
+        "pdfPage": 274,
+        "solutionPrintedPage": 271,
+        "solutionPdfPage": 283
       },
       "tags": [
         "trasformazioni",
@@ -497,10 +497,10 @@
         "D": "Il valore 1 è raggiunto ed è un limite superiore."
       },
       "source": {
-        "printedPage": 250,
-        "pdfPage": 262,
-        "solutionPrintedPage": 260,
-        "solutionPdfPage": 272
+        "printedPage": 262,
+        "pdfPage": 274,
+        "solutionPrintedPage": 272,
+        "solutionPdfPage": 284
       },
       "tags": [
         "trasformazioni",
@@ -537,10 +537,10 @@
         "C": "Il coefficiente del quadrato è negativo: il vertice dà un massimo."
       },
       "source": {
-        "printedPage": 250,
-        "pdfPage": 262,
-        "solutionPrintedPage": 260,
-        "solutionPdfPage": 272
+        "printedPage": 262,
+        "pdfPage": 274,
+        "solutionPrintedPage": 272,
+        "solutionPdfPage": 284
       },
       "tags": [
         "estremi",
@@ -576,10 +576,10 @@
         "D": "Il dominio assegnato è l’intervallo chiuso [−1, 3]."
       },
       "source": {
-        "printedPage": 250,
-        "pdfPage": 262,
-        "solutionPrintedPage": 260,
-        "solutionPdfPage": 272
+        "printedPage": 262,
+        "pdfPage": 274,
+        "solutionPrintedPage": 272,
+        "solutionPdfPage": 284
       },
       "tags": [
         "estremi",
@@ -615,10 +615,10 @@
         "C": "Uno non appartiene al dominio."
       },
       "source": {
-        "printedPage": 250,
-        "pdfPage": 262,
-        "solutionPrintedPage": 260,
-        "solutionPdfPage": 272
+        "printedPage": 262,
+        "pdfPage": 274,
+        "solutionPrintedPage": 273,
+        "solutionPdfPage": 285
       },
       "tags": [
         "estremi",
@@ -654,10 +654,10 @@
         "D": "Per esempio 1 e −1 hanno la stessa immagine."
       },
       "source": {
-        "printedPage": 251,
-        "pdfPage": 263,
-        "solutionPrintedPage": 261,
-        "solutionPdfPage": 273
+        "printedPage": 263,
+        "pdfPage": 275,
+        "solutionPrintedPage": 273,
+        "solutionPdfPage": 285
       },
       "tags": [
         "iniettivita",
@@ -694,10 +694,10 @@
         "C": "La moltiplicazione per 3 va invertita con una divisione."
       },
       "source": {
-        "printedPage": 251,
-        "pdfPage": 263,
-        "solutionPrintedPage": 261,
-        "solutionPdfPage": 273
+        "printedPage": 263,
+        "pdfPage": 275,
+        "solutionPrintedPage": 273,
+        "solutionPdfPage": 285
       },
       "tags": [
         "inversa",
@@ -733,10 +733,10 @@
         "C": "Su tutti i reali la funzione non è iniettiva."
       },
       "source": {
-        "printedPage": 251,
-        "pdfPage": 263,
-        "solutionPrintedPage": 261,
-        "solutionPdfPage": 273
+        "printedPage": 263,
+        "pdfPage": 275,
+        "solutionPrintedPage": 274,
+        "solutionPdfPage": 286
       },
       "tags": [
         "inversa",
@@ -772,10 +772,10 @@
         "D": "Nel primo ordine si aggiunge 2 dopo il quadrato."
       },
       "source": {
-        "printedPage": 251,
-        "pdfPage": 263,
-        "solutionPrintedPage": 262,
-        "solutionPdfPage": 274
+        "printedPage": 263,
+        "pdfPage": 275,
+        "solutionPrintedPage": 274,
+        "solutionPdfPage": 286
       },
       "tags": [
         "composizione"
@@ -810,10 +810,10 @@
         "D": "La seconda composizione richiede che x sia non nullo."
       },
       "source": {
-        "printedPage": 251,
-        "pdfPage": 263,
-        "solutionPrintedPage": 262,
-        "solutionPdfPage": 274
+        "printedPage": 263,
+        "pdfPage": 275,
+        "solutionPrintedPage": 274,
+        "solutionPdfPage": 286
       },
       "tags": [
         "composizione",
@@ -849,10 +849,10 @@
         "D": "Anche i valori minori o uguali a −2 danno radicando non negativo."
       },
       "source": {
-        "printedPage": 252,
-        "pdfPage": 264,
-        "solutionPrintedPage": 262,
-        "solutionPdfPage": 274
+        "printedPage": 264,
+        "pdfPage": 276,
+        "solutionPrintedPage": 275,
+        "solutionPdfPage": 287
       },
       "tags": [
         "composizione",
@@ -889,10 +889,10 @@
         "D": "Per −2 si usa il primo ramo."
       },
       "source": {
-        "printedPage": 252,
-        "pdfPage": 264,
-        "solutionPrintedPage": 262,
-        "solutionPdfPage": 274
+        "printedPage": 264,
+        "pdfPage": 276,
+        "solutionPrintedPage": 275,
+        "solutionPdfPage": 287
       },
       "tags": [
         "funzioni-a-tratti",
@@ -928,10 +928,10 @@
         "C": "Il prodotto dei quadrati non diventa negativo fra gli zeri."
       },
       "source": {
-        "printedPage": 252,
-        "pdfPage": 264,
-        "solutionPrintedPage": 263,
-        "solutionPdfPage": 275
+        "printedPage": 264,
+        "pdfPage": 276,
+        "solutionPrintedPage": 275,
+        "solutionPdfPage": 287
       },
       "tags": [
         "zeri",
@@ -968,10 +968,10 @@
         "D": "Prendere il reciproco inverte il confronto con il denominatore."
       },
       "source": {
-        "printedPage": 252,
-        "pdfPage": 264,
-        "solutionPrintedPage": 263,
-        "solutionPdfPage": 275
+        "printedPage": 264,
+        "pdfPage": 276,
+        "solutionPrintedPage": 275,
+        "solutionPdfPage": 287
       },
       "tags": [
         "immagine",
@@ -1007,10 +1007,10 @@
         "C": "Il dominio fa parte della definizione di funzione."
       },
       "source": {
-        "printedPage": 252,
-        "pdfPage": 264,
-        "solutionPrintedPage": 263,
-        "solutionPdfPage": 275
+        "printedPage": 264,
+        "pdfPage": 276,
+        "solutionPrintedPage": 276,
+        "solutionPdfPage": 288
       },
       "tags": [
         "dominio",
@@ -1047,10 +1047,10 @@
         "D": "Nel quadrato di lato 5 l’area vale 25."
       },
       "source": {
-        "printedPage": 253,
-        "pdfPage": 265,
-        "solutionPrintedPage": 264,
-        "solutionPdfPage": 276
+        "printedPage": 265,
+        "pdfPage": 277,
+        "solutionPrintedPage": 276,
+        "solutionPdfPage": 288
       },
       "tags": [
         "estremi",
@@ -1087,10 +1087,10 @@
         "C": "Pendenza e intercetta non si scambiano."
       },
       "source": {
-        "printedPage": 253,
-        "pdfPage": 265,
-        "solutionPrintedPage": 264,
-        "solutionPdfPage": 276
+        "printedPage": 265,
+        "pdfPage": 277,
+        "solutionPrintedPage": 276,
+        "solutionPdfPage": 288
       },
       "tags": [
         "modelli",
@@ -1126,10 +1126,10 @@
         "D": "Tre dati con ascisse distinte possono determinare un polinomio di grado al più 2, non una funzione arbitraria."
       },
       "source": {
-        "printedPage": 253,
-        "pdfPage": 265,
-        "solutionPrintedPage": 264,
-        "solutionPdfPage": 276
+        "printedPage": 265,
+        "pdfPage": 277,
+        "solutionPrintedPage": 277,
+        "solutionPdfPage": 289
       },
       "tags": [
         "modelli",
@@ -1166,10 +1166,10 @@
         "C": "Il primo ramo produce anche tutte le uscite negative."
       },
       "source": {
-        "printedPage": 253,
-        "pdfPage": 265,
-        "solutionPrintedPage": 264,
-        "solutionPdfPage": 276
+        "printedPage": 265,
+        "pdfPage": 277,
+        "solutionPrintedPage": 277,
+        "solutionPdfPage": 289
       },
       "tags": [
         "immagine",
@@ -1205,10 +1205,10 @@
         "D": "Le due uscite valgono entrambe 4."
       },
       "source": {
-        "printedPage": 253,
-        "pdfPage": 265,
-        "solutionPrintedPage": 265,
-        "solutionPdfPage": 277
+        "printedPage": 265,
+        "pdfPage": 277,
+        "solutionPrintedPage": 277,
+        "solutionPdfPage": 289
       },
       "tags": [
         "iniettivita",
@@ -1244,10 +1244,10 @@
         "D": "Entrambe le funzioni introducono vincoli."
       },
       "source": {
-        "printedPage": 254,
-        "pdfPage": 266,
-        "solutionPrintedPage": 265,
-        "solutionPdfPage": 277
+        "printedPage": 266,
+        "pdfPage": 278,
+        "solutionPrintedPage": 278,
+        "solutionPdfPage": 290
       },
       "tags": [
         "dominio",
@@ -1284,10 +1284,10 @@
         "D": "Il dominio assegnato limita i valori raggiunti."
       },
       "source": {
-        "printedPage": 254,
-        "pdfPage": 266,
-        "solutionPrintedPage": 265,
-        "solutionPdfPage": 277
+        "printedPage": 266,
+        "pdfPage": 278,
+        "solutionPrintedPage": 278,
+        "solutionPdfPage": 290
       },
       "tags": [
         "inversa",
@@ -1324,10 +1324,10 @@
         "D": "Il segno interno +1 sposta a sinistra."
       },
       "source": {
-        "printedPage": 254,
-        "pdfPage": 266,
-        "solutionPrintedPage": 266,
-        "solutionPdfPage": 278
+        "printedPage": 266,
+        "pdfPage": 278,
+        "solutionPrintedPage": 278,
+        "solutionPdfPage": 290
       },
       "tags": [
         "trasformazioni",
@@ -1363,10 +1363,10 @@
         "D": "Il minimo sarebbe zero."
       },
       "source": {
-        "printedPage": 254,
-        "pdfPage": 266,
-        "solutionPrintedPage": 266,
-        "solutionPdfPage": 278
+        "printedPage": 266,
+        "pdfPage": 278,
+        "solutionPrintedPage": 279,
+        "solutionPdfPage": 291
       },
       "tags": [
         "estremi",
@@ -1402,10 +1402,10 @@
         "D": "La definizione confronta \\(f(-x)\\) e \\(-f(x)\\) per ogni ingresso."
       },
       "source": {
-        "printedPage": 254,
-        "pdfPage": 266,
-        "solutionPrintedPage": 266,
-        "solutionPdfPage": 278
+        "printedPage": 266,
+        "pdfPage": 278,
+        "solutionPrintedPage": 279,
+        "solutionPdfPage": 291
       },
       "tags": [
         "disparita",
@@ -1441,10 +1441,10 @@
         "D": "La crescita porta da 1 fino a 4."
       },
       "source": {
-        "printedPage": 255,
-        "pdfPage": 267,
-        "solutionPrintedPage": 267,
-        "solutionPdfPage": 279
+        "printedPage": 267,
+        "pdfPage": 279,
+        "solutionPrintedPage": 279,
+        "solutionPdfPage": 291
       },
       "tags": [
         "grafici",
@@ -1486,10 +1486,10 @@
         "D": "I due giudizi sono invertiti."
       },
       "source": {
-        "printedPage": 255,
-        "pdfPage": 267,
-        "solutionPrintedPage": 267,
-        "solutionPdfPage": 279
+        "printedPage": 267,
+        "pdfPage": 279,
+        "solutionPrintedPage": 279,
+        "solutionPdfPage": 291
       },
       "tags": [
         "suriettivita",
@@ -1526,10 +1526,10 @@
         "D": "Il secondo tratto si troverebbe tre unità più in basso."
       },
       "source": {
-        "printedPage": 255,
-        "pdfPage": 267,
-        "solutionPrintedPage": 267,
-        "solutionPdfPage": 279
+        "printedPage": 267,
+        "pdfPage": 279,
+        "solutionPrintedPage": 280,
+        "solutionPdfPage": 292
       },
       "tags": [
         "funzioni-a-tratti",
@@ -1565,10 +1565,10 @@
         "D": "Questi sono solo i punti di intersezione, non tutto il tratto richiesto."
       },
       "source": {
-        "printedPage": 256,
-        "pdfPage": 268,
-        "solutionPrintedPage": 268,
-        "solutionPdfPage": 280
+        "printedPage": 268,
+        "pdfPage": 280,
+        "solutionPrintedPage": 280,
+        "solutionPdfPage": 292
       },
       "tags": [
         "confronto-di-grafici",
@@ -1604,10 +1604,10 @@
         "D": "Il minimo sarebbe in x = 2."
       },
       "source": {
-        "printedPage": 256,
-        "pdfPage": 268,
-        "solutionPrintedPage": 268,
-        "solutionPdfPage": 280
+        "printedPage": 268,
+        "pdfPage": 280,
+        "solutionPrintedPage": 280,
+        "solutionPdfPage": 292
       },
       "tags": [
         "costruzione",

@@ -14,7 +14,7 @@ export const LINE = 20;
 /** The buffer broken into rows of at most `cols` characters, oldest first, each keeping the tone of its line. */
 export function layout(lines, cols) {
     const rows = [];
-    for (const l of lines) for (const t of wrapLines(l.text, Math.max(8, cols))) rows.push({ text: t, tone: l.tone });
+    for (const l of lines) for (const t of wrapLines(l.text, Math.max(8, cols))) rows.push({ text: t, tone: l.tone, answer: l.answer, question: l.question });
     return rows;
 }
 
@@ -33,7 +33,7 @@ export function status(t, now = Date.now(), cols = 80) {
     const stretta = cols < 52;
     if (!t.run || t.run.ended) return t.report
         ? (stretta ? `esito ${t.report.centesimi}/100 · SIM o RIPASSA` : `esito ${t.report.centesimi}/100 · ${t.report.scope} · SIM per una nuova prova · REVIEW per gli errori`)
-        : (stretta ? 'SIM comincia · AIUTO elenca i comandi' : 'nessuna simulazione in corso · SIM per cominciare · HELP per i comandi');
+        : (stretta ? `SIM comincia · ${t.avanzati ? 'avanzati inclusi' : 'solo base'}` : `nessuna simulazione in corso · SIM per cominciare · ${t.avanzati ? 'argomenti avanzati inclusi' : 'soltanto argomenti di base'}`);
     const s = remaining(t, now), mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
     const q = current(t), date = Object.keys(t.run.answers).length, n = Math.min(t.run.index + 1, t.run.questions.length);
     if (stretta) return `${n}/${t.run.questions.length} · date ${date} · ${mm}:${ss}`;
@@ -42,7 +42,7 @@ export function status(t, now = Date.now(), cols = 80) {
 
 /** The commands of the keyboard offered as buttons, so a telephone needs no keyboard (2.1.0). */
 export function keys(t) {
-    if (!t.run || t.run.ended) return [['SIM', 'SIM matematica'], ['AMBITI', 'SCOPES'], ['AIUTO', 'HELP'], ...(t.report ? [['RIPASSA', 'REVIEW'], ['ESITO', 'LAST']] : [])];
+    if (!t.run || t.run.ended) return [['SIM', 'SIM matematica'], ['AMBITI', 'SCOPES'], [t.avanzati ? 'SOLO BASE' : 'AVANZATI', 'AVANZATI'], ['AIUTO', 'HELP'], ...(t.report ? [['RIPASSA', 'REVIEW'], ['ESITO', 'LAST']] : [])];
     return [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E'], ['SALTA', 'SKIP'], ['INDIETRO', 'BACK'], ['CONSEGNA', 'STOP']];
 }
 
@@ -55,10 +55,20 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     const rows = layout(t.lines, cols);
     R.roundRect(rect.x, rect.y, rect.w, rect.h, 10, color('#050f1c', .92), color('#8ab8ff', .32), 1);
     const shown = visible(rows, height, scroll);
-    shown.forEach((r, i) => R.text(r.text, rect.x + pad, rect.y + pad + i * LINE, MONO, C[TONE[r.tone]] || C.pale));
+    // The rectangles of the alternatives on screen, which the page turns into buttons (2.1.0).
+    const scelte = [];
+    shown.forEach((r, i) => {
+        const y = rect.y + pad + i * LINE;
+        R.text(r.text, rect.x + pad, y, MONO, C[TONE[r.tone]] || C.pale);
+        if (!r.answer) return;
+        // Un'alternativa lunga occupa più righe: resta un solo rettangolo, così è un solo pulsante.
+        const ultima = scelte.at(-1);
+        if (ultima && ultima.answer === r.answer && ultima.question === r.question && Math.abs(ultima.y + ultima.h - (y - 3)) < 2) ultima.h += LINE;
+        else scelte.push({ answer: r.answer, question: r.question, x: rect.x + 6, y: y - 3, w: rect.w - 12, h: LINE });
+    });
     const sy = rect.y + pad + height * LINE;
     R.text(status(t, now, cols).slice(0, cols), rect.x + pad, sy, MONO, C.muted);
     const line = `${PROMPT} ${input}${caret ? '_' : ' '}`;
     R.text(line.slice(-cols), rect.x + pad, sy + LINE, MONO, C.lime);
-    return { cols, height, rows: rows.length, maxScroll: maxScroll(rows, height) };
+    return { cols, height, rows: rows.length, maxScroll: maxScroll(rows, height), scelte };
 }

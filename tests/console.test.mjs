@@ -68,3 +68,45 @@ test('console: la cronologia degli esiti resta corta e pulita', () => {
     assert.equal(cleanState({ schema: 1, simulazioni: molte }).simulazioni.at(-1).seed, 29);
     assert.deepEqual(cleanState({ schema: 1, simulazioni: 'no' }).simulazioni, []);
 });
+
+test('console: gli argomenti avanzati restano fuori finché non li si include', () => {
+    const t = newTerminal();
+    assert.equal(t.avanzati, false, 'di norma la parte avanzata della dispensa resta fuori');
+    execute(t, 'SIM Matematica 12', { banks, now: 0 });
+    const base = [...new Set(t.run.questions.map(q => q.unita))];
+    assert.ok(base.every(u => !/^math-p/.test(u)), `unità avanzate in una prova di base: ${base.join(' ')}`);
+    execute(t, 'AVANZATI', { banks, now: 0 });
+    assert.equal(t.avanzati, true);
+    execute(t, 'SIM Matematica 12', { banks, now: 0 });
+    assert.ok(t.run.questions.some(q => /^math-p/.test(q.unita)), 'inclusi, gli argomenti avanzati entrano nella prova');
+    assert.equal(t.run.avanzati, true);
+    execute(t, 'AVANZATI NO', { banks, now: 0 });
+    assert.equal(t.avanzati, false);
+    // Un'unità avanzata chiesta per nome risponde comunque: chiederla vale come sceglierla.
+    execute(t, 'SIM math-p04 5', { banks, now: 0 });
+    assert.equal(t.run.questions.length, 5);
+    assert.ok(t.run.questions.every(q => q.unita === 'math-p04'));
+});
+
+test('console: la scelta sugli avanzati viaggia nell’indirizzo e nel diario', () => {
+    const r = resolveRoute('#/terminale?ambito=Matematica&seme=77&quesiti=20&avanzati=1', modules, ['math-c08']);
+    assert.equal(r.avanzati, true);
+    assert.equal(resolveRoute('#/terminale?ambito=Matematica&seme=77', modules, ['math-c08']).avanzati, false);
+    assert.match(app, /q\.set\('avanzati', '1'\)/, 'l’indirizzo non porta la scelta');
+    const t = newTerminal();
+    t.avanzati = true;
+    execute(t, 'SIM Matematica 8', { banks, now: 1000 });
+    const salvata = cleanRun(snapshot(t));
+    assert.equal(salvata.avanzati, true, 'il diario deve ricordare che la prova includeva gli avanzati');
+    assert.equal(cleanState({ schema: 1, preferences: { avanzati: true } }).preferences.avanzati, true);
+    assert.equal(cleanState({ schema: 1 }).preferences.avanzati, false);
+});
+
+test('console: ogni banca dichiara se è base o avanzata, come la dispensa', () => {
+    const register = JSON.parse(fs.readFileSync('content/quiz-modelli/index.json', 'utf8'));
+    for (const b of register.banche) assert.ok(['base', 'avanzato'].includes(b.livello), b.unit);
+    const avanzate = register.banche.filter(b => b.livello === 'avanzato').map(b => b.unit);
+    // La parte seconda della dispensa «Matematica di base» sono i dodici argomenti avanzati P01-P12.
+    assert.deepEqual(avanzate, Array.from({ length: 12 }, (_, i) => `math-p${String(i + 1).padStart(2, '0')}`));
+    for (const b of banks) assert.equal(b.livello, register.banche.find(x => x.unit === b.unit).livello, b.unit);
+});

@@ -76,7 +76,7 @@ export function cleanRun(v) {
     if (v.answers && typeof v.answers === 'object' && !Array.isArray(v.answers))
         for (const [k, a] of Object.entries(v.answers).slice(0, 400))
             if (word(k) && ['A', 'B', 'C', 'D', 'E'].includes(a) && !['__proto__', 'constructor', 'prototype'].includes(k)) answers[k] = a;
-    return { scope, seed, length, index: whole(v.index, 400) ?? 0, answers, startedAt: whole(v.startedAt, 1e15) ?? 0, deadline: whole(v.deadline, 1e15) ?? 0 };
+    return { scope, seed, avanzati: v.avanzati === true, length, index: whole(v.index, 400) ?? 0, answers, startedAt: whole(v.startedAt, 1e15) ?? 0, deadline: whole(v.deadline, 1e15) ?? 0 };
 }
 /** One result in the short history of the console (2.1.0). */
 export function cleanResult(v) {
@@ -114,6 +114,8 @@ export function cleanState(value) {
     o.preferences.graphicsSet = value.preferences?.graphicsSet === true;
     o.preferences.motion = value.preferences?.motion !== false;
     o.preferences.explorer = value.preferences?.explorer !== false;
+    // Gli argomenti avanzati nelle simulazioni (2.1.0): esclusi finché lo studente non li include.
+    o.preferences.avanzati = value.preferences?.avanzati === true;
     // The voice of the ship is on unless silenced, the sounds are off unless switched on (1.95.0).
     if (value.preferences?.voice === false) o.preferences.voice = false;
     if (value.preferences?.sound === true) o.preferences.sound = true;
