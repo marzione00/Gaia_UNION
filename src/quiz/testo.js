@@ -80,13 +80,18 @@ export function plain(tex) {
             if (['mathrm', 'mathit', 'mathbf', 'text', 'textrm', 'operatorname'].includes(name)) { const a = group(s, j); out += plain(a.body); i = a.end; continue; }
             if (name === 'bar' || name === 'overline') { const a = group(s, j); out += 'conj' + wrap(plain(a.body)); i = a.end; continue; }
             if (name === 'begin' || name === 'end') { const a = group(s, j); out += name === 'begin' ? '{ ' : ' }'; i = a.end; continue; }
+            // A command name is separated from what follows by a space, which belongs to the notation and not to the text.
+            if (m && s[j] === ' ') j++;
             if (name in WORDS) { out += WORDS[name]; i = j; continue; }
             if (!m) { out += WORDS[s[i + 1]] ?? s[i + 1] ?? ''; i += 2; continue; }
             out += name; i = j; continue;
         }
         if (c === '^' || c === '_') {
-            const a = group(s, i + 1);
-            out += script(plain(a.body), c === '^' ? SUP : SUB, c);
+            // An exponent written as a command, such as ^\circ, is read whole instead of one character at a time.
+            const cmd = s[i + 1] === '\\' ? /^\\[A-Za-z]+/.exec(s.slice(i + 1)) : null;
+            const a = cmd ? { body: cmd[0], end: i + 1 + cmd[0].length } : group(s, i + 1);
+            const body = plain(a.body);
+            out += /^[°%]$/.test(body) ? body : script(body, c === '^' ? SUP : SUB, c);
             i = a.end; continue;
         }
         if (c === '{' || c === '}') { i++; continue; }
