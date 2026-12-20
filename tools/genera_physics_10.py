@@ -209,6 +209,8 @@ m('pf10-precessione', 'giroscopi e precessione', [k('giroscopi'), k('momento ang
   [vs('mom', [10, 12, 20, 24, 30, 40, 48, 60, 80, 120]), vs('inerzia', [2, 3, 4, 5, 6, 10]), vs('w', [2, 4, 5, 10, 20])],
   ['abs(mom)', 'abs(inerzia)', 'abs(w)',
    'max(0,1-abs(mom*100-round(mom*100/(inerzia*w))*inerzia*w))',
+   'max(0,1-abs(mom*100-round(mom*100/inerzia)*inerzia))',
+   'max(0,1-abs(inerzia*w*100-round(inerzia*w*100/mom)*mom))',
    'abs(mom/(inerzia*w)-mom)', 'abs(mom/(inerzia*w)-inerzia*w)', 'abs(mom/(inerzia*w)-w)',
    'abs(mom/(inerzia*w)-mom/inerzia)'],
   'mom/(inerzia*w)', 'risposta*inerzia*w-mom',

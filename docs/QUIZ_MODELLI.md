@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 642 su 35 unità delle 125 con moduli, per una riserva di 8.979.321 quesiti concreti. I concetti coperti sono 652 dei 652 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 642 su 35 unità delle 125 con moduli, per una riserva di 8.979.224 quesiti concreti. I concetti coperti sono 652 dei 652 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -42,7 +42,7 @@ Finora i modelli sono 642 su 35 unità delle 125 con moduli, per una riserva di 
 | physics-07 | 19 | 2393 | 19 | 19 | nessuno |
 | physics-08 | 18 | 202.040 | 17 | 17 | nessuno |
 | physics-09 | 17 | 10.290 | 18 | 18 | nessuno |
-| physics-10 | 16 | 2055 | 16 | 16 | nessuno |
+| physics-10 | 16 | 1958 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -926,7 +926,7 @@ Difficoltà: 2 base, 7 media, 8 alta.
 | `pf10-rotolamento` | rotolamento senza strisciamento | media | 90 | 118 | rotolamento senza strisciamento |
 | `pf10-energia-rotolamento` | energia nel rotolamento | alta | 130 | 84 | energia nel rotolamento; energia cinetica di rotazione |
 | `pf10-volano` | volani e accumulo di energia | alta | 120 | 93 | volani e accumulo di energia; energia cinetica di rotazione |
-| `pf10-precessione` | giroscopi e precessione | alta | 140 | 154 | giroscopi e precessione; momento angolare |
+| `pf10-precessione` | giroscopi e precessione | alta | 140 | 57 | giroscopi e precessione; momento angolare |
 | `pf10-rotazione-pianeta` | rotazione del pianeta | media | 100 | 90 | rotazione del pianeta; posizione e velocità angolare |
 
 Difficoltà: 5 base, 6 media, 5 alta.
