@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1168 su 70 unità delle 125 con moduli, per una riserva di 9.227.414 quesiti concreti. I concetti coperti sono 1180 dei 1180 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1185 su 71 unità delle 125 con moduli, per una riserva di 9.257.930 quesiti concreti. I concetti coperti sono 1198 dei 1198 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -13,6 +13,7 @@ Finora i modelli sono 1168 su 70 unità delle 125 con moduli, per una riserva di
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
 | chemistry-04 | 23 | 1232 | 23 | 23 | nessuno |
 | chemistry-05 | 21 | 1619 | 21 | 21 | nessuno |
+| chemistry-06 | 17 | 30.516 | 18 | 18 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -214,6 +215,30 @@ Difficoltà: 6 base, 13 media, 4 alta.
 | `pc05-ordini` | ordini di grandezza | media | 90 | 69 | ordini di grandezza; raggio atomico |
 
 Difficoltà: 7 base, 10 media, 4 alta.
+
+## chemistry-06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc06-lewis` | simboli di Lewis | base | 70 | 39 | elettroni di valenza e simboli di Lewis |
+| `pc06-ottetto` | regola dell’ottetto | base | 70 | 20 | regola dell'ottetto |
+| `pc06-ioni` | ioni degli elementi rappresentativi | base | 70 | 48 | ioni degli elementi rappresentativi |
+| `pc06-poliatomici` | ioni poliatomici | base | 80 | 33 | ioni poliatomici |
+| `pc06-formule` | formule dei composti ionici | media | 100 | 32 | formule e nomi dei composti ionici; ioni poliatomici |
+| `pc06-coulomb` | legge di Coulomb | media | 90 | 23 | legge di Coulomb |
+| `pc06-cella` | cella elementare | media | 100 | 120 | reticolo cristallino e cella elementare |
+| `pc06-coordinazione` | numero di coordinazione | media | 100 | 70 | numero di coordinazione; carica e raggio degli ioni |
+| `pc06-densita` | densità dalla cella elementare | alta | 130 | 321 | densità dalla cella elementare |
+| `pc06-born-haber` | ciclo di Born e Haber | alta | 150 | 29.106 | ciclo di Born e Haber; energia reticolare |
+| `pc06-carica-raggio` | carica e raggio degli ioni | media | 100 | 165 | carica e raggio degli ioni; energia reticolare |
+| `pc06-born-lande` | equazione di Born e Landé | alta | 110 | 62 | costante di Madelung ed equazione di Born e Landé |
+| `pc06-stechiometria` | stechiometria dei composti ionici | base | 80 | 21 | stechiometria dei composti ionici |
+| `pc06-proprieta` | proprietà dei composti ionici | base | 70 | 75 | proprietà dei composti ionici |
+| `pc06-conducibilita` | conducibilità | base | 70 | 210 | conducibilità di sali fusi e soluzioni |
+| `pc06-carattere-ionico` | carattere ionico | media | 90 | 27 | carattere ionico e differenza di elettronegatività |
+| `pc06-ordini` | ordini di grandezza | media | 100 | 144 | ordini di grandezza; stechiometria dei composti ionici |
+
+Difficoltà: 7 base, 7 media, 3 alta.
 
 ## math-a
 

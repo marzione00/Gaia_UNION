@@ -57,6 +57,17 @@
    "riserva": 1619
   },
   {
+   "unit": "chemistry-06",
+   "planet": 55,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Legame ionico e interazioni elettrostatiche · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-06.json",
+   "modelli": 17,
+   "concetti": 18,
+   "riserva": 30516
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
