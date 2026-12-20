@@ -4,10 +4,11 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1067 su 65 unità delle 125 con moduli, per una riserva di 9.179.118 quesiti concreti. I concetti coperti sono 1078 dei 1078 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1084 su 66 unità delle 125 con moduli, per una riserva di 9.183.011 quesiti concreti. I concetti coperti sono 1098 dei 1098 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
+| chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -73,6 +74,30 @@ Finora i modelli sono 1067 su 65 unità delle 125 con moduli, per una riserva di
 | physics-38 | 12 | 1012 | 12 | 12 | nessuno |
 | physics-39 | 12 | 1467 | 12 | 12 | nessuno |
 | physics-40 | 12 | 957 | 12 | 12 | nessuno |
+
+## chemistry-01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc01-massa-peso` | materia, massa e peso | base | 80 | 145 | materia, massa e peso |
+| `pc01-densita` | definizione di densità | base | 90 | 142 | definizione di densità |
+| `pc01-intensive-estensive` | proprietà intensive ed estensive | media | 100 | 74 | proprietà intensive ed estensive; definizione di densità |
+| `pc01-conversioni` | unità di misura e conversioni | media | 100 | 21 | unità di misura e conversioni |
+| `pc01-densita-temperatura` | densità e temperatura | media | 110 | 36 | densità e temperatura |
+| `pc01-anomalia-acqua` | anomalia dell’acqua | media | 110 | 448 | anomalia dell'acqua |
+| `pc01-densita-gas` | densità dei gas | media | 110 | 102 | densità dei gas |
+| `pc01-misura-densita` | misura della densità di solidi e liquidi | media | 110 | 99 | misura della densità di solidi e liquidi |
+| `pc01-archimede` | principio di Archimede | media | 110 | 109 | principio di Archimede |
+| `pc01-galleggiamento` | galleggiamento e densità relativa | media | 110 | 52 | galleggiamento e densità relativa |
+| `pc01-cifre-significative` | incertezza e cifre significative | media | 110 | 32 | incertezza e cifre significative |
+| `pc01-propagazione` | propagazione dell’incertezza in un rapporto | alta | 130 | 78 | propagazione dell'incertezza in un rapporto |
+| `pc01-miscugli` | sostanze pure e miscugli | media | 110 | 61 | sostanze pure e miscugli |
+| `pc01-omogenei` | miscugli omogenei ed eterogenei | media | 110 | 77 | miscugli omogenei ed eterogenei; tecniche di separazione |
+| `pc01-densita-miscugli` | densità dei miscugli | alta | 130 | 486 | densità dei miscugli |
+| `pc01-conservazione-massa` | conservazione della massa | base | 100 | 1270 | conservazione della massa; trasformazioni fisiche e chimiche |
+| `pc01-stati-aggregazione` | stati di aggregazione | base | 90 | 661 | stati di aggregazione; proprietà fisiche e chimiche |
+
+Difficoltà: 4 base, 11 media, 2 alta.
 
 ## math-a
 

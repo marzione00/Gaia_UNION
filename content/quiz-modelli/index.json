@@ -2,6 +2,17 @@
  "schemaVersion": 1,
  "banche": [
   {
+   "unit": "chemistry-01",
+   "planet": 65,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Materia, densità e misura · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-01.json",
+   "modelli": 17,
+   "concetti": 20,
+   "riserva": 3893
+  },
+  {
    "unit": "math-a",
    "planet": 12,
    "discipline": "Matematica",
