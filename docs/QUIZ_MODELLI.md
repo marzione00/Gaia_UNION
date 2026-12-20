@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 549 su 30 unità delle 125 con moduli, per una riserva di 8.758.805 quesiti concreti. I concetti coperti sono 563 dei 563 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 572 su 31 unità delle 125 con moduli, per una riserva di 8.762.543 quesiti concreti. I concetti coperti sono 582 dei 582 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -38,6 +38,7 @@ Finora i modelli sono 549 su 30 unità delle 125 con moduli, per una riserva di 
 | physics-03 | 18 | 2474 | 18 | 18 | nessuno |
 | physics-04 | 18 | 1486 | 18 | 18 | nessuno |
 | physics-05 | 17 | 1566 | 18 | 18 | nessuno |
+| physics-06 | 23 | 3738 | 19 | 19 | nessuno |
 
 ## math-a
 
@@ -797,3 +798,33 @@ Difficoltà: 4 base, 9 media, 5 alta.
 | `pf05-composizione` | composizione di moti | base | 80 | 106 | composizione di moti; indipendenza dei moti orizzontale e verticale |
 
 Difficoltà: 3 base, 11 media, 3 alta.
+
+## physics-06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf06-risultante-allineate` | risultante di forze allineate | base | 60 | 193 | forza come vettore e risultante; forza come interazione |
+| `pf06-risultante-perpendicolari` | risultante di forze perpendicolari | media | 90 | 30 | forza come vettore e risultante |
+| `pf06-inerzia` | primo principio | base | 70 | 103 | primo principio e inerzia; sistemi di riferimento inerziali |
+| `pf06-secondo-principio` | seconda legge di Newton | base | 70 | 101 | secondo principio della dinamica; massa inerziale |
+| `pf06-accelerazione-da-forza` | accelerazione da forza e massa | base | 70 | 99 | secondo principio della dinamica |
+| `pf06-massa-da-forza` | massa da forza e accelerazione | media | 80 | 106 | massa inerziale; secondo principio della dinamica |
+| `pf06-componenti-indipendenti` | componenti indipendenti | media | 100 | 32 | forza come vettore e risultante; secondo principio della dinamica |
+| `pf06-peso` | peso e campo gravitazionale | base | 60 | 180 | peso e massa |
+| `pf06-massa-invariante` | massa e peso | media | 80 | 97 | peso e massa; massa inerziale |
+| `pf06-normale-orizzontale` | reazione normale | media | 80 | 534 | forza normale; diagramma di corpo libero |
+| `pf06-ascensore` | peso apparente | alta | 110 | 112 | peso apparente; forza normale; sistemi di riferimento inerziali |
+| `pf06-tensione-due-masse` | tensione fra due corpi | alta | 120 | 80 | tensione di fili e funi; sistemi di corpi collegati |
+| `pf06-terzo-principio` | terzo principio | media | 90 | 204 | terzo principio e coppie di interazione; forza come interazione |
+| `pf06-rinculo` | accelerazioni reciproche | alta | 110 | 72 | terzo principio e coppie di interazione; secondo principio della dinamica |
+| `pf06-hooke-forza` | legge di Hooke | base | 70 | 71 | forza elastica e legge di Hooke |
+| `pf06-hooke-costante` | costante elastica | media | 90 | 37 | forza elastica e legge di Hooke |
+| `pf06-attrito-radente` | attrito radente | media | 90 | 68 | attrito statico e dinamico; forza normale |
+| `pf06-corpo-libero` | diagramma di corpo libero | alta | 110 | 208 | diagramma di corpo libero; strategia per risolvere un problema di dinamica |
+| `pf06-quantita-di-moto` | quantità di moto | media | 80 | 88 | secondo principio della dinamica |
+| `pf06-forza-da-quantita-di-moto` | forza e variazione della quantità di moto | alta | 120 | 1129 | secondo principio della dinamica; strategia per risolvere un problema di dinamica |
+| `pf06-velocita-limite` | resistenza del mezzo | alta | 110 | 21 | resistenza del mezzo; secondo principio della dinamica |
+| `pf06-piano-inclinato` | piano inclinato con attrito | alta | 140 | 127 | piano inclinato con attrito; attrito statico e dinamico; diagramma di corpo libero |
+| `pf06-limiti-newtoniano` | limiti del modello newtoniano | media | 90 | 46 | limiti del modello newtoniano |
+
+Difficoltà: 6 base, 10 media, 7 alta.

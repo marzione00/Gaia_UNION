@@ -330,6 +330,17 @@
    "modelli": 17,
    "concetti": 18,
    "riserva": 1566
+  },
+  {
+   "unit": "physics-06",
+   "planet": 30,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Forze e leggi di Newton · modelli parametrici",
+   "path": "content/quiz-modelli/physics-06.json",
+   "modelli": 23,
+   "concetti": 19,
+   "riserva": 3738
   }
  ]
 }
