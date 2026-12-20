@@ -3301,6 +3301,10 @@ function terminaleUI() {
         input: S.termInput, caret: S.editing === 'terminale' && Math.floor(performance.now() / 500) % 2 === 0,
         scroll: S.termScroll, now: Date.now(), answered: data || null, pioggia: S.termPioggia, svela: S.termSvela
     });
+    // Il tocco sulla console porta a scrivere. Questo rettangolo entra nell'elenco prima delle alternative, perché
+    // l'ultimo pulsante aggiunto è quello che risponde al tocco: messo in fondo, copriva le alternative e un tocco
+    // su una risposta apriva soltanto la tastiera (2.2.0).
+    U.buttons.push({ id: 'term-focus', label: 'Scrivi un comando', x, y, w: cw, h: Math.max(160, by - y - 16), action: () => startEdit('terminale') });
     // Le alternative del quesito in corso si scelgono con un tocco, oltre che con la lettera (2.1.0).
     // Il registro può portare lo stesso quesito più volte, per esempio dopo INDIETRO: vale l'ultima copia scritta.
     const ultime = new Map();
@@ -3327,7 +3331,6 @@ function terminaleUI() {
     const ky = by + rows * (bh + 8) + 3;
     const avviso = S.termBusy ? 'Lettura della banca dei modelli…' : mobile ? 'Tocca la console per scrivere; Invio esegue.' : 'Scrivi il comando e premi Invio; ↑ e ↓ scorrono il registro, Esc torna indietro.';
     R.text(fit(avviso, cw, 'mini'), x, ky, 'mini', C.dim);
-    U.buttons.push({ id: 'term-focus', label: 'Scrivi un comando', x, y, w: cw, h: Math.max(160, by - y - 16), action: () => startEdit('terminale') });
 }
 function quizUI() {
     const w = R.w, h = R.h, mobile = w < 850, qs = quizList();

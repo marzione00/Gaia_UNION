@@ -15,7 +15,7 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.2.0-fisica`, costruito sopra la 2.
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 361 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 54 controlli |
+| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 56 controlli |
 | Coerenza del sito in Chromium, barra e benvenuto compresi | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
 
 I sei controlli nuovi della console riguardano la scena: la pioggia di glifi gira sulla stessa griglia del testo,

@@ -105,7 +105,12 @@ async def main():
             vive = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).map(b => b.id)")
             check(f'{label}: una sola copia del quesito resta viva', len(vive) == len(set(vive)) == 5, str(vive))
             prima = await page.evaluate('GAIA.state.terminal.run.index')
-            await page.evaluate("() => { const b = GAIA.buttons.find(b => b.id === 'term-scelta-C'); b.action(); }")
+            # Un tocco vero nel centro dell'alternativa, come lo dà un dito: chiamare l'azione a mano non si accorgeva
+            # che il rettangolo della console stava sopra le alternative e ne prendeva il tocco (2.2.0).
+            centro = await page.evaluate("() => { const b = GAIA.buttons.find(b => b.id === 'term-scelta-C'); return [b.x + b.w / 2, b.y + b.h / 2]; }")
+            sotto = await page.evaluate("([x, y]) => { const l = GAIA.buttons.filter(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h && !b.disabled); return l.at(-1)?.id; }", centro)
+            check(f'{label}: il tocco sull’alternativa arriva all’alternativa', sotto == 'term-scelta-C', str(sotto))
+            await page.mouse.click(centro[0], centro[1])
             await wait()
             dopo = await page.evaluate('({ index: GAIA.state.terminal.run.index, risposte: Object.values(GAIA.state.terminal.run.answers) })')
             check(f'{label}: toccare l’alternativa registra la risposta', dopo['index'] == prima + 1 and dopo['risposte'] == ['C'], str(dopo))
