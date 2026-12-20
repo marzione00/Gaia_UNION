@@ -1685,7 +1685,7 @@
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 13865,
+      "bytes": 14059,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1697,7 +1697,7 @@
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 4676,
+      "bytes": 9334,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1973,7 +1973,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 463183,
+      "bytes": 463970,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2099,7 +2099,7 @@
     {
       "path": "assets/glyph-atlas.png",
       "status": 200,
-      "bytes": 819736,
+      "bytes": 880232,
       "type": "image/png"
     },
     {

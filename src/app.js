@@ -3996,7 +3996,7 @@ function importJournal(value) {
     say('Diario importato e verificato.');
 }
 /** Entries of the page «FONTI»: author and licence first (1.61.1), then the sources and their limits. */
-function sourceRows() { return [LICENCE_ROW, ['CONTENUTI DIDATTICI', 'Dispensa «Matematica di base» di Marzio De Corato e Danilo Liuzzi: 769 pagine, 25 unità. Quattro lezioni narrative e 40 quesiti di Funzioni ripresi dalle versioni precedenti del sito.'], ['DAISYWORLD', 'Equazioni di Watson & Lovelock (1983), scelte numeriche documentate. Il modello non è una previsione del clima terrestre e non garantisce autoregolazione universale.'], ['GEOMETRIA E TEXTURE', 'Mappe planetarie: NASA Earth Observatory, NASA/GSFC/SVS, NASA/JPL-Caltech/USGS e NASA VTAD. File e risoluzioni originali documentati. Le famiglie di aspetti dei pianeti si ispirano al videogioco Haegemonia. Nessuna texture planetaria inventata o generata con IA.'], ['COPERTURA', UNIT_COUNT + ' nuclei guidati: 25 di matematica, 40 di fisica, 25 di chimica e 35 di biologia, orientata all’astrobiologia, con modelli ed esercizi specifici. Non sono manuali integrali: revisione scientifico-didattica umana da completare.'], ['RENDERING', 'Tutti i pixel visibili del sito sono composti in WebGL 2. Testi matematici e pagine originali sono texture tipografiche su superfici GPU. Il livello semantico non visibile supporta tastiera e lettura assistita.']]; }
+function sourceRows() { return [LICENCE_ROW, ['CONTENUTI DIDATTICI', 'Dispensa «Matematica di base» di Marzio De Corato e Danilo Liuzzi: 793 pagine, 25 unità. Quattro lezioni narrative e 40 quesiti di Funzioni ripresi dalle versioni precedenti del sito.'], ['DAISYWORLD', 'Equazioni di Watson & Lovelock (1983), scelte numeriche documentate. Il modello non è una previsione del clima terrestre e non garantisce autoregolazione universale.'], ['GEOMETRIA E TEXTURE', 'Mappe planetarie: NASA Earth Observatory, NASA/GSFC/SVS, NASA/JPL-Caltech/USGS e NASA VTAD. File e risoluzioni originali documentati. Le famiglie di aspetti dei pianeti si ispirano al videogioco Haegemonia. Nessuna texture planetaria inventata o generata con IA.'], ['COPERTURA', UNIT_COUNT + ' nuclei guidati: 25 di matematica, 40 di fisica, 25 di chimica e 35 di biologia, orientata all’astrobiologia, con modelli ed esercizi specifici. Non sono manuali integrali: revisione scientifico-didattica umana da completare.'], ['RENDERING', 'Tutti i pixel visibili del sito sono composti in WebGL 2. Testi matematici e pagine originali sono texture tipografiche su superfici GPU. Il livello semantico non visibile supporta tastiera e lettura assistita.']]; }
 /** The page «FONTI» as text, for the accessible layer. */
 function sourcesText() { return 'Fonti e limiti. ' + sourceRows().map(([a, b]) => caseLabel(a).replace(/ E /g, ' e ') + '. ' + b).join(' '); }
 function sourcesUI() {
@@ -4062,7 +4062,7 @@ function overlay() {
     if (S.editing === 'page') {
         const x = Math.max(15, (w - 420) / 2), pw = Math.min(420, w - 30);
         U.panel(x, 180, pw, 180, C.cyan, .97);
-        U.tag('PAGINA PDF 1–769', x + 20, 205);
+        U.tag(`PAGINA PDF 1–${DOCUMENTS[docKey(S.pdfDoc)].pages}`, x + 20, 205);
         U.text(editor.value || '…', x + 20, 246, 'number', C.pale);
         U.button('confirm-page', 'VAI ALLA PAGINA', x + 20, 301, pw - 40, 38, () => finishEdit());
     }

@@ -17,8 +17,14 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.1.0-quiz`, costruito sopra la 2.0.
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
 | Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 42 controlli |
+| Coerenza del sito in Chromium: pagine della dispensa, entrate e uscite della console, verifica, taccuino e ricerca | `python3 tools/qa_coerenza_browser.py` | 40 controlli |
 
 La console in Chromium sostiene una prova intera: apre la pagina, chiede l'aiuto, avvia la simulazione, risponde alle cinque lettere, consegna, legge il referto, ripassa un errore, controlla che l'indirizzo porti la prova e che il diario ne conservi l'esito, poi ricarica la pagina e verifica che la prova aperta riprenda dal quesito giusto, ricostruita dal seme. Controlla anche la divisione fra le due parti della dispensa, cioè che gli ambiti elenchino le sole unità di base finché `AVANZATI` non aggiunge la parte seconda, e che toccare un'alternativa registri la risposta e passi al quesito seguente. Gli stessi quarantadue controlli passano sui sorgenti e sulla cartella `dist/`. `tools/preview_quiz.py` raccoglie le schermate delle pagine dei quiz alle due misure.
+
+Il controllo di coerenza percorre il sito come uno studente, alle due misure: apre la scheda di un'unità, ne apre la
+dispensa e verifica che la pagina sia la prima del capitolo, avvia da lì la simulazione dell'unità e torna indietro,
+riapre la console dal catalogo e trova la prova lasciata aperta, controlla che la verifica di «Funzioni» e il taccuino
+si aprano ancora e che la ricerca trovi le venticinque unità di matematica, senza un errore in console.
 
 I modelli sono descritti in `QUIZ_MODELLI.md` e la console in `SIMULAZIONI.md`.
 
