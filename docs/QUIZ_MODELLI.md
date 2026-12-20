@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 983 su 58 unità delle 125 con moduli, per una riserva di 9.171.032 quesiti concreti. I concetti coperti sono 994 dei 994 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 995 su 59 unità delle 125 con moduli, per una riserva di 9.172.636 quesiti concreti. I concetti coperti sono 1006 dei 1006 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -66,6 +66,7 @@ Finora i modelli sono 983 su 58 unità delle 125 con moduli, per una riserva di 
 | physics-31 | 12 | 983 | 12 | 12 | nessuno |
 | physics-32 | 12 | 1322 | 12 | 12 | nessuno |
 | physics-33 | 12 | 2946 | 12 | 12 | nessuno |
+| physics-34 | 12 | 1604 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1455,3 +1456,22 @@ Difficoltà: 1 base, 1 media, 10 alta.
 | `pf33-magnetosfere-pianeti` | campi e magnetosfere dei pianeti | alta | 140 | 41 | campi e magnetosfere dei pianeti; campo di dipolo |
 
 Difficoltà: 0 base, 7 media, 5 alta.
+
+## physics-34
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf34-faraday` | legge di Faraday | base | 100 | 74 | legge di Faraday |
+| `pf34-lenz` | legge di Lenz | media | 110 | 66 | legge di Lenz; legge di Faraday |
+| `pf34-campi-indotti` | campi elettrici indotti | alta | 130 | 61 | campi elettrici indotti |
+| `pf34-fem-moto` | forza elettromotrice di moto | media | 120 | 339 | forza elettromotrice di moto |
+| `pf34-induttanza` | induttanza e circuiti RL | media | 120 | 61 | induttanza e circuiti RL |
+| `pf34-energia-magnetica` | energia del campo magnetico | media | 120 | 52 | energia del campo magnetico |
+| `pf34-mutua` | mutua induttanza e trasformatori | media | 120 | 610 | mutua induttanza e trasformatori |
+| `pf34-lc` | oscillazioni LC | alta | 130 | 26 | oscillazioni LC |
+| `pf34-qualita` | risonanza e fattore di qualità | alta | 130 | 105 | risonanza e fattore di qualità |
+| `pf34-impedenza` | corrente alternata e impedenza | alta | 130 | 26 | corrente alternata e impedenza |
+| `pf34-radio` | ricevitori radio | media | 130 | 112 | ricevitori radio |
+| `pf34-sondaggi` | sondaggi a induzione | alta | 140 | 72 | sondaggi a induzione |
+
+Difficoltà: 1 base, 6 media, 5 alta.

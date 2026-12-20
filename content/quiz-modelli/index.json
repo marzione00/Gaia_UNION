@@ -638,6 +638,17 @@
    "modelli": 12,
    "concetti": 12,
    "riserva": 2946
+  },
+  {
+   "unit": "physics-34",
+   "planet": 58,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Induzione, circuiti oscillanti e radio · modelli parametrici",
+   "path": "content/quiz-modelli/physics-34.json",
+   "modelli": 12,
+   "concetti": 12,
+   "riserva": 1604
   }
  ]
 }
