@@ -1,0 +1,908 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-39",
+ "planet": 63,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Fissione, fusione e stelle · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf39-fissione",
+   "topic": "fissione e reazione a catena",
+   "concepts": [
+    "fissione e reazione a catena"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "gen",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n0)",
+    "abs(gen)",
+    "abs(n0-gen)",
+    "abs(n0*pow(2,gen)-n0)",
+    "abs(n0*pow(2,gen)-gen)",
+    "abs(gen-1)"
+   ],
+   "answer": "n0*pow(2,gen)",
+   "check": "risposta-n0*pow(2,gen)",
+   "prompt": "In una catena di fissione ogni neutrone ne libera due nella generazione seguente, partendo da \\({{n0}}\\) neutroni. Quanti neutroni ci sono dopo \\({{gen}}\\) generazioni?",
+   "explanation": "La catena raddoppia a ogni generazione: \\({{n0}}\\cdot2^{{gen}}={{risposta}}\\) neutroni, e un fattore di moltiplicazione sopra uno la rende divergente.",
+   "format": "\\({{valore}}\\) neutroni",
+   "distractors": [
+    {
+     "value": "n0*gen",
+     "why": "La crescita è esponenziale, perché ogni neutrone ne libera due."
+    },
+    {
+     "value": "n0",
+     "why": "Quello è il numero di partenza."
+    },
+    {
+     "value": "gen",
+     "why": "Quello è il numero delle generazioni."
+    },
+    {
+     "value": "n0*pow(2,gen)*2",
+     "why": "Le generazioni sono già contate tutte."
+    }
+   ]
+  },
+  {
+   "id": "pf39-reattore",
+   "topic": "reattore nucleare e neutroni ritardati",
+   "concepts": [
+    "reattore nucleare e neutroni ritardati"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "fissioni",
+     "values": [
+      100,
+      120,
+      125,
+      150,
+      200,
+      240,
+      250,
+      300,
+      375,
+      400,
+      500,
+      600,
+      625,
+      750,
+      800,
+      1000,
+      1200,
+      1250,
+      1500,
+      2000,
+      2500,
+      5000
+     ]
+    },
+    {
+     "name": "ritardati",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      16,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fissioni)",
+    "abs(ritardati)",
+    "max(0,1-abs(fissioni*ritardati-round(fissioni*ritardati/1000)*1000))",
+    "abs(fissioni*ritardati/1000-fissioni)",
+    "abs(fissioni*ritardati/1000-ritardati)",
+    "abs(fissioni*ritardati/1000-fissioni*ritardati)"
+   ],
+   "answer": "fissioni*ritardati/1000",
+   "check": "risposta*1000-fissioni*ritardati",
+   "prompt": "In un reattore avvengono \\({{fissioni}}\\) fissioni per unità di tempo e il \\({{ritardati/10|1}}\\) per cento dei neutroni arriva in ritardo. Quanti neutroni ritardati compaiono?",
+   "explanation": "I neutroni ritardati sono \\({{fissioni}}\\cdot{{ritardati/10|1}}/100={{risposta}}\\): pochissimi, e proprio loro rendono governabile il reattore.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "fissioni",
+     "why": "Soltanto una piccola frazione dei neutroni arriva in ritardo."
+    },
+    {
+     "value": "ritardati",
+     "why": "Quella è la percentuale, in decimi di punto."
+    },
+    {
+     "value": "fissioni*ritardati",
+     "why": "La percentuale va divisa per cento."
+    },
+    {
+     "value": "fissioni*ritardati/100",
+     "why": "La percentuale si legge in decimi di punto."
+    }
+   ]
+  },
+  {
+   "id": "pf39-oklo",
+   "topic": "reattore naturale di Oklo",
+   "concepts": [
+    "reattore naturale di Oklo"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "oggi",
+     "values": [
+      7,
+      8,
+      9,
+      12,
+      15,
+      18,
+      20,
+      24,
+      30,
+      36,
+      45,
+      60,
+      72,
+      90,
+      120,
+      144,
+      180,
+      240,
+      360,
+      720
+     ]
+    },
+    {
+     "name": "dim",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(oggi)",
+    "abs(dim)",
+    "abs(oggi-dim)",
+    "abs(oggi*pow(2,dim)-oggi)",
+    "abs(oggi*pow(2,dim)-dim)"
+   ],
+   "answer": "oggi*pow(2,dim)",
+   "check": "risposta-oggi*pow(2,dim)",
+   "prompt": "Oggi l’uranio-235 vale \\({{oggi}}\\) parti su mille dell’uranio naturale, e all’epoca di Oklo erano passati \\({{dim}}\\) tempi di dimezzamento in meno. Quanto valeva allora, contando soltanto quel dimezzamento?",
+   "explanation": "Risalendo i dimezzamenti si trova \\({{oggi}}\\cdot2^{{dim}}={{risposta}}\\) parti su mille: con quella ricchezza l’acqua di falda bastava a far partire la catena.",
+   "format": "\\({{valore}}\\) parti su mille",
+   "distractors": [
+    {
+     "value": "oggi",
+     "why": "Quello è il valore attuale."
+    },
+    {
+     "value": "oggi*dim",
+     "why": "Il calo è esponenziale, quindi ogni tempo dimezza il valore."
+    },
+    {
+     "value": "dim",
+     "why": "Quello è il numero dei dimezzamenti."
+    },
+    {
+     "value": "oggi*pow(2,dim)*2",
+     "why": "I dimezzamenti sono già contati tutti."
+    }
+   ]
+  },
+  {
+   "id": "pf39-barriera",
+   "topic": "barriera coulombiana ed effetto tunnel",
+   "concepts": [
+    "barriera coulombiana ed effetto tunnel"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "z1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      26
+     ]
+    },
+    {
+     "name": "z2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      26
+     ]
+    },
+    {
+     "name": "barriera",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(z1)",
+    "abs(z2)",
+    "abs(barriera)",
+    "abs(z1*z2*barriera-z1*z2)",
+    "abs(z1*z2*barriera-barriera)",
+    "abs(z1-z2)"
+   ],
+   "answer": "z1*z2*barriera",
+   "check": "risposta-z1*z2*barriera",
+   "prompt": "Due nuclei di carica \\({{z1}}\\) e \\({{z2}}\\) devono superare una barriera proporzionale al prodotto delle cariche, con costante \\({{barriera}}\\) unità. Quanto vale la barriera?",
+   "explanation": "La barriera coulombiana vale \\({{z1}}\\cdot{{z2}}\\cdot{{barriera}}={{risposta}}\\) unità: cresce con le cariche, e il tunnel permette la fusione anche sotto quella soglia.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "z1*z2",
+     "why": "Anche la costante della barriera entra nel conto."
+    },
+    {
+     "value": "z1+z2",
+     "why": "Le cariche si moltiplicano fra loro."
+    },
+    {
+     "value": "barriera",
+     "why": "Quella è la costante della barriera."
+    },
+    {
+     "value": "z1*z2*barriera/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf39-gamow",
+   "topic": "picco di Gamow",
+   "concepts": [
+    "picco di Gamow"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "kt",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "fattore",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kt)",
+    "abs(fattore)",
+    "abs(kt-fattore)",
+    "abs(kt*fattore-kt)",
+    "abs(kt*fattore-fattore)",
+    "abs(fattore-1)"
+   ],
+   "answer": "kt*fattore",
+   "check": "risposta-kt*fattore",
+   "prompt": "In una stella l’energia termica tipica vale \\({{kt}}\\) unità e il picco di Gamow cade a \\({{fattore}}\\) volte quell’energia. A quale energia avviene la maggior parte delle fusioni?",
+   "explanation": "Il picco di Gamow cade sopra l’energia termica tipica: \\({{kt}}\\cdot{{fattore}}={{risposta}}\\) unità, dove il tunnel e la coda di Maxwell si incontrano meglio.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "kt",
+     "why": "Quella è l’energia termica tipica."
+    },
+    {
+     "value": "fattore",
+     "why": "Quello è il fattore di posizione del picco."
+    },
+    {
+     "value": "kt+fattore",
+     "why": "Il fattore moltiplica l’energia termica."
+    },
+    {
+     "value": "kt*fattore/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf39-protone-protone",
+   "topic": "catena protone-protone",
+   "concepts": [
+    "catena protone-protone"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "energia",
+     "values": [
+      26,
+      27
+     ]
+    },
+    {
+     "name": "cicli",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      50,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(energia)",
+    "abs(cicli)",
+    "abs(energia-cicli)",
+    "abs(energia*cicli-energia)",
+    "abs(energia*cicli-cicli)",
+    "abs(cicli-1)"
+   ],
+   "answer": "energia*cicli",
+   "check": "risposta-energia*cicli",
+   "prompt": "Ogni catena protone-protone libera circa \\({{energia}}\\) megaelettronvolt. Quanta energia liberano \\({{cicli}}\\) catene?",
+   "explanation": "L’energia totale vale \\({{energia}}\\cdot{{cicli}}={{risposta}}\\) megaelettronvolt, e questa catena alimenta le stelle come il Sole.",
+   "format": "\\({{valore}}\\ \\mathrm{MeV}\\)",
+   "distractors": [
+    {
+     "value": "energia",
+     "why": "Quella è l’energia di una sola catena."
+    },
+    {
+     "value": "cicli",
+     "why": "Quello è il numero delle catene."
+    },
+    {
+     "value": "energia+cicli",
+     "why": "L’energia per catena va moltiplicata per il numero delle catene."
+    },
+    {
+     "value": "energia*cicli/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf39-cno",
+   "topic": "ciclo CNO",
+   "concepts": [
+    "ciclo CNO"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "p0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "abs(p0*pow(fat,4)-p0*fat)",
+    "abs(p0*pow(fat,4)-p0*fat*fat)",
+    "abs(p0*pow(fat,4)-p0)",
+    "abs(p0-1)"
+   ],
+   "answer": "p0*pow(fat,4)",
+   "check": "risposta-p0*pow(fat,4)",
+   "prompt": "Il ciclo CNO dipende fortemente dalla temperatura: in queste unità la sua potenza va come la quarta potenza. Partendo da \\({{p0}}\\) unità, quanto vale a temperatura \\({{fat}}\\) volte maggiore?",
+   "explanation": "La potenza cresce con la quarta potenza: \\({{p0}}\\cdot{{fat}}^4={{risposta}}\\) unità, e nelle stelle massicce il CNO supera la catena protone-protone.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "p0*fat",
+     "why": "La dipendenza dalla temperatura è assai più ripida."
+    },
+    {
+     "value": "p0*fat*fat",
+     "why": "La dipendenza dalla temperatura è assai più ripida."
+    },
+    {
+     "value": "p0",
+     "why": "Una temperatura diversa cambia la potenza."
+    },
+    {
+     "value": "p0*pow(fat,8)",
+     "why": "L’esponente vale quattro nelle unità scelte."
+    }
+   ]
+  },
+  {
+   "id": "pf39-struttura-stelle",
+   "topic": "struttura interna delle stelle",
+   "concepts": [
+    "struttura interna delle stelle"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "centro",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "frazione",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(centro)",
+    "abs(frazione)",
+    "abs(frazione-100)",
+    "max(0,1-abs(centro*frazione-round(centro*frazione/100)*100))",
+    "abs(centro*frazione/100-centro*(100-frazione)/100)",
+    "abs(centro*frazione/100-centro)",
+    "abs(centro*frazione/100-frazione)"
+   ],
+   "answer": "centro*frazione/100",
+   "check": "risposta*100-centro*frazione",
+   "prompt": "Nel nucleo di una stella si producono \\({{centro}}\\) unità di energia e il \\({{frazione}}\\) per cento viene trasportato per radiazione. Quanta energia viaggia per radiazione?",
+   "explanation": "La parte radiativa vale \\({{centro}}\\cdot{{frazione}}/100={{risposta}}\\) unità, e il resto viaggia per convezione.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "centro*(100-frazione)/100",
+     "why": "Quella è la parte trasportata per convezione."
+    },
+    {
+     "value": "centro",
+     "why": "Soltanto una frazione viaggia per radiazione."
+    },
+    {
+     "value": "frazione",
+     "why": "Quella è la percentuale."
+    },
+    {
+     "value": "centro*100/frazione",
+     "why": "La percentuale moltiplica l’energia prodotta."
+    }
+   ]
+  },
+  {
+   "id": "pf39-neutrini",
+   "topic": "neutrini solari e oscillazioni",
+   "concepts": [
+    "neutrini solari e oscillazioni"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "attesi",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "frazione",
+     "values": [
+      25,
+      30,
+      33,
+      40,
+      50,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(attesi)",
+    "abs(frazione)",
+    "abs(frazione-100)",
+    "max(0,1-abs(attesi*frazione-round(attesi*frazione/100)*100))",
+    "abs(attesi*frazione/100-attesi)",
+    "abs(attesi*frazione/100-frazione)",
+    "abs(attesi*frazione/100-attesi*(100-frazione)/100)"
+   ],
+   "answer": "attesi*frazione/100",
+   "check": "risposta*100-attesi*frazione",
+   "prompt": "Un rivelatore attende \\({{attesi}}\\) neutrini elettronici dal Sole e ne misura il \\({{frazione}}\\) per cento. Quanti ne conta?",
+   "explanation": "Ne conta \\({{attesi}}\\cdot{{frazione}}/100={{risposta}}\\): gli altri sono cambiati sapore lungo il percorso, ed è questa l’oscillazione dei neutrini.",
+   "format": "\\({{valore}}\\) neutrini",
+   "distractors": [
+    {
+     "value": "attesi",
+     "why": "Il conto misurato resta sotto quello atteso."
+    },
+    {
+     "value": "attesi*(100-frazione)/100",
+     "why": "Quelli sono i neutrini mancanti all’appello."
+    },
+    {
+     "value": "frazione",
+     "why": "Quella è la percentuale misurata."
+    },
+    {
+     "value": "attesi*100/frazione",
+     "why": "La percentuale moltiplica il numero atteso."
+    }
+   ]
+  },
+  {
+   "id": "pf39-massa-luminosita",
+   "topic": "massa, luminosità e durata delle stelle",
+   "concepts": [
+    "massa, luminosità e durata delle stelle"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "massa",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "durata",
+     "values": [
+      10000,
+      12000,
+      15000,
+      20000,
+      24000,
+      30000,
+      40000,
+      50000,
+      60000,
+      80000,
+      100000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(massa)",
+    "abs(durata)",
+    "max(0,1-abs(durata-round(durata/(massa*massa*massa))*massa*massa*massa))",
+    "abs(durata/(massa*massa*massa)-durata/massa)",
+    "abs(durata/(massa*massa*massa)-durata)",
+    "abs(durata/(massa*massa*massa)-massa)"
+   ],
+   "answer": "durata/(massa*massa*massa)",
+   "check": "risposta*massa*massa*massa-durata",
+   "prompt": "Una stella di massa solare vive \\({{durata}}\\) milioni di anni e la durata va come l’inverso del cubo della massa. Quanto vive una stella di \\({{massa}}\\) masse solari?",
+   "explanation": "La luminosità cresce assai più in fretta della massa, quindi la durata vale \\({{durata}}/{{massa}}^3={{risposta}}\\) milioni di anni: le stelle grandi bruciano in fretta.",
+   "format": "\\({{valore}}\\) milioni di anni",
+   "distractors": [
+    {
+     "value": "durata/massa",
+     "why": "La durata cala con il cubo della massa."
+    },
+    {
+     "value": "durata",
+     "why": "Una massa maggiore accorcia la vita della stella."
+    },
+    {
+     "value": "durata*massa*massa*massa",
+     "why": "Una massa maggiore accorcia la vita della stella."
+    },
+    {
+     "value": "massa",
+     "why": "Quella è la massa, in masse solari."
+    }
+   ]
+  },
+  {
+   "id": "pf39-elio",
+   "topic": "fusione dell’elio e nucleosintesi",
+   "concepts": [
+    "fusione dell'elio e nucleosintesi"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "nuclei",
+     "values": [
+      3
+     ]
+    },
+    {
+     "name": "massa",
+     "values": [
+      4
+     ]
+    },
+    {
+     "name": "cicli",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      24,
+      25,
+      30,
+      36,
+      40,
+      50,
+      60,
+      75,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(nuclei)",
+    "abs(massa)",
+    "abs(cicli)",
+    "abs(nuclei*massa*cicli-nuclei*massa)",
+    "abs(nuclei*massa*cicli-cicli)",
+    "abs(cicli-1)"
+   ],
+   "answer": "nuclei*massa*cicli",
+   "check": "risposta-nuclei*massa*cicli",
+   "prompt": "Il processo tre alfa unisce \\({{nuclei}}\\) nuclei di elio, ciascuno con numero di massa \\({{massa}}\\), per formare carbonio. Quanti nucleoni servono per \\({{cicli}}\\) processi?",
+   "explanation": "Ogni processo impegna \\({{nuclei}}\\cdot{{massa}}={{nuclei*massa}}\\) nucleoni, quindi in tutto \\({{risposta}}\\): da qui parte la nucleosintesi degli elementi più pesanti.",
+   "format": "\\({{valore}}\\) nucleoni",
+   "distractors": [
+    {
+     "value": "nuclei*massa",
+     "why": "Quello è il conto di un solo processo."
+    },
+    {
+     "value": "cicli",
+     "why": "Quello è il numero dei processi."
+    },
+    {
+     "value": "massa*cicli",
+     "why": "Anche il numero dei nuclei di elio entra nel conto."
+    },
+    {
+     "value": "nuclei*cicli",
+     "why": "Anche il numero di massa dell’elio entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf39-lawson",
+   "topic": "fusione controllata e criterio di Lawson",
+   "concepts": [
+    "fusione controllata e criterio di Lawson"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "densita",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "tempo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(densita)",
+    "abs(tempo)",
+    "abs(densita-tempo)",
+    "abs(densita*tempo-densita-tempo)",
+    "abs(tempo-1)",
+    "abs(densita*tempo-2*densita)"
+   ],
+   "answer": "densita*tempo",
+   "check": "risposta-densita*tempo",
+   "prompt": "Un plasma ha densità \\({{densita}}\\) unità e tempo di confinamento \\({{tempo}}\\) unità. Quanto vale il prodotto che il criterio di Lawson confronta con la soglia?",
+   "explanation": "Il criterio di Lawson guarda il prodotto fra densità e tempo di confinamento: \\({{densita}}\\cdot{{tempo}}={{risposta}}\\) nelle unità scelte, da superare perché la fusione si sostenga.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "densita+tempo",
+     "why": "Il criterio guarda il prodotto fra le due grandezze."
+    },
+    {
+     "value": "densita",
+     "why": "Quella è la densità del plasma."
+    },
+    {
+     "value": "tempo",
+     "why": "Quello è il tempo di confinamento."
+    },
+    {
+     "value": "densita*tempo/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  }
+ ]
+}

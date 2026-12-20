@@ -693,6 +693,17 @@
    "modelli": 12,
    "concetti": 12,
    "riserva": 1012
+  },
+  {
+   "unit": "physics-39",
+   "planet": 63,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Fissione, fusione e stelle · modelli parametrici",
+   "path": "content/quiz-modelli/physics-39.json",
+   "modelli": 12,
+   "concetti": 12,
+   "riserva": 1467
   }
  ]
 }

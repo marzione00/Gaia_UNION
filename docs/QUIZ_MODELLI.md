@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1043 su 63 unità delle 125 con moduli, per una riserva di 9.176.694 quesiti concreti. I concetti coperti sono 1054 dei 1054 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1055 su 64 unità delle 125 con moduli, per una riserva di 9.178.161 quesiti concreti. I concetti coperti sono 1066 dei 1066 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -71,6 +71,7 @@ Finora i modelli sono 1043 su 63 unità delle 125 con moduli, per una riserva di
 | physics-36 | 12 | 904 | 12 | 12 | nessuno |
 | physics-37 | 12 | 1027 | 12 | 12 | nessuno |
 | physics-38 | 12 | 1012 | 12 | 12 | nessuno |
+| physics-39 | 12 | 1467 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1555,3 +1556,22 @@ Difficoltà: 0 base, 2 media, 10 alta.
 | `pf38-goccia` | modello a goccia e numeri magici | alta | 140 | 43 | modello a goccia e numeri magici |
 
 Difficoltà: 1 base, 7 media, 4 alta.
+
+## physics-39
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf39-fissione` | fissione e reazione a catena | media | 120 | 63 | fissione e reazione a catena |
+| `pf39-reattore` | reattore nucleare e neutroni ritardati | alta | 130 | 108 | reattore nucleare e neutroni ritardati |
+| `pf39-oklo` | reattore naturale di Oklo | alta | 140 | 100 | reattore naturale di Oklo |
+| `pf39-barriera` | barriera coulombiana ed effetto tunnel | alta | 140 | 880 | barriera coulombiana ed effetto tunnel |
+| `pf39-gamow` | picco di Gamow | alta | 140 | 42 | picco di Gamow |
+| `pf39-protone-protone` | catena protone-protone | media | 130 | 20 | catena protone-protone |
+| `pf39-cno` | ciclo CNO | alta | 140 | 30 | ciclo CNO |
+| `pf39-struttura-stelle` | struttura interna delle stelle | alta | 140 | 54 | struttura interna delle stelle |
+| `pf39-neutrini` | neutrini solari e oscillazioni | alta | 140 | 28 | neutrini solari e oscillazioni |
+| `pf39-massa-luminosita` | massa, luminosità e durata delle stelle | alta | 140 | 38 | massa, luminosità e durata delle stelle |
+| `pf39-elio` | fusione dell’elio e nucleosintesi | media | 130 | 22 | fusione dell'elio e nucleosintesi |
+| `pf39-lawson` | fusione controllata e criterio di Lawson | alta | 140 | 82 | fusione controllata e criterio di Lawson |
+
+Difficoltà: 0 base, 3 media, 9 alta.
