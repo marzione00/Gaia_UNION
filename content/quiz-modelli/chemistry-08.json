@@ -1,0 +1,1016 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-08",
+ "planet": 57,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Geometria molecolare e VSEPR · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc08-axe",
+   "topic": "gruppi di elettroni",
+   "concepts": [
+    "gruppi di elettroni e notazione AXE"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "V",
+     "from": 4,
+     "to": 8
+    },
+    {
+     "name": "m",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "q",
+     "from": -1,
+     "to": 1
+    }
+   ],
+   "guards": [
+    "min(1,max(0,V-m-q+1))",
+    "1-abs(V-m-q-2*round((V-m-q)/2))",
+    "min(1,max(0,13-m-V+q))",
+    "min(1,max(0,m+(V-m-q)/2-1))"
+   ],
+   "answer": "m+(V-m-q)/2",
+   "check": "risposta-m-(V-m-q)/2",
+   "prompt": "Un atomo centrale con \\({{V}}\\) elettroni di valenza forma un legame semplice con ciascuno degli atomi legati, che sono \\({{m}}\\), e la specie ha carica \\({{q}}\\). Quanti gruppi di elettroni ha attorno, cioè quanto vale \\(m+n\\) nella notazione \\(\\mathrm{AX}_m\\mathrm{E}_n\\)?",
+   "explanation": "Gli elettroni non condivisi sono \\({{V}}-{{m}}-({{q}})={{V-m-q}}\\), cioè \\({{(V-m-q)/2}}\\) coppie solitarie; con i \\({{m}}\\) atomi legati i gruppi sono \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "m+(V-m-q)",
+     "why": "Ogni coppia solitaria è un gruppo solo, con i suoi due elettroni."
+    },
+    {
+     "value": "(V-m-q)/2",
+     "why": "Quelle sono le sole coppie solitarie; anche ogni atomo legato è un gruppo."
+    },
+    {
+     "value": "m",
+     "why": "Anche le coppie solitarie sono gruppi di elettroni."
+    },
+    {
+     "value": "V+m-q",
+     "why": "Quelli sono gli elettroni attorno all’atomo centrale; ogni gruppo ne contiene due."
+    }
+   ]
+  },
+  {
+   "id": "pc08-gruppi",
+   "topic": "gruppi con legami multipli ed elettroni spaiati",
+   "concepts": [
+    "legami multipli ed elettroni spaiati",
+    "modello VSEPR"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "s",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "d",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "name": "t",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "name": "l",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "name": "u",
+     "from": 0,
+     "to": 1
+    }
+   ],
+   "guards": [
+    "d+t",
+    "min(1,max(0,7-s-d-t-l-u))",
+    "min(1,max(0,s+d+t-1))",
+    "min(1,max(0,9-s-2*d-3*t-l-u))"
+   ],
+   "answer": "s+d+t+l+u",
+   "check": "risposta-s-d-t-l-u",
+   "prompt": "Attorno a un atomo centrale ci sono legami semplici \\({{s}}\\), legami doppi \\({{d}}\\), legami tripli \\({{t}}\\), coppie solitarie \\({{l}}\\) ed elettroni spaiati \\({{u}}\\). Quanti gruppi di elettroni conta il modello VSEPR?",
+   "explanation": "Ogni atomo legato conta come un gruppo, qualunque sia l’ordine del legame; ogni coppia solitaria e ogni elettrone spaiato contano come un gruppo ciascuno: \\({{s}}+{{d}}+{{t}}+{{l}}+{{u}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "s+2*d+3*t+l+u",
+     "why": "Un legame multiplo occupa una sola direzione e conta come un gruppo."
+    },
+    {
+     "value": "s+d+t",
+     "why": "Anche le coppie solitarie e gli elettroni spaiati occupano una direzione."
+    },
+    {
+     "value": "s+d+t+2*l+u",
+     "why": "Una coppia solitaria è un gruppo solo."
+    },
+    {
+     "value": "l+u",
+     "why": "Quelle sono le sole regioni non di legame; anche ogni atomo legato è un gruppo."
+    }
+   ]
+  },
+  {
+   "id": "pc08-disposizione",
+   "topic": "disposizioni fondamentali",
+   "concepts": [
+    "disposizioni lineare, triangolare e tetraedrica",
+    "bipiramide trigonale e ottaedro",
+    "modello VSEPR",
+    "angolo del tetraedro"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un atomo centrale ha \\({{g}}\\) gruppi di elettroni, tutti legami con atomi uguali (esempio \\({{ctx}}\\)). Qual è il più piccolo angolo fra due legami secondo il modello VSEPR?",
+   "explanation": "I gruppi si allontanano il più possibile: due danno una disposizione lineare, tre triangolare, quattro tetraedrica, cinque una bipiramide trigonale, sei un ottaedro. Con \\({{g}}\\) gruppi l’angolo più piccolo è di \\({{(180*(1-min(1,abs(g-2)))+120*(1-min(1,abs(g-3)))+109.5*(1-min(1,abs(g-4)))+90*((1-min(1,abs(g-5)))+(1-min(1,abs(g-6)))))}}^\\circ\\).",
+   "choices": [
+    {
+     "text": "\\({{(180*(1-min(1,abs(g-2)))+120*(1-min(1,abs(g-3)))+109.5*(1-min(1,abs(g-4)))+90*((1-min(1,abs(g-5)))+(1-min(1,abs(g-6)))))}}^\\circ\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{(120*(1-min(1,abs(g-2)))+109.5*(1-min(1,abs(g-3)))+90*(1-min(1,abs(g-4)))+180*((1-min(1,abs(g-5)))+(1-min(1,abs(g-6)))))}}^\\circ\\)",
+     "why": "Quell’angolo spetta a un altro numero di gruppi di elettroni."
+    },
+    {
+     "text": "\\({{(109.5*(1-min(1,abs(g-2)))+90*(1-min(1,abs(g-3)))+180*(1-min(1,abs(g-4)))+120*((1-min(1,abs(g-5)))+(1-min(1,abs(g-6)))))}}^\\circ\\)",
+     "why": "Quell’angolo spetta a un altro numero di gruppi di elettroni."
+    },
+    {
+     "text": "\\({{(90*(1-min(1,abs(g-2)))+180*(1-min(1,abs(g-3)))+120*(1-min(1,abs(g-4)))+109.5*((1-min(1,abs(g-5)))+(1-min(1,abs(g-6)))))}}^\\circ\\)",
+     "why": "Quell’angolo spetta a un altro numero di gruppi di elettroni."
+    },
+    {
+     "text": "\\(72^\\circ\\)",
+     "why": "Settantadue gradi separano i vertici di un pentagono regolare, che nessuna disposizione usa."
+    }
+   ]
+  },
+  {
+   "id": "pc08-coppie-solitarie",
+   "topic": "coppie solitarie e angoli",
+   "concepts": [
+    "coppie solitarie e angoli di legame"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un idruro del secondo periodo (esempio \\({{ctx}}\\)) ha l’atomo centrale con quattro gruppi di elettroni: legami con l’idrogeno \\({{4-n}}\\), coppie solitarie \\({{n}}\\). Quale angolo di legame si misura?",
+   "explanation": "Una coppia solitaria è attratta da un solo nucleo, occupa più spazio di una coppia di legame e stringe gli angoli: \\(109{,}5^\\circ\\) nel metano, \\(106{,}7^\\circ\\) nell’ammoniaca, \\(104{,}5^\\circ\\) nell’acqua. Qui l’angolo è di \\({{(109.5*(1-min(1,abs(n)))+106.7*(1-min(1,abs(n-1)))+104.5*(1-min(1,abs(n-2))))}}^\\circ\\).",
+   "choices": [
+    {
+     "text": "\\({{(109.5*(1-min(1,abs(n)))+106.7*(1-min(1,abs(n-1)))+104.5*(1-min(1,abs(n-2))))}}^\\circ\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{(106.7*(1-min(1,abs(n)))+104.5*(1-min(1,abs(n-1)))+109.5*(1-min(1,abs(n-2))))}}^\\circ\\)",
+     "why": "Ogni coppia solitaria in più stringe l’angolo di qualche grado."
+    },
+    {
+     "text": "\\({{(104.5*(1-min(1,abs(n)))+109.5*(1-min(1,abs(n-1)))+106.7*(1-min(1,abs(n-2))))}}^\\circ\\)",
+     "why": "Ogni coppia solitaria in più stringe l’angolo di qualche grado."
+    },
+    {
+     "text": "\\(120^\\circ\\)",
+     "why": "Centoventi gradi spettano a tre gruppi in un piano."
+    },
+    {
+     "text": "\\(92{,}1^\\circ\\)",
+     "why": "Angoli vicini a novanta gradi compaiono negli idruri del terzo periodo."
+    }
+   ]
+  },
+  {
+   "id": "pc08-equatoriali",
+   "topic": "posizioni assiali ed equatoriali",
+   "concepts": [
+    "posizioni assiali ed equatoriali",
+    "bipiramide trigonale e ottaedro"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "3-n",
+   "check": "risposta-3+n",
+   "prompt": "Una molecola \\(\\mathrm{AX}_{{{5-n}}}\\mathrm{E}_{{{n}}}\\) ha cinque gruppi di elettroni disposti a bipiramide trigonale (esempio \\({{ctx}}\\)). Quanti atomi X occupano posizioni equatoriali?",
+   "explanation": "Le tre posizioni equatoriali vanno prima alle coppie solitarie, che là respingono meno vicini; restano agli atomi \\(3-{{n}}={{risposta}}\\) posizioni equatoriali, e le due assiali.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "((3-n)+1-6*floor(((3-n)+1)/6))",
+     "why": "Le coppie solitarie scelgono le posizioni equatoriali: là hanno due soli vicini a 90 gradi, invece dei tre di una posizione assiale."
+    },
+    {
+     "value": "((3-n)+2-6*floor(((3-n)+2)/6))",
+     "why": "Le coppie solitarie scelgono le posizioni equatoriali: là hanno due soli vicini a 90 gradi, invece dei tre di una posizione assiale."
+    },
+    {
+     "value": "((3-n)+3-6*floor(((3-n)+3)/6))",
+     "why": "Le coppie solitarie scelgono le posizioni equatoriali: là hanno due soli vicini a 90 gradi, invece dei tre di una posizione assiale."
+    },
+    {
+     "value": "((3-n)+4-6*floor(((3-n)+4)/6))",
+     "why": "Le coppie solitarie scelgono le posizioni equatoriali: là hanno due soli vicini a 90 gradi, invece dei tre di una posizione assiale."
+    }
+   ]
+  },
+  {
+   "id": "pc08-piu-centri",
+   "topic": "molecole con più atomi centrali",
+   "concepts": [
+    "molecole con più atomi centrali"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "c",
+     "from": 0,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "6*a",
+   "check": "risposta-6*a",
+   "prompt": "Una catena di atomi di carbonio contiene carboni con quattro legami semplici, \\({{a}}\\); carboni con un doppio legame, \\({{b}}\\); carboni con un triplo legame, \\({{c}}\\). Quanti angoli di legame di circa \\(109{,}5^\\circ\\) si trovano attorno a questi carboni?",
+   "explanation": "Il modello si applica a ogni atomo centrale. Un carbonio con quattro gruppi è tetraedrico e i suoi quattro legami formano sei coppie, tutte a \\(109{,}5^\\circ\\): \\(6\\cdot{{a}}={{risposta}}\\). I carboni con un doppio legame hanno angoli di \\(120^\\circ\\), quelli con un triplo di \\(180^\\circ\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "4*a",
+     "why": "Gli angoli sono le coppie di legami: quattro legami ne formano sei."
+    },
+    {
+     "value": "a",
+     "why": "Ogni carbonio tetraedrico ha sei angoli di legame."
+    },
+    {
+     "value": "6*a+3*b",
+     "why": "I carboni con un doppio legame sono triangolari, con angoli di 120 gradi."
+    },
+    {
+     "value": "3*a",
+     "why": "Quattro legami formano sei coppie, cioè sei angoli."
+    }
+   ]
+  },
+  {
+   "id": "pc08-polare",
+   "topic": "forma e polarità",
+   "concepts": [
+    "forma e polarità"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 5
+    },
+    {
+     "name": "dx",
+     "values": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L’atomo centrale A di una molecola ha atomi X legati, tutti uguali, \\({{(2*(1-min(1,abs(i)))+2*(1-min(1,abs(i-1)))+3*(1-min(1,abs(i-2)))+4*(1-min(1,abs(i-3)))+3*(1-min(1,abs(i-4)))+5*(1-min(1,abs(i-5))))}}\\), e coppie solitarie \\({{((1-min(1,abs(i)))+2*(1-min(1,abs(i-1)))+(1-min(1,abs(i-2)))+(1-min(1,abs(i-3)))+2*(1-min(1,abs(i-4)))+(1-min(1,abs(i-5))))}}\\). In ogni legame A-X l’elettronegatività differisce di \\({{dx}}\\). Che cosa si può dire del suo momento dipolare?",
+   "explanation": "Le coppie solitarie rendono asimmetrica la disposizione degli atomi: i dipoli dei legami polari restano scompensati e la molecola è polare.",
+   "choices": [
+    {
+     "text": "è diverso da zero, perché le coppie solitarie rendono asimmetrica la disposizione degli atomi",
+     "correct": true
+    },
+    {
+     "text": "è nullo, perché tutti i legami sono uguali",
+     "why": "Legami uguali si compensano soltanto in una disposizione simmetrica."
+    },
+    {
+     "text": "è nullo, perché i legami fra atomi diversi sono apolari",
+     "why": "Con una differenza di elettronegatività di \\({{dx}}\\) i legami sono polari."
+    },
+    {
+     "text": "vale la somma dei moduli dei dipoli dei legami",
+     "why": "I dipoli si sommano come vettori, e in parte si compensano."
+    },
+    {
+     "text": "è nullo, perché le coppie solitarie non portano carica",
+     "why": "Le coppie solitarie spostano la distribuzione degli elettroni e contano nella forma."
+    }
+   ]
+  },
+  {
+   "id": "pc08-apolare",
+   "topic": "forma e polarità",
+   "concepts": [
+    "forma e polarità",
+    "somma vettoriale dei dipoli"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 6
+    },
+    {
+     "name": "dx",
+     "values": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L’atomo centrale A di una molecola ha atomi X legati, tutti uguali, \\({{(2*(1-min(1,abs(i)))+3*(1-min(1,abs(i-1)))+4*(1-min(1,abs(i-2)))+5*(1-min(1,abs(i-3)))+6*(1-min(1,abs(i-4)))+2*(1-min(1,abs(i-5)))+4*(1-min(1,abs(i-6))))}}\\), e coppie solitarie \\({{(3*(1-min(1,abs(i-5)))+2*(1-min(1,abs(i-6))))}}\\). In ogni legame A-X l’elettronegatività differisce di \\({{dx}}\\). Che cosa si può dire del suo momento dipolare?",
+   "explanation": "La disposizione degli atomi X è simmetrica attorno all’atomo centrale, e le eventuali coppie solitarie si dispongono anch’esse in modo simmetrico: i dipoli dei legami si sommano a zero.",
+   "choices": [
+    {
+     "text": "è nullo, perché per simmetria i dipoli dei legami si compensano",
+     "correct": true
+    },
+    {
+     "text": "è diverso da zero, perché i legami sono polari",
+     "why": "I dipoli dei legami si sommano come vettori, e qui si annullano."
+    },
+    {
+     "text": "è diverso da zero, perché l’atomo centrale è più elettronegativo",
+     "why": "Conta la somma vettoriale dei dipoli, che la simmetria annulla."
+    },
+    {
+     "text": "vale la somma dei moduli dei dipoli dei legami",
+     "why": "I dipoli si sommano come vettori, e in parte si compensano."
+    },
+    {
+     "text": "è nullo, perché i legami fra atomi diversi sono apolari",
+     "why": "Con una differenza di elettronegatività di \\({{dx}}\\) i legami sono polari."
+    }
+   ]
+  },
+  {
+   "id": "pc08-dipoli",
+   "topic": "somma vettoriale dei dipoli",
+   "concepts": [
+    "somma vettoriale dei dipoli"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "N",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "name": "mu",
+     "values": [
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1,
+      1.1,
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.7,
+      1.8,
+      1.9,
+      2,
+      2.2,
+      2.4
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mu)"
+   ],
+   "answer": "N*mu*c",
+   "check": "risposta-N*mu*c",
+   "prompt": "In una molecola \\({{N}}\\) legami uguali, con dipolo di \\({{mu}}\\ \\mathrm{D}\\) ciascuno, formano tutti lo stesso angolo \\(\\alpha\\) con l’asse di simmetria, e \\(\\cos\\alpha={{c}}\\). Le componenti perpendicolari all’asse si annullano. Quanto vale il momento dipolare della molecola?",
+   "explanation": "Lungo l’asse si sommano le proiezioni dei dipoli: \\(\\mu={{N}}\\cdot{{mu}}\\cdot{{c}}={{risposta}}\\ \\mathrm{D}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{D}\\)",
+   "distractors": [
+    {
+     "value": "mu*c",
+     "why": "I legami sono più di uno, e le loro proiezioni si sommano."
+    },
+    {
+     "value": "N*mu",
+     "why": "Si sommano le sole componenti lungo l’asse, cioè i dipoli per il coseno."
+    },
+    {
+     "value": "0",
+     "why": "Le componenti lungo l’asse hanno lo stesso verso e si sommano."
+    },
+    {
+     "value": "N*mu*c/2",
+     "why": "Il coseno proietta già ciascun dipolo sull’asse: non serve dividere."
+    }
+   ]
+  },
+  {
+   "id": "pc08-ibridi",
+   "topic": "orbitali ibridi",
+   "concepts": [
+    "orbitali ibridi"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "s",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "name": "d",
+     "from": 0,
+     "to": 2
+    },
+    {
+     "name": "t",
+     "from": 0,
+     "to": 1
+    },
+    {
+     "name": "l",
+     "from": 0,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "1-min(1,abs(s+2*d+3*t+l-4))",
+    "s+d+t"
+   ],
+   "answer": "s+d+t+l-1",
+   "check": "risposta-(s+d+t+l)+1",
+   "prompt": "Un atomo del secondo periodo ha l’ottetto completo (esempio \\({{ctx}}\\)) con legami semplici \\({{s}}\\), legami doppi \\({{d}}\\), legami tripli \\({{t}}\\) e coppie solitarie \\({{l}}\\). Quanti orbitali p entrano, con l’orbitale s, nei suoi orbitali ibridi?",
+   "explanation": "Attorno all’atomo ci sono \\({{s+d+t+l}}\\) gruppi di elettroni, che chiedono altrettanti ibridi: l’orbitale s si combina con \\({{risposta}}\\) orbitali p. Gli orbitali p rimasti formano i legami π.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "((s+d+t+l-1)+1-5*floor(((s+d+t+l-1)+1)/5))",
+     "why": "Ogni gruppo di elettroni occupa un ibrido: tanti gruppi, tanti ibridi, formati dall’orbitale s e da un orbitale p in meno del numero dei gruppi."
+    },
+    {
+     "value": "((s+d+t+l-1)+2-5*floor(((s+d+t+l-1)+2)/5))",
+     "why": "Ogni gruppo di elettroni occupa un ibrido: tanti gruppi, tanti ibridi, formati dall’orbitale s e da un orbitale p in meno del numero dei gruppi."
+    },
+    {
+     "value": "((s+d+t+l-1)+3-5*floor(((s+d+t+l-1)+3)/5))",
+     "why": "Ogni gruppo di elettroni occupa un ibrido: tanti gruppi, tanti ibridi, formati dall’orbitale s e da un orbitale p in meno del numero dei gruppi."
+    },
+    {
+     "value": "((s+d+t+l-1)+4-5*floor(((s+d+t+l-1)+4)/5))",
+     "why": "Ogni gruppo di elettroni occupa un ibrido: tanti gruppi, tanti ibridi, formati dall’orbitale s e da un orbitale p in meno del numero dei gruppi."
+    }
+   ]
+  },
+  {
+   "id": "pc08-coulson",
+   "topic": "relazione di Coulson",
+   "concepts": [
+    "carattere s e relazione di Coulson"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      3,
+      4,
+      19,
+      24,
+      49
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "100/(1+lam)",
+   "check": "risposta*(1+lam)-100",
+   "prompt": "Due ibridi di legame equivalenti di uno stesso atomo (esempio \\({{ctx}}\\)) formano un angolo \\(\\theta\\) con \\(\\cos\\theta={{frac(-1,lam)}}\\). Con la relazione di Coulson, \\(\\cos\\theta=-1/\\lambda\\), quale percentuale di carattere s ha ciascun ibrido?",
+   "explanation": "La relazione dà \\(\\lambda={{lam}}\\), e la frazione di carattere s è \\(1/(1+\\lambda)=1/{{1+lam}}\\), cioè il \\({{risposta}}\\%\\).",
+   "avanzato": true,
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100-100/(1+lam)",
+     "why": "Quella è la percentuale di carattere p."
+    },
+    {
+     "value": "200/(1+lam)",
+     "why": "Ciascun ibrido ha la sua frazione \\(1/(1+\\lambda)\\), senza raddoppiarla."
+    },
+    {
+     "value": "lam",
+     "why": "Quello è il peso dei p, \\(\\lambda\\)."
+    },
+    {
+     "value": "1+lam",
+     "why": "Quello è il denominatore \\(1+\\lambda\\); la frazione è il suo inverso."
+    }
+   ]
+  },
+  {
+   "id": "pc08-tetraedro",
+   "topic": "angolo del tetraedro",
+   "concepts": [
+    "angolo del tetraedro"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "a1",
+     "values": [
+      -1,
+      1
+     ]
+    },
+    {
+     "name": "a2",
+     "values": [
+      -1,
+      1
+     ]
+    },
+    {
+     "name": "a3",
+     "values": [
+      -1,
+      1
+     ]
+    },
+    {
+     "name": "b1",
+     "values": [
+      -1,
+      1
+     ]
+    },
+    {
+     "name": "b2",
+     "values": [
+      -1,
+      1
+     ]
+    },
+    {
+     "name": "b3",
+     "values": [
+      -1,
+      1
+     ]
+    }
+   ],
+   "guards": [
+    "abs(abs(a1*b1+a2*b2+a3*b3)-3)"
+   ],
+   "answer": "(a1*b1+a2*b2+a3*b3)/3",
+   "check": "risposta*3-(a1*b1+a2*b2+a3*b3)",
+   "prompt": "Dal centro di un cubo si tracciano le direzioni verso i vertici \\(({{a1}},{{a2}},{{a3}})\\) e \\(({{b1}},{{b2}},{{b3}})\\). Quanto vale il coseno dell’angolo fra le due direzioni?",
+   "explanation": "Il prodotto scalare vale \\({{a1*b1+a2*b2+a3*b3}}\\) e ogni vettore ha modulo \\(\\sqrt3\\): \\(\\cos\\theta={{frac(a1*b1+a2*b2+a3*b3,3)}}\\). Il valore \\(-1/3\\) dà l’angolo del tetraedro, \\(109{,}5^\\circ\\); il valore \\(1/3\\) il suo supplementare, \\(70{,}5^\\circ\\).",
+   "avanzato": true,
+   "format": "\\({{frac(round(valore*9),9)}}\\)",
+   "distractors": [
+    {
+     "value": "a1*b1+a2*b2+a3*b3",
+     "why": "Il prodotto scalare va diviso per il prodotto dei moduli, \\(\\sqrt3\\cdot\\sqrt3=3\\)."
+    },
+    {
+     "value": "-(a1*b1+a2*b2+a3*b3)/3",
+     "why": "Il segno del coseno è quello del prodotto scalare."
+    },
+    {
+     "value": "(a1*b1+a2*b2+a3*b3)/9",
+     "why": "Il prodotto dei moduli vale 3, cioè \\(\\sqrt3\\cdot\\sqrt3\\)."
+    },
+    {
+     "value": "0",
+     "why": "Le due direzioni sono perpendicolari soltanto se il prodotto scalare è nullo."
+    }
+   ]
+  },
+  {
+   "id": "pc08-limiti",
+   "topic": "limiti del modello VSEPR",
+   "concepts": [
+    "limiti del modello VSEPR"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 15
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un idruro del terzo periodo (esempio \\({{ctx}}\\)) ha l’atomo centrale con quattro gruppi: legami con l’idrogeno \\({{4-n}}\\), coppie solitarie \\({{n}}\\). Il modello VSEPR prevede un angolo di poco inferiore a \\(109{,}5^\\circ\\). Che cosa si misura?",
+   "explanation": "Fosforo e zolfo usano per i legami orbitali quasi puramente p, a circa novanta gradi, e lasciano l’orbitale s alla coppia solitaria: la fosfina ha \\(93{,}3^\\circ\\), il solfuro di idrogeno \\(92{,}1^\\circ\\).",
+   "choices": [
+    {
+     "text": "un angolo vicino a 90 gradi, perché i legami usano orbitali quasi puramente p",
+     "correct": true
+    },
+    {
+     "text": "un angolo di 109,5 gradi, perché le coppie solitarie non contano",
+     "why": "Le coppie solitarie contano, e qui stringono l’angolo molto più del previsto."
+    },
+    {
+     "text": "un angolo vicino a 107 gradi, come prevede il modello",
+     "why": "Quello è il valore dell’ammoniaca, del secondo periodo."
+    },
+    {
+     "text": "un angolo di 120 gradi, perché la molecola diventa planare",
+     "why": "La molecola resta piramidale o piegata."
+    },
+    {
+     "text": "un angolo di 180 gradi, perché gli orbitali 3p sono più grandi",
+     "why": "Orbitali più diffusi non allineano i legami."
+    }
+   ]
+  },
+  {
+   "id": "pc08-misura",
+   "topic": "misura della forma molecolare",
+   "concepts": [
+    "misura della forma molecolare"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 280,
+     "to": 700,
+     "step": 20
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un laboratorio (esempio \\({{ctx}}\\)) vuole misurare le distanze fra tutte le coppie di atomi di molecole apolari isolate, in un gas a \\({{T}}\\ \\mathrm{K}\\). Quale tecnica sceglie?",
+   "explanation": "La diffrazione elettronica in fase gassosa dà le distanze fra tutte le coppie di atomi di molecole isolate, anche apolari.",
+   "choices": [
+    {
+     "text": "la diffrazione elettronica in fase gassosa",
+     "correct": true
+    },
+    {
+     "text": "la diffrazione di raggi X",
+     "why": "La diffrazione di raggi X richiede un cristallo."
+    },
+    {
+     "text": "la spettroscopia rotazionale",
+     "why": "La spettroscopia rotazionale vede soltanto molecole polari, che assorbono le microonde."
+    },
+    {
+     "text": "il modello VSEPR",
+     "why": "Il modello prevede la forma, senza misurarla."
+    },
+    {
+     "text": "la misura del momento dipolare",
+     "why": "Il momento dipolare dice se la molecola è polare, senza dare le distanze."
+    }
+   ]
+  },
+  {
+   "id": "pc08-chiralita",
+   "topic": "carbonio tetraedrico e chiralità",
+   "concepts": [
+    "carbonio tetraedrico e chiralità"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 105,
+     "to": 112
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un atomo di carbonio (esempio \\({{ctx}}\\)) è legato a quattro gruppi tutti diversi, con angoli fra i legami di circa \\({{a}}^\\circ\\). Perché si possono costruire due molecole diverse con gli stessi legami?",
+   "explanation": "I quattro legami puntano verso i vertici di un tetraedro: con quattro gruppi diversi le due disposizioni possibili sono immagini speculari non sovrapponibili, come la mano destra e la sinistra.",
+   "choices": [
+    {
+     "text": "perché le due disposizioni tetraedriche sono immagini speculari non sovrapponibili",
+     "correct": true
+    },
+    {
+     "text": "perché il carbonio è planare e i gruppi possono stare sopra o sotto il piano",
+     "why": "Con un carbonio planare le due immagini speculari si sovrapporrebbero."
+    },
+    {
+     "text": "perché uno dei legami è doppio",
+     "why": "I quattro legami sono semplici."
+    },
+    {
+     "text": "perché i gruppi ruotano attorno ai legami semplici",
+     "why": "La rotazione attorno ai legami semplici trasforma una disposizione in sé stessa."
+    },
+    {
+     "text": "perché il carbonio ha una coppia solitaria",
+     "why": "Con quattro legami il carbonio non ha coppie solitarie."
+    }
+   ]
+  },
+  {
+   "id": "pc08-stereoisomeri",
+   "topic": "carbonio tetraedrico e chiralità",
+   "concepts": [
+    "carbonio tetraedrico e chiralità",
+    "molecole con più atomi centrali"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 7
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "pow(2,n)",
+   "check": "risposta-pow(2,n)",
+   "prompt": "Una molecola (esempio \\({{ctx}}\\)) ha \\({{n}}\\) atomi di carbonio legati ciascuno a quattro gruppi diversi, e nessuna simmetria interna. Quanti stereoisomeri può avere al massimo?",
+   "explanation": "Ogni carbonio con quattro gruppi diversi ammette due disposizioni speculari, indipendenti dalle altre: \\(2^{{{n}}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*n",
+     "why": "Le scelte dei diversi carboni si combinano: si moltiplicano, invece di sommarsi."
+    },
+    {
+     "value": "n",
+     "why": "Ogni carbonio di quel tipo raddoppia il numero delle disposizioni."
+    },
+    {
+     "value": "pow(2,n+1)",
+     "why": "Con un solo carbonio di quel tipo le disposizioni sono due."
+    },
+    {
+     "value": "pow(3,n)",
+     "why": "Ogni carbonio di quel tipo ammette due disposizioni, speculari."
+    }
+   ]
+  },
+  {
+   "id": "pc08-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "misura della forma molecolare"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      0.5,
+      0.8,
+      1,
+      1.2,
+      1.5,
+      1.6,
+      2,
+      2.4,
+      2.45,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      40,
+      50,
+      60,
+      80
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "floor(log10(0.3/f))",
+   "check": "risposta-floor(log10(0.3/f))",
+   "prompt": "Le molecole polari ruotano assorbendo microonde: una misura (esempio \\({{ctx}}\\)) usa radiazione di \\({{f}}\\ \\mathrm{GHz}\\). Qual è l’ordine di grandezza della lunghezza d’onda, in metri?",
+   "explanation": "La lunghezza d’onda vale \\(c/f=3\\cdot10^8/({{f}}\\cdot10^9)\\ \\mathrm{m}\\), dell’ordine di \\(10^{{{risposta}}}\\ \\mathrm{m}\\).",
+   "format": "\\(10^{{{valore}}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(0.3/f))+1",
+     "why": "Il conto va rifatto con la frequenza data."
+    },
+    {
+     "value": "floor(log10(0.3/f))-1",
+     "why": "Il conto va rifatto con la frequenza data."
+    },
+    {
+     "value": "floor(log10(0.3/f))+9",
+     "why": "Un gigahertz vale \\(10^9\\) hertz."
+    },
+    {
+     "value": "floor(log10(0.3/f))-2",
+     "why": "Il conto va rifatto con la frequenza data."
+    }
+   ]
+  }
+ ]
+}

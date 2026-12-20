@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1205 su 72 unità delle 125 con moduli, per una riserva di 9.312.888 quesiti concreti. I concetti coperti sono 1214 dei 1214 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1222 su 73 unità delle 125 con moduli, per una riserva di 9.313.867 quesiti concreti. I concetti coperti sono 1231 dei 1231 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -15,6 +15,7 @@ Finora i modelli sono 1205 su 72 unità delle 125 con moduli, per una riserva di
 | chemistry-05 | 21 | 1619 | 21 | 21 | nessuno |
 | chemistry-06 | 17 | 30.516 | 18 | 18 | nessuno |
 | chemistry-07 | 20 | 54.958 | 16 | 16 | nessuno |
+| chemistry-08 | 17 | 979 | 17 | 17 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -267,6 +268,30 @@ Difficoltà: 7 base, 7 media, 3 alta.
 | `pc07-ordini` | ordini di grandezza | media | 90 | 86 | ordini di grandezza |
 
 Difficoltà: 4 base, 10 media, 6 alta.
+
+## chemistry-08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc08-axe` | gruppi di elettroni | base | 90 | 25 | gruppi di elettroni e notazione AXE |
+| `pc08-gruppi` | gruppi con legami multipli ed elettroni spaiati | media | 100 | 21 | legami multipli ed elettroni spaiati; modello VSEPR |
+| `pc08-disposizione` | disposizioni fondamentali | base | 80 | 40 | disposizioni lineare, triangolare e tetraedrica; bipiramide trigonale e ottaedro; modello VSEPR; angolo del tetraedro |
+| `pc08-coppie-solitarie` | coppie solitarie e angoli | media | 90 | 36 | coppie solitarie e angoli di legame |
+| `pc08-equatoriali` | posizioni assiali ed equatoriali | media | 90 | 24 | posizioni assiali ed equatoriali; bipiramide trigonale e ottaedro |
+| `pc08-piu-centri` | molecole con più atomi centrali | media | 100 | 120 | molecole con più atomi centrali |
+| `pc08-polare` | forma e polarità | media | 90 | 102 | forma e polarità |
+| `pc08-apolare` | forma e polarità | media | 90 | 119 | forma e polarità; somma vettoriale dei dipoli |
+| `pc08-dipoli` | somma vettoriale dei dipoli | alta | 120 | 151 | somma vettoriale dei dipoli |
+| `pc08-ibridi` | orbitali ibridi | media | 90 | 30 | orbitali ibridi |
+| `pc08-coulson` | relazione di Coulson | alta | 120 | 25 | carattere s e relazione di Coulson |
+| `pc08-tetraedro` | angolo del tetraedro | alta | 120 | 48 | angolo del tetraedro |
+| `pc08-limiti` | limiti del modello VSEPR | media | 90 | 30 | limiti del modello VSEPR |
+| `pc08-misura` | misura della forma molecolare | base | 80 | 66 | misura della forma molecolare |
+| `pc08-chiralita` | carbonio tetraedrico e chiralità | base | 80 | 40 | carbonio tetraedrico e chiralità |
+| `pc08-stereoisomeri` | carbonio tetraedrico e chiralità | media | 90 | 30 | carbonio tetraedrico e chiralità; molecole con più atomi centrali |
+| `pc08-ordini` | ordini di grandezza | media | 90 | 72 | ordini di grandezza; misura della forma molecolare |
+
+Difficoltà: 4 base, 10 media, 3 alta.
 
 ## math-a
 

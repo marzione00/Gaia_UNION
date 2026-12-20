@@ -79,6 +79,17 @@
    "riserva": 54958
   },
   {
+   "unit": "chemistry-08",
+   "planet": 57,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Geometria molecolare e VSEPR · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-08.json",
+   "modelli": 17,
+   "concetti": 17,
+   "riserva": 979
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
