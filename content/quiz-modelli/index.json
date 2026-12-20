@@ -440,6 +440,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 2633
+  },
+  {
+   "unit": "physics-16",
+   "planet": 40,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Oscillazioni · modelli parametrici",
+   "path": "content/quiz-modelli/physics-16.json",
+   "modelli": 20,
+   "concetti": 20,
+   "riserva": 1380
   }
  ]
 }

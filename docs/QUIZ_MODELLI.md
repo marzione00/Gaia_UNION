@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 720 su 40 unità delle 125 con moduli, per una riserva di 9.129.296 quesiti concreti. I concetti coperti sono 732 dei 732 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 740 su 41 unità delle 125 con moduli, per una riserva di 9.130.676 quesiti concreti. I concetti coperti sono 752 dei 752 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -48,6 +48,7 @@ Finora i modelli sono 720 su 40 unità delle 125 con moduli, per una riserva di 
 | physics-13 | 16 | 1707 | 16 | 16 | nessuno |
 | physics-14 | 15 | 5013 | 16 | 16 | nessuno |
 | physics-15 | 16 | 2633 | 16 | 16 | nessuno |
+| physics-16 | 20 | 1380 | 20 | 20 | nessuno |
 
 ## math-a
 
@@ -1048,3 +1049,30 @@ Difficoltà: 2 base, 6 media, 7 alta.
 | `pf15-velocita-limite-immerso` | velocità limite di un corpo immerso | alta | 130 | 720 | velocità limite di un corpo immerso; peso efficace |
 
 Difficoltà: 2 base, 7 media, 7 alta.
+
+## physics-16
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf16-forza-richiamo` | forza di richiamo | base | 70 | 77 | forza di richiamo e posizione di equilibrio; legge di Hooke e costante elastica |
+| `pf16-costante-elastica` | costante elastica | media | 90 | 78 | legge di Hooke e costante elastica |
+| `pf16-equazione-armonica` | equazione del moto armonico | media | 100 | 71 | equazione del moto armonico; velocità e accelerazione nel moto armonico |
+| `pf16-velocita-massima` | ampiezza, pulsazione, fase | base | 80 | 91 | ampiezza, pulsazione, fase; velocità e accelerazione nel moto armonico |
+| `pf16-accelerazione-massima` | accelerazione massima | media | 90 | 62 | velocità e accelerazione nel moto armonico; equazione del moto armonico |
+| `pf16-periodo-frequenza` | periodo e frequenza | base | 70 | 120 | periodo e frequenza |
+| `pf16-isocronismo` | isocronismo | media | 90 | 132 | isocronismo; periodo e frequenza |
+| `pf16-soluzione-coseno` | soluzione x(t) | media | 110 | 27 | soluzione x(t) = A cos(ωt + φ); ampiezza, pulsazione, fase |
+| `pf16-energia-oscillatore` | energia dell’oscillatore | media | 100 | 128 | energia cinetica e potenziale elastica; legge di Hooke e costante elastica |
+| `pf16-ritratto-fase` | conservazione dell’energia e ritratto di fase | alta | 130 | 133 | conservazione dell'energia e ritratto di fase; energia cinetica e potenziale elastica |
+| `pf16-pendolo` | pendolo semplice | alta | 120 | 29 | pendolo semplice; dipendenza del periodo da g e dalla lunghezza |
+| `pf16-piccoli-angoli` | approssimazione dei piccoli angoli | media | 110 | 58 | approssimazione dei piccoli angoli |
+| `pf16-dipendenza-periodo` | dipendenza del periodo da g e dalla lunghezza | alta | 120 | 35 | dipendenza del periodo da g e dalla lunghezza |
+| `pf16-misura-g` | misura di g con un pendolo | alta | 130 | 82 | misura di g con un pendolo |
+| `pf16-incertezza` | incertezza di una misura di tempo | media | 110 | 56 | incertezza di una misura di tempo |
+| `pf16-armonico-circolare` | moto armonico e moto circolare uniforme | media | 110 | 48 | moto armonico e moto circolare uniforme |
+| `pf16-limiti-modello` | limiti del modello ideale | media | 110 | 47 | limiti del modello ideale (grandi ampiezze, attrito) |
+| `pf16-risonanza` | frequenza propria e risonanza | alta | 130 | 26 | frequenza propria e risonanza |
+| `pf16-oscillazioni-molecolari` | oscillazioni molecolari | alta | 140 | 30 | oscillazioni molecolari; frequenza propria e risonanza |
+| `pf16-orologi` | orologi, dal pendolo al quarzo | media | 120 | 50 | orologi, dal pendolo al quarzo e all'atomo |
+
+Difficoltà: 3 base, 11 media, 6 alta.
