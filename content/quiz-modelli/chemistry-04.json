@@ -1,0 +1,1301 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-04",
+ "planet": 53,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Livelli atomici e spettri · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc04-frequenza",
+   "topic": "frequenza della luce",
+   "concepts": [
+    "luce come onda elettromagnetica",
+    "lunghezza d'onda, frequenza e numero d'onda"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "L",
+     "values": [
+      300,
+      375,
+      500,
+      600,
+      750,
+      1000,
+      1500,
+      3000
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(L)",
+    "abs(ctx)"
+   ],
+   "answer": "3000/L",
+   "check": "risposta*L-3000",
+   "prompt": "La sorgente numero \\({{ctx}}\\) emette luce di lunghezza d’onda \\({{L}}\\) nanometri. Quanto vale la frequenza, in unità di \\(10^{14}\\) hertz, con \\(c=3\\cdot10^{8}\\ \\mathrm{m/s}\\)?",
+   "explanation": "La frequenza vale \\(c/\\lambda=3\\cdot10^{8}/({{L}}\\cdot10^{-9})={{risposta}}\\cdot10^{14}\\) hertz.",
+   "format": "\\({{valore}}\\cdot10^{14}\\ \\mathrm{Hz}\\)",
+   "distractors": [
+    {
+     "value": "30000/L",
+     "why": "Un nanometro vale \\(10^{-9}\\) metri: il fattore dieci è di troppo."
+    },
+    {
+     "value": "300000/L",
+     "why": "Un nanometro vale \\(10^{-9}\\) metri: il fattore cento è di troppo."
+    },
+    {
+     "value": "L",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "3*L",
+     "why": "La frequenza vale \\(c\\) diviso la lunghezza d’onda."
+    }
+   ]
+  },
+  {
+   "id": "pc04-numero-onda",
+   "topic": "numero d'onda",
+   "concepts": [
+    "lunghezza d'onda, frequenza e numero d'onda"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "L",
+     "values": [
+      200,
+      250,
+      400,
+      500,
+      1000,
+      2000,
+      2500,
+      4000,
+      5000,
+      10000
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(L)",
+    "abs(ctx)"
+   ],
+   "answer": "10000000/L",
+   "check": "risposta*L-10000000",
+   "prompt": "Nello spettro numero \\({{ctx}}\\) una riga cade a \\({{L}}\\) nanometri. Quanto vale il suo numero d’onda, in centimetri alla meno uno?",
+   "explanation": "Il numero d’onda è l’inverso della lunghezza d’onda: un centimetro contiene \\(10^{7}\\) nanometri, quindi \\(10^{7}/{{L}}={{risposta}}\\ \\mathrm{cm^{-1}}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{cm^{-1}}\\)",
+   "distractors": [
+    {
+     "value": "1000000000/L",
+     "why": "Quello è il numero d’onda per metro; si chiede per centimetro."
+    },
+    {
+     "value": "100000/L",
+     "why": "Un centimetro contiene \\(10^{7}\\) nanometri."
+    },
+    {
+     "value": "L",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "100000000/L",
+     "why": "Un centimetro contiene \\(10^{7}\\) nanometri, senza fattori in più."
+    }
+   ]
+  },
+  {
+   "id": "pc04-spettro",
+   "topic": "spettro elettromagnetico",
+   "concepts": [
+    "spettro elettromagnetico",
+    "fotoni ed energia di Planck"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "L1",
+     "values": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "L2",
+     "values": [
+      500,
+      1000,
+      2000,
+      5000,
+      10000,
+      20000
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,1-abs(L2-10*L1*round(L2/(10*L1))))",
+    "abs(L2/L1-10)"
+   ],
+   "answer": "L2/L1",
+   "check": "risposta*L1-L2",
+   "prompt": "Un fotone di raggi X o ultravioletti ha lunghezza d’onda di \\({{L1}}\\) nanometri, uno di luce visibile o infrarossa di \\({{L2}}\\) nanometri. Quante volte l’energia del primo supera quella del secondo?",
+   "explanation": "L’energia di un fotone vale \\(hc/\\lambda\\), inversamente proporzionale alla lunghezza d’onda: \\({{L2}}/{{L1}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "10*L2/L1",
+     "why": "Il rapporto fra le energie è l’inverso di quello fra le lunghezze d’onda, senza fattori."
+    },
+    {
+     "value": "L2/(10*L1)",
+     "why": "Il rapporto fra le energie è l’inverso di quello fra le lunghezze d’onda, senza fattori."
+    },
+    {
+     "value": "L2",
+     "why": "Quella è la lunghezza d’onda del secondo fotone."
+    },
+    {
+     "value": "L2-L1",
+     "why": "Le energie stanno nel rapporto inverso delle lunghezze d’onda, e la differenza dice altro."
+    }
+   ]
+  },
+  {
+   "id": "pc04-spettri",
+   "topic": "spettri di emissione e di assorbimento",
+   "concepts": [
+    "spettri continui, di emissione e di assorbimento"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 1800,
+     "to": 3600,
+     "step": 100
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(T)",
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La luce di una lampada a incandescenza a \\({{T}}\\) kelvin attraversa un tubo che contiene un gas freddo di \\({{n}}\\) elementi diversi, poi entra in uno spettroscopio. Che cosa si vede?",
+   "explanation": "Il filamento caldo dà uno spettro continuo; il gas freddo assorbe soltanto le frequenze delle sue transizioni, quindi sullo sfondo continuo compaiono righe scure: uno spettro di assorbimento.",
+   "choices": [
+    {
+     "text": "uno spettro continuo attraversato da righe scure",
+     "correct": true
+    },
+    {
+     "text": "soltanto righe colorate su sfondo nero",
+     "why": "Quello è lo spettro di emissione di un gas caldo, senza la lampada dietro."
+    },
+    {
+     "text": "uno spettro continuo senza righe",
+     "why": "Il gas freddo assorbe le frequenze delle sue transizioni."
+    },
+    {
+     "text": "una sola riga per ciascun elemento",
+     "why": "Ogni elemento ha molte transizioni, quindi molte righe."
+    },
+    {
+     "text": "righe scure su sfondo nero",
+     "why": "Le righe scure si vedono soltanto contro uno sfondo luminoso."
+    }
+   ]
+  },
+  {
+   "id": "pc04-transizioni",
+   "topic": "transizioni nell’atomo di idrogeno",
+   "concepts": [
+    "formula di Rydberg e serie dell'idrogeno",
+    "livelli energetici e transizioni"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(n1)"
+   ],
+   "answer": "1/(n1*n1)-1/((n1+d)*(n1+d))",
+   "check": "risposta-1/(n1*n1)+1/((n1+d)*(n1+d))",
+   "prompt": "Nell’atomo di idrogeno un elettrone scende dal livello \\({{n1+d}}\\) al livello \\({{n1}}\\). Quanto vale l’energia del fotone emesso, in unità di \\(13{,}6\\ \\mathrm{eV}\\)?",
+   "explanation": "I livelli valgono \\(-13{,}6/n^2\\) elettronvolt, quindi il fotone porta \\(1/{{n1}}^2-1/{{n1+d}}^2\\) volte \\(13{,}6\\ \\mathrm{eV}\\): la stessa parentesi della formula di Rydberg.",
+   "format": "\\({{frac(round(valore*n1*n1*(n1+d)*(n1+d)),n1*n1*(n1+d)*(n1+d))}}\\cdot13{,}6\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "1/(n1*n1)+1/((n1+d)*(n1+d))",
+     "why": "Il termine del livello più alto si sottrae."
+    },
+    {
+     "value": "1/n1-1/(n1+d)",
+     "why": "I livelli dipendono dall’inverso del quadrato di \\(n\\)."
+    },
+    {
+     "value": "1/(n1*n1)",
+     "why": "Quella è l’energia per strappare l’elettrone dal livello di arrivo."
+    },
+    {
+     "value": "2/(n1*n1)-2/((n1+d)*(n1+d))",
+     "why": "La parentesi va moltiplicata per 13,6 eV, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pc04-wien",
+   "topic": "radiazione del corpo nero",
+   "concepts": [
+    "radiazione del corpo nero e legge di Wien"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "T",
+     "values": [
+      1000,
+      1450,
+      2000,
+      2500,
+      2900,
+      5000,
+      5800,
+      7250,
+      10000,
+      14500,
+      29000
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(T)",
+    "abs(ctx)"
+   ],
+   "answer": "2900000/T",
+   "check": "risposta*T-2900000",
+   "prompt": "La stella numero \\({{ctx}}\\) ha superficie a \\({{T}}\\) kelvin. A quale lunghezza d’onda cade il massimo della sua emissione, con la costante di Wien \\(2{,}9\\cdot10^{-3}\\ \\mathrm{m\\cdot K}\\)?",
+   "explanation": "La legge di Wien dà \\(\\lambda_{max}=b/T=2{,}9\\cdot10^{-3}/{{T}}\\) metri, cioè \\({{risposta}}\\) nanometri: più calda è la superficie, più corta è la lunghezza d’onda del picco.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "29000000/T",
+     "why": "Un metro vale \\(10^{9}\\) nanometri: il fattore dieci è di troppo."
+    },
+    {
+     "value": "290000/T",
+     "why": "Un metro vale \\(10^{9}\\) nanometri."
+    },
+    {
+     "value": "T",
+     "why": "Quella è la temperatura in kelvin."
+    },
+    {
+     "value": "5800000/T",
+     "why": "La costante di Wien vale 2,9 per \\(10^{-3}\\) metri per kelvin, senza raddoppi."
+    }
+   ]
+  },
+  {
+   "id": "pc04-planck",
+   "topic": "energia di un fotone",
+   "concepts": [
+    "fotoni ed energia di Planck"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(ctx)"
+   ],
+   "answer": "6.63*f",
+   "check": "risposta-6.63*f",
+   "prompt": "Il laser numero \\({{ctx}}\\) emette radiazione di frequenza \\({{f}}\\cdot10^{14}\\) hertz. Quanta energia porta ciascun fotone, con \\(h=6{,}63\\cdot10^{-34}\\ \\mathrm{J\\cdot s}\\)?",
+   "explanation": "L’energia di un fotone vale \\(E=h\\nu=6{,}63\\cdot10^{-34}\\cdot{{f}}\\cdot10^{14}={{risposta}}\\cdot10^{-20}\\) joule.",
+   "format": "\\({{valore}}\\cdot10^{-20}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "6.63*f*10",
+     "why": "Le potenze di dieci danno \\(10^{-20}\\), senza un fattore dieci in più."
+    },
+    {
+     "value": "6.63+f",
+     "why": "La costante di Planck moltiplica la frequenza."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la frequenza, in unità di \\(10^{14}\\) hertz."
+    },
+    {
+     "value": "6.63*f/10",
+     "why": "Le potenze di dieci danno \\(10^{-20}\\), senza un fattore dieci in meno."
+    }
+   ]
+  },
+  {
+   "id": "pc04-fotoelettrico",
+   "topic": "effetto fotoelettrico",
+   "concepts": [
+    "effetto fotoelettrico"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "E",
+     "values": [
+      2.6,
+      2.8,
+      3.0,
+      3.2,
+      3.5,
+      3.8,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5
+     ]
+    },
+    {
+     "name": "W",
+     "values": [
+      2.1,
+      2.3,
+      2.5,
+      2.9,
+      4.3,
+      4.7,
+      5.1
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,E-W-0.05)",
+    "abs(E-2*W)",
+    "abs(2*E-3*W)"
+   ],
+   "answer": "E-W",
+   "check": "risposta-E+W",
+   "prompt": "Su un metallo con lavoro di estrazione \\({{W}}\\ \\mathrm{eV}\\) arrivano fotoni da \\({{E}}\\ \\mathrm{eV}\\). Quanta energia cinetica massima hanno gli elettroni emessi?",
+   "explanation": "Il fotone cede tutta la sua energia a un elettrone, che ne spende \\({{W}}\\ \\mathrm{eV}\\) per uscire dal metallo: restano \\({{E}}-{{W}}={{risposta}}\\ \\mathrm{eV}\\) di energia cinetica.",
+   "format": "\\({{valore}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "E+W",
+     "why": "Il lavoro di estrazione si toglie all’energia del fotone."
+    },
+    {
+     "value": "E",
+     "why": "Quella è l’energia del fotone; una parte serve a far uscire l’elettrone."
+    },
+    {
+     "value": "W",
+     "why": "Quello è il lavoro di estrazione."
+    },
+    {
+     "value": "2*(E-W)",
+     "why": "L’energia cinetica vale la differenza, senza raddoppi."
+    }
+   ]
+  },
+  {
+   "id": "pc04-mole-fotoni",
+   "topic": "energia di una mole di fotoni",
+   "concepts": [
+    "energia di una mole di fotoni"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "L",
+     "values": [
+      200,
+      230,
+      260,
+      299,
+      400,
+      460,
+      520,
+      598,
+      650,
+      1196
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(L)",
+    "abs(ctx)",
+    "abs(119600/L-L)"
+   ],
+   "answer": "119600/L",
+   "check": "risposta*L-119600",
+   "prompt": "La lampada numero \\({{ctx}}\\) emette luce di \\({{L}}\\) nanometri. Quanta energia porta una mole di quei fotoni? (\\(N_A hc=0{,}1196\\ \\mathrm{J\\cdot m/mol}\\).)",
+   "explanation": "Una mole di fotoni porta \\(N_A hc/\\lambda=0{,}1196/({{L}}\\cdot10^{-9})\\) joule, cioè \\({{risposta}}\\) kilojoule alla mole: lo stesso ordine delle energie di legame.",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "119600000/L",
+     "why": "Quello è il valore in joule alla mole; si chiede in kilojoule."
+    },
+    {
+     "value": "1196000/L",
+     "why": "Un nanometro vale \\(10^{-9}\\) metri, e il fattore dieci è di troppo."
+    },
+    {
+     "value": "L",
+     "why": "Quella è la lunghezza d’onda, in nanometri."
+    },
+    {
+     "value": "239200/L",
+     "why": "Ogni fotone porta \\(hc/\\lambda\\), senza raddoppi."
+    }
+   ]
+  },
+  {
+   "id": "pc04-bohr",
+   "topic": "modello di Bohr",
+   "concepts": [
+    "modello di Bohr"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(ctx)"
+   ],
+   "answer": "0.053*n*n",
+   "check": "risposta-0.053*n*n",
+   "prompt": "Nel modello di Bohr l’orbita fondamentale dell’idrogeno ha raggio \\(0{,}053\\) nanometri. Quanto misura il raggio dell’orbita \\(n={{n}}\\), nella figura numero \\({{ctx}}\\) del libro?",
+   "explanation": "Il raggio cresce come il quadrato di \\(n\\): \\(0{,}053\\cdot{{n}}^2={{risposta}}\\) nanometri.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "0.053*n",
+     "why": "Il raggio cresce con il quadrato di \\(n\\)."
+    },
+    {
+     "value": "0.053*n*n*n",
+     "why": "Il raggio cresce con il quadrato di \\(n\\), senza il cubo."
+    },
+    {
+     "value": "0.053*(n+1)*(n+1)",
+     "why": "Il raggio va calcolato con \\(n\\) stesso."
+    },
+    {
+     "value": "0.053",
+     "why": "Quello è il raggio dell’orbita fondamentale."
+    }
+   ]
+  },
+  {
+   "id": "pc04-ionizzazione",
+   "topic": "energia di ionizzazione",
+   "concepts": [
+    "energia di ionizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Z",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,1-abs(131200*Z*Z-n*n*round(131200*Z*Z/(n*n))))",
+    "abs(Z-n)",
+    "abs(Z-n*n)",
+    "abs(Z*Z-n)",
+    "abs(Z*Z*Z-n*n)"
+   ],
+   "answer": "1312*Z*Z/(n*n)",
+   "check": "risposta*n*n-1312*Z*Z",
+   "prompt": "Uno ione con un solo elettrone ha carica nucleare \\({{Z}}\\), e l’elettrone sta sul livello \\(n={{n}}\\). Quanta energia serve per strapparlo da una mole di ioni, sapendo che per l’idrogeno nello stato fondamentale servono \\(1312\\ \\mathrm{kJ/mol}\\)?",
+   "explanation": "L’energia di ionizzazione segue \\(Z^2/n^2\\): \\(1312\\cdot{{Z}}^2/{{n}}^2={{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "1312*Z*Z/n",
+     "why": "Il numero quantico entra al quadrato."
+    },
+    {
+     "value": "1312*Z*Z",
+     "why": "Quella è l’energia dal livello fondamentale; l’elettrone sta più in alto."
+    },
+    {
+     "value": "1312*Z*Z*Z/(n*n)",
+     "why": "La carica nucleare entra al quadrato, senza il cubo."
+    },
+    {
+     "value": "1312",
+     "why": "Quella è l’energia di ionizzazione dell’idrogeno dal livello fondamentale."
+    }
+   ]
+  },
+  {
+   "id": "pc04-de-broglie",
+   "topic": "lunghezza d’onda di de Broglie",
+   "concepts": [
+    "lunghezza d'onda di de Broglie"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "mm",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "vv",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      10,
+      11,
+      12,
+      15,
+      20,
+      22
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,1-abs(660-mm*vv*round(660/(mm*vv))))",
+    "abs(mm*vv-1)",
+    "abs(vv-1)"
+   ],
+   "answer": "0.66/(mm*vv)",
+   "check": "risposta*mm*vv-0.66",
+   "prompt": "Una particella di massa \\({{mm}}\\cdot10^{-27}\\) chilogrammi viaggia a \\({{vv}}\\cdot10^{3}\\) metri al secondo. Quanto vale la sua lunghezza d’onda di de Broglie, con \\(h=6{,}6\\cdot10^{-34}\\ \\mathrm{J\\cdot s}\\)?",
+   "explanation": "La lunghezza d’onda vale \\(h/(mv)=6{,}6\\cdot10^{-34}/({{mm*vv}}\\cdot10^{-24})\\) metri, cioè \\({{risposta}}\\) nanometri.",
+   "format": "\\({{valore}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "0.66*mm*vv",
+     "why": "La quantità di moto divide la costante di Planck."
+    },
+    {
+     "value": "0.66/mm",
+     "why": "Anche la velocità divide la costante di Planck."
+    },
+    {
+     "value": "6.6/(mm*vv)",
+     "why": "Le potenze di dieci danno nanometri senza un fattore dieci in più."
+    },
+    {
+     "value": "66/(mm*vv)",
+     "why": "Le potenze di dieci danno nanometri senza un fattore cento in più."
+    }
+   ]
+  },
+  {
+   "id": "pc04-indeterminazione",
+   "topic": "principio di indeterminazione",
+   "concepts": [
+    "principio di indeterminazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(f-2)",
+    "abs(ctx)"
+   ],
+   "answer": "f",
+   "check": "risposta-f",
+   "prompt": "Nell’esperimento numero \\({{ctx}}\\) si localizza un elettrone con un’incertezza sulla posizione \\({{f}}\\) volte più piccola. Di quante volte cresce, almeno, l’incertezza sulla sua quantità di moto?",
+   "explanation": "Il principio di Heisenberg fissa un minimo al prodotto \\(\\Delta x\\,\\Delta p\\ge h/4\\pi\\): se \\(\\Delta x\\) si divide per \\({{f}}\\), il minimo di \\(\\Delta p\\) si moltiplica per \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "f*f",
+     "why": "Il prodotto delle due incertezze resta fisso, senza quadrati."
+    },
+    {
+     "value": "2*f",
+     "why": "Il prodotto delle due incertezze resta fisso, senza raddoppi."
+    },
+    {
+     "value": "1",
+     "why": "Le due incertezze sono legate: se una scende, l’altra sale."
+    },
+    {
+     "value": "f+1",
+     "why": "Il prodotto delle due incertezze resta fisso: il fattore è lo stesso."
+    }
+   ]
+  },
+  {
+   "id": "pc04-densita-probabilita",
+   "topic": "densità di probabilità",
+   "concepts": [
+    "funzione d'onda e densità di probabilità"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(ctx)"
+   ],
+   "answer": "f*f",
+   "check": "risposta-f*f",
+   "prompt": "In un orbitale la funzione d’onda nel punto A vale \\({{f}}\\) volte quella nel punto B (figura \\({{ctx}}\\)). Quante volte è più probabile trovare l’elettrone in un piccolo volume attorno ad A?",
+   "explanation": "La probabilità per unità di volume è il quadrato della funzione d’onda: \\({{f}}^2={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "f",
+     "why": "La probabilità segue il quadrato della funzione d’onda."
+    },
+    {
+     "value": "2*f",
+     "why": "La probabilità segue il quadrato della funzione d’onda, senza raddoppi."
+    },
+    {
+     "value": "f*f*f",
+     "why": "La probabilità segue il quadrato della funzione d’onda."
+    },
+    {
+     "value": "2*f*f",
+     "why": "La probabilità segue il quadrato della funzione d’onda, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pc04-scatola",
+   "topic": "particella in una scatola",
+   "concepts": [
+    "particella in una scatola"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(ctx)"
+   ],
+   "answer": "n*n",
+   "check": "risposta-n*n",
+   "prompt": "Un elettrone sta in una scatola unidimensionale (modello \\({{ctx}}\\)). Quante volte l’energia del livello \\(n={{n}}\\) supera quella del livello fondamentale?",
+   "explanation": "In una scatola i livelli valgono \\(E_n=n^2h^2/8mL^2\\): il rapporto con il fondamentale è \\({{n}}^2={{risposta}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "I livelli crescono con il quadrato di \\(n\\)."
+    },
+    {
+     "value": "2*n",
+     "why": "I livelli crescono con il quadrato di \\(n\\)."
+    },
+    {
+     "value": "n*n*n",
+     "why": "I livelli crescono con il quadrato di \\(n\\), senza il cubo."
+    },
+    {
+     "value": "(n+1)*(n+1)",
+     "why": "Il livello fondamentale ha \\(n=1\\), e il rapporto vale \\(n^2\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc04-orbitali-guscio",
+   "topic": "numeri quantici e orbitali",
+   "concepts": [
+    "numeri quantici"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 7
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(ctx)"
+   ],
+   "answer": "n*n",
+   "check": "risposta-n*n",
+   "prompt": "Quanti orbitali contiene il guscio con numero quantico principale \\(n={{n}}\\)? (Esercizio \\({{ctx}}\\).)",
+   "explanation": "Il guscio \\(n\\) ha sottolivelli con \\(l\\) da 0 a \\(n-1\\), ciascuno con \\(2l+1\\) orbitali: in tutto \\({{n}}^2={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*n*n",
+     "why": "Quelli sono gli elettroni che il guscio può ospitare."
+    },
+    {
+     "value": "n",
+     "why": "Quello è il numero dei sottolivelli."
+    },
+    {
+     "value": "2*n+1",
+     "why": "Quello è il numero degli orbitali di un sottolivello con \\(l=n\\), che nel guscio manca."
+    },
+    {
+     "value": "n*n+1",
+     "why": "Il conto dei sottolivelli dà esattamente \\(n^2\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc04-elettroni-sottolivello",
+   "topic": "sottolivelli ed elettroni",
+   "concepts": [
+    "numeri quantici",
+    "spin e principio di esclusione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "l",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "n",
+     "from": 4,
+     "to": 9
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "max(0,n-l-0.5)",
+    "abs(2*n*n-2*(2*l+1))"
+   ],
+   "answer": "2*(2*l+1)",
+   "check": "risposta-2*(2*l+1)",
+   "prompt": "Nell’atomo numero \\({{ctx}}\\) della tabella, un sottolivello del guscio \\(n={{n}}\\) ha numero quantico secondario \\(l={{l}}\\). Quanti elettroni può contenere al massimo?",
+   "explanation": "Il sottolivello ha \\(2l+1={{2*l+1}}\\) orbitali, e per il principio di esclusione ogni orbitale ospita due elettroni di spin opposto: \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*l+1",
+     "why": "Quelli sono gli orbitali; ognuno ospita due elettroni."
+    },
+    {
+     "value": "2*l",
+     "why": "Gli orbitali sono \\(2l+1\\), e ognuno ospita due elettroni."
+    },
+    {
+     "value": "2*n*n",
+     "why": "Quelli sono gli elettroni dell’intero guscio."
+    },
+    {
+     "value": "4*l",
+     "why": "Gli orbitali sono \\(2l+1\\), e ognuno ospita due elettroni."
+    }
+   ]
+  },
+  {
+   "id": "pc04-spin",
+   "topic": "spin e principio di esclusione",
+   "concepts": [
+    "spin e principio di esclusione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "l",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(l)",
+    "abs(ctx)"
+   ],
+   "answer": "2*l+1",
+   "check": "risposta-2*l-1",
+   "prompt": "Un sottolivello con \\(l={{l}}\\) è pieno, nell’atomo numero \\({{ctx}}\\) della tabella. Quanti dei suoi elettroni hanno spin \\(+\\tfrac{1}{2}\\)?",
+   "explanation": "Il sottolivello ha \\({{2*l+1}}\\) orbitali, e nessuno ospita due elettroni con gli stessi quattro numeri quantici: in ciascuno uno ha spin \\(+\\tfrac{1}{2}\\), quindi \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*(2*l+1)",
+     "why": "Quelli sono tutti gli elettroni del sottolivello pieno."
+    },
+    {
+     "value": "l",
+     "why": "Gli orbitali del sottolivello sono \\(2l+1\\)."
+    },
+    {
+     "value": "2*l",
+     "why": "Gli orbitali del sottolivello sono \\(2l+1\\)."
+    },
+    {
+     "value": "1",
+     "why": "Ogni orbitale del sottolivello ospita un elettrone con quello spin."
+    }
+   ]
+  },
+  {
+   "id": "pc04-nodi",
+   "topic": "nodi degli orbitali",
+   "concepts": [
+    "forma e nodi degli orbitali"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 9
+    },
+    {
+     "name": "l",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "max(0,n-l-1.5)",
+    "abs(n-l-1-l)",
+    "abs(2*(n-l-1)-l)",
+    "abs(n-l-1-2*l-1)"
+   ],
+   "answer": "n-l-1",
+   "check": "risposta-n+l+1",
+   "prompt": "Nella figura \\({{ctx}}\\) è disegnato l’orbitale con \\(n={{n}}\\) e \\(l={{l}}\\). Quanti nodi radiali ha?",
+   "explanation": "Un orbitale ha \\(n-1\\) nodi in tutto, di cui \\(l\\) angolari: i radiali sono \\({{n}}-{{l}}-1={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "n-1",
+     "why": "Quelli sono i nodi in tutto, angolari compresi."
+    },
+    {
+     "value": "l",
+     "why": "Quelli sono i nodi angolari."
+    },
+    {
+     "value": "n+l",
+     "why": "I nodi angolari si tolgono dal totale \\(n-1\\)."
+    },
+    {
+     "value": "2*(n-l-1)",
+     "why": "Ogni nodo radiale è una superficie sferica, contata una volta."
+    }
+   ]
+  },
+  {
+   "id": "pc04-infrarosso",
+   "topic": "livelli vibrazionali",
+   "concepts": [
+    "livelli vibrazionali e spettroscopia infrarossa"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36,
+      49
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(ctx)"
+   ],
+   "answer": "sqrt(f)",
+   "check": "risposta-sqrt(f)",
+   "prompt": "Nella molecola numero \\({{ctx}}\\) la costante di forza del legame è \\({{f}}\\) volte quella di un’altra, a parità di massa ridotta. Quante volte più alto è il suo numero d’onda di vibrazione?",
+   "explanation": "Il numero d’onda di vibrazione va come \\(\\sqrt{k/\\mu}\\): a parità di massa ridotta, \\(\\sqrt{{{f}}}={{risposta}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "f",
+     "why": "Il numero d’onda segue la radice della costante di forza."
+    },
+    {
+     "value": "2*sqrt(f)",
+     "why": "Il numero d’onda segue la radice della costante di forza, senza raddoppi."
+    },
+    {
+     "value": "sqrt(f)+1",
+     "why": "Il numero d’onda segue la radice della costante di forza."
+    },
+    {
+     "value": "f*f",
+     "why": "Il numero d’onda segue la radice della costante di forza."
+    }
+   ]
+  },
+  {
+   "id": "pc04-lambert-beer",
+   "topic": "legge di Lambert-Beer",
+   "concepts": [
+    "spettroscopia di assorbimento e legge di Lambert-Beer"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "A",
+     "values": [
+      0.2,
+      0.25,
+      0.4,
+      0.5,
+      0.6,
+      0.75,
+      0.8,
+      1.0,
+      1.2,
+      1.5
+     ]
+    },
+    {
+     "name": "eps",
+     "values": [
+      100,
+      200,
+      250,
+      500,
+      1000
+     ]
+    },
+    {
+     "name": "l",
+     "values": [
+      2,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(1000*A/(eps*l)-1000*A/eps)",
+    "abs(1000*A*l/eps-1000*A/eps)"
+   ],
+   "answer": "1000*A/(eps*l)",
+   "check": "risposta*eps*l-1000*A",
+   "prompt": "Una soluzione in una cella lunga \\({{l}}\\) centimetri ha assorbanza \\({{A}}\\); il soluto ha assorbività molare \\({{eps}}\\ \\mathrm{L/(mol\\cdot cm)}\\). Quanto vale la concentrazione, in millimoli al litro?",
+   "explanation": "Dalla legge di Lambert-Beer \\(A=\\varepsilon\\,l\\,c\\): \\(c={{A}}/({{eps}}\\cdot{{l}})\\) moli al litro, cioè \\({{risposta}}\\) millimoli al litro.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{mmol/L}\\)",
+   "distractors": [
+    {
+     "value": "1000*A/eps",
+     "why": "Il cammino ottico divide l’assorbanza insieme all’assorbività."
+    },
+    {
+     "value": "1000*A*l/eps",
+     "why": "Il cammino ottico divide l’assorbanza."
+    },
+    {
+     "value": "10000*A/(eps*l)",
+     "why": "Una mole vale mille millimoli, e il fattore dieci è di troppo."
+    },
+    {
+     "value": "1000000*A/(eps*l)",
+     "why": "Quella è la concentrazione in micromoli al litro."
+    }
+   ]
+  },
+  {
+   "id": "pc04-fiamma",
+   "topic": "saggi alla fiamma",
+   "concepts": [
+    "saggi alla fiamma",
+    "fotoni ed energia di Planck"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "L",
+     "values": [
+      400,
+      496,
+      500,
+      775,
+      800
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(L)",
+    "abs(ctx)"
+   ],
+   "answer": "1240/L",
+   "check": "risposta*L-1240",
+   "prompt": "Nel saggio alla fiamma il campione numero \\({{ctx}}\\) colora la fiamma con una riga a \\({{L}}\\) nanometri. Quanta energia porta ogni fotone, sapendo che \\(hc=1240\\ \\mathrm{eV\\cdot nm}\\)?",
+   "explanation": "Gli elettroni eccitati dal calore tornano ai livelli più bassi emettendo fotoni: \\(E=hc/\\lambda=1240/{{L}}={{risposta}}\\ \\mathrm{eV}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "2480/L",
+     "why": "L’energia del fotone vale \\(hc/\\lambda\\), senza raddoppi."
+    },
+    {
+     "value": "124/L",
+     "why": "La costante vale 1240 eV per nanometro, e il fattore dieci manca."
+    },
+    {
+     "value": "12400/L",
+     "why": "La costante vale 1240 eV per nanometro, senza un fattore dieci in più."
+    },
+    {
+     "value": "L/100",
+     "why": "L’energia diminuisce quando la lunghezza d’onda cresce."
+    }
+   ]
+  },
+  {
+   "id": "pc04-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "fotoni ed energia di Planck"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "P",
+     "values": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      25,
+      40,
+      60,
+      75,
+      100
+     ]
+    },
+    {
+     "name": "L",
+     "values": [
+      400,
+      450,
+      500,
+      550,
+      600,
+      650,
+      700
+     ]
+    }
+   ],
+   "guards": [
+    "abs(P)",
+    "abs(L)"
+   ],
+   "answer": "floor(log10(P*L*5.03e15))",
+   "check": "risposta-floor(log10(P*L*5.03e15))",
+   "prompt": "Una lampada emette \\({{P}}\\) watt di luce di \\({{L}}\\) nanometri. Qual è l’ordine di grandezza del numero di fotoni emessi in un secondo? (\\(hc=1{,}99\\cdot10^{-25}\\ \\mathrm{J\\cdot m}\\).)",
+   "explanation": "Un fotone porta \\(hc/\\lambda=1{,}99\\cdot10^{-25}/({{L}}\\cdot10^{-9})\\) joule; \\({{P}}\\) joule al secondo divisi per quel valore danno un numero dell’ordine di \\(10^{{{risposta}}}\\).",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(P*L*5.03e15))+1",
+     "why": "Il conto va rifatto con la potenza e l’energia di un fotone."
+    },
+    {
+     "value": "floor(log10(P*L*5.03e15))-1",
+     "why": "Il conto va rifatto con la potenza e l’energia di un fotone."
+    },
+    {
+     "value": "floor(log10(P*L*5.03e15))-9",
+     "why": "La lunghezza d’onda va in metri, e il fattore \\(10^{-9}\\) è già nel conto."
+    },
+    {
+     "value": "34",
+     "why": "Quello è l’esponente della costante di Planck, cambiato di segno."
+    }
+   ]
+  }
+ ]
+}

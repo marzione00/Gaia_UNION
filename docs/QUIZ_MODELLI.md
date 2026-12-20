@@ -4,13 +4,14 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1124 su 68 unità delle 125 con moduli, per una riserva di 9.224.563 quesiti concreti. I concetti coperti sono 1136 dei 1136 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1147 su 69 unità delle 125 con moduli, per una riserva di 9.225.795 quesiti concreti. I concetti coperti sono 1159 dei 1159 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
+| chemistry-04 | 23 | 1232 | 23 | 23 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -154,6 +155,36 @@ Difficoltà: 9 base, 10 media, 3 alta.
 | `pc03-ordini` | ordini di grandezza | alta | 110 | 42 | ordini di grandezza; costante di Avogadro |
 
 Difficoltà: 8 base, 6 media, 4 alta.
+
+## chemistry-04
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc04-frequenza` | frequenza della luce | base | 80 | 64 | luce come onda elettromagnetica; lunghezza d'onda, frequenza e numero d'onda |
+| `pc04-numero-onda` | numero d'onda | media | 90 | 54 | lunghezza d'onda, frequenza e numero d'onda |
+| `pc04-spettro` | spettro elettromagnetico | media | 90 | 26 | spettro elettromagnetico; fotoni ed energia di Planck |
+| `pc04-spettri` | spettri di emissione e di assorbimento | base | 70 | 95 | spettri continui, di emissione e di assorbimento |
+| `pc04-transizioni` | transizioni nell’atomo di idrogeno | media | 120 | 28 | formula di Rydberg e serie dell'idrogeno; livelli energetici e transizioni |
+| `pc04-wien` | radiazione del corpo nero | media | 90 | 66 | radiazione del corpo nero e legge di Wien |
+| `pc04-planck` | energia di un fotone | base | 80 | 66 | fotoni ed energia di Planck |
+| `pc04-fotoelettrico` | effetto fotoelettrico | media | 100 | 53 | effetto fotoelettrico |
+| `pc04-mole-fotoni` | energia di una mole di fotoni | media | 100 | 60 | energia di una mole di fotoni |
+| `pc04-bohr` | modello di Bohr | base | 80 | 48 | modello di Bohr |
+| `pc04-ionizzazione` | energia di ionizzazione | media | 100 | 36 | energia di ionizzazione |
+| `pc04-de-broglie` | lunghezza d’onda di de Broglie | media | 110 | 33 | lunghezza d'onda di de Broglie |
+| `pc04-indeterminazione` | principio di indeterminazione | media | 80 | 60 | principio di indeterminazione |
+| `pc04-densita-probabilita` | densità di probabilità | media | 80 | 60 | funzione d'onda e densità di probabilità |
+| `pc04-scatola` | particella in una scatola | alta | 100 | 42 | particella in una scatola |
+| `pc04-orbitali-guscio` | numeri quantici e orbitali | base | 70 | 50 | numeri quantici |
+| `pc04-elettroni-sottolivello` | sottolivelli ed elettroni | base | 70 | 69 | numeri quantici; spin e principio di esclusione |
+| `pc04-spin` | spin e principio di esclusione | media | 80 | 36 | spin e principio di esclusione |
+| `pc04-nodi` | nodi degli orbitali | media | 90 | 36 | forma e nodi degli orbitali |
+| `pc04-infrarosso` | livelli vibrazionali | alta | 100 | 30 | livelli vibrazionali e spettroscopia infrarossa |
+| `pc04-lambert-beer` | legge di Lambert-Beer | alta | 120 | 100 | spettroscopia di assorbimento e legge di Lambert-Beer |
+| `pc04-fiamma` | saggi alla fiamma | media | 90 | 50 | saggi alla fiamma; fotoni ed energia di Planck |
+| `pc04-ordini` | ordini di grandezza | alta | 110 | 70 | ordini di grandezza; fotoni ed energia di Planck |
+
+Difficoltà: 6 base, 13 media, 4 alta.
 
 ## math-a
 

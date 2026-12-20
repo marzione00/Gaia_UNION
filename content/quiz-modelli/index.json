@@ -35,6 +35,17 @@
    "riserva": 1776
   },
   {
+   "unit": "chemistry-04",
+   "planet": 53,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Livelli atomici e spettri · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-04.json",
+   "modelli": 23,
+   "concetti": 23,
+   "riserva": 1232
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
