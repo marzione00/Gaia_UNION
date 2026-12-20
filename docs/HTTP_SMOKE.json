@@ -1679,13 +1679,13 @@
     {
       "path": "src/quiz/simulazione.js",
       "status": 200,
-      "bytes": 7930,
+      "bytes": 7956,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 16934,
+      "bytes": 17245,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1703,7 +1703,7 @@
     {
       "path": "src/quiz/banche.js",
       "status": 200,
-      "bytes": 3548,
+      "bytes": 3574,
       "type": "text/javascript; charset=utf-8"
     },
     {

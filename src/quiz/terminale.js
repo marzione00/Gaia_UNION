@@ -19,7 +19,7 @@ export function newTerminal() {
     say(t, '');
     say(t, 'Due prove: SIM <codice unità> su una sola unità, SIM <disciplina> su una materia intera.', 'note');
     say(t, 'UNITA e DISCIPLINE spiegano le due strade, AMBITI elenca i codici, AIUTO i comandi.', 'note');
-    say(t, 'Nessun limite di tempo; il cronometro conta e STOP consegna quando vuoi.', 'note');
+    say(t, 'Nessun limite di tempo; il cronometro conta e CONSEGNA chiude la prova quando vuoi.', 'note');
     return t;
 }
 
@@ -80,7 +80,7 @@ function showReport(t) {
         say(t, 'Concetti da riprendere:');
         for (const c of deboli) say(t, `  ${c.concetto} · ${c.correct}/${c.total}`, 'bad');
     } else say(t, 'Nessun concetto lasciato indietro.', 'good');
-    say(t, r.sbagliati ? `REVIEW ripercorre i ${r.sbagliati} quesiti sbagliati; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
+    say(t, r.sbagliati ? `RIPASSA ripercorre ${r.sbagliati === 1 ? 'il quesito sbagliato' : `i ${r.sbagliati} quesiti sbagliati`}; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
 }
 
 function finish(t, now) {
@@ -127,7 +127,7 @@ function start(t, banks, scope, length, seed, now, avanzati = false) {
     say(t, `Simulazione su ${scope}: ${sim.questions.length} quesiti da ${sim.unita.length} unità, seme ${seed}.`, 'title');
     say(t, `Nessun limite di tempo; a un test di ammissione serviresti ${clock(sim.secondi)}, e il cronometro conta quanto ne impieghi.`, 'note');
     say(t, avanzati ? 'Argomenti avanzati inclusi.' : 'Soltanto gli argomenti di base; AVANZATI include anche gli altri.', 'note');
-    say(t, 'Rispondi con una lettera. SKIP passa oltre, BACK torna indietro, STOP consegna.', 'note');
+    say(t, 'Rispondi con una lettera. SALTA passa oltre, INDIETRO torna al quesito prima, CONSEGNA chiude la prova.', 'note');
     showQuestion(t);
 }
 
@@ -168,7 +168,8 @@ const ordinate = elenco => [...elenco].sort((a, b) => {
 
 function unita(t, banks, catalogo) {
     const s = catalogo || scopesOf(banks);
-    const elenco = s.units.slice(0, 8).map(u => u.key);
+    const peso = u => { const i = ORDINE.indexOf(String(u.discipline || '').toLowerCase()); return i < 0 ? ORDINE.length : i; };
+    const elenco = [...s.units].sort((a, b) => peso(a) - peso(b)).slice(0, 8).map(u => u.key);
     say(t, '');
     say(t, 'PROVA DI UNA SOLA UNITÀ', 'title');
     say(t, `  SIM <codice unità> · ${PER_UNIT} quesiti su quella sola unità`);
@@ -212,7 +213,7 @@ function reviewStep(t) {
     say(t, `Hai risposto ${given}: ${plain(q.distractors[given] || 'risposta errata.')}`, 'bad');
     say(t, `Esatta ${q.correctOptionId}) ${plain(q.options.find(o => o.id === q.correctOptionId).text)}`, 'good');
     say(t, plain(q.explanation));
-    say(t, list.queue.length ? `Restano ${list.queue.length} quesiti: REVIEW prosegue.` : 'Era l’ultimo.', 'note');
+    say(t, list.queue.length ? `${list.queue.length === 1 ? 'Resta un quesito' : `Restano ${list.queue.length} quesiti`}; RIPASSA prosegue.` : 'Era l’ultimo.', 'note');
     return t;
 }
 
@@ -231,7 +232,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
     if (LETTERS.includes(cmd) && cmd.length === 1) {
         if (!q) { say(t, 'Nessuna prova in corso: avviala con SIM.', 'note'); return t; }
         t.run.answers[q.id] = cmd;
-        if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Ultimo quesito registrato: STOP consegna la prova.', 'note'); return t; }
+        if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Ultimo quesito registrato; CONSEGNA chiude la prova.', 'note'); return t; }
         t.run.index++;
         showQuestion(t);
         return t;
@@ -271,7 +272,7 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
         }
         case 'SKIP': case 'SALTA':
             if (!q) { say(t, 'Nessuna prova in corso.', 'note'); return t; }
-            if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Era l’ultimo quesito: STOP consegna la prova.', 'note'); return t; }
+            if (t.run.index + 1 >= t.run.questions.length) { say(t, 'Era l’ultimo quesito; CONSEGNA chiude la prova.', 'note'); return t; }
             t.run.index++; showQuestion(t); return t;
         case 'BACK': case 'INDIETRO':
             if (!q) { say(t, 'Nessuna prova in corso.', 'note'); return t; }

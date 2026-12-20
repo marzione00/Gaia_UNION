@@ -11,7 +11,7 @@ export const SCORING = { corretta: 1, omessa: 0, errata: -0.25 };
 
 /** The scopes a simulation can take: one unit, one discipline, or the whole programme. */
 export function scopesOf(banks) {
-    const units = banks.map(b => ({ kind: 'unita', key: b.unit, title: b.title, templates: b.templates.length }));
+    const units = banks.map(b => ({ kind: 'unita', key: b.unit, title: b.title, templates: b.templates.length, discipline: b.discipline }));
     const byDiscipline = new Map();
     for (const b of banks) {
         const d = byDiscipline.get(b.discipline) || { kind: 'disciplina', key: b.discipline, title: b.discipline, templates: 0, unita: 0 };

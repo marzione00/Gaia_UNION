@@ -76,7 +76,7 @@ test('terminale: SKIP e BACK scorrono la prova senza uscire dai margini', () => 
     assert.equal(t.run.index, 2);
     execute(t, 'SKIP', { banks, now: T0 });
     assert.equal(t.run.index, 2);
-    assert.match(text(t), /STOP consegna/);
+    assert.match(text(t), /CONSEGNA chiude la prova/);
 });
 
 test('terminale: STOP consegna, calcola la valutazione e indica i concetti deboli', () => {

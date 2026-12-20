@@ -5,7 +5,7 @@
 /** The scopes drawn from the register alone, in the shape src/quiz/simulazione.js returns from the loaded banks. */
 export function scopesFromRegister(register, avanzati = false) {
     const banche = (register?.banche || []).filter(b => avanzati || b.livello !== 'avanzato');
-    const units = banche.map(b => ({ kind: 'unita', key: b.unit, title: b.title, templates: b.modelli, livello: b.livello }));
+    const units = banche.map(b => ({ kind: 'unita', key: b.unit, title: b.title, templates: b.modelli, livello: b.livello, discipline: b.discipline }));
     const byDiscipline = new Map();
     for (const b of banche) {
         const d = byDiscipline.get(b.discipline) || { kind: 'disciplina', key: b.discipline, title: b.discipline, templates: 0, unita: 0 };
