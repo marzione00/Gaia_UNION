@@ -16,7 +16,7 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.2.0-fisica`, costruito sopra la 2.
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
 | Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 48 controlli |
-| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 40 controlli |
+| Coerenza del sito in Chromium, barra e benvenuto compresi | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
 
 I sei controlli nuovi della console riguardano la scena: la pioggia di glifi gira sulla stessa griglia del testo,
 quindi nessun glifo cade dove una riga è scritta; la telescrivente arriva in fondo al referto entro un secondo e
@@ -29,6 +29,10 @@ verifica indipendente si annulla sulla risposta, le cinque alternative restano d
 numeri non portano più di due decimali e la spiegazione di ciascun distrattore nomina l'errore da cui nasce. Il
 controllo della copertura confronta i concetti citati dai modelli con quelli dichiarati dalla carta editoriale
 dell'unità: tutte e quaranta le unità li coprono per intero, e così la prima unità di chimica.
+
+I quattro controlli nuovi della coerenza seguono la strada che porta alle prove: la barra del sito offre la voce
+SIMULAZIONI su ogni pagina, il menù del telefono la ripete, il benvenuto mette la prova a tempo fra le sue scelte e
+la prova di una unità esce con venti quesiti.
 
 # Collaudo GAIA 2.1.0
 

@@ -1,7 +1,9 @@
 # Simulazioni: la console dei test
 
-La pagina SIMULAZIONI del catalogo apre una console a riga di comando dove lo studente sostiene una prova a risposta
-multipla con il cronometro, la consegna e la valutazione in centesimi. I quesiti vengono estratti al momento dai
+La voce SIMULAZIONI della barra del sito apre una console a riga di comando dove lo studente sostiene una prova a
+risposta multipla con il cronometro, la consegna e la valutazione in centesimi. Alla console si arriva da quattro
+parti: la barra del sito su ogni pagina, il menù del telefono, la prima scelta del benvenuto e il pulsante della
+scheda di una unità, che apre subito la prova su quell'unità. I quesiti vengono estratti al momento dai
 modelli parametrici descritti in `docs/QUIZ_MODELLI.md`, quindi due prove non portano gli stessi numeri.
 
 Il codice sta in cinque file, nessuno dei quali tocca il canvas tranne l'ultimo:
@@ -16,11 +18,12 @@ Il codice sta in cinque file, nessuno dei quali tocca il canvas tranne l'ultimo:
 
 ## La prova
 
-La lunghezza segue i test reali: trenta quesiti per una unità, sessanta per una disciplina. Il tempo è la somma dei
-secondi dichiarati dai modelli estratti, quindi dipende dai quesiti usciti: una prova su una unità di matematica
-dura dai 37 ai 57 minuti, con mediana 50, e una di fisica dai 39 ai 68, con mediana 59, perché un problema di fisica
-chiede più tempo di un calcolo algebrico. Una prova di disciplina intera sta sui 92 minuti in matematica e sui 112 in
-fisica. Il cronometro resta scritto sopra il prompt e alla scadenza la prova si consegna da sé.
+La lunghezza sta dentro una sessione di studio: venti quesiti per una unità, quaranta per una disciplina. Il tempo è
+la somma dei secondi dichiarati dai modelli estratti, quindi dipende dai quesiti usciti: una prova su una unità di
+matematica dura dai 25 ai 38 minuti, con mediana 33, e una di fisica dai 26 ai 46, con mediana 39, perché un problema
+di fisica chiede più tempo di un calcolo algebrico. Una prova di disciplina intera sta sui 62 minuti in matematica e
+sui 75 in fisica. Chi vuole una prova più lunga la chiede con `SIM <ambito> <quanti>`, fino alla riserva dell'ambito.
+Il cronometro resta scritto sopra il prompt e alla scadenza la prova si consegna da sé.
 
 La composizione gira a turno fra le unità dell'ambito e, dentro ciascuna, fra i concetti della carta editoriale, così
 le prime domande si distribuiscono sulla carta invece di addensarsi su un argomento. A parità di concetto prende il

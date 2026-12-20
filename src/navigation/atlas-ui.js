@@ -216,7 +216,7 @@ export class AtlasUI {
     }
     drawOverlay(U){if(!this.sheet)return;if(this.sheet==='guide'){this.guideUI(U);return;}const base=this.layout.sheet;
         // Short sheets (welcome, accessibility) stay a readable column instead of spanning the screen.
-        const narrow=this.sheet==='welcome'||this.sheet==='access',sw=narrow?Math.min(base.w,680):base.w,sh=narrow?Math.min(base.h,440):base.h;
+        const narrow=this.sheet==='welcome'||this.sheet==='access',sw=narrow?Math.min(base.w,680):base.w,sh=narrow?Math.min(base.h,this.sheet==='welcome'?520:440):base.h;
         const r=narrow?{x:base.x+(base.w-sw)/2,y:base.y+Math.max(0,Math.min(60,(base.h-sh)/3)),w:sw,h:sh}:base;
         // Modal controls replace underlying actions, including map and global navigation.
         U.buttons=[];this.R.rect(0,90,this.R.w,this.R.h-90,color('#03121d',.97));U.panel(r.x,r.y,r.w,r.h,C.cyan,1);
@@ -334,17 +334,22 @@ export class AtlasUI {
     welcomeUI(U,r){const lastId=this.prefs.lastUnit,last=lastId?this.catalogue.modules.find(m=>m.id===lastId):null,scale=this.prefs.textScale,line=24*scale,gap=56;
         // The search of the whole site and the last activity of any kind (1.92.0), when the app offers them.
         const L=this.api.lastActivity?.();
-        const rows=[['welcome-search','CERCA NEL SITO',()=>{this.close();if(this.api.openSearch)this.api.openSearch();else this.api.route('catalogue');}],['welcome-paths','SEGUI UN PERCORSO DI STUDIO',()=>{this.close();this.api.route('paths');}],['welcome-map','ESPLORA LA GALASSIA',()=>{this.close();if(!this.prefs.guideDone)this.startGuide();}]];
+        // 2.2.0: la console delle simulazioni sta fra le prime scelte del benvenuto, con la riserva di quesiti scritta accanto.
+        const riserva=this.api.riservaQuiz?.()||0;
+        const rows=[['welcome-sim','METTITI ALLA PROVA A TEMPO',()=>{this.close();this.api.route('terminale');}],['welcome-search','CERCA NEL SITO',()=>{this.close();if(this.api.openSearch)this.api.openSearch();else this.api.route('catalogue');}],['welcome-paths','SEGUI UN PERCORSO DI STUDIO',()=>{this.close();this.api.route('paths');}],['welcome-map','ESPLORA LA GALASSIA',()=>{this.close();if(!this.prefs.guideDone)this.startGuide();}]];
         if(L&&this.api.resumeLast)rows.unshift(['welcome-resume','RIPRENDI: '+L.t,()=>{this.close();this.api.resumeLast();}]);
         else if(last)rows.unshift(['welcome-resume','RIPRENDI: '+last.title,()=>{this.close();this.api.openCourse(last.id);}]);
-        const intro=r.w<560?UNIT_COUNT+' unità di matematica, fisica, chimica e biologia, ciascuna con lezione, laboratorio e verifica.':'GAIA raccoglie '+UNIT_COUNT+' unità di matematica, fisica, chimica e biologia. Ogni unità ha una lezione su tre livelli, un laboratorio e quattro domande di verifica. Puoi arrivarci in tre modi.';
+        const quesiti=riserva?Math.floor(riserva/100000)/10:0,milioni=quesiti>=1?(String(quesiti).replace('.',',')+' milioni di quesiti'):'una riserva di quesiti';
+        const intro=r.w<560?UNIT_COUNT+' unità di matematica, fisica, chimica e biologia, e simulazioni a tempo con '+milioni+'.':'GAIA raccoglie '+UNIT_COUNT+' unità di matematica, fisica, chimica e biologia. Ogni unità ha una lezione su tre livelli, un laboratorio e quattro domande di verifica, e la console delle simulazioni estrae prove a tempo da '+milioni+'.';
         const room=Math.max(0,Math.floor((r.h-rows.length*gap-40)/line)),lines=fittedRows(this.R,[intro],r.w/scale).slice(0,room);
         lines.forEach((t,i)=>scaledText(this.R,t,r.x,r.y+i*line,'body',C.pale,scale));
         const top=r.y+lines.length*line+(lines.length?18:0);rows.forEach(([id,label,act],i)=>this.button(U,id,label,r.x,top+i*gap,r.w,act,{active:i===0}));
         let note=top+rows.length*gap+8;
         // The first visit (1.93.0): three steps for a student, a teacher or a curious visitor, until it has been seen.
         if(this.api.startTour&&!this.api.tourDone?.()&&note+68<=r.y+r.h+4){this.text('Prima visita guidata, in tre passi:',r.x,note,r.w,'mini',C.lime,1);const pw=(r.w-16)/3;[['studente','STUDENTE'],['docente','DOCENTE'],['curioso','CURIOSO']].forEach(([k,l],i)=>this.button(U,'welcome-tour-'+k,l,r.x+i*(pw+8),note+22,pw,()=>{this.close();this.api.startTour(k);}));note+=78;}
-        fittedRows(this.R,['Ogni braccio della galassia è una disciplina; ogni area raccoglie unità vicine.'],r.w/scale).forEach((t,i)=>{if(note+(i+1)*22<r.y+r.h)scaledText(this.R,t,r.x,note+i*22,'mini',C.muted,1);});
+        // La chiusa si scrive soltanto se ci sta tutta, quindi lo schermo stretto resta senza una frase tagliata a metà.
+        const chiusa=fittedRows(this.R,['Ogni braccio della galassia è una disciplina; ogni area raccoglie unità vicine.'],r.w/scale);
+        if(note+chiusa.length*22<r.y+r.h)chiusa.forEach((t,i)=>scaledText(this.R,t,r.x,note+i*22,'mini',C.muted,1));
     }
     accessUI(U,r){const rows=[
         ['scale','TESTO: '+Math.round(this.prefs.textScale*100)+'%',()=>{this.prefs.textScale=TEXT_SCALES[(TEXT_SCALES.indexOf(this.prefs.textScale)+1)%TEXT_SCALES.length];this.previewPage=0;this.save();this.applyPreferences();}],

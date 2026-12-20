@@ -30,6 +30,7 @@ const entry = (kind, key, title, sub, words, go, keys = []) => ({ kind, key, tit
 export const PAGES = Object.freeze([
     ['galaxy', 'Mappa della galassia', 'Le trenta aree e i 125 pianeti', 'mappa galassia sistemi stelle bracci', { to: 'route', scene: 'galaxy' }],
     ['catalogue', 'Argomenti', 'Le 125 unità di studio, con filtri per disciplina', 'catalogo elenco unita argomenti', { to: 'route', scene: 'catalogue' }],
+    ['terminale', 'Simulazioni', 'Prove a tempo con valutazione in centesimi, estratte dai modelli parametrici', 'simulazioni prove test tolc terminale console quiz esame', { to: 'route', scene: 'terminale' }],
     ['moduli', 'Biblioteca dei moduli', 'Tutti i moduli dei pianeti, con ricerca e filtri', 'moduli letture biblioteca', { to: 'library', tab: 'cerca' }],
     ['avanzamento', 'Avanzamento della lettura', 'Moduli letti, recenti ed esercizi da rivedere', 'progressi riprendi rivedere esercizi letti', { to: 'library', tab: 'avanzamento' }],
     ['paths', 'Percorsi delle unità', 'Le unità di ogni disciplina e tre percorsi fra le discipline', 'percorsi curricolo itinerari', { to: 'paths', kind: 'unita' }],

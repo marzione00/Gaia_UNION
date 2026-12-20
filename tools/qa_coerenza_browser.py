@@ -63,7 +63,7 @@ async def main():
             await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=40000)
             corsa = await page.evaluate('({ scope: GAIA.state.terminal.run.scope, n: GAIA.state.terminal.run.questions.length })')
             check(f'{etichetta}: la simulazione parte sull’unità della scheda', corsa['scope'] == prova['id'], str(corsa))
-            check(f'{etichetta}: la prova dell’unità ha trenta quesiti', corsa['n'] == 30, str(corsa))
+            check(f'{etichetta}: la prova dell’unità ha venti quesiti', corsa['n'] == 20, str(corsa))
             await page.evaluate("GAIA.backToParent()")
             await calma(800)
             check(f'{etichetta}: dalla console si torna alla scheda', await page.evaluate('GAIA.state.scene') == 'briefing')
@@ -79,6 +79,20 @@ async def main():
             await page.evaluate("GAIA.backToParent()")
             await calma(700)
             check(f'{etichetta}: dalla console si torna al catalogo', await page.evaluate('GAIA.state.scene') == 'catalogue')
+
+            # 2.2.0: la barra del sito porta alle simulazioni da qualunque pagina, e il benvenuto le offre per prime.
+            await page.evaluate("GAIA.route('galaxy')")
+            await calma(700)
+            await page.evaluate("() => { if (GAIA.state.menu !== undefined && window.innerWidth < 850) GAIA.state.menu = true; }")
+            await calma(500)
+            voce = await page.evaluate("GAIA.buttons.some(b => b.id === 'nav-terminale' || b.id === 'mobile-terminale')")
+            check(f'{etichetta}: la barra del sito porta alle simulazioni', voce)
+            await page.evaluate("() => { GAIA.state.menu = false; GAIA.atlas.open('welcome'); }")
+            await calma(600)
+            benvenuto = await page.evaluate("GAIA.buttons.some(b => b.id === 'atlas-welcome-sim')")
+            check(f'{etichetta}: il benvenuto offre la prova a tempo', benvenuto)
+            await page.evaluate("GAIA.atlas.close()")
+            await calma(400)
 
             # La verifica della dispensa resta dov'era.
             await page.evaluate("() => { GAIA.state.selected = 7; GAIA.route('quiz'); }")

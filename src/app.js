@@ -24,7 +24,7 @@ import { DOCUMENTS, docOf, docKey, printedLabel } from './documents.js';
 import { newTerminal, execute as runCommand, tick as tickTerminal, snapshot as termSnapshot, resume as termResume } from './quiz/terminale.js';
 import { paint as paintConsole, keys as consoleKeys, face as consoleFace, advance as consoleAdvance, lineHeight as consoleRiga } from './quiz/vista.js';
 import { nuova as nuovaPioggia, passo as passoPioggia } from './quiz/pioggia.js';
-import { store as bankStore, scopesFromRegister, knownScope } from './quiz/banche.js';
+import { store as bankStore, scopesFromRegister, knownScope, reserveFor } from './quiz/banche.js';
 import { pilotWorld, worldParameters } from './worlds/pilots.js';
 import { planetGenomes, planetSpecies, planetEndemics, planetSurface } from './worlds/surface.js';
 import { placeList } from './worlds/places.js';
@@ -112,10 +112,10 @@ const sectorColors = DISCIPLINE;
 const CRAFT_STYLE = { matematica: [DISCIPLINE[0], 'Matematica', '#f2b766'], fisica: [DISCIPLINE[1], 'Fisica', '#7fb2ff'], chimica: [DISCIPLINE[2], 'Chimica', '#b49cff'], biologia: [DISCIPLINE[3], 'Biologia', '#6fd3a0'], civile: [color('#ff9466'), 'Traffico civile', '#ff9466'], difesa: [color('#e8665a'), 'Flotta di difesa', '#e8665a'], minaccia: [color('#ffae5c'), 'Minaccia naturale', '#ffae5c'],
     // Models of the living worlds in the catalogue (1.69.0).
     plant: [color('#8fd88a'), 'Piante', '#8fd88a'], animal: [color('#e6b878'), 'Animali', '#e6b878'], fungus: [color('#c9a2e6'), 'Funghi', '#c9a2e6'], sigillato: [color('#cfd8e0'), 'Avamposti sigillati', '#cfd8e0'], simbiotico: [color('#7fd6b0'), 'Insediamenti simbiotici', '#7fd6b0'], adattato: [color('#e0a070'), 'Città adattate', '#e0a070'], villaggio: [color('#d9b46a'), 'Villaggi nativi', '#d9b46a'] };
-const nav = [['galaxy', 'MAPPA'], ['catalogue', 'ARGOMENTI'], ['moduli', 'MODULI'], ['paths', 'PERCORSI'], ['lab', 'LABORATORI'], ['journal', 'DIARIO']];
-const navGroups = { galaxy: ['galaxy', 'system', 'orbit', 'surface', 'outpost', 'region', 'craft'], catalogue: ['catalogue', 'mission', 'briefing', 'theory', 'pdf', 'quiz', 'terminale', 'sources', 'research', 'pilot', 'libro'], moduli: ['moduli'], paths: ['paths'], lab: ['lab'], journal: ['journal', 'ship', 'gaia'] };
+const nav = [['galaxy', 'MAPPA'], ['catalogue', 'ARGOMENTI'], ['terminale', 'SIMULAZIONI'], ['moduli', 'MODULI'], ['paths', 'PERCORSI'], ['lab', 'LABORATORI'], ['journal', 'DIARIO']];
+const navGroups = { galaxy: ['galaxy', 'system', 'orbit', 'surface', 'outpost', 'region', 'craft'], catalogue: ['catalogue', 'mission', 'briefing', 'theory', 'pdf', 'quiz', 'sources', 'research', 'pilot', 'libro'], terminale: ['terminale'], moduli: ['moduli'], paths: ['paths'], lab: ['lab'], journal: ['journal', 'ship', 'gaia'] };
 /** The line under each entry of the menu (1.92.0): what the page holds. */
-const NAV_NOTES = { galaxy: 'galassia', catalogue: 'unità di studio', moduli: 'moduli dei pianeti', paths: 'itinerari', lab: 'modelli', journal: 'le tue note' };
+const NAV_NOTES = { galaxy: 'galassia', catalogue: 'unità di studio', terminale: 'prove a tempo', moduli: 'moduli dei pianeti', paths: 'itinerari', lab: 'modelli', journal: 'le tue note' };
 const navNote = id => id === 'catalogue' ? `${UNIT_COUNT} unità` : id === 'moduli' && library ? `${library.list.length} moduli` : NAV_NOTES[id] || '';
 /** The entry of the menu of the page on screen; the thematic paths of the library belong to PERCORSI (1.92.0). */
 const navActive = id => id === 'paths' ? S.scene === 'paths' || (S.scene === 'moduli' && library?.tab === 'percorsi') : id === 'moduli' ? S.scene === 'moduli' && library?.tab !== 'percorsi' : (navGroups[id] || [id]).includes(S.scene);
@@ -4690,9 +4690,11 @@ async function init() {
         pilotEducation = new MissionUI(R, store, missionDefinition, { state:S, route, openTheory, openPDF, download, say });
         education = new CourseUI(R,store,curriculum,{state:S,route,openCourse,openTheory,openPDF,openExternal,download,say,currentUnit:()=>selected().id,labsOf:labsOfUnit,labName:id=>labNames[id]||id,openLab:id=>{S.lab=id;S.labCompare=null;route('lab');}});
         education.select(selected().id);
-        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,startTour:p=>openTour(p),tourDone:()=>store.data.preferences.tourDone===true,thematicPaths:()=>library?.paths||null,loadThematic:()=>library?.loadPaths(),light:()=>mapLight(),openModule:key=>moduleShelf?.openModule(key,{from:'ricerca'}),openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),route,zoom:changeZoom,updateHash,say,
+        atlas = new AtlasUI(R,W,store,data,curriculum,{state:S,passages,selectIndex,enterSystem,openCourse,openChapter,openSearch:()=>openSearch(),resumeLast:()=>resumeLast(),lastActivity:()=>store.data.ultimo,startTour:p=>openTour(p),tourDone:()=>store.data.preferences.tourDone===true,thematicPaths:()=>library?.paths||null,loadThematic:()=>library?.loadPaths(),light:()=>mapLight(),openModule:key=>moduleShelf?.openModule(key,{from:'ricerca'}),openStationDrill:openUnitStationDrill,hasChapter:id=>!!book?.has(id),riservaQuiz:()=>reserveFor(banche.registerData,'tutto'),route,zoom:changeZoom,updateHash,say,
             invalidate:()=>{semanticSignature='';textSignature='';},focusCanvas:()=>canvas.focus(),reducedMotion:()=>matchMedia('(prefers-reduced-motion: reduce)').matches});
         atlas.onRoute(S.scene);
+        // Il registro delle banche arriva subito, 18 kilobyte, così il benvenuto dice quanti quesiti ci sono (2.2.0).
+        banche.register().catch(() => {});
         if(S.scene==='galaxy'&&!/[a-z]/i.test(initialHash.replace(/^#\/?(galaxy)?/,'')))atlas.open('welcome');
         const motionQuery=matchMedia('(prefers-reduced-motion: reduce)');
         motionQuery.addEventListener?.('change',e=>{if(e.matches){S.paused=true;atlas.cancelFlight();}});

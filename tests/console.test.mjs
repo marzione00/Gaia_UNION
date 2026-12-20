@@ -17,7 +17,10 @@ const banks = fs.readdirSync('content/quiz-modelli')
 test('console: la scena è registrata e raggiungibile', () => {
     assert.match(app, /terminale: 'TERMINALE'/, 'manca il nome della scena');
     assert.match(app, /terminale: terminaleUI/, 'la scena non è nell’elenco delle schermate');
-    assert.match(app, /'terminale', 'quiz', 'sources'|'quiz', 'terminale', 'sources'/, 'la scena non appartiene al gruppo del catalogo');
+    // 2.2.0: la console ha una voce sua nella barra del sito, quindi un gruppo suo e una riga sotto il nome.
+    assert.match(app, /\['terminale', 'SIMULAZIONI'\]/, 'la console non sta nella barra del sito');
+    assert.match(app, /terminale: \['terminale'\]/, 'la scena non ha il suo gruppo nel menù');
+    assert.match(app, /terminale: 'prove a tempo'/, 'manca la riga sotto la voce del menù');
     for (const id of ['open-terminal', 'brief-sim', 'term-focus']) assert.ok(app.includes(`'${id}'`), `manca il pulsante ${id}`);
     assert.equal(resolveRoute('#/terminale', modules, ['math-c08']).scene, 'terminale');
 });
