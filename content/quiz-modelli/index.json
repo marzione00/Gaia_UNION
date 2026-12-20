@@ -407,6 +407,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 1980
+  },
+  {
+   "unit": "physics-13",
+   "planet": 37,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Orbite e meccanica celeste · modelli parametrici",
+   "path": "content/quiz-modelli/physics-13.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 1707
   }
  ]
 }

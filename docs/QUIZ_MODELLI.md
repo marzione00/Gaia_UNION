@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 673 su 37 unità delle 125 con moduli, per una riserva di 9.119.943 quesiti concreti. I concetti coperti sono 684 dei 684 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 689 su 38 unità delle 125 con moduli, per una riserva di 9.121.650 quesiti concreti. I concetti coperti sono 700 dei 700 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -45,6 +45,7 @@ Finora i modelli sono 673 su 37 unità delle 125 con moduli, per una riserva di 
 | physics-10 | 16 | 1958 | 16 | 16 | nessuno |
 | physics-11 | 15 | 138.739 | 16 | 16 | nessuno |
 | physics-12 | 16 | 1980 | 16 | 16 | nessuno |
+| physics-13 | 16 | 1707 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -977,3 +978,26 @@ Difficoltà: 1 base, 11 media, 3 alta.
 | `pf12-limiti-newton` | limiti della gravitazione newtoniana | media | 110 | 69 | limiti della gravitazione newtoniana |
 
 Difficoltà: 2 base, 7 media, 7 alta.
+
+## physics-13
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf13-caduta-continua` | orbita come caduta continua | alta | 120 | 76 | orbita come caduta continua; velocità orbitale circolare |
+| `pf13-velocita-orbitale` | velocità orbitale circolare | media | 100 | 126 | velocità orbitale circolare |
+| `pf13-periodo` | periodo orbitale | media | 100 | 126 | periodo orbitale; velocità orbitale circolare |
+| `pf13-seconda-keplero` | leggi di Keplero | alta | 120 | 481 | leggi di Keplero |
+| `pf13-terza-keplero` | terza legge di Keplero | alta | 130 | 36 | terza legge di Keplero |
+| `pf13-energia-orbita` | energia di un’orbita circolare | alta | 120 | 71 | energia di un'orbita circolare; energia di legame |
+| `pf13-energia-legame` | energia di legame | media | 110 | 70 | energia di legame |
+| `pf13-velocita-fuga-orbita` | velocità di fuga | alta | 130 | 104 | velocità di fuga; velocità orbitale circolare |
+| `pf13-tipo-orbita` | orbite ellittiche, paraboliche e iperboliche | alta | 130 | 164 | orbite ellittiche, paraboliche e iperboliche; energia di legame |
+| `pf13-potenziale-efficace` | potenziale efficace | alta | 140 | 140 | potenziale efficace |
+| `pf13-orbite-basse` | orbite basse | media | 110 | 38 | orbite basse; periodo orbitale |
+| `pf13-orbita-sincrona` | orbita sincrona | alta | 140 | 28 | orbita sincrona; terza legge di Keplero |
+| `pf13-hohmann` | trasferimento di Hohmann | alta | 130 | 87 | trasferimento di Hohmann |
+| `pf13-incontro` | incontro in orbita | alta | 140 | 26 | incontro in orbita; periodo orbitale |
+| `pf13-perturbazioni` | perturbazioni e problema dei tre corpi | alta | 130 | 60 | perturbazioni e problema dei tre corpi |
+| `pf13-lagrange` | punti di Lagrange | alta | 150 | 74 | punti di Lagrange |
+
+Difficoltà: 0 base, 4 media, 12 alta.
