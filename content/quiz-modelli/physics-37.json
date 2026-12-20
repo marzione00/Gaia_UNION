@@ -1,0 +1,897 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-37",
+ "planet": 61,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Atomi, righe spettrali e laser · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf37-de-broglie",
+   "topic": "onde di materia e diffrazione degli elettroni",
+   "concepts": [
+    "onde di materia e diffrazione degli elettroni"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "h",
+     "values": [
+      600,
+      1200,
+      1800,
+      2400,
+      3600,
+      4800,
+      7200
+     ]
+    },
+    {
+     "name": "p",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(h)",
+    "abs(p)",
+    "max(0,1-abs(h-round(h/p)*p))",
+    "abs(h/p-h)",
+    "abs(h/p-p)",
+    "abs(h/p-h*p)",
+    "abs(h/p-1)"
+   ],
+   "answer": "h/p",
+   "check": "risposta*p-h",
+   "prompt": "Un elettrone ha quantità di moto \\({{p}}\\) unità e la costante di Planck vale \\({{h}}\\) nelle stesse unità. Quanto vale la sua lunghezza d’onda di de Broglie?",
+   "explanation": "La relazione di de Broglie dà \\(\\lambda=h/p={{h}}/{{p}}={{risposta}}\\): su questa lunghezza gli elettroni diffrangono come le onde.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "h*p",
+     "why": "Costante di Planck e quantità di moto si dividono."
+    },
+    {
+     "value": "p",
+     "why": "Quella è la quantità di moto."
+    },
+    {
+     "value": "h",
+     "why": "Quella è la costante di Planck."
+    },
+    {
+     "value": "h/p*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf37-larghezza-righe",
+   "topic": "indeterminazione e larghezza delle righe",
+   "concepts": [
+    "principio di indeterminazione e larghezza delle righe"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "hbar",
+     "values": [
+      100,
+      200,
+      400,
+      500,
+      800,
+      1000,
+      2000,
+      2500,
+      4000,
+      5000
+     ]
+    },
+    {
+     "name": "vita",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100,
+      125,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(hbar)",
+    "abs(vita)",
+    "max(0,1-abs(hbar-round(hbar/vita)*vita))",
+    "abs(hbar/vita-hbar)",
+    "abs(hbar/vita-vita)",
+    "abs(hbar/vita-hbar*vita)",
+    "abs(hbar/vita-1)"
+   ],
+   "answer": "hbar/vita",
+   "check": "risposta*vita-hbar",
+   "prompt": "Un livello eccitato vive \\({{vita}}\\) unità di tempo e la costante di Planck ridotta vale \\({{hbar}}\\) nelle stesse unità. Quanto vale almeno la larghezza in energia della riga?",
+   "explanation": "L’indeterminazione lega vita media e larghezza: \\(\\Delta E\\approx\\hbar/\\tau={{hbar}}/{{vita}}={{risposta}}\\): i livelli di lunga vita danno righe strette.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "hbar*vita",
+     "why": "Costante e vita media si dividono."
+    },
+    {
+     "value": "vita",
+     "why": "Quella è la vita media del livello."
+    },
+    {
+     "value": "hbar",
+     "why": "Quella è la costante di Planck ridotta."
+    },
+    {
+     "value": "hbar/vita*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf37-buca",
+   "topic": "particella in una buca e punti quantici",
+   "concepts": [
+    "particella in una buca e punti quantici"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "e1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e1)",
+    "abs(n)",
+    "abs(n-1)",
+    "abs(e1*n*n-e1*n)",
+    "abs(e1*n*n-e1)",
+    "abs(e1-1)"
+   ],
+   "answer": "e1*n*n",
+   "check": "risposta-e1*n*n",
+   "prompt": "Un punto quantico si comporta come una buca infinita con livello fondamentale di \\({{e1}}\\) millielettronvolt. Quanto vale il livello di numero \\({{n}}\\)?",
+   "explanation": "I livelli vanno con il quadrato: \\({{e1}}\\cdot{{n}}^2={{risposta}}\\) millielettronvolt, e stringere il punto quantico li allontana.",
+   "format": "\\({{valore}}\\ \\mathrm{meV}\\)",
+   "distractors": [
+    {
+     "value": "e1*n",
+     "why": "Il numero quantico entra al quadrato."
+    },
+    {
+     "value": "e1",
+     "why": "Quello è il livello fondamentale."
+    },
+    {
+     "value": "e1+n*n",
+     "why": "Il livello fondamentale moltiplica il quadrato del numero quantico."
+    },
+    {
+     "value": "n*n",
+     "why": "Anche il livello fondamentale entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf37-idrogeno",
+   "topic": "livelli dell’atomo di idrogeno",
+   "concepts": [
+    "livelli dell'atomo di idrogeno"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "e0",
+     "values": [
+      144,
+      360,
+      576,
+      720,
+      900,
+      1260,
+      1440,
+      1800,
+      2160,
+      2520,
+      2880,
+      3600,
+      4320,
+      5040,
+      5760,
+      7200,
+      8640,
+      10080,
+      12600,
+      14400
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e0)",
+    "abs(n)",
+    "abs(n-1)",
+    "max(0,1-abs(e0-round(e0/(n*n))*n*n))",
+    "abs(e0/(n*n)-e0/n)",
+    "abs(e0/(n*n)-e0)",
+    "abs(e0/(n*n)-n)"
+   ],
+   "answer": "0-e0/(n*n)",
+   "check": "risposta*n*n+e0",
+   "prompt": "Nell’idrogeno il livello fondamentale sta a \\(-{{e0}}\\) centesimi di elettronvolt. A quanto sta il livello di numero quantico \\({{n}}\\)?",
+   "explanation": "I livelli vanno come l’inverso del quadrato: \\(-{{e0}}/{{n}}^2={{risposta}}\\) centesimi di elettronvolt, sempre più vicini a zero al crescere di \\(n\\).",
+   "format": "\\({{valore}}\\) centesimi di eV",
+   "distractors": [
+    {
+     "value": "0-e0/n",
+     "why": "Il numero quantico entra al quadrato."
+    },
+    {
+     "value": "0-e0",
+     "why": "Quello è il livello fondamentale."
+    },
+    {
+     "value": "e0/(n*n)",
+     "why": "I livelli legati restano negativi."
+    },
+    {
+     "value": "0-e0*n*n",
+     "why": "I livelli salgono verso zero al crescere del numero quantico."
+    }
+   ]
+  },
+  {
+   "id": "pf37-rydberg",
+   "topic": "serie spettrali e formula di Rydberg",
+   "concepts": [
+    "serie spettrali e formula di Rydberg"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "e0",
+     "values": [
+      144,
+      360,
+      576,
+      720,
+      900,
+      1260,
+      1440,
+      1800,
+      2160,
+      2520,
+      2880,
+      3600,
+      4320,
+      5040,
+      5760,
+      7200,
+      8640,
+      10080,
+      12600,
+      14400
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e0)",
+    "abs(n)",
+    "abs(n-1)",
+    "max(0,1-abs(e0-round(e0/(n*n))*n*n))",
+    "abs(e0-e0/(n*n)-e0)",
+    "abs(e0-e0/(n*n)-e0/(n*n))"
+   ],
+   "answer": "e0-e0/(n*n)",
+   "check": "risposta*n*n-e0*n*n+e0",
+   "prompt": "Un elettrone dell’idrogeno scende dal livello \\({{n}}\\) al fondamentale, che sta a \\(-{{e0}}\\) centesimi di elettronvolt. Quanta energia porta il fotone emesso?",
+   "explanation": "La formula di Rydberg dà la differenza fra i livelli: \\({{e0}}-{{e0}}/{{n}}^2={{risposta}}\\) centesimi di elettronvolt, e le righe formano le serie spettrali.",
+   "format": "\\({{valore}}\\) centesimi di eV",
+   "distractors": [
+    {
+     "value": "e0",
+     "why": "Il livello di partenza resta sopra il fondamentale."
+    },
+    {
+     "value": "e0/(n*n)",
+     "why": "Quello è il modulo del livello di partenza."
+    },
+    {
+     "value": "e0+e0/(n*n)",
+     "why": "Il fotone porta la differenza fra i due livelli."
+    },
+    {
+     "value": "e0*n*n",
+     "why": "Il numero quantico sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf37-esclusione",
+   "topic": "principio di esclusione e tavola periodica",
+   "concepts": [
+    "principio di esclusione e tavola periodica"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "name": "gruppo",
+     "values": [
+      1,
+      2,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(gruppo)",
+    "abs(n*n*2-gruppo)",
+    "abs(n*n*2-n*n)",
+    "abs(n-1)"
+   ],
+   "answer": "n*n*2",
+   "check": "risposta-2*n*n",
+   "prompt": "Un elemento del gruppo \\({{gruppo}}\\) ha elettroni fino al livello \\({{n}}\\). Quanti elettroni ospita al massimo quel livello?",
+   "explanation": "Gli stati orbitali sono \\(n^2\\) e lo spin li raddoppia: \\(2\\cdot{{n}}^2={{risposta}}\\) elettroni, da cui nasce la struttura della tavola periodica.",
+   "format": "\\({{valore}}\\) elettroni",
+   "distractors": [
+    {
+     "value": "n*n",
+     "why": "Lo spin raddoppia il conto degli stati orbitali."
+    },
+    {
+     "value": "n*2",
+     "why": "Gli stati orbitali vanno come il quadrato del numero quantico."
+    },
+    {
+     "value": "gruppo",
+     "why": "Quello è il gruppo nella tavola periodica."
+    },
+    {
+     "value": "n*n*4",
+     "why": "Lo spin raddoppia, senza quadruplicare."
+    }
+   ]
+  },
+  {
+   "id": "pf37-zeeman",
+   "topic": "effetto Zeeman",
+   "concepts": [
+    "effetto Zeeman"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "fattore",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(campo)",
+    "abs(fattore)",
+    "abs(campo-fattore)",
+    "abs(campo*fattore-campo)",
+    "abs(campo*fattore-fattore)",
+    "abs(fattore-1)"
+   ],
+   "answer": "campo*fattore",
+   "check": "risposta-campo*fattore",
+   "prompt": "Un campo di \\({{campo}}\\) unità separa i livelli con un fattore di proporzionalità \\({{fattore}}\\). Di quanto si separano le righe, nelle stesse unità?",
+   "explanation": "L’effetto Zeeman separa le righe in proporzione al campo: \\({{campo}}\\cdot{{fattore}}={{risposta}}\\) nelle unità scelte, e misurando la separazione si risale al campo delle stelle.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "campo+fattore",
+     "why": "Campo e fattore si moltiplicano."
+    },
+    {
+     "value": "campo",
+     "why": "Quello è il campo magnetico."
+    },
+    {
+     "value": "fattore",
+     "why": "Quello è il fattore di proporzionalità."
+    },
+    {
+     "value": "campo*fattore/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf37-moseley",
+   "topic": "raggi X e legge di Moseley",
+   "concepts": [
+    "raggi X e legge di Moseley"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "e0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "z",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      26,
+      29,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e0)",
+    "abs(z)",
+    "abs(z-1)",
+    "abs(e0*(z-1)*(z-1)-e0*z*z)",
+    "abs(e0*(z-1)*(z-1)-e0)",
+    "abs(e0-1)"
+   ],
+   "answer": "e0*(z-1)*(z-1)",
+   "check": "risposta-e0*(z-1)*(z-1)",
+   "prompt": "La legge di Moseley lega l’energia dei raggi X caratteristici al quadrato del numero atomico ridotto di uno. Con costante \\({{e0}}\\) unità e numero atomico \\({{z}}\\), quanta energia hanno i raggi X?",
+   "explanation": "La legge dà \\(E=e_0(Z-1)^2={{e0}}\\cdot({{z}}-1)^2={{risposta}}\\) unità, e proprio questa regolarità ordinò la tavola periodica per numero atomico.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "e0*z*z",
+     "why": "La legge di Moseley usa il numero atomico ridotto di uno, per via della schermatura."
+    },
+    {
+     "value": "e0*z",
+     "why": "Il numero atomico entra al quadrato."
+    },
+    {
+     "value": "e0",
+     "why": "Quella è la costante della legge."
+    },
+    {
+     "value": "z",
+     "why": "Quello è il numero atomico."
+    }
+   ]
+  },
+  {
+   "id": "pf37-laser",
+   "topic": "emissione stimolata e laser",
+   "concepts": [
+    "emissione stimolata e laser"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "fotoni",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "passaggi",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fotoni)",
+    "abs(passaggi)",
+    "abs(fotoni-passaggi)",
+    "abs(fotoni*pow(2,passaggi)-fotoni)",
+    "abs(passaggi-1)"
+   ],
+   "answer": "fotoni*pow(2,passaggi)",
+   "check": "risposta-fotoni*pow(2,passaggi)",
+   "prompt": "In una cavità laser ogni passaggio raddoppia i fotoni, partendo da \\({{fotoni}}\\). Quanti fotoni restano dopo \\({{passaggi}}\\) passaggi, senza perdite?",
+   "explanation": "L’emissione stimolata moltiplica i fotoni a ogni passaggio: \\({{fotoni}}\\cdot2^{{passaggi}}={{risposta}}\\) fotoni.",
+   "format": "\\({{valore}}\\) fotoni",
+   "distractors": [
+    {
+     "value": "fotoni*passaggi",
+     "why": "La crescita è esponenziale, perché ogni fotone ne stimola un altro."
+    },
+    {
+     "value": "fotoni",
+     "why": "Quello è il numero di partenza."
+    },
+    {
+     "value": "passaggi",
+     "why": "Quello è il numero dei passaggi."
+    },
+    {
+     "value": "fotoni*pow(2,passaggi)*2",
+     "why": "Il raddoppio è già contato a ogni passaggio."
+    }
+   ]
+  },
+  {
+   "id": "pf37-maser",
+   "topic": "maser e laser naturali",
+   "concepts": [
+    "maser e laser naturali"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "base",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      100
+     ]
+    },
+    {
+     "name": "guadagno",
+     "values": [
+      10,
+      20,
+      50,
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000,
+      10000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(base)",
+    "abs(guadagno)",
+    "abs(guadagno-1)",
+    "abs(base*guadagno-base)",
+    "abs(base*guadagno-guadagno)",
+    "abs(base-1)"
+   ],
+   "answer": "base*guadagno",
+   "check": "risposta-base*guadagno",
+   "prompt": "Una nube interstellare amplifica una riga di \\({{guadagno}}\\) volte, partendo da \\({{base}}\\) unità di intensità. Quanta intensità esce?",
+   "explanation": "Il maser naturale amplifica per emissione stimolata: \\({{base}}\\cdot{{guadagno}}={{risposta}}\\) unità, e le righe maser risultano strettissime e intense.",
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "base+guadagno",
+     "why": "Il guadagno moltiplica l’intensità di partenza."
+    },
+    {
+     "value": "base",
+     "why": "Quella è l’intensità di partenza."
+    },
+    {
+     "value": "guadagno",
+     "why": "Quello è il guadagno, un numero puro."
+    },
+    {
+     "value": "base*guadagno/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf37-righe-stelle",
+   "topic": "righe delle stelle e temperatura",
+   "concepts": [
+    "righe delle stelle e temperatura"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "n0",
+     "values": [
+      1000,
+      2000,
+      2500,
+      4000,
+      5000,
+      10000,
+      20000,
+      25000,
+      50000,
+      100000
+     ]
+    },
+    {
+     "name": "rap",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      50,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n0)",
+    "abs(rap)",
+    "abs(rap-1)",
+    "max(0,1-abs(n0-round(n0/rap)*rap))",
+    "abs(n0/rap-n0)",
+    "abs(n0/rap-rap)",
+    "abs(n0/rap-n0*rap)"
+   ],
+   "answer": "n0/rap",
+   "check": "risposta*rap-n0",
+   "prompt": "In una stella il livello eccitato che genera una riga risulta \\({{rap}}\\) volte meno popolato del fondamentale, dove stanno \\({{n0}}\\) atomi. Quanti atomi stanno nel livello eccitato?",
+   "explanation": "La popolazione segue il fattore di Boltzmann: \\({{n0}}/{{rap}}={{risposta}}\\) atomi, e la forza della riga dice la temperatura della stella.",
+   "format": "\\({{valore}}\\) atomi",
+   "distractors": [
+    {
+     "value": "n0*rap",
+     "why": "Il livello eccitato è meno popolato del fondamentale."
+    },
+    {
+     "value": "n0",
+     "why": "Quello è il numero degli atomi nel livello fondamentale."
+    },
+    {
+     "value": "rap",
+     "why": "Quello è il rapporto fra le popolazioni."
+    },
+    {
+     "value": "n0/rap*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf37-righe-proibite",
+   "topic": "righe proibite e aurore",
+   "concepts": [
+    "righe proibite e aurore"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "vita",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "urti",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vita)",
+    "abs(urti)",
+    "abs(vita-urti)",
+    "abs(vita*urti-vita)",
+    "abs(vita*urti-urti)",
+    "abs(urti-1)"
+   ],
+   "answer": "vita*urti",
+   "check": "risposta-vita*urti",
+   "prompt": "Un livello metastabile vive \\({{vita}}\\) unità di tempo e in quel gas un atomo subisce \\({{urti}}\\) urti per unità di tempo. Quanti urti subisce in media prima di emettere?",
+   "explanation": "Gli urti nel tempo di vita sono \\({{vita}}\\cdot{{urti}}={{risposta}}\\): soltanto dove il gas è rarefatto la riga proibita riesce a uscire, come nelle aurore.",
+   "format": "\\({{valore}}\\) urti",
+   "distractors": [
+    {
+     "value": "vita+urti",
+     "why": "Vita media e frequenza degli urti si moltiplicano."
+    },
+    {
+     "value": "vita",
+     "why": "Quella è la vita media del livello."
+    },
+    {
+     "value": "urti",
+     "why": "Quella è la frequenza degli urti."
+    },
+    {
+     "value": "vita*urti/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  }
+ ]
+}

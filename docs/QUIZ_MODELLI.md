@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1019 su 61 unità delle 125 con moduli, per una riserva di 9.174.655 quesiti concreti. I concetti coperti sono 1030 dei 1030 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1031 su 62 unità delle 125 con moduli, per una riserva di 9.175.682 quesiti concreti. I concetti coperti sono 1042 dei 1042 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -69,6 +69,7 @@ Finora i modelli sono 1019 su 61 unità delle 125 con moduli, per una riserva di
 | physics-34 | 12 | 1604 | 12 | 12 | nessuno |
 | physics-35 | 12 | 1115 | 12 | 12 | nessuno |
 | physics-36 | 12 | 904 | 12 | 12 | nessuno |
+| physics-37 | 12 | 1027 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1515,3 +1516,22 @@ Difficoltà: 0 base, 6 media, 6 alta.
 | `pf36-satellitare` | relatività e navigazione satellitare | alta | 140 | 64 | relatività e navigazione satellitare |
 
 Difficoltà: 1 base, 1 media, 10 alta.
+
+## physics-37
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf37-de-broglie` | onde di materia e diffrazione degli elettroni | media | 120 | 91 | onde di materia e diffrazione degli elettroni |
+| `pf37-larghezza-righe` | indeterminazione e larghezza delle righe | alta | 130 | 89 | principio di indeterminazione e larghezza delle righe |
+| `pf37-buca` | particella in una buca e punti quantici | alta | 130 | 97 | particella in una buca e punti quantici |
+| `pf37-idrogeno` | livelli dell’atomo di idrogeno | alta | 130 | 80 | livelli dell'atomo di idrogeno |
+| `pf37-rydberg` | serie spettrali e formula di Rydberg | alta | 140 | 80 | serie spettrali e formula di Rydberg |
+| `pf37-esclusione` | principio di esclusione e tavola periodica | media | 120 | 44 | principio di esclusione e tavola periodica |
+| `pf37-zeeman` | effetto Zeeman | alta | 130 | 64 | effetto Zeeman |
+| `pf37-moseley` | raggi X e legge di Moseley | alta | 140 | 121 | raggi X e legge di Moseley |
+| `pf37-laser` | emissione stimolata e laser | alta | 130 | 65 | emissione stimolata e laser |
+| `pf37-maser` | maser e laser naturali | alta | 140 | 166 | maser e laser naturali |
+| `pf37-righe-stelle` | righe delle stelle e temperatura | alta | 140 | 76 | righe delle stelle e temperatura |
+| `pf37-righe-proibite` | righe proibite e aurore | alta | 140 | 54 | righe proibite e aurore |
+
+Difficoltà: 0 base, 2 media, 10 alta.
