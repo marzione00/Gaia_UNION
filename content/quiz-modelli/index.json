@@ -286,6 +286,17 @@
    "modelli": 20,
    "concetti": 18,
    "riserva": 3816
+  },
+  {
+   "unit": "physics-02",
+   "planet": 26,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Vettori e sistemi di riferimento · modelli parametrici",
+   "path": "content/quiz-modelli/physics-02.json",
+   "modelli": 19,
+   "concetti": 20,
+   "riserva": 370769
   }
  ]
 }

@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 477 su 26 unità delle 125 con moduli, per una riserva di 8.382.510 quesiti concreti. I concetti coperti sono 489 dei 489 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 496 su 27 unità delle 125 con moduli, per una riserva di 8.753.279 quesiti concreti. I concetti coperti sono 509 dei 509 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -34,6 +34,7 @@ Finora i modelli sono 477 su 26 unità delle 125 con moduli, per una riserva di 
 | math-p11 | 18 | 19.540 | 18 | 18 | nessuno |
 | math-p12 | 18 | 5828 | 18 | 18 | nessuno |
 | physics-01 | 20 | 3816 | 18 | 18 | nessuno |
+| physics-02 | 19 | 370.769 | 20 | 20 | nessuno |
 
 ## math-a
 
@@ -693,3 +694,29 @@ Difficoltà: 0 base, 7 media, 11 alta.
 | `pf01-propagazione-prodotto` | propagazione in un prodotto | alta | 100 | 51 | propagazione delle incertezze; incertezza relativa |
 
 Difficoltà: 7 base, 9 media, 4 alta.
+
+## physics-02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf02-modulo` | modulo di un vettore | base | 70 | 172 | modulo, direzione e verso; componenti cartesiane |
+| `pf02-componenti` | componenti da modulo e angolo | media | 80 | 80 | componenti cartesiane; coordinate polari e angoli di rotta; trigonometria e radianti |
+| `pf02-somma` | somma di vettori | base | 70 | 75.782 | somma e differenza di vettori; componenti cartesiane |
+| `pf02-scalare` | prodotto scalare | media | 80 | 83.405 | prodotto scalare; invarianza del modulo e del prodotto scalare |
+| `pf02-vettoriale` | prodotto vettoriale | media | 80 | 79.300 | prodotto vettoriale |
+| `pf02-versore` | versori | base | 70 | 3366 | versori e prodotto per uno scalare; modulo, direzione e verso |
+| `pf02-momento` | momento di una forza | media | 80 | 160 | momento di una forza; prodotto vettoriale |
+| `pf02-equilibrio` | equilibrio di forze | base | 70 | 124.760 | equilibrio di forze; somma e differenza di vettori |
+| `pf02-spostamento` | spostamento e distanza | base | 70 | 172 | spostamento e distanza percorsa; navigazione stimata |
+| `pf02-velocita-relativa` | velocità relativa | media | 80 | 172 | velocità relativa; sistemi di riferimento |
+| `pf02-rotazione` | cambio di assi | alta | 90 | 2150 | cambio di assi e rotazioni; invarianza del modulo e del prodotto scalare |
+| `pf02-obliqua` | scomposizione obliqua | media | 90 | 36 | scomposizione lungo direzioni oblique; trigonometria e radianti |
+| `pf02-scalari-vettori` | scalari e vettori | base | 70 | 100 | grandezze scalari e grandezze vettoriali |
+| `pf02-lorentz` | forza di Lorentz | alta | 100 | 784 | campo magnetico e forza di Lorentz; prodotto vettoriale |
+| `pf02-radianti` | radianti | base | 60 | 32 | trigonometria e radianti |
+| `pf02-rotta` | angoli di rotta | media | 80 | 64 | coordinate polari e angoli di rotta; navigazione stimata |
+| `pf02-incertezza-vettore` | incertezza di un vettore | alta | 90 | 35 | incertezza delle misure vettoriali; componenti cartesiane |
+| `pf02-riferimento` | sistemi di riferimento | media | 80 | 23 | sistemi di riferimento; velocità relativa |
+| `pf02-stimata` | navigazione stimata | alta | 100 | 176 | navigazione stimata; somma e differenza di vettori |
+
+Difficoltà: 7 base, 8 media, 4 alta.
