@@ -1,0 +1,861 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-35",
+ "planet": 59,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Equazioni di Maxwell e materiali magnetici · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf35-gauss-magnetismo",
+   "topic": "legge di Gauss per il magnetismo",
+   "concepts": [
+    "legge di Gauss per il magnetismo"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "uscente",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120
+     ]
+    },
+    {
+     "name": "entrante",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(uscente)",
+    "abs(entrante)",
+    "abs(uscente-entrante)",
+    "abs(uscente-2*entrante)"
+   ],
+   "answer": "0*uscente",
+   "check": "risposta",
+   "prompt": "Attraverso una superficie chiusa escono \\({{uscente}}\\) milliweber da una parte ed entrano \\({{entrante}}\\) dall’altra. Quanto vale il flusso magnetico totale?",
+   "explanation": "Il flusso magnetico attraverso una superficie chiusa vale sempre \\({{risposta}}\\): le linee del campo si chiudono su sé stesse.",
+   "format": "\\({{valore}}\\ \\mathrm{mWb}\\)",
+   "distractors": [
+    {
+     "value": "uscente",
+     "why": "Il flusso magnetico totale attraverso una superficie chiusa si annulla."
+    },
+    {
+     "value": "uscente-entrante",
+     "why": "Il flusso magnetico totale attraverso una superficie chiusa si annulla."
+    },
+    {
+     "value": "uscente+entrante",
+     "why": "Il flusso magnetico totale attraverso una superficie chiusa si annulla."
+    },
+    {
+     "value": "entrante",
+     "why": "Il flusso magnetico totale attraverso una superficie chiusa si annulla."
+    }
+   ]
+  },
+  {
+   "id": "pf35-monopoli",
+   "topic": "monopoli magnetici",
+   "concepts": [
+    "monopoli magnetici"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "carica",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "flusso",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120
+     ]
+    }
+   ],
+   "guards": [
+    "abs(carica)",
+    "abs(flusso)",
+    "abs(carica-flusso)",
+    "abs(flusso-2*carica)"
+   ],
+   "answer": "0*carica",
+   "check": "risposta",
+   "prompt": "Una superficie chiusa racchiude \\({{carica}}\\) unità di carica elettrica, che producono \\({{flusso}}\\) unità di flusso elettrico. Quanto vale la carica magnetica racchiusa, secondo le osservazioni finora?",
+   "explanation": "Nessun monopolio magnetico è mai stato osservato, quindi la carica magnetica vale \\({{risposta}}\\) e il flusso magnetico si annulla.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "carica",
+     "why": "Quella è la carica elettrica racchiusa."
+    },
+    {
+     "value": "flusso",
+     "why": "Quello è il flusso elettrico."
+    },
+    {
+     "value": "carica*flusso",
+     "why": "La carica magnetica resta nulla, perché i monopoli non sono mai stati osservati."
+    },
+    {
+     "value": "flusso-carica",
+     "why": "La carica magnetica resta nulla."
+    }
+   ]
+  },
+  {
+   "id": "pf35-corrente-spostamento",
+   "topic": "corrente di spostamento",
+   "concepts": [
+    "corrente di spostamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "cond",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "spost",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cond)",
+    "abs(spost)",
+    "abs(cond-spost)",
+    "abs(cond+spost-cond)",
+    "abs(cond+spost-spost)",
+    "abs(cond-2*spost)"
+   ],
+   "answer": "cond+spost",
+   "check": "risposta-cond-spost",
+   "prompt": "Durante la carica di un condensatore la corrente di conduzione vale \\({{cond}}\\) milliampere e quella di spostamento \\({{spost}}\\). Quanto vale la corrente totale della legge di Ampère-Maxwell?",
+   "explanation": "Le due correnti si sommano: \\({{cond}}+{{spost}}={{risposta}}\\) milliampere, e la corrente di spostamento chiude il circuito fra le armature.",
+   "format": "\\({{valore}}\\ \\mathrm{mA}\\)",
+   "distractors": [
+    {
+     "value": "cond-spost",
+     "why": "Le due correnti si sommano nella legge di Ampère-Maxwell."
+    },
+    {
+     "value": "cond",
+     "why": "Anche la corrente di spostamento entra nel conto."
+    },
+    {
+     "value": "spost",
+     "why": "Anche la corrente di conduzione entra nel conto."
+    },
+    {
+     "value": "cond*spost",
+     "why": "Le due correnti si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pf35-maxwell",
+   "topic": "equazioni di Maxwell",
+   "concepts": [
+    "equazioni di Maxwell"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "dim",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "sorgenti",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dim)",
+    "abs(sorgenti)",
+    "abs(dim-sorgenti)",
+    "abs(2*dim-dim)",
+    "abs(2*dim-sorgenti)",
+    "abs(2*dim-dim*sorgenti)"
+   ],
+   "answer": "2*dim",
+   "check": "risposta-2*dim",
+   "prompt": "In uno spazio a \\({{dim}}\\) dimensioni, dove agiscono \\({{sorgenti}}\\) sorgenti, quante componenti hanno in tutto il campo elettrico e quello magnetico delle equazioni di Maxwell?",
+   "explanation": "Ciascun campo porta una componente per dimensione, quindi in tutto \\(2\\cdot{{dim}}={{risposta}}\\) componenti, legate dalle quattro equazioni.",
+   "format": "\\({{valore}}\\) componenti",
+   "distractors": [
+    {
+     "value": "dim",
+     "why": "I campi sono due, ciascuno con una componente per dimensione."
+    },
+    {
+     "value": "sorgenti",
+     "why": "Quello è il numero delle sorgenti."
+    },
+    {
+     "value": "dim*sorgenti",
+     "why": "Il conto delle componenti dipende dalle dimensioni dello spazio."
+    },
+    {
+     "value": "2*dim+sorgenti",
+     "why": "Le sorgenti non aggiungono componenti ai campi."
+    }
+   ]
+  },
+  {
+   "id": "pf35-velocita-luce",
+   "topic": "velocità della luce dalle costanti",
+   "concepts": [
+    "velocità della luce dalle costanti"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "prodotto",
+     "values": [
+      1,
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      361,
+      400,
+      441,
+      484,
+      529,
+      576,
+      625,
+      676,
+      729,
+      784,
+      841,
+      900,
+      1024,
+      1156,
+      1296,
+      1444,
+      1600
+     ]
+    }
+   ],
+   "guards": [
+    "abs(prodotto)",
+    "max(0,1-abs(prodotto-round(sqrt(prodotto))*round(sqrt(prodotto))))",
+    "abs(sqrt(prodotto)-prodotto)",
+    "abs(sqrt(prodotto)-1)",
+    "abs(prodotto-1)"
+   ],
+   "answer": "sqrt(prodotto)",
+   "check": "risposta*risposta-prodotto",
+   "prompt": "In certe unità l’inverso del prodotto fra permeabilità e permittività vale \\({{prodotto}}\\). Quanto vale la velocità della luce, nelle stesse unità?",
+   "explanation": "Le equazioni di Maxwell danno \\(c=1/\\sqrt{\\mu_0\\varepsilon_0}\\), cioè la radice di quel valore: \\({{risposta}}\\) nelle unità scelte.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "prodotto",
+     "why": "Il valore va estratto sotto radice."
+    },
+    {
+     "value": "prodotto*2",
+     "why": "Il valore va estratto sotto radice."
+    },
+    {
+     "value": "sqrt(prodotto)*2",
+     "why": "La radice si legge direttamente, senza fattori."
+    },
+    {
+     "value": "prodotto*prodotto",
+     "why": "Il valore va estratto sotto radice."
+    }
+   ]
+  },
+  {
+   "id": "pf35-momento-elettrone",
+   "topic": "momento magnetico dell’elettrone",
+   "concepts": [
+    "momento magnetico dell'elettrone"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "magnetoni",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "elettroni",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(magnetoni)",
+    "abs(elettroni)",
+    "abs(magnetoni-elettroni)",
+    "abs(magnetoni*elettroni-magnetoni)",
+    "abs(magnetoni*elettroni-elettroni)",
+    "abs(elettroni-1)"
+   ],
+   "answer": "magnetoni*elettroni",
+   "check": "risposta-magnetoni*elettroni",
+   "prompt": "Un atomo ha \\({{elettroni}}\\) elettroni spaiati, ciascuno con momento magnetico di \\({{magnetoni}}\\) magnetoni di Bohr. Quanto vale il momento magnetico totale, in magnetoni?",
+   "explanation": "I momenti si sommano quando sono allineati: \\({{elettroni}}\\cdot{{magnetoni}}={{risposta}}\\) magnetoni di Bohr.",
+   "format": "\\({{valore}}\\) magnetoni",
+   "distractors": [
+    {
+     "value": "magnetoni",
+     "why": "Quello è il momento di un solo elettrone."
+    },
+    {
+     "value": "elettroni",
+     "why": "Quello è il numero degli elettroni spaiati."
+    },
+    {
+     "value": "magnetoni+elettroni",
+     "why": "I momenti dei singoli elettroni si sommano."
+    },
+    {
+     "value": "magnetoni*elettroni*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf35-diamagnetismo",
+   "topic": "diamagnetismo",
+   "concepts": [
+    "diamagnetismo"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "b0",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "suscett",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b0)",
+    "abs(suscett)",
+    "max(0,1-abs(b0*suscett-round(b0*suscett/1000)*1000))",
+    "max(0,b0-b0*suscett/1000)",
+    "abs(b0-b0*suscett/1000-b0)",
+    "abs(b0-b0*suscett/1000-suscett)"
+   ],
+   "answer": "b0-b0*suscett/1000",
+   "check": "risposta*1000-b0*1000+b0*suscett",
+   "prompt": "Un campo di \\({{b0}}\\) unità entra in un materiale diamagnetico con suscettività di \\({{suscett}}\\) millesimi in modulo. Quanto vale il campo dentro il materiale?",
+   "explanation": "Il diamagnetismo si oppone al campo applicato: resta \\({{risposta}}\\) unità, appena meno del campo esterno.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "b0",
+     "why": "Il diamagnetismo indebolisce il campo, sia pure di poco."
+    },
+    {
+     "value": "b0+b0*suscett/1000",
+     "why": "Nel diamagnetismo la suscettività è negativa."
+    },
+    {
+     "value": "b0*suscett/1000",
+     "why": "Quella è la parte sottratta al campo."
+    },
+    {
+     "value": "suscett",
+     "why": "Quella è la suscettività, in millesimi."
+    }
+   ]
+  },
+  {
+   "id": "pf35-curie",
+   "topic": "paramagnetismo e legge di Curie",
+   "concepts": [
+    "paramagnetismo e legge di Curie"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "m0",
+     "values": [
+      120,
+      180,
+      240,
+      300,
+      360,
+      480,
+      600,
+      720,
+      900,
+      1200,
+      1800,
+      2400
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(m0-round(m0/fat)*fat))",
+    "abs(m0/fat-m0)",
+    "abs(m0/fat-fat)",
+    "abs(m0/fat-m0*fat)"
+   ],
+   "answer": "m0/fat",
+   "check": "risposta*fat-m0",
+   "prompt": "Un materiale paramagnetico ha magnetizzazione \\({{m0}}\\) unità a una certa temperatura. Quanto vale a temperatura \\({{fat}}\\) volte maggiore, a parità di campo?",
+   "explanation": "La legge di Curie dà una magnetizzazione inversamente proporzionale alla temperatura: \\({{m0}}/{{fat}}={{risposta}}\\) unità.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "m0*fat",
+     "why": "Scaldare il materiale ne abbassa la magnetizzazione."
+    },
+    {
+     "value": "m0",
+     "why": "La temperatura diversa cambia la magnetizzazione."
+    },
+    {
+     "value": "m0/(fat*fat)",
+     "why": "La legge di Curie va come l’inverso della sola temperatura."
+    },
+    {
+     "value": "fat",
+     "why": "Quello è il fattore di temperatura."
+    }
+   ]
+  },
+  {
+   "id": "pf35-ferromagnetismo",
+   "topic": "ferromagnetismo e domini",
+   "concepts": [
+    "ferromagnetismo e domini"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "b0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "mur",
+     "values": [
+      100,
+      200,
+      500,
+      1000,
+      2000,
+      5000,
+      10000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b0)",
+    "abs(mur)",
+    "abs(mur-1)",
+    "abs(b0*mur-b0)",
+    "abs(b0*mur-mur)",
+    "abs(b0-1)"
+   ],
+   "answer": "b0*mur",
+   "check": "risposta-b0*mur",
+   "prompt": "Un solenoide produce \\({{b0}}\\) millitesla nel vuoto e viene riempito di un ferromagnete con permeabilità relativa \\({{mur}}\\). Quanto vale il campo dentro?",
+   "explanation": "I domini si allineano e moltiplicano il campo: \\({{b0}}\\cdot{{mur}}={{risposta}}\\) millitesla.",
+   "format": "\\({{valore}}\\ \\mathrm{mT}\\)",
+   "distractors": [
+    {
+     "value": "b0+mur",
+     "why": "La permeabilità relativa moltiplica il campo."
+    },
+    {
+     "value": "b0",
+     "why": "Il ferromagnete cambia il campo dentro il solenoide."
+    },
+    {
+     "value": "mur",
+     "why": "Quella è la permeabilità relativa, un numero puro."
+    },
+    {
+     "value": "b0*mur*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf35-isteresi",
+   "topic": "isteresi e temperatura di Curie",
+   "concepts": [
+    "isteresi e temperatura di Curie"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "cicli",
+     "values": [
+      10,
+      20,
+      25,
+      50,
+      100,
+      200,
+      250,
+      500,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(area)",
+    "abs(cicli)",
+    "abs(area-cicli)",
+    "abs(area*cicli-area)",
+    "abs(area*cicli-cicli)",
+    "abs(area-1)"
+   ],
+   "answer": "area*cicli",
+   "check": "risposta-area*cicli",
+   "prompt": "Un ciclo di isteresi racchiude \\({{area}}\\) millijoule per metro cubo e il materiale percorre \\({{cicli}}\\) cicli al secondo. Quanta potenza si dissipa, in millijoule al metro cubo per secondo?",
+   "explanation": "Ogni ciclo dissipa l’area racchiusa: \\({{area}}\\cdot{{cicli}}={{risposta}}\\) nelle unità scelte, e sopra la temperatura di Curie l’isteresi sparisce.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "area+cicli",
+     "why": "Area del ciclo e frequenza si moltiplicano."
+    },
+    {
+     "value": "area",
+     "why": "Quella è l’area di un solo ciclo."
+    },
+    {
+     "value": "cicli",
+     "why": "Quello è il numero dei cicli al secondo."
+    },
+    {
+     "value": "area*cicli/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf35-paleomagnetismo",
+   "topic": "paleomagnetismo",
+   "concepts": [
+    "paleomagnetismo"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "campioni",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "perc",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(campioni)",
+    "abs(perc)",
+    "abs(perc-100)",
+    "max(0,1-abs(campioni*perc-round(campioni*perc/100)*100))",
+    "abs(campioni*perc/100-campioni*(100-perc)/100)",
+    "abs(campioni*perc/100-campioni)",
+    "abs(campioni*perc/100-perc)"
+   ],
+   "answer": "campioni*perc/100",
+   "check": "risposta*100-campioni*perc",
+   "prompt": "Fra \\({{campioni}}\\) campioni di roccia il \\({{perc}}\\) per cento porta magnetizzazione invertita rispetto al campo attuale. Quanti sono?",
+   "explanation": "I campioni invertiti sono \\({{campioni}}\\cdot{{perc}}/100={{risposta}}\\), e la loro età ricostruisce la storia delle inversioni.",
+   "format": "\\({{valore}}\\) campioni",
+   "distractors": [
+    {
+     "value": "campioni*(100-perc)/100",
+     "why": "Quelli sono i campioni con magnetizzazione concorde."
+    },
+    {
+     "value": "campioni",
+     "why": "Soltanto una parte dei campioni risulta invertita."
+    },
+    {
+     "value": "perc",
+     "why": "Quella è la percentuale."
+    },
+    {
+     "value": "campioni*100/perc",
+     "why": "La percentuale moltiplica il numero dei campioni."
+    }
+   ]
+  },
+  {
+   "id": "pf35-magnetismo-fossile",
+   "topic": "magnetismo fossile dei pianeti",
+   "concepts": [
+    "magnetismo fossile dei pianeti"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "residuo",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "dim",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(residuo)",
+    "abs(dim)",
+    "abs(residuo-dim)",
+    "abs(residuo*pow(2,dim)-residuo)",
+    "abs(residuo*pow(2,dim)-dim)"
+   ],
+   "answer": "residuo*pow(2,dim)",
+   "check": "risposta-residuo*pow(2,dim)",
+   "prompt": "Su un pianeta senza dinamo resta un magnetismo fossile di \\({{residuo}}\\) unità, dopo \\({{dim}}\\) tempi di dimezzamento dal suo valore iniziale. Quanto valeva all’inizio?",
+   "explanation": "Risalendo i dimezzamenti si trova \\({{residuo}}\\cdot2^{{dim}}={{risposta}}\\) unità: le rocce conservano il campo di quando si sono raffreddate.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "residuo",
+     "why": "Quello è il valore residuo di oggi."
+    },
+    {
+     "value": "residuo+dim",
+     "why": "Il valore iniziale si ritrova raddoppiando a ogni tempo di dimezzamento."
+    },
+    {
+     "value": "residuo*dim",
+     "why": "Il calo è esponenziale, quindi ogni tempo dimezza il valore."
+    },
+    {
+     "value": "dim",
+     "why": "Quello è il numero dei dimezzamenti."
+    }
+   ]
+  }
+ ]
+}
