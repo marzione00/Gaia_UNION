@@ -1,0 +1,976 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-33",
+ "planet": 57,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Sorgenti del campo magnetico e magnetismo planetario · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf33-biot-savart",
+   "topic": "legge di Biot-Savart",
+   "concepts": [
+    "legge di Biot-Savart"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "b0",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      96,
+      120,
+      144,
+      180,
+      240,
+      360
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(b0-round(b0/fat)*fat))",
+    "abs(b0/fat-b0/(fat*fat))",
+    "abs(b0/fat-b0)",
+    "abs(b0/fat-fat)"
+   ],
+   "answer": "b0/fat",
+   "check": "risposta*fat-b0",
+   "prompt": "Un tratto di filo percorso da corrente produce \\({{b0}}\\) unità di campo a una certa distanza, a parità di orientamento. Quanto produce a distanza \\({{fat}}\\) volte maggiore, nel caso del filo rettilineo indefinito?",
+   "explanation": "Per il filo rettilineo il campo va come l’inverso della distanza: \\({{b0}}/{{fat}}={{risposta}}\\) unità.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "b0/(fat*fat)",
+     "why": "L’inverso del quadrato vale per il contributo di un singolo elemento di corrente."
+    },
+    {
+     "value": "b0",
+     "why": "Il campo cala allontanandosi dal filo."
+    },
+    {
+     "value": "b0*fat",
+     "why": "Il campo cala allontanandosi dal filo."
+    },
+    {
+     "value": "b0*fat*fat",
+     "why": "Il campo cala allontanandosi dal filo."
+    }
+   ]
+  },
+  {
+   "id": "pf33-filo-spira",
+   "topic": "campo di un filo e di una spira",
+   "concepts": [
+    "campo di un filo e di una spira"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "corr",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "rag",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "spire",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(corr)",
+    "abs(rag)",
+    "abs(spire)",
+    "max(0,1-abs(corr*spire*100-round(corr*spire*100/rag)*rag))",
+    "abs(corr*spire*100/rag-corr*100/rag)",
+    "abs(corr*spire*100/rag-corr*spire)",
+    "abs(corr*spire*100/rag-rag)"
+   ],
+   "answer": "corr*spire*100/rag",
+   "check": "risposta*rag-corr*spire*100",
+   "prompt": "Una bobina piatta di \\({{spire}}\\) spire e raggio \\({{rag}}\\) centimetri porta \\({{corr}}\\) ampere. Quanto vale il campo al centro, nelle unità dove una spira sola darebbe cento volte il rapporto fra corrente e raggio?",
+   "explanation": "Il campo al centro vale \\({{spire}}\\cdot{{corr}}/{{rag}}\\) nelle unità scelte, cioè \\({{risposta}}\\): cresce con il numero delle spire e cala con il raggio.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "corr*100/rag",
+     "why": "Quello sarebbe il campo di una spira sola."
+    },
+    {
+     "value": "corr*spire",
+     "why": "Anche il raggio della bobina entra nel conto."
+    },
+    {
+     "value": "rag",
+     "why": "Quello è il raggio, in centimetri."
+    },
+    {
+     "value": "corr*spire*200/rag",
+     "why": "La formula si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf33-forze-correnti",
+   "topic": "forze fra correnti",
+   "concepts": [
+    "forze fra correnti"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "i1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "i2",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "dist",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(i1)",
+    "abs(i2)",
+    "abs(dist)",
+    "max(0,1-abs(i1*i2*100-round(i1*i2*100/dist)*dist))",
+    "abs(i1*i2*100/dist-i1*i2)",
+    "abs(i1*i2*100/dist-i1*100/dist)",
+    "abs(i1*i2*100/dist-dist)"
+   ],
+   "answer": "i1*i2*100/dist",
+   "check": "risposta*dist-i1*i2*100",
+   "prompt": "Due fili paralleli portano \\({{i1}}\\) e \\({{i2}}\\) ampere a \\({{dist}}\\) centimetri di distanza. Quanto vale la forza per unità di lunghezza, nelle unità scelte?",
+   "explanation": "La forza per unità di lunghezza va come il prodotto delle correnti diviso la distanza: \\({{risposta}}\\) nelle unità scelte, attrattiva per correnti concordi.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "i1*i2",
+     "why": "La distanza fra i fili sta al denominatore."
+    },
+    {
+     "value": "i1*100/dist",
+     "why": "Anche la seconda corrente entra nel conto."
+    },
+    {
+     "value": "dist",
+     "why": "Quella è la distanza, in centimetri."
+    },
+    {
+     "value": "i1*i2*200/dist",
+     "why": "La formula si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf33-ampere",
+   "topic": "legge di Ampère",
+   "concepts": [
+    "legge di Ampère"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "corr",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "spire",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      50,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(corr)",
+    "abs(spire)",
+    "abs(corr-spire)",
+    "abs(corr*spire-corr)",
+    "abs(corr*spire-spire)",
+    "abs(corr-1)"
+   ],
+   "answer": "corr*spire",
+   "check": "risposta-corr*spire",
+   "prompt": "Un percorso chiuso di Ampère racchiude \\({{spire}}\\) spire percorse da \\({{corr}}\\) ampere ciascuna. Quanta corrente concatenata conta la legge di Ampère?",
+   "explanation": "La legge di Ampère conta la corrente concatenata totale: \\({{spire}}\\cdot{{corr}}={{risposta}}\\) ampere.",
+   "format": "\\({{valore}}\\ \\mathrm{A}\\)",
+   "distractors": [
+    {
+     "value": "corr",
+     "why": "Quella è la corrente di una sola spira."
+    },
+    {
+     "value": "spire",
+     "why": "Quello è il numero delle spire."
+    },
+    {
+     "value": "corr+spire",
+     "why": "Il numero delle spire moltiplica la corrente."
+    },
+    {
+     "value": "corr*spire*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf33-solenoide",
+   "topic": "solenoidi e toroidi",
+   "concepts": [
+    "solenoidi e toroidi"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "spire",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "lung",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "corr",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(spire)",
+    "abs(lung)",
+    "abs(corr)",
+    "max(0,1-abs(spire*corr-round(spire*corr/lung)*lung))",
+    "abs(spire*corr/lung-spire*corr)",
+    "abs(spire*corr/lung-spire/lung)",
+    "abs(spire*corr/lung-lung)"
+   ],
+   "answer": "spire*corr/lung",
+   "check": "risposta*lung-spire*corr",
+   "prompt": "Un solenoide lungo \\({{lung}}\\) centimetri ha \\({{spire}}\\) spire e porta \\({{corr}}\\) ampere. Quanto vale il prodotto fra densità di spire e corrente, nelle unità scelte?",
+   "explanation": "Dentro il solenoide il campo vale \\(\\mu_0 n I\\), e qui \\({{spire}}\\cdot{{corr}}/{{lung}}={{risposta}}\\) nelle unità scelte: il campo resta quasi uniforme.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "spire*corr",
+     "why": "La lunghezza del solenoide sta al denominatore."
+    },
+    {
+     "value": "spire/lung",
+     "why": "Anche la corrente entra nel conto."
+    },
+    {
+     "value": "lung",
+     "why": "Quella è la lunghezza, in centimetri."
+    },
+    {
+     "value": "spire*corr*lung",
+     "why": "La lunghezza sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf33-momento-magnetico",
+   "topic": "momento magnetico e momento torcente",
+   "concepts": [
+    "momento magnetico e momento torcente"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "corr",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "spire",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(corr)",
+    "abs(area)",
+    "abs(spire)",
+    "abs(corr*area*spire-corr*area)",
+    "abs(corr*area*spire-area*spire)",
+    "abs(spire-1)",
+    "abs(area-1)"
+   ],
+   "answer": "corr*area*spire",
+   "check": "risposta-corr*area*spire",
+   "prompt": "Una bobina di \\({{spire}}\\) spire e area \\({{area}}\\) centimetri quadrati porta \\({{corr}}\\) ampere. Quanto vale il suo momento magnetico, nelle unità scelte?",
+   "explanation": "Il momento magnetico vale \\(NIA={{spire}}\\cdot{{corr}}\\cdot{{area}}={{risposta}}\\) nelle unità scelte, e dentro un campo subisce un momento torcente.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "corr*area",
+     "why": "Anche il numero delle spire entra nel conto."
+    },
+    {
+     "value": "area*spire",
+     "why": "Anche la corrente entra nel conto."
+    },
+    {
+     "value": "corr*spire",
+     "why": "Anche l’area della bobina entra nel conto."
+    },
+    {
+     "value": "corr*area*spire*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf33-campo-dipolo",
+   "topic": "campo di dipolo",
+   "concepts": [
+    "campo di dipolo"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "b0",
+     "values": [
+      8,
+      16,
+      24,
+      27,
+      32,
+      40,
+      48,
+      54,
+      64,
+      80,
+      96,
+      108,
+      125,
+      128,
+      160,
+      216,
+      250
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(b0-round(b0/(fat*fat*fat))*fat*fat*fat))",
+    "abs(b0/(fat*fat*fat)-b0/(fat*fat))",
+    "abs(b0/(fat*fat*fat)-b0/fat)",
+    "abs(b0/(fat*fat*fat)-b0)"
+   ],
+   "answer": "b0/(fat*fat*fat)",
+   "check": "risposta*fat*fat*fat-b0",
+   "prompt": "Un dipolo magnetico produce \\({{b0}}\\) unità di campo a una certa distanza. Quanto produce a distanza \\({{fat}}\\) volte maggiore?",
+   "explanation": "Il campo di dipolo va come l’inverso del cubo della distanza: \\({{b0}}/{{fat}}^3={{risposta}}\\) unità.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "b0/(fat*fat)",
+     "why": "Il dipolo cala più in fretta dell’inverso del quadrato."
+    },
+    {
+     "value": "b0/fat",
+     "why": "Il dipolo cala più in fretta dell’inverso della distanza."
+    },
+    {
+     "value": "b0",
+     "why": "Il campo cala allontanandosi dal dipolo."
+    },
+    {
+     "value": "b0*fat*fat*fat",
+     "why": "Il campo cala allontanandosi dal dipolo."
+    }
+   ]
+  },
+  {
+   "id": "pf33-orientamento-satelliti",
+   "topic": "orientamento magnetico dei satelliti",
+   "concepts": [
+    "orientamento magnetico dei satelliti",
+    "momento magnetico e momento torcente"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "momento",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(momento)",
+    "abs(campo)",
+    "abs(momento-campo)",
+    "abs(momento*campo-momento-campo)",
+    "abs(campo-1)",
+    "abs(momento*campo-2*momento)"
+   ],
+   "answer": "momento*campo",
+   "check": "risposta-momento*campo",
+   "prompt": "Una bobina di bordo ha momento magnetico \\({{momento}}\\) unità dentro un campo planetario di \\({{campo}}\\) unità, perpendicolare. Quanto vale il momento torcente che orienta il satellite?",
+   "explanation": "Il momento torcente vale \\(mB={{momento}}\\cdot{{campo}}={{risposta}}\\) nelle unità scelte, massimo quando momento e campo sono perpendicolari.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "momento+campo",
+     "why": "Momento magnetico e campo si moltiplicano."
+    },
+    {
+     "value": "momento",
+     "why": "Quello è il momento magnetico della bobina."
+    },
+    {
+     "value": "campo",
+     "why": "Quello è il campo planetario."
+    },
+    {
+     "value": "momento*campo/2",
+     "why": "Con momento e campo perpendicolari il prodotto vale intero."
+    }
+   ]
+  },
+  {
+   "id": "pf33-variazione-secolare",
+   "topic": "campo del pianeta e variazione secolare",
+   "concepts": [
+    "campo del pianeta e variazione secolare"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "b0",
+     "values": [
+      300,
+      350,
+      400,
+      450,
+      500,
+      600,
+      700,
+      800
+     ]
+    },
+    {
+     "name": "calo",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "anni",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b0)",
+    "abs(calo)",
+    "abs(anni)",
+    "max(0,1-abs(b0*calo*anni-round(b0*calo*anni/1000)*1000))",
+    "max(0,b0-b0*calo*anni/1000)",
+    "abs(b0*calo*anni/1000-b0)",
+    "abs(b0*calo*anni/1000-calo)"
+   ],
+   "answer": "b0-b0*calo*anni/1000",
+   "check": "risposta*1000-b0*1000+b0*calo*anni",
+   "prompt": "Il campo di un pianeta vale \\({{b0}}\\) unità e cala del \\({{calo/10|1}}\\) per cento all’anno. Quanto varrà fra \\({{anni}}\\) anni, contando il calo come proporzionale?",
+   "explanation": "Il calo complessivo vale \\({{calo*anni/10|1}}\\) per cento, quindi restano \\({{risposta}}\\) unità: la variazione secolare si misura da decenni.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "b0",
+     "why": "La variazione secolare cambia il campo nel tempo."
+    },
+    {
+     "value": "b0*calo*anni/1000",
+     "why": "Quella è la parte perduta."
+    },
+    {
+     "value": "b0+b0*calo*anni/1000",
+     "why": "Il campo descritto cala."
+    },
+    {
+     "value": "calo",
+     "why": "Quello è il calo annuo, in decimi di punto percentuale."
+    }
+   ]
+  },
+  {
+   "id": "pf33-paleomagnetismo",
+   "topic": "inversioni e paleomagnetismo",
+   "concepts": [
+    "inversioni e paleomagnetismo"
+   ],
+   "difficulty": "media",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "durata",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      250,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "inversioni",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(durata)",
+    "abs(inversioni)",
+    "max(0,1-abs(durata-round(durata/inversioni)*inversioni))",
+    "abs(durata/inversioni-durata)",
+    "abs(durata/inversioni-inversioni)",
+    "abs(durata/inversioni-durata*inversioni)"
+   ],
+   "answer": "durata/inversioni",
+   "check": "risposta*inversioni-durata",
+   "prompt": "Le rocce registrano \\({{inversioni}}\\) inversioni del campo in \\({{durata}}\\) unità di tempo. Quanto dura in media un intervallo fra due inversioni?",
+   "explanation": "La durata media vale \\({{durata}}/{{inversioni}}={{risposta}}\\) unità di tempo, con intervalli assai irregolari nella realtà geologica.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "durata*inversioni",
+     "why": "Durata totale e numero delle inversioni si dividono."
+    },
+    {
+     "value": "durata",
+     "why": "Quella è la durata complessiva."
+    },
+    {
+     "value": "inversioni",
+     "why": "Quello è il numero delle inversioni."
+    },
+    {
+     "value": "durata/inversioni*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf33-dinamo",
+   "topic": "dinamo planetaria",
+   "concepts": [
+    "dinamo planetaria"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "scala",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      1000,
+      1200,
+      2000
+     ]
+    },
+    {
+     "name": "diffusivita",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(vel)",
+    "abs(scala)",
+    "abs(diffusivita)",
+    "max(0,1-abs(vel*scala-round(vel*scala/diffusivita)*diffusivita))",
+    "abs(vel*scala/diffusivita-vel*scala)",
+    "abs(vel*scala/diffusivita-vel/diffusivita)",
+    "abs(vel*scala/diffusivita-scala)"
+   ],
+   "answer": "vel*scala/diffusivita",
+   "check": "risposta*diffusivita-vel*scala",
+   "prompt": "Nel nucleo di un pianeta il fluido scorre a \\({{vel}}\\) unità su una scala di \\({{scala}}\\) unità, con diffusività magnetica \\({{diffusivita}}\\). Quanto vale il numero di Reynolds magnetico?",
+   "explanation": "Il numero di Reynolds magnetico vale \\(vL/\\eta={{vel}}\\cdot{{scala}}/{{diffusivita}}={{risposta}}\\): sopra qualche decina la dinamo riesce a mantenere il campo.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "vel*scala",
+     "why": "La diffusività magnetica sta al denominatore."
+    },
+    {
+     "value": "vel/diffusivita",
+     "why": "Anche la scala del moto entra nel conto."
+    },
+    {
+     "value": "scala",
+     "why": "Quella è la scala del moto."
+    },
+    {
+     "value": "vel*scala*diffusivita",
+     "why": "La diffusività sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf33-magnetosfere-pianeti",
+   "topic": "campi e magnetosfere dei pianeti",
+   "concepts": [
+    "campi e magnetosfere dei pianeti",
+    "campo di dipolo"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "b0",
+     "values": [
+      8,
+      16,
+      24,
+      27,
+      32,
+      40,
+      54,
+      56,
+      64,
+      72,
+      80,
+      81,
+      108,
+      125,
+      128,
+      135,
+      160,
+      189,
+      192,
+      216,
+      250,
+      256,
+      320,
+      375,
+      432,
+      500,
+      512,
+      625,
+      648,
+      750,
+      1000
+     ]
+    },
+    {
+     "name": "raggi",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b0)",
+    "abs(raggi)",
+    "abs(raggi-1)",
+    "max(0,1-abs(b0-round(b0/(raggi*raggi*raggi))*raggi*raggi*raggi))",
+    "abs(b0/(raggi*raggi*raggi)-b0/(raggi*raggi))",
+    "abs(b0/(raggi*raggi*raggi)-b0)"
+   ],
+   "answer": "b0/(raggi*raggi*raggi)",
+   "check": "risposta*raggi*raggi*raggi-b0",
+   "prompt": "Alla superficie di un pianeta il campo di dipolo vale \\({{b0}}\\) unità. Quanto vale a \\({{raggi}}\\) raggi planetari dal centro?",
+   "explanation": "Il campo di dipolo cala con il cubo della distanza: \\({{b0}}/{{raggi}}^3={{risposta}}\\) unità, e dove eguaglia la pressione del vento sta la magnetopausa.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "b0/(raggi*raggi)",
+     "why": "Il dipolo cala più in fretta dell’inverso del quadrato."
+    },
+    {
+     "value": "b0/raggi",
+     "why": "Il dipolo cala più in fretta dell’inverso della distanza."
+    },
+    {
+     "value": "b0",
+     "why": "Il campo cala allontanandosi dal pianeta."
+    },
+    {
+     "value": "b0*raggi*raggi*raggi",
+     "why": "Il campo cala allontanandosi dal pianeta."
+    }
+   ]
+  }
+ ]
+}

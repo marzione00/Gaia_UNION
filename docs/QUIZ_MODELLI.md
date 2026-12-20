@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 971 su 57 unità delle 125 con moduli, per una riserva di 9.168.086 quesiti concreti. I concetti coperti sono 982 dei 982 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 983 su 58 unità delle 125 con moduli, per una riserva di 9.171.032 quesiti concreti. I concetti coperti sono 994 dei 994 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -65,6 +65,7 @@ Finora i modelli sono 971 su 57 unità delle 125 con moduli, per una riserva di 
 | physics-30 | 12 | 988 | 12 | 12 | nessuno |
 | physics-31 | 12 | 983 | 12 | 12 | nessuno |
 | physics-32 | 12 | 1322 | 12 | 12 | nessuno |
+| physics-33 | 12 | 2946 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1435,3 +1436,22 @@ Difficoltà: 1 base, 5 media, 6 alta.
 | `pf32-aurore` | aurore e raggi cosmici | alta | 140 | 81 | aurore e raggi cosmici |
 
 Difficoltà: 1 base, 1 media, 10 alta.
+
+## physics-33
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf33-biot-savart` | legge di Biot-Savart | media | 110 | 27 | legge di Biot-Savart |
+| `pf33-filo-spira` | campo di un filo e di una spira | media | 120 | 664 | campo di un filo e di una spira |
+| `pf33-forze-correnti` | forze fra correnti | alta | 130 | 524 | forze fra correnti |
+| `pf33-ampere` | legge di Ampère | media | 120 | 102 | legge di Ampère |
+| `pf33-solenoide` | solenoidi e toroidi | media | 120 | 575 | solenoidi e toroidi |
+| `pf33-momento-magnetico` | momento magnetico e momento torcente | media | 120 | 504 | momento magnetico e momento torcente |
+| `pf33-campo-dipolo` | campo di dipolo | alta | 130 | 20 | campo di dipolo |
+| `pf33-orientamento-satelliti` | orientamento magnetico dei satelliti | alta | 130 | 82 | orientamento magnetico dei satelliti; momento magnetico e momento torcente |
+| `pf33-variazione-secolare` | campo del pianeta e variazione secolare | media | 130 | 242 | campo del pianeta e variazione secolare |
+| `pf33-paleomagnetismo` | inversioni e paleomagnetismo | media | 130 | 61 | inversioni e paleomagnetismo |
+| `pf33-dinamo` | dinamo planetaria | alta | 140 | 104 | dinamo planetaria |
+| `pf33-magnetosfere-pianeti` | campi e magnetosfere dei pianeti | alta | 140 | 41 | campi e magnetosfere dei pianeti; campo di dipolo |
+
+Difficoltà: 0 base, 7 media, 5 alta.
