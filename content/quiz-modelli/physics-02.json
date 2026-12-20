@@ -172,8 +172,8 @@
    ],
    "answer": "sqrt(a*a+b*b)",
    "check": "risposta*risposta-(a*a+b*b)",
-   "prompt": "Il modulo vale \\(\\sqrt{{{a}}^2+{{b}}^2}=\\sqrt{{{a*a+b*b}}}={{risposta}}\\).",
-   "explanation": "Un vettore ha componenti \\(({{a}};{{b}})\\). Quanto vale il suo modulo?",
+   "prompt": "Un vettore ha componenti \\(({{a}};{{b}})\\). Quanto vale il suo modulo?",
+   "explanation": "Il modulo vale \\(\\sqrt{{{a}}^2+{{b}}^2}=\\sqrt{{{a*a+b*b}}}={{risposta}}\\).",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -241,8 +241,8 @@
    ],
    "answer": "r*cos(ang*3.14159265358979/180)",
    "check": "risposta-r*cos(ang*3.14159265358979/180)",
-   "prompt": "La componente orizzontale vale \\(r\\cos\\theta={{r}}\\cos {{ang}}^\\circ={{risposta|2}}\\).",
-   "explanation": "Un vettore ha modulo \\({{r}}\\) e forma un angolo di \\({{ang}}^\\circ\\) con l'asse delle ascisse. Quanto vale la sua componente lungo quell'asse?",
+   "prompt": "Un vettore ha modulo \\({{r}}\\) e forma un angolo di \\({{ang}}^\\circ\\) con l'asse delle ascisse. Quanto vale la sua componente lungo quell'asse?",
+   "explanation": "La componente orizzontale vale \\(r\\cos\\theta={{r}}\\cos {{ang}}^\\circ={{risposta|2}}\\).",
    "format": "\\({{valore|2}}\\)",
    "distractors": [
     {
@@ -304,8 +304,8 @@
    ],
    "answer": "ax+bx",
    "check": "risposta-(ax+bx)",
-   "prompt": "Le componenti si sommano una per una: \\({{ax}}{{sign(bx)}}={{risposta}}\\).",
-   "explanation": "Due vettori valgono \\(({{ax}};{{ay}})\\) e \\(({{bx}};{{by}})\\). Quanto vale la prima componente della loro somma?",
+   "prompt": "Due vettori valgono \\(({{ax}};{{ay}})\\) e \\(({{bx}};{{by}})\\). Quanto vale la prima componente della loro somma?",
+   "explanation": "Le componenti si sommano una per una: \\({{ax}}{{sign(bx)}}={{risposta}}\\).",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -366,8 +366,8 @@
    ],
    "answer": "ax*bx+ay*by",
    "check": "risposta-(ax*bx+ay*by)",
-   "prompt": "Il prodotto scalare somma i prodotti delle componenti omologhe: \\(({{ax}})({{bx}})+({{ay}})({{by}})={{risposta}}\\).",
-   "explanation": "Quanto vale il prodotto scalare fra \\(({{ax}};{{ay}})\\) e \\(({{bx}};{{by}})\\)?",
+   "prompt": "Quanto vale il prodotto scalare fra \\(({{ax}};{{ay}})\\) e \\(({{bx}};{{by}})\\)?",
+   "explanation": "Il prodotto scalare somma i prodotti delle componenti omologhe: \\(({{ax}})({{bx}})+({{ay}})({{by}})={{risposta}}\\).",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -427,8 +427,8 @@
    ],
    "answer": "ax*by-ay*bx",
    "check": "risposta-(ax*by-ay*bx)",
-   "prompt": "Nel piano il prodotto vettoriale ha una sola componente: \\(({{ax}})({{by}})-({{ay}})({{bx}})={{risposta}}\\).",
-   "explanation": "Due vettori del piano valgono \\(({{ax}};{{ay}})\\) e \\(({{bx}};{{by}})\\). Quanto vale la componente del loro prodotto vettoriale perpendicolare al piano?",
+   "prompt": "Due vettori del piano valgono \\(({{ax}};{{ay}})\\) e \\(({{bx}};{{by}})\\). Quanto vale la componente del loro prodotto vettoriale perpendicolare al piano?",
+   "explanation": "Nel piano il prodotto vettoriale ha una sola componente: \\(({{ax}})({{by}})-({{ay}})({{bx}})={{risposta}}\\).",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -621,8 +621,8 @@
    ],
    "answer": "k",
    "check": "risposta-k",
-   "prompt": "Il versore ha modulo uno, quindi moltiplicandolo per \\({{k}}\\) si ottiene un vettore di modulo \\({{risposta}}\\).",
-   "explanation": "Un vettore di componenti \\(({{a}};{{b}})\\) viene ridotto al proprio versore e poi moltiplicato per \\({{k}}\\). Quanto vale il modulo del risultato?",
+   "prompt": "Un vettore di componenti \\(({{a}};{{b}})\\) viene ridotto al proprio versore e poi moltiplicato per \\({{k}}\\). Quanto vale il modulo del risultato?",
+   "explanation": "Il versore ha modulo uno, quindi moltiplicandolo per \\({{k}}\\) si ottiene un vettore di modulo \\({{risposta}}\\).",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -697,8 +697,8 @@
    ],
    "answer": "F*d*sin(ang*3.14159265358979/180)/100",
    "check": "risposta*100-F*d*sin(ang*3.14159265358979/180)",
-   "prompt": "Il momento vale \\(M=Fd\\sin\\theta={{F}}\\cdot{{d/100|2}}\\ \\mathrm{m}\\cdot\\sin {{ang}}^\\circ={{risposta|2}}\\) newton metro.",
-   "explanation": "Una forza di \\({{F}}\\) newton agisce a \\({{d}}\\) centimetri dal perno, con un angolo di \\({{ang}}^\\circ\\) rispetto al braccio. Quanto vale il momento, in newton metro?",
+   "prompt": "Una forza di \\({{F}}\\) newton agisce a \\({{d}}\\) centimetri dal perno, con un angolo di \\({{ang}}^\\circ\\) rispetto al braccio. Quanto vale il momento, in newton metro?",
+   "explanation": "Il momento vale \\(M=Fd\\sin\\theta={{F}}\\cdot{{d/100|2}}\\ \\mathrm{m}\\cdot\\sin {{ang}}^\\circ={{risposta|2}}\\) newton metro.",
    "format": "\\({{valore|2}}\\ \\mathrm{N\\,m}\\)",
    "distractors": [
     {
@@ -763,8 +763,8 @@
    ],
    "answer": "0-(fx+gx)",
    "check": "risposta+(fx+gx)",
-   "prompt": "La terza forza annulla la somma delle prime due: la sua prima componente vale \\(-({{fx}}{{sign(gx)}})={{risposta}}\\).",
-   "explanation": "Su un corpo in equilibrio agiscono \\(({{fx}};{{fy}})\\) e \\(({{gx}};{{gy}})\\) newton, più una terza forza. Quanto vale la prima componente della terza forza?",
+   "prompt": "Su un corpo in equilibrio agiscono \\(({{fx}};{{fy}})\\) e \\(({{gx}};{{gy}})\\) newton, più una terza forza. Quanto vale la prima componente della terza forza?",
+   "explanation": "La terza forza annulla la somma delle prime due: la sua prima componente vale \\(-({{fx}}{{sign(gx)}})={{risposta}}\\).",
    "format": "\\({{valore}}\\ \\mathrm{N}\\)",
    "distractors": [
     {
@@ -950,8 +950,8 @@
    ],
    "answer": "sqrt(a*a+b*b)",
    "check": "risposta*risposta-(a*a+b*b)",
-   "prompt": "Lo spostamento è il segmento che unisce partenza e arrivo: \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\) chilometri, meno dei \\({{a+b}}\\) percorsi.",
-   "explanation": "Un rover percorre \\({{a}}\\) chilometri verso est e poi \\({{b}}\\) verso nord. Quanto vale il modulo del suo spostamento, in chilometri?",
+   "prompt": "Un rover percorre \\({{a}}\\) chilometri verso est e poi \\({{b}}\\) verso nord. Quanto vale il modulo del suo spostamento, in chilometri?",
+   "explanation": "Lo spostamento è il segmento che unisce partenza e arrivo: \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\) chilometri, meno dei \\({{a+b}}\\) percorsi.",
    "format": "\\({{valore}}\\ \\mathrm{km}\\)",
    "distractors": [
     {
@@ -1137,8 +1137,8 @@
    ],
    "answer": "sqrt(a*a+b*b)",
    "check": "risposta*risposta-(a*a+b*b)",
-   "prompt": "Le due velocità sono perpendicolari, quindi si compongono in quadratura: \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\) metri al secondo.",
-   "explanation": "Una navetta vola a \\({{a}}\\) metri al secondo rispetto all'aria, che a sua volta si muove a \\({{b}}\\) metri al secondo in direzione perpendicolare. Quanto vale la velocità rispetto al suolo?",
+   "prompt": "Una navetta vola a \\({{a}}\\) metri al secondo rispetto all'aria, che a sua volta si muove a \\({{b}}\\) metri al secondo in direzione perpendicolare. Quanto vale la velocità rispetto al suolo?",
+   "explanation": "Le due velocità sono perpendicolari, quindi si compongono in quadratura: \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\) metri al secondo.",
    "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
@@ -1335,8 +1335,8 @@
    ],
    "answer": "sqrt(a*a+b*b)",
    "check": "risposta*risposta-(a*a+b*b)",
-   "prompt": "Una rotazione degli assi cambia le componenti e lascia il modulo: resta \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\).",
-   "explanation": "Un vettore di componenti \\(({{a}};{{b}})\\) viene riscritto in assi ruotati di \\({{ang}}^\\circ\\). Quanto vale il suo modulo nei nuovi assi?",
+   "prompt": "Un vettore di componenti \\(({{a}};{{b}})\\) viene riscritto in assi ruotati di \\({{ang}}^\\circ\\). Quanto vale il suo modulo nei nuovi assi?",
+   "explanation": "Una rotazione degli assi cambia le componenti e lascia il modulo: resta \\(\\sqrt{{{a}}^2+{{b}}^2}={{risposta}}\\).",
    "avanzato": true,
    "format": "\\({{valore}}\\)",
    "distractors": [
@@ -1399,8 +1399,8 @@
    ],
    "answer": "P*sin(ang*3.14159265358979/180)",
    "check": "risposta-P*sin(ang*3.14159265358979/180)",
-   "prompt": "La componente lungo il piano vale \\(P\\sin\\theta={{P}}\\cdot\\sin {{ang}}^\\circ={{risposta|2}}\\) newton.",
-   "explanation": "Un corpo di peso \\({{P}}\\) newton sta su un piano inclinato di \\({{ang}}^\\circ\\). Quanto vale la componente del peso parallela al piano?",
+   "prompt": "Un corpo di peso \\({{P}}\\) newton sta su un piano inclinato di \\({{ang}}^\\circ\\). Quanto vale la componente del peso parallela al piano?",
+   "explanation": "La componente lungo il piano vale \\(P\\sin\\theta={{P}}\\cdot\\sin {{ang}}^\\circ={{risposta|2}}\\) newton.",
    "format": "\\({{valore|2}}\\ \\mathrm{N}\\)",
    "distractors": [
     {
@@ -1467,8 +1467,8 @@
    ],
    "answer": "d",
    "check": "risposta-d",
-   "prompt": "La temperatura è uno scalare, mentre lo spostamento di \\({{d}}\\) chilometri porta con sé una direzione e un verso.",
-   "explanation": "Durante una traversata si registrano una temperatura di \\({{T}}\\) gradi, uno spostamento di \\({{d}}\\) chilometri verso nord e una durata di \\({{t}}\\) ore. Quale delle tre è una grandezza vettoriale?",
+   "prompt": "Durante una traversata si registrano una temperatura di \\({{T}}\\) gradi, uno spostamento di \\({{d}}\\) chilometri verso nord e una durata di \\({{t}}\\) ore. Quale delle tre è una grandezza vettoriale?",
+   "explanation": "La temperatura è uno scalare, mentre lo spostamento di \\({{d}}\\) chilometri porta con sé una direzione e un verso.",
    "choices": [
     {
      "text": "lo spostamento di \\({{d}}\\) chilometri verso nord",
@@ -1556,8 +1556,8 @@
    ],
    "answer": "q*vel*Bm*sin(ang*3.14159265358979/180)/1000",
    "check": "risposta*1000-q*vel*Bm*sin(ang*3.14159265358979/180)",
-   "prompt": "La forza vale \\(F=qvB\\sin\\theta={{q}}\\cdot 10^{-3}\\ \\mathrm{C}\\cdot{{vel}}\\ \\mathrm{m/s}\\cdot{{Bm}}\\ \\mathrm{T}\\cdot\\sin {{ang}}^\\circ={{risposta|2}}\\) newton.",
-   "explanation": "Una carica di \\({{q}}\\) millicoulomb viaggia a \\({{vel}}\\) metri al secondo in un campo di \\({{Bm}}\\) tesla, con un angolo di \\({{ang}}^\\circ\\) fra velocità e campo. Quanto vale la forza magnetica, in newton?",
+   "prompt": "Una carica di \\({{q}}\\) millicoulomb viaggia a \\({{vel}}\\) metri al secondo in un campo di \\({{Bm}}\\) tesla, con un angolo di \\({{ang}}^\\circ\\) fra velocità e campo. Quanto vale la forza magnetica, in newton?",
+   "explanation": "La forza vale \\(F=qvB\\sin\\theta={{q}}\\cdot 10^{-3}\\ \\mathrm{C}\\cdot{{vel}}\\ \\mathrm{m/s}\\cdot{{Bm}}\\ \\mathrm{T}\\cdot\\sin {{ang}}^\\circ={{risposta|2}}\\) newton.",
    "format": "\\({{valore|2}}\\ \\mathrm{N}\\)",
    "distractors": [
     {
@@ -1631,8 +1631,8 @@
    ],
    "answer": "g*3.14159265358979/180",
    "check": "risposta*180-g*3.14159265358979",
-   "prompt": "Mezzo giro vale \\(\\pi\\) radianti, quindi \\({{g}}^\\circ={{g}}\\pi/180={{risposta|3}}\\) radianti.",
-   "explanation": "Quanto vale \\({{g}}^\\circ\\) in radianti?",
+   "prompt": "Quanto vale \\({{g}}^\\circ\\) in radianti?",
+   "explanation": "Mezzo giro vale \\(\\pi\\) radianti, quindi \\({{g}}^\\circ={{g}}\\pi/180={{risposta|3}}\\) radianti.",
    "format": "\\({{valore|3}}\\ \\mathrm{rad}\\)",
    "distractors": [
     {
@@ -1697,8 +1697,8 @@
    ],
    "answer": "r*cos(rotta*3.14159265358979/180)",
    "check": "risposta-r*cos(rotta*3.14159265358979/180)",
-   "prompt": "La rotta si misura dal nord in senso orario, quindi lo spostamento verso nord vale \\(r\\cos\\theta={{r}}\\cos {{rotta}}^\\circ={{risposta|2}}\\) chilometri.",
-   "explanation": "Un rover percorre \\({{r}}\\) chilometri con rotta \\({{rotta}}^\\circ\\), misurata dal nord in senso orario. Di quanto si sposta verso nord?",
+   "prompt": "Un rover percorre \\({{r}}\\) chilometri con rotta \\({{rotta}}^\\circ\\), misurata dal nord in senso orario. Di quanto si sposta verso nord?",
+   "explanation": "La rotta si misura dal nord in senso orario, quindi lo spostamento verso nord vale \\(r\\cos\\theta={{r}}\\cos {{rotta}}^\\circ={{risposta|2}}\\) chilometri.",
    "format": "\\({{valore|2}}\\ \\mathrm{km}\\)",
    "distractors": [
     {
@@ -1761,8 +1761,8 @@
    ],
    "answer": "sqrt(ua*ua+ub*ub)",
    "check": "risposta*risposta-(ua*ua+ub*ub)",
-   "prompt": "Le due componenti sono indipendenti, quindi le incertezze si combinano in quadratura: \\(\\sqrt{{{ua}}^2+{{ub}}^2}={{risposta|2}}\\) metri.",
-   "explanation": "Le due componenti di uno spostamento sono note con incertezze di \\({{ua}}\\) e \\({{ub}}\\) metri. Con quale incertezza si conosce il modulo, quando le due componenti sono uguali fra loro?",
+   "prompt": "Le due componenti di uno spostamento sono note con incertezze di \\({{ua}}\\) e \\({{ub}}\\) metri. Con quale incertezza si conosce il modulo, quando le due componenti sono uguali fra loro?",
+   "explanation": "Le due componenti sono indipendenti, quindi le incertezze si combinano in quadratura: \\(\\sqrt{{{ua}}^2+{{ub}}^2}={{risposta|2}}\\) metri.",
    "format": "\\({{valore|2}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -1824,8 +1824,8 @@
    ],
    "answer": "vt+vp",
    "check": "risposta-(vt+vp)",
-   "prompt": "Chi sta a terra vede la somma delle due velocità: \\({{vt}}+{{vp}}={{risposta}}\\) metri al secondo.",
-   "explanation": "Un nastro trasportatore scorre a \\({{vt}}\\) metri al secondo e un tecnico ci cammina sopra a \\({{vp}}\\) metri al secondo nello stesso verso. Quanto vale la sua velocità rispetto al suolo?",
+   "prompt": "Un nastro trasportatore scorre a \\({{vt}}\\) metri al secondo e un tecnico ci cammina sopra a \\({{vp}}\\) metri al secondo nello stesso verso. Quanto vale la sua velocità rispetto al suolo?",
+   "explanation": "Chi sta a terra vede la somma delle due velocità: \\({{vt}}+{{vp}}={{risposta}}\\) metri al secondo.",
    "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
@@ -1898,8 +1898,8 @@
    ],
    "answer": "(d1+d2)/t",
    "check": "risposta*t-(d1+d2)",
-   "prompt": "La distanza percorsa vale \\({{d1}}+{{d2}}={{d1+d2}}\\) chilometri e il tempo \\({{t}}\\) ore, quindi la velocità media vale \\({{risposta|2}}\\) chilometri all'ora.",
-   "explanation": "Un rover percorre \\({{d1}}\\) chilometri verso est e poi \\({{d2}}\\) verso nord, in \\({{t}}\\) ore. Quanto vale la sua velocità media lungo il percorso, in chilometri all'ora?",
+   "prompt": "Un rover percorre \\({{d1}}\\) chilometri verso est e poi \\({{d2}}\\) verso nord, in \\({{t}}\\) ore. Quanto vale la sua velocità media lungo il percorso, in chilometri all'ora?",
+   "explanation": "La distanza percorsa vale \\({{d1}}+{{d2}}={{d1+d2}}\\) chilometri e il tempo \\({{t}}\\) ore, quindi la velocità media vale \\({{risposta|2}}\\) chilometri all'ora.",
    "format": "\\({{valore|2}}\\ \\mathrm{km/h}\\)",
    "distractors": [
     {

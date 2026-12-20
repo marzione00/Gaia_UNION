@@ -27,6 +27,12 @@ class Banca:
 
     def modello(self, id, topic, concepts, difficulty, seconds, vars, guards, answer, check, prompt, explanation,
                 format=None, distractors=None, choices=None, avanzato=False):
+        # Il testo del quesito e la spiegazione sono facili da scambiare, e lo scambio passerebbe inosservato:
+        # la risposta finirebbe dentro la domanda. Qui il controllo ferma la generazione.
+        if '{{risposta}}' in prompt:
+            raise ValueError(f'{id}: la risposta compare nel testo del quesito; prompt e spiegazione sono scambiati')
+        if explanation.rstrip().endswith('?') and not prompt.rstrip().endswith('?'):
+            raise ValueError(f'{id}: la spiegazione è una domanda; prompt e spiegazione sono scambiati')
         t = {'id': id, 'topic': topic, 'concepts': list(concepts), 'difficulty': difficulty, 'seconds': seconds,
              'vars': vars, 'guards': guards, 'answer': answer, 'check': check, 'prompt': prompt, 'explanation': explanation}
         # Un argomento che il liceo non affronta resta fuori dalle prove di base, anche dentro un'unità di base.

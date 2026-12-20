@@ -66,8 +66,8 @@
    ],
    "answer": "dv/t",
    "check": "risposta*t-dv",
-   "prompt": "L'accelerazione media è la variazione di velocità divisa il tempo: \\({{dv}}/{{t}}={{risposta}}\\) metri al secondo quadrato.",
-   "explanation": "Un rover passa da \\({{v1}}\\) a \\({{v1+dv}}\\) metri al secondo in \\({{t}}\\) secondi. Quanto vale la sua accelerazione media?",
+   "prompt": "Un rover passa da \\({{v1}}\\) a \\({{v1+dv}}\\) metri al secondo in \\({{t}}\\) secondi. Quanto vale la sua accelerazione media?",
+   "explanation": "L'accelerazione media è la variazione di velocità divisa il tempo: \\({{dv}}/{{t}}={{risposta}}\\) metri al secondo quadrato.",
    "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
    "distractors": [
     {
@@ -145,8 +145,8 @@
    ],
    "answer": "v0+acc*t",
    "check": "risposta-(v0+acc*t)",
-   "prompt": "La velocità cresce come \\(v=v_0+at={{v0}}+{{acc}}\\cdot{{t}}={{risposta}}\\) metri al secondo.",
-   "explanation": "Un rover parte a \\({{v0}}\\) metri al secondo e accelera di \\({{acc}}\\) metri al secondo quadrato. Quanto vale la sua velocità dopo \\({{t}}\\) secondi?",
+   "prompt": "Un rover parte a \\({{v0}}\\) metri al secondo e accelera di \\({{acc}}\\) metri al secondo quadrato. Quanto vale la sua velocità dopo \\({{t}}\\) secondi?",
+   "explanation": "La velocità cresce come \\(v=v_0+at={{v0}}+{{acc}}\\cdot{{t}}={{risposta}}\\) metri al secondo.",
    "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
@@ -230,8 +230,8 @@
    ],
    "answer": "v0*t+acc*t*t/2",
    "check": "risposta-(v0*t+acc*t*t/2)",
-   "prompt": "La legge oraria vale \\(s=v_0t+at^2/2={{v0}}\\cdot{{t}}+{{acc}}\\cdot{{t}}^2/2={{risposta}}\\) metri.",
-   "explanation": "Un rover parte a \\({{v0}}\\) metri al secondo e accelera di \\({{acc}}\\) metri al secondo quadrato. Quanto spazio percorre in \\({{t}}\\) secondi?",
+   "prompt": "Un rover parte a \\({{v0}}\\) metri al secondo e accelera di \\({{acc}}\\) metri al secondo quadrato. Quanto spazio percorre in \\({{t}}\\) secondi?",
+   "explanation": "La legge oraria vale \\(s=v_0t+at^2/2={{v0}}\\cdot{{t}}+{{acc}}\\cdot{{t}}^2/2={{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -322,8 +322,8 @@
    ],
    "answer": "sqrt(2*acc*s)",
    "check": "risposta*risposta-2*acc*s",
-   "prompt": "Dalla relazione \\(v^2=2as\\) discende \\(v=\\sqrt{2\\cdot{{acc}}\\cdot{{s}}}=\\sqrt{{{2*acc*s}}}={{risposta}}\\) metri al secondo.",
-   "explanation": "Un carrello parte da fermo con accelerazione \\({{acc}}\\) metri al secondo quadrato e percorre \\({{s}}\\) metri. Quanto vale la sua velocità finale?",
+   "prompt": "Un carrello parte da fermo con accelerazione \\({{acc}}\\) metri al secondo quadrato e percorre \\({{s}}\\) metri. Quanto vale la sua velocità finale?",
+   "explanation": "Dalla relazione \\(v^2=2as\\) discende \\(v=\\sqrt{2\\cdot{{acc}}\\cdot{{s}}}=\\sqrt{{{2*acc*s}}}={{risposta}}\\) metri al secondo.",
    "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
@@ -394,8 +394,8 @@
    ],
    "answer": "(v0+v1)*t/2",
    "check": "risposta*2-(v0+v1)*t",
-   "prompt": "Nel grafico velocità-tempo lo spazio è l'area del trapezio: \\(({{v0}}+{{v1}})\\cdot{{t}}/2={{risposta}}\\) metri.",
-   "explanation": "La velocità di un rover cresce da \\({{v0}}\\) a \\({{v1}}\\) metri al secondo in \\({{t}}\\) secondi, con accelerazione costante. Quanto spazio percorre?",
+   "prompt": "La velocità di un rover cresce da \\({{v0}}\\) a \\({{v1}}\\) metri al secondo in \\({{t}}\\) secondi, con accelerazione costante. Quanto spazio percorre?",
+   "explanation": "Nel grafico velocità-tempo lo spazio è l'area del trapezio: \\(({{v0}}+{{v1}})\\cdot{{t}}/2={{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -462,8 +462,8 @@
    ],
    "answer": "g10*t*t/2",
    "check": "risposta*2-g10*t*t",
-   "prompt": "Nella caduta libera vale \\(h=gt^2/2={{g10}}\\cdot{{t}}^2/2={{risposta}}\\) metri.",
-   "explanation": "Su un pianeta con gravità \\({{g10}}\\) metri al secondo quadrato un sasso cade da fermo per \\({{t}}\\) secondi. Da quale altezza è caduto?",
+   "prompt": "Su un pianeta con gravità \\({{g10}}\\) metri al secondo quadrato un sasso cade da fermo per \\({{t}}\\) secondi. Da quale altezza è caduto?",
+   "explanation": "Nella caduta libera vale \\(h=gt^2/2={{g10}}\\cdot{{t}}^2/2={{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -530,8 +530,8 @@
    ],
    "answer": "v0/g10",
    "check": "risposta*g10-v0",
-   "prompt": "Il corpo sale finché la velocità si annulla: \\(t=v_0/g={{v0}}/{{g10}}={{risposta}}\\) secondi.",
-   "explanation": "Un sasso viene lanciato verso l'alto a \\({{v0}}\\) metri al secondo, con gravità \\({{g10}}\\) metri al secondo quadrato. Dopo quanti secondi raggiunge il punto più alto?",
+   "prompt": "Un sasso viene lanciato verso l'alto a \\({{v0}}\\) metri al secondo, con gravità \\({{g10}}\\) metri al secondo quadrato. Dopo quanti secondi raggiunge il punto più alto?",
+   "explanation": "Il corpo sale finché la velocità si annulla: \\(t=v_0/g={{v0}}/{{g10}}={{risposta}}\\) secondi.",
    "format": "\\({{valore}}\\ \\mathrm{s}\\)",
    "distractors": [
     {
@@ -605,8 +605,8 @@
    ],
    "answer": "v0*v0/(2*g10)",
    "check": "risposta*2*g10-v0*v0",
-   "prompt": "L'altezza massima vale \\(h=v_0^2/(2g)={{v0}}^2/(2\\cdot{{g10}})={{risposta}}\\) metri.",
-   "explanation": "Un sasso parte verso l'alto a \\({{v0}}\\) metri al secondo, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto sale?",
+   "prompt": "Un sasso parte verso l'alto a \\({{v0}}\\) metri al secondo, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto sale?",
+   "explanation": "L'altezza massima vale \\(h=v_0^2/(2g)={{v0}}^2/(2\\cdot{{g10}})={{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -689,8 +689,8 @@
    ],
    "answer": "vel*tr+vel*vel/(2*dec)",
    "check": "risposta-(vel*tr+vel*vel/(2*dec))",
-   "prompt": "Durante la reazione il rover percorre \\({{vel*tr}}\\) metri e poi ne servono \\({{vel*vel/(2*dec)}}\\) per fermarsi: in tutto \\({{risposta}}\\) metri.",
-   "explanation": "Un rover a \\({{vel}}\\) metri al secondo reagisce in \\({{tr}}\\) secondi e poi frena a \\({{dec}}\\) metri al secondo quadrato. Quanto spazio occupa l'arresto?",
+   "prompt": "Un rover a \\({{vel}}\\) metri al secondo reagisce in \\({{tr}}\\) secondi e poi frena a \\({{dec}}\\) metri al secondo quadrato. Quanto spazio occupa l'arresto?",
+   "explanation": "Durante la reazione il rover percorre \\({{vel*tr}}\\) metri e poi ne servono \\({{vel*vel/(2*dec)}}\\) per fermarsi: in tutto \\({{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -753,8 +753,8 @@
    ],
    "answer": "0-v0/t",
    "check": "risposta*t+v0",
-   "prompt": "La velocità cala da \\({{v0}}\\) a zero, quindi l'accelerazione vale \\(-{{v0}}/{{t}}={{risposta}}\\) metri al secondo quadrato, negativa perché opposta al moto.",
-   "explanation": "Un rover a \\({{v0}}\\) metri al secondo si ferma in \\({{t}}\\) secondi con decelerazione costante. Quanto vale la sua accelerazione?",
+   "prompt": "Un rover a \\({{v0}}\\) metri al secondo si ferma in \\({{t}}\\) secondi con decelerazione costante. Quanto vale la sua accelerazione?",
+   "explanation": "La velocità cala da \\({{v0}}\\) a zero, quindi l'accelerazione vale \\(-{{v0}}/{{t}}={{risposta}}\\) metri al secondo quadrato, negativa perché opposta al moto.",
    "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
    "distractors": [
     {
@@ -817,8 +817,8 @@
    ],
    "answer": "d1*(2*n-1)",
    "check": "risposta-d1*(2*n-1)",
-   "prompt": "Partendo da fermo i tratti percorsi in intervalli uguali stanno come i numeri dispari: il \\({{n}}\\)-esimo vale \\({{d1}}\\cdot(2\\cdot{{n}}-1)={{risposta}}\\) centimetri.",
-   "explanation": "Una biglia parte da ferma su un piano inclinato e nel primo secondo percorre \\({{d1}}\\) centimetri. Quanti ne percorre nel \\({{n}}\\)-esimo secondo?",
+   "prompt": "Una biglia parte da ferma su un piano inclinato e nel primo secondo percorre \\({{d1}}\\) centimetri. Quanti ne percorre nel \\({{n}}\\)-esimo secondo?",
+   "explanation": "Partendo da fermo i tratti percorsi in intervalli uguali stanno come i numeri dispari: il \\({{n}}\\)-esimo vale \\({{d1}}\\cdot(2\\cdot{{n}}-1)={{risposta}}\\) centimetri.",
    "format": "\\({{valore}}\\ \\mathrm{cm}\\)",
    "distractors": [
     {
@@ -886,8 +886,8 @@
    ],
    "answer": "v0*dt+acc*dt*dt",
    "check": "risposta-(v0*dt+acc*dt*dt)",
-   "prompt": "Con due passi uguali la velocità vale \\({{v0}}\\) e poi \\({{v0+acc*dt}}\\), quindi lo spazio vale \\(({{v0}}+{{v0+acc*dt}})\\cdot{{dt}}={{risposta}}\\) metri.",
-   "explanation": "Un calcolo a passi usa la velocità all'inizio di ogni intervallo. Con velocità iniziale \\({{v0}}\\) metri al secondo, accelerazione \\({{acc}}\\) metri al secondo quadrato e due passi da \\({{dt}}\\) secondi, quale spazio stima?",
+   "prompt": "Un calcolo a passi usa la velocità all'inizio di ogni intervallo. Con velocità iniziale \\({{v0}}\\) metri al secondo, accelerazione \\({{acc}}\\) metri al secondo quadrato e due passi da \\({{dt}}\\) secondi, quale spazio stima?",
+   "explanation": "Con due passi uguali la velocità vale \\({{v0}}\\) e poi \\({{v0+acc*dt}}\\), quindi lo spazio vale \\(({{v0}}+{{v0+acc*dt}})\\cdot{{dt}}={{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -969,8 +969,8 @@
    ],
    "answer": "mg/kk",
    "check": "risposta*kk-mg",
-   "prompt": "Alla velocità limite la resistenza eguaglia il peso: \\(v={{mg}}/{{kk}}={{risposta}}\\) metri al secondo.",
-   "explanation": "Un corpo di peso \\({{mg}}\\) newton cade in un'atmosfera che oppone una forza di \\({{kk}}\\) newton per ogni metro al secondo di velocità. Quanto vale la velocità limite?",
+   "prompt": "Un corpo di peso \\({{mg}}\\) newton cade in un'atmosfera che oppone una forza di \\({{kk}}\\) newton per ogni metro al secondo di velocità. Quanto vale la velocità limite?",
+   "explanation": "Alla velocità limite la resistenza eguaglia il peso: \\(v={{mg}}/{{kk}}={{risposta}}\\) metri al secondo.",
    "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
@@ -1033,8 +1033,8 @@
    ],
    "answer": "acc/f",
    "check": "risposta*f-acc",
-   "prompt": "Fra un campione e il successivo passa \\(1/{{f}}\\) secondi, quindi la velocità cambia di \\({{acc}}/{{f}}={{risposta|3}}\\) metri al secondo.",
-   "explanation": "Un accelerometro campiona \\({{f}}\\) volte al secondo e misura \\({{acc}}\\) metri al secondo quadrato. Di quanto cambia la velocità fra due campioni?",
+   "prompt": "Un accelerometro campiona \\({{f}}\\) volte al secondo e misura \\({{acc}}\\) metri al secondo quadrato. Di quanto cambia la velocità fra due campioni?",
+   "explanation": "Fra un campione e il successivo passa \\(1/{{f}}\\) secondi, quindi la velocità cambia di \\({{acc}}/{{f}}={{risposta|3}}\\) metri al secondo.",
    "format": "\\({{valore|3}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
@@ -1097,8 +1097,8 @@
    ],
    "answer": "g*mass*10",
    "check": "risposta-g*mass*10",
-   "prompt": "Con \\({{g}}\\) volte la gravità terrestre la forza vale \\({{g}}\\cdot{{mass}}\\cdot 10={{risposta}}\\) newton, cioè il peso moltiplicato per \\({{g}}\\).",
-   "explanation": "Un pilota di \\({{mass}}\\) chilogrammi sopporta \\({{g}}\\) volte la gravità terrestre, presa pari a dieci metri al secondo quadrato. Quale forza agisce sul suo corpo?",
+   "prompt": "Un pilota di \\({{mass}}\\) chilogrammi sopporta \\({{g}}\\) volte la gravità terrestre, presa pari a dieci metri al secondo quadrato. Quale forza agisce sul suo corpo?",
+   "explanation": "Con \\({{g}}\\) volte la gravità terrestre la forza vale \\({{g}}\\cdot{{mass}}\\cdot 10={{risposta}}\\) newton, cioè il peso moltiplicato per \\({{g}}\\).",
    "format": "\\({{valore}}\\ \\mathrm{N}\\)",
    "distractors": [
     {
@@ -1167,8 +1167,8 @@
    ],
    "answer": "vel*t1/2+vel*t2",
    "check": "risposta*2-(vel*t1+2*vel*t2)",
-   "prompt": "Il tratto accelerato vale \\({{vel}}\\cdot{{t1}}/2={{vel*t1/2}}\\) metri e quello uniforme \\({{vel}}\\cdot{{t2}}={{vel*t2}}\\): in tutto \\({{risposta}}\\) metri.",
-   "explanation": "Un rover accelera da fermo fino a \\({{vel}}\\) metri al secondo in \\({{t1}}\\) secondi, poi tiene quella velocità per \\({{t2}}\\) secondi. Quanto spazio percorre in tutto?",
+   "prompt": "Un rover accelera da fermo fino a \\({{vel}}\\) metri al secondo in \\({{t1}}\\) secondi, poi tiene quella velocità per \\({{t2}}\\) secondi. Quanto spazio percorre in tutto?",
+   "explanation": "Il tratto accelerato vale \\({{vel}}\\cdot{{t1}}/2={{vel*t1/2}}\\) metri e quello uniforme \\({{vel}}\\cdot{{t2}}={{vel*t2}}\\): in tutto \\({{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -1240,8 +1240,8 @@
    ],
    "answer": "6*k*t",
    "check": "risposta-6*k*t",
-   "prompt": "Dalla legge \\(x={{k}}t^3\\) discende \\(v=3\\cdot{{k}}t^2\\) e poi \\(a=6\\cdot{{k}}t={{risposta}}\\) metri al secondo quadrato.",
-   "explanation": "Un corpo segue la legge oraria \\(x={{k}}t^3\\), con i metri e i secondi. Quanto vale la sua accelerazione all'istante \\({{t}}\\) secondi?",
+   "prompt": "Un corpo segue la legge oraria \\(x={{k}}t^3\\), con i metri e i secondi. Quanto vale la sua accelerazione all'istante \\({{t}}\\) secondi?",
+   "explanation": "Dalla legge \\(x={{k}}t^3\\) discende \\(v=3\\cdot{{k}}t^2\\) e poi \\(a=6\\cdot{{k}}t={{risposta}}\\) metri al secondo quadrato.",
    "avanzato": true,
    "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
    "distractors": [
@@ -1316,8 +1316,8 @@
    ],
    "answer": "n*n",
    "check": "risposta-n*n",
-   "prompt": "Nel moto accelerato lo spazio cresce con il quadrato del tempo, quindi in \\({{n}}\\) volte il tempo lo spazio diventa \\({{n}}^2={{risposta}}\\) volte.",
-   "explanation": "Un corpo parte da fermo con accelerazione costante e il suo grafico posizione-tempo è una parabola. Passando da \\({{t1}}\\) a \\({{n*t1}}\\) secondi, di quante volte cresce lo spazio percorso?",
+   "prompt": "Un corpo parte da fermo con accelerazione costante e il suo grafico posizione-tempo è una parabola. Passando da \\({{t1}}\\) a \\({{n*t1}}\\) secondi, di quante volte cresce lo spazio percorso?",
+   "explanation": "Nel moto accelerato lo spazio cresce con il quadrato del tempo, quindi in \\({{n}}\\) volte il tempo lo spazio diventa \\({{n}}^2={{risposta}}\\) volte.",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {

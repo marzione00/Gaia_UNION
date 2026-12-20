@@ -68,8 +68,8 @@
    ],
    "answer": "v0*t",
    "check": "risposta-v0*t",
-   "prompt": "Il moto orizzontale resta uniforme: \\({{v0}}\\cdot{{t}}={{risposta}}\\) metri, perché la gravità agisce soltanto in verticale.",
-   "explanation": "Una sonda lanciata in orizzontale a \\({{v0}}\\) metri al secondo cade per \\({{t}}\\) secondi, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto avanza in orizzontale?",
+   "prompt": "Una sonda lanciata in orizzontale a \\({{v0}}\\) metri al secondo cade per \\({{t}}\\) secondi, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto avanza in orizzontale?",
+   "explanation": "Il moto orizzontale resta uniforme: \\({{v0}}\\cdot{{t}}={{risposta}}\\) metri, perché la gravità agisce soltanto in verticale.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -163,8 +163,8 @@
    ],
    "answer": "sqrt(2*h/g10)",
    "check": "risposta*risposta*g10-2*h",
-   "prompt": "Il tempo di caduta vale \\(t=\\sqrt{2h/g}=\\sqrt{2\\cdot{{h}}/{{g10}}}={{risposta}}\\) secondi, indipendente dalla velocità orizzontale.",
-   "explanation": "Una sonda parte in orizzontale da \\({{h}}\\) metri di quota, con gravità \\({{g10}}\\) metri al secondo quadrato. Dopo quanti secondi tocca il suolo?",
+   "prompt": "Una sonda parte in orizzontale da \\({{h}}\\) metri di quota, con gravità \\({{g10}}\\) metri al secondo quadrato. Dopo quanti secondi tocca il suolo?",
+   "explanation": "Il tempo di caduta vale \\(t=\\sqrt{2h/g}=\\sqrt{2\\cdot{{h}}/{{g10}}}={{risposta}}\\) secondi, indipendente dalla velocità orizzontale.",
    "format": "\\({{valore}}\\ \\mathrm{s}\\)",
    "distractors": [
     {
@@ -268,8 +268,8 @@
    ],
    "answer": "v0*sqrt(2*h/g10)",
    "check": "risposta*risposta*g10-v0*v0*2*h",
-   "prompt": "Il volo dura \\(\\sqrt{2h/g}={{sqrt(2*h/g10)}}\\) secondi e in quel tempo la sonda avanza di \\({{v0}}\\cdot{{sqrt(2*h/g10)}}={{risposta}}\\) metri.",
-   "explanation": "Una sonda parte in orizzontale a \\({{v0}}\\) metri al secondo da \\({{h}}\\) metri di quota, con gravità \\({{g10}}\\) metri al secondo quadrato. A quale distanza tocca il suolo?",
+   "prompt": "Una sonda parte in orizzontale a \\({{v0}}\\) metri al secondo da \\({{h}}\\) metri di quota, con gravità \\({{g10}}\\) metri al secondo quadrato. A quale distanza tocca il suolo?",
+   "explanation": "Il volo dura \\(\\sqrt{2h/g}={{sqrt(2*h/g10)}}\\) secondi e in quel tempo la sonda avanza di \\({{v0}}\\cdot{{sqrt(2*h/g10)}}={{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -342,8 +342,8 @@
    ],
    "answer": "g10*x*x/(2*v0*v0)",
    "check": "risposta*2*v0*v0-g10*x*x",
-   "prompt": "Sostituendo \\(t=x/v_0\\) nella caduta si ottiene \\(y=gx^2/(2v_0^2)={{g10}}\\cdot{{x}}^2/(2\\cdot{{v0}}^2)={{risposta|2}}\\) metri.",
-   "explanation": "Una sonda parte in orizzontale a \\({{v0}}\\) metri al secondo, con gravità \\({{g10}}\\) metri al secondo quadrato. Di quanto è scesa dopo \\({{x}}\\) metri in orizzontale?",
+   "prompt": "Una sonda parte in orizzontale a \\({{v0}}\\) metri al secondo, con gravità \\({{g10}}\\) metri al secondo quadrato. Di quanto è scesa dopo \\({{x}}\\) metri in orizzontale?",
+   "explanation": "Sostituendo \\(t=x/v_0\\) nella caduta si ottiene \\(y=gx^2/(2v_0^2)={{g10}}\\cdot{{x}}^2/(2\\cdot{{v0}}^2)={{risposta|2}}\\) metri.",
    "format": "\\({{valore|2}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -413,8 +413,8 @@
    ],
    "answer": "2*v0*sin(ang*3.14159265358979/180)/g10",
    "check": "risposta*g10-2*v0*sin(ang*3.14159265358979/180)",
-   "prompt": "Il tempo di volo vale \\(t=2v_0\\sin\\theta/g=2\\cdot{{v0}}\\cdot\\sin {{ang}}^\\circ/{{g10}}={{risposta|2}}\\) secondi.",
-   "explanation": "Una sonda parte a \\({{v0}}\\) metri al secondo con un angolo di \\({{ang}}^\\circ\\) sull'orizzonte, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto dura il volo fino al suolo?",
+   "prompt": "Una sonda parte a \\({{v0}}\\) metri al secondo con un angolo di \\({{ang}}^\\circ\\) sull'orizzonte, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto dura il volo fino al suolo?",
+   "explanation": "Il tempo di volo vale \\(t=2v_0\\sin\\theta/g=2\\cdot{{v0}}\\cdot\\sin {{ang}}^\\circ/{{g10}}={{risposta|2}}\\) secondi.",
    "format": "\\({{valore|2}}\\ \\mathrm{s}\\)",
    "distractors": [
     {
@@ -493,8 +493,8 @@
    ],
    "answer": "v0*v0*sin(ang*3.14159265358979/180)*sin(ang*3.14159265358979/180)/(2*g10)",
    "check": "risposta*2*g10-v0*v0*sin(ang*3.14159265358979/180)*sin(ang*3.14159265358979/180)",
-   "prompt": "L'altezza massima vale \\(h=v_0^2\\sin^2\\theta/(2g)={{risposta|2}}\\) metri, perché conta soltanto la componente verticale.",
-   "explanation": "Una sonda parte a \\({{v0}}\\) metri al secondo con un angolo di \\({{ang}}^\\circ\\) sull'orizzonte, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto sale al massimo?",
+   "prompt": "Una sonda parte a \\({{v0}}\\) metri al secondo con un angolo di \\({{ang}}^\\circ\\) sull'orizzonte, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto sale al massimo?",
+   "explanation": "L'altezza massima vale \\(h=v_0^2\\sin^2\\theta/(2g)={{risposta|2}}\\) metri, perché conta soltanto la componente verticale.",
    "format": "\\({{valore|2}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -554,8 +554,8 @@
    ],
    "answer": "v0*v0/g10",
    "check": "risposta*g10-v0*v0",
-   "prompt": "A quarantacinque gradi il seno del doppio angolo vale uno, quindi la gittata vale \\(v_0^2/g={{v0}}^2/{{g10}}={{risposta|2}}\\) metri.",
-   "explanation": "Una sonda parte a \\({{v0}}\\) metri al secondo con l'angolo di gittata massima, cioè quarantacinque gradi, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto vale la gittata?",
+   "prompt": "Una sonda parte a \\({{v0}}\\) metri al secondo con l'angolo di gittata massima, cioè quarantacinque gradi, con gravità \\({{g10}}\\) metri al secondo quadrato. Quanto vale la gittata?",
+   "explanation": "A quarantacinque gradi il seno del doppio angolo vale uno, quindi la gittata vale \\(v_0^2/g={{v0}}^2/{{g10}}={{risposta|2}}\\) metri.",
    "format": "\\({{valore|2}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -653,8 +653,8 @@
    ],
    "answer": "sqrt(vx*vx+vy*vy)",
    "check": "risposta*risposta-(vx*vx+vy*vy)",
-   "prompt": "Le due componenti sono perpendicolari: \\(\\sqrt{{{vx}}^2+{{vy}}^2}=\\sqrt{{{vx*vx+vy*vy}}}={{risposta}}\\) metri al secondo.",
-   "explanation": "A un certo istante una sonda ha componenti di velocità \\({{vx}}\\) e \\({{vy}}\\) metri al secondo. Quanto vale la sua velocità?",
+   "prompt": "A un certo istante una sonda ha componenti di velocità \\({{vx}}\\) e \\({{vy}}\\) metri al secondo. Quanto vale la sua velocità?",
+   "explanation": "Le due componenti sono perpendicolari: \\(\\sqrt{{{vx}}^2+{{vy}}^2}=\\sqrt{{{vx*vx+vy*vy}}}={{risposta}}\\) metri al secondo.",
    "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
@@ -724,8 +724,8 @@
    ],
    "answer": "60/T",
    "check": "risposta*T-60",
-   "prompt": "In un minuto stanno \\(60/{{T}}={{risposta}}\\) periodi, perché ogni giro dura \\({{T}}\\) secondi.",
-   "explanation": "Una centrifuga compie un giro in \\({{T}}\\) secondi. Quanti giri compie in un minuto?",
+   "prompt": "Una centrifuga compie un giro in \\({{T}}\\) secondi. Quanti giri compie in un minuto?",
+   "explanation": "In un minuto stanno \\(60/{{T}}={{risposta}}\\) periodi, perché ogni giro dura \\({{T}}\\) secondi.",
    "format": "\\({{valore}}\\)",
    "distractors": [
     {
@@ -814,8 +814,8 @@
    ],
    "answer": "vel*vel/r",
    "check": "risposta*r-vel*vel",
-   "prompt": "L'accelerazione centripeta vale \\(a=v^2/r={{vel}}^2/{{r}}={{risposta}}\\) metri al secondo quadrato.",
-   "explanation": "Un rover percorre una curva di raggio \\({{r}}\\) metri a \\({{vel}}\\) metri al secondo. Quanto vale la sua accelerazione centripeta?",
+   "prompt": "Un rover percorre una curva di raggio \\({{r}}\\) metri a \\({{vel}}\\) metri al secondo. Quanto vale la sua accelerazione centripeta?",
+   "explanation": "L'accelerazione centripeta vale \\(a=v^2/r={{vel}}^2/{{r}}={{risposta}}\\) metri al secondo quadrato.",
    "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
    "distractors": [
     {
@@ -889,8 +889,8 @@
    ],
    "answer": "r*om",
    "check": "risposta-r*om",
-   "prompt": "La velocità su una circonferenza vale \\(v=\\omega r={{om}}\\cdot{{r}}={{risposta}}\\) metri al secondo.",
-   "explanation": "Un braccio lungo \\({{r}}\\) metri ruota a \\({{om}}\\) radianti al secondo. Quanto vale la velocità del suo estremo?",
+   "prompt": "Un braccio lungo \\({{r}}\\) metri ruota a \\({{om}}\\) radianti al secondo. Quanto vale la velocità del suo estremo?",
+   "explanation": "La velocità su una circonferenza vale \\(v=\\omega r={{om}}\\cdot{{r}}={{risposta}}\\) metri al secondo.",
    "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
@@ -983,8 +983,8 @@
    ],
    "answer": "sqrt(at*at+an*an)",
    "check": "risposta*risposta-(at*at+an*an)",
-   "prompt": "Le due componenti sono perpendicolari: \\(\\sqrt{{{at}}^2+{{an}}^2}={{risposta}}\\) metri al secondo quadrato.",
-   "explanation": "Un rover in curva ha accelerazione tangenziale \\({{at}}\\) e normale \\({{an}}\\) metri al secondo quadrato. Quanto vale la sua accelerazione?",
+   "prompt": "Un rover in curva ha accelerazione tangenziale \\({{at}}\\) e normale \\({{an}}\\) metri al secondo quadrato. Quanto vale la sua accelerazione?",
+   "explanation": "Le due componenti sono perpendicolari: \\(\\sqrt{{{at}}^2+{{an}}^2}={{risposta}}\\) metri al secondo quadrato.",
    "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
    "distractors": [
     {
@@ -1051,8 +1051,8 @@
    ],
    "answer": "vt+vl",
    "check": "risposta-(vt+vl)",
-   "prompt": "Chi sta a terra somma la velocità del veicolo a quella del lancio: \\({{vt}}+{{vl}}={{risposta}}\\) metri al secondo.",
-   "explanation": "Da un rover che avanza a \\({{vt}}\\) metri al secondo si lancia un oggetto in avanti a \\({{vl}}\\) metri al secondo rispetto al rover. Quanto vale la velocità iniziale rispetto al suolo?",
+   "prompt": "Da un rover che avanza a \\({{vt}}\\) metri al secondo si lancia un oggetto in avanti a \\({{vl}}\\) metri al secondo rispetto al rover. Quanto vale la velocità iniziale rispetto al suolo?",
+   "explanation": "Chi sta a terra somma la velocità del veicolo a quella del lancio: \\({{vt}}+{{vl}}={{risposta}}\\) metri al secondo.",
    "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
    "distractors": [
     {
@@ -1116,8 +1116,8 @@
    ],
    "answer": "G*(100-perdita)/100",
    "check": "risposta*100-G*(100-perdita)",
-   "prompt": "La resistenza toglie il \\({{perdita}}\\) per cento: resta \\({{G}}\\cdot(100-{{perdita}})/100={{risposta}}\\) metri.",
-   "explanation": "Un lancio che nel vuoto arriverebbe a \\({{G}}\\) metri perde il \\({{perdita}}\\) per cento di gittata per la resistenza dell'aria. Quanto vale la gittata reale?",
+   "prompt": "Un lancio che nel vuoto arriverebbe a \\({{G}}\\) metri perde il \\({{perdita}}\\) per cento di gittata per la resistenza dell'aria. Quanto vale la gittata reale?",
+   "explanation": "La resistenza toglie il \\({{perdita}}\\) per cento: resta \\({{G}}\\cdot(100-{{perdita}})/100={{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -1192,8 +1192,8 @@
    ],
    "answer": "2*G*err/100",
    "check": "risposta*100-2*G*err",
-   "prompt": "La gittata cresce con il quadrato della velocità, quindi un errore relativo si raddoppia: \\(2\\cdot{{err}}\\) per cento di \\({{G}}\\) vale \\({{risposta}}\\) metri.",
-   "explanation": "La gittata di un lancio vale \\({{G}}\\) metri e la velocità iniziale è nota al \\({{err}}\\) per cento. Con quale incertezza si conosce la gittata, in metri?",
+   "prompt": "La gittata di un lancio vale \\({{G}}\\) metri e la velocità iniziale è nota al \\({{err}}\\) per cento. Con quale incertezza si conosce la gittata, in metri?",
+   "explanation": "La gittata cresce con il quadrato della velocità, quindi un errore relativo si raddoppia: \\(2\\cdot{{err}}\\) per cento di \\({{G}}\\) vale \\({{risposta}}\\) metri.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -1275,8 +1275,8 @@
    ],
    "answer": "G*scarto/100",
    "check": "risposta*100-G*scarto",
-   "prompt": "Lo scarto fra modello e misura vale il \\({{scarto}}\\) per cento di \\({{G}}\\), cioè \\({{risposta}}\\) metri: il modello ideale trascura la resistenza.",
-   "explanation": "Un modello senza resistenza prevede \\({{G}}\\) metri di gittata e la misura si discosta del \\({{scarto}}\\) per cento. Di quanti metri è lo scarto?",
+   "prompt": "Un modello senza resistenza prevede \\({{G}}\\) metri di gittata e la misura si discosta del \\({{scarto}}\\) per cento. Di quanti metri è lo scarto?",
+   "explanation": "Lo scarto fra modello e misura vale il \\({{scarto}}\\) per cento di \\({{G}}\\), cioè \\({{risposta}}\\) metri: il modello ideale trascura la resistenza.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {
@@ -1350,8 +1350,8 @@
    ],
    "answer": "g10*t*t/2",
    "check": "risposta*2-g10*t*t",
-   "prompt": "La caduta verticale segue la propria legge: \\({{g10}}\\cdot{{t}}^2/2={{risposta}}\\) metri, qualunque sia la velocità orizzontale.",
-   "explanation": "Una sonda lanciata in orizzontale a \\({{vx}}\\) metri al secondo vola per \\({{t}}\\) secondi, con gravità \\({{g10}}\\) metri al secondo quadrato. Di quanto scende?",
+   "prompt": "Una sonda lanciata in orizzontale a \\({{vx}}\\) metri al secondo vola per \\({{t}}\\) secondi, con gravità \\({{g10}}\\) metri al secondo quadrato. Di quanto scende?",
+   "explanation": "La caduta verticale segue la propria legge: \\({{g10}}\\cdot{{t}}^2/2={{risposta}}\\) metri, qualunque sia la velocità orizzontale.",
    "format": "\\({{valore}}\\ \\mathrm{m}\\)",
    "distractors": [
     {

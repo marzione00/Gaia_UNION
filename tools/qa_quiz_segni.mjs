@@ -57,3 +57,15 @@ for (const f of fs.readdirSync('content/quiz-modelli').filter(x => x.endsWith('.
     }
 }
 console.log(ones ? `Coefficienti unitari: ${ones}.` : 'Nessun coefficiente unitario scritto per esteso.');
+
+// A question that carries its own answer, or an explanation written as a question, betrays a prompt and an
+// explanation passed in the wrong order: the console would print the solution inside the question.
+let swapped = 0;
+for (const f of fs.readdirSync('content/quiz-modelli').filter(x => x.endsWith('.json') && x !== 'index.json')) {
+    const d = JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8'));
+    for (const t of d.templates) {
+        if (/\{\{\s*risposta\s*(\|[^}]*)?\}\}/.test(t.prompt)) { swapped++; console.log(`${d.unit}  ${t.id.padEnd(28)} la risposta compare nel testo del quesito`); }
+        else if (t.explanation.trim().endsWith('?') && !t.prompt.trim().endsWith('?')) { swapped++; console.log(`${d.unit}  ${t.id.padEnd(28)} la spiegazione è scritta come domanda`); }
+    }
+}
+console.log(swapped ? `Quesiti con testo e spiegazione scambiati: ${swapped}.` : 'Nessun quesito con testo e spiegazione scambiati.');
