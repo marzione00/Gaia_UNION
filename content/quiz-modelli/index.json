@@ -495,6 +495,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 4002
+  },
+  {
+   "unit": "physics-21",
+   "planet": 45,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Carica, campo elettrico e legge di Gauss · modelli parametrici",
+   "path": "content/quiz-modelli/physics-21.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 7559
   }
  ]
 }

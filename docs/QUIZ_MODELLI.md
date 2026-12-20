@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 803 su 45 unità delle 125 con moduli, per una riserva di 9.145.108 quesiti concreti. I concetti coperti sono 816 dei 816 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 819 su 46 unità delle 125 con moduli, per una riserva di 9.152.667 quesiti concreti. I concetti coperti sono 832 dei 832 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -53,6 +53,7 @@ Finora i modelli sono 803 su 45 unità delle 125 con moduli, per una riserva di 
 | physics-18 | 16 | 3041 | 16 | 16 | nessuno |
 | physics-19 | 16 | 6264 | 16 | 16 | nessuno |
 | physics-20 | 16 | 4002 | 16 | 16 | nessuno |
+| physics-21 | 16 | 7559 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1171,3 +1172,26 @@ Difficoltà: 1 base, 5 media, 10 alta.
 | `pf20-gibbs` | entalpia ed energia libera di Gibbs | alta | 140 | 2743 | entalpia ed energia libera di Gibbs |
 
 Difficoltà: 1 base, 7 media, 8 alta.
+
+## physics-21
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf21-conservazione-carica` | conservazione della carica | base | 80 | 344 | carica elettrica e sua conservazione |
+| `pf21-quantizzazione` | quantizzazione della carica | media | 90 | 29 | quantizzazione della carica |
+| `pf21-conduttori-isolanti` | conduttori e isolanti | media | 100 | 29 | conduttori e isolanti; elettrizzazione per strofinio e per induzione |
+| `pf21-induzione` | elettrizzazione per induzione | media | 100 | 33 | elettrizzazione per strofinio e per induzione |
+| `pf21-coulomb` | legge di Coulomb | media | 110 | 29 | legge di Coulomb |
+| `pf21-sovrapposizione` | principio di sovrapposizione | media | 100 | 350 | principio di sovrapposizione |
+| `pf21-campo-elettrico` | campo elettrico | base | 90 | 66 | campo elettrico |
+| `pf21-linee-campo` | linee di campo | media | 100 | 23 | linee di campo; campo elettrico |
+| `pf21-dipolo` | dipolo elettrico | media | 110 | 64 | dipolo elettrico |
+| `pf21-flusso` | flusso del campo elettrico | media | 110 | 79 | flusso del campo elettrico |
+| `pf21-gauss` | legge di Gauss | alta | 130 | 65 | legge di Gauss; flusso del campo elettrico |
+| `pf21-distribuzioni-simmetriche` | campo di distribuzioni simmetriche | alta | 130 | 50 | campo di distribuzioni simmetriche; legge di Gauss |
+| `pf21-schermatura` | conduttori in equilibrio e schermatura | media | 110 | 29 | conduttori in equilibrio e schermatura |
+| `pf21-gradiente` | derivate parziali e gradiente | alta | 130 | 44 | derivate parziali e gradiente |
+| `pf21-divergenza` | divergenza e rotore | alta | 140 | 6262 | divergenza e rotore |
+| `pf21-integrali-linea` | integrali di linea e teoremi integrali | alta | 140 | 63 | integrali di linea e teoremi integrali; flusso del campo elettrico |
+
+Difficoltà: 2 base, 9 media, 5 alta.
