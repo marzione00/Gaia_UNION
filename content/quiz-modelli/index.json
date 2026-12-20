@@ -561,6 +561,17 @@
    "modelli": 14,
    "concetti": 14,
    "riserva": 1322
+  },
+  {
+   "unit": "physics-27",
+   "planet": 51,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Ottica geometrica e strumenti · modelli parametrici",
+   "path": "content/quiz-modelli/physics-27.json",
+   "modelli": 12,
+   "concetti": 12,
+   "riserva": 1121
   }
  ]
 }

@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 898 su 51 unità delle 125 con moduli, per una riserva di 9.161.416 quesiti concreti. I concetti coperti sono 910 dei 910 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 910 su 52 unità delle 125 con moduli, per una riserva di 9.162.537 quesiti concreti. I concetti coperti sono 922 dei 922 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -59,6 +59,7 @@ Finora i modelli sono 898 su 51 unità delle 125 con moduli, per una riserva di 
 | physics-24 | 16 | 2192 | 16 | 16 | nessuno |
 | physics-25 | 16 | 1253 | 16 | 16 | nessuno |
 | physics-26 | 14 | 1322 | 14 | 14 | nessuno |
+| physics-27 | 12 | 1121 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1314,3 +1315,22 @@ Difficoltà: 0 base, 8 media, 8 alta.
 | `pf26-luminosita` | luminosità delle stelle | alta | 140 | 75 | luminosità delle stelle; legge dell'inverso del quadrato |
 
 Difficoltà: 0 base, 8 media, 6 alta.
+
+## physics-27
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf27-specchio-piano` | riflessione e specchi piani | base | 90 | 82 | riflessione e specchi piani |
+| `pf27-snell` | rifrazione e legge di Snell | media | 120 | 50 | rifrazione e legge di Snell |
+| `pf27-indice` | indice di rifrazione e dispersione | media | 110 | 346 | indice di rifrazione e dispersione |
+| `pf27-riflessione-totale` | riflessione totale | alta | 130 | 25 | riflessione totale; rifrazione e legge di Snell |
+| `pf27-specchio-sferico` | specchi sferici | media | 120 | 75 | specchi sferici |
+| `pf27-lenti-sottili` | lenti sottili e punti coniugati | alta | 140 | 40 | lenti sottili e punti coniugati |
+| `pf27-ingrandimento` | ingrandimento | media | 120 | 81 | ingrandimento; lenti sottili e punti coniugati |
+| `pf27-telescopio-rifrattore` | telescopio rifrattore | media | 120 | 85 | telescopio rifrattore |
+| `pf27-telescopio-riflettore` | telescopio riflettore | media | 120 | 69 | telescopio riflettore; specchi sferici |
+| `pf27-raccolta-luce` | raccolta della luce e magnitudine limite | alta | 130 | 114 | raccolta della luce e magnitudine limite |
+| `pf27-aberrazioni` | aberrazioni | media | 120 | 90 | aberrazioni |
+| `pf27-occhio` | occhio come strumento ottico | alta | 130 | 64 | occhio come strumento ottico |
+
+Difficoltà: 1 base, 7 media, 4 alta.
