@@ -660,6 +660,17 @@
    "modelli": 12,
    "concetti": 12,
    "riserva": 1115
+  },
+  {
+   "unit": "physics-36",
+   "planet": 60,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Relatività ristretta · modelli parametrici",
+   "path": "content/quiz-modelli/physics-36.json",
+   "modelli": 12,
+   "concetti": 12,
+   "riserva": 904
   }
  ]
 }

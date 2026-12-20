@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1007 su 60 unità delle 125 con moduli, per una riserva di 9.173.751 quesiti concreti. I concetti coperti sono 1018 dei 1018 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1019 su 61 unità delle 125 con moduli, per una riserva di 9.174.655 quesiti concreti. I concetti coperti sono 1030 dei 1030 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -68,6 +68,7 @@ Finora i modelli sono 1007 su 60 unità delle 125 con moduli, per una riserva di
 | physics-33 | 12 | 2946 | 12 | 12 | nessuno |
 | physics-34 | 12 | 1604 | 12 | 12 | nessuno |
 | physics-35 | 12 | 1115 | 12 | 12 | nessuno |
+| physics-36 | 12 | 904 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1495,3 +1496,22 @@ Difficoltà: 1 base, 6 media, 5 alta.
 | `pf35-magnetismo-fossile` | magnetismo fossile dei pianeti | alta | 140 | 100 | magnetismo fossile dei pianeti |
 
 Difficoltà: 0 base, 6 media, 6 alta.
+
+## physics-36
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf36-postulati` | postulati della relatività | base | 100 | 100 | postulati della relatività |
+| `pf36-simultaneita` | relatività della simultaneità | media | 120 | 30 | relatività della simultaneità |
+| `pf36-dilatazione-tempi` | dilatazione dei tempi | alta | 130 | 76 | dilatazione dei tempi |
+| `pf36-contrazione` | contrazione delle lunghezze | alta | 130 | 98 | contrazione delle lunghezze |
+| `pf36-lorentz` | trasformazioni di Lorentz | alta | 140 | 74 | trasformazioni di Lorentz |
+| `pf36-intervallo` | intervallo e diagramma di Minkowski | alta | 140 | 51 | intervallo e diagramma di Minkowski |
+| `pf36-composizione` | composizione delle velocità | alta | 140 | 100 | composizione delle velocità |
+| `pf36-doppler` | effetto Doppler relativistico | alta | 140 | 28 | effetto Doppler relativistico |
+| `pf36-quantita-moto` | quantità di moto ed energia relativistiche | alta | 140 | 76 | quantità di moto ed energia relativistiche |
+| `pf36-massa-energia` | equivalenza fra massa ed energia | alta | 140 | 187 | equivalenza fra massa ed energia |
+| `pf36-gemelli` | paradosso dei gemelli | alta | 140 | 20 | paradosso dei gemelli |
+| `pf36-satellitare` | relatività e navigazione satellitare | alta | 140 | 64 | relatività e navigazione satellitare |
+
+Difficoltà: 1 base, 1 media, 10 alta.
