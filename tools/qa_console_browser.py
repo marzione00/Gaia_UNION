@@ -102,6 +102,21 @@ async def main():
             dopo = await page.evaluate('({ index: GAIA.state.terminal.run.index, risposte: Object.values(GAIA.state.terminal.run.answers) })')
             check(f'{label}: toccare l’alternativa registra la risposta', dopo['index'] == prima + 1 and dopo['risposte'] == ['C'], str(dopo))
             await type_line('CONSEGNA')
+            # La pioggia di glifi vive nello spazio vuoto e la telescrivente finisce di scrivere il referto.
+            await wait(1500)
+            scena = await page.evaluate('''({
+                pioggia: !!GAIA.state.termPioggia,
+                colonne: GAIA.state.termPioggia ? GAIA.state.termPioggia.colonne.length : 0,
+                righePioggia: GAIA.state.termPioggia ? GAIA.state.termPioggia.righe : 0,
+                righeTesto: GAIA.state.termGrid ? GAIA.state.termGrid.height : 0,
+                finito: GAIA.state.termGrid ? GAIA.state.termGrid.finito : null,
+                svela: !!GAIA.state.termSvela,
+                esito: GAIA.state.terminal.lines.filter(l => l.esito).length,
+            })''')
+            check(f'{label}: la pioggia di glifi gira sulla griglia del testo',
+                  scena['pioggia'] and scena['colonne'] > 4 and scena['righePioggia'] == scena['righeTesto'], str(scena))
+            check(f'{label}: la telescrivente finisce il referto', scena['finito'] is True and not scena['svela'], str(scena))
+            check(f'{label}: il referto resta dentro la sua cornice', scena['esito'] >= 4, str(scena))
             await type_line('AVANZATI NO')
             check(f'{label}: nessun errore in console', not errors, '; '.join(errors[:3]))
             await page.close()

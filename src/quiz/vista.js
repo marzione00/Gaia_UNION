@@ -3,6 +3,7 @@
 // is no state, so the same rows can be measured in a test.
 import { wrapLines } from './testo.js';
 import { PROMPT, remaining, current, num } from './terminale.js';
+import { celle } from './pioggia.js';
 
 /** Two monospaced sizes: the small one fits a telephone, the large one is what a wide screen reads. */
 export const MONO = 'mono';
@@ -16,13 +17,15 @@ export const lineHeight = style => (style === MONO_LARGE ? 25 : 21);
 export const LINE = 21;
 /** A line reads badly past about a hundred characters, so the grid stops there however wide the panel is. */
 export const MAX_COLS = 104;
+/** Caratteri al secondo della scrittura a macchina. */
+export const VELOCITA = 1400;
 
 /** The buffer broken into rows of at most `cols` characters, oldest first, each keeping the marks of its line. */
 export function layout(lines, cols) {
     const rows = [];
     for (const l of lines) {
         const pezzi = wrapLines(l.text, Math.max(8, cols));
-        pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, answer: l.answer, question: l.question, head: l.head, first: i === 0 }));
+        pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, answer: l.answer, question: l.question, head: l.head, esito: l.esito, first: i === 0 }));
     }
     return rows;
 }
@@ -92,7 +95,7 @@ export function keys(t) {
  * Draws the console inside the rectangle: a heading with the clock, the register, the question on screen inside its
  * own band with a chip for each alternative, and the prompt at the bottom.
  */
-export function paint(R, C, color, rect, t, { input = '', caret = true, scroll = 0, now = Date.now(), answered = null } = {}) {
+export function paint(R, C, color, rect, t, { input = '', caret = true, scroll = 0, now = Date.now(), answered = null, pioggia = null, svela = null } = {}) {
     const style = face(rect.w), ch = advance(R, style), riga = lineHeight(style);
     const pad = style === MONO_LARGE ? 20 : 12;
     const testa = style === MONO_LARGE ? 40 : 34;
@@ -107,16 +110,31 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     const velato = c => [c[0], c[1], c[2], (c[3] ?? 1) * .5];
 
     // Il pannello: fondo scuro, bordo tenue, intestazione in una striscia più chiara.
-    R.roundRect(rect.x, rect.y, rect.w, rect.h, 12, color('#040d18', .95), color('#8ab8ff', .26), 1);
+    R.roundRect(rect.x, rect.y, rect.w, rect.h, 12, color('#030c12', .96), color('#8ab8ff', .26), 1);
+    // Le righe di scansione: un velo che ricorda uno schermo a fosfori.
+    for (let y = rect.y + testa + 3; y < rect.y + rect.h - 2; y += 4) R.roundRect(rect.x + 1, y, rect.w - 2, 1, 0, color('#000000', .2));
     R.roundRect(rect.x + 1, rect.y + 1, rect.w - 2, testa - 1, 11, color('#0c1c2e', .92));
     const h = heading(t, now, cols);
     const ty = rect.y + (testa - riga) / 2;
-    R.text(h.left.slice(0, cols), rect.x + pad, ty, style, C.cyan);
-    R.text(h.right, rect.x + rect.w - pad, ty, style, h.tempo !== null && h.tempo < 60 ? C.red : C.muted, { align: 'right' });
+    // Un pallino segnala che una prova è in corso, come la spia di una registrazione.
+    const corsa = t.run && !t.run.ended;
+    if (corsa) R.roundRect(rect.x + pad, ty + riga / 2 - 3, 6, 6, 3, Math.floor(now / 600) % 2 ? C.red : color('#ff9c8a', .35));
+    if (h.left) R.text(h.left.slice(0, cols), rect.x + pad + (corsa ? 12 : 0), ty, style, C.cyan);
+    const tintaDestra = h.tempo !== null && h.tempo < 60 ? C.red : C.muted;
+    // Senza la parte di sinistra la riga di stato si appoggia al bordo sinistro, per non lasciare un vuoto.
+    if (h.left) R.text(h.right, rect.x + rect.w - pad, ty, style, tintaDestra, { align: 'right' });
+    else R.text(h.right, rect.x + pad + (corsa ? 12 : 0), ty, style, tintaDestra);
     if (h.tempo !== null) {
         const bx = rect.x + 1, by = rect.y + testa - 2, bw = rect.w - 2;
         R.roundRect(bx, by, bw, 3, 1.5, color('#0c1c2e', .95));
         R.roundRect(bx, by, Math.max(3, bw * h.quota), 3, 1.5, h.quota < .15 ? C.red : h.quota < .35 ? C.amber : C.lime);
+    }
+
+    // Il referto della prova sta dentro la sua cornice, verde o ambra secondo la valutazione.
+    const esiti = shown.map((r, i) => (r.esito ? i : -1)).filter(i => i >= 0);
+    if (esiti.length) {
+        const a0 = esiti[0], b0 = esiti.at(-1), buono = t.report && t.report.centesimi >= 60;
+        R.roundRect(rect.x + pad / 2, y0 + a0 * riga - 5, rect.w - pad, (b0 - a0 + 1) * riga + 9, 8, color(buono ? '#0b2a20' : '#2a1a10', .7), buono ? C.lime : C.amber, 1);
     }
 
     // Il quesito sullo schermo sta dentro una fascia, con una barra di colore a sinistra.
@@ -126,11 +144,42 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
         R.roundRect(rect.x + pad / 2, fy, 3, fh, 1.5, C.cyan);
     }
 
+    // La pioggia di glifi cade negli spazi vuoti della console: mai sopra una riga scritta, mai dentro la fascia
+    // del quesito, così resta scenografica senza togliere leggibilità (2.2.0).
+    if (pioggia) {
+        const occupato = shown.map(r => r.text.length + 2);
+        for (const c of celle(pioggia, Math.round(cols * 2.4))) {
+            if (c.y >= shown.length) continue;
+            if (fuoco && c.y >= fuoco.start && c.y <= fuoco.end) continue;
+            if (c.x < (occupato[c.y] ?? 0)) continue;
+            const y = y0 + c.y * riga;
+            if (y < y0 - riga || y > rect.y + rect.h - riga) continue;
+            R.text(c.ch, x0 + c.x * ch, y, style, color('#4dffa8', c.vita > .92 ? .55 : .22 * c.vita));
+        }
+    }
+
     // Le righe: quelle scritte prima del quesito in corso restano in secondo piano.
     const scelte = [];
+    // La scrittura a macchina: dalla riga `svela.righe` in poi il testo compare al ritmo di VELOCITA caratteri
+    // al secondo, e la console dice quando ha finito (2.2.0).
+    let budget = svela ? Math.max(0, (now - svela.da) / 1000 * VELOCITA) : Infinity;
+    let finito = true;
     shown.forEach((r, i) => {
         const y = y0 + i * riga, dietro = fuoco && i < fuoco.start;
         const tinta = C[TONE[r.tone]] || C.pale;
+        const indice = rows.length - shown.length + i;
+        if (svela && indice >= svela.righe) {
+            if (budget <= 0) { finito = false; return; }
+            const quanti = Math.min(r.text.length, Math.floor(budget));
+            budget -= r.text.length + 1;
+            if (quanti) R.text(r.text.slice(0, quanti), x0, y, style, tinta);
+            if (quanti < r.text.length) {
+                R.roundRect(x0 + quanti * ch + 1, y + 2, Math.max(2, ch * .62), riga * .76, 1, C.lime);
+                finito = false;
+                return;
+            }
+            return;
+        }
         R.text(r.text, x0, y, style, dietro ? velato(tinta) : tinta);
         if (!r.answer) return;
         const ultima = scelte.at(-1);
@@ -152,5 +201,5 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     R.text(scritto, x1, py, style, C.pale);
     // Il cursore è un rettangolo disegnato, così nessun carattere deve esistere nell'atlante per rappresentarlo.
     if (caret) R.roundRect(x1 + scritto.length * ch + 1, py + 2, Math.max(2, ch * .62), riga * .76, 1, C.lime);
-    return { cols, height, rows: rows.length, maxScroll: maxScroll(rows, height), scelte, style, riga, testa };
+    return { cols, height, rows: rows.length, maxScroll: maxScroll(rows, height), scelte, style, riga, testa, finito };
 }

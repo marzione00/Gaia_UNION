@@ -22,7 +22,8 @@ import { FrameMeter, diagnosticLines, mountDiagnostics } from './ui/diagnostics.
 import { adaptStep, startGraphics, NAMES as GRAPHICS_NAMES } from './ui/adaptive.js';
 import { DOCUMENTS, docOf, docKey, printedLabel } from './documents.js';
 import { newTerminal, execute as runCommand, tick as tickTerminal, snapshot as termSnapshot, resume as termResume } from './quiz/terminale.js';
-import { paint as paintConsole, keys as consoleKeys } from './quiz/vista.js';
+import { paint as paintConsole, keys as consoleKeys, face as consoleFace, advance as consoleAdvance, lineHeight as consoleRiga } from './quiz/vista.js';
+import { nuova as nuovaPioggia, passo as passoPioggia } from './quiz/pioggia.js';
 import { store as bankStore, scopesFromRegister, knownScope } from './quiz/banche.js';
 import { pilotWorld, worldParameters } from './worlds/pilots.js';
 import { planetGenomes, planetSpecies, planetEndemics, planetSurface } from './worlds/surface.js';
@@ -86,7 +87,7 @@ const store = openStore();
 setShip(store.data.preferences.ship);
 const S = { scene: 'galaxy', selected: 7, system: systemForPlanet(7), hoveredTarget: null, observedBody: null, sector: -1, node: 0, station: 0, quality: MIN_STARS, graphics: startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet, matchMedia('(pointer: coarse)').matches, Math.min(globalThis.innerWidth || 1280, globalThis.innerHeight || 800)), yaw: 0, pitch: .45, distance: 60, time: 0, paused: !store.data.preferences.motion || matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: 0, maxScroll: 0, reader: 'math-c08', section: 0, light: false, pdfPage: 245, pdfZoom: 1, lab: 'daisyworld', lum: 1, death: .3, sim: null, sweep: null, labValues: { p: 80, x: 13, base: 'quadratic', a: 1, b: 1, h: 0, k: 0, index: 2, mode: 'root', m1: 1, q1: 0, m2: -1, q2: 5, initial: 100, loss: .1, t: 10, zeroA: -2, zeroB: 1, pole: 3 }, labCompare: null, quizIndex: 0, quizFilter: null, quizMode: 'training', examSubmitted: false, exam: {}, quizSolution: false, catalogPage: 0, query: '', editing: null, journalTab: 'general', menu: false, settings: false, popup: null, loaded: false, contextLost: false, lastFrameMs: 0, toast: '', toastUntil: 0, focusId: null, explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreTarget: null, exploreBlend: 0,
     // The console of the simulations (2.1.0): the typed line, how far the buffer is scrolled back, and the pending reading of a bank.
-    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: false };
+    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: false, termPioggia: null, termSvela: null, termRighe: 0 };
 let education, pilotEducation, atlas;
 /** State of the graphics that adapt to the device (1.77.0). */
 const adaptive = {};
@@ -3274,9 +3275,30 @@ function terminaleUI() {
     const cw = mobile ? w - 24 : larga, y = mobile ? 196 : 236, rows = mobile ? 2 : 1;
     const bh = mobile ? 42 : 44, by = h - (mobile ? 118 : 110) - (rows - 1) * (bh + 8);
     const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
-    S.termGrid = paintConsole(R, C, color, { x, y, w: cw, h: Math.max(160, by - y - 16) }, t, {
+    const rect = { x, y, w: cw, h: Math.max(160, by - y - 16) };
+    // La pioggia di glifi e la scrittura a macchina restano ferme quando il moto è disattivato (2.2.0). La
+    // console resta viva anche sulla grafica leggera, perché la pioggia costa poche decine di glifi di testo.
+    const vivo = !motionReduced();
+    const fitta = S.graphics === 'low' ? 2 : 1;
+    const stile = consoleFace(rect.w), passoCh = consoleAdvance(R, stile), rigaH = consoleRiga(stile);
+    // La pioggia usa la stessa griglia del testo, così nessun glifo finisce sopra una riga scritta.
+    const colonne = Math.max(8, Math.floor((rect.w - 28) / passoCh)), righe = Math.max(4, S.termGrid?.height || Math.floor(rect.h / rigaH));
+    if (vivo) {
+        if (!S.termPioggia || S.termPioggia.larghezza !== colonne || S.termPioggia.righe !== righe || S.termPioggia.salto !== fitta)
+            S.termPioggia = nuovaPioggia(colonne, righe, Math.floor(Date.now() / 1000) % 100000, fitta);
+        passoPioggia(S.termPioggia, (S.lastFrameMs || 16) / 1000);
+    } else S.termPioggia = null;
+    // Le righe nuove compaiono carattere per carattere, come su una telescrivente.
+    const quante = t.lines.length;
+    if (quante !== S.termRighe) {
+        S.termSvela = vivo && quante > S.termRighe ? { righe: S.termGrid?.rows ?? 0, da: Date.now() } : null;
+        S.termRighe = quante;
+        S.termScroll = 0;
+    }
+    if (S.termSvela && S.termGrid?.finito) S.termSvela = null;
+    S.termGrid = paintConsole(R, C, color, rect, t, {
         input: S.termInput, caret: S.editing === 'terminale' && Math.floor(performance.now() / 500) % 2 === 0,
-        scroll: S.termScroll, now: Date.now(), answered: data || null
+        scroll: S.termScroll, now: Date.now(), answered: data || null, pioggia: S.termPioggia, svela: S.termSvela
     });
     // Le alternative del quesito in corso si scelgono con un tocco, oltre che con la lettera (2.1.0).
     // Il registro può portare lo stesso quesito più volte, per esempio dopo INDIETRO: vale l'ultima copia scritta.

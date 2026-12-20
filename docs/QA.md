@@ -1,3 +1,25 @@
+# Collaudo GAIA 2.2.0
+
+Eseguito il 20 dicembre 2026 sul ramo `feat/2.2.0-fisica`, costruito sopra la 2.1.0 (pull request #128), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 958 / 958 |
+| Pioggia di glifi: seme ripetibile, celle dentro la griglia, rientro dall'alto, diradamento | `node --test tests/pioggia.test.mjs` | 4 / 4 |
+| Vista della console, comandi, scena dentro il sito | `node --test tests/vista.test.mjs tests/terminale.test.mjs tests/console.test.mjs` | 29 / 29 |
+| Indici aggiornati | `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` e `node scripts/quiz-modelli.mjs --check` | i file corrispondono al codice |
+| Segni accostati e coefficienti unitari nei modelli | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Riferimenti e risorse | `node scripts/check.mjs` | 4410 / 4410 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 361 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 48 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 40 controlli |
+
+I sei controlli nuovi della console riguardano la scena: la pioggia di glifi gira sulla stessa griglia del testo,
+quindi nessun glifo cade dove una riga è scritta; la telescrivente arriva in fondo al referto entro un secondo e
+mezzo; il referto resta dentro la sua cornice. Passano alle due misure, sui sorgenti e sulla cartella `dist/`.
+
 # Collaudo GAIA 2.1.0
 
 Eseguito il 20 dicembre 2026 sul ramo `feat/2.1.0-quiz`, costruito sopra la 2.0.0 (pull request #127), con Node.js 22.

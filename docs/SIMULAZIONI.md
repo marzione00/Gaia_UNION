@@ -74,6 +74,23 @@ quel momento: le cinque lettere e la consegna durante la prova, l'avvio, gli amb
 non ce n'è una in corso. Le frecce e PagSu/PagGiù scorrono il registro, Esc lascia la console. La guida dei tasti (H)
 ha la sua voce «Console delle simulazioni».
 
+## L'aspetto della console
+
+Lo sfondo del pannello porta una pioggia di caratteri verdi che scende colonna per colonna, come nei terminali del
+cinema: i glifi si accendono in cima alla loro colonna, sbiadiscono mentre scendono e si spengono in fondo. La pioggia
+resta nello spazio vuoto, perché ogni cella confronta la propria colonna con la lunghezza della riga scritta a quella
+altezza e si cancella dove il testo arriva, mentre la fascia del quesito in corso la esclude del tutto; il registro
+resta quindi leggibile a ogni larghezza. Sopra la scena passa una trama di righe scure alte due pixel, nello stile
+del fosforo di uno schermo a tubo, e accanto all'intestazione un punto rosso pulsa finché la prova è aperta.
+
+Le righe nuove arrivano come da una telescrivente, circa 1400 caratteri al secondo distribuiti sulle righe ancora da
+scrivere, quindi una conferma breve compare subito e un referto intero si stende in meno di un secondo. Il referto
+della prova sta dentro una cornice, verde da sessanta centesimi in su e ambra sotto quella soglia.
+
+La pioggia e la telescrivente si fermano da sé quando il sistema chiede movimento ridotto e quando il sito è in
+pausa, e la console torna al disegno essenziale senza perdere un comando. Sulla grafica leggera la pioggia resta,
+diradata a una colonna ogni due, perché costa poche decine di glifi di testo.
+
 ## Il caricamento delle banche
 
 Le banche pesano 704 kilobyte per la sola matematica e cresceranno con le altre tre discipline, quindi la pagina non

@@ -11,8 +11,13 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 /** A new console, with the opening lines. */
 export function newTerminal() {
     const t = { lines: [], history: [], input: '', run: null, report: null, review: null, saved: null, avanzati: false };
+    // L'avvio si scrive riga per riga, come l'accensione di una macchina (2.2.0).
     say(t, 'GAIA · TERMINALE DELLE SIMULAZIONI', 'title');
-    say(t, 'Digita HELP per l’elenco dei comandi, SCOPES per gli ambiti disponibili.', 'note');
+    say(t, '[ok] registro dei modelli parametrici', 'good');
+    say(t, '[ok] generatore dei quesiti', 'good');
+    say(t, '[ok] cronometro e registro delle risposte', 'good');
+    say(t, '');
+    say(t, 'Digita AIUTO per l’elenco dei comandi, AMBITI per gli ambiti disponibili.', 'note');
     return t;
 }
 
@@ -60,11 +65,11 @@ function showReport(t) {
     const r = t.report;
     if (!r) return;
     say(t, '');
-    say(t, 'ESITO DELLA SIMULAZIONE', 'title');
-    say(t, `Ambito: ${r.scope} · ${r.total} quesiti · seme ${r.seed}`);
-    say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`);
-    say(t, `Punteggio grezzo ${num(r.raw)} su ${r.total} (${num(SCORING.corretta)} / ${num(SCORING.omessa)} / ${num(SCORING.errata)})`, r.centesimi >= 60 ? 'good' : 'bad');
-    say(t, `Valutazione ${num(r.centesimi)} su 100 · tempo impiegato ${clock(r.impiegato)}`, r.centesimi >= 60 ? 'good' : 'bad');
+    say(t, 'ESITO DELLA SIMULAZIONE', 'title', { esito: true });
+    say(t, `Ambito: ${r.scope} · ${r.total} quesiti · seme ${r.seed}`, 'out', { esito: true });
+    say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`, 'out', { esito: true });
+    say(t, `Punteggio grezzo ${num(r.raw)} su ${r.total} (${num(SCORING.corretta)} / ${num(SCORING.omessa)} / ${num(SCORING.errata)})`, r.centesimi >= 60 ? 'good' : 'bad', { esito: true });
+    say(t, `Valutazione ${num(r.centesimi)} su 100 · tempo impiegato ${clock(r.impiegato)}`, r.centesimi >= 60 ? 'good' : 'bad', { esito: true });
     if (r.difficolta.length) say(t, 'Per difficoltà: ' + r.difficolta.map(d => `${d.livello} ${d.correct}/${d.total}`).join(' · '));
     const deboli = r.concetti.filter(c => c.correct < c.total).slice(0, 6);
     if (deboli.length) {

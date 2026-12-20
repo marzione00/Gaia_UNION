@@ -1,6 +1,6 @@
 {
   "version": "2.1.0",
-  "passed": 360,
+  "passed": 361,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1649,7 +1649,7 @@
     {
       "path": "content/quiz-modelli/index.json",
       "status": 200,
-      "bytes": 7050,
+      "bytes": 8413,
       "type": "application/json; charset=utf-8"
     },
     {
@@ -1685,7 +1685,7 @@
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 14059,
+      "bytes": 14435,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1697,13 +1697,19 @@
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 9334,
+      "bytes": 12351,
       "type": "text/javascript; charset=utf-8"
     },
     {
       "path": "src/quiz/banche.js",
       "status": 200,
       "bytes": 3548,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/quiz/pioggia.js",
+      "status": 200,
+      "bytes": 2883,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1973,7 +1979,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 463970,
+      "bytes": 465636,
       "type": "text/javascript; charset=utf-8"
     },
     {

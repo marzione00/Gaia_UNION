@@ -18,7 +18,7 @@ async def main():
             await page.goto(URL, wait_until='domcontentloaded')
             await page.wait_for_function('Boolean(window.GAIA?.state.loaded)', timeout=60000)
 
-            async def calma(ms=700):
+            async def calma(ms=2200):
                 await page.evaluate('() => { GAIA.state.toastUntil = 0; GAIA.state.keyGuide = false; }')
                 await page.wait_for_timeout(ms)
 
@@ -32,7 +32,7 @@ async def main():
             async def riga(testo):
                 await page.evaluate('''(t) => { const e = document.querySelector('#editor'); e.focus(); e.value = t; e.dispatchEvent(new Event('input', { bubbles: true })); }''', testo)
                 await page.evaluate('''() => document.querySelector('#editor').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))''')
-                await page.wait_for_timeout(500)
+                await page.wait_for_timeout(900)
 
             # 1. Il catalogo, da cui si apre la console.
             await page.evaluate("GAIA.route('catalogue')")
