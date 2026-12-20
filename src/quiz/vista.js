@@ -147,7 +147,10 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     // Il prompt, in basso, con il cursore che lampeggia.
     const py = y0 + height * riga + riga * .35;
     R.text(PROMPT, rect.x + pad, py, style, C.lime);
-    const scritto = `${input}${caret ? '█' : ''}`;
-    R.text(scritto.slice(-(cols - PROMPT.length - 1)), rect.x + pad + (PROMPT.length + 1) * ch, py, style, C.pale);
+    const x1 = rect.x + pad + (PROMPT.length + 1) * ch;
+    const scritto = String(input).slice(-(cols - PROMPT.length - 2));
+    R.text(scritto, x1, py, style, C.pale);
+    // Il cursore è un rettangolo disegnato, così nessun carattere deve esistere nell'atlante per rappresentarlo.
+    if (caret) R.roundRect(x1 + scritto.length * ch + 1, py + 2, Math.max(2, ch * .62), riga * .76, 1, C.lime);
     return { cols, height, rows: rows.length, maxScroll: maxScroll(rows, height), scelte, style, riga, testa };
 }

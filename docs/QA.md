@@ -4,7 +4,7 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.1.0-quiz`, costruito sopra la 2.0.
 
 | Controllo | Comando | Risultato |
 |---|---|---:|
-| Test Node | `node --test tests/*.test.mjs` | 953 / 953 |
+| Test Node | `node --test tests/*.test.mjs` | 954 / 954 |
 | Modelli parametrici: segnaposti, estrazioni, riserva, numeri puliti, copertura dei concetti | `node --test tests/quiz-modelli.test.mjs` | 7 / 7 |
 | Simulazioni: composizione, giri, punteggio, ripasso | `node --test tests/simulazione.test.mjs` | 11 / 11 |
 | Console: comandi, cronometro, ripresa dal diario | `node --test tests/terminale.test.mjs` | 13 / 13 |
