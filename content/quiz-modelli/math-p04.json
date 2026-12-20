@@ -1,0 +1,992 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p04",
+ "planet": 17,
+ "discipline": "Matematica",
+ "livello": "avanzato",
+ "title": "Limiti, derivate e integrali · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp04-tolleranza",
+   "topic": "convergenza e tolleranza",
+   "concepts": [
+    "convergenza e tolleranza",
+    "limite di una funzione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "e",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(e)",
+    "abs(c)",
+    "max(0,1000000000-c*pow(10,e))",
+    "abs(c*pow(10,e)-pow(10,e))"
+   ],
+   "answer": "c*pow(10,e)",
+   "check": "risposta-c*pow(10,e)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Da quale indice in poi vale \\(\\dfrac{{{c}}}{n}<10^{-{{e}}}\\)?",
+   "explanation": "La disuguaglianza equivale a \\(n>{{c}}\\cdot10^{{{e}}}={{risposta}}\\), quindi da quell'indice in poi la successione resta entro la tolleranza.",
+   "distractors": [
+    {
+     "value": "pow(10,e)",
+     "why": "Il coefficiente al numeratore è stato trascurato."
+    },
+    {
+     "value": "c+pow(10,e)",
+     "why": "Il coefficiente è stato sommato invece che moltiplicato."
+    },
+    {
+     "value": "c*e",
+     "why": "L'esponente è stato moltiplicato al posto della potenza di dieci."
+    },
+    {
+     "value": "pow(10,e)/c",
+     "why": "Il coefficiente è stato diviso invece che moltiplicato."
+    }
+   ]
+  },
+  {
+   "id": "mp04-limite",
+   "topic": "limite di una funzione",
+   "concepts": [
+    "limite di una funzione",
+    "convergenza e tolleranza"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "c",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "d",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "1-ceil(abs(a/b-round(a/b))-0.000001)",
+    "abs(a/b-a)",
+    "abs(a/b-b)",
+    "abs(c-d)",
+    "abs(c*c-1)"
+   ],
+   "answer": "a/b",
+   "check": "risposta*b-a",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(\\lim_{x\\to+\\infty}\\dfrac{{{a}}x^2{{sign(c)}}x}{{{b}}x^2{{sign(d)}}}\\)?",
+   "explanation": "Lontano dall'origine dominano i termini di grado massimo, quindi il limite è il rapporto dei loro coefficienti: \\(\\dfrac{{{a}}}{{{b}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "I coefficienti sono stati sommati invece che divisi."
+    },
+    {
+     "value": "a*b",
+     "why": "I coefficienti sono stati moltiplicati invece che divisi."
+    },
+    {
+     "value": "a",
+     "why": "È il solo coefficiente del numeratore."
+    },
+    {
+     "value": "a-b",
+     "why": "I coefficienti sono stati sottratti invece che divisi."
+    }
+   ]
+  },
+  {
+   "id": "mp04-completezza",
+   "topic": "completezza dei reali",
+   "concepts": [
+    "completezza dei reali",
+    "limite di una funzione"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "L'insieme dei razionali con quadrato minore di \\({{k}}\\) è limitato superiormente. Che cosa distingue i reali dai razionali, riguardo al suo estremo superiore?",
+   "explanation": "Nei reali ogni insieme limitato superiormente ha un estremo superiore, qui \\(\\sqrt{{{k}}}\\); fra i razionali quell'estremo può mancare, ed è la completezza a segnare la differenza.",
+   "choices": [
+    {
+     "text": "nei reali l'estremo superiore esiste sempre",
+     "correct": true
+    },
+    {
+     "text": "nei razionali l'insieme è illimitato",
+     "why": "L'insieme resta limitato in entrambi i casi: cambia l'esistenza dell'estremo."
+    },
+    {
+     "text": "nei reali l'insieme ha un massimo",
+     "why": "L'estremo superiore qui non appartiene all'insieme, quindi un massimo manca anche fra i reali."
+    },
+    {
+     "text": "nei razionali l'estremo superiore è un numero intero",
+     "why": "L'estremo cercato è \\(\\sqrt{{{k}}}\\), che resta fuori dai razionali quando \\({{k}}\\) non è un quadrato."
+    },
+    {
+     "text": "la differenza riguarda soltanto gli insiemi infiniti",
+     "why": "La completezza riguarda ogni insieme limitato, e proprio su questi esempi si vede la differenza."
+    }
+   ]
+  },
+  {
+   "id": "mp04-valori-intermedi",
+   "topic": "continuità e teorema dei valori intermedi",
+   "concepts": [
+    "continuità e teorema dei valori intermedi",
+    "completezza dei reali"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "from": -20,
+     "to": 0
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "max(0,q-p-2)",
+    "abs(p)",
+    "abs(q)",
+    "abs(q-p-1)"
+   ],
+   "answer": "q-p+1",
+   "check": "risposta-(q-p+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una funzione continua su un intervallo assume i valori \\({{p}}\\) e \\({{q}}\\) agli estremi. Quanti valori interi assume con certezza?",
+   "explanation": "Il teorema dei valori intermedi garantisce ogni valore compreso fra \\({{p}}\\) e \\({{q}}\\), estremi inclusi: gli interi sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "q-p",
+     "why": "Gli estremi sono stati esclusi dal conteggio."
+    },
+    {
+     "value": "q-p-1",
+     "why": "Entrambi gli estremi sono stati esclusi."
+    },
+    {
+     "value": "q+p",
+     "why": "Gli estremi sono stati sommati invece di sottratti."
+    },
+    {
+     "value": "2*(q-p)",
+     "why": "L'intervallo è stato contato due volte."
+    }
+   ]
+  },
+  {
+   "id": "mp04-estremi",
+   "topic": "massimi e minimi su un intervallo chiuso",
+   "concepts": [
+    "massimi e minimi su un intervallo chiuso",
+    "derivata seconda e convessità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "p",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(p)",
+    "abs(d)",
+    "abs(a*d*d)",
+    "abs(a*d*d-a)",
+    "abs(a*d*d-d)"
+   ],
+   "answer": "a*d*d",
+   "check": "risposta-a*d*d",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il massimo di \\(f(x)={{a}}(x-({{p}}))^2\\) sull'intervallo \\([{{p-d}};{{p+d}}]\\)?",
+   "explanation": "La parabola ha vertice in \\({{p}}\\), dove vale zero, e cresce verso gli estremi: il massimo cade sui bordi, a distanza \\({{d}}\\), e vale \\({{a}}\\cdot{{d*d}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "0",
+     "why": "È il minimo, raggiunto nel vertice invece che agli estremi."
+    },
+    {
+     "value": "a*d",
+     "why": "Il quadrato della distanza è stato sostituito dalla distanza."
+    },
+    {
+     "value": "a*d*d*2",
+     "why": "Il valore è stato raddoppiato, come se i due estremi si sommassero."
+    },
+    {
+     "value": "d*d",
+     "why": "Il coefficiente della parabola è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mp04-derivata-lineare",
+   "topic": "derivata come approssimazione lineare",
+   "concepts": [
+    "derivata come approssimazione lineare",
+    "regole di derivazione e regola della catena"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "x0",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "h",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(x0)",
+    "abs(h)",
+    "abs(2*a*x0*h)",
+    "abs(a*x0*x0+2*a*x0*h-a*x0*x0)"
+   ],
+   "answer": "a*x0*x0+2*a*x0*h",
+   "check": "risposta-(a*x0*x0+2*a*x0*h)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Con \\(f(x)={{a}}x^2\\), quale valore dà l'approssimazione lineare di \\(f({{x0}}+{{h}})\\) a partire da \\({{x0}}\\)?",
+   "explanation": "L'approssimazione usa \\(f({{x0}})+f'({{x0}})\\cdot{{h}}={{a*x0*x0}}+{{2*a*x0}}\\cdot{{h}}={{risposta}}\\), mentre il valore esatto è \\({{a*(x0+h)*(x0+h)}}\\): la differenza è il termine quadratico.",
+   "distractors": [
+    {
+     "value": "a*(x0+h)*(x0+h)",
+     "why": "È il valore esatto invece della sua approssimazione lineare."
+    },
+    {
+     "value": "a*x0*x0",
+     "why": "L'incremento è stato trascurato."
+    },
+    {
+     "value": "a*x0*x0+a*h",
+     "why": "La derivata è stata presa uguale al coefficiente invece che a \\({{2*a*x0}}\\)."
+    },
+    {
+     "value": "2*a*x0*h",
+     "why": "Il valore di partenza è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mp04-catena",
+   "topic": "regola della catena",
+   "concepts": [
+    "regole di derivazione e regola della catena",
+    "derivata come approssimazione lineare"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 5
+    },
+    {
+     "name": "x0",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(n)",
+    "abs(x0)",
+    "max(0,1000000-n*a*pow(a*x0,n-1))",
+    "abs(n*a*pow(a*x0,n-1)-pow(a*x0,n))"
+   ],
+   "answer": "n*a*pow(a*x0,n-1)",
+   "check": "risposta-n*a*pow(a*x0,n-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale la derivata di \\(({{a}}x)^{{{n}}}\\) in \\(x={{x0}}\\)?",
+   "explanation": "La regola della catena dà \\({{n}}({{a}}x)^{{{n-1}}}\\cdot{{a}}\\), che in \\({{x0}}\\) vale \\({{n}}\\cdot{{pow(a*x0,n-1)}}\\cdot{{a}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(a*x0,n)",
+     "why": "È il valore della funzione invece della sua derivata."
+    },
+    {
+     "value": "n*pow(a*x0,n-1)",
+     "why": "Il fattore interno della catena è stato trascurato."
+    },
+    {
+     "value": "a*pow(a*x0,n-1)",
+     "why": "L'esponente non è stato portato davanti."
+    },
+    {
+     "value": "n*a*pow(a*x0,n)",
+     "why": "L'esponente non è stato abbassato di un'unità."
+    }
+   ]
+  },
+  {
+   "id": "mp04-valor-medio",
+   "topic": "teorema del valor medio e stime",
+   "concepts": [
+    "teorema del valor medio e stime",
+    "derivata come approssimazione lineare"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "m",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(d)",
+    "abs(m)",
+    "abs(m*d-m)",
+    "abs(m-d)"
+   ],
+   "answer": "m",
+   "check": "risposta-m",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una funzione passa da \\({{a}}\\) a \\({{a+m*d}}\\) mentre la variabile passa da \\(0\\) a \\({{d}}\\). Quale valore assume con certezza la derivata in qualche punto?",
+   "explanation": "Il teorema del valor medio garantisce un punto in cui la derivata eguaglia la pendenza media: \\(\\dfrac{{{m*d}}}{{{d}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m*d",
+     "why": "È la variazione della funzione invece della pendenza media."
+    },
+    {
+     "value": "d",
+     "why": "È la variazione della variabile invece della pendenza media."
+    },
+    {
+     "value": "a",
+     "why": "È il valore iniziale invece della pendenza."
+    },
+    {
+     "value": "m+d",
+     "why": "Variazione e intervallo sono stati sommati invece di divisi."
+    }
+   ]
+  },
+  {
+   "id": "mp04-convessita",
+   "topic": "derivata seconda e convessità",
+   "concepts": [
+    "derivata seconda e convessità",
+    "massimi e minimi su un intervallo chiuso"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(b*b-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "La funzione \\(f(x)=-{{a}}x^2{{sign(b)}}x\\) ha derivata seconda costante uguale a \\(-{{2*a}}\\). Che cosa se ne deduce?",
+   "explanation": "La derivata seconda negativa rende il grafico concavo verso il basso su tutto il dominio, quindi un eventuale punto a derivata nulla è un massimo.",
+   "choices": [
+    {
+     "text": "il grafico è concavo verso il basso ovunque",
+     "correct": true
+    },
+    {
+     "text": "il grafico è convesso ovunque",
+     "why": "La convessità chiede derivata seconda positiva, mentre qui vale \\(-{{2*a}}\\)."
+    },
+    {
+     "text": "la funzione è crescente ovunque",
+     "why": "La monotonia dipende dalla derivata prima, che qui cambia segno."
+    },
+    {
+     "text": "la funzione ha un flesso",
+     "why": "Il flesso chiede un cambio di segno della derivata seconda, che qui resta costante."
+    },
+    {
+     "text": "la funzione è lineare",
+     "why": "Una funzione lineare avrebbe derivata seconda nulla."
+    }
+   ]
+  },
+  {
+   "id": "mp04-taylor",
+   "topic": "formula di Taylor e ordine dell'errore",
+   "concepts": [
+    "formula di Taylor e ordine dell'errore",
+    "derivata come approssimazione lineare"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "k",
+     "from": 1,
+     "to": 28
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "max(0,1000000000000-pow(2,k+1))",
+    "abs(pow(2,k+1)-2*k)",
+    "abs(pow(2,k+1)-k)"
+   ],
+   "answer": "pow(2,k+1)",
+   "check": "risposta-pow(2,k+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un polinomio di Taylor di grado \\({{k}}\\) ha errore dell'ordine di \\(h^{{{k+1}}}\\). Dimezzando il passo \\(h\\), di quale fattore cala l'errore?",
+   "explanation": "L'errore si comporta come \\(h^{{{k+1}}}\\), quindi dimezzando il passo si divide per \\(2^{{{k+1}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2*k",
+     "why": "Il fattore è stato preso proporzionale al grado invece che esponenziale."
+    },
+    {
+     "value": "pow(2,k)",
+     "why": "Un ordine è stato escluso, perché l'errore segue \\(h^{{{k+1}}}\\) invece di \\(h^{{{k}}}\\)."
+    },
+    {
+     "value": "2",
+     "why": "Il fattore è stato preso uguale al rapporto fra i passi."
+    },
+    {
+     "value": "k+1",
+     "why": "È l'esponente dell'errore invece del fattore di riduzione."
+    }
+   ]
+  },
+  {
+   "id": "mp04-esponenziale",
+   "topic": "esponenziale e legge di composizione",
+   "concepts": [
+    "esponenziale e legge di composizione",
+    "regole di derivazione e regola della catena"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a+b-a*b)",
+    "abs(a+b-a)"
+   ],
+   "answer": "a+b",
+   "check": "risposta-(a+b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è l'esponente di \\(e\\) nel prodotto \\(e^{{{a}}}\\cdot e^{{{b}}}\\)?",
+   "explanation": "La legge di composizione dell'esponenziale somma gli esponenti: \\({{a}}+{{b}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*b",
+     "why": "Gli esponenti sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "Gli esponenti sono stati sottratti, come per un quoziente."
+    },
+    {
+     "value": "a",
+     "why": "Il secondo fattore è stato trascurato."
+    },
+    {
+     "value": "a*b+a+b",
+     "why": "Somma e prodotto sono stati sommati fra loro."
+    }
+   ]
+  },
+  {
+   "id": "mp04-riemann",
+   "topic": "somme di Riemann e integrale",
+   "concepts": [
+    "somme di Riemann e integrale",
+    "teorema fondamentale del calcolo"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(b)",
+    "1-ceil(abs(m*b*b/2-round(m*b*b/2))-0.000001)",
+    "abs(m*b*b/2-m*b)"
+   ],
+   "answer": "m*b*b/2",
+   "check": "2*risposta-m*b*b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(\\displaystyle\\int_0^{{{b}}}{{m}}x\\,dx\\), cioè il limite delle somme di Riemann?",
+   "explanation": "La regione è un triangolo di base \\({{b}}\\) e altezza \\({{m*b}}\\), quindi l'integrale vale \\(\\dfrac{{{b}}\\cdot{{m*b}}}{2}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m*b*b",
+     "why": "Il fattore un mezzo del triangolo è stato trascurato."
+    },
+    {
+     "value": "m*b",
+     "why": "È l'altezza della regione invece della sua area."
+    },
+    {
+     "value": "b*b/2",
+     "why": "Il coefficiente della retta è stato trascurato."
+    },
+    {
+     "value": "m*b/2",
+     "why": "La base è stata contata una sola volta."
+    }
+   ]
+  },
+  {
+   "id": "mp04-fondamentale",
+   "topic": "teorema fondamentale del calcolo",
+   "concepts": [
+    "teorema fondamentale del calcolo",
+    "somme di Riemann e integrale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(b)",
+    "1-ceil(abs(pow(b,n+1)/(n+1)-round(pow(b,n+1)/(n+1)))-0.000001)",
+    "abs(pow(b,n+1)/(n+1)-pow(b,n))"
+   ],
+   "answer": "pow(b,n+1)/(n+1)",
+   "check": "risposta*(n+1)-pow(b,n+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\(\\displaystyle\\int_0^{{{b}}}x^{{{n}}}\\,dx\\)?",
+   "explanation": "Una primitiva è \\(\\dfrac{x^{{{n+1}}}}{{{n+1}}}\\), quindi l'integrale vale \\(\\dfrac{{{pow(b,n+1)}}}{{{n+1}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(b,n)",
+     "why": "È il valore della funzione nell'estremo invece dell'integrale."
+    },
+    {
+     "value": "pow(b,n+1)",
+     "why": "La divisione per il nuovo esponente è stata omessa."
+    },
+    {
+     "value": "pow(b,n)*(n+1)",
+     "why": "Il nuovo esponente è stato moltiplicato invece che diviso."
+    },
+    {
+     "value": "pow(b,n+1)-pow(b,n)",
+     "why": "È stata presa una differenza invece del quoziente."
+    }
+   ]
+  },
+  {
+   "id": "mp04-parti",
+   "topic": "sostituzione e integrazione per parti",
+   "concepts": [
+    "sostituzione e integrazione per parti",
+    "teorema fondamentale del calcolo"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "values": [
+      3,
+      6,
+      9,
+      12,
+      15,
+      18,
+      21,
+      24,
+      27,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "1-ceil(abs((a*b*b*b)/3-round((a*b*b*b)/3))-0.000001)",
+    "abs(a*b*b*b/3-a*b*b)"
+   ],
+   "answer": "a*b*b*b/3",
+   "check": "3*risposta-a*b*b*b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Con la sostituzione \\(t={{a}}x^2\\), quanto vale \\(\\displaystyle\\int_0^{{{b}}}{{a}}x^2\\,dx\\)?",
+   "explanation": "Una primitiva di \\({{a}}x^2\\) è \\(\\dfrac{{{a}}x^3}{3}\\), quindi l'integrale vale \\(\\dfrac{{{a}}\\cdot{{b*b*b}}}{3}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*b*b*b",
+     "why": "La divisione per tre è stata omessa."
+    },
+    {
+     "value": "a*b*b",
+     "why": "L'esponente non è stato aumentato nell'integrazione."
+    },
+    {
+     "value": "a*b*b*b/2",
+     "why": "Il denominatore è stato preso uguale a due invece che a tre."
+    },
+    {
+     "value": "b*b*b/3",
+     "why": "Il coefficiente è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mp04-primo-ordine",
+   "topic": "equazioni differenziali del primo ordine",
+   "concepts": [
+    "equazioni differenziali del primo ordine",
+    "esponenziale e legge di composizione"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "t",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "y0",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(t)",
+    "abs(y0)",
+    "abs(k*t-k)",
+    "abs(k*t-t)"
+   ],
+   "answer": "k*t",
+   "check": "risposta-k*t",
+   "format": "\\({{valore}}\\)",
+   "prompt": "La soluzione di \\(y'={{k}}y\\) con \\(y(0)={{y0}}\\) vale \\({{y0}}e^{\\lambda}\\) al tempo \\({{t}}\\). Quanto vale \\(\\lambda\\)?",
+   "explanation": "La soluzione è \\(y(t)={{y0}}e^{{{k}}t}\\), quindi al tempo \\({{t}}\\) l'esponente vale \\({{k}}\\cdot{{t}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "k+t",
+     "why": "Il coefficiente è stato sommato al tempo invece che moltiplicato."
+    },
+    {
+     "value": "k",
+     "why": "Il tempo è stato trascurato nell'esponente."
+    },
+    {
+     "value": "t",
+     "why": "Il coefficiente è stato trascurato nell'esponente."
+    },
+    {
+     "value": "y0*k*t",
+     "why": "Il valore iniziale è entrato nell'esponente invece di restare come fattore."
+    }
+   ]
+  },
+  {
+   "id": "mp04-separabili",
+   "topic": "equazioni separabili, esistenza e unicità",
+   "concepts": [
+    "equazioni separabili, esistenza e unicità",
+    "equazioni differenziali del primo ordine"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "y0",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(y0)",
+    "abs(y0-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Per \\(y'=y^2\\) con \\(y(0)={{y0}}\\) la soluzione esiste e resta unica. Che cosa accade al crescere del tempo?",
+   "explanation": "Separando le variabili si ottiene \\(y=\\dfrac{1}{\\frac{1}{{{y0}}}-t}\\), che cresce senza limite avvicinandosi a \\(t=\\dfrac{1}{{{y0}}}\\): la soluzione esiste solo su un intervallo limitato, benché l'equazione sia regolare ovunque.",
+   "choices": [
+    {
+     "text": "la soluzione esplode in tempo finito",
+     "correct": true
+    },
+    {
+     "text": "la soluzione tende a un valore costante",
+     "why": "La derivata resta positiva e cresce con \\(y\\), quindi la crescita accelera invece di fermarsi."
+    },
+    {
+     "text": "la soluzione resta definita per ogni tempo",
+     "why": "Il denominatore si annulla in \\(t=\\dfrac{1}{{{y0}}}\\), oltre il quale la soluzione cessa di esistere."
+    },
+    {
+     "text": "la soluzione perde l'unicità dopo un certo tempo",
+     "why": "L'unicità vale finché la soluzione esiste, quindi a cedere per prima è l'esistenza."
+    },
+    {
+     "text": "la soluzione oscilla attorno a \\({{y0}}\\)",
+     "why": "L'equazione ha derivata sempre positiva, quindi la soluzione cresce in modo monotòno."
+    }
+   ]
+  },
+  {
+   "id": "mp04-oscillazioni",
+   "topic": "oscillazioni ed equazioni del secondo ordine",
+   "concepts": [
+    "oscillazioni ed equazioni del secondo ordine",
+    "equazioni differenziali del primo ordine"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "w",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(a)",
+    "abs(w*w-w)",
+    "abs(w-a)"
+   ],
+   "answer": "w",
+   "check": "risposta-w",
+   "format": "\\({{valore}}\\)",
+   "prompt": "L'equazione \\(y''=-{{w*w}}y\\) descrive un'oscillazione. Qual è la sua pulsazione?",
+   "explanation": "Il coefficiente vale \\(\\omega^2={{w*w}}\\), quindi la pulsazione è \\({{risposta}}\\) e il periodo \\(\\dfrac{2\\pi}{{{w}}}\\).",
+   "distractors": [
+    {
+     "value": "w*w",
+     "why": "È il quadrato della pulsazione, cioè il coefficiente dell'equazione."
+    },
+    {
+     "value": "2*w",
+     "why": "La pulsazione è stata raddoppiata."
+    },
+    {
+     "value": "w*w/2",
+     "why": "Il coefficiente è stato dimezzato invece di estrarne la radice."
+    },
+    {
+     "value": "a",
+     "why": "È un valore estraneo all'equazione."
+    }
+   ]
+  },
+  {
+   "id": "mp04-gradiente",
+   "topic": "derivate parziali e gradiente",
+   "concepts": [
+    "derivate parziali e gradiente",
+    "regole di derivazione e regola della catena"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "x0",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "y0",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(x0)",
+    "abs(y0)",
+    "abs(2*a*x0+b*y0)",
+    "abs(2*a*x0+b*y0-b*x0)"
+   ],
+   "answer": "2*a*x0+b*y0",
+   "check": "risposta-(2*a*x0+b*y0)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per \\(f(x;y)={{a}}x^2+{{b}}xy\\), quanto vale la derivata parziale rispetto a \\(x\\) nel punto \\(({{x0}};{{y0}})\\)?",
+   "explanation": "Trattando \\(y\\) come costante si ottiene \\(2\\cdot{{a}}x+{{b}}y\\), che nel punto vale \\({{2*a*x0}}+{{b*y0}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "b*x0",
+     "why": "È la derivata parziale rispetto a \\(y\\) invece che rispetto a \\(x\\)."
+    },
+    {
+     "value": "2*a*x0",
+     "why": "Il termine misto è stato trascurato."
+    },
+    {
+     "value": "a*x0*x0+b*x0*y0",
+     "why": "È il valore della funzione invece della sua derivata parziale."
+    },
+    {
+     "value": "2*a*x0+b*x0",
+     "why": "Nel termine misto è rimasta la variabile sbagliata."
+    }
+   ]
+  }
+ ]
+}

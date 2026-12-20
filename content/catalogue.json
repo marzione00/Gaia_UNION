@@ -10,11 +10,11 @@
         "Marzio De Corato",
         "Danilo Liuzzi"
       ],
-      "status": "Bozza in lavorazione",
+      "status": "Versione 1.0 del 17 dicembre 2026, revisione r2",
       "file": "materials/matematica-di-base.pdf",
-      "pages": 769,
+      "pages": 793,
       "numberedPageOffset": 12,
-      "sha256": "87bc44fb535b186e95032896963e423442b21b77f18158335bf794289ed48db5",
+      "sha256": "a42d3a3efc3715457f0b1027f394987af83958193ba73dffe4bef9708ed334f4",
       "editorialNote": "La narrazione è un adattamento originale. Le lezioni web hanno copertura dichiarata; la dispensa integrale resta disponibile per ogni unità. I prerequisiti nel catalogo sono collegamenti didattici consigliati."
     }
   ],
@@ -104,11 +104,11 @@
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
           33,
-          64
+          70
         ],
         "pdfPages": [
           45,
-          76
+          82
         ]
       },
       "tags": [
@@ -162,12 +162,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          65,
-          94
+          71,
+          104
         ],
         "pdfPages": [
-          77,
-          106
+          83,
+          116
         ]
       },
       "tags": [
@@ -222,12 +222,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          95,
-          128
+          105,
+          138
         ],
         "pdfPages": [
-          107,
-          140
+          117,
+          150
         ]
       },
       "tags": [
@@ -281,12 +281,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          129,
-          162
+          139,
+          172
         ],
         "pdfPages": [
-          141,
-          174
+          151,
+          184
         ]
       },
       "tags": [
@@ -342,12 +342,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          163,
-          194
+          173,
+          204
         ],
         "pdfPages": [
-          175,
-          206
+          185,
+          216
         ]
       },
       "tags": [
@@ -400,12 +400,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          195,
-          232
+          205,
+          244
         ],
         "pdfPages": [
-          207,
-          244
+          217,
+          256
         ]
       },
       "tags": [
@@ -466,12 +466,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          233,
-          268
-        ],
-        "pdfPages": [
           245,
           280
+        ],
+        "pdfPages": [
+          257,
+          292
         ]
       },
       "tags": [
@@ -530,12 +530,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          269,
-          306
-        ],
-        "pdfPages": [
           281,
           318
+        ],
+        "pdfPages": [
+          293,
+          330
         ]
       },
       "tags": [
@@ -591,12 +591,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          307,
-          344
+          319,
+          358
         ],
         "pdfPages": [
-          319,
-          356
+          331,
+          370
         ]
       },
       "tags": [
@@ -651,12 +651,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          345,
-          386
+          359,
+          402
         ],
         "pdfPages": [
-          357,
-          398
+          371,
+          414
         ]
       },
       "tags": [
@@ -710,12 +710,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          387,
-          394
+          403,
+          410
         ],
         "pdfPages": [
-          399,
-          406
+          415,
+          422
         ]
       },
       "tags": [
@@ -762,12 +762,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          395,
-          398
+          411,
+          416
         ],
         "pdfPages": [
-          407,
-          410
+          423,
+          428
         ]
       },
       "tags": [
@@ -816,12 +816,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          403,
-          420
+          421,
+          440
         ],
         "pdfPages": [
-          415,
-          432
+          433,
+          452
         ]
       },
       "tags": [
@@ -873,12 +873,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          421,
-          454
+          441,
+          474
         ],
         "pdfPages": [
-          433,
-          466
+          453,
+          486
         ]
       },
       "tags": [
@@ -928,12 +928,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          455,
-          494
+          475,
+          514
         ],
         "pdfPages": [
-          467,
-          506
+          487,
+          526
         ]
       },
       "tags": [
@@ -985,12 +985,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          495,
-          516
+          515,
+          536
         ],
         "pdfPages": [
-          507,
-          528
+          527,
+          548
         ]
       },
       "tags": [
@@ -1041,12 +1041,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          517,
-          548
+          537,
+          568
         ],
         "pdfPages": [
-          529,
-          560
+          549,
+          580
         ]
       },
       "tags": [
@@ -1099,12 +1099,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          549,
-          598
+          569,
+          618
         ],
         "pdfPages": [
-          561,
-          610
+          581,
+          630
         ]
       },
       "tags": [
@@ -1159,12 +1159,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          599,
-          622
+          619,
+          644
         ],
         "pdfPages": [
-          611,
-          634
+          631,
+          656
         ]
       },
       "tags": [
@@ -1221,12 +1221,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          623,
-          650
+          645,
+          672
         ],
         "pdfPages": [
-          635,
-          662
+          657,
+          684
         ]
       },
       "tags": [
@@ -1280,12 +1280,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          651,
-          678
+          673,
+          700
         ],
         "pdfPages": [
-          663,
-          690
+          685,
+          712
         ]
       },
       "tags": [
@@ -1334,12 +1334,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          679,
-          696
+          701,
+          718
         ],
         "pdfPages": [
-          691,
-          708
+          713,
+          730
         ]
       },
       "tags": [
@@ -1390,12 +1390,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          697,
-          722
+          719,
+          746
         ],
         "pdfPages": [
-          709,
-          734
+          731,
+          758
         ]
       },
       "tags": [
@@ -1446,12 +1446,12 @@
         "id": "math-2026",
         "file": "materials/matematica-di-base.pdf",
         "printedPages": [
-          723,
-          746
+          747,
+          770
         ],
         "pdfPages": [
-          735,
-          758
+          759,
+          782
         ]
       },
       "tags": [

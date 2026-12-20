@@ -6,7 +6,7 @@ export function resolveRoute(hash, modules, lessonIds) {
     const parts = path.split('/');
     const q = new URLSearchParams(query);
     const aliases = { study: 'theory', planet: 'orbit', archive: 'catalogue', notebook: 'journal', nave: 'ship', nucleo: 'gaia', avamposto: 'outpost', regione: 'region', modelli: 'craft' };
-    const allowed = ['galaxy', 'system', 'orbit', 'surface', 'research', 'catalogue', 'briefing', 'theory', 'pdf', 'lab', 'quiz', 'journal', 'sources', 'mission', 'pilot', 'paths', 'libro', 'moduli', 'ship', 'gaia', 'outpost', 'region', 'craft'];
+    const allowed = ['galaxy', 'system', 'orbit', 'surface', 'research', 'catalogue', 'briefing', 'theory', 'pdf', 'lab', 'quiz', 'journal', 'sources', 'terminale', 'mission', 'pilot', 'paths', 'libro', 'moduli', 'ship', 'gaia', 'outpost', 'region', 'craft'];
     const name = aliases[parts[0]] || parts[0];
     let scene = allowed.includes(name) ? name : 'galaxy';
     const moduleId = q.get('unit') || (['study', 'planet', 'briefing'].includes(parts[0]) ? parts[1] : null);
@@ -42,7 +42,12 @@ export function resolveRoute(hash, modules, lessonIds) {
     // also the models of the living worlds: species, buildings and natives of a planet, colonists and rovers.
     const craftModel = scene === 'craft' && (/^s\d{2}-\d{1,3}$/.test(q.get('model') || '') || /^(m\d{1,3}-(s\d{1,2}|[cv]-[a-z]{2,12}|n)|colono-(tuta|maschera|leggero)-(adulto|zaino|bambino)-[0-3]|rover-(sigillato|simbiotico|adattato))$/.test(q.get('model') || '')) ? q.get('model') : null;
     if(scene==='system' && q.has('system')){system=integer('system',system,0,SYSTEM_COUNT-1);if(systemForPlanet(selected)!==system)selected=indicesForSystem(system)[0];}
+    // A shared simulation (2.1.0): scope, seed and number of questions, so the same prova can be opened by anybody.
+    const ambito = scene === 'terminale' && /^[A-Za-z][A-Za-z0-9-]{1,30}$/.test(q.get('ambito') || '') ? q.get('ambito') : null;
+    const seme = ambito ? integer('seme', null, 0, 999999) : null;
+    const quesiti = ambito ? integer('quesiti', null, 1, 200) : null;
+    const avanzati = ambito ? q.get('avanzati') === '1' : false;
     // An open teaching module (1.106.0): its key in the address, so that it can be saved, shared and reloaded.
     const modulo = /^[a-z]+-[a-z0-9]{1,4}\/m\d{2}$/.test(q.get('modulo') || '') ? q.get('modulo') : null;
-    return { modulo, scene, selected, system, reader, section: integer('section', 0, 0, 100), pdfDoc, pdfPage, lab, courseStage, explore: scene === 'surface' && q.get('mode') === 'esplora', bookSection: scene === 'libro' && /^[\w-]{1,80}$/.test(q.get('sezione') || '') ? q.get('sezione') : null, craftModel };
+    return { modulo, ambito, seme, quesiti, avanzati, scene, selected, system, reader, section: integer('section', 0, 0, 100), pdfDoc, pdfPage, lab, courseStage, explore: scene === 'surface' && q.get('mode') === 'esplora', bookSection: scene === 'libro' && /^[\w-]{1,80}$/.test(q.get('sezione') || '') ? q.get('sezione') : null, craftModel };
 }

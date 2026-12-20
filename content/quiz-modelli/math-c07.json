@@ -1,0 +1,1001 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c07",
+ "planet": 7,
+ "discipline": "Matematica",
+ "livello": "base",
+ "title": "Geometria analitica e coniche · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc07-distanza",
+   "topic": "distanza fra due punti",
+   "concepts": [
+    "distanza fra due punti",
+    "coordinate cartesiane"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "x1",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "y1",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      12
+     ]
+    },
+    {
+     "name": "e",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d-e)",
+    "1-ceil(abs(sqrt(d*d+e*e)-round(sqrt(d*d+e*e)))-0.000001)",
+    "abs(x1)",
+    "abs(y1)"
+   ],
+   "answer": "sqrt(d*d+e*e)",
+   "check": "risposta*risposta-d*d-e*e",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto dista \\(A({{x1}};{{y1}})\\) da \\(B({{x1+d}};{{y1+e}})\\)?",
+   "explanation": "Le differenze valgono \\({{d}}\\) e \\({{e}}\\), quindi la distanza è \\(\\sqrt{{{d*d}}+{{e*e}}}=\\sqrt{{{d*d+e*e}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "d+e",
+     "why": "Le differenze sono state sommate invece di passare dai loro quadrati."
+    },
+    {
+     "value": "d*d+e*e",
+     "why": "È il quadrato della distanza invece della distanza."
+    },
+    {
+     "value": "abs(d-e)",
+     "why": "Le differenze sono state sottratte invece di comporsi con il teorema di Pitagora."
+    },
+    {
+     "value": "d*e",
+     "why": "Le differenze sono state moltiplicate fra loro."
+    }
+   ]
+  },
+  {
+   "id": "mc07-punto-medio",
+   "topic": "punto medio",
+   "concepts": [
+    "punto medio",
+    "coordinate cartesiane"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x1",
+     "from": -14,
+     "to": 14
+    },
+    {
+     "name": "x2",
+     "from": -14,
+     "to": 14
+    },
+    {
+     "name": "y1",
+     "from": -14,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "abs(x1-x2)",
+    "1-ceil(abs((x1+x2)/2-round((x1+x2)/2))-0.000001)",
+    "abs((x1+x2)/2)",
+    "abs(x1+x2-x1*x2)",
+    "abs(y1)"
+   ],
+   "answer": "(x1+x2)/2",
+   "check": "2*risposta-x1-x2",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è l'ascissa del punto medio fra \\(A({{x1}};{{y1}})\\) e \\(B({{x2}};{{y1+6}})\\)?",
+   "explanation": "L'ascissa del punto medio è la media delle ascisse: \\(\\dfrac{{{x1}}+({{x2}})}{2}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "x1+x2",
+     "why": "La somma delle ascisse è rimasta senza divisione per due."
+    },
+    {
+     "value": "abs(x1-x2)",
+     "why": "Le ascisse sono state sottratte invece che mediate."
+    },
+    {
+     "value": "x1*x2",
+     "why": "Le ascisse sono state moltiplicate invece che mediate."
+    },
+    {
+     "value": "x2-x1",
+     "why": "La differenza è stata presa al posto della media."
+    }
+   ]
+  },
+  {
+   "id": "mc07-coefficiente-angolare",
+   "topic": "coefficiente angolare",
+   "concepts": [
+    "coefficiente angolare e intercetta",
+    "retta per due punti"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "x1",
+     "from": -10,
+     "to": 10
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "y1",
+     "from": -14,
+     "to": 14
+    },
+    {
+     "name": "m",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(m)",
+    "abs(m-d)",
+    "abs(m*d-m)",
+    "abs(y1)"
+   ],
+   "answer": "m",
+   "check": "risposta-m",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il coefficiente angolare della retta per \\(A({{x1}};{{y1}})\\) e \\(B({{x1+d}};{{y1+m*d}})\\)?",
+   "explanation": "Il coefficiente angolare è il rapporto fra le variazioni: \\(\\dfrac{{{m*d}}}{{{d}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m*d",
+     "why": "È la variazione dell'ordinata, da dividere per quella dell'ascissa."
+    },
+    {
+     "value": "d/m",
+     "why": "Il rapporto è stato rovesciato, con l'ascissa al numeratore."
+    },
+    {
+     "value": "0-m",
+     "why": "Il segno del rapporto risulta invertito."
+    },
+    {
+     "value": "m+d",
+     "why": "Le due variazioni sono state sommate invece di dividerle."
+    }
+   ]
+  },
+  {
+   "id": "mc07-parallele-perpendicolari",
+   "topic": "rette parallele e perpendicolari",
+   "concepts": [
+    "rette parallele e perpendicolari",
+    "coefficiente angolare e intercetta"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(c)",
+    "abs(p-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quale coefficiente angolare ha una retta perpendicolare a \\(y=\\dfrac{{{p}}}{{{q}}}x{{sign(c)}}\\)?",
+   "explanation": "Due rette sono perpendicolari quando il prodotto dei coefficienti angolari vale \\(-1\\), quindi il coefficiente cercato è l'antireciproco: \\(-\\dfrac{{{q}}}{{{p}}}\\).",
+   "choices": [
+    {
+     "text": "\\(-\\dfrac{{{q}}}{{{p}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\dfrac{{{q}}}{{{p}}}\\)",
+     "why": "Il reciproco senza cambio di segno dà un prodotto uguale a uno invece che a \\(-1\\)."
+    },
+    {
+     "text": "\\(-\\dfrac{{{p}}}{{{q}}}\\)",
+     "why": "Il solo cambio di segno lascia il prodotto uguale a \\(-\\dfrac{{{p*p}}}{{{q*q}}}\\)."
+    },
+    {
+     "text": "\\(\\dfrac{{{p}}}{{{q}}}\\)",
+     "why": "Quello è il coefficiente di una retta parallela, mentre la richiesta riguarda la perpendicolare."
+    },
+    {
+     "text": "\\({{c}}\\)",
+     "why": "Quello è il termine noto, che sposta la retta senza inclinarla."
+    }
+   ]
+  },
+  {
+   "id": "mc07-distanza-retta",
+   "topic": "distanza di un punto da una retta",
+   "concepts": [
+    "distanza di un punto da una retta",
+    "equazione della retta"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20
+     ]
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "1-ceil(abs(sqrt(a*a+b*b)-round(sqrt(a*a+b*b)))-0.000001)",
+    "abs(k)"
+   ],
+   "answer": "k*sqrt(a*a+b*b)",
+   "check": "risposta*risposta-k*k*(a*a+b*b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto dista l'origine dalla retta \\({{a}}x+{{b}}y={{k*(a*a+b*b)}}\\)?",
+   "explanation": "La formula dà \\(\\dfrac{|{{k*(a*a+b*b)}}|}{\\sqrt{{{a*a}}+{{b*b}}}}=\\dfrac{{{k*(a*a+b*b)}}}{{{sqrt(a*a+b*b)}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "k*(a*a+b*b)",
+     "why": "Il termine noto è rimasto senza divisione per la norma dei coefficienti."
+    },
+    {
+     "value": "k*(a+b)",
+     "why": "I coefficienti sono stati sommati invece di passare dai loro quadrati."
+    },
+    {
+     "value": "a*a+b*b",
+     "why": "Il numeratore è stato preso senza il fattore \\({{k}}\\) e senza dividere per la norma."
+    },
+    {
+     "value": "k",
+     "why": "Il termine noto è stato diviso per se stesso invece che per la norma."
+    }
+   ]
+  },
+  {
+   "id": "mc07-circonferenza",
+   "topic": "circonferenza, centro e raggio",
+   "concepts": [
+    "circonferenza, centro e raggio",
+    "riduzione a forma canonica"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "r",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(q)",
+    "abs(r)",
+    "abs(r*r-p*p-q*q)",
+    "abs(p-q)"
+   ],
+   "answer": "r",
+   "check": "risposta-r",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il raggio della circonferenza \\(x^2+y^2{{sign(0-2*p)}}x{{sign(0-2*q)}}y{{sign(p*p+q*q-r*r)}}=0\\)?",
+   "explanation": "Il centro è \\(({{p}};{{q}})\\) e il raggio si ricava da \\(\\sqrt{({{p}})^2+({{q}})^2-({{p*p+q*q-r*r}})}=\\sqrt{{{r*r}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "r*r",
+     "why": "È il quadrato del raggio invece del raggio."
+    },
+    {
+     "value": "abs(p)+abs(q)",
+     "why": "Le coordinate del centro sono state sommate invece di entrare nella formula del raggio."
+    },
+    {
+     "value": "abs(p*p+q*q-r*r)",
+     "why": "È il termine noto in valore assoluto invece del raggio."
+    },
+    {
+     "value": "2*r",
+     "why": "Il raggio è stato raddoppiato, confondendolo con il diametro."
+    }
+   ]
+  },
+  {
+   "id": "mc07-retta-circonferenza",
+   "topic": "posizione di una retta rispetto a una circonferenza",
+   "concepts": [
+    "posizione di una retta rispetto a una circonferenza",
+    "distanza di un punto da una retta"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "r",
+     "from": 3,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "max(0,r-d-1)",
+    "abs(r-d)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Una retta dista \\({{d}}\\) dal centro di una circonferenza di raggio \\({{r}}\\). Qual è la loro posizione?",
+   "explanation": "La distanza \\({{d}}\\) è minore del raggio \\({{r}}\\), quindi la retta entra nel cerchio e lo taglia in due punti: è secante.",
+   "choices": [
+    {
+     "text": "secante, con due punti in comune",
+     "correct": true
+    },
+    {
+     "text": "tangente, con un punto in comune",
+     "why": "La tangenza chiede distanza uguale al raggio, qui \\({{r}}\\)."
+    },
+    {
+     "text": "esterna, priva di punti in comune",
+     "why": "La distanza \\({{d}}\\) resta sotto il raggio, quindi la retta attraversa il cerchio."
+    },
+    {
+     "text": "secante, con tre punti in comune",
+     "why": "Una retta e una circonferenza hanno al più due punti in comune."
+    },
+    {
+     "text": "coincidente con la circonferenza",
+     "why": "Una retta è un luogo di primo grado e non può coincidere con una curva di secondo grado."
+    }
+   ]
+  },
+  {
+   "id": "mc07-tangente",
+   "topic": "rette tangenti",
+   "concepts": [
+    "rette tangenti",
+    "posizione di una retta rispetto a una circonferenza"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 14
+    },
+    {
+     "name": "p",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(p)",
+    "abs(r-p)",
+    "abs(2*r-r)"
+   ],
+   "answer": "r",
+   "check": "risposta-r",
+   "format": "\\(y={{valore}}\\)",
+   "prompt": "Qual è l'equazione della tangente orizzontale superiore alla circonferenza di centro \\(({{p}};0)\\) e raggio \\({{r}}\\)?",
+   "explanation": "La tangente orizzontale superiore tocca il punto più alto, a quota uguale al raggio sopra il centro: \\(y={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "0-r",
+     "why": "È la tangente orizzontale inferiore invece di quella superiore."
+    },
+    {
+     "value": "2*r",
+     "why": "La quota è stata presa a distanza doppia dal centro."
+    },
+    {
+     "value": "p",
+     "why": "È l'ascissa del centro invece della quota della tangente."
+    },
+    {
+     "value": "p+r",
+     "why": "L'ascissa del centro è stata sommata al raggio, mentre la quota dipende dall'ordinata."
+    }
+   ]
+  },
+  {
+   "id": "mc07-parabola",
+   "topic": "parabola, fuoco e direttrice",
+   "concepts": [
+    "parabola, fuoco e direttrice",
+    "riduzione a forma canonica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "c",
+     "from": 2,
+     "to": 24
+    }
+   ],
+   "guards": [
+    "abs(c)",
+    "abs(c-4*c)",
+    "abs(2*c-c)"
+   ],
+   "answer": "c",
+   "check": "risposta-c",
+   "format": "\\({{valore}}\\)",
+   "prompt": "La parabola \\(y^2={{4*c}}x\\) ha fuoco sull'asse delle ascisse. A quale ascissa?",
+   "explanation": "Nella forma \\(y^2=4cx\\) il fuoco sta in \\((c;0)\\): qui \\(4c={{4*c}}\\), quindi \\(c={{risposta}}\\) e la direttrice è \\(x=-{{c}}\\).",
+   "distractors": [
+    {
+     "value": "4*c",
+     "why": "È il coefficiente dell'equazione invece dell'ascissa del fuoco."
+    },
+    {
+     "value": "2*c",
+     "why": "Il coefficiente è stato diviso per due invece che per quattro."
+    },
+    {
+     "value": "0-c",
+     "why": "È l'ascissa della direttrice invece del fuoco."
+    },
+    {
+     "value": "16*c",
+     "why": "Il coefficiente è stato moltiplicato per quattro invece di dividerlo."
+    }
+   ]
+  },
+  {
+   "id": "mc07-ellisse",
+   "topic": "ellisse, fuochi e semiassi",
+   "concepts": [
+    "ellisse, fuochi e semiassi",
+    "eccentricità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      5,
+      10,
+      13,
+      15,
+      17,
+      20,
+      25,
+      26,
+      29,
+      30,
+      34,
+      35,
+      37,
+      39,
+      40,
+      41,
+      50
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15,
+      16,
+      18,
+      20,
+      21,
+      24,
+      28,
+      30,
+      32,
+      36,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,a-b-1)",
+    "1-ceil(abs(sqrt(a*a-b*b)-round(sqrt(a*a-b*b)))-0.000001)",
+    "abs(sqrt(a*a-b*b)-a)",
+    "abs(sqrt(a*a-b*b)-b)"
+   ],
+   "answer": "sqrt(a*a-b*b)",
+   "check": "risposta*risposta-a*a+b*b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è la semidistanza focale dell'ellisse \\(\\dfrac{x^2}{{{a*a}}}+\\dfrac{y^2}{{{b*b}}}=1\\)?",
+   "explanation": "I semiassi valgono \\({{a}}\\) e \\({{b}}\\), quindi \\(c=\\sqrt{{{a*a}}-{{b*b}}}=\\sqrt{{{a*a-b*b}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a-b",
+     "why": "I semiassi sono stati sottratti invece di passare dai loro quadrati."
+    },
+    {
+     "value": "a*a-b*b",
+     "why": "È il quadrato della semidistanza focale invece della semidistanza."
+    },
+    {
+     "value": "a",
+     "why": "È il semiasse maggiore invece della semidistanza focale."
+    },
+    {
+     "value": "a+b",
+     "why": "I semiassi sono stati sommati."
+    }
+   ]
+  },
+  {
+   "id": "mc07-eccentricita",
+   "topic": "eccentricità",
+   "concepts": [
+    "eccentricità",
+    "ellisse, fuochi e semiassi"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      5,
+      10,
+      13,
+      15,
+      17,
+      20,
+      25,
+      26,
+      29,
+      30,
+      34,
+      35,
+      37,
+      39,
+      40,
+      41,
+      50
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      15,
+      16,
+      18,
+      20,
+      21,
+      24,
+      28,
+      30,
+      32,
+      36,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,a-b-1)",
+    "1-ceil(abs(sqrt(a*a-b*b)-round(sqrt(a*a-b*b)))-0.000001)",
+    "abs(sqrt(a*a-b*b)/a-1)"
+   ],
+   "answer": "sqrt(a*a-b*b)/a",
+   "check": "risposta*a*risposta*a-a*a+b*b",
+   "format": "\\({{valore|3}}\\)",
+   "prompt": "Qual è l'eccentricità dell'ellisse di semiassi \\({{a}}\\) e \\({{b}}\\)?",
+   "explanation": "L'eccentricità è il rapporto \\(\\dfrac{c}{a}\\) con \\(c=\\sqrt{{{a*a}}-{{b*b}}}={{sqrt(a*a-b*b)}}\\), quindi vale \\(\\dfrac{{{sqrt(a*a-b*b)}}}{{{a}}}={{risposta|3}}\\).",
+   "distractors": [
+    {
+     "value": "sqrt(a*a-b*b)/b",
+     "why": "Il rapporto è stato preso con il semiasse minore al denominatore."
+    },
+    {
+     "value": "b/a",
+     "why": "Al numeratore è finito il semiasse minore invece della semidistanza focale."
+    },
+    {
+     "value": "a/sqrt(a*a-b*b)",
+     "why": "Il rapporto è stato rovesciato."
+    },
+    {
+     "value": "sqrt(a*a-b*b)",
+     "why": "È la semidistanza focale invece del suo rapporto con il semiasse maggiore."
+    }
+   ]
+  },
+  {
+   "id": "mc07-iperbole",
+   "topic": "iperbole e asintoti",
+   "concepts": [
+    "iperbole e asintoti",
+    "eccentricità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 14
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "max(0,ceil(abs(b/a-round(b/a))-0.000001))",
+    "max(0,ceil(abs(a/b-round(a/b))-0.000001))"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quali asintoti ha l'iperbole \\(\\dfrac{x^2}{{{a*a}}}-\\dfrac{y^2}{{{b*b}}}=1\\)?",
+   "explanation": "Gli asintoti passano per il centro con coefficienti \\(\\pm\\dfrac{b}{a}\\), dove \\(a={{a}}\\) sta sotto \\(x^2\\) e \\(b={{b}}\\) sotto \\(y^2\\): sono \\(y=\\pm\\dfrac{{{b}}}{{{a}}}x\\).",
+   "choices": [
+    {
+     "text": "\\(y=\\pm\\dfrac{{{b}}}{{{a}}}x\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(y=\\pm\\dfrac{{{a}}}{{{b}}}x\\)",
+     "why": "Il rapporto risulta rovesciato: al numeratore va il semiasse che sta sotto \\(y^2\\)."
+    },
+    {
+     "text": "\\(y=\\pm\\dfrac{{{b*b}}}{{{a*a}}}x\\)",
+     "why": "I denominatori dell'equazione sono i quadrati dei semiassi, quindi il rapporto chiede le loro radici."
+    },
+    {
+     "text": "\\(y=\\pm{{a*b}}x\\)",
+     "why": "I semiassi vanno divisi fra loro, mentre qui compare il loro prodotto."
+    },
+    {
+     "text": "\\(x=\\pm\\dfrac{{{b}}}{{{a}}}\\)",
+     "why": "Quelle sono rette verticali, mentre gli asintoti di questa iperbole passano per l'origine inclinati."
+    }
+   ]
+  },
+  {
+   "id": "mc07-asse-segmento",
+   "topic": "asse di un segmento",
+   "concepts": [
+    "asse di un segmento",
+    "luogo geometrico"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "x1",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "x2",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "y1",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(x1-x2)",
+    "1-ceil(abs((x1+x2)/2-round((x1+x2)/2))-0.000001)",
+    "abs((x1+x2)/2)",
+    "abs(y1)",
+    "abs(x1+x2-x1*x2)"
+   ],
+   "answer": "(x1+x2)/2",
+   "check": "2*risposta-x1-x2",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Qual è l'asse del segmento di estremi \\(A({{x1}};{{y1}})\\) e \\(B({{x2}};{{y1}})\\)?",
+   "explanation": "Gli estremi hanno la stessa ordinata, quindi l'asse è la verticale per il punto medio: \\(x=\\dfrac{{{x1}}+({{x2}})}{2}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "x1+x2",
+     "why": "La somma delle ascisse è rimasta senza divisione per due."
+    },
+    {
+     "value": "x1",
+     "why": "È l'ascissa di un estremo invece del punto medio."
+    },
+    {
+     "value": "x2-x1",
+     "why": "È la differenza delle ascisse invece della loro media."
+    },
+    {
+     "value": "y1",
+     "why": "È l'ordinata comune, mentre l'asse è una retta verticale."
+    }
+   ]
+  },
+  {
+   "id": "mc07-luogo",
+   "topic": "luogo geometrico",
+   "concepts": [
+    "luogo geometrico",
+    "circonferenza, centro e raggio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "r",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(q)",
+    "abs(r)",
+    "abs(p-q)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quale luogo descrivono i punti del piano a distanza \\({{r}}\\) dal punto \\(({{p}};{{q}})\\)?",
+   "explanation": "La condizione fissa la distanza da un punto, quindi il luogo è la circonferenza di centro \\(({{p}};{{q}})\\) e raggio \\({{r}}\\), di equazione \\((x-({{p}}))^2+(y-({{q}}))^2={{r*r}}\\).",
+   "choices": [
+    {
+     "text": "la circonferenza di centro \\(({{p}};{{q}})\\) e raggio \\({{r}}\\)",
+     "correct": true
+    },
+    {
+     "text": "il cerchio di centro \\(({{p}};{{q}})\\) e raggio \\({{r}}\\)",
+     "why": "Il cerchio comprende i punti interni, mentre qui la distanza è fissata esattamente a \\({{r}}\\)."
+    },
+    {
+     "text": "la retta per \\(({{p}};{{q}})\\) di coefficiente \\({{r}}\\)",
+     "why": "Una retta raccoglie punti a distanza crescente dal centro, mentre qui la distanza resta fissa."
+    },
+    {
+     "text": "l'asse del segmento di estremi \\(({{p}};{{q}})\\) e \\(({{r}};{{r}})\\)",
+     "why": "L'asse equidista da due punti, mentre qui il riferimento è un punto solo."
+    },
+    {
+     "text": "l'ellisse di fuochi \\(({{p}};{{q}})\\) e \\(({{r}};0)\\)",
+     "why": "L'ellisse fissa la somma delle distanze da due fuochi, mentre qui il punto di riferimento è uno."
+    }
+   ]
+  },
+  {
+   "id": "mc07-classificazione",
+   "topic": "classificazione delle coniche",
+   "concepts": [
+    "classificazione delle coniche",
+    "riduzione a forma canonica"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Che conica descrive \\({{a}}x^2-{{b}}y^2={{k}}\\)?",
+   "explanation": "I due termini quadratici hanno segni opposti, quindi la conica è un'iperbole con asse trasverso lungo le ascisse, perché il termine noto è positivo.",
+   "choices": [
+    {
+     "text": "un'iperbole",
+     "correct": true
+    },
+    {
+     "text": "un'ellisse",
+     "why": "L'ellisse chiede termini quadratici dello stesso segno, mentre qui i segni differiscono."
+    },
+    {
+     "text": "una parabola",
+     "why": "La parabola ha un solo termine quadratico, mentre qui compaiono \\(x^2\\) e \\(y^2\\)."
+    },
+    {
+     "text": "una circonferenza",
+     "why": "La circonferenza chiede coefficienti uguali e dello stesso segno per \\(x^2\\) e \\(y^2\\)."
+    },
+    {
+     "text": "due rette incidenti",
+     "why": "Le rette incidenti compaiono quando il termine noto si annulla, mentre qui vale \\({{k}}\\)."
+    }
+   ]
+  },
+  {
+   "id": "mc07-retta-equazione",
+   "topic": "equazione della retta",
+   "concepts": [
+    "equazione della retta",
+    "coefficiente angolare e intercetta"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "m",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "x0",
+     "from": -8,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(q)",
+    "abs(x0)",
+    "abs(m*x0+q)",
+    "abs(m*x0+q-m)",
+    "abs(m*x0+q-q)",
+    "abs(m*m-1)"
+   ],
+   "answer": "m*x0+q",
+   "check": "risposta-(m*x0+q)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quale ordinata ha il punto di ascissa \\({{x0}}\\) sulla retta \\(y={{m}}x{{sign(q)}}\\)?",
+   "explanation": "Sostituendo l'ascissa si ottiene \\({{m}}\\cdot({{x0}}){{sign(q)}}={{m*x0}}{{sign(q)}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m+x0+q",
+     "why": "Il coefficiente angolare è stato sommato all'ascissa invece di moltiplicarla."
+    },
+    {
+     "value": "m*x0",
+     "why": "Il termine noto è stato trascurato."
+    },
+    {
+     "value": "m*x0-q",
+     "why": "Il segno del termine noto risulta invertito."
+    },
+    {
+     "value": "0-(m*x0+q)",
+     "why": "Il segno dell'ordinata risulta invertito."
+    }
+   ]
+  }
+ ]
+}

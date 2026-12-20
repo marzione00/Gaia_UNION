@@ -1,0 +1,970 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p09",
+ "planet": 22,
+ "discipline": "Matematica",
+ "livello": "avanzato",
+ "title": "Onde, frequenze e ricostruzione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp09-radici-unita",
+   "topic": "radici dell'unità e ortogonalità",
+   "concepts": [
+    "radici dell'unità e ortogonalità",
+    "trasformata discreta di Fourier"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-k-1)",
+    "abs(n-k)"
+   ],
+   "answer": "0",
+   "check": "risposta-0",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale la somma di tutte le \\({{n}}\\) radici \\({{n}}\\)-esime dell'unità, ciascuna elevata alla \\({{k}}\\)?",
+   "explanation": "Le potenze \\({{k}}\\)-esime percorrono ancora tutte le radici, distribuite a passi uguali sulla circonferenza: la loro somma si annulla, perché \\({{k}}\\) non è multiplo di \\({{n}}\\).",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il numero di radici invece della loro somma."
+    },
+    {
+     "value": "k",
+     "why": "È l'esponente invece della somma."
+    },
+    {
+     "value": "1",
+     "why": "Il valore uno si otterrebbe soltanto se l'esponente fosse multiplo di \\({{n}}\\)."
+    },
+    {
+     "value": "n-k",
+     "why": "Numero di radici ed esponente sono stati sottratti."
+    }
+   ]
+  },
+  {
+   "id": "mp09-dft",
+   "topic": "trasformata discreta di Fourier",
+   "concepts": [
+    "trasformata discreta di Fourier",
+    "ricostruzione e identità di Parseval"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 40
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(a)",
+    "abs(a*n-a)",
+    "abs(a*n-n)"
+   ],
+   "answer": "a*n",
+   "check": "risposta-a*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un segnale costante uguale a \\({{a}}\\) su \\({{n}}\\) campioni viene trasformato. Quanto vale il coefficiente di frequenza nulla?",
+   "explanation": "Il coefficiente di frequenza nulla somma i campioni: \\({{a}}\\cdot{{n}}={{risposta}}\\), mentre tutti gli altri coefficienti si annullano.",
+   "distractors": [
+    {
+     "value": "a",
+     "why": "È il valore del singolo campione invece della somma."
+    },
+    {
+     "value": "n",
+     "why": "È il numero di campioni invece della somma."
+    },
+    {
+     "value": "a+n",
+     "why": "Valore e numero di campioni sono stati sommati."
+    },
+    {
+     "value": "a*n*n",
+     "why": "Il numero di campioni è stato contato due volte."
+    }
+   ]
+  },
+  {
+   "id": "mp09-parseval",
+   "topic": "ricostruzione e identità di Parseval",
+   "concepts": [
+    "ricostruzione e identità di Parseval",
+    "trasformata discreta di Fourier"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "n",
+     "values": [
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(n)",
+    "abs(a*a*n-a*n)",
+    "abs(a*a*n-a*a)"
+   ],
+   "answer": "a*a*n",
+   "check": "risposta-a*a*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un segnale vale \\({{a}}\\) su ciascuno dei \\({{n}}\\) campioni. Quanto vale la somma dei quadrati dei campioni?",
+   "explanation": "La somma vale \\({{n}}\\cdot{{a*a}}={{risposta}}\\), e l'identità di Parseval la ritrova nello spettro, dove il solo coefficiente non nullo porta la stessa energia.",
+   "distractors": [
+    {
+     "value": "a*n",
+     "why": "I campioni sono stati sommati senza elevarli al quadrato."
+    },
+    {
+     "value": "a*a",
+     "why": "Il numero di campioni è stato trascurato."
+    },
+    {
+     "value": "a*a*n*n",
+     "why": "Il numero di campioni è stato contato due volte."
+    },
+    {
+     "value": "a*n*n",
+     "why": "Il quadrato è stato applicato al numero di campioni invece che al valore."
+    }
+   ]
+  },
+  {
+   "id": "mp09-traslazioni",
+   "topic": "traslazioni, fasi e filtri",
+   "concepts": [
+    "traslazioni, fasi e filtri",
+    "trasformata discreta di Fourier"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "s",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-k-1)",
+    "max(0,n-s-1)",
+    "1-ceil(abs(360*k*s/n-round(360*k*s/n))-0.000001)",
+    "abs(360*k*s/n-k*s)"
+   ],
+   "answer": "360*k*s/n",
+   "check": "risposta*n-360*k*s",
+   "format": "\\({{valore}}^\\circ\\)",
+   "prompt": "Traslando un segnale di \\({{s}}\\) campioni su \\({{n}}\\), di quale angolo ruota la fase del coefficiente di indice \\({{k}}\\)?",
+   "explanation": "La traslazione moltiplica il coefficiente per un fattore di fase: l'angolo vale \\(\\dfrac{360^\\circ\\cdot{{k}}\\cdot{{s}}}{{{n}}}={{risposta}}^\\circ\\), mentre il modulo resta intatto.",
+   "distractors": [
+    {
+     "value": "360*k/n",
+     "why": "Lo spostamento è stato trascurato."
+    },
+    {
+     "value": "360*s/n",
+     "why": "L'indice del coefficiente è stato trascurato."
+    },
+    {
+     "value": "k*s",
+     "why": "Il fattore che converte in gradi è stato trascurato."
+    },
+    {
+     "value": "360*k*s",
+     "why": "La divisione per il numero di campioni è stata omessa."
+    }
+   ]
+  },
+  {
+   "id": "mp09-fft",
+   "topic": "trasformata veloce di Fourier",
+   "concepts": [
+    "trasformata veloce di Fourier",
+    "convoluzione e prodotto di polinomi"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 3,
+     "to": 26
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "max(0,1000000000-pow(2,k))",
+    "abs(k*pow(2,k)-pow(2,k)*pow(2,k))"
+   ],
+   "answer": "k*pow(2,k)",
+   "check": "risposta-k*pow(2,k)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante operazioni richiede, in ordine di grandezza, la trasformata veloce su \\({{pow(2,k)}}\\) campioni?",
+   "explanation": "L'algoritmo divide il problema a metà a ogni livello, con \\({{k}}\\) livelli da \\({{pow(2,k)}}\\) operazioni: in tutto \\({{k}}\\cdot{{pow(2,k)}}={{risposta}}\\), contro le \\({{pow(2,k)*pow(2,k)}}\\) del calcolo diretto.",
+   "distractors": [
+    {
+     "value": "pow(2,k)*pow(2,k)",
+     "why": "È il costo del calcolo diretto invece di quello veloce."
+    },
+    {
+     "value": "pow(2,k)",
+     "why": "È il numero di campioni invece del costo."
+    },
+    {
+     "value": "k",
+     "why": "È il numero di livelli invece del costo complessivo."
+    },
+    {
+     "value": "2*pow(2,k)",
+     "why": "È stato contato un solo livello di ricorsione."
+    }
+   ]
+  },
+  {
+   "id": "mp09-convoluzione",
+   "topic": "convoluzione e prodotto di polinomi",
+   "concepts": [
+    "convoluzione e prodotto di polinomi",
+    "trasformata veloce di Fourier"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(m-n)",
+    "abs(m+n-1-m)",
+    "abs(m+n-1-n)",
+    "abs(m+n-1-m*n)"
+   ],
+   "answer": "m+n-1",
+   "check": "risposta-(m+n-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Convolvendo due sequenze di \\({{m}}\\) e \\({{n}}\\) termini, quanti termini ha il risultato?",
+   "explanation": "La convoluzione corrisponde al prodotto di due polinomi di gradi \\({{m-1}}\\) e \\({{n-1}}\\), quindi il risultato ha grado \\({{m+n-2}}\\) e \\({{risposta}}\\) termini.",
+   "distractors": [
+    {
+     "value": "m+n",
+     "why": "Un termine di troppo è stato contato."
+    },
+    {
+     "value": "m*n",
+     "why": "I termini sono stati moltiplicati invece di sommare i gradi."
+    },
+    {
+     "value": "m",
+     "why": "È la lunghezza della sola prima sequenza."
+    },
+    {
+     "value": "m+n-2",
+     "why": "È il grado del prodotto invece del numero dei suoi termini."
+    }
+   ]
+  },
+  {
+   "id": "mp09-battimenti",
+   "topic": "fasori, interferenza e battimenti",
+   "concepts": [
+    "fasori, interferenza e battimenti",
+    "esponenziale complesso e oscillatore armonico"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "f",
+     "from": 100,
+     "to": 900
+    },
+    {
+     "name": "d",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(d)",
+    "abs(d-f)",
+    "abs(2*f+d-d)"
+   ],
+   "answer": "d",
+   "check": "risposta-d",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Due oscillazioni di frequenza \\({{f}}\\) Hz e \\({{f+d}}\\) Hz si sovrappongono. Quale frequenza hanno i battimenti?",
+   "explanation": "I battimenti seguono la differenza fra le frequenze: \\({{f+d}}-{{f}}={{risposta}}\\) Hz, mentre la portante oscilla alla frequenza media, \\({{(2*f+d)/2|1}}\\) Hz.",
+   "distractors": [
+    {
+     "value": "2*f+d",
+     "why": "Le frequenze sono state sommate invece di sottratte."
+    },
+    {
+     "value": "f",
+     "why": "È una delle due frequenze invece della loro differenza."
+    },
+    {
+     "value": "(2*f+d)/2",
+     "why": "È la frequenza media invece di quella dei battimenti."
+    },
+    {
+     "value": "d/2",
+     "why": "La differenza è stata dimezzata."
+    }
+   ]
+  },
+  {
+   "id": "mp09-oscillatore",
+   "topic": "esponenziale complesso e oscillatore armonico",
+   "concepts": [
+    "esponenziale complesso e oscillatore armonico",
+    "fasori, interferenza e battimenti"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "w",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(w*w-w)",
+    "abs(w*w-2*w)"
+   ],
+   "answer": "w*w",
+   "check": "risposta-w*w",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un oscillatore armonico ha pulsazione \\({{w}}\\). Quale coefficiente compare nell'equazione \\(y''+Cy=0\\)?",
+   "explanation": "La soluzione \\(e^{i{{w}}t}\\) derivata due volte dà \\(-{{w*w}}e^{i{{w}}t}\\), quindi il coefficiente vale \\(\\omega^2={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "w",
+     "why": "È la pulsazione invece del suo quadrato."
+    },
+    {
+     "value": "2*w",
+     "why": "La pulsazione è stata raddoppiata invece che elevata al quadrato."
+    },
+    {
+     "value": "w*w*w",
+     "why": "La pulsazione è stata elevata al cubo."
+    },
+    {
+     "value": "w/2",
+     "why": "La pulsazione è stata dimezzata."
+    }
+   ]
+  },
+  {
+   "id": "mp09-gibbs",
+   "topic": "serie di Fourier e fenomeno di Gibbs",
+   "concepts": [
+    "serie di Fourier e fenomeno di Gibbs",
+    "ricostruzione e identità di Parseval"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-4)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Sommando \\({{n}}\\) armoniche per ricostruire un'onda quadra, che cosa accade vicino al salto?",
+   "explanation": "La somma parziale supera il valore del salto di circa il nove per cento, e aumentando le armoniche l'oscillazione si stringe senza ridursi in altezza: è il fenomeno di Gibbs.",
+   "choices": [
+    {
+     "text": "resta un sovrasalto di altezza quasi costante, sempre più stretto",
+     "correct": true
+    },
+    {
+     "text": "il sovrasalto sparisce al crescere di \\({{n}}\\)",
+     "why": "L'ampiezza del sovrasalto tende a un valore positivo, mentre a ridursi è la sua larghezza."
+    },
+    {
+     "text": "la ricostruzione diverge",
+     "why": "Le somme parziali restano limitate e convergono in media quadratica."
+    },
+    {
+     "text": "la somma coincide con l'onda quadra per \\({{n}}\\) abbastanza grande",
+     "why": "Con un numero finito di armoniche il salto resta approssimato."
+    },
+    {
+     "text": "il salto viene arrotondato senza oscillazioni",
+     "why": "Le oscillazioni compaiono proprio in prossimità del salto."
+    }
+   ]
+  },
+  {
+   "id": "mp09-aliasing",
+   "topic": "campionamento e aliasing",
+   "concepts": [
+    "campionamento e aliasing",
+    "serie di Fourier e fenomeno di Gibbs"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "fs",
+     "values": [
+      100,
+      200,
+      250,
+      300,
+      400,
+      500,
+      600,
+      800,
+      1000,
+      1200,
+      1500,
+      2000,
+      3000,
+      4000,
+      6000,
+      8000,
+      11025,
+      12000,
+      16000,
+      22050,
+      24000,
+      32000,
+      44100,
+      48000,
+      88200,
+      96000,
+      192000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fs)",
+    "1-ceil(abs(fs/2-round(fs/2))-0.000001)",
+    "abs(fs/2-fs)"
+   ],
+   "answer": "fs/2",
+   "check": "2*risposta-fs",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Con frequenza di campionamento \\({{fs}}\\) Hz, qual è la frequenza massima ricostruibile?",
+   "explanation": "Il limite di Nyquist è metà della frequenza di campionamento: \\(\\dfrac{{{fs}}}{2}={{risposta}}\\) Hz; oltre quella soglia le componenti si ripiegano come alias.",
+   "distractors": [
+    {
+     "value": "fs",
+     "why": "È la frequenza di campionamento invece del limite di Nyquist."
+    },
+    {
+     "value": "2*fs",
+     "why": "La frequenza è stata raddoppiata invece che dimezzata."
+    },
+    {
+     "value": "fs/4",
+     "why": "La frequenza è stata divisa per quattro invece che per due."
+    },
+    {
+     "value": "fs/2-1",
+     "why": "Un hertz è stato tolto di troppo dal limite."
+    }
+   ]
+  },
+  {
+   "id": "mp09-diffusione",
+   "topic": "cammino casuale e diffusione",
+   "concepts": [
+    "cammino casuale e diffusione",
+    "legge di Fick e bilancio di conservazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "t",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      361,
+      400
+     ]
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(t)",
+    "abs(k)",
+    "1-ceil(abs(sqrt(t)-round(sqrt(t)))-0.000001)",
+    "abs(k*sqrt(t)-k*t)",
+    "abs(k*sqrt(t)-sqrt(t))"
+   ],
+   "answer": "k*sqrt(t)",
+   "check": "risposta-k*sqrt(t)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "In un cammino casuale la distanza tipica vale \\({{k}}\\sqrt{t}\\). Quanto vale dopo \\({{t}}\\) passi?",
+   "explanation": "Sostituendo si ottiene \\({{k}}\\cdot\\sqrt{{{t}}}={{k}}\\cdot{{sqrt(t)}}={{risposta}}\\), quindi la distanza cresce come la radice del tempo.",
+   "distractors": [
+    {
+     "value": "k*t",
+     "why": "La radice del tempo è stata sostituita dal tempo."
+    },
+    {
+     "value": "sqrt(t)",
+     "why": "Il coefficiente è stato trascurato."
+    },
+    {
+     "value": "k*t*t",
+     "why": "Il tempo è stato elevato al quadrato."
+    },
+    {
+     "value": "k+sqrt(t)",
+     "why": "Coefficiente e radice sono stati sommati invece che moltiplicati."
+    }
+   ]
+  },
+  {
+   "id": "mp09-fick",
+   "topic": "legge di Fick e bilancio di conservazione",
+   "concepts": [
+    "legge di Fick e bilancio di conservazione",
+    "cammino casuale e diffusione"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "d",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(d-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Con coefficiente di diffusione \\({{d}}\\), a che cosa è proporzionale il flusso secondo la legge di Fick?",
+   "explanation": "Il flusso è proporzionale al gradiente di concentrazione e diretto in verso opposto, quindi la materia si sposta dalle zone concentrate a quelle diluite.",
+   "choices": [
+    {
+     "text": "al gradiente di concentrazione, con verso opposto",
+     "correct": true
+    },
+    {
+     "text": "alla concentrazione stessa",
+     "why": "Una concentrazione uniforme resta priva di flusso, per quanto alta sia."
+    },
+    {
+     "text": "al quadrato del gradiente",
+     "why": "La legge di Fick è lineare nel gradiente."
+    },
+    {
+     "text": "al tempo trascorso",
+     "why": "Il flusso dipende dalla distribuzione nello spazio, mentre il tempo trascorso resta ininfluente."
+    },
+    {
+     "text": "al coefficiente \\({{d}}\\) soltanto",
+     "why": "Il coefficiente moltiplica il gradiente, che resta la grandezza da cui il flusso dipende."
+    }
+   ]
+  },
+  {
+   "id": "mp09-modi-calore",
+   "topic": "decadimento dei modi nell'equazione del calore",
+   "concepts": [
+    "decadimento dei modi nell'equazione del calore",
+    "nucleo gaussiano e convoluzione continua"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k*k-k)",
+    "abs(k*k-2*k)"
+   ],
+   "answer": "k*k",
+   "check": "risposta-k*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Nell'equazione del calore il modo di indice \\({{k}}\\) decade come \\(e^{-Ct}\\). Di quale fattore è più rapido del primo modo?",
+   "explanation": "Il tasso di decadimento cresce come il quadrato dell'indice, quindi il modo \\({{k}}\\)-esimo decade \\({{k}}^2={{risposta}}\\) volte più in fretta: i dettagli fini spariscono per primi.",
+   "distractors": [
+    {
+     "value": "k",
+     "why": "Il tasso è stato preso proporzionale all'indice invece che al suo quadrato."
+    },
+    {
+     "value": "2*k",
+     "why": "Il tasso è stato raddoppiato invece che elevato al quadrato."
+    },
+    {
+     "value": "k*k*k",
+     "why": "Il tasso è stato elevato al cubo."
+    },
+    {
+     "value": "k+1",
+     "why": "Il tasso è stato preso come un incremento unitario."
+    }
+   ]
+  },
+  {
+   "id": "mp09-gaussiano",
+   "topic": "nucleo gaussiano e convoluzione continua",
+   "concepts": [
+    "nucleo gaussiano e convoluzione continua",
+    "decadimento dei modi nell'equazione del calore"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 14
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 13
+    }
+   ],
+   "guards": [
+    "max(0,m-n-1)",
+    "abs(m*m-n*n-2*m*n)"
+   ],
+   "answer": "m*m+n*n",
+   "check": "risposta-(m*m+n*n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Convolvendo due nuclei gaussiani di deviazioni \\({{m*m-n*n}}\\) e \\({{2*m*n}}\\), quale deviazione ha il risultato?",
+   "explanation": "Nella convoluzione si sommano le varianze: \\({{(m*m-n*n)*(m*m-n*n)}}+{{4*m*m*n*n}}={{(m*m+n*n)*(m*m+n*n)}}\\), quindi la deviazione vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m*m-n*n+2*m*n",
+     "why": "Le deviazioni sono state sommate invece delle varianze."
+    },
+    {
+     "value": "(m*m+n*n)*(m*m+n*n)",
+     "why": "È la varianza del risultato invece della deviazione."
+    },
+    {
+     "value": "(m*m-n*n)*2*m*n",
+     "why": "Le deviazioni sono state moltiplicate."
+    },
+    {
+     "value": "2*(m*m+n*n)",
+     "why": "La deviazione è stata raddoppiata."
+    }
+   ]
+  },
+  {
+   "id": "mp09-stabilita",
+   "topic": "schema esplicito e condizione di stabilità",
+   "concepts": [
+    "schema esplicito e condizione di stabilità",
+    "decadimento dei modi nell'equazione del calore"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "d",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "h",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      100,
+      120,
+      150,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(h)",
+    "1-ceil(abs(h*h/(2*d)-round(h*h/(2*d)))-0.000001)",
+    "abs(h*h/(2*d)-h)",
+    "abs(h*h/(2*d)-d)"
+   ],
+   "answer": "h*h/(2*d)",
+   "check": "2*d*risposta-h*h",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Uno schema esplicito per la diffusione con coefficiente \\({{d}}\\) e passo spaziale \\({{h}}\\) resta stabile fino a quale passo temporale?",
+   "explanation": "La condizione chiede \\(\\dfrac{D\\Delta t}{\\Delta x^2}\\le\\dfrac{1}{2}\\), quindi \\(\\Delta t\\le\\dfrac{{{h*h}}}{2\\cdot{{d}}}={{risposta}}\\): raffinare lo spazio costringe a passi temporali molto più corti.",
+   "distractors": [
+    {
+     "value": "h*h/d",
+     "why": "Il fattore un mezzo della condizione è stato trascurato."
+    },
+    {
+     "value": "h*h",
+     "why": "Il coefficiente di diffusione è stato trascurato."
+    },
+    {
+     "value": "2*h*h/d",
+     "why": "Il fattore un mezzo è stato applicato al contrario."
+    },
+    {
+     "value": "h*h*d",
+     "why": "Il coefficiente è stato moltiplicato invece che diviso."
+    }
+   ]
+  },
+  {
+   "id": "mp09-bragg",
+   "topic": "legge di Bragg",
+   "concepts": [
+    "legge di Bragg",
+    "reticolo reciproco e somme geometriche"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "d",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(n)",
+    "abs(2*d*n-d)",
+    "abs(2*d*n-n)"
+   ],
+   "answer": "2*d*n",
+   "check": "risposta-2*d*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Con piani distanti \\({{d}}\\) e incidenza radente, quale lunghezza d'onda moltiplicata per \\({{n}}\\) soddisfa la condizione di Bragg al massimo angolo?",
+   "explanation": "La legge di Bragg dà \\(n\\lambda=2d\\sin\\theta\\), massimo per \\(\\sin\\theta=1\\): \\(2\\cdot{{d}}\\cdot{{n}}={{risposta}}\\) in unità di lunghezza d'onda per ordine.",
+   "distractors": [
+    {
+     "value": "d*n",
+     "why": "Il fattore due della legge è stato trascurato."
+    },
+    {
+     "value": "2*d",
+     "why": "L'ordine di diffrazione è stato trascurato."
+    },
+    {
+     "value": "4*d*n",
+     "why": "Il fattore due è stato applicato due volte."
+    },
+    {
+     "value": "2*d/n",
+     "why": "Il fattore due è stato conservato ma l'ordine è finito al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "mp09-reciproco",
+   "topic": "reticolo reciproco e somme geometriche",
+   "concepts": [
+    "reticolo reciproco e somme geometriche",
+    "radici dell'unità e ortogonalità"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-k-1)",
+    "abs(n-k)"
+   ],
+   "answer": "0",
+   "check": "risposta-0",
+   "format": "\\({{valore}}\\)",
+   "prompt": "La somma geometrica delle fasi su \\({{n}}\\) celle vale zero per un vettore di scambio fuori dal reticolo reciproco. Quanto vale l'intensità diffusa in quel caso?",
+   "explanation": "Le fasi si distribuiscono a passi uguali sulla circonferenza e si elidono, quindi l'ampiezza si annulla: l'intensità vale \\({{risposta}}\\), e i picchi compaiono soltanto sui punti del reticolo reciproco.",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il numero di celle invece dell'intensità."
+    },
+    {
+     "value": "n*n",
+     "why": "È l'intensità di un picco invece del valore fuori dai picchi."
+    },
+    {
+     "value": "k",
+     "why": "È l'indice invece dell'intensità."
+    },
+    {
+     "value": "1",
+     "why": "Un valore unitario resterebbe se le fasi non si elidessero."
+    }
+   ]
+  },
+  {
+   "id": "mp09-fasi",
+   "topic": "fattore di struttura e problema delle fasi",
+   "concepts": [
+    "fattore di struttura e problema delle fasi",
+    "legge di Bragg"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un esperimento di diffrazione misura \\({{n}}\\) intensità. Perché la struttura non si ricava direttamente?",
+   "explanation": "Le intensità danno i moduli dei fattori di struttura, mentre le loro fasi restano ignote: la ricostruzione richiede metodi che recuperino l'informazione mancante.",
+   "choices": [
+    {
+     "text": "perché le intensità danno i moduli e lasciano ignote le fasi",
+     "correct": true
+    },
+    {
+     "text": "perché le intensità sono misurate con errore",
+     "why": "Anche misure esatte lascerebbero il problema aperto, che riguarda la fase."
+    },
+    {
+     "text": "perché \\({{n}}\\) riflessioni sono troppo poche",
+     "why": "Il numero di riflessioni aiuta, mentre l'ostacolo di fondo resta la fase."
+    },
+    {
+     "text": "perché la legge di Bragg vale solo per cristalli perfetti",
+     "why": "La legge individua le direzioni dei picchi, mentre il problema riguarda ciò che le intensità non dicono."
+    },
+    {
+     "text": "perché la trasformata di Fourier non è invertibile",
+     "why": "La trasformata è invertibile quando si conoscono modulo e fase insieme."
+    }
+   ]
+  }
+ ]
+}

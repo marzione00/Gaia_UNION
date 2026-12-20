@@ -1,0 +1,897 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p12",
+ "planet": 25,
+ "discipline": "Matematica",
+ "livello": "avanzato",
+ "title": "Oscillazioni, molecole e quantizzazione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp12-armonica",
+   "topic": "approssimazione armonica di un minimo",
+   "concepts": [
+    "approssimazione armonica di un minimo",
+    "oscillatore armonico ed energia"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "x",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(x)",
+    "abs(k*x*x/2-k*x)",
+    "abs(k*x*x/2-k)",
+    "1-ceil(abs(k*x*x/2-round(k*x*x/2))-0.000001)"
+   ],
+   "answer": "k*x*x/2",
+   "check": "2*risposta-k*x*x",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Vicino a un minimo la curvatura vale \\({{k}}\\). Quale energia porta uno spostamento di \\({{x}}\\)?",
+   "explanation": "L'approssimazione armonica dà \\(\\dfrac{1}{2}kx^2=\\dfrac{{{k}}\\cdot{{x*x}}}{2}={{risposta}}\\), che sostituisce la funzione con una parabola.",
+   "distractors": [
+    {
+     "value": "k*x*x",
+     "why": "Il fattore un mezzo è stato trascurato."
+    },
+    {
+     "value": "k*x/2",
+     "why": "Lo spostamento non è stato elevato al quadrato."
+    },
+    {
+     "value": "k*x",
+     "why": "Fattore un mezzo e quadrato sono stati entrambi trascurati."
+    },
+    {
+     "value": "k/2",
+     "why": "Lo spostamento è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mp12-oscillatore",
+   "topic": "oscillatore armonico ed energia",
+   "concepts": [
+    "oscillatore armonico ed energia",
+    "approssimazione armonica di un minimo"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "m",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "w",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(w)",
+    "abs(m*w*w-m*w)",
+    "abs(m*w*w-w*w)"
+   ],
+   "answer": "m*w*w",
+   "check": "risposta-m*w*w",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un oscillatore di massa \\({{m}}\\) ha pulsazione \\({{w}}\\). Quale costante elastica lo descrive?",
+   "explanation": "La pulsazione vale \\(\\sqrt{\\dfrac{k}{m}}\\), quindi \\(k=m\\omega^2={{m}}\\cdot{{w*w}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m*w",
+     "why": "La pulsazione non è stata elevata al quadrato."
+    },
+    {
+     "value": "w*w",
+     "why": "La massa è stata trascurata."
+    },
+    {
+     "value": "w*w/m",
+     "why": "La massa è stata divisa invece che moltiplicata."
+    },
+    {
+     "value": "m+w*w",
+     "why": "Massa e quadrato della pulsazione sono stati sommati."
+    }
+   ]
+  },
+  {
+   "id": "mp12-smorzamento",
+   "topic": "smorzamento e risposta libera",
+   "concepts": [
+    "smorzamento e risposta libera",
+    "larghezza del picco e fattore di qualità"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "t",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(t)",
+    "abs(k)",
+    "abs(t*k-t)",
+    "abs(t*k-k)",
+    "max(0,1000-pow(2,k))"
+   ],
+   "answer": "t*k",
+   "check": "risposta-t*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un'oscillazione smorzata dimezza l'ampiezza ogni \\({{t}}\\). Dopo quanto tempo l'ampiezza scende a \\(\\dfrac{1}{{{pow(2,k)}}}\\) del valore iniziale?",
+   "explanation": "Servono \\({{k}}\\) dimezzamenti da \\({{t}}\\) ciascuno: in tutto \\({{k}}\\cdot{{t}}={{risposta}}\\), e l'energia cala nel frattempo di \\({{pow(2,k)*pow(2,k)}}\\) volte.",
+   "distractors": [
+    {
+     "value": "t",
+     "why": "È un solo dimezzamento invece di \\({{k}}\\)."
+    },
+    {
+     "value": "t*pow(2,k)",
+     "why": "Il tempo è stato moltiplicato per la frazione invertita invece che per il numero di dimezzamenti."
+    },
+    {
+     "value": "t+k",
+     "why": "Tempo e dimezzamenti sono stati sommati."
+    },
+    {
+     "value": "t*k/2",
+     "why": "Metà dei dimezzamenti è stata contata."
+    }
+   ]
+  },
+  {
+   "id": "mp12-risonanza",
+   "topic": "oscillazioni forzate e risonanza",
+   "concepts": [
+    "oscillazioni forzate e risonanza",
+    "larghezza del picco e fattore di qualità"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "w",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "q",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(q)",
+    "abs(w/q-w)",
+    "abs(w/q-q)"
+   ],
+   "answer": "w/q",
+   "check": "risposta*q-w",
+   "format": "\\({{valore|2}}\\)",
+   "prompt": "Un oscillatore forzato ha pulsazione propria \\({{w}}\\) e fattore di qualità \\({{q}}\\). Quanto misura la larghezza del picco di risonanza?",
+   "explanation": "La larghezza vale \\(\\dfrac{\\omega_0}{Q}=\\dfrac{{{w}}}{{{q}}}={{risposta|2}}\\), quindi un fattore di qualità alto rende il picco stretto.",
+   "distractors": [
+    {
+     "value": "w*q",
+     "why": "Pulsazione e fattore di qualità sono stati moltiplicati invece che divisi."
+    },
+    {
+     "value": "q/w",
+     "why": "Il rapporto risulta rovesciato."
+    },
+    {
+     "value": "w",
+     "why": "Il fattore di qualità è stato trascurato."
+    },
+    {
+     "value": "q",
+     "why": "È il fattore di qualità invece della larghezza."
+    }
+   ]
+  },
+  {
+   "id": "mp12-rlc",
+   "topic": "circuito RLC e bilancio di energia",
+   "concepts": [
+    "circuito RLC e bilancio di energia",
+    "impedenza e fasori"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a*b-a*a)",
+    "abs(a*b-b*b)",
+    "abs(a*b-a*a-b*b)"
+   ],
+   "answer": "a*b",
+   "check": "risposta-a*b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un circuito ha induttanza \\({{a*a}}\\) e capacità \\({{b*b}}\\) in unità coerenti. Quanto vale \\(\\sqrt{LC}\\), che fissa il periodo delle oscillazioni?",
+   "explanation": "Il prodotto vale \\({{a*a*b*b}}\\), quindi \\(\\sqrt{LC}={{a}}\\cdot{{b}}={{risposta}}\\), e la pulsazione propria ne è il reciproco.",
+   "distractors": [
+    {
+     "value": "a*a*b*b",
+     "why": "È il prodotto invece della sua radice."
+    },
+    {
+     "value": "a*a+b*b",
+     "why": "I due valori sono stati sommati."
+    },
+    {
+     "value": "a*a",
+     "why": "È la sola induttanza."
+    },
+    {
+     "value": "a*a+a*b",
+     "why": "Radice e induttanza sono state sommate."
+    }
+   ]
+  },
+  {
+   "id": "mp12-impedenza",
+   "topic": "impedenza e fasori",
+   "concepts": [
+    "impedenza e fasori",
+    "circuito RLC e bilancio di energia"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "x",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(r-x)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un circuito ha resistenza \\({{r}}\\) e reattanza \\({{x}}\\). Come si compongono nel modulo dell'impedenza?",
+   "explanation": "Resistenza e reattanza stanno su assi perpendicolari nel piano dei fasori, quindi il modulo è \\(\\sqrt{{{r*r}}+{{x*x}}}\\): si compongono con il teorema di Pitagora.",
+   "choices": [
+    {
+     "text": "come cateti, con \\(\\sqrt{{{r*r}}+{{x*x}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "sommandosi, con \\({{r+x}}\\)",
+     "why": "La somma diretta vale soltanto per grandezze in fase, mentre qui lo sfasamento è di un quarto di periodo."
+    },
+    {
+     "text": "moltiplicandosi, con \\({{r*x}}\\)",
+     "why": "Il prodotto non ha le dimensioni di un'impedenza."
+    },
+    {
+     "text": "sottraendosi, con \\({{abs(r-x)}}\\)",
+     "why": "La differenza compare fra le due reattanze opposte, mentre qui il confronto è con la resistenza."
+    },
+    {
+     "text": "con la sola resistenza \\({{r}}\\)",
+     "why": "La reattanza contribuisce al modulo, salvo che alla risonanza si annulli."
+    }
+   ]
+  },
+  {
+   "id": "mp12-qualita",
+   "topic": "larghezza del picco e fattore di qualità",
+   "concepts": [
+    "larghezza del picco e fattore di qualità",
+    "smorzamento e risposta libera"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "w",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "d",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(w)",
+    "abs(d)",
+    "abs(w/d-w)",
+    "abs(w/d-d)"
+   ],
+   "answer": "w/d",
+   "check": "risposta*d-w",
+   "format": "\\({{valore|2}}\\)",
+   "prompt": "Un picco di risonanza ha pulsazione propria \\({{w}}\\) e larghezza \\({{d}}\\). Quanto vale il fattore di qualità?",
+   "explanation": "Il fattore di qualità è il rapporto fra pulsazione propria e larghezza: \\(\\dfrac{{{w}}}{{{d}}}={{risposta|2}}\\), e conta anche le oscillazioni prima dello smorzamento.",
+   "distractors": [
+    {
+     "value": "w*d",
+     "why": "Pulsazione e larghezza sono state moltiplicate invece che divise."
+    },
+    {
+     "value": "d/w",
+     "why": "Il rapporto risulta rovesciato."
+    },
+    {
+     "value": "w",
+     "why": "La larghezza è stata trascurata."
+    },
+    {
+     "value": "d",
+     "why": "È la larghezza invece del fattore di qualità."
+    }
+   ]
+  },
+  {
+   "id": "mp12-modi-normali",
+   "topic": "modi normali di oscillatori accoppiati",
+   "concepts": [
+    "modi normali di oscillatori accoppiati",
+    "problema generalizzato e matrice delle masse"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(2*n-n)",
+    "abs(2*n-n-1)",
+    "abs(2*n-n*n)"
+   ],
+   "answer": "n",
+   "check": "risposta-n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanti modi normali ha una catena di \\({{n}}\\) masse che oscillano lungo una sola direzione?",
+   "explanation": "Ogni grado di libertà porta un modo normale, quindi i modi sono \\({{risposta}}\\), con frequenze proprie distinte.",
+   "distractors": [
+    {
+     "value": "2*n",
+     "why": "Il numero di modi è stato raddoppiato, come per oscillazioni su due direzioni."
+    },
+    {
+     "value": "n-1",
+     "why": "Un modo è stato escluso dal conteggio."
+    },
+    {
+     "value": "n+1",
+     "why": "Un modo di troppo è stato contato."
+    },
+    {
+     "value": "n*n",
+     "why": "I modi sono stati contati come coppie di masse."
+    }
+   ]
+  },
+  {
+   "id": "mp12-generalizzato",
+   "topic": "problema generalizzato e matrice delle masse",
+   "concepts": [
+    "problema generalizzato e matrice delle masse",
+    "modi normali di oscillatori accoppiati"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Per \\({{n}}\\) masse diverse, i modi normali risolvono un problema agli autovalori generalizzato. Che forma ha?",
+   "explanation": "La condizione è \\(Kv=\\omega^2Mv\\), con \\(M\\) matrice delle masse: le masse diverse impediscono di ridurlo a un problema ordinario senza prima trasformare le coordinate.",
+   "choices": [
+    {
+     "text": "\\(Kv=\\omega^2Mv\\), con la matrice delle masse a destra",
+     "correct": true
+    },
+    {
+     "text": "\\(Kv=\\omega^2v\\), come per masse uguali",
+     "why": "Con masse diverse la matrice delle masse resta nel problema."
+    },
+    {
+     "text": "\\(Mv=\\omega^2Kv\\), con i ruoli scambiati",
+     "why": "La matrice di rigidezza agisce sugli spostamenti, mentre quella delle masse pesa le accelerazioni."
+    },
+    {
+     "text": "\\(KMv=\\omega^2v\\), con il prodotto delle matrici",
+     "why": "Il prodotto non è in generale simmetrico, quindi perderebbe le proprietà del problema."
+    },
+    {
+     "text": "\\(Kv=\\omega Mv\\), con la pulsazione al primo grado",
+     "why": "Le equazioni del moto portano la pulsazione al quadrato."
+    }
+   ]
+  },
+  {
+   "id": "mp12-massa-ridotta",
+   "topic": "massa ridotta ed effetto isotopico",
+   "concepts": [
+    "massa ridotta ed effetto isotopico",
+    "oscillatore armonico ed energia"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 40
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a*b/(a+b)-a)",
+    "abs(a*b/(a+b)-b)"
+   ],
+   "answer": "a*b/(a+b)",
+   "check": "risposta*(a+b)-a*b",
+   "format": "\\({{valore|2}}\\)",
+   "prompt": "Due atomi di masse \\({{a}}\\) e \\({{b}}\\) vibrano l'uno rispetto all'altro. Quanto vale la massa ridotta?",
+   "explanation": "La massa ridotta vale \\(\\dfrac{{{a}}\\cdot{{b}}}{{{a}}+{{b}}}={{risposta|2}}\\), minore di entrambe le masse: da essa dipende la frequenza di vibrazione.",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "Le masse sono state sommate invece di comporsi come massa ridotta."
+    },
+    {
+     "value": "a*b",
+     "why": "Le masse sono state moltiplicate senza dividere per la somma."
+    },
+    {
+     "value": "(a+b)/2",
+     "why": "È la media delle masse invece della massa ridotta."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "Le masse sono state sottratte."
+    }
+   ]
+  },
+  {
+   "id": "mp12-modi-vibrazionali",
+   "topic": "conteggio dei modi vibrazionali",
+   "concepts": [
+    "conteggio dei modi vibrazionali",
+    "modi normali di oscillatori accoppiati"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-2)",
+    "abs(3*n-6-n)",
+    "abs(3*n-6-2*n)"
+   ],
+   "answer": "3*n-6",
+   "check": "risposta-(3*n-6)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanti modi vibrazionali ha una molecola non lineare di \\({{n}}\\) atomi?",
+   "explanation": "I gradi di libertà sono \\(3\\cdot{{n}}={{3*n}}\\), e sei descrivono traslazioni e rotazioni: restano \\({{risposta}}\\) modi vibrazionali.",
+   "distractors": [
+    {
+     "value": "3*n",
+     "why": "Traslazioni e rotazioni non sono state sottratte."
+    },
+    {
+     "value": "3*n-5",
+     "why": "È il conteggio per una molecola lineare, con una rotazione in meno."
+    },
+    {
+     "value": "n-6",
+     "why": "Il fattore tre dei gradi di libertà è stato trascurato."
+    },
+    {
+     "value": "3*n-3",
+     "why": "Sono state sottratte le sole traslazioni."
+    }
+   ]
+  },
+  {
+   "id": "mp12-stiramenti",
+   "topic": "stiramenti simmetrico e antisimmetrico",
+   "concepts": [
+    "stiramenti simmetrico e antisimmetrico",
+    "attività infrarossa e derivata del dipolo"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "In una molecola triatomica simmetrica, quale stiramento lascia fermo l'atomo centrale?",
+   "explanation": "Nello stiramento simmetrico i due atomi esterni si allontanano insieme dal centro, che resta fermo; in quello antisimmetrico uno si avvicina mentre l'altro si allontana, e il centro si sposta.",
+   "choices": [
+    {
+     "text": "quello simmetrico",
+     "correct": true
+    },
+    {
+     "text": "quello antisimmetrico",
+     "why": "In quel modo l'atomo centrale si sposta per conservare la quantità di moto."
+    },
+    {
+     "text": "entrambi",
+     "why": "Soltanto il modo simmetrico lascia il centro fermo."
+    },
+    {
+     "text": "nessuno dei due",
+     "why": "Nel modo simmetrico i contributi dei due esterni si compensano e il centro resta fermo."
+    },
+    {
+     "text": "dipende dal numero di atomi \\({{n}}\\)",
+     "why": "La domanda riguarda una molecola triatomica, dove il comportamento è fissato dalla simmetria."
+    }
+   ]
+  },
+  {
+   "id": "mp12-infrarosso",
+   "topic": "attività infrarossa e derivata del dipolo",
+   "concepts": [
+    "attività infrarossa e derivata del dipolo",
+    "simmetria dei modi vibrazionali"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quale condizione rende un modo vibrazionale attivo nell'infrarosso?",
+   "explanation": "Il modo è attivo quando la vibrazione cambia il momento di dipolo, cioè quando la derivata del dipolo lungo la coordinata del modo è diversa da zero: i modi che conservano la simmetria restano spesso inattivi.",
+   "choices": [
+    {
+     "text": "una derivata del dipolo diversa da zero lungo il modo",
+     "correct": true
+    },
+    {
+     "text": "una frequenza abbastanza alta",
+     "why": "La frequenza decide dove cade la banda, mentre l'attività dipende dal dipolo."
+    },
+    {
+     "text": "un dipolo permanente nella molecola",
+     "why": "Anche molecole prive di dipolo permanente hanno modi attivi, purché la vibrazione ne crei uno."
+    },
+    {
+     "text": "un numero dispari di atomi",
+     "why": "Il conteggio degli atomi non decide l'attività del singolo modo."
+    },
+    {
+     "text": "una polarizzabilità variabile",
+     "why": "Quella condizione riguarda l'attività Raman, complementare a quella infrarossa."
+    }
+   ]
+  },
+  {
+   "id": "mp12-simmetria",
+   "topic": "simmetria dei modi vibrazionali",
+   "concepts": [
+    "simmetria dei modi vibrazionali",
+    "stiramenti simmetrico e antisimmetrico"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "In una molecola con centro di simmetria, che rapporto c'è fra modi attivi nell'infrarosso e modi attivi nel Raman?",
+   "explanation": "La regola di esclusione mutua separa i due insiemi: i modi simmetrici rispetto al centro sono attivi nel Raman e inattivi nell'infrarosso, e viceversa per gli antisimmetrici.",
+   "choices": [
+    {
+     "text": "i due insiemi sono disgiunti",
+     "correct": true
+    },
+    {
+     "text": "coincidono",
+     "why": "Il centro di simmetria separa i modi in due classi con attività complementari."
+    },
+    {
+     "text": "i modi infrarossi sono un sottoinsieme di quelli Raman",
+     "why": "Le due attività si escludono a vicenda in presenza di un centro di simmetria."
+    },
+    {
+     "text": "ogni modo è attivo in entrambi",
+     "why": "La regola di esclusione mutua lo impedisce."
+    },
+    {
+     "text": "il rapporto dipende dal numero di atomi \\({{n}}\\)",
+     "why": "La regola discende dalla simmetria, mentre il conteggio degli atomi resta ininfluente."
+    }
+   ]
+  },
+  {
+   "id": "mp12-onde-stazionarie",
+   "topic": "onde stazionarie e condizioni al bordo",
+   "concepts": [
+    "onde stazionarie e condizioni al bordo",
+    "particella in una scatola e livelli di energia"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "l",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(l)",
+    "abs(n)",
+    "abs(2*l/n-l)",
+    "abs(2*l/n-n)"
+   ],
+   "answer": "2*l/n",
+   "check": "risposta*n-2*l",
+   "format": "\\({{valore|2}}\\)",
+   "prompt": "Una corda di lunghezza \\({{l}}\\) è fissata agli estremi. Quale lunghezza d'onda ha il modo di indice \\({{n}}\\)?",
+   "explanation": "Le condizioni al bordo chiedono un numero intero di semilunghezze d'onda: \\(\\dfrac{2\\cdot{{l}}}{{{n}}}={{risposta|2}}\\).",
+   "distractors": [
+    {
+     "value": "l/n",
+     "why": "Il fattore due delle semilunghezze è stato trascurato."
+    },
+    {
+     "value": "2*l",
+     "why": "L'indice del modo è stato trascurato."
+    },
+    {
+     "value": "l*n",
+     "why": "La lunghezza è stata moltiplicata per l'indice invece che divisa."
+    },
+    {
+     "value": "4*l/n",
+     "why": "Il fattore delle semilunghezze è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp12-scatola",
+   "topic": "particella in una scatola e livelli di energia",
+   "concepts": [
+    "particella in una scatola e livelli di energia",
+    "onde stazionarie e condizioni al bordo"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n*n-n)",
+    "abs(n*n-2*n)"
+   ],
+   "answer": "n*n",
+   "check": "risposta-n*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per una particella in una scatola, quante volte il livello di indice \\({{n}}\\) supera il livello fondamentale?",
+   "explanation": "I livelli crescono come il quadrato dell'indice, quindi il rapporto vale \\({{n}}^2={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "Il rapporto è stato preso proporzionale all'indice."
+    },
+    {
+     "value": "2*n",
+     "why": "Il rapporto è stato raddoppiato invece che elevato al quadrato."
+    },
+    {
+     "value": "n*n*n",
+     "why": "Il rapporto è stato elevato al cubo."
+    },
+    {
+     "value": "n-1",
+     "why": "È stato contato il salto di indice invece del rapporto fra i livelli."
+    }
+   ]
+  },
+  {
+   "id": "mp12-born",
+   "topic": "densità di probabilità e regola di Born",
+   "concepts": [
+    "densità di probabilità e regola di Born",
+    "sovrapposizione di stati e fase temporale"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a*a+b*b)",
+    "abs(a*a-b*b)"
+   ],
+   "answer": "100*a*a/(a*a+b*b)",
+   "check": "risposta*(a*a+b*b)-100*a*a",
+   "format": "\\({{valore|1}}\\%\\)",
+   "prompt": "Uno stato è la sovrapposizione di due stati con coefficienti proporzionali a \\({{a}}\\) e \\({{b}}\\). Con quale probabilità una misura trova il primo?",
+   "explanation": "La regola di Born usa i quadrati dei coefficienti: \\(\\dfrac{{{a*a}}}{{{a*a}}+{{b*b}}}\\), cioè il \\({{risposta|1}}\\%\\).",
+   "distractors": [
+    {
+     "value": "100*a/(a+b)",
+     "why": "I coefficienti sono stati usati senza elevarli al quadrato."
+    },
+    {
+     "value": "100*b*b/(a*a+b*b)",
+     "why": "È la probabilità del secondo stato."
+    },
+    {
+     "value": "50",
+     "why": "La probabilità è stata presa simmetrica, mentre i coefficienti differiscono."
+    },
+    {
+     "value": "100*a*a/(b*b)",
+     "why": "Al denominatore manca il contributo del primo stato."
+    }
+   ]
+  },
+  {
+   "id": "mp12-sovrapposizione",
+   "topic": "sovrapposizione di stati e fase temporale",
+   "concepts": [
+    "sovrapposizione di stati e fase temporale",
+    "densità di probabilità e regola di Born"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "d",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(k)",
+    "abs(360*k/d-d)",
+    "abs(360*k/d-k)"
+   ],
+   "answer": "360*k/d",
+   "check": "risposta*d-360*k",
+   "format": "\\({{valore|1}}^\\circ\\)",
+   "prompt": "Due stati differiscono di un'energia che corrisponde a un periodo di battimento diviso in \\({{d}}\\) intervalli. Di quale angolo avanza la fase relativa in \\({{k}}\\) intervalli?",
+   "explanation": "La fase relativa avanza in proporzione al tempo: \\(\\dfrac{360^\\circ\\cdot{{k}}}{{{d}}}={{risposta|1}}^\\circ\\), e la densità di probabilità oscilla con quel periodo.",
+   "distractors": [
+    {
+     "value": "360*k",
+     "why": "La divisione in intervalli è stata trascurata."
+    },
+    {
+     "value": "360/d",
+     "why": "Il numero di intervalli trascorsi è stato trascurato."
+    },
+    {
+     "value": "k/d",
+     "why": "Il fattore che converte in gradi è stato trascurato."
+    },
+    {
+     "value": "180*k/d",
+     "why": "Il giro è stato preso come angolo piatto."
+    }
+   ]
+  }
+ ]
+}

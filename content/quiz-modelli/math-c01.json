@@ -1,0 +1,1100 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c01",
+ "planet": 1,
+ "discipline": "Matematica",
+ "livello": "base",
+ "title": "Linguaggio e ragionamento matematico · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc01-frazioni",
+   "topic": "operazioni fra frazioni",
+   "concepts": [
+    "frazioni e operazioni",
+    "ordine delle operazioni"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ]
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 19
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b-d)",
+    "abs(a*d-c*b)",
+    "abs(a*d+c*b)",
+    "abs(a*b-c*d)",
+    "max(0,ceil(abs(a/b-round(a/b))-0.000001))",
+    "max(0,ceil(abs(c/d-round(c/d))-0.000001))"
+   ],
+   "answer": "a/b+c/d",
+   "check": "risposta*b*d-(a*d+c*b)",
+   "format": "\\({{frac(valore*b*d*(b+d),b*d*(b+d))}}\\)",
+   "prompt": "Quanto vale \\(\\dfrac{{{a}}}{{{b}}}+\\dfrac{{{c}}}{{{d}}}\\)?",
+   "explanation": "Il denominatore comune è \\({{b*d}}\\), quindi la somma vale \\(\\dfrac{{{a*d}}+{{c*b}}}{{{b*d}}}=\\dfrac{{{a*d+c*b}}}{{{b*d}}}\\).",
+   "distractors": [
+    {
+     "value": "(a+c)/(b+d)",
+     "why": "Numeratori e denominatori sono stati sommati separatamente."
+    },
+    {
+     "value": "a/b*(c/d)",
+     "why": "Le due frazioni sono state moltiplicate invece che sommate."
+    },
+    {
+     "value": "(a*d-c*b)/(b*d)",
+     "why": "Le due frazioni sono state sottratte invece che sommate."
+    },
+    {
+     "value": "(a*b+c*d)/(b*d)",
+     "why": "Ogni numeratore è stato moltiplicato per il proprio denominatore."
+    }
+   ]
+  },
+  {
+   "id": "mc01-ordine-operazioni",
+   "topic": "ordine delle operazioni",
+   "concepts": [
+    "ordine delle operazioni",
+    "trasformazioni equivalenti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "e",
+     "from": 2,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(b-c)",
+    "abs(a*b-c)",
+    "abs(a+b*pow(c,e))"
+   ],
+   "answer": "a+b*pow(c,e)",
+   "check": "risposta-(a+b*pow(c,e))",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale \\({{a}}+{{b}}\\cdot{{c}}^{{{e}}}\\)?",
+   "explanation": "La potenza viene prima del prodotto e il prodotto prima della somma: \\({{c}}^{{{e}}}={{pow(c,e)}}\\), poi \\({{b}}\\cdot{{pow(c,e)}}={{b*pow(c,e)}}\\), infine \\({{a}}+{{b*pow(c,e)}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pow(a+b*c,e)",
+     "why": "Le operazioni sono state svolte da sinistra a destra, elevando alla fine."
+    },
+    {
+     "value": "(a+b)*pow(c,e)",
+     "why": "La somma è stata svolta prima del prodotto."
+    },
+    {
+     "value": "a+pow(b*c,e)",
+     "why": "Il prodotto è stato svolto prima della potenza."
+    },
+    {
+     "value": "a*b*pow(c,e)",
+     "why": "La somma è stata letta come un prodotto."
+    }
+   ]
+  },
+  {
+   "id": "mc01-intervalli",
+   "topic": "intersezione di intervalli",
+   "concepts": [
+    "insiemi e intervalli",
+    "unione, intersezione e differenza"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "p",
+     "from": -12,
+     "to": 4
+    },
+    {
+     "name": "q",
+     "from": 5,
+     "to": 16
+    },
+    {
+     "name": "r",
+     "from": -8,
+     "to": 8
+    },
+    {
+     "name": "s",
+     "from": 9,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "max(0,q-p)",
+    "max(0,s-r)",
+    "max(0,q-r)",
+    "max(0,min(q,s)-max(p,r))",
+    "abs(max(p,r)-min(q,s))"
+   ],
+   "answer": "min(q,s)-max(p,r)",
+   "check": "risposta-(min(q,s)-max(p,r))",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è l'ampiezza dell'intervallo \\([{{p}};{{q}}]\\cap[{{r}};{{s}}]\\)?",
+   "explanation": "L'intersezione di due intervalli va dal maggiore degli estremi inferiori al minore dei superiori, cioè \\([{{max(p,r)}};{{min(q,s)}}]\\), di ampiezza \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "max(q,s)-min(p,r)",
+     "why": "È l'ampiezza dell'unione invece dell'intersezione."
+    },
+    {
+     "value": "q-p",
+     "why": "È l'ampiezza del solo primo intervallo."
+    },
+    {
+     "value": "s-r",
+     "why": "È l'ampiezza del solo secondo intervallo."
+    },
+    {
+     "value": "(q-p)+(s-r)",
+     "why": "Le due ampiezze sono state sommate."
+    }
+   ]
+  },
+  {
+   "id": "mc01-percentuali",
+   "topic": "variazioni percentuali successive",
+   "concepts": [
+    "percentuali e variazioni successive",
+    "approssimazione ed errore"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "u",
+     "values": [
+      4,
+      5,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      30,
+      32,
+      36,
+      40,
+      45,
+      50,
+      60,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "v",
+     "values": [
+      4,
+      5,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      24,
+      25,
+      30,
+      32,
+      36,
+      40,
+      45,
+      50,
+      60,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(u-v)",
+    "1-ceil(abs(u*v/100-round(u*v/100))-0.000001)"
+   ],
+   "answer": "u-v-u*v/100",
+   "check": "risposta-(u-v-u*v/100)",
+   "format": "\\({{valore}}\\%\\)",
+   "prompt": "Un prezzo aumenta del \\({{u}}\\%\\) e poi cala del \\({{v}}\\%\\). Di quanto è variato in tutto?",
+   "explanation": "I fattori si moltiplicano: \\(1+\\dfrac{{{u}}}{100}\\) per \\(1-\\dfrac{{{v}}}{100}\\) dà \\({{1+(u-v-u*v/100)/100|4}}\\), cioè una variazione complessiva del \\({{risposta}}\\%\\).",
+   "distractors": [
+    {
+     "value": "u-v",
+     "why": "Le due variazioni sono state sommate invece di moltiplicare i fattori."
+    },
+    {
+     "value": "0-(u-v-u*v/100)",
+     "why": "Il segno della variazione complessiva risulta invertito."
+    },
+    {
+     "value": "u-v+u*v/100",
+     "why": "Il termine del prodotto incrociato è stato sommato invece che sottratto."
+    },
+    {
+     "value": "0-u*v/100",
+     "why": "Resta il solo prodotto incrociato, senza la differenza fra le due variazioni."
+    }
+   ]
+  },
+  {
+   "id": "mc01-dominio-espressione",
+   "topic": "dominio di un'espressione",
+   "concepts": [
+    "espressioni e dominio",
+    "funzione come dipendenza"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "1-ceil(abs(0-b/a-round(0-b/a))-0.000001)",
+    "abs(b/a)"
+   ],
+   "answer": "0-b/a",
+   "check": "a*risposta+b",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Per quale valore di \\(x\\) l'espressione \\(\\dfrac{x+1}{{{a}}x{{sign(b)}}}\\) perde significato?",
+   "explanation": "Il denominatore si annulla quando \\({{a}}x{{sign(b)}}=0\\), cioè per \\(x={{risposta}}\\); l'espressione perde significato soltanto lì.",
+   "distractors": [
+    {
+     "value": "b/a",
+     "why": "Il segno del valore escluso risulta invertito."
+    },
+    {
+     "value": "0-1",
+     "why": "È il valore che annulla il numeratore, dove l'espressione vale zero."
+    },
+    {
+     "value": "0-b",
+     "why": "Il termine noto è stato cambiato di segno senza dividere per il coefficiente."
+    },
+    {
+     "value": "0-b/a-1",
+     "why": "Il valore che annulla il numeratore è stato sommato a quello escluso."
+    }
+   ]
+  },
+  {
+   "id": "mc01-funzione-valore",
+   "topic": "funzione come dipendenza",
+   "concepts": [
+    "funzione come dipendenza",
+    "espressioni e dominio"
+   ],
+   "difficulty": "base",
+   "seconds": 65,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "x0",
+     "from": -6,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(x0)",
+    "abs(a*x0*x0+b*x0+c)",
+    "abs(b*b-1)"
+   ],
+   "answer": "a*x0*x0+b*x0+c",
+   "check": "risposta-(a*x0*x0+b*x0+c)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Data \\(f(x)={{a}}x^2{{sign(b)}}x{{sign(c)}}\\), quanto vale \\(f({{x0}})\\)?",
+   "explanation": "Sostituendo si ottiene \\({{a}}\\cdot({{x0}})^2{{sign(b)}}\\cdot({{x0}}){{sign(c)}}={{a*x0*x0}}{{sign(b*x0)}}{{sign(c)}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*x0*x0-b*x0+c",
+     "why": "Il segno del termine di primo grado risulta invertito."
+    },
+    {
+     "value": "a*x0+b*x0+c",
+     "why": "Il quadrato è stato trascurato nel primo termine."
+    },
+    {
+     "value": "0-(a*x0*x0+b*x0+c)",
+     "why": "Il segno del risultato risulta invertito."
+    },
+    {
+     "value": "a*x0*x0+b*x0",
+     "why": "Il termine noto è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mc01-errore-relativo",
+   "topic": "approssimazione ed errore",
+   "concepts": [
+    "approssimazione ed errore",
+    "unità di misura e analisi dimensionale"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "v",
+     "values": [
+      100,
+      125,
+      160,
+      200,
+      250,
+      400,
+      500,
+      625,
+      800,
+      1000,
+      1250,
+      1600,
+      2000,
+      2500,
+      4000,
+      5000
+     ]
+    },
+    {
+     "name": "e",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      16,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,v-10*e)",
+    "1-ceil(abs(e/v*1000-round(e/v*1000))-0.000001)"
+   ],
+   "answer": "e/v*100",
+   "check": "risposta*v-100*e",
+   "format": "\\({{valore|2}}\\%\\)",
+   "prompt": "Una misura vale \\({{v}}\\) m con un'incertezza di \\({{e}}\\) m. Quanto vale l'errore relativo in percentuale?",
+   "explanation": "L'errore relativo è il rapporto fra incertezza e valore: \\(\\dfrac{{{e}}}{{{v}}}={{e/v|4}}\\), cioè il \\({{risposta|2}}\\%\\).",
+   "distractors": [
+    {
+     "value": "e/v*1000",
+     "why": "La virgola è stata spostata di un posto nella conversione in percentuale."
+    },
+    {
+     "value": "e/v*10",
+     "why": "La virgola è stata spostata di un posto nel verso opposto."
+    },
+    {
+     "value": "(v-e)/v*100",
+     "why": "È la quota del valore che resta, invece dell'errore relativo."
+    },
+    {
+     "value": "e/(v+e)*100",
+     "why": "L'incertezza è stata sommata al valore al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "mc01-insiemi-numerici",
+   "topic": "insiemi numerici",
+   "concepts": [
+    "insiemi numerici",
+    "frazioni e operazioni"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 19
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 19
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "max(0,ceil(abs(a/b-round(a/b))-0.000001))"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "A quale fra questi insiemi appartiene \\(\\dfrac{{{a}}}{{{b}}}\\)?",
+   "explanation": "Il rapporto \\(\\dfrac{{{a}}}{{{b}}}\\) vale \\({{a/b|4}}\\), che è razionale e privo di una scrittura intera, quindi appartiene a \\(\\mathbb{Q}\\) e resta fuori da \\(\\mathbb{Z}\\).",
+   "choices": [
+    {
+     "text": "\\(\\mathbb{Q}\\) soltanto, fra quelli elencati",
+     "correct": true
+    },
+    {
+     "text": "\\(\\mathbb{N}\\)",
+     "why": "I numeri naturali hanno scrittura intera, mentre \\({{a/b|4}}\\) ha parte decimale."
+    },
+    {
+     "text": "\\(\\mathbb{Z}\\)",
+     "why": "La divisione di \\({{a}}\\) per \\({{b}}\\) lascia resto, quindi il rapporto esce dagli interi."
+    },
+    {
+     "text": "l'insieme degli irrazionali",
+     "why": "Un rapporto fra due interi è razionale per definizione."
+    },
+    {
+     "text": "nessuno degli insiemi numerici",
+     "why": "Ogni rapporto fra interi con denominatore diverso da zero è un numero razionale."
+    }
+   ]
+  },
+  {
+   "id": "mc01-enunciato-aperto",
+   "topic": "proposizioni ed enunciati aperti",
+   "concepts": [
+    "proposizioni ed enunciati aperti",
+    "quantificatori"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 3,
+     "to": 29
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "max(0,a-b-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quale fra queste scritture è un enunciato aperto, cioè assume valore di verità soltanto dopo aver fissato \\(x\\)?",
+   "explanation": "La scrittura \\(x+{{b}}={{a}}\\) contiene una variabile libera, quindi diventa vera o falsa soltanto fissando \\(x\\); le altre scritture hanno già un valore di verità stabilito.",
+   "choices": [
+    {
+     "text": "\\(x+{{b}}={{a}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{b}}+{{b}}={{2*b}}\\)",
+     "why": "L'uguaglianza è già vera così com'è, quindi ha un valore di verità definito."
+    },
+    {
+     "text": "\\({{a}}+{{b}}={{a+b+1}}\\)",
+     "why": "L'uguaglianza è già falsa così com'è, quindi ha un valore di verità definito."
+    },
+    {
+     "text": "per ogni \\(x\\) intero vale \\(x+{{b}}>x\\)",
+     "why": "Il quantificatore lega la variabile, quindi la scrittura è una proposizione vera."
+    },
+    {
+     "text": "esiste un intero \\(x\\) con \\(x+{{b}}={{a}}\\)",
+     "why": "Il quantificatore lega la variabile, quindi la scrittura è una proposizione con valore di verità definito."
+    }
+   ]
+  },
+  {
+   "id": "mc01-tavole-verita",
+   "topic": "connettivi e tavole di verità",
+   "concepts": [
+    "connettivi e tavole di verità",
+    "proposizioni ed enunciati aperti"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 11
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "max(0,n-k-1)",
+    "abs(n-2*k)"
+   ],
+   "answer": "pow(2,n-k)",
+   "check": "risposta-pow(2,n-k)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una formula usa \\({{n}}\\) proposizioni elementari. In quante righe della sua tavola di verità le prime \\({{k}}\\) risultano tutte vere?",
+   "explanation": "Le \\({{k}}\\) proposizioni fissate occupano una sola combinazione, mentre le restanti \\({{n-k}}\\) restano libere: le righe sono \\(2^{{{n-k}}}={{risposta}}\\) sulle \\({{pow(2,n)}}\\) della tavola.",
+   "distractors": [
+    {
+     "value": "pow(2,n)",
+     "why": "È il numero totale di righe della tavola, senza il vincolo sulle prime proposizioni."
+    },
+    {
+     "value": "pow(2,k)",
+     "why": "L'esponente conta le proposizioni fissate invece di quelle libere."
+    },
+    {
+     "value": "n-k",
+     "why": "Il numero di proposizioni libere è stato dato come risposta, invece delle loro combinazioni."
+    },
+    {
+     "value": "pow(2,n-k)-1",
+     "why": "Una riga è stata esclusa dal conteggio."
+    }
+   ]
+  },
+  {
+   "id": "mc01-implicazione-falsa",
+   "topic": "valore di verità dell'implicazione",
+   "concepts": [
+    "implicazione e doppia implicazione",
+    "connettivi e tavole di verità"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": -14,
+     "to": 14
+    },
+    {
+     "name": "b",
+     "from": -14,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "max(0,b-a-1)",
+    "abs(a)",
+    "abs(b)",
+    "abs(a+b)"
+   ],
+   "answer": "b-a",
+   "check": "risposta-(b-a)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per quanti interi \\(x\\) l'implicazione «\\(x>{{a}}\\) \\(\\Rightarrow\\) \\(x>{{b}}\\)» risulta falsa?",
+   "explanation": "L'implicazione è falsa soltanto dove l'antecedente è vero e il conseguente falso, cioè per \\({{a}}<x\\le{{b}}\\): gli interi da \\({{a+1}}\\) a \\({{b}}\\) sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "b-a-1",
+     "why": "Un estremo dell'intervallo è stato escluso dal conteggio."
+    },
+    {
+     "value": "b-a+1",
+     "why": "Entrambi gli estremi sono stati contati, mentre \\(x={{a}}\\) rende falso l'antecedente."
+    },
+    {
+     "value": "abs(b)-abs(a)",
+     "why": "Gli estremi sono stati sottratti in valore assoluto, trascurandone il segno."
+    },
+    {
+     "value": "b+a",
+     "why": "I due estremi sono stati sommati invece di sottratti."
+    }
+   ]
+  },
+  {
+   "id": "mc01-contronominale",
+   "topic": "inversa e contronominale",
+   "concepts": [
+    "inversa e contronominale",
+    "implicazione e doppia implicazione"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Qual è la contronominale di «se \\(n\\) è multiplo di \\({{a*b}}\\), allora \\(n\\) è multiplo di \\({{a}}\\)»?",
+   "explanation": "La contronominale scambia antecedente e conseguente negandoli entrambi, quindi diventa «se \\(n\\) è privo del fattore \\({{a}}\\), allora \\(n\\) è privo del fattore \\({{a*b}}\\)», ed è equivalente all'originale.",
+   "choices": [
+    {
+     "text": "se \\(n\\) è privo del fattore \\({{a}}\\), allora \\(n\\) è privo del fattore \\({{a*b}}\\)",
+     "correct": true
+    },
+    {
+     "text": "se \\(n\\) è multiplo di \\({{a}}\\), allora \\(n\\) è multiplo di \\({{a*b}}\\)",
+     "why": "È l'inversa, che scambia le due parti senza negarle, e qui risulta falsa."
+    },
+    {
+     "text": "se \\(n\\) è privo del fattore \\({{a*b}}\\), allora \\(n\\) è privo del fattore \\({{a}}\\)",
+     "why": "Nega le due parti lasciandole al loro posto, ottenendo la contraria invece della contronominale."
+    },
+    {
+     "text": "se \\(n\\) è multiplo di \\({{a*b}}\\), allora \\(n\\) è privo del fattore \\({{a}}\\)",
+     "why": "Nega soltanto il conseguente, ottenendo la negazione dell'implicazione di partenza."
+    },
+    {
+     "text": "\\(n\\) è multiplo di \\({{a}}\\) esattamente quando è multiplo di \\({{a*b}}\\)",
+     "why": "È una doppia implicazione, più forte dell'originale, e qui risulta falsa."
+    }
+   ]
+  },
+  {
+   "id": "mc01-necessaria-sufficiente",
+   "topic": "condizioni necessarie e sufficienti",
+   "concepts": [
+    "condizioni necessarie e sufficienti",
+    "implicazione e doppia implicazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a-b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Per un intero \\(n\\), com'è la condizione «\\(n\\) è multiplo di \\({{a*b}}\\)» rispetto a «\\(n\\) è multiplo di \\({{a}}\\)»?",
+   "explanation": "Ogni multiplo di \\({{a*b}}\\) è multiplo di \\({{a}}\\), quindi la condizione basta; \\({{a}}\\) stesso è multiplo di \\({{a}}\\) restando fuori dai multipli di \\({{a*b}}\\), quindi la condizione eccede il necessario.",
+   "choices": [
+    {
+     "text": "sufficiente, e in eccesso rispetto al necessario",
+     "correct": true
+    },
+    {
+     "text": "necessaria, e insufficiente",
+     "why": "Il numero \\({{a}}\\) è multiplo di \\({{a}}\\) senza essere multiplo di \\({{a*b}}\\), quindi la condizione eccede il necessario."
+    },
+    {
+     "text": "necessaria e sufficiente insieme",
+     "why": "Le due proprietà differiscono, come mostra \\({{a}}\\), multiplo di \\({{a}}\\) soltanto."
+    },
+    {
+     "text": "priva di legame con la seconda",
+     "why": "Il legame esiste, perché ogni multiplo di \\({{a*b}}\\) è anche multiplo di \\({{a}}\\)."
+    },
+    {
+     "text": "sufficiente soltanto per \\(n\\) positivo",
+     "why": "L'implicazione vale per ogni intero, compresi lo zero e i negativi."
+    }
+   ]
+  },
+  {
+   "id": "mc01-negazione-quantificatore",
+   "topic": "negazione con quantificatori",
+   "concepts": [
+    "negazione con quantificatori",
+    "quantificatori"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Qual è la negazione di «per ogni intero \\(n\\) vale \\(n^2\\ge{{k}}\\)»?",
+   "explanation": "La negazione di un enunciato universale è esistenziale e porta la negazione sulla proprietà, quindi diventa «esiste un intero \\(n\\) con \\(n^2<{{k}}\\)»; il valore \\(n=0\\) la rende vera.",
+   "choices": [
+    {
+     "text": "esiste un intero \\(n\\) con \\(n^2<{{k}}\\)",
+     "correct": true
+    },
+    {
+     "text": "per ogni intero \\(n\\) vale \\(n^2<{{k}}\\)",
+     "why": "Il quantificatore universale è rimasto al suo posto, mentre la negazione lo trasforma in esistenziale."
+    },
+    {
+     "text": "esiste un intero \\(n\\) con \\(n^2\\ge{{k}}\\)",
+     "why": "Il quantificatore è stato cambiato lasciando la proprietà intatta."
+    },
+    {
+     "text": "per ogni intero \\(n\\) vale \\(n^2>{{k}}\\)",
+     "why": "La disuguaglianza è stata resa stretta, cosa diversa dalla sua negazione."
+    },
+    {
+     "text": "esiste un intero \\(n\\) con \\(n^2={{k}}\\)",
+     "why": "L'uguaglianza è un caso particolare della proprietà di partenza, quindi la lascia in piedi."
+    }
+   ]
+  },
+  {
+   "id": "mc01-controesempio",
+   "topic": "controesempio",
+   "concepts": [
+    "controesempio",
+    "quantificatori"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      4,
+      6,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      16,
+      18,
+      20,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      28,
+      32,
+      33,
+      34,
+      35,
+      36,
+      38
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Per confutare «ogni intero maggiore di \\(1\\) e minore di \\({{a+1}}\\) è primo», che cosa basta esibire?",
+   "explanation": "Confutare un enunciato universale richiede un solo caso che lo smentisca, cioè un controesempio: il numero \\({{a}}\\) sta nell'intervallo indicato e ammette divisori propri.",
+   "choices": [
+    {
+     "text": "un intero dell'intervallo con un divisore proprio",
+     "correct": true
+    },
+    {
+     "text": "la verifica di ogni intero dell'intervallo",
+     "why": "Un controesempio basta, e la verifica completa serve semmai a dimostrare l'enunciato."
+    },
+    {
+     "text": "un intero primo dell'intervallo",
+     "why": "Un caso conforme all'enunciato lo conferma invece di smentirlo."
+    },
+    {
+     "text": "un intero maggiore di \\({{a+1}}\\) con divisori propri",
+     "why": "Fuori dall'intervallo indicato l'enunciato tace, quindi quel caso lo lascia intatto."
+    },
+    {
+     "text": "una dimostrazione per assurdo dell'enunciato contrario",
+     "why": "Per un enunciato universale la via breve resta l'esibizione di un singolo caso contrario."
+    }
+   ]
+  },
+  {
+   "id": "mc01-dimostrazione-diretta",
+   "topic": "dimostrazione diretta",
+   "concepts": [
+    "dimostrazione diretta",
+    "trasformazioni equivalenti"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Volendo dimostrare per via diretta che la somma di due multipli di \\({{k}}\\) è multipla di \\({{k}}\\), da dove conviene partire?",
+   "explanation": "La via diretta parte dall'ipotesi scritta in forma algebrica, \\({{k}}h\\) e \\({{k}}m\\) con \\(h\\) e \\(m\\) interi, e porta la tesi come conseguenza: la somma vale \\({{k}}(h+m)\\), multipla di \\({{k}}\\).",
+   "choices": [
+    {
+     "text": "dalla scrittura \\({{k}}h\\) e \\({{k}}m\\) dei due numeri",
+     "correct": true
+    },
+    {
+     "text": "dall'ipotesi che la somma sia priva del fattore \\({{k}}\\)",
+     "why": "Quella è la mossa iniziale della dimostrazione per assurdo, diversa dalla via diretta."
+    },
+    {
+     "text": "da alcuni esempi numerici di somme",
+     "why": "Gli esempi illustrano l'enunciato, mentre la dimostrazione vale per ogni coppia di multipli."
+    },
+    {
+     "text": "dalla contronominale dell'enunciato",
+     "why": "La contronominale è una via alternativa, mentre quella diretta muove dall'ipotesi."
+    },
+    {
+     "text": "dalla tesi, da trasformare fino all'ipotesi",
+     "why": "Partire dalla tesi richiede trasformazioni tutte reversibili, cautela che la via diretta evita muovendo dall'ipotesi."
+    }
+   ]
+  },
+  {
+   "id": "mc01-assurdo",
+   "topic": "dimostrazione per assurdo",
+   "concepts": [
+    "dimostrazione per assurdo",
+    "negazione con quantificatori"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      26,
+      27,
+      28,
+      29
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Nella dimostrazione per assurdo dell'irrazionalità di \\(\\sqrt{{{p}}}\\), qual è il punto di partenza?",
+   "explanation": "Si assume la tesi negata, cioè \\(\\sqrt{{{p}}}=\\dfrac{a}{b}\\) con \\(a\\) e \\(b\\) interi privi di fattori comuni, e si ricava una contraddizione con quest'ultima condizione.",
+   "choices": [
+    {
+     "text": "la scrittura \\(\\sqrt{{{p}}}=\\dfrac{a}{b}\\) con \\(a\\) e \\(b\\) privi di fattori comuni",
+     "correct": true
+    },
+    {
+     "text": "il calcolo decimale di \\(\\sqrt{{{p}}}\\) con molte cifre",
+     "why": "Le cifre decimali, per quante siano, lasciano aperta la questione della periodicità."
+    },
+    {
+     "text": "la scrittura \\(\\sqrt{{{p}}}=\\dfrac{a}{b}\\) con \\(a\\) e \\(b\\) qualsiasi",
+     "why": "Senza la riduzione ai minimi termini manca la condizione che genera la contraddizione."
+    },
+    {
+     "text": "l'ipotesi che \\({{p}}\\) sia un quadrato perfetto",
+     "why": "Quella è un'affermazione sul numero di partenza, diversa dalla negazione della tesi."
+    },
+    {
+     "text": "la verifica che \\(\\sqrt{{{p}}}\\) sta fra due interi consecutivi",
+     "why": "La posizione sulla retta è compatibile sia con un razionale sia con un irrazionale."
+    }
+   ]
+  },
+  {
+   "id": "mc01-dimensioni",
+   "topic": "analisi dimensionale",
+   "concepts": [
+    "unità di misura e analisi dimensionale",
+    "funzione come dipendenza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "t",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-t)",
+    "abs(a)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un corpo parte da fermo con accelerazione costante \\({{a}}\\) m/s². Quali unità ha la quantità \\(\\tfrac12{{a}}t^2\\)?",
+   "explanation": "L'accelerazione si misura in m/s² e il tempo al quadrato in s², quindi il prodotto lascia i metri: la quantità è una lunghezza, e infatti vale \\({{a*t*t/2}}\\) m dopo \\({{t}}\\) s.",
+   "choices": [
+    {
+     "text": "metri",
+     "correct": true
+    },
+    {
+     "text": "metri al secondo",
+     "why": "Quelle sono le unità della velocità \\({{a}}t\\), con una sola potenza del tempo."
+    },
+    {
+     "text": "metri al secondo quadrato",
+     "why": "Quelle restano le unità dell'accelerazione, prima di moltiplicare per il tempo al quadrato."
+    },
+    {
+     "text": "secondi",
+     "why": "Il fattore \\({{a}}\\) porta i metri, che restano nel risultato."
+    },
+    {
+     "text": "metri per secondo quadrato al quadrato",
+     "why": "Le potenze del secondo si semplificano fra accelerazione e tempo al quadrato."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+# Real-browser check of the console of the simulations (2.1.0). Run with the HTTP server on; it is not part of
+# the delivery QA, like the other browser probes. It types a prova, answers, delivers it and reads the referto.
+import asyncio, os, sys
+from pathlib import Path
+from playwright.async_api import async_playwright
+
+root = Path(os.environ.get('GAIA_ROOT', str(Path(__file__).resolve().parents[1])))
+URL = os.environ.get('GAIA_URL', 'http://127.0.0.1:8137')
+out = []
+
+
+def check(name, value, detail=''):
+    out.append(bool(value))
+    print(('PASS ' if value else 'FAIL ') + name, detail if not value else '', flush=True)
+
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(headless=True, executable_path=os.environ.get('CHROMIUM_BIN', '/usr/bin/google-chrome'),
+                                    args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'])
+        for label, size in [('desktop', {'width': 1600, 'height': 1000}), ('telefono', {'width': 390, 'height': 844})]:
+            page = await b.new_page(viewport=size, device_scale_factor=1)
+            errors = []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
+            await page.goto(URL, wait_until='domcontentloaded')
+            await page.wait_for_function('Boolean(window.GAIA?.state.loaded)', timeout=60000)
+
+            async def wait(ms=400):
+                await page.wait_for_timeout(ms)
+
+            async def type_line(line):
+                await page.evaluate('''(t) => { const e = document.querySelector('#editor'); e.focus(); e.value = t; e.dispatchEvent(new Event('input', { bubbles: true })); }''', line)
+                await page.evaluate('''() => document.querySelector('#editor').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))''')
+                await wait()
+
+            await page.evaluate("GAIA.route('terminale')")
+            await wait(900)
+            check(f'{label}: la console si apre', await page.evaluate('GAIA.state.scene') == 'terminale')
+            check(f'{label}: la console è pronta a ricevere il comando', await page.evaluate("GAIA.state.editing === 'terminale'"))
+            await type_line('AIUTO')
+            righe = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
+            check(f'{label}: AIUTO elenca i comandi', 'COMANDI' in righe and 'CONSEGNA' in righe)
+            await type_line('SIM math-c04 5')
+            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            run = await page.evaluate('({ n: GAIA.state.terminal.run.questions.length, scope: GAIA.state.terminal.run.scope, secondi: Math.round((GAIA.state.terminal.run.deadline - GAIA.state.terminal.run.startedAt) / 1000) })')
+            check(f'{label}: la prova parte con i suoi quesiti', run['n'] == 5 and run['scope'] == 'math-c04', str(run))
+            check(f'{label}: il cronometro ha un tempo proprio', 60 < run['secondi'] < 3600, str(run['secondi']))
+            for letter in ['A', 'B', 'C', 'D', 'E']:
+                await type_line(letter)
+            date = await page.evaluate('Object.keys(GAIA.state.terminal.run.answers).length')
+            check(f'{label}: le cinque risposte sono registrate', date == 5, str(date))
+            await type_line('CONSEGNA')
+            report = await page.evaluate('GAIA.state.terminal.report')
+            check(f'{label}: la consegna dà la valutazione', report and report['total'] == 5 and 0 <= report['centesimi'] <= 100, str(report and report.get('centesimi')))
+            diario = await page.evaluate('({ aperta: GAIA.store.data.simulazione, storia: GAIA.store.data.simulazioni.length })')
+            check(f'{label}: il diario chiude la prova e conserva l’esito', diario['aperta'] is None and diario['storia'] >= 1, str(diario))
+            indirizzo = await page.evaluate('location.hash')
+            check(f'{label}: l’indirizzo porta la prova', 'ambito=math-c04' in indirizzo, indirizzo)
+            pulsanti = await page.evaluate("GAIA.buttons.map(b => b.id).filter(i => i.startsWith('term-'))")
+            check(f'{label}: i comandi stanno anche come pulsanti', len(pulsanti) >= 4, str(pulsanti))
+            await type_line('RIPASSA')
+            ripasso = await page.evaluate('GAIA.state.terminal.lines.slice(-6).map(l => l.text).join("\\n")')
+            check(f'{label}: il ripasso mostra la risposta esatta', 'Esatta' in ripasso and 'Hai risposto' in ripasso, ripasso[:120])
+            check(f'{label}: il ripasso resta senza comandi TeX', '\\\\' not in ripasso and '$' not in ripasso, ripasso[:120])
+            await page.screenshot(path=str(root / 'previews' / f'terminale-{label}.png'))
+            # Una prova aperta deve riprendere dopo un ricaricamento, ricostruita dal seme.
+            await type_line('SIM math-c09 6')
+            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            await type_line('C')
+            prima = await page.evaluate('({ seed: GAIA.state.terminal.run.seed, id: GAIA.state.terminal.run.questions[1].id, index: GAIA.state.terminal.run.index })')
+            await page.goto(URL + '#/terminale', wait_until='domcontentloaded')
+            await page.wait_for_function('Boolean(window.GAIA?.state.loaded)', timeout=60000)
+            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            dopo = await page.evaluate('({ seed: GAIA.state.terminal.run.seed, id: GAIA.state.terminal.run.questions[1].id, index: GAIA.state.terminal.run.index, date: Object.keys(GAIA.state.terminal.run.answers).length })')
+            check(f'{label}: la prova riprende dopo il ricaricamento', prima == {k: dopo[k] for k in prima} and dopo['date'] == 1, f'{prima} → {dopo}')
+            await type_line('CONSEGNA')
+            # The register alone answers about the scopes, with no bank of another discipline downloaded.
+            await type_line('AMBITI')
+            ambiti = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
+            check(f'{label}: AMBITI elenca le unità di base', 'math-c11' in ambiti and 'Matematica' in ambiti and 'math-p12' not in ambiti, ambiti[-200:])
+            # Gli argomenti avanzati entrano soltanto quando lo studente li include.
+            await type_line('AVANZATI')
+            await type_line('AMBITI')
+            tutti = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
+            check(f'{label}: AVANZATI aggiunge la parte seconda della dispensa', 'math-p12' in tutti)
+            await type_line('SIM Matematica 8')
+            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            avanzata = await page.evaluate('({ avanzati: GAIA.state.terminal.run.avanzati, unita: [...new Set(GAIA.state.terminal.run.questions.map(q => q.unita))] })')
+            check(f'{label}: la prova con avanzati li contiene davvero', avanzata['avanzati'] and any(u.startswith('math-p') for u in avanzata['unita']), str(avanzata['unita']))
+            check(f'{label}: l’indirizzo segna gli avanzati', 'avanzati=1' in await page.evaluate('location.hash'))
+            # La risposta si dà anche toccando l'alternativa nella console.
+            scelte = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).map(b => b.id)")
+            check(f'{label}: le cinque alternative sono pulsanti', len(scelte) == 5, str(scelte))
+            # Dopo INDIETRO il registro porta due copie dello stesso quesito: viva resta l'ultima scritta.
+            await type_line('INDIETRO')
+            vive = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('term-scelta-')).map(b => b.id)")
+            check(f'{label}: una sola copia del quesito resta viva', len(vive) == len(set(vive)) == 5, str(vive))
+            prima = await page.evaluate('GAIA.state.terminal.run.index')
+            await page.evaluate("() => { const b = GAIA.buttons.find(b => b.id === 'term-scelta-C'); b.action(); }")
+            await wait()
+            dopo = await page.evaluate('({ index: GAIA.state.terminal.run.index, risposte: Object.values(GAIA.state.terminal.run.answers) })')
+            check(f'{label}: toccare l’alternativa registra la risposta', dopo['index'] == prima + 1 and dopo['risposte'] == ['C'], str(dopo))
+            await type_line('CONSEGNA')
+            await type_line('AVANZATI NO')
+            check(f'{label}: nessun errore in console', not errors, '; '.join(errors[:3]))
+            await page.close()
+        await b.close()
+    print(('TUTTO PASSA' if all(out) else 'QUALCOSA FALLISCE') + f' ({sum(out)}/{len(out)})')
+    sys.exit(0 if all(out) else 1)
+
+asyncio.run(main())

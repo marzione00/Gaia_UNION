@@ -1,0 +1,928 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c05",
+ "planet": 5,
+ "discipline": "Matematica",
+ "livello": "base",
+ "title": "Disequazioni e insiemi soluzione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc05-verso",
+   "topic": "verso di una disuguaglianza",
+   "concepts": [
+    "trasformazioni che conservano o invertono il verso",
+    "ordine e verso della disuguaglianza"
+   ],
+   "difficulty": "base",
+   "seconds": 65,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "max(0,ceil(abs(b/a-round(b/a))-0.000001))"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Dividendo entrambi i membri di \\(-{{a}}x>{{b}}\\) per \\(-{{a}}\\), che cosa accade al verso?",
+   "explanation": "Dividere per un numero negativo scambia l'ordine dei due membri, quindi il verso si inverte e la disequazione diventa \\(x<-\\dfrac{{{b}}}{{{a}}}\\).",
+   "choices": [
+    {
+     "text": "si inverte, e resta \\(x<-\\dfrac{{{b}}}{{{a}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "resta intatto, e dà \\(x>-\\dfrac{{{b}}}{{{a}}}\\)",
+     "why": "La divisione per un numero negativo scambia l'ordine dei membri, quindi il verso cambia."
+    },
+    {
+     "text": "si inverte, e resta \\(x<\\dfrac{{{b}}}{{{a}}}\\)",
+     "why": "Il segno meno del divisore compare anche nel quoziente, che risulta negativo."
+    },
+    {
+     "text": "resta intatto, e dà \\(x>\\dfrac{{{b}}}{{{a}}}\\)",
+     "why": "Sia il verso sia il segno del quoziente cambiano, perché il divisore è negativo."
+    },
+    {
+     "text": "la disequazione perde ogni soluzione",
+     "why": "Un coefficiente diverso da zero lascia sempre un insieme soluzione, qui una semiretta."
+    }
+   ]
+  },
+  {
+   "id": "mc05-lineare",
+   "topic": "disequazione lineare",
+   "concepts": [
+    "disequazioni lineari",
+    "ordine e verso della disuguaglianza"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": -30,
+     "to": 30
+    },
+    {
+     "name": "c",
+     "from": -30,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(b-c)",
+    "1-ceil(abs((c-b)/a-round((c-b)/a))-0.000001)",
+    "abs((c-b)/a)"
+   ],
+   "answer": "(c-b)/a",
+   "check": "a*risposta+b-c",
+   "format": "\\(x>{{valore}}\\)",
+   "prompt": "Qual è l'insieme soluzione di \\({{a}}x{{sign(b)}}>{{c}}\\)?",
+   "explanation": "Portando il termine noto a destra resta \\({{a}}x>{{c-b}}\\); il coefficiente \\({{a}}\\) è positivo, quindi la divisione lascia il verso intatto e dà \\(x>{{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "(c+b)/a",
+     "why": "Il termine noto è stato sommato invece che sottratto nel passaggio."
+    },
+    {
+     "value": "(b-c)/a",
+     "why": "La differenza fra i termini noti è stata presa nel verso opposto."
+    },
+    {
+     "value": "a*(c-b)",
+     "why": "Il coefficiente è stato moltiplicato invece che diviso."
+    },
+    {
+     "value": "c-b",
+     "why": "La divisione per il coefficiente è stata omessa."
+    }
+   ]
+  },
+  {
+   "id": "mc05-lineare-negativa",
+   "topic": "disequazione con coefficiente negativo",
+   "concepts": [
+    "trasformazioni che conservano o invertono il verso",
+    "disequazioni lineari"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": -30,
+     "to": 30
+    },
+    {
+     "name": "c",
+     "from": -30,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(b-c)",
+    "1-ceil(abs((c-b)/a-round((c-b)/a))-0.000001)",
+    "abs((c-b)/a)"
+   ],
+   "answer": "0-(c-b)/a",
+   "check": "0-a*risposta+b-c",
+   "format": "\\(x<{{valore}}\\)",
+   "prompt": "Qual è l'insieme soluzione di \\(-{{a}}x{{sign(b)}}>{{c}}\\)?",
+   "explanation": "Resta \\(-{{a}}x>{{c-b}}\\), e la divisione per \\(-{{a}}\\) inverte il verso: \\(x<{{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "(c-b)/a",
+     "why": "Il verso è stato conservato nella divisione per un numero negativo."
+    },
+    {
+     "value": "0-(c+b)/a",
+     "why": "Il termine noto è stato sommato invece che sottratto nel passaggio."
+    },
+    {
+     "value": "0-a*(c-b)",
+     "why": "Il coefficiente è stato moltiplicato invece che diviso."
+    },
+    {
+     "value": "b-c",
+     "why": "La divisione per il coefficiente è stata omessa."
+    }
+   ]
+  },
+  {
+   "id": "mc05-segno-prodotto",
+   "topic": "segno di un prodotto",
+   "concepts": [
+    "segno di un prodotto",
+    "tabella dei segni"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p",
+     "from": -14,
+     "to": 14
+    },
+    {
+     "name": "q",
+     "from": -14,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "max(0,q-p-2)",
+    "abs(p)",
+    "abs(q)",
+    "abs(p+q)",
+    "abs(q-p-1)"
+   ],
+   "answer": "q-p-1",
+   "check": "risposta-(q-p-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per quanti interi vale \\((x-({{p}}))(x-({{q}}))<0\\)?",
+   "explanation": "Il prodotto è negativo fra i due zeri, cioè per \\({{p}}<x<{{q}}\\): gli interi da \\({{p+1}}\\) a \\({{q-1}}\\) sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "q-p",
+     "why": "Un estremo è stato incluso nel conteggio, mentre lì il prodotto si annulla."
+    },
+    {
+     "value": "q-p+1",
+     "why": "Entrambi gli estremi sono stati inclusi, mentre lì il prodotto si annulla."
+    },
+    {
+     "value": "q-p-2",
+     "why": "Un interno è stato escluso di troppo dal conteggio."
+    },
+    {
+     "value": "abs(p)+abs(q)",
+     "why": "Gli zeri sono stati sommati in valore assoluto invece di contare gli interi fra loro."
+    }
+   ]
+  },
+  {
+   "id": "mc05-zeri-doppi",
+   "topic": "zeri semplici e zeri doppi",
+   "concepts": [
+    "zeri semplici e zeri doppi",
+    "tabella dei segni"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "q",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(p)",
+    "abs(q)",
+    "max(0,q-p-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Che cosa accade al segno di \\((x-({{p}}))^2(x-({{q}}))\\) nel passaggio per \\(x={{p}}\\)?",
+   "explanation": "Lo zero \\(x={{p}}\\) ha molteplicità pari, quindi il fattore si annulla senza cambiare segno: a sinistra e a destra di \\({{p}}\\) il prodotto conserva il segno che gli dà il fattore \\((x-({{q}})))\\).",
+   "choices": [
+    {
+     "text": "si annulla conservando il segno",
+     "correct": true
+    },
+    {
+     "text": "si annulla cambiando segno",
+     "why": "Il cambio di segno chiede molteplicità dispari, mentre qui l'esponente vale due."
+    },
+    {
+     "text": "resta diverso da zero",
+     "why": "Il fattore al quadrato si annulla proprio in \\(x={{p}}\\)."
+    },
+    {
+     "text": "cambia segno senza annullarsi",
+     "why": "In \\(x={{p}}\\) il primo fattore vale zero, quindi il prodotto si annulla."
+    },
+    {
+     "text": "si annulla cambiando segno soltanto per \\({{p}}>{{q}}\\)",
+     "why": "La molteplicità pari impedisce il cambio di segno, qualunque sia la posizione dell'altro zero."
+    }
+   ]
+  },
+  {
+   "id": "mc05-secondo-grado",
+   "topic": "disequazione di secondo grado",
+   "concepts": [
+    "disequazioni di secondo grado",
+    "segno del trinomio e discriminante"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "q",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "max(0,q-p-1)",
+    "abs(p)",
+    "abs(q)",
+    "abs(p+q)",
+    "abs(p*q)",
+    "abs(q-p-2)"
+   ],
+   "answer": "q-p",
+   "check": "risposta-(q-p)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è l'ampiezza dell'insieme soluzione di \\(x^2{{sign(0-(p+q))}}x{{sign(p*q)}}<0\\)?",
+   "explanation": "Il trinomio si scompone in \\((x-({{p}}))(x-({{q}}))\\) ed è negativo fra le radici, cioè per \\({{p}}<x<{{q}}\\): l'intervallo ha ampiezza \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "q+p",
+     "why": "Le due radici sono state sommate invece di sottratte."
+    },
+    {
+     "value": "p*q",
+     "why": "È il termine noto, cioè il prodotto delle radici, invece della loro distanza."
+    },
+    {
+     "value": "q-p-1",
+     "why": "È il numero di interi interni invece dell'ampiezza dell'intervallo."
+    },
+    {
+     "value": "abs(q)-abs(p)",
+     "why": "Le radici sono state sottratte in valore assoluto, trascurandone il segno."
+    }
+   ]
+  },
+  {
+   "id": "mc05-discriminante",
+   "topic": "segno del trinomio e discriminante",
+   "concepts": [
+    "segno del trinomio e discriminante",
+    "disequazioni di secondo grado"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(b*b-1)",
+    "max(0,4*c-b*b-1)",
+    "max(0,ceil(abs(sqrt(abs(b*b-4*c))-round(sqrt(abs(b*b-4*c))))-0.000001))"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Qual è l'insieme soluzione di \\(x^2{{sign(b)}}x+{{c}}>0\\)?",
+   "explanation": "Il discriminante vale \\({{b*b}}-{{4*c}}={{b*b-4*c}}\\), negativo, e il coefficiente di \\(x^2\\) è positivo: il trinomio resta positivo ovunque, quindi ogni \\(x\\) reale risolve.",
+   "choices": [
+    {
+     "text": "ogni \\(x\\) reale",
+     "correct": true
+    },
+    {
+     "text": "nessun \\(x\\)",
+     "why": "Con discriminante negativo il trinomio conserva il segno del primo coefficiente, qui positivo."
+    },
+    {
+     "text": "gli \\(x\\) esterni alle due radici",
+     "why": "Il discriminante è negativo, quindi radici reali non esistono."
+    },
+    {
+     "text": "gli \\(x\\) compresi fra le due radici",
+     "why": "Il discriminante è negativo, quindi radici reali non esistono."
+    },
+    {
+     "text": "i soli \\(x>0\\)",
+     "why": "Anche per \\(x\\) negativo il trinomio resta positivo, come mostra il valore \\({{c}}\\) in \\(x=0\\)."
+    }
+   ]
+  },
+  {
+   "id": "mc05-fratta",
+   "topic": "disequazione fratta",
+   "concepts": [
+    "disequazioni fratte e punti esclusi",
+    "segno di un prodotto"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "from": -14,
+     "to": 14
+    },
+    {
+     "name": "q",
+     "from": -14,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "max(0,q-p-2)",
+    "abs(p)",
+    "abs(q)",
+    "abs(p+q)",
+    "abs(q-p-1)"
+   ],
+   "answer": "q-p-1",
+   "check": "risposta-(q-p-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per quanti interi vale \\(\\dfrac{x-({{p}})}{x-({{q}})}<0\\)?",
+   "explanation": "Il rapporto è negativo dove numeratore e denominatore hanno segni diversi, cioè per \\({{p}}<x<{{q}}\\); il punto \\(x={{q}}\\) resta escluso perché annulla il denominatore, quindi gli interi sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "q-p",
+     "why": "L'estremo che annulla il denominatore è stato incluso nel conteggio."
+    },
+    {
+     "value": "q-p+1",
+     "why": "Entrambi gli estremi sono stati inclusi, mentre uno annulla il numeratore e l'altro il denominatore."
+    },
+    {
+     "value": "q-p-2",
+     "why": "Un interno è stato escluso di troppo dal conteggio."
+    },
+    {
+     "value": "abs(p)+abs(q)",
+     "why": "Gli estremi sono stati sommati in valore assoluto invece di contare gli interi fra loro."
+    }
+   ]
+  },
+  {
+   "id": "mc05-valore-assoluto",
+   "topic": "valore assoluto come distanza",
+   "concepts": [
+    "valore assoluto come distanza",
+    "disequazioni con valore assoluto"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "c",
+     "from": -15,
+     "to": 15
+    },
+    {
+     "name": "r",
+     "from": 2,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "abs(c)",
+    "abs(r)",
+    "abs(2*r-1)",
+    "abs(c-r)"
+   ],
+   "answer": "2*r-1",
+   "check": "risposta-(2*r-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per quanti interi vale \\(|x-({{c}})|<{{r}}\\)?",
+   "explanation": "La scrittura indica i punti a distanza minore di \\({{r}}\\) da \\({{c}}\\), cioè l'intervallo da \\({{c-r}}\\) a \\({{c+r}}\\) con estremi esclusi: gli interi sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2*r",
+     "why": "Un estremo è stato incluso, mentre lì la distanza eguaglia \\({{r}}\\)."
+    },
+    {
+     "value": "2*r+1",
+     "why": "Entrambi gli estremi sono stati inclusi, mentre lì la distanza eguaglia \\({{r}}\\)."
+    },
+    {
+     "value": "r",
+     "why": "È il raggio invece del numero di interi dell'intervallo."
+    },
+    {
+     "value": "r-1",
+     "why": "È il conteggio di una sola metà dell'intervallo."
+    }
+   ]
+  },
+  {
+   "id": "mc05-assoluto-esterno",
+   "topic": "disequazione con valore assoluto",
+   "concepts": [
+    "disequazioni con valore assoluto",
+    "sistemi di disequazioni"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -20,
+     "to": 20
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "1-ceil(abs((c-b)/a-round((c-b)/a))-0.000001)",
+    "1-ceil(abs((0-c-b)/a-round((0-c-b)/a))-0.000001)",
+    "abs((c-b)/a)",
+    "abs((0-c-b)/a)"
+   ],
+   "answer": "(0-c-b)/a",
+   "check": "a*risposta+b+c",
+   "format": "\\(x<{{valore}}\\)",
+   "prompt": "Nell'insieme soluzione di \\(|{{a}}x{{sign(b)}}|>{{c}}\\), qual è la semiretta di sinistra?",
+   "explanation": "La disequazione equivale a \\({{a}}x{{sign(b)}}<-{{c}}\\) oppure \\({{a}}x{{sign(b)}}>{{c}}\\); la prima dà \\(x<{{risposta}}\\), la seconda \\(x>{{(c-b)/a}}\\).",
+   "distractors": [
+    {
+     "value": "(c-b)/a",
+     "why": "È l'estremo della semiretta di destra invece di quella di sinistra."
+    },
+    {
+     "value": "(c+b)/a",
+     "why": "Il termine noto è stato sommato invece che sottratto, e il segno del secondo membro trascurato."
+    },
+    {
+     "value": "0-(c-b)/a",
+     "why": "Il segno dell'intero estremo è stato invertito invece di quello del solo secondo membro."
+    },
+    {
+     "value": "0-c-b",
+     "why": "La divisione per il coefficiente è stata omessa."
+    }
+   ]
+  },
+  {
+   "id": "mc05-irrazionale",
+   "topic": "disequazione irrazionale",
+   "concepts": [
+    "disequazioni irrazionali",
+    "sistemi di disequazioni"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": -15,
+     "to": 15
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "A quale sistema equivale \\(\\sqrt{x{{sign(a)}}}<{{b}}\\)?",
+   "explanation": "La radice chiede radicando positivo o nullo, e il confronto con un numero positivo si eleva al quadrato: il sistema è \\(x{{sign(a)}}\\ge0\\) con \\(x{{sign(a)}}<{{b*b}}\\), cioè \\({{0-a}}\\le x<{{b*b-a}}\\).",
+   "choices": [
+    {
+     "text": "\\(x{{sign(a)}}\\ge0\\) e \\(x{{sign(a)}}<{{b*b}}\\)",
+     "correct": true
+    },
+    {
+     "text": "il solo \\(x{{sign(a)}}<{{b*b}}\\)",
+     "why": "Senza la condizione sul radicando entrerebbero valori che rendono il primo membro privo di significato."
+    },
+    {
+     "text": "il solo \\(x{{sign(a)}}\\ge0\\)",
+     "why": "Manca il confronto con \\({{b*b}}\\), che limita il radicando dall'alto."
+    },
+    {
+     "text": "\\(x{{sign(a)}}\\ge0\\) e \\(x{{sign(a)}}<{{b}}\\)",
+     "why": "Il secondo membro va elevato al quadrato, quindi la soglia vale \\({{b*b}}\\)."
+    },
+    {
+     "text": "\\(x{{sign(a)}}>{{b*b}}\\)",
+     "why": "Il verso della disuguaglianza è stato invertito nell'elevamento al quadrato."
+    }
+   ]
+  },
+  {
+   "id": "mc05-sistema",
+   "topic": "sistema di disequazioni",
+   "concepts": [
+    "sistemi di disequazioni",
+    "intervalli, intersezione e unione"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "p",
+     "from": -20,
+     "to": 6
+    },
+    {
+     "name": "q",
+     "from": 7,
+     "to": 24
+    },
+    {
+     "name": "r",
+     "from": -10,
+     "to": 10
+    },
+    {
+     "name": "s",
+     "from": 11,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "max(0,min(q,s)-max(p,r)-1)",
+    "abs(max(p,r)-min(q,s))",
+    "abs(p-r)",
+    "abs(q-s)"
+   ],
+   "answer": "min(q,s)-max(p,r)+1",
+   "check": "risposta-(min(q,s)-max(p,r)+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quante soluzioni intere ha il sistema \\({{p}}\\le x\\le{{q}}\\) e \\({{r}}\\le x\\le{{s}}\\)?",
+   "explanation": "L'intersezione va da \\({{max(p,r)}}\\) a \\({{min(q,s)}}\\), estremi inclusi, quindi le soluzioni intere sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "min(q,s)-max(p,r)",
+     "why": "Gli estremi inclusi sono stati contati come esclusi."
+    },
+    {
+     "value": "max(q,s)-min(p,r)+1",
+     "why": "È il conteggio sull'unione invece che sull'intersezione."
+    },
+    {
+     "value": "q-p+1",
+     "why": "È il conteggio sul solo primo intervallo."
+    },
+    {
+     "value": "s-r+1",
+     "why": "È il conteggio sul solo secondo intervallo."
+    }
+   ]
+  },
+  {
+   "id": "mc05-vincolo-geometrico",
+   "topic": "vincoli geometrici",
+   "concepts": [
+    "vincoli geometrici",
+    "quantità discrete e soluzioni intere"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 3,
+     "to": 30
+    },
+    {
+     "name": "b",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "max(0,b-a-1)",
+    "abs(a)",
+    "abs(2*a-1)"
+   ],
+   "answer": "2*a-1",
+   "check": "risposta-(2*a-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un triangolo ha due lati di \\({{a}}\\) e \\({{b}}\\) unità. Quanti valori interi può assumere il terzo lato?",
+   "explanation": "La disuguaglianza triangolare chiede \\({{b-a}}<c<{{a+b}}\\), quindi i valori interi vanno da \\({{b-a+1}}\\) a \\({{a+b-1}}\\) e sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2*a",
+     "why": "Un estremo è stato incluso, mentre lì il triangolo degenera in un segmento."
+    },
+    {
+     "value": "2*a+1",
+     "why": "Entrambi gli estremi sono stati inclusi, mentre lì il triangolo degenera."
+    },
+    {
+     "value": "a+b",
+     "why": "È la somma dei due lati invece del numero dei valori ammessi."
+    },
+    {
+     "value": "b-a",
+     "why": "È la differenza dei due lati invece del numero dei valori ammessi."
+    }
+   ]
+  },
+  {
+   "id": "mc05-regioni-piano",
+   "topic": "regioni del piano",
+   "concepts": [
+    "regioni del piano e vincoli lineari",
+    "intervalli, intersezione e unione"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(c)",
+    "max(0,c-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Il vincolo \\({{a}}x+{{b}}y\\le{{c}}\\) descrive un semipiano. Da quale parte della retta cade?",
+   "explanation": "Il punto \\((0;0)\\) dà \\(0\\le{{c}}\\), che è soddisfatto, quindi il semipiano è quello che contiene l'origine, con la retta inclusa nel bordo.",
+   "choices": [
+    {
+     "text": "dalla parte dell'origine, bordo incluso",
+     "correct": true
+    },
+    {
+     "text": "dalla parte opposta all'origine, bordo incluso",
+     "why": "Sostituendo \\((0;0)\\) si ottiene \\(0\\le{{c}}\\), quindi l'origine appartiene alla regione."
+    },
+    {
+     "text": "dalla parte dell'origine, bordo escluso",
+     "why": "La disuguaglianza ammette l'uguale, quindi i punti della retta appartengono alla regione."
+    },
+    {
+     "text": "dalla parte opposta all'origine, bordo escluso",
+     "why": "L'origine soddisfa il vincolo e il bordo è incluso, perché la disuguaglianza ammette l'uguale."
+    },
+    {
+     "text": "la regione si riduce alla sola retta",
+     "why": "Il vincolo è soddisfatto anche da punti interni al semipiano, come l'origine."
+    }
+   ]
+  },
+  {
+   "id": "mc05-disuguaglianze-notevoli",
+   "topic": "disuguaglianze notevoli",
+   "concepts": [
+    "disuguaglianze notevoli",
+    "quantità discrete e soluzioni intere"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(2*k-k*k)"
+   ],
+   "answer": "2*k",
+   "check": "risposta-2*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per \\(x>0\\), qual è il valore minimo di \\(x+\\dfrac{{{k*k}}}{x}\\)?",
+   "explanation": "La disuguaglianza fra media aritmetica e geometrica dà \\(x+\\dfrac{{{k*k}}}{x}\\ge2\\sqrt{{{k*k}}}=2\\cdot{{k}}={{risposta}}\\), con uguaglianza per \\(x={{k}}\\).",
+   "distractors": [
+    {
+     "value": "k",
+     "why": "È il valore di \\(x\\) che realizza il minimo, invece del minimo stesso."
+    },
+    {
+     "value": "k*k",
+     "why": "È il numeratore della frazione invece del minimo della somma."
+    },
+    {
+     "value": "k*k+1",
+     "why": "È il valore della somma per \\(x=1\\), che eccede il minimo."
+    },
+    {
+     "value": "4*k",
+     "why": "Il doppio della radice è stato raddoppiato una seconda volta."
+    }
+   ]
+  },
+  {
+   "id": "mc05-parametro",
+   "topic": "disequazione con parametro",
+   "concepts": [
+    "disequazioni con parametro",
+    "trasformazioni che conservano o invertono il verso"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "b",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(b)",
+    "abs(k)",
+    "max(0,ceil(abs(b/k-round(b/k))-0.000001))",
+    "abs(b-k)"
+   ],
+   "answer": "0-b/k",
+   "check": "0-k*risposta-b",
+   "format": "\\(x<{{frac(valore*k,k)}}\\)",
+   "prompt": "Nell'insieme soluzione di \\(kx>{{b}}\\) con \\(k=-{{k}}\\), qual è la semiretta che si ottiene?",
+   "explanation": "Con \\(k\\) negativo la divisione inverte il verso: \\(x<\\dfrac{{{b}}}{-{{k}}}={{frac(0-b,k)}}\\), mentre per \\(k\\) positivo resterebbe una semiretta di destra.",
+   "distractors": [
+    {
+     "value": "b/k",
+     "why": "Il verso è stato conservato e il segno del quoziente trascurato."
+    },
+    {
+     "value": "0-b*k",
+     "why": "Il parametro è stato moltiplicato invece che diviso."
+    },
+    {
+     "value": "0-b/k-1",
+     "why": "Un'unità di troppo è stata sottratta all'estremo."
+    },
+    {
+     "value": "0-b-k",
+     "why": "Il parametro è stato sottratto invece che diviso."
+    }
+   ]
+  },
+  {
+   "id": "mc05-intervalli",
+   "topic": "intersezione e unione di intervalli",
+   "concepts": [
+    "intervalli, intersezione e unione",
+    "ordine e verso della disuguaglianza"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "p",
+     "from": -18,
+     "to": 2
+    },
+    {
+     "name": "q",
+     "from": 3,
+     "to": 20
+    },
+    {
+     "name": "r",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "max(0,q-r-1)",
+    "max(0,r-p-1)",
+    "abs(q-r)",
+    "abs(r-p)",
+    "abs(p+q)",
+    "abs(r)"
+   ],
+   "answer": "q-r",
+   "check": "risposta-(q-r)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è l'ampiezza di \\([{{p}};{{q}}]\\cap[{{r}};+\\infty)\\)?",
+   "explanation": "L'intersezione parte dal maggiore degli estremi inferiori, \\({{r}}\\), e arriva a \\({{q}}\\), quindi ha ampiezza \\({{q}}{{sign(0-r)}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "q-p",
+     "why": "È l'ampiezza del solo primo intervallo."
+    },
+    {
+     "value": "r-p",
+     "why": "È la parte del primo intervallo esclusa dall'intersezione."
+    },
+    {
+     "value": "q+r",
+     "why": "Gli estremi sono stati sommati invece di sottratti."
+    },
+    {
+     "value": "q-r-1",
+     "why": "È il numero di interi interni invece dell'ampiezza dell'intervallo."
+    }
+   ]
+  }
+ ]
+}

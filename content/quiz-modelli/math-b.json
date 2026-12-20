@@ -1,0 +1,925 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-b",
+ "planet": 13,
+ "discipline": "Matematica",
+ "livello": "base",
+ "title": "Esistenza, unicità e approssimazione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mb-teorema-zeri",
+   "topic": "teorema degli zeri",
+   "concepts": [
+    "teorema degli zeri",
+    "esistenza di una radice"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": -12,
+     "to": 0
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "name": "u",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "v",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "max(0,b-a-1)",
+    "abs(u-v)",
+    "abs(a)",
+    "abs(b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Una funzione continua vale \\(-{{u}}\\) in \\({{a}}\\) e \\({{v}}\\) in \\({{b}}\\). Che cosa garantisce il teorema degli zeri?",
+   "explanation": "I valori agli estremi hanno segni opposti e la funzione è continua, quindi esiste almeno un punto dell'intervallo in cui si annulla; il teorema non dice quanti né dove.",
+   "choices": [
+    {
+     "text": "almeno uno zero nell'intervallo \\(({{a}};{{b}})\\)",
+     "correct": true
+    },
+    {
+     "text": "esattamente uno zero nell'intervallo",
+     "why": "L'unicità chiede un'ipotesi in più, come la monotonia stretta."
+    },
+    {
+     "text": "nessuno zero, perché i valori sono diversi da zero",
+     "why": "Proprio il cambio di segno fra i due estremi costringe la funzione ad attraversare lo zero."
+    },
+    {
+     "text": "uno zero esattamente nel punto medio",
+     "why": "Il teorema garantisce l'esistenza senza indicare la posizione dello zero."
+    },
+    {
+     "text": "almeno due zeri, uno per ciascun segno",
+     "why": "Un solo attraversamento basta a spiegare il cambio di segno."
+    }
+   ]
+  },
+  {
+   "id": "mb-continuita",
+   "topic": "continuità come ipotesi",
+   "concepts": [
+    "continuità come ipotesi",
+    "teorema degli zeri"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": -10,
+     "to": -1
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "max(0,b-a-1)",
+    "abs(a+b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "La funzione \\(\\dfrac{1}{x}\\) passa da valori negativi in \\({{a}}\\) a valori positivi in \\({{b}}\\), eppure non si annulla. Perché il teorema degli zeri tace?",
+   "explanation": "Il teorema richiede la continuità su tutto l'intervallo chiuso, mentre quella funzione perde significato in \\(x=0\\), che appartiene a \\([{{a}};{{b}}]\\).",
+   "choices": [
+    {
+     "text": "la funzione perde significato in \\(x=0\\), interno all'intervallo",
+     "correct": true
+    },
+    {
+     "text": "il cambio di segno non è abbastanza ampio",
+     "why": "L'ampiezza dei valori è ininfluente: conta il segno agli estremi insieme alla continuità."
+    },
+    {
+     "text": "l'intervallo è troppo esteso",
+     "why": "L'estensione dell'intervallo non entra fra le ipotesi del teorema."
+    },
+    {
+     "text": "il teorema vale soltanto per i polinomi",
+     "why": "Il teorema vale per ogni funzione continua sull'intervallo chiuso."
+    },
+    {
+     "text": "gli estremi vanno presi entrambi positivi",
+     "why": "Il teorema chiede proprio segni opposti agli estremi."
+    }
+   ]
+  },
+  {
+   "id": "mb-cambi-segno",
+   "topic": "tabulazione e cambi di segno",
+   "concepts": [
+    "tabulazione e cambi di segno",
+    "separazione delle radici"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,n-3)",
+    "abs(n-1-n)",
+    "abs(n-1-2)"
+   ],
+   "answer": "n-1",
+   "check": "risposta-(n-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una tabulazione su \\({{n}}\\) punti mostra segni alterni, da un punto al successivo. Quanti cambi di segno registra?",
+   "explanation": "Fra \\({{n}}\\) punti ci sono \\({{n-1}}\\) passaggi consecutivi, e ciascuno cambia segno: i cambi sono \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il numero di punti invece dei passaggi fra di essi."
+    },
+    {
+     "value": "n+1",
+     "why": "Un passaggio di troppo è stato contato."
+    },
+    {
+     "value": "n-2",
+     "why": "Un passaggio è stato escluso dal conteggio."
+    },
+    {
+     "value": "2*n",
+     "why": "Il numero di punti è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mb-unicita",
+   "topic": "unicità e monotonia stretta",
+   "concepts": [
+    "unicità e monotonia stretta",
+    "monotonia dimostrata senza derivate"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": -10,
+     "to": 0
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "max(0,b-a-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Una funzione continua su \\([{{a}};{{b}}]\\) cambia segno fra gli estremi ed è strettamente crescente. Quanti zeri ha nell'intervallo?",
+   "explanation": "Il cambio di segno garantisce almeno uno zero e la crescita stretta impedisce di assumere due volte lo stesso valore, quindi lo zero è uno soltanto.",
+   "choices": [
+    {
+     "text": "esattamente uno",
+     "correct": true
+    },
+    {
+     "text": "almeno uno, e il numero resta indeterminato",
+     "why": "La crescita stretta esclude la ripetizione dei valori, quindi lo zero è unico."
+    },
+    {
+     "text": "nessuno",
+     "why": "Il cambio di segno impone almeno un attraversamento dello zero."
+    },
+    {
+     "text": "due, uno per ciascun segno",
+     "why": "Una funzione strettamente crescente attraversa ogni quota una sola volta."
+    },
+    {
+     "text": "infiniti",
+     "why": "Una funzione strettamente crescente assume ogni valore al più una volta."
+    }
+   ]
+  },
+  {
+   "id": "mb-monotonia",
+   "topic": "monotonia dimostrata senza derivate",
+   "concepts": [
+    "monotonia dimostrata senza derivate",
+    "unicità e monotonia stretta"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "c",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(c-d)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Come si dimostra che \\(f(x)={{c}}x^3+{{d}}x\\) è strettamente crescente, senza ricorrere alle derivate?",
+   "explanation": "Presi \\(x_1<x_2\\), la differenza \\(f(x_2)-f(x_1)\\) si raccoglie come \\((x_2-x_1)\\left[{{c}}(x_2^2+x_2x_1+x_1^2)+{{d}}\\right]\\), e il contenuto della parentesi resta positivo, quindi la differenza conserva il segno di \\(x_2-x_1\\).",
+   "choices": [
+    {
+     "text": "raccogliendo \\(x_2-x_1\\) nella differenza dei valori",
+     "correct": true
+    },
+    {
+     "text": "verificando il segno in alcuni punti scelti",
+     "why": "Un controllo su punti isolati lascia aperta la possibilità di un tratto decrescente altrove."
+    },
+    {
+     "text": "osservando che i coefficienti sono positivi",
+     "why": "I coefficienti positivi suggeriscono la conclusione, mentre la dimostrazione chiede il confronto fra due valori qualsiasi."
+    },
+    {
+     "text": "mostrando che la funzione è dispari",
+     "why": "La simmetria dispari riguarda il legame fra \\(f(-x)\\) e \\(f(x)\\), diverso dalla monotonia."
+    },
+    {
+     "text": "calcolando il limite agli estremi",
+     "why": "Il comportamento lontano lascia aperto l'andamento nei tratti intermedi."
+    }
+   ]
+  },
+  {
+   "id": "mb-punto-medio",
+   "topic": "metodo di bisezione",
+   "concepts": [
+    "metodo di bisezione",
+    "intervallo che contiene la radice"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "a",
+     "from": -20,
+     "to": 10
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      32
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "1-ceil(abs((2*a+d)/2-round((2*a+d)/2))-0.000001)",
+    "abs((2*a+d)/2-a)",
+    "abs((2*a+d)/2-d)"
+   ],
+   "answer": "(2*a+d)/2",
+   "check": "2*risposta-2*a-d",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Il metodo di bisezione parte da \\([{{a}};{{a+d}}]\\). Qual è il primo punto medio?",
+   "explanation": "Il punto medio è la media degli estremi: \\(\\dfrac{{{a}}{{sign(a+d)}}}{2}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a+d",
+     "why": "È l'estremo destro invece del punto medio."
+    },
+    {
+     "value": "a",
+     "why": "È l'estremo sinistro invece del punto medio."
+    },
+    {
+     "value": "2*a+d",
+     "why": "La divisione per due è stata omessa."
+    },
+    {
+     "value": "d/2",
+     "why": "È la semiampiezza invece del punto medio."
+    }
+   ]
+  },
+  {
+   "id": "mb-ampiezza",
+   "topic": "intervallo che contiene la radice",
+   "concepts": [
+    "intervallo che contiene la radice",
+    "metodo di bisezione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "d",
+     "values": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+     ]
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(k)",
+    "1-ceil(abs(d/pow(2,k)-round(d/pow(2,k)))-0.000001)",
+    "max(0,d/pow(2,k)-1)"
+   ],
+   "answer": "d/pow(2,k)",
+   "check": "risposta*pow(2,k)-d",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un intervallo di ampiezza \\({{d}}\\) viene dimezzato \\({{k}}\\) volte. Quanto misura l'intervallo finale?",
+   "explanation": "Ogni passo dimezza l'ampiezza, quindi dopo \\({{k}}\\) passi resta \\(\\dfrac{{{d}}}{2^{{{k}}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "d/pow(2,k+1)",
+     "why": "Un dimezzamento di troppo è stato contato."
+    },
+    {
+     "value": "d-2*k",
+     "why": "I passi sono stati sottratti dall'ampiezza."
+    },
+    {
+     "value": "d/pow(2,k-1)",
+     "why": "Un dimezzamento è stato escluso dal conteggio."
+    },
+    {
+     "value": "d*pow(2,k)",
+     "why": "L'ampiezza è stata moltiplicata invece che divisa."
+    }
+   ]
+  },
+  {
+   "id": "mb-errore-massimo",
+   "topic": "errore massimo del punto medio",
+   "concepts": [
+    "errore massimo del punto medio",
+    "intervallo che contiene la radice"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "d",
+     "values": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+     ]
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(k)",
+    "1-ceil(abs(d/pow(2,k+1)-round(d/pow(2,k+1)))-0.000001)",
+    "max(0,d/pow(2,k+1)-1)"
+   ],
+   "answer": "d/pow(2,k+1)",
+   "check": "risposta*pow(2,k+1)-d",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Dopo \\({{k}}\\) dimezzamenti di un intervallo ampio \\({{d}}\\), si prende il punto medio come stima. Qual è l'errore massimo?",
+   "explanation": "L'intervallo finale misura \\(\\dfrac{{{d}}}{2^{{{k}}}}={{d/pow(2,k)}}\\) e il punto medio dista al più metà di quella misura: l'errore massimo è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "d/pow(2,k)",
+     "why": "È l'ampiezza dell'intervallo invece della distanza massima dal suo punto medio."
+    },
+    {
+     "value": "d/pow(2,k)*2",
+     "why": "L'ampiezza è stata raddoppiata invece di dimezzata."
+    },
+    {
+     "value": "d-pow(2,k+1)",
+     "why": "I dimezzamenti sono stati sottratti dall'ampiezza invece di dividerla."
+    },
+    {
+     "value": "d/pow(2,k+2)",
+     "why": "Un dimezzamento di troppo è stato contato."
+    }
+   ]
+  },
+  {
+   "id": "mb-numero-passi",
+   "topic": "numero di passi necessari",
+   "concepts": [
+    "numero di passi necessari",
+    "criterio di arresto"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "j",
+     "from": 1,
+     "to": 16
+    },
+    {
+     "name": "e",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(j)",
+    "abs(e)",
+    "max(0,j-e)",
+    "abs(j-e-e)",
+    "abs(j-e-j)"
+   ],
+   "answer": "j-e",
+   "check": "risposta-(j-e)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un intervallo di ampiezza \\({{pow(2,j)}}\\) va ridotto sotto \\({{pow(2,e)}}\\) con la bisezione. Quanti passi bastano?",
+   "explanation": "Ogni passo dimezza l'ampiezza, quindi servono tanti passi quante le potenze di due che separano le due misure: \\({{j}}-{{e}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "j",
+     "why": "È l'esponente dell'ampiezza iniziale invece della differenza fra gli esponenti."
+    },
+    {
+     "value": "j+e",
+     "why": "Gli esponenti sono stati sommati invece di sottratti."
+    },
+    {
+     "value": "pow(2,j-e)",
+     "why": "È il rapporto fra le due ampiezze invece del numero di dimezzamenti."
+    },
+    {
+     "value": "j-e+1",
+     "why": "Un passo di troppo è stato contato."
+    }
+   ]
+  },
+  {
+   "id": "mb-criterio-arresto",
+   "topic": "criterio di arresto",
+   "concepts": [
+    "criterio di arresto",
+    "residuo"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "e",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "name": "d",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(e)",
+    "abs(d)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Partendo da un intervallo ampio \\({{d}}\\), quale criterio di arresto garantisce un errore minore di \\(10^{-{{e}}}\\) sulla radice?",
+   "explanation": "La bisezione controlla l'ampiezza dell'intervallo, che limita la distanza dalla radice: fermarsi quando l'ampiezza scende sotto \\(2\\cdot10^{-{{e}}}\\) porta il punto medio entro \\(10^{-{{e}}}\\).",
+   "choices": [
+    {
+     "text": "fermarsi quando l'ampiezza scende sotto \\(2\\cdot10^{-{{e}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "fermarsi quando il residuo scende sotto \\(10^{-{{e}}}\\)",
+     "why": "Un residuo piccolo non limita da solo la distanza dalla radice, che dipende anche dalla pendenza."
+    },
+    {
+     "text": "fermarsi dopo \\({{e}}\\) passi",
+     "why": "Il numero di passi utili dipende dall'ampiezza iniziale oltre che dall'esponente della tolleranza."
+    },
+    {
+     "text": "fermarsi quando due stime successive coincidono",
+     "why": "Le stime della bisezione restano distinte a ogni passo, quindi il criterio non scatterebbe mai."
+    },
+    {
+     "text": "fermarsi quando l'ampiezza scende sotto \\(10^{-{{2*e}}}\\)",
+     "why": "Quella soglia è molto più severa del necessario e moltiplica i passi senza vantaggio."
+    }
+   ]
+  },
+  {
+   "id": "mb-segno-arrotondato",
+   "topic": "segno calcolato con valori arrotondati",
+   "concepts": [
+    "segno calcolato con valori arrotondati",
+    "residuo"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "e",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(e)",
+    "abs(k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un valore della funzione vale \\({{k}}\\cdot10^{-{{e+3}}}\\) e viene arrotondato a \\({{e}}\\) cifre decimali. Che cosa accade al segno?",
+   "explanation": "L'arrotondamento a \\({{e}}\\) decimali restituisce zero, quindi il segno sparisce e il confronto fra gli estremi perde il suo appiglio: il segno va valutato con precisione sufficiente.",
+   "choices": [
+    {
+     "text": "si perde, perché l'arrotondamento restituisce zero",
+     "correct": true
+    },
+    {
+     "text": "resta positivo, perché il valore lo è",
+     "why": "Il valore arrotondato a \\({{e}}\\) decimali diventa zero, quindi il segno non è più leggibile."
+    },
+    {
+     "text": "cambia, diventando negativo",
+     "why": "L'arrotondamento avvicina a zero senza oltrepassarlo."
+    },
+    {
+     "text": "resta leggibile con \\({{e}}\\) decimali",
+     "why": "Il valore è dell'ordine di \\(10^{-{{e+3}}}\\), mille volte più piccolo della precisione usata."
+    },
+    {
+     "text": "dipende dalla funzione scelta",
+     "why": "La perdita dipende dal confronto fra l'ordine di grandezza del valore e la precisione dell'arrotondamento."
+    }
+   ]
+  },
+  {
+   "id": "mb-residuo",
+   "topic": "residuo",
+   "concepts": [
+    "residuo",
+    "errore sulla radice"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(d)",
+    "abs(m*d-d)",
+    "abs(m*d-m)"
+   ],
+   "answer": "m*d",
+   "check": "risposta-m*d",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una funzione ha pendenza circa \\({{m}}\\) vicino alla radice. Se la stima dista \\({{d}}\\) dalla radice, quanto vale circa il residuo?",
+   "explanation": "Vicino alla radice la funzione si comporta come una retta di pendenza \\({{m}}\\), quindi il residuo vale circa \\({{m}}\\cdot{{d}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m*m*d",
+     "why": "La pendenza è stata contata due volte."
+    },
+    {
+     "value": "d",
+     "why": "La pendenza è stata trascurata."
+    },
+    {
+     "value": "m",
+     "why": "È la pendenza invece del residuo."
+    },
+    {
+     "value": "m+d",
+     "why": "Pendenza e distanza sono state sommate invece che moltiplicate."
+    }
+   ]
+  },
+  {
+   "id": "mb-errore-radice",
+   "topic": "errore sulla radice",
+   "concepts": [
+    "errore sulla radice",
+    "residuo"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "r",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      24,
+      36,
+      48,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(r)",
+    "1-ceil(abs(r/m-round(r/m))-0.000001)",
+    "abs(r/m-r)",
+    "abs(r/m-m)"
+   ],
+   "answer": "r/m",
+   "check": "risposta*m-r",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Il residuo vale \\({{r}}\\) e la pendenza vicino alla radice è circa \\({{m}}\\). Quanto dista circa la stima dalla radice?",
+   "explanation": "Dividendo il residuo per la pendenza si stima la distanza: \\(\\dfrac{{{r}}}{{{m}}}={{risposta}}\\), quindi una pendenza piccola rende un residuo piccolo poco rassicurante.",
+   "distractors": [
+    {
+     "value": "r*m",
+     "why": "Il residuo è stato moltiplicato per la pendenza invece di dividerlo."
+    },
+    {
+     "value": "r",
+     "why": "La pendenza è stata trascurata, prendendo il residuo come distanza."
+    },
+    {
+     "value": "r+m",
+     "why": "Residuo e pendenza sono stati sommati invece che divisi."
+    },
+    {
+     "value": "r-m",
+     "why": "La pendenza è stata sottratta invece di dividere."
+    }
+   ]
+  },
+  {
+   "id": "mb-certificazione",
+   "topic": "certificazione di un'approssimazione",
+   "concepts": [
+    "certificazione di un'approssimazione",
+    "intervallo che contiene la radice"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "e",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "x",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(e)",
+    "abs(x)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Che cosa certifica che la radice dista da \\({{x}}\\) meno di \\(10^{-{{e}}}\\)?",
+   "explanation": "Un cambio di segno fra \\({{x}}-10^{-{{e}}}\\) e \\({{x}}+10^{-{{e}}}\\), con la funzione continua, racchiude la radice in quell'intorno e fornisce la certificazione.",
+   "choices": [
+    {
+     "text": "un cambio di segno fra \\({{x}}-10^{-{{e}}}\\) e \\({{x}}+10^{-{{e}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "un residuo minore di \\(10^{-{{e}}}\\) in \\({{x}}\\)",
+     "why": "Il legame fra residuo e distanza passa dalla pendenza, quindi da solo non certifica l'errore."
+    },
+    {
+     "text": "il fatto che \\({{x}}\\) provenga da molti passi di bisezione",
+     "why": "Il numero di passi conta soltanto insieme all'ampiezza iniziale e agli estremi raggiunti."
+    },
+    {
+     "text": "la coincidenza con una stima ottenuta per altra via",
+     "why": "Due metodi possono sbagliare nella stessa direzione, quindi l'accordo non basta."
+    },
+    {
+     "text": "la continuità della funzione in \\({{x}}\\)",
+     "why": "La continuità è un'ipotesi necessaria, che da sola non limita la distanza dalla radice."
+    }
+   ]
+  },
+  {
+   "id": "mb-irrazionali",
+   "topic": "approssimazioni di radici irrazionali",
+   "concepts": [
+    "approssimazioni di radici irrazionali",
+    "separazione delle radici"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 10,
+     "to": 400
+    }
+   ],
+   "guards": [
+    "max(0,ceil(abs(sqrt(a)-round(sqrt(a)))-0.000001))",
+    "max(0,a-11)"
+   ],
+   "answer": "floor(sqrt(a))",
+   "check": "max(0,risposta*risposta-a)+max(0,a-(risposta+1)*(risposta+1))",
+   "format": "\\([{{valore}};{{valore+1}}]\\)",
+   "prompt": "Per approssimare \\(\\sqrt{{{a}}}\\) con la bisezione, quale intervallo di estremi interi consecutivi conviene scegliere?",
+   "explanation": "I quadrati che racchiudono \\({{a}}\\) sono \\({{floor(sqrt(a))*floor(sqrt(a))}}\\) e \\({{(floor(sqrt(a))+1)*(floor(sqrt(a))+1)}}\\), quindi la radice cade in \\([{{risposta}};{{risposta+1}}]\\), dove la funzione \\(x^2-{{a}}\\) cambia segno.",
+   "distractors": [
+    {
+     "value": "floor(sqrt(a))-1",
+     "why": "L'estremo inferiore è stato abbassato di un'unità, lasciando lo zero fuori dall'intervallo."
+    },
+    {
+     "value": "floor(sqrt(a))+1",
+     "why": "L'intervallo è stato spostato a destra, oltre la radice."
+    },
+    {
+     "value": "round(a/2)",
+     "why": "Il radicando è stato dimezzato invece di cercarne la radice."
+    },
+    {
+     "value": "floor(sqrt(a))*2",
+     "why": "L'estremo è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mb-controllo",
+   "topic": "controllo nelle equazioni di partenza",
+   "concepts": [
+    "controllo nelle equazioni di partenza",
+    "certificazione di un'approssimazione"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Dopo aver elevato al quadrato un'equazione e aver ottenuto la stima \\({{k}}\\), perché conviene sostituirla nell'equazione di partenza?",
+   "explanation": "L'elevamento al quadrato aggiunge soluzioni che annullano la forma trasformata senza risolvere quella originale, quindi la sostituzione nell'equazione di partenza le individua.",
+   "choices": [
+    {
+     "text": "perché l'elevamento al quadrato può aggiungere soluzioni estranee",
+     "correct": true
+    },
+    {
+     "text": "perché il calcolo numerico arrotonda sempre per eccesso",
+     "why": "Gli arrotondamenti vanno in entrambe le direzioni, e il controllo serve contro un altro rischio."
+    },
+    {
+     "text": "perché l'equazione di partenza ha sempre più soluzioni",
+     "why": "La trasformazione aggiunge soluzioni, quindi l'originale ne ha al più altrettante."
+    },
+    {
+     "text": "per misurare la pendenza vicino alla radice",
+     "why": "La pendenza si stima con valori vicini fra loro, mentre qui il controllo riguarda la validità della soluzione."
+    },
+    {
+     "text": "perché la bisezione richiede un'equazione di secondo grado",
+     "why": "La bisezione chiede soltanto continuità e cambio di segno."
+    }
+   ]
+  },
+  {
+   "id": "mb-confronto",
+   "topic": "confronto fra metodi",
+   "concepts": [
+    "confronto fra metodi",
+    "numero di passi necessari"
+   ],
+   "difficulty": "alta",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Dopo \\({{k}}\\) passi, quale vantaggio conserva la bisezione rispetto a metodi più rapidi come quello delle tangenti?",
+   "explanation": "La bisezione dimezza un intervallo che contiene la radice a ogni passo, quindi fornisce una limitazione certa dell'errore e converge sotto le sole ipotesi di continuità e cambio di segno.",
+   "choices": [
+    {
+     "text": "fornisce a ogni passo una limitazione certa dell'errore",
+     "correct": true
+    },
+    {
+     "text": "raggiunge la radice in meno passi",
+     "why": "I metodi basati sulla pendenza convergono più in fretta, quando convergono."
+    },
+    {
+     "text": "non richiede di valutare la funzione",
+     "why": "Ogni passo chiede il segno della funzione nel punto medio."
+    },
+    {
+     "text": "trova tutte le radici insieme",
+     "why": "La bisezione segue una sola radice per volta, quella racchiusa nell'intervallo."
+    },
+    {
+     "text": "funziona anche su funzioni discontinue",
+     "why": "La continuità resta l'ipotesi che lega il cambio di segno all'esistenza dello zero."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,965 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p08",
+ "planet": 21,
+ "discipline": "Matematica",
+ "livello": "avanzato",
+ "title": "Iterazioni, stabilità e precisione numerica · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp08-punto-fisso",
+   "topic": "orbite e punti fissi",
+   "concepts": [
+    "orbite e punti fissi",
+    "costruzione a ragnatela"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": -20,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-1)",
+    "abs(b)",
+    "1-ceil(abs(b/(1-a)-round(b/(1-a)))-0.000001)",
+    "abs(b/(1-a))",
+    "abs(b/(1-a)-b)"
+   ],
+   "answer": "b/(1-a)",
+   "check": "risposta*(1-a)-b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il punto fisso della mappa \\(x_{k+1}={{a}}x_k{{sign(b)}}\\)?",
+   "explanation": "Il punto fisso risolve \\(x={{a}}x{{sign(b)}}\\), quindi \\(x=\\dfrac{{{b}}}{1-{{a}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "b/(a-1)",
+     "why": "Il segno del denominatore risulta invertito."
+    },
+    {
+     "value": "b",
+     "why": "Il coefficiente moltiplicativo è stato trascurato."
+    },
+    {
+     "value": "b*(1-a)",
+     "why": "Il denominatore è stato moltiplicato invece che diviso."
+    },
+    {
+     "value": "b*a",
+     "why": "Il coefficiente è stato moltiplicato invece di comparire al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "mp08-ragnatela",
+   "topic": "costruzione a ragnatela",
+   "concepts": [
+    "costruzione a ragnatela",
+    "stabilità e derivata nel punto fisso"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "name": "b",
+     "from": -15,
+     "to": 15
+    }
+   ],
+   "guards": [
+    "abs(a-1)",
+    "abs(b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "La mappa \\(x_{k+1}={{a}}x_k{{sign(b)}}\\) ha coefficiente \\({{a}}\\). Che cosa mostra la costruzione a ragnatela attorno al punto fisso?",
+   "explanation": "Il coefficiente supera uno in valore assoluto, quindi ogni scarto dal punto fisso viene moltiplicato per \\({{a}}\\) a ogni passo: la spezzata si allontana e il punto fisso è instabile.",
+   "choices": [
+    {
+     "text": "una spezzata che si allontana dal punto fisso",
+     "correct": true
+    },
+    {
+     "text": "una spezzata che converge al punto fisso",
+     "why": "La convergenza chiede un coefficiente minore di uno in valore assoluto, mentre qui vale \\({{a}}\\)."
+    },
+    {
+     "text": "un ciclo di periodo due",
+     "why": "I cicli compaiono con mappe non lineari, mentre questa è affine."
+    },
+    {
+     "text": "una spezzata che resta ferma",
+     "why": "Soltanto partendo esattamente dal punto fisso la spezzata resterebbe ferma."
+    },
+    {
+     "text": "una spirale attorno al punto fisso",
+     "why": "Le spirali compaiono con coefficienti complessi, mentre qui il coefficiente è reale e positivo."
+    }
+   ]
+  },
+  {
+   "id": "mp08-contrazioni",
+   "topic": "contrazioni e stime dell'errore",
+   "concepts": [
+    "contrazioni e stime dell'errore",
+    "orbite e punti fissi"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      2,
+      4,
+      5,
+      10,
+      20,
+      25,
+      50
+     ]
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(n)",
+    "max(0,1000000000-pow(q,n))",
+    "abs(pow(q,n)-q*n)"
+   ],
+   "answer": "pow(q,n)",
+   "check": "risposta-pow(q,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una contrazione riduce la distanza di un fattore \\(\\dfrac{1}{{{q}}}\\) a ogni passo. Di quale fattore cala l'errore dopo \\({{n}}\\) passi?",
+   "explanation": "I fattori si moltiplicano, quindi l'errore cala di \\({{q}}^{{{n}}}={{risposta}}\\) volte: la stima vale qualunque sia il punto di partenza.",
+   "distractors": [
+    {
+     "value": "q*n",
+     "why": "Il fattore è stato moltiplicato per il numero di passi invece di comparire come potenza."
+    },
+    {
+     "value": "q",
+     "why": "Il numero di passi è stato trascurato."
+    },
+    {
+     "value": "pow(q,n-1)",
+     "why": "Un passo è stato escluso dal conteggio."
+    },
+    {
+     "value": "pow(n,q)",
+     "why": "Base ed esponente sono stati scambiati."
+    }
+   ]
+  },
+  {
+   "id": "mp08-logistica",
+   "topic": "mappa logistica",
+   "concepts": [
+    "mappa logistica",
+    "biforcazioni"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "r",
+     "from": 110,
+     "to": 399
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "max(0,r-110)"
+   ],
+   "answer": "100*(r-100)/r",
+   "check": "risposta*r-100*(r-100)",
+   "format": "\\({{valore|2}}\\%\\)",
+   "prompt": "La mappa logistica \\(x_{k+1}={{r/100|2}}x_k(1-x_k)\\) ha un punto fisso diverso da zero. Quale valore assume, in percentuale?",
+   "explanation": "Il punto fisso risolve \\(x={{r/100|2}}x(1-x)\\), quindi \\(x=1-\\dfrac{1}{{{r/100|2}}}={{risposta|2}}\\%\\).",
+   "distractors": [
+    {
+     "value": "r",
+     "why": "È il parametro della mappa invece del punto fisso."
+    },
+    {
+     "value": "100-100*(r-100)/r",
+     "why": "È il complemento del punto fisso."
+    },
+    {
+     "value": "50",
+     "why": "Il punto fisso è stato preso al centro dell'intervallo, valore corretto soltanto per un parametro particolare."
+    },
+    {
+     "value": "100",
+     "why": "È l'estremo dell'intervallo invece del punto fisso."
+    }
+   ]
+  },
+  {
+   "id": "mp08-stabilita",
+   "topic": "stabilità e derivata nel punto fisso",
+   "concepts": [
+    "stabilità e derivata nel punto fisso",
+    "cicli e moltiplicatore"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 99
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(p-100)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "In un punto fisso la derivata della mappa vale \\({{p/100|2}}\\). Che cosa se ne deduce?",
+   "explanation": "Il valore assoluto della derivata resta sotto uno, quindi gli scarti si riducono a ogni passo e il punto fisso attrae le orbite vicine.",
+   "choices": [
+    {
+     "text": "il punto fisso è attrattivo",
+     "correct": true
+    },
+    {
+     "text": "il punto fisso è repulsivo",
+     "why": "La repulsione chiede una derivata maggiore di uno in valore assoluto."
+    },
+    {
+     "text": "il punto fisso è un centro di oscillazioni periodiche",
+     "why": "Una derivata positiva minore di uno porta avvicinamento monotòno, senza oscillazioni."
+    },
+    {
+     "text": "la stabilità dipende dal punto di partenza",
+     "why": "La derivata garantisce l'attrazione per ogni punto abbastanza vicino."
+    },
+    {
+     "text": "la mappa ha un ciclo di periodo due",
+     "why": "I cicli di periodo due nascono quando la derivata vale \\(-1\\), e qui è positiva."
+    }
+   ]
+  },
+  {
+   "id": "mp08-cicli",
+   "topic": "cicli e moltiplicatore",
+   "concepts": [
+    "cicli e moltiplicatore",
+    "mappa logistica"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a*b-a)",
+    "abs(a*b-b)",
+    "abs(a*b-a-b)"
+   ],
+   "answer": "a*b",
+   "check": "risposta-a*b",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un ciclo di periodo due visita due punti dove la derivata della mappa vale \\({{a}}\\) e \\({{b}}\\). Quanto vale il moltiplicatore del ciclo?",
+   "explanation": "Il moltiplicatore è il prodotto delle derivate lungo il ciclo: \\({{a}}\\cdot{{b}}={{risposta}}\\), e supera uno, quindi il ciclo è instabile.",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "Le derivate sono state sommate invece che moltiplicate."
+    },
+    {
+     "value": "a",
+     "why": "È una sola delle due derivate."
+    },
+    {
+     "value": "(a+b)/2",
+     "why": "È la media delle derivate invece del loro prodotto."
+    },
+    {
+     "value": "a*b*2",
+     "why": "Il prodotto è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp08-biforcazioni",
+   "topic": "biforcazioni",
+   "concepts": [
+    "biforcazioni",
+    "mappa logistica"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,1000000000-pow(2,n))"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Dopo \\({{n}}\\) raddoppi di periodo, un ciclo della mappa logistica ha periodo \\({{pow(2,n)}}\\). Che cosa accade agli intervalli di parametro fra un raddoppio e il successivo?",
+   "explanation": "Gli intervalli si accorciano di un fattore che tende alla costante di Feigenbaum, circa \\(4{,}669\\), quindi la cascata di raddoppi si accumula a un valore finito del parametro.",
+   "choices": [
+    {
+     "text": "si accorciano di un fattore quasi costante",
+     "correct": true
+    },
+    {
+     "text": "restano di ampiezza costante",
+     "why": "Se fossero costanti la cascata si estenderebbe indefinitamente, mentre si accumula a un parametro finito."
+    },
+    {
+     "text": "si allungano a ogni raddoppio",
+     "why": "Gli intervalli si accorciano, ed è questa la ragione dell'accumulazione."
+    },
+    {
+     "text": "si accorciano di un fattore \\({{pow(2,n)}}\\)",
+     "why": "Il fattore tende a una costante universale, indipendente dal numero di raddoppi."
+    },
+    {
+     "text": "spariscono dopo il terzo raddoppio",
+     "why": "I raddoppi proseguono in numero infinito, in intervalli sempre più stretti."
+    }
+   ]
+  },
+  {
+   "id": "mp08-sensibilita",
+   "topic": "sensibilità alle condizioni iniziali",
+   "concepts": [
+    "sensibilità alle condizioni iniziali",
+    "contrazioni e stime dell'errore"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "l",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(l-1)",
+    "abs(n)",
+    "max(0,1000000000-pow(l,n))",
+    "abs(pow(l,n)-l*n)"
+   ],
+   "answer": "pow(l,n)",
+   "check": "risposta-pow(l,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Uno scarto iniziale viene moltiplicato per \\({{l}}\\) a ogni passo. Di quanto è cresciuto dopo \\({{n}}\\) passi?",
+   "explanation": "La crescita è esponenziale: \\({{l}}^{{{n}}}={{risposta}}\\), quindi la precisione iniziale si consuma dopo pochi passi.",
+   "distractors": [
+    {
+     "value": "l*n",
+     "why": "Il fattore è stato moltiplicato per il numero di passi invece di comparire come potenza."
+    },
+    {
+     "value": "l+n",
+     "why": "Fattore e passi sono stati sommati."
+    },
+    {
+     "value": "pow(l,n-1)",
+     "why": "Un passo è stato escluso dal conteggio."
+    },
+    {
+     "value": "pow(n,l)",
+     "why": "Base ed esponente sono stati scambiati."
+    }
+   ]
+  },
+  {
+   "id": "mp08-residuo",
+   "topic": "residuo ed errore in avanti",
+   "concepts": [
+    "residuo ed errore in avanti",
+    "condizionamento"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      20,
+      24,
+      30,
+      36,
+      48,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(d)",
+    "1-ceil(abs(d/m-round(d/m))-0.000001)",
+    "abs(d/m-d)",
+    "abs(d/m-m)"
+   ],
+   "answer": "d/m",
+   "check": "risposta*m-d",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Il residuo vale \\({{d}}\\) e la pendenza vicino alla soluzione è \\({{m}}\\). Quanto vale l'errore in avanti?",
+   "explanation": "L'errore in avanti si stima dividendo il residuo per la pendenza: \\(\\dfrac{{{d}}}{{{m}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "d*m",
+     "why": "Il residuo è stato moltiplicato per la pendenza invece di dividerlo."
+    },
+    {
+     "value": "d",
+     "why": "La pendenza è stata trascurata."
+    },
+    {
+     "value": "m",
+     "why": "È la pendenza invece dell'errore."
+    },
+    {
+     "value": "d-m",
+     "why": "La pendenza è stata sottratta invece di dividere."
+    }
+   ]
+  },
+  {
+   "id": "mp08-condizionamento",
+   "topic": "condizionamento",
+   "concepts": [
+    "condizionamento",
+    "residuo ed errore in avanti"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      10,
+      100,
+      1000,
+      10000,
+      100000,
+      1000000,
+      10000000
+     ]
+    },
+    {
+     "name": "e",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(e)",
+    "1-ceil(abs(k*e-round(k*e))-0.000001)",
+    "abs(k*e-k)",
+    "abs(k*e-e)"
+   ],
+   "answer": "k*e",
+   "check": "risposta-k*e",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un problema ha numero di condizionamento \\({{k}}\\) e i dati portano un errore relativo di \\({{e}}\\) unità sull'ultima cifra. Di quanto può crescere l'errore sul risultato?",
+   "explanation": "Il numero di condizionamento moltiplica l'errore dei dati: \\({{k}}\\cdot{{e}}={{risposta}}\\) unità, quindi un problema malcondizionato amplifica anche dati accurati.",
+   "distractors": [
+    {
+     "value": "k+e",
+     "why": "I due valori sono stati sommati invece che moltiplicati."
+    },
+    {
+     "value": "k",
+     "why": "L'errore dei dati è stato trascurato."
+    },
+    {
+     "value": "e",
+     "why": "Il condizionamento è stato trascurato."
+    },
+    {
+     "value": "k/e",
+     "why": "Il condizionamento è stato diviso invece che moltiplicato."
+    }
+   ]
+  },
+  {
+   "id": "mp08-radici-multiple",
+   "topic": "radici multiple",
+   "concepts": [
+    "radici multiple",
+    "metodo di Newton e convergenza quadratica"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "e",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(m-1)",
+    "abs(e)",
+    "1-ceil(abs(e*m-round(e*m))-0.000001)",
+    "abs(e*m-e)",
+    "abs(e*m-m)"
+   ],
+   "answer": "e*m",
+   "check": "risposta-e*m",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una radice di molteplicità \\({{m}}\\) viene cercata con precisione di \\({{e}}\\) cifre. Quante cifre di precisione servono sul valore della funzione?",
+   "explanation": "Vicino a una radice multipla la funzione vale come la potenza \\({{m}}\\)-esima dello scarto, quindi per \\({{e}}\\) cifre sulla radice ne servono \\({{m}}\\cdot{{e}}={{risposta}}\\) sul valore.",
+   "distractors": [
+    {
+     "value": "e",
+     "why": "La molteplicità è stata trascurata."
+    },
+    {
+     "value": "m",
+     "why": "È la molteplicità invece del numero di cifre."
+    },
+    {
+     "value": "e+m",
+     "why": "I due valori sono stati sommati invece che moltiplicati."
+    },
+    {
+     "value": "e*m*2",
+     "why": "Il numero di cifre è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp08-cancellazione",
+   "topic": "cancellazione numerica",
+   "concepts": [
+    "cancellazione numerica",
+    "arrotondamento e precisione finita"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 3,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(d)",
+    "max(0,k-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Si sottraggono due numeri vicini, noti con \\({{k}}\\) cifre esatte, e il risultato ha \\({{d}}\\) cifre significative. Che cosa è accaduto?",
+   "explanation": "La sottrazione ha cancellato le cifre iniziali comuni, lasciando in evidenza gli errori di arrotondamento: le cifre esatte residue sono molte meno di \\({{k}}\\), ed è il motivo per cui conviene riscrivere la formula.",
+   "choices": [
+    {
+     "text": "le cifre iniziali comuni si sono cancellate",
+     "correct": true
+    },
+    {
+     "text": "la precisione della macchina è stata superata",
+     "why": "La macchina conserva le sue cifre: a sparire sono le cifre significative del risultato."
+    },
+    {
+     "text": "i due numeri erano affetti da errori diversi",
+     "why": "La perdita avviene anche con dati esatti fino alla \\({{k}}\\)-esima cifra."
+    },
+    {
+     "text": "la sottrazione ha introdotto un errore di troncamento",
+     "why": "La sottrazione di numeri vicini è esatta in aritmetica di macchina: il problema è la perdita di cifre significative."
+    },
+    {
+     "text": "il risultato è stato arrotondato a \\({{d}}\\) cifre",
+     "why": "L'arrotondamento finale non spiega la perdita, che nasce dall'annullamento delle cifre comuni."
+    }
+   ]
+  },
+  {
+   "id": "mp08-arrotondamento",
+   "topic": "arrotondamento e precisione finita",
+   "concepts": [
+    "arrotondamento e precisione finita",
+    "cancellazione numerica"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "b",
+     "from": 11,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(b)",
+    "abs(b-1-b)",
+    "abs(b-1-2)"
+   ],
+   "answer": "b-1",
+   "check": "risposta-(b-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una macchina usa \\({{b}}\\) bit di mantissa, compreso quello implicito. Quanti bit restano memorizzati?",
+   "explanation": "Il bit più significativo di una mantissa normalizzata vale sempre uno, quindi resta implicito e ne vengono memorizzati \\({{b}}-1={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "b",
+     "why": "Il bit implicito è stato contato fra quelli memorizzati."
+    },
+    {
+     "value": "b+1",
+     "why": "Un bit di troppo è stato contato."
+    },
+    {
+     "value": "2*b",
+     "why": "Il numero di bit è stato raddoppiato."
+    },
+    {
+     "value": "b-2",
+     "why": "Due bit sono stati esclusi invece di uno."
+    }
+   ]
+  },
+  {
+   "id": "mp08-newton",
+   "topic": "metodo di Newton e convergenza quadratica",
+   "concepts": [
+    "metodo di Newton e convergenza quadratica",
+    "contrazioni e stime dell'errore"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "k",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(n)",
+    "max(0,1000000-k*pow(2,n))",
+    "abs(k*pow(2,n)-k-n)",
+    "abs(k*pow(2,n)-k*n)"
+   ],
+   "answer": "k*pow(2,n)",
+   "check": "risposta-k*pow(2,n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Partendo da \\({{k}}\\) cifre esatte, quante se ne hanno dopo \\({{n}}\\) passi del metodo di Newton?",
+   "explanation": "Ogni passo raddoppia le cifre esatte, quindi dopo \\({{n}}\\) passi se ne hanno \\({{k}}\\cdot2^{{{n}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "k*n",
+     "why": "La crescita è stata presa lineare invece che quadratica."
+    },
+    {
+     "value": "k+n",
+     "why": "I passi sono stati sommati alle cifre."
+    },
+    {
+     "value": "k*pow(2,n-1)",
+     "why": "Un passo è stato escluso dal conteggio."
+    },
+    {
+     "value": "pow(2,n)",
+     "why": "Le cifre di partenza sono state trascurate."
+    }
+   ]
+  },
+  {
+   "id": "mp08-intervalli",
+   "topic": "intervalli certificati",
+   "concepts": [
+    "intervalli certificati",
+    "stabilità all'indietro"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "e",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(e)",
+    "abs(k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un calcolo con aritmetica degli intervalli restituisce un intervallo di ampiezza \\(10^{-{{e}}}\\) dopo \\({{k}}\\) operazioni. Che cosa garantisce?",
+   "explanation": "L'aritmetica degli intervalli propaga estremi garantiti, quindi il risultato esatto cade con certezza dentro l'intervallo: l'ampiezza è una limitazione dimostrata dell'errore.",
+   "choices": [
+    {
+     "text": "che il risultato esatto cade dentro l'intervallo",
+     "correct": true
+    },
+    {
+     "text": "che l'errore vale esattamente \\(10^{-{{e}}}\\)",
+     "why": "L'ampiezza limita l'errore dall'alto, che può risultare assai minore."
+    },
+    {
+     "text": "che il calcolo ha usato \\({{k}}\\) cifre esatte",
+     "why": "Il numero di operazioni e le cifre esatte sono quantità distinte."
+    },
+    {
+     "text": "che ogni operazione ha introdotto lo stesso errore",
+     "why": "Gli errori si accumulano in modo diverso a seconda delle operazioni."
+    },
+    {
+     "text": "che il risultato è il più accurato possibile",
+     "why": "L'aritmetica degli intervalli garantisce l'inclusione, senza garantire la minima ampiezza."
+    }
+   ]
+  },
+  {
+   "id": "mp08-indietro",
+   "topic": "stabilità all'indietro",
+   "concepts": [
+    "stabilità all'indietro",
+    "condizionamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "e",
+     "values": [
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+     ]
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(e)",
+    "abs(k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un algoritmo su \\({{k}}\\) dati è stabile all'indietro con errore \\(10^{-{{e}}}\\). Che cosa afferma questa proprietà?",
+   "explanation": "La stabilità all'indietro dice che il risultato calcolato è la soluzione esatta di un problema vicino, con dati modificati di \\(10^{-{{e}}}\\): l'errore sul risultato dipende poi dal condizionamento.",
+   "choices": [
+    {
+     "text": "il risultato è esatto per dati vicini di \\(10^{-{{e}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "il risultato dista da quello esatto meno di \\(10^{-{{e}}}\\)",
+     "why": "Quella è la stabilità in avanti, che segue soltanto unendo la stabilità all'indietro al condizionamento."
+    },
+    {
+     "text": "l'algoritmo usa \\({{k}}\\) cifre esatte",
+     "why": "Il numero di dati e le cifre esatte sono quantità distinte."
+    },
+    {
+     "text": "l'algoritmo è privo di errori di arrotondamento",
+     "why": "Gli arrotondamenti ci sono: la proprietà li reinterpreta come perturbazioni dei dati."
+    },
+    {
+     "text": "il problema è bencondizionato",
+     "why": "Il condizionamento riguarda il problema, mentre la stabilità riguarda l'algoritmo."
+    }
+   ]
+  },
+  {
+   "id": "mp08-bacini",
+   "topic": "bacini di attrazione nel piano complesso",
+   "concepts": [
+    "bacini di attrazione nel piano complesso",
+    "metodo di Newton e convergenza quadratica"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Il metodo di Newton applicato a \\(z^{{{n}}}-1\\) nel piano complesso ha \\({{n}}\\) radici. Come si presentano i bacini di attrazione?",
+   "explanation": "I bacini si incontrano lungo un confine frattale: vicino a quel confine punti arbitrariamente vicini convergono a radici diverse, benché ciascun bacino abbia la propria radice.",
+   "choices": [
+    {
+     "text": "con un confine frattale, dove bacini diversi si toccano",
+     "correct": true
+    },
+    {
+     "text": "come \\({{n}}\\) settori circolari regolari",
+     "why": "I confini presentano struttura a ogni scala, invece di essere rettilinei."
+    },
+    {
+     "text": "come \\({{n}}\\) dischi disgiunti",
+     "why": "I bacini si estendono fino a infinito e si interpongono l'uno all'altro."
+    },
+    {
+     "text": "come un unico bacino per tutte le radici",
+     "why": "Ogni radice attrae un proprio insieme di punti iniziali."
+    },
+    {
+     "text": "senza confine, perché il metodo converge sempre",
+     "why": "Esistono punti iniziali che non convergono ad alcuna radice."
+    }
+   ]
+  },
+  {
+   "id": "mp08-duali",
+   "topic": "numeri duali e derivazione automatica",
+   "concepts": [
+    "numeri duali e derivazione automatica",
+    "metodo di Newton e convergenza quadratica"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "x0",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(x0)",
+    "abs(2*a*x0-a)",
+    "abs(2*a*x0-x0)",
+    "abs(2*a*x0-a*x0*x0)"
+   ],
+   "answer": "2*a*x0",
+   "check": "risposta-2*a*x0",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Valutando \\(f(x)={{a}}x^2\\) in \\({{x0}}+\\varepsilon\\) con \\(\\varepsilon^2=0\\), quale coefficiente di \\(\\varepsilon\\) si ottiene?",
+   "explanation": "Lo sviluppo dà \\({{a}}({{x0}}+\\varepsilon)^2={{a*x0*x0}}+{{2*a*x0}}\\varepsilon\\), perché \\(\\varepsilon^2\\) si annulla: il coefficiente è la derivata, \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*x0*x0",
+     "why": "È il valore della funzione invece della derivata."
+    },
+    {
+     "value": "a*x0",
+     "why": "Il fattore due dello sviluppo è stato trascurato."
+    },
+    {
+     "value": "a",
+     "why": "È il coefficiente della funzione invece della derivata."
+    },
+    {
+     "value": "2*a",
+     "why": "La variabile è stata trascurata nella derivata."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+// The console of the simulations (2.1.0): it turns the buffer of src/quiz/terminale.js into rows of a monospaced
+// grid and draws them. The logic of the commands lives in terminale.js and knows nothing of the canvas; here there
+// is no state, so the same rows can be measured in a test.
+import { wrapLines } from './testo.js';
+import { PROMPT, remaining, current, num } from './terminale.js';
+
+/** Two monospaced sizes: the small one fits a telephone, the large one is what a wide screen reads. */
+export const MONO = 'mono';
+export const MONO_LARGE = 'mono2';
+export const face = width => (width >= 760 ? MONO_LARGE : MONO);
+/** The colour of each tone of line, resolved against the palette of the site by the caller. */
+export const TONE = { out: 'muted', cmd: 'cyan', ask: 'pale', opt: 'pale', good: 'lime', bad: 'red', note: 'amber', title: 'cyan' };
+/** The width of one character of the monospaced face, measured against the atlas. */
+export const advance = (R, style = MONO) => R.textWidth('M', style) || (style === MONO_LARGE ? 10.839 : 9.031);
+export const lineHeight = style => (style === MONO_LARGE ? 25 : 21);
+export const LINE = 21;
+/** A line reads badly past about a hundred characters, so the grid stops there however wide the panel is. */
+export const MAX_COLS = 104;
+
+/** The buffer broken into rows of at most `cols` characters, oldest first, each keeping the marks of its line. */
+export function layout(lines, cols) {
+    const rows = [];
+    for (const l of lines) {
+        const pezzi = wrapLines(l.text, Math.max(8, cols));
+        pezzi.forEach((t, i) => rows.push({ text: t, tone: l.tone, answer: l.answer, question: l.question, head: l.head, first: i === 0 }));
+    }
+    return rows;
+}
+
+/** The rows on screen: the last `height` of them, climbing by `scroll` rows towards the beginning. */
+export function visible(rows, height, scroll = 0) {
+    const h = Math.max(1, height), top = Math.max(0, rows.length - h - Math.max(0, scroll));
+    return rows.slice(top, top + h);
+}
+
+/** How far back the buffer can be scrolled, in rows. */
+export function maxScroll(rows, height) { return Math.max(0, rows.length - Math.max(1, height)); }
+
+/**
+ * Where the question on screen begins and ends among the visible rows: from the last heading of that question to
+ * its last row. The band drawn around it is what tells the reader where to look.
+ */
+export function band(shown, id) {
+    if (!id) return null;
+    let start = -1, end = -1;
+    shown.forEach((r, i) => {
+        if (r.question !== id) return;
+        if (r.head && r.first) { start = i; end = i; return; }
+        if (start >= 0) end = i;
+    });
+    return start >= 0 && end >= start ? { start, end } : null;
+}
+
+/**
+ * The heading of the console: where the prova stands, in the pieces the drawing places itself. With `cols` the two
+ * pieces are shortened until they fit side by side, since a narrow panel would otherwise overlap them.
+ */
+export function heading(t, now = Date.now(), cols = MAX_COLS) {
+    const stringa = (left, right, breve) => {
+        if (left.length + right.length + 3 <= cols) return { left, right };
+        if (breve.length + right.length + 3 <= cols) return { left: breve, right };
+        return { left: '', right: right.length <= cols ? right : right.slice(0, cols) };
+    };
+    if (!t.run || t.run.ended) {
+        const esito = t.report ? `esito ${num(t.report.centesimi)}/100 · ${t.report.scope}` : 'nessuna prova in corso';
+        const breve = t.report ? `esito ${num(t.report.centesimi)}/100` : 'nessuna prova';
+        return { ...stringa(esito, t.avanzati ? 'avanzati inclusi' : 'solo argomenti di base', breve), quota: 1, tempo: null };
+    }
+    const q = current(t), tot = t.run.questions.length, n = Math.min(t.run.index + 1, tot);
+    const s = remaining(t, now), mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
+    const totale = Math.max(1, Math.round((t.run.deadline - t.run.startedAt) / 1000));
+    const lungo = `quesito ${n}/${tot} · date ${Object.keys(t.run.answers).length} · ${mm}:${ss}`;
+    const corto = `${n}/${tot} · ${mm}:${ss}`;
+    const sinistra = `${t.run.scope}${q ? ' · ' + q.topic : ''}`;
+    const scelta = sinistra.length + lungo.length + 3 <= cols ? stringa(sinistra, lungo, t.run.scope) : stringa(sinistra, corto, t.run.scope);
+    return { ...scelta, quota: Math.max(0, Math.min(1, s / totale)), tempo: s };
+}
+
+/** The same heading in one line, for a narrow screen and for whoever wants it in one piece. */
+export function status(t, now = Date.now(), cols = 80) {
+    const h = heading(t, now, cols);
+    return h.left ? `${h.left} · ${h.right}` : h.right;
+}
+
+/** The commands of the keyboard offered as buttons, so a telephone needs no keyboard (2.1.0). */
+export function keys(t) {
+    if (!t.run || t.run.ended) return [['SIM', 'SIM matematica'], ['AMBITI', 'SCOPES'], [t.avanzati ? 'SOLO BASE' : 'AVANZATI', 'AVANZATI'], ['AIUTO', 'HELP'], ...(t.report ? [['RIPASSA', 'REVIEW'], ['ESITO', 'LAST']] : [])];
+    return [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E'], ['SALTA', 'SKIP'], ['INDIETRO', 'BACK'], ['CONSEGNA', 'STOP']];
+}
+
+/**
+ * Draws the console inside the rectangle: a heading with the clock, the register, the question on screen inside its
+ * own band with a chip for each alternative, and the prompt at the bottom.
+ */
+export function paint(R, C, color, rect, t, { input = '', caret = true, scroll = 0, now = Date.now(), answered = null } = {}) {
+    const style = face(rect.w), ch = advance(R, style), riga = lineHeight(style);
+    const pad = style === MONO_LARGE ? 20 : 12;
+    const testa = style === MONO_LARGE ? 40 : 34;
+    const chip = Math.round(riga * .84), gutter = chip + 10;
+    const cols = Math.max(20, Math.min(MAX_COLS, Math.floor((rect.w - pad * 2 - gutter) / ch)));
+    const height = Math.max(1, Math.floor((rect.h - pad * 2 - testa - riga * 1.7) / riga));
+    const rows = layout(t.lines, cols);
+    const shown = visible(rows, height, scroll);
+    const q = current(t);
+    const fuoco = band(shown, q?.id);
+    const x0 = rect.x + pad + gutter, y0 = rect.y + pad + testa;
+    const velato = c => [c[0], c[1], c[2], (c[3] ?? 1) * .5];
+
+    // Il pannello: fondo scuro, bordo tenue, intestazione in una striscia più chiara.
+    R.roundRect(rect.x, rect.y, rect.w, rect.h, 12, color('#040d18', .95), color('#8ab8ff', .26), 1);
+    R.roundRect(rect.x + 1, rect.y + 1, rect.w - 2, testa - 1, 11, color('#0c1c2e', .92));
+    const h = heading(t, now, cols);
+    const ty = rect.y + (testa - riga) / 2;
+    R.text(h.left.slice(0, cols), rect.x + pad, ty, style, C.cyan);
+    R.text(h.right, rect.x + rect.w - pad, ty, style, h.tempo !== null && h.tempo < 60 ? C.red : C.muted, { align: 'right' });
+    if (h.tempo !== null) {
+        const bx = rect.x + 1, by = rect.y + testa - 2, bw = rect.w - 2;
+        R.roundRect(bx, by, bw, 3, 1.5, color('#0c1c2e', .95));
+        R.roundRect(bx, by, Math.max(3, bw * h.quota), 3, 1.5, h.quota < .15 ? C.red : h.quota < .35 ? C.amber : C.lime);
+    }
+
+    // Il quesito sullo schermo sta dentro una fascia, con una barra di colore a sinistra.
+    if (fuoco) {
+        const fy = y0 + fuoco.start * riga - 5, fh = (fuoco.end - fuoco.start + 1) * riga + 9;
+        R.roundRect(rect.x + pad / 2, fy, rect.w - pad, fh, 8, color('#102539', .66));
+        R.roundRect(rect.x + pad / 2, fy, 3, fh, 1.5, C.cyan);
+    }
+
+    // Le righe: quelle scritte prima del quesito in corso restano in secondo piano.
+    const scelte = [];
+    shown.forEach((r, i) => {
+        const y = y0 + i * riga, dietro = fuoco && i < fuoco.start;
+        const tinta = C[TONE[r.tone]] || C.pale;
+        R.text(r.text, x0, y, style, dietro ? velato(tinta) : tinta);
+        if (!r.answer) return;
+        const ultima = scelte.at(-1);
+        if (ultima && ultima.answer === r.answer && ultima.question === r.question && Math.abs(ultima.y + ultima.h - (y - 3)) < 2) { ultima.h += riga; return; }
+        scelte.push({ answer: r.answer, question: r.question, x: rect.x + pad / 2, y: y - 3, w: rect.w - pad, h: riga, chipX: rect.x + pad + 2, chipY: y, chip, viva: r.question === q?.id });
+    });
+    // Le pastiglie delle lettere stanno nel margine, disegnate dopo il testo.
+    for (const s of scelte) {
+        const scelta = s.viva && answered === s.answer;
+        R.roundRect(s.chipX, s.chipY - 1, s.chip, s.chip, 6, scelta ? C.lime : color('#13263a', s.viva ? .95 : .45), s.viva && !scelta ? color('#8ab8ff', .5) : null, 1);
+        R.text(s.answer, s.chipX + s.chip / 2, s.chipY - 1 + (s.chip - riga) / 2, style, scelta ? color('#04121b') : s.viva ? C.pale : C.dim, { align: 'center' });
+    }
+
+    // Il prompt, in basso, con il cursore che lampeggia.
+    const py = y0 + height * riga + riga * .35;
+    R.text(PROMPT, rect.x + pad, py, style, C.lime);
+    const x1 = rect.x + pad + (PROMPT.length + 1) * ch;
+    const scritto = String(input).slice(-(cols - PROMPT.length - 2));
+    R.text(scritto, x1, py, style, C.pale);
+    // Il cursore è un rettangolo disegnato, così nessun carattere deve esistere nell'atlante per rappresentarlo.
+    if (caret) R.roundRect(x1 + scritto.length * ch + 1, py + 2, Math.max(2, ch * .62), riga * .76, 1, C.lime);
+    return { cols, height, rows: rows.length, maxScroll: maxScroll(rows, height), scelte, style, riga, testa };
+}

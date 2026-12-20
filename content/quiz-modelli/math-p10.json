@@ -1,0 +1,940 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p10",
+ "planet": 23,
+ "discipline": "Matematica",
+ "livello": "avanzato",
+ "title": "Reti, conservazione e strategie · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp10-laplaciana",
+   "topic": "grafo pesato e matrice laplaciana",
+   "concepts": [
+    "grafo pesato e matrice laplaciana",
+    "matrice di incidenza e fattorizzazione del laplaciano"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(b-c)",
+    "abs(a-c)",
+    "abs(a+b+c-a*b)",
+    "abs(a+b+c-a)"
+   ],
+   "answer": "a+b+c",
+   "check": "risposta-(a+b+c)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un nodo è collegato a tre vicini con pesi \\({{a}}\\), \\({{b}}\\) e \\({{c}}\\). Quale valore compare sulla diagonale della matrice laplaciana?",
+   "explanation": "La diagonale del laplaciano raccoglie la somma dei pesi incidenti: \\({{a}}+{{b}}+{{c}}={{risposta}}\\), mentre fuori diagonale compaiono i pesi cambiati di segno.",
+   "distractors": [
+    {
+     "value": "a*b*c",
+     "why": "I pesi sono stati moltiplicati invece che sommati."
+    },
+    {
+     "value": "a",
+     "why": "È il peso di un solo collegamento."
+    },
+    {
+     "value": "0-(a+b+c)",
+     "why": "È il valore fuori diagonale, con il segno invertito."
+    },
+    {
+     "value": "(a+b+c)/3",
+     "why": "È la media dei pesi invece della loro somma."
+    }
+   ]
+  },
+  {
+   "id": "mp10-incidenza",
+   "topic": "matrice di incidenza e fattorizzazione del laplaciano",
+   "concepts": [
+    "matrice di incidenza e fattorizzazione del laplaciano",
+    "energia di Dirichlet e potenza dissipata"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    },
+    {
+     "name": "m",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "max(0,m-n)",
+    "abs(n-m)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un grafo ha \\({{n}}\\) nodi e \\({{m}}\\) lati, con matrice di incidenza \\(B\\). Che cosa dà il prodotto \\(B^\\top B\\) nella forma pesata?",
+   "explanation": "La fattorizzazione \\(L=B^\\top WB\\) restituisce il laplaciano, e la forma quadratica associata misura l'energia di Dirichlet, cioè la potenza dissipata nella rete.",
+   "choices": [
+    {
+     "text": "il laplaciano del grafo",
+     "correct": true
+    },
+    {
+     "text": "la matrice di adiacenza",
+     "why": "L'adiacenza compare dentro il laplaciano, con il segno opposto e senza la diagonale dei gradi."
+    },
+    {
+     "text": "la matrice identità di ordine \\({{n}}\\)",
+     "why": "Quel prodotto dipende dalla struttura del grafo, quindi in generale non è l'identità."
+    },
+    {
+     "text": "una matrice di ordine \\({{m}}\\)",
+     "why": "Il prodotto \\(B^\\top B\\) ha ordine pari al numero di nodi, qui \\({{n}}\\)."
+    },
+    {
+     "text": "il numero di cammini di lunghezza due",
+     "why": "Quel conteggio si ottiene dal quadrato della matrice di adiacenza."
+    }
+   ]
+  },
+  {
+   "id": "mp10-ohm",
+   "topic": "legge di Ohm e legge dei nodi di Kirchhoff",
+   "concepts": [
+    "legge di Ohm e legge dei nodi di Kirchhoff",
+    "potenziali fissati al bordo e resistenza efficace"
+   ],
+   "difficulty": "base",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "v",
+     "from": 2,
+     "to": 60
+    },
+    {
+     "name": "r",
+     "values": [
+      2,
+      4,
+      5,
+      10,
+      20,
+      25,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(v)",
+    "abs(r)",
+    "1-ceil(abs(v/r-round(v/r))-0.000001)",
+    "abs(v/r-v)",
+    "abs(v/r-r)"
+   ],
+   "answer": "v/r",
+   "check": "risposta*r-v",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una differenza di potenziale di \\({{v}}\\) attraversa una resistenza di \\({{r}}\\). Quale corrente scorre?",
+   "explanation": "La legge di Ohm dà \\(\\dfrac{{{v}}}{{{r}}}={{risposta}}\\), e la legge dei nodi impone che la stessa corrente si conservi lungo il ramo.",
+   "distractors": [
+    {
+     "value": "v*r",
+     "why": "Tensione e resistenza sono state moltiplicate invece che divise."
+    },
+    {
+     "value": "2*v/r",
+     "why": "La corrente è stata raddoppiata."
+    },
+    {
+     "value": "v",
+     "why": "La resistenza è stata trascurata."
+    },
+    {
+     "value": "v-r",
+     "why": "La resistenza è stata sottratta invece di dividere."
+    }
+   ]
+  },
+  {
+   "id": "mp10-resistenza",
+   "topic": "potenziali fissati al bordo e resistenza efficace",
+   "concepts": [
+    "potenziali fissati al bordo e resistenza efficace",
+    "legge di Ohm e legge dei nodi di Kirchhoff"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(n)",
+    "abs(r*n-r)",
+    "abs(r*n-n)"
+   ],
+   "answer": "r*n",
+   "check": "risposta-r*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quale resistenza efficace presenta una catena di \\({{n}}\\) resistenze da \\({{r}}\\) collegate in serie?",
+   "explanation": "In serie le resistenze si sommano: \\({{n}}\\cdot{{r}}={{risposta}}\\), mentre in parallelo il valore scenderebbe a \\({{frac(r,n)}}\\).",
+   "distractors": [
+    {
+     "value": "r*n*2",
+     "why": "Il numero di resistenze è stato contato due volte."
+    },
+    {
+     "value": "r",
+     "why": "Il numero di resistenze è stato trascurato."
+    },
+    {
+     "value": "r+n",
+     "why": "Resistenza e numero sono stati sommati."
+    },
+    {
+     "value": "r*r*n",
+     "why": "La resistenza è stata contata due volte."
+    }
+   ]
+  },
+  {
+   "id": "mp10-armoniche",
+   "topic": "funzioni armoniche e principio del massimo",
+   "concepts": [
+    "funzioni armoniche e principio del massimo",
+    "potenziali fissati al bordo e resistenza efficace"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "max(0,b-a-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un potenziale armonico su una rete ha valori fra \\({{a}}\\) e \\({{b}}\\) sul bordo. Dove cadono i valori interni?",
+   "explanation": "Ogni valore interno è la media pesata dei vicini, quindi resta compreso fra il minimo e il massimo del bordo: il principio del massimo esclude estremi interni.",
+   "choices": [
+    {
+     "text": "fra \\({{a}}\\) e \\({{b}}\\), estremi del bordo",
+     "correct": true
+    },
+    {
+     "text": "sempre sotto \\({{a}}\\)",
+     "why": "La media dei vicini resta sopra il minimo del bordo."
+    },
+    {
+     "text": "sempre sopra \\({{b}}\\)",
+     "why": "La media dei vicini resta sotto il massimo del bordo."
+    },
+    {
+     "text": "con un massimo in un nodo interno",
+     "why": "Un massimo interno contraddirebbe la proprietà della media, salvo potenziale costante."
+    },
+    {
+     "text": "con valori che dipendono dai pesi oltre il bordo",
+     "why": "I pesi cambiano i valori interni, che restano comunque dentro gli estremi del bordo."
+    }
+   ]
+  },
+  {
+   "id": "mp10-passeggiata",
+   "topic": "passeggiata casuale e probabilità di arrivo",
+   "concepts": [
+    "passeggiata casuale e probabilità di arrivo",
+    "funzioni armoniche e principio del massimo"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 39
+    }
+   ],
+   "guards": [
+    "max(0,n-k-1)",
+    "1-ceil(abs(100*k/n-round(100*k/n))-0.000001)",
+    "abs(100*k/n-k)",
+    "abs(100*k/n-n)"
+   ],
+   "answer": "100*k/n",
+   "check": "risposta*n-100*k",
+   "format": "\\({{valore}}\\%\\)",
+   "prompt": "Una passeggiata parte dal nodo \\({{k}}\\) di un cammino con estremi \\(0\\) e \\({{n}}\\). Con quale probabilità raggiunge prima l'estremo \\({{n}}\\)?",
+   "explanation": "La probabilità di arrivo è armonica e lineare sul cammino, quindi vale \\(\\dfrac{{{k}}}{{{n}}}\\), cioè il \\({{risposta}}\\%\\).",
+   "distractors": [
+    {
+     "value": "100-100*k/n",
+     "why": "È la probabilità di raggiungere prima l'estremo zero."
+    },
+    {
+     "value": "k",
+     "why": "È la posizione di partenza invece della probabilità."
+    },
+    {
+     "value": "50",
+     "why": "La probabilità è stata presa simmetrica, valore corretto soltanto dal nodo centrale."
+    },
+    {
+     "value": "100*n/k",
+     "why": "Il rapporto risulta rovesciato."
+    }
+   ]
+  },
+  {
+   "id": "mp10-arresto",
+   "topic": "tempo medio di arresto",
+   "concepts": [
+    "tempo medio di arresto",
+    "passeggiata casuale e probabilità di arrivo"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 29
+    }
+   ],
+   "guards": [
+    "max(0,n-k-1)",
+    "abs(k*(n-k)-n)",
+    "abs(k*(n-k)-k)"
+   ],
+   "answer": "k*(n-k)",
+   "check": "risposta-k*(n-k)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una passeggiata simmetrica parte dal nodo \\({{k}}\\) fra gli estremi \\(0\\) e \\({{n}}\\). Quanti passi in media compie prima di fermarsi?",
+   "explanation": "Il tempo medio di arresto vale \\(k(n-k)={{k}}\\cdot{{n-k}}={{risposta}}\\), massimo al centro del cammino.",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È la lunghezza del cammino invece del tempo medio."
+    },
+    {
+     "value": "k",
+     "why": "È la posizione di partenza invece del tempo medio."
+    },
+    {
+     "value": "n-k",
+     "why": "È la distanza dall'estremo invece del tempo medio."
+    },
+    {
+     "value": "k+n",
+     "why": "Posizione e lunghezza sono state sommate."
+    }
+   ]
+  },
+  {
+   "id": "mp10-dirichlet",
+   "topic": "energia di Dirichlet e potenza dissipata",
+   "concepts": [
+    "energia di Dirichlet e potenza dissipata",
+    "legge di Ohm e legge dei nodi di Kirchhoff"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "d",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "w",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(w)",
+    "abs(w*d*d-d*d)",
+    "abs(w*d*d-w*d)"
+   ],
+   "answer": "w*d*d",
+   "check": "risposta-w*d*d",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un lato di conduttanza \\({{w}}\\) unisce due nodi con potenziali che differiscono di \\({{d}}\\). Quanta potenza dissipa?",
+   "explanation": "La potenza vale \\(w(\\Delta V)^2={{w}}\\cdot{{d*d}}={{risposta}}\\), e la somma su tutti i lati è l'energia di Dirichlet.",
+   "distractors": [
+    {
+     "value": "w*d",
+     "why": "La differenza di potenziale non è stata elevata al quadrato."
+    },
+    {
+     "value": "d*d",
+     "why": "La conduttanza è stata trascurata."
+    },
+    {
+     "value": "w+d",
+     "why": "Conduttanza e differenza sono state sommate."
+    },
+    {
+     "value": "w*w*d",
+     "why": "Il quadrato è stato applicato alla conduttanza invece che alla differenza."
+    }
+   ]
+  },
+  {
+   "id": "mp10-bilanciamento",
+   "topic": "matrice di composizione e bilanciamento",
+   "concepts": [
+    "matrice di composizione e bilanciamento",
+    "vettore stechiometrico e nucleo"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(2*n-n)",
+    "abs(2*n-n-1)",
+    "abs(2*n-n*n)"
+   ],
+   "answer": "2*n",
+   "check": "risposta-2*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Nella reazione \\(2\\,\\mathrm{H}_2+\\mathrm{O}_2\\to2\\,\\mathrm{H}_2\\mathrm{O}\\), moltiplicando tutti i coefficienti per \\({{n}}\\), quanti atomi di ossigeno compaiono fra i reagenti?",
+   "explanation": "Ogni molecola di ossigeno porta due atomi e il coefficiente diventa \\({{n}}\\), quindi gli atomi sono \\(2\\cdot{{n}}={{risposta}}\\), tanti quanti ne compaiono nei prodotti.",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il coefficiente della molecola invece del numero di atomi."
+    },
+    {
+     "value": "4*n",
+     "why": "Il numero di atomi per molecola è stato preso uguale a quattro."
+    },
+    {
+     "value": "n*n",
+     "why": "Il coefficiente è stato elevato al quadrato invece che raddoppiato."
+    },
+    {
+     "value": "n+2",
+     "why": "Il numero di atomi per molecola è stato sommato invece che moltiplicato."
+    }
+   ]
+  },
+  {
+   "id": "mp10-nucleo",
+   "topic": "vettore stechiometrico e nucleo",
+   "concepts": [
+    "vettore stechiometrico e nucleo",
+    "quantità conservate e nucleo sinistro"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "s",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "max(0,s-r-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Una matrice di composizione ha \\({{r}}\\) elementi chimici e \\({{s}}\\) specie. Che cosa descrive il suo nucleo destro?",
+   "explanation": "Il nucleo destro raccoglie le combinazioni di specie che lasciano invariato il conteggio di ogni elemento, cioè le reazioni bilanciate: la sua dimensione conta le reazioni indipendenti.",
+   "choices": [
+    {
+     "text": "le reazioni bilanciate fra le specie",
+     "correct": true
+    },
+    {
+     "text": "le quantità conservate dalla rete",
+     "why": "Quelle si leggono nel nucleo sinistro, che combina gli elementi invece delle specie."
+    },
+    {
+     "text": "le specie prive di reazioni",
+     "why": "Il nucleo descrive combinazioni di specie, invece di singole specie isolate."
+    },
+    {
+     "text": "il numero di elementi \\({{r}}\\)",
+     "why": "Il numero di elementi fissa le righe, mentre il nucleo vive nello spazio delle specie."
+    },
+    {
+     "text": "i flussi stazionari della rete",
+     "why": "I flussi stazionari nascono dal nucleo della matrice stechiometrica, costruita sulle reazioni."
+    }
+   ]
+  },
+  {
+   "id": "mp10-avanzamento",
+   "topic": "avanzamento di reazione e reagente limitante",
+   "concepts": [
+    "avanzamento di reazione e reagente limitante",
+    "matrice di composizione e bilanciamento"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "va",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "vb",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(va-vb)",
+    "1-ceil(abs(a/va-round(a/va))-0.000001)",
+    "1-ceil(abs(b/vb-round(b/vb))-0.000001)",
+    "max(0,b/vb-a/va-1)",
+    "abs(a/va-b/vb)"
+   ],
+   "answer": "a/va",
+   "check": "risposta*va-a",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una reazione consuma \\({{va}}\\) unità della prima specie e \\({{vb}}\\) della seconda. Con \\({{a}}\\) e \\({{b}}\\) unità disponibili, quanto vale l'avanzamento massimo?",
+   "explanation": "L'avanzamento è limitato dal reagente che si esaurisce per primo: \\(\\dfrac{{{a}}}{{{va}}}={{risposta}}\\), minore di \\(\\dfrac{{{b}}}{{{vb}}}={{b/vb}}\\).",
+   "distractors": [
+    {
+     "value": "b/vb",
+     "why": "È l'avanzamento consentito dalla seconda specie, che resta in eccesso."
+    },
+    {
+     "value": "a",
+     "why": "La stechiometria della prima specie è stata trascurata."
+    },
+    {
+     "value": "a+b",
+     "why": "Le quantità disponibili sono state sommate."
+    },
+    {
+     "value": "a*va",
+     "why": "La stechiometria è stata moltiplicata invece che divisa."
+    }
+   ]
+  },
+  {
+   "id": "mp10-carica",
+   "topic": "bilancio della carica",
+   "concepts": [
+    "bilancio della carica",
+    "matrice di composizione e bilanciamento"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(p-n)",
+    "abs(p-n-p)",
+    "abs(p-n-n)",
+    "abs(2*p-n)"
+   ],
+   "answer": "p-n",
+   "check": "risposta-(p-n)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una specie porta \\({{p}}\\) cariche positive e \\({{n}}\\) negative. Quale carica netta compare nel bilancio?",
+   "explanation": "Il bilancio della carica somma i contributi con il loro segno: \\({{p}}-{{n}}={{risposta}}\\), e la somma su reagenti e prodotti deve coincidere.",
+   "distractors": [
+    {
+     "value": "p+n",
+     "why": "Le cariche sono state sommate senza tenere conto del segno."
+    },
+    {
+     "value": "n-p",
+     "why": "La differenza è stata presa nel verso opposto."
+    },
+    {
+     "value": "p",
+     "why": "Le cariche negative sono state trascurate."
+    },
+    {
+     "value": "p*n",
+     "why": "Le cariche sono state moltiplicate."
+    }
+   ]
+  },
+  {
+   "id": "mp10-conservate",
+   "topic": "quantità conservate e nucleo sinistro",
+   "concepts": [
+    "quantità conservate e nucleo sinistro",
+    "vettore stechiometrico e nucleo"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "s",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "max(0,s-r-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "In una rete di reazioni, che cosa individua il nucleo sinistro della matrice stechiometrica?",
+   "explanation": "Il nucleo sinistro raccoglie le combinazioni di specie la cui somma resta costante durante ogni reazione: sono le quantità conservate, come il numero di atomi di ciascun elemento.",
+   "choices": [
+    {
+     "text": "le combinazioni di specie che restano costanti",
+     "correct": true
+    },
+    {
+     "text": "le reazioni bilanciate",
+     "why": "Quelle stanno nel nucleo destro, che agisce sulle reazioni invece che sulle specie."
+    },
+    {
+     "text": "i flussi stazionari",
+     "why": "I flussi stazionari annullano la variazione delle concentrazioni e vivono nel nucleo destro."
+    },
+    {
+     "text": "il numero di specie \\({{s}}\\)",
+     "why": "Il numero di specie fissa la dimensione dello spazio, mentre il nucleo ne individua un sottospazio."
+    },
+    {
+     "text": "le specie in eccesso",
+     "why": "L'eccesso dipende dalle quantità iniziali, mentre il nucleo dipende dalla struttura della rete."
+    }
+   ]
+  },
+  {
+   "id": "mp10-flussi",
+   "topic": "flussi stazionari e nucleo destro",
+   "concepts": [
+    "flussi stazionari e nucleo destro",
+    "quantità conservate e nucleo sinistro"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "s",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "max(0,s-r-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quale condizione soddisfa un flusso stazionario in una rete di \\({{r}}\\) reazioni fra \\({{s}}\\) specie?",
+   "explanation": "Un flusso stazionario lascia costanti tutte le concentrazioni, quindi annulla il prodotto fra matrice stechiometrica e vettore dei flussi: appartiene al nucleo destro.",
+   "choices": [
+    {
+     "text": "annulla la variazione di ogni concentrazione",
+     "correct": true
+    },
+    {
+     "text": "annulla tutti i flussi delle reazioni",
+     "why": "Il flusso nullo è un caso particolare, mentre esistono flussi stazionari non banali."
+    },
+    {
+     "text": "rende uguali i flussi di tutte le \\({{r}}\\) reazioni",
+     "why": "I flussi possono differire, purché i contributi su ogni specie si compensino."
+    },
+    {
+     "text": "conserva soltanto il numero totale di molecole",
+     "why": "La condizione riguarda ogni singola specie, oltre al totale."
+    },
+    {
+     "text": "richiede che le \\({{s}}\\) specie siano in equilibrio chimico",
+     "why": "Uno stato stazionario può mantenersi lontano dall'equilibrio, con flussi netti diversi da zero."
+    }
+   ]
+  },
+  {
+   "id": "mp10-strategia-mista",
+   "topic": "strategia mista e garanzia",
+   "concepts": [
+    "strategia mista e garanzia",
+    "teorema minimax e valore del gioco"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(100*b/(a+b)-a)",
+    "abs(100*b/(a+b)-50)"
+   ],
+   "answer": "100*b/(a+b)",
+   "check": "risposta*(a+b)-100*b",
+   "format": "\\({{valore|1}}\\%\\)",
+   "prompt": "In un gioco a somma zero una mossa rende \\({{a}}\\) e l'altra \\({{b}}\\) contro le risposte peggiori. Con quale probabilità va giocata la prima, per rendere l'avversario indifferente?",
+   "explanation": "L'indifferenza dell'avversario chiede \\({{a}}p={{b}}(1-p)\\), quindi la prima mossa va giocata con probabilità \\(\\dfrac{{{b}}}{{{a}}+{{b}}}\\), cioè il \\({{risposta|1}}\\%\\), e l'esito resta lo stesso contro entrambe le risposte.",
+   "distractors": [
+    {
+     "value": "100*a/(a+b)",
+     "why": "È la probabilità della seconda mossa invece della prima."
+    },
+    {
+     "value": "50",
+     "why": "La strategia è stata presa simmetrica, corretta soltanto per mosse equivalenti."
+    },
+    {
+     "value": "a",
+     "why": "È il guadagno di una mossa invece di una probabilità."
+    },
+    {
+     "value": "100*b/a",
+     "why": "Il denominatore è stato preso senza sommare i due guadagni."
+    }
+   ]
+  },
+  {
+   "id": "mp10-minimax",
+   "topic": "teorema minimax e valore del gioco",
+   "concepts": [
+    "teorema minimax e valore del gioco",
+    "dualità della programmazione lineare"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "v",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(v)",
+    "abs(v-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un gioco a somma zero ha valore \\({{v}}\\). Che cosa afferma il teorema minimax?",
+   "explanation": "Il teorema garantisce che il massimo garantibile dal primo giocatore e il minimo imponibile dal secondo coincidono, qui su \\({{v}}\\): le strategie miste ottime esistono per entrambi.",
+   "choices": [
+    {
+     "text": "le due garanzie coincidono, su \\({{v}}\\)",
+     "correct": true
+    },
+    {
+     "text": "il primo giocatore può garantirsi più di \\({{v}}\\)",
+     "why": "Il valore è proprio il limite che il primo può garantirsi contro gioco ottimo."
+    },
+    {
+     "text": "il gioco è equo soltanto se \\({{v}}\\) è nullo",
+     "why": "L'equità riguarda il valore, mentre il teorema riguarda l'esistenza delle strategie ottime."
+    },
+    {
+     "text": "esiste una strategia pura ottima per entrambi",
+     "why": "Molti giochi hanno valore raggiungibile soltanto con strategie miste."
+    },
+    {
+     "text": "il valore dipende da chi muove per primo",
+     "why": "Nei giochi a mosse simultanee il valore è unico, indipendente da un ordine."
+    }
+   ]
+  },
+  {
+   "id": "mp10-dualita",
+   "topic": "dualità della programmazione lineare",
+   "concepts": [
+    "dualità della programmazione lineare",
+    "teorema minimax e valore del gioco"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "v",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(v)",
+    "abs(v-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Un problema di massimo ha ottimo \\({{v}}\\). Che cosa dice la dualità forte sul problema duale?",
+   "explanation": "La dualità forte afferma che il duale, un problema di minimo, ha lo stesso ottimo \\({{v}}\\): ogni soluzione ammissibile del duale certifica un limite superiore per il primale.",
+   "choices": [
+    {
+     "text": "ha lo stesso ottimo \\({{v}}\\)",
+     "correct": true
+    },
+    {
+     "text": "ha ottimo maggiore di \\({{v}}\\)",
+     "why": "Ogni valore ammissibile del duale limita il primale dall'alto, e l'ottimo coincide."
+    },
+    {
+     "text": "ha ottimo minore di \\({{v}}\\)",
+     "why": "Un valore duale sotto l'ottimo primale contraddirebbe la dualità debole."
+    },
+    {
+     "text": "può essere privo di soluzioni",
+     "why": "Quando il primale ha ottimo finito, anche il duale lo ha."
+    },
+    {
+     "text": "ha ottimo pari a \\({{2*v}}\\)",
+     "why": "La dualità forte dà uguaglianza, senza fattori di scala."
+    }
+   ]
+  },
+  {
+   "id": "mp10-indifferenza",
+   "topic": "indifferenza sul supporto e dominanza",
+   "concepts": [
+    "indifferenza sul supporto e dominanza",
+    "strategia mista e garanzia"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "In una strategia mista ottima, quale proprietà hanno le mosse giocate con probabilità positiva?",
+   "explanation": "Le mosse del supporto rendono all'avversario lo stesso guadagno atteso, altrimenti converrebbe spostare probabilità su quella migliore; le mosse dominate restano fuori dal supporto.",
+   "choices": [
+    {
+     "text": "portano tutte lo stesso guadagno atteso",
+     "correct": true
+    },
+    {
+     "text": "portano guadagni crescenti con la probabilità",
+     "why": "Un guadagno maggiore spingerebbe a concentrare la probabilità su quella mossa."
+    },
+    {
+     "text": "sono tutte dominate",
+     "why": "Le mosse dominate restano fuori dal supporto di una strategia ottima."
+    },
+    {
+     "text": "hanno la stessa probabilità",
+     "why": "Le probabilità si scelgono proprio per equilibrare i guadagni, quindi in generale differiscono."
+    },
+    {
+     "text": "includono sempre la mossa di guadagno massimo",
+     "why": "La mossa migliore contro una singola risposta può restare fuori dal supporto ottimo."
+    }
+   ]
+  }
+ ]
+}

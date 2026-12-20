@@ -1,0 +1,1009 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p11",
+ "planet": 24,
+ "discipline": "Matematica",
+ "livello": "avanzato",
+ "title": "Scala, energia, equilibrio e trasformazioni · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp11-dimensioni",
+   "topic": "dimensioni e omogeneità delle leggi",
+   "concepts": [
+    "dimensioni e omogeneità delle leggi",
+    "gruppi adimensionali e teorema di Buckingham"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "t",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-t)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Nella legge \\(s=\\tfrac12 at^2\\) con \\(a={{a}}\\) m/s² e \\(t={{t}}\\) s, quali unità ha il risultato?",
+   "explanation": "L'accelerazione porta metri su secondi al quadrato e il tempo al quadrato porta secondi al quadrato, quindi i secondi si elidono e resta una lunghezza: \\({{a*t*t/2}}\\) m.",
+   "choices": [
+    {
+     "text": "metri",
+     "correct": true
+    },
+    {
+     "text": "metri al secondo",
+     "why": "Quelle sono le unità della velocità, con una sola potenza del tempo."
+    },
+    {
+     "text": "metri al secondo quadrato",
+     "why": "Quelle restano le unità dell'accelerazione, prima del prodotto per il tempo al quadrato."
+    },
+    {
+     "text": "secondi",
+     "why": "Il fattore \\({{a}}\\) porta i metri, che restano nel risultato."
+    },
+    {
+     "text": "adimensionale",
+     "why": "Le unità si elidono soltanto nei gruppi adimensionali, che qui non compaiono."
+    }
+   ]
+  },
+  {
+   "id": "mp11-buckingham",
+   "topic": "gruppi adimensionali e teorema di Buckingham",
+   "concepts": [
+    "gruppi adimensionali e teorema di Buckingham",
+    "similitudine e numero di Reynolds"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 4,
+     "to": 12
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "max(0,n-k-1)",
+    "abs(n-k-k)",
+    "abs(n-k-n)"
+   ],
+   "answer": "n-k",
+   "check": "risposta-(n-k)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un fenomeno coinvolge \\({{n}}\\) grandezze e \\({{k}}\\) dimensioni fondamentali indipendenti. Quanti gruppi adimensionali lo descrivono?",
+   "explanation": "Il teorema di Buckingham dà \\({{n}}-{{k}}={{risposta}}\\) gruppi indipendenti, che sostituiscono le grandezze di partenza nella descrizione.",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "È il numero di grandezze invece dei gruppi."
+    },
+    {
+     "value": "k",
+     "why": "È il numero di dimensioni invece dei gruppi."
+    },
+    {
+     "value": "n+k",
+     "why": "I due valori sono stati sommati invece che sottratti."
+    },
+    {
+     "value": "n*k",
+     "why": "I due valori sono stati moltiplicati."
+    }
+   ]
+  },
+  {
+   "id": "mp11-reynolds",
+   "topic": "similitudine e numero di Reynolds",
+   "concepts": [
+    "similitudine e numero di Reynolds",
+    "gruppi adimensionali e teorema di Buckingham"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "s",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "v",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(s-1)",
+    "abs(v)",
+    "abs(v*s-v)",
+    "abs(v*s-s)"
+   ],
+   "answer": "v*s",
+   "check": "risposta-v*s",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un modello in scala \\(\\dfrac{1}{{{s}}}\\) deve conservare il numero di Reynolds. Se l'originale viaggia a \\({{v}}\\), quale velocità serve al modello, a parità di fluido?",
+   "explanation": "Il numero di Reynolds conserva il prodotto fra velocità e dimensione, quindi riducendo la lunghezza di \\({{s}}\\) volte la velocità va moltiplicata per \\({{s}}\\): \\({{v}}\\cdot{{s}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "v/s",
+     "why": "La velocità è stata ridotta come la lunghezza, invece di crescere."
+    },
+    {
+     "value": "v",
+     "why": "Il cambio di scala è stato trascurato."
+    },
+    {
+     "value": "v*s*s",
+     "why": "Il fattore di scala è stato applicato due volte."
+    },
+    {
+     "value": "v+s",
+     "why": "Velocità e scala sono state sommate."
+    }
+   ]
+  },
+  {
+   "id": "mp11-cinetica",
+   "topic": "cinetica del primo ordine e tempo di dimezzamento",
+   "concepts": [
+    "cinetica del primo ordine e tempo di dimezzamento",
+    "ordini di reazione e reazioni reversibili"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "t",
+     "from": 2,
+     "to": 40
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(t)",
+    "abs(k)",
+    "max(0,1000-pow(2,k))",
+    "abs(t*k-t)",
+    "abs(t*k-pow(2,k))"
+   ],
+   "answer": "t*k",
+   "check": "risposta-t*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una reazione del primo ordine ha tempo di dimezzamento \\({{t}}\\). Dopo quanto tempo resta una frazione \\(\\dfrac{1}{{{pow(2,k)}}}\\) del reagente?",
+   "explanation": "Occorrono \\({{k}}\\) dimezzamenti, ciascuno di \\({{t}}\\): in tutto \\({{k}}\\cdot{{t}}={{risposta}}\\), indipendentemente dalla concentrazione iniziale.",
+   "distractors": [
+    {
+     "value": "t",
+     "why": "È un solo tempo di dimezzamento invece di \\({{k}}\\)."
+    },
+    {
+     "value": "t*pow(2,k)",
+     "why": "Il tempo è stato moltiplicato per la frazione invertita invece che per il numero di dimezzamenti."
+    },
+    {
+     "value": "t+k",
+     "why": "Dimezzamenti e tempo sono stati sommati."
+    },
+    {
+     "value": "t/k",
+     "why": "Il tempo è stato diviso invece che moltiplicato."
+    }
+   ]
+  },
+  {
+   "id": "mp11-ordini",
+   "topic": "ordini di reazione e reazioni reversibili",
+   "concepts": [
+    "ordini di reazione e reazioni reversibili",
+    "costante di equilibrio e composizione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "f",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(f-1)",
+    "abs(c)",
+    "abs(f*f-f)",
+    "abs(c*f*f-c*f)"
+   ],
+   "answer": "f*f",
+   "check": "risposta-f*f",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Raddoppiando la concentrazione di un reagente di un fattore \\({{f}}\\), di quanto cresce la velocità di una reazione del secondo ordine in quel reagente?",
+   "explanation": "La velocità dipende dal quadrato della concentrazione, quindi cresce di \\({{f}}^2={{risposta}}\\) volte, mentre al primo ordine crescerebbe di \\({{f}}\\).",
+   "distractors": [
+    {
+     "value": "f",
+     "why": "È il fattore di crescita al primo ordine."
+    },
+    {
+     "value": "f*f*f",
+     "why": "È il fattore di crescita al terzo ordine."
+    },
+    {
+     "value": "2*f",
+     "why": "Il fattore è stato raddoppiato invece che elevato al quadrato."
+    },
+    {
+     "value": "f+2",
+     "why": "Il due è stato sommato invece di comparire come esponente."
+    }
+   ]
+  },
+  {
+   "id": "mp11-beer",
+   "topic": "legge di Beer e Lambert e assorbanza",
+   "concepts": [
+    "legge di Beer e Lambert e assorbanza",
+    "retta di calibrazione e incertezza"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(k)",
+    "abs(a*k-a)",
+    "abs(a*k-k)"
+   ],
+   "answer": "a*k",
+   "check": "risposta-a*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un campione di assorbanza \\({{a}}\\) viene concentrato di \\({{k}}\\) volte. Quale assorbanza presenta?",
+   "explanation": "L'assorbanza cresce in proporzione alla concentrazione: \\({{k}}\\cdot{{a}}={{risposta}}\\), quindi la luce trasmessa scende a \\(10^{-{{a*k}}}\\).",
+   "distractors": [
+    {
+     "value": "a",
+     "why": "Il cambio di concentrazione è stato trascurato."
+    },
+    {
+     "value": "a+k",
+     "why": "Assorbanza e fattore sono stati sommati."
+    },
+    {
+     "value": "a*k*3",
+     "why": "Il fattore di concentrazione è stato triplicato."
+    },
+    {
+     "value": "a*k*k",
+     "why": "Il fattore è stato applicato due volte."
+    }
+   ]
+  },
+  {
+   "id": "mp11-calibrazione",
+   "topic": "retta di calibrazione e incertezza",
+   "concepts": [
+    "retta di calibrazione e incertezza",
+    "legge di Beer e Lambert e assorbanza"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "s",
+     "from": 2,
+     "to": 90
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(s)",
+    "abs(s/m-s)",
+    "abs(s/m-m)"
+   ],
+   "answer": "s/m",
+   "check": "risposta*m-s",
+   "format": "\\({{valore|2}}\\)",
+   "prompt": "Una retta di calibrazione ha pendenza \\({{m}}\\) e le misure portano un'incertezza di \\({{s}}\\) sul segnale. Quale incertezza ne segue sulla concentrazione?",
+   "explanation": "L'incertezza si propaga dividendo per la pendenza: \\(\\dfrac{{{s}}}{{{m}}}={{risposta|2}}\\), quindi una retta ripida rende la stima più precisa.",
+   "distractors": [
+    {
+     "value": "s*m",
+     "why": "L'incertezza è stata moltiplicata per la pendenza invece di dividerla."
+    },
+    {
+     "value": "s",
+     "why": "La pendenza è stata trascurata."
+    },
+    {
+     "value": "2*s/m",
+     "why": "L'incertezza propagata è stata raddoppiata."
+    },
+    {
+     "value": "s-m",
+     "why": "La pendenza è stata sottratta invece di dividere."
+    }
+   ]
+  },
+  {
+   "id": "mp11-microstati",
+   "topic": "microstati, molteplicità ed entropia",
+   "concepts": [
+    "microstati, molteplicità ed entropia",
+    "distribuzione canonica e funzione di partizione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "max(0,1000000000-pow(2,n))",
+    "abs(n-pow(2,n))"
+   ],
+   "answer": "n",
+   "check": "risposta-n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un sistema di \\({{n}}\\) elementi a due stati ciascuno ha \\({{pow(2,n)}}\\) microstati. Quanti bit di entropia porta, in unità di informazione?",
+   "explanation": "L'entropia vale \\(\\log_2{{pow(2,n)}}={{risposta}}\\) bit: ogni elemento aggiunge un bit, perché i suoi due stati sono equiprobabili.",
+   "distractors": [
+    {
+     "value": "pow(2,n)",
+     "why": "È il numero di microstati invece del suo logaritmo."
+    },
+    {
+     "value": "2*n",
+     "why": "Il numero di bit è stato raddoppiato."
+    },
+    {
+     "value": "n-1",
+     "why": "Un elemento è stato escluso dal conteggio."
+    },
+    {
+     "value": "pow(2,n)/2",
+     "why": "È la metà dei microstati invece del numero di bit."
+    }
+   ]
+  },
+  {
+   "id": "mp11-canonica",
+   "topic": "distribuzione canonica e funzione di partizione",
+   "concepts": [
+    "distribuzione canonica e funzione di partizione",
+    "energia libera e principio di minimo"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "e",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(n-e)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Due stati differiscono di un'energia \\({{e}}\\) in unità di \\(kT\\). Quale rapporto fra le popolazioni prevede la distribuzione canonica?",
+   "explanation": "Il rapporto vale \\(e^{-{{e}}}\\), quindi lo stato più alto resta molto meno popolato; la funzione di partizione somma tutti questi fattori e normalizza le probabilità.",
+   "choices": [
+    {
+     "text": "\\(e^{-{{e}}}\\) a favore dello stato più basso",
+     "correct": true
+    },
+    {
+     "text": "\\(e^{{{e}}}\\) a favore dello stato più alto",
+     "why": "Il fattore di Boltzmann penalizza le energie alte, quindi l'esponente è negativo."
+    },
+    {
+     "text": "\\(\\dfrac{1}{{{e}}}\\)",
+     "why": "La dipendenza è esponenziale nell'energia, invece che inversa."
+    },
+    {
+     "text": "\\({{e}}\\) volte a favore dello stato più basso",
+     "why": "Il rapporto cresce come un esponenziale dell'energia, invece che in proporzione."
+    },
+    {
+     "text": "un rapporto uguale a uno",
+     "why": "L'uguaglianza vale soltanto per stati della stessa energia."
+    }
+   ]
+  },
+  {
+   "id": "mp11-energia-libera",
+   "topic": "energia libera e principio di minimo",
+   "concepts": [
+    "energia libera e principio di minimo",
+    "energia libera di Gibbs e quoziente di reazione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "h",
+     "from": -40,
+     "to": 40
+    },
+    {
+     "name": "t",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "s",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(h)",
+    "abs(s)",
+    "abs(h-t*s)",
+    "abs(h-t*s-h)",
+    "abs(t*s)"
+   ],
+   "answer": "h-t*s",
+   "check": "risposta-(h-t*s)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una trasformazione ha entalpia \\({{h}}\\) ed entropia \\({{s}}\\), a temperatura \\({{t}}\\). Quanto vale la variazione di energia libera?",
+   "explanation": "L'energia libera combina i due contributi: \\({{h}}-{{t}}\\cdot({{s}})={{risposta}}\\), e la trasformazione procede spontaneamente quando il risultato è negativo.",
+   "distractors": [
+    {
+     "value": "h+t*s",
+     "why": "Il contributo entropico è stato sommato invece che sottratto."
+    },
+    {
+     "value": "h",
+     "why": "Il contributo entropico è stato trascurato."
+    },
+    {
+     "value": "t*s",
+     "why": "Il contributo entalpico è stato trascurato."
+    },
+    {
+     "value": "h-s",
+     "why": "La temperatura è stata trascurata nel termine entropico."
+    }
+   ]
+  },
+  {
+   "id": "mp11-gibbs",
+   "topic": "energia libera di Gibbs e quoziente di reazione",
+   "concepts": [
+    "energia libera di Gibbs e quoziente di reazione",
+    "costante di equilibrio e composizione"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(k-q)",
+    "abs(k-q-k)"
+   ],
+   "answer": "k-q",
+   "check": "risposta-(k-q)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una reazione ha costante di equilibrio \\(10^{{{k}}}\\) e quoziente di reazione \\(10^{{{q}}}\\). Quanti ordini di grandezza separano i due valori?",
+   "explanation": "Il rapporto vale \\(10^{{{k}}-{{q}}}=10^{{{k-q}}}\\), quindi gli ordini di grandezza sono \\({{risposta}}\\) e la reazione procede verso i prodotti finché il quoziente resta sotto la costante.",
+   "distractors": [
+    {
+     "value": "k+q",
+     "why": "Gli esponenti sono stati sommati invece che sottratti."
+    },
+    {
+     "value": "k",
+     "why": "È il solo esponente della costante di equilibrio."
+    },
+    {
+     "value": "pow(10,k-q)",
+     "why": "È il rapporto fra i due valori invece dei suoi ordini di grandezza."
+    },
+    {
+     "value": "q-k",
+     "why": "La differenza è stata presa nel verso opposto."
+    }
+   ]
+  },
+  {
+   "id": "mp11-equilibrio",
+   "topic": "costante di equilibrio e composizione",
+   "concepts": [
+    "costante di equilibrio e composizione",
+    "energia libera di Gibbs e quoziente di reazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      361,
+      400,
+      441,
+      484,
+      529,
+      576,
+      625,
+      676,
+      729,
+      784,
+      841,
+      900,
+      961,
+      1024,
+      1089,
+      1156,
+      1225,
+      1296,
+      1369,
+      1444,
+      1521,
+      1600,
+      1681,
+      1764,
+      1849,
+      1936,
+      2025,
+      2116,
+      2209,
+      2304,
+      2401,
+      2500,
+      2601,
+      2704,
+      2809,
+      2916,
+      3025,
+      3136,
+      3249,
+      3364,
+      3481,
+      3600
+     ]
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "1-ceil(abs(sqrt(k)-round(sqrt(k)))-0.000001)",
+    "abs(sqrt(k)-k)"
+   ],
+   "answer": "sqrt(k)",
+   "check": "risposta*risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Per la reazione \\(A\\rightleftharpoons B\\) con \\(K={{k}}\\), e partendo da concentrazioni uguali, quale rapporto fra prodotti e reagenti si osserva all'equilibrio nella reazione \\(2A\\rightleftharpoons2B\\)?",
+   "explanation": "Dimezzando i coefficienti la costante si trasforma nella radice quadrata: \\(\\sqrt{{{k}}}={{risposta}}\\), perché gli esponenti nella legge di azione di massa si dimezzano.",
+   "distractors": [
+    {
+     "value": "k",
+     "why": "La costante è stata lasciata intatta, mentre i coefficienti sono cambiati."
+    },
+    {
+     "value": "k*k",
+     "why": "La costante è stata elevata al quadrato invece che ridotta alla radice."
+    },
+    {
+     "value": "k*sqrt(k)",
+     "why": "La costante è stata moltiplicata per la propria radice invece di ridotta a essa."
+    },
+    {
+     "value": "2*sqrt(k)",
+     "why": "La radice è stata raddoppiata."
+    }
+   ]
+  },
+  {
+   "id": "mp11-ph",
+   "topic": "pH ed equilibrio di un acido debole",
+   "concepts": [
+    "pH ed equilibrio di un acido debole",
+    "soluzioni tampone e relazione di Henderson e Hasselbalch"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": 10,
+     "to": 139
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(140-p-p)",
+    "abs(140-p)"
+   ],
+   "answer": "14-p/10",
+   "check": "risposta-(14-p/10)",
+   "format": "\\({{valore|1}}\\)",
+   "prompt": "Una soluzione ha pH \\({{p/10|1}}\\). Quanto vale il suo pOH a \\(25\\,^\\circ\\mathrm{C}\\)?",
+   "explanation": "Il prodotto ionico dell'acqua lega le due grandezze: \\(14-{{p/10|1}}={{risposta|1}}\\).",
+   "distractors": [
+    {
+     "value": "p/10",
+     "why": "È il pH invece del pOH."
+    },
+    {
+     "value": "7-p/10",
+     "why": "Il valore neutro è stato usato al posto del prodotto ionico."
+    },
+    {
+     "value": "14+p/10",
+     "why": "I due valori sono stati sommati invece che sottratti."
+    },
+    {
+     "value": "p/10-14",
+     "why": "La differenza è stata presa nel verso opposto."
+    }
+   ]
+  },
+  {
+   "id": "mp11-tampone",
+   "topic": "soluzioni tampone e relazione di Henderson e Hasselbalch",
+   "concepts": [
+    "soluzioni tampone e relazione di Henderson e Hasselbalch",
+    "pH ed equilibrio di un acido debole"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "pk",
+     "from": 2,
+     "to": 11
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(pk)",
+    "abs(k)",
+    "abs(pk+k-pk)",
+    "abs(pk+k-k)",
+    "max(0,1000000-pow(10,k))"
+   ],
+   "answer": "pk+k",
+   "check": "risposta-(pk+k)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un tampone con \\(\\mathrm{p}K_a={{pk}}\\) ha base coniugata in rapporto \\({{pow(10,k)}}\\) rispetto all'acido. Quale pH presenta?",
+   "explanation": "La relazione di Henderson e Hasselbalch somma al \\(\\mathrm{p}K_a\\) il logaritmo del rapporto: \\({{pk}}+{{k}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "pk",
+     "why": "Il contributo del rapporto è stato trascurato."
+    },
+    {
+     "value": "pk-k",
+     "why": "Il logaritmo del rapporto è stato sottratto invece che sommato."
+    },
+    {
+     "value": "pk+pow(10,k)",
+     "why": "È stato sommato il rapporto invece del suo logaritmo."
+    },
+    {
+     "value": "pk*k",
+     "why": "I due contributi sono stati moltiplicati."
+    }
+   ]
+  },
+  {
+   "id": "mp11-nernst",
+   "topic": "equazione di Nernst",
+   "concepts": [
+    "equazione di Nernst",
+    "energia libera di Gibbs e quoziente di reazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(k)",
+    "abs(59*k/n-k)",
+    "abs(59*k/n-n)"
+   ],
+   "answer": "59*k/n",
+   "check": "risposta*n-59*k",
+   "format": "\\({{valore|1}}\\) mV",
+   "prompt": "Con \\({{n}}\\) elettroni scambiati, di quanti millivolt cambia il potenziale se il quoziente di reazione cambia di \\({{pow(10,k)}}\\) volte?",
+   "explanation": "L'equazione di Nernst dà \\(\\dfrac{59\\,\\mathrm{mV}}{{{n}}}\\) per ogni ordine di grandezza, quindi per \\({{k}}\\) ordini il potenziale cambia di \\(\\dfrac{59\\cdot{{k}}}{{{n}}}={{risposta|1}}\\) mV.",
+   "distractors": [
+    {
+     "value": "59*k",
+     "why": "Il numero di elettroni è stato trascurato."
+    },
+    {
+     "value": "59*n/k",
+     "why": "Elettroni e ordini di grandezza sono stati scambiati."
+    },
+    {
+     "value": "59/n",
+     "why": "Un solo ordine di grandezza è stato contato."
+    },
+    {
+     "value": "59*k*n",
+     "why": "Il numero di elettroni è stato moltiplicato invece che diviso."
+    }
+   ]
+  },
+  {
+   "id": "mp11-aree",
+   "topic": "momento angolare e legge delle aree",
+   "concepts": [
+    "momento angolare e legge delle aree",
+    "orbite coniche ed eccentricità"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "v",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(r)",
+    "abs(v)",
+    "abs(r*v-r)",
+    "abs(r*v-v)"
+   ],
+   "answer": "r*v",
+   "check": "risposta-r*v",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un corpo orbita con distanza \\({{r}}\\) e velocità trasversale \\({{v}}\\). Quale grandezza resta costante lungo l'orbita?",
+   "explanation": "Il momento angolare specifico vale \\(rv={{r}}\\cdot{{v}}={{risposta}}\\) e resta costante, il che equivale alla legge delle aree.",
+   "distractors": [
+    {
+     "value": "r+v",
+     "why": "Distanza e velocità sono state sommate invece che moltiplicate."
+    },
+    {
+     "value": "v/r",
+     "why": "Il rapporto è la velocità angolare, che cambia lungo l'orbita."
+    },
+    {
+     "value": "r*r*v",
+     "why": "La distanza è stata contata due volte."
+    },
+    {
+     "value": "r*v*v",
+     "why": "La velocità è stata contata due volte, come per l'energia."
+    }
+   ]
+  },
+  {
+   "id": "mp11-eccentricita",
+   "topic": "orbite coniche ed eccentricità",
+   "concepts": [
+    "orbite coniche ed eccentricità",
+    "energia orbitale, vis viva e legge dei periodi"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 3,
+     "to": 40
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 39
+    }
+   ],
+   "guards": [
+    "max(0,a-c-1)",
+    "1-ceil(abs(100*c/a-round(100*c/a))-0.000001)",
+    "abs(100*c/a-c)",
+    "abs(100*c/a-a)"
+   ],
+   "answer": "100*c/a",
+   "check": "risposta*a-100*c",
+   "format": "\\({{valore}}\\%\\)",
+   "prompt": "Un'orbita ha semiasse maggiore \\({{a}}\\) e distanza focale dal centro \\({{c}}\\). Quanto vale l'eccentricità, in percentuale?",
+   "explanation": "L'eccentricità è il rapporto \\(\\dfrac{{{c}}}{{{a}}}\\), cioè il \\({{risposta}}\\%\\): resta sotto cento per un'ellisse e raggiunge cento per una parabola.",
+   "distractors": [
+    {
+     "value": "100*a/c",
+     "why": "Il rapporto risulta rovesciato."
+    },
+    {
+     "value": "c",
+     "why": "È la distanza focale invece del rapporto."
+    },
+    {
+     "value": "a",
+     "why": "È il semiasse maggiore invece del rapporto."
+    },
+    {
+     "value": "100-100*c/a",
+     "why": "È il complemento dell'eccentricità."
+    }
+   ]
+  },
+  {
+   "id": "mp11-periodi",
+   "topic": "energia orbitale, vis viva e legge dei periodi",
+   "concepts": [
+    "energia orbitale, vis viva e legge dei periodi",
+    "momento angolare e legge delle aree"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "k",
+     "values": [
+      4,
+      9,
+      16,
+      25,
+      36,
+      49,
+      64,
+      81,
+      100,
+      121,
+      144,
+      169,
+      196,
+      225,
+      256,
+      289,
+      324,
+      361,
+      400,
+      441,
+      484,
+      529,
+      576,
+      625,
+      676,
+      729,
+      784,
+      841,
+      900,
+      961,
+      1024,
+      1089,
+      1156,
+      1225,
+      1296,
+      1369,
+      1444,
+      1521,
+      1600
+     ]
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "1-ceil(abs(sqrt(k)-round(sqrt(k)))-0.000001)",
+    "abs(k*sqrt(k)-k)",
+    "abs(k*sqrt(k)-sqrt(k))"
+   ],
+   "answer": "k*sqrt(k)",
+   "check": "risposta*risposta-k*k*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Allargando un'orbita di un fattore \\({{k}}\\) sul semiasse maggiore, di quale fattore cresce il periodo?",
+   "explanation": "La terza legge lega il quadrato del periodo al cubo del semiasse, quindi il periodo cresce di \\({{k}}^{3/2}={{k}}\\sqrt{{{k}}}={{risposta}}\\) volte.",
+   "distractors": [
+    {
+     "value": "k",
+     "why": "Il periodo è stato preso proporzionale al semiasse."
+    },
+    {
+     "value": "k*k",
+     "why": "Il periodo è stato preso proporzionale al quadrato del semiasse."
+    },
+    {
+     "value": "sqrt(k)",
+     "why": "È stata presa la sola radice, trascurando il fattore lineare."
+    },
+    {
+     "value": "k*k*k",
+     "why": "È il fattore di crescita del cubo del semiasse invece del periodo."
+    }
+   ]
+  }
+ ]
+}

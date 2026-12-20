@@ -1,0 +1,1073 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-p05",
+ "planet": 18,
+ "discipline": "Matematica",
+ "livello": "avanzato",
+ "title": "Radici, campi e nuovi sistemi numerici · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mp05-frazioni-continue",
+   "topic": "frazioni continue e convergenti",
+   "concepts": [
+    "frazioni continue e convergenti",
+    "equazione di Pell e discesa"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a*b+1-a)",
+    "abs(a*b+1-b)",
+    "abs(a*b+1-a-b)"
+   ],
+   "answer": "a*b+1",
+   "check": "risposta-(a*b+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "La frazione continua \\([{{a}};{{b}}]\\) vale \\({{a}}+\\dfrac{1}{{{b}}}\\). Qual è il numeratore della convergente ridotta?",
+   "explanation": "Il calcolo dà \\(\\dfrac{{{a}}\\cdot{{b}}+1}{{{b}}}=\\dfrac{{{a*b+1}}}{{{b}}}\\), con numeratore \\({{risposta}}\\) e denominatore \\({{b}}\\).",
+   "distractors": [
+    {
+     "value": "a*b",
+     "why": "Il termine unitario della somma è stato trascurato."
+    },
+    {
+     "value": "a+b",
+     "why": "I due termini sono stati sommati invece di comporre la frazione."
+    },
+    {
+     "value": "b",
+     "why": "È il denominatore della convergente invece del numeratore."
+    },
+    {
+     "value": "a*b+b",
+     "why": "Il numeratore è stato formato sommando il denominatore invece dell'unità."
+    }
+   ]
+  },
+  {
+   "id": "mp05-pell",
+   "topic": "equazione di Pell e discesa",
+   "concepts": [
+    "equazione di Pell e discesa",
+    "campi quadratici e norma"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(a*a+1-2*a)",
+    "abs(a*a+1-a)"
+   ],
+   "answer": "a*a+1",
+   "check": "risposta-(a*a+1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "La coppia \\(({{2*a*a+1}};{{2*a}})\\) risolve \\(x^2-Dy^2=1\\). Quanto vale \\(D\\)?",
+   "explanation": "Sostituendo si ottiene \\({{(2*a*a+1)*(2*a*a+1)}}-D\\cdot{{4*a*a}}=1\\), quindi \\(D=\\dfrac{{{(2*a*a+1)*(2*a*a+1)-1}}}{{{4*a*a}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "2*a*a+1",
+     "why": "È la prima componente della soluzione invece del coefficiente."
+    },
+    {
+     "value": "2*a",
+     "why": "È la seconda componente della soluzione invece del coefficiente."
+    },
+    {
+     "value": "a*a",
+     "why": "Il termine unitario del coefficiente è stato trascurato."
+    },
+    {
+     "value": "4*a*a",
+     "why": "È il quadrato della seconda componente invece del coefficiente."
+    }
+   ]
+  },
+  {
+   "id": "mp05-norma",
+   "topic": "campi quadratici e norma",
+   "concepts": [
+    "campi quadratici e norma",
+    "interi gaussiani e unità"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(a*a-d*b*b)",
+    "abs(a*a-d*b*b-a*a)",
+    "abs(a-b)"
+   ],
+   "answer": "a*a-d*b*b",
+   "check": "risposta-(a*a-d*b*b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è la norma di \\({{a}}+{{b}}\\sqrt{{{d}}}\\) nel campo quadratico corrispondente?",
+   "explanation": "La norma è il prodotto per il coniugato: \\(({{a}}+{{b}}\\sqrt{{{d}}})({{a}}-{{b}}\\sqrt{{{d}}})={{a*a}}-{{d}}\\cdot{{b*b}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*a+d*b*b",
+     "why": "I due termini sono stati sommati invece che sottratti."
+    },
+    {
+     "value": "a*a-b*b",
+     "why": "Il coefficiente del radicando è stato trascurato."
+    },
+    {
+     "value": "a+b",
+     "why": "Le due componenti sono state sommate senza elevarle al quadrato."
+    },
+    {
+     "value": "a*a*d-b*b",
+     "why": "Il radicando è stato moltiplicato al termine sbagliato."
+    }
+   ]
+  },
+  {
+   "id": "mp05-riga-compasso",
+   "topic": "costruzioni con riga e compasso",
+   "concepts": [
+    "costruzioni con riga e compasso",
+    "grado di un'estensione e legge della torre"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      3,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      17,
+      20,
+      24,
+      30,
+      32,
+      34,
+      40,
+      48,
+      51,
+      60,
+      64,
+      68,
+      80,
+      85,
+      96,
+      102,
+      120,
+      128,
+      136,
+      160,
+      170,
+      192,
+      204,
+      240,
+      255,
+      256
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(n-2)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Il poligono regolare di \\({{n}}\\) lati è costruibile con riga e compasso. Quale condizione lo garantisce?",
+   "explanation": "Un poligono regolare è costruibile quando il numero di lati è il prodotto di una potenza di due per primi di Fermat distinti: le costruzioni corrispondono a estensioni di grado una potenza di due.",
+   "choices": [
+    {
+     "text": "il numero di lati è una potenza di due per primi di Fermat distinti",
+     "correct": true
+    },
+    {
+     "text": "il numero di lati è pari",
+     "why": "Il poligono di dodici lati è costruibile e quello di quattordici no, benché entrambi abbiano un numero pari di lati."
+    },
+    {
+     "text": "il numero di lati è primo",
+     "why": "Il poligono di sette lati ha un numero primo di lati e resta fuori dalle costruzioni."
+    },
+    {
+     "text": "il numero di lati è minore di \\(360\\)",
+     "why": "La costruibilità dipende dai fattori primi del numero di lati, qualunque sia la sua dimensione."
+    },
+    {
+     "text": "il numero di lati divide \\(360\\)",
+     "why": "Il poligono di nove lati divide \\(360\\) senza essere costruibile."
+    }
+   ]
+  },
+  {
+   "id": "mp05-torre",
+   "topic": "grado di un'estensione e legge della torre",
+   "concepts": [
+    "grado di un'estensione e legge della torre",
+    "polinomio minimo e coniugati algebrici"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(m-n)",
+    "abs(m*n-m)",
+    "abs(m*n-n)",
+    "abs(m*n-m-n)"
+   ],
+   "answer": "m*n",
+   "check": "risposta-m*n",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una torre di estensioni ha un primo passo di grado \\({{m}}\\) e un secondo di grado \\({{n}}\\). Qual è il grado complessivo sul campo di partenza?",
+   "explanation": "La legge della torre moltiplica i gradi dei passaggi: \\({{m}}\\cdot{{n}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m+n",
+     "why": "I gradi sono stati sommati invece che moltiplicati."
+    },
+    {
+     "value": "n",
+     "why": "È il grado del solo secondo passo."
+    },
+    {
+     "value": "m",
+     "why": "È il grado del solo primo passo."
+    },
+    {
+     "value": "m*n*2",
+     "why": "Il grado complessivo è stato raddoppiato."
+    }
+   ]
+  },
+  {
+   "id": "mp05-duplicazione",
+   "topic": "impossibilità della duplicazione del cubo",
+   "concepts": [
+    "impossibilità della duplicazione del cubo",
+    "grado di un'estensione e legge della torre"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Perché la duplicazione del cubo sfugge a riga e compasso, anche concedendo \\({{k}}\\) passaggi di costruzione?",
+   "explanation": "Il lato cercato è \\(\\sqrt[3]{2}\\), che genera un'estensione di grado tre, mentre ogni costruzione con riga e compasso produce estensioni di grado una potenza di due, e tre non divide alcuna potenza di due.",
+   "choices": [
+    {
+     "text": "perché \\(\\sqrt[3]{2}\\) ha grado tre, estraneo alle potenze di due",
+     "correct": true
+    },
+    {
+     "text": "perché il numero di passaggi resta finito",
+     "why": "Nemmeno infiniti passaggi aiuterebbero: il vincolo riguarda il grado dell'estensione."
+    },
+    {
+     "text": "perché \\(\\sqrt[3]{2}\\) è trascendente",
+     "why": "Quel numero annulla \\(x^3-2\\), quindi è algebrico."
+    },
+    {
+     "text": "perché il compasso traccia soltanto circonferenze",
+     "why": "Le circonferenze consentono le radici quadrate, che generano gradi pari a potenze di due."
+    },
+    {
+     "text": "perché la costruzione richiederebbe \\({{2*k}}\\) passaggi",
+     "why": "Il numero di passaggi conta nulla, perché il grado tre resta inaccessibile a ogni lunghezza della costruzione."
+    }
+   ]
+  },
+  {
+   "id": "mp05-viete",
+   "topic": "relazioni di Viète",
+   "concepts": [
+    "relazioni di Viète",
+    "polinomio minimo e coniugati algebrici"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "p",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "r",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(q-r)",
+    "abs(p-r)",
+    "abs(p*q+q*r+p*r)",
+    "abs(p+q+r)",
+    "abs(p*q*r)",
+    "abs(p*q+q*r+p*r-p-q-r)"
+   ],
+   "answer": "p*q+q*r+p*r",
+   "check": "risposta-(p*q+q*r+p*r)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Un polinomio di terzo grado monico ha radici \\({{p}}\\), \\({{q}}\\) e \\({{r}}\\). Quanto vale il coefficiente di \\(x\\)?",
+   "explanation": "Le relazioni di Viète danno il coefficiente di \\(x\\) come somma dei prodotti a due a due: \\(({{p*q}})+({{q*r}})+({{p*r}})={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "p+q+r",
+     "why": "È l'opposto del coefficiente di \\(x^2\\) invece del coefficiente di \\(x\\)."
+    },
+    {
+     "value": "p*q*r",
+     "why": "È l'opposto del termine noto invece del coefficiente di \\(x\\)."
+    },
+    {
+     "value": "0-(p*q+q*r+p*r)",
+     "why": "Il segno del coefficiente risulta invertito."
+    },
+    {
+     "value": "p*q",
+     "why": "Un solo prodotto è stato considerato."
+    }
+   ]
+  },
+  {
+   "id": "mp05-automorfismi",
+   "topic": "automorfismi di un campo",
+   "concepts": [
+    "automorfismi di un campo",
+    "gruppo di Galois e risolubilità per radicali"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "d",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13,
+      14,
+      15,
+      17,
+      19,
+      21,
+      22,
+      23,
+      26,
+      29,
+      30,
+      31,
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)",
+    "abs(d-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Quali automorfismi ha il campo \\(\\mathbb{Q}(\\sqrt{{{d}}})\\) su \\(\\mathbb{Q}\\)?",
+   "explanation": "Un automorfismo fissa i razionali e porta \\(\\sqrt{{{d}}}\\) in una radice dello stesso polinomio minimo, quindi in \\(\\pm\\sqrt{{{d}}}\\): gli automorfismi sono due, l'identità e il coniugio.",
+   "choices": [
+    {
+     "text": "due, l'identità e lo scambio \\(\\sqrt{{{d}}}\\mapsto-\\sqrt{{{d}}}\\)",
+     "correct": true
+    },
+    {
+     "text": "uno solo, l'identità",
+     "why": "Lo scambio del segno della radice conserva somme e prodotti, quindi è un automorfismo."
+    },
+    {
+     "text": "infiniti, uno per ogni razionale",
+     "why": "Gli automorfismi fissano tutti i razionali, quindi sono determinati dall'immagine della radice."
+    },
+    {
+     "text": "\\({{d}}\\), uno per ogni resto modulo \\({{d}}\\)",
+     "why": "Il numero di automorfismi eguaglia il grado dell'estensione, qui due."
+    },
+    {
+     "text": "nessuno, perché l'estensione non è normale",
+     "why": "L'estensione contiene entrambe le radici di \\(x^2-{{d}}\\), quindi è normale."
+    }
+   ]
+  },
+  {
+   "id": "mp05-polinomio-minimo",
+   "topic": "polinomio minimo e coniugati algebrici",
+   "concepts": [
+    "polinomio minimo e coniugati algebrici",
+    "relazioni di Viète"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "d",
+     "values": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      10,
+      11,
+      13,
+      14,
+      15,
+      17,
+      19
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(d)",
+    "abs(a*a-d)",
+    "abs(2*a-a*a+d)"
+   ],
+   "answer": "a*a-d",
+   "check": "risposta-(a*a-d)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il termine noto del polinomio minimo di \\({{a}}+\\sqrt{{{d}}}\\) su \\(\\mathbb{Q}\\)?",
+   "explanation": "I coniugati sono \\({{a}}\\pm\\sqrt{{{d}}}\\), quindi il polinomio è \\(x^2-{{2*a}}x+({{a*a}}-{{d}})\\) e il termine noto vale \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "a*a+d",
+     "why": "Il prodotto dei coniugati è stato formato sommando invece che sottraendo."
+    },
+    {
+     "value": "2*a",
+     "why": "È l'opposto del coefficiente di \\(x\\) invece del termine noto."
+    },
+    {
+     "value": "a-d",
+     "why": "Il quadrato è stato trascurato nel prodotto dei coniugati."
+    },
+    {
+     "value": "d-a*a",
+     "why": "Il segno del termine noto risulta invertito."
+    }
+   ]
+  },
+  {
+   "id": "mp05-galois",
+   "topic": "gruppo di Galois e risolubilità per radicali",
+   "concepts": [
+    "gruppo di Galois e risolubilità per radicali",
+    "automorfismi di un campo"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "max(0,n-4)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Perché le equazioni generali di grado \\({{n}}\\) sfuggono a una formula risolutiva per radicali?",
+   "explanation": "Il gruppo di Galois dell'equazione generale di grado \\({{n}}\\) è il gruppo simmetrico su \\({{n}}\\) oggetti, che da cinque in poi perde la risolubilità, proprietà a cui la formula per radicali corrisponde.",
+   "choices": [
+    {
+     "text": "perché il gruppo simmetrico su \\({{n}}\\) oggetti non è risolubile",
+     "correct": true
+    },
+    {
+     "text": "perché le radici non sono numeri algebrici",
+     "why": "Le radici di un polinomio a coefficienti razionali sono algebriche per definizione."
+    },
+    {
+     "text": "perché il grado supera quattro",
+     "why": "Il grado alto è il sintomo, mentre la ragione sta nella struttura del gruppo di Galois."
+    },
+    {
+     "text": "perché le formule note richiedono troppi termini",
+     "why": "La difficoltà riguarda l'esistenza stessa della formula per radicali, oltre che la sua lunghezza."
+    },
+    {
+     "text": "perché il polinomio può essere irriducibile",
+     "why": "Anche polinomi irriducibili di grado minore restano risolubili per radicali."
+    }
+   ]
+  },
+  {
+   "id": "mp05-gaussiani",
+   "topic": "interi gaussiani e unità",
+   "concepts": [
+    "interi gaussiani e unità",
+    "campi quadratici e norma"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 14
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a*a+b*b)",
+    "abs(a*a+b*b-a-b)",
+    "abs(a*a+b*b-2*a*b)",
+    "abs(b-1)"
+   ],
+   "answer": "a*a+b*b",
+   "check": "risposta-(a*a+b*b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è la norma dell'intero gaussiano \\({{a}}+{{b}}i\\)?",
+   "explanation": "La norma è il prodotto per il coniugato: \\({{a*a}}+{{b*b}}={{risposta}}\\), e vale uno soltanto per le quattro unità \\(\\pm1\\) e \\(\\pm i\\).",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "Le due parti sono state sommate senza elevarle al quadrato."
+    },
+    {
+     "value": "a*a-b*b",
+     "why": "Il segno del secondo quadrato risulta invertito."
+    },
+    {
+     "value": "2*a*b",
+     "why": "È il doppio prodotto invece della somma dei quadrati."
+    },
+    {
+     "value": "a*b",
+     "why": "Le due parti sono state moltiplicate."
+    }
+   ]
+  },
+  {
+   "id": "mp05-euclide-gaussiani",
+   "topic": "divisione euclidea e algoritmo di Euclide",
+   "concepts": [
+    "divisione euclidea e algoritmo di Euclide",
+    "fattorizzazione unica e teorema di Wilson"
+   ],
+   "difficulty": "media",
+   "seconds": 105,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 30
+    },
+    {
+     "name": "u",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(u)",
+    "abs(g-u)",
+    "abs(g*u-g)"
+   ],
+   "answer": "g",
+   "check": "risposta-g",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è il massimo comune divisore di \\({{g*u}}\\) e \\({{g*(u+1)}}\\), calcolato con l'algoritmo di Euclide?",
+   "explanation": "La divisione euclidea riduce la coppia a \\(({{g*u}};{{g}})\\) in un passo, perché i fattori \\({{u}}\\) e \\({{u+1}}\\) sono consecutivi: il divisore comune è \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "g*u",
+     "why": "È il primo numero invece del divisore comune."
+    },
+    {
+     "value": "u",
+     "why": "È il fattore del primo numero invece del divisore comune."
+    },
+    {
+     "value": "g*u*(u+1)",
+     "why": "È il prodotto dei due numeri."
+    },
+    {
+     "value": "g+u",
+     "why": "I due fattori sono stati sommati."
+    }
+   ]
+  },
+  {
+   "id": "mp05-wilson",
+   "topic": "fattorizzazione unica e teorema di Wilson",
+   "concepts": [
+    "fattorizzazione unica e teorema di Wilson",
+    "divisione euclidea e algoritmo di Euclide"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(p-1-p)",
+    "abs(p-2)"
+   ],
+   "answer": "p-1",
+   "check": "risposta-(p-1)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Secondo il teorema di Wilson, a quale resto modulo \\({{p}}\\) è congruo \\(({{p-1}})!\\)?",
+   "explanation": "Il teorema di Wilson afferma \\((p-1)!\\equiv-1\\) modulo \\(p\\) per ogni primo, e il resto positivo corrispondente è \\({{p}}-1={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "1",
+     "why": "Il segno del resto è stato trascurato: il teorema dà \\(-1\\), cioè \\({{p-1}}\\)."
+    },
+    {
+     "value": "0",
+     "why": "Un resto nullo richiederebbe un fattore divisibile per \\({{p}}\\), assente dal fattoriale."
+    },
+    {
+     "value": "p",
+     "why": "Un resto uguale al modulo si riduce a zero."
+    },
+    {
+     "value": "p-2",
+     "why": "Il resto è stato abbassato di un'unità di troppo."
+    }
+   ]
+  },
+  {
+   "id": "mp05-somme-quadrati",
+   "topic": "somme di due quadrati",
+   "concepts": [
+    "somme di due quadrati",
+    "interi gaussiani e unità"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 20
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(a*a+b*b)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "La somma \\({{a}}^2+{{b}}^2={{a*a+b*b}}\\) lascia un certo resto modulo quattro. Quale resto nessuna somma di due quadrati può dare?",
+   "explanation": "Ogni quadrato lascia resto \\(0\\) oppure \\(1\\) modulo quattro, quindi una somma di due quadrati arriva al più a \\(2\\): il resto \\(3\\) resta escluso, ed è la ragione per cui certi primi non sono somma di due quadrati.",
+   "choices": [
+    {
+     "text": "\\(3\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(0\\)",
+     "why": "Due quadrati pari danno resto zero, come \\(4+16=20\\)."
+    },
+    {
+     "text": "\\(1\\)",
+     "why": "Un quadrato pari e uno dispari danno resto uno, come \\(4+9=13\\)."
+    },
+    {
+     "text": "\\(2\\)",
+     "why": "Due quadrati dispari danno resto due, come \\(1+9=10\\)."
+    },
+    {
+     "text": "ogni resto è possibile",
+     "why": "Il resto \\(3\\) richiederebbe una somma di due resti presi fra zero e uno, che non lo raggiunge."
+    }
+   ]
+  },
+  {
+   "id": "mp05-valutazione",
+   "topic": "valutazione e distanza p-adica",
+   "concepts": [
+    "valutazione e distanza p-adica",
+    "interi p-adici e completezza"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+     ]
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "u",
+     "from": 1,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(k)",
+    "abs(u)",
+    "max(0,ceil(abs(u/p-round(u/p))-0.000001))",
+    "abs(k-u)",
+    "max(0,1000000000-pow(p,k))"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è la valutazione \\({{p}}\\)-adica di \\({{u}}\\cdot{{pow(p,k)}}\\)?",
+   "explanation": "La valutazione conta le potenze di \\({{p}}\\) contenute nel numero: il fattore \\({{u}}\\) non è divisibile per \\({{p}}\\), quindi la valutazione vale \\({{risposta}}\\) e la distanza \\({{p}}\\)-adica è \\({{p}}^{-{{k}}}\\).",
+   "distractors": [
+    {
+     "value": "pow(p,k)",
+     "why": "È la potenza invece del suo esponente."
+    },
+    {
+     "value": "u*pow(p,k)",
+     "why": "È il numero intero invece della sua valutazione."
+    },
+    {
+     "value": "k+1",
+     "why": "Una potenza di troppo è stata contata."
+    },
+    {
+     "value": "u",
+     "why": "È il fattore primo con \\({{p}}\\) invece della valutazione."
+    }
+   ]
+  },
+  {
+   "id": "mp05-p-adici",
+   "topic": "interi p-adici e completezza",
+   "concepts": [
+    "interi p-adici e completezza",
+    "valutazione e distanza p-adica"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43,
+      47,
+      53,
+      59,
+      61,
+      67,
+      71,
+      73,
+      79,
+      83,
+      89,
+      97,
+      101,
+      103,
+      107,
+      109,
+      113,
+      127,
+      131,
+      137,
+      139,
+      149
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(p-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Nella distanza \\({{p}}\\)-adica, quali successioni di interi convergono a zero?",
+   "explanation": "La distanza \\({{p}}\\)-adica misura quante potenze di \\({{p}}\\) dividono un numero, quindi la successione \\({{p}}^n\\) tende a zero: convergono a zero le successioni la cui valutazione cresce senza limite.",
+   "choices": [
+    {
+     "text": "quelle divisibili per potenze di \\({{p}}\\) sempre più alte",
+     "correct": true
+    },
+    {
+     "text": "quelle che decrescono in valore assoluto",
+     "why": "Nella distanza \\({{p}}\\)-adica la dimensione ordinaria conta nulla, perché \\({{p}}^n\\) cresce e tende a zero."
+    },
+    {
+     "text": "quelle limitate",
+     "why": "Ogni intero ha distanza \\({{p}}\\)-adica al più uno, quindi la limitatezza non distingue."
+    },
+    {
+     "text": "quelle con resto nullo modulo \\({{p}}\\)",
+     "why": "Un solo fattore \\({{p}}\\) fissa la distanza a \\(\\dfrac{1}{{{p}}}\\), senza avvicinarla a zero."
+    },
+    {
+     "text": "nessuna, perché gli interi sono discreti",
+     "why": "La distanza \\({{p}}\\)-adica rende gli interi densi in un nuovo senso, e la convergenza esiste."
+    }
+   ]
+  },
+  {
+   "id": "mp05-hensel",
+   "topic": "sollevamento di Hensel",
+   "concepts": [
+    "sollevamento di Hensel",
+    "metodo di Newton in due distanze"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "p",
+     "values": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      31,
+      37,
+      41,
+      43
+     ]
+    },
+    {
+     "name": "k",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(p)",
+    "abs(k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Una radice modulo \\({{p}}\\) si solleva a una radice modulo \\({{p}}^{{{k+1}}}\\). Quale condizione lo garantisce?",
+   "explanation": "Il lemma di Hensel chiede una derivata del polinomio diversa da zero modulo \\({{p}}\\) nella radice, e allora il sollevamento procede passo dopo passo, come il metodo di Newton nella distanza \\({{p}}\\)-adica.",
+   "choices": [
+    {
+     "text": "la derivata del polinomio non si annulla modulo \\({{p}}\\)",
+     "correct": true
+    },
+    {
+     "text": "il polinomio è irriducibile modulo \\({{p}}\\)",
+     "why": "Un polinomio irriducibile non ha radici da sollevare, quindi la condizione riguarda altro."
+    },
+    {
+     "text": "il grado del polinomio è minore di \\({{p}}\\)",
+     "why": "Il grado resta fuori dalla condizione, che riguarda il valore della derivata nella radice."
+    },
+    {
+     "text": "la radice è un residuo quadratico modulo \\({{p}}\\)",
+     "why": "Quella proprietà riguarda l'esistenza della radice, mentre qui si chiede del sollevamento."
+    },
+    {
+     "text": "il numero di passi \\({{k}}\\) è fissato in anticipo",
+     "why": "Il sollevamento prosegue indefinitamente, una potenza dopo l'altra."
+    }
+   ]
+  },
+  {
+   "id": "mp05-newton",
+   "topic": "metodo di Newton in due distanze",
+   "concepts": [
+    "metodo di Newton in due distanze",
+    "sollevamento di Hensel"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "k",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(2*k-k)",
+    "abs(2*k-k-1)"
+   ],
+   "answer": "2*k",
+   "check": "risposta-2*k",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Il metodo di Newton raddoppia le cifre esatte a ogni passo. Partendo da \\({{k}}\\) cifre, quante se ne hanno dopo un passo?",
+   "explanation": "La convergenza quadratica raddoppia le cifre corrette: da \\({{k}}\\) si passa a \\({{risposta}}\\), e nella distanza \\(p\\)-adica lo stesso accade con le potenze del primo.",
+   "distractors": [
+    {
+     "value": "k+1",
+     "why": "La crescita è stata presa lineare invece che quadratica."
+    },
+    {
+     "value": "k*k",
+     "why": "Il numero di cifre è stato elevato al quadrato invece che raddoppiato."
+    },
+    {
+     "value": "k",
+     "why": "Il passo è stato considerato privo di effetto."
+    },
+    {
+     "value": "4*k",
+     "why": "Il raddoppio è stato applicato due volte."
+    }
+   ]
+  }
+ ]
+}

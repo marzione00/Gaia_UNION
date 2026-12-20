@@ -1,0 +1,1042 @@
+{
+ "schemaVersion": 1,
+ "unit": "math-c08",
+ "planet": 8,
+ "discipline": "Matematica",
+ "livello": "base",
+ "title": "Funzioni e trasformazioni · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore.",
+ "templates": [
+  {
+   "id": "mc08-dominio-naturale",
+   "topic": "dominio naturale",
+   "concepts": [
+    "dominio naturale",
+    "funzione, dominio e codominio"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "a",
+     "from": -15,
+     "to": 15
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(a-b)",
+    "abs(a+b)"
+   ],
+   "answer": "a",
+   "check": "risposta-a",
+   "format": "\\(x\\le{{valore}}\\)",
+   "prompt": "Qual è il dominio naturale di \\(f(x)=\\sqrt{{{a}}-x}+{{b}}\\)?",
+   "explanation": "L'indice pari chiede radicando positivo o nullo: da \\({{a}}-x\\ge0\\) segue \\(x\\le{{risposta}}\\), mentre il termine \\({{b}}\\) lascia il dominio intatto.",
+   "distractors": [
+    {
+     "value": "0-a",
+     "why": "Il segno dell'estremo risulta invertito."
+    },
+    {
+     "value": "a+b",
+     "why": "Il termine additivo è stato sommato all'estremo del dominio."
+    },
+    {
+     "value": "b",
+     "why": "È il termine additivo invece dell'estremo del dominio."
+    },
+    {
+     "value": "a-b",
+     "why": "Il termine additivo è stato sottratto dall'estremo del dominio."
+    }
+   ]
+  },
+  {
+   "id": "mc08-immagine",
+   "topic": "immagine di una funzione",
+   "concepts": [
+    "immagine",
+    "massimi e minimi"
+   ],
+   "difficulty": "base",
+   "seconds": 75,
+   "vars": [
+    {
+     "name": "k",
+     "from": -15,
+     "to": 15
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(a)",
+    "abs(k-a)",
+    "abs(k+a)"
+   ],
+   "answer": "k",
+   "check": "risposta-k",
+   "format": "\\([{{valore}};+\\infty)\\)",
+   "prompt": "Qual è l'immagine di \\(f(x)={{a}}x^2{{sign(k)}}\\)?",
+   "explanation": "Il quadrato assume ogni valore positivo o nullo, quindi \\({{a}}x^2\\) parte da zero e la funzione da \\({{risposta}}\\): l'immagine è \\([{{risposta}};+\\infty)\\).",
+   "distractors": [
+    {
+     "value": "k+a",
+     "why": "Il coefficiente del quadrato è stato sommato al termine noto."
+    },
+    {
+     "value": "0-k",
+     "why": "Il segno del valore minimo risulta invertito."
+    },
+    {
+     "value": "a",
+     "why": "È il coefficiente del quadrato invece del valore minimo."
+    },
+    {
+     "value": "a*k",
+     "why": "Coefficiente e termine noto sono stati moltiplicati."
+    }
+   ]
+  },
+  {
+   "id": "mc08-zeri",
+   "topic": "zeri di una funzione",
+   "concepts": [
+    "zeri e segno",
+    "immagine"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "p",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "q",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(p-q)",
+    "abs(p)",
+    "abs(q)",
+    "abs(p+q)",
+    "abs(p*q)",
+    "abs(p+q-p*q)",
+    "abs((p+q)*(p+q)-1)"
+   ],
+   "answer": "p+q",
+   "check": "risposta-(p+q)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Quanto vale la somma degli zeri di \\(f(x)=x^2{{sign(0-(p+q))}}x{{sign(p*q)}}\\)?",
+   "explanation": "Gli zeri sono \\({{p}}\\) e \\({{q}}\\), quindi la loro somma vale \\({{risposta}}\\), cioè l'opposto del coefficiente di \\(x\\).",
+   "distractors": [
+    {
+     "value": "p*q",
+     "why": "È il prodotto degli zeri, cioè il termine noto."
+    },
+    {
+     "value": "0-(p+q)",
+     "why": "È il coefficiente di \\(x\\), cioè l'opposto della somma."
+    },
+    {
+     "value": "p",
+     "why": "È uno solo dei due zeri."
+    },
+    {
+     "value": "abs(p)+abs(q)",
+     "why": "Gli zeri sono stati sommati in valore assoluto, trascurandone il segno."
+    }
+   ]
+  },
+  {
+   "id": "mc08-intersezioni",
+   "topic": "intersezioni fra grafici",
+   "concepts": [
+    "intersezioni fra grafici",
+    "funzioni elementari"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "m",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "n",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "r",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(m-n)",
+    "abs(q-r)",
+    "1-ceil(abs((r-q)/(m-n)-round((r-q)/(m-n)))-0.000001)",
+    "abs((r-q)/(m-n))",
+    "abs(q)",
+    "abs(r)",
+    "abs(m*m-1)",
+    "abs(n*n-1)"
+   ],
+   "answer": "(r-q)/(m-n)",
+   "check": "risposta*(m-n)-(r-q)",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "In quale ascissa si incontrano \\(y={{m}}x{{sign(q)}}\\) e \\(y={{n}}x{{sign(r)}}\\)?",
+   "explanation": "Uguagliando le due espressioni resta \\(({{m}}-({{n}}))x={{r}}-({{q}})\\), quindi \\(x=\\dfrac{{{r-q}}}{{{m-n}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "(q-r)/(m-n)",
+     "why": "La differenza fra i termini noti è stata presa nel verso opposto."
+    },
+    {
+     "value": "(r-q)/(m+n)",
+     "why": "I coefficienti angolari sono stati sommati invece di sottratti."
+    },
+    {
+     "value": "(r+q)/(m-n)",
+     "why": "I termini noti sono stati sommati invece di sottratti."
+    },
+    {
+     "value": "r-q",
+     "why": "La divisione per la differenza dei coefficienti è stata omessa."
+    }
+   ]
+  },
+  {
+   "id": "mc08-pari-dispari",
+   "topic": "funzioni pari e dispari",
+   "concepts": [
+    "funzioni pari e dispari",
+    "grafico di una funzione"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      3,
+      5,
+      7,
+      9
+     ]
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(a-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Che simmetria ha il grafico di \\(f(x)={{a}}x^{{{n}}}\\)?",
+   "explanation": "L'esponente \\({{n}}\\) è dispari, quindi \\(f(-x)=-f(x)\\): la funzione è dispari e il grafico è simmetrico rispetto all'origine.",
+   "choices": [
+    {
+     "text": "simmetrico rispetto all'origine",
+     "correct": true
+    },
+    {
+     "text": "simmetrico rispetto all'asse delle ordinate",
+     "why": "Quella simmetria spetta alle funzioni pari, con esponente pari."
+    },
+    {
+     "text": "simmetrico rispetto all'asse delle ascisse",
+     "why": "Un grafico simmetrico rispetto a quell'asse assegnerebbe due valori a una stessa ascissa."
+    },
+    {
+     "text": "simmetrico rispetto alla retta \\(y=x\\)",
+     "why": "Quella simmetria lega una funzione alla propria inversa, mentre qui il confronto è con il grafico stesso."
+    },
+    {
+     "text": "privo di simmetrie",
+     "why": "Il cambio di segno della variabile cambia soltanto il segno del valore, quindi una simmetria esiste."
+    }
+   ]
+  },
+  {
+   "id": "mc08-traslazione",
+   "topic": "traslazioni e riflessioni",
+   "concepts": [
+    "traslazioni e riflessioni",
+    "grafico di una funzione"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "h",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "k",
+     "from": -12,
+     "to": 12
+    }
+   ],
+   "guards": [
+    "abs(h)",
+    "abs(k)",
+    "abs(h-k)",
+    "abs(h+k)"
+   ],
+   "answer": "h",
+   "check": "risposta-h",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Dove cade il vertice di \\(y=(x-({{h}}))^2{{sign(k)}}\\)?",
+   "explanation": "La traslazione orizzontale sposta il vertice in \\(x={{risposta}}\\) e quella verticale lo porta a quota \\({{k}}\\), quindi il vertice è \\(({{h}};{{k}})\\).",
+   "distractors": [
+    {
+     "value": "0-h",
+     "why": "Il segno della traslazione orizzontale risulta invertito."
+    },
+    {
+     "value": "k",
+     "why": "È la quota del vertice invece della sua ascissa."
+    },
+    {
+     "value": "h+k",
+     "why": "Le due traslazioni sono state sommate."
+    },
+    {
+     "value": "0-k",
+     "why": "È l'opposto della quota invece dell'ascissa."
+    }
+   ]
+  },
+  {
+   "id": "mc08-dilatazione",
+   "topic": "dilatazioni",
+   "concepts": [
+    "dilatazioni",
+    "traslazioni e riflessioni"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "z",
+     "from": 2,
+     "to": 24
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(z)",
+    "abs(k)",
+    "1-ceil(abs(z/k-round(z/k))-0.000001)",
+    "abs(z/k-z)",
+    "abs(z/k-k)"
+   ],
+   "answer": "z/k",
+   "check": "risposta*k-z",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "La funzione \\(f\\) si annulla in \\(x={{z}}\\). Dove si annulla \\(g(x)=f({{k}}x)\\)?",
+   "explanation": "La sostituzione \\({{k}}x={{z}}\\) dà \\(x=\\dfrac{{{z}}}{{{k}}}={{risposta}}\\): il grafico si contrae verso l'asse verticale di un fattore \\({{k}}\\).",
+   "distractors": [
+    {
+     "value": "z*k",
+     "why": "Il grafico è stato dilatato invece che contratto."
+    },
+    {
+     "value": "z",
+     "why": "Lo zero è rimasto intatto, mentre la sostituzione lo sposta."
+    },
+    {
+     "value": "z-k",
+     "why": "Il fattore è stato sottratto invece che diviso."
+    },
+    {
+     "value": "z+k",
+     "why": "Il fattore è stato sommato invece che diviso."
+    }
+   ]
+  },
+  {
+   "id": "mc08-vertice",
+   "topic": "massimi e minimi",
+   "concepts": [
+    "massimi e minimi",
+    "crescita e decrescenza"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "p",
+     "from": -10,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(p)",
+    "abs(2*a*p-p)",
+    "abs(a*p*p)"
+   ],
+   "answer": "p",
+   "check": "risposta-p",
+   "format": "\\(x={{valore}}\\)",
+   "prompt": "Dove cade il minimo di \\(f(x)={{a}}x^2{{sign(0-2*a*p)}}x\\)?",
+   "explanation": "Il vertice sta in \\(x=-\\dfrac{b}{2a}=\\dfrac{{{2*a*p}}}{{{2*a}}}={{risposta}}\\), e il coefficiente positivo di \\(x^2\\) ne fa un minimo.",
+   "distractors": [
+    {
+     "value": "2*a*p",
+     "why": "È il coefficiente di \\(x\\) invece dell'ascissa del vertice."
+    },
+    {
+     "value": "0-p",
+     "why": "Il segno dell'ascissa del vertice risulta invertito."
+    },
+    {
+     "value": "2*p",
+     "why": "La divisione per due è stata omessa."
+    },
+    {
+     "value": "a*p",
+     "why": "Il coefficiente del quadrato è rimasto nel risultato."
+    }
+   ]
+  },
+  {
+   "id": "mc08-iniettivita",
+   "topic": "iniettività e suriettività",
+   "concepts": [
+    "iniettività e suriettività",
+    "funzione inversa"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "k",
+     "from": -9,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(k)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "La funzione \\(f(x)={{a}}x^2{{sign(k)}}\\) da \\(\\mathbb{R}\\) in \\(\\mathbb{R}\\) è iniettiva?",
+   "explanation": "Valori opposti della variabile danno lo stesso risultato, perché \\(f(-x)=f(x)\\), quindi la funzione assegna lo stesso valore a due ascisse distinte e l'iniettività cade.",
+   "choices": [
+    {
+     "text": "no, perché \\(f(-x)=f(x)\\)",
+     "correct": true
+    },
+    {
+     "text": "sì, perché il grafico è una parabola",
+     "why": "Una parabola taglia le orizzontali sopra il vertice in due punti, quindi ripete i valori."
+    },
+    {
+     "text": "sì, perché il coefficiente \\({{a}}\\) è diverso da zero",
+     "why": "Il coefficiente regola l'apertura, mentre la ripetizione dei valori dipende dal quadrato."
+    },
+    {
+     "text": "no, perché l'immagine esclude i valori sotto \\({{k}}\\)",
+     "why": "Quella osservazione riguarda la suriettività, mentre l'iniettività cade per un altro motivo."
+    },
+    {
+     "text": "sì, a patto che \\({{k}}\\) sia positivo",
+     "why": "La traslazione verticale sposta il grafico senza togliere la ripetizione dei valori."
+    }
+   ]
+  },
+  {
+   "id": "mc08-inversa",
+   "topic": "funzione inversa",
+   "concepts": [
+    "funzione inversa",
+    "iniettività e suriettività"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": -15,
+     "to": 15
+    },
+    {
+     "name": "y",
+     "from": -30,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(y)",
+    "1-ceil(abs((y-b)/a-round((y-b)/a))-0.000001)",
+    "abs((y-b)/a)",
+    "abs((y-b)/a-y)"
+   ],
+   "answer": "(y-b)/a",
+   "check": "a*risposta+b-y",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Data \\(f(x)={{a}}x{{sign(b)}}\\), quanto vale \\(f^{-1}({{y}})\\)?",
+   "explanation": "L'inversa si ottiene risolvendo \\({{y}}={{a}}x{{sign(b)}}\\), quindi \\(x=\\dfrac{{{y}}-({{b}})}{{{a}}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "(y+b)/a",
+     "why": "Il termine noto è stato sommato invece che sottratto."
+    },
+    {
+     "value": "a*y+b",
+     "why": "È il valore della funzione diretta invece di quello dell'inversa."
+    },
+    {
+     "value": "y-b",
+     "why": "La divisione per il coefficiente è stata omessa."
+    },
+    {
+     "value": "(b-y)/a",
+     "why": "La differenza è stata presa nel verso opposto."
+    }
+   ]
+  },
+  {
+   "id": "mc08-composizione",
+   "topic": "composizione di funzioni",
+   "concepts": [
+    "composizione di funzioni",
+    "funzioni elementari"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "x0",
+     "from": -6,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(c)",
+    "abs(x0)",
+    "abs(a*(c*x0)+b-(c*(a*x0+b)))",
+    "abs(a*c*x0+b)"
+   ],
+   "answer": "a*(c*x0)+b",
+   "check": "risposta-(a*c*x0+b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Con \\(f(x)={{a}}x{{sign(b)}}\\) e \\(g(x)={{c}}x\\), quanto vale \\(f(g({{x0}}))\\)?",
+   "explanation": "Prima si calcola \\(g({{x0}})={{c*x0}}\\), poi \\(f({{c*x0}})={{a}}\\cdot{{c*x0}}{{sign(b)}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "c*(a*x0+b)",
+     "why": "Le due funzioni sono state composte nell'ordine opposto."
+    },
+    {
+     "value": "a*x0+b",
+     "why": "La funzione interna è stata trascurata."
+    },
+    {
+     "value": "a*c*x0",
+     "why": "Il termine noto della funzione esterna è stato trascurato."
+    },
+    {
+     "value": "a+c+x0",
+     "why": "I coefficienti sono stati sommati invece di comporre le funzioni."
+    }
+   ]
+  },
+  {
+   "id": "mc08-tratti",
+   "topic": "funzioni definite a tratti",
+   "concepts": [
+    "funzioni definite a tratti",
+    "grafico di una funzione"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "s",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(b)",
+    "abs(s)",
+    "abs(a*(s+d)+b)",
+    "abs(a*(s+d)+b-(s+d)*(s+d))"
+   ],
+   "answer": "a*(s+d)+b",
+   "check": "risposta-(a*(s+d)+b)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una funzione vale \\(x^2\\) per \\(x\\le{{s}}\\) e \\({{a}}x{{sign(b)}}\\) per \\(x>{{s}}\\). Quanto vale in \\(x={{s+d}}\\)?",
+   "explanation": "L'ascissa \\({{s+d}}\\) supera \\({{s}}\\), quindi vale il secondo ramo: \\({{a}}\\cdot{{s+d}}{{sign(b)}}={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "(s+d)*(s+d)",
+     "why": "È stato applicato il primo ramo, valido per \\(x\\le{{s}}\\)."
+    },
+    {
+     "value": "a*s+b",
+     "why": "Il secondo ramo è stato valutato nel punto di raccordo invece che in \\({{s+d}}\\)."
+    },
+    {
+     "value": "s*s",
+     "why": "È il valore del primo ramo nel punto di raccordo."
+    },
+    {
+     "value": "a*(s+d)",
+     "why": "Il termine noto del secondo ramo è stato trascurato."
+    }
+   ]
+  },
+  {
+   "id": "mc08-gradini",
+   "topic": "funzioni a gradini",
+   "concepts": [
+    "funzioni a gradini",
+    "funzioni definite a tratti"
+   ],
+   "difficulty": "media",
+   "seconds": 95,
+   "vars": [
+    {
+     "name": "base",
+     "from": 2,
+     "to": 20
+    },
+    {
+     "name": "step",
+     "from": 2,
+     "to": 15
+    },
+    {
+     "name": "k",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "r",
+     "from": 1,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(base)",
+    "abs(step)",
+    "abs(k)",
+    "max(0,10-r-1)",
+    "abs(base+step*k-base-step*(k-1))"
+   ],
+   "answer": "base+step*k",
+   "check": "risposta-(base+step*k)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Una tariffa chiede \\({{base}}\\) crediti fissi più \\({{step}}\\) crediti per ogni ora iniziata. Quanto costa una sosta di \\({{k-1}}\\) ore e \\({{r*6}}\\) minuti?",
+   "explanation": "La sosta supera \\({{k-1}}\\) ore, quindi le ore iniziate sono \\({{k}}\\): il costo vale \\({{base}}+{{step}}\\cdot{{k}}={{risposta}}\\) crediti.",
+   "distractors": [
+    {
+     "value": "base+step*(k-1)",
+     "why": "Le ore sono state troncate invece di contare anche quella iniziata."
+    },
+    {
+     "value": "step*k",
+     "why": "La quota fissa è stata trascurata."
+    },
+    {
+     "value": "base+step",
+     "why": "È stata contata una sola ora iniziata."
+    },
+    {
+     "value": "base*step*k",
+     "why": "Quota fissa e tariffa oraria sono state moltiplicate invece che sommate."
+    }
+   ]
+  },
+  {
+   "id": "mc08-ottimizzazione",
+   "topic": "ottimizzazione con vincoli",
+   "concepts": [
+    "ottimizzazione con vincoli",
+    "massimi e minimi"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "s",
+     "values": [
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60,
+      64,
+      68,
+      72,
+      76,
+      80,
+      84,
+      88,
+      92,
+      96,
+      100,
+      120,
+      140,
+      160,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(s)",
+    "1-ceil(abs(s/4-round(s/4))-0.000001)",
+    "abs(s*s/16-s)",
+    "abs(s*s/16-s/2)"
+   ],
+   "answer": "s*s/16",
+   "check": "16*risposta-s*s",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Fra i rettangoli di perimetro \\({{s}}\\), quale area massima si ottiene?",
+   "explanation": "Il perimetro fissa la somma dei lati a \\({{s/2}}\\), e il prodotto è massimo quando i lati sono uguali, cioè \\({{s/4}}\\) ciascuno: l'area vale \\({{s/4}}^2={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "s*s/4",
+     "why": "Il lato è stato preso come metà del perimetro invece che come un quarto."
+    },
+    {
+     "value": "s/4",
+     "why": "È il lato del quadrato invece della sua area."
+    },
+    {
+     "value": "s*s/2",
+     "why": "Il prodotto è stato calcolato con un lato uguale al semiperimetro."
+    },
+    {
+     "value": "s/2",
+     "why": "È il semiperimetro invece dell'area."
+    }
+   ]
+  },
+  {
+   "id": "mc08-ricostruzione",
+   "topic": "ricostruzione della legge dai dati",
+   "concepts": [
+    "ricostruzione della legge dai dati",
+    "intersezioni fra grafici"
+   ],
+   "difficulty": "alta",
+   "seconds": 115,
+   "vars": [
+    {
+     "name": "m",
+     "from": -9,
+     "to": 9
+    },
+    {
+     "name": "q",
+     "from": -15,
+     "to": 15
+    },
+    {
+     "name": "x0",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "e",
+     "from": 2,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(q)",
+    "abs(d)",
+    "abs(m*(x0+d+e)+q)",
+    "abs(m*(x0+d+e)+q-m*(x0+d)-q)",
+    "abs(m*(x0+d+e)+q-m-q)"
+   ],
+   "answer": "m*(x0+d+e)+q",
+   "check": "risposta-(m*(x0+d+e)+q)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Due misure danno \\(f({{x0}})={{m*x0+q}}\\) e \\(f({{x0+d}})={{m*(x0+d)+q}}\\). Ammessa una legge lineare, quanto vale \\(f({{x0+d+e}})\\)?",
+   "explanation": "Il coefficiente angolare vale \\(\\dfrac{{{m*d}}}{{{d}}}={{m}}\\), quindi ogni passo unitario cambia il valore di \\({{m}}\\): da \\({{m*(x0+d)+q}}\\) con altri \\({{e}}\\) passi si arriva a \\({{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "m*(x0+d)+q+m",
+     "why": "È stato aggiunto un solo passo invece di \\({{e}}\\)."
+    },
+    {
+     "value": "m*(x0+d)+q+e",
+     "why": "Il numero di passi è stato sommato al valore invece di moltiplicare il coefficiente."
+    },
+    {
+     "value": "m*(x0+d+e)",
+     "why": "Il termine noto della legge è stato trascurato."
+    },
+    {
+     "value": "m*e+q",
+     "why": "Il valore è stato ricalcolato dal solo numero di passi, trascurando il punto di partenza."
+    }
+   ]
+  },
+  {
+   "id": "mc08-crescita",
+   "topic": "crescita e decrescenza",
+   "concepts": [
+    "crescita e decrescenza",
+    "massimi e minimi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 9
+    },
+    {
+     "name": "p",
+     "from": -10,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(a)",
+    "abs(p)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Dove cresce la funzione \\(f(x)={{a}}(x-({{p}}))^2\\)?",
+   "explanation": "La parabola ha vertice in \\(x={{p}}\\) e apertura verso l'alto, quindi scende a sinistra del vertice e cresce per \\(x>{{p}}\\).",
+   "choices": [
+    {
+     "text": "per \\(x>{{p}}\\)",
+     "correct": true
+    },
+    {
+     "text": "per \\(x<{{p}}\\)",
+     "why": "A sinistra del vertice la parabola con apertura verso l'alto scende."
+    },
+    {
+     "text": "ovunque",
+     "why": "Il vertice separa il tratto decrescente da quello crescente."
+    },
+    {
+     "text": "per \\(x>{{a}}\\)",
+     "why": "Il coefficiente \\({{a}}\\) regola l'apertura, mentre il vertice cade in \\({{p}}\\)."
+    },
+    {
+     "text": "in nessun intervallo",
+     "why": "Oltre il vertice i valori salgono senza limite."
+    }
+   ]
+  },
+  {
+   "id": "mc08-funzioni-elementari",
+   "topic": "funzioni elementari",
+   "concepts": [
+    "funzioni elementari",
+    "grafico di una funzione"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "k",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(k)",
+    "abs(k-1)"
+   ],
+   "answer": "0",
+   "check": "risposta",
+   "prompt": "Che grafico ha \\(f(x)=\\dfrac{{{k}}}{x}\\)?",
+   "explanation": "La legge è una proporzionalità inversa: il grafico è un'iperbole equilatera con gli assi come asintoti, su due rami nel primo e nel terzo quadrante, perché \\({{k}}\\) è positivo.",
+   "choices": [
+    {
+     "text": "un'iperbole equilatera con gli assi come asintoti",
+     "correct": true
+    },
+    {
+     "text": "una retta per l'origine di coefficiente \\({{k}}\\)",
+     "why": "La retta descrive una proporzionalità diretta, mentre qui la variabile sta al denominatore."
+    },
+    {
+     "text": "una parabola con vertice nell'origine",
+     "why": "La parabola nasce da un termine quadratico, assente da questa legge."
+    },
+    {
+     "text": "una curva esponenziale crescente",
+     "why": "L'esponenziale ha la variabile a esponente, mentre qui compare al denominatore."
+    },
+    {
+     "text": "una retta orizzontale di quota \\({{k}}\\)",
+     "why": "Il valore cambia al cambiare di \\(x\\), quindi il grafico resta lontano dall'orizzontale."
+    }
+   ]
+  },
+  {
+   "id": "mc08-codominio",
+   "topic": "dominio e codominio",
+   "concepts": [
+    "funzione, dominio e codominio",
+    "immagine"
+   ],
+   "difficulty": "media",
+   "seconds": 85,
+   "vars": [
+    {
+     "name": "m",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "q",
+     "from": -12,
+     "to": 12
+    },
+    {
+     "name": "p",
+     "from": -10,
+     "to": 2
+    },
+    {
+     "name": "r",
+     "from": 3,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "abs(m)",
+    "abs(q)",
+    "max(0,r-p-1)",
+    "abs(m*(r-p)-m)",
+    "abs(m*(r-p)-(r-p))"
+   ],
+   "answer": "m*(r-p)",
+   "check": "risposta-m*(r-p)",
+   "format": "\\({{valore}}\\)",
+   "prompt": "Qual è l'ampiezza dell'immagine di \\(f(x)={{m}}x{{sign(q)}}\\) sull'intervallo \\([{{p}};{{r}}]\\)?",
+   "explanation": "La funzione cresce, quindi l'immagine va da \\(f({{p}})={{m*p+q}}\\) a \\(f({{r}})={{m*r+q}}\\): l'ampiezza vale \\({{m}}\\cdot({{r}}-({{p}}))={{risposta}}\\).",
+   "distractors": [
+    {
+     "value": "r-p",
+     "why": "È l'ampiezza del dominio invece di quella dell'immagine."
+    },
+    {
+     "value": "m*(r-p)+q",
+     "why": "Il termine noto è stato sommato, mentre nella differenza si elide."
+    },
+    {
+     "value": "m*r+q",
+     "why": "È l'estremo superiore dell'immagine invece della sua ampiezza."
+    },
+    {
+     "value": "m+r-p",
+     "why": "Il coefficiente è stato sommato invece che moltiplicato."
+    }
+   ]
+  }
+ ]
+}

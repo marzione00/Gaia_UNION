@@ -1,0 +1,667 @@
+# Modelli parametrici dei quesiti
+
+Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.test.mjs` controlla che corrisponda ai modelli.
+
+Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
+
+Finora i modelli sono 457 su 25 unità delle 125 con moduli, per una riserva di 8.378.694 quesiti concreti. I concetti coperti sono 471 dei 471 dichiarati dalle carte di quelle unità.
+
+| Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
+|---|---:|---:|---:|---:|---|
+| math-a | 18 | 65.328 | 19 | 19 | nessuno |
+| math-b | 17 | 58.385 | 19 | 19 | nessuno |
+| math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
+| math-c02 | 17 | 100.315 | 20 | 20 | nessuno |
+| math-c03 | 19 | 178.647 | 19 | 19 | nessuno |
+| math-c04 | 25 | 6.215.726 | 19 | 19 | nessuno |
+| math-c05 | 17 | 124.099 | 19 | 19 | nessuno |
+| math-c06 | 20 | 3796 | 20 | 20 | nessuno |
+| math-c07 | 16 | 35.125 | 19 | 19 | nessuno |
+| math-c08 | 18 | 240.355 | 19 | 19 | nessuno |
+| math-c09 | 16 | 4247 | 19 | 19 | nessuno |
+| math-c10 | 18 | 3970 | 19 | 19 | nessuno |
+| math-c11 | 18 | 55.877 | 19 | 19 | nessuno |
+| math-p01 | 19 | 1108 | 19 | 19 | nessuno |
+| math-p02 | 19 | 293.199 | 19 | 19 | nessuno |
+| math-p03 | 20 | 629.839 | 20 | 20 | nessuno |
+| math-p04 | 18 | 10.804 | 18 | 18 | nessuno |
+| math-p05 | 18 | 6871 | 18 | 18 | nessuno |
+| math-p06 | 18 | 241.098 | 18 | 18 | nessuno |
+| math-p07 | 18 | 4153 | 18 | 18 | nessuno |
+| math-p08 | 18 | 1594 | 18 | 18 | nessuno |
+| math-p09 | 18 | 19.006 | 18 | 18 | nessuno |
+| math-p10 | 18 | 7569 | 18 | 18 | nessuno |
+| math-p11 | 18 | 19.540 | 18 | 18 | nessuno |
+| math-p12 | 18 | 5828 | 18 | 18 | nessuno |
+
+## math-a
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `ma-zeri` | zeri di un polinomio | base | 75 | 3488 | zeri di un polinomio; fattorizzazione e zeri |
+| `ma-resto` | teorema del resto | media | 85 | 49.042 | teorema del resto; regola di Ruffini |
+| `ma-ruffini` | regola di Ruffini | media | 95 | 2960 | regola di Ruffini; fattorizzazione e zeri |
+| `ma-molteplicita` | molteplicità di uno zero | media | 90 | 3360 | molteplicità di uno zero; cambiamento di segno e parità della molteplicità |
+| `ma-parita-segno` | cambiamento di segno e parità della molteplicità | media | 95 | 54 | cambiamento di segno e parità della molteplicità; tabella dei segni |
+| `ma-ricostruzione` | ricostruzione di un polinomio dai suoi zeri | media | 95 | 1880 | ricostruzione di un polinomio dai suoi zeri; fattorizzazione e zeri |
+| `ma-termine-principale` | termine principale e comportamento lontano | media | 90 | 2096 | termine principale e comportamento lontano; grafico qualitativo di un polinomio |
+| `ma-radici-razionali` | criterio delle radici razionali | alta | 110 | 58 | criterio delle radici razionali; zeri di un polinomio |
+| `ma-irriducibili` | fattori quadratici irriducibili | media | 95 | 499 | fattori quadratici irriducibili; teorema fondamentale dell'algebra |
+| `ma-biquadratica` | biquadratiche e sostituzione | alta | 110 | 56 | biquadratiche e sostituzione; zeri di un polinomio |
+| `ma-cartesio` | regola dei segni di Cartesio | alta | 105 | 392 | regola dei segni di Cartesio; zeri di un polinomio |
+| `ma-tabella-segni` | tabella dei segni | media | 95 | 90 | tabella dei segni; disequazioni polinomiali |
+| `ma-disequazione-polinomiale` | disequazioni polinomiali | alta | 110 | 357 | disequazioni polinomiali; grafico qualitativo di un polinomio |
+| `ma-frazioni-dominio` | frazioni algebriche e dominio | media | 95 | 473 | frazioni algebriche e dominio; cancellazioni e punti esclusi |
+| `ma-cancellazioni` | cancellazioni e punti esclusi | alta | 105 | 380 | cancellazioni e punti esclusi; frazioni algebriche e dominio |
+| `ma-disequazione-fratta` | disequazioni fratte | alta | 110 | 90 | disequazioni fratte; tabella dei segni |
+| `ma-grafico-qualitativo` | grafico qualitativo di un polinomio | media | 95 | 24 | grafico qualitativo di un polinomio; termine principale e comportamento lontano |
+| `ma-fondamentale` | teorema fondamentale dell'algebra | media | 90 | 29 | teorema fondamentale dell'algebra; molteplicità di uno zero |
+
+Difficoltà: 1 base, 11 media, 6 alta.
+
+## math-b
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mb-teorema-zeri` | teorema degli zeri | base | 80 | 56.865 | teorema degli zeri; esistenza di una radice |
+| `mb-continuita` | continuità come ipotesi | media | 90 | 90 | continuità come ipotesi; teorema degli zeri |
+| `mb-cambi-segno` | tabulazione e cambi di segno | media | 90 | 27 | tabulazione e cambi di segno; separazione delle radici |
+| `mb-unicita` | unicità e monotonia stretta | media | 90 | 131 | unicità e monotonia stretta; monotonia dimostrata senza derivate |
+| `mb-monotonia` | monotonia dimostrata senza derivate | alta | 105 | 110 | monotonia dimostrata senza derivate; unicità e monotonia stretta |
+| `mb-punto-medio` | metodo di bisezione | base | 75 | 267 | metodo di bisezione; intervallo che contiene la radice |
+| `mb-ampiezza` | intervallo che contiene la radice | media | 90 | 40 | intervallo che contiene la radice; metodo di bisezione |
+| `mb-errore-massimo` | errore massimo del punto medio | media | 95 | 31 | errore massimo del punto medio; intervallo che contiene la radice |
+| `mb-numero-passi` | numero di passi necessari | alta | 110 | 78 | numero di passi necessari; criterio di arresto |
+| `mb-criterio-arresto` | criterio di arresto | media | 95 | 95 | criterio di arresto; residuo |
+| `mb-segno-arrotondato` | segno calcolato con valori arrotondati | alta | 105 | 27 | segno calcolato con valori arrotondati; residuo |
+| `mb-residuo` | residuo | media | 95 | 80 | residuo; errore sulla radice |
+| `mb-errore-radice` | errore sulla radice | alta | 105 | 39 | errore sulla radice; residuo |
+| `mb-certificazione` | certificazione di un'approssimazione | alta | 105 | 76 | certificazione di un'approssimazione; intervallo che contiene la radice |
+| `mb-irrazionali` | approssimazioni di radici irrazionali | media | 90 | 371 | approssimazioni di radici irrazionali; separazione delle radici |
+| `mb-controllo` | controllo nelle equazioni di partenza | media | 95 | 29 | controllo nelle equazioni di partenza; certificazione di un'approssimazione |
+| `mb-confronto` | confronto fra metodi | alta | 105 | 29 | confronto fra metodi; numero di passi necessari |
+
+Difficoltà: 2 base, 9 media, 6 alta.
+
+## math-c01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc01-frazioni` | operazioni fra frazioni | base | 75 | 6573 | frazioni e operazioni; ordine delle operazioni |
+| `mc01-ordine-operazioni` | ordine delle operazioni | base | 70 | 773 | ordine delle operazioni; trasformazioni equivalenti |
+| `mc01-intervalli` | intersezione di intervalli | media | 85 | 19.892 | insiemi e intervalli; unione, intersezione e differenza |
+| `mc01-percentuali` | variazioni percentuali successive | media | 100 | 121 | percentuali e variazioni successive; approssimazione ed errore |
+| `mc01-dominio-espressione` | dominio di un'espressione | media | 80 | 24 | espressioni e dominio; funzione come dipendenza |
+| `mc01-funzione-valore` | funzione come dipendenza | base | 65 | 23.953 | funzione come dipendenza; espressioni e dominio |
+| `mc01-errore-relativo` | approssimazione ed errore | media | 95 | 31 | approssimazione ed errore; unità di misura e analisi dimensionale |
+| `mc01-insiemi-numerici` | insiemi numerici | base | 60 | 283 | insiemi numerici; frazioni e operazioni |
+| `mc01-enunciato-aperto` | proposizioni ed enunciati aperti | base | 70 | 231 | proposizioni ed enunciati aperti; quantificatori |
+| `mc01-tavole-verita` | connettivi e tavole di verità | media | 95 | 24 | connettivi e tavole di verità; proposizioni ed enunciati aperti |
+| `mc01-implicazione-falsa` | valore di verità dell'implicazione | media | 95 | 78 | implicazione e doppia implicazione; connettivi e tavole di verità |
+| `mc01-contronominale` | inversa e contronominale | media | 95 | 30 | inversa e contronominale; implicazione e doppia implicazione |
+| `mc01-necessaria-sufficiente` | condizioni necessarie e sufficienti | alta | 110 | 30 | condizioni necessarie e sufficienti; implicazione e doppia implicazione |
+| `mc01-negazione-quantificatore` | negazione con quantificatori | media | 95 | 39 | negazione con quantificatori; quantificatori |
+| `mc01-controesempio` | controesempio | media | 90 | 24 | controesempio; quantificatori |
+| `mc01-dimostrazione-diretta` | dimostrazione diretta | media | 100 | 29 | dimostrazione diretta; trasformazioni equivalenti |
+| `mc01-assurdo` | dimostrazione per assurdo | alta | 105 | 24 | dimostrazione per assurdo; negazione con quantificatori |
+| `mc01-dimensioni` | analisi dimensionale | media | 90 | 56 | unità di misura e analisi dimensionale; funzione come dipendenza |
+
+Difficoltà: 5 base, 11 media, 2 alta.
+
+## math-c02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc02-grado-monomio` | grado di un monomio | base | 45 | 834 | monomi e grado |
+| `mc02-prodotto-monomi` | prodotto di monomi | base | 55 | 1120 | operazioni fra monomi e polinomi; monomi e grado |
+| `mc02-mcm-monomi` | minimo comune multiplo di monomi | media | 80 | 446 | MCD e mcm di monomi |
+| `mc02-quadrato-binomio` | prodotti notevoli | base | 60 | 220 | prodotti notevoli; proprietà distributiva |
+| `mc02-differenza-quadrati` | prodotti notevoli | base | 55 | 100 | prodotti notevoli; identità e verifica per sviluppo |
+| `mc02-tartaglia` | potenze di un binomio | media | 95 | 38 | triangolo di Tartaglia e potenze di un binomio; prodotti notevoli |
+| `mc02-teorema-resto` | teorema del resto | media | 90 | 26.815 | teorema del resto; divisione fra polinomi |
+| `mc02-ruffini` | regola di Ruffini | media | 110 | 1092 | regola di Ruffini; radici razionali di un polinomio |
+| `mc02-monomi-simili` | riduzione di monomi simili | base | 55 | 66.361 | monomi simili e riduzione; operazioni fra monomi e polinomi |
+| `mc02-grado-polinomio` | grado di un polinomio | base | 50 | 848 | polinomi e grado |
+| `mc02-raccoglimento` | raccoglimento a fattore comune | media | 80 | 244 | raccoglimento totale e parziale; MCD e mcm di monomi |
+| `mc02-trinomio` | scomposizione di un trinomio | media | 90 | 254 | trinomio di secondo grado; scomposizione con i prodotti notevoli |
+| `mc02-scomposizione-notevole` | scomposizione con i prodotti notevoli | media | 75 | 56 | scomposizione con i prodotti notevoli; prodotti notevoli |
+| `mc02-frazione-dominio` | dominio di una frazione algebrica | media | 85 | 220 | frazioni algebriche e dominio; legge di annullamento del prodotto |
+| `mc02-somma-frazioni` | somma di frazioni algebriche | alta | 120 | 407 | operazioni fra frazioni algebriche; frazioni algebriche e dominio |
+| `mc02-molteplicita` | zeri e molteplicità | media | 85 | 924 | zeri e molteplicità; legge di annullamento del prodotto |
+| `mc02-annullamento` | legge di annullamento del prodotto | base | 65 | 336 | legge di annullamento del prodotto; identità e verifica per sviluppo |
+
+Difficoltà: 7 base, 9 media, 1 alta.
+
+## math-c03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc03-radice-nesima` | radice n-esima di una potenza | base | 60 | 45 | radice quadrata e radice n-esima; potenze con esponente razionale |
+| `mc03-indice-pari` | indice pari e indice dispari | base | 70 | 78 | indice pari e indice dispari; dominio di un radicale |
+| `mc03-dominio-radicale` | dominio di un radicale | media | 85 | 95 | dominio di un radicale; indice pari e indice dispari |
+| `mc03-radice-quadrato` | radice di un quadrato e valore assoluto | media | 90 | 23 | radice di un quadrato e valore assoluto; verifica di forme equivalenti |
+| `mc03-prodotto-radicali` | prodotto di radicali | media | 85 | 68 | proprietà del prodotto e del quoziente; estrazione e trasporto di fattori |
+| `mc03-trasporto` | trasporto di un fattore sotto radice | media | 90 | 75 | estrazione e trasporto di fattori; proprietà del prodotto e del quoziente |
+| `mc03-radicali-simili` | somma di radicali simili | media | 95 | 428 | radicali simili; estrazione e trasporto di fattori |
+| `mc03-esponente-razionale` | potenze con esponente razionale | media | 85 | 32 | potenze con esponente razionale; radice quadrata e radice n-esima |
+| `mc03-razionalizzazione` | razionalizzazione di un denominatore | alta | 110 | 68 | razionalizzazione; proprietà del prodotto e del quoziente |
+| `mc03-pitagora` | teorema di Pitagora e distanze | media | 90 | 294 | teorema di Pitagora e distanze; radice quadrata e radice n-esima |
+| `mc03-stima` | stima di un radicale | base | 70 | 371 | stima e confronto di radicali; approssimazione e cifre significative |
+| `mc03-irrazionali` | riconoscere un numero irrazionale | media | 80 | 2020 | numeri irrazionali; stima e confronto di radicali |
+| `mc03-invariantiva` | proprietà invariantiva | media | 90 | 42 | proprietà invariantiva; potenze con esponente razionale |
+| `mc03-radicali-doppi` | radicali doppi | alta | 120 | 56 | radicali doppi; verifica di forme equivalenti |
+| `mc03-equazione-irrazionale` | equazione irrazionale | media | 95 | 379 | equazioni irrazionali e soluzioni estranee; verifica di forme equivalenti |
+| `mc03-soluzioni-estranee` | soluzioni estranee | media | 90 | 330 | equazioni irrazionali e soluzioni estranee; indice pari e indice dispari |
+| `mc03-leggi-scala` | leggi di scala | media | 85 | 290 | leggi di scala; teorema di Pitagora e distanze |
+| `mc03-erone` | metodo di Erone | alta | 115 | 377 | metodo di Erone; stima e confronto di radicali |
+| `mc03-cifre-significative` | cifre significative | base | 70 | 173.576 | approssimazione e cifre significative; numeri irrazionali |
+
+Difficoltà: 4 base, 12 media, 3 alta.
+
+## math-c04
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc04-primo-due-membri` | equazioni di primo grado | base | 70 | 45.216 | equazioni lineari; trasformazioni equivalenti |
+| `mc04-primo-frazioni` | equazioni di primo grado | media | 100 | 57.873 | equazioni lineari; trasformazioni equivalenti |
+| `mc04-secondo-radice-minore` | equazioni di secondo grado | base | 85 | 204 | formula risolutiva e discriminante |
+| `mc04-discriminante-segno` | discriminante | base | 60 | 585 | formula risolutiva e discriminante; insieme soluzione |
+| `mc04-vieta-somma` | relazioni fra radici e coefficienti | media | 80 | 258 | relazioni fra coefficienti e radici |
+| `mc04-radici-coincidenti` | equazioni parametriche di secondo grado | media | 110 | 56 | equazioni con parametro; formula risolutiva e discriminante |
+| `mc04-fratta` | equazioni fratte | media | 110 | 168 | equazioni frazionarie e dominio |
+| `mc04-valore-assoluto` | equazioni con valore assoluto | base | 75 | 275 | equazioni con valore assoluto |
+| `mc04-biquadratica` | equazioni biquadratiche | media | 100 | 30 | equazioni di grado superiore e sostituzione |
+| `mc04-sistema-lineare` | sistemi lineari | base | 90 | 478.251 | sistemi lineari e posizione delle rette |
+| `mc04-cubica-somma` | equazioni di grado superiore | alta | 140 | 924 | equazioni di grado superiore e sostituzione; relazioni fra coefficienti e radici |
+| `mc04-sistema-infinite` | sistemi lineari parametrici | media | 110 | 666 | sistemi lineari e posizione delle rette; equazioni con parametro |
+| `mc04-sistema-impossibile` | sistemi lineari parametrici | media | 100 | 3960 | sistemi lineari e posizione delle rette; insieme soluzione |
+| `mc04-sistema-tre` | sistemi di tre equazioni | alta | 170 | 848 | sostituzione, confronto e riduzione |
+| `mc04-retta-circonferenza` | sistemi non lineari | media | 120 | 140 | sistemi non lineari |
+| `mc04-simmetrico` | sistemi simmetrici | media | 100 | 204 | sistemi non lineari; relazioni fra coefficienti e radici |
+| `mc04-miscela` | problemi con equazioni | media | 120 | 365 | dal testo all'equazione; proporzioni |
+| `mc04-pompe` | problemi con equazioni | media | 100 | 112 | dal testo all'equazione; proporzioni |
+| `mc04-incontro` | problemi con equazioni | base | 85 | 800 | dal testo all'equazione |
+| `mc04-eta` | problemi con equazioni | media | 110 | 261 | dal testo all'equazione |
+| `mc04-identita` | identità ed equazioni | base | 70 | 64 | uguaglianza, identità ed equazione; insieme soluzione |
+| `mc04-completamento-quadrato` | completamento del quadrato | media | 110 | 700 | completamento del quadrato; formula risolutiva e discriminante |
+| `mc04-irrazionale` | equazioni irrazionali | alta | 130 | 96 | equazioni irrazionali e verifica; insieme soluzione |
+| `mc04-cramer` | metodo di Cramer | media | 95 | 5.623.177 | metodo di Cramer; sistemi lineari e posizione delle rette |
+| `mc04-parametro-grado` | parametro che cambia il grado | media | 105 | 493 | parametro che cambia il grado; equazioni con parametro |
+
+Difficoltà: 7 base, 15 media, 3 alta.
+
+## math-c05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc05-verso` | verso di una disuguaglianza | base | 65 | 259 | trasformazioni che conservano o invertono il verso; ordine e verso della disuguaglianza |
+| `mc05-lineare` | disequazione lineare | base | 70 | 2886 | disequazioni lineari; ordine e verso della disuguaglianza |
+| `mc05-lineare-negativa` | disequazione con coefficiente negativo | media | 80 | 3356 | trasformazioni che conservano o invertono il verso; disequazioni lineari |
+| `mc05-segno-prodotto` | segno di un prodotto | media | 90 | 132 | segno di un prodotto; tabella dei segni |
+| `mc05-zeri-doppi` | zeri semplici e zeri doppi | media | 95 | 254 | zeri semplici e zeri doppi; tabella dei segni |
+| `mc05-secondo-grado` | disequazione di secondo grado | media | 95 | 45 | disequazioni di secondo grado; segno del trinomio e discriminante |
+| `mc05-discriminante` | segno del trinomio e discriminante | media | 95 | 492 | segno del trinomio e discriminante; disequazioni di secondo grado |
+| `mc05-fratta` | disequazione fratta | media | 95 | 132 | disequazioni fratte e punti esclusi; segno di un prodotto |
+| `mc05-valore-assoluto` | valore assoluto come distanza | base | 75 | 377 | valore assoluto come distanza; disequazioni con valore assoluto |
+| `mc05-assoluto-esterno` | disequazione con valore assoluto | media | 95 | 882 | disequazioni con valore assoluto; sistemi di disequazioni |
+| `mc05-irrazionale` | disequazione irrazionale | alta | 110 | 330 | disequazioni irrazionali; sistemi di disequazioni |
+| `mc05-sistema` | sistema di disequazioni | media | 95 | 107.571 | sistemi di disequazioni; intervalli, intersezione e unione |
+| `mc05-vincolo-geometrico` | vincoli geometrici | alta | 110 | 328 | vincoli geometrici; quantità discrete e soluzioni intere |
+| `mc05-regioni-piano` | regioni del piano | media | 95 | 2184 | regioni del piano e vincoli lineari; intervalli, intersezione e unione |
+| `mc05-disuguaglianze-notevoli` | disuguaglianze notevoli | alta | 115 | 27 | disuguaglianze notevoli; quantità discrete e soluzioni intere |
+| `mc05-parametro` | disequazione con parametro | alta | 110 | 259 | disequazioni con parametro; trasformazioni che conservano o invertono il verso |
+| `mc05-intervalli` | intersezione e unione di intervalli | base | 75 | 4585 | intervalli, intersezione e unione; ordine e verso della disuguaglianza |
+
+Difficoltà: 4 base, 9 media, 4 alta.
+
+## math-c06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc06-esponente-negativo` | potenze con esponente negativo | base | 65 | 26 | potenze con esponente intero, negativo e frazionario; proprietà delle potenze |
+| `mc06-proprieta-potenze` | proprietà delle potenze | base | 70 | 906 | proprietà delle potenze; potenze con esponente intero, negativo e frazionario |
+| `mc06-crescita` | crescita additiva e moltiplicativa | base | 80 | 312 | crescita additiva e crescita moltiplicativa; fattore di crescita e tasso percentuale |
+| `mc06-fattore-tasso` | fattore di crescita e tasso | base | 70 | 78 | fattore di crescita e tasso percentuale; crescita additiva e crescita moltiplicativa |
+| `mc06-raddoppio` | tempo di raddoppio | media | 85 | 138 | tempo di raddoppio; crescita additiva e crescita moltiplicativa |
+| `mc06-dimezzamento` | tempo di dimezzamento | media | 90 | 35 | tempo di dimezzamento; decadimento radioattivo e datazione |
+| `mc06-regola-70` | regola del 70 | media | 90 | 22 | regola del 70; tempo di raddoppio |
+| `mc06-logaritmo` | definizione di logaritmo | base | 65 | 24 | definizione di logaritmo; proprietà delle potenze |
+| `mc06-proprieta-logaritmi` | proprietà dei logaritmi | media | 90 | 194 | proprietà dei logaritmi; definizione di logaritmo |
+| `mc06-cambio-base` | cambiamento di base | media | 95 | 22 | cambiamento di base; definizione di logaritmo |
+| `mc06-equazione-esponenziale` | equazione esponenziale | media | 90 | 669 | equazioni esponenziali; proprietà delle potenze |
+| `mc06-numero-e` | numero e e crescita continua | media | 95 | 144 | numero e e crescita continua; logaritmo naturale |
+| `mc06-logaritmo-naturale` | logaritmo naturale | media | 85 | 103 | logaritmo naturale; numero e e crescita continua |
+| `mc06-semilogaritmico` | grafici semilogaritmici | media | 95 | 312 | grafici semilogaritmici; funzione esponenziale e suo grafico |
+| `mc06-decibel` | scale logaritmiche | media | 95 | 65 | scale logaritmiche (decibel, magnitudini, pH); definizione di logaritmo |
+| `mc06-datazione` | decadimento e datazione | alta | 110 | 40 | decadimento radioattivo e datazione; tempo di dimezzamento |
+| `mc06-beer-lambert` | legge di Beer e Lambert | alta | 105 | 169 | legge di Beer e Lambert; scale logaritmiche (decibel, magnitudini, pH) |
+| `mc06-altezza-scala` | atmosfera esponenziale | alta | 105 | 22 | atmosfera esponenziale e altezza di scala; numero e e crescita continua |
+| `mc06-logistica` | modello logistico | media | 100 | 291 | limiti della crescita esponenziale e modello logistico; funzione esponenziale e suo grafico |
+| `mc06-grafico-esponenziale` | grafico della funzione esponenziale | base | 75 | 224 | funzione esponenziale e suo grafico; potenze con esponente intero, negativo e frazionario |
+
+Difficoltà: 6 base, 11 media, 3 alta.
+
+## math-c07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc07-distanza` | distanza fra due punti | base | 75 | 3296 | distanza fra due punti; coordinate cartesiane |
+| `mc07-punto-medio` | punto medio | base | 70 | 4573 | punto medio; coordinate cartesiane |
+| `mc07-coefficiente-angolare` | coefficiente angolare | base | 75 | 8071 | coefficiente angolare e intercetta; retta per due punti |
+| `mc07-parallele-perpendicolari` | rette parallele e perpendicolari | media | 85 | 1008 | rette parallele e perpendicolari; coefficiente angolare e intercetta |
+| `mc07-distanza-retta` | distanza di un punto da una retta | media | 100 | 110 | distanza di un punto da una retta; equazione della retta |
+| `mc07-circonferenza` | circonferenza, centro e raggio | media | 95 | 2562 | circonferenza, centro e raggio; riduzione a forma canonica |
+| `mc07-retta-circonferenza` | posizione di una retta rispetto a una circonferenza | media | 100 | 55 | posizione di una retta rispetto a una circonferenza; distanza di un punto da una retta |
+| `mc07-tangente` | rette tangenti | media | 95 | 212 | rette tangenti; posizione di una retta rispetto a una circonferenza |
+| `mc07-parabola` | parabola, fuoco e direttrice | media | 100 | 23 | parabola, fuoco e direttrice; riduzione a forma canonica |
+| `mc07-ellisse` | ellisse, fuochi e semiassi | media | 100 | 31 | ellisse, fuochi e semiassi; eccentricità |
+| `mc07-eccentricita` | eccentricità | alta | 105 | 31 | eccentricità; ellisse, fuochi e semiassi |
+| `mc07-iperbole` | iperbole e asintoti | media | 100 | 128 | iperbole e asintoti; eccentricità |
+| `mc07-asse-segmento` | asse di un segmento | media | 95 | 4636 | asse di un segmento; luogo geometrico |
+| `mc07-luogo` | luogo geometrico | media | 90 | 3366 | luogo geometrico; circonferenza, centro e raggio |
+| `mc07-classificazione` | classificazione delle coniche | alta | 110 | 1210 | classificazione delle coniche; riduzione a forma canonica |
+| `mc07-retta-equazione` | equazione della retta | base | 75 | 5813 | equazione della retta; coefficiente angolare e intercetta |
+
+Difficoltà: 4 base, 10 media, 2 alta.
+
+## math-c08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc08-dominio-naturale` | dominio naturale | base | 75 | 290 | dominio naturale; funzione, dominio e codominio |
+| `mc08-immagine` | immagine di una funzione | base | 75 | 212 | immagine; massimi e minimi |
+| `mc08-zeri` | zeri di una funzione | media | 85 | 200 | zeri e segno; immagine |
+| `mc08-intersezioni` | intersezioni fra grafici | media | 90 | 1579 | intersezioni fra grafici; funzioni elementari |
+| `mc08-pari-dispari` | funzioni pari e dispari | media | 85 | 44 | funzioni pari e dispari; grafico di una funzione |
+| `mc08-traslazione` | traslazioni e riflessioni | media | 85 | 504 | traslazioni e riflessioni; grafico di una funzione |
+| `mc08-dilatazione` | dilatazioni | media | 90 | 36 | dilatazioni; traslazioni e riflessioni |
+| `mc08-vertice` | massimi e minimi | media | 95 | 140 | massimi e minimi; crescita e decrescenza |
+| `mc08-iniettivita` | iniettività e suriettività | media | 95 | 198 | iniettività e suriettività; funzione inversa |
+| `mc08-inversa` | funzione inversa | media | 90 | 1508 | funzione inversa; iniettività e suriettività |
+| `mc08-composizione` | composizione di funzioni | media | 95 | 13.178 | composizione di funzioni; funzioni elementari |
+| `mc08-tratti` | funzioni definite a tratti | media | 95 | 10.225 | funzioni definite a tratti; grafico di una funzione |
+| `mc08-gradini` | funzioni a gradini | media | 95 | 13.912 | funzioni a gradini; funzioni definite a tratti |
+| `mc08-ottimizzazione` | ottimizzazione con vincoli | alta | 110 | 26 | ottimizzazione con vincoli; massimi e minimi |
+| `mc08-ricostruzione` | ricostruzione della legge dai dati | alta | 115 | 162.055 | ricostruzione della legge dai dati; intersezioni fra grafici |
+| `mc08-crescita` | crescita e decrescenza | base | 80 | 152 | crescita e decrescenza; massimi e minimi |
+| `mc08-funzioni-elementari` | funzioni elementari | base | 80 | 39 | funzioni elementari; grafico di una funzione |
+| `mc08-codominio` | dominio e codominio | media | 85 | 36.057 | funzione, dominio e codominio; immagine |
+
+Difficoltà: 4 base, 12 media, 2 alta.
+
+## math-c09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc09-angoli-orientati` | angoli orientati | base | 70 | 1020 | angoli orientati; circonferenza goniometrica |
+| `mc09-radianti` | radianti e lunghezza dell'arco | base | 80 | 308 | radianti e lunghezza dell'arco; circonferenza goniometrica |
+| `mc09-relazione-fondamentale` | relazione fondamentale | media | 95 | 50 | relazione fondamentale; seno e coseno |
+| `mc09-angoli-associati` | angoli associati | media | 90 | 70 | angoli associati; seno e coseno |
+| `mc09-triangolo-rettangolo` | triangolo rettangolo | media | 90 | 140 | triangolo rettangolo; seno e coseno |
+| `mc09-area-triangolo` | area di un triangolo | media | 95 | 20 | area di un triangolo; valori notevoli |
+| `mc09-teorema-seni` | teorema dei seni | alta | 105 | 47 | teorema dei seni; area di un triangolo |
+| `mc09-teorema-coseno` | teorema del coseno | alta | 110 | 330 | teorema del coseno; valori notevoli |
+| `mc09-addizione` | formule di addizione | alta | 105 | 1228 | formule di addizione; valori notevoli |
+| `mc09-duplicazione` | duplicazione e bisezione | alta | 105 | 36 | duplicazione e bisezione; relazione fondamentale |
+| `mc09-equazione` | equazioni goniometriche | media | 100 | 160 | equazioni goniometriche; selezione delle soluzioni in un intervallo |
+| `mc09-disequazione` | disequazioni goniometriche | alta | 110 | 70 | disequazioni goniometriche; circonferenza goniometrica |
+| `mc09-sinusoide` | sinusoidi, ampiezza, periodo e fase | media | 95 | 162 | sinusoidi, ampiezza, periodo e fase; radianti e lunghezza dell'arco |
+| `mc09-inverse` | funzioni goniometriche inverse | media | 95 | 237 | funzioni goniometriche inverse; valori notevoli |
+| `mc09-tangente` | tangente | media | 90 | 45 | tangente; relazione fondamentale |
+| `mc09-valori-notevoli` | valori notevoli | base | 80 | 324 | valori notevoli; circonferenza goniometrica |
+
+Difficoltà: 3 base, 8 media, 5 alta.
+
+## math-c10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc10-principio-prodotto` | principio del prodotto | base | 70 | 1067 | principio del prodotto; spazio campionario ed eventi |
+| `mc10-disposizioni` | disposizioni | media | 85 | 27 | disposizioni; principio del prodotto |
+| `mc10-permutazioni` | permutazioni | media | 90 | 22 | permutazioni; disposizioni |
+| `mc10-combinazioni` | combinazioni | media | 90 | 22 | combinazioni; binomio e triangolo di Tartaglia |
+| `mc10-permutazioni-ripetizione` | permutazioni con ripetizione | alta | 105 | 26 | permutazioni con ripetizione; permutazioni |
+| `mc10-probabilita-classica` | probabilità classica | base | 80 | 135 | probabilità classica; spazio campionario ed eventi |
+| `mc10-unione` | unione e complemento | media | 95 | 1452 | unione e complemento; probabilità classica |
+| `mc10-condizionata` | probabilità condizionata | media | 100 | 108 | probabilità condizionata; indipendenza |
+| `mc10-indipendenza` | indipendenza | media | 95 | 61 | indipendenza; probabilità condizionata |
+| `mc10-bayes` | formula di Bayes | alta | 120 | 104 | formula di Bayes; probabilità condizionata |
+| `mc10-binomiale` | distribuzione binomiale | alta | 115 | 21 | distribuzione binomiale; probabilità classica |
+| `mc10-media` | media, mediana e moda | base | 85 | 90 | media, mediana e moda; distribuzioni di frequenza e istogrammi |
+| `mc10-varianza` | varianza e deviazione standard | alta | 115 | 390 | varianza e deviazione standard; media, mediana e moda |
+| `mc10-frequenza` | frequenza relativa e legge dei grandi numeri | media | 90 | 122 | frequenza relativa e legge dei grandi numeri; probabilità classica |
+| `mc10-istogramma` | distribuzioni di frequenza e istogrammi | media | 90 | 24 | distribuzioni di frequenza e istogrammi; conclusioni proporzionate ai dati |
+| `mc10-conclusioni` | conclusioni proporzionate ai dati | alta | 105 | 251 | conclusioni proporzionate ai dati; frequenza relativa e legge dei grandi numeri |
+| `mc10-tartaglia` | binomio e triangolo di Tartaglia | media | 90 | 26 | binomio e triangolo di Tartaglia; combinazioni |
+| `mc10-combinazioni-ripetizione` | combinazioni con ripetizione | alta | 110 | 22 | combinazioni con ripetizione; combinazioni |
+
+Difficoltà: 3 base, 9 media, 6 alta.
+
+## math-c11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mc11-trasversali` | rette parallele e trasversali | base | 70 | 136 | rette parallele e trasversali; somma degli angoli di un triangolo |
+| `mc11-somma-angoli` | somma degli angoli di un triangolo | base | 70 | 6561 | somma degli angoli di un triangolo; classificazione dei triangoli |
+| `mc11-similitudine` | similitudine e rapporto di scala | media | 90 | 5556 | similitudine e rapporto di scala; leggi di scala per aree e volumi |
+| `mc11-euclide` | teoremi di Euclide | media | 100 | 326 | teoremi di Euclide; teorema di Pitagora |
+| `mc11-baricentro` | mediane e baricentro | media | 90 | 33 | mediane e baricentro; dati sufficienti e costruzioni ausiliarie |
+| `mc11-aree` | aree dei poligoni | base | 80 | 340 | aree dei poligoni; dati sufficienti e costruzioni ausiliarie |
+| `mc11-erone` | formula di Erone | alta | 115 | 37 | formula di Erone; aree dei poligoni |
+| `mc11-cerchio` | circonferenza e cerchio | base | 80 | 38 | circonferenza e cerchio; aree dei poligoni |
+| `mc11-angolo-centro` | angoli al centro e alla circonferenza | media | 85 | 76 | angoli al centro e alla circonferenza; circonferenza e cerchio |
+| `mc11-prisma` | prismi e cilindri | media | 85 | 3899 | prismi e cilindri; leggi di scala per aree e volumi |
+| `mc11-piramide` | piramidi e coni | media | 90 | 129 | piramidi e coni; prismi e cilindri |
+| `mc11-sfera` | sfera e principio di Cavalieri | alta | 100 | 29 | sfera e principio di Cavalieri; piramidi e coni |
+| `mc11-leggi-scala` | leggi di scala per aree e volumi | media | 90 | 290 | leggi di scala per aree e volumi; similitudine e rapporto di scala |
+| `mc11-congruenza` | criteri di congruenza | media | 95 | 36.597 | criteri di congruenza; classificazione dei triangoli |
+| `mc11-assi-bisettrici` | assi, bisettrici e circonferenze | media | 95 | 29 | assi, bisettrici e circonferenze; mediane e baricentro |
+| `mc11-disuguaglianza` | disuguaglianza triangolare | media | 95 | 297 | disuguaglianza triangolare; classificazione dei triangoli |
+| `mc11-classificazione` | classificazione dei triangoli | base | 80 | 1360 | classificazione dei triangoli; somma degli angoli di un triangolo |
+| `mc11-pitagora` | teorema di Pitagora | base | 80 | 144 | teorema di Pitagora; teoremi di Euclide |
+
+Difficoltà: 6 base, 10 media, 2 alta.
+
+## math-p01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp01-booleana` | algebra booleana | media | 90 | 23 | algebra booleana; controllo esaustivo su un dominio finito |
+| `mp01-sommatore` | sommatore binario | media | 85 | 58 | sommatore binario; algebra booleana |
+| `mp01-esaustivo` | controllo esaustivo su un dominio finito | media | 90 | 74 | controllo esaustivo su un dominio finito; algebra booleana |
+| `mp01-induzione` | principio di induzione | media | 95 | 29 | principio di induzione; definizione ricorsiva |
+| `mp01-induzione-forte` | induzione forte | alta | 100 | 29 | induzione forte; principio di induzione |
+| `mp01-ricorsiva` | definizione ricorsiva | media | 95 | 21 | definizione ricorsiva; principio di induzione |
+| `mp01-hanoi` | torri di Hanoi e ottimalità | media | 95 | 21 | torri di Hanoi e ottimalità; definizione ricorsiva |
+| `mp01-invariante` | invariante | alta | 105 | 58 | invariante; controllo esaustivo su un dominio finito |
+| `mp01-albero-decisioni` | albero delle decisioni e limite inferiore | alta | 110 | 20 | albero delle decisioni e limite inferiore; ricerca binaria e ordine di grandezza del costo |
+| `mp01-ricerca-binaria` | ricerca binaria e ordine di grandezza del costo | media | 95 | 23 | ricerca binaria e ordine di grandezza del costo; albero delle decisioni e limite inferiore |
+| `mp01-catalan` | numeri di Catalan | alta | 110 | 48 | numeri di Catalan; corrispondenza biunivoca |
+| `mp01-dyck` | cammini di Dyck e principio di riflessione | alta | 115 | 48 | cammini di Dyck e principio di riflessione; numeri di Catalan |
+| `mp01-biunivoca` | corrispondenza biunivoca | media | 95 | 59 | corrispondenza biunivoca; insiemi numerabili |
+| `mp01-serie-formali` | serie formali | alta | 110 | 58 | serie formali; definizione ricorsiva |
+| `mp01-numerabili` | insiemi numerabili | media | 95 | 59 | insiemi numerabili; corrispondenza biunivoca |
+| `mp01-diagonale` | argomento diagonale | alta | 110 | 59 | argomento diagonale; insiemi numerabili |
+| `mp01-trascendenti` | numeri algebrici e trascendenti | alta | 110 | 304 | numeri algebrici e trascendenti; descrizioni finite |
+| `mp01-descrizioni` | descrizioni finite | alta | 115 | 59 | descrizioni finite; insiemi numerabili |
+| `mp01-necessaria` | condizione necessaria e condizione sufficiente | media | 100 | 58 | condizione necessaria e condizione sufficiente; principio di induzione |
+
+Difficoltà: 0 base, 10 media, 9 alta.
+
+## math-p02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp02-unita` | grandezze, unità e scale | base | 75 | 176 | grandezze, unità e scale; norme e distanze |
+| `mp02-eliminazione` | eliminazione e matrici | media | 100 | 156.498 | eliminazione e matrici; nucleo e insieme delle soluzioni |
+| `mp02-combinazioni` | vettori e combinazioni lineari | media | 90 | 11.995 | vettori e combinazioni lineari; basi e indipendenza lineare |
+| `mp02-indipendenza` | basi e indipendenza lineare | media | 95 | 89 | basi e indipendenza lineare; determinante come fattore di area |
+| `mp02-determinante` | determinante come fattore di area | media | 90 | 77.541 | determinante come fattore di area; trasformazioni lineari del piano |
+| `mp02-trasformazione` | trasformazioni lineari del piano | media | 95 | 19.944 | trasformazioni lineari del piano; vettori e combinazioni lineari |
+| `mp02-nucleo` | nucleo e insieme delle soluzioni | media | 100 | 56 | nucleo e insieme delle soluzioni; rango |
+| `mp02-rango` | rango | media | 90 | 168 | rango; basi e indipendenza lineare |
+| `mp02-autovalori` | autovettori e autovalori | alta | 105 | 2162 | autovettori e autovalori; ricorrenze lineari |
+| `mp02-ricorrenze` | ricorrenze lineari | media | 95 | 281 | ricorrenze lineari; autovettori e autovalori |
+| `mp02-convessita` | regioni ammissibili e convessità | media | 95 | 2856 | regioni ammissibili e convessità; programmazione lineare e certificati |
+| `mp02-programmazione` | programmazione lineare e certificati | alta | 115 | 1833 | programmazione lineare e certificati; regioni ammissibili e convessità |
+| `mp02-media-geometrica` | media aritmetica e media geometrica | alta | 110 | 49 | disuguaglianza fra media aritmetica e media geometrica; regioni ammissibili e convessità |
+| `mp02-norme` | norme e distanze | media | 95 | 60 | norme e distanze; grandezze, unità e scale |
+| `mp02-mediana` | mediana e media come scelte ottime | alta | 110 | 195 | mediana e media come scelte ottime; norme e distanze |
+| `mp02-minimi-quadrati` | minimi quadrati e proiezione ortogonale | alta | 115 | 446 | minimi quadrati e proiezione ortogonale; norme e distanze |
+| `mp02-svd` | decomposizione ai valori singolari | alta | 115 | 45 | decomposizione ai valori singolari; determinante come fattore di area |
+| `mp02-componenti` | componenti principali | alta | 115 | 126 | componenti principali; decomposizione ai valori singolari |
+| `mp02-intervalli` | aritmetica degli intervalli e scelte robuste | media | 100 | 18.679 | aritmetica degli intervalli e scelte robuste; norme e distanze |
+
+Difficoltà: 1 base, 11 media, 7 alta.
+
+## math-p03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp03-congruenze` | congruenze e classi di resti | base | 75 | 5170 | congruenze e classi di resti; operazioni modulo n |
+| `mp03-operazioni-modulo` | operazioni modulo n | media | 85 | 15.104 | operazioni modulo n; congruenze e classi di resti |
+| `mp03-euclide` | algoritmo di Euclide | media | 90 | 532 | algoritmo di Euclide; identità di Bézout ed equazioni diofantee lineari |
+| `mp03-bezout` | identità di Bézout | media | 95 | 38 | identità di Bézout ed equazioni diofantee lineari; algoritmo di Euclide |
+| `mp03-inversi` | inversi modulari | alta | 110 | 198 | inversi modulari e divisori dello zero; operazioni modulo n |
+| `mp03-fermat` | piccolo teorema di Fermat | media | 95 | 112 | teorema di Eulero e piccolo teorema di Fermat; ordine di un elemento e gruppi |
+| `mp03-ordine` | ordine di un elemento | alta | 105 | 24 | ordine di un elemento e gruppi; potenze per quadrati successivi |
+| `mp03-cinese` | teorema cinese del resto | alta | 115 | 320 | teorema cinese del resto; congruenze e classi di resti |
+| `mp03-quadrati` | potenze per quadrati successivi | media | 95 | 26 | potenze per quadrati successivi; ordine di un elemento e gruppi |
+| `mp03-rsa` | RSA: correttezza e limiti | alta | 115 | 66 | RSA: correttezza e limiti; teorema di Eulero e piccolo teorema di Fermat |
+| `mp03-complessi` | numeri complessi e piano complesso | media | 95 | 69.331 | numeri complessi e piano complesso; modulo, coniugato e divisione |
+| `mp03-modulo-coniugato` | modulo, coniugato e divisione | media | 95 | 47 | modulo, coniugato e divisione; numeri complessi e piano complesso |
+| `mp03-polare` | forma polare e prodotto come rotazione | media | 100 | 538.291 | forma polare e prodotto come rotazione; esponenziale complesso e formula di Eulero |
+| `mp03-eulero` | esponenziale complesso e formula di Eulero | alta | 105 | 39 | esponenziale complesso e formula di Eulero; forma polare e prodotto come rotazione |
+| `mp03-radici-unita` | radici n-esime e radici dell'unità | media | 95 | 29 | radici n-esime e radici dell'unità; forma polare e prodotto come rotazione |
+| `mp03-chebyshev` | polinomi di Chebyshev | alta | 110 | 26 | polinomi di Chebyshev; MCD di polinomi e campi finiti |
+| `mp03-lagrange` | interpolazione di Lagrange | media | 95 | 28 | interpolazione di Lagrange; MCD di polinomi e campi finiti |
+| `mp03-segreto` | condivisione di un segreto | alta | 110 | 239 | condivisione di un segreto; interpolazione di Lagrange |
+| `mp03-reed-solomon` | codici correttori di Reed–Solomon | alta | 115 | 112 | codici correttori di Reed–Solomon; condivisione di un segreto |
+| `mp03-mcd-polinomi` | MCD di polinomi e campi finiti | alta | 110 | 107 | MCD di polinomi e campi finiti; algoritmo di Euclide |
+
+Difficoltà: 1 base, 10 media, 9 alta.
+
+## math-p04
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp04-tolleranza` | convergenza e tolleranza | media | 90 | 32 | convergenza e tolleranza; limite di una funzione |
+| `mp04-limite` | limite di una funzione | media | 95 | 5853 | limite di una funzione; convergenza e tolleranza |
+| `mp04-completezza` | completezza dei reali | alta | 105 | 39 | completezza dei reali; limite di una funzione |
+| `mp04-valori-intermedi` | continuità e teorema dei valori intermedi | media | 95 | 399 | continuità e teorema dei valori intermedi; completezza dei reali |
+| `mp04-estremi` | massimi e minimi su un intervallo chiuso | media | 100 | 560 | massimi e minimi su un intervallo chiuso; derivata seconda e convessità |
+| `mp04-derivata-lineare` | derivata come approssimazione lineare | media | 100 | 392 | derivata come approssimazione lineare; regole di derivazione e regola della catena |
+| `mp04-catena` | regola della catena | media | 100 | 68 | regole di derivazione e regola della catena; derivata come approssimazione lineare |
+| `mp04-valor-medio` | teorema del valor medio e stime | media | 100 | 321 | teorema del valor medio e stime; derivata come approssimazione lineare |
+| `mp04-convessita` | derivata seconda e convessità | media | 95 | 128 | derivata seconda e convessità; massimi e minimi su un intervallo chiuso |
+| `mp04-taylor` | formula di Taylor e ordine dell'errore | alta | 110 | 26 | formula di Taylor e ordine dell'errore; derivata come approssimazione lineare |
+| `mp04-esponenziale` | esponenziale e legge di composizione | media | 95 | 105 | esponenziale e legge di composizione; regole di derivazione e regola della catena |
+| `mp04-riemann` | somme di Riemann e integrale | media | 100 | 75 | somme di Riemann e integrale; teorema fondamentale del calcolo |
+| `mp04-fondamentale` | teorema fondamentale del calcolo | media | 100 | 42 | teorema fondamentale del calcolo; somme di Riemann e integrale |
+| `mp04-parti` | sostituzione e integrazione per parti | alta | 115 | 74 | sostituzione e integrazione per parti; teorema fondamentale del calcolo |
+| `mp04-primo-ordine` | equazioni differenziali del primo ordine | alta | 110 | 880 | equazioni differenziali del primo ordine; esponenziale e legge di composizione |
+| `mp04-separabili` | equazioni separabili, esistenza e unicità | alta | 115 | 39 | equazioni separabili, esistenza e unicità; equazioni differenziali del primo ordine |
+| `mp04-oscillazioni` | oscillazioni ed equazioni del secondo ordine | alta | 110 | 30 | oscillazioni ed equazioni del secondo ordine; equazioni differenziali del primo ordine |
+| `mp04-gradiente` | derivate parziali e gradiente | alta | 110 | 1741 | derivate parziali e gradiente; regole di derivazione e regola della catena |
+
+Difficoltà: 0 base, 11 media, 7 alta.
+
+## math-p05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp05-frazioni-continue` | frazioni continue e convergenti | alta | 115 | 110 | frazioni continue e convergenti; equazione di Pell e discesa |
+| `mp05-pell` | equazione di Pell e discesa | alta | 120 | 38 | equazione di Pell e discesa; campi quadratici e norma |
+| `mp05-norma` | campi quadratici e norma | media | 105 | 958 | campi quadratici e norma; interi gaussiani e unità |
+| `mp05-riga-compasso` | costruzioni con riga e compasso | alta | 115 | 34 | costruzioni con riga e compasso; grado di un'estensione e legge della torre |
+| `mp05-torre` | grado di un'estensione e legge della torre | alta | 110 | 56 | grado di un'estensione e legge della torre; polinomio minimo e coniugati algebrici |
+| `mp05-duplicazione` | impossibilità della duplicazione del cubo | alta | 115 | 29 | impossibilità della duplicazione del cubo; grado di un'estensione e legge della torre |
+| `mp05-viete` | relazioni di Viète | media | 100 | 3960 | relazioni di Viète; polinomio minimo e coniugati algebrici |
+| `mp05-automorfismi` | automorfismi di un campo | alta | 115 | 28 | automorfismi di un campo; gruppo di Galois e risolubilità per radicali |
+| `mp05-polinomio-minimo` | polinomio minimo e coniugati algebrici | alta | 110 | 126 | polinomio minimo e coniugati algebrici; relazioni di Viète |
+| `mp05-galois` | gruppo di Galois e risolubilità per radicali | alta | 120 | 36 | gruppo di Galois e risolubilità per radicali; automorfismi di un campo |
+| `mp05-gaussiani` | interi gaussiani e unità | media | 105 | 157 | interi gaussiani e unità; campi quadratici e norma |
+| `mp05-euclide-gaussiani` | divisione euclidea e algoritmo di Euclide | media | 105 | 532 | divisione euclidea e algoritmo di Euclide; fattorizzazione unica e teorema di Wilson |
+| `mp05-wilson` | fattorizzazione unica e teorema di Wilson | alta | 115 | 23 | fattorizzazione unica e teorema di Wilson; divisione euclidea e algoritmo di Euclide |
+| `mp05-somme-quadrati` | somme di due quadrati | alta | 115 | 380 | somme di due quadrati; interi gaussiani e unità |
+| `mp05-valutazione` | valutazione e distanza p-adica | alta | 115 | 254 | valutazione e distanza p-adica; interi p-adici e completezza |
+| `mp05-p-adici` | interi p-adici e completezza | alta | 120 | 35 | interi p-adici e completezza; valutazione e distanza p-adica |
+| `mp05-hensel` | sollevamento di Hensel | alta | 120 | 78 | sollevamento di Hensel; metodo di Newton in due distanze |
+| `mp05-newton` | metodo di Newton in due distanze | alta | 115 | 37 | metodo di Newton in due distanze; sollevamento di Hensel |
+
+Difficoltà: 0 base, 4 media, 14 alta.
+
+## math-p06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp06-coniche` | coniche e forme quadratiche | media | 100 | 681 | coniche e forme quadratiche; punti razionali sulle coniche |
+| `mp06-voronoi` | celle di Voronoi | media | 95 | 240 | celle di Voronoi; piano proiettivo e punti all'infinito |
+| `mp06-retta-eulero` | retta di Eulero | media | 100 | 39 | retta di Eulero; coniche e forme quadratiche |
+| `mp06-punti-razionali` | punti razionali sulle coniche | alta | 115 | 55 | punti razionali sulle coniche; coniche e forme quadratiche |
+| `mp06-proiettivo` | piano proiettivo e punti all'infinito | alta | 110 | 22 | piano proiettivo e punti all'infinito; curve ellittiche su campi finiti e crittografia |
+| `mp06-ellittiche` | curve ellittiche e legge di gruppo | alta | 115 | 191 | curve ellittiche e legge di gruppo; punti razionali sulle coniche |
+| `mp06-hasse` | curve ellittiche su campi finiti e crittografia | alta | 120 | 28 | curve ellittiche su campi finiti e crittografia; piano proiettivo e punti all'infinito |
+| `mp06-bezier` | curve di Bézier e algoritmo di de Casteljau | media | 105 | 636 | curve di Bézier e algoritmo di de Casteljau; polinomi di Bernstein e raccordi |
+| `mp06-bernstein` | polinomi di Bernstein e raccordi | alta | 110 | 36 | polinomi di Bernstein e raccordi; curve di Bézier e algoritmo di de Casteljau |
+| `mp06-diedrale` | gruppi di simmetria e gruppo diedrale | media | 95 | 27 | gruppi di simmetria e gruppo diedrale; azioni, orbite e stabilizzatori |
+| `mp06-orbite` | azioni, orbite e stabilizzatori | alta | 110 | 28 | azioni, orbite e stabilizzatori; gruppi di simmetria e gruppo diedrale |
+| `mp06-chiralita` | orientazione e chiralità | media | 100 | 28 | orientazione e chiralità; gruppi di simmetria e gruppo diedrale |
+| `mp06-girard` | geometria sferica e formula di Girard | alta | 115 | 156.775 | geometria sferica e formula di Girard; formula di Eulero e caratteristica |
+| `mp06-caratteristica` | formula di Eulero e caratteristica | media | 105 | 2442 | formula di Eulero e caratteristica; geometria sferica e formula di Girard |
+| `mp06-mobius` | trasformazioni di Möbius e birapporto | alta | 120 | 79.756 | trasformazioni di Möbius e birapporto; piano proiettivo e punti all'infinito |
+| `mp06-poincare` | disco di Poincaré e geometria iperbolica | alta | 115 | 39 | disco di Poincaré e geometria iperbolica; trasformazioni di Möbius e birapporto |
+| `mp06-leggi-potenza` | leggi di potenza e scale logaritmiche | media | 105 | 49 | leggi di potenza e scale logaritmiche; frattali e dimensione di similitudine |
+| `mp06-frattali` | frattali e dimensione di similitudine | alta | 115 | 26 | frattali e dimensione di similitudine; leggi di potenza e scale logaritmiche |
+
+Difficoltà: 0 base, 8 media, 10 alta.
+
+## math-p07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp07-valore-atteso` | valore atteso e linearità | base | 85 | 45 | valore atteso e linearità; varianza e indipendenza |
+| `mp07-varianza` | varianza e indipendenza | media | 100 | 393 | varianza e indipendenza; valore atteso e linearità |
+| `mp07-passeggiata` | passeggiata aleatoria | media | 105 | 48 | passeggiata aleatoria; varianza e indipendenza |
+| `mp07-generatori` | polinomi generatori e convoluzione | alta | 115 | 110 | polinomi generatori e convoluzione; valore atteso e linearità |
+| `mp07-chebyshev` | disuguaglianza di Chebyshev | alta | 115 | 38 | disuguaglianza di Chebyshev; legge dei grandi numeri |
+| `mp07-grandi-numeri` | legge dei grandi numeri | media | 100 | 91 | legge dei grandi numeri; teorema centrale del limite |
+| `mp07-centrale` | teorema centrale del limite | alta | 115 | 20 | teorema centrale del limite; legge dei grandi numeri |
+| `mp07-markov` | catene di Markov e distribuzione stazionaria | alta | 120 | 36 | catene di Markov e distribuzione stazionaria; aggiornamento bayesiano e probabilità predittiva |
+| `mp07-bayes` | aggiornamento bayesiano e probabilità predittiva | alta | 120 | 3042 | aggiornamento bayesiano e probabilità predittiva; catene di Markov e distribuzione stazionaria |
+| `mp07-bit` | bit e codici di lunghezza fissa | base | 85 | 25 | bit e codici di lunghezza fissa; autoinformazione ed entropia |
+| `mp07-entropia` | autoinformazione ed entropia | media | 105 | 26 | autoinformazione ed entropia; bit e codici di lunghezza fissa |
+| `mp07-huffman` | codici prefissi e algoritmo di Huffman | alta | 120 | 37 | codici prefissi e algoritmo di Huffman; disuguaglianza di Kraft e limite dell'entropia |
+| `mp07-kraft` | disuguaglianza di Kraft e limite dell'entropia | alta | 120 | 28 | disuguaglianza di Kraft e limite dell'entropia; codici prefissi e algoritmo di Huffman |
+| `mp07-divergenza` | divergenza relativa | alta | 120 | 27 | divergenza relativa; autoinformazione ed entropia |
+| `mp07-bertrand` | paradosso di Bertrand | alta | 115 | 39 | paradosso di Bertrand; funzione di distribuzione e densità |
+| `mp07-distribuzione` | funzione di distribuzione e densità | media | 105 | 20 | funzione di distribuzione e densità; modelli di campionamento e simulazione |
+| `mp07-campionamento` | modelli di campionamento e simulazione | media | 110 | 90 | modelli di campionamento e simulazione; metodo Monte Carlo |
+| `mp07-montecarlo` | metodo Monte Carlo | alta | 115 | 38 | metodo Monte Carlo; modelli di campionamento e simulazione |
+
+Difficoltà: 2 base, 6 media, 10 alta.
+
+## math-p08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp08-punto-fisso` | orbite e punti fissi | media | 95 | 74 | orbite e punti fissi; costruzione a ragnatela |
+| `mp08-ragnatela` | costruzione a ragnatela | media | 95 | 330 | costruzione a ragnatela; stabilità e derivata nel punto fisso |
+| `mp08-contrazioni` | contrazioni e stime dell'errore | alta | 110 | 44 | contrazioni e stime dell'errore; orbite e punti fissi |
+| `mp08-logistica` | mappa logistica | alta | 115 | 288 | mappa logistica; biforcazioni |
+| `mp08-stabilita` | stabilità e derivata nel punto fisso | media | 100 | 99 | stabilità e derivata nel punto fisso; cicli e moltiplicatore |
+| `mp08-cicli` | cicli e moltiplicatore | alta | 115 | 24 | cicli e moltiplicatore; mappa logistica |
+| `mp08-biforcazioni` | biforcazioni | alta | 115 | 25 | biforcazioni; mappa logistica |
+| `mp08-sensibilita` | sensibilità alle condizioni iniziali | alta | 115 | 69 | sensibilità alle condizioni iniziali; contrazioni e stime dell'errore |
+| `mp08-residuo` | residuo ed errore in avanti | media | 105 | 37 | residuo ed errore in avanti; condizionamento |
+| `mp08-condizionamento` | condizionamento | alta | 115 | 30 | condizionamento; residuo ed errore in avanti |
+| `mp08-radici-multiple` | radici multiple | alta | 115 | 49 | radici multiple; metodo di Newton e convergenza quadratica |
+| `mp08-cancellazione` | cancellazione numerica | alta | 115 | 90 | cancellazione numerica; arrotondamento e precisione finita |
+| `mp08-arrotondamento` | arrotondamento e precisione finita | media | 105 | 50 | arrotondamento e precisione finita; cancellazione numerica |
+| `mp08-newton` | metodo di Newton e convergenza quadratica | media | 105 | 33 | metodo di Newton e convergenza quadratica; contrazioni e stime dell'errore |
+| `mp08-intervalli` | intervalli certificati | alta | 110 | 133 | intervalli certificati; stabilità all'indietro |
+| `mp08-indietro` | stabilità all'indietro | alta | 115 | 114 | stabilità all'indietro; condizionamento |
+| `mp08-bacini` | bacini di attrazione nel piano complesso | alta | 115 | 28 | bacini di attrazione nel piano complesso; metodo di Newton e convergenza quadratica |
+| `mp08-duali` | numeri duali e derivazione automatica | alta | 115 | 77 | numeri duali e derivazione automatica; metodo di Newton e convergenza quadratica |
+
+Difficoltà: 0 base, 6 media, 12 alta.
+
+## math-p09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp09-radici-unita` | radici dell'unità e ortogonalità | media | 100 | 260 | radici dell'unità e ortogonalità; trasformata discreta di Fourier |
+| `mp09-dft` | trasformata discreta di Fourier | media | 105 | 686 | trasformata discreta di Fourier; ricostruzione e identità di Parseval |
+| `mp09-parseval` | ricostruzione e identità di Parseval | alta | 115 | 129 | ricostruzione e identità di Parseval; trasformata discreta di Fourier |
+| `mp09-traslazioni` | traslazioni, fasi e filtri | alta | 115 | 554 | traslazioni, fasi e filtri; trasformata discreta di Fourier |
+| `mp09-fft` | trasformata veloce di Fourier | alta | 115 | 24 | trasformata veloce di Fourier; convoluzione e prodotto di polinomi |
+| `mp09-convoluzione` | convoluzione e prodotto di polinomi | media | 105 | 324 | convoluzione e prodotto di polinomi; trasformata veloce di Fourier |
+| `mp09-battimenti` | fasori, interferenza e battimenti | media | 105 | 16.197 | fasori, interferenza e battimenti; esponenziale complesso e oscillatore armonico |
+| `mp09-oscillatore` | esponenziale complesso e oscillatore armonico | media | 105 | 29 | esponenziale complesso e oscillatore armonico; fasori, interferenza e battimenti |
+| `mp09-gibbs` | serie di Fourier e fenomeno di Gibbs | alta | 115 | 56 | serie di Fourier e fenomeno di Gibbs; ricostruzione e identità di Parseval |
+| `mp09-aliasing` | campionamento e aliasing | media | 105 | 24 | campionamento e aliasing; serie di Fourier e fenomeno di Gibbs |
+| `mp09-diffusione` | cammino casuale e diffusione | alta | 115 | 151 | cammino casuale e diffusione; legge di Fick e bilancio di conservazione |
+| `mp09-fick` | legge di Fick e bilancio di conservazione | media | 105 | 39 | legge di Fick e bilancio di conservazione; cammino casuale e diffusione |
+| `mp09-modi-calore` | decadimento dei modi nell'equazione del calore | alta | 115 | 28 | decadimento dei modi nell'equazione del calore; nucleo gaussiano e convoluzione continua |
+| `mp09-gaussiano` | nucleo gaussiano e convoluzione continua | alta | 115 | 78 | nucleo gaussiano e convoluzione continua; decadimento dei modi nell'equazione del calore |
+| `mp09-stabilita` | schema esplicito e condizione di stabilità | alta | 120 | 95 | schema esplicito e condizione di stabilità; decadimento dei modi nell'equazione del calore |
+| `mp09-bragg` | legge di Bragg | alta | 115 | 25 | legge di Bragg; reticolo reciproco e somme geometriche |
+| `mp09-reciproco` | reticolo reciproco e somme geometriche | alta | 115 | 268 | reticolo reciproco e somme geometriche; radici dell'unità e ortogonalità |
+| `mp09-fasi` | fattore di struttura e problema delle fasi | alta | 120 | 39 | fattore di struttura e problema delle fasi; legge di Bragg |
+
+Difficoltà: 0 base, 7 media, 11 alta.
+
+## math-p10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp10-laplaciana` | grafo pesato e matrice laplaciana | media | 105 | 1778 | grafo pesato e matrice laplaciana; matrice di incidenza e fattorizzazione del laplaciano |
+| `mp10-incidenza` | matrice di incidenza e fattorizzazione del laplaciano | alta | 115 | 658 | matrice di incidenza e fattorizzazione del laplaciano; energia di Dirichlet e potenza dissipata |
+| `mp10-ohm` | legge di Ohm e legge dei nodi di Kirchhoff | base | 95 | 36 | legge di Ohm e legge dei nodi di Kirchhoff; potenziali fissati al bordo e resistenza efficace |
+| `mp10-resistenza` | potenziali fissati al bordo e resistenza efficace | media | 105 | 308 | potenziali fissati al bordo e resistenza efficace; legge di Ohm e legge dei nodi di Kirchhoff |
+| `mp10-armoniche` | funzioni armoniche e principio del massimo | alta | 115 | 703 | funzioni armoniche e principio del massimo; potenziali fissati al bordo e resistenza efficace |
+| `mp10-passeggiata` | passeggiata casuale e probabilità di arrivo | alta | 115 | 38 | passeggiata casuale e probabilità di arrivo; funzioni armoniche e principio del massimo |
+| `mp10-arresto` | tempo medio di arresto | alta | 115 | 363 | tempo medio di arresto; passeggiata casuale e probabilità di arrivo |
+| `mp10-dirichlet` | energia di Dirichlet e potenza dissipata | media | 105 | 193 | energia di Dirichlet e potenza dissipata; legge di Ohm e legge dei nodi di Kirchhoff |
+| `mp10-bilanciamento` | matrice di composizione e bilanciamento | media | 110 | 37 | matrice di composizione e bilanciamento; vettore stechiometrico e nucleo |
+| `mp10-nucleo` | vettore stechiometrico e nucleo | alta | 115 | 342 | vettore stechiometrico e nucleo; quantità conservate e nucleo sinistro |
+| `mp10-avanzamento` | avanzamento di reazione e reagente limitante | media | 110 | 1655 | avanzamento di reazione e reagente limitante; matrice di composizione e bilanciamento |
+| `mp10-carica` | bilancio della carica | media | 105 | 57 | bilancio della carica; matrice di composizione e bilanciamento |
+| `mp10-conservate` | quantità conservate e nucleo sinistro | alta | 115 | 342 | quantità conservate e nucleo sinistro; vettore stechiometrico e nucleo |
+| `mp10-flussi` | flussi stazionari e nucleo destro | alta | 115 | 342 | flussi stazionari e nucleo destro; quantità conservate e nucleo sinistro |
+| `mp10-strategia-mista` | strategia mista e garanzia | alta | 115 | 297 | strategia mista e garanzia; teorema minimax e valore del gioco |
+| `mp10-minimax` | teorema minimax e valore del gioco | alta | 115 | 39 | teorema minimax e valore del gioco; dualità della programmazione lineare |
+| `mp10-dualita` | dualità della programmazione lineare | alta | 115 | 39 | dualità della programmazione lineare; teorema minimax e valore del gioco |
+| `mp10-indifferenza` | indifferenza sul supporto e dominanza | alta | 115 | 342 | indifferenza sul supporto e dominanza; strategia mista e garanzia |
+
+Difficoltà: 1 base, 6 media, 11 alta.
+
+## math-p11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp11-dimensioni` | dimensioni e omogeneità delle leggi | media | 100 | 342 | dimensioni e omogeneità delle leggi; gruppi adimensionali e teorema di Buckingham |
+| `mp11-buckingham` | gruppi adimensionali e teorema di Buckingham | alta | 115 | 26 | gruppi adimensionali e teorema di Buckingham; similitudine e numero di Reynolds |
+| `mp11-reynolds` | similitudine e numero di Reynolds | alta | 115 | 37 | similitudine e numero di Reynolds; gruppi adimensionali e teorema di Buckingham |
+| `mp11-cinetica` | cinetica del primo ordine e tempo di dimezzamento | media | 105 | 64 | cinetica del primo ordine e tempo di dimezzamento; ordini di reazione e reazioni reversibili |
+| `mp11-ordini` | ordini di reazione e reazioni reversibili | media | 110 | 190 | ordini di reazione e reazioni reversibili; costante di equilibrio e composizione |
+| `mp11-beer` | legge di Beer e Lambert e assorbanza | media | 105 | 34 | legge di Beer e Lambert e assorbanza; retta di calibrazione e incertezza |
+| `mp11-calibrazione` | retta di calibrazione e incertezza | alta | 115 | 2483 | retta di calibrazione e incertezza; legge di Beer e Lambert e assorbanza |
+| `mp11-microstati` | microstati, molteplicità ed entropia | media | 110 | 26 | microstati, molteplicità ed entropia; distribuzione canonica e funzione di partizione |
+| `mp11-canonica` | distribuzione canonica e funzione di partizione | alta | 115 | 342 | distribuzione canonica e funzione di partizione; energia libera e principio di minimo |
+| `mp11-energia-libera` | energia libera e principio di minimo | media | 110 | 15.518 | energia libera e principio di minimo; energia libera di Gibbs e quoziente di reazione |
+| `mp11-gibbs` | energia libera di Gibbs e quoziente di reazione | alta | 115 | 65 | energia libera di Gibbs e quoziente di reazione; costante di equilibrio e composizione |
+| `mp11-equilibrio` | costante di equilibrio e composizione | alta | 115 | 58 | costante di equilibrio e composizione; energia libera di Gibbs e quoziente di reazione |
+| `mp11-ph` | pH ed equilibrio di un acido debole | media | 110 | 127 | pH ed equilibrio di un acido debole; soluzioni tampone e relazione di Henderson e Hasselbalch |
+| `mp11-tampone` | soluzioni tampone e relazione di Henderson e Hasselbalch | alta | 115 | 29 | soluzioni tampone e relazione di Henderson e Hasselbalch; pH ed equilibrio di un acido debole |
+| `mp11-nernst` | equazione di Nernst | alta | 115 | 96 | equazione di Nernst; energia libera di Gibbs e quoziente di reazione |
+| `mp11-aree` | momento angolare e legge delle aree | alta | 115 | 27 | momento angolare e legge delle aree; orbite coniche ed eccentricità |
+| `mp11-eccentricita` | orbite coniche ed eccentricità | alta | 115 | 37 | orbite coniche ed eccentricità; energia orbitale, vis viva e legge dei periodi |
+| `mp11-periodi` | energia orbitale, vis viva e legge dei periodi | alta | 120 | 39 | energia orbitale, vis viva e legge dei periodi; momento angolare e legge delle aree |
+
+Difficoltà: 0 base, 7 media, 11 alta.
+
+## math-p12
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `mp12-armonica` | approssimazione armonica di un minimo | media | 105 | 200 | approssimazione armonica di un minimo; oscillatore armonico ed energia |
+| `mp12-oscillatore` | oscillatore armonico ed energia | media | 105 | 37 | oscillatore armonico ed energia; approssimazione armonica di un minimo |
+| `mp12-smorzamento` | smorzamento e risposta libera | alta | 115 | 174 | smorzamento e risposta libera; larghezza del picco e fattore di qualità |
+| `mp12-risonanza` | oscillazioni forzate e risonanza | alta | 115 | 1019 | oscillazioni forzate e risonanza; larghezza del picco e fattore di qualità |
+| `mp12-rlc` | circuito RLC e bilancio di energia | alta | 115 | 361 | circuito RLC e bilancio di energia; impedenza e fasori |
+| `mp12-impedenza` | impedenza e fasori | alta | 115 | 812 | impedenza e fasori; circuito RLC e bilancio di energia |
+| `mp12-qualita` | larghezza del picco e fattore di qualità | media | 110 | 1019 | larghezza del picco e fattore di qualità; smorzamento e risposta libera |
+| `mp12-modi-normali` | modi normali di oscillatori accoppiati | media | 110 | 38 | modi normali di oscillatori accoppiati; problema generalizzato e matrice delle masse |
+| `mp12-generalizzato` | problema generalizzato e matrice delle masse | alta | 120 | 39 | problema generalizzato e matrice delle masse; modi normali di oscillatori accoppiati |
+| `mp12-massa-ridotta` | massa ridotta ed effetto isotopico | alta | 115 | 1520 | massa ridotta ed effetto isotopico; oscillatore armonico ed energia |
+| `mp12-modi-vibrazionali` | conteggio dei modi vibrazionali | media | 110 | 36 | conteggio dei modi vibrazionali; modi normali di oscillatori accoppiati |
+| `mp12-stiramenti` | stiramenti simmetrico e antisimmetrico | alta | 115 | 28 | stiramenti simmetrico e antisimmetrico; attività infrarossa e derivata del dipolo |
+| `mp12-infrarosso` | attività infrarossa e derivata del dipolo | alta | 115 | 28 | attività infrarossa e derivata del dipolo; simmetria dei modi vibrazionali |
+| `mp12-simmetria` | simmetria dei modi vibrazionali | alta | 115 | 28 | simmetria dei modi vibrazionali; stiramenti simmetrico e antisimmetrico |
+| `mp12-onde-stazionarie` | onde stazionarie e condizioni al bordo | media | 110 | 248 | onde stazionarie e condizioni al bordo; particella in una scatola e livelli di energia |
+| `mp12-scatola` | particella in una scatola e livelli di energia | alta | 115 | 38 | particella in una scatola e livelli di energia; onde stazionarie e condizioni al bordo |
+| `mp12-born` | densità di probabilità e regola di Born | media | 110 | 44 | densità di probabilità e regola di Born; sovrapposizione di stati e fase temporale |
+| `mp12-sovrapposizione` | sovrapposizione di stati e fase temporale | alta | 120 | 159 | sovrapposizione di stati e fase temporale; densità di probabilità e regola di Born |
+
+Difficoltà: 0 base, 7 media, 11 alta.

@@ -1,6 +1,6 @@
 {
-  "version": "2.0.0",
-  "passed": 350,
+  "version": "2.1.0",
+  "passed": 360,
   "checks": [
     {
       "path": "content/curriculum/math-c01.json",
@@ -1647,6 +1647,66 @@
       "type": "text/css; charset=utf-8"
     },
     {
+      "path": "content/quiz-modelli/index.json",
+      "status": 200,
+      "bytes": 7050,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "content/quiz-modelli/math-a.json",
+      "status": 200,
+      "bytes": 26009,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "content/quiz-modelli/math-c04.json",
+      "status": 200,
+      "bytes": 37131,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "content/quiz-modelli/math-p12.json",
+      "status": 200,
+      "bytes": 24321,
+      "type": "application/json; charset=utf-8"
+    },
+    {
+      "path": "src/quiz/modelli.js",
+      "status": 200,
+      "bytes": 13080,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/quiz/simulazione.js",
+      "status": 200,
+      "bytes": 7824,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/quiz/terminale.js",
+      "status": 200,
+      "bytes": 14059,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/quiz/testo.js",
+      "status": 200,
+      "bytes": 6993,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/quiz/vista.js",
+      "status": 200,
+      "bytes": 9334,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "src/quiz/banche.js",
+      "status": 200,
+      "bytes": 3548,
+      "type": "text/javascript; charset=utf-8"
+    },
+    {
       "path": "src/moduli/moduli.js",
       "status": 200,
       "bytes": 18049,
@@ -1703,7 +1763,7 @@
     {
       "path": "src/navigation/tasti.js",
       "status": 200,
-      "bytes": 8215,
+      "bytes": 8801,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1913,7 +1973,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 453337,
+      "bytes": 463970,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -2027,25 +2087,25 @@
     {
       "path": "assets/reader/index.json",
       "status": 200,
-      "bytes": 333832,
+      "bytes": 333840,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "assets/pdf/index.json",
       "status": 200,
-      "bytes": 1397792,
+      "bytes": 1422992,
       "type": "application/json; charset=utf-8"
     },
     {
       "path": "assets/glyph-atlas.png",
       "status": 200,
-      "bytes": 772094,
+      "bytes": 880232,
       "type": "image/png"
     },
     {
       "path": "materials/matematica-di-base.pdf",
       "status": 200,
-      "bytes": 5084020,
+      "bytes": 8108421,
       "type": "application/pdf"
     },
     {
