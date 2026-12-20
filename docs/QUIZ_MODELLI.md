@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 572 su 31 unità delle 125 con moduli, per una riserva di 8.762.543 quesiti concreti. I concetti coperti sono 582 dei 582 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 591 su 32 unità delle 125 con moduli, per una riserva di 8.764.999 quesiti concreti. I concetti coperti sono 601 dei 601 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -39,6 +39,7 @@ Finora i modelli sono 572 su 31 unità delle 125 con moduli, per una riserva di 
 | physics-04 | 18 | 1486 | 18 | 18 | nessuno |
 | physics-05 | 17 | 1566 | 18 | 18 | nessuno |
 | physics-06 | 23 | 3738 | 19 | 19 | nessuno |
+| physics-07 | 19 | 2456 | 19 | 19 | nessuno |
 
 ## math-a
 
@@ -828,3 +829,29 @@ Difficoltà: 3 base, 11 media, 3 alta.
 | `pf06-limiti-newtoniano` | limiti del modello newtoniano | media | 90 | 46 | limiti del modello newtoniano |
 
 Difficoltà: 6 base, 10 media, 7 alta.
+
+## physics-07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf07-dinamometro` | misura delle forze | base | 70 | 71 | misura delle forze; forze di contatto e forze di campo |
+| `pf07-reazione-vincolare` | reazioni vincolari | base | 80 | 288 | reazioni vincolari; forze di contatto e forze di campo |
+| `pf07-attrito-statico-soglia` | soglia di scorrimento | media | 90 | 63 | attrito statico e soglia di scorrimento; reazioni vincolari |
+| `pf07-attrito-dinamico` | attrito dinamico | media | 100 | 352 | attrito dinamico; reazioni vincolari |
+| `pf07-attrito-volvente` | attrito volvente | media | 90 | 123 | attrito volvente; lubrificazione e limiti del modello di Coulomb |
+| `pf07-lubrificazione` | lubrificazione | media | 90 | 58 | lubrificazione e limiti del modello di Coulomb; attrito dinamico |
+| `pf07-resistenza-viscosa` | resistenza viscosa | base | 70 | 90 | resistenza viscosa |
+| `pf07-resistenza-quadratica` | resistenza quadratica | media | 80 | 87 | resistenza quadratica |
+| `pf07-velocita-limite-quadratica` | velocità limite | alta | 120 | 50 | velocità limite; resistenza quadratica |
+| `pf07-calcolo-per-passi` | calcolo per passi | alta | 130 | 334 | calcolo per passi; resistenza viscosa |
+| `pf07-equilibrio-tre-forze` | condizione di equilibrio | base | 80 | 330 | condizione di equilibrio; reazioni vincolari |
+| `pf07-stabilita` | stabilità dell’equilibrio | media | 90 | 22 | stabilità dell'equilibrio; condizione di equilibrio |
+| `pf07-oscillazione-molla` | oscillazioni di una massa su una molla | alta | 120 | 35 | oscillazioni di una massa su una molla; condizione di equilibrio |
+| `pf07-piano-inclinato-scomposizione` | piano inclinato | media | 100 | 37 | piano inclinato e scomposizione delle forze; reazioni vincolari |
+| `pf07-carrucola` | corpi collegati e carrucole | alta | 130 | 26 | corpi collegati da fili e carrucole; condizione di equilibrio |
+| `pf07-forza-centripeta` | forza centripeta | media | 100 | 247 | forza centripeta |
+| `pf07-curva-sopraelevata` | curve sopraelevate | alta | 140 | 50 | curve sopraelevate; forza centripeta |
+| `pf07-forze-apparenti` | riferimenti accelerati | alta | 130 | 132 | riferimenti accelerati e forze apparenti; piano inclinato e scomposizione delle forze |
+| `pf07-contatto-campo` | forze di contatto e forze di campo | base | 70 | 61 | forze di contatto e forze di campo; misura delle forze |
+
+Difficoltà: 5 base, 8 media, 6 alta.

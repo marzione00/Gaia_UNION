@@ -15,6 +15,23 @@ def vs(name, values):
     return {'name': name, 'values': list(values)}
 
 
+def carta(unit):
+    """I concetti dichiarati dalla carta dell'unità, nella forma esatta che il registro controlla."""
+    testo = (RADICE / 'content/moduli' / unit / 'carta.md').read_text(encoding='utf8')
+    for riga in testo.split('\n'):
+        if riga.startswith('concetti:'):
+            return [c.strip() for c in riga[len('concetti:'):].split(';') if c.strip()]
+    raise ValueError(unit + ': la carta non dichiara i concetti')
+
+
+def cerca(concetti, *pezzi):
+    """Il concetto della carta che contiene tutti i pezzi dati, con le virgolette e gli accenti della carta."""
+    trovati = [c for c in concetti if all(p.lower() in c.lower() for p in pezzi)]
+    if len(trovati) != 1:
+        raise ValueError('«%s» trova %d concetti: %s' % (' '.join(pezzi), len(trovati), ', '.join(trovati) or 'nessuno'))
+    return trovati[0]
+
+
 class Banca:
     def __init__(self, unit, planet, discipline, livello, title):
         self.dati = {

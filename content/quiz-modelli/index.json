@@ -341,6 +341,17 @@
    "modelli": 23,
    "concetti": 19,
    "riserva": 3738
+  },
+  {
+   "unit": "physics-07",
+   "planet": 31,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Attrito e vincoli · modelli parametrici",
+   "path": "content/quiz-modelli/physics-07.json",
+   "modelli": 19,
+   "concetti": 19,
+   "riserva": 2456
   }
  ]
 }
