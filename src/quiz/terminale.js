@@ -1,6 +1,7 @@
 // The console of the simulations (2.1.0): a buffer of lines, a command line and the state of the run.
 // No drawing and no DOM here, so the whole behaviour of the terminal can be exercised in the tests.
 import { compose, score, mistakes, scopesOf, banksOf, defaultLength, SCORING } from './simulazione.js';
+import { plain } from './testo.js';
 
 export const PROMPT = 'gaia:~$';
 /** The lines the buffer keeps: beyond this the oldest scroll away. */
@@ -44,8 +45,8 @@ function showQuestion(t) {
     const n = t.run.index + 1, tot = t.run.questions.length;
     say(t, '');
     say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty}`, 'note');
-    say(t, q.prompt, 'ask');
-    for (const o of q.options) say(t, `  ${o.id}) ${o.text}`, 'opt');
+    say(t, plain(q.prompt), 'ask');
+    for (const o of q.options) say(t, `  ${o.id}) ${plain(o.text)}`, 'opt');
     const given = t.run.answers[q.id];
     if (given) say(t, `Risposta registrata: ${given}. Scrivi un’altra lettera per cambiarla.`, 'note');
 }
@@ -55,7 +56,7 @@ function showReport(t) {
     const r = t.report;
     if (!r) return;
     say(t, '');
-    say(t, '── ESITO DELLA SIMULAZIONE ──', 'title');
+    say(t, '==== ESITO DELLA SIMULAZIONE ====', 'title');
     say(t, `Ambito: ${r.scope} · ${r.total} quesiti · seme ${r.seed}`);
     say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`);
     say(t, `Punteggio grezzo ${r.raw} su ${r.total} (${SCORING.corretta} / ${SCORING.omessa} / ${SCORING.errata})`, r.centesimi >= 60 ? 'good' : 'bad');
@@ -64,7 +65,7 @@ function showReport(t) {
     const deboli = r.concetti.filter(c => c.correct < c.total).slice(0, 6);
     if (deboli.length) {
         say(t, 'Concetti da riprendere:');
-        for (const c of deboli) say(t, `  ${c.concetto} — ${c.correct}/${c.total}`, 'bad');
+        for (const c of deboli) say(t, `  ${c.concetto} · ${c.correct}/${c.total}`, 'bad');
     } else say(t, 'Nessun concetto lasciato indietro.', 'good');
     say(t, r.sbagliati ? `REVIEW ripercorre i ${r.sbagliati} quesiti sbagliati; SEED ${r.seed} ripete la stessa prova.` : `SEED ${r.seed} ripete la stessa prova.`, 'note');
 }
@@ -123,11 +124,13 @@ export function help(t) {
         ['TIME', 'quanto tempo resta'],
         ['STOP', 'consegna la prova e mostra la valutazione'],
         ['REVIEW', 'ripercorre i quesiti sbagliati con la spiegazione'],
-        ['SEED <n>', 'ripete la prova di quel seme sullo stesso ambito'],
+        ['SEED <n> [ambito]', 'ripete la prova di quel seme; un terzo numero fissa quanti quesiti'],
         ['LAST', 'ristampa l’ultima valutazione'],
         ['SCOPES', 'elenca gli ambiti disponibili'],
         ['CLEAR', 'pulisce lo schermo']
     ]) say(t, `  ${c.padEnd(18)} ${d}`);
+    say(t, '');
+    say(t, 'Valgono anche le parole italiane: AIUTO, AMBITI, SALTA, INDIETRO, TEMPO, CONSEGNA, RIPASSA, ESITO.', 'note');
     return t;
 }
 
@@ -148,10 +151,10 @@ function reviewStep(t) {
     const given = list.answers[q.id];
     say(t, '');
     say(t, `${q.unita} · ${q.topic}`, 'note');
-    say(t, q.prompt, 'ask');
-    say(t, `Hai risposto ${given}: ${q.distractors[given] || 'risposta errata.'}`, 'bad');
-    say(t, `Esatta ${q.correctOptionId}) ${q.options.find(o => o.id === q.correctOptionId).text}`, 'good');
-    say(t, q.explanation);
+    say(t, plain(q.prompt), 'ask');
+    say(t, `Hai risposto ${given}: ${plain(q.distractors[given] || 'risposta errata.')}`, 'bad');
+    say(t, `Esatta ${q.correctOptionId}) ${plain(q.options.find(o => o.id === q.correctOptionId).text)}`, 'good');
+    say(t, plain(q.explanation));
     say(t, list.queue.length ? `Restano ${list.queue.length} quesiti: REVIEW prosegue.` : 'Era l’ultimo.', 'note');
     return t;
 }
@@ -196,7 +199,9 @@ export function execute(t, input, { banks = [], catalogo = null, now = Date.now(
             if (!Number.isFinite(seed)) { say(t, 'Indica il seme: SEED 12345.', 'bad'); return t; }
             const scope = rest[1] || t.report?.scope || t.run?.scope || 'tutto';
             if (!banksOf(banks, scope).length) { say(t, `Ambito sconosciuto: ${scope}.`, 'bad'); return t; }
-            start(t, banks, scope, defaultLength(banks, scope), Math.floor(seed), now);
+            // A third number repeats a prova of a given length, which is how a shared address reopens it (2.1.0).
+            const quanti = Number(rest[2]);
+            start(t, banks, scope, Number.isFinite(quanti) && quanti > 0 ? Math.floor(quanti) : defaultLength(banks, scope), Math.floor(seed), now);
             return t;
         }
         case 'SKIP': case 'SALTA':

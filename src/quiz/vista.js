@@ -27,12 +27,17 @@ export function visible(rows, height, scroll = 0) {
 /** How far back the buffer can be scrolled, in rows. */
 export function maxScroll(rows, height) { return Math.max(0, rows.length - Math.max(1, height)); }
 
-/** The line above the prompt: scope, position in the simulation and time left. */
-export function status(t, now = Date.now()) {
-    if (!t.run || t.run.ended) return t.report ? `esito ${t.report.centesimi}/100 · ${t.report.scope} · SIM per una nuova prova · REVIEW per gli errori` : 'nessuna simulazione in corso · SIM per cominciare · HELP per i comandi';
+/** The line above the prompt: scope, position in the simulation and time left. On a narrow grid it says the same
+ * in fewer words, since the line is one and the console does not wrap it. */
+export function status(t, now = Date.now(), cols = 80) {
+    const stretta = cols < 52;
+    if (!t.run || t.run.ended) return t.report
+        ? (stretta ? `esito ${t.report.centesimi}/100 · SIM o RIPASSA` : `esito ${t.report.centesimi}/100 · ${t.report.scope} · SIM per una nuova prova · REVIEW per gli errori`)
+        : (stretta ? 'SIM comincia · AIUTO elenca i comandi' : 'nessuna simulazione in corso · SIM per cominciare · HELP per i comandi');
     const s = remaining(t, now), mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
-    const q = current(t), date = Object.keys(t.run.answers).length;
-    return `${t.run.scope} · quesito ${Math.min(t.run.index + 1, t.run.questions.length)}/${t.run.questions.length} · date ${date} · ${mm}:${ss}${q ? ' · ' + q.difficulty : ''}`;
+    const q = current(t), date = Object.keys(t.run.answers).length, n = Math.min(t.run.index + 1, t.run.questions.length);
+    if (stretta) return `${n}/${t.run.questions.length} · date ${date} · ${mm}:${ss}`;
+    return `${t.run.scope} · quesito ${n}/${t.run.questions.length} · date ${date} · ${mm}:${ss}${q ? ' · ' + q.difficulty : ''}`;
 }
 
 /** The commands of the keyboard offered as buttons, so a telephone needs no keyboard (2.1.0). */
@@ -52,7 +57,7 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     const shown = visible(rows, height, scroll);
     shown.forEach((r, i) => R.text(r.text, rect.x + pad, rect.y + pad + i * LINE, MONO, C[TONE[r.tone]] || C.pale));
     const sy = rect.y + pad + height * LINE;
-    R.text(status(t, now), rect.x + pad, sy, MONO, C.muted);
+    R.text(status(t, now, cols).slice(0, cols), rect.x + pad, sy, MONO, C.muted);
     const line = `${PROMPT} ${input}${caret ? '_' : ' '}`;
     R.text(line.slice(-cols), rect.x + pad, sy + LINE, MONO, C.lime);
     return { cols, height, rows: rows.length, maxScroll: maxScroll(rows, height) };

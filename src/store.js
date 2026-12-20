@@ -8,7 +8,7 @@ import { BIOME } from './worlds/biomes.js';
 /** Kinds of weather of the zone (1.79.0), as in src/worlds/weather.js. */
 const WEATHER = ['sereno', 'nuvoloso', 'pioggia', 'neve', 'nebbia', 'polvere', 'cenere'];
 export const STORE_KEY = 'gaia.beyond-knowledge.v1';
-export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], moduli: { recenti: [], rivedere: [] }, ultimo: null, attracchi: [], porti: [], preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
+export function fresh() { return { schema: 1, notes: {}, read: [], quiz: {}, missions: {}, courses: {}, atlas: cleanAtlas(), bookmarks: [], scenarios: [], explore: {}, solved: [], moduli: { recenti: [], rivedere: [] }, simulazione: null, simulazioni: [], ultimo: null, attracchi: [], porti: [], preferences: { quality: 1000000, graphics: 'high', motion: true, explorer: true }, updatedAt: null }; }
 /** Exploration diary: per planet index, the registered species (s0, s1…), places (l0, l1…), the
  * instruments whose measurements are in the log (m), the biomes crossed (b), the sites (r) and the rare places (n)
  * registered, those the scanner has detected (k), and the landings of the ship (t). Planet indices run up to
@@ -64,6 +64,31 @@ export function cleanExplore(value) {
     }
     return out;
 }
+/** The simulation left open in the console (2.1.0): scope, seed, length and the answers given, from which the same
+ * questions are drawn again. The questions themselves are never kept, so the diary stays small. */
+export function cleanRun(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    const word = x => typeof x === 'string' && x.length < 40 ? x : null;
+    const whole = (x, most) => Number.isFinite(x) && x >= 0 && x <= most ? Math.floor(x) : null;
+    const scope = word(v.scope), seed = whole(v.seed, 1e9), length = whole(v.length, 400);
+    if (!scope || seed === null || !length) return null;
+    const answers = {};
+    if (v.answers && typeof v.answers === 'object' && !Array.isArray(v.answers))
+        for (const [k, a] of Object.entries(v.answers).slice(0, 400))
+            if (word(k) && ['A', 'B', 'C', 'D', 'E'].includes(a) && !['__proto__', 'constructor', 'prototype'].includes(k)) answers[k] = a;
+    return { scope, seed, length, index: whole(v.index, 400) ?? 0, answers, startedAt: whole(v.startedAt, 1e15) ?? 0, deadline: whole(v.deadline, 1e15) ?? 0 };
+}
+/** One result in the short history of the console (2.1.0). */
+export function cleanResult(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    const scope = typeof v.scope === 'string' && v.scope.length < 40 ? v.scope : null;
+    const num = (x, most) => Number.isFinite(x) && x >= 0 && x <= most ? Math.round(x * 10) / 10 : null;
+    const centesimi = num(v.centesimi, 100), total = num(v.total, 400);
+    if (!scope || centesimi === null || !total) return null;
+    const out = { scope, centesimi, total, correct: num(v.correct, 400) ?? 0, wrong: num(v.wrong, 400) ?? 0, unanswered: num(v.unanswered, 400) ?? 0, seed: num(v.seed, 1e9) ?? 0 };
+    if (typeof v.at === 'string' && v.at.length < 40) out.at = v.at;
+    return out;
+}
 export function cleanState(value) {
     if (!value || typeof value !== 'object' || value.schema !== 1)
         throw new TypeError('Formato del diario non riconosciuto');
@@ -79,6 +104,8 @@ export function cleanState(value) {
         for (const [k, v] of Object.entries(value.quiz))
             if (/^08\.\d{2}$/.test(k) && ['A', 'B', 'C', 'D'].includes(v?.answer))
                 o.quiz[k] = { answer: v.answer, checked: Boolean(v.checked) };
+    o.simulazione = cleanRun(value.simulazione);
+    o.simulazioni = Array.isArray(value.simulazioni) ? value.simulazioni.map(cleanResult).filter(Boolean).slice(-12) : [];
     o.scenarios = Array.isArray(value.scenarios) ? value.scenarios.filter(x => x && typeof x === 'object' && typeof x.label === 'string').slice(-30) : [];
     // Migrate old point budgets without reducing the galaxy's million stars.
     o.preferences.quality = 1000000;

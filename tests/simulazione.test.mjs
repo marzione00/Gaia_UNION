@@ -18,17 +18,22 @@ test('simulazione: gli ambiti coprono unità, discipline e intero programma', ()
     assert.equal(banksOf(banks, banks[0].discipline).length, banks.filter(b => b.discipline === banks[0].discipline).length);
 });
 
-test('simulazione: la lunghezza segue l’ambito e non supera i modelli disponibili', () => {
+test('simulazione: la lunghezza segue l’ambito come nei test reali', () => {
     const unit = banks[0];
-    assert.equal(defaultLength(banks, unit.unit), Math.min(PER_UNIT, unit.templates.length));
-    assert.equal(defaultLength(banks, 'tutto'), Math.min(PER_DISCIPLINE, scopesOf(banks).tutto.templates));
+    assert.equal(defaultLength(banks, unit.unit), PER_UNIT);
+    assert.equal(defaultLength(banks, 'tutto'), PER_DISCIPLINE);
+    assert.equal(defaultLength(banks, 'astronomia'), 0);
     const corta = compose(banks, { scope: 'tutto', length: 7, seed: 3 });
     assert.equal(corta.questions.length, 7);
+    // Un’unità ha meno di trenta modelli: la prova apre un altro giro e arriva lo stesso alla lunghezza chiesta.
+    const piena = compose(banks, { scope: unit.unit, length: PER_UNIT, seed: 3 });
+    assert.equal(piena.questions.length, PER_UNIT);
+    assert.equal(new Set(piena.questions.map(q => q.id)).size, PER_UNIT, 'due quesiti identici nella stessa prova');
     const lunga = compose(banks, { scope: unit.unit, length: 1000, seed: 3 });
-    assert.equal(lunga.questions.length, unit.templates.length);
+    assert.equal(lunga.questions.length, 400, 'il tetto assoluto resta a quattrocento quesiti');
 });
 
-test('simulazione: nessun modello compare due volte nella stessa prova', () => {
+test('simulazione: dentro un giro nessun modello torna due volte', () => {
     for (const seed of [1, 2, 3, 17, 99]) {
         const sim = compose(banks, { scope: 'tutto', seed });
         const ids = sim.questions.map(q => q.template);

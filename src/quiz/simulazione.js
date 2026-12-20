@@ -32,8 +32,10 @@ export function banksOf(banks, scope) {
 /** The default length of a simulation: short on a single unit, long on a discipline or on the whole programme. */
 export function defaultLength(banks, scope) {
     const chosen = banksOf(banks, scope);
-    const limit = chosen.reduce((n, b) => n + b.templates.length, 0);
-    return Math.min(chosen.length === 1 ? PER_UNIT : PER_DISCIPLINE, limit);
+    if (!chosen.length) return 0;
+    // The length of the real tests: 30 questions for a unit, 60 for a discipline, whatever the number of models,
+    // since a prova longer than its models opens another round with other seeds (2.1.0).
+    return chosen.length === 1 ? PER_UNIT : PER_DISCIPLINE;
 }
 
 /** A seeded shuffle, so the same seed rebuilds the same simulation. */
@@ -62,9 +64,12 @@ export function compose(banks, { scope = 'tutto', length = null, seed = 1 } = {}
     const chosen = banksOf(banks, scope);
     if (!chosen.length) throw Error(`Ambito sconosciuto: ${scope}`);
     const rnd = random(seedOf(String(scope), seed));
-    const want = Math.max(1, Math.min(length || defaultLength(banks, scope), chosen.reduce((n, b) => n + b.templates.length, 0)));
+    const want = Math.max(1, Math.min(length || defaultLength(banks, scope), 400));
     const queues = shuffled(chosen, rnd).map(bank => ({ bank, groups: conceptGroups(bank, rnd), turn: 0 }));
     const used = new Set(), picked = [], count = Object.fromEntries(DIFFICULTIES.map(d => [d, 0]));
+    // A prova longer than the templates of its scope opens a new round: a model returns with another seed, so the
+    // question is another one, and no model comes back before all the others have been through (2.1.0).
+    let giro = 0;
     while (picked.length < want) {
         let took = false;
         for (const q of queues) {
@@ -80,7 +85,11 @@ export function compose(banks, { scope = 'tutto', length = null, seed = 1 } = {}
                 q.turn = (q.turn + step + 1) % q.groups.length; took = true; break;
             }
         }
-        if (!took) break;
+        if (!took) {
+            if (!picked.length) break;
+            used.clear(); giro++;
+            if (giro > want) break;
+        }
     }
     const questions = picked.map(({ bank, template }, i) => ({
         ...drawQuestion(template, seed * 997 + i + 1),

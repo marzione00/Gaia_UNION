@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { layout, visible, maxScroll, status, keys, TONE } from '../src/quiz/vista.js';
-import { newTerminal, execute, PROMPT } from '../src/quiz/terminale.js';
+import { newTerminal, execute, help, PROMPT } from '../src/quiz/terminale.js';
 
 const banks = fs.readdirSync('content/quiz-modelli')
     .filter(f => f.endsWith('.json') && f !== 'index.json')
@@ -36,10 +36,14 @@ test('vista: la riga di stato dice ambito, posizione e tempo', () => {
     assert.match(s, /^matematica · quesito 1\/5 · date 0 · \d\d:\d\d/);
     execute(t, 'A', { banks, now: 1000 });
     assert.match(status(t, 1000), /quesito 2\/5 · date 1/);
+    // Su una griglia stretta la stessa riga si accorcia, perché la console non la manda a capo.
+    assert.ok(status(t, 0, 40).length <= 40, status(t, 0, 40));
+    assert.match(status(t, 0, 40), /^\d+\/5 · date 1 · \d\d:\d\d$/);
     const tempo = status(t, 0).match(/(\d\d):(\d\d)/);
     assert.ok(Number(tempo[1]) * 60 + Number(tempo[2]) > 0, 'il tempo deve essere positivo all’inizio');
     execute(t, 'STOP', { banks, now: 2000 });
     assert.match(status(t, 2000), /^esito \d+(,\d)?\/100 · matematica/);
+    assert.ok(status(t, 2000, 40).length <= 40, status(t, 2000, 40));
 });
 
 test('vista: i pulsanti seguono lo stato della console', () => {
@@ -60,4 +64,25 @@ test('vista: il prompt resta leggibile su una griglia stretta', () => {
     const t = newTerminal();
     execute(t, 'SIM matematica 4', { banks, now: 0 });
     for (const r of layout(t.lines, 28)) assert.ok(r.text.length <= 28);
+});
+
+test('vista: ogni carattere che la console scrive esiste nell’atlante a spaziatura fissa', () => {
+    const mono = JSON.parse(fs.readFileSync('assets/glyphs.json', 'utf8')).styles.mono.glyphs;
+    let letti = 0;
+    for (const seed of [1, 2, 3]) {
+        const t = newTerminal();
+        help(t);
+        execute(t, 'AMBITI', { banks, now: 0 });
+        execute(t, `SIM matematica 24`, { banks, now: seed });
+        for (const a of ['A', 'B', 'C', 'D', 'E', 'SALTA', 'INDIETRO', 'A']) execute(t, a, { banks, now: seed + 1000 });
+        execute(t, 'TEMPO', { banks, now: seed + 2000 });
+        execute(t, 'CONSEGNA', { banks, now: seed + 3000 });
+        for (let i = 0; i < 12; i++) execute(t, 'RIPASSA', { banks, now: seed + 4000 });
+        execute(t, 'xyz', { banks, now: seed + 5000 });
+        for (const riga of [...t.lines.map(l => l.text), status(t, seed + 5000), PROMPT]) {
+            letti += riga.length;
+            for (const ch of riga) assert.ok(ch in mono, `carattere senza glifo: «${ch}» in «${riga.slice(0, 70)}»`);
+        }
+    }
+    assert.ok(letti > 10000, `caratteri letti: ${letti}`);
 });

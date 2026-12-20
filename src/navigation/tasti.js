@@ -10,7 +10,7 @@ export const KEY_PLACES = Object.freeze({
     galassia: 'Mappa della galassia', sistema: 'Vista del sistema', orbita: 'Orbita del pianeta', superficie: 'Stazione sulla superficie',
     piedi: 'Esplorazione a piedi', rover: 'Alla guida del rover', mappa: 'Mappa della zona', volo: 'Volo della nave', carta: 'Carta del pianeta',
     incrociatore: 'Comando dell’incrociatore', attracco: 'Attracco a una stazione', porto: 'Attracco a un porto polare', shuttle: 'Volo dello shuttle',
-    pagina: 'Pagine di testo'
+    pagina: 'Pagine di testo', terminale: 'Console delle simulazioni'
 });
 
 /** Each entry: the keys, what they do, and the id of the button that does the same (null when there is none). */
@@ -63,7 +63,15 @@ export const KEYS = Object.freeze({
         [['Esc'], 'sgancia e riparte', 'dock-leave']
     ],
     shuttle: [[['Esc'], 'aspetta: lo shuttle vola da solo', null]],
-    pagina: [[['↑', '↓'], 'scorrono la pagina', null], [['PagSu', 'PagGiù'], 'scorrono di una schermata', null], [['Esc'], 'torna alla vista da cui è stata aperta la pagina', 'back-page']]
+    pagina: [[['↑', '↓'], 'scorrono la pagina', null], [['PagSu', 'PagGiù'], 'scorrono di una schermata', null], [['Esc'], 'torna alla vista da cui è stata aperta la pagina', 'back-page']],
+    // The console of the simulations (2.1.0): everything is typed, so here the keys are letters and words.
+    terminale: [
+        [['A', 'B', 'C', 'D', 'E'], 'registrano la risposta e passano al quesito seguente', null],
+        [['↵'], 'esegue il comando scritto', null],
+        [['↑', '↓'], 'scorrono il registro della console', null],
+        [['PagSu', 'PagGiù'], 'scorrono il registro di otto righe', null],
+        [['Esc'], 'lascia la console e torna indietro', null]
+    ]
 });
 
 /** The keys valid everywhere, listed at the end of every part of the guide. */
@@ -89,6 +97,7 @@ export function keyPlace(S) {
         if (C.dock) return C.dock.port != null ? 'porto' : 'attracco';
         return 'incrociatore';
     }
+    if (S.scene === 'terminale') return 'terminale';
     if (S.scene === 'orbit') return 'orbita';
     if (S.scene === 'surface') {
         if (S.flight) return S.chart ? 'carta' : 'volo';

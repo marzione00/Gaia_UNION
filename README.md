@@ -172,3 +172,5 @@ La 1.116.0 prosegue il programma dei moduli di biologia con il quarto lotto, dal
 La 1.117.0 chiude il programma dei moduli di biologia con il quinto lotto, dai pennacchi di Encelado alle tecnofirme e all'equazione di Drake: sette pianeti, 140 moduli e 190 634 parole, che portano a trentacinque i pianeti di biologia con moduli nei loro luoghi e completano il volume.
 
 La 2.0.0 chiude il programma dei moduli didattici: 125 pianeti con 2365 moduli e 2 849 735 parole. La serie è descritta in `docs/MODULI_PROGRAMMA.md`, la sua eterogeneità è misurata in `docs/VARIETA_MODULI.md` e l'uso in classe è spiegato in `docs/GUIDA_DOCENTE_MODULI.md`; i percorsi tematici passano da dieci a sedici e coprono le quattro discipline.
+
+La 2.1.0 apre le simulazioni dei test: venticinque unità di matematica hanno 457 modelli parametrici che coprono tutti i 471 concetti delle loro carte, per una riserva di 8.378.694 quesiti, e la pagina SIMULAZIONI del catalogo li estrae in prove con cronometro, consegna e valutazione in centesimi. I modelli sono descritti in `docs/QUIZ_MODELLI.md` e la console in `docs/SIMULAZIONI.md`.
