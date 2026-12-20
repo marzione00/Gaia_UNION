@@ -473,6 +473,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 3041
+  },
+  {
+   "unit": "physics-19",
+   "planet": 43,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Calore e trasporto dell’energia · modelli parametrici",
+   "path": "content/quiz-modelli/physics-19.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 6264
   }
  ]
 }

@@ -1,0 +1,1261 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-19",
+ "planet": 43,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Calore e trasporto dell’energia · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf19-calore-temperatura",
+   "topic": "calore e temperatura",
+   "concepts": [
+    "calore e temperatura",
+    "calore specifico e capacità termica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "cap",
+     "values": [
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250
+     ]
+    },
+    {
+     "name": "dt",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cap)",
+    "abs(dt)",
+    "abs(cap-dt)",
+    "abs(cap*dt-cap-dt)",
+    "abs(dt-2)",
+    "abs(cap*dt-2*cap)"
+   ],
+   "answer": "cap*dt",
+   "check": "risposta-cap*dt",
+   "prompt": "Un corpo con capacità termica \\({{cap}}\\) joule al kelvin si scalda di \\({{dt}}\\) kelvin. Quanto calore ha assorbito?",
+   "explanation": "Il calore vale \\(Q=C\\Delta T={{cap}}\\cdot{{dt}}={{risposta}}\\) joule: la temperatura misura lo stato, il calore l’energia scambiata.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "cap/dt",
+     "why": "Capacità termica e salto di temperatura si moltiplicano."
+    },
+    {
+     "value": "cap",
+     "why": "Quella è la capacità termica, in joule al kelvin."
+    },
+    {
+     "value": "dt",
+     "why": "Quello è il salto di temperatura, in kelvin."
+    },
+    {
+     "value": "cap*dt/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf19-calore-specifico",
+   "topic": "calore specifico",
+   "concepts": [
+    "calore specifico e capacità termica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000,
+      1200,
+      1500,
+      2000
+     ]
+    },
+    {
+     "name": "cs",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      42
+     ]
+    },
+    {
+     "name": "dt",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(cs)",
+    "abs(dt)",
+    "max(0,1-abs(mas*cs*dt-round(mas*cs*dt/10)*10))",
+    "abs(mas*cs*dt/10-mas*cs/10)",
+    "abs(mas*cs*dt/10-mas*dt/10)",
+    "abs(mas*cs*dt/10-mas)"
+   ],
+   "answer": "mas*cs*dt/10",
+   "check": "risposta*10-mas*cs*dt",
+   "prompt": "Un campione di \\({{mas}}\\) grammi con calore specifico \\({{cs/10|1}}\\) joule al grammo per kelvin si scalda di \\({{dt}}\\) kelvin. Quanto calore ha assorbito?",
+   "explanation": "Il calore vale \\(Q=mc\\Delta T={{mas}}\\cdot{{cs/10|1}}\\cdot{{dt}}={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas*cs/10",
+     "why": "Anche il salto di temperatura entra nel conto."
+    },
+    {
+     "value": "mas*dt/10",
+     "why": "Anche il calore specifico entra nel conto."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in grammi."
+    },
+    {
+     "value": "mas*cs*dt",
+     "why": "Il calore specifico si legge in decimi di joule al grammo per kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pf19-capacita-molari",
+   "topic": "capacità molari",
+   "concepts": [
+    "capacità molari a volume e a pressione costanti"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "cv",
+     "values": [
+      12,
+      15,
+      20,
+      21,
+      25,
+      29,
+      30
+     ]
+    },
+    {
+     "name": "r",
+     "values": [
+      8
+     ]
+    },
+    {
+     "name": "moli",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cv)",
+    "abs(r)",
+    "abs(moli)",
+    "abs(cv-r)",
+    "abs(cv+r-cv)",
+    "abs(moli-1)"
+   ],
+   "answer": "cv+r",
+   "check": "risposta-cv-r",
+   "prompt": "Un gas ideale ha capacità molare a volume costante di \\({{cv}}\\) joule per mole e kelvin, con la costante dei gas arrotondata a \\({{r}}\\). Quanto vale la capacità molare a pressione costante?",
+   "explanation": "La relazione di Mayer aggiunge la costante dei gas: \\({{cv}}+{{r}}={{risposta}}\\) joule per mole e kelvin, perché a pressione costante il gas compie anche lavoro.",
+   "format": "\\({{valore}}\\ \\mathrm{J/(mol\\,K)}\\)",
+   "distractors": [
+    {
+     "value": "cv-r",
+     "why": "A pressione costante serve più calore, perché il gas si espande."
+    },
+    {
+     "value": "cv",
+     "why": "A pressione costante il gas compie anche lavoro."
+    },
+    {
+     "value": "cv*r",
+     "why": "La relazione di Mayer somma la costante dei gas."
+    },
+    {
+     "value": "cv*moli",
+     "why": "La capacità molare riguarda una mole."
+    }
+   ]
+  },
+  {
+   "id": "pf19-calorimetria",
+   "topic": "calorimetria e bilancio energetico",
+   "concepts": [
+    "calorimetria e bilancio energetico"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500
+     ]
+    },
+    {
+     "name": "m2",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500
+     ]
+    },
+    {
+     "name": "t1",
+     "values": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "t2",
+     "values": [
+      50,
+      60,
+      70,
+      80,
+      90,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m1)",
+    "abs(m2)",
+    "abs(t1)",
+    "abs(t2)",
+    "max(0,t2-t1)",
+    "max(0,1-abs(m1*t1+m2*t2-round((m1*t1+m2*t2)/(m1+m2))*(m1+m2)))",
+    "abs((m1*t1+m2*t2)/(m1+m2)-(t1+t2)/2)",
+    "abs((m1*t1+m2*t2)/(m1+m2)-t1)",
+    "abs((m1*t1+m2*t2)/(m1+m2)-t2)"
+   ],
+   "answer": "(m1*t1+m2*t2)/(m1+m2)",
+   "check": "risposta*(m1+m2)-m1*t1-m2*t2",
+   "prompt": "In un calorimetro si mescolano \\({{m1}}\\) grammi d’acqua a \\({{t1}}\\) gradi e \\({{m2}}\\) grammi a \\({{t2}}\\) gradi. A quale temperatura arriva la miscela?",
+   "explanation": "Il bilancio energetico dà la media pesata dalle masse: \\(({{m1}}\\cdot{{t1}}+{{m2}}\\cdot{{t2}})/({{m1}}+{{m2}})={{risposta}}\\) gradi.",
+   "format": "\\({{valore}}\\ \\mathrm{^\\circ C}\\)",
+   "distractors": [
+    {
+     "value": "(t1+t2)/2",
+     "why": "La media semplice vale soltanto per masse uguali."
+    },
+    {
+     "value": "t1",
+     "why": "Anche l’acqua calda entra nel bilancio."
+    },
+    {
+     "value": "t2",
+     "why": "Anche l’acqua fredda entra nel bilancio."
+    },
+    {
+     "value": "t1+t2",
+     "why": "Le temperature non si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pf19-calore-latente",
+   "topic": "calore latente",
+   "concepts": [
+    "calore latente e cambiamenti di fase"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      100,
+      200,
+      250,
+      400,
+      500,
+      1000
+     ]
+    },
+    {
+     "name": "lat",
+     "values": [
+      23,
+      33,
+      80,
+      100,
+      200,
+      226,
+      334,
+      540
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(lat)",
+    "abs(mas-lat)",
+    "abs(mas*lat-mas-lat)",
+    "abs(mas-10)",
+    "abs(mas*lat-2*mas)"
+   ],
+   "answer": "mas*lat",
+   "check": "risposta-mas*lat",
+   "prompt": "Quanto calore serve per far cambiare stato a \\({{mas}}\\) grammi di una sostanza con calore latente \\({{lat}}\\) joule al grammo, a temperatura costante?",
+   "explanation": "Il calore latente vale \\(Q=mL={{mas}}\\cdot{{lat}}={{risposta}}\\) joule, assorbiti senza che la temperatura cambi.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas+lat",
+     "why": "Massa e calore latente si moltiplicano."
+    },
+    {
+     "value": "lat",
+     "why": "Quello è il calore latente di un solo grammo."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in grammi."
+    },
+    {
+     "value": "mas*lat/2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf19-curva-riscaldamento",
+   "topic": "curve di riscaldamento",
+   "concepts": [
+    "curve di riscaldamento",
+    "calore latente e cambiamenti di fase"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      10,
+      20,
+      50,
+      100,
+      200,
+      500
+     ]
+    },
+    {
+     "name": "cs",
+     "values": [
+      2,
+      4,
+      10,
+      20,
+      42
+     ]
+    },
+    {
+     "name": "dt",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "lat",
+     "values": [
+      23,
+      33,
+      80,
+      100,
+      200,
+      334
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(cs)",
+    "abs(dt)",
+    "abs(lat)",
+    "max(0,1-abs(mas*cs*dt-round(mas*cs*dt/10)*10))",
+    "abs(mas*cs*dt/10-mas*lat)",
+    "abs(mas*cs*dt/10+mas*lat-mas*lat)",
+    "abs(mas*cs*dt/10+mas*lat-mas*cs*dt/10)"
+   ],
+   "answer": "mas*cs*dt/10+mas*lat",
+   "check": "risposta*10-mas*cs*dt-10*mas*lat",
+   "prompt": "Su una curva di riscaldamento \\({{mas}}\\) grammi di sostanza salgono di \\({{dt}}\\) kelvin con calore specifico \\({{cs/10|1}}\\) joule al grammo per kelvin, poi cambiano stato con calore latente \\({{lat}}\\) joule al grammo. Quanto calore serve in tutto?",
+   "explanation": "Il tratto in salita chiede \\({{mas*cs*dt/10}}\\) joule e il tratto piatto \\({{mas*lat}}\\), quindi in tutto \\({{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "mas*cs*dt/10",
+     "why": "Manca il tratto piatto del cambiamento di stato."
+    },
+    {
+     "value": "mas*lat",
+     "why": "Manca il tratto in salita, dove la temperatura cresce."
+    },
+    {
+     "value": "mas*cs*dt/10-mas*lat",
+     "why": "I due tratti si sommano."
+    },
+    {
+     "value": "mas*lat*2",
+     "why": "Il cambiamento di stato entra una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf19-inerzia-termica",
+   "topic": "inerzia termica",
+   "concepts": [
+    "inerzia termica"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "cap",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000,
+      1250,
+      2000
+     ]
+    },
+    {
+     "name": "pot",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      80,
+      100,
+      125,
+      200,
+      250
+     ]
+    },
+    {
+     "name": "dt",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cap)",
+    "abs(pot)",
+    "abs(dt)",
+    "max(0,1-abs(cap*dt-round(cap*dt/pot)*pot))",
+    "abs(cap*dt/pot-cap*dt)",
+    "abs(cap*dt/pot-dt)",
+    "abs(cap*dt/pot-cap/pot)",
+    "abs(cap*dt/pot-pot)"
+   ],
+   "answer": "cap*dt/pot",
+   "check": "risposta*pot-cap*dt",
+   "prompt": "Un corpo con capacità termica \\({{cap}}\\) joule al kelvin riceve \\({{pot}}\\) watt. Quanti secondi servono per alzarne la temperatura di \\({{dt}}\\) kelvin?",
+   "explanation": "Il calore necessario vale \\({{cap*dt}}\\) joule, che a \\({{pot}}\\) watt arrivano in \\({{risposta}}\\) secondi: ecco l’inerzia termica di un corpo capace.",
+   "format": "\\({{valore}}\\ \\mathrm{s}\\)",
+   "distractors": [
+    {
+     "value": "cap*dt",
+     "why": "Quello è il calore, in joule, ancora da dividere per la potenza."
+    },
+    {
+     "value": "cap/pot",
+     "why": "Anche il salto di temperatura entra nel conto."
+    },
+    {
+     "value": "dt",
+     "why": "Quello è il salto di temperatura, in kelvin."
+    },
+    {
+     "value": "pot",
+     "why": "Quella è la potenza, in watt."
+    }
+   ]
+  },
+  {
+   "id": "pf19-microstati",
+   "topic": "microstati e molteplicità",
+   "concepts": [
+    "microstati e molteplicità"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "part",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20
+     ]
+    },
+    {
+     "name": "stati",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(part)",
+    "abs(stati)",
+    "abs(part-stati)",
+    "abs(pow(stati,part)-stati*part)",
+    "abs(pow(stati,part)-stati)",
+    "abs(part-1)"
+   ],
+   "answer": "pow(stati,part)",
+   "check": "risposta-pow(stati,part)",
+   "prompt": "Ogni particella di un sistema può stare in \\({{stati}}\\) stati, e le particelle sono \\({{part}}\\). Quanti microstati ha il sistema?",
+   "explanation": "I microstati sono \\({{stati}}^{{part}}={{risposta}}\\): la molteplicità cresce in modo esplosivo con il numero delle particelle.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "stati*part",
+     "why": "Le scelte di ciascuna particella si moltiplicano fra loro."
+    },
+    {
+     "value": "pow(part,stati)",
+     "why": "La base è il numero degli stati e l’esponente quello delle particelle."
+    },
+    {
+     "value": "stati",
+     "why": "Quello è il numero degli stati di una sola particella."
+    },
+    {
+     "value": "part",
+     "why": "Quello è il numero delle particelle."
+    }
+   ]
+  },
+  {
+   "id": "pf19-boltzmann",
+   "topic": "fattore di Boltzmann",
+   "concepts": [
+    "fattore di Boltzmann",
+    "microstati e molteplicità"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "rap",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "n0",
+     "values": [
+      1000,
+      2000,
+      2500,
+      4000,
+      5000,
+      10000,
+      20000,
+      25000,
+      50000,
+      100000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(rap)",
+    "abs(n0)",
+    "abs(rap-1)",
+    "max(0,1-abs(n0-round(n0/rap)*rap))",
+    "abs(n0/rap-n0)",
+    "abs(n0/rap-rap)",
+    "abs(n0/rap-n0*rap)",
+    "abs(n0/rap-1)"
+   ],
+   "answer": "n0/rap",
+   "check": "risposta*rap-n0",
+   "prompt": "A una certa temperatura il fattore di Boltzmann rende uno stato eccitato \\({{rap}}\\) volte meno popolato di quello fondamentale, che conta \\({{n0}}\\) particelle. Quante ne stanno nello stato eccitato?",
+   "explanation": "La popolazione scende del fattore di Boltzmann: \\({{n0}}/{{rap}}={{risposta}}\\) particelle.",
+   "format": "\\({{valore}}\\) particelle",
+   "distractors": [
+    {
+     "value": "n0*rap",
+     "why": "Lo stato eccitato è meno popolato di quello fondamentale."
+    },
+    {
+     "value": "n0",
+     "why": "Il fattore di Boltzmann riduce la popolazione dello stato eccitato."
+    },
+    {
+     "value": "rap",
+     "why": "Quello è il rapporto fra le popolazioni."
+    },
+    {
+     "value": "n0/rap*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf19-dulong-petit",
+   "topic": "legge di Dulong-Petit",
+   "concepts": [
+    "legge di Dulong-Petit"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "moli",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      20
+     ]
+    },
+    {
+     "name": "cmol",
+     "values": [
+      25
+     ]
+    },
+    {
+     "name": "molare",
+     "values": [
+      27,
+      56,
+      63,
+      65,
+      108,
+      197,
+      207
+     ]
+    }
+   ],
+   "guards": [
+    "abs(moli)",
+    "abs(cmol)",
+    "abs(molare)",
+    "abs(moli-1)",
+    "abs(moli*cmol-cmol)",
+    "abs(moli*cmol-moli)",
+    "abs(moli*cmol-molare)"
+   ],
+   "answer": "moli*cmol",
+   "check": "risposta-moli*cmol",
+   "prompt": "Un metallo di massa molare \\({{molare}}\\) grammi alla mole segue la legge di Dulong-Petit, con capacità molare \\({{cmol}}\\) joule per mole e kelvin. Quanto vale la capacità termica di \\({{moli}}\\) moli?",
+   "explanation": "La capacità termica vale \\({{moli}}\\cdot{{cmol}}={{risposta}}\\) joule al kelvin: la legge vale alle temperature alte, dove ogni modo vibrazionale è attivo.",
+   "format": "\\({{valore}}\\ \\mathrm{J/K}\\)",
+   "distractors": [
+    {
+     "value": "cmol",
+     "why": "Quella è la capacità di una sola mole."
+    },
+    {
+     "value": "moli",
+     "why": "Quello è il numero delle moli."
+    },
+    {
+     "value": "moli*cmol*2",
+     "why": "Il prodotto vale senza fattori."
+    },
+    {
+     "value": "molare",
+     "why": "Quella è la massa molare, in grammi alla mole."
+    }
+   ]
+  },
+  {
+   "id": "pf19-einstein",
+   "topic": "modello di Einstein",
+   "concepts": [
+    "modello di Einstein",
+    "legge di Dulong-Petit"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "alta",
+     "values": [
+      20,
+      24,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "frazione",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    }
+   ],
+   "guards": [
+    "abs(alta)",
+    "abs(frazione)",
+    "abs(frazione-100)",
+    "max(0,1-abs(alta*frazione-round(alta*frazione/100)*100))",
+    "abs(alta*frazione/100-alta)",
+    "abs(alta*frazione/100-frazione)",
+    "abs(alta*frazione/100-alta*(100-frazione)/100)"
+   ],
+   "answer": "alta*frazione/100",
+   "check": "risposta*100-alta*frazione",
+   "prompt": "Il modello di Einstein fa scendere la capacità molare sotto il valore di Dulong-Petit, che vale \\({{alta}}\\) joule per mole e kelvin, fino al \\({{frazione}}\\) per cento alle basse temperature. Quanto vale allora la capacità molare?",
+   "explanation": "Resta il \\({{frazione}}\\) per cento di \\({{alta}}\\), cioè \\({{risposta}}\\) joule per mole e kelvin: i modi vibrazionali si spengono quando il quanto di energia supera \\(kT\\).",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{J/(mol\\,K)}\\)",
+   "distractors": [
+    {
+     "value": "alta",
+     "why": "Alle basse temperature la capacità scende sotto il valore classico."
+    },
+    {
+     "value": "alta*(100-frazione)/100",
+     "why": "Quella è la parte perduta rispetto al valore classico."
+    },
+    {
+     "value": "frazione",
+     "why": "Quella è la percentuale residua, espressa in centesimi."
+    },
+    {
+     "value": "alta*2",
+     "why": "La capacità resta sotto il valore classico."
+    }
+   ]
+  },
+  {
+   "id": "pf19-debye",
+   "topic": "modello di Debye e fononi",
+   "concepts": [
+    "modello di Debye e fononi"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "c0",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      16,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "abs(c0*fat*fat*fat-c0*fat)",
+    "abs(c0*fat*fat*fat-c0*fat*fat)",
+    "abs(c0-1)"
+   ],
+   "answer": "c0*fat*fat*fat",
+   "check": "risposta-c0*fat*fat*fat",
+   "prompt": "Alle temperature basse il modello di Debye fa crescere la capacità termica con il cubo della temperatura. Se a una certa temperatura vale \\({{c0}}\\) millijoule al kelvin, quanto vale a \\({{fat}}\\) volte quella temperatura, restando nel regime cubico?",
+   "explanation": "La capacità segue \\(T^3\\): \\({{c0}}\\cdot{{fat}}^3={{risposta}}\\) millijoule al kelvin, un andamento che i fononi spiegano e il modello di Einstein manca.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{mJ/K}\\)",
+   "distractors": [
+    {
+     "value": "c0*fat",
+     "why": "La crescita segue il cubo della temperatura."
+    },
+    {
+     "value": "c0*fat*fat",
+     "why": "La crescita segue il cubo della temperatura."
+    },
+    {
+     "value": "c0",
+     "why": "La temperatura diversa cambia la capacità."
+    },
+    {
+     "value": "c0*fat*fat*fat*fat",
+     "why": "L’esponente del regime di Debye vale tre."
+    }
+   ]
+  },
+  {
+   "id": "pf19-conduzione",
+   "topic": "conduzione termica",
+   "concepts": [
+    "conduzione termica"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "lam",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100,
+      200,
+      400
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20
+     ]
+    },
+    {
+     "name": "dt",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "spes",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam)",
+    "abs(area)",
+    "abs(dt)",
+    "abs(spes)",
+    "max(0,1-abs(lam*area*dt*100-round(lam*area*dt*100/spes)*spes))",
+    "abs(lam*area*dt*100/spes-lam*area*dt)",
+    "abs(lam*area*dt*100/spes-area*dt*100/spes)",
+    "abs(lam*area*dt*100/spes-lam*area*dt*spes)"
+   ],
+   "answer": "lam*area*dt*100/spes",
+   "check": "risposta*spes-lam*area*dt*100",
+   "prompt": "Una parete di area \\({{area}}\\) metri quadrati e spessore \\({{spes}}\\) centimetri ha conducibilità \\({{lam}}\\) watt per metro e kelvin, con \\({{dt}}\\) kelvin di salto fra le due facce. Quanto calore la attraversa al secondo?",
+   "explanation": "La conduzione dà \\(\\lambda A\\Delta T/d={{lam}}\\cdot{{area}}\\cdot{{dt}}/{{spes/100|2}}={{risposta}}\\) watt.",
+   "format": "\\({{valore}}\\ \\mathrm{W}\\)",
+   "distractors": [
+    {
+     "value": "lam*area*dt",
+     "why": "Lo spessore va portato in metri e sta al denominatore."
+    },
+    {
+     "value": "area*dt*100/spes",
+     "why": "Anche la conducibilità entra nel conto."
+    },
+    {
+     "value": "lam*area*dt*spes",
+     "why": "Lo spessore sta al denominatore."
+    },
+    {
+     "value": "lam*area*dt*10/spes",
+     "why": "Un centimetro vale un centesimo di metro."
+    }
+   ]
+  },
+  {
+   "id": "pf19-convezione",
+   "topic": "convezione",
+   "concepts": [
+    "convezione"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "h",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "dt",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(h)",
+    "abs(area)",
+    "abs(dt)",
+    "abs(h*area*dt-h*area)",
+    "abs(h*area*dt-area*dt)",
+    "abs(dt-1)"
+   ],
+   "answer": "h*area*dt",
+   "check": "risposta-h*area*dt",
+   "prompt": "Una superficie di \\({{area}}\\) metri quadrati scambia calore per convezione con coefficiente \\({{h}}\\) watt per metro quadrato e kelvin, con \\({{dt}}\\) kelvin di differenza. Quanta potenza termica cede?",
+   "explanation": "La convezione dà \\(hA\\Delta T={{h}}\\cdot{{area}}\\cdot{{dt}}={{risposta}}\\) watt.",
+   "format": "\\({{valore}}\\ \\mathrm{W}\\)",
+   "distractors": [
+    {
+     "value": "h*area",
+     "why": "Anche la differenza di temperatura entra nel conto."
+    },
+    {
+     "value": "area*dt",
+     "why": "Anche il coefficiente di convezione entra nel conto."
+    },
+    {
+     "value": "h*dt",
+     "why": "Anche l’area entra nel conto."
+    },
+    {
+     "value": "h*area*dt*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf19-irraggiamento",
+   "topic": "irraggiamento termico",
+   "concepts": [
+    "irraggiamento termico"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "p0",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      16,
+      20,
+      25,
+      40,
+      50,
+      100
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "abs(p0*fat*fat*fat*fat-p0*fat*fat)",
+    "abs(p0*fat*fat*fat*fat-p0*fat)",
+    "abs(p0-1)"
+   ],
+   "answer": "p0*fat*fat*fat*fat",
+   "check": "risposta-p0*fat*fat*fat*fat",
+   "prompt": "Un corpo irraggia \\({{p0}}\\) watt alla sua temperatura assoluta. Quanto irraggia se la temperatura assoluta diventa \\({{fat}}\\) volte maggiore?",
+   "explanation": "La legge di Stefan-Boltzmann va con la quarta potenza: \\({{p0}}\\cdot{{fat}}^4={{risposta}}\\) watt.",
+   "format": "\\({{valore}}\\ \\mathrm{W}\\)",
+   "distractors": [
+    {
+     "value": "p0*fat*fat",
+     "why": "L’esponente della legge di Stefan-Boltzmann vale quattro."
+    },
+    {
+     "value": "p0*fat",
+     "why": "L’esponente della legge di Stefan-Boltzmann vale quattro."
+    },
+    {
+     "value": "p0*fat*fat*fat",
+     "why": "L’esponente della legge di Stefan-Boltzmann vale quattro."
+    },
+    {
+     "value": "p0",
+     "why": "Una temperatura diversa cambia la potenza irraggiata."
+    }
+   ]
+  },
+  {
+   "id": "pf19-raffreddamento",
+   "topic": "raffreddamento di Newton",
+   "concepts": [
+    "raffreddamento di Newton"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "t0",
+     "values": [
+      40,
+      48,
+      60,
+      64,
+      80,
+      96,
+      100,
+      120,
+      160,
+      200
+     ]
+    },
+    {
+     "name": "tamb",
+     "values": [
+      10,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "dim",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(t0)",
+    "abs(tamb)",
+    "abs(dim)",
+    "max(0,t0-tamb)",
+    "max(0,1-abs(t0-tamb-round((t0-tamb)/pow(2,dim))*pow(2,dim)))",
+    "abs(tamb+(t0-tamb)/pow(2,dim)-t0)",
+    "abs(tamb+(t0-tamb)/pow(2,dim)-tamb)",
+    "abs(tamb+(t0-tamb)/pow(2,dim)-(t0-tamb)/pow(2,dim))"
+   ],
+   "answer": "tamb+(t0-tamb)/pow(2,dim)",
+   "check": "risposta*pow(2,dim)-tamb*pow(2,dim)-t0+tamb",
+   "prompt": "Un corpo a \\({{t0}}\\) gradi si raffredda verso un ambiente a \\({{tamb}}\\) gradi, e ogni tempo di dimezzamento la differenza si riduce a metà. A quale temperatura arriva dopo \\({{dim}}\\) tempi di dimezzamento?",
+   "explanation": "La differenza iniziale vale \\({{t0-tamb}}\\) gradi e si riduce a \\({{(t0-tamb)/pow(2,dim)}}\\), quindi il corpo arriva a \\({{risposta}}\\) gradi: il raffreddamento di Newton è esponenziale.",
+   "format": "\\({{valore}}\\ \\mathrm{^\\circ C}\\)",
+   "distractors": [
+    {
+     "value": "t0/pow(2,dim)",
+     "why": "A dimezzarsi è la differenza con l’ambiente, mentre la scala Celsius ha origine altrove."
+    },
+    {
+     "value": "tamb",
+     "why": "Il corpo arriva alla temperatura dell’ambiente soltanto dopo molto tempo."
+    },
+    {
+     "value": "t0",
+     "why": "Il corpo si raffredda."
+    },
+    {
+     "value": "(t0-tamb)/pow(2,dim)",
+     "why": "Alla differenza residua va aggiunta la temperatura dell’ambiente."
+    }
+   ]
+  }
+ ]
+}

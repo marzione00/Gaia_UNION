@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 771 su 43 unità delle 125 con moduli, per una riserva di 9.134.842 quesiti concreti. I concetti coperti sono 784 dei 784 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 787 su 44 unità delle 125 con moduli, per una riserva di 9.141.106 quesiti concreti. I concetti coperti sono 800 dei 800 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -51,6 +51,7 @@ Finora i modelli sono 771 su 43 unità delle 125 con moduli, per una riserva di 
 | physics-16 | 20 | 1380 | 20 | 20 | nessuno |
 | physics-17 | 15 | 1125 | 16 | 16 | nessuno |
 | physics-18 | 16 | 3041 | 16 | 16 | nessuno |
+| physics-19 | 16 | 6264 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1123,3 +1124,26 @@ Difficoltà: 2 base, 7 media, 6 alta.
 | `pf18-limite-classico` | limite classico | alta | 130 | 50 | limite classico |
 
 Difficoltà: 2 base, 6 media, 8 alta.
+
+## physics-19
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf19-calore-temperatura` | calore e temperatura | base | 80 | 65 | calore e temperatura; calore specifico e capacità termica |
+| `pf19-calore-specifico` | calore specifico | media | 100 | 480 | calore specifico e capacità termica |
+| `pf19-capacita-molari` | capacità molari | alta | 120 | 42 | capacità molari a volume e a pressione costanti |
+| `pf19-calorimetria` | calorimetria e bilancio energetico | alta | 130 | 146 | calorimetria e bilancio energetico |
+| `pf19-calore-latente` | calore latente | media | 100 | 76 | calore latente e cambiamenti di fase |
+| `pf19-curva-riscaldamento` | curve di riscaldamento | alta | 130 | 1218 | curve di riscaldamento; calore latente e cambiamenti di fase |
+| `pf19-inerzia-termica` | inerzia termica | media | 110 | 367 | inerzia termica |
+| `pf19-microstati` | microstati e molteplicità | alta | 130 | 34 | microstati e molteplicità |
+| `pf19-boltzmann` | fattore di Boltzmann | alta | 140 | 76 | fattore di Boltzmann; microstati e molteplicità |
+| `pf19-dulong-petit` | legge di Dulong-Petit | media | 110 | 63 | legge di Dulong-Petit |
+| `pf19-einstein` | modello di Einstein | alta | 140 | 24 | modello di Einstein; legge di Dulong-Petit |
+| `pf19-debye` | modello di Debye e fononi | alta | 140 | 40 | modello di Debye e fononi |
+| `pf19-conduzione` | conduzione termica | alta | 130 | 2840 | conduzione termica |
+| `pf19-convezione` | convezione | media | 120 | 708 | convezione |
+| `pf19-irraggiamento` | irraggiamento termico | alta | 140 | 22 | irraggiamento termico |
+| `pf19-raffreddamento` | raffreddamento di Newton | alta | 130 | 63 | raffreddamento di Newton |
+
+Difficoltà: 1 base, 5 media, 10 alta.
