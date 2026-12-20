@@ -3,7 +3,7 @@
  "banche": [
   {
    "unit": "chemistry-01",
-   "planet": 65,
+   "planet": 50,
    "discipline": "Chimica",
    "livello": "base",
    "title": "Materia, densità e misura · modelli parametrici",
@@ -14,7 +14,7 @@
   },
   {
    "unit": "math-a",
-   "planet": 12,
+   "planet": 11,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Dagli zeri alla struttura di un polinomio · modelli parametrici",
@@ -25,7 +25,7 @@
   },
   {
    "unit": "math-b",
-   "planet": 13,
+   "planet": 12,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Esistenza, unicità e approssimazione · modelli parametrici",
@@ -36,7 +36,7 @@
   },
   {
    "unit": "math-c01",
-   "planet": 1,
+   "planet": 0,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Linguaggio e ragionamento matematico · modelli parametrici",
@@ -47,7 +47,7 @@
   },
   {
    "unit": "math-c02",
-   "planet": 2,
+   "planet": 1,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Algebra · modelli parametrici",
@@ -58,7 +58,7 @@
   },
   {
    "unit": "math-c03",
-   "planet": 3,
+   "planet": 2,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Radicali · modelli parametrici",
@@ -69,7 +69,7 @@
   },
   {
    "unit": "math-c04",
-   "planet": 4,
+   "planet": 3,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Equazioni e sistemi · modelli parametrici",
@@ -80,7 +80,7 @@
   },
   {
    "unit": "math-c05",
-   "planet": 5,
+   "planet": 4,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Disequazioni e insiemi soluzione · modelli parametrici",
@@ -91,7 +91,7 @@
   },
   {
    "unit": "math-c06",
-   "planet": 6,
+   "planet": 5,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Esponenziali e logaritmi · modelli parametrici",
@@ -102,7 +102,7 @@
   },
   {
    "unit": "math-c07",
-   "planet": 7,
+   "planet": 6,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Geometria analitica e coniche · modelli parametrici",
@@ -113,7 +113,7 @@
   },
   {
    "unit": "math-c08",
-   "planet": 8,
+   "planet": 7,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Funzioni e trasformazioni · modelli parametrici",
@@ -124,7 +124,7 @@
   },
   {
    "unit": "math-c09",
-   "planet": 9,
+   "planet": 8,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Goniometria e trigonometria · modelli parametrici",
@@ -135,7 +135,7 @@
   },
   {
    "unit": "math-c10",
-   "planet": 10,
+   "planet": 9,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Calcolo combinatorio, probabilità e statistica · modelli parametrici",
@@ -146,7 +146,7 @@
   },
   {
    "unit": "math-c11",
-   "planet": 11,
+   "planet": 10,
    "discipline": "Matematica",
    "livello": "base",
    "title": "Geometria euclidea e solidi · modelli parametrici",
@@ -157,7 +157,7 @@
   },
   {
    "unit": "math-p01",
-   "planet": 14,
+   "planet": 13,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Logica, induzione e conteggi · modelli parametrici",
@@ -168,7 +168,7 @@
   },
   {
    "unit": "math-p02",
-   "planet": 15,
+   "planet": 14,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Algebra lineare e ottimizzazione · modelli parametrici",
@@ -179,7 +179,7 @@
   },
   {
    "unit": "math-p03",
-   "planet": 16,
+   "planet": 15,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Aritmetica modulare, numeri complessi e codici · modelli parametrici",
@@ -190,7 +190,7 @@
   },
   {
    "unit": "math-p04",
-   "planet": 17,
+   "planet": 16,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Limiti, derivate e integrali · modelli parametrici",
@@ -201,7 +201,7 @@
   },
   {
    "unit": "math-p05",
-   "planet": 18,
+   "planet": 17,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Radici, campi e nuovi sistemi numerici · modelli parametrici",
@@ -212,7 +212,7 @@
   },
   {
    "unit": "math-p06",
-   "planet": 19,
+   "planet": 18,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Geometrie, trasformazioni e simmetrie · modelli parametrici",
@@ -223,7 +223,7 @@
   },
   {
    "unit": "math-p07",
-   "planet": 20,
+   "planet": 19,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Probabilità, informazione e fenomeni collettivi · modelli parametrici",
@@ -234,7 +234,7 @@
   },
   {
    "unit": "math-p08",
-   "planet": 21,
+   "planet": 20,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Iterazioni, stabilità e precisione numerica · modelli parametrici",
@@ -245,7 +245,7 @@
   },
   {
    "unit": "math-p09",
-   "planet": 22,
+   "planet": 21,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Onde, frequenze e ricostruzione · modelli parametrici",
@@ -256,7 +256,7 @@
   },
   {
    "unit": "math-p10",
-   "planet": 23,
+   "planet": 22,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Reti, conservazione e strategie · modelli parametrici",
@@ -267,7 +267,7 @@
   },
   {
    "unit": "math-p11",
-   "planet": 24,
+   "planet": 23,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Scala, energia, equilibrio e trasformazioni · modelli parametrici",
@@ -278,7 +278,7 @@
   },
   {
    "unit": "math-p12",
-   "planet": 25,
+   "planet": 24,
    "discipline": "Matematica",
    "livello": "avanzato",
    "title": "Oscillazioni, molecole e quantizzazione · modelli parametrici",
@@ -564,7 +564,7 @@
   },
   {
    "unit": "physics-26",
-   "planet": 50,
+   "planet": 110,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Luce, radiazione e vele solari · modelli parametrici",
@@ -575,7 +575,7 @@
   },
   {
    "unit": "physics-27",
-   "planet": 51,
+   "planet": 111,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Ottica geometrica e strumenti · modelli parametrici",
@@ -586,7 +586,7 @@
   },
   {
    "unit": "physics-28",
-   "planet": 52,
+   "planet": 112,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Interferenza e interferometri · modelli parametrici",
@@ -597,7 +597,7 @@
   },
   {
    "unit": "physics-29",
-   "planet": 53,
+   "planet": 113,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Diffrazione e potere risolutivo · modelli parametrici",
@@ -608,7 +608,7 @@
   },
   {
    "unit": "physics-30",
-   "planet": 54,
+   "planet": 114,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Corpo nero, stelle e temperature planetarie · modelli parametrici",
@@ -619,7 +619,7 @@
   },
   {
    "unit": "physics-31",
-   "planet": 55,
+   "planet": 115,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Flusso, legge di Gauss e struttura dei pianeti · modelli parametrici",
@@ -630,7 +630,7 @@
   },
   {
    "unit": "physics-32",
-   "planet": 56,
+   "planet": 116,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Cariche nei campi magnetici · modelli parametrici",
@@ -641,7 +641,7 @@
   },
   {
    "unit": "physics-33",
-   "planet": 57,
+   "planet": 117,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Sorgenti del campo magnetico e magnetismo planetario · modelli parametrici",
@@ -652,7 +652,7 @@
   },
   {
    "unit": "physics-34",
-   "planet": 58,
+   "planet": 118,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Induzione, circuiti oscillanti e radio · modelli parametrici",
@@ -663,7 +663,7 @@
   },
   {
    "unit": "physics-35",
-   "planet": 59,
+   "planet": 119,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Equazioni di Maxwell e materiali magnetici · modelli parametrici",
@@ -674,7 +674,7 @@
   },
   {
    "unit": "physics-36",
-   "planet": 60,
+   "planet": 120,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Relatività ristretta · modelli parametrici",
@@ -685,7 +685,7 @@
   },
   {
    "unit": "physics-37",
-   "planet": 61,
+   "planet": 121,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Atomi, righe spettrali e laser · modelli parametrici",
@@ -696,7 +696,7 @@
   },
   {
    "unit": "physics-38",
-   "planet": 62,
+   "planet": 122,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Nuclei e radioattività · modelli parametrici",
@@ -707,7 +707,7 @@
   },
   {
    "unit": "physics-39",
-   "planet": 63,
+   "planet": 123,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Fissione, fusione e stelle · modelli parametrici",
@@ -718,7 +718,7 @@
   },
   {
    "unit": "physics-40",
-   "planet": 64,
+   "planet": 124,
    "discipline": "Fisica",
    "livello": "base",
    "title": "Particelle e cosmologia · modelli parametrici",

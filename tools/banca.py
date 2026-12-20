@@ -35,8 +35,17 @@ def cerca(concetti, *pezzi):
     return trovati[0]
 
 
+def pianeta(unit):
+    """La posizione dell'unità nel catalogo, la stessa che il sito usa per il suo pianeta."""
+    moduli = json.loads((RADICE / 'content/catalogue.json').read_text())['modules']
+    return next(m['planetIndex'] for m in moduli if m['id'] == unit)
+
+
 class Banca:
     def __init__(self, unit, planet, discipline, livello, title):
+        # 2.4.0: il numero passato a mano non conta più, perché diverse banche lo portavano sbagliato; il pianeta
+        # è quello del catalogo.
+        planet = pianeta(unit)
         self.dati = {
             'schemaVersion': 1, 'unit': unit, 'planet': planet, 'discipline': discipline,
             'livello': livello, 'title': title,
