@@ -396,6 +396,17 @@
    "modelli": 15,
    "concetti": 16,
    "riserva": 138739
+  },
+  {
+   "unit": "physics-12",
+   "planet": 36,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Gravitazione · modelli parametrici",
+   "path": "content/quiz-modelli/physics-12.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 1980
   }
  ]
 }

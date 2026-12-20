@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 657 su 36 unità delle 125 con moduli, per una riserva di 9.117.963 quesiti concreti. I concetti coperti sono 668 dei 668 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 673 su 37 unità delle 125 con moduli, per una riserva di 9.119.943 quesiti concreti. I concetti coperti sono 684 dei 684 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -44,6 +44,7 @@ Finora i modelli sono 657 su 36 unità delle 125 con moduli, per una riserva di 
 | physics-09 | 17 | 10.290 | 18 | 18 | nessuno |
 | physics-10 | 16 | 1958 | 16 | 16 | nessuno |
 | physics-11 | 15 | 138.739 | 16 | 16 | nessuno |
+| physics-12 | 16 | 1980 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -953,3 +954,26 @@ Difficoltà: 5 base, 6 media, 5 alta.
 | `pf11-muscoli` | muscoli e articolazioni | alta | 120 | 170 | muscoli e articolazioni; generi di leva |
 
 Difficoltà: 1 base, 11 media, 3 alta.
+
+## physics-12
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf12-legge-distanza` | legge di gravitazione universale | media | 90 | 31 | legge di gravitazione universale; costante di gravitazione |
+| `pf12-legge-masse` | dipendenza dalle masse | media | 90 | 168 | legge di gravitazione universale |
+| `pf12-sovrapposizione` | sovrapposizione dei campi | media | 100 | 350 | sovrapposizione dei campi |
+| `pf12-campo-gravitazionale` | campo gravitazionale | base | 70 | 73 | campo gravitazionale; massa e peso |
+| `pf12-massa-peso` | massa e peso | base | 70 | 135 | massa e peso |
+| `pf12-masse-uguali` | massa inerziale e massa gravitazionale | media | 90 | 111 | massa inerziale e massa gravitazionale |
+| `pf12-teorema-gusci` | teorema dei gusci | alta | 110 | 59 | teorema dei gusci; sovrapposizione dei campi |
+| `pf12-gravita-superficiale` | gravità superficiale | alta | 110 | 260 | gravità superficiale; campo gravitazionale |
+| `pf12-campo-quota` | variazione del campo con la quota | alta | 120 | 25 | variazione del campo con la quota; gravità superficiale |
+| `pf12-campo-interno` | campo all’interno di un pianeta | alta | 120 | 42 | campo all'interno di un pianeta; teorema dei gusci |
+| `pf12-potenziale` | potenziale gravitazionale | alta | 110 | 24 | potenziale gravitazionale; energia potenziale gravitazionale |
+| `pf12-energia-potenziale` | energia potenziale gravitazionale | media | 100 | 96 | energia potenziale gravitazionale; potenziale gravitazionale |
+| `pf12-velocita-fuga` | velocità di fuga | alta | 130 | 75 | velocità di fuga; gravità superficiale |
+| `pf12-maree` | maree | alta | 130 | 21 | maree; legge di gravitazione universale |
+| `pf12-equivalenza` | principio di equivalenza | media | 100 | 441 | principio di equivalenza; massa inerziale e massa gravitazionale |
+| `pf12-limiti-newton` | limiti della gravitazione newtoniana | media | 110 | 69 | limiti della gravitazione newtoniana |
+
+Difficoltà: 2 base, 7 media, 7 alta.

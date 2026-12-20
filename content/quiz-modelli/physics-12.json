@@ -1,0 +1,1261 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-12",
+ "planet": 36,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Gravitazione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf12-legge-distanza",
+   "topic": "legge di gravitazione universale",
+   "concepts": [
+    "legge di gravitazione universale",
+    "costante di gravitazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f0",
+     "values": [
+      4,
+      8,
+      9,
+      12,
+      16,
+      18,
+      20,
+      24,
+      25,
+      32,
+      36,
+      40,
+      48,
+      50,
+      64,
+      72,
+      80,
+      100,
+      144,
+      180,
+      200
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(f0-round(f0/(fat*fat))*fat*fat))",
+    "abs(f0/(fat*fat)-f0/fat)",
+    "abs(f0/(fat*fat)-f0)",
+    "abs(f0/(fat*fat)-fat)",
+    "abs(f0/(fat*fat)-f0*fat)"
+   ],
+   "answer": "f0/(fat*fat)",
+   "check": "risposta*fat*fat-f0",
+   "prompt": "Due corpi si attraggono con \\({{f0}}\\) newton. Quanto vale la forza se la distanza diventa \\({{fat}}\\) volte maggiore, con le masse immutate?",
+   "explanation": "La forza va come l’inverso del quadrato della distanza: \\({{f0}}/{{fat}}^2={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "f0/fat",
+     "why": "La distanza entra al quadrato."
+    },
+    {
+     "value": "f0*fat",
+     "why": "Una distanza maggiore indebolisce l’attrazione."
+    },
+    {
+     "value": "f0*fat*fat",
+     "why": "Una distanza maggiore indebolisce l’attrazione."
+    },
+    {
+     "value": "f0",
+     "why": "La forza cambia quando cambia la distanza."
+    }
+   ]
+  },
+  {
+   "id": "pf12-legge-masse",
+   "topic": "dipendenza dalle masse",
+   "concepts": [
+    "legge di gravitazione universale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "a",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f0)",
+    "abs(a)",
+    "abs(b)",
+    "abs(a-1)",
+    "abs(b-1)",
+    "abs(f0*a*b-f0*a)",
+    "abs(f0*a*b-f0*(a+b))"
+   ],
+   "answer": "f0*a*b",
+   "check": "risposta-f0*a*b",
+   "prompt": "Due corpi si attraggono con \\({{f0}}\\) newton. Quanto vale la forza se la prima massa diventa \\({{a}}\\) volte maggiore e la seconda \\({{b}}\\) volte, alla stessa distanza?",
+   "explanation": "La forza è proporzionale al prodotto delle masse: \\({{f0}}\\cdot{{a}}\\cdot{{b}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "f0*(a+b)",
+     "why": "Le due masse si moltiplicano fra loro nella legge di gravitazione."
+    },
+    {
+     "value": "f0*a",
+     "why": "Anche la seconda massa è cambiata."
+    },
+    {
+     "value": "f0*b",
+     "why": "Anche la prima massa è cambiata."
+    },
+    {
+     "value": "f0",
+     "why": "La forza cambia quando cambiano le masse."
+    }
+   ]
+  },
+  {
+   "id": "pf12-sovrapposizione",
+   "topic": "sovrapposizione dei campi",
+   "concepts": [
+    "sovrapposizione dei campi"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g1",
+     "from": -20,
+     "to": 20,
+     "step": 2
+    },
+    {
+     "name": "g2",
+     "from": -20,
+     "to": 20,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(g1)",
+    "abs(g2)",
+    "abs(g1+g2)",
+    "abs(g1-g2)",
+    "abs(g1+g2-g1)",
+    "abs(g1+g2-g2)"
+   ],
+   "answer": "g1+g2",
+   "check": "risposta-g1-g2",
+   "prompt": "In un punto dello spazio due pianeti producono campi gravitazionali lungo la stessa retta, di \\({{g1}}\\) e \\({{g2}}\\) newton al chilogrammo contando positivo un verso. Quanto vale il campo risultante?",
+   "explanation": "I campi si sommano come vettori: \\({{g1}}{{sign(g2)}}={{risposta}}\\) newton al chilogrammo.",
+   "format": "\\({{valore}}\\ \\mathrm{N/kg}\\)",
+   "distractors": [
+    {
+     "value": "g1-g2",
+     "why": "I due campi vanno sommati con il loro segno."
+    },
+    {
+     "value": "g1",
+     "why": "Anche il secondo pianeta contribuisce."
+    },
+    {
+     "value": "g2",
+     "why": "Anche il primo pianeta contribuisce."
+    },
+    {
+     "value": "g1*g2",
+     "why": "I campi si sommano, perché il campo è una grandezza vettoriale."
+    }
+   ]
+  },
+  {
+   "id": "pf12-campo-gravitazionale",
+   "topic": "campo gravitazionale",
+   "concepts": [
+    "campo gravitazionale",
+    "massa e peso"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240,
+      300
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(mas)",
+    "abs(f-mas)",
+    "max(0,1-abs(f-round(f/mas)*mas))",
+    "abs(f/mas-f)",
+    "abs(f/mas-mas)",
+    "abs(f/mas-f*mas)",
+    "abs(f/mas-1)"
+   ],
+   "answer": "f/mas",
+   "check": "risposta*mas-f",
+   "prompt": "Una massa di prova di \\({{mas}}\\) chilogrammi subisce una forza gravitazionale di \\({{f}}\\) newton. Quanto vale il campo gravitazionale in quel punto?",
+   "explanation": "Il campo è la forza per unità di massa: \\({{f}}/{{mas}}={{risposta}}\\) newton al chilogrammo, indipendente dalla massa di prova.",
+   "format": "\\({{valore}}\\ \\mathrm{N/kg}\\)",
+   "distractors": [
+    {
+     "value": "f*mas",
+     "why": "Il campo si ottiene dividendo la forza per la massa di prova."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa di prova, in chilogrammi."
+    },
+    {
+     "value": "f/mas*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf12-massa-peso",
+   "topic": "massa e peso",
+   "concepts": [
+    "massa e peso"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60,
+      75,
+      80
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11,
+      16,
+      24,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(g)",
+    "abs(mas-g)",
+    "abs(mas*g-mas-g)",
+    "abs(g-2)",
+    "abs(mas-2)"
+   ],
+   "answer": "mas*g",
+   "check": "risposta-mas*g",
+   "prompt": "Un rover di \\({{mas}}\\) chilogrammi sta su un pianeta dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Quanto pesa?",
+   "explanation": "Il peso vale \\(P=mg={{mas}}\\cdot{{g}}={{risposta}}\\) newton, mentre la massa resta \\({{mas}}\\) chilogrammi ovunque.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "mas+g",
+     "why": "Massa e campo si moltiplicano, perché il peso è una forza."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, che non cambia da un pianeta all’altro."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo, in newton al chilogrammo."
+    },
+    {
+     "value": "mas*g*2",
+     "why": "Il peso vale il prodotto, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf12-masse-uguali",
+   "topic": "massa inerziale e massa gravitazionale",
+   "concepts": [
+    "massa inerziale e massa gravitazionale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      20,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(mas)",
+    "abs(g-mas)",
+    "abs(g*mas-g-mas)",
+    "abs(mas-1)",
+    "abs(g-1)"
+   ],
+   "answer": "g",
+   "check": "risposta-g",
+   "prompt": "Su un pianeta con campo gravitazionale \\({{g}}\\) newton al chilogrammo si lascia cadere un corpo di \\({{mas}}\\) chilogrammi. Quanto vale la sua accelerazione di caduta?",
+   "explanation": "La seconda legge dà \\(a=mg/m={{g}}\\) metri al secondo quadrato: massa inerziale e massa gravitazionale si semplificano, quindi tutti i corpi cadono insieme.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "g*mas",
+     "why": "La massa compare nella forza e nell’inerzia, quindi si semplifica."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in chilogrammi."
+    },
+    {
+     "value": "g*mas*mas",
+     "why": "La massa si semplifica nel rapporto fra forza e inerzia."
+    },
+    {
+     "value": "g+mas",
+     "why": "La caduta non dipende dalla massa del corpo."
+    }
+   ]
+  },
+  {
+   "id": "pf12-teorema-gusci",
+   "topic": "teorema dei gusci",
+   "concepts": [
+    "teorema dei gusci",
+    "sovrapposizione dei campi"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "gin",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "gguscio",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(gin)",
+    "abs(gguscio)",
+    "abs(gin-gguscio)",
+    "abs(gin+gguscio-gin)",
+    "abs(gin-2)"
+   ],
+   "answer": "gin",
+   "check": "risposta-gin",
+   "prompt": "Dentro un guscio sferico omogeneo, che da solo produrrebbe un campo di \\({{gguscio}}\\) newton al chilogrammo sulla propria superficie, sta un nucleo che produce \\({{gin}}\\) newton al chilogrammo nel punto considerato. Quanto vale il campo in quel punto?",
+   "explanation": "Il teorema dei gusci annulla il contributo della buccia all’interno, quindi resta il solo nucleo: \\({{risposta}}\\) newton al chilogrammo.",
+   "format": "\\({{valore}}\\ \\mathrm{N/kg}\\)",
+   "distractors": [
+    {
+     "value": "gin+gguscio",
+     "why": "Dentro un guscio omogeneo il campo del guscio si annulla."
+    },
+    {
+     "value": "gguscio",
+     "why": "Dentro un guscio omogeneo il campo del guscio si annulla."
+    },
+    {
+     "value": "gin-gguscio",
+     "why": "Dentro un guscio omogeneo il campo del guscio si annulla."
+    },
+    {
+     "value": "gin*gguscio",
+     "why": "I campi si sommerebbero come vettori, se il guscio contribuisse."
+    }
+   ]
+  },
+  {
+   "id": "pf12-gravita-superficiale",
+   "topic": "gravità superficiale",
+   "concepts": [
+    "gravità superficiale",
+    "campo gravitazionale"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "g0",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      16,
+      20,
+      25,
+      40,
+      50,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "mfat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      16,
+      18,
+      20,
+      25,
+      36
+     ]
+    },
+    {
+     "name": "rfat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g0)",
+    "abs(mfat)",
+    "abs(rfat)",
+    "abs(mfat-1)",
+    "abs(rfat-1)",
+    "max(0,1-abs(g0*mfat-round(g0*mfat/(rfat*rfat))*rfat*rfat))",
+    "abs(g0*mfat/(rfat*rfat)-g0)",
+    "abs(g0*mfat/(rfat*rfat)-g0*mfat/rfat)",
+    "abs(g0*mfat/(rfat*rfat)-g0*mfat)"
+   ],
+   "answer": "g0*mfat/(rfat*rfat)",
+   "check": "risposta*rfat*rfat-g0*mfat",
+   "prompt": "Un pianeta ha campo superficiale \\({{g0}}\\) newton al chilogrammo. Un secondo pianeta ha massa \\({{mfat}}\\) volte maggiore e raggio \\({{rfat}}\\) volte maggiore. Quanto vale il suo campo superficiale?",
+   "explanation": "La gravità superficiale va come \\(M/R^2\\): \\({{g0}}\\cdot{{mfat}}/{{rfat}}^2={{risposta}}\\) newton al chilogrammo.",
+   "format": "\\({{valore}}\\ \\mathrm{N/kg}\\)",
+   "distractors": [
+    {
+     "value": "g0*mfat/rfat",
+     "why": "Il raggio entra al quadrato."
+    },
+    {
+     "value": "g0*mfat",
+     "why": "Anche il raggio maggiore conta, e indebolisce il campo."
+    },
+    {
+     "value": "g0*mfat*rfat*rfat",
+     "why": "Il raggio sta al denominatore."
+    },
+    {
+     "value": "g0",
+     "why": "Massa e raggio diversi cambiano il campo superficiale."
+    }
+   ]
+  },
+  {
+   "id": "pf12-campo-quota",
+   "topic": "variazione del campo con la quota",
+   "concepts": [
+    "variazione del campo con la quota",
+    "gravità superficiale"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "g0",
+     "values": [
+      4,
+      9,
+      16,
+      18,
+      25,
+      36,
+      40,
+      49,
+      50,
+      64,
+      72,
+      80,
+      90,
+      100,
+      144,
+      180,
+      200
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(g0-round(g0/(fat*fat))*fat*fat))",
+    "abs(g0/(fat*fat)-g0/fat)",
+    "abs(g0/(fat*fat)-g0)",
+    "abs(g0/(fat*fat)-fat)"
+   ],
+   "answer": "g0/(fat*fat)",
+   "check": "risposta*fat*fat-g0",
+   "prompt": "Alla superficie di un pianeta il campo vale \\({{g0}}\\) newton al chilogrammo. Quanto vale a una quota tale che la distanza dal centro diventa \\({{fat}}\\) volte il raggio?",
+   "explanation": "Fuori dal pianeta il campo va come l’inverso del quadrato della distanza dal centro: \\({{g0}}/{{fat}}^2={{risposta}}\\) newton al chilogrammo.",
+   "format": "\\({{valore}}\\ \\mathrm{N/kg}\\)",
+   "distractors": [
+    {
+     "value": "g0/fat",
+     "why": "La distanza entra al quadrato."
+    },
+    {
+     "value": "g0",
+     "why": "Il campo cala con la quota."
+    },
+    {
+     "value": "g0*fat",
+     "why": "Il campo cala con la quota."
+    },
+    {
+     "value": "g0*fat*fat",
+     "why": "Il campo cala con la quota."
+    }
+   ]
+  },
+  {
+   "id": "pf12-campo-interno",
+   "topic": "campo all’interno di un pianeta",
+   "concepts": [
+    "campo all'interno di un pianeta",
+    "teorema dei gusci"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "g0",
+     "values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      18,
+      20,
+      24,
+      30,
+      32,
+      36,
+      40,
+      45,
+      48,
+      50,
+      60,
+      72,
+      80,
+      90,
+      96,
+      100,
+      120,
+      144,
+      180,
+      200,
+      240,
+      360
+     ]
+    },
+    {
+     "name": "parte",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g0)",
+    "abs(parte)",
+    "abs(parte-1)",
+    "max(0,1-abs(g0-round(g0/parte)*parte))",
+    "abs(g0/parte-g0/(parte*parte))",
+    "abs(g0/parte-g0)",
+    "abs(g0/parte-parte)"
+   ],
+   "answer": "g0/parte",
+   "check": "risposta*parte-g0",
+   "prompt": "Dentro un pianeta omogeneo il campo alla superficie vale \\({{g0}}\\) newton al chilogrammo. Quanto vale a una distanza dal centro pari a un \\({{parte}}\\)esimo del raggio?",
+   "explanation": "Dentro una sfera omogenea conta la sola massa interna, e il campo cresce in proporzione alla distanza dal centro: \\({{g0}}/{{parte}}={{risposta}}\\) newton al chilogrammo.",
+   "format": "\\({{valore}}\\ \\mathrm{N/kg}\\)",
+   "distractors": [
+    {
+     "value": "g0/(parte*parte)",
+     "why": "La legge dell’inverso del quadrato vale fuori dal pianeta."
+    },
+    {
+     "value": "g0",
+     "why": "Verso il centro il campo cala fino ad annullarsi."
+    },
+    {
+     "value": "g0*parte",
+     "why": "Verso il centro il campo cala."
+    },
+    {
+     "value": "g0*parte*parte",
+     "why": "Verso il centro il campo cala."
+    }
+   ]
+  },
+  {
+   "id": "pf12-potenziale",
+   "topic": "potenziale gravitazionale",
+   "concepts": [
+    "potenziale gravitazionale",
+    "energia potenziale gravitazionale"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "pot",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      144,
+      180,
+      240,
+      300
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(pot)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(pot-round(pot/fat)*fat))",
+    "abs(pot/fat-pot/(fat*fat))",
+    "abs(pot/fat-pot)",
+    "abs(pot/fat-fat)"
+   ],
+   "answer": "0-pot/fat",
+   "check": "risposta+pot/fat",
+   "prompt": "A una certa distanza da un pianeta il potenziale gravitazionale vale \\(-{{pot}}\\) joule al chilogrammo. Quanto vale a una distanza \\({{fat}}\\) volte maggiore?",
+   "explanation": "Il potenziale va come l’inverso della distanza: \\(-{{pot}}/{{fat}}={{risposta}}\\) joule al chilogrammo, più vicino a zero quando ci si allontana.",
+   "format": "\\({{valore}}\\ \\mathrm{J/kg}\\)",
+   "distractors": [
+    {
+     "value": "0-pot/(fat*fat)",
+     "why": "La legge dell’inverso del quadrato vale per il campo, mentre il potenziale va come l’inverso della distanza."
+    },
+    {
+     "value": "0-pot",
+     "why": "Allontanandosi il potenziale si avvicina a zero."
+    },
+    {
+     "value": "pot/fat",
+     "why": "Il potenziale gravitazionale resta negativo."
+    },
+    {
+     "value": "0-pot*fat",
+     "why": "Allontanandosi il potenziale si avvicina a zero."
+    }
+   ]
+  },
+  {
+   "id": "pf12-energia-potenziale",
+   "topic": "energia potenziale gravitazionale",
+   "concepts": [
+    "energia potenziale gravitazionale",
+    "potenziale gravitazionale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "pot",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(pot)",
+    "abs(mas)",
+    "abs(pot-mas)",
+    "abs(pot*mas-pot-mas)",
+    "abs(mas-2)",
+    "abs(pot-2)"
+   ],
+   "answer": "0-pot*mas",
+   "check": "risposta+pot*mas",
+   "prompt": "In un punto il potenziale gravitazionale vale \\(-{{pot}}\\) joule al chilogrammo. Quanto vale l’energia potenziale di un corpo di \\({{mas}}\\) chilogrammi posto lì?",
+   "explanation": "L’energia potenziale vale il potenziale per la massa: \\(-{{pot}}\\cdot{{mas}}={{risposta}}\\) joule.",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "pot*mas",
+     "why": "L’energia potenziale gravitazionale resta negativa."
+    },
+    {
+     "value": "0-pot",
+     "why": "Anche la massa del corpo entra nel conto."
+    },
+    {
+     "value": "0-mas",
+     "why": "Anche il potenziale entra nel conto."
+    },
+    {
+     "value": "0-pot-mas",
+     "why": "Potenziale e massa si moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pf12-velocita-fuga",
+   "topic": "velocità di fuga",
+   "concepts": [
+    "velocità di fuga",
+    "gravità superficiale"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      40,
+      45,
+      50
+     ]
+    },
+    {
+     "name": "rag",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      36,
+      40,
+      45,
+      49,
+      50,
+      64,
+      72,
+      80,
+      98,
+      100,
+      125,
+      128,
+      160,
+      180,
+      200
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(rag)",
+    "max(0,1-abs(2*g*rag-round(sqrt(2*g*rag))*round(sqrt(2*g*rag))))",
+    "abs(sqrt(2*g*rag)-1)",
+    "abs(sqrt(2*g*rag)-g)",
+    "abs(sqrt(2*g*rag)-rag)",
+    "abs(sqrt(2*g*rag)-2*g*rag)",
+    "abs(sqrt(2*g*rag)-g*rag)"
+   ],
+   "answer": "sqrt(2*g*rag)",
+   "check": "risposta*risposta-2*g*rag",
+   "prompt": "Un planetoide ha raggio \\({{rag}}\\) metri e campo superficiale \\({{g}}\\) newton al chilogrammo. Quanto vale la velocità di fuga dalla sua superficie?",
+   "explanation": "La velocità di fuga vale \\(v=\\sqrt{2gR}=\\sqrt{{{2*g*rag}}}={{risposta}}\\) metri al secondo, indipendente dalla massa che parte.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "2*g*rag",
+     "why": "Il prodotto va estratto sotto radice."
+    },
+    {
+     "value": "g*rag",
+     "why": "Il prodotto va raddoppiato e poi estratto sotto radice."
+    },
+    {
+     "value": "rag",
+     "why": "Quello è il raggio, in metri."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo superficiale, in newton al chilogrammo."
+    }
+   ]
+  },
+  {
+   "id": "pf12-maree",
+   "topic": "maree",
+   "concepts": [
+    "maree",
+    "legge di gravitazione universale"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "m0",
+     "values": [
+      8,
+      16,
+      24,
+      27,
+      32,
+      40,
+      48,
+      54,
+      64,
+      80,
+      96,
+      108,
+      125,
+      128,
+      160,
+      200,
+      216,
+      250
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(m0-round(m0/(fat*fat*fat))*fat*fat*fat))",
+    "abs(m0/(fat*fat*fat)-m0/(fat*fat))",
+    "abs(m0/(fat*fat*fat)-m0/fat)",
+    "abs(m0/(fat*fat*fat)-m0)"
+   ],
+   "answer": "m0/(fat*fat*fat)",
+   "check": "risposta*fat*fat*fat-m0",
+   "prompt": "Una luna provoca sul pianeta una forza di marea di \\({{m0}}\\) unità. Quanto varrebbe se la stessa luna stesse \\({{fat}}\\) volte più lontana?",
+   "explanation": "La forza di marea nasce dalla differenza del campo lungo il diametro e va come l’inverso del cubo della distanza: \\({{m0}}/{{fat}}^3={{risposta}}\\) unità.",
+   "format": "\\({{valore}}\\ \\mathrm{unit}\\mathrm{à}\\)",
+   "distractors": [
+    {
+     "value": "m0/(fat*fat)",
+     "why": "La legge dell’inverso del quadrato vale per la forza, mentre la marea segue la sua differenza."
+    },
+    {
+     "value": "m0/fat",
+     "why": "La marea cala assai più in fretta della distanza."
+    },
+    {
+     "value": "m0",
+     "why": "La marea dipende dalla distanza della luna."
+    },
+    {
+     "value": "m0*fat",
+     "why": "Una luna più lontana produce maree più deboli."
+    }
+   ]
+  },
+  {
+   "id": "pf12-equivalenza",
+   "topic": "principio di equivalenza",
+   "concepts": [
+    "principio di equivalenza",
+    "massa inerziale e massa gravitazionale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      16,
+      20
+     ]
+    },
+    {
+     "name": "a",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(a)",
+    "abs(mas)",
+    "abs(g-a)",
+    "abs(mas*(g+a)-mas*g)",
+    "abs(mas*(g+a)-mas*a)",
+    "abs(a-1)"
+   ],
+   "answer": "g+a",
+   "check": "risposta-g-a",
+   "prompt": "Una cabina sigillata accelera verso l’alto a \\({{a}}\\) metri al secondo quadrato su un pianeta con campo \\({{g}}\\) newton al chilogrammo. Quale campo gravitazionale misurerebbe chi sta dentro, senza guardare fuori?",
+   "explanation": "Il principio di equivalenza rende indistinguibili gravità e accelerazione, quindi dentro si misura \\({{g}}+{{a}}={{risposta}}\\) newton al chilogrammo.",
+   "format": "\\({{valore}}\\ \\mathrm{N/kg}\\)",
+   "distractors": [
+    {
+     "value": "g-a",
+     "why": "L’accelerazione verso l’alto si somma al campo."
+    },
+    {
+     "value": "g",
+     "why": "L’accelerazione della cabina altera la misura."
+    },
+    {
+     "value": "a",
+     "why": "Anche il campo del pianeta entra nella misura."
+    },
+    {
+     "value": "g*a",
+     "why": "Campo e accelerazione si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pf12-limiti-newton",
+   "topic": "limiti della gravitazione newtoniana",
+   "concepts": [
+    "limiti della gravitazione newtoniana"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "arco",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      80,
+      100,
+      125,
+      200,
+      250,
+      400,
+      500
+     ]
+    },
+    {
+     "name": "secoli",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(arco)",
+    "abs(secoli)",
+    "abs(arco-secoli)",
+    "abs(arco*secoli-arco-secoli)",
+    "abs(secoli-1)",
+    "abs(arco*secoli-2*arco)"
+   ],
+   "answer": "arco*secoli",
+   "check": "risposta-arco*secoli",
+   "prompt": "La precessione del perielio di un pianeta che la gravitazione newtoniana lascia inspiegata vale \\({{arco}}\\) secondi d’arco al secolo. Quanto si accumula in \\({{secoli}}\\) secoli?",
+   "explanation": "Lo scarto cresce in proporzione al tempo: \\({{arco}}\\cdot{{secoli}}={{risposta}}\\) secondi d’arco, e la relatività generale lo spiega per intero.",
+   "format": "\\({{valore}}\\) secondi d’arco",
+   "distractors": [
+    {
+     "value": "arco+secoli",
+     "why": "Lo scarto per secolo va moltiplicato per il numero dei secoli."
+    },
+    {
+     "value": "arco",
+     "why": "Quello è lo scarto di un solo secolo."
+    },
+    {
+     "value": "secoli",
+     "why": "Quello è il numero dei secoli."
+    },
+    {
+     "value": "arco*secoli*2",
+     "why": "Lo scarto cresce in proporzione, senza fattori."
+    }
+   ]
+  }
+ ]
+}
