@@ -351,7 +351,18 @@
    "path": "content/quiz-modelli/physics-07.json",
    "modelli": 19,
    "concetti": 19,
-   "riserva": 2456
+   "riserva": 2393
+  },
+  {
+   "unit": "physics-08",
+   "planet": 32,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Lavoro ed energia · modelli parametrici",
+   "path": "content/quiz-modelli/physics-08.json",
+   "modelli": 18,
+   "concetti": 17,
+   "riserva": 202040
   }
  ]
 }

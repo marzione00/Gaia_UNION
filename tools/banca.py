@@ -27,6 +27,9 @@ def carta(unit):
 def cerca(concetti, *pezzi):
     """Il concetto della carta che contiene tutti i pezzi dati, con le virgolette e gli accenti della carta."""
     trovati = [c for c in concetti if all(p.lower() in c.lower() for p in pezzi)]
+    # Un concetto scritto per intero vince sui concetti che lo contengono dentro una frase più lunga.
+    esatti = [c for c in trovati if c.lower() == ' '.join(pezzi).lower()]
+    if esatti: return esatti[0]
     if len(trovati) != 1:
         raise ValueError('«%s» trova %d concetti: %s' % (' '.join(pezzi), len(trovati), ', '.join(trovati) or 'nessuno'))
     return trovati[0]

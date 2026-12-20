@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 591 su 32 unità delle 125 con moduli, per una riserva di 8.764.999 quesiti concreti. I concetti coperti sono 601 dei 601 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 609 su 33 unità delle 125 con moduli, per una riserva di 8.966.976 quesiti concreti. I concetti coperti sono 618 dei 618 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -39,7 +39,8 @@ Finora i modelli sono 591 su 32 unità delle 125 con moduli, per una riserva di 
 | physics-04 | 18 | 1486 | 18 | 18 | nessuno |
 | physics-05 | 17 | 1566 | 18 | 18 | nessuno |
 | physics-06 | 23 | 3738 | 19 | 19 | nessuno |
-| physics-07 | 19 | 2456 | 19 | 19 | nessuno |
+| physics-07 | 19 | 2393 | 19 | 19 | nessuno |
+| physics-08 | 18 | 202.040 | 17 | 17 | nessuno |
 
 ## math-a
 
@@ -850,8 +851,33 @@ Difficoltà: 6 base, 10 media, 7 alta.
 | `pf07-piano-inclinato-scomposizione` | piano inclinato | media | 100 | 37 | piano inclinato e scomposizione delle forze; reazioni vincolari |
 | `pf07-carrucola` | corpi collegati e carrucole | alta | 130 | 26 | corpi collegati da fili e carrucole; condizione di equilibrio |
 | `pf07-forza-centripeta` | forza centripeta | media | 100 | 247 | forza centripeta |
-| `pf07-curva-sopraelevata` | curve sopraelevate | alta | 140 | 50 | curve sopraelevate; forza centripeta |
-| `pf07-forze-apparenti` | riferimenti accelerati | alta | 130 | 132 | riferimenti accelerati e forze apparenti; piano inclinato e scomposizione delle forze |
+| `pf07-curva-sopraelevata` | curve sopraelevate | alta | 140 | 42 | curve sopraelevate; forza centripeta |
+| `pf07-forze-apparenti` | riferimenti accelerati | alta | 130 | 77 | riferimenti accelerati e forze apparenti; piano inclinato e scomposizione delle forze |
 | `pf07-contatto-campo` | forze di contatto e forze di campo | base | 70 | 61 | forze di contatto e forze di campo; misura delle forze |
 
 Difficoltà: 5 base, 8 media, 6 alta.
+
+## physics-08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf08-lavoro-costante` | lavoro di una forza costante | base | 60 | 117 | lavoro di una forza costante |
+| `pf08-prodotto-scalare` | lavoro come prodotto scalare | media | 90 | 196.383 | lavoro come prodotto scalare; lavoro di una forza costante |
+| `pf08-lavoro-molla` | lavoro di una forza variabile | alta | 110 | 124 | lavoro di una forza variabile; energia potenziale elastica |
+| `pf08-energia-cinetica` | energia cinetica | base | 70 | 80 | energia cinetica |
+| `pf08-teorema-energia-cinetica` | teorema dell’energia cinetica | media | 100 | 576 | teorema dell'energia cinetica; energia cinetica |
+| `pf08-forze-conservative` | forze conservative | media | 90 | 468 | forze conservative; lavoro di una forza costante |
+| `pf08-potenziale-gravitazionale` | energia potenziale gravitazionale | base | 70 | 741 | energia potenziale gravitazionale |
+| `pf08-potenziale-elastica` | energia potenziale elastica | media | 90 | 66 | energia potenziale elastica |
+| `pf08-conservazione` | conservazione dell’energia meccanica | alta | 120 | 85 | conservazione dell'energia meccanica; energia cinetica |
+| `pf08-dissipative` | lavoro delle forze dissipative | alta | 120 | 798 | lavoro delle forze dissipative; conservazione dell'energia meccanica |
+| `pf08-potenza` | potenza | base | 70 | 167 | potenza |
+| `pf08-potenza-velocita` | potenza e velocità | media | 90 | 60 | potenza; lavoro di una forza costante |
+| `pf08-rendimento` | rendimento | media | 90 | 63 | rendimento; potenza |
+| `pf08-costo-energetico` | costo energetico | media | 100 | 421 | costo energetico; potenza |
+| `pf08-diagramma-potenziale` | diagrammi di energia potenziale | alta | 120 | 168 | diagrammi di energia potenziale; conservazione dell'energia meccanica |
+| `pf08-punti-inversione` | punti di inversione | alta | 120 | 128 | punti di inversione; diagrammi di energia potenziale |
+| `pf08-velocita-fuga` | velocità di fuga | alta | 140 | 80 | energia potenziale gravitazionale e velocità di fuga |
+| `pf08-scelta-sistema` | scelta del sistema | media | 100 | 1515 | scelta del sistema nei bilanci energetici; lavoro delle forze dissipative |
+
+Difficoltà: 4 base, 8 media, 6 alta.
