@@ -4,12 +4,13 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1106 su 67 unità delle 125 con moduli, per una riserva di 9.222.787 quesiti concreti. I concetti coperti sono 1118 dei 1118 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1124 su 68 unità delle 125 con moduli, per una riserva di 9.224.563 quesiti concreti. I concetti coperti sono 1136 dei 1136 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
+| chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -128,6 +129,31 @@ Difficoltà: 4 base, 11 media, 2 alta.
 | `pc02-traccianti` | isotopi come traccianti | alta | 120 | 742 | isotopi come traccianti |
 
 Difficoltà: 9 base, 10 media, 3 alta.
+
+## chemistry-03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc03-contare-pesando` | contare pesando | base | 70 | 114 | contare pesando |
+| `pc03-particelle` | dalle moli alle particelle | base | 80 | 32 | costante di Avogadro; conversioni fra massa, moli e particelle |
+| `pc03-moli-da-particelle` | dalle particelle alle moli | base | 80 | 30 | quantità di sostanza; costante di Avogadro |
+| `pc03-definizione-2019` | ridefinizione della mole | media | 80 | 30 | la mole come unità del Sistema internazionale; ridefinizione del 2019 |
+| `pc03-moli-da-massa` | quantità di sostanza da una massa | base | 80 | 161 | quantità di sostanza; massa molare |
+| `pc03-massa-molare` | massa molare da una formula | base | 90 | 631 | massa molare |
+| `pc03-atomi-idrogeno` | atomi di un elemento in una massa | media | 110 | 128 | conversioni fra massa, moli e particelle; massa molare |
+| `pc03-volume-molare` | volume molare dei gas | base | 80 | 53 | volume molare dei gas |
+| `pc03-legge-avogadro` | legge di Avogadro | base | 80 | 81 | legge di Avogadro |
+| `pc03-percentuale` | composizione percentuale | base | 80 | 67 | composizione percentuale |
+| `pc03-formula-minima` | formula minima | media | 120 | 102 | formula minima |
+| `pc03-formula-molecolare` | formula molecolare | media | 100 | 69 | formula molecolare; formula minima |
+| `pc03-combustione` | analisi per combustione | alta | 130 | 52 | analisi elementare per combustione |
+| `pc03-idrati` | idrati e acqua di cristallizzazione | alta | 130 | 50 | idrati e acqua di cristallizzazione |
+| `pc03-rapporti-molari` | rapporti molari | media | 100 | 48 | rapporti molari nelle reazioni |
+| `pc03-faraday` | moli di elettroni | alta | 130 | 50 | moli di elettroni e costante di Faraday |
+| `pc03-cifre` | cifre significative | media | 80 | 36 | cifre significative nei calcoli molari |
+| `pc03-ordini` | ordini di grandezza | alta | 110 | 42 | ordini di grandezza; costante di Avogadro |
+
+Difficoltà: 8 base, 6 media, 4 alta.
 
 ## math-a
 

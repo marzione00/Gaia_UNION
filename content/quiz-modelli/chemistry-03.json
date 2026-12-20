@@ -1,0 +1,1184 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-03",
+ "planet": 52,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Mole e quantità di sostanza · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc03-contare-pesando",
+   "topic": "contare pesando",
+   "concepts": [
+    "contare pesando"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "G",
+     "values": [
+      12,
+      15,
+      18,
+      20,
+      24,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50
+     ]
+    },
+    {
+     "name": "N",
+     "values": [
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250,
+      300,
+      400,
+      500,
+      600
+     ]
+    }
+   ],
+   "guards": [
+    "abs(G*N/10-N)",
+    "abs(G-N/10)",
+    "abs(G*N/10-10*N)",
+    "max(0,1-abs(G*N-10*round(G*N/10)))"
+   ],
+   "answer": "N",
+   "check": "risposta-N",
+   "prompt": "Dieci viti identiche pesano \\({{G}}\\) grammi, e una scatola piena di quelle viti ne contiene \\({{G*N/10}}\\) grammi. Quante viti ci sono nella scatola?",
+   "explanation": "Una vite pesa \\({{G}}/10\\) grammi, quindi la scatola ne contiene \\({{G*N/10}}/({{G}}/10)={{risposta}}\\): lo stesso principio con cui la mole conta gli atomi pesandoli.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "N/10",
+     "why": "La massa data è quella di dieci viti: il conto va moltiplicato per dieci."
+    },
+    {
+     "value": "G*N/10",
+     "why": "Quella è la massa della scatola, in grammi."
+    },
+    {
+     "value": "10*N",
+     "why": "La massa di dieci viti già tiene conto del fattore dieci, contato una volta."
+    },
+    {
+     "value": "G",
+     "why": "Quella è la massa di dieci viti, in grammi."
+    }
+   ]
+  },
+  {
+   "id": "pc03-particelle",
+   "topic": "dalle moli alle particelle",
+   "concepts": [
+    "costante di Avogadro",
+    "conversioni fra massa, moli e particelle"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      0.25,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "ctx",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n-1)",
+    "abs(ctx)",
+    "abs(6.02*n-n*2)"
+   ],
+   "answer": "6.02*n",
+   "check": "risposta-6.02*n",
+   "prompt": "Il recipiente numero \\({{ctx}}\\) contiene \\({{n}}\\) moli di una sostanza. Quante molecole contiene, con \\(N_A=6{,}02\\cdot10^{23}\\ \\mathrm{mol^{-1}}\\)?",
+   "explanation": "Il numero di particelle vale moli per costante di Avogadro: \\({{n}}\\cdot6{,}02={{risposta}}\\), per \\(10^{23}\\).",
+   "format": "\\({{valore}}\\cdot10^{23}\\)",
+   "distractors": [
+    {
+     "value": "6.02*n*10",
+     "why": "L’esponente resta 23: nessun fattore dieci in più."
+    },
+    {
+     "value": "6.02*n*2",
+     "why": "Ogni molecola conta una volta, senza raddoppi."
+    },
+    {
+     "value": "6.02+n",
+     "why": "Le moli moltiplicano la costante di Avogadro."
+    },
+    {
+     "value": "n",
+     "why": "Quelle sono le moli, prima della conversione."
+    }
+   ]
+  },
+  {
+   "id": "pc03-moli-da-particelle",
+   "topic": "dalle particelle alle moli",
+   "concepts": [
+    "quantità di sostanza",
+    "costante di Avogadro"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      0.25,
+      0.5,
+      0.75,
+      1.25,
+      1.5,
+      1.75,
+      2.5,
+      3.5,
+      4.5,
+      5.5
+     ]
+    },
+    {
+     "name": "ctx",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(6.02*n-2*n)",
+    "abs(n/2-6.02*n)",
+    "abs(ctx)"
+   ],
+   "answer": "n",
+   "check": "risposta-n",
+   "prompt": "Un campione, il numero \\({{ctx}}\\) della serie, contiene \\({{6.02*n}}\\cdot10^{23}\\) atomi. A quante moli corrisponde, con \\(N_A=6{,}02\\cdot10^{23}\\ \\mathrm{mol^{-1}}\\)?",
+   "explanation": "Le moli valgono particelle diviso costante di Avogadro: \\({{6.02*n}}\\cdot10^{23}/6{,}02\\cdot10^{23}={{risposta}}\\) moli.",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "6.02*n",
+     "why": "Quello è il numero di atomi in unità di \\(10^{23}\\), prima della divisione."
+    },
+    {
+     "value": "2*n",
+     "why": "Ogni mole contiene una sola costante di Avogadro di atomi."
+    },
+    {
+     "value": "n/2",
+     "why": "Ogni mole contiene una sola costante di Avogadro di atomi."
+    },
+    {
+     "value": "n+1",
+     "why": "La divisione dà un valore esatto, senza aggiunte."
+    }
+   ]
+  },
+  {
+   "id": "pc03-definizione-2019",
+   "topic": "ridefinizione della mole",
+   "concepts": [
+    "la mole come unità del Sistema internazionale",
+    "ridefinizione del 2019"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      6,
+      8
+     ]
+    },
+    {
+     "name": "ctx",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)",
+    "abs(ctx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un campione numero \\({{ctx}}\\) contiene \\({{n}}\\) moli di elio, cioè esattamente \\({{n}}\\) volte \\(6{,}02214076\\cdot10^{23}\\) atomi. Su che cosa si fonda, dal 2019, la definizione della mole che rende esatto questo conto?",
+   "explanation": "Dal 20 maggio 2019 la mole è definita fissando il valore esatto della costante di Avogadro: una mole contiene \\(6{,}02214076\\cdot10^{23}\\) entità, senza riferimento al carbonio-12.",
+   "choices": [
+    {
+     "text": "sul valore esatto della costante di Avogadro",
+     "correct": true
+    },
+    {
+     "text": "sulla massa di 12 grammi di carbonio-12",
+     "why": "Quella era la definizione in vigore fino al 2019."
+    },
+    {
+     "text": "sul volume di 22,4 litri di un gas in condizioni normali",
+     "why": "Il volume molare dipende da temperatura e pressione, quindi nessuna unità vi si fonda."
+    },
+    {
+     "text": "sulla massa del prototipo internazionale del chilogrammo",
+     "why": "Anche il chilogrammo, dal 2019, poggia su una costante, quella di Planck."
+    },
+    {
+     "text": "sulla carica di una mole di elettroni",
+     "why": "Quella è la costante di Faraday, che dalla mole discende."
+    }
+   ]
+  },
+  {
+   "id": "pc03-moli-da-massa",
+   "topic": "quantità di sostanza da una massa",
+   "concepts": [
+    "quantità di sostanza",
+    "massa molare"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M",
+     "values": [
+      2,
+      16,
+      17,
+      18,
+      28,
+      30,
+      32,
+      34,
+      44,
+      46,
+      60,
+      64,
+      80,
+      98,
+      100,
+      106,
+      120,
+      160,
+      180
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      0.25,
+      0.5,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n*2-M)",
+    "abs(n/2-M)",
+    "abs(n*M-2*n)",
+    "abs(n*M-n/2)",
+    "abs(M-n)",
+    "abs(n*M-M)"
+   ],
+   "answer": "n",
+   "check": "risposta-n",
+   "prompt": "Un campione pesa \\({{n*M}}\\) grammi e la sostanza ha massa molare \\({{M}}\\ \\mathrm{g/mol}\\). Quante moli contiene?",
+   "explanation": "Le moli valgono massa su massa molare: \\({{n*M}}/{{M}}={{risposta}}\\) moli.",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "n*M",
+     "why": "Quella è la massa del campione, in grammi."
+    },
+    {
+     "value": "M",
+     "why": "Quella è la massa molare, in grammi alla mole."
+    },
+    {
+     "value": "n*2",
+     "why": "La divisione della massa per la massa molare dà un valore esatto, senza fattori."
+    },
+    {
+     "value": "n/2",
+     "why": "La divisione della massa per la massa molare dà un valore esatto, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pc03-massa-molare",
+   "topic": "massa molare da una formula",
+   "concepts": [
+    "massa molare"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "y",
+     "from": 2,
+     "to": 18
+    },
+    {
+     "name": "z",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(x-y)",
+    "abs(x-z)",
+    "abs(y-z)",
+    "abs(12*x+y+16*z-29)",
+    "abs(4*z-15*y)"
+   ],
+   "answer": "12*x+y+16*z",
+   "check": "risposta-12*x-y-16*z",
+   "prompt": "Quanto vale la massa molare del composto \\(\\mathrm{C_{{{x}}}H_{{{y}}}O_{{{z}}}}\\), con masse atomiche C 12, H 1 e O 16?",
+   "explanation": "Ogni atomo conta con la sua massa: \\({{x}}\\cdot12+{{y}}\\cdot1+{{z}}\\cdot16={{risposta}}\\ \\mathrm{g/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{g/mol}\\)",
+   "distractors": [
+    {
+     "value": "x+y+z",
+     "why": "Gli indici contano gli atomi; ognuno va pesato con la sua massa atomica."
+    },
+    {
+     "value": "6*x+y+8*z",
+     "why": "Quelli sono i numeri atomici, mentre servono le masse atomiche."
+    },
+    {
+     "value": "12*x+16*y+z",
+     "why": "Le masse di idrogeno e ossigeno sono scambiate."
+    },
+    {
+     "value": "29",
+     "why": "Quella è la somma delle tre masse atomiche, senza gli indici."
+    }
+   ]
+  },
+  {
+   "id": "pc03-atomi-idrogeno",
+   "topic": "atomi di un elemento in una massa",
+   "concepts": [
+    "conversioni fra massa, moli e particelle",
+    "massa molare"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "y",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      0.5,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(x-y)",
+    "abs(y-1)",
+    "abs(n*y-6.02*n)",
+    "abs(x+y-2*y)"
+   ],
+   "answer": "6.02*n*y",
+   "check": "risposta-6.02*n*y",
+   "prompt": "Un campione di \\({{n*(12*x+y)}}\\) grammi dell’idrocarburo \\(\\mathrm{C_{{{x}}}H_{{{y}}}}\\) (C 12, H 1). Quanti atomi di idrogeno contiene, con \\(N_A=6{,}02\\cdot10^{23}\\ \\mathrm{mol^{-1}}\\)?",
+   "explanation": "Le moli di idrocarburo sono \\({{n*(12*x+y)}}/{{12*x+y}}={{n}}\\); ogni molecola porta \\({{y}}\\) atomi di idrogeno, quindi \\({{n}}\\cdot{{y}}\\cdot6{,}02={{risposta}}\\), per \\(10^{23}\\).",
+   "format": "\\({{valore}}\\cdot10^{23}\\)",
+   "distractors": [
+    {
+     "value": "6.02*n",
+     "why": "Quello è il numero di molecole, mentre si chiedono gli atomi di idrogeno."
+    },
+    {
+     "value": "6.02*n*(x+y)",
+     "why": "Quelli sono tutti gli atomi, carbonio compreso."
+    },
+    {
+     "value": "6.02*n*x",
+     "why": "Quelli sono gli atomi di carbonio."
+    },
+    {
+     "value": "n*y",
+     "why": "Quelle sono le moli di atomi di idrogeno, prima di passare agli atomi."
+    }
+   ]
+  },
+  {
+   "id": "pc03-volume-molare",
+   "topic": "volume molare dei gas",
+   "concepts": [
+    "volume molare dei gas"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M",
+     "values": [
+      2,
+      4,
+      16,
+      17,
+      28,
+      30,
+      32,
+      44,
+      64,
+      71
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      0.25,
+      0.5,
+      1.5,
+      2,
+      2.5,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n-1)",
+    "abs(M-n)"
+   ],
+   "answer": "22.4*n",
+   "check": "risposta-22.4*n",
+   "prompt": "Un campione di \\({{n*M}}\\) grammi di un gas di massa molare \\({{M}}\\ \\mathrm{g/mol}\\) si trova a 0 gradi Celsius e 1 atmosfera. Quanti litri occupa?",
+   "explanation": "Le moli sono \\({{n*M}}/{{M}}={{n}}\\), e in condizioni normali una mole di gas occupa 22,4 litri: \\({{n}}\\cdot22{,}4={{risposta}}\\) litri.",
+   "format": "\\({{valore}}\\ \\mathrm{L}\\)",
+   "distractors": [
+    {
+     "value": "n",
+     "why": "Quelle sono le moli, prima di passare al volume."
+    },
+    {
+     "value": "22.4*n*M",
+     "why": "Il volume molare moltiplica le moli, e qui moltiplica la massa."
+    },
+    {
+     "value": "24.5*n",
+     "why": "Il volume di 24,5 litri vale a 25 gradi; a 0 gradi la mole occupa 22,4 litri."
+    },
+    {
+     "value": "44.8*n",
+     "why": "Il volume molare vale 22,4 litri, senza raddoppi."
+    }
+   ]
+  },
+  {
+   "id": "pc03-legge-avogadro",
+   "topic": "legge di Avogadro",
+   "concepts": [
+    "legge di Avogadro"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n1",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "V1",
+     "values": [
+      2,
+      4,
+      5,
+      10
+     ]
+    },
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n1-f)",
+    "abs(n1+f-n1*f)",
+    "abs(V1*f-n1*f)",
+    "abs(n1+f-V1*f)"
+   ],
+   "answer": "n1*f",
+   "check": "risposta-n1*f",
+   "prompt": "Un recipiente di \\({{V1}}\\) litri contiene \\({{n1}}\\) moli di elio. Alla stessa temperatura e pressione, quante moli di azoto contiene un recipiente di \\({{V1*f}}\\) litri?",
+   "explanation": "Volumi uguali di gas diversi, alla stessa temperatura e pressione, contengono lo stesso numero di molecole: il volume è \\({{f}}\\) volte più grande, quindi \\({{n1}}\\cdot{{f}}={{risposta}}\\) moli.",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "n1",
+     "why": "Lo stesso numero di moli vale per volumi uguali."
+    },
+    {
+     "value": "n1+f",
+     "why": "Il volume moltiplica le moli in proporzione."
+    },
+    {
+     "value": "V1*f",
+     "why": "Quello è il volume del secondo recipiente, in litri."
+    },
+    {
+     "value": "f",
+     "why": "Quello è il rapporto fra i volumi."
+    }
+   ]
+  },
+  {
+   "id": "pc03-percentuale",
+   "topic": "composizione percentuale",
+   "concepts": [
+    "composizione percentuale"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      80,
+      100,
+      125,
+      200,
+      250,
+      400,
+      500
+     ]
+    },
+    {
+     "name": "p",
+     "values": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,1-abs(M*p-100*round(M*p/100)))",
+    "abs(p-50)",
+    "abs(M*p/100-p)",
+    "abs(M*(100-p)/100-p)",
+    "abs(M*p/100-100+p)",
+    "abs(M-100)"
+   ],
+   "answer": "p",
+   "check": "risposta-p",
+   "prompt": "Un campione di \\({{M}}\\) grammi di un composto contiene \\({{M*p/100}}\\) grammi di carbonio. Qual è la percentuale in massa del carbonio?",
+   "explanation": "La percentuale vale massa dell’elemento su massa del campione, per cento: \\({{M*p/100}}/{{M}}\\cdot100={{risposta}}\\%\\).",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100-p",
+     "why": "Quella è la percentuale degli altri elementi."
+    },
+    {
+     "value": "M*p/100",
+     "why": "Quella è la massa del carbonio, in grammi."
+    },
+    {
+     "value": "M*(100-p)/100",
+     "why": "Quella è la massa degli altri elementi, in grammi."
+    },
+    {
+     "value": "p/10",
+     "why": "Il rapporto fra le masse si moltiplica per cento."
+    }
+   ]
+  },
+  {
+   "id": "pc03-formula-minima",
+   "topic": "formula minima",
+   "concepts": [
+    "formula minima"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "x",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "y",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "s",
+     "values": [
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,1-abs(x-1))+max(0,1-abs(x-2))*abs(y-2*round(y/2))+max(0,1-abs(x-3))*min(1,abs(y-3*round(y/3)))",
+    "abs(x-y)",
+    "abs(12*x-y)",
+    "abs(x-12*y)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un campione contiene \\({{12*x*s}}\\) grammi di carbonio e \\({{y*s}}\\) grammi di idrogeno (C 12, H 1). In quale rapporto di numeri interi minimi stanno gli atomi di carbonio e di idrogeno?",
+   "explanation": "Le moli sono \\({{12*x*s}}/12={{x*s}}\\) di carbonio e \\({{y*s}}/1={{y*s}}\\) di idrogeno; ridotte ai numeri interi minimi danno \\({{x}}:{{y}}\\), il rapporto della formula minima.",
+   "choices": [
+    {
+     "text": "\\({{x}}:{{y}}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\({{y}}:{{x}}\\)",
+     "why": "Il rapporto è scritto al contrario, idrogeno sopra carbonio."
+    },
+    {
+     "text": "\\({{12*x}}:{{y}}\\)",
+     "why": "Quello è il rapporto fra le masse, prima di passare alle moli."
+    },
+    {
+     "text": "\\({{x}}:{{12*y}}\\)",
+     "why": "La massa del carbonio va divisa per 12, quella dell’idrogeno per 1."
+    },
+    {
+     "text": "\\({{x+y}}:{{y}}\\)",
+     "why": "Il primo termine conta tutti gli atomi invece del solo carbonio."
+    }
+   ]
+  },
+  {
+   "id": "pc03-formula-molecolare",
+   "topic": "formula molecolare",
+   "concepts": [
+    "formula molecolare",
+    "formula minima"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Mm",
+     "values": [
+      13,
+      14,
+      15,
+      29,
+      30,
+      43,
+      44,
+      46,
+      58,
+      73
+     ]
+    },
+    {
+     "name": "kk",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(kk)",
+    "abs(Mm-kk)",
+    "abs(2*kk-Mm)",
+    "abs(kk+1-Mm)"
+   ],
+   "answer": "kk",
+   "check": "risposta-kk",
+   "prompt": "La formula minima di un composto ha massa \\({{Mm}}\\ \\mathrm{g/mol}\\), e la massa molare misurata vale \\({{kk*Mm}}\\ \\mathrm{g/mol}\\). Per quale numero vanno moltiplicati gli indici della formula minima?",
+   "explanation": "La formula molecolare è un multiplo intero della minima: \\({{kk*Mm}}/{{Mm}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "kk*Mm",
+     "why": "Quella è la massa molare, in grammi alla mole."
+    },
+    {
+     "value": "Mm",
+     "why": "Quella è la massa della formula minima."
+    },
+    {
+     "value": "2*kk",
+     "why": "Il rapporto fra le masse dà direttamente il fattore."
+    },
+    {
+     "value": "kk+1",
+     "why": "Il rapporto fra le masse dà direttamente il fattore."
+    }
+   ]
+  },
+  {
+   "id": "pc03-combustione",
+   "topic": "analisi per combustione",
+   "concepts": [
+    "analisi elementare per combustione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "nh",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24
+     ]
+    },
+    {
+     "name": "nc",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(nh-nc)",
+    "abs(nh/2-nc)",
+    "abs(2*nh-nc)"
+   ],
+   "answer": "nh",
+   "check": "risposta-nh",
+   "prompt": "Bruciando un idrocarburo si raccolgono \\({{44*nc}}\\) grammi di anidride carbonica e \\({{9*nh}}\\) grammi d’acqua (\\(\\mathrm{CO_2}\\) 44, \\(\\mathrm{H_2O}\\) 18 grammi alla mole). Quante moli di atomi di idrogeno conteneva il campione?",
+   "explanation": "Tutto l’idrogeno finisce nell’acqua: \\({{9*nh}}/18={{nh/2}}\\) moli di acqua, e ogni molecola porta due atomi di idrogeno, quindi \\({{risposta}}\\) moli.",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "nh/2",
+     "why": "Quelle sono le moli d’acqua; ogni molecola porta due atomi di idrogeno."
+    },
+    {
+     "value": "nc",
+     "why": "Quelle sono le moli di carbonio, ricavate dall’anidride carbonica."
+    },
+    {
+     "value": "2*nh",
+     "why": "I due atomi per molecola d’acqua vanno contati una volta sola."
+    },
+    {
+     "value": "9*nh",
+     "why": "Quella è la massa dell’acqua, in grammi."
+    }
+   ]
+  },
+  {
+   "id": "pc03-idrati",
+   "topic": "idrati e acqua di cristallizzazione",
+   "concepts": [
+    "idrati e acqua di cristallizzazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "Ms",
+     "values": [
+      106,
+      120,
+      136,
+      142,
+      160
+     ]
+    },
+    {
+     "name": "x",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "name": "n",
+     "values": [
+      0.1,
+      0.2,
+      0.25,
+      0.5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(x-1)",
+    "abs(n*x-x-1)",
+    "abs(n*x-2*x)",
+    "abs(n*x*18-x)",
+    "abs(n*x-x)",
+    "abs(18*n*x-2*x)",
+    "abs(18*n*x-x-1)"
+   ],
+   "answer": "x",
+   "check": "risposta-x",
+   "prompt": "Un sale idrato pesa \\({{n*Ms+18*n*x}}\\) grammi; scaldato fino a perdere tutta l’acqua, ne restano \\({{n*Ms}}\\) grammi di sale anidro, di massa molare \\({{Ms}}\\ \\mathrm{g/mol}\\). Quante molecole d’acqua di cristallizzazione ci sono per unità di formula?",
+   "explanation": "L’acqua persa pesa \\({{18*n*x}}\\) grammi, cioè \\({{n*x}}\\) moli; il sale anidro è \\({{n*Ms}}/{{Ms}}={{n}}\\) moli. Il rapporto vale \\({{n*x}}/{{n}}={{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "n*x",
+     "why": "Quelle sono le moli d’acqua; vanno divise per le moli di sale."
+    },
+    {
+     "value": "18*n*x",
+     "why": "Quella è la massa dell’acqua persa, in grammi."
+    },
+    {
+     "value": "x+1",
+     "why": "Il rapporto fra le moli dà un intero esatto."
+    },
+    {
+     "value": "2*x",
+     "why": "Ogni molecola d’acqua conta una volta."
+    }
+   ]
+  },
+  {
+   "id": "pc03-rapporti-molari",
+   "topic": "rapporti molari",
+   "concepts": [
+    "rapporti molari nelle reazioni"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "values": [
+      2,
+      3
+     ]
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 5
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a-b)",
+    "abs(b-c)",
+    "abs(a*b*q-c*q)",
+    "abs(a*q-b*q)",
+    "abs(a*q-c*q)",
+    "abs(b*q-q)",
+    "abs(c*q-q)",
+    "abs(a*b*q-a*q)"
+   ],
+   "answer": "b*q",
+   "check": "risposta-b*q",
+   "prompt": "Nella reazione \\({{a}}\\,\\mathrm{X}+{{b}}\\,\\mathrm{Y}\\to{{c}}\\,\\mathrm{Z}\\) reagiscono \\({{a*q}}\\) moli di X. Quante moli di Y servono?",
+   "explanation": "I coefficienti stanno fra loro come le moli: \\({{a*q}}\\cdot{{b}}/{{a}}={{risposta}}\\) moli di Y.",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "a*b*q",
+     "why": "Le moli di X vanno divise per il loro coefficiente."
+    },
+    {
+     "value": "a*q",
+     "why": "I coefficienti dicono che le moli stanno nel rapporto b su a."
+    },
+    {
+     "value": "c*q",
+     "why": "Quelle sono le moli di Z che si formano."
+    },
+    {
+     "value": "q",
+     "why": "Quello è il numero di volte che la reazione procede; va moltiplicato per il coefficiente di Y."
+    }
+   ]
+  },
+  {
+   "id": "pc03-faraday",
+   "topic": "moli di elettroni",
+   "concepts": [
+    "moli di elettroni e costante di Faraday"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "z",
+     "values": [
+      2,
+      3
+     ]
+    },
+    {
+     "name": "q",
+     "values": [
+      0.05,
+      0.1,
+      0.2,
+      0.25,
+      0.5,
+      1
+     ]
+    },
+    {
+     "name": "I",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,1-abs(96500*z*q-I*round(96500*z*q/I)))",
+    "abs(z*q-q*z*z)"
+   ],
+   "answer": "q",
+   "check": "risposta-q",
+   "prompt": "Una corrente di \\({{I}}\\) ampere passa per \\({{96500*z*q/I}}\\) secondi in una cella che deposita un metallo da ioni di carica \\({{z}}+\\). Quante moli di metallo si depositano, con \\(F=96\\,500\\ \\mathrm{C/mol}\\)?",
+   "explanation": "La carica vale \\({{I}}\\cdot{{96500*z*q/I}}={{96500*z*q}}\\) coulomb, cioè \\({{z*q}}\\) moli di elettroni; ogni ione ne prende \\({{z}}\\), quindi \\({{risposta}}\\) moli di metallo.",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "z*q",
+     "why": "Quelle sono le moli di elettroni; ogni ione ne prende tante quante la sua carica."
+    },
+    {
+     "value": "96500*z*q",
+     "why": "Quella è la carica passata, in coulomb."
+    },
+    {
+     "value": "96500*q",
+     "why": "La costante di Faraday converte la carica in moli di elettroni, e va usata come divisore."
+    },
+    {
+     "value": "q*z*z",
+     "why": "La carica dello ione divide le moli di elettroni."
+    }
+   ]
+  },
+  {
+   "id": "pc03-cifre",
+   "topic": "cifre significative",
+   "concepts": [
+    "cifre significative nei calcoli molari"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s1",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "s2",
+     "from": 2,
+     "to": 6
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(s1-s2)",
+    "abs(min(s1,s2)-1)"
+   ],
+   "answer": "min(s1,s2)",
+   "check": "risposta-min(s1,s2)",
+   "prompt": "Nel calcolo numero \\({{ctx}}\\) si divide una massa misurata con \\({{s1}}\\) cifre significative per una massa molare nota con \\({{s2}}\\) cifre significative. Con quante cifre significative va scritto il numero di moli?",
+   "explanation": "In un prodotto o in un quoziente il risultato tiene le cifre del dato meno preciso: \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "max(s1,s2)",
+     "why": "Il risultato vale quanto il dato meno preciso."
+    },
+    {
+     "value": "s1+s2",
+     "why": "Le cifre significative dei dati restano separate nel conto."
+    },
+    {
+     "value": "min(s1,s2)+1",
+     "why": "Il risultato tiene le cifre del dato meno preciso, senza aggiunte."
+    },
+    {
+     "value": "min(s1,s2)-1",
+     "why": "Il risultato tiene le cifre del dato meno preciso, senza togliere."
+    }
+   ]
+  },
+  {
+   "id": "pc03-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza",
+    "costante di Avogadro"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "c",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      8
+     ]
+    },
+    {
+     "name": "e",
+     "from": -3,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(c)",
+    "abs(e+4)"
+   ],
+   "answer": "floor(log10(c*6.02/18)+23+e)",
+   "check": "risposta-floor(log10(c*6.02/18)+23+e)",
+   "prompt": "Un campione d’acqua pesa \\({{c}}\\cdot10^{{{e}}}\\) grammi (18 grammi alla mole). Qual è l’ordine di grandezza del numero di molecole?",
+   "explanation": "Le moli sono \\({{c}}\\cdot10^{{{e}}}/18\\), e per \\(6{,}02\\cdot10^{23}\\) danno un numero dell’ordine di \\(10^{{{risposta}}}\\).",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(c*6.02/18)+23+e)+1",
+     "why": "La divisione per 18 abbassa il numero di un ordine di grandezza."
+    },
+    {
+     "value": "floor(log10(c*6.02/18)+23+e)-1",
+     "why": "Il conto va rifatto con la massa e la massa molare date."
+    },
+    {
+     "value": "e",
+     "why": "Quello è l’esponente della massa, prima di passare alle molecole."
+    },
+    {
+     "value": "floor(log10(c*6.02/18)+23+e)-3",
+     "why": "La massa è già in grammi, come la massa molare: nessun fattore mille."
+    }
+   ]
+  }
+ ]
+}

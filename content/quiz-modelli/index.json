@@ -24,6 +24,17 @@
    "riserva": 39776
   },
   {
+   "unit": "chemistry-03",
+   "planet": 52,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Mole e quantità di sostanza · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-03.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 1776
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
