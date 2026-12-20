@@ -37,7 +37,10 @@ test('terminale: SIM avvia la prova, stampa il quesito e le cinque alternative',
     assert.ok(remaining(t, T0) > 0);
     const opts = tones(t, 'opt');
     assert.equal(opts.length, 5);
-    for (const l of ['A', 'B', 'C', 'D', 'E']) assert.ok(opts.some(o => o.trim().startsWith(l + ')')), `manca l’alternativa ${l}`);
+    // La lettera sta nel marcatore della riga, non nel testo: la console la disegna come pastiglia.
+    const lettere = t.lines.filter(l => l.tone === 'opt').map(l => l.answer);
+    assert.deepEqual(lettere, ['A', 'B', 'C', 'D', 'E']);
+    for (const o of opts) assert.ok(o.trim().length > 0, 'un’alternativa vuota');
 });
 
 test('terminale: una lettera registra la risposta e passa al quesito successivo', () => {

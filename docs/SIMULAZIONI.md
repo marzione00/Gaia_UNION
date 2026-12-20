@@ -53,6 +53,19 @@ una prova identica, `LAST` ristampa l'ultima valutazione, `SCOPES` elenca gli am
 `HELP` elenca tutto. Valgono anche le parole italiane: `AIUTO`, `AMBITI`, `SALTA`, `INDIETRO`, `TEMPO`, `CONSEGNA`,
 `RIPASSA`, `ESITO`.
 
+## La console sullo schermo
+
+Il pannello tiene una colonna di lettura invece di allargarsi a tutto lo schermo, al massimo 104 caratteri, e usa due
+corpi del carattere a spaziatura fissa: 18 pixel da 760 pixel di larghezza in su, 15 sotto, così un telefono conserva
+una quarantina di colonne. In cima sta una striscia con l'ambito e l'argomento a sinistra, il numero del quesito, le
+risposte date e il cronometro a destra, e una barra sottile che consuma il tempo della prova, verde finché il tempo
+abbonda, ambra sotto un terzo, rossa sotto un sesto. Quando la riga non ci sta, l'intestazione si accorcia da sé.
+
+Il quesito sullo schermo sta dentro una fascia più chiara con una barra di colore a sinistra, e le righe scritte prima
+restano in secondo piano, così l'occhio trova subito dove rispondere. Ogni alternativa ha la sua lettera in una
+pastiglia nel margine: grigia per il registro, cerchiata per il quesito in corso, piena quando è la risposta
+registrata.
+
 Si scrive con la tastiera; la riga passa per l'area di testo nascosta del sito, la stessa della ricerca e degli
 appunti, così un telefono apre la sua tastiera sul prompt. Le alternative del quesito in corso si scelgono anche con
 un tocco: ogni riga della console che porta una lettera è un pulsante, e la risposta registrata resta segnata finché

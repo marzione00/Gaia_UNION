@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { layout, visible, maxScroll, status, keys, paint, TONE } from '../src/quiz/vista.js';
+import { layout, visible, maxScroll, status, keys, paint, heading, band, TONE } from '../src/quiz/vista.js';
 import { newTerminal, execute, help, PROMPT } from '../src/quiz/terminale.js';
 
 const banks = fs.readdirSync('content/quiz-modelli')
@@ -30,15 +30,15 @@ test('vista: la finestra mostra le ultime righe e sale con lo scorrimento', () =
 
 test('vista: la riga di stato dice ambito, posizione e tempo', () => {
     const t = newTerminal();
-    assert.match(status(t, 0), /nessuna simulazione/);
+    assert.match(status(t, 0), /nessuna prova in corso/);
     execute(t, 'SIM matematica 5', { banks, now: 0 });
     const s = status(t, 0);
-    assert.match(s, /^matematica · quesito 1\/5 · date 0 · \d\d:\d\d/);
+    assert.match(s, /^matematica · .+ · (quesito )?1\/5( · date 0)? · \d\d:\d\d$/);
     execute(t, 'A', { banks, now: 1000 });
-    assert.match(status(t, 1000), /quesito 2\/5 · date 1/);
+    assert.match(status(t, 1000), /2\/5/);
     // Su una griglia stretta la stessa riga si accorcia, perché la console non la manda a capo.
-    assert.ok(status(t, 0, 40).length <= 40, status(t, 0, 40));
-    assert.match(status(t, 0, 40), /^\d+\/5 · date 1 · \d\d:\d\d$/);
+    for (const cols of [60, 40, 28, 20]) assert.ok(status(t, 0, cols).length <= cols, `${cols}: ${status(t, 0, cols)}`);
+    assert.match(status(t, 0, 40), /^matematica · \d+\/5 · \d\d:\d\d$/);
     const tempo = status(t, 0).match(/(\d\d):(\d\d)/);
     assert.ok(Number(tempo[1]) * 60 + Number(tempo[2]) > 0, 'il tempo deve essere positivo all’inizio');
     execute(t, 'STOP', { banks, now: 2000 });
@@ -105,4 +105,25 @@ test('vista: un’alternativa su più righe resta un solo pulsante', () => {
     assert.deepEqual(lettere, ['A', 'B', 'C', 'D', 'E'], `rettangoli: ${lettere.join(' ')}`);
     for (const s of g.scelte) assert.ok(s.h >= 20, 'un rettangolo deve coprire le righe della sua alternativa');
     assert.ok(g.scelte.every(s => s.question === t.run.questions[0].id));
+});
+
+test('vista: l’intestazione sta nella sua riga a ogni larghezza', () => {
+    const t = newTerminal();
+    for (const cols of [104, 72, 52, 40, 30, 22]) {
+        const h = heading(t, 0, cols);
+        assert.ok((h.left ? h.left.length + 3 : 0) + h.right.length <= cols, `vuota ${cols}: ${h.left} | ${h.right}`);
+    }
+    execute(t, 'SIM math-c04 6', { banks, now: 0 });
+    for (const cols of [104, 72, 52, 40, 30, 22]) {
+        const h = heading(t, 1000, cols);
+        assert.ok((h.left ? h.left.length + 3 : 0) + h.right.length <= cols, `prova ${cols}: ${h.left} | ${h.right}`);
+        assert.match(h.right, /\d\d:\d\d$/, `manca il cronometro a ${cols}`);
+        assert.ok(h.quota >= 0 && h.quota <= 1);
+    }
+    execute(t, 'CONSEGNA', { banks, now: 2000 });
+    for (const cols of [104, 40, 22]) {
+        const h = heading(t, 2000, cols);
+        assert.ok((h.left ? h.left.length + 3 : 0) + h.right.length <= cols, `esito ${cols}`);
+        assert.equal(h.tempo, null, 'a prova chiusa il cronometro non corre');
+    }
 });

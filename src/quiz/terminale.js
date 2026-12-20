@@ -47,12 +47,12 @@ function showQuestion(t) {
     if (!q) return;
     const n = t.run.index + 1, tot = t.run.questions.length;
     say(t, '');
-    say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty}`, 'note');
-    say(t, plain(q.prompt), 'ask');
+    say(t, `[${n}/${tot}] ${q.unita} · ${q.topic} · ${q.difficulty}`, 'note', { question: q.id, head: true });
+    say(t, plain(q.prompt), 'ask', { question: q.id });
     // Each alternative carries its letter and its question, so the page can turn the line into a button (2.1.0).
-    for (const o of q.options) say(t, `  ${o.id}) ${plain(o.text)}`, 'opt', { answer: o.id, question: q.id });
+    for (const o of q.options) say(t, `${plain(o.text)}`, 'opt', { answer: o.id, question: q.id });
     const given = t.run.answers[q.id];
-    if (given) say(t, `Risposta registrata: ${given}. Scrivi un’altra lettera per cambiarla.`, 'note');
+    if (given) say(t, `Risposta registrata: ${given}. Scrivi un’altra lettera per cambiarla.`, 'note', { question: q.id });
 }
 
 /** The report of a finished run: the grade, where it stands and what went wrong. */
@@ -60,7 +60,7 @@ function showReport(t) {
     const r = t.report;
     if (!r) return;
     say(t, '');
-    say(t, '==== ESITO DELLA SIMULAZIONE ====', 'title');
+    say(t, 'ESITO DELLA SIMULAZIONE', 'title');
     say(t, `Ambito: ${r.scope} · ${r.total} quesiti · seme ${r.seed}`);
     say(t, `Corrette ${r.correct} · errate ${r.wrong} · omesse ${r.unanswered}`);
     say(t, `Punteggio grezzo ${num(r.raw)} su ${r.total} (${num(SCORING.corretta)} / ${num(SCORING.omessa)} / ${num(SCORING.errata)})`, r.centesimi >= 60 ? 'good' : 'bad');

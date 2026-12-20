@@ -3269,32 +3269,42 @@ function terminaleUI() {
     if (tickTerminal(t, Date.now())) saveRun();
     const run = t.run && !t.run.ended;
     title('SIMULAZIONI / CONSOLE', 'TERMINALE', mobile ? '' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM avvia una simulazione, AMBITI elenca unità e discipline, AIUTO elenca i comandi.');
-    const x = mobile ? 12 : 40, y = mobile ? 196 : 243, rows = mobile ? 2 : 1;
-    const bh = 42, by = h - (mobile ? 118 : 108) - (rows - 1) * (bh + 8);
-    S.termGrid = paintConsole(R, C, color, { x, y, w: w - x * 2, h: Math.max(160, by - y - 14) }, t, {
-        input: S.termInput, caret: S.editing === 'terminale' && Math.floor(performance.now() / 500) % 2 === 0, scroll: S.termScroll, now: Date.now()
+    // La console tiene una colonna di lettura comoda invece di allargarsi a tutto lo schermo (2.1.0).
+    const larga = Math.min(w - 80, 1180), x = mobile ? 12 : Math.max(40, Math.round((w - larga) / 2));
+    const cw = mobile ? w - 24 : larga, y = mobile ? 196 : 236, rows = mobile ? 2 : 1;
+    const bh = mobile ? 42 : 44, by = h - (mobile ? 118 : 110) - (rows - 1) * (bh + 8);
+    const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
+    S.termGrid = paintConsole(R, C, color, { x, y, w: cw, h: Math.max(160, by - y - 16) }, t, {
+        input: S.termInput, caret: S.editing === 'terminale' && Math.floor(performance.now() / 500) % 2 === 0,
+        scroll: S.termScroll, now: Date.now(), answered: data || null
     });
     // Le alternative del quesito in corso si scelgono con un tocco, oltre che con la lettera (2.1.0).
-    const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
     // Il registro può portare lo stesso quesito più volte, per esempio dopo INDIETRO: vale l'ultima copia scritta.
     const ultime = new Map();
-    for (const s of S.termGrid.scelte) if (!ultime.has(s.answer) || ultime.get(s.answer).y < s.y) ultime.set(s.answer, s);
-    for (const s of S.termGrid.scelte) {
-        const viva = corrente && s.question === corrente.id && ultime.get(s.answer) === s;
-        if (viva && data === s.answer) R.roundRect(s.x, s.y, s.w, s.h, 6, color('#50afa0', .14), C.lime, 2);
-        else if (viva && U.hover === 'term-scelta-' + s.answer) R.roundRect(s.x, s.y, s.w, s.h, 6, color('#8ab8ff', .1));
-        if (!viva) continue;
+    for (const s of S.termGrid.scelte) if (s.viva && (!ultime.has(s.answer) || ultime.get(s.answer).y < s.y)) ultime.set(s.answer, s);
+    for (const s of ultime.values()) {
+        if (U.hover === 'term-scelta-' + s.answer && data !== s.answer) R.roundRect(s.x, s.y, s.w, s.h, 7, color('#8ab8ff', .12));
         U.buttons.push({ id: 'term-scelta-' + s.answer, label: 'Risposta ' + s.answer, x: s.x, y: s.y, w: s.w, h: s.h, action: () => { termCommand(s.answer); startEdit('terminale'); } });
     }
-    const list = consoleKeys(t), per = Math.ceil(list.length / rows), bw = (w - x * 2 - (per - 1) * 8) / per;
-    list.forEach(([label, command], i) => {
-        const r = Math.floor(i / per), c = i % per;
-        U.button('term-' + command, label, x + c * (bw + 8), by + r * (bh + 8), bw, bh, () => { termCommand(command); startEdit('terminale'); }, { small: mobile, key: '' });
-    });
-    const kx = x, ky = by + rows * (bh + 8) + 2;
+    // I pulsanti: le cinque lettere strette come tasti, i comandi larghi quanto serve alla parola.
+    const list = consoleKeys(t), peso = list.map(([l]) => (l.length === 1 ? 1 : 2.1));
+    const per = Math.ceil(list.length / rows), gap = 8;
+    let i0 = 0;
+    for (let r = 0; r < rows; r++) {
+        const fetta = list.slice(i0, i0 + per), pesi = peso.slice(i0, i0 + per);
+        const somma = pesi.reduce((a, b) => a + b, 0), spazio = cw - (fetta.length - 1) * gap;
+        let bx = x;
+        fetta.forEach(([label, command], j) => {
+            const bw = spazio * pesi[j] / somma;
+            U.button('term-' + command, label, bx, by + r * (bh + gap), bw, bh, () => { termCommand(command); startEdit('terminale'); }, { small: mobile, key: '' });
+            bx += bw + gap;
+        });
+        i0 += per;
+    }
+    const ky = by + rows * (bh + 8) + 3;
     const avviso = S.termBusy ? 'Lettura della banca dei modelli…' : mobile ? 'Tocca la console per scrivere; Invio esegue.' : 'Scrivi il comando e premi Invio; ↑ e ↓ scorrono il registro, Esc torna indietro.';
-    R.text(fit(avviso, w - x * 2, 'mini'), kx, ky, 'mini', C.dim);
-    U.buttons.push({ id: 'term-focus', label: 'Scrivi un comando', x, y, w: w - x * 2, h: Math.max(160, by - y - 14), action: () => startEdit('terminale') });
+    R.text(fit(avviso, cw, 'mini'), x, ky, 'mini', C.dim);
+    U.buttons.push({ id: 'term-focus', label: 'Scrivi un comando', x, y, w: cw, h: Math.max(160, by - y - 16), action: () => startEdit('terminale') });
 }
 function quizUI() {
     const w = R.w, h = R.h, mobile = w < 850, qs = quizList();

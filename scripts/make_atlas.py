@@ -13,8 +13,10 @@ fonts={
  'micro':('/usr/share/fonts/opentype/inter/Inter-Medium.otf',13,3),
  'number':('/usr/share/fonts/opentype/inter/InterDisplay-Light.otf',42,2.5),
  'serif':('/usr/share/fonts/truetype/noto/NotoSerif-Regular.ttf',20,3),
- # 2.1.0: the console of the simulations needs a face whose characters all take the same width.
- 'mono':('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',15,3)
+ # 2.1.0: the console of the simulations needs a face whose characters all take the same width. The small size
+ # fits a telephone, the large one is what a wide screen reads.
+ 'mono':('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',15,3),
+ 'mono2':('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',18,3)
 }
 chars=''.join(chr(i) for i in range(32,127))+'àèéìíîòùúÀÈÉÌÒÙ°²³μλπτΔΣ∑∂∇∞≈≠≤≥→↗←↑↓×·•◌●◯✦☼☾∈ΩβαγδεηθρφψωΓΛΠΦΨ↔⁰¹₂₃₄₅₆₇₈₉⋅—–«»…✓□◈'
 chars+='’‘“”−◂▸⚙αβγδΓΛΞΠΣΦΨΩ₀₁₊₋₌∅∩∪∀∃⊂⊆∉⇒⇔√⁴⁵'
