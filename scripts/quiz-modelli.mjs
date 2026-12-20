@@ -20,7 +20,8 @@ export function conceptsOf(unit) {
     return meta.concetti.split(';').map(s => s.trim()).filter(Boolean);
 }
 export function bankFiles() {
-    return fs.existsSync(new URL(DIR, root)) ? fs.readdirSync(new URL(DIR, root)).filter(f => f.endsWith('.json')).sort() : [];
+    // index.json is the register the site reads, not a bank (2.1.0).
+    return fs.existsSync(new URL(DIR, root)) ? fs.readdirSync(new URL(DIR, root)).filter(f => f.endsWith('.json') && f !== 'index.json').sort() : [];
 }
 /** Reads a file of templates and checks it against the card of its unit. */
 export function readTemplates(file) {
@@ -66,19 +67,34 @@ export function document(banks) {
     return L.join('\n');
 }
 
+/** The register the site reads to list the scopes of a simulation and load one bank at a time (2.1.0). */
+export function index(banks) {
+    return JSON.stringify({
+        schemaVersion: 1,
+        banche: banks.map(b => ({
+            unit: b.unit, planet: b.bank.planet, discipline: b.bank.discipline, title: b.bank.title,
+            path: 'content/quiz-modelli/' + b.file, modelli: b.bank.templates.length, concetti: b.concepts.length,
+            riserva: b.bank.templates.reduce((t, x) => t + reserveOf(x).valid, 0)
+        }))
+    }, null, 1) + '\n';
+}
+
 export function build() {
     const banks = bankFiles().map(readTemplates);
-    return { banks, doc: document(banks) };
+    return { banks, doc: document(banks), register: index(banks) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-    const { banks, doc } = build(), out = 'docs/QUIZ_MODELLI.md';
+    const { banks, doc, register } = build(), out = 'docs/QUIZ_MODELLI.md', reg = 'content/quiz-modelli/index.json';
     if (process.argv.includes('--check')) {
         const old = fs.existsSync(new URL(out, root)) ? read(out) : '';
         if (old !== doc) { console.error(out + ' non corrisponde al codice'); process.exit(1); }
+        const oldReg = fs.existsSync(new URL(reg, root)) ? read(reg) : '';
+        if (oldReg !== register) { console.error(reg + ' non corrisponde ai modelli'); process.exit(1); }
         console.log('Modelli aggiornati.');
     } else {
         fs.writeFileSync(new URL(out, root), doc);
+        fs.writeFileSync(new URL(reg, root), register);
         const miss = banks.filter(b => b.missing.length);
         console.log(`Modelli: ${banks.reduce((t, b) => t + b.bank.templates.length, 0)} su ${banks.length} unità.`);
         if (miss.length) console.log('Concetti scoperti: ' + miss.map(b => `${b.unit} (${b.missing.length})`).join(', '));

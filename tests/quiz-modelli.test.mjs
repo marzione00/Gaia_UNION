@@ -5,7 +5,7 @@ import { conceptsOf, readTemplates, build } from '../scripts/quiz-modelli.mjs';
 // The parametric templates of the questions (2.1.0): every draw is verified, so a wrong formula is caught here.
 const root = new URL('../', import.meta.url), read = p => fs.readFileSync(new URL(p, root), 'utf8');
 const DIR = 'content/quiz-modelli/';
-const files = fs.existsSync(new URL(DIR, root)) ? fs.readdirSync(new URL(DIR, root)).filter(f => f.endsWith('.json')).sort() : [];
+const files = fs.existsSync(new URL(DIR, root)) ? fs.readdirSync(new URL(DIR, root)).filter(f => f.endsWith('.json') && f !== 'index.json').sort() : [];
 const banks = files.map(f => ({ file: f, bank: JSON.parse(read(DIR + f)) }));
 const DRAWS = 200;
 const STYLE = [/—/, /\bnon (solo|soltanto)\b/i, /\bnon\b[^.;:\n]{0,80}\bma\b/i, /\bnon\b[^.;\n]{0,70}:/i, /, e non /i, /, non /i, /, ma non /i];

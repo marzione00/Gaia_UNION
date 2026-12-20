@@ -1,0 +1,255 @@
+{
+ "schemaVersion": 1,
+ "banche": [
+  {
+   "unit": "math-a",
+   "planet": 12,
+   "discipline": "Matematica",
+   "title": "Dagli zeri alla struttura di un polinomio · modelli parametrici",
+   "path": "content/quiz-modelli/math-a.json",
+   "modelli": 18,
+   "concetti": 19,
+   "riserva": 65328
+  },
+  {
+   "unit": "math-b",
+   "planet": 13,
+   "discipline": "Matematica",
+   "title": "Esistenza, unicità e approssimazione · modelli parametrici",
+   "path": "content/quiz-modelli/math-b.json",
+   "modelli": 17,
+   "concetti": 19,
+   "riserva": 58385
+  },
+  {
+   "unit": "math-c01",
+   "planet": 1,
+   "discipline": "Matematica",
+   "title": "Linguaggio e ragionamento matematico · modelli parametrici",
+   "path": "content/quiz-modelli/math-c01.json",
+   "modelli": 18,
+   "concetti": 21,
+   "riserva": 55819
+  },
+  {
+   "unit": "math-c02",
+   "planet": 2,
+   "discipline": "Matematica",
+   "title": "Algebra · modelli parametrici",
+   "path": "content/quiz-modelli/math-c02.json",
+   "modelli": 17,
+   "concetti": 20,
+   "riserva": 137402
+  },
+  {
+   "unit": "math-c03",
+   "planet": 3,
+   "discipline": "Matematica",
+   "title": "Radicali · modelli parametrici",
+   "path": "content/quiz-modelli/math-c03.json",
+   "modelli": 19,
+   "concetti": 19,
+   "riserva": 178647
+  },
+  {
+   "unit": "math-c04",
+   "planet": 4,
+   "discipline": "Matematica",
+   "title": "Equazioni e sistemi · modelli parametrici",
+   "path": "content/quiz-modelli/math-c04.json",
+   "modelli": 25,
+   "concetti": 19,
+   "riserva": 12501981
+  },
+  {
+   "unit": "math-c05",
+   "planet": 5,
+   "discipline": "Matematica",
+   "title": "Disequazioni e insiemi soluzione · modelli parametrici",
+   "path": "content/quiz-modelli/math-c05.json",
+   "modelli": 17,
+   "concetti": 19,
+   "riserva": 124099
+  },
+  {
+   "unit": "math-c06",
+   "planet": 6,
+   "discipline": "Matematica",
+   "title": "Esponenziali e logaritmi · modelli parametrici",
+   "path": "content/quiz-modelli/math-c06.json",
+   "modelli": 20,
+   "concetti": 20,
+   "riserva": 3796
+  },
+  {
+   "unit": "math-c07",
+   "planet": 7,
+   "discipline": "Matematica",
+   "title": "Geometria analitica e coniche · modelli parametrici",
+   "path": "content/quiz-modelli/math-c07.json",
+   "modelli": 16,
+   "concetti": 19,
+   "riserva": 35784
+  },
+  {
+   "unit": "math-c08",
+   "planet": 8,
+   "discipline": "Matematica",
+   "title": "Funzioni e trasformazioni · modelli parametrici",
+   "path": "content/quiz-modelli/math-c08.json",
+   "modelli": 18,
+   "concetti": 19,
+   "riserva": 241637
+  },
+  {
+   "unit": "math-c09",
+   "planet": 9,
+   "discipline": "Matematica",
+   "title": "Goniometria e trigonometria · modelli parametrici",
+   "path": "content/quiz-modelli/math-c09.json",
+   "modelli": 16,
+   "concetti": 19,
+   "riserva": 4247
+  },
+  {
+   "unit": "math-c10",
+   "planet": 10,
+   "discipline": "Matematica",
+   "title": "Calcolo combinatorio, probabilità e statistica · modelli parametrici",
+   "path": "content/quiz-modelli/math-c10.json",
+   "modelli": 18,
+   "concetti": 19,
+   "riserva": 3970
+  },
+  {
+   "unit": "math-c11",
+   "planet": 11,
+   "discipline": "Matematica",
+   "title": "Geometria euclidea e solidi · modelli parametrici",
+   "path": "content/quiz-modelli/math-c11.json",
+   "modelli": 18,
+   "concetti": 19,
+   "riserva": 55877
+  },
+  {
+   "unit": "math-p01",
+   "planet": 14,
+   "discipline": "Matematica",
+   "title": "Logica, induzione e conteggi · modelli parametrici",
+   "path": "content/quiz-modelli/math-p01.json",
+   "modelli": 19,
+   "concetti": 19,
+   "riserva": 1108
+  },
+  {
+   "unit": "math-p02",
+   "planet": 15,
+   "discipline": "Matematica",
+   "title": "Algebra lineare e ottimizzazione · modelli parametrici",
+   "path": "content/quiz-modelli/math-p02.json",
+   "modelli": 19,
+   "concetti": 19,
+   "riserva": 446188
+  },
+  {
+   "unit": "math-p03",
+   "planet": 16,
+   "discipline": "Matematica",
+   "title": "Aritmetica modulare, numeri complessi e codici · modelli parametrici",
+   "path": "content/quiz-modelli/math-p03.json",
+   "modelli": 20,
+   "concetti": 20,
+   "riserva": 647758
+  },
+  {
+   "unit": "math-p04",
+   "planet": 17,
+   "discipline": "Matematica",
+   "title": "Limiti, derivate e integrali · modelli parametrici",
+   "path": "content/quiz-modelli/math-p04.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 11497
+  },
+  {
+   "unit": "math-p05",
+   "planet": 18,
+   "discipline": "Matematica",
+   "title": "Radici, campi e nuovi sistemi numerici · modelli parametrici",
+   "path": "content/quiz-modelli/math-p05.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 6883
+  },
+  {
+   "unit": "math-p06",
+   "planet": 19,
+   "discipline": "Matematica",
+   "title": "Geometrie, trasformazioni e simmetrie · modelli parametrici",
+   "path": "content/quiz-modelli/math-p06.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 241375
+  },
+  {
+   "unit": "math-p07",
+   "planet": 20,
+   "discipline": "Matematica",
+   "title": "Probabilità, informazione e fenomeni collettivi · modelli parametrici",
+   "path": "content/quiz-modelli/math-p07.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 4153
+  },
+  {
+   "unit": "math-p08",
+   "planet": 21,
+   "discipline": "Matematica",
+   "title": "Iterazioni, stabilità e precisione numerica · modelli parametrici",
+   "path": "content/quiz-modelli/math-p08.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 1594
+  },
+  {
+   "unit": "math-p09",
+   "planet": 22,
+   "discipline": "Matematica",
+   "title": "Onde, frequenze e ricostruzione · modelli parametrici",
+   "path": "content/quiz-modelli/math-p09.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 19006
+  },
+  {
+   "unit": "math-p10",
+   "planet": 23,
+   "discipline": "Matematica",
+   "title": "Reti, conservazione e strategie · modelli parametrici",
+   "path": "content/quiz-modelli/math-p10.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 7569
+  },
+  {
+   "unit": "math-p11",
+   "planet": 24,
+   "discipline": "Matematica",
+   "title": "Scala, energia, equilibrio e trasformazioni · modelli parametrici",
+   "path": "content/quiz-modelli/math-p11.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 19540
+  },
+  {
+   "unit": "math-p12",
+   "planet": 25,
+   "discipline": "Matematica",
+   "title": "Oscillazioni, molecole e quantizzazione · modelli parametrici",
+   "path": "content/quiz-modelli/math-p12.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 5828
+  }
+ ]
+}
