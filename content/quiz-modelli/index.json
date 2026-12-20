@@ -90,6 +90,17 @@
    "riserva": 979
   },
   {
+   "unit": "chemistry-09",
+   "planet": 58,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Forze intermolecolari · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-09.json",
+   "modelli": 21,
+   "concetti": 15,
+   "riserva": 1950
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

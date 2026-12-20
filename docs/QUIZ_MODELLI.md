@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1222 su 73 unità delle 125 con moduli, per una riserva di 9.313.867 quesiti concreti. I concetti coperti sono 1231 dei 1231 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1243 su 74 unità delle 125 con moduli, per una riserva di 9.315.817 quesiti concreti. I concetti coperti sono 1246 dei 1246 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -16,6 +16,7 @@ Finora i modelli sono 1222 su 73 unità delle 125 con moduli, per una riserva di
 | chemistry-06 | 17 | 30.516 | 18 | 18 | nessuno |
 | chemistry-07 | 20 | 54.958 | 16 | 16 | nessuno |
 | chemistry-08 | 17 | 979 | 17 | 17 | nessuno |
+| chemistry-09 | 21 | 1950 | 15 | 15 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -292,6 +293,34 @@ Difficoltà: 4 base, 10 media, 6 alta.
 | `pc08-ordini` | ordini di grandezza | media | 90 | 72 | ordini di grandezza; misura della forma molecolare |
 
 Difficoltà: 4 base, 10 media, 3 alta.
+
+## chemistry-09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc09-intra-inter` | forze dentro e fra le molecole | base | 70 | 279 | forze intramolecolari e intermolecolari |
+| `pc09-polarizzabilita` | forze di dispersione e polarizzabilità | base | 80 | 338 | forze di dispersione e polarizzabilità |
+| `pc09-london` | legge di London | alta | 100 | 25 | forze di dispersione e polarizzabilità |
+| `pc09-forma` | forma e superficie di contatto | base | 80 | 130 | forma delle molecole e superficie di contatto |
+| `pc09-dipoli` | attrazioni fra dipoli | media | 100 | 21 | attrazioni fra dipoli permanenti |
+| `pc09-legami-idrogeno` | legame a idrogeno | media | 100 | 30 | legame a idrogeno |
+| `pc09-ghiaccio-legami` | energia del legame a idrogeno nel ghiaccio | media | 100 | 38 | legame a idrogeno; struttura del ghiaccio e densità dell'acqua |
+| `pc09-ghiaccio-volume` | densità del ghiaccio | media | 100 | 39 | struttura del ghiaccio e densità dell'acqua |
+| `pc09-idratazione` | attrazioni fra ioni e dipoli | media | 90 | 140 | attrazioni fra ioni e dipoli e idratazione |
+| `pc09-orientamento` | idratazione | base | 70 | 42 | attrazioni fra ioni e dipoli e idratazione; solubilità e regola del simile |
+| `pc09-ebollizione` | confronto delle forze | base | 80 | 46 | confronto delle forze e temperature di ebollizione; attrazioni fra dipoli permanenti |
+| `pc09-trouton` | regola di Trouton | media | 90 | 34 | entalpia di vaporizzazione e regola di Trouton |
+| `pc09-trouton-ordine` | regola di Trouton | media | 90 | 88 | entalpia di vaporizzazione e regola di Trouton; legame a idrogeno |
+| `pc09-capillarita` | capillarità | media | 110 | 41 | tensione superficiale e capillarità |
+| `pc09-viscosita` | viscosità | base | 70 | 147 | viscosità |
+| `pc09-simile` | solubilità e regola del simile | base | 70 | 23 | solubilità e regola del simile |
+| `pc09-serie` | solubilità lungo una serie omologa | alta | 110 | 43 | solubilità e regola del simile |
+| `pc09-micelle` | micelle e membrane | base | 70 | 33 | micelle e membrane |
+| `pc09-mole` | energia per coppia ed energia per mole | media | 90 | 89 | energia termica e confronto con RT |
+| `pc09-rt` | energia termica e confronto con RT | media | 90 | 224 | energia termica e confronto con RT |
+| `pc09-ordini` | ordini di grandezza | media | 90 | 100 | ordini di grandezza |
+
+Difficoltà: 8 base, 11 media, 2 alta.
 
 ## math-a
 

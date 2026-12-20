@@ -1,0 +1,1091 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-09",
+ "planet": 58,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Forze intermolecolari · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc09-intra-inter",
+   "topic": "forze dentro e fra le molecole",
+   "concepts": [
+    "forze intramolecolari e intermolecolari"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "H",
+     "from": 15,
+     "to": 45,
+     "step": 1
+    },
+    {
+     "name": "E",
+     "from": 400,
+     "to": 480,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(H)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Per far bollire una mole di un liquido molecolare servono \\({{H}}\\ \\mathrm{kJ}\\); per spezzare un legame covalente della sua molecola ne servono circa \\({{E}}\\ \\mathrm{kJ/mol}\\). Che cosa si rompe durante l’ebollizione?",
+   "explanation": "Il vapore contiene le stesse molecole del liquido: l’ebollizione vince le attrazioni fra le molecole, molto più deboli dei legami covalenti che tengono insieme ogni molecola.",
+   "choices": [
+    {
+     "text": "le attrazioni fra le molecole, che restano intatte",
+     "correct": true
+    },
+    {
+     "text": "i legami covalenti dentro le molecole",
+     "why": "Servirebbero circa \\({{E}}\\ \\mathrm{kJ/mol}\\) per legame, molto più dei \\({{H}}\\ \\mathrm{kJ}\\) misurati."
+    },
+    {
+     "text": "un legame covalente su due",
+     "why": "Il vapore è fatto delle stesse molecole del liquido."
+    },
+    {
+     "text": "i nuclei degli atomi",
+     "why": "Le energie nucleari sono milioni di volte maggiori."
+    },
+    {
+     "text": "niente: l’energia serve soltanto a scaldare il liquido",
+     "why": "Alla temperatura di ebollizione l’energia fornita separa le molecole a temperatura costante."
+    }
+   ]
+  },
+  {
+   "id": "pc09-polarizzabilita",
+   "topic": "forze di dispersione e polarizzabilità",
+   "concepts": [
+    "forze di dispersione e polarizzabilità"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M1",
+     "from": 30,
+     "to": 80,
+     "step": 2
+    },
+    {
+     "name": "dM",
+     "from": 60,
+     "to": 180,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(M1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due sostanze apolari hanno molecole di massa molare \\({{M1}}\\) e \\({{M1+dM}}\\ \\mathrm{g/mol}\\). Quale bolle a temperatura più alta, e perché?",
+   "explanation": "La molecola più grande ha più elettroni, distribuiti in una nube più ampia e più facile da deformare: è più polarizzabile, e le forze di dispersione fra le sue molecole sono più intense.",
+   "choices": [
+    {
+     "text": "quella di massa \\({{M1+dM}}\\ \\mathrm{g/mol}\\), più polarizzabile",
+     "correct": true
+    },
+    {
+     "text": "quella di massa \\({{M1}}\\ \\mathrm{g/mol}\\), più leggera",
+     "why": "Una molecola più piccola ha meno elettroni e forze di dispersione più deboli."
+    },
+    {
+     "text": "bollono alla stessa temperatura, perché sono entrambe apolari",
+     "why": "Anche fra molecole apolari agiscono forze di dispersione, che crescono con la polarizzabilità."
+    },
+    {
+     "text": "quella di massa \\({{M1+dM}}\\ \\mathrm{g/mol}\\), perché ha un dipolo permanente",
+     "why": "Le molecole sono apolari: conta la polarizzabilità."
+    },
+    {
+     "text": "quella di massa \\({{M1}}\\ \\mathrm{g/mol}\\), perché si muove più in fretta",
+     "why": "A pari temperatura conta l’intensità delle attrazioni."
+    }
+   ]
+  },
+  {
+   "id": "pc09-london",
+   "topic": "legge di London",
+   "concepts": [
+    "forze di dispersione e polarizzabilità"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      10
+     ]
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "pow(f,6)",
+   "check": "risposta-pow(f,6)",
+   "prompt": "L’energia di dispersione fra due atomi va come \\(1/r^6\\). Di quante volte diminuisce se la distanza diventa \\({{f}}\\) volte più grande (esempio \\({{ctx}}\\))?",
+   "explanation": "Il fattore è \\({{f}}^6={{risposta}}\\): l’attrazione di dispersione si spegne in fretta con la distanza.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "pow(f,3)",
+     "why": "Il cubo vale per l’energia fra due dipoli permanenti allineati."
+    },
+    {
+     "value": "pow(f,2)",
+     "why": "La distanza entra con l’esponente sei."
+    },
+    {
+     "value": "6*f",
+     "why": "La distanza entra con la sesta potenza, invece di un fattore sei."
+    },
+    {
+     "value": "pow(f,12)",
+     "why": "La dodicesima potenza descrive la repulsione a corta distanza."
+    }
+   ]
+  },
+  {
+   "id": "pc09-forma",
+   "topic": "forma e superficie di contatto",
+   "concepts": [
+    "forma delle molecole e superficie di contatto"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T1",
+     "from": 28,
+     "to": 40
+    },
+    {
+     "name": "dT",
+     "from": 12,
+     "to": 30,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(T1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due isomeri con la stessa formula bruta sono apolari: quello a catena lineare bolle a \\({{T1}}\\ ^\\circ\\mathrm{C}\\), quello molto ramificato, quasi sferico, a \\({{T1-dT}}\\ ^\\circ\\mathrm{C}\\). Come si spiega la differenza?",
+   "explanation": "Le molecole allungate si affiancano lungo tutta la catena, con una grande superficie di contatto: le forze di dispersione sono più intense che fra molecole compatte, che si toccano in pochi punti.",
+   "choices": [
+    {
+     "text": "la molecola lineare offre più superficie di contatto alle vicine",
+     "correct": true
+    },
+    {
+     "text": "la molecola ramificata ha più elettroni",
+     "why": "Gli isomeri hanno gli stessi atomi e quindi gli stessi elettroni."
+    },
+    {
+     "text": "la molecola lineare forma legami a idrogeno",
+     "why": "Le molecole sono apolari e senza idrogeni legati a N, O o F."
+    },
+    {
+     "text": "la molecola ramificata ha massa maggiore",
+     "why": "Gli isomeri hanno la stessa massa."
+    },
+    {
+     "text": "la molecola lineare ha un dipolo permanente",
+     "why": "Entrambe le molecole sono apolari."
+    }
+   ]
+  },
+  {
+   "id": "pc09-dipoli",
+   "topic": "attrazioni fra dipoli",
+   "concepts": [
+    "attrazioni fra dipoli permanenti"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 5
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 3
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "a*a/(b*b*b)",
+   "check": "risposta*b*b*b-a*a",
+   "prompt": "L’energia di due dipoli allineati vale \\(E=-2\\mu^2/(4\\pi\\varepsilon_0 r^3)\\). Di quale fattore cambia se il momento dipolare diventa \\({{a}}\\) volte più grande e la distanza \\({{b}}\\) volte più grande (esempio \\({{ctx}}\\))?",
+   "explanation": "Il momento entra al quadrato e la distanza al cubo: il fattore è \\({{a}}^2/{{b}}^3={{frac(a*a,b*b*b)}}\\).",
+   "format": "\\({{frac(round(valore*46656),46656)}}\\)",
+   "distractors": [
+    {
+     "value": "a/(b*b*b)",
+     "why": "Il momento dipolare entra al quadrato: \\(\\mu^2\\)."
+    },
+    {
+     "value": "a*a/(b*b)",
+     "why": "La distanza entra al cubo."
+    },
+    {
+     "value": "a*a/pow(b,6)",
+     "why": "La sesta potenza vale per le forze di dispersione."
+    },
+    {
+     "value": "a*a*b*b*b",
+     "why": "L’energia diminuisce quando la distanza cresce."
+    }
+   ]
+  },
+  {
+   "id": "pc09-legami-idrogeno",
+   "topic": "legame a idrogeno",
+   "concepts": [
+    "legame a idrogeno"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "h",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "p",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "min(h,p)",
+   "check": "risposta-min(h,p)",
+   "prompt": "Una molecola (esempio \\({{ctx}}\\)) ha atomi di idrogeno legati a ossigeno o azoto, \\({{h}}\\), e coppie solitarie su ossigeno o azoto, \\({{p}}\\). Nel liquido puro ogni legame a idrogeno unisce un idrogeno di una molecola a una coppia solitaria di un’altra. Quanti legami a idrogeno per molecola si possono formare al massimo, in media?",
+   "explanation": "Ogni legame richiede un donatore e un accettore, e ogni molecola ne offre \\({{h}}\\) e \\({{p}}\\). In tutto il liquido i legami sono limitati dal più scarso dei due: \\({{risposta}}\\) per molecola.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "h+p",
+     "why": "Quelle sono le partecipazioni di una molecola; ogni legame è condiviso fra due."
+    },
+    {
+     "value": "0",
+     "why": "Gli idrogeni legati a ossigeno o azoto si legano alle coppie solitarie delle molecole vicine."
+    },
+    {
+     "value": "h*p",
+     "why": "I donatori e gli accettori si accoppiano uno a uno."
+    },
+    {
+     "value": "2*min(h,p)",
+     "why": "Ogni legame unisce due molecole e va contato una volta."
+    }
+   ]
+  },
+  {
+   "id": "pc09-ghiaccio-legami",
+   "topic": "energia del legame a idrogeno nel ghiaccio",
+   "concepts": [
+    "legame a idrogeno",
+    "struttura del ghiaccio e densità dell'acqua"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "H",
+     "from": 40,
+     "to": 64
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(H)"
+   ],
+   "answer": "H/2",
+   "check": "risposta-H/2",
+   "prompt": "Nel ghiaccio (esempio \\({{ctx}}\\)) ogni molecola partecipa a quattro legami a idrogeno, ciascuno condiviso con una vicina. L’entalpia di sublimazione vale \\({{H}}\\ \\mathrm{kJ/mol}\\). Quanto vale, in prima stima, un legame a idrogeno?",
+   "explanation": "Quattro partecipazioni per molecola, ciascuna metà di un legame, fanno due legami per molecola: \\({{H}}/2={{risposta}}\\ \\mathrm{kJ/mol}\\), una stima per eccesso perché la sublimazione vince anche le forze di dispersione.",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "H/4",
+     "why": "Ogni legame è condiviso fra due molecole: per molecola i legami sono due."
+    },
+    {
+     "value": "H",
+     "why": "La sublimazione rompe due legami per molecola."
+    },
+    {
+     "value": "2*H",
+     "why": "L’entalpia si divide per il numero di legami."
+    },
+    {
+     "value": "4*H",
+     "why": "L’entalpia si divide per il numero di legami."
+    }
+   ]
+  },
+  {
+   "id": "pc09-ghiaccio-volume",
+   "topic": "densità del ghiaccio",
+   "concepts": [
+    "struttura del ghiaccio e densità dell'acqua"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "2*n",
+   "check": "risposta-2*n",
+   "prompt": "Una bottiglia contiene \\({{23*n}}\\ \\mathrm{g}\\) di acqua, di densità \\(1{,}00\\ \\mathrm{g/cm^3}\\). L’acqua gela e il ghiaccio ha densità \\(0{,}92\\ \\mathrm{g/cm^3}\\). Di quanto aumenta il volume?",
+   "explanation": "Il ghiaccio occupa \\({{23*n}}/0{,}92={{25*n}}\\ \\mathrm{cm^3}\\), l’acqua \\({{23*n}}\\ \\mathrm{cm^3}\\): l’aumento è di \\({{risposta}}\\ \\mathrm{cm^3}\\). La rete tetraedrica dei legami a idrogeno lascia molto spazio vuoto.",
+   "format": "\\({{valore}}\\ \\mathrm{cm^3}\\)",
+   "distractors": [
+    {
+     "value": "25*n",
+     "why": "Quello è il volume del ghiaccio; si chiede l’aumento."
+    },
+    {
+     "value": "23*n",
+     "why": "Quello è il volume dell’acqua."
+    },
+    {
+     "value": "-2*n",
+     "why": "Il ghiaccio è meno denso dell’acqua: il volume aumenta."
+    },
+    {
+     "value": "4*n",
+     "why": "L’aumento è la differenza fra \\({{25*n}}\\) e \\({{23*n}}\\) centimetri cubi."
+    }
+   ]
+  },
+  {
+   "id": "pc09-idratazione",
+   "topic": "attrazioni fra ioni e dipoli",
+   "concepts": [
+    "attrazioni fra ioni e dipoli e idratazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "z",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "name": "dz",
+     "from": 1,
+     "to": 2
+    },
+    {
+     "name": "r",
+     "from": 60,
+     "to": 120,
+     "step": 10
+    },
+    {
+     "name": "dr",
+     "from": 20,
+     "to": 60,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(z)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Quale di questi cationi ha l’idratazione più esotermica, cioè attrae più fortemente le molecole d’acqua?",
+   "explanation": "L’attrazione fra uno ione e le estremità negative delle molecole d’acqua cresce con la carica dello ione e diminuisce con il suo raggio: vince lo ione più carico e più piccolo.",
+   "choices": [
+    {
+     "text": "carica \\({{z+dz}}\\), raggio \\({{r}}\\ \\mathrm{pm}\\)",
+     "correct": true
+    },
+    {
+     "text": "carica \\({{z}}\\), raggio \\({{r}}\\ \\mathrm{pm}\\)",
+     "why": "A parità di raggio attrae di più lo ione più carico."
+    },
+    {
+     "text": "carica \\({{z+dz}}\\), raggio \\({{r+dr}}\\ \\mathrm{pm}\\)",
+     "why": "A parità di carica attrae di più lo ione più piccolo."
+    },
+    {
+     "text": "carica \\({{z}}\\), raggio \\({{r+dr}}\\ \\mathrm{pm}\\)",
+     "why": "Questo ione ha carica minore e raggio maggiore."
+    },
+    {
+     "text": "carica \\({{z}}\\), raggio \\({{r+2*dr}}\\ \\mathrm{pm}\\)",
+     "why": "Questo ione ha carica minore e raggio maggiore."
+    }
+   ]
+  },
+  {
+   "id": "pc09-orientamento",
+   "topic": "idratazione",
+   "concepts": [
+    "attrazioni fra ioni e dipoli e idratazione",
+    "solubilità e regola del simile"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "z",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "r",
+     "from": 50,
+     "to": 180,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(z)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un catione di carica \\({{z}}\\) e raggio \\({{r}}\\ \\mathrm{pm}\\) passa in soluzione acquosa. Come si dispongono le molecole d’acqua più vicine?",
+   "explanation": "L’ossigeno porta la carica parziale negativa della molecola d’acqua, e si rivolge verso il catione; gli idrogeni, positivi, guardano verso l’esterno.",
+   "choices": [
+    {
+     "text": "con l’ossigeno rivolto verso il catione",
+     "correct": true
+    },
+    {
+     "text": "con gli idrogeni rivolti verso il catione",
+     "why": "Gli idrogeni portano la carica parziale positiva, respinta dal catione."
+    },
+    {
+     "text": "a caso, perché l’acqua è neutra",
+     "why": "L’acqua è neutra ma polare, e i suoi dipoli si orientano."
+    },
+    {
+     "text": "legate al catione con legami covalenti",
+     "why": "L’attrazione fra ione e dipolo è elettrostatica."
+    },
+    {
+     "text": "lontane dal catione, che resta circondato dal vuoto",
+     "why": "Le molecole polari circondano lo ione e ne stabilizzano la carica."
+    }
+   ]
+  },
+  {
+   "id": "pc09-ebollizione",
+   "topic": "confronto delle forze",
+   "concepts": [
+    "confronto delle forze e temperature di ebollizione",
+    "attrazioni fra dipoli permanenti"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M",
+     "from": 30,
+     "to": 120,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Tre sostanze hanno massa molare di circa \\({{M}}\\ \\mathrm{g/mol}\\). La prima è apolare; la seconda è polare, senza idrogeni legati a N, O o F; la terza ha gruppi O-H. Quale ha la temperatura di ebollizione più alta?",
+   "explanation": "A massa simile le forze di dispersione si equivalgono; il dipolo permanente aggiunge attrazione, e i legami a idrogeno ancora di più. Bolle più in alto la terza.",
+   "choices": [
+    {
+     "text": "la terza, che forma legami a idrogeno",
+     "correct": true
+    },
+    {
+     "text": "la prima, perché apolare",
+     "why": "Le molecole apolari hanno soltanto forze di dispersione."
+    },
+    {
+     "text": "la seconda, perché polare",
+     "why": "I legami a idrogeno della terza sono più intensi delle attrazioni fra dipoli."
+    },
+    {
+     "text": "tutte alla stessa temperatura, perché hanno la stessa massa",
+     "why": "A parità di massa contano i dipoli e i legami a idrogeno."
+    },
+    {
+     "text": "la prima e la seconda insieme, prima della terza",
+     "why": "Si chiede quale bolle più in alto."
+    }
+   ]
+  },
+  {
+   "id": "pc09-trouton",
+   "topic": "regola di Trouton",
+   "concepts": [
+    "entalpia di vaporizzazione e regola di Trouton"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "T",
+     "from": 280,
+     "to": 450,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "0.088*T",
+   "check": "risposta-0.088*T",
+   "prompt": "Un liquido apolare bolle a \\({{T}}\\ \\mathrm{K}\\). Quanto vale la sua entalpia di vaporizzazione secondo la regola di Trouton, con \\(88\\ \\mathrm{J/(mol\\,K)}\\)?",
+   "explanation": "La regola dà \\(\\Delta_\\mathrm{vap}H\\simeq88\\cdot{{T}}\\ \\mathrm{J/mol}={{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "88*T",
+     "why": "Il prodotto è in joule alla mole e va portato in kilojoule."
+    },
+    {
+     "value": "0.088*(T-273)",
+     "why": "La regola usa la temperatura assoluta."
+    },
+    {
+     "value": "0.11*T",
+     "why": "Un rapporto di circa 110 spetta ai liquidi con legami a idrogeno."
+    },
+    {
+     "value": "0.0088*T",
+     "why": "Il rapporto vale 88 joule alla mole per kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pc09-trouton-ordine",
+   "topic": "regola di Trouton",
+   "concepts": [
+    "entalpia di vaporizzazione e regola di Trouton",
+    "legame a idrogeno"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "from": 105,
+     "to": 112
+    },
+    {
+     "name": "T",
+     "from": 300,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un liquido bolle a \\({{T}}\\ \\mathrm{K}\\) con entalpia di vaporizzazione di \\({{r*T/1000}}\\ \\mathrm{kJ/mol}\\). Che cosa suggerisce il rapporto fra le due grandezze?",
+   "explanation": "Il rapporto vale \\({{r}}\\ \\mathrm{J/(mol\\,K)}\\), più degli 85-88 della regola di Trouton: il liquido è ordinato dai legami a idrogeno, e vaporizzando perde anche quell’ordine.",
+   "choices": [
+    {
+     "text": "il liquido è ordinato da legami a idrogeno",
+     "correct": true
+    },
+    {
+     "text": "il liquido segue la regola di Trouton come un liquido apolare",
+     "why": "Il rapporto è di \\({{r}}\\ \\mathrm{J/(mol\\,K)}\\), sopra gli 85-88 tipici."
+    },
+    {
+     "text": "il liquido bolle a temperatura molto bassa, come il metano",
+     "why": "Le sostanze che bollono molto in basso hanno rapporti minori."
+    },
+    {
+     "text": "il vapore contiene molecole spezzate",
+     "why": "La vaporizzazione separa le molecole senza spezzarle."
+    },
+    {
+     "text": "il dato è sbagliato, perché il rapporto vale sempre 88",
+     "why": "La regola è empirica e ha eccezioni con un significato fisico."
+    }
+   ]
+  },
+  {
+   "id": "pc09-capillarita",
+   "topic": "capillarità",
+   "concepts": [
+    "tensione superficiale e capillarità"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      0.02,
+      0.024,
+      0.032,
+      0.04,
+      0.048,
+      0.064,
+      0.072,
+      0.08
+     ]
+    },
+    {
+     "name": "rho",
+     "values": [
+      800,
+      1000
+     ]
+    },
+    {
+     "name": "r",
+     "values": [
+      0.1,
+      0.2,
+      0.5,
+      1
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "2*g*10000/(rho*r)",
+   "check": "risposta*rho*r-2*g*10000",
+   "prompt": "Un liquido bagna completamente il vetro e ha tensione superficiale \\({{g}}\\ \\mathrm{N/m}\\) e densità \\({{rho}}\\ \\mathrm{kg/m^3}\\). A che altezza sale in un tubo di raggio \\({{r}}\\ \\mathrm{mm}\\), con \\(h=2\\gamma/(\\rho g r)\\) e \\(g=10\\ \\mathrm{m/s^2}\\)?",
+   "explanation": "Con il raggio in metri, \\(h=2\\cdot{{g}}/({{rho}}\\cdot10\\cdot{{r/1000}})\\ \\mathrm{m}\\), cioè \\({{risposta}}\\ \\mathrm{cm}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{cm}\\)",
+   "distractors": [
+    {
+     "value": "g*10000/(rho*r)",
+     "why": "Nella formula c’è il fattore due."
+    },
+    {
+     "value": "4*g*10000/(rho*r)",
+     "why": "Il fattore è due, una volta."
+    },
+    {
+     "value": "2*g*1000/(rho*r)",
+     "why": "Un metro vale cento centimetri."
+    },
+    {
+     "value": "2*g*100000/(rho*r)",
+     "why": "Un metro vale cento centimetri."
+    }
+   ]
+  },
+  {
+   "id": "pc09-viscosita",
+   "topic": "viscosità",
+   "concepts": [
+    "viscosità"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T1",
+     "from": 5,
+     "to": 25
+    },
+    {
+     "name": "dT",
+     "from": 20,
+     "to": 50,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(dT)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un vasetto di miele passa da \\({{T1}}\\ ^\\circ\\mathrm{C}\\) a \\({{T1+dT}}\\ ^\\circ\\mathrm{C}\\). Che cosa accade alla sua viscosità?",
+   "explanation": "L’agitazione termica aiuta le molecole a superare le attrazioni delle vicine: la viscosità diminuisce rapidamente con la temperatura, e il miele scaldato scorre meglio.",
+   "choices": [
+    {
+     "text": "diminuisce, perché l’agitazione termica aiuta le molecole a scorrere",
+     "correct": true
+    },
+    {
+     "text": "aumenta, perché le molecole si muovono di più",
+     "why": "Il moto più vivace aiuta le molecole a scivolare le une sulle altre."
+    },
+    {
+     "text": "resta uguale, perché le molecole sono le stesse",
+     "why": "La viscosità dipende dalla temperatura."
+    },
+    {
+     "text": "diminuisce, perché le molecole si spezzano",
+     "why": "Le molecole restano intatte."
+    },
+    {
+     "text": "aumenta, perché si formano nuovi legami a idrogeno",
+     "why": "Scaldando, i legami a idrogeno si rompono più spesso."
+    }
+   ]
+  },
+  {
+   "id": "pc09-simile",
+   "topic": "solubilità e regola del simile",
+   "concepts": [
+    "solubilità e regola del simile"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "V",
+     "from": 50,
+     "to": 600,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In \\({{V}}\\ \\mathrm{mL}\\) di esano, un solvente apolare, si prova a sciogliere un piccolo campione. Quale sostanza si scioglie meglio?",
+   "explanation": "Il simile scioglie il simile: un solvente apolare scioglie le sostanze apolari, con le quali scambia forze di dispersione simili a quelle che perde.",
+   "choices": [
+    {
+     "text": "lo iodio, apolare",
+     "correct": true
+    },
+    {
+     "text": "il cloruro di sodio, ionico",
+     "why": "Gli ioni restano legati nel reticolo: l’esano non li stabilizza."
+    },
+    {
+     "text": "il glucosio, ricco di gruppi O-H",
+     "why": "I suoi legami a idrogeno lo legano ad altre molecole polari."
+    },
+    {
+     "text": "il solfato di rame, ionico",
+     "why": "Gli ioni non trovano nell’esano dipoli da cui farsi circondare."
+    },
+    {
+     "text": "il saccarosio, ricco di gruppi O-H",
+     "why": "Lo zucchero si scioglie nei solventi polari."
+    }
+   ]
+  },
+  {
+   "id": "pc09-serie",
+   "topic": "solubilità lungo una serie omologa",
+   "concepts": [
+    "solubilità e regola del simile"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "s1",
+     "values": [
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      32,
+      40,
+      48,
+      60,
+      64,
+      80,
+      96,
+      120
+     ]
+    },
+    {
+     "name": "f",
+     "values": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "d",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "1-min(1,abs((s1/pow(f,d))*1000-round((s1/pow(f,d))*1000))*1000000)",
+    "1-min(1,abs((s1/(f*d))*1000-round((s1/(f*d))*1000))*1000000)"
+   ],
+   "answer": "s1/pow(f,d)",
+   "check": "risposta*pow(f,d)-s1",
+   "prompt": "In una serie di alcoli ogni gruppo \\(\\mathrm{CH_2}\\) aggiunto riduce di circa \\({{f}}\\) volte la solubilità in acqua. Se un alcol scioglie \\({{s1}}\\ \\mathrm{g}\\) in \\(100\\ \\mathrm{g}\\) di acqua, quanti grammi scioglie quello con \\({{d}}\\) gruppi in più?",
+   "explanation": "Ogni gruppo divide per \\({{f}}\\): \\({{s1}}/{{f}}^{{{d}}}={{risposta}}\\ \\mathrm{g}\\). La catena apolare costringe l’acqua a riorganizzare i suoi legami a idrogeno.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{g}\\)",
+   "distractors": [
+    {
+     "value": "s1/(f*d)",
+     "why": "I fattori si moltiplicano gruppo dopo gruppo: \\(f^d\\)."
+    },
+    {
+     "value": "s1*pow(f,d)",
+     "why": "La catena apolare più lunga riduce la solubilità."
+    },
+    {
+     "value": "s1/f",
+     "why": "Ogni gruppo aggiunto divide di nuovo."
+    },
+    {
+     "value": "s1-f*d",
+     "why": "Il fattore divide la solubilità, invece di sottrarsi."
+    }
+   ]
+  },
+  {
+   "id": "pc09-micelle",
+   "topic": "micelle e membrane",
+   "concepts": [
+    "micelle e membrane"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 20
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una molecola di sapone ha una testa ionica e una coda di \\({{n}}\\) atomi di carbonio (esempio \\({{ctx}}\\)). Come si dispongono molte di queste molecole in acqua?",
+   "explanation": "Le code apolari sfuggono all’acqua e si raccolgono al centro di una sfera, la micella; le teste ioniche restano all’esterno, a contatto con l’acqua. Allo stesso modo i fosfolipidi formano il doppio strato delle membrane.",
+   "choices": [
+    {
+     "text": "in sfere con le code all’interno e le teste verso l’acqua",
+     "correct": true
+    },
+    {
+     "text": "in sfere con le teste all’interno e le code verso l’acqua",
+     "why": "Le code apolari sono quelle che sfuggono all’acqua."
+    },
+    {
+     "text": "disperse una per una, ciascuna circondata dall’acqua",
+     "why": "Le code apolari costano energia all’acqua che le circonda, e si raggruppano."
+    },
+    {
+     "text": "legate fra loro con legami covalenti fra le code",
+     "why": "Le code si attraggono con forze di dispersione."
+    },
+    {
+     "text": "in uno strato sul fondo del recipiente",
+     "why": "Le molecole si organizzano dentro la soluzione."
+    }
+   ]
+  },
+  {
+   "id": "pc09-mole",
+   "topic": "energia per coppia ed energia per mole",
+   "concepts": [
+    "energia termica e confronto con RT"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1.0,
+     "to": 9.9,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "0.6*x",
+   "check": "risposta-0.6*x",
+   "prompt": "L’attrazione fra due molecole vale \\({{x}}\\cdot10^{-21}\\ \\mathrm{J}\\) per coppia. Quanto vale per una mole di coppie, con \\(N_A\\simeq6{,}0\\cdot10^{23}\\)?",
+   "explanation": "Si moltiplica per la costante di Avogadro: \\({{x}}\\cdot10^{-21}\\cdot6{,}0\\cdot10^{23}={{600*x}}\\ \\mathrm{J/mol}={{risposta}}\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "600*x",
+     "why": "Quel valore è in joule alla mole."
+    },
+    {
+     "value": "6*x",
+     "why": "Il prodotto delle potenze di dieci vale \\(10^2\\)."
+    },
+    {
+     "value": "0.06*x",
+     "why": "Il prodotto delle potenze di dieci vale \\(10^2\\)."
+    },
+    {
+     "value": "x",
+     "why": "Il valore per coppia va moltiplicato per la costante di Avogadro."
+    }
+   ]
+  },
+  {
+   "id": "pc09-rt",
+   "topic": "energia termica e confronto con RT",
+   "concepts": [
+    "energia termica e confronto con RT"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "E",
+     "from": 0.4,
+     "to": 1.8,
+     "step": 0.1
+    },
+    {
+     "name": "T",
+     "from": 250,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due atomi di un gas nobile si attraggono con un’energia di \\({{E}}\\ \\mathrm{kJ/mol}\\). A \\({{T}}\\ \\mathrm{K}\\) l’energia termica \\(RT\\) vale \\({{0.00831*T|2}}\\ \\mathrm{kJ/mol}\\). Che cosa accade alle coppie di atomi?",
+   "explanation": "L’attrazione è minore dell’energia termica: gli urti separano continuamente le coppie, e la sostanza resta un gas.",
+   "choices": [
+    {
+     "text": "gli urti le separano continuamente, e la sostanza resta un gas",
+     "correct": true
+    },
+    {
+     "text": "restano unite stabilmente, e la sostanza condensa",
+     "why": "Servirebbe un’attrazione grande rispetto a \\(RT\\)."
+    },
+    {
+     "text": "formano molecole biatomiche con un legame covalente",
+     "why": "L’attrazione di dispersione è molto più debole di un legame covalente."
+    },
+    {
+     "text": "si respingono, perché gli atomi sono neutri",
+     "why": "Fra atomi neutri agiscono forze di dispersione attrattive."
+    },
+    {
+     "text": "restano unite soltanto sopra \\({{T}}\\ \\mathrm{K}\\)",
+     "why": "Scaldando l’agitazione termica cresce."
+    }
+   ]
+  },
+  {
+   "id": "pc09-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "E",
+     "from": 0.5,
+     "to": 50,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(E)"
+   ],
+   "answer": "floor(log10(E*1000/6.02e23))",
+   "check": "risposta-floor(log10(E*1000/6.02e23))",
+   "prompt": "Un’attrazione intermolecolare vale \\({{E}}\\ \\mathrm{kJ/mol}\\). Qual è l’ordine di grandezza, in joule, dell’energia per una sola coppia di molecole?",
+   "explanation": "Si porta in joule e si divide per la costante di Avogadro: \\({{E}}\\cdot10^3/6{,}02\\cdot10^{23}\\) è dell’ordine di \\(10^{{{risposta}}}\\ \\mathrm{J}\\).",
+   "format": "\\(10^{{{valore}}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(E*1000/6.02e23))+1",
+     "why": "Il conto va rifatto con l’energia data."
+    },
+    {
+     "value": "floor(log10(E*1000/6.02e23))-1",
+     "why": "Il conto va rifatto con l’energia data."
+    },
+    {
+     "value": "floor(log10(E/6.02e23))",
+     "why": "I kilojoule vanno portati in joule."
+    },
+    {
+     "value": "floor(log10(E*1000))",
+     "why": "Quella è l’energia di una mole di coppie."
+    }
+   ]
+  }
+ ]
+}
