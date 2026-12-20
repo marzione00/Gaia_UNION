@@ -1685,7 +1685,7 @@
     {
       "path": "src/quiz/terminale.js",
       "status": 200,
-      "bytes": 14435,
+      "bytes": 16934,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1697,7 +1697,7 @@
     {
       "path": "src/quiz/vista.js",
       "status": 200,
-      "bytes": 12474,
+      "bytes": 12683,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1745,7 +1745,7 @@
     {
       "path": "src/navigation/ricerca.js",
       "status": 200,
-      "bytes": 11495,
+      "bytes": 11508,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1961,7 +1961,7 @@
     {
       "path": "src/navigation/atlas-ui.js",
       "status": 200,
-      "bytes": 50337,
+      "bytes": 50354,
       "type": "text/javascript; charset=utf-8"
     },
     {
@@ -1979,7 +1979,7 @@
     {
       "path": "src/app.js",
       "status": 200,
-      "bytes": 465933,
+      "bytes": 466219,
       "type": "text/javascript; charset=utf-8"
     },
     {

@@ -20,7 +20,7 @@ test('console: la scena è registrata e raggiungibile', () => {
     // 2.2.0: la console ha una voce sua nella barra del sito, quindi un gruppo suo e una riga sotto il nome.
     assert.match(app, /\['terminale', 'SIMULAZIONI'\]/, 'la console non sta nella barra del sito');
     assert.match(app, /terminale: \['terminale'\]/, 'la scena non ha il suo gruppo nel menù');
-    assert.match(app, /terminale: 'prove a tempo'/, 'manca la riga sotto la voce del menù');
+    assert.match(app, /terminale: 'mettiti alla prova'/, 'manca la riga sotto la voce del menù');
     for (const id of ['open-terminal', 'brief-sim', 'term-focus']) assert.ok(app.includes(`'${id}'`), `manca il pulsante ${id}`);
     assert.equal(resolveRoute('#/terminale', modules, ['math-c08']).scene, 'terminale');
 });

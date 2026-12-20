@@ -90,7 +90,7 @@ async def main():
             await page.evaluate("() => { GAIA.state.menu = false; GAIA.atlas.open('welcome'); }")
             await calma(600)
             benvenuto = await page.evaluate("GAIA.buttons.some(b => b.id === 'atlas-welcome-sim')")
-            check(f'{etichetta}: il benvenuto offre la prova a tempo', benvenuto)
+            check(f'{etichetta}: il benvenuto offre di mettersi alla prova', benvenuto)
             await page.evaluate("GAIA.atlas.close()")
             await calma(400)
 

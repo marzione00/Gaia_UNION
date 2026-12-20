@@ -18,12 +18,20 @@ Il codice sta in cinque file, nessuno dei quali tocca il canvas tranne l'ultimo:
 
 ## La prova
 
-La lunghezza sta dentro una sessione di studio: venti quesiti per una unità, quaranta per una disciplina. Il tempo è
-la somma dei secondi dichiarati dai modelli estratti, quindi dipende dai quesiti usciti: una prova su una unità di
-matematica dura dai 25 ai 38 minuti, con mediana 33, e una di fisica dai 26 ai 46, con mediana 39, perché un problema
-di fisica chiede più tempo di un calcolo algebrico. Una prova di disciplina intera sta sui 62 minuti in matematica e
-sui 75 in fisica. Chi vuole una prova più lunga la chiede con `SIM <ambito> <quanti>`, fino alla riserva dell'ambito.
-Il cronometro resta scritto sopra il prompt e alla scadenza la prova si consegna da sé.
+Le prove sono due, e la console lo dice all'avvio, nei suoi primi due pulsanti e in due comandi che le spiegano per
+esteso. `SIM <codice unità>`, per esempio `SIM math-c04`, prova una sola unità con venti quesiti presi dai suoi
+modelli; `UNITA` elenca i codici e rimanda ad `AMBITI` per averli tutti. `SIM <disciplina>`, per esempio `SIM fisica`,
+è la prova complessiva: quaranta quesiti presi a turno da tutte le unità di quella materia, e `DISCIPLINE` elenca le
+materie con quante unità e quanti modelli portano. `SIM tutto` mescola le discipline. Alla prova di una sola unità si
+arriva anche dalla sua scheda, dove il pulsante PROVA DI QUESTA UNITÀ la avvia già puntata su quell'unità. Chi vuole
+una prova più lunga aggiunge il numero: `SIM <ambito> <quanti>`, fino alla riserva dell'ambito.
+
+La prova non ha scadenza. Il cronometro sopra il prompt conta da quanto si è alla prova, la barra dice a che punto si
+è arrivati, e `STOP` consegna quando lo studente decide. Resta il tempo indicativo, cioè la somma dei secondi
+dichiarati dai modelli estratti: la console lo annuncia all'avvio, `TEMPO` lo ripete accanto al tempo già speso e il
+referto confronta i due. Per una unità di matematica sono dai 25 ai 38 minuti, con mediana 33; per una di fisica dai
+26 ai 46, con mediana 39, perché un problema di fisica chiede più tempo di un calcolo algebrico; per una disciplina
+intera sono 62 minuti in matematica e 75 in fisica.
 
 La composizione gira a turno fra le unità dell'ambito e, dentro ciascuna, fra i concetti della carta editoriale, così
 le prime domande si distribuiscono sulla carta invece di addensarsi su un argomento. A parità di concetto prende il
@@ -51,19 +59,19 @@ alle discipline dove la divisione non corre lungo i capitoli.
 
 ## I comandi
 
-`SIM <ambito> [n]` avvia la prova, `A`–`E` registrano la risposta e passano avanti, `SKIP` e `BACK` si muovono fra i
-quesiti, `TIME` dice quanto resta, `STOP` consegna, `REVIEW` ripassa gli errori, `SEED <n> [ambito] [quesiti]` ripete
-una prova identica, `LAST` ristampa l'ultima valutazione, `SCOPES` elenca gli ambiti, `CLEAR` pulisce lo schermo,
-`HELP` elenca tutto. Valgono anche le parole italiane: `AIUTO`, `AMBITI`, `SALTA`, `INDIETRO`, `TEMPO`, `CONSEGNA`,
-`RIPASSA`, `ESITO`.
+`UNITA` e `DISCIPLINE` spiegano le due prove, `SIM <ambito> [n]` ne avvia una, `A`–`E` registrano la risposta e
+passano avanti, `SKIP` e `BACK` si muovono fra i quesiti, `TIME` dice da quanto si è alla prova, `STOP` consegna,
+`REVIEW` ripassa gli errori, `SEED <n> [ambito] [quesiti]` ripete una prova identica, `LAST` ristampa l'ultima
+valutazione, `SCOPES` elenca gli ambiti, `CLEAR` pulisce lo schermo, `HELP` elenca tutto. Valgono anche le parole
+italiane: `AIUTO`, `AMBITI`, `SALTA`, `INDIETRO`, `TEMPO`, `CONSEGNA`, `RIPASSA`, `ESITO`.
 
 ## La console sullo schermo
 
 Il pannello tiene una colonna di lettura invece di allargarsi a tutto lo schermo, al massimo 104 caratteri, e usa due
 corpi del carattere a spaziatura fissa: 18 pixel da 760 pixel di larghezza in su, 15 sotto, così un telefono conserva
 una quarantina di colonne. In cima sta una striscia con l'ambito e l'argomento a sinistra, il numero del quesito, le
-risposte date e il cronometro a destra, e una barra sottile che consuma il tempo della prova, verde finché il tempo
-abbonda, ambra sotto un terzo, rossa sotto un sesto. Quando la riga non ci sta, l'intestazione si accorcia da sé.
+risposte date e il cronometro a destra, e una barra sottile che cresce con i quesiti affrontati. Quando la riga non
+ci sta, l'intestazione si accorcia da sé.
 
 Il quesito sullo schermo sta dentro una fascia più chiara con una barra di colore a sinistra, e le righe scritte prima
 restano in secondo piano, così l'occhio trova subito dove rispondere. Ogni alternativa ha la sua lettera in una
@@ -109,7 +117,7 @@ scelto, e restano in memoria per la sessione (`src/quiz/banche.js`).
 
 Il diario conserva la prova aperta come ambito, seme, lunghezza, indice e risposte date: i quesiti non vengono
 salvati, perché lo stesso seme li ricostruisce uguali, e il diario resta piccolo. Rientrando nella console la prova
-riprende dal quesito dove era rimasta, con il tempo che nel frattempo è passato. Gli esiti consegnati finiscono nella
+riprende dal quesito dove era rimasta, e il cronometro conta anche il tempo passato fuori. Gli esiti consegnati finiscono nella
 scheda TACCUINO del diario, le ultime dodici prove, ciascuna con ambito, valutazione, conteggi e seme.
 
 L'indirizzo porta `ambito`, `seme` e `quesiti` della prova in corso, quindi un docente può consegnare alla classe lo
@@ -119,7 +127,7 @@ identica su qualunque dispositivo.
 ## I test
 
 `tests/simulazione.test.mjs` (11) controlla composizione, giri, punteggio e ripasso; `tests/terminale.test.mjs` (13) i
-comandi, la scadenza del tempo e la ripresa dal diario; `tests/testo.test.mjs` (5) che nessun comando TeX sopravviva
+comandi, il cronometro che sale e la ripresa dal diario; `tests/testo.test.mjs` (5) che nessun comando TeX sopravviva
 nel testo letto a spaziatura fissa e che ogni consegna stia in poche righe; `tests/vista.test.mjs` (7) la griglia, lo
 scorrimento, la riga di stato, i pulsanti e i rettangoli delle alternative; `tests/banche.test.mjs` (6) che si scarichi solo quello che serve;
 `tests/console.test.mjs` (8) la scena dentro il sito, i tasti, l'indirizzo, i campi del diario e la divisione fra

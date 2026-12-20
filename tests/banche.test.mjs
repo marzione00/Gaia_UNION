@@ -80,5 +80,6 @@ test('banche: AMBITI elenca tutto il registro anche senza banche in memoria', ()
     execute(t, 'AMBITI', { banks: [], catalogo: scopesFromRegister(register, true), now: 0 });
     const testo = t.lines.map(l => l.text).join('\n');
     for (const b of register.banche) assert.ok(testo.includes(b.unit), `manca l’unità ${b.unit}`);
-    assert.match(testo, /Matematica\s+\d+ unità/);
+    // 2.2.0: le discipline si scrivono minuscole come il comando che le prende, separate da un punto mediato.
+    assert.match(testo, /matematica · \d+ unità/);
 });

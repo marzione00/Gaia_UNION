@@ -43,9 +43,11 @@ async def main():
             check(f'{label}: AIUTO elenca i comandi', 'COMANDI' in righe and 'CONSEGNA' in righe)
             await type_line('SIM math-c04 5')
             await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
-            run = await page.evaluate('({ n: GAIA.state.terminal.run.questions.length, scope: GAIA.state.terminal.run.scope, secondi: Math.round((GAIA.state.terminal.run.deadline - GAIA.state.terminal.run.startedAt) / 1000) })')
+            run = await page.evaluate('({ n: GAIA.state.terminal.run.questions.length, scope: GAIA.state.terminal.run.scope, scadenza: GAIA.state.terminal.run.deadline ?? null, indicativo: GAIA.state.terminal.run.indicativo })')
             check(f'{label}: la prova parte con i suoi quesiti', run['n'] == 5 and run['scope'] == 'math-c04', str(run))
-            check(f'{label}: il cronometro ha un tempo proprio', 60 < run['secondi'] < 3600, str(run['secondi']))
+            # 2.2.0: nessuna scadenza; resta il tempo indicativo, che il referto confronta con quello impiegato.
+            check(f'{label}: la prova non ha scadenza', run['scadenza'] is None, str(run))
+            check(f'{label}: il tempo indicativo è dichiarato', 60 < run['indicativo'] < 3600, str(run['indicativo']))
             for letter in ['A', 'B', 'C', 'D', 'E']:
                 await type_line(letter)
             date = await page.evaluate('Object.keys(GAIA.state.terminal.run.answers).length')
@@ -78,7 +80,13 @@ async def main():
             # The register alone answers about the scopes, with no bank of another discipline downloaded.
             await type_line('AMBITI')
             ambiti = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
-            check(f'{label}: AMBITI elenca le unità di base', 'math-c11' in ambiti and 'Matematica' in ambiti and 'math-p12' not in ambiti, ambiti[-200:])
+            check(f'{label}: AMBITI elenca le unità di base', 'math-c11' in ambiti and 'matematica' in ambiti and 'math-p12' not in ambiti, ambiti[-200:])
+            # 2.2.0: le due strade sono scritte per esteso, una unità oppure una disciplina intera.
+            await type_line('UNITA')
+            await type_line('DISCIPLINE')
+            strade = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
+            check(f'{label}: UNITA spiega la prova di una sola unità', 'PROVA DI UNA SOLA UNITÀ' in strade and 'SIM <codice unità>' in strade, strade[-200:])
+            check(f'{label}: DISCIPLINE spiega la prova complessiva', 'PROVA COMPLESSIVA DI UNA DISCIPLINA' in strade and 'SIM matematica' in strade, strade[-200:])
             # Gli argomenti avanzati entrano soltanto quando lo studente li include.
             await type_line('AVANZATI')
             await type_line('AMBITI')

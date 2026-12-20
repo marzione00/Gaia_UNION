@@ -2,7 +2,7 @@
 // grid and draws them. The logic of the commands lives in terminale.js and knows nothing of the canvas; here there
 // is no state, so the same rows can be measured in a test.
 import { wrapLines } from './testo.js';
-import { PROMPT, remaining, current, num } from './terminale.js';
+import { PROMPT, trascorso, current, num } from './terminale.js';
 import { celle } from './pioggia.js';
 
 /** Two monospaced sizes: the small one fits a telephone, the large one is what a wide screen reads. */
@@ -70,13 +70,13 @@ export function heading(t, now = Date.now(), cols = MAX_COLS) {
         return { ...stringa(esito, t.avanzati ? 'avanzati inclusi' : 'solo argomenti di base', breve), quota: 1, tempo: null };
     }
     const q = current(t), tot = t.run.questions.length, n = Math.min(t.run.index + 1, tot);
-    const s = remaining(t, now), mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
-    const totale = Math.max(1, Math.round((t.run.deadline - t.run.startedAt) / 1000));
-    const lungo = `quesito ${n}/${tot} · risposte ${Object.keys(t.run.answers).length} · ${mm}:${ss}`;
-    const corto = `${n}/${tot} · ${mm}:${ss}`;
+    // 2.2.0: il cronometro conta quanto dura la prova e la barra dice a che punto è, perché non c'è una scadenza.
+    const s = trascorso(t, now), ore = Math.floor(s / 3600), mm = String(ore ? Math.floor(s / 60) % 60 : Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0') , orologio = (ore ? ore + ':' : '') + mm + ':' + ss;
+    const lungo = `quesito ${n}/${tot} · risposte ${Object.keys(t.run.answers).length} · ${orologio}`;
+    const corto = `${n}/${tot} · ${orologio}`;
     const sinistra = `${t.run.scope}${q ? ' · ' + q.topic : ''}`;
     const scelta = sinistra.length + lungo.length + 3 <= cols ? stringa(sinistra, lungo, t.run.scope) : stringa(sinistra, corto, t.run.scope);
-    return { ...scelta, quota: Math.max(0, Math.min(1, s / totale)), tempo: s };
+    return { ...scelta, quota: Math.max(0, Math.min(1, n / tot)), tempo: s };
 }
 
 /** The same heading in one line, for a narrow screen and for whoever wants it in one piece. */
@@ -87,7 +87,8 @@ export function status(t, now = Date.now(), cols = 80) {
 
 /** The commands of the keyboard offered as buttons, so a telephone needs no keyboard (2.1.0). */
 export function keys(t) {
-    if (!t.run || t.run.ended) return [['SIM', 'SIM matematica'], ['AMBITI', 'SCOPES'], [t.avanzati ? 'SOLO BASE' : 'AVANZATI', 'AVANZATI'], ['AIUTO', 'HELP'], ...(t.report ? [['RIPASSA', 'REVIEW'], ['ESITO', 'LAST']] : [])];
+    // 2.2.0: i due pulsanti dicono subito che si può provare una sola unità oppure una disciplina intera.
+    if (!t.run || t.run.ended) return [['UNA UNITÀ', 'UNITA'], ['UNA DISCIPLINA', 'DISCIPLINE'], [t.avanzati ? 'SOLO BASE' : 'AVANZATI', 'AVANZATI'], ['AIUTO', 'HELP'], ...(t.report ? [['RIPASSA', 'REVIEW'], ['ESITO', 'LAST']] : [])];
     return [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E'], ['SALTA', 'SKIP'], ['INDIETRO', 'BACK'], ['CONSEGNA', 'STOP']];
 }
 
@@ -127,7 +128,7 @@ export function paint(R, C, color, rect, t, { input = '', caret = true, scroll =
     if (h.tempo !== null) {
         const bx = rect.x + 1, by = rect.y + testa - 2, bw = rect.w - 2;
         R.roundRect(bx, by, bw, 3, 1.5, color('#0c1c2e', .95));
-        R.roundRect(bx, by, Math.max(3, bw * h.quota), 3, 1.5, h.quota < .15 ? C.red : h.quota < .35 ? C.amber : C.lime);
+        R.roundRect(bx, by, Math.max(3, bw * h.quota), 3, 1.5, C.cyan);
     }
 
     // Il referto della prova sta dentro la sua cornice, verde o ambra secondo la valutazione.

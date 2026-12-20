@@ -115,7 +115,7 @@ const CRAFT_STYLE = { matematica: [DISCIPLINE[0], 'Matematica', '#f2b766'], fisi
 const nav = [['galaxy', 'MAPPA'], ['catalogue', 'ARGOMENTI'], ['terminale', 'SIMULAZIONI'], ['moduli', 'MODULI'], ['paths', 'PERCORSI'], ['lab', 'LABORATORI'], ['journal', 'DIARIO']];
 const navGroups = { galaxy: ['galaxy', 'system', 'orbit', 'surface', 'outpost', 'region', 'craft'], catalogue: ['catalogue', 'mission', 'briefing', 'theory', 'pdf', 'quiz', 'sources', 'research', 'pilot', 'libro'], terminale: ['terminale'], moduli: ['moduli'], paths: ['paths'], lab: ['lab'], journal: ['journal', 'ship', 'gaia'] };
 /** The line under each entry of the menu (1.92.0): what the page holds. */
-const NAV_NOTES = { galaxy: 'galassia', catalogue: 'unità di studio', terminale: 'prove a tempo', moduli: 'moduli dei pianeti', paths: 'itinerari', lab: 'modelli', journal: 'le tue note' };
+const NAV_NOTES = { galaxy: 'galassia', catalogue: 'unità di studio', terminale: 'mettiti alla prova', moduli: 'moduli dei pianeti', paths: 'itinerari', lab: 'modelli', journal: 'le tue note' };
 const navNote = id => id === 'catalogue' ? `${UNIT_COUNT} unità` : id === 'moduli' && library ? `${library.list.length} moduli` : NAV_NOTES[id] || '';
 /** The entry of the menu of the page on screen; the thematic paths of the library belong to PERCORSI (1.92.0). */
 const navActive = id => id === 'paths' ? S.scene === 'paths' || (S.scene === 'moduli' && library?.tab === 'percorsi') : id === 'moduli' ? S.scene === 'moduli' && library?.tab !== 'percorsi' : (navGroups[id] || [id]).includes(S.scene);
@@ -2989,7 +2989,8 @@ function briefingUI() {
     U.button('brief-course','PERCORSO 3D',x,by,bw,40,()=>openCourse(m.id),{active:true,small:mobile});
     U.button('brief-read',m.lesson?'TEORIA ORIGINALE':'SPIEGAZIONI',x+bw+8,by,bw,40,()=>m.lesson?openTheory(m.id):openCourse(m.id,1),{small:mobile});
     U.button('brief-source','DISPENSA PDF',x+2*(bw+8),by,bw,40,()=>openPDF(m.source.pdfPages[0],docOf(m.source)),{disabled:!m.source,small:mobile});
-    if (simulabile) U.button('brief-sim','SIMULAZIONE',x+3*(bw+8),by,bw,40,()=>openSimulation(m.id),{small:mobile});
+    // 2.2.0: il pulsante dice che la prova è di questa unità, perché l'altra strada è la disciplina intera.
+    if (simulabile) { U.button('brief-sim',mobile?'PROVA L’UNITÀ':'PROVA DI QUESTA UNITÀ',x+3*(bw+8),by,bw,40,()=>openSimulation(m.id),{small:mobile}); U.buttons.at(-1).label='Prova di questa unità: venti quesiti estratti dai suoi modelli'; }
 }
 function documentView(key, rect, { invert = false } = {}) {
     const doc = readerIndex[key];
@@ -3269,7 +3270,7 @@ function terminaleUI() {
     if (S.termQueue && !S.termBusy) { const line = S.termQueue; S.termQueue = null; if (S.termAvanzati) { t.avanzati = true; S.termAvanzati = false; } termCommand(line); }
     if (tickTerminal(t, Date.now())) saveRun();
     const run = t.run && !t.run.ended;
-    title('SIMULAZIONI / CONSOLE', 'TERMINALE', mobile ? '' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM avvia una simulazione, AMBITI elenca unità e discipline, AIUTO elenca i comandi.');
+    title('SIMULAZIONI / CONSOLE', 'TERMINALE', mobile ? '' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM <codice unità> prova una sola unità, SIM <disciplina> una materia intera; UNITA e DISCIPLINE spiegano le due strade.');
     // La console tiene una colonna di lettura comoda invece di allargarsi a tutto lo schermo (2.1.0).
     const larga = Math.min(w - 80, 1180), x = mobile ? 12 : Math.max(40, Math.round((w - larga) / 2));
     const cw = mobile ? w - 24 : larga, y = mobile ? 196 : 236, rows = mobile ? 2 : 1;

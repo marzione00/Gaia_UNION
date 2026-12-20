@@ -15,7 +15,7 @@ Eseguito il 20 dicembre 2026 sul ramo `feat/2.2.0-fisica`, costruito sopra la 2.
 | Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 361 controlli |
 | Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
 | Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
-| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 48 controlli |
+| Console delle simulazioni in Chromium, sorgenti e distribuzione, a 1600 × 1000 e 390 × 844 | `python3 tools/qa_console_browser.py` | 54 controlli |
 | Coerenza del sito in Chromium, barra e benvenuto compresi | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
 
 I sei controlli nuovi della console riguardano la scena: la pioggia di glifi gira sulla stessa griglia del testo,
@@ -31,8 +31,9 @@ controllo della copertura confronta i concetti citati dai modelli con quelli dic
 dell'unità: tutte e quaranta le unità li coprono per intero, e così la prima unità di chimica.
 
 I quattro controlli nuovi della coerenza seguono la strada che porta alle prove: la barra del sito offre la voce
-SIMULAZIONI su ogni pagina, il menù del telefono la ripete, il benvenuto mette la prova a tempo fra le sue scelte e
-la prova di una unità esce con venti quesiti.
+SIMULAZIONI su ogni pagina, il menù del telefono la ripete, il benvenuto mette la prova fra le sue scelte e la prova
+di una unità esce con venti quesiti. La console ne guadagna sei: la prova parte senza scadenza e con il suo tempo
+indicativo, e i comandi UNITA e DISCIPLINE spiegano le due strade con i codici delle unità e i nomi delle materie.
 
 # Collaudo GAIA 2.1.0
 

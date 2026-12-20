@@ -336,11 +336,11 @@ export class AtlasUI {
         const L=this.api.lastActivity?.();
         // 2.2.0: la console delle simulazioni sta fra le prime scelte del benvenuto, con la riserva di quesiti scritta accanto.
         const riserva=this.api.riservaQuiz?.()||0;
-        const rows=[['welcome-sim','METTITI ALLA PROVA A TEMPO',()=>{this.close();this.api.route('terminale');}],['welcome-search','CERCA NEL SITO',()=>{this.close();if(this.api.openSearch)this.api.openSearch();else this.api.route('catalogue');}],['welcome-paths','SEGUI UN PERCORSO DI STUDIO',()=>{this.close();this.api.route('paths');}],['welcome-map','ESPLORA LA GALASSIA',()=>{this.close();if(!this.prefs.guideDone)this.startGuide();}]];
+        const rows=[['welcome-sim','METTITI ALLA PROVA',()=>{this.close();this.api.route('terminale');}],['welcome-search','CERCA NEL SITO',()=>{this.close();if(this.api.openSearch)this.api.openSearch();else this.api.route('catalogue');}],['welcome-paths','SEGUI UN PERCORSO DI STUDIO',()=>{this.close();this.api.route('paths');}],['welcome-map','ESPLORA LA GALASSIA',()=>{this.close();if(!this.prefs.guideDone)this.startGuide();}]];
         if(L&&this.api.resumeLast)rows.unshift(['welcome-resume','RIPRENDI: '+L.t,()=>{this.close();this.api.resumeLast();}]);
         else if(last)rows.unshift(['welcome-resume','RIPRENDI: '+last.title,()=>{this.close();this.api.openCourse(last.id);}]);
         const quesiti=riserva?Math.floor(riserva/100000)/10:0,milioni=quesiti>=1?(String(quesiti).replace('.',',')+' milioni di quesiti'):'una riserva di quesiti';
-        const intro=r.w<560?UNIT_COUNT+' unità di matematica, fisica, chimica e biologia, e simulazioni a tempo con '+milioni+'.':'GAIA raccoglie '+UNIT_COUNT+' unità di matematica, fisica, chimica e biologia. Ogni unità ha una lezione su tre livelli, un laboratorio e quattro domande di verifica, e la console delle simulazioni estrae prove a tempo da '+milioni+'.';
+        const intro=r.w<560?UNIT_COUNT+' unità di matematica, fisica, chimica e biologia, e prove a risposta multipla con '+milioni+'.':'GAIA raccoglie '+UNIT_COUNT+' unità di matematica, fisica, chimica e biologia. Ogni unità ha una lezione su tre livelli, un laboratorio e quattro domande di verifica, e la console estrae le prove da '+milioni+', su una unità o su una disciplina intera.';
         const room=Math.max(0,Math.floor((r.h-rows.length*gap-40)/line)),lines=fittedRows(this.R,[intro],r.w/scale).slice(0,room);
         lines.forEach((t,i)=>scaledText(this.R,t,r.x,r.y+i*line,'body',C.pale,scale));
         const top=r.y+lines.length*line+(lines.length?18:0);rows.forEach(([id,label,act],i)=>this.button(U,id,label,r.x,top+i*gap,r.w,act,{active:i===0}));
