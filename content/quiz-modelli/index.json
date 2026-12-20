@@ -484,6 +484,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 6264
+  },
+  {
+   "unit": "physics-20",
+   "planet": 44,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Termodinamica ed entropia · modelli parametrici",
+   "path": "content/quiz-modelli/physics-20.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 4002
   }
  ]
 }

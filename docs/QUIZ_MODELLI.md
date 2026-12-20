@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 787 su 44 unità delle 125 con moduli, per una riserva di 9.141.106 quesiti concreti. I concetti coperti sono 800 dei 800 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 803 su 45 unità delle 125 con moduli, per una riserva di 9.145.108 quesiti concreti. I concetti coperti sono 816 dei 816 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -52,6 +52,7 @@ Finora i modelli sono 787 su 44 unità delle 125 con moduli, per una riserva di 
 | physics-17 | 15 | 1125 | 16 | 16 | nessuno |
 | physics-18 | 16 | 3041 | 16 | 16 | nessuno |
 | physics-19 | 16 | 6264 | 16 | 16 | nessuno |
+| physics-20 | 16 | 4002 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1147,3 +1148,26 @@ Difficoltà: 2 base, 6 media, 8 alta.
 | `pf19-raffreddamento` | raffreddamento di Newton | alta | 130 | 63 | raffreddamento di Newton |
 
 Difficoltà: 1 base, 5 media, 10 alta.
+
+## physics-20
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf20-primo-principio` | primo principio | base | 80 | 110 | primo principio della termodinamica |
+| `pf20-lavoro-isobara` | lavoro termodinamico | media | 100 | 312 | lavoro termodinamico; trasformazioni isobare e isocore |
+| `pf20-isocora` | trasformazioni isocore | media | 90 | 95 | trasformazioni isobare e isocore; primo principio della termodinamica |
+| `pf20-isoterma` | trasformazioni isoterme | media | 110 | 53 | trasformazioni isoterme; primo principio della termodinamica |
+| `pf20-adiabatica` | trasformazioni adiabatiche | media | 110 | 53 | trasformazioni adiabatiche; primo principio della termodinamica |
+| `pf20-ciclo` | cicli termodinamici | media | 110 | 109 | cicli termodinamici; primo principio della termodinamica |
+| `pf20-rendimento` | motori termici e rendimento | media | 110 | 40 | motori termici e rendimento; cicli termodinamici |
+| `pf20-carnot` | ciclo di Carnot | alta | 130 | 24 | ciclo di Carnot; motori termici e rendimento |
+| `pf20-frigorifero` | frigoriferi e pompe di calore | alta | 130 | 72 | frigoriferi e pompe di calore |
+| `pf20-secondo-principio` | secondo principio | alta | 130 | 93 | secondo principio; ciclo di Carnot |
+| `pf20-entropia-clausius` | entropia di Clausius | media | 120 | 21 | entropia di Clausius |
+| `pf20-entropia-boltzmann` | entropia statistica di Boltzmann | alta | 140 | 42 | entropia statistica di Boltzmann; entropia di Clausius |
+| `pf20-entropia-mescolamento` | entropia di mescolamento | alta | 140 | 31 | entropia di mescolamento |
+| `pf20-produzione-entropia` | produzione di entropia | alta | 140 | 77 | produzione di entropia e qualità dell'energia |
+| `pf20-helmholtz` | energia libera di Helmholtz | alta | 130 | 127 | energia libera di Helmholtz |
+| `pf20-gibbs` | entalpia ed energia libera di Gibbs | alta | 140 | 2743 | entalpia ed energia libera di Gibbs |
+
+Difficoltà: 1 base, 7 media, 8 alta.
