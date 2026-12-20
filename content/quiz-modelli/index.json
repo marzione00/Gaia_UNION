@@ -517,6 +517,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 1465
+  },
+  {
+   "unit": "physics-23",
+   "planet": 47,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Corrente e circuiti · modelli parametrici",
+   "path": "content/quiz-modelli/physics-23.json",
+   "modelli": 17,
+   "concetti": 16,
+   "riserva": 2517
   }
  ]
 }

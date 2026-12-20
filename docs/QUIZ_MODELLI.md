@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 835 su 47 unità delle 125 con moduli, per una riserva di 9.154.132 quesiti concreti. I concetti coperti sono 848 dei 848 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 852 su 48 unità delle 125 con moduli, per una riserva di 9.156.649 quesiti concreti. I concetti coperti sono 864 dei 864 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -55,6 +55,7 @@ Finora i modelli sono 835 su 47 unità delle 125 con moduli, per una riserva di 
 | physics-20 | 16 | 4002 | 16 | 16 | nessuno |
 | physics-21 | 16 | 7559 | 16 | 16 | nessuno |
 | physics-22 | 16 | 1465 | 16 | 16 | nessuno |
+| physics-23 | 17 | 2517 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1219,3 +1220,27 @@ Difficoltà: 2 base, 9 media, 5 alta.
 | `pf22-rigidita` | rigidità dielettrica e scarica nei gas | media | 120 | 82 | rigidità dielettrica e scarica nei gas |
 
 Difficoltà: 3 base, 9 media, 4 alta.
+
+## physics-23
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf23-corrente` | corrente elettrica | base | 80 | 85 | corrente elettrica e densità di corrente |
+| `pf23-densita-corrente` | densità di corrente | media | 100 | 66 | corrente elettrica e densità di corrente; corrente elettrica e densità di corrente |
+| `pf23-velocita-deriva` | velocità di deriva | alta | 130 | 61 | velocità di deriva |
+| `pf23-continuita` | equazione di continuità | media | 110 | 459 | equazione di continuità |
+| `pf23-ohm` | legge di Ohm | base | 90 | 70 | legge di Ohm e resistenza |
+| `pf23-resistivita` | resistività | media | 120 | 71 | resistività e sua dipendenza dalla temperatura |
+| `pf23-serie-parallelo` | resistori in serie e in parallelo | alta | 130 | 26 | resistori in serie e in parallelo |
+| `pf23-partitore` | partitore di tensione | media | 120 | 273 | partitore di tensione |
+| `pf23-kirchhoff` | leggi di Kirchhoff | alta | 130 | 688 | leggi di Kirchhoff |
+| `pf23-resistenza-interna` | forza elettromotrice e resistenza interna | alta | 130 | 64 | forza elettromotrice e resistenza interna |
+| `pf23-joule` | potenza ed effetto Joule | media | 110 | 76 | potenza ed effetto Joule |
+| `pf23-rc` | transitori RC | alta | 130 | 79 | transitori RC |
+| `pf23-rl` | transitori RL | alta | 130 | 65 | transitori RL |
+| `pf23-rlc` | circuito RLC, impedenza e risonanza | alta | 140 | 246 | circuito RLC, impedenza e risonanza |
+| `pf23-drude` | modello di Drude | alta | 140 | 79 | modello di Drude |
+| `pf23-sommerfeld` | gas di Fermi di Sommerfeld | alta | 150 | 65 | gas di Fermi di Sommerfeld |
+| `pf23-plasma` | frequenza di plasma e profondità di pelle | alta | 150 | 44 | frequenza di plasma e profondità di pelle |
+
+Difficoltà: 2 base, 5 media, 10 alta.
