@@ -363,6 +363,17 @@
    "modelli": 18,
    "concetti": 17,
    "riserva": 202040
+  },
+  {
+   "unit": "physics-09",
+   "planet": 33,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Quantità di moto e urti · modelli parametrici",
+   "path": "content/quiz-modelli/physics-09.json",
+   "modelli": 17,
+   "concetti": 18,
+   "riserva": 10290
   }
  ]
 }

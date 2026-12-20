@@ -1,0 +1,1441 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-09",
+ "planet": 33,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Quantità di moto e urti · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf09-quantita-di-moto",
+   "topic": "quantità di moto",
+   "concepts": [
+    "quantità di moto"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(vel)",
+    "abs(mas-vel)",
+    "abs(mas*vel-mas-vel)",
+    "abs(vel-2)",
+    "abs(mas*vel-2*mas)"
+   ],
+   "answer": "mas*vel",
+   "check": "risposta-mas*vel",
+   "prompt": "Un carrello di \\({{mas}}\\) chilogrammi viaggia a \\({{vel}}\\) metri al secondo. Quanto vale la sua quantità di moto?",
+   "explanation": "La quantità di moto vale \\(p=mv={{mas}}\\cdot{{vel}}={{risposta}}\\) chilogrammi per metro al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{kg\\,m/s}\\)",
+   "distractors": [
+    {
+     "value": "mas+vel",
+     "why": "Massa e velocità si moltiplicano."
+    },
+    {
+     "value": "mas",
+     "why": "Quella è la massa, in chilogrammi."
+    },
+    {
+     "value": "vel",
+     "why": "Quella è la velocità, in metri al secondo."
+    },
+    {
+     "value": "mas*vel/2",
+     "why": "Il fattore un mezzo compare nell’energia cinetica."
+    }
+   ]
+  },
+  {
+   "id": "pf09-impulso",
+   "topic": "impulso di una forza",
+   "concepts": [
+    "impulso di una forza"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(t)",
+    "abs(f-t)",
+    "abs(f*t-f-t)",
+    "abs(t-2)",
+    "abs(f*t-2*f)"
+   ],
+   "answer": "f*t",
+   "check": "risposta-f*t",
+   "prompt": "Una forza costante di \\({{f}}\\) newton agisce per \\({{t}}\\) secondi. Quanto vale il suo impulso?",
+   "explanation": "L’impulso vale \\(J=F\\Delta t={{f}}\\cdot{{t}}={{risposta}}\\) newton per secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{N\\,s}\\)",
+   "distractors": [
+    {
+     "value": "f/t",
+     "why": "Forza e tempo si moltiplicano, perché l’impulso misura l’effetto accumulato."
+    },
+    {
+     "value": "f",
+     "why": "Quella è la forza, in newton."
+    },
+    {
+     "value": "t",
+     "why": "Quello è il tempo, in secondi."
+    },
+    {
+     "value": "f*t*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf09-teorema-impulso",
+   "topic": "teorema dell’impulso",
+   "concepts": [
+    "teorema dell'impulso",
+    "impulso di una forza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "mas",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(f)",
+    "abs(t)",
+    "abs(mas)",
+    "max(0,1-abs(f*t-round(f*t/mas)*mas))",
+    "abs(f*t/mas-f*t)",
+    "abs(f*t/mas-f)",
+    "abs(f*t/mas-t)",
+    "abs(f*t/mas-mas)",
+    "abs(f*t/mas-f/mas)"
+   ],
+   "answer": "f*t/mas",
+   "check": "risposta*mas-f*t",
+   "prompt": "Una forza di \\({{f}}\\) newton agisce per \\({{t}}\\) secondi su un corpo di \\({{mas}}\\) chilogrammi. Di quanto cambia la sua velocità?",
+   "explanation": "L’impulso eguaglia la variazione di quantità di moto: \\(F\\Delta t=m\\Delta v\\), quindi \\(\\Delta v={{f}}\\cdot{{t}}/{{mas}}={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "f*t",
+     "why": "Quello è l’impulso, ancora da dividere per la massa."
+    },
+    {
+     "value": "f/mas",
+     "why": "Quella è l’accelerazione, ancora da moltiplicare per il tempo."
+    },
+    {
+     "value": "f*mas/t",
+     "why": "La massa sta al denominatore."
+    },
+    {
+     "value": "f*t*mas",
+     "why": "La massa sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf09-forza-media",
+   "topic": "forza media in un urto",
+   "concepts": [
+    "forza media in un urto"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mas",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "vel",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25
+     ]
+    },
+    {
+     "name": "ms",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      20,
+      25,
+      40,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mas)",
+    "abs(vel)",
+    "abs(ms)",
+    "max(0,1-abs(mas*vel*1000-round(mas*vel*1000/ms)*ms))",
+    "abs(mas*vel*1000/ms-mas*vel)",
+    "abs(mas*vel*1000/ms-ms)",
+    "abs(mas*vel*1000/ms-mas)",
+    "abs(mas*vel*1000/ms-mas*vel*1000/(2*ms))"
+   ],
+   "answer": "mas*vel*1000/ms",
+   "check": "risposta*ms-mas*vel*1000",
+   "prompt": "Una palla di \\({{mas}}\\) chilogrammi arriva a \\({{vel}}\\) metri al secondo e si ferma contro una parete in \\({{ms}}\\) millisecondi. Quanto vale la forza media dell’urto?",
+   "explanation": "La quantità di moto passa da \\({{mas*vel}}\\) a zero in \\({{ms/1000|3}}\\) secondi, quindi la forza media vale \\({{mas*vel}}/{{ms/1000|3}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "mas*vel",
+     "why": "Quella è la quantità di moto, ancora da dividere per la durata."
+    },
+    {
+     "value": "mas*vel/ms",
+     "why": "La durata va portata in secondi, quindi divisa per mille."
+    },
+    {
+     "value": "mas*vel*1000/(2*ms)",
+     "why": "La quantità di moto si annulla per intero."
+    },
+    {
+     "value": "ms",
+     "why": "Quella è la durata, in millisecondi."
+    }
+   ]
+  },
+  {
+   "id": "pf09-conservazione",
+   "topic": "conservazione della quantità di moto",
+   "concepts": [
+    "conservazione della quantità di moto",
+    "sistemi isolati e forze esterne"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "m2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "v1",
+     "values": [
+      2,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m1)",
+    "abs(m2)",
+    "abs(v1)",
+    "abs(m1-m2)",
+    "max(0,1-abs(m1*v1-round(m1*v1/(m1+m2))*(m1+m2)))",
+    "abs(m1*v1/(m1+m2)-v1)",
+    "abs(m1*v1/(m1+m2)-m1*v1)",
+    "abs(m1*v1/(m1+m2)-m1)",
+    "abs(m1*v1/(m1+m2)-m2)"
+   ],
+   "answer": "m1*v1/(m1+m2)",
+   "check": "risposta*(m1+m2)-m1*v1",
+   "prompt": "Un vagone di \\({{m1}}\\) tonnellate viaggia a \\({{v1}}\\) metri al secondo e si aggancia a uno fermo di \\({{m2}}\\) tonnellate. A quale velocità procedono insieme?",
+   "explanation": "La quantità di moto si conserva: \\({{m1}}\\cdot{{v1}}=({{m1}}+{{m2}})v\\), quindi \\(v={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "v1",
+     "why": "La massa in moto aumenta, quindi la velocità cala."
+    },
+    {
+     "value": "m1*v1",
+     "why": "Quella è la quantità di moto, in tonnellate per metro al secondo."
+    },
+    {
+     "value": "v1*m2/(m1+m2)",
+     "why": "La quantità di moto iniziale appartiene al vagone che si muove."
+    },
+    {
+     "value": "v1/2",
+     "why": "La ripartizione dipende dalle due masse, che in generale differiscono."
+    }
+   ]
+  },
+  {
+   "id": "pf09-forze-esterne",
+   "topic": "sistemi isolati e forze esterne",
+   "concepts": [
+    "sistemi isolati e forze esterne",
+    "impulso di una forza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p0",
+     "values": [
+      20,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120,
+      150,
+      200,
+      250,
+      300
+     ]
+    },
+    {
+     "name": "f",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "t",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p0)",
+    "abs(f)",
+    "abs(t)",
+    "abs(f*t)",
+    "abs(p0-f*t)",
+    "abs(p0+f*t-2*p0)",
+    "abs(f*t-p0*2)"
+   ],
+   "answer": "p0+f*t",
+   "check": "risposta-p0-f*t",
+   "prompt": "Un sistema ha quantità di moto \\({{p0}}\\) chilogrammi per metro al secondo, e una forza esterna di \\({{f}}\\) newton agisce per \\({{t}}\\) secondi nella stessa direzione. Quanto vale la quantità di moto finale?",
+   "explanation": "Una forza esterna rompe l’isolamento del sistema; il suo impulso vale \\({{f}}\\cdot{{t}}={{f*t}}\\), quindi la quantità di moto arriva a \\({{risposta}}\\) chilogrammi per metro al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{kg\\,m/s}\\)",
+   "distractors": [
+    {
+     "value": "p0",
+     "why": "La quantità di moto resta costante soltanto nei sistemi isolati."
+    },
+    {
+     "value": "p0-f*t",
+     "why": "La forza agisce nella stessa direzione del moto."
+    },
+    {
+     "value": "f*t",
+     "why": "Anche la quantità di moto iniziale resta nel bilancio."
+    },
+    {
+     "value": "p0*f*t",
+     "why": "L’impulso si somma alla quantità di moto."
+    }
+   ]
+  },
+  {
+   "id": "pf09-centro-di-massa",
+   "topic": "centro di massa",
+   "concepts": [
+    "centro di massa"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "m2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "d",
+     "values": [
+      6,
+      8,
+      10,
+      12,
+      15,
+      18,
+      20,
+      24,
+      30,
+      36,
+      40,
+      60
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m1)",
+    "abs(m2)",
+    "abs(d)",
+    "abs(m1-m2)",
+    "max(0,1-abs(m2*d-round(m2*d/(m1+m2))*(m1+m2)))",
+    "abs(m2*d/(m1+m2)-d)",
+    "abs(m2*d/(m1+m2)-d/2)",
+    "abs(m2*d/(m1+m2)-m1)",
+    "abs(m2*d/(m1+m2)-m2)"
+   ],
+   "answer": "m2*d/(m1+m2)",
+   "check": "risposta*(m1+m2)-m2*d",
+   "prompt": "Due sfere di \\({{m1}}\\) e \\({{m2}}\\) chilogrammi stanno a \\({{d}}\\) metri una dall’altra. A quale distanza dalla prima sfera si trova il centro di massa?",
+   "explanation": "Il centro di massa divide la distanza in parti inverse alle masse: \\({{m2}}\\cdot{{d}}/({{m1}}+{{m2}})={{risposta}}\\) metri dalla prima.",
+   "format": "\\({{valore}}\\ \\mathrm{m}\\)",
+   "distractors": [
+    {
+     "value": "m1*d/(m1+m2)",
+     "why": "Il centro di massa sta più vicino alla sfera più pesante."
+    },
+    {
+     "value": "d/2",
+     "why": "Il punto di mezzo vale soltanto per masse uguali."
+    },
+    {
+     "value": "d",
+     "why": "Quella è la distanza fra le due sfere."
+    },
+    {
+     "value": "m2*d/m1",
+     "why": "Al denominatore sta la massa complessiva."
+    }
+   ]
+  },
+  {
+   "id": "pf09-moto-centro-di-massa",
+   "topic": "moto del centro di massa",
+   "concepts": [
+    "moto del centro di massa",
+    "centro di massa"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "m2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "v1",
+     "from": -20,
+     "to": 20,
+     "step": 2
+    },
+    {
+     "name": "v2",
+     "from": -20,
+     "to": 20,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(m1)",
+    "abs(m2)",
+    "abs(v1)",
+    "abs(v2)",
+    "abs(v1-v2)",
+    "abs(m1*v1+m2*v2)",
+    "max(0,1-abs(m1*v1+m2*v2-round((m1*v1+m2*v2)/(m1+m2))*(m1+m2)))",
+    "abs((m1*v1+m2*v2)/(m1+m2)-(v1+v2)/2)",
+    "abs((m1*v1+m2*v2)/(m1+m2)-v1)",
+    "abs((m1*v1+m2*v2)/(m1+m2)-v2)",
+    "abs((m1*v1+m2*v2)/(m1+m2)-m1*v1-m2*v2)"
+   ],
+   "answer": "(m1*v1+m2*v2)/(m1+m2)",
+   "check": "risposta*(m1+m2)-m1*v1-m2*v2",
+   "prompt": "Due corpi di \\({{m1}}\\) e \\({{m2}}\\) chilogrammi viaggiano a \\({{v1}}\\) e \\({{v2}}\\) metri al secondo lungo la stessa retta. Quanto vale la velocità del loro centro di massa?",
+   "explanation": "La velocità del centro di massa è la media pesata: \\(({{m1}}\\cdot{{v1}}{{sign(m2*v2)}})/({{m1}}+{{m2}})={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "(v1+v2)/2",
+     "why": "La media semplice vale soltanto per masse uguali."
+    },
+    {
+     "value": "m1*v1+m2*v2",
+     "why": "Quella è la quantità di moto totale, ancora da dividere per la massa."
+    },
+    {
+     "value": "v1",
+     "why": "Anche il secondo corpo entra nella media."
+    },
+    {
+     "value": "v2",
+     "why": "Anche il primo corpo entra nella media."
+    }
+   ]
+  },
+  {
+   "id": "pf09-urto-elastico",
+   "topic": "urti elastici",
+   "concepts": [
+    "urti elastici"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "m2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12
+     ]
+    },
+    {
+     "name": "v1",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      20,
+      24
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m1)",
+    "abs(m2)",
+    "abs(v1)",
+    "abs(m1-m2)",
+    "max(0,1-abs((m1-m2)*v1-round((m1-m2)*v1/(m1+m2))*(m1+m2)))",
+    "max(0,1-abs(2*m1*v1-round(2*m1*v1/(m1+m2))*(m1+m2)))",
+    "abs((m1-m2)*v1/(m1+m2)-v1)",
+    "abs((m1-m2)*v1/(m1+m2)-2*m1*v1/(m1+m2))",
+    "abs((m1-m2)*v1/(m1+m2)-m1*v1/(m1+m2))"
+   ],
+   "answer": "(m1-m2)*v1/(m1+m2)",
+   "check": "risposta*(m1+m2)-(m1-m2)*v1",
+   "prompt": "Una sfera di \\({{m1}}\\) chilogrammi a \\({{v1}}\\) metri al secondo urta in modo elastico una sfera ferma di \\({{m2}}\\) chilogrammi. Quanto vale la velocità della prima sfera dopo l’urto?",
+   "explanation": "Nell’urto elastico frontale la prima sfera prosegue a \\((m_1-m_2)v_1/(m_1+m_2)={{risposta}}\\) metri al secondo: resta ferma a masse uguali e rimbalza indietro se la seconda è più pesante.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "2*m1*v1/(m1+m2)",
+     "why": "Quella è la velocità acquistata dalla sfera colpita."
+    },
+    {
+     "value": "v1",
+     "why": "Una parte della quantità di moto passa alla seconda sfera."
+    },
+    {
+     "value": "m1*v1/(m1+m2)",
+     "why": "Nell’urto elastico la velocità finale dipende dalla differenza delle masse."
+    },
+    {
+     "value": "0-v1",
+     "why": "Il rimbalzo con la stessa velocità vale soltanto contro una massa infinita."
+    }
+   ]
+  },
+  {
+   "id": "pf09-urto-anelastico-energia",
+   "topic": "urti anelastici",
+   "concepts": [
+    "urti anelastici",
+    "energia cinetica negli urti"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "m2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "v1",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(m1)",
+    "abs(m2)",
+    "abs(v1)",
+    "max(0,1-abs(m1*v1-round(m1*v1/(m1+m2))*(m1+m2)))",
+    "max(0,1-abs(m1*m2*v1*v1-round(m1*m2*v1*v1/(2*(m1+m2)))*2*(m1+m2)))",
+    "abs(m1*m2*v1*v1/(2*(m1+m2))-m1*v1*v1/2)",
+    "abs(m1*m2*v1*v1/(2*(m1+m2))-m1*v1)",
+    "abs(m1*m2*v1*v1/(2*(m1+m2))-m1*v1/(m1+m2))"
+   ],
+   "answer": "m1*m2*v1*v1/(2*(m1+m2))",
+   "check": "risposta*2*(m1+m2)-m1*m2*v1*v1",
+   "prompt": "Un carrello di \\({{m1}}\\) chilogrammi a \\({{v1}}\\) metri al secondo si aggancia a uno fermo di \\({{m2}}\\) chilogrammi. Quanta energia cinetica va perduta nell’urto?",
+   "explanation": "Dei \\({{m1*v1*v1/2}}\\) joule iniziali ne restano \\({{m1*m1*v1*v1/(2*(m1+m2))}}\\) dopo l’aggancio, quindi se ne perdono \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{J}\\)",
+   "distractors": [
+    {
+     "value": "m1*v1*v1/2",
+     "why": "Una parte dell’energia resta nel moto comune."
+    },
+    {
+     "value": "m1*m1*v1*v1/(2*(m1+m2))",
+     "why": "Quella è l’energia cinetica che resta dopo l’urto."
+    },
+    {
+     "value": "m1*v1",
+     "why": "Quella è la quantità di moto, che nell’urto si conserva."
+    },
+    {
+     "value": "m1*m2*v1*v1/(m1+m2)",
+     "why": "Il fattore un mezzo accompagna l’energia cinetica."
+    }
+   ]
+  },
+  {
+   "id": "pf09-urto-completamente-anelastico",
+   "topic": "urti completamente anelastici",
+   "concepts": [
+    "urti completamente anelastici",
+    "conservazione della quantità di moto"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "m1",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "m2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "v1",
+     "from": -20,
+     "to": 20,
+     "step": 2
+    },
+    {
+     "name": "v2",
+     "from": -20,
+     "to": 20,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(m1)",
+    "abs(m2)",
+    "abs(v1)",
+    "abs(v2)",
+    "abs(v1-v2)",
+    "abs(m1*v1+m2*v2)",
+    "max(0,1-abs(m1*v1+m2*v2-round((m1*v1+m2*v2)/(m1+m2))*(m1+m2)))",
+    "abs((m1*v1+m2*v2)/(m1+m2)-(v1+v2)/2)",
+    "abs((m1*v1+m2*v2)/(m1+m2)-v1)",
+    "abs((m1*v1+m2*v2)/(m1+m2)-v2)",
+    "abs((m1*v1+m2*v2)/(m1+m2)-m1*v1-m2*v2)"
+   ],
+   "answer": "(m1*v1+m2*v2)/(m1+m2)",
+   "check": "risposta*(m1+m2)-m1*v1-m2*v2",
+   "prompt": "Due masse di \\({{m1}}\\) e \\({{m2}}\\) chilogrammi viaggiano a \\({{v1}}\\) e \\({{v2}}\\) metri al secondo lungo la stessa retta e restano unite dopo l’urto. A quale velocità procede il blocco unico?",
+   "explanation": "La quantità di moto si conserva: \\(({{m1}}\\cdot{{v1}}{{sign(m2*v2)}})/({{m1}}+{{m2}})={{risposta}}\\) metri al secondo, cioè la velocità del centro di massa.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "(v1+v2)/2",
+     "why": "La media semplice vale soltanto per masse uguali."
+    },
+    {
+     "value": "m1*v1+m2*v2",
+     "why": "Quella è la quantità di moto totale, ancora da dividere per la massa."
+    },
+    {
+     "value": "v1",
+     "why": "Anche la seconda massa entra nel bilancio."
+    },
+    {
+     "value": "v2",
+     "why": "Anche la prima massa entra nel bilancio."
+    }
+   ]
+  },
+  {
+   "id": "pf09-restituzione",
+   "topic": "coefficiente di restituzione",
+   "concepts": [
+    "coefficiente di restituzione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "va",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      12,
+      16,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "vb",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      12,
+      16,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(va)",
+    "abs(vb)",
+    "max(0,va-vb)",
+    "max(0,1-abs(vb*100-round(vb*100/va)*va))",
+    "abs(vb*100/va-100)",
+    "abs(vb*100/va-va)",
+    "abs(vb*100/va-vb)",
+    "abs(vb*100/va-va*100/vb)"
+   ],
+   "answer": "vb*100/va",
+   "check": "risposta*va-vb*100",
+   "prompt": "Una pallina arriva al suolo a \\({{va}}\\) metri al secondo e riparte a \\({{vb}}\\). Quanto vale il coefficiente di restituzione, in percentuale?",
+   "explanation": "Il coefficiente è il rapporto fra le velocità di distacco e di arrivo: \\({{vb}}/{{va}}\\), cioè \\({{risposta}}\\) per cento.",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "va*100/vb",
+     "why": "Il rapporto chiesto ha la velocità di ripartenza al numeratore."
+    },
+    {
+     "value": "vb",
+     "why": "Quella è la velocità di ripartenza, in metri al secondo."
+    },
+    {
+     "value": "va-vb",
+     "why": "Il coefficiente nasce da un rapporto."
+    },
+    {
+     "value": "vb*100/va*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf09-urto-due-dimensioni",
+   "topic": "urti in due dimensioni",
+   "concepts": [
+    "urti in due dimensioni",
+    "conservazione della quantità di moto"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "px",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      28,
+      30,
+      35,
+      40
+     ]
+    },
+    {
+     "name": "py",
+     "values": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      12,
+      15,
+      16,
+      20,
+      21,
+      24,
+      28,
+      30,
+      35,
+      40
+     ]
+    }
+   ],
+   "guards": [
+    "abs(px)",
+    "abs(py)",
+    "abs(px-py)",
+    "max(0,1-abs(px*px+py*py-round(sqrt(px*px+py*py))*round(sqrt(px*px+py*py))))",
+    "abs(sqrt(px*px+py*py)-px-py)",
+    "abs(sqrt(px*px+py*py)-abs(px-py))"
+   ],
+   "answer": "sqrt(px*px+py*py)",
+   "check": "risposta*risposta-px*px-py*py",
+   "prompt": "Due frammenti partono da un punto con quantità di moto perpendicolari di \\({{px}}\\) e \\({{py}}\\) chilogrammi per metro al secondo. Quanto valeva la quantità di moto del corpo prima della rottura?",
+   "explanation": "Le componenti si compongono con il teorema di Pitagora: \\(\\sqrt{{{px}}^2+{{py}}^2}=\\sqrt{{{px*px+py*py}}}={{risposta}}\\) chilogrammi per metro al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{kg\\,m/s}\\)",
+   "distractors": [
+    {
+     "value": "px+py",
+     "why": "Le componenti perpendicolari si compongono con il teorema di Pitagora."
+    },
+    {
+     "value": "abs(px-py)",
+     "why": "La differenza vale per vettori opposti lungo la stessa retta."
+    },
+    {
+     "value": "px",
+     "why": "Entrambe le componenti contribuiscono."
+    },
+    {
+     "value": "py",
+     "why": "Entrambe le componenti contribuiscono."
+    }
+   ]
+  },
+  {
+   "id": "pf09-pendolo-balistico",
+   "topic": "pendolo balistico",
+   "concepts": [
+    "pendolo balistico",
+    "urti completamente anelastici"
+   ],
+   "difficulty": "alta",
+   "seconds": 150,
+   "vars": [
+    {
+     "name": "mp",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10
+     ]
+    },
+    {
+     "name": "mb",
+     "values": [
+      10,
+      20,
+      25,
+      40,
+      50,
+      80,
+      100,
+      200
+     ]
+    },
+    {
+     "name": "g",
+     "values": [
+      2,
+      5,
+      8,
+      10,
+      18,
+      20
+     ]
+    },
+    {
+     "name": "h",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      16,
+      18,
+      20,
+      25,
+      32,
+      40,
+      45,
+      50,
+      72,
+      80,
+      98,
+      100
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mp)",
+    "abs(mb)",
+    "abs(g)",
+    "abs(h)",
+    "max(0,1-abs(2*g*h-round(sqrt(2*g*h))*round(sqrt(2*g*h))))",
+    "max(0,1-abs((mp+mb)*round(sqrt(2*g*h))-round((mp+mb)*round(sqrt(2*g*h))/mp)*mp))",
+    "abs((mp+mb)*sqrt(2*g*h)/mp-sqrt(2*g*h))",
+    "abs((mp+mb)*sqrt(2*g*h)/mp-mb*sqrt(2*g*h)/mp)",
+    "abs((mp+mb)*sqrt(2*g*h)/mp-2*g*h)"
+   ],
+   "answer": "(mp+mb)*sqrt(2*g*h)/mp",
+   "check": "risposta*mp*risposta*mp-(mp+mb)*(mp+mb)*2*g*h",
+   "prompt": "Un proiettile di \\({{mp}}\\) chilogrammi si conficca in un blocco di \\({{mb}}\\) chilogrammi appeso a un filo, e il blocco sale di \\({{h}}\\) metri dove il campo gravitazionale vale \\({{g}}\\) newton al chilogrammo. Con quale velocità arrivava il proiettile?",
+   "explanation": "Il blocco parte a \\(\\sqrt{2gh}={{sqrt(2*g*h)}}\\) metri al secondo, e la conservazione della quantità di moto dà \\(v=({{mp}}+{{mb}})\\cdot{{sqrt(2*g*h)}}/{{mp}}={{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(2*g*h)",
+     "why": "Quella è la velocità del blocco subito dopo l’urto."
+    },
+    {
+     "value": "mb*sqrt(2*g*h)/mp",
+     "why": "Nella quantità di moto dopo l’urto entra la massa complessiva."
+    },
+    {
+     "value": "2*g*h",
+     "why": "La velocità del blocco va estratta sotto radice."
+    },
+    {
+     "value": "(mp+mb)*sqrt(2*g*h)",
+     "why": "La massa del proiettile sta al denominatore."
+    }
+   ]
+  },
+  {
+   "id": "pf09-rinculo",
+   "topic": "rinculo e propulsione",
+   "concepts": [
+    "rinculo e propulsione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "mp",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      10,
+      20
+     ]
+    },
+    {
+     "name": "mf",
+     "values": [
+      20,
+      25,
+      40,
+      50,
+      80,
+      100,
+      200,
+      250
+     ]
+    },
+    {
+     "name": "vp",
+     "values": [
+      20,
+      40,
+      50,
+      80,
+      100,
+      120,
+      150,
+      200,
+      240,
+      300,
+      400
+     ]
+    }
+   ],
+   "guards": [
+    "abs(mp)",
+    "abs(mf)",
+    "abs(vp)",
+    "max(0,mf-mp)",
+    "max(0,1-abs(mp*vp-round(mp*vp/mf)*mf))",
+    "abs(mp*vp/mf-vp)",
+    "abs(mp*vp/mf-mp*vp)",
+    "abs(mp*vp/mf-mp)",
+    "abs(mp*vp/mf-mf)"
+   ],
+   "answer": "mp*vp/mf",
+   "check": "risposta*mf-mp*vp",
+   "prompt": "Un cannone di \\({{mf}}\\) chilogrammi, fermo su un carrello senza attrito, spara un proiettile di \\({{mp}}\\) chilogrammi a \\({{vp}}\\) metri al secondo. Con quale velocità rincula?",
+   "explanation": "Il sistema parte da quantità di moto nulla, quindi \\({{mf}}v={{mp}}\\cdot{{vp}}\\) e il cannone rincula a \\({{risposta}}\\) metri al secondo.",
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "vp",
+     "why": "La massa del cannone è assai maggiore, quindi la sua velocità è minore."
+    },
+    {
+     "value": "mp*vp",
+     "why": "Quella è la quantità di moto, ancora da dividere per la massa del cannone."
+    },
+    {
+     "value": "mf*vp/mp",
+     "why": "La massa del proiettile sta al numeratore."
+    },
+    {
+     "value": "vp/2",
+     "why": "La ripartizione dipende dalle due masse."
+    }
+   ]
+  },
+  {
+   "id": "pf09-massa-variabile",
+   "topic": "sistemi a massa variabile",
+   "concepts": [
+    "sistemi a massa variabile",
+    "rinculo e propulsione"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "port",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      15,
+      20,
+      25,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "ugello",
+     "values": [
+      100,
+      200,
+      250,
+      400,
+      500,
+      800,
+      1000,
+      1200,
+      1500,
+      2000,
+      2500,
+      3000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(port)",
+    "abs(ugello)",
+    "abs(port-ugello)",
+    "abs(port*ugello-port-ugello)",
+    "abs(port*ugello-2*ugello)",
+    "abs(port-2)"
+   ],
+   "answer": "port*ugello",
+   "check": "risposta-port*ugello",
+   "prompt": "Un motore espelle \\({{port}}\\) chilogrammi di gas al secondo a \\({{ugello}}\\) metri al secondo rispetto al razzo. Quanto vale la spinta?",
+   "explanation": "La spinta vale portata per velocità di efflusso: \\({{port}}\\cdot{{ugello}}={{risposta}}\\) newton.",
+   "format": "\\({{valore}}\\ \\mathrm{N}\\)",
+   "distractors": [
+    {
+     "value": "ugello/port",
+     "why": "Portata e velocità si moltiplicano, perché il risultato è una forza."
+    },
+    {
+     "value": "port",
+     "why": "Quella è la portata, in chilogrammi al secondo."
+    },
+    {
+     "value": "ugello",
+     "why": "Quella è la velocità di efflusso, in metri al secondo."
+    },
+    {
+     "value": "port*ugello/2",
+     "why": "La spinta vale il prodotto, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf09-equazione-razzo",
+   "topic": "equazione del razzo",
+   "concepts": [
+    "equazione del razzo",
+    "sistemi a massa variabile"
+   ],
+   "difficulty": "alta",
+   "seconds": 150,
+   "vars": [
+    {
+     "name": "ugello",
+     "values": [
+      1000,
+      1500,
+      2000,
+      2500,
+      3000,
+      4000,
+      5000
+     ]
+    },
+    {
+     "name": "raddoppi",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(ugello)",
+    "abs(raddoppi)",
+    "abs(raddoppi-1)",
+    "max(0,1-abs(ugello*693*raddoppi-round(ugello*693*raddoppi/1000)*1000))",
+    "abs(ugello*693*raddoppi/1000-ugello*raddoppi)",
+    "abs(ugello*693*raddoppi/1000-ugello)",
+    "abs(ugello*693*raddoppi/1000-ugello*693/1000)"
+   ],
+   "answer": "ugello*693*raddoppi/1000",
+   "check": "risposta*1000-ugello*693*raddoppi",
+   "prompt": "Un razzo con velocità di efflusso \\({{ugello}}\\) metri al secondo riduce la propria massa a un mezzo per \\({{raddoppi}}\\) volte di seguito. Quanta velocità guadagna, prendendo \\(\\ln 2=0{,}693\\)?",
+   "explanation": "L’equazione del razzo dà \\(\\Delta v=u\\ln(m_i/m_f)={{ugello}}\\cdot{{raddoppi}}\\cdot 0{,}693={{risposta}}\\) metri al secondo: ogni dimezzamento aggiunge sempre la stessa quantità.",
+   "avanzato": true,
+   "format": "\\({{valore}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "ugello*raddoppi",
+     "why": "Il guadagno segue il logaritmo del rapporto delle masse."
+    },
+    {
+     "value": "ugello",
+     "why": "Ogni dimezzamento aggiunge il proprio contributo."
+    },
+    {
+     "value": "ugello*693*raddoppi/100",
+     "why": "Il logaritmo di due vale circa settanta centesimi."
+    },
+    {
+     "value": "ugello*raddoppi*2",
+     "why": "Il guadagno segue il logaritmo, che cresce assai più lentamente."
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 609 su 33 unità delle 125 con moduli, per una riserva di 8.966.976 quesiti concreti. I concetti coperti sono 618 dei 618 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 626 su 34 unità delle 125 con moduli, per una riserva di 8.977.266 quesiti concreti. I concetti coperti sono 636 dei 636 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -41,6 +41,7 @@ Finora i modelli sono 609 su 33 unità delle 125 con moduli, per una riserva di 
 | physics-06 | 23 | 3738 | 19 | 19 | nessuno |
 | physics-07 | 19 | 2393 | 19 | 19 | nessuno |
 | physics-08 | 18 | 202.040 | 17 | 17 | nessuno |
+| physics-09 | 17 | 10.290 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -881,3 +882,27 @@ Difficoltà: 5 base, 8 media, 6 alta.
 | `pf08-scelta-sistema` | scelta del sistema | media | 100 | 1515 | scelta del sistema nei bilanci energetici; lavoro delle forze dissipative |
 
 Difficoltà: 4 base, 8 media, 6 alta.
+
+## physics-09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf09-quantita-di-moto` | quantità di moto | base | 60 | 97 | quantità di moto |
+| `pf09-impulso` | impulso di una forza | base | 70 | 29 | impulso di una forza |
+| `pf09-teorema-impulso` | teorema dell’impulso | media | 90 | 145 | teorema dell'impulso; impulso di una forza |
+| `pf09-forza-media` | forza media in un urto | media | 100 | 478 | forza media in un urto |
+| `pf09-conservazione` | conservazione della quantità di moto | media | 100 | 71 | conservazione della quantità di moto; sistemi isolati e forze esterne |
+| `pf09-forze-esterne` | sistemi isolati e forze esterne | media | 90 | 759 | sistemi isolati e forze esterne; impulso di una forza |
+| `pf09-centro-di-massa` | centro di massa | media | 100 | 99 | centro di massa |
+| `pf09-moto-centro-di-massa` | moto del centro di massa | alta | 110 | 3514 | moto del centro di massa; centro di massa |
+| `pf09-urto-elastico` | urti elastici | alta | 130 | 132 | urti elastici |
+| `pf09-urto-anelastico-energia` | urti anelastici | alta | 130 | 41 | urti anelastici; energia cinetica negli urti |
+| `pf09-urto-completamente-anelastico` | urti completamente anelastici | alta | 120 | 3683 | urti completamente anelastici; conservazione della quantità di moto |
+| `pf09-restituzione` | coefficiente di restituzione | media | 100 | 29 | coefficiente di restituzione |
+| `pf09-urto-due-dimensioni` | urti in due dimensioni | alta | 130 | 28 | urti in due dimensioni; conservazione della quantità di moto |
+| `pf09-pendolo-balistico` | pendolo balistico | alta | 150 | 796 | pendolo balistico; urti completamente anelastici |
+| `pf09-rinculo` | rinculo e propulsione | media | 110 | 274 | rinculo e propulsione |
+| `pf09-massa-variabile` | sistemi a massa variabile | alta | 120 | 84 | sistemi a massa variabile; rinculo e propulsione |
+| `pf09-equazione-razzo` | equazione del razzo | alta | 150 | 31 | equazione del razzo; sistemi a massa variabile |
+
+Difficoltà: 2 base, 7 media, 8 alta.
