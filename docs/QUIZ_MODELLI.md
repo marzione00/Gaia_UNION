@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1007 su 60 unità delle 125 con moduli, per una riserva di 9.173.360 quesiti concreti. I concetti coperti sono 1018 dei 1018 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1007 su 60 unità delle 125 con moduli, per una riserva di 9.173.751 quesiti concreti. I concetti coperti sono 1018 dei 1018 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -67,7 +67,7 @@ Finora i modelli sono 1007 su 60 unità delle 125 con moduli, per una riserva di
 | physics-32 | 12 | 1322 | 12 | 12 | nessuno |
 | physics-33 | 12 | 2946 | 12 | 12 | nessuno |
 | physics-34 | 12 | 1604 | 12 | 12 | nessuno |
-| physics-35 | 12 | 724 | 12 | 12 | nessuno |
+| physics-35 | 12 | 1115 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1486,12 +1486,12 @@ Difficoltà: 1 base, 6 media, 5 alta.
 | `pf35-corrente-spostamento` | corrente di spostamento | alta | 130 | 102 | corrente di spostamento |
 | `pf35-maxwell` | equazioni di Maxwell | media | 120 | 38 | equazioni di Maxwell |
 | `pf35-velocita-luce` | velocità della luce dalle costanti | alta | 130 | 33 | velocità della luce dalle costanti |
-| `pf35-momento-elettrone` | momento magnetico dell’elettrone | alta | 130 | 72 | momento magnetico dell'elettrone |
-| `pf35-diamagnetismo` | diamagnetismo | media | 120 | 28 | diamagnetismo |
-| `pf35-curie` | paramagnetismo e legge di Curie | alta | 130 | 33 | paramagnetismo e legge di Curie |
+| `pf35-momento-elettrone` | momento magnetico dell’elettrone | alta | 130 | 288 | momento magnetico dell'elettrone |
+| `pf35-diamagnetismo` | diamagnetismo | media | 120 | 103 | diamagnetismo |
+| `pf35-curie` | paramagnetismo e legge di Curie | alta | 130 | 70 | paramagnetismo e legge di Curie |
 | `pf35-ferromagnetismo` | ferromagnetismo e domini | media | 120 | 84 | ferromagnetismo e domini |
 | `pf35-isteresi` | isteresi e temperatura di Curie | alta | 130 | 76 | isteresi e temperatura di Curie |
 | `pf35-paleomagnetismo` | paleomagnetismo | media | 130 | 54 | paleomagnetismo |
-| `pf35-magnetismo-fossile` | magnetismo fossile dei pianeti | alta | 140 | 37 | magnetismo fossile dei pianeti |
+| `pf35-magnetismo-fossile` | magnetismo fossile dei pianeti | alta | 140 | 100 | magnetismo fossile dei pianeti |
 
 Difficoltà: 0 base, 6 media, 6 alta.
