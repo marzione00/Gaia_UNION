@@ -506,6 +506,17 @@
    "modelli": 16,
    "concetti": 16,
    "riserva": 7559
+  },
+  {
+   "unit": "physics-22",
+   "planet": 46,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Potenziale elettrico e condensatori · modelli parametrici",
+   "path": "content/quiz-modelli/physics-22.json",
+   "modelli": 16,
+   "concetti": 16,
+   "riserva": 1465
   }
  ]
 }

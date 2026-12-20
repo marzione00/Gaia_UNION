@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 819 su 46 unità delle 125 con moduli, per una riserva di 9.152.667 quesiti concreti. I concetti coperti sono 832 dei 832 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 835 su 47 unità delle 125 con moduli, per una riserva di 9.154.132 quesiti concreti. I concetti coperti sono 848 dei 848 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -54,6 +54,7 @@ Finora i modelli sono 819 su 46 unità delle 125 con moduli, per una riserva di 
 | physics-19 | 16 | 6264 | 16 | 16 | nessuno |
 | physics-20 | 16 | 4002 | 16 | 16 | nessuno |
 | physics-21 | 16 | 7559 | 16 | 16 | nessuno |
+| physics-22 | 16 | 1465 | 16 | 16 | nessuno |
 
 ## math-a
 
@@ -1195,3 +1196,26 @@ Difficoltà: 1 base, 7 media, 8 alta.
 | `pf21-integrali-linea` | integrali di linea e teoremi integrali | alta | 140 | 63 | integrali di linea e teoremi integrali; flusso del campo elettrico |
 
 Difficoltà: 2 base, 9 media, 5 alta.
+
+## physics-22
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf22-lavoro-campo` | lavoro del campo | media | 100 | 79 | lavoro del campo e forza conservativa |
+| `pf22-energia-potenziale` | energia potenziale elettrica | media | 100 | 133 | energia potenziale elettrica; potenziale e differenza di potenziale |
+| `pf22-differenza-potenziale` | potenziale e differenza di potenziale | base | 90 | 504 | potenziale e differenza di potenziale |
+| `pf22-potenziale-puntiforme` | potenziale di cariche puntiformi | media | 110 | 25 | potenziale di cariche puntiformi |
+| `pf22-equipotenziali` | superfici equipotenziali | media | 100 | 93 | superfici equipotenziali; potenziale e differenza di potenziale |
+| `pf22-campo-gradiente` | campo come gradiente del potenziale | media | 110 | 66 | campo come gradiente del potenziale |
+| `pf22-elettronvolt` | elettronvolt | base | 90 | 100 | elettronvolt |
+| `pf22-potere-punte` | conduttori in equilibrio e potere delle punte | alta | 120 | 73 | conduttori in equilibrio e potere delle punte |
+| `pf22-capacita` | capacità | base | 90 | 66 | capacità |
+| `pf22-condensatore-piano` | condensatore piano | media | 120 | 45 | condensatore piano; capacità |
+| `pf22-serie-parallelo` | condensatori in serie e in parallelo | alta | 130 | 26 | condensatori in serie e in parallelo |
+| `pf22-energia-condensatore` | energia del condensatore | media | 120 | 62 | energia del condensatore |
+| `pf22-densita-energia` | densità di energia del campo elettrico | alta | 130 | 45 | densità di energia del campo elettrico |
+| `pf22-dielettrico` | dielettrici e costante dielettrica | media | 120 | 29 | dielettrici e costante dielettrica |
+| `pf22-polarizzazione` | polarizzazione e campo di spostamento | alta | 130 | 37 | polarizzazione e campo di spostamento |
+| `pf22-rigidita` | rigidità dielettrica e scarica nei gas | media | 120 | 82 | rigidità dielettrica e scarica nei gas |
+
+Difficoltà: 3 base, 9 media, 4 alta.
