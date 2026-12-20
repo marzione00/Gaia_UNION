@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 514 su 28 unità delle 125 con moduli, per una riserva di 8.755.753 quesiti concreti. I concetti coperti sono 527 dei 527 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 532 su 29 unità delle 125 con moduli, per una riserva di 8.757.239 quesiti concreti. I concetti coperti sono 545 dei 545 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -36,6 +36,7 @@ Finora i modelli sono 514 su 28 unità delle 125 con moduli, per una riserva di 
 | physics-01 | 20 | 3816 | 18 | 18 | nessuno |
 | physics-02 | 19 | 370.769 | 20 | 20 | nessuno |
 | physics-03 | 18 | 2474 | 18 | 18 | nessuno |
+| physics-04 | 18 | 1486 | 18 | 18 | nessuno |
 
 ## math-a
 
@@ -746,3 +747,28 @@ Difficoltà: 7 base, 8 media, 4 alta.
 | `pf03-limite` | limite e derivata | alta | 100 | 54 | limite e derivata; velocità istantanea |
 
 Difficoltà: 6 base, 9 media, 3 alta.
+
+## physics-04
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf04-accelerazione-media` | accelerazione media | base | 60 | 51 | accelerazione media |
+| `pf04-legge-velocita` | legge della velocità | base | 70 | 274 | legge della velocità; moto uniformemente accelerato |
+| `pf04-legge-oraria` | legge oraria accelerata | media | 80 | 303 | legge oraria del moto accelerato; moto uniformemente accelerato |
+| `pf04-torricelli` | velocità e spostamento | media | 90 | 63 | relazione fra velocità e spostamento |
+| `pf04-trapezio` | area del trapezio | media | 80 | 165 | grafico velocità-tempo e area del trapezio |
+| `pf04-caduta` | caduta libera | base | 70 | 40 | caduta libera e accelerazione di gravità |
+| `pf04-lancio` | lancio verso l'alto | media | 90 | 20 | lancio verso l'alto; caduta libera e accelerazione di gravità |
+| `pf04-altezza-max` | altezza massima | media | 90 | 20 | lancio verso l'alto; relazione fra velocità e spostamento |
+| `pf04-arresto` | distanza di arresto | alta | 100 | 90 | tempo di reazione e distanza di arresto; decelerazione e segno dell'accelerazione |
+| `pf04-decelerazione` | segno dell'accelerazione | base | 70 | 26 | decelerazione e segno dell'accelerazione |
+| `pf04-numeri-dispari` | regola dei numeri dispari | alta | 100 | 40 | piano inclinato e regola dei numeri dispari; legge oraria del moto accelerato |
+| `pf04-integrazione` | integrazione passo per passo | alta | 100 | 27 | integrazione passo per passo; moti a tratti |
+| `pf04-velocita-limite` | velocità limite | alta | 100 | 91 | resistenza dell'aria e velocità limite |
+| `pf04-accelerometro` | accelerometri | media | 90 | 45 | accelerometri e misura dell'accelerazione |
+| `pf04-sopportabili` | accelerazioni sopportabili | media | 90 | 29 | accelerazioni sopportabili dal corpo |
+| `pf04-tratti` | moti a tratti | media | 90 | 90 | moti a tratti; grafico velocità-tempo e area del trapezio |
+| `pf04-accelerazione-istantanea` | accelerazione istantanea | alta | 90 | 40 | accelerazione istantanea; accelerazione media |
+| `pf04-parabola` | grafico parabolico | media | 90 | 72 | grafico posizione-tempo parabolico; legge oraria del moto accelerato |
+
+Difficoltà: 4 base, 9 media, 5 alta.

@@ -308,6 +308,17 @@
    "modelli": 18,
    "concetti": 18,
    "riserva": 2474
+  },
+  {
+   "unit": "physics-04",
+   "planet": 28,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Moto uniformemente accelerato · modelli parametrici",
+   "path": "content/quiz-modelli/physics-04.json",
+   "modelli": 18,
+   "concetti": 18,
+   "riserva": 1486
   }
  ]
 }
