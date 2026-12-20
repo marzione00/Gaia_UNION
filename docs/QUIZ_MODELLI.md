@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1055 su 64 unità delle 125 con moduli, per una riserva di 9.178.161 quesiti concreti. I concetti coperti sono 1066 dei 1066 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1067 su 65 unità delle 125 con moduli, per una riserva di 9.179.118 quesiti concreti. I concetti coperti sono 1078 dei 1078 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -72,6 +72,7 @@ Finora i modelli sono 1055 su 64 unità delle 125 con moduli, per una riserva di
 | physics-37 | 12 | 1027 | 12 | 12 | nessuno |
 | physics-38 | 12 | 1012 | 12 | 12 | nessuno |
 | physics-39 | 12 | 1467 | 12 | 12 | nessuno |
+| physics-40 | 12 | 957 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1575,3 +1576,22 @@ Difficoltà: 1 base, 7 media, 4 alta.
 | `pf39-lawson` | fusione controllata e criterio di Lawson | alta | 140 | 82 | fusione controllata e criterio di Lawson |
 
 Difficoltà: 0 base, 3 media, 9 alta.
+
+## physics-40
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf40-antiparticelle` | particelle e antiparticelle | base | 110 | 75 | particelle e antiparticelle |
+| `pf40-annichilazione` | annichilazione e produzione di coppie | media | 120 | 64 | annichilazione e produzione di coppie |
+| `pf40-conservazione` | leptoni, adroni e leggi di conservazione | media | 120 | 108 | leptoni, adroni e leggi di conservazione |
+| `pf40-stranezza` | stranezza e multipletti | media | 120 | 95 | stranezza e multipletti |
+| `pf40-quark` | quark e confinamento | media | 120 | 48 | quark e confinamento |
+| `pf40-mediatori` | mediatori e modello standard | media | 120 | 78 | mediatori e modello standard |
+| `pf40-hubble` | espansione e legge di Hubble-Lemaître | alta | 130 | 110 | espansione e legge di Hubble-Lemaître |
+| `pf40-redshift` | spostamento verso il rosso cosmologico | alta | 130 | 30 | spostamento verso il rosso cosmologico |
+| `pf40-fondo-cosmico` | radiazione cosmica di fondo | alta | 140 | 62 | radiazione cosmica di fondo; spostamento verso il rosso cosmologico |
+| `pf40-nucleosintesi` | nucleosintesi primordiale | alta | 140 | 92 | nucleosintesi primordiale |
+| `pf40-materia-oscura` | materia oscura ed energia oscura | media | 130 | 75 | materia oscura ed energia oscura |
+| `pf40-tensione-hubble` | tensione sulla costante di Hubble | alta | 140 | 120 | tensione sulla costante di Hubble |
+
+Difficoltà: 1 base, 6 media, 5 alta.

@@ -704,6 +704,17 @@
    "modelli": 12,
    "concetti": 12,
    "riserva": 1467
+  },
+  {
+   "unit": "physics-40",
+   "planet": 64,
+   "discipline": "Fisica",
+   "livello": "base",
+   "title": "Particelle e cosmologia · modelli parametrici",
+   "path": "content/quiz-modelli/physics-40.json",
+   "modelli": 12,
+   "concetti": 12,
+   "riserva": 957
   }
  ]
 }
