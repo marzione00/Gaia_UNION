@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 947 su 55 unità delle 125 con moduli, per una riserva di 9.165.781 quesiti concreti. I concetti coperti sono 958 dei 958 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 959 su 56 unità delle 125 con moduli, per una riserva di 9.166.764 quesiti concreti. I concetti coperti sono 970 dei 970 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -63,6 +63,7 @@ Finora i modelli sono 947 su 55 unità delle 125 con moduli, per una riserva di 
 | physics-28 | 13 | 1059 | 12 | 12 | nessuno |
 | physics-29 | 12 | 1197 | 12 | 12 | nessuno |
 | physics-30 | 12 | 988 | 12 | 12 | nessuno |
+| physics-31 | 12 | 983 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1395,3 +1396,22 @@ Difficoltà: 0 base, 5 media, 7 alta.
 | `pf30-fondo-cosmico` | fondo cosmico di microonde | alta | 140 | 70 | fondo cosmico di microonde |
 
 Difficoltà: 0 base, 6 media, 6 alta.
+
+## physics-31
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf31-flusso` | flusso di un campo | base | 90 | 82 | flusso di un campo |
+| `pf31-gauss` | legge di Gauss | media | 110 | 89 | legge di Gauss |
+| `pf31-gabbia` | conduttori e gabbia di Faraday | media | 110 | 35 | conduttori e gabbia di Faraday |
+| `pf31-punte` | potere delle punte | alta | 130 | 329 | potere delle punte |
+| `pf31-filo-piano-sfera` | campo di filo, piano e sfera | alta | 130 | 27 | campo di filo, piano e sfera; legge di Gauss |
+| `pf31-gauss-gravita` | legge di Gauss per la gravità | alta | 130 | 25 | legge di Gauss per la gravità |
+| `pf31-gravita-interna` | gravità all’interno dei pianeti | alta | 130 | 27 | gravità all'interno dei pianeti |
+| `pf31-struttura-pianeti` | massa e struttura dei pianeti | alta | 140 | 108 | massa e struttura dei pianeti |
+| `pf31-capacita` | capacità e condensatori | media | 110 | 66 | capacità e condensatori |
+| `pf31-energia-campo` | energia nel campo elettrico | media | 120 | 62 | energia nel campo elettrico |
+| `pf31-dielettrici` | dielettrici | media | 120 | 91 | dielettrici |
+| `pf31-circuito-globale` | circuito elettrico globale | alta | 140 | 42 | circuito elettrico globale |
+
+Difficoltà: 1 base, 5 media, 6 alta.

@@ -1,0 +1,904 @@
+{
+ "schemaVersion": 1,
+ "unit": "physics-31",
+ "planet": 55,
+ "discipline": "Fisica",
+ "livello": "base",
+ "title": "Flusso, legge di Gauss e struttura dei pianeti · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pf31-flusso",
+   "topic": "flusso di un campo",
+   "concepts": [
+    "flusso di un campo"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "campo",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      30
+     ]
+    },
+    {
+     "name": "area",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(campo)",
+    "abs(area)",
+    "abs(campo-area)",
+    "abs(campo*area-campo-area)",
+    "abs(area-2)",
+    "abs(campo*area-2*campo)"
+   ],
+   "answer": "campo*area",
+   "check": "risposta-campo*area",
+   "prompt": "Un campo uniforme di \\({{campo}}\\) unità attraversa perpendicolarmente una superficie di \\({{area}}\\) metri quadrati. Quanto vale il flusso?",
+   "explanation": "Con campo perpendicolare il flusso vale \\({{campo}}\\cdot{{area}}={{risposta}}\\) nelle unità scelte, e cala con il coseno quando la superficie si inclina.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "campo+area",
+     "why": "Campo e area si moltiplicano."
+    },
+    {
+     "value": "campo",
+     "why": "Quello è il campo, nelle unità scelte."
+    },
+    {
+     "value": "area",
+     "why": "Quella è l’area, in metri quadrati."
+    },
+    {
+     "value": "campo*area/2",
+     "why": "Con campo perpendicolare il flusso vale il prodotto intero."
+    }
+   ]
+  },
+  {
+   "id": "pf31-gauss",
+   "topic": "legge di Gauss",
+   "concepts": [
+    "legge di Gauss"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "dentro",
+     "values": [
+      2,
+      4,
+      5,
+      8,
+      10,
+      16,
+      20,
+      25,
+      40,
+      50,
+      80,
+      100
+     ]
+    },
+    {
+     "name": "fuori",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      20,
+      50
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dentro)",
+    "abs(fuori)",
+    "abs(dentro-fuori)",
+    "abs(dentro+fuori-dentro)",
+    "abs(dentro-2*fuori)"
+   ],
+   "answer": "dentro",
+   "check": "risposta-dentro",
+   "prompt": "Una superficie chiusa racchiude \\({{dentro}}\\) unità di carica, mentre \\({{fuori}}\\) unità stanno fuori. Quale carica decide il flusso attraverso la superficie?",
+   "explanation": "La legge di Gauss conta la sola carica interna: \\({{risposta}}\\) unità, perché quelle esterne danno flusso entrante e uscente che si annulla.",
+   "format": "\\({{valore}}\\) unità",
+   "distractors": [
+    {
+     "value": "dentro+fuori",
+     "why": "Le cariche esterne danno flusso complessivo nullo."
+    },
+    {
+     "value": "fuori",
+     "why": "Conta la carica racchiusa dalla superficie."
+    },
+    {
+     "value": "dentro-fuori",
+     "why": "Le cariche esterne restano fuori dal conto."
+    },
+    {
+     "value": "dentro*2",
+     "why": "La carica interna entra una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pf31-gabbia",
+   "topic": "conduttori e gabbia di Faraday",
+   "concepts": [
+    "conduttori e gabbia di Faraday"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "esterno",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120
+     ]
+    },
+    {
+     "name": "spessore",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(esterno)",
+    "abs(spessore)",
+    "abs(esterno-spessore)",
+    "abs(esterno-2*spessore)"
+   ],
+   "answer": "0*esterno",
+   "check": "risposta",
+   "prompt": "Un campo esterno di \\({{esterno}}\\) kilovolt al metro investe una gabbia conduttrice chiusa, di spessore \\({{spessore}}\\) millimetri, in equilibrio elettrostatico. Quanto vale il campo dentro la cavità?",
+   "explanation": "Le cariche si dispongono sulla superficie e annullano il campo interno: \\({{risposta}}\\) kilovolt al metro, e questo protegge l’elettronica dentro la gabbia.",
+   "format": "\\({{valore}}\\ \\mathrm{kV/m}\\)",
+   "distractors": [
+    {
+     "value": "esterno",
+     "why": "La gabbia conduttrice annulla il campo nella cavità."
+    },
+    {
+     "value": "esterno/spessore",
+     "why": "La schermatura non dipende dallo spessore della parete."
+    },
+    {
+     "value": "esterno/2",
+     "why": "La schermatura è completa in equilibrio elettrostatico."
+    },
+    {
+     "value": "spessore",
+     "why": "Quello è lo spessore della parete, in millimetri."
+    }
+   ]
+  },
+  {
+   "id": "pf31-punte",
+   "topic": "potere delle punte",
+   "concepts": [
+    "potere delle punte"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "e0",
+     "values": [
+      10,
+      12,
+      15,
+      20,
+      24,
+      30,
+      40,
+      50,
+      60,
+      80,
+      100,
+      120
+     ]
+    },
+    {
+     "name": "r1",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    },
+    {
+     "name": "r2",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e0)",
+    "abs(r1)",
+    "abs(r2)",
+    "max(0,r1-r2)",
+    "max(0,1-abs(e0*r1-round(e0*r1/r2)*r2))",
+    "abs(e0*r1/r2-e0)",
+    "abs(e0*r1/r2-r1)",
+    "abs(e0*r1/r2-e0*r1)"
+   ],
+   "answer": "e0*r1/r2",
+   "check": "risposta*r2-e0*r1",
+   "prompt": "Due sfere conduttrici collegate hanno raggio \\({{r1}}\\) e \\({{r2}}\\) centimetri; sulla prima il campo superficiale vale \\({{e0}}\\) kilovolt al metro. Quanto vale sulla seconda?",
+   "explanation": "A potenziale uguale il campo superficiale va come l’inverso del raggio: \\({{e0}}\\cdot{{r1}}/{{r2}}={{risposta}}\\) kilovolt al metro, ed è per questo che le punte scaricano.",
+   "format": "\\({{valore}}\\ \\mathrm{kV/m}\\)",
+   "distractors": [
+    {
+     "value": "e0",
+     "why": "I due raggi diversi danno campi diversi."
+    },
+    {
+     "value": "r1",
+     "why": "Quello è il raggio della prima sfera, in centimetri."
+    },
+    {
+     "value": "e0*r1",
+     "why": "Il raggio della seconda sfera sta al denominatore."
+    },
+    {
+     "value": "e0*2",
+     "why": "Il rapporto fra i raggi decide il fattore."
+    }
+   ]
+  },
+  {
+   "id": "pf31-filo-piano-sfera",
+   "topic": "campo di filo, piano e sfera",
+   "concepts": [
+    "campo di filo, piano e sfera",
+    "legge di Gauss"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "e0",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      96,
+      120,
+      144,
+      180,
+      240,
+      360
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(e0-round(e0/fat)*fat))",
+    "abs(e0/fat-e0/(fat*fat))",
+    "abs(e0/fat-e0)",
+    "abs(e0/fat-fat)"
+   ],
+   "answer": "e0/fat",
+   "check": "risposta*fat-e0",
+   "prompt": "Attorno a un filo carico il campo vale \\({{e0}}\\) unità a una certa distanza. Quanto vale a una distanza \\({{fat}}\\) volte maggiore?",
+   "explanation": "Per simmetria cilindrica il campo va come l’inverso della distanza: \\({{e0}}/{{fat}}={{risposta}}\\) unità, mentre resta costante davanti a un piano infinito.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "e0/(fat*fat)",
+     "why": "L’inverso del quadrato vale per la carica puntiforme e per la sfera, vista da fuori."
+    },
+    {
+     "value": "e0",
+     "why": "Quel valore resterebbe costante davanti a un piano infinito."
+    },
+    {
+     "value": "e0*fat",
+     "why": "Il campo cala allontanandosi dal filo."
+    },
+    {
+     "value": "e0*fat*fat",
+     "why": "Il campo cala allontanandosi dal filo."
+    }
+   ]
+  },
+  {
+   "id": "pf31-gauss-gravita",
+   "topic": "legge di Gauss per la gravità",
+   "concepts": [
+    "legge di Gauss per la gravità"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "g0",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      96,
+      120,
+      144,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "fat",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g0)",
+    "abs(fat)",
+    "abs(fat-1)",
+    "max(0,1-abs(g0-round(g0/(fat*fat))*fat*fat))",
+    "abs(g0/(fat*fat)-g0/fat)",
+    "abs(g0/(fat*fat)-g0)",
+    "abs(g0/(fat*fat)-fat)"
+   ],
+   "answer": "g0/(fat*fat)",
+   "check": "risposta*fat*fat-g0",
+   "prompt": "Alla superficie di un pianeta il campo gravitazionale vale \\({{g0}}\\) decimi di newton al chilogrammo. Quanto vale a una distanza dal centro pari a \\({{fat}}\\) raggi?",
+   "explanation": "La legge di Gauss per la gravità dà fuori dal pianeta un campo che va come l’inverso del quadrato: \\({{g0}}/{{fat}}^2={{risposta}}\\) decimi di newton al chilogrammo.",
+   "format": "\\({{valore}}\\) decimi di N/kg",
+   "distractors": [
+    {
+     "value": "g0/fat",
+     "why": "La distanza entra al quadrato."
+    },
+    {
+     "value": "g0",
+     "why": "Il campo cala con la distanza."
+    },
+    {
+     "value": "g0*fat",
+     "why": "Il campo cala con la distanza."
+    },
+    {
+     "value": "g0*fat*fat",
+     "why": "Il campo cala con la distanza."
+    }
+   ]
+  },
+  {
+   "id": "pf31-gravita-interna",
+   "topic": "gravità all’interno dei pianeti",
+   "concepts": [
+    "gravità all'interno dei pianeti"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "g0",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      96,
+      120,
+      144,
+      180,
+      240,
+      360
+     ]
+    },
+    {
+     "name": "parte",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g0)",
+    "abs(parte)",
+    "abs(parte-1)",
+    "max(0,1-abs(g0-round(g0/parte)*parte))",
+    "abs(g0/parte-g0/(parte*parte))",
+    "abs(g0/parte-g0)",
+    "abs(g0/parte-parte)"
+   ],
+   "answer": "g0/parte",
+   "check": "risposta*parte-g0",
+   "prompt": "Dentro un pianeta omogeneo il campo superficiale vale \\({{g0}}\\) decimi di newton al chilogrammo. Quanto vale a una distanza dal centro pari a un \\({{parte}}\\)esimo del raggio?",
+   "explanation": "Dentro una sfera omogenea conta la sola massa interna e il campo cresce in proporzione alla distanza dal centro: \\({{g0}}/{{parte}}={{risposta}}\\) decimi di newton al chilogrammo.",
+   "format": "\\({{valore}}\\) decimi di N/kg",
+   "distractors": [
+    {
+     "value": "g0/(parte*parte)",
+     "why": "L’inverso del quadrato vale fuori dal pianeta."
+    },
+    {
+     "value": "g0",
+     "why": "Verso il centro il campo cala fino ad annullarsi."
+    },
+    {
+     "value": "g0*parte",
+     "why": "Verso il centro il campo cala."
+    },
+    {
+     "value": "g0*parte*parte",
+     "why": "Verso il centro il campo cala."
+    }
+   ]
+  },
+  {
+   "id": "pf31-struttura-pianeti",
+   "topic": "massa e struttura dei pianeti",
+   "concepts": [
+    "massa e struttura dei pianeti"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      24,
+      25
+     ]
+    },
+    {
+     "name": "rag",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)",
+    "abs(rag)",
+    "abs(g-rag)",
+    "abs(g*rag*rag-g*rag)",
+    "abs(g*rag*rag-rag*rag)",
+    "abs(rag-1)"
+   ],
+   "answer": "g*rag*rag",
+   "check": "risposta-g*rag*rag",
+   "prompt": "Un pianeta ha campo superficiale \\({{g}}\\) unità e raggio \\({{rag}}\\) unità. Quanto vale la sua massa, nelle unità dove la costante di gravitazione vale uno?",
+   "explanation": "Dal campo superficiale segue \\(M=gR^2/G={{g}}\\cdot{{rag}}^2={{risposta}}\\) nelle unità scelte, e il confronto con il volume dà la densità media.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "g*rag",
+     "why": "Il raggio entra al quadrato."
+    },
+    {
+     "value": "g",
+     "why": "Quello è il campo superficiale."
+    },
+    {
+     "value": "rag*rag",
+     "why": "Anche il campo superficiale entra nel conto."
+    },
+    {
+     "value": "g*rag*rag*rag",
+     "why": "Il raggio entra con il quadrato nella relazione fra campo e massa."
+    }
+   ]
+  },
+  {
+   "id": "pf31-capacita",
+   "topic": "capacità e condensatori",
+   "concepts": [
+    "capacità e condensatori"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "q",
+     "values": [
+      12,
+      18,
+      24,
+      30,
+      36,
+      48,
+      60,
+      72,
+      90,
+      120,
+      150,
+      180,
+      240
+     ]
+    },
+    {
+     "name": "volt",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15
+     ]
+    }
+   ],
+   "guards": [
+    "abs(q)",
+    "abs(volt)",
+    "abs(q-volt)",
+    "max(0,1-abs(q-round(q/volt)*volt))",
+    "abs(q/volt-q)",
+    "abs(q/volt-volt)",
+    "abs(q/volt-q*volt)",
+    "abs(q/volt-1)"
+   ],
+   "answer": "q/volt",
+   "check": "risposta*volt-q",
+   "prompt": "Un condensatore porta \\({{q}}\\) nanocoulomb con \\({{volt}}\\) volt fra le armature. Quanto vale la sua capacità?",
+   "explanation": "La capacità vale \\(C=Q/V={{q}}/{{volt}}={{risposta}}\\) nanofarad, e dipende dalla geometria invece che dalla carica immagazzinata.",
+   "format": "\\({{valore}}\\ \\mathrm{nF}\\)",
+   "distractors": [
+    {
+     "value": "q*volt",
+     "why": "Carica e tensione si dividono."
+    },
+    {
+     "value": "q",
+     "why": "Quella è la carica, in nanocoulomb."
+    },
+    {
+     "value": "volt",
+     "why": "Quella è la tensione, in volt."
+    },
+    {
+     "value": "q/volt*2",
+     "why": "Il rapporto si legge direttamente, senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf31-energia-campo",
+   "topic": "energia nel campo elettrico",
+   "concepts": [
+    "energia nel campo elettrico"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "cap",
+     "values": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      20,
+      24,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "volt",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20
+     ]
+    }
+   ],
+   "guards": [
+    "abs(cap)",
+    "abs(volt)",
+    "abs(volt-1)",
+    "max(0,1-abs(cap*volt*volt-round(cap*volt*volt/2)*2))",
+    "abs(cap*volt*volt/2-cap*volt)",
+    "abs(cap*volt*volt/2-cap*volt*volt)",
+    "abs(cap*volt*volt/2-cap)"
+   ],
+   "answer": "cap*volt*volt/2",
+   "check": "risposta*2-cap*volt*volt",
+   "prompt": "Un condensatore da \\({{cap}}\\) nanofarad è carico a \\({{volt}}\\) volt. Quanta energia immagazzina il campo fra le armature, in nanojoule?",
+   "explanation": "L’energia vale \\(CV^2/2={{cap}}\\cdot{{volt}}^2/2={{risposta}}\\) nanojoule, e sta nel campo elettrico fra le armature.",
+   "format": "\\({{valore}}\\ \\mathrm{nJ}\\)",
+   "distractors": [
+    {
+     "value": "cap*volt*volt",
+     "why": "Il fattore un mezzo accompagna l’energia del condensatore."
+    },
+    {
+     "value": "cap*volt",
+     "why": "Quella è la carica, in nanocoulomb."
+    },
+    {
+     "value": "cap*volt/2",
+     "why": "La tensione entra al quadrato."
+    },
+    {
+     "value": "volt*volt/2",
+     "why": "Anche la capacità entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pf31-dielettrici",
+   "topic": "dielettrici",
+   "concepts": [
+    "dielettrici"
+   ],
+   "difficulty": "media",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "c0",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50
+     ]
+    },
+    {
+     "name": "kappa",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c0)",
+    "abs(kappa)",
+    "abs(kappa-1)",
+    "abs(c0*kappa-c0)",
+    "abs(c0*kappa-kappa)",
+    "abs(c0-1)"
+   ],
+   "answer": "c0*kappa",
+   "check": "risposta-c0*kappa",
+   "prompt": "Un condensatore da \\({{c0}}\\) nanofarad viene riempito con un dielettrico di costante relativa \\({{kappa}}\\). Quanto vale la nuova capacità?",
+   "explanation": "Il dielettrico moltiplica la capacità: \\({{c0}}\\cdot{{kappa}}={{risposta}}\\) nanofarad, perché la polarizzazione indebolisce il campo interno.",
+   "format": "\\({{valore}}\\ \\mathrm{nF}\\)",
+   "distractors": [
+    {
+     "value": "c0+kappa",
+     "why": "La costante relativa moltiplica la capacità."
+    },
+    {
+     "value": "c0",
+     "why": "Il dielettrico cambia la capacità."
+    },
+    {
+     "value": "kappa",
+     "why": "Quella è la costante dielettrica relativa."
+    },
+    {
+     "value": "c0*kappa*2",
+     "why": "Il prodotto vale senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pf31-circuito-globale",
+   "topic": "circuito elettrico globale",
+   "concepts": [
+    "circuito elettrico globale"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "corr",
+     "values": [
+      1000,
+      1200,
+      1500,
+      1800,
+      2000,
+      2400,
+      3000
+     ]
+    },
+    {
+     "name": "res",
+     "values": [
+      100,
+      120,
+      150,
+      200,
+      250,
+      300,
+      400,
+      500
+     ]
+    }
+   ],
+   "guards": [
+    "abs(corr)",
+    "abs(res)",
+    "max(0,1-abs(corr*res-round(corr*res/1000)*1000))",
+    "abs(corr*res/1000-corr*res)",
+    "abs(corr*res/1000-corr)",
+    "abs(corr*res/1000-res)"
+   ],
+   "answer": "corr*res/1000",
+   "check": "risposta*1000-corr*res",
+   "prompt": "Nel circuito elettrico globale una corrente di \\({{corr}}\\) ampere attraversa una resistenza atmosferica di \\({{res}}\\) ohm. Quanta tensione sostiene il circuito, in kilovolt?",
+   "explanation": "La legge di Ohm dà \\({{corr}}\\cdot{{res}}/1000={{risposta}}\\) kilovolt: i temporali ricaricano il condensatore fra suolo e ionosfera.",
+   "format": "\\({{valore}}\\ \\mathrm{kV}\\)",
+   "distractors": [
+    {
+     "value": "corr*res",
+     "why": "Il risultato va espresso in kilovolt."
+    },
+    {
+     "value": "corr",
+     "why": "Quella è la corrente, in ampere."
+    },
+    {
+     "value": "res",
+     "why": "Quella è la resistenza, in ohm."
+    },
+    {
+     "value": "corr*res/100",
+     "why": "Un kilovolt vale mille volt."
+    }
+   ]
+  }
+ ]
+}
