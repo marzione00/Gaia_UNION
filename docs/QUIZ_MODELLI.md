@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 910 su 52 unità delle 125 con moduli, per una riserva di 9.162.537 quesiti concreti. I concetti coperti sono 922 dei 922 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 923 su 53 unità delle 125 con moduli, per una riserva di 9.163.596 quesiti concreti. I concetti coperti sono 934 dei 934 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -60,6 +60,7 @@ Finora i modelli sono 910 su 52 unità delle 125 con moduli, per una riserva di 
 | physics-25 | 16 | 1253 | 16 | 16 | nessuno |
 | physics-26 | 14 | 1322 | 14 | 14 | nessuno |
 | physics-27 | 12 | 1121 | 12 | 12 | nessuno |
+| physics-28 | 13 | 1059 | 12 | 12 | nessuno |
 
 ## math-a
 
@@ -1334,3 +1335,23 @@ Difficoltà: 0 base, 8 media, 6 alta.
 | `pf27-occhio` | occhio come strumento ottico | alta | 130 | 64 | occhio come strumento ottico |
 
 Difficoltà: 1 base, 7 media, 4 alta.
+
+## physics-28
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pf28-sovrapposizione` | sovrapposizione e fase | base | 90 | 116 | sovrapposizione e fase |
+| `pf28-opposizione` | sovrapposizione in opposizione di fase | media | 100 | 80 | sovrapposizione e fase; differenza di cammino |
+| `pf28-differenza-cammino` | differenza di cammino | media | 110 | 209 | differenza di cammino |
+| `pf28-coerenza` | coerenza | media | 110 | 63 | coerenza |
+| `pf28-young` | esperimento di Young | alta | 130 | 98 | esperimento di Young |
+| `pf28-intensita-frange` | intensità delle frange | media | 120 | 83 | intensità delle frange |
+| `pf28-film-sottili` | interferenza nei film sottili | alta | 130 | 100 | interferenza nei film sottili |
+| `pf28-antiriflesso` | strati antiriflesso | alta | 130 | 27 | strati antiriflesso e specchi dielettrici |
+| `pf28-michelson` | interferometro di Michelson | alta | 130 | 50 | interferometro di Michelson |
+| `pf28-misure-lunghezza` | misure di lunghezza con la luce | alta | 130 | 26 | misure di lunghezza con la luce |
+| `pf28-onde-gravitazionali` | onde gravitazionali | alta | 140 | 85 | onde gravitazionali |
+| `pf28-interferometri-astronomici` | interferometri astronomici | alta | 140 | 62 | interferometri astronomici |
+| `pf28-colori-strutturali` | colori strutturali | media | 130 | 60 | colori strutturali; interferenza nei film sottili |
+
+Difficoltà: 1 base, 5 media, 7 alta.
