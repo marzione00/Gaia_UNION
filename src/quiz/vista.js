@@ -3,6 +3,7 @@
 // is no state, so the same rows can be measured in a test.
 import { wrapLines } from './testo.js';
 import { PROMPT, trascorso, current, num } from './terminale.js';
+import { scopeLabel } from './simulazione.js';
 import { celle } from './pioggia.js';
 
 /** Two monospaced sizes: the small one fits a telephone, the large one is what a wide screen reads. */
@@ -65,7 +66,7 @@ export function heading(t, now = Date.now(), cols = MAX_COLS) {
         return { left: '', right: right.length <= cols ? right : right.slice(0, cols) };
     };
     if (!t.run || t.run.ended) {
-        const esito = t.report ? `esito ${num(t.report.centesimi)}/100 · ${t.report.scope}` : 'nessuna prova in corso';
+        const esito = t.report ? `esito ${num(t.report.centesimi)}/100 · ${scopeLabel(t.report.scope, true)}` : 'nessuna prova in corso';
         const breve = t.report ? `esito ${num(t.report.centesimi)}/100` : 'nessuna prova';
         return { ...stringa(esito, t.avanzati ? 'avanzati inclusi' : 'solo argomenti di base', breve), quota: 1, tempo: null };
     }
@@ -74,8 +75,8 @@ export function heading(t, now = Date.now(), cols = MAX_COLS) {
     const s = trascorso(t, now), ore = Math.floor(s / 3600), mm = String(ore ? Math.floor(s / 60) % 60 : Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0') , orologio = (ore ? ore + ':' : '') + mm + ':' + ss;
     const lungo = `quesito ${n}/${tot} · risposte ${Object.keys(t.run.answers).length} · ${orologio}`;
     const corto = `${n}/${tot} · ${orologio}`;
-    const sinistra = `${t.run.scope}${q ? ' · ' + q.topic : ''}`;
-    const scelta = sinistra.length + lungo.length + 3 <= cols ? stringa(sinistra, lungo, t.run.scope) : stringa(sinistra, corto, t.run.scope);
+    const nome = scopeLabel(t.run.scope, true), sinistra = `${nome}${q ? ' · ' + q.topic : ''}`;
+    const scelta = sinistra.length + lungo.length + 3 <= cols ? stringa(sinistra, lungo, nome) : stringa(sinistra, corto, nome);
     return { ...scelta, quota: Math.max(0, Math.min(1, n / tot)), tempo: s };
 }
 
@@ -87,8 +88,8 @@ export function status(t, now = Date.now(), cols = 80) {
 
 /** The commands of the keyboard offered as buttons, so a telephone needs no keyboard (2.1.0). */
 export function keys(t) {
-    // 2.2.0: i due pulsanti dicono subito che si può provare una sola unità oppure una disciplina intera.
-    if (!t.run || t.run.ended) return [['UNA UNITÀ', 'UNITA'], ['UNA DISCIPLINA', 'DISCIPLINE'], [t.avanzati ? 'SOLO BASE' : 'AVANZATI', 'AVANZATI'], ['AIUTO', 'HELP'], ...(t.report ? [['RIPASSA', 'REVIEW'], ['ESITO', 'LAST']] : [])];
+    // 2.3.0: il primo pulsante apre la scelta, dove si prende una disciplina e dentro di essa le unità.
+    if (!t.run || t.run.ended) return [['SCEGLI LA PROVA', 'SCEGLI'], [t.avanzati ? 'SOLO BASE' : 'AVANZATI', 'AVANZATI'], ['AIUTO', 'HELP'], ...(t.report ? [['RIPASSA', 'REVIEW'], ['ESITO', 'LAST']] : [])];
     return [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['E', 'E'], ['SALTA', 'SKIP'], ['INDIETRO', 'BACK'], ['CONSEGNA', 'STOP']];
 }
 

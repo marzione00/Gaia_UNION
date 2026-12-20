@@ -24,6 +24,8 @@ import { DOCUMENTS, docOf, docKey, printedLabel } from './documents.js';
 import { newTerminal, execute as runCommand, tick as tickTerminal, snapshot as termSnapshot, resume as termResume } from './quiz/terminale.js';
 import { paint as paintConsole, keys as consoleKeys, face as consoleFace, advance as consoleAdvance, lineHeight as consoleRiga } from './quiz/vista.js';
 import { nuova as nuovaPioggia, passo as passoPioggia } from './quiz/pioggia.js';
+import { DISCIPLINE as SCELTA_DISCIPLINE, unitaDi, nuovaScelta, riallinea, alterna, tutteNessuna, ambitoDi, quesitiDi } from './quiz/scelta.js';
+import { scopeLabel } from './quiz/simulazione.js';
 import { store as bankStore, scopesFromRegister, knownScope, reserveFor } from './quiz/banche.js';
 import { pilotWorld, worldParameters } from './worlds/pilots.js';
 import { planetGenomes, planetSpecies, planetEndemics, planetSurface } from './worlds/surface.js';
@@ -71,7 +73,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '2.2.0-fisica';
+const VERSION = '2.3.0-scelta';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -87,7 +89,7 @@ const store = openStore();
 setShip(store.data.preferences.ship);
 const S = { scene: 'galaxy', selected: 7, system: systemForPlanet(7), hoveredTarget: null, observedBody: null, sector: -1, node: 0, station: 0, quality: MIN_STARS, graphics: startGraphics(store.data.preferences.graphics, store.data.preferences.graphicsSet, matchMedia('(pointer: coarse)').matches, Math.min(globalThis.innerWidth || 1280, globalThis.innerHeight || 800)), yaw: 0, pitch: .45, distance: 60, time: 0, paused: !store.data.preferences.motion || matchMedia('(prefers-reduced-motion: reduce)').matches, scroll: 0, maxScroll: 0, reader: 'math-c08', section: 0, light: false, pdfPage: 245, pdfZoom: 1, lab: 'daisyworld', lum: 1, death: .3, sim: null, sweep: null, labValues: { p: 80, x: 13, base: 'quadratic', a: 1, b: 1, h: 0, k: 0, index: 2, mode: 'root', m1: 1, q1: 0, m2: -1, q2: 5, initial: 100, loss: .1, t: 10, zeroA: -2, zeroB: 1, pole: 3 }, labCompare: null, quizIndex: 0, quizFilter: null, quizMode: 'training', examSubmitted: false, exam: {}, quizSolution: false, catalogPage: 0, query: '', editing: null, journalTab: 'general', menu: false, settings: false, popup: null, loaded: false, contextLost: false, lastFrameMs: 0, toast: '', toastUntil: 0, focusId: null, explore: false, exploreEntry: 0, exploreTrait: 0, exploreFocus: null, exploreGoal: null, exploreTarget: null, exploreBlend: 0,
     // The console of the simulations (2.1.0): the typed line, how far the buffer is scrolled back, and the pending reading of a bank.
-    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: false, termPioggia: null, termSvela: null, termRighe: 0 };
+    terminal: null, termInput: '', termScroll: 0, termBusy: false, termGrid: null, termQueue: null, termAvanzati: false, termPioggia: null, termSvela: null, termRighe: 0, termScelta: null };
 let education, pilotEducation, atlas;
 /** State of the graphics that adapt to the device (1.77.0). */
 const adaptive = {};
@@ -815,7 +817,7 @@ function notebookUI(x, by, ww, hh) {
     if (!prove.length) note('Le simulazioni consegnate nella console (pagina SIMULAZIONI del catalogo) lasciano qui il loro esito.');
     else grid(prove, 236, 86, (p, cx, y) => {
         R.roundRect(cx, y + 4, 224, 74, 10, color(T.raised, .7), color(T.line, 1));
-        U.text(fit(p.scope, 150, 'mini'), cx + 14, y + 12, 'mini', C.pale);
+        U.text(fit(scopeLabel(p.scope, true), 150, 'mini'), cx + 14, y + 12, 'mini', C.pale);
         U.text(String(p.centesimi).replace('.', ',') + '/100', cx + 210, y + 10, 'mini', p.centesimi >= 60 ? C.lime : C.amber, { align: 'right' });
         U.text(fit(`${p.correct} corrette · ${p.wrong} errate · ${p.unanswered} omesse`, 200, 'micro'), cx + 14, y + 36, 'micro', C.muted);
         U.text(fit(`${p.at || ''} · seme ${p.seed}`, 200, 'micro'), cx + 14, y + 54, 'micro', C.dim);
@@ -3258,9 +3260,104 @@ async function termCommand(text) {
     }
     const prima = t.run?.seed ?? null;
     runCommand(t, text, { banks: banche.loaded(), catalogo: banche.registerData ? scopesFromRegister(banche.registerData, t.avanzati) : null, now: Date.now() });
+    // 2.3.0: una prova che parte chiude la scelta; il comando SCEGLI la riapre.
+    if (t.run && !t.run.ended && S.termScelta) S.termScelta.aperta = false;
+    if (t.scegli) { t.scegli = false; apriScelta(); }
     saveRun();
     // A prova that begins or ends changes the address, so the link always points at the prova on screen (2.1.0).
     if ((t.run?.seed ?? null) !== prima && S.scene === 'terminale') updateHash();
+}
+/** Apre la scelta della prova, con le unità del registro (2.3.0). */
+function apriScelta() {
+    const reg = banche.registerData, av = !!S.terminal?.avanzati;
+    if (!reg) { banche.register().then(apriScelta).catch(() => say('Registro delle simulazioni irraggiungibile.')); return; }
+    if (!S.termScelta) S.termScelta = nuovaScelta(reg, av);
+    riallinea(S.termScelta, reg, av);
+    S.termScelta.aperta = true;
+}
+/** Il nome di una unità nella scelta: il codice del catalogo e il titolo. */
+function nomeScelta(id) {
+    const m = moduleById(id);
+    if (!m) return id;
+    return `${/^\d/.test(m.code) ? 'M' + m.code : m.code} · ${m.title}`;
+}
+/**
+ * La scelta della prova sulla pagina della console (2.3.0): in alto le quattro discipline, sotto le unità della
+ * disciplina in vista, ciascuna con la sua casella, e in fondo il pulsante che avvia la prova su quelle prese.
+ */
+function sceltaUI(rect, by, bh, rows, mobile) {
+    const reg = banche.registerData, sc = S.termScelta, t = S.terminal;
+    riallinea(sc, reg, !!t.avanzati);
+    U.panel(rect.x, rect.y, rect.w, rect.h, C.cyan, .9);
+    const pad = mobile ? 12 : 18, x0 = rect.x + pad, w0 = rect.w - pad * 2;
+    // Le discipline: una senza unità resta spenta e dice che è in preparazione.
+    const tw = (w0 - 3 * 8) / 4;
+    SCELTA_DISCIPLINE.forEach((d, i) => {
+        const tutte = unitaDi(reg, d, sc.avanzati), vuota = !tutte.length;
+        const etichetta = mobile ? ['MAT', 'FIS', 'CHI', 'BIO'][i] : vuota ? d + ' · in preparazione' : `${d} · ${tutte.length} unità`;
+        U.button('scelta-disc-' + i, etichetta, x0 + i * (tw + 8), rect.y + pad, tw, 38, () => { sc.disciplina = d; sc.pagina = 0; }, { active: sc.disciplina === d, disabled: vuota, small: mobile });
+        U.buttons.at(-1).label = vuota ? d + ': banche in preparazione' : `Prova di ${d.toLowerCase()}: ${tutte.length} unità`;
+    });
+    // Le unità nell'ordine del catalogo, lo stesso della pagina ARGOMENTI.
+    const posto = u => { const i = data.modules.findIndex(m => m.id === u); return i < 0 ? 1e6 : i; };
+    const tutte = unitaDi(reg, sc.disciplina, sc.avanzati).sort((a, b) => posto(a) - posto(b)), prese = sc.scelte[sc.disciplina] || new Set();
+    const quante = tutte.filter(u => prese.has(u)).length, ambito = ambitoDi(sc, reg), nq = quesitiDi(sc, reg);
+    // Che cosa darà la prova, in una riga: la disciplina intera, una sola unità, o alcune unità.
+    const spiega = !ambito ? 'Prendi almeno una unità per avviare la prova.'
+        : ambito.includes(',') ? `${quante} unità prese su ${tutte.length}: prova di ${nq} quesiti presi a turno da quelle unità.`
+        : quante === 1 ? `Una sola unità: prova di ${nq} quesiti su quell'unità.`
+        : `Tutte le ${tutte.length} unità: prova complessiva di ${nq} quesiti su tutta la disciplina.`;
+    const ry = rect.y + pad + 38 + 14;
+    if (mobile) U.wrap(spiega, x0, ry, w0, ambito ? C.lime : C.amber, 17, 2, 'micro');
+    else U.text(fit(spiega, w0 - 250, 'mini'), x0, ry + 6, 'mini', ambito ? C.lime : C.amber);
+    if (!mobile) {
+        U.button('scelta-tutte', 'TUTTE', x0 + w0 - 236, ry, 112, 30, () => tutteNessuna(sc, reg, true), { small: true, disabled: quante === tutte.length });
+        U.button('scelta-nessuna', 'NESSUNA', x0 + w0 - 116, ry, 116, 30, () => tutteNessuna(sc, reg, false), { small: true, disabled: !quante });
+    }
+    // Le unità, una casella ciascuna, a pagine quando non ci stanno tutte.
+    const cols = mobile ? 1 : rect.w >= 1050 ? 3 : 2, gy = ry + (mobile ? 42 : 44), th = mobile ? 40 : 44, gap = 8;
+    const righe = Math.max(1, Math.floor((rect.y + rect.h - pad - 40 - gy) / (th + gap)));
+    const per = righe * cols, pagine = Math.max(1, Math.ceil(tutte.length / per));
+    sc.pagina = clamp(sc.pagina, 0, pagine - 1);
+    const cw = (w0 - (cols - 1) * gap) / cols;
+    tutte.slice(sc.pagina * per, (sc.pagina + 1) * per).forEach((u, i) => {
+        const bx = x0 + (i % cols) * (cw + gap), byy = gy + Math.floor(i / cols) * (th + gap), presa = prese.has(u);
+        U.button('scelta-u-' + u, '', bx, byy, cw, th, () => alterna(sc, u), { small: true });
+        U.buttons.at(-1).label = (presa ? 'Togli ' : 'Prendi ') + nomeScelta(u);
+        // La casella: piena e con il segno quando l'unità è presa.
+        const cx = bx + 12, cy = byy + th / 2 - 9;
+        R.roundRect(cx, cy, 18, 18, 4, presa ? C.lime : color('#0b1626', 1), presa ? C.lime : C.dim, 1);
+        if (presa) R.text('✓', cx + 3, cy + 1, 'mini', color('#04121c'));
+        R.text(fit(nomeScelta(u), cw - 50, mobile ? 'micro' : 'mini'), cx + 28, byy + th / 2 - 8, mobile ? 'micro' : 'mini', presa ? C.pale : C.muted);
+    });
+    if (pagine > 1) {
+        const py = rect.y + rect.h - pad - 32;
+        U.button('scelta-prec', '◂', x0, py, 44, 32, () => sc.pagina--, { disabled: sc.pagina === 0, small: true });
+        U.button('scelta-succ', '▸', x0 + 52, py, 44, 32, () => sc.pagina++, { disabled: sc.pagina >= pagine - 1, small: true });
+        U.text(`pagina ${sc.pagina + 1} di ${pagine}`, x0 + 108, py + 9, 'micro', C.muted);
+    }
+    // In fondo, al posto dei pulsanti della console: avvia, tutte o nessuna sul telefono, avanzati, terminale.
+    const azioni = [
+        [ambito ? `AVVIA LA PROVA · ${nq} QUESITI` : 'AVVIA LA PROVA', () => { sc.aperta = false; termCommand('SIM ' + ambito); startEdit('terminale'); }, { active: !!ambito, disabled: !ambito }, 2.4, 'scelta-avvia'],
+        ...(mobile ? [[quante === tutte.length ? 'NESSUNA' : 'TUTTE', () => tutteNessuna(sc, reg, quante !== tutte.length), {}, 1, 'scelta-tutte']] : []),
+        [t.avanzati ? 'SOLO BASE' : 'AVANZATI', () => termCommand('AVANZATI'), {}, 1, 'scelta-avanzati'],
+        ['TERMINALE', () => { sc.aperta = false; startEdit('terminale'); }, {}, 1, 'scelta-terminale'],
+    ];
+    // Sul telefono l'avvio prende da solo la prima riga e gli altri tre stanno sotto.
+    const file = mobile ? [azioni.slice(0, 1), azioni.slice(1)] : [azioni];
+    file.forEach((fila, r) => {
+        const somma = fila.reduce((n, a) => n + a[3], 0), spazio = rect.w - (fila.length - 1) * 8;
+        let bx = rect.x;
+        for (const [etichetta, azione, opz, peso, id] of fila) {
+            const bw = spazio * peso / somma;
+            U.button(id, etichetta, bx, by + r * (bh + 8), bw, bh, azione, { small: mobile, ...opz });
+            bx += bw + 8;
+        }
+    });
+    U.buttons.find(b => b.id === 'scelta-avvia').label = ambito ? `Avvia la prova: ${nq} quesiti su ${scopeLabel(ambito)}` : 'Prendi almeno una unità';
+    U.buttons.find(b => b.id === 'scelta-terminale').label = 'Torna al terminale e scrivi i comandi';
+    const avviso = mobile ? 'Tocca le unità da prendere, poi avvia la prova.' : 'Prendi una disciplina e, dentro di essa, le unità che vuoi; con tutte le unità la prova è quella complessiva della materia.';
+    R.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
 }
 /** Opens the console on a scope: the unit of a page, a discipline, or everything (2.1.0). */
 function openSimulation(scope) { S.termQueue = 'SIM ' + scope; route('terminale'); }
@@ -3270,13 +3367,19 @@ function terminaleUI() {
     if (S.termQueue && !S.termBusy) { const line = S.termQueue; S.termQueue = null; if (S.termAvanzati) { t.avanzati = true; S.termAvanzati = false; } termCommand(line); }
     if (tickTerminal(t, Date.now())) saveRun();
     const run = t.run && !t.run.ended;
-    title('SIMULAZIONI / CONSOLE', 'TERMINALE', mobile ? '' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM <codice unità> prova una sola unità, SIM <disciplina> una materia intera; UNITA e DISCIPLINE spiegano le due strade.');
+    const scegliendo = !run && !!S.termScelta?.aperta;
+    title('SIMULAZIONI / CONSOLE', scegliendo ? 'SCEGLI LA PROVA' : 'TERMINALE', mobile ? '' : scegliendo ? 'Una disciplina intera, oppure soltanto le unità che ti servono.' : run ? 'Rispondi con una lettera; CONSEGNA chiude la prova e dà la valutazione.' : 'SIM <codice unità> prova una sola unità, SIM <disciplina> una materia intera; SCEGLI apre la scelta delle unità.');
     // La console tiene una colonna di lettura comoda invece di allargarsi a tutto lo schermo (2.1.0).
     const larga = Math.min(w - 80, 1180), x = mobile ? 12 : Math.max(40, Math.round((w - larga) / 2));
     const cw = mobile ? w - 24 : larga, y = mobile ? 196 : 236, rows = mobile ? 2 : 1;
     const bh = mobile ? 42 : 44, by = h - (mobile ? 118 : 110) - (rows - 1) * (bh + 8);
     const corrente = run ? t.run.questions[t.run.index] : null, data = corrente ? t.run.answers[corrente.id] : null;
     const rect = { x, y, w: cw, h: Math.max(160, by - y - 16) };
+    // 2.3.0: alla prima apertura, senza una prova in corso né un comando in arrivo, la pagina mostra la scelta.
+    // Una prova in corso la chiude, perché la scelta vale soltanto prima di cominciare.
+    if (!S.termScelta && !run && !S.termQueue && banche.registerData) apriScelta();
+    if (run && S.termScelta) S.termScelta.aperta = false;
+    if (S.termScelta?.aperta && banche.registerData) { sceltaUI(rect, by, bh, rows, mobile); return; }
     // La pioggia di glifi e la scrittura a macchina restano ferme quando il moto è disattivato (2.2.0). La
     // console resta viva anche sulla grafica leggera, perché la pioggia costa poche decine di glifi di testo.
     const vivo = !motionReduced();

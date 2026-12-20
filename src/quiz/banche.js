@@ -2,6 +2,8 @@
 // (content/quiz-modelli/index.json, a few kilobytes) and fetches only the files the chosen scope needs (2.1.0).
 // The register already holds what the list of scopes prints, so AMBITI answers without downloading a single bank.
 
+import { unitsOf } from './simulazione.js';
+
 /** The scopes drawn from the register alone, in the shape src/quiz/simulazione.js returns from the loaded banks. */
 export function scopesFromRegister(register, avanzati = false) {
     const banche = (register?.banche || []).filter(b => avanzati || b.livello !== 'avanzato');
@@ -17,9 +19,15 @@ export function scopesFromRegister(register, avanzati = false) {
     };
 }
 
-/** The entries of the register a scope selects: an exact unit id, a discipline, or everything. */
+/** The entries of the register a scope selects: an exact unit id, a list of ids, a discipline, or everything. */
 export function entriesFor(register, scope, avanzati = false) {
     const banche = register?.banche || [];
+    // 2.3.0: un elenco di unità scritte con la virgola; un codice sconosciuto fa cadere tutta la richiesta.
+    const elenco = unitsOf(scope);
+    if (elenco) {
+        const scelte = elenco.map(u => banche.find(b => b.unit === u));
+        return scelte.every(Boolean) ? scelte : [];
+    }
     // Un'unità chiesta per nome risponde comunque; una disciplina porta le unità avanzate solo se incluse (2.1.0).
     const unit = banche.filter(b => b.unit === scope);
     if (unit.length) return unit;

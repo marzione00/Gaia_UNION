@@ -38,6 +38,37 @@ async def main():
             await wait(900)
             check(f'{label}: la console si apre', await page.evaluate('GAIA.state.scene') == 'terminale')
             check(f'{label}: la console è pronta a ricevere il comando', await page.evaluate("GAIA.state.editing === 'terminale'"))
+
+            # 2.3.0: la pagina si apre sulla scelta; una disciplina, poi le unità prese con tocchi veri.
+            async def tocca(ident):
+                c = await page.evaluate("id => { const b = GAIA.buttons.find(b => b.id === id); return b ? [b.x + b.w / 2, b.y + b.h / 2] : null; }", ident)
+                if c:
+                    await page.mouse.click(c[0], c[1])
+                    await wait(250)
+                return c
+            check(f'{label}: la pagina si apre sulla scelta della prova', await page.evaluate("!!GAIA.state.termScelta?.aperta && GAIA.buttons.some(b => b.id === 'scelta-avvia')"))
+            schede = await page.evaluate("GAIA.buttons.filter(b => b.id.startsWith('scelta-disc-')).map(b => [b.id, !!b.disabled])")
+            check(f'{label}: le quattro discipline, la biologia in preparazione', len(schede) == 4 and schede[3][1] and not any(x[1] for x in schede[:3]), str(schede))
+            await tocca('scelta-disc-1')
+            if not await tocca('scelta-nessuna'):
+                await tocca('scelta-tutte')
+            for u in ['physics-02', 'physics-07']:
+                # Sul telefono le unità stanno a pagine: si sfoglia finché la casella compare.
+                for _ in range(12):
+                    if await tocca('scelta-u-' + u):
+                        break
+                    await tocca('scelta-succ')
+            ambito = await page.evaluate("[...GAIA.state.termScelta.scelte.Fisica].sort().join(',')")
+            check(f'{label}: i tocchi prendono le unità di fisica', ambito == 'physics-02,physics-07', ambito)
+            await tocca('scelta-avvia')
+            await page.wait_for_function('Boolean(window.GAIA?.state.terminal?.run)', timeout=30000)
+            scelta = await page.evaluate("({ scope: GAIA.state.terminal.run.scope, n: GAIA.state.terminal.run.questions.length, unita: [...new Set(GAIA.state.terminal.run.questions.map(q => q.unita))].sort(), aperta: GAIA.state.termScelta.aperta })")
+            check(f'{label}: la prova scelta pesca soltanto dalle unità prese', scelta['scope'] == 'physics-02,physics-07' and scelta['unita'] == ['physics-02', 'physics-07'] and scelta['n'] == 40 and not scelta['aperta'], str(scelta))
+            await type_line('CONSEGNA')
+            await type_line('SCEGLI')
+            check(f'{label}: SCEGLI riapre la scelta e la ricorda', await page.evaluate("GAIA.state.termScelta.aperta && GAIA.state.termScelta.disciplina === 'Fisica' && GAIA.state.termScelta.scelte.Fisica.size === 2"))
+            await tocca('scelta-terminale')
+            check(f'{label}: TERMINALE torna ai comandi', await page.evaluate("!GAIA.state.termScelta.aperta"))
             await type_line('AIUTO')
             righe = await page.evaluate('GAIA.state.terminal.lines.map(l => l.text).join("\\n")')
             check(f'{label}: AIUTO elenca i comandi', 'COMANDI' in righe and 'CONSEGNA' in righe)
