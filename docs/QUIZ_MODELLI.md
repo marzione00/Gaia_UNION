@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1147 su 69 unità delle 125 con moduli, per una riserva di 9.225.795 quesiti concreti. I concetti coperti sono 1159 dei 1159 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1168 su 70 unità delle 125 con moduli, per una riserva di 9.227.414 quesiti concreti. I concetti coperti sono 1180 dei 1180 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -12,6 +12,7 @@ Finora i modelli sono 1147 su 69 unità delle 125 con moduli, per una riserva di
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
 | chemistry-04 | 23 | 1232 | 23 | 23 | nessuno |
+| chemistry-05 | 21 | 1619 | 21 | 21 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -185,6 +186,34 @@ Difficoltà: 8 base, 6 media, 4 alta.
 | `pc04-ordini` | ordini di grandezza | alta | 110 | 70 | ordini di grandezza; fotoni ed energia di Planck |
 
 Difficoltà: 6 base, 13 media, 4 alta.
+
+## chemistry-05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc05-mendeleev` | previsioni di Mendeleev | media | 100 | 377 | legge periodica e storia della tavola |
+| `pc05-moseley` | legge di Moseley | alta | 120 | 42 | numero atomico e legge di Moseley |
+| `pc05-periodo` | periodi, gruppi e blocchi | base | 70 | 28 | periodi, gruppi e blocchi |
+| `pc05-slater` | carica nucleare efficace | alta | 140 | 39 | carica nucleare efficace e regole di Slater; approssimazione orbitale; schermo e penetrazione |
+| `pc05-penetrazione` | schermo e penetrazione | media | 90 | 200 | schermo e penetrazione; approssimazione orbitale |
+| `pc05-madelung` | regola di Madelung | media | 90 | 40 | principio di Aufbau e regola di Madelung |
+| `pc05-hund` | regola di Hund | media | 90 | 54 | regola di Hund |
+| `pc05-magnetismo` | paramagnetismo e diamagnetismo | media | 90 | 54 | paramagnetismo e diamagnetismo; regola di Hund |
+| `pc05-configurazione` | configurazioni elettroniche | base | 90 | 54 | configurazioni elettroniche degli atomi |
+| `pc05-ioni-d` | configurazioni degli ioni | alta | 110 | 27 | configurazioni degli ioni |
+| `pc05-raggio` | raggio atomico | base | 80 | 42 | raggio atomico |
+| `pc05-isoelettronici` | serie isoelettroniche | media | 90 | 36 | raggio ionico e serie isoelettroniche |
+| `pc05-raggio-ionico` | raggio ionico | media | 90 | 63 | raggio ionico e serie isoelettroniche |
+| `pc05-lantanoidi` | contrazione dei lantanoidi | alta | 90 | 84 | contrazione dei lantanoidi |
+| `pc05-ionizzazione-gruppo` | energia di ionizzazione | base | 80 | 30 | energia di ionizzazione |
+| `pc05-ionizzazioni-successive` | energie di ionizzazione successive | media | 110 | 135 | energie di ionizzazione successive |
+| `pc05-affinita` | affinità elettronica | base | 80 | 36 | affinità elettronica |
+| `pc05-elettronegativita` | elettronegatività | base | 80 | 76 | elettronegatività |
+| `pc05-ossidi-basici` | carattere metallico e ossidi | base | 80 | 40 | carattere metallico e ossidi |
+| `pc05-diagonale` | relazione diagonale | media | 80 | 93 | relazione diagonale |
+| `pc05-ordini` | ordini di grandezza | media | 90 | 69 | ordini di grandezza; raggio atomico |
+
+Difficoltà: 7 base, 10 media, 4 alta.
 
 ## math-a
 

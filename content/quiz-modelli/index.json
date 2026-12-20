@@ -46,6 +46,17 @@
    "riserva": 1232
   },
   {
+   "unit": "chemistry-05",
+   "planet": 54,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Periodicità e carica efficace · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-05.json",
+   "modelli": 21,
+   "concetti": 21,
+   "riserva": 1619
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
