@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { layout, visible, maxScroll, status, keys, TONE } from '../src/quiz/vista.js';
+import { newTerminal, execute, PROMPT } from '../src/quiz/terminale.js';
+
+const banks = fs.readdirSync('content/quiz-modelli')
+    .filter(f => f.endsWith('.json') && f !== 'index.json')
+    .map(f => JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8')));
+
+test('vista: ogni riga del buffer sta nella griglia e conserva il tono', () => {
+    const t = newTerminal();
+    execute(t, 'SIM matematica 6', { banks, now: 0 });
+    const rows = layout(t.lines, 60);
+    for (const r of rows) {
+        assert.ok(r.text.length <= 60, `riga di ${r.text.length} caratteri`);
+        assert.ok(r.tone in TONE, `tono sconosciuto: ${r.tone}`);
+    }
+    assert.ok(rows.length >= t.lines.length);
+});
+
+test('vista: la finestra mostra le ultime righe e sale con lo scorrimento', () => {
+    const rows = Array.from({ length: 30 }, (_, i) => ({ text: 'r' + i, tone: 'out' }));
+    assert.deepEqual(visible(rows, 4).map(r => r.text), ['r26', 'r27', 'r28', 'r29']);
+    assert.deepEqual(visible(rows, 4, 3).map(r => r.text), ['r23', 'r24', 'r25', 'r26']);
+    assert.equal(maxScroll(rows, 4), 26);
+    assert.deepEqual(visible(rows, 4, 99).map(r => r.text), ['r0', 'r1', 'r2', 'r3']);
+    assert.equal(maxScroll(rows.slice(0, 2), 4), 0);
+});
+
+test('vista: la riga di stato dice ambito, posizione e tempo', () => {
+    const t = newTerminal();
+    assert.match(status(t, 0), /nessuna simulazione/);
+    execute(t, 'SIM matematica 5', { banks, now: 0 });
+    const s = status(t, 0);
+    assert.match(s, /^matematica · quesito 1\/5 · date 0 · \d\d:\d\d/);
+    execute(t, 'A', { banks, now: 1000 });
+    assert.match(status(t, 1000), /quesito 2\/5 · date 1/);
+    const tempo = status(t, 0).match(/(\d\d):(\d\d)/);
+    assert.ok(Number(tempo[1]) * 60 + Number(tempo[2]) > 0, 'il tempo deve essere positivo all’inizio');
+    execute(t, 'STOP', { banks, now: 2000 });
+    assert.match(status(t, 2000), /^esito \d+(,\d)?\/100 · matematica/);
+});
+
+test('vista: i pulsanti seguono lo stato della console', () => {
+    const t = newTerminal();
+    assert.deepEqual(keys(t).map(k => k[1]), ['SIM matematica', 'SCOPES', 'HELP']);
+    execute(t, 'SIM matematica 5', { banks, now: 0 });
+    const durante = keys(t).map(k => k[1]);
+    assert.deepEqual(durante.slice(0, 5), ['A', 'B', 'C', 'D', 'E']);
+    assert.ok(durante.includes('STOP'));
+    for (const [etichetta, comando] of keys(t)) {
+        assert.ok(etichetta.length <= 9, `etichetta lunga: ${etichetta}`);
+        assert.ok(comando.length > 0);
+    }
+});
+
+test('vista: il prompt resta leggibile su una griglia stretta', () => {
+    assert.ok(PROMPT.length + 2 < 20, 'il prompt deve lasciare spazio al comando');
+    const t = newTerminal();
+    execute(t, 'SIM matematica 4', { banks, now: 0 });
+    for (const r of layout(t.lines, 28)) assert.ok(r.text.length <= 28);
+});

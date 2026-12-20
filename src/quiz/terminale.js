@@ -131,8 +131,8 @@ export function help(t) {
     return t;
 }
 
-function scopes(t, banks) {
-    const s = scopesOf(banks);
+function scopes(t, banks, catalogo) {
+    const s = catalogo || scopesOf(banks);
     say(t, '');
     say(t, 'AMBITI', 'title');
     say(t, `  tutto             ${s.tutto.unita} unità · ${s.tutto.templates} modelli`);
@@ -160,7 +160,7 @@ function reviewStep(t) {
  * One line typed at the prompt. `ctx` carries the banks and the clock, so the terminal stays free of
  * globals: every command answers in the buffer, and nothing is thrown at the person.
  */
-export function execute(t, input, { banks = [], now = Date.now() } = {}) {
+export function execute(t, input, { banks = [], catalogo = null, now = Date.now() } = {}) {
     const raw = String(input || '').trim();
     if (raw) { t.history.push(raw); if (t.history.length > 50) t.history.shift(); }
     say(t, `${PROMPT} ${raw}`, 'cmd');
@@ -180,7 +180,7 @@ export function execute(t, input, { banks = [], now = Date.now() } = {}) {
     }
     switch (cmd) {
         case 'HELP': case 'AIUTO': return help(t);
-        case 'SCOPES': case 'AMBITI': return scopes(t, banks);
+        case 'SCOPES': case 'AMBITI': return scopes(t, banks, catalogo);
         case 'CLEAR': t.lines = []; return t;
         case 'SIM': {
             if (!banks.length) { say(t, 'Nessuna banca di modelli caricata.', 'bad'); return t; }
