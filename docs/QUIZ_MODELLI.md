@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1468 su 86 unità delle 125 con moduli, per una riserva di 10.802.601 quesiti concreti. I concetti coperti sono 1446 dei 1446 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1488 su 87 unità delle 125 con moduli, per una riserva di 10.805.857 quesiti concreti. I concetti coperti sono 1468 dei 1468 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -29,6 +29,7 @@ Finora i modelli sono 1468 su 86 unità delle 125 con moduli, per una riserva di
 | chemistry-19 | 21 | 26.134 | 23 | 23 | nessuno |
 | chemistry-20 | 19 | 4243 | 23 | 23 | nessuno |
 | chemistry-21 | 22 | 1662 | 20 | 20 | nessuno |
+| chemistry-22 | 20 | 3256 | 22 | 22 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -642,6 +643,33 @@ Difficoltà: 6 base, 11 media, 2 alta.
 | `pc21-diluizione` | diluizione e pH | base | 80 | 34 | diluizione e pH |
 
 Difficoltà: 11 base, 10 media, 1 alta.
+
+## chemistry-22
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc22-hh` | equazione di Henderson-Hasselbalch | base | 90 | 704 | equazione di Henderson-Hasselbalch; soluzione tampone; coppia coniugata |
+| `pc22-ione-comune` | effetto dello ione comune | media | 100 | 192 | effetto dello ione comune; costante di dissociazione acida |
+| `pc22-pka` | pKa | base | 80 | 90 | pKa; costante di dissociazione acida |
+| `pc22-intervallo` | intervallo di tamponamento | base | 70 | 20 | intervallo di tamponamento |
+| `pc22-rapporto` | preparazione di un tampone | media | 90 | 128 | preparazione di un tampone |
+| `pc22-preparazione` | preparazione di un tampone | alta | 120 | 280 | preparazione di un tampone |
+| `pc22-acido-forte` | aggiunta di acido forte | media | 110 | 236 | aggiunta di acido forte |
+| `pc22-base-forte` | aggiunta di base forte | media | 110 | 244 | aggiunta di base forte |
+| `pc22-capacita` | capacità tamponante | alta | 110 | 95 | capacità tamponante |
+| `pc22-diluizione` | diluizione di un tampone | base | 70 | 72 | diluizione di un tampone |
+| `pc22-equivalenza` | punto di equivalenza | base | 90 | 224 | punto di equivalenza; titolazione acido-base |
+| `pc22-equivalenza-ph` | pH al punto di equivalenza | alta | 130 | 24 | punto di equivalenza; curva di titolazione |
+| `pc22-semiequivalenza` | punto di semiequivalenza | media | 90 | 106 | punto di semiequivalenza |
+| `pc22-prima` | curva di titolazione prima dell’equivalenza | media | 110 | 288 | curva di titolazione; titolazione acido-base |
+| `pc22-dopo` | curva di titolazione dopo l’equivalenza | media | 100 | 264 | curva di titolazione |
+| `pc22-indicatore` | indicatore | base | 70 | 33 | indicatore |
+| `pc22-poliprotico` | acido poliprotico | media | 90 | 41 | acido poliprotico |
+| `pc22-sangue` | tampone carbonato | media | 100 | 163 | tampone carbonato |
+| `pc22-fosfato` | tampone fosfato | media | 90 | 32 | tampone fosfato |
+| `pc22-forza-ionica` | forza ionica e pH apparente | alta | 80 | 20 | forza ionica; pH apparente |
+
+Difficoltà: 6 base, 10 media, 4 alta.
 
 ## math-a
 

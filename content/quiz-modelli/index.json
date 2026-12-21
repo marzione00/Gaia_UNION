@@ -233,6 +233,17 @@
    "riserva": 1662
   },
   {
+   "unit": "chemistry-22",
+   "planet": 71,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Soluzioni tampone · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-22.json",
+   "modelli": 20,
+   "concetti": 22,
+   "riserva": 3256
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
