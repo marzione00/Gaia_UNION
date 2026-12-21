@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2341 su 122 unità delle 125 con moduli, per una riserva di 43.084.585 quesiti concreti. I concetti coperti sono 2275 dei 2275 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2370 su 123 unità delle 125 con moduli, per una riserva di 45.232.610 quesiti concreti. I concetti coperti sono 2298 dei 2298 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -40,6 +40,7 @@ Finora i modelli sono 2341 su 122 unità delle 125 con moduli, per una riserva d
 | biology-30 | 26 | 71.542 | 25 | 25 | nessuno |
 | biology-31 | 25 | 5.341.775 | 24 | 24 | nessuno |
 | biology-32 | 30 | 22.555.808 | 22 | 22 | nessuno |
+| biology-33 | 29 | 2.148.025 | 23 | 23 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -1131,6 +1132,42 @@ Difficoltà: 6 base, 19 media, 0 alta.
 | `pb32-tramonto` | il tramonto in un bicchiere | base | 70 | 20 | diffusione di Rayleigh |
 
 Difficoltà: 11 base, 14 media, 5 alta.
+
+## biology-33
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb33-flusso` | quanto deve produrre la sorgente | base | 80 | 1.491.761 | bilancio stazionario; tempo di vita |
+| `pb33-tonnellate` | dalle ppm alle tonnellate | media | 90 | 7944 | bilancio stazionario |
+| `pb33-due-atmosfere` | stessa abbondanza, sorgenti diverse | base | 80 | 1207 | tempo di vita; bilancio stazionario |
+| `pb33-accensione` | quanto tempo per arrivare allo stato stazionario | media | 90 | 5993 | bilancio stazionario; tempo di vita |
+| `pb33-costante` | quanto è spinta una reazione | alta | 110 | 4293 | disequilibrio chimico |
+| `pb33-ordini` | quanti ordini di grandezza | media | 90 | 140.366 | disequilibrio chimico; biofirma gassosa |
+| `pb33-bayes` | quanto pesa un indizio | media | 110 | 480.250 | teorema di Bayes; probabilità a priori |
+| `pb33-indizi` | più indizi indipendenti | alta | 120 | 2882 | rapporto di verosimiglianza; teorema di Bayes |
+| `pb33-altrove` | cercare in molti posti | media | 100 | 178 | teorema di Bayes |
+| `pb33-dimeri` | coppie di molecole in collisione | base | 80 | 193 | dimero; falso positivo |
+| `pb33-perdita` | ossigeno senza vita | base | 80 | 854 | falso positivo; fotochimica |
+| `pb33-rinnovo` | quanto dura l’ossigeno dell’aria | media | 100 | 835 | fotosintesi ossigenica |
+| `pb33-stagioni` | il respiro del pianeta | base | 70 | 6984 | biofirma temporale |
+| `pb33-ossidrile` | chi distrugge il metano | alta | 110 | 3781 | tempo di vita |
+| `pb33-coppia` | due gas che non dovrebbero convivere | media | 80 | 20 | biofirma gassosa; disequilibrio chimico |
+| `pb33-temporale` | un ritmo stagionale | base | 70 | 21 | biofirma temporale |
+| `pb33-sopravvivenza` | un gas che non dura | media | 80 | 30 | sopravvivenza |
+| `pb33-affidabilita` | anche i vulcani | media | 80 | 25 | affidabilità |
+| `pb33-rilevabilita` | bande nascoste | media | 80 | 31 | rilevabilità |
+| `pb33-negativo` | una biosfera invisibile | base | 70 | 29 | falso negativo |
+| `pb33-anti` | cibo intatto | media | 80 | 20 | anti-biofirma |
+| `pb33-metanogeni` | chi produce metano | base | 70 | 100 | metanogenesi |
+| `pb33-ozono` | poco ossigeno, molto ozono | media | 80 | 50 | ozono |
+| `pb33-gibbs` | il disequilibrio della Terra | media | 90 | 21 | energia di Gibbs disponibile; disequilibrio chimico |
+| `pb33-bordo` | un bordo spostato | media | 80 | 26 | bordo rosso; biofirma di superficie |
+| `pb33-verosimiglianza` | un indizio che non distingue | media | 80 | 21 | rapporto di verosimiglianza |
+| `pb33-secco` | un pianeta secco e freddo | media | 80 | 39 | fotochimica; falso positivo |
+| `pb33-runaway` | centinaia di bar di ossigeno | media | 80 | 50 | falso positivo; dimero |
+| `pb33-palloncini` | lievito o bicarbonato | base | 70 | 21 | biofirma |
+
+Difficoltà: 9 base, 17 media, 3 alta.
 
 ## chemistry-01
 

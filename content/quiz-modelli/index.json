@@ -354,6 +354,17 @@
    "riserva": 22555808
   },
   {
+   "unit": "biology-33",
+   "planet": 107,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Biofirme e falsi positivi · modelli parametrici",
+   "path": "content/quiz-modelli/biology-33.json",
+   "modelli": 29,
+   "concetti": 23,
+   "riserva": 2148025
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
