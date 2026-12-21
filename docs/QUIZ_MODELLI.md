@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2232 su 118 unità delle 125 con moduli, per una riserva di 15.087.627 quesiti concreti. I concetti coperti sono 2179 dei 2179 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2260 su 119 unità delle 125 con moduli, per una riserva di 15.115.460 quesiti concreti. I concetti coperti sono 2204 dei 2204 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -36,6 +36,7 @@ Finora i modelli sono 2232 su 118 unità delle 125 con moduli, per una riserva d
 | biology-26 | 24 | 29.058 | 19 | 19 | nessuno |
 | biology-27 | 27 | 38.125 | 25 | 25 | nessuno |
 | biology-28 | 26 | 724.871 | 23 | 23 | nessuno |
+| biology-29 | 28 | 27.833 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -990,6 +991,41 @@ Difficoltà: 6 base, 19 media, 2 alta.
 | `pb28-mondi` | che cos’è un mondo oceanico | base | 70 | 28 | mondo oceanico |
 
 Difficoltà: 11 base, 14 media, 1 alta.
+
+## biology-29
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb29-fuga` | la velocità di fuga | media | 100 | 2703 | velocità di fuga |
+| `pb29-massa` | fuga da massa e raggio | media | 90 | 874 | velocità di fuga |
+| `pb29-orbitale` | fuga e orbita | base | 70 | 146 | velocità orbitale; velocità di fuga |
+| `pb29-scala` | stimare senza rifare il conto | media | 90 | 1655 | velocità di fuga |
+| `pb29-vapore` | il vapore di un anno | base | 80 | 279 | pennacchio; criovulcanismo |
+| `pb29-polo` | il calore del polo sud | alta | 110 | 936 | strisce di tigre; riscaldamento mareale |
+| `pb29-sublimare` | quanto calore porta il vapore | media | 90 | 711 | criovulcanismo |
+| `pb29-evaporare` | sfuggire costa poco | media | 90 | 49 | velocità di fuga |
+| `pb29-molecole` | molecole veloci | media | 90 | 125 | pennacchio |
+| `pb29-idrogeno` | quanto idrogeno nel vapore | media | 90 | 21 | spettrometria di massa |
+| `pb29-potenza` | energia per i metanogeni | media | 100 | 255 | metanogenesi; energia libera di reazione |
+| `pb29-deltag` | energia libera fuori dallo stato standard | alta | 120 | 2816 | quoziente di reazione; energia libera di reazione |
+| `pb29-svuotare` | svuotare l’oceano | media | 100 | 16.926 | oceano globale |
+| `pb29-nucleo` | un nucleo poroso | alta | 110 | 34 | momento d'inerzia |
+| `pb29-criovulcanismo` | vulcani di ghiaccio | base | 70 | 24 | criovulcanismo |
+| `pb29-strisce` | dove escono i getti | base | 70 | 21 | strisce di tigre; crosta di ghiaccio |
+| `pb29-valvole` | getti regolati dalla marea | media | 80 | 21 | riscaldamento mareale; pennacchio |
+| `pb29-librazione` | una crosta che oscilla | media | 80 | 21 | librazione; oceano globale |
+| `pb29-silice` | silice dal fondale | media | 80 | 21 | silice colloidale; attività idrotermale |
+| `pb29-sali` | granelli salati | base | 70 | 21 | salinità |
+| `pb29-ph` | un oceano alcalino | media | 80 | 21 | pH alcalino |
+| `pb29-fosfati` | il fosforo che non mancava | media | 80 | 23 | fosfati; elementi essenziali |
+| `pb29-chnops` | gli elementi della vita | base | 70 | 23 | elementi essenziali |
+| `pb29-serpentino` | da dove viene l’idrogeno | media | 80 | 20 | serpentinizzazione |
+| `pb29-organiche` | ingredienti e vita | media | 80 | 21 | molecole organiche |
+| `pb29-cda` | uno strumento per la polvere | media | 80 | 24 | analizzatore di polvere; spettrometria di massa |
+| `pb29-cassini` | la fine di Cassini | base | 70 | 21 | protezione planetaria |
+| `pb29-risonanza` | una luna che non si ferma | media | 80 | 21 | risonanza orbitale |
+
+Difficoltà: 7 base, 18 media, 3 alta.
 
 ## chemistry-01
 

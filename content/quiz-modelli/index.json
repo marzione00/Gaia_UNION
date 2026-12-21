@@ -310,6 +310,17 @@
    "riserva": 724871
   },
   {
+   "unit": "biology-29",
+   "planet": 103,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Encelado e i suoi pennacchi · modelli parametrici",
+   "path": "content/quiz-modelli/biology-29.json",
+   "modelli": 28,
+   "concetti": 25,
+   "riserva": 27833
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
