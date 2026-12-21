@@ -1,0 +1,1322 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-34",
+ "planet": 108,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Panspermia e protezione planetaria · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb34-riduzioni",
+   "topic": "quante riduzioni decimali in un viaggio",
+   "concepts": [
+    "dose decimale",
+    "dose annua"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.001,
+     "to": 1.0,
+     "step": 0.001
+    },
+    {
+     "name": "t",
+     "from": 0.5,
+     "to": 20.0,
+     "step": 0.5
+    },
+    {
+     "name": "D",
+     "from": 0.5,
+     "to": 10.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1000*d*t/D",
+   "check": "risposta/(1000*d*t/D)-1",
+   "prompt": "Spore con dose decimale di \\({{D|1}}\\ \\mathrm{kGy}\\) viaggiano per \\({{t|1}}\\) milioni di anni dentro una roccia che lascia passare \\({{d|3}}\\ \\mathrm{Gy}\\) all’anno. Quante riduzioni di dieci volte subisce la popolazione, con \\(S=10^{-dt/D_{10}}\\)?",
+   "explanation": "La dose accumulata è \\({{d|3}}\\cdot{{t|1}}\\cdot10^6\\simeq{{d*t*1e6/pow(10,floor(log10(d*t*1e6)))|2}}\\cdot10^{{{floor(log10(d*t*1e6))}}}\\ \\mathrm{Gy}\\); divisa per \\({{D*1000|0}}\\ \\mathrm{Gy}\\) dà circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) riduzioni decimali. La schermatura della roccia decide se qualche spora arriva viva.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "d*t/D",
+     "why": "Il tempo va in anni e la dose decimale in gray."
+    },
+    {
+     "value": "d*t*1e6/D",
+     "why": "Un kilogray vale mille gray."
+    },
+    {
+     "value": "D/(1000*d*t)",
+     "why": "Il numero di riduzioni è la dose accumulata divisa per la dose decimale."
+    },
+    {
+     "value": "1000*d*t/D*ln(10)",
+     "why": "Con la dose decimale la legge è già in base dieci."
+    }
+   ]
+  },
+  {
+   "id": "pb34-frazione",
+   "topic": "quante spore restano",
+   "concepts": [
+    "dose decimale"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 50
+    },
+    {
+     "name": "t",
+     "from": 1,
+     "to": 100
+    },
+    {
+     "name": "D",
+     "from": 500,
+     "to": 5000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "max(0,d*t/D-0.1)",
+    "max(0,2-d*t/D)",
+    "max(0,abs(pow(10,-d*t/D)-0.5)-0.05)"
+   ],
+   "answer": "100*pow(10,-d*t/D)",
+   "check": "risposta-100*pow(10,-d*t/D)",
+   "prompt": "Con una dose annua di \\({{d}}\\ \\mathrm{Gy}\\) e una dose decimale di \\({{D}}\\ \\mathrm{Gy}\\), quale percentuale di spore sopravvive dopo \\({{t}}\\) anni?",
+   "explanation": "Si ha \\(S=10^{-{{d}}\\cdot{{t}}/{{D}}}=10^{-{{d*t/D|3}}}\\simeq{{risposta|1}}\\%\\). Ogni dose decimale riduce di dieci volte i sopravvissuti.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*exp(-d*t/D)",
+     "why": "La dose decimale riduce di dieci volte, quindi la base è dieci."
+    },
+    {
+     "value": "100*pow(2,-d*t/D)",
+     "why": "La dose decimale riduce di dieci volte i sopravvissuti."
+    },
+    {
+     "value": "100*pow(10,-d/D)",
+     "why": "La dose accumulata è la dose annua per il tempo."
+    },
+    {
+     "value": "100*(1-pow(10,-d*t/D))",
+     "why": "Quella è la percentuale di spore uccise."
+    }
+   ]
+  },
+  {
+   "id": "pb34-decimale",
+   "topic": "ogni quanto si perde un fattore dieci",
+   "concepts": [
+    "dose decimale",
+    "schermatura"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "D",
+     "from": 0.5,
+     "to": 20.0,
+     "step": 0.5
+    },
+    {
+     "name": "d",
+     "from": 0.5,
+     "to": 700.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(D)"
+   ],
+   "answer": "D*1e6/d",
+   "check": "risposta/(D*1e6/d)-1",
+   "prompt": "Spore con dose decimale di \\({{D|1}}\\ \\mathrm{kGy}\\) ricevono \\({{d|1}}\\ \\mathrm{mGy}\\) all’anno. Ogni quanti anni il numero di sopravvissuti si riduce di dieci volte?",
+   "explanation": "Il tempo è \\(D_{10}/d={{D|1}}\\cdot10^6\\ \\mathrm{mGy}/{{d|1}}\\ \\mathrm{mGy}\\) all’anno, circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. Senza schermatura, con 0,67 Gy all’anno, spore da 2 kGy perdono un fattore dieci ogni tremila anni circa; nel cuore di una roccia ogni due milioni di anni.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "D/d",
+     "why": "Dose decimale e dose annua vanno espresse nella stessa unità."
+    },
+    {
+     "value": "d/(D*1e6)",
+     "why": "Il tempo è la dose decimale divisa per la dose annua."
+    },
+    {
+     "value": "D*1e3/d",
+     "why": "Un kilogray vale un milione di milligray."
+    },
+    {
+     "value": "D*1e6/d*ln(10)",
+     "why": "Il tempo di riduzione decimale è \\(D_{10}/d\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb34-viaggio-max",
+   "topic": "quanto può durare il viaggio",
+   "concepts": [
+    "traversata",
+    "dose decimale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "D",
+     "from": 0.5,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "d",
+     "from": 0.001,
+     "to": 1.0,
+     "step": 0.001
+    }
+   ],
+   "guards": [
+    "abs(D)"
+   ],
+   "answer": "kk*D*1000/d",
+   "check": "risposta/(kk*D*1000/d)-1",
+   "prompt": "Spore con dose decimale di \\({{D|1}}\\ \\mathrm{kGy}\\) viaggiano ricevendo \\({{d|3}}\\ \\mathrm{Gy}\\) all’anno. Per quanti anni possono viaggiare lasciando viva almeno una cellula su \\(10^{ {{kk}} }\\)?",
+   "explanation": "Servono \\({{kk}}\\) riduzioni decimali, cioè una dose di \\({{kk}}\\cdot{{D|1}}\\ \\mathrm{kGy}\\); con \\({{d|3}}\\ \\mathrm{Gy}\\) all’anno occorrono circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. Con una buona schermatura la radiazione smette di essere il limite.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "D*1000/d",
+     "why": "Serve una riduzione decimale per ogni fattore dieci."
+    },
+    {
+     "value": "kk*D/d",
+     "why": "La dose decimale va espressa in gray."
+    },
+    {
+     "value": "pow(10,kk)*D*1000/d",
+     "why": "Il numero di riduzioni decimali è l’esponente."
+    },
+    {
+     "value": "kk*D*1000/d*ln(10)",
+     "why": "Con la dose decimale la legge è già in base dieci."
+    }
+   ]
+  },
+  {
+   "id": "pb34-rad",
+   "topic": "la dose del viaggio verso Marte",
+   "concepts": [
+    "dose annua",
+    "raggi cosmici galattici"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.1,
+     "to": 5.0,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "x*0.36525",
+   "check": "risposta/(x*0.36525)-1",
+   "prompt": "Uno strumento a bordo di una sonda misura una dose di \\({{x|2}}\\) milligray al giorno, dovuta soprattutto ai raggi cosmici galattici. Quanti gray all’anno sono?",
+   "explanation": "Si ha \\({{x|2}}\\cdot10^{-3}\\cdot365{,}25\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{Gy}\\) all’anno. Lo strumento RAD misurò circa 1,84 mGy al giorno, cioè 0,67 Gy all’anno, durante il viaggio del 2011-2012.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{Gy}\\)",
+   "distractors": [
+    {
+     "value": "x*365.25",
+     "why": "Quel valore è in milligray."
+    },
+    {
+     "value": "x*365.25/1e6",
+     "why": "Un milligray vale \\(10^{-3}\\) gray."
+    },
+    {
+     "value": "x/365.25",
+     "why": "La dose annua è la dose giornaliera per il numero di giorni."
+    },
+    {
+     "value": "x*0.36525*24",
+     "why": "La dose è data per giorno."
+    }
+   ]
+  },
+  {
+   "id": "pb34-calore",
+   "topic": "il calore dell’ingresso",
+   "concepts": [
+    "ingresso in atmosfera"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 0.3,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "t",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(kk)"
+   ],
+   "answer": "sqrt(kk*t)",
+   "check": "risposta-sqrt(kk*t)",
+   "prompt": "Durante l’ingresso in atmosfera la superficie di un meteorite si scalda per circa \\({{t}}\\) s. Il calore penetra per una distanza dell’ordine di \\(\\sqrt{\\kappa t}\\), con diffusività \\(\\kappa={{kk|1}}\\cdot10^{-6}\\ \\mathrm{m^2/s}\\). Quanto è profonda, in millimetri?",
+   "explanation": "Si ha \\(\\sqrt{ {{kk|1}}\\cdot10^{-6}\\cdot{{t}} }\\simeq{{risposta/1000/pow(10,floor(log10(risposta/1000)))|2}}\\cdot10^{{{floor(log10(risposta/1000))}}}\\ \\mathrm m\\), cioè circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) mm: l’interno di una roccia di qualche centimetro resta freddo.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) mm",
+   "distractors": [
+    {
+     "value": "kk*t",
+     "why": "La profondità cresce con la radice del tempo."
+    },
+    {
+     "value": "sqrt(kk*t)*1000",
+     "why": "Quel valore è in micrometri."
+    },
+    {
+     "value": "sqrt(kk*t)/1000",
+     "why": "Quel valore è in metri."
+    },
+    {
+     "value": "sqrt(kk)*t",
+     "why": "Va estratta la radice del prodotto \\(\\kappa t\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb34-fuga",
+   "topic": "la velocità per andarsene",
+   "concepts": [
+    "velocità di fuga"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "M",
+     "from": 0.01,
+     "to": 2.0,
+     "step": 0.01
+    },
+    {
+     "name": "R",
+     "from": 0.2,
+     "to": 1.6,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,5.51*M/pow(R,3)-1.5)",
+    "max(0,8-5.51*M/pow(R,3))",
+    "max(0,abs(M/R-1)-0.08)",
+    "max(0,abs(R-1)-0.05)",
+    "max(0,abs(M/R-0.5)-0.04)",
+    "max(0,abs(pow(R,3)/(M*M)-1)-0.05)"
+   ],
+   "answer": "11.19*sqrt(M/R)",
+   "check": "risposta-11.19*sqrt(M/R)",
+   "prompt": "Un corpo roccioso ha massa \\({{M|2}}\\) e raggio \\({{R|2}}\\) in unità terrestri. Con \\(v_f=\\sqrt{2GM/R}\\) e la velocità di fuga terrestre di 11,19 km/s, quale velocità serve a una roccia per lasciarlo?",
+   "explanation": "La velocità di fuga va con \\(\\sqrt{M/R}\\): \\(11{,}19\\sqrt{ {{M|2}}/{{R|2}} }\\simeq{{risposta|2}}\\ \\mathrm{km/s}\\). Per Marte circa 5,0 km/s.",
+   "format": "\\({{valore|2}}\\ \\mathrm{km/s}\\)",
+   "distractors": [
+    {
+     "value": "11.19*M/R",
+     "why": "La velocità di fuga va con la radice di \\(M/R\\)."
+    },
+    {
+     "value": "11.19*sqrt(R/M)",
+     "why": "Un corpo più massiccio trattiene di più."
+    },
+    {
+     "value": "7.91*sqrt(M/R)",
+     "why": "Quella è la velocità di un’orbita radente, \\(\\sqrt2\\) volte minore."
+    },
+    {
+     "value": "11.19*sqrt(M/(R*R))",
+     "why": "La velocità di fuga va con \\(\\sqrt{M/R}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb34-energia",
+   "topic": "l’energia per chilogrammo",
+   "concepts": [
+    "energia specifica di fuga",
+    "velocità di fuga"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "vv",
+     "from": 1.0,
+     "to": 12.0,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(vv)"
+   ],
+   "answer": "vv*vv/2",
+   "check": "risposta-vv*vv/2",
+   "prompt": "Da un corpo con velocità di fuga di \\({{vv|2}}\\ \\mathrm{km/s}\\), quanta energia cinetica per chilogrammo, in MJ/kg, deve ricevere una roccia per sfuggire?",
+   "explanation": "Si ha \\(v^2/2=({{vv|2}}\\cdot10^3)^2/2\\ \\mathrm{J/kg}\\simeq{{risposta|2}}\\ \\mathrm{MJ/kg}\\). Per lasciare Marte circa 12,7 MJ/kg, per la Terra circa 62,6.",
+   "format": "\\({{valore|2}}\\ \\mathrm{MJ/kg}\\)",
+   "distractors": [
+    {
+     "value": "vv*vv",
+     "why": "L’energia cinetica è \\(v^2/2\\) per chilogrammo."
+    },
+    {
+     "value": "vv/2",
+     "why": "L’energia cresce con il quadrato della velocità."
+    },
+    {
+     "value": "vv*vv*500",
+     "why": "Quel valore è in kJ/kg."
+    },
+    {
+     "value": "vv*vv/4",
+     "why": "L’energia cinetica è \\(v^2/2\\) per chilogrammo."
+    }
+   ]
+  },
+  {
+   "id": "pb34-asimmetria",
+   "topic": "uno scambio asimmetrico",
+   "concepts": [
+    "energia specifica di fuga"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "vv",
+     "from": 1.5,
+     "to": 10.4,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(vv)"
+   ],
+   "answer": "pow(11.19/vv,2)",
+   "check": "risposta-pow(11.19/vv,2)",
+   "prompt": "La velocità di fuga di un corpo è \\({{vv|2}}\\ \\mathrm{km/s}\\), quella della Terra 11,19 km/s. Quante volte l’energia per chilogrammo necessaria per lasciare la Terra supera quella per lasciare il corpo?",
+   "explanation": "Il rapporto è \\((11{,}19/{{vv|2}})^2\\simeq{{risposta|2}}\\). Con l’atmosfera densa che frena i frammenti, lo scambio di rocce va molto più facilmente verso la Terra.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "11.19/vv",
+     "why": "L’energia va con il quadrato della velocità."
+    },
+    {
+     "value": "sqrt(11.19/vv)",
+     "why": "L’energia va con il quadrato della velocità."
+    },
+    {
+     "value": "pow(vv/11.19,2)",
+     "why": "Lasciare la Terra richiede più energia."
+    },
+    {
+     "value": "pow(11.19/vv,3)",
+     "why": "L’energia va con il quadrato della velocità."
+    }
+   ]
+  },
+  {
+   "id": "pb34-trasferimento",
+   "topic": "il viaggio più breve",
+   "concepts": [
+    "traversata"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "r",
+     "from": 1.1,
+     "to": 5.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,abs(r-3.84)-0.15)"
+   ],
+   "answer": "365.25*pow((1+r)/2,1.5)/2",
+   "check": "risposta-365.25*pow((1+r)/2,1.5)/2",
+   "prompt": "Un’orbita di trasferimento fra la Terra, a 1 UA, e un pianeta a \\({{r|2}}\\ \\mathrm{UA}\\) è un’ellisse con semiasse pari alla media delle due distanze. Con \\(T=a^{3/2}\\), in anni e UA, quanti giorni dura il viaggio, pari a mezzo periodo?",
+   "explanation": "Si ha \\(a={{(1+r)/2|3}}\\ \\mathrm{UA}\\) e \\(T\\simeq{{pow((1+r)/2,1.5)|3}}\\) anni; il viaggio dura circa \\({{risposta|0}}\\) giorni. Per Marte circa 259 giorni, contro i milioni di anni dei meteoriti.",
+   "format": "\\({{valore|0}}\\) giorni",
+   "distractors": [
+    {
+     "value": "365.25*pow((1+r)/2,1.5)",
+     "why": "Il viaggio dura mezzo periodo."
+    },
+    {
+     "value": "365.25*pow(r,1.5)/2",
+     "why": "Il semiasse è la media delle due distanze."
+    },
+    {
+     "value": "365.25*pow((1+r)/2,2/3)/2",
+     "why": "Il periodo va con la potenza \\(3/2\\) del semiasse."
+    },
+    {
+     "value": "365.25*(1+r)/4",
+     "why": "Il periodo va con la potenza \\(3/2\\) del semiasse."
+    }
+   ]
+  },
+  {
+   "id": "pb34-carico",
+   "topic": "da IVa a IVb",
+   "concepts": [
+    "carico biologico",
+    "categorie COSPAR"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "N1",
+     "from": 1000,
+     "to": 1000000,
+     "step": 1000
+    },
+    {
+     "name": "N2",
+     "from": 5,
+     "to": 300
+    }
+   ],
+   "guards": [
+    "max(0,N1/N2-10)"
+   ],
+   "answer": "log10(N1/N2)",
+   "check": "risposta-log10(N1/N2)",
+   "prompt": "Il carico biologico di un veicolo va ridotto da \\({{N1}}\\) a \\({{N2}}\\) spore. Di quante riduzioni decimali c’è bisogno?",
+   "explanation": "Il fattore è \\({{N1}}/{{N2}}\\simeq{{N1/N2/pow(10,floor(log10(N1/N2)))|2}}\\cdot10^{{{floor(log10(N1/N2))}}}\\), cioè \\(\\log_{10}\\) di quel numero: circa \\({{risposta|2}}\\) riduzioni decimali. Da 300 000 spore, limite della categoria IVa, a 30, livello dei Viking, servono quattro riduzioni.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "N1/N2",
+     "why": "Quello è il fattore di riduzione; le riduzioni decimali sono il suo logaritmo."
+    },
+    {
+     "value": "ln(N1/N2)",
+     "why": "Le riduzioni decimali si contano con il logaritmo in base dieci."
+    },
+    {
+     "value": "log10(N1-N2)",
+     "why": "Conta il rapporto fra i due carichi."
+    },
+    {
+     "value": "log10(N1/N2)/2",
+     "why": "Ogni riduzione decimale divide per dieci."
+    }
+   ]
+  },
+  {
+   "id": "pb34-forno",
+   "topic": "temperatura e tempo di sterilizzazione",
+   "concepts": [
+    "sterilizzazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "T",
+     "from": 105,
+     "to": 135
+    },
+    {
+     "name": "z",
+     "from": 15,
+     "to": 30
+    },
+    {
+     "name": "D0",
+     "from": 0.2,
+     "to": 1.0,
+     "step": 0.1
+    },
+    {
+     "name": "tt",
+     "from": 5,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "max(0,abs(T-125)-2)"
+   ],
+   "answer": "tt/(D0*pow(10,(125-T)/z))",
+   "check": "risposta-tt/(D0*pow(10,(125-T)/z))",
+   "prompt": "Per il calore secco il tempo di riduzione decimale vale \\(D(T)=D(125\\,°\\mathrm C)\\cdot10^{(125\\,°\\mathrm C-T)/z}\\), con \\(D(125\\,°\\mathrm C)={{D0|1}}\\) ore e \\(z={{z}}\\ °\\mathrm C\\). Quante riduzioni decimali si ottengono scaldando una sonda a \\({{T}}\\ °\\mathrm C\\) per \\({{tt}}\\) ore?",
+   "explanation": "Si ha \\(D({{T}}\\,°\\mathrm C)\\simeq{{D0*pow(10,(125-T)/z)|2}}\\) ore, e le riduzioni sono \\({{tt}}/{{D0*pow(10,(125-T)/z)|2}}\\simeq{{risposta|1}}\\). I Viking furono scaldati a 111,7 °C per trenta ore.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "tt/D0",
+     "why": "Il tempo di riduzione dipende dalla temperatura."
+    },
+    {
+     "value": "tt/(D0*pow(10,(T-125)/z))",
+     "why": "A temperature più basse il tempo di riduzione si allunga."
+    },
+    {
+     "value": "tt*D0*pow(10,(125-T)/z)",
+     "why": "Le riduzioni sono il tempo diviso per \\(D(T)\\)."
+    },
+    {
+     "value": "tt/(D0*exp((125-T)/z))",
+     "why": "Il fattore di temperatura è una potenza di dieci."
+    }
+   ]
+  },
+  {
+   "id": "pb34-europa",
+   "topic": "la probabilità di contaminare un oceano",
+   "concepts": [
+    "protezione planetaria",
+    "contaminazione diretta"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "N",
+     "from": 10000,
+     "to": 1000000,
+     "step": 10000
+    },
+    {
+     "name": "s",
+     "from": 0.0001,
+     "to": 0.01,
+     "step": 0.0001
+    },
+    {
+     "name": "r",
+     "from": 1e-05,
+     "to": 0.001,
+     "step": 1e-05
+    },
+    {
+     "name": "g",
+     "from": 0.01,
+     "to": 0.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "N*s*r*g",
+   "check": "risposta/(N*s*r*g)-1",
+   "prompt": "Un veicolo verso una luna ghiacciata porta \\({{N}}\\) spore. Una frazione \\({{s|4}}\\) sopravvive al viaggio e alla radiazione, la probabilità di raggiungere l’oceano dopo un urto è \\({{r|5}}\\) e quella di crescervi \\({{g|2}}\\). Quanti organismi capaci di crescere nell’oceano ci si aspetta?",
+   "explanation": "Ogni tappa moltiplica: \\({{N}}\\cdot{{s|4}}\\cdot{{r|5}}\\cdot{{g|2}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Il risultato va confrontato con il limite di \\(10^{-4}\\); per questo Galileo e Cassini sono state distrutte nei pianeti giganti.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "N*s*r",
+     "why": "Conta anche la probabilità di crescere nell’oceano."
+    },
+    {
+     "value": "s*r*g",
+     "why": "Va moltiplicato per il numero di spore a bordo."
+    },
+    {
+     "value": "N*s*r*g*1e4",
+     "why": "Quello è il rapporto con il limite di \\(10^{-4}\\)."
+    },
+    {
+     "value": "N*s*g",
+     "why": "Conta anche la probabilità di raggiungere l’oceano."
+    }
+   ]
+  },
+  {
+   "id": "pb34-arrhenius",
+   "topic": "spore spinte dalla luce",
+   "concepts": [
+    "panspermia"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "rho",
+     "from": 500,
+     "to": 3000,
+     "step": 100
+    },
+    {
+     "name": "s",
+     "from": 0.1,
+     "to": 10.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "max(0,abs(574.1/(rho*s)-1)-0.05)"
+   ],
+   "answer": "574.1/(rho*s)",
+   "check": "risposta/(574.1/(rho*s))-1",
+   "prompt": "Per un granello che assorbe tutta la luce, il rapporto fra la forza della radiazione solare e la gravità del Sole è \\(\\beta=3L/(16\\pi GMc\\rho s)\\simeq5{,}74\\cdot10^{-4}/(\\rho s)\\) in unità SI. Quanto vale per un granello di raggio \\({{s|1}}\\ \\mu\\mathrm m\\) e densità \\({{rho}}\\ \\mathrm{kg/m^3}\\)?",
+   "explanation": "Con \\(\\rho s={{rho}}\\cdot{{s|1}}\\cdot10^{-6}\\ \\mathrm{kg/m^2}\\) si ha \\(\\beta\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Con \\(\\beta>1\\) la luce spinge il granello fuori dal sistema solare, come immaginava Arrhenius; ma una spora così piccola è esposta alla luce ultravioletta e muore in pochi minuti.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "574.1*s/rho",
+     "why": "La forza della luce va con l’area e la gravità con il volume: il rapporto va con \\(1/s\\)."
+    },
+    {
+     "value": "574.1/(rho*s)*1e-6",
+     "why": "Il raggio va convertito da micrometri a metri."
+    },
+    {
+     "value": "4*574.1/(rho*s)",
+     "why": "Il fattore numerico è \\(3/16\\pi\\), già incluso."
+    },
+    {
+     "value": "574.1/(rho*s*s)",
+     "why": "Il rapporto va con \\(1/s\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb34-lito",
+   "topic": "rocce con passeggeri",
+   "concepts": [
+    "litopanspermia"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "mm",
+     "from": 1,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(mm)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un meteorite marziano di \\({{mm}}\\) kg arriva sulla Terra. Come si chiama l’ipotesi che microrganismi possano viaggiare vivi dentro rocce come questa, espulse da un impatto?",
+   "explanation": "È la litopanspermia: microrganismi nelle fessure o fra i granuli di una roccia verrebbero espulsi, viaggerebbero protetti e arriverebbero su un altro pianeta. Ogni tappa si può verificare in laboratorio o in orbita.",
+   "choices": [
+    {
+     "text": "litopanspermia",
+     "correct": true
+    },
+    {
+     "text": "panspermia diretta",
+     "why": "Crick e Orgel immaginarono un invio deliberato da parte di una civiltà."
+    },
+    {
+     "text": "radiopanspermia",
+     "why": "Arrhenius immaginò spore spinte dalla pressione della luce."
+    },
+    {
+     "text": "contaminazione inversa",
+     "why": "Riguarda i campioni riportati dalle missioni."
+    },
+    {
+     "text": "spallazione",
+     "why": "La spallazione è il meccanismo che espelle i frammenti."
+    }
+   ]
+  },
+  {
+   "id": "pb34-espulsione",
+   "topic": "partire senza fondere",
+   "concepts": [
+    "espulsione",
+    "pressione d'urto"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "P",
+     "from": 5,
+     "to": 55,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un meteorite marziano ha subito una pressione d’urto di circa \\({{P}}\\) gigapascal, eppure è partito a più di 5 km/s senza fondere. Come è possibile?",
+   "explanation": "Vicino alla superficie l’onda d’urto e la sua riflessione si sovrappongono in una zona dove la pressione è ridotta, e da lì partono frammenti veloci e poco danneggiati, come mostrò Melosh. L’interno di ALH84001 non superò mai i 40 °C.",
+   "choices": [
+    {
+     "text": "è partito dalla zona vicino alla superficie dove la pressione è ridotta",
+     "correct": true
+    },
+    {
+     "text": "è stato spinto dalla pressione della luce",
+     "why": "La luce spinge soltanto granelli minuscoli."
+    },
+    {
+     "text": "è partito a una velocità minore di quella di fuga",
+     "why": "Per lasciare Marte serve almeno la velocità di fuga."
+    },
+    {
+     "text": "è stato rallentato dall’atmosfera densa di Marte",
+     "why": "L’atmosfera di Marte è sottile."
+    },
+    {
+     "text": "è fuso e poi si è risolidificato nello spazio",
+     "why": "I suoi minerali mostrano che è rimasto freddo."
+    }
+   ]
+  },
+  {
+   "id": "pb34-ingresso",
+   "topic": "un interno freddo",
+   "concepts": [
+    "ingresso in atmosfera"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un meteorite attraversa l’atmosfera in circa \\({{t}}\\) secondi, e la sua superficie fonde e viene asportata. Perché l’interno di una roccia abbastanza grande arriva quasi intatto?",
+   "explanation": "Il calore penetra soltanto per pochi millimetri nel tempo dell’ingresso, perché la roccia conduce male il calore. Nel 2014 spore chiuse in dischi di basalto di 1,4 cm sopravvissero al rientro della capsula Foton-M4.",
+   "choices": [
+    {
+     "text": "perché il calore penetra soltanto per pochi millimetri",
+     "correct": true
+    },
+    {
+     "text": "perché l’aria raffredda l’interno",
+     "why": "L’aria scalda la superficie."
+    },
+    {
+     "text": "perché l’ingresso dura molte ore",
+     "why": "L’ingresso dura pochi secondi."
+    },
+    {
+     "text": "perché la superficie fusa riflette tutto il calore",
+     "why": "La superficie fonde e viene asportata."
+    },
+    {
+     "text": "perché i microrganismi resistono a migliaia di gradi",
+     "why": "Nessun organismo resiste a quelle temperature."
+    }
+   ]
+  },
+  {
+   "id": "pb34-vento",
+   "topic": "quale radiazione arriva dentro",
+   "concepts": [
+    "vento solare",
+    "raggi cosmici galattici"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "cm",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(cm)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Microrganismi viaggiano a \\({{cm}}\\) cm di profondità dentro un meteorite. Quale radiazione li raggiunge?",
+   "explanation": "Li raggiungono i raggi cosmici galattici e le particelle dei brillamenti solari, con energie milioni di volte maggiori di quelle del vento solare. Il vento solare si ferma in meno di un micrometro di roccia, e la luce ultravioletta in pochi millimetri.",
+   "choices": [
+    {
+     "text": "i raggi cosmici galattici e le particelle dei brillamenti",
+     "correct": true
+    },
+    {
+     "text": "il vento solare",
+     "why": "Il vento solare si ferma in meno di un micrometro di roccia."
+    },
+    {
+     "text": "la luce ultravioletta del Sole",
+     "why": "Pochi millimetri di roccia bastano a fermarla."
+    },
+    {
+     "text": "la luce visibile",
+     "why": "La roccia è opaca alla luce visibile."
+    },
+    {
+     "text": "nessuna radiazione",
+     "why": "I raggi cosmici penetrano per metri."
+    }
+   ]
+  },
+  {
+   "id": "pb34-schermo",
+   "topic": "al buio si sopravvive",
+   "concepts": [
+    "schermatura"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 6,
+     "to": 69,
+     "step": 3
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un satellite le spore esposte per \\({{n}}\\) mesi alla luce solare muoiono quasi tutte, mentre quelle tenute al buio sopravvivono in buona parte. Che cosa basta per proteggerle dal pericolo principale?",
+   "explanation": "Basta una schermatura di pochi millimetri di roccia o di polvere: il pericolo principale per le superfici esposte è la luce ultravioletta. Dentro le rocce conta poi la radiazione ionizzante, attenuata da metri di materiale.",
+   "choices": [
+    {
+     "text": "pochi millimetri di roccia o di polvere",
+     "correct": true
+    },
+    {
+     "text": "un metro di roccia",
+     "why": "Contro la luce ultravioletta basta molto meno."
+    },
+    {
+     "text": "il vuoto dello spazio",
+     "why": "Il vuoto disidrata le cellule."
+    },
+    {
+     "text": "un campo magnetico",
+     "why": "Il campo magnetico devia le particelle cariche e lascia passare la luce."
+    },
+    {
+     "text": "una temperatura più alta",
+     "why": "Il pericolo principale è la luce ultravioletta."
+    }
+   ]
+  },
+  {
+   "id": "pb34-categoria",
+   "topic": "un lander che cerca la vita",
+   "concepts": [
+    "categorie COSPAR",
+    "carico biologico"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "mm",
+     "from": 300,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(mm)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un lander di \\({{mm}}\\) kg con strumenti per cercare la vita scende su Marte. In quale categoria COSPAR rientra?",
+   "explanation": "Nella categoria IVb: deve scendere al livello dei Viking dopo la sterilizzazione, circa 30 spore in tutto. Un lander senza strumenti per la vita, in categoria IVa, può portarne fino a 300 000.",
+   "choices": [
+    {
+     "text": "categoria IVb",
+     "correct": true
+    },
+    {
+     "text": "categoria I",
+     "why": "La categoria I riguarda corpi in cui la vita è esclusa, come Mercurio."
+    },
+    {
+     "text": "categoria II",
+     "why": "La categoria II riguarda corpi come la Luna, Venere e le comete."
+    },
+    {
+     "text": "categoria III",
+     "why": "La categoria III riguarda sorvoli e orbitatori."
+    },
+    {
+     "text": "categoria V",
+     "why": "La categoria V riguarda i ritorni sulla Terra."
+    }
+   ]
+  },
+  {
+   "id": "pb34-regione",
+   "topic": "salamoie sotto la superficie",
+   "concepts": [
+    "regioni speciali"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "z",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(z)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un pendio marziano, a \\({{z}}\\) cm di profondità, salamoie potrebbero restare liquide qualche giorno all’anno a temperature adatte alla crescita di microrganismi terrestri. Come si classifica quella zona?",
+   "explanation": "È una regione speciale: un luogo dove l’acqua liquida potrebbe permettere la crescita di organismi terrestri. Le parti di un veicolo che la raggiungono rientrano nella categoria IVc.",
+   "choices": [
+    {
+     "text": "una regione speciale",
+     "correct": true
+    },
+    {
+     "text": "una zona di categoria I",
+     "why": "La categoria I riguarda corpi in cui la vita è esclusa."
+    },
+    {
+     "text": "una camera pulita",
+     "why": "Le camere pulite servono ad assemblare i veicoli sulla Terra."
+    },
+    {
+     "text": "una zona di quarantena",
+     "why": "La quarantena riguarda chi rientra sulla Terra."
+    },
+    {
+     "text": "un sito di ritorno senza restrizioni",
+     "why": "Il ritorno riguarda i campioni portati sulla Terra."
+    }
+   ]
+  },
+  {
+   "id": "pb34-pulita",
+   "topic": "un batterio delle camere pulite",
+   "concepts": [
+    "camera pulita"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 100,
+     "step": 4
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In \\({{n}}\\) campioni raccolti in camere pulite per veicoli spaziali si trova un batterio, Tersicoccus phoenicis, mai visto altrove. Che cosa mostra?",
+   "explanation": "Che la pulizia seleziona gli organismi più resistenti: le camere pulite sono ambienti estremi a modo loro, poveri di nutrienti, secchi e continuamente disinfettati. Il batterio fu trovato dove si preparò il lander Phoenix e a Kourou.",
+   "choices": [
+    {
+     "text": "che la pulizia seleziona organismi resistenti",
+     "correct": true
+    },
+    {
+     "text": "che le camere pulite sono sterili",
+     "why": "Le camere pulite riducono i microrganismi senza azzerarli."
+    },
+    {
+     "text": "che il batterio viene da Marte",
+     "why": "Fu trovato in Florida e nella Guyana francese, prima dei lanci."
+    },
+    {
+     "text": "che la sterilizzazione è inutile",
+     "why": "La sterilizzazione riduce di molti ordini di grandezza il carico biologico."
+    },
+    {
+     "text": "che i veicoli tornano contaminati dallo spazio",
+     "why": "I campioni vengono da camere pulite prima del lancio."
+    }
+   ]
+  },
+  {
+   "id": "pb34-quarantena",
+   "topic": "ventuno giorni isolati",
+   "concepts": [
+    "quarantena"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Dopo il ritorno da un corpo celeste mai visitato, gli astronauti restano isolati per \\({{g}}\\) giorni, mentre si controlla che non portino organismi sconosciuti. Come si chiama la misura, usata dopo Apollo 11, 12 e 14?",
+   "explanation": "È la quarantena. Dopo le prime missioni lunari non fu trovato nulla di vivo, e le missioni successive la abbandonarono.",
+   "choices": [
+    {
+     "text": "quarantena",
+     "correct": true
+    },
+    {
+     "text": "sterilizzazione",
+     "why": "La sterilizzazione riguarda i veicoli prima del lancio."
+    },
+    {
+     "text": "camera pulita",
+     "why": "La camera pulita serve ad assemblare i veicoli."
+    },
+    {
+     "text": "regione speciale",
+     "why": "Le regioni speciali sono zone di Marte con possibile acqua liquida."
+    },
+    {
+     "text": "carico biologico",
+     "why": "Il carico biologico è il numero di microrganismi su un veicolo."
+    }
+   ]
+  },
+  {
+   "id": "pb34-ritorno",
+   "topic": "campioni da Marte",
+   "concepts": [
+    "ritorno con restrizioni",
+    "contaminazione inversa"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "mm",
+     "from": 100,
+     "to": 1000,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(mm)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una missione riporta sulla Terra \\({{mm}}\\) grammi di campioni marziani. Come vanno trattati secondo le regole del COSPAR?",
+   "explanation": "Come un ritorno con restrizioni, contro la contaminazione inversa: capsula chiusa con probabilità di rottura bassissima e apertura in un laboratorio di contenimento biologico, finché le analisi non escludano rischi.",
+   "choices": [
+    {
+     "text": "con capsula sigillata e laboratorio di contenimento biologico",
+     "correct": true
+    },
+    {
+     "text": "come i campioni di Bennu, senza restrizioni",
+     "why": "Bennu e Ryugu sono ritenuti privi di vita; Marte no."
+    },
+    {
+     "text": "sterilizzandoli subito ad alta temperatura",
+     "why": "Si distruggerebbero le tracce da studiare."
+    },
+    {
+     "text": "aprendoli in un laboratorio qualsiasi",
+     "why": "Va esclusa ogni possibile contaminazione inversa."
+    },
+    {
+     "text": "lasciandoli in orbita per sempre",
+     "why": "La missione serve a studiarli sulla Terra."
+    }
+   ]
+  },
+  {
+   "id": "pb34-cassini",
+   "topic": "un tuffo deliberato",
+   "concepts": [
+    "contaminazione diretta",
+    "protezione planetaria"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "y",
+     "from": 5.0,
+     "to": 15.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(y)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sonda in orbita attorno a Saturno da \\({{y|1}}\\) anni sta finendo il carburante. Perché viene fatta precipitare nel pianeta?",
+   "explanation": "Per evitare la contaminazione diretta: un urto accidentale potrebbe portare microrganismi terrestri sugli oceani di Encelado o su Titano. Cassini si tuffò in Saturno il 15 settembre 2017, Galileo in Giove nel 2003.",
+   "choices": [
+    {
+     "text": "per evitare che un urto contamini le sue lune con microrganismi terrestri",
+     "correct": true
+    },
+    {
+     "text": "per raccogliere campioni dell’atmosfera da riportare sulla Terra",
+     "why": "La sonda viene distrutta."
+    },
+    {
+     "text": "per evitare la contaminazione inversa",
+     "why": "La contaminazione inversa riguarda materiale portato sulla Terra."
+    },
+    {
+     "text": "per risparmiare carburante",
+     "why": "Il carburante sta finendo comunque."
+    },
+    {
+     "text": "per misurare la gravità del pianeta",
+     "why": "Lo scopo principale è proteggere le lune."
+    }
+   ]
+  },
+  {
+   "id": "pb34-origine",
+   "topic": "un problema spostato",
+   "concepts": [
+    "panspermia"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "y",
+     "from": 3.5,
+     "to": 4.4,
+     "step": 0.04
+    }
+   ],
+   "guards": [
+    "abs(y)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Secondo un’ipotesi la vita sarebbe arrivata sulla Terra da Marte circa \\({{y|2}}\\) miliardi di anni fa. Che cosa resterebbe da spiegare?",
+   "explanation": "Resterebbe da spiegare come la vita sia nata su Marte: la panspermia sposta il luogo dell’origine e lascia intatta la domanda. Come ipotesi scientifica riguarda il trasferimento di organismi fra pianeti.",
+   "choices": [
+    {
+     "text": "come la vita sia nata su Marte",
+     "correct": true
+    },
+    {
+     "text": "nulla: l’origine della vita sarebbe spiegata",
+     "why": "La panspermia sposta soltanto il luogo dell’origine."
+    },
+    {
+     "text": "come si formano i meteoriti",
+     "why": "La formazione dei meteoriti è un problema geologico, separato."
+    },
+    {
+     "text": "perché la Terra ha un’atmosfera",
+     "why": "Il problema riguarda l’origine della vita."
+    },
+    {
+     "text": "perché Marte ha perso l’acqua",
+     "why": "Riguarda la storia di Marte, separata dall’origine della vita."
+    }
+   ]
+  },
+  {
+   "id": "pb34-dibattito",
+   "topic": "regole eccessive?",
+   "concepts": [
+    "protezione planetaria",
+    "contaminazione diretta"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "me",
+     "from": 6.0,
+     "to": 12.0,
+     "step": 0.25
+    }
+   ],
+   "guards": [
+    "abs(me)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sonda raggiunge Marte in \\({{me|2}}\\) mesi. Alcuni sostengono che le regole siano eccessive, perché rocce terrestri raggiungono Marte da miliardi di anni. Quale argomento difende la protezione planetaria?",
+   "explanation": "Una sonda porta in pochi mesi microrganismi vivi e numerosi, mentre le rare rocce terrestri arrivano dopo milioni di anni nello spazio; soprattutto, una contaminazione renderebbe ambigua per sempre qualunque scoperta di vita su Marte.",
+   "choices": [
+    {
+     "text": "una sonda porta in pochi mesi molti microrganismi vivi",
+     "correct": true
+    },
+    {
+     "text": "le sonde sono completamente sterili",
+     "why": "Le regole fissano un numero massimo di spore."
+    },
+    {
+     "text": "il Trattato del 1967 vieta di visitare Marte",
+     "why": "Il Trattato chiede di evitare la contaminazione dannosa."
+    },
+    {
+     "text": "i microrganismi terrestri crescono di sicuro su Marte",
+     "why": "È incerto: per questo si cerca di evitare il rischio."
+    },
+    {
+     "text": "lo scambio di rocce è più intenso dalla Terra verso Marte",
+     "why": "Lo scambio va soprattutto da Marte verso la Terra."
+    }
+   ]
+  }
+ ]
+}

@@ -365,6 +365,17 @@
    "riserva": 2148025
   },
   {
+   "unit": "biology-34",
+   "planet": 108,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Panspermia e protezione planetaria · modelli parametrici",
+   "path": "content/quiz-modelli/biology-34.json",
+   "modelli": 27,
+   "concetti": 23,
+   "riserva": 50402385
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

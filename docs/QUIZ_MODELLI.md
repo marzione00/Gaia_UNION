@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2370 su 123 unità delle 125 con moduli, per una riserva di 45.232.610 quesiti concreti. I concetti coperti sono 2298 dei 2298 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2397 su 124 unità delle 125 con moduli, per una riserva di 95.634.995 quesiti concreti. I concetti coperti sono 2321 dei 2321 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -41,6 +41,7 @@ Finora i modelli sono 2370 su 123 unità delle 125 con moduli, per una riserva d
 | biology-31 | 25 | 5.341.775 | 24 | 24 | nessuno |
 | biology-32 | 30 | 22.555.808 | 22 | 22 | nessuno |
 | biology-33 | 29 | 2.148.025 | 23 | 23 | nessuno |
+| biology-34 | 27 | 50.402.385 | 23 | 23 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -1168,6 +1169,40 @@ Difficoltà: 11 base, 14 media, 5 alta.
 | `pb33-palloncini` | lievito o bicarbonato | base | 70 | 21 | biofirma |
 
 Difficoltà: 9 base, 17 media, 3 alta.
+
+## biology-34
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb34-riduzioni` | quante riduzioni decimali in un viaggio | media | 100 | 572.000 | dose decimale; dose annua |
+| `pb34-frazione` | quante spore restano | base | 80 | 153.755 | dose decimale |
+| `pb34-decimale` | ogni quanto si perde un fattore dieci | media | 90 | 54.432 | dose decimale; schermatura |
+| `pb34-viaggio-max` | quanto può durare il viaggio | media | 100 | 209.990 | traversata; dose decimale |
+| `pb34-rad` | la dose del viaggio verso Marte | base | 70 | 491 | dose annua; raggi cosmici galattici |
+| `pb34-calore` | il calore dell’ingresso | media | 90 | 980 | ingresso in atmosfera |
+| `pb34-fuga` | la velocità per andarsene | media | 90 | 7163 | velocità di fuga |
+| `pb34-energia` | l’energia per chilogrammo | base | 70 | 1097 | energia specifica di fuga; velocità di fuga |
+| `pb34-asimmetria` | uno scambio asimmetrico | media | 80 | 179 | energia specifica di fuga |
+| `pb34-trasferimento` | il viaggio più breve | media | 100 | 411 | traversata |
+| `pb34-carico` | da IVa a IVb | base | 80 | 295.556 | carico biologico; categorie COSPAR |
+| `pb34-forno` | temperatura e tempo di sterilizzazione | alta | 120 | 147.950 | sterilizzazione |
+| `pb34-europa` | la probabilità di contaminare un oceano | media | 110 | 48.955.500 | protezione planetaria; contaminazione diretta |
+| `pb34-arrhenius` | spore spinte dalla luce | alta | 120 | 2534 | panspermia |
+| `pb34-lito` | rocce con passeggeri | base | 70 | 25 | litopanspermia |
+| `pb34-espulsione` | partire senza fondere | media | 80 | 26 | espulsione; pressione d'urto |
+| `pb34-ingresso` | un interno freddo | base | 70 | 29 | ingresso in atmosfera |
+| `pb34-vento` | quale radiazione arriva dentro | media | 80 | 30 | vento solare; raggi cosmici galattici |
+| `pb34-schermo` | al buio si sopravvive | base | 70 | 22 | schermatura |
+| `pb34-categoria` | un lander che cerca la vita | media | 80 | 35 | categorie COSPAR; carico biologico |
+| `pb34-regione` | salamoie sotto la superficie | media | 80 | 30 | regioni speciali |
+| `pb34-pulita` | un batterio delle camere pulite | media | 80 | 23 | camera pulita |
+| `pb34-quarantena` | ventuno giorni isolati | base | 70 | 21 | quarantena |
+| `pb34-ritorno` | campioni da Marte | media | 80 | 37 | ritorno con restrizioni; contaminazione inversa |
+| `pb34-cassini` | un tuffo deliberato | media | 80 | 21 | contaminazione diretta; protezione planetaria |
+| `pb34-origine` | un problema spostato | base | 70 | 23 | panspermia |
+| `pb34-dibattito` | regole eccessive? | media | 80 | 25 | protezione planetaria; contaminazione diretta |
+
+Difficoltà: 9 base, 16 media, 2 alta.
 
 ## chemistry-01
 
