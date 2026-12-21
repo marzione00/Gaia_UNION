@@ -112,6 +112,17 @@
    "riserva": 22917
   },
   {
+   "unit": "biology-11",
+   "planet": 85,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "DNA, codice genetico ed espressione · modelli parametrici",
+   "path": "content/quiz-modelli/biology-11.json",
+   "modelli": 24,
+   "concetti": 25,
+   "riserva": 21356
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

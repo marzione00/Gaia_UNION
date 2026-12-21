@@ -1,0 +1,1146 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-11",
+ "planet": 85,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "DNA, codice genetico ed espressione · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb11-chargaff",
+   "topic": "le regole di Chargaff",
+   "concepts": [
+    "regole di Chargaff",
+    "appaiamento delle basi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "A",
+     "from": 10.0,
+     "to": 40.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(A-25)"
+   ],
+   "answer": "50-A",
+   "check": "risposta-50+A",
+   "prompt": "In un DNA a doppio filamento il \\({{A|1}}\\%\\) delle basi è adenina. Quale percentuale è guanina?",
+   "explanation": "Per le regole di Chargaff la timina è uguale all’adenina, \\({{A|1}}\\%\\); restano \\({{100-2*A|1}}\\%\\) di guanina e citosina, uguali fra loro: \\({{risposta|1}}\\%\\) ciascuna.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "A",
+     "why": "Quella è la percentuale della timina."
+    },
+    {
+     "value": "100-A",
+     "why": "La timina è uguale all’adenina, e va sottratta anch’essa."
+    },
+    {
+     "value": "100-2*A",
+     "why": "Guanina e citosina si dividono quella percentuale in parti uguali."
+    },
+    {
+     "value": "(100-A)/2",
+     "why": "Anche la timina vale \\(A\\%\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb11-antiparallele",
+   "topic": "catene antiparallele",
+   "concepts": [
+    "catene antiparallele"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 100,
+     "to": 3000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una forcella di replicazione una delle nuove catene viene costruita a frammenti di circa \\({{n}}\\) nucleotidi. Perché?",
+   "explanation": "Le due catene della doppia elica corrono in versi opposti, e le DNA polimerasi aggiungono nucleotidi soltanto all’estremità 3′. Una catena, la guida, cresce in modo continuo nel verso della forcella; l’altra, la ritardata, a tratti, i frammenti di Okazaki.",
+   "choices": [
+    {
+     "text": "perché le catene sono antiparallele e la polimerasi allunga soltanto l’estremità 3′",
+     "correct": true
+    },
+    {
+     "text": "perché il DNA si spezza durante la replicazione",
+     "why": "I frammenti nascono dalla direzione di sintesi."
+    },
+    {
+     "text": "perché una catena è di RNA",
+     "why": "Entrambe le catene sono di DNA."
+    },
+    {
+     "text": "perché la polimerasi si stanca dopo pochi nucleotidi",
+     "why": "La polimerasi della catena guida procede senza interruzioni."
+    },
+    {
+     "text": "perché le basi di una catena sono diverse",
+     "why": "Le basi sono le stesse quattro."
+    }
+   ]
+  },
+  {
+   "id": "pb11-solco",
+   "topic": "il solco maggiore",
+   "concepts": [
+    "solco maggiore"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 6,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una proteina riconosce una sequenza di \\({{n}}\\) coppie di basi senza aprire la doppia elica. Come ci riesce?",
+   "explanation": "L’avvolgimento della doppia elica lascia sulla superficie due solchi, maggiore e minore; nel solco maggiore i bordi delle basi sono esposti, e le proteine leggono la sequenza senza separare le catene.",
+   "choices": [
+    {
+     "text": "legge i bordi delle basi esposti nel solco maggiore",
+     "correct": true
+    },
+    {
+     "text": "taglia il DNA e lo ricuce",
+     "why": "La proteina riconosce la sequenza senza tagli."
+    },
+    {
+     "text": "legge lo scheletro di zuccheri e fosfati",
+     "why": "Lo scheletro è uguale per ogni sequenza."
+    },
+    {
+     "text": "trasforma il DNA in RNA",
+     "why": "La lettura avviene sul DNA a doppio filamento."
+    },
+    {
+     "text": "conta i gruppi fosfato",
+     "why": "I fosfati sono uguali in ogni nucleotide."
+    }
+   ]
+  },
+  {
+   "id": "pb11-lunghezza",
+   "topic": "la lunghezza del DNA",
+   "concepts": [
+    "DNA",
+    "doppia elica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.0,
+     "to": 9.9,
+     "step": 0.1
+    },
+    {
+     "name": "b",
+     "from": 6,
+     "to": 10
+    },
+    {
+     "name": "c",
+     "values": [
+      1,
+      2
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "c*a*pow(10,b)*0.34e-9",
+   "check": "risposta/(c*a*pow(10,b)*0.34e-9)-1",
+   "prompt": "Un genoma conta \\({{a|1}}\\cdot10^{ {{b}} }\\) coppie di basi per corredo, e la cellula ne ha \\({{c}}\\). Quanto è lungo in tutto il suo DNA disteso, se le coppie distano \\(0{,}34\\ \\mathrm{nm}\\)?",
+   "explanation": "La lunghezza è \\({{c}}\\cdot{{a|1}}\\cdot10^{ {{b}} }\\cdot0{,}34\\cdot10^{-9}\\ \\mathrm m\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm m\\). Nella doppia elica un giro conta circa dieci coppie e misura 3,4 nm.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm m\\)",
+   "distractors": [
+    {
+     "value": "c*a*pow(10,b)*0.34e-6",
+     "why": "Un nanometro vale \\(10^{-9}\\ \\mathrm m\\)."
+    },
+    {
+     "value": "c*a*pow(10,b)*3.4e-9",
+     "why": "Le coppie distano 0,34 nm; 3,4 nm è un giro intero."
+    },
+    {
+     "value": "c*a*pow(10,b)*0.34e-9*2",
+     "why": "Le coppie di basi contano una volta sola."
+    },
+    {
+     "value": "c*a*pow(10,b)*0.34e-12",
+     "why": "Un nanometro vale \\(10^{-9}\\ \\mathrm m\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb11-desossiribosio",
+   "topic": "il desossiribosio",
+   "concepts": [
+    "desossiribosio"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 10,
+     "to": 900,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un DNA conservato per \\({{t}}\\) anni in una grotta fredda è ancora leggibile, mentre l’RNA si sarebbe spezzato. Quale caratteristica del suo zucchero lo spiega?",
+   "explanation": "Il desossiribosio è privo dell’ossidrile in posizione 2′, che nell’RNA può attaccare il fosfato vicino e spezzare la catena: per questo il DNA è un archivio stabile.",
+   "choices": [
+    {
+     "text": "il desossiribosio è privo dell’ossidrile in posizione 2′",
+     "correct": true
+    },
+    {
+     "text": "il desossiribosio ha sei atomi di carbonio",
+     "why": "Ha cinque atomi di carbonio, come il ribosio."
+    },
+    {
+     "text": "il desossiribosio contiene zolfo",
+     "why": "Contiene carbonio, idrogeno e ossigeno."
+    },
+    {
+     "text": "il desossiribosio ha un ossidrile in più",
+     "why": "Ne ha uno in meno, proprio in posizione 2′."
+    },
+    {
+     "text": "il desossiribosio è legato alla timina con legami covalenti doppi",
+     "why": "La differenza decisiva riguarda la posizione 2′."
+    }
+   ]
+  },
+  {
+   "id": "pb11-meselson",
+   "topic": "replicazione semiconservativa",
+   "concepts": [
+    "replicazione semiconservativa"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 10
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "200/pow(2,g)",
+   "check": "risposta-200/pow(2,g)",
+   "prompt": "Una coltura di \\({{b}}\\) milioni di batteri con DNA pesante, marcato con azoto-15, viene trasferita in un terreno con azoto-14. Dopo \\({{g}}\\) generazioni, quale percentuale delle molecole di DNA è ibrida, con una catena pesante e una leggera?",
+   "explanation": "Ogni doppia elica figlia conserva una catena vecchia: le due catene pesanti originali restano sempre in due molecole ibride, su \\(2^{ {{g}} }={{pow(2,g)}}\\) molecole, cioè il \\({{risposta|2}}\\%\\).",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100/pow(2,g)",
+     "why": "Le catene pesanti originali sono due, in due molecole diverse."
+    },
+    {
+     "value": "100-200/pow(2,g)",
+     "why": "Quella è la percentuale delle molecole tutte leggere."
+    },
+    {
+     "value": "200/g",
+     "why": "Il numero di molecole raddoppia a ogni generazione."
+    },
+    {
+     "value": "100/g",
+     "why": "Il numero di molecole raddoppia a ogni generazione."
+    }
+   ]
+  },
+  {
+   "id": "pb11-forcella",
+   "topic": "la forcella di replicazione",
+   "concepts": [
+    "forcella di replicazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.1
+    },
+    {
+     "name": "f",
+     "values": [
+      2
+     ]
+    },
+    {
+     "name": "vv",
+     "from": 200,
+     "to": 1200,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "a*1e6/2/vv/60",
+   "check": "risposta-a*1e6/2/vv/60",
+   "prompt": "Un cromosoma batterico circolare di \\({{a|1}}\\cdot10^6\\) coppie di basi viene copiato da due forcelle che partono da un’unica origine e avanzano di \\({{vv}}\\) nucleotidi al secondo. Quanti minuti dura la replicazione?",
+   "explanation": "Ogni forcella copia metà del cromosoma, \\({{a/2|2}}\\cdot10^6\\) coppie, in \\({{a*1e6/2/vv|0}}\\ \\mathrm s\\), cioè \\({{risposta|1}}\\ \\mathrm{min}\\). Per \\(\\textit{E. coli}\\) servono circa 39 minuti.",
+   "format": "\\({{valore|1}}\\ \\mathrm{min}\\)",
+   "distractors": [
+    {
+     "value": "a*1e6/vv/60",
+     "why": "Le forcelle sono due e lavorano insieme."
+    },
+    {
+     "value": "a*1e6/2/vv",
+     "why": "Quel tempo è in secondi."
+    },
+    {
+     "value": "a*1e6/4/vv/60",
+     "why": "Ogni forcella copia metà del cromosoma."
+    },
+    {
+     "value": "a*1e6/2/vv/3600",
+     "why": "Un minuto dura sessanta secondi."
+    }
+   ]
+  },
+  {
+   "id": "pb11-polimerasi",
+   "topic": "la DNA polimerasi",
+   "concepts": [
+    "DNA polimerasi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 5,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Prima che una DNA polimerasi cominci a lavorare, un altro enzima sintetizza un innesco di circa \\({{n}}\\) nucleotidi di RNA. Perché serve?",
+   "explanation": "Le DNA polimerasi aggiungono nucleotidi soltanto all’estremità 3′ di una catena già esistente e sono incapaci di cominciarne una da zero: la primasi fornisce l’innesco da cui la polimerasi parte.",
+   "choices": [
+    {
+     "text": "la polimerasi allunga una catena esistente ma non la comincia",
+     "correct": true
+    },
+    {
+     "text": "l’innesco apre la doppia elica",
+     "why": "Ad aprire l’elica è un altro enzima."
+    },
+    {
+     "text": "l’innesco corregge gli errori",
+     "why": "La correzione spetta alla polimerasi e ai sistemi di riparazione."
+    },
+    {
+     "text": "l’innesco fornisce l’energia",
+     "why": "L’energia viene dai nucleotidi trifosfati."
+    },
+    {
+     "text": "l’innesco segna la fine del gene",
+     "why": "L’innesco segna l’inizio della sintesi."
+    }
+   ]
+  },
+  {
+   "id": "pb11-mutazioni",
+   "topic": "correzione delle bozze",
+   "concepts": [
+    "correzione delle bozze"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "G",
+     "from": 0.5,
+     "to": 12.0,
+     "step": 0.1
+    },
+    {
+     "name": "u",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(G)"
+   ],
+   "answer": "G*1e6*u*1e-10",
+   "check": "risposta-G*1e6*u*1e-10",
+   "prompt": "Grazie alla correzione delle bozze e alla riparazione degli appaiamenti, un batterio con genoma di \\({{G|1}}\\cdot10^6\\) coppie di basi accumula \\({{u|1}}\\cdot10^{-10}\\) mutazioni per nucleotide per generazione. Quante mutazioni compaiono in media nel genoma a ogni divisione?",
+   "explanation": "Il prodotto è \\({{G|1}}\\cdot10^6\\cdot{{u|1}}\\cdot10^{-10}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). La polimerasi sbaglia circa una volta ogni centomila nucleotidi; la correzione delle bozze e la riparazione abbassano l’errore di centinaia di migliaia di volte.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "G*1e6*u*1e-5",
+     "why": "Il tasso finale è per \\(10^{-10}\\), dopo correzione e riparazione."
+    },
+    {
+     "value": "G*u*1e-10",
+     "why": "Il genoma conta milioni di coppie di basi."
+    },
+    {
+     "value": "G*1e6*u*1e-10*2",
+     "why": "Il tasso è già riferito a ogni nucleotide."
+    },
+    {
+     "value": "1/(G*1e6*u*1e-10)",
+     "why": "Quello è il numero di divisioni per una mutazione."
+    }
+   ]
+  },
+  {
+   "id": "pb11-trascrizione",
+   "topic": "la trascrizione",
+   "concepts": [
+    "trascrizione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 90
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A \\({{p}}\\ \\mathrm{kb}\\) dall’origine, la catena codificante di un gene è \\(5^\\prime\\)-ATGGCTTTC-\\(3^\\prime\\). Quale mRNA viene trascritto?",
+   "explanation": "L’mRNA è copiato dalla catena stampo, complementare e antiparallela, e ha quindi la sequenza della catena codificante con U al posto di T: \\(5^\\prime\\)-AUGGCUUUC-\\(3^\\prime\\), che codifica metionina, alanina e fenilalanina.",
+   "choices": [
+    {
+     "text": "\\(5^\\prime\\)-AUGGCUUUC-\\(3^\\prime\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(5^\\prime\\)-UACCGAAAG-\\(3^\\prime\\)",
+     "why": "Quella è la complementare scritta senza invertire il verso."
+    },
+    {
+     "text": "\\(5^\\prime\\)-GAAAGCCAU-\\(3^\\prime\\)",
+     "why": "Quella è la complementare della catena codificante, con U."
+    },
+    {
+     "text": "\\(5^\\prime\\)-ATGGCTTTC-\\(3^\\prime\\)",
+     "why": "L’RNA contiene uracile al posto della timina."
+    },
+    {
+     "text": "\\(5^\\prime\\)-CUUUCGGUA-\\(3^\\prime\\)",
+     "why": "La sequenza è stata letta al contrario."
+    }
+   ]
+  },
+  {
+   "id": "pb11-stazionario",
+   "topic": "quanto RNA messaggero",
+   "concepts": [
+    "RNA messaggero"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "al",
+     "from": 1,
+     "to": 30
+    },
+    {
+     "name": "de",
+     "from": 0.05,
+     "to": 1.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(de)"
+   ],
+   "answer": "al/de",
+   "check": "risposta-al/de",
+   "prompt": "Un gene produce \\({{al}}\\) molecole di mRNA al minuto, e ciascuna si degrada con costante \\(\\delta={{de|2}}\\ \\mathrm{min^{-1}}\\). Quante molecole ci sono allo stato stazionario?",
+   "explanation": "Allo stato stazionario produzione e degradazione si bilanciano: \\(\\alpha=\\delta m\\), cioè \\(m={{al}}/{{de|2}}\\simeq{{risposta|1}}\\). Il tempo di dimezzamento di un mRNA è \\(\\ln2/\\delta\\simeq{{ln(2)/de|1}}\\ \\mathrm{min}\\).",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "al*de",
+     "why": "Il valore stazionario è il rapporto fra produzione e degradazione."
+    },
+    {
+     "value": "al/de*2",
+     "why": "Allo stato stazionario la produzione eguaglia la degradazione, \\(\\alpha=\\delta m\\)."
+    },
+    {
+     "value": "al*ln(2)/de",
+     "why": "Il valore stazionario è \\(\\alpha/\\delta\\), senza \\(\\ln2\\)."
+    },
+    {
+     "value": "al/de/2",
+     "why": "Metà del valore si raggiunge prima, dopo un tempo di dimezzamento."
+    }
+   ]
+  },
+  {
+   "id": "pb11-risposta",
+   "topic": "il tempo di risposta",
+   "concepts": [
+    "tempo di risposta"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "al",
+     "from": 1,
+     "to": 30
+    },
+    {
+     "name": "de",
+     "from": 0.05,
+     "to": 1.0,
+     "step": 0.05
+    },
+    {
+     "name": "t",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "max(0,abs(1-exp(-de*t))-0.03)*max(0,0.97-(1-exp(-de*t)))"
+   ],
+   "answer": "al/de*(1-exp(-de*t))",
+   "check": "risposta-al/de*(1-exp(-de*t))",
+   "prompt": "Un gene spento viene acceso e produce \\({{al}}\\) mRNA al minuto, con \\(\\delta={{de|2}}\\ \\mathrm{min^{-1}}\\). Quante molecole ci sono \\({{t}}\\) minuti dopo l’accensione, con \\(m(t)=\\frac{\\alpha}{\\delta}(1-e^{-\\delta t})\\)?",
+   "explanation": "Il valore stazionario è \\({{al/de|1}}\\), e dopo \\({{t}}\\) minuti si è alla frazione \\(1-e^{-{{de*t|2}}}\\simeq{{1-exp(-de*t)|3}}\\): \\({{risposta|1}}\\) molecole. Il 90% si raggiunge dopo \\(\\ln10/\\delta\\), indipendentemente da \\(\\alpha\\).",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "al/de",
+     "why": "Quello è il valore stazionario, raggiunto soltanto dopo molto tempo."
+    },
+    {
+     "value": "al*t",
+     "why": "Va considerata anche la degradazione."
+    },
+    {
+     "value": "al/de*exp(-de*t)",
+     "why": "Quella è la frazione che manca allo stato stazionario."
+    },
+    {
+     "value": "al/de*(1-exp(-de*t/2))",
+     "why": "L’esponente è \\(-\\delta t\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb11-spegnimento",
+   "topic": "spegnere un gene",
+   "concepts": [
+    "tempo di risposta",
+    "regolazione genica"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "m0",
+     "from": 5,
+     "to": 200,
+     "step": 5
+    },
+    {
+     "name": "de",
+     "from": 0.05,
+     "to": 1.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(m0)"
+   ],
+   "answer": "ln(m0)/de",
+   "check": "risposta-ln(m0)/de",
+   "prompt": "Un gene con \\({{m0}}\\) mRNA stazionari e \\(\\delta={{de|2}}\\ \\mathrm{min^{-1}}\\) viene spento. Dopo quanti minuti il numero medio di molecole scende a una?",
+   "explanation": "Il numero decresce come \\({{m0}}\\,e^{-\\delta t}\\), e vale 1 per \\(t=\\ln{{m0}}/\\delta\\simeq{{risposta|1}}\\ \\mathrm{min}\\). Un mRNA che si degrada in fretta permette di cambiare idea in fretta.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{min}\\)",
+   "distractors": [
+    {
+     "value": "m0/de",
+     "why": "Il numero decresce in modo esponenziale."
+    },
+    {
+     "value": "ln(2)/de",
+     "why": "Quello è il tempo di dimezzamento."
+    },
+    {
+     "value": "log10(m0)/de",
+     "why": "Con \\(e^{-\\delta t}\\) si usa il logaritmo naturale."
+    },
+    {
+     "value": "ln(m0)*de",
+     "why": "Il tempo è il logaritmo diviso per \\(\\delta\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb11-maturazione",
+   "topic": "la maturazione dell’RNA",
+   "concepts": [
+    "maturazione dell'RNA"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il trascritto primario di un gene umano contiene \\({{n}}\\) introni. Che cosa gli accade prima che esca dal nucleo?",
+   "explanation": "Negli eucarioti il trascritto riceve un cappuccio chimico all’estremità 5′ e una coda di adenine all’estremità 3′, e perde gli introni con lo splicing, catalizzato dallo spliceosoma, il cui centro catalitico è fatto di RNA.",
+   "choices": [
+    {
+     "text": "riceve cappuccio e coda di adenine e perde gli introni",
+     "correct": true
+    },
+    {
+     "text": "viene tradotto subito, introni compresi",
+     "why": "Gli introni vengono rimossi prima della traduzione."
+    },
+    {
+     "text": "perde gli esoni e conserva gli introni",
+     "why": "Si conservano gli esoni."
+    },
+    {
+     "text": "viene trasformato in DNA",
+     "why": "Il trascritto resta RNA."
+    },
+    {
+     "text": "viene raddoppiato",
+     "why": "La maturazione modifica il trascritto senza copiarlo."
+    }
+   ]
+  },
+  {
+   "id": "pb11-traduzione",
+   "topic": "la traduzione",
+   "concepts": [
+    "traduzione",
+    "codone"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "L",
+     "from": 300,
+     "to": 3000,
+     "step": 3
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "(L/3-1)*110/1000",
+   "check": "risposta-(L/3-1)*110/1000",
+   "prompt": "Il tratto codificante di un gene batterico è lungo \\({{L}}\\) nucleotidi, compreso il codone di arresto. Quale massa ha la proteina, con circa \\(110\\ \\mathrm{Da}\\) per amminoacido?",
+   "explanation": "I codoni sono \\({{L/3}}\\), uno dei quali di arresto: la proteina ha \\({{L/3-1}}\\) amminoacidi e una massa di circa \\({{risposta|1}}\\ \\mathrm{kDa}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{kDa}\\)",
+   "distractors": [
+    {
+     "value": "L*110/1000",
+     "why": "Ogni amminoacido corrisponde a tre nucleotidi."
+    },
+    {
+     "value": "(L/3-1)*18/1000",
+     "why": "La massa media di un amminoacido è 110 Da; 18 è quella dell’acqua."
+    },
+    {
+     "value": "(L/3-1)*110/1000/2",
+     "why": "La massa media di un amminoacido è 110 Da."
+    },
+    {
+     "value": "(L/3-1)*110",
+     "why": "Quella massa è in dalton."
+    }
+   ]
+  },
+  {
+   "id": "pb11-codice",
+   "topic": "il codice genetico",
+   "concepts": [
+    "codice genetico",
+    "codone"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "max(0,M-4)"
+   ],
+   "answer": "ceil(ln(M)/ln(4))",
+   "check": "risposta-ceil(ln(M)/ln(4))",
+   "prompt": "Un ipotetico codice deve distinguere \\({{M}}\\) significati con parole fatte di basi scelte fra quattro. Qual è la lunghezza minima delle parole?",
+   "explanation": "Con parole di \\(k\\) basi si hanno \\(4^k\\) combinazioni: serve \\(4^k\\ge{{M}}\\), cioè \\(k={{risposta}}\\). Il codice terrestre usa triplette, 64 combinazioni per 21 significati: le coppie, 16, sarebbero troppo poche.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "ceil(ln(M)/ln(4))+1",
+     "why": "Basta la lunghezza minima che fornisce abbastanza combinazioni."
+    },
+    {
+     "value": "ceil(ln(M)/ln(4))-1",
+     "why": "Con una base in meno le combinazioni non bastano."
+    },
+    {
+     "value": "ceil(M/4)",
+     "why": "Le combinazioni crescono come una potenza di quattro."
+    },
+    {
+     "value": "ceil(ln(M)/ln(2))",
+     "why": "Ogni posizione ha quattro scelte."
+    }
+   ]
+  },
+  {
+   "id": "pb11-degenerazione",
+   "topic": "la degenerazione del codice",
+   "concepts": [
+    "degenerazione del codice"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 100,
+     "to": 900,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un gene, il codone \\({{p}}\\)-esimo, GCU, diventa GCC per una mutazione. Entrambi i codoni indicano alanina. Che cosa accade alla proteina?",
+   "explanation": "Il codice è degenerato: 61 codoni di senso per 20 amminoacidi, e spesso la terza base è indifferente. La mutazione è silenziosa: la proteina resta la stessa.",
+   "choices": [
+    {
+     "text": "resta la stessa: la mutazione è silenziosa",
+     "correct": true
+    },
+    {
+     "text": "si interrompe in quel punto",
+     "why": "I codoni di arresto sono UAA, UAG e UGA."
+    },
+    {
+     "text": "cambia tutta la sequenza successiva",
+     "why": "La cornice di lettura resta la stessa."
+    },
+    {
+     "text": "riceve un amminoacido diverso",
+     "why": "GCU e GCC indicano lo stesso amminoacido."
+    },
+    {
+     "text": "diventa più lunga di un amminoacido",
+     "why": "La sostituzione mantiene la lunghezza."
+    }
+   ]
+  },
+  {
+   "id": "pb11-trna",
+   "topic": "l’RNA di trasporto",
+   "concepts": [
+    "RNA di trasporto"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 70,
+     "to": 95
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un RNA di trasporto di circa \\({{n}}\\) nucleotidi porta un amminoacido al ribosoma. Come riconosce il codone giusto sull’mRNA?",
+   "explanation": "Il tRNA ha un anticodone, tre basi complementari al codone, e all’altra estremità porta l’amminoacido corrispondente, attaccato da un enzima specifico: è l’adattatore che legge il codice.",
+   "choices": [
+    {
+     "text": "con un anticodone di tre basi complementari al codone",
+     "correct": true
+    },
+    {
+     "text": "con l’amminoacido che si appaia al codone",
+     "why": "Gli amminoacidi non si appaiano alle basi."
+    },
+    {
+     "text": "leggendo il DNA del nucleo",
+     "why": "Il tRNA lavora sul ribosoma, con l’mRNA."
+    },
+    {
+     "text": "con un enzima che taglia l’mRNA",
+     "why": "Il riconoscimento avviene per appaiamento."
+    },
+    {
+     "text": "in modo casuale",
+     "why": "L’appaiamento codone-anticodone è specifico."
+    }
+   ]
+  },
+  {
+   "id": "pb11-lattosio",
+   "topic": "l’operone del lattosio",
+   "concepts": [
+    "operone del lattosio",
+    "regolazione genica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "L",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un terreno contiene \\({{L}}\\ \\mathrm{g/L}\\) di lattosio e niente glucosio. Che cosa accade all’operone del lattosio di \\(\\textit{E. coli}\\)?",
+   "explanation": "Una forma modificata del lattosio si lega al repressore e lo stacca dall’operatore; senza glucosio una proteina attivatrice si lega vicino al promotore. I tre geni vengono trascritti insieme e la cellula produce gli enzimi per usare il lattosio.",
+   "choices": [
+    {
+     "text": "viene trascritto molto, perché il repressore si stacca e l’attivatore si lega",
+     "correct": true
+    },
+    {
+     "text": "resta spento, perché il repressore è legato",
+     "why": "Il lattosio stacca il repressore."
+    },
+    {
+     "text": "viene trascritto poco, perché il glucosio abbonda",
+     "why": "Nel terreno manca il glucosio."
+    },
+    {
+     "text": "viene eliminato dal cromosoma",
+     "why": "La regolazione agisce sulla trascrizione."
+    },
+    {
+     "text": "produce enzimi per il glucosio",
+     "why": "L’operone contiene i geni per il lattosio."
+    }
+   ]
+  },
+  {
+   "id": "pb11-proteine",
+   "topic": "regolazione genica e proteine",
+   "concepts": [
+    "regolazione genica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "pp",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    },
+    {
+     "name": "th",
+     "from": 10,
+     "to": 120,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(pp)"
+   ],
+   "answer": "pp*th/ln(2)",
+   "check": "risposta-pp*th/ln(2)",
+   "prompt": "In una cellula si producono \\({{pp}}\\) proteine al minuto, e ciascuna ha un tempo di dimezzamento di \\({{th}}\\) minuti, dovuto soprattutto alla diluizione per crescita. Quante proteine ci sono allo stato stazionario?",
+   "explanation": "La costante di degradazione è \\(\\ln2/{{th}}\\simeq{{ln(2)/th|4}}\\ \\mathrm{min^{-1}}\\), e il valore stazionario \\({{pp}}/{{ln(2)/th|4}}\\simeq{{risposta|0}}\\). Il tempo di risposta delle proteine è molto più lungo di quello degli mRNA.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "pp*th",
+     "why": "La costante di degradazione è \\(\\ln2/t_{1/2}\\)."
+    },
+    {
+     "value": "pp*th/ln(10)",
+     "why": "La costante di degradazione è \\(\\ln2/t_{1/2}\\)."
+    },
+    {
+     "value": "pp*th*ln(2)",
+     "why": "Il tempo di dimezzamento va diviso per \\(\\ln2\\)."
+    },
+    {
+     "value": "pp*th/ln(2)/2",
+     "why": "Metà del valore si raggiunge dopo un tempo di dimezzamento."
+    }
+   ]
+  },
+  {
+   "id": "pb11-errori",
+   "topic": "errori di traduzione",
+   "concepts": [
+    "traduzione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "e",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "L",
+     "from": 100,
+     "to": 1000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "max(0,pow(1-e*1e-4,L)*100-5)",
+    "max(0,pow(1-e*1e-3,L)*100-0.5)",
+    "max(0,99.5-pow(1-e*1e-4,L)*100)"
+   ],
+   "answer": "pow(1-e*1e-4,L)*100",
+   "check": "risposta-pow(1-e*1e-4,L)*100",
+   "prompt": "Un ribosoma sbaglia amminoacido con probabilità \\({{e|1}}\\cdot10^{-4}\\) per codone. Qual è la probabilità che una proteina di \\({{L}}\\) amminoacidi sia del tutto priva di errori?",
+   "explanation": "Gli errori dei codoni sono indipendenti: \\((1-{{e|1}}\\cdot10^{-4})^{ {{L}} }\\simeq{{risposta|1}}\\%\\). La cellula tollera errori nelle proteine, che vengono sostituite, e pochissimi nel DNA, che viene trasmesso.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "(1-e*1e-4)*100",
+     "why": "Quella è la probabilità per un solo codone."
+    },
+    {
+     "value": "(1-pow(1-e*1e-4,L))*100",
+     "why": "Quella è la probabilità di almeno un errore."
+    },
+    {
+     "value": "pow(1-e*1e-3,L)*100",
+     "why": "La probabilità per codone è \\(e\\cdot10^{-4}\\)."
+    },
+    {
+     "value": "(1-e*1e-4*L/2)*100",
+     "why": "Le probabilità dei codoni si moltiplicano."
+    }
+   ]
+  },
+  {
+   "id": "pb11-varianti",
+   "topic": "varianti del codice",
+   "concepts": [
+    "varianti del codice"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel DNA mitocondriale di un vertebrato un gene contiene il codone UGA in posizione \\({{n}}\\), in mezzo alla sequenza. Che cosa indica?",
+   "explanation": "Il codice è quasi universale. Nei mitocondri dei vertebrati UGA indica triptofano invece dell’arresto, AUA indica metionina, e AGA e AGG sono codoni di arresto.",
+   "choices": [
+    {
+     "text": "triptofano",
+     "correct": true
+    },
+    {
+     "text": "arresto della traduzione",
+     "why": "Così vale nel codice standard."
+    },
+    {
+     "text": "selenocisteina",
+     "why": "La selenocisteina richiede un contesto particolare dell’mRNA."
+    },
+    {
+     "text": "glutammina",
+     "why": "Così accade per UAA e UAG in alcuni ciliati."
+    },
+    {
+     "text": "l’inizio della traduzione",
+     "why": "L’inizio è segnato da AUG."
+    }
+   ]
+  },
+  {
+   "id": "pb11-firma",
+   "topic": "il codice come firma",
+   "concepts": [
+    "firma biologica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un oceano sotto il ghiaccio, a \\({{d}}\\ \\mathrm{km}\\) di profondità, ospitasse organismi nati in modo indipendente dalla vita terrestre: che codice userebbero, con ogni probabilità?",
+   "explanation": "Il codice terrestre è una soluzione fra molte. Una vita nata in modo indipendente userebbe quasi certamente un codice diverso, e forse molecole diverse: il codice è una firma della storia della vita.",
+   "choices": [
+    {
+     "text": "un codice diverso, forse con molecole diverse",
+     "correct": true
+    },
+    {
+     "text": "esattamente il codice terrestre",
+     "why": "Il codice terrestre è frutto di una storia particolare."
+    },
+    {
+     "text": "nessun codice, perché la vita ne fa a meno",
+     "why": "Una vita con informazione ereditaria ha bisogno di una corrispondenza."
+    },
+    {
+     "text": "il codice dei mitocondri",
+     "why": "Anche le varianti del codice derivano da quello terrestre."
+    },
+    {
+     "text": "un codice a coppie di basi",
+     "why": "La lunghezza delle parole dipende dalle molecole usate."
+    }
+   ]
+  },
+  {
+   "id": "pb11-contaminazione",
+   "topic": "contaminazione o parentela",
+   "concepts": [
+    "contaminazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un rover trova su Marte cellule con DNA, le quattro basi terrestri, proteine di venti L-amminoacidi e il codice standard, in \\({{n}}\\) campioni. Quale conclusione è la più prudente?",
+   "explanation": "Organismi con gli stessi mattoni e lo stesso codice sarebbero quasi certamente imparentati con la vita terrestre: o una contaminazione portata dalle sonde, o uno scambio di materiale fra i pianeti attraverso le meteoriti.",
+   "choices": [
+    {
+     "text": "sono quasi certamente imparentati con la vita terrestre: contaminazione o scambio di meteoriti",
+     "correct": true
+    },
+    {
+     "text": "sono la prova di un’origine indipendente della vita",
+     "why": "Un’origine indipendente darebbe con ogni probabilità un codice diverso."
+    },
+    {
+     "text": "sono la prova che il codice è inevitabile",
+     "why": "Il codice è una soluzione fra molte."
+    },
+    {
+     "text": "sono artefatti senza significato",
+     "why": "Il ritrovamento va spiegato, e la parentela è l’ipotesi migliore."
+    },
+    {
+     "text": "sono più antichi della Terra",
+     "why": "Nulla nel ritrovamento indica l’età."
+    }
+   ]
+  }
+ ]
+}

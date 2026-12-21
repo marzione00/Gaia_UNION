@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1815 su 100 unità delle 125 con moduli, per una riserva di 11.902.057 quesiti concreti. I concetti coperti sono 1775 dei 1775 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1839 su 101 unità delle 125 con moduli, per una riserva di 11.923.413 quesiti concreti. I concetti coperti sono 1800 dei 1800 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -18,6 +18,7 @@ Finora i modelli sono 1815 su 100 unità delle 125 con moduli, per una riserva d
 | biology-08 | 29 | 610.135 | 30 | 30 | nessuno |
 | biology-09 | 26 | 22.493 | 26 | 26 | nessuno |
 | biology-10 | 29 | 22.917 | 25 | 25 | nessuno |
+| biology-11 | 24 | 21.356 | 25 | 25 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -429,6 +430,37 @@ Difficoltà: 6 base, 17 media, 3 alta.
 | `pb10-compartimento` | la compartimentazione | media | 80 | 49 | compartimentazione |
 
 Difficoltà: 6 base, 18 media, 5 alta.
+
+## biology-11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb11-chargaff` | le regole di Chargaff | base | 80 | 46 | regole di Chargaff; appaiamento delle basi |
+| `pb11-antiparallele` | catene antiparallele | media | 80 | 30 | catene antiparallele |
+| `pb11-solco` | il solco maggiore | media | 80 | 25 | solco maggiore |
+| `pb11-lunghezza` | la lunghezza del DNA | media | 90 | 896 | DNA; doppia elica |
+| `pb11-desossiribosio` | il desossiribosio | base | 70 | 90 | desossiribosio |
+| `pb11-meselson` | replicazione semiconservativa | media | 90 | 350 | replicazione semiconservativa |
+| `pb11-forcella` | la forcella di replicazione | media | 90 | 1616 | forcella di replicazione |
+| `pb11-polimerasi` | la DNA polimerasi | base | 70 | 26 | DNA polimerasi |
+| `pb11-mutazioni` | correzione delle bozze | media | 90 | 9388 | correzione delle bozze |
+| `pb11-trascrizione` | la trascrizione | media | 80 | 90 | trascrizione |
+| `pb11-stazionario` | quanto RNA messaggero | media | 90 | 379 | RNA messaggero |
+| `pb11-risposta` | il tempo di risposta | alta | 110 | 5708 | tempo di risposta |
+| `pb11-spegnimento` | spegnere un gene | alta | 110 | 731 | tempo di risposta; regolazione genica |
+| `pb11-maturazione` | la maturazione dell’RNA | media | 80 | 39 | maturazione dell'RNA |
+| `pb11-traduzione` | la traduzione | media | 90 | 892 | traduzione; codone |
+| `pb11-codice` | il codice genetico | base | 80 | 40 | codice genetico; codone |
+| `pb11-degenerazione` | la degenerazione del codice | media | 80 | 81 | degenerazione del codice |
+| `pb11-trna` | l’RNA di trasporto | base | 70 | 26 | RNA di trasporto |
+| `pb11-lattosio` | l’operone del lattosio | media | 80 | 20 | operone del lattosio; regolazione genica |
+| `pb11-proteine` | regolazione genica e proteine | media | 100 | 460 | regolazione genica |
+| `pb11-errori` | errori di traduzione | media | 90 | 295 | traduzione |
+| `pb11-varianti` | varianti del codice | media | 80 | 39 | varianti del codice |
+| `pb11-firma` | il codice come firma | media | 80 | 30 | firma biologica |
+| `pb11-contaminazione` | contaminazione o parentela | media | 80 | 59 | contaminazione |
+
+Difficoltà: 5 base, 17 media, 2 alta.
 
 ## chemistry-01
 
