@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1969 su 107 unità delle 125 con moduli, per una riserva di 13.715.102 quesiti concreti. I concetti coperti sono 1941 dei 1941 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1990 su 108 unità delle 125 con moduli, per una riserva di 13.720.618 quesiti concreti. I concetti coperti sono 1961 dei 1961 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -25,6 +25,7 @@ Finora i modelli sono 1969 su 107 unità delle 125 con moduli, per una riserva d
 | biology-15 | 21 | 21.990 | 25 | 25 | nessuno |
 | biology-16 | 21 | 23.187 | 20 | 20 | nessuno |
 | biology-17 | 21 | 89.861 | 21 | 21 | nessuno |
+| biology-18 | 21 | 5516 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -639,6 +640,34 @@ Difficoltà: 6 base, 11 media, 4 alta.
 | `pb17-falsi` | falsi positivi e processi abiotici | media | 80 | 50 | falso positivo; processo abiotico; biosegnatura |
 
 Difficoltà: 6 base, 10 media, 5 alta.
+
+## biology-18
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb18-ipertermofilo` | ipertermofili | base | 70 | 26 | ipertermofilo; estremofilo |
+| `pb18-psicrofilo` | psicrofili | base | 70 | 20 | psicrofilo |
+| `pb18-tollerante` | estremofili ed estremotolleranti | media | 80 | 21 | estremotollerante |
+| `pb18-sopravvivenza` | crescita e sopravvivenza | media | 80 | 23 | crescita e sopravvivenza |
+| `pb18-acidofilo` | acidofili | media | 90 | 961 | acidofilo |
+| `pb18-protoni` | l’acido come risorsa | alta | 100 | 739 | acidofilo |
+| `pb18-alcalofilo` | alcalofili | base | 70 | 31 | alcalofilo |
+| `pb18-piezofilo` | piezofili | media | 90 | 101 | piezofilo |
+| `pb18-lune` | pressioni sotto il ghiaccio | media | 90 | 107 | piezofilo |
+| `pb18-raoult` | l’attività dell’acqua | media | 90 | 220 | attività dell'acqua |
+| `pb18-alofilo` | alofili e soluti compatibili | media | 80 | 21 | alofilo; soluto compatibile |
+| `pb18-xerofilo` | il limite dell’acqua disponibile | base | 70 | 45 | xerofilo; limite di attività dell'acqua |
+| `pb18-eutettico` | salamoie e punto eutettico | alta | 110 | 45 | punto eutettico; salamoia |
+| `pb18-d10` | radiotolleranti | media | 90 | 136 | radiotollerante |
+| `pb18-sterilita` | quale dose serve | media | 90 | 1843 | radiotollerante |
+| `pb18-spalla` | la spalla di resistenza | media | 100 | 142 | radiotollerante |
+| `pb18-dimezzante` | la dose dimezzante | media | 80 | 149 | dose dimezzante |
+| `pb18-marte` | radiazione e tempo su Marte | media | 90 | 800 | radiotollerante; quiescenza |
+| `pb18-spore` | la quiescenza | base | 70 | 20 | quiescenza |
+| `pb18-membrane` | adattamenti di membrana | media | 80 | 31 | adattamento di membrana |
+| `pb18-limite` | il limite di temperatura | media | 90 | 35 | limite di temperatura |
+
+Difficoltà: 5 base, 14 media, 2 alta.
 
 ## chemistry-01
 
