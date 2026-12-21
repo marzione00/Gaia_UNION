@@ -4,13 +4,14 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1628 su 93 unità delle 125 con moduli, per una riserva di 10.830.022 quesiti concreti. I concetti coperti sono 1606 dei 1606 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1656 su 94 unità delle 125 con moduli, per una riserva di 10.911.904 quesiti concreti. I concetti coperti sono 1626 dei 1626 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | biology-01 | 26 | 7323 | 25 | 25 | nessuno |
 | biology-02 | 19 | 2691 | 20 | 20 | nessuno |
 | biology-03 | 19 | 5373 | 20 | 20 | nessuno |
+| biology-04 | 28 | 81.882 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -186,6 +187,41 @@ Difficoltà: 10 base, 7 media, 2 alta.
 | `pb03-ph` | acidi grassi e pH | media | 80 | 21 | acidi grassi |
 
 Difficoltà: 7 base, 8 media, 4 alta.
+
+## biology-04
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb04-classi` | le molecole della vita | base | 70 | 39 | elementi della vita |
+| `pb04-condensazione` | condensazione e idrolisi | media | 90 | 58 | elementi della vita; molecole prebiotiche |
+| `pb04-primordiale` | nucleosintesi primordiale | base | 70 | 50 | nucleosintesi primordiale |
+| `pb04-potenza` | la fornace di idrogeno | media | 100 | 91 | nucleosintesi stellare |
+| `pb04-trealfa` | il processo tre alfa | alta | 110 | 55 | nucleosintesi stellare |
+| `pb04-esplosiva` | supernove e fosforo | base | 70 | 46 | nucleosintesi esplosiva |
+| `pb04-logeps` | scala delle abbondanze | media | 90 | 438 | abbondanze cosmiche |
+| `pb04-rapporto` | confrontare due elementi | media | 90 | 14.729 | abbondanze cosmiche |
+| `pb04-redfield` | il problema del fosforo | media | 90 | 56 | elementi della vita; abbondanze cosmiche |
+| `pb04-metalli` | una tonnellata di Sole | base | 70 | 44.566 | abbondanze cosmiche; elementi della vita |
+| `pb04-velocita` | il mezzo interstellare | media | 100 | 368 | mezzo interstellare |
+| `pb04-urti` | quanto spesso si urtano due molecole | alta | 110 | 105 | nube molecolare |
+| `pb04-polvere` | i grani di polvere | base | 70 | 45 | grani di polvere |
+| `pb04-lambda` | righe rotazionali | media | 100 | 5002 | spettroscopia rotazionale; righe spettrali |
+| `pb04-livello` | transizioni molecolari | alta | 110 | 12.505 | transizioni molecolari |
+| `pb04-dipolo` | molecole visibili e invisibili | media | 80 | 33 | spettroscopia rotazionale |
+| `pb04-arrhenius` | chimica a dieci kelvin | alta | 110 | 152 | energia di attivazione; chimica a bassa temperatura |
+| `pb04-freddo` | reazioni senza barriera | media | 80 | 29 | chimica a bassa temperatura |
+| `pb04-ione` | reazioni ione-molecola | media | 100 | 203 | reazioni ione-molecola |
+| `pb04-h3` | la catena dello ione H3+ | media | 80 | 40 | reazioni ione-molecola |
+| `pb04-ghiacci` | ghiacci interstellari | base | 70 | 33 | ghiacci interstellari |
+| `pb04-grani` | chimica sui grani | media | 80 | 25 | ghiacci interstellari; grani di polvere |
+| `pb04-ipa` | idrocarburi aromatici | media | 80 | 35 | idrocarburi policiclici aromatici |
+| `pb04-prebiotiche` | mattoni prebiotici | base | 70 | 41 | molecole prebiotiche |
+| `pb04-omologhi` | amminoacidi nei meteoriti | media | 90 | 315 | amminoacidi nei meteoriti |
+| `pb04-contaminazione` | meteoriti e contaminazione | media | 80 | 40 | amminoacidi nei meteoriti; condriti carbonacee |
+| `pb04-condriti` | quanta glicina in un frammento | media | 100 | 2579 | condriti carbonacee |
+| `pb04-censimento` | il censimento delle molecole | base | 70 | 204 | censimento delle molecole interstellari |
+
+Difficoltà: 8 base, 16 media, 4 alta.
 
 ## chemistry-01
 

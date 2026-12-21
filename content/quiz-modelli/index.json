@@ -35,6 +35,17 @@
    "riserva": 5373
   },
   {
+   "unit": "biology-04",
+   "planet": 78,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Elementi e molecole della vita nello spazio · modelli parametrici",
+   "path": "content/quiz-modelli/biology-04.json",
+   "modelli": 28,
+   "concetti": 20,
+   "riserva": 81882
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

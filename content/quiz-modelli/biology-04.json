@@ -1,0 +1,1342 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-04",
+ "planet": 78,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Elementi e molecole della vita nello spazio · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb04-classi",
+   "topic": "le molecole della vita",
+   "concepts": [
+    "elementi della vita"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 20,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una catena di \\({{n}}\\) unità, ciascuna con un gruppo amminico, un gruppo carbossilico e una catena laterale, si spezza per idrolisi. A quale classe di molecole appartiene?",
+   "explanation": "Le unità descritte sono amminoacidi, e le loro catene sono proteine. Proteine, acidi nucleici e polisaccaridi si formano per condensazione e si spezzano per idrolisi.",
+   "choices": [
+    {
+     "text": "proteine",
+     "correct": true
+    },
+    {
+     "text": "acidi nucleici",
+     "why": "Un nucleotide contiene uno zucchero, un fosfato e una base azotata."
+    },
+    {
+     "text": "lipidi",
+     "why": "I lipidi sono un gruppo vario, privo di monomeri ripetuti di questo tipo."
+    },
+    {
+     "text": "polisaccaridi",
+     "why": "Gli zuccheri sono privi del gruppo amminico."
+    },
+    {
+     "text": "steroli",
+     "why": "Gli steroli sono lipidi formati da anelli di carbonio."
+    }
+   ]
+  },
+  {
+   "id": "pb04-condensazione",
+   "topic": "condensazione e idrolisi",
+   "concepts": [
+    "elementi della vita",
+    "molecole prebiotiche"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "n*75.07-(n-1)*18.02",
+   "check": "risposta-(n*75.07-(n-1)*18.02)",
+   "prompt": "Si uniscono per condensazione \\({{n}}\\) molecole di glicina, \\(M=75{,}07\\ \\mathrm{g/mol}\\), in un’unica catena lineare. Quanto vale la massa molare della catena, con \\(M_{\\mathrm{H_2O}}=18{,}02\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Ogni legame libera una molecola d’acqua, e in una catena di \\({{n}}\\) unità i legami sono \\({{n-1}}\\): \\({{n}}\\cdot75{,}07-{{n-1}}\\cdot18{,}02\\simeq{{risposta|2}}\\ \\mathrm{g/mol}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{g/mol}\\)",
+   "distractors": [
+    {
+     "value": "n*75.07",
+     "why": "La condensazione libera acqua a ogni legame."
+    },
+    {
+     "value": "n*75.07-n*18.02",
+     "why": "In una catena lineare i legami sono uno meno delle unità."
+    },
+    {
+     "value": "n*75.07+(n-1)*18.02",
+     "why": "L’acqua viene liberata, e la sua massa va sottratta."
+    },
+    {
+     "value": "n*(75.07-18.02)-18.02",
+     "why": "Si perdono \\(n-1\\) molecole d’acqua."
+    }
+   ]
+  },
+  {
+   "id": "pb04-primordiale",
+   "topic": "nucleosintesi primordiale",
+   "concepts": [
+    "nucleosintesi primordiale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 10,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il gas di una galassia nana a \\({{d}}\\) milioni di anni luce, quasi privo di stelle, conserva la composizione lasciata dai primi minuti dopo il Big Bang. Quali nuclei produsse in quantità apprezzabile la nucleosintesi primordiale?",
+   "explanation": "Si formarono idrogeno, elio-4 per circa un quarto della massa, deuterio, elio-3 e tracce di litio. In natura mancano nuclei stabili con cinque o otto nucleoni, e nel poco tempo disponibile le reazioni capaci di superare quei vuoti erano troppo lente.",
+   "choices": [
+    {
+     "text": "idrogeno, elio e tracce di litio",
+     "correct": true
+    },
+    {
+     "text": "carbonio, azoto e ossigeno",
+     "why": "Questi elementi vengono dalle stelle."
+    },
+    {
+     "text": "tutti gli elementi fino al ferro",
+     "why": "Il ferro si forma nei nuclei delle stelle massicce."
+    },
+    {
+     "text": "soltanto idrogeno",
+     "why": "Circa un quarto della massa divenne elio-4."
+    },
+    {
+     "text": "fosforo e zolfo",
+     "why": "Fosforo e zolfo si formano nelle stelle massicce e nelle supernove."
+    }
+   ]
+  },
+  {
+   "id": "pb04-potenza",
+   "topic": "la fornace di idrogeno",
+   "concepts": [
+    "nucleosintesi stellare"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "q",
+     "from": 0.5,
+     "to": 9.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(q)"
+   ],
+   "answer": "q*1e11*(4*1.007825-4.002602)/(4*1.007825)*pow(2.998e8,2)",
+   "check": "risposta/(q*1e11*(4*1.007825-4.002602)/(4*1.007825)*pow(2.998e8,2))-1",
+   "prompt": "Una stella trasforma in elio \\({{q}}\\cdot10^{11}\\ \\mathrm{kg}\\) di idrogeno al secondo. Con le masse atomiche \\(1{,}007825\\ \\mathrm u\\) per l’idrogeno e \\(4{,}002602\\ \\mathrm u\\) per l’elio-4, quale potenza emette?",
+   "explanation": "Quattro atomi di idrogeno perdono \\(0{,}028698\\ \\mathrm u\\), lo \\(0{,}712\\%\\) della massa iniziale. La potenza è \\(\\Delta m\\,c^2\\) al secondo: \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm W\\). Il Sole, con circa \\(6\\cdot10^{11}\\ \\mathrm{kg/s}\\), emette circa \\(3{,}8\\cdot10^{26}\\ \\mathrm W\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm W\\)",
+   "distractors": [
+    {
+     "value": "q*1e11*pow(2.998e8,2)",
+     "why": "In energia si trasforma soltanto la massa perduta."
+    },
+    {
+     "value": "q*1e11*(4*1.007825-4.002602)/(4*1.007825)*2.998e8",
+     "why": "L’energia vale \\(\\Delta m\\,c^2\\)."
+    },
+    {
+     "value": "q*1e11*(4*1.007825-4.002602)*pow(2.998e8,2)",
+     "why": "La differenza di massa va divisa per la massa iniziale."
+    },
+    {
+     "value": "q*1e11*(4*1.007825-4.002602)/(4*1.007825)*pow(2.998e8,2)/4",
+     "why": "La frazione dello 0,712% vale per tutta la massa di idrogeno trasformata."
+    }
+   ]
+  },
+  {
+   "id": "pb04-trealfa",
+   "topic": "il processo tre alfa",
+   "concepts": [
+    "nucleosintesi stellare"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "mc",
+     "from": 1,
+     "to": 99
+    }
+   ],
+   "guards": [
+    "abs(mc)"
+   ],
+   "answer": "mc*(3*4.002602-12)/12*pow(2.998e8,2)",
+   "check": "risposta/(mc*(3*4.002602-12)/12*pow(2.998e8,2))-1",
+   "prompt": "Il processo tre alfa unisce tre nuclei di elio-4, \\(4{,}002602\\ \\mathrm u\\), in un nucleo di carbonio-12, \\(12\\ \\mathrm u\\). Quanta energia si libera producendo \\({{mc}}\\ \\mathrm{kg}\\) di carbonio?",
+   "explanation": "Ogni reazione perde \\(0{,}007806\\ \\mathrm u\\), circa \\(7{,}27\\ \\mathrm{MeV}\\), su \\(12\\ \\mathrm u\\) di prodotto. Per \\({{mc}}\\ \\mathrm{kg}\\): \\(E={{mc}}\\cdot(0{,}007806/12)\\,c^2\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm J\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm J\\)",
+   "distractors": [
+    {
+     "value": "mc*pow(2.998e8,2)",
+     "why": "In energia si trasforma soltanto la differenza di massa."
+    },
+    {
+     "value": "mc*(3*4.002602-12)*pow(2.998e8,2)",
+     "why": "La differenza va riferita ai 12 u del prodotto."
+    },
+    {
+     "value": "mc*(4*1.007825-4.002602)/(4*1.007825)*pow(2.998e8,2)",
+     "why": "Quella è la frazione della fusione dell’idrogeno."
+    },
+    {
+     "value": "mc*(3*4.002602-12)/12*2.998e8",
+     "why": "L’energia vale \\(\\Delta m\\,c^2\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb04-esplosiva",
+   "topic": "supernove e fosforo",
+   "concepts": [
+    "nucleosintesi esplosiva"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "f",
+     "from": 10,
+     "to": 100,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel resto della supernova Cassiopea A alcune regioni mostrano un rapporto fra fosforo e ferro fino a \\({{f}}\\) volte superiore alla media della Galassia. Che cosa indica l’osservazione?",
+   "explanation": "Il fosforo si forma nelle stelle massicce, nelle ultime fasi di combustione e nell’esplosione finale, che lo disperde nello spazio. Il fosforo dei nucleotidi e dell’ATP viene da eventi di questo tipo.",
+   "choices": [
+    {
+     "text": "il fosforo si forma nelle stelle massicce e viene disperso dalle supernove",
+     "correct": true
+    },
+    {
+     "text": "il fosforo si è formato nel Big Bang",
+     "why": "Il Big Bang produsse soltanto i nuclei più leggeri."
+    },
+    {
+     "text": "il fosforo si forma nelle nane bianche",
+     "why": "Le stelle come il Sole si fermano a carbonio e ossigeno."
+    },
+    {
+     "text": "le supernove distruggono tutto il fosforo",
+     "why": "L’osservazione mostra un arricchimento di fosforo."
+    },
+    {
+     "text": "il fosforo viene dai pianeti rocciosi",
+     "why": "I pianeti ereditano il fosforo dalla nube da cui nascono."
+    }
+   ]
+  },
+  {
+   "id": "pb04-logeps",
+   "topic": "scala delle abbondanze",
+   "concepts": [
+    "abbondanze cosmiche"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "e",
+     "from": 5.0,
+     "to": 9.4,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(e)"
+   ],
+   "answer": "pow(10,e-12)*1e6",
+   "check": "risposta/(pow(10,e-12)*1e6)-1",
+   "prompt": "Nel Sole un elemento ha abbondanza \\(\\log\\varepsilon={{e|2}}\\), nella scala in cui l’idrogeno vale \\(12\\). Quanti suoi atomi ci sono per ogni milione di atomi di idrogeno?",
+   "explanation": "Per ogni atomo di idrogeno ci sono \\(10^{\\log\\varepsilon-12}\\) atomi: per un milione, \\(10^{ {{e-6|2}} }\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "pow(10,e-12)*1e5",
+     "why": "Un milione è \\(10^6\\)."
+    },
+    {
+     "value": "e/12*1e6",
+     "why": "La scala è logaritmica: ogni unità vale un fattore dieci."
+    },
+    {
+     "value": "pow(10,12-e)",
+     "why": "L’esponente è \\(\\log\\varepsilon-12\\), ed è negativo."
+    },
+    {
+     "value": "exp(e-12)*1e6",
+     "why": "La scala usa il logaritmo decimale."
+    }
+   ]
+  },
+  {
+   "id": "pb04-rapporto",
+   "topic": "confrontare due elementi",
+   "concepts": [
+    "abbondanze cosmiche"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 7.0,
+     "to": 9.0,
+     "step": 0.02
+    },
+    {
+     "name": "b",
+     "from": 4.5,
+     "to": 7.6,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "a-b-0.4"
+   ],
+   "answer": "pow(10,a-b)",
+   "check": "risposta/pow(10,a-b)-1",
+   "prompt": "Nel Sole l’elemento X ha \\(\\log\\varepsilon={{a|2}}\\) e l’elemento Y \\(\\log\\varepsilon={{b|2}}\\). Quanti atomi di X ci sono per ogni atomo di Y?",
+   "explanation": "Il rapporto è \\(10^{\\log\\varepsilon_X-\\log\\varepsilon_Y}=10^{ {{a-b|2}} }\\simeq{{risposta|1}}\\). Per carbonio e fosforo, \\(8{,}43\\) e \\(5{,}41\\), si ottiene circa \\(1050\\).",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "a/b",
+     "why": "Le abbondanze sono logaritmi: si confrontano le loro differenze."
+    },
+    {
+     "value": "pow(10,a-b)/10",
+     "why": "L’esponente è la differenza intera, senza correzioni."
+    },
+    {
+     "value": "pow(10,b-a)",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "exp(a-b)",
+     "why": "La scala usa il logaritmo decimale."
+    }
+   ]
+  },
+  {
+   "id": "pb04-redfield",
+   "topic": "il problema del fosforo",
+   "concepts": [
+    "elementi della vita",
+    "abbondanze cosmiche"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "from": 70,
+     "to": 180,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "pow(10,8.43-5.41)/r",
+   "check": "risposta-pow(10,8.43-5.41)/r",
+   "prompt": "Nel Sole \\(\\log\\varepsilon\\) vale \\(8{,}43\\) per il carbonio e \\(5{,}41\\) per il fosforo. In un’alga il rapporto fra atomi di carbonio e di fosforo è \\({{r}}:1\\). Di quante volte la vita concentra il fosforo rispetto al carbonio, in confronto alle proporzioni cosmiche?",
+   "explanation": "Nel Sole ci sono \\(10^{3{,}02}\\simeq1047\\) atomi di carbonio per uno di fosforo; nell’alga \\({{r}}\\). L’arricchimento è \\(1047/{{r}}\\simeq{{risposta|1}}\\): il fosforo serve agli acidi nucleici, all’ATP e ai fosfolipidi.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "r/pow(10,8.43-5.41)",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "(8.43-5.41)*r/100",
+     "why": "Le abbondanze sono logaritmi: serve la potenza di dieci."
+    },
+    {
+     "value": "pow(10,8.43-5.41)/r/10",
+     "why": "Il confronto è fra i due rapporti, senza fattori aggiuntivi."
+    },
+    {
+     "value": "8.43/5.41*1000/r",
+     "why": "La differenza dei logaritmi dà il rapporto."
+    }
+   ]
+  },
+  {
+   "id": "pb04-metalli",
+   "topic": "una tonnellata di Sole",
+   "concepts": [
+    "abbondanze cosmiche",
+    "elementi della vita"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "X",
+     "from": 70.0,
+     "to": 76.0,
+     "step": 0.2
+    },
+    {
+     "name": "Y",
+     "from": 22.0,
+     "to": 28.0,
+     "step": 0.2
+    },
+    {
+     "name": "t",
+     "from": 1,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "100-X-Y-0.3"
+   ],
+   "answer": "t*1000*(100-X-Y)/100",
+   "check": "risposta-t*1000*(100-X-Y)/100",
+   "prompt": "Una regione di una stella contiene, in massa, il \\({{X|1}}\\%\\) di idrogeno e il \\({{Y|1}}\\%\\) di elio. Quanti kilogrammi di elementi più pesanti ci sono in \\({{t}}\\ \\mathrm t\\) di gas?",
+   "explanation": "Gli altri elementi sono il \\({{100-X-Y|1}}\\%\\) della massa, cioè \\({{risposta|1}}\\ \\mathrm{kg}\\). Con queste poche percentuali si fanno i pianeti rocciosi e la vita.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kg}\\)",
+   "distractors": [
+    {
+     "value": "t*1000*Y/100",
+     "why": "Quella è la massa dell’elio."
+    },
+    {
+     "value": "t*1000*(100-X)/100",
+     "why": "Anche l’elio va escluso."
+    },
+    {
+     "value": "t*(100-X-Y)/100",
+     "why": "Una tonnellata vale mille kilogrammi."
+    },
+    {
+     "value": "t*1000*(100-X-Y)",
+     "why": "La percentuale va divisa per cento."
+    }
+   ]
+  },
+  {
+   "id": "pb04-velocita",
+   "topic": "il mezzo interstellare",
+   "concepts": [
+    "mezzo interstellare"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "T",
+     "from": 10,
+     "to": 100,
+     "step": 2
+    },
+    {
+     "name": "M",
+     "values": [
+      2,
+      16,
+      17,
+      18,
+      27,
+      28,
+      30,
+      44
+     ]
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "sqrt(8*1.381e-23*T/(pi*M*1.6605e-27))",
+   "check": "risposta-sqrt(8*1.381e-23*T/(pi*M*1.6605e-27))",
+   "prompt": "In una nube interstellare a \\({{T}}\\ \\mathrm K\\) si muovono molecole di massa \\({{M}}\\ \\mathrm u\\), con \\(1\\ \\mathrm u=1{,}6605\\cdot10^{-27}\\ \\mathrm{kg}\\). Quanto vale la loro velocità media \\(\\bar v=\\sqrt{8k_BT/(\\pi m)}\\)?",
+   "explanation": "Con \\(k_B=1{,}381\\cdot10^{-23}\\ \\mathrm{J/K}\\) e \\(m={{M}}\\cdot1{,}6605\\cdot10^{-27}\\ \\mathrm{kg}\\) si ottiene \\(\\bar v\\simeq{{risposta|0}}\\ \\mathrm{m/s}\\). A \\(10\\ \\mathrm K\\) l’idrogeno molecolare si muove a circa \\(324\\ \\mathrm{m/s}\\).",
+   "format": "\\({{valore|0}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(3*1.381e-23*T/(M*1.6605e-27))",
+     "why": "Quella è la velocità quadratica media."
+    },
+    {
+     "value": "sqrt(8*1.381e-23*T/(pi*M*1.6605e-24))",
+     "why": "La massa va in kilogrammi."
+    },
+    {
+     "value": "sqrt(1.381e-23*T/(M*1.6605e-27))",
+     "why": "La formula contiene il fattore \\(8/\\pi\\)."
+    },
+    {
+     "value": "8*1.381e-23*T/(pi*M*1.6605e-27)/1000",
+     "why": "Serve la radice quadrata."
+    }
+   ]
+  },
+  {
+   "id": "pb04-urti",
+   "topic": "quanto spesso si urtano due molecole",
+   "concepts": [
+    "nube molecolare"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      1000,
+      3000,
+      10000,
+      30000,
+      100000
+     ]
+    },
+    {
+     "name": "T",
+     "from": 10,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1/(n*1e-15*sqrt(8*1.381e-23*T/(pi*2*1.6605e-27))*100)/86400",
+   "check": "risposta-1/(n*1e-15*sqrt(8*1.381e-23*T/(pi*2*1.6605e-27))*100)/86400",
+   "prompt": "In una nube molecolare a \\({{T}}\\ \\mathrm K\\) ci sono \\({{n}}\\) molecole di idrogeno per centimetro cubo. Con una sezione d’urto di \\(10^{-15}\\ \\mathrm{cm^2}\\), dopo quanti giorni, in media, una molecola ne urta un’altra?",
+   "explanation": "La velocità media di \\(\\mathrm{H_2}\\) è \\({{sqrt(8*1.381e-23*T/(pi*2*1.6605e-27))|0}}\\ \\mathrm{m/s}\\); il numero di urti al secondo è \\(n\\sigma\\bar v\\) con \\(\\bar v\\) in centimetri al secondo, e il suo inverso vale \\({{risposta|1}}\\) giorni. Nell’aria gli urti sono miliardi al secondo.",
+   "format": "\\({{valore|1}}\\) giorni",
+   "distractors": [
+    {
+     "value": "1/(n*1e-15*sqrt(8*1.381e-23*T/(pi*2*1.6605e-27)))/86400",
+     "why": "La velocità va in centimetri al secondo, come la densità e la sezione d’urto."
+    },
+    {
+     "value": "1/(n*1e-15*sqrt(8*1.381e-23*T/(pi*2*1.6605e-27))*100)/3600",
+     "why": "Un giorno dura 86 400 secondi."
+    },
+    {
+     "value": "1/(n*1e-15*sqrt(8*1.381e-23*T/(pi*1.6605e-27))*100)/86400",
+     "why": "Una molecola di idrogeno ha massa \\(2\\ \\mathrm u\\)."
+    },
+    {
+     "value": "1/(n*1e-15*sqrt(8*1.381e-23*T/(pi*2*1.6605e-27))*100)/86400*10",
+     "why": "Il tempo medio fra due urti è l’inverso della frequenza."
+    }
+   ]
+  },
+  {
+   "id": "pb04-polvere",
+   "topic": "i grani di polvere",
+   "concepts": [
+    "grani di polvere"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.05,
+     "to": 0.95,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "I grani di polvere di una nube molecolare, di circa \\({{d|2}}\\ \\mathrm{\\mu m}\\), sono appena l’uno per cento della massa. Quale ruolo svolgono nella chimica della nube?",
+   "explanation": "Assorbono la luce ultravioletta delle stelle, che altrimenti spezzerebbe le molecole, e offrono una superficie su cui gli atomi restano attaccati: lì si formano l’idrogeno molecolare, l’acqua e il metanolo.",
+   "choices": [
+    {
+     "text": "schermano l’ultravioletto e offrono superfici su cui si formano molecole",
+     "correct": true
+    },
+    {
+     "text": "scaldano la nube fino a migliaia di kelvin",
+     "why": "L’interno delle nubi resta a circa 10 kelvin."
+    },
+    {
+     "text": "producono gli elementi pesanti per fusione",
+     "why": "Gli elementi si formano nelle stelle."
+    },
+    {
+     "text": "distruggono le molecole urtandole",
+     "why": "Le molecole aderiscono ai grani e reagiscono sulla loro superficie."
+    },
+    {
+     "text": "sono troppo pochi per contare qualcosa",
+     "why": "Bastano a schermare la luce e a ospitare la chimica dei ghiacci."
+    }
+   ]
+  },
+  {
+   "id": "pb04-lambda",
+   "topic": "righe rotazionali",
+   "concepts": [
+    "spettroscopia rotazionale",
+    "righe spettrali"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Bc",
+     "from": 10.0,
+     "to": 60.0,
+     "step": 0.02
+    },
+    {
+     "name": "J",
+     "from": 1,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(Bc)"
+   ],
+   "answer": "2.998e8/(2*Bc*1e9*J)*1000",
+   "check": "risposta-2.998e8/(2*Bc*1e9*J)*1000",
+   "prompt": "Una molecola lineare ha costante rotazionale \\(B={{Bc|2}}\\ \\mathrm{GHz}\\), con livelli \\(E_J=hB\\,J(J+1)\\). Quale lunghezza d’onda ha la riga della transizione dal livello \\(J={{J}}\\) al livello \\(J={{J-1}}\\)?",
+   "explanation": "La differenza di energia vale \\(2hBJ\\), quindi la frequenza è \\(\\nu=2BJ={{2*Bc*J|2}}\\ \\mathrm{GHz}\\) e \\(\\lambda=c/\\nu\\simeq{{risposta|2}}\\ \\mathrm{mm}\\): sono onde radio millimetriche. Per il CO, con \\(B\\simeq57{,}64\\ \\mathrm{GHz}\\), la prima riga cade a \\(2{,}6\\ \\mathrm{mm}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "2.998e8/(Bc*1e9*J)*1000",
+     "why": "Fra i livelli \\(J\\) e \\(J-1\\) la frequenza vale \\(2BJ\\)."
+    },
+    {
+     "value": "2.998e8/(2*Bc*1e9*(J+1))*1000",
+     "why": "La transizione parte dal livello \\(J\\) e scende a \\(J-1\\)."
+    },
+    {
+     "value": "2.998e8/(2*Bc*1e9*J)*100",
+     "why": "Un metro contiene mille millimetri."
+    },
+    {
+     "value": "2.998e8/(Bc*1e9*J*(J+1))*1000",
+     "why": "La frequenza si ricava dalla differenza fra due livelli."
+    }
+   ]
+  },
+  {
+   "id": "pb04-livello",
+   "topic": "transizioni molecolari",
+   "concepts": [
+    "transizioni molecolari"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Bc",
+     "from": 10.0,
+     "to": 60.0,
+     "step": 0.02
+    },
+    {
+     "name": "J",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(Bc)"
+   ],
+   "answer": "6.626e-34*Bc*1e9*J*(J+1)/1.381e-23",
+   "check": "risposta-6.626e-34*Bc*1e9*J*(J+1)/1.381e-23",
+   "prompt": "Una molecola lineare ha costante rotazionale \\(B={{Bc|2}}\\ \\mathrm{GHz}\\). A quale temperatura \\(E_J/k_B\\) corrisponde l’energia del livello \\(J={{J}}\\), con \\(E_J=hB\\,J(J+1)\\)?",
+   "explanation": "Con \\(h=6{,}626\\cdot10^{-34}\\ \\mathrm{J\\,s}\\) e \\(k_B=1{,}381\\cdot10^{-23}\\ \\mathrm{J/K}\\): \\(E_J/k_B\\simeq{{risposta|1}}\\ \\mathrm K\\). Per il CO il primo livello eccitato sta a \\(5{,}5\\ \\mathrm K\\), e gli urti lo popolano anche nelle nubi più fredde.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm K\\)",
+   "distractors": [
+    {
+     "value": "6.626e-34*Bc*1e9*J*(J-1)/1.381e-23",
+     "why": "Quella è l’energia del livello \\(J-1\\)."
+    },
+    {
+     "value": "6.626e-34*Bc*1e9*J*J/1.381e-23",
+     "why": "L’energia contiene \\(J(J+1)\\)."
+    },
+    {
+     "value": "6.626e-34*Bc*1e9*(J+1)*(J+2)/1.381e-23",
+     "why": "Quella è l’energia del livello \\(J+1\\)."
+    },
+    {
+     "value": "6.626e-34*Bc*1e9*J*(J+1)/(2*pi*1.381e-23)",
+     "why": "La formula usa \\(h\\), senza dividere per \\(2\\pi\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb04-dipolo",
+   "topic": "molecole visibili e invisibili",
+   "concepts": [
+    "spettroscopia rotazionale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 8,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una nube a \\({{T}}\\ \\mathrm K\\) l’idrogeno molecolare è di gran lunga la molecola più abbondante, eppure le nubi si mappano con il monossido di carbonio. Perché?",
+   "explanation": "\\(\\mathrm{H_2}\\) è simmetrico e leggero: privo di momento di dipolo, ha righe rotazionali debolissime e livelli troppo alti per essere popolati a quelle temperature. Il CO ha un dipolo e il primo livello a \\(5{,}5\\ \\mathrm K\\), e così emette continuamente.",
+   "choices": [
+    {
+     "text": "l’idrogeno molecolare è privo di dipolo ed emette pochissimo",
+     "correct": true
+    },
+    {
+     "text": "il CO è più abbondante dell’idrogeno",
+     "why": "Il CO è la seconda molecola per abbondanza."
+    },
+    {
+     "text": "l’idrogeno molecolare assorbe tutte le onde radio",
+     "why": "Il problema è l’emissione debolissima di \\(\\mathrm{H_2}\\)."
+    },
+    {
+     "text": "il CO emette nel visibile",
+     "why": "Le righe rotazionali del CO sono onde radio millimetriche."
+    },
+    {
+     "text": "l’idrogeno si trova soltanto nei ghiacci",
+     "why": "L’idrogeno molecolare forma quasi tutto il gas della nube."
+    }
+   ]
+  },
+  {
+   "id": "pb04-arrhenius",
+   "topic": "chimica a dieci kelvin",
+   "concepts": [
+    "energia di attivazione",
+    "chimica a bassa temperatura"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Ea",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "T",
+     "values": [
+      10,
+      20,
+      30,
+      50,
+      100,
+      150,
+      200,
+      300
+     ]
+    }
+   ],
+   "guards": [
+    "abs(Ea)"
+   ],
+   "answer": "-Ea*1000/(8.314*T)/ln(10)",
+   "check": "risposta+Ea*1000/(8.314*T)/ln(10)",
+   "prompt": "Una reazione ha energia di attivazione \\({{Ea|1}}\\ \\mathrm{kJ/mol}\\). Quanto vale, alla temperatura di \\({{T}}\\ \\mathrm K\\), il logaritmo decimale della velocità relativa \\(k/A=\\mathrm e^{-E_a/(RT)}\\)?",
+   "explanation": "L’esponente vale \\(-E_a/(RT)\\simeq{{-Ea*1000/(8.314*T)|1}}\\); diviso per \\(\\ln10\\) dà \\(\\log_{10}(k/A)\\simeq{{risposta|1}}\\). A dieci kelvin anche barriere di pochi kilojoule fermano le reazioni.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "-Ea*1000/(8.314*T)",
+     "why": "Quello è il logaritmo naturale: va diviso per \\(\\ln10\\)."
+    },
+    {
+     "value": "-Ea*1000/(8.314*T)*ln(10)",
+     "why": "Per passare al logaritmo decimale si divide per \\(\\ln10\\)."
+    },
+    {
+     "value": "-Ea*1000/(8.314*(T+273))/ln(10)",
+     "why": "La temperatura è già in kelvin."
+    },
+    {
+     "value": "Ea*1000/(8.314*T)/ln(10)",
+     "why": "La velocità relativa è minore di uno, e il suo logaritmo è negativo."
+    }
+   ]
+  },
+  {
+   "id": "pb04-freddo",
+   "topic": "reazioni senza barriera",
+   "concepts": [
+    "chimica a bassa temperatura"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "E",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(E)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A \\(10\\ \\mathrm K\\) una reazione con barriera di \\({{E}}\\ \\mathrm{kJ/mol}\\) non avviene neanche una volta nell’età dell’universo. Quali reazioni costruiscono allora le molecole interstellari?",
+   "explanation": "Procedono le reazioni senza barriera: quelle fra ioni e molecole, avviate dai raggi cosmici, e quelle sulla superficie dei grani, dove gli atomi di idrogeno si spostano per effetto tunnel.",
+   "choices": [
+    {
+     "text": "reazioni fra ioni e molecole e reazioni sulla superficie dei grani",
+     "correct": true
+    },
+    {
+     "text": "reazioni con barriera, favorite dal freddo",
+     "why": "Secondo Arrhenius il freddo rallenta le reazioni con barriera."
+    },
+    {
+     "text": "reazioni nucleari",
+     "why": "Le reazioni nucleari avvengono a milioni di kelvin."
+    },
+    {
+     "text": "combustioni con l’ossigeno",
+     "why": "Anche la combustione ha una barriera di attivazione."
+    },
+    {
+     "text": "reazioni catalizzate da enzimi",
+     "why": "Nello spazio gli enzimi sono assenti."
+    }
+   ]
+  },
+  {
+   "id": "pb04-ione",
+   "topic": "reazioni ione-molecola",
+   "concepts": [
+    "reazioni ione-molecola"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      300,
+      1000,
+      3000,
+      10000,
+      30000,
+      100000,
+      300000
+     ]
+    },
+    {
+     "name": "kk",
+     "from": 1.0,
+     "to": 4.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(kk)"
+   ],
+   "answer": "1/(kk*1e-9*n)/3600",
+   "check": "risposta-1/(kk*1e-9*n)/3600",
+   "prompt": "Uno ione reagisce con le molecole neutre con costante di velocità \\({{kk|1}}\\cdot10^{-9}\\ \\mathrm{cm^3/s}\\), in un gas con \\({{n}}\\) molecole per centimetro cubo. Dopo quante ore, in media, reagisce?",
+   "explanation": "La frequenza delle reazioni è \\(kn\\), e il tempo medio \\(1/(kn)\\simeq{{1/(kk*1e-9*n)|0}}\\ \\mathrm s\\), cioè \\({{risposta|1}}\\) ore. Senza barriera la reazione è rapida anche a dieci kelvin.",
+   "format": "\\({{valore|1}}\\) ore",
+   "distractors": [
+    {
+     "value": "1/(kk*1e-9*n)/60",
+     "why": "Un’ora dura 3600 secondi."
+    },
+    {
+     "value": "kk*1e-9*n*3600",
+     "why": "Il tempo è l’inverso della frequenza."
+    },
+    {
+     "value": "1/(kk*1e-9*n)/86400",
+     "why": "Quello è il tempo in giorni."
+    },
+    {
+     "value": "1/(kk*1e-9*n)/3600*2",
+     "why": "Il tempo medio è \\(1/(kn)\\), senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pb04-h3",
+   "topic": "la catena dello ione H3+",
+   "concepts": [
+    "reazioni ione-molecola"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una nube densa, schermata dalla luce stellare, si formano ogni secondo circa \\({{n}}\\) ioni per chilometro cubo. Che cosa avvia la catena di reazioni che porta all’acqua e alle molecole organiche?",
+   "explanation": "I raggi cosmici penetrano anche nelle nubi più dense e ionizzano l’idrogeno: \\(\\mathrm{H_2^+}\\) reagisce subito con \\(\\mathrm{H_2}\\) e forma \\(\\mathrm{H_3^+}\\), che cede un protone a ossigeno, CO, azoto e molte altre specie.",
+   "choices": [
+    {
+     "text": "i raggi cosmici, che ionizzano l’idrogeno e producono \\(\\mathrm{H_3^+}\\)",
+     "correct": true
+    },
+    {
+     "text": "la luce visibile delle stelle",
+     "why": "Nelle nubi dense la polvere blocca la luce."
+    },
+    {
+     "text": "il calore della nube",
+     "why": "A dieci kelvin il calore è troppo poco."
+    },
+    {
+     "text": "i fulmini nelle nubi",
+     "why": "Le nubi interstellari sono prive di fulmini."
+    },
+    {
+     "text": "il decadimento del carbonio-14",
+     "why": "La catena parte dall’idrogeno ionizzato."
+    }
+   ]
+  },
+  {
+   "id": "pb04-ghiacci",
+   "topic": "ghiacci interstellari",
+   "concepts": [
+    "ghiacci interstellari"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 400,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il telescopio James Webb misura nell’infrarosso i ghiacci sui grani di una nube densa a \\({{d}}\\) anni luce, spessi qualche centesimo di micrometro. Qual è il loro componente principale?",
+   "explanation": "Il componente principale è l’acqua, seguita da monossido e diossido di carbonio, metanolo, ammoniaca e metano. Irraggiati e poi scaldati, questi ghiacci producono in laboratorio amminoacidi e zuccheri.",
+   "choices": [
+    {
+     "text": "acqua",
+     "correct": true
+    },
+    {
+     "text": "idrogeno molecolare",
+     "why": "L’idrogeno molecolare resta nel gas anche a dieci kelvin."
+    },
+    {
+     "text": "ferro",
+     "why": "Il ferro sta nei nuclei dei grani, sotto il ghiaccio."
+    },
+    {
+     "text": "glicina",
+     "why": "La glicina si forma in laboratorio da questi ghiacci, in piccole quantità."
+    },
+    {
+     "text": "sale da cucina",
+     "why": "I ghiacci sono fatti di molecole leggere e volatili."
+    }
+   ]
+  },
+  {
+   "id": "pb04-grani",
+   "topic": "chimica sui grani",
+   "concepts": [
+    "ghiacci interstellari",
+    "grani di polvere"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 6,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A \\({{T}}\\ \\mathrm K\\) una molecola di monossido di carbonio, attaccata a un grano, riceve uno dopo l’altro quattro atomi di idrogeno. Quale molecola si forma alla fine?",
+   "explanation": "Gli atomi di idrogeno si spostano sulla superficie per effetto tunnel e si aggiungono uno alla volta: dal CO si passa al formile e alla formaldeide, e infine al metanolo, \\(\\mathrm{CH_3OH}\\).",
+   "choices": [
+    {
+     "text": "metanolo",
+     "correct": true
+    },
+    {
+     "text": "metano",
+     "why": "L’ossigeno resta legato al carbonio."
+    },
+    {
+     "text": "acqua",
+     "why": "L’acqua si forma da un atomo di ossigeno e due di idrogeno."
+    },
+    {
+     "text": "acido formico",
+     "why": "Con quattro idrogeni e un solo ossigeno si ottiene il metanolo."
+    },
+    {
+     "text": "glicina",
+     "why": "La glicina contiene azoto, assente in questa sequenza."
+    }
+   ]
+  },
+  {
+   "id": "pb04-ipa",
+   "topic": "idrocarburi aromatici",
+   "concepts": [
+    "idrocarburi policiclici aromatici"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 500,
+     "to": 9000,
+     "step": 250
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una nebulosa a \\({{d}}\\) anni luce, illuminata da stelle calde, emette bande infrarosse a \\(3{,}3\\), \\(6{,}2\\), \\(7{,}7\\), \\(8{,}6\\) e \\(11{,}2\\ \\mathrm{\\mu m}\\). Che cosa permettono di dire?",
+   "explanation": "Le bande vengono dalle vibrazioni dei legami C–H e C–C degli idrocarburi policiclici aromatici, comuni a tutta la famiglia: rivelano la famiglia, che contiene dal dieci al venti per cento del carbonio interstellare, senza riconoscere le singole molecole.",
+   "choices": [
+    {
+     "text": "che ci sono idrocarburi aromatici, senza dire quali",
+     "correct": true
+    },
+    {
+     "text": "che c’è vita nella nebulosa",
+     "why": "Gli idrocarburi aromatici si formano senza organismi."
+    },
+    {
+     "text": "quali singole molecole aromatiche sono presenti",
+     "why": "Le bande sono comuni a tutta la famiglia."
+    },
+    {
+     "text": "che la nebulosa contiene glicina",
+     "why": "Le bande riguardano legami C–H e C–C di anelli aromatici."
+    },
+    {
+     "text": "la temperatura del nucleo delle stelle",
+     "why": "Le bande vengono dalle molecole della nebulosa."
+    }
+   ]
+  },
+  {
+   "id": "pb04-prebiotiche",
+   "topic": "mattoni prebiotici",
+   "concepts": [
+    "molecole prebiotiche"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 150,
+     "to": 350,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Fra le circa \\({{n}}\\) molecole interstellari note compaiono la formaldeide e l’acido cianidrico. Che cosa producono nella chimica prebiotica di laboratorio?",
+   "explanation": "La formaldeide porta agli zuccheri; l’acido cianidrico alle basi azotate e agli amminoacidi. Molecole così semplici e diffuse sono fra i precursori più studiati.",
+   "choices": [
+    {
+     "text": "la formaldeide gli zuccheri, l’acido cianidrico basi azotate e amminoacidi",
+     "correct": true
+    },
+    {
+     "text": "entrambe soltanto lipidi",
+     "why": "Gli acidi grassi richiedono lunghe catene di carbonio."
+    },
+    {
+     "text": "la formaldeide le basi azotate, l’acido cianidrico gli zuccheri",
+     "why": "Le due molecole sono scambiate."
+    },
+    {
+     "text": "proteine già formate",
+     "why": "Le proteine richiedono amminoacidi e condensazione."
+    },
+    {
+     "text": "soltanto anidride carbonica",
+     "why": "Le due molecole reagiscono formando molecole più complesse."
+    }
+   ]
+  },
+  {
+   "id": "pb04-omologhi",
+   "topic": "amminoacidi nei meteoriti",
+   "concepts": [
+    "amminoacidi nei meteoriti"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 7
+    },
+    {
+     "name": "q",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "q*(75.067+14.027*n)",
+   "check": "risposta-q*(75.067+14.027*n)",
+   "prompt": "Le condriti carbonacee contengono amminoacidi che le proteine non usano, come quello di formula \\(\\mathrm{C_{{{2+n}}}H_{{{5+2*n}}}NO_2}\\). Quanti milligrammi pesano \\({{q|1}}\\ \\mathrm{mmol}\\) di questo amminoacido, con C \\(12{,}011\\), H \\(1{,}008\\), N \\(14{,}007\\), O \\(15{,}999\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Si sommano le masse: \\({{2+n}}\\cdot12{,}011+{{5+2*n}}\\cdot1{,}008+14{,}007+2\\cdot15{,}999\\simeq{{75.067+14.027*n|2}}\\ \\mathrm{g/mol}\\), e \\({{q|1}}\\ \\mathrm{mmol}\\) pesano \\({{risposta|1}}\\ \\mathrm{mg}\\). Ogni gruppo \\(\\mathrm{CH_2}\\) in più aggiunge \\(14{,}03\\ \\mathrm{g/mol}\\) alla glicina.",
+   "format": "\\({{valore|1}}\\ \\mathrm{mg}\\)",
+   "distractors": [
+    {
+     "value": "q*(75.067+14.027*n-14.007)",
+     "why": "L’azoto fa parte della molecola."
+    },
+    {
+     "value": "q*(75.067+14.027*n)/1000",
+     "why": "Millimoli per grammi per mole danno milligrammi."
+    },
+    {
+     "value": "(75.067+14.027*n)/q",
+     "why": "La massa è il prodotto delle millimoli per la massa molare."
+    },
+    {
+     "value": "q*((2+n)*12.011+(5+2*n)*1.008)",
+     "why": "Vanno sommati anche azoto e ossigeno."
+    }
+   ]
+  },
+  {
+   "id": "pb04-contaminazione",
+   "topic": "meteoriti e contaminazione",
+   "concepts": [
+    "amminoacidi nei meteoriti",
+    "condriti carbonacee"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 60,
+     "to": 99
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una condrite carbonacea si contano \\({{s}}\\) amminoacidi diversi, la maggior parte assenti dalle proteine terrestri. Perché questo esclude una contaminazione biologica?",
+   "explanation": "Una contaminazione terrestre porterebbe i venti amminoacidi delle proteine. Decine di specie che la biologia non usa indicano una sintesi chimica avvenuta nel corpo da cui il meteorite proviene.",
+   "choices": [
+    {
+     "text": "una contaminazione porterebbe soltanto i venti amminoacidi delle proteine",
+     "correct": true
+    },
+    {
+     "text": "i meteoriti sono sterili per definizione",
+     "why": "Un meteorite caduto può contaminarsi, e va controllato."
+    },
+    {
+     "text": "gli amminoacidi terrestri si distruggono al contatto con la roccia",
+     "why": "Gli amminoacidi resistono a lungo nelle rocce."
+    },
+    {
+     "text": "i meteoriti contengono soltanto glicina",
+     "why": "Le specie sono decine."
+    },
+    {
+     "text": "la varietà dimostra che il meteorite ospitava la vita",
+     "why": "Le molecole organiche si formano anche senza vita."
+    }
+   ]
+  },
+  {
+   "id": "pb04-condriti",
+   "topic": "quanta glicina in un frammento",
+   "concepts": [
+    "condriti carbonacee"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g",
+     "from": 1,
+     "to": 100
+    },
+    {
+     "name": "c",
+     "from": 10,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g*c/75.07",
+   "check": "risposta-g*c/75.07",
+   "prompt": "Un frammento di \\({{g}}\\ \\mathrm g\\) di condrite carbonacea contiene \\({{c}}\\) parti per milione in massa di amminoacidi. Se fossero tutti glicina, \\(75{,}07\\ \\mathrm{g/mol}\\), quante micromoli sarebbero?",
+   "explanation": "La massa di amminoacidi è \\({{g}}\\cdot{{c}}\\cdot10^{-6}\\ \\mathrm g\\); divisa per la massa molare dà \\({{risposta|2}}\\ \\mathrm{\\mu mol}\\), cioè circa \\({{risposta*6.022e17/pow(10,floor(log10(risposta*6.022e17)))|2}}\\cdot10^{{{floor(log10(risposta*6.022e17))}}}\\) molecole.",
+   "format": "\\({{valore|2}}\\ \\mathrm{\\mu mol}\\)",
+   "distractors": [
+    {
+     "value": "g*c/75.07*1000",
+     "why": "Una parte per milione vale \\(10^{-6}\\)."
+    },
+    {
+     "value": "g*c*75.07/1000",
+     "why": "La massa va divisa per la massa molare."
+    },
+    {
+     "value": "g*c/75.07/1000",
+     "why": "Il risultato in moli va moltiplicato per un milione."
+    },
+    {
+     "value": "g*c/75.07/100",
+     "why": "Le parti per milione si riferiscono alla massa intera del frammento."
+    }
+   ]
+  },
+  {
+   "id": "pb04-censimento",
+   "topic": "il censimento delle molecole",
+   "concepts": [
+    "censimento delle molecole interstellari"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "N",
+     "from": 380,
+     "to": 600,
+     "step": 10
+    },
+    {
+     "name": "r",
+     "from": 12,
+     "to": 22
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "(N-350)/r",
+   "check": "risposta-(N-350)/r",
+   "prompt": "Nel 2026 il censimento delle molecole interstellari e circumstellari ne contava circa \\(350\\). Se le scoperte procedono al ritmo di \\({{r}}\\) all’anno, fra quanti anni si arriverà a \\({{N}}\\)?",
+   "explanation": "Mancano \\({{N-350}}\\) molecole; al ritmo di \\({{r}}\\) all’anno servono circa \\({{risposta|1}}\\) anni. Ogni nuova identificazione richiede molte righe alle frequenze previste dal laboratorio.",
+   "format": "\\({{valore|1}}\\) anni",
+   "distractors": [
+    {
+     "value": "N/r",
+     "why": "Le prime \\(350\\) sono già state scoperte."
+    },
+    {
+     "value": "(N-350)*r/100",
+     "why": "Il tempo è il numero mancante diviso per il ritmo."
+    },
+    {
+     "value": "r/(N-350)*100",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "(N-350)/r/2",
+     "why": "Il ritmo è già annuale."
+    }
+   ]
+  }
+ ]
+}
