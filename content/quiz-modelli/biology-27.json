@@ -1,0 +1,1301 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-27",
+ "planet": 101,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Cercare la vita su Marte · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb27-decadimento",
+   "topic": "un gas senza sorgenti",
+   "concepts": [
+    "tempo di vita di un gas",
+    "metano"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "c0",
+     "from": 1,
+     "to": 50
+    },
+    {
+     "name": "tau",
+     "from": 100,
+     "to": 600,
+     "step": 50
+    },
+    {
+     "name": "t",
+     "from": 50,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "max(0,t/tau-0.2)",
+    "max(0,5-t/tau)"
+   ],
+   "answer": "c0*exp(-t/tau)",
+   "check": "risposta/(c0*exp(-t/tau))-1",
+   "prompt": "Nell’atmosfera di un pianeta il metano, senza sorgenti, decade con tempo di vita \\(\\tau={{tau}}\\) anni. Partendo da \\({{c0}}\\) parti per miliardo, quanto ne resta dopo \\({{t}}\\) anni?",
+   "explanation": "Si ha \\(c=c_0e^{-t/\\tau}={{c0}}\\cdot e^{-{{t/tau|2}}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) parti per miliardo. Dopo un tempo di vita resta il 37%: su pochi anni il metano dovrebbe comportarsi come un gas stabile e ben mescolato.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) ppb",
+   "distractors": [
+    {
+     "value": "c0*pow(2,-t/tau)",
+     "why": "Il tempo di vita riduce di un fattore \\(e\\), e il dimezzamento richiede \\(\\tau\\ln2\\)."
+    },
+    {
+     "value": "c0*exp(-tau/t)",
+     "why": "All’esponente compare \\(t/\\tau\\)."
+    },
+    {
+     "value": "c0*pow(10,-t/tau)",
+     "why": "Il tempo di vita è definito con il fattore \\(e\\)."
+    },
+    {
+     "value": "c0*tau/t",
+     "why": "La diminuzione è esponenziale."
+    }
+   ]
+  },
+  {
+   "id": "pb27-dimezzamento",
+   "topic": "tempo di vita e dimezzamento",
+   "concepts": [
+    "tempo di vita di un gas"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "tau",
+     "from": 50,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(tau)"
+   ],
+   "answer": "tau*ln(2)",
+   "check": "risposta-tau*ln(2)",
+   "prompt": "Un gas ha tempo di vita \\(\\tau={{tau}}\\) anni. Dopo quanti anni la sua concentrazione si dimezza, in assenza di sorgenti?",
+   "explanation": "Si ha \\(t_{1/2}=\\tau\\ln2\\simeq0{,}693\\cdot{{tau}}\\simeq{{risposta|0}}\\) anni. Dopo un tempo di vita resta il 37%, dopo un dimezzamento il 50%: confondere i due tempi sbaglia le stime di circa un terzo.",
+   "format": "\\({{valore|0}}\\) anni",
+   "distractors": [
+    {
+     "value": "tau/2",
+     "why": "Il dimezzamento vale \\(\\tau\\ln2\\)."
+    },
+    {
+     "value": "tau",
+     "why": "Dopo un tempo di vita resta il 37%."
+    },
+    {
+     "value": "tau/ln(2)",
+     "why": "Il fattore \\(\\ln2\\) moltiplica il tempo di vita."
+    },
+    {
+     "value": "tau*ln(10)",
+     "why": "Quello è il tempo per una riduzione di dieci volte."
+    }
+   ]
+  },
+  {
+   "id": "pb27-uno-per-cento",
+   "topic": "quanto resta e quando",
+   "concepts": [
+    "tempo di vita di un gas",
+    "metano"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "tau",
+     "from": 100,
+     "to": 600,
+     "step": 25
+    },
+    {
+     "name": "p",
+     "values": [
+      1,
+      5,
+      10,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tau)"
+   ],
+   "answer": "tau*ln(100/p)",
+   "check": "risposta-tau*ln(100/p)",
+   "prompt": "Con tempo di vita \\(\\tau={{tau}}\\) anni, dopo quanto tempo resta il \\({{p}}\\%\\) del metano iniziale?",
+   "explanation": "Si impone \\(e^{-t/\\tau}={{p/100}}\\), cioè \\(t=\\tau\\ln({{100/p|0}})\\simeq{{risposta|0}}\\) anni.",
+   "format": "\\({{valore|0}}\\) anni",
+   "distractors": [
+    {
+     "value": "tau*log10(100/p)",
+     "why": "La legge esponenziale richiede il logaritmo naturale."
+    },
+    {
+     "value": "tau*100/p",
+     "why": "Serve il logaritmo del rapporto."
+    },
+    {
+     "value": "tau*(1-p/100)",
+     "why": "La diminuzione è esponenziale."
+    },
+    {
+     "value": "tau*ln(100/p)/ln(2)",
+     "why": "All’esponente compare \\(t/\\tau\\), senza fattori di dimezzamento."
+    }
+   ]
+  },
+  {
+   "id": "pb27-stagioni",
+   "topic": "un tempo di vita dalle stagioni",
+   "concepts": [
+    "tempo di vita di un gas",
+    "metano"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "c0",
+     "from": 0.4,
+     "to": 1.0,
+     "step": 0.05
+    },
+    {
+     "name": "c",
+     "from": 0.1,
+     "to": 0.35,
+     "step": 0.01
+    },
+    {
+     "name": "t",
+     "from": 100,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "max(0,c0/c-1.2)"
+   ],
+   "answer": "t/ln(c0/c)",
+   "check": "risposta-t/ln(c0/c)",
+   "prompt": "In un cratere il metano scende da \\({{c0|2}}\\) a \\({{c|2}}\\) parti per miliardo in \\({{t}}\\) giorni, senza sorgenti apparenti. Quale tempo di vita implica la legge esponenziale?",
+   "explanation": "Da \\(c=c_0e^{-t/\\tau}\\) si ricava \\(\\tau=t/\\ln(c_0/c)={{t}}/\\ln{{c0/c|2}}\\simeq{{risposta|0}}\\) giorni, centinaia di volte meno del tempo di vita fotochimico di circa trecento anni: servirebbe un pozzo sconosciuto.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\) giorni",
+   "distractors": [
+    {
+     "value": "t/(c0/c)",
+     "why": "Serve il logaritmo del rapporto."
+    },
+    {
+     "value": "t*ln(c0/c)",
+     "why": "Il tempo di vita è il tempo diviso per il logaritmo."
+    },
+    {
+     "value": "t/log10(c0/c)",
+     "why": "La legge esponenziale richiede il logaritmo naturale."
+    },
+    {
+     "value": "t/ln(c0/c)*ln(2)",
+     "why": "La domanda chiede il tempo di vita; il dimezzamento è un altro tempo."
+    }
+   ]
+  },
+  {
+   "id": "pb27-produzione",
+   "topic": "quanto produrre per mantenere un gas",
+   "concepts": [
+    "tempo di vita di un gas"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Q",
+     "from": 100,
+     "to": 9900,
+     "step": 100
+    },
+    {
+     "name": "tau",
+     "from": 100,
+     "to": 600,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(Q)"
+   ],
+   "answer": "Q/tau",
+   "check": "risposta-Q/tau",
+   "prompt": "Un’atmosfera contiene \\({{Q}}\\) tonnellate di metano, con tempo di vita di \\({{tau}}\\) anni. Quale produzione annua mantiene costante la quantità?",
+   "explanation": "In stato stazionario la produzione bilancia la distruzione: \\(Q/\\tau={{Q}}/{{tau}}\\simeq{{risposta|1}}\\) tonnellate all’anno. La Terra ne emette circa 580 milioni di tonnellate all’anno.",
+   "format": "\\({{valore|1}}\\) t/anno",
+   "distractors": [
+    {
+     "value": "Q*tau",
+     "why": "Il flusso è la quantità divisa per il tempo di vita."
+    },
+    {
+     "value": "Q/(tau*ln(2))",
+     "why": "Il flusso usa il tempo di vita, senza fattori di dimezzamento."
+    },
+    {
+     "value": "2*Q/tau",
+     "why": "Basta rimpiazzare ciò che si distrugge, \\(Q/\\tau\\) all’anno."
+    },
+    {
+     "value": "Q*ln(2)/tau",
+     "why": "Il flusso è semplicemente \\(Q/\\tau\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb27-metano-totale",
+   "topic": "tutto il metano di Marte",
+   "concepts": [
+    "metano"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Ma",
+     "from": 2.0,
+     "to": 3.0,
+     "step": 0.1
+    },
+    {
+     "name": "x",
+     "from": 0.02,
+     "to": 10.0,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "Ma*1e16/0.04334*x*1e-9*16.04/1e6",
+   "check": "risposta/(Ma*1e16/0.04334*x*1e-9*16.04/1e6)-1",
+   "prompt": "L’atmosfera di Marte ha massa \\({{Ma|1}}\\cdot10^{16}\\ \\mathrm{kg}\\) e massa molare media 43,34 g/mol. Quante tonnellate di metano, 16,04 g/mol, contiene con una frazione molare di \\({{x|2}}\\) parti per miliardo?",
+   "explanation": "Le moli di gas sono \\({{Ma|1}}\\cdot10^{16}/0{,}04334\\simeq{{Ma*1e16/0.04334/pow(10,floor(log10(Ma*1e16/0.04334)))|2}}\\cdot10^{{{floor(log10(Ma*1e16/0.04334))}}}\\); quelle di metano \\({{x|2}}\\cdot10^{-9}\\) volte tanto. La massa è circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) tonnellate.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm t\\)",
+   "distractors": [
+    {
+     "value": "Ma*1e16/0.04334*x*1e-9*16.04/1e3",
+     "why": "Quel valore è in chilogrammi."
+    },
+    {
+     "value": "Ma*1e16*x*1e-9/1e3",
+     "why": "La frazione è molare: servono le masse molari."
+    },
+    {
+     "value": "Ma*1e16/0.04334*x*1e-9*16.04",
+     "why": "Quel valore è in grammi."
+    },
+    {
+     "value": "Ma*1e16/43.34*x*1e-9*16.04/1e6",
+     "why": "La massa molare va in chilogrammi per mole."
+    }
+   ]
+  },
+  {
+   "id": "pb27-isotopi",
+   "topic": "carbonio leggero",
+   "concepts": [
+    "frazionamento isotopico del carbonio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "d",
+     "from": -140,
+     "to": -20,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "11.113*(1+d/1000)",
+   "check": "risposta-11.113*(1+d/1000)",
+   "prompt": "Con \\(\\delta^{13}\\mathrm C=(R/R_\\mathrm{VPDB}-1)\\cdot1000\\) ‰ e \\(R_\\mathrm{VPDB}=0{,}011113\\), quale rapporto \\(R\\) fra carbonio-13 e carbonio-12 ha un metano con \\(\\delta^{13}\\mathrm C={{d}}\\) ‰?",
+   "explanation": "Si ha \\(R=0{,}011113\\cdot(1{{d/1000|3}})\\simeq{{risposta|3}}\\cdot10^{-3}\\). Valori fortemente negativi indicano carbonio leggero, tipico sulla Terra del metano dei microrganismi, ma producibile anche senza vita.",
+   "format": "\\({{valore|3}}\\cdot10^{-3}\\)",
+   "distractors": [
+    {
+     "value": "11.113*(1-d/1000)",
+     "why": "Un \\(\\delta\\) negativo indica meno carbonio-13 del riferimento."
+    },
+    {
+     "value": "1.1113*(1+d/1000)",
+     "why": "\\(R_\\mathrm{VPDB}\\) vale 0,011113."
+    },
+    {
+     "value": "11.113+d/1000",
+     "why": "Il \\(\\delta\\) è relativo: moltiplica \\(R_\\mathrm{VPDB}\\)."
+    },
+    {
+     "value": "0.011113*(1+d/1000)",
+     "why": "Il risultato va espresso in unità di \\(10^{-3}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb27-perclorato",
+   "topic": "ossigeno dal perclorato",
+   "concepts": [
+    "perclorati",
+    "ossidanti del suolo"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mk",
+     "from": 0.1,
+     "to": 5.0,
+     "step": 0.1
+    },
+    {
+     "name": "w",
+     "from": 0.2,
+     "to": 1.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(mk)"
+   ],
+   "answer": "mk*1000*w/100/99.45*2",
+   "check": "risposta-mk*1000*w/100/99.45*2",
+   "prompt": "Un suolo contiene lo \\({{w|2}}\\%\\) in massa di perclorato, 99,45 g/mol. Quante moli di ossigeno libera la decomposizione \\(\\mathrm{ClO_4^-}\\rightarrow\\mathrm{Cl^-}+2\\,\\mathrm{O_2}\\) in \\({{mk|1}}\\ \\mathrm{kg}\\) di suolo scaldato?",
+   "explanation": "Il perclorato è \\({{mk*1000*w/100|1}}\\ \\mathrm g\\), cioè \\({{mk*1000*w/100/99.45|3}}\\ \\mathrm{mol}\\); ogni mole libera due moli di ossigeno: \\({{risposta|3}}\\ \\mathrm{mol}\\). A caldo quell’ossigeno brucia le tracce di molecole organiche del campione.",
+   "format": "\\({{valore|3}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "mk*1000*w/100/99.45",
+     "why": "Ogni mole di perclorato libera due moli di ossigeno."
+    },
+    {
+     "value": "mk*1000*w/100/99.45*4",
+     "why": "Le moli di ossigeno molecolare sono due per mole di perclorato."
+    },
+    {
+     "value": "mk*1000*w/100/99.45*2*32",
+     "why": "Quel valore è in grammi."
+    },
+    {
+     "value": "mk*w/99.45*2",
+     "why": "La massa del suolo va in grammi."
+    }
+   ]
+  },
+  {
+   "id": "pb27-dose",
+   "topic": "quanto dura una dose decimale",
+   "concepts": [
+    "dose assorbita",
+    "dose decimale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "d10",
+     "values": [
+      0.3,
+      2,
+      5,
+      10
+     ]
+    },
+    {
+     "name": "r",
+     "from": 0.15,
+     "to": 0.3,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "d10*1e6/(r*365.25)",
+   "check": "risposta/(d10*1e6/(r*365.25))-1",
+   "prompt": "Alla superficie di Marte la dose assorbita è circa \\({{r|2}}\\ \\mathrm{mGy}\\) al giorno. Quanti anni di esposizione accumulano una dose decimale di \\({{d10}}\\ \\mathrm{kGy}\\), senza riparazione dei danni?",
+   "explanation": "La dose annua è \\({{r|2}}\\cdot365{,}25\\ \\mathrm{mGy}\\simeq{{r*0.36525|3}}\\ \\mathrm{Gy}\\), e servono \\({{d10}}\\cdot10^3/{{r*0.36525|3}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. Per gli organismi dormienti la superficie è inospitale su tempi geologici.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "d10*1e6/r",
+     "why": "Quel valore è in giorni."
+    },
+    {
+     "value": "d10*1000/(r*365.25)",
+     "why": "La dose giornaliera è in milligray."
+    },
+    {
+     "value": "d10*1e9/(r*365.25)",
+     "why": "Un kilogray vale \\(10^6\\ \\mathrm{mGy}\\)."
+    },
+    {
+     "value": "d10*1e6*r/365.25",
+     "why": "Il tempo è la dose divisa per la dose annua."
+    }
+   ]
+  },
+  {
+   "id": "pb27-esposizione",
+   "topic": "l’età di esposizione",
+   "concepts": [
+    "età di esposizione",
+    "dose decimale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "r",
+     "from": 0.15,
+     "to": 0.3,
+     "step": 0.01
+    },
+    {
+     "name": "T",
+     "from": 1,
+     "to": 100
+    },
+    {
+     "name": "d10",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "r*365.25*T/d10",
+   "check": "risposta-r*365.25*T/d10",
+   "prompt": "Una roccia marziana ha un’età di esposizione di \\({{T}}\\) milioni di anni, con \\({{r|2}}\\ \\mathrm{mGy}\\) al giorno in superficie. Quante dosi decimali di \\({{d10}}\\ \\mathrm{kGy}\\) ha accumulato?",
+   "explanation": "La dose è \\({{r|2}}\\cdot10^{-3}\\cdot365{,}25\\cdot{{T}}\\cdot10^6\\ \\mathrm{Gy}\\simeq{{r*365.25*T*1000/pow(10,floor(log10(r*365.25*T*1000)))|2}}\\cdot10^{{{floor(log10(r*365.25*T*1000))}}}\\ \\mathrm{Gy}\\), cioè circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) dosi decimali, e una frazione sopravvissuta di \\(10\\) elevato a meno quel numero: per organismi dormienti la superficie è inospitale su tempi geologici, e le molecole organiche si conservano soprattutto nelle rocce rimaste sepolte.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "r*365.25*T/d10*1000",
+     "why": "La dose decimale è in kilogray."
+    },
+    {
+     "value": "r*T/d10",
+     "why": "La dose giornaliera va moltiplicata per i giorni dell’anno."
+    },
+    {
+     "value": "r*365.25*T/d10/1000",
+     "why": "L’età è in milioni di anni."
+    },
+    {
+     "value": "r*365.25*T*d10",
+     "why": "Il numero di dosi decimali è la dose divisa per la dose decimale."
+    }
+   ]
+  },
+  {
+   "id": "pb27-riassorbito",
+   "topic": "il gas della seconda iniezione",
+   "concepts": [
+    "rilascio marcato"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 40
+    },
+    {
+     "name": "p",
+     "from": 10,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "max(0,abs(n-p)-2)"
+   ],
+   "answer": "n*(1-p/100)",
+   "check": "risposta-n*(1-p/100)",
+   "prompt": "Nel rilascio marcato di un Viking si liberarono \\({{n}}\\) nanomoli di gas marcato; dopo una seconda iniezione il suolo bagnato ne riassorbì il \\({{p}}\\%\\). Quanto gas restò nella camera?",
+   "explanation": "Si riassorbirono \\({{n}}\\cdot{{p/100|2}}\\simeq{{n*p/100|1}}\\) nanomoli, e ne restarono \\({{risposta|1}}\\). Una popolazione che cresce avrebbe risposto al nuovo pasto liberando altro gas.",
+   "format": "\\({{valore|1}}\\ \\mathrm{nmol}\\)",
+   "distractors": [
+    {
+     "value": "n*p/100",
+     "why": "Quella è la parte riassorbita."
+    },
+    {
+     "value": "n-p",
+     "why": "La percentuale va applicata alla quantità di gas."
+    },
+    {
+     "value": "n*(1+p/100)",
+     "why": "Il gas riassorbito si sottrae."
+    },
+    {
+     "value": "n*(1-2*p/100)",
+     "why": "Il riassorbimento si applica una sola volta."
+    }
+   ]
+  },
+  {
+   "id": "pb27-scambio",
+   "topic": "ossigeno appena bagnato",
+   "concepts": [
+    "scambio gassoso",
+    "ossidanti del suolo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nell’esperimento di scambio gassoso, entro \\({{t}}\\) minuti dall’umidificazione del suolo, ancora prima del contatto con i nutrienti, la camera si riempie di ossigeno; il rilascio non si ripete e avviene anche in campioni scaldati. Come si interpreta?",
+   "explanation": "Una reazione chimica: composti ossidanti del suolo, come perossidi e superossidi, liberano ossigeno a contatto con l’acqua. Un metabolismo avrebbe richiesto i nutrienti e sarebbe stato fermato dal calore.",
+   "choices": [
+    {
+     "text": "ossidanti del suolo che reagiscono con l’acqua",
+     "correct": true
+    },
+    {
+     "text": "fotosintesi di alghe marziane",
+     "why": "Il rilascio avviene anche nei campioni scaldati."
+    },
+    {
+     "text": "respirazione di microrganismi",
+     "why": "La respirazione consuma ossigeno."
+    },
+    {
+     "text": "una perdita dello strumento",
+     "why": "Il rilascio dipende dall’umidificazione del suolo."
+    },
+    {
+     "text": "metabolismo dei nutrienti aggiunti",
+     "why": "L’ossigeno compare prima del contatto con i nutrienti."
+    }
+   ]
+  },
+  {
+   "id": "pb27-seconda",
+   "topic": "una seconda iniezione",
+   "concepts": [
+    "rilascio marcato",
+    "esperimento di controllo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel rilascio marcato, \\({{g}}\\) giorni dopo la prima, una seconda iniezione di nutrienti lascia invariata la quantità di gas, o la riduce. Che cosa suggerisce?",
+   "explanation": "Una popolazione che cresce risponderebbe di nuovo a un nuovo pasto; una reazione chimica che ha consumato un ossidante limitato si esaurisce dopo la prima volta. Il comportamento parla di chimica.",
+   "choices": [
+    {
+     "text": "una reazione chimica con un ossidante esaurito",
+     "correct": true
+    },
+    {
+     "text": "una popolazione in crescita esponenziale",
+     "why": "Una popolazione in crescita risponderebbe al nuovo pasto."
+    },
+    {
+     "text": "organismi che preferiscono il digiuno",
+     "why": "L’ipotesi ignora il comportamento tipico dei microrganismi."
+    },
+    {
+     "text": "un errore del contatore radioattivo",
+     "why": "Il risultato si ripeté nei due siti."
+    },
+    {
+     "text": "la presenza di fotosintesi",
+     "why": "L’esperimento misurava il gas liberato dai nutrienti."
+    }
+   ]
+  },
+  {
+   "id": "pb27-controllo",
+   "topic": "il controllo col calore",
+   "concepts": [
+    "esperimento di controllo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 120,
+     "to": 180,
+     "step": 3
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel rilascio marcato un campione tenuto tre ore a \\({{T}}\\ ^\\circ\\mathrm C\\) resta inerte. Perché questo controllo, da solo, lascia aperta la scelta fra vita e chimica?",
+   "explanation": "Il calore uccide gli organismi, ma distrugge anche molti ossidanti instabili, come l’ipoclorito prodotto dalla radiazione sui perclorati. Un controllo distingue soltanto le ipotesi che prevedono risultati diversi.",
+   "choices": [
+    {
+     "text": "anche gli ossidanti instabili vengono distrutti dal calore",
+     "correct": true
+    },
+    {
+     "text": "il calore rende il suolo più reattivo",
+     "why": "Il campione scaldato non rispose."
+    },
+    {
+     "text": "il controllo era sbagliato",
+     "why": "Il controllo era ben fatto, ma ambiguo."
+    },
+    {
+     "text": "gli organismi resistono a quella temperatura",
+     "why": "Pochissimi organismi resistono a tre ore a quelle temperature."
+    },
+    {
+     "text": "il calore produce molecole organiche",
+     "why": "Il punto riguarda la distruzione degli ossidanti."
+    }
+   ]
+  },
+  {
+   "id": "pb27-pirolitico",
+   "topic": "cercare chi fissa il carbonio",
+   "concepts": [
+    "rilascio pirolitico"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "h",
+     "from": 2,
+     "to": 24
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel rilascio pirolitico il suolo veniva incubato \\({{h}}\\) ore sotto una lampada con monossido e anidride carbonica marcati, poi scaldato ad alta temperatura. Che cosa cercava l’esperimento?",
+   "explanation": "Organismi capaci di fissare il carbonio, con la fotosintesi o la chemiosintesi: il carbonio marcato incorporato nella materia organica sarebbe stato liberato dalla pirolisi. I segnali furono deboli e attribuiti a reazioni sulle superfici dei minerali.",
+   "choices": [
+    {
+     "text": "organismi che fissano il carbonio nella materia organica",
+     "correct": true
+    },
+    {
+     "text": "organismi che consumano nutrienti organici",
+     "why": "Quello era il rilascio marcato."
+    },
+    {
+     "text": "ossigeno liberato dall’acqua",
+     "why": "Quello era lo scambio gassoso."
+    },
+    {
+     "text": "molecole organiche portate dai meteoriti",
+     "why": "L’esperimento cercava carbonio fissato durante l’incubazione."
+    },
+    {
+     "text": "metano atmosferico",
+     "why": "L’esperimento analizzava il suolo."
+    }
+   ]
+  },
+  {
+   "id": "pb27-gcms",
+   "topic": "molecole organiche bruciate",
+   "concepts": [
+    "gascromatografia e spettrometria di massa",
+    "perclorati"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ppb",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(ppb)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il gascromatografo-spettrometro di massa dei Viking, scaldando il suolo a 500 °C, trovò soltanto circa \\({{ppb}}\\) parti per miliardo di clorometano. Come si rilegge oggi il risultato?",
+   "explanation": "Il suolo contiene perclorati: scaldati, liberano ossigeno e cloro che bruciano quasi tutte le molecole organiche, e una piccola parte diventa clorometano e diclorometano. Gli stessi composti si ottengono scaldando con perclorato un suolo terrestre ricco di sostanze organiche.",
+   "choices": [
+    {
+     "text": "il perclorato ha bruciato le molecole organiche durante il riscaldamento",
+     "correct": true
+    },
+    {
+     "text": "il suolo marziano è privo di carbonio",
+     "why": "Anche i meteoriti portano molecole organiche."
+    },
+    {
+     "text": "il clorometano è un prodotto della vita",
+     "why": "Si forma per reazione con il cloro durante il riscaldamento."
+    },
+    {
+     "text": "lo strumento era guasto",
+     "why": "Lo strumento funzionava e rivelava parti per miliardo."
+    },
+    {
+     "text": "il clorometano viene dall’atmosfera",
+     "why": "Il composto venne liberato scaldando il suolo."
+    }
+   ]
+  },
+  {
+   "id": "pb27-meteorite",
+   "topic": "rocce venute da Marte",
+   "concepts": [
+    "meteorite marziano"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 100,
+     "to": 400,
+     "step": 15
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Fra le circa \\({{n}}\\) meteoriti marziane note, come si dimostra che una roccia caduta in Antartide viene da Marte?",
+   "explanation": "I gas intrappolati nei vetri formati durante l’impatto hanno la composizione chimica e isotopica dell’atmosfera di Marte misurata dai Viking; anche gli isotopi dell’ossigeno della roccia sono diversi da quelli terrestri.",
+   "choices": [
+    {
+     "text": "dai gas intrappolati, identici all’atmosfera marziana",
+     "correct": true
+    },
+    {
+     "text": "dal colore rosso della roccia",
+     "why": "Molte rocce terrestri sono rosse."
+    },
+    {
+     "text": "dalla presenza di fossili",
+     "why": "Nessuna meteorite marziana contiene fossili riconosciuti."
+    },
+    {
+     "text": "dalla traiettoria osservata durante la caduta",
+     "why": "Quasi tutte le meteoriti vengono raccolte molto dopo la caduta."
+    },
+    {
+     "text": "dalla radioattività",
+     "why": "La prova viene dai gas e dagli isotopi."
+    }
+   ]
+  },
+  {
+   "id": "pb27-alh",
+   "topic": "la lezione di ALH84001",
+   "concepts": [
+    "biofirma potenziale",
+    "falso positivo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "y",
+     "from": 5,
+     "to": 26
+    }
+   ],
+   "guards": [
+    "abs(y)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel 1996 il meteorite ALH84001 fu proposto come prova di vita sulla base di alcuni indizi, ciascuno ambiguo, che nei \\({{y}}\\) anni seguenti trovarono spiegazioni senza vita. Che cosa insegna il caso?",
+   "explanation": "Un insieme di indizi ciascuno ambiguo resta ambiguo, se ognuno ha una spiegazione abiotica plausibile; la forza della conclusione dipende dall’indizio più debole. Erano biofirme potenziali, e l’annuncio un falso positivo.",
+   "choices": [
+    {
+     "text": "che indizi ambigui, sommati, restano ambigui",
+     "correct": true
+    },
+    {
+     "text": "che più indizi deboli fanno una prova forte",
+     "why": "Ogni indizio aveva una spiegazione senza vita."
+    },
+    {
+     "text": "che i meteoriti non contengono materia organica",
+     "why": "ALH84001 contiene materia organica, di origine abiotica."
+    },
+    {
+     "text": "che la vita su Marte è esclusa",
+     "why": "Il caso riguarda soltanto quel meteorite."
+    },
+    {
+     "text": "che le magnetiti sono sempre biologiche",
+     "why": "Le magnetiti si formano anche senza vita."
+    }
+   ]
+  },
+  {
+   "id": "pb27-cherogene",
+   "topic": "una materia organica antica",
+   "concepts": [
+    "cherogene"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 300,
+     "to": 800,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Scaldando argilliti di tre miliardi di anni, Curiosity libera tiofeni, benzene e toluene soltanto oltre \\({{T}}\\ ^\\circ\\mathrm C\\). Che cosa indica?",
+   "explanation": "I frammenti vengono da una materia organica macromolecolare e insolubile, simile al cherogene delle rocce sedimentarie terrestri, conservata per miliardi di anni anche grazie allo zolfo che ne lega le molecole.",
+   "choices": [
+    {
+     "text": "una materia organica macromolecolare simile al cherogene",
+     "correct": true
+    },
+    {
+     "text": "organismi vivi nella roccia",
+     "why": "Le molecole sono frammenti di materia organica antica."
+    },
+    {
+     "text": "contaminazione dei reagenti",
+     "why": "Le quantità superano quelle dei reagenti."
+    },
+    {
+     "text": "molecole volatili dell’atmosfera",
+     "why": "Le molecole escono soltanto ad alta temperatura dalla roccia."
+    },
+    {
+     "text": "perclorati puri",
+     "why": "I perclorati sono sali inorganici."
+    }
+   ]
+  },
+  {
+   "id": "pb27-alcani",
+   "topic": "pari e dispari",
+   "concepts": [
+    "molecole organiche",
+    "biofirma"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un’argillite si trovano catene di acidi grassi da 8 a \\({{n}}\\) atomi di carbonio. Quale distribuzione delle lunghezze sarebbe una biofirma chimica?",
+   "explanation": "Gli organismi costruiscono gli acidi grassi aggiungendo due atomi di carbonio alla volta: una prevalenza di catene con numero pari sarebbe una biofirma. I processi abiotici producono catene di tutte le lunghezze, con abbondanze che calano regolarmente.",
+   "choices": [
+    {
+     "text": "una prevalenza di catene con numero pari di atomi",
+     "correct": true
+    },
+    {
+     "text": "abbondanze che calano regolarmente con la lunghezza",
+     "why": "Quella è la firma dei processi abiotici."
+    },
+    {
+     "text": "catene tutte della stessa lunghezza dispari",
+     "why": "La vita favorisce le catene pari."
+    },
+    {
+     "text": "la sola presenza di carbonio",
+     "why": "Il carbonio organico si forma anche senza vita."
+    },
+    {
+     "text": "catene molto corte",
+     "why": "Conta la regolarità pari e dispari."
+    }
+   ]
+  },
+  {
+   "id": "pb27-serpentino",
+   "topic": "metano senza vita",
+   "concepts": [
+    "serpentinizzazione",
+    "metano"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 100,
+     "to": 400,
+     "step": 15
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella crosta di Marte l’acqua circola a circa \\({{T}}\\ ^\\circ\\mathrm C\\) in rocce ricche di olivina. Perché questo rende ambiguo il metano misurato in atmosfera?",
+   "explanation": "La serpentinizzazione trasforma l’olivina in serpentino e magnetite liberando idrogeno, che su catalizzatori minerali riduce l’anidride carbonica a metano: una sorgente geologica, che il metano da solo non distingue da quella dei metanogeni.",
+   "choices": [
+    {
+     "text": "la serpentinizzazione produce idrogeno e metano senza vita",
+     "correct": true
+    },
+    {
+     "text": "l’olivina distrugge il metano",
+     "why": "L’olivina alterata contribuisce a produrlo."
+    },
+    {
+     "text": "il calore uccide i metanogeni a qualunque temperatura",
+     "why": "Molti metanogeni sono termofili."
+    },
+    {
+     "text": "l’acqua calda è priva di carbonio",
+     "why": "L’anidride carbonica disciolta fornisce il carbonio."
+    },
+    {
+     "text": "il metano geologico ha un colore diverso",
+     "why": "Il metano è lo stesso gas qualunque sia la sorgente."
+    }
+   ]
+  },
+  {
+   "id": "pb27-cheyava",
+   "topic": "le macchie di leopardo",
+   "concepts": [
+    "ossidoriduzione nei sedimenti"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mm",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.2
+    }
+   ],
+   "guards": [
+    "abs(mm)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una roccia del cratere Jezero mostra macchie di \\({{mm|1}}\\ \\mathrm{mm}\\) con un bordo di vivianite, un fosfato di ferro ferroso, e noduli di greigite, un solfuro di ferro, accanto a carbonio organico. Quale reazione suggeriscono?",
+   "explanation": "Qualcosa ha ridotto il ferro ferrico e il solfato: il donatore di elettroni disponibile era la materia organica. Nei sedimenti terrestri queste ossidoriduzioni, a bassa temperatura, sono svolte soprattutto da batteri; senza vita avvengono di solito a temperature più alte. È una biofirma potenziale.",
+   "choices": [
+    {
+     "text": "materia organica che riduce ferro ferrico e solfato",
+     "correct": true
+    },
+    {
+     "text": "ossidazione del ferro da parte dell’ossigeno atmosferico",
+     "why": "Vivianite e greigite contengono forme ridotte."
+    },
+    {
+     "text": "fotosintesi in superficie",
+     "why": "Le reazioni avvennero nel sedimento."
+    },
+    {
+     "text": "evaporazione di acqua salata",
+     "why": "L’evaporazione lascia invariato lo stato di ossidazione del ferro."
+    },
+    {
+     "text": "un impatto meteoritico",
+     "why": "Le macchie sono fronti di reazione chimica."
+    }
+   ]
+  },
+  {
+   "id": "pb27-scala",
+   "topic": "la scala di confidenza",
+   "concepts": [
+    "scala di confidenza"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "y",
+     "from": 1,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(y)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un segnale compatibile con la vita, misurato \\({{y}}\\) anni fa, è al primo dei sette livelli della scala proposta da Green e collaboratori. Che cosa resta da fare per arrivare al livello più alto?",
+   "explanation": "I livelli successivi chiedono di escludere la contaminazione e le sorgenti non biologiche, trovare un secondo segnale indipendente e infine confermare con osservazioni indipendenti una previsione fatta dall’ipotesi biologica.",
+   "choices": [
+    {
+     "text": "escludere le alternative e confermare con osservazioni indipendenti",
+     "correct": true
+    },
+    {
+     "text": "niente: ogni livello è già una scoperta",
+     "why": "Il primo livello indica soltanto un segnale compatibile."
+    },
+    {
+     "text": "ripetere la stessa misura con lo stesso strumento",
+     "why": "Servono segnali e osservazioni indipendenti."
+    },
+    {
+     "text": "pubblicare un comunicato stampa",
+     "why": "La scala separa il possibile dal dimostrato."
+    },
+    {
+     "text": "cercare un segnale più intenso",
+     "why": "L’intensità non elimina le spiegazioni alternative."
+    }
+   ]
+  },
+  {
+   "id": "pb27-negativo",
+   "topic": "assenza di prove",
+   "concepts": [
+    "falso negativo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "cm",
+     "from": 2,
+     "to": 22
+    }
+   ],
+   "guards": [
+    "abs(cm)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "I Viking analizzarono il suolo dei primi \\({{cm}}\\) centimetri, in due siti, con terreni pensati per i microrganismi del suolo terrestre. Perché un risultato negativo avrebbe lasciato aperta la vita su Marte?",
+   "explanation": "Un risultato negativo vale soltanto per ciò che lo strumento poteva vedere: organismi diversi, più profondi o in altri luoghi sarebbero sfuggiti. È il rischio del falso negativo.",
+   "choices": [
+    {
+     "text": "vale soltanto per ciò che lo strumento poteva rivelare",
+     "correct": true
+    },
+    {
+     "text": "perché i Viking non funzionavano",
+     "why": "Gli strumenti lavorarono come previsto."
+    },
+    {
+     "text": "perché il suolo era contaminato",
+     "why": "Il punto riguarda i limiti della ricerca."
+    },
+    {
+     "text": "perché Marte è troppo lontano",
+     "why": "La distanza è irrilevante per l’interpretazione."
+    },
+    {
+     "text": "perché la vita non lascia tracce",
+     "why": "La vita lascia tracce, se si sa dove e come cercarle."
+    }
+   ]
+  },
+  {
+   "id": "pb27-testimoni",
+   "topic": "i tubi testimoni",
+   "concepts": [
+    "contaminazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "N",
+     "from": 30,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Fra i \\({{N}}\\) tubi usati da un rover, alcuni sono «testimoni»: tubi aperti senza campione. A che cosa servono?",
+   "explanation": "Registrano la contaminazione portata dal rover stesso: molecole e microrganismi terrestri che potrebbero imitare un segnale marziano. Confrontandoli con i campioni si riconosce ciò che viene dalla Terra.",
+   "choices": [
+    {
+     "text": "a registrare la contaminazione portata dal rover",
+     "correct": true
+    },
+    {
+     "text": "a raccogliere l’atmosfera",
+     "why": "Un altro tubo è dedicato all’atmosfera."
+    },
+    {
+     "text": "a portare semi sulla Terra",
+     "why": "I tubi raccolgono campioni o contaminanti."
+    },
+    {
+     "text": "a misurare la radiazione",
+     "why": "Servono a riconoscere la contaminazione."
+    },
+    {
+     "text": "come pezzi di ricambio",
+     "why": "Sono parte del controllo della contaminazione."
+    }
+   ]
+  },
+  {
+   "id": "pb27-protezione",
+   "topic": "non portare la Terra su Marte",
+   "concepts": [
+    "protezione planetaria",
+    "contaminazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 100,
+     "to": 1000,
+     "step": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Prima del lancio un lander destinato a cercare la vita viene trattato per ridurre a meno di \\({{n}}\\) le spore batteriche a bordo. Perché?",
+   "explanation": "Per la protezione planetaria: organismi terrestri potrebbero contaminare Marte e, trovati dagli strumenti, produrre falsi positivi. Proteggere il pianeta protegge anche la ricerca.",
+   "choices": [
+    {
+     "text": "per evitare contaminazioni e falsi positivi",
+     "correct": true
+    },
+    {
+     "text": "per proteggere gli astronauti",
+     "why": "Il lander è automatico."
+    },
+    {
+     "text": "per ridurre il peso",
+     "why": "La massa delle spore è trascurabile."
+    },
+    {
+     "text": "per migliorare le comunicazioni",
+     "why": "La sterilizzazione riguarda gli organismi."
+    },
+    {
+     "text": "perché le spore danneggiano i pannelli solari",
+     "why": "Il motivo è biologico."
+    }
+   ]
+  },
+  {
+   "id": "pb27-biofirme",
+   "topic": "che cos’è una biofirma",
+   "concepts": [
+    "biofirma"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In \\({{n}}\\) campioni di rocce antiche si osservano strati ondulati come quelli delle stromatoliti. Di quale famiglia di biofirme si tratta?",
+   "explanation": "Le stromatoliti sono biofirme morfologiche: forme e tessiture lasciate da tappeti microbici. Le biofirme chimiche sono molecole o configurazioni, quelle isotopiche rapporti fra isotopi; nessuna famiglia, da sola, è sicura.",
+   "choices": [
+    {
+     "text": "morfologica",
+     "correct": true
+    },
+    {
+     "text": "isotopica",
+     "why": "Le biofirme isotopiche sono rapporti fra isotopi."
+    },
+    {
+     "text": "atmosferica",
+     "why": "Le stromatoliti sono strutture delle rocce."
+    },
+    {
+     "text": "chimica",
+     "why": "Le biofirme chimiche sono molecole o loro configurazioni."
+    },
+    {
+     "text": "tecnologica",
+     "why": "Le stromatoliti sono costruite da microrganismi."
+    }
+   ]
+  }
+ ]
+}

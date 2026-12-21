@@ -1,3 +1,29 @@
+# Collaudo GAIA 2.6.0
+
+Eseguito il 21 dicembre 2026 sul ramo `feat/2.6.0-biologia`, costruito sopra la 2.5.0 (pull request #132), con Node.js 22.
+
+| Controllo | Comando | Risultato |
+|---|---|---:|
+| Test Node | `node --test tests/*.test.mjs` | 976 / 976 |
+| Banche: forma, estrazioni verificate, riserva, copertura dei concetti, articoli davanti ai numeri | `node --test tests/quiz-modelli.test.mjs` | 9 / 9 |
+| Comandi delle banche convertiti in simboli | `node --test tests/testo.test.mjs` | 6 / 6 |
+| Scelta della prova con la biologia accesa | `node --test tests/scelta.test.mjs` | 6 / 6 |
+| Indici aggiornati | `node scripts/quiz-modelli.mjs --check`, `node scripts/ricerca.mjs --check`, `node scripts/moduli.mjs --check`, `node scripts/varieta-moduli.mjs --check` | i file corrispondono al codice |
+| Segni accostati, coefficienti unitari, testo e spiegazione | `node tools/qa_quiz_segni.mjs` | nessuno |
+| Riferimenti e risorse, nessun Canvas 2D e nessun file di carattere | `node scripts/check.mjs` | 4425 / 4425 |
+| Distribuzione `dist/` servita via HTTP | `node scripts/http_smoke.mjs` | 363 controlli |
+| Flussi applicativi | `node tools/qa_application_curriculum.mjs` | 283 controlli |
+| Atlante in Chromium con WebGL 2 | `python3 tools/qa_atlas_browser.py --root dist` | 23 controlli |
+| Console in Chromium, a 1600 × 1000 e 390 × 844, con le quattro discipline accese | `python3 tools/qa_console_browser.py` | 92 controlli |
+| Coerenza del sito in Chromium | `python3 tools/qa_coerenza_browser.py` | 44 controlli |
+| Risultato in PDF di prove di biologia | `qpdf --check`, `pdffonts`, `pdftotext` su prove di quaranta quesiti della disciplina e delle unità 24 e 33 | nessun errore; Helvetica, Helvetica-Bold e Symbol per riferimento |
+
+Ogni banca di biologia è stata chiusa singolarmente: estrazioni valide per ogni modello, nessuna alternativa con
+quattro o più decimali, nessuna alternativa mostrata come zero, spiegazioni di almeno venti caratteri, nessuna
+costruzione vietata dalle regole di stile e tutti i concetti della carta coperti. Una scansione di quattrocento
+estrazioni per modello non trova più articoli in disaccordo con il numero che segue. I risultati in PDF di quaranta
+quesiti occupano quattordici pagine e circa 55 kilobyte.
+
 # Collaudo GAIA 2.5.0
 
 Eseguito il 21 dicembre 2026 sul ramo `feat/2.5.0-terminale`, costruito sopra la 2.4.0 (pull request #131), con Node.js 22.

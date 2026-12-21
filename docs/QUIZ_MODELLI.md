@@ -4,10 +4,45 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1564 su 90 unità delle 125 con moduli, per una riserva di 10.814.635 quesiti concreti. I concetti coperti sono 1541 dei 1541 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2427 su 125 unità delle 125 con moduli, per una riserva di 124.208.823 quesiti concreti. I concetti coperti sono 2344 dei 2344 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
+| biology-01 | 26 | 7317 | 25 | 25 | nessuno |
+| biology-02 | 19 | 2649 | 20 | 20 | nessuno |
+| biology-03 | 19 | 5373 | 20 | 20 | nessuno |
+| biology-04 | 28 | 72.975 | 20 | 20 | nessuno |
+| biology-05 | 25 | 3794 | 20 | 20 | nessuno |
+| biology-06 | 25 | 291.598 | 24 | 24 | nessuno |
+| biology-07 | 25 | 48.171 | 24 | 24 | nessuno |
+| biology-08 | 29 | 610.135 | 30 | 30 | nessuno |
+| biology-09 | 26 | 22.493 | 26 | 26 | nessuno |
+| biology-10 | 29 | 22.917 | 25 | 25 | nessuno |
+| biology-11 | 24 | 21.356 | 25 | 25 | nessuno |
+| biology-12 | 23 | 73.575 | 25 | 25 | nessuno |
+| biology-13 | 23 | 1.373.941 | 25 | 25 | nessuno |
+| biology-14 | 21 | 209.135 | 25 | 25 | nessuno |
+| biology-15 | 21 | 21.990 | 25 | 25 | nessuno |
+| biology-16 | 21 | 23.187 | 20 | 20 | nessuno |
+| biology-17 | 21 | 89.861 | 21 | 21 | nessuno |
+| biology-18 | 21 | 5516 | 20 | 20 | nessuno |
+| biology-19 | 24 | 2264 | 20 | 20 | nessuno |
+| biology-20 | 23 | 119.844 | 20 | 20 | nessuno |
+| biology-21 | 24 | 104.172 | 23 | 23 | nessuno |
+| biology-22 | 20 | 87.996 | 20 | 20 | nessuno |
+| biology-23 | 24 | 41.483 | 21 | 21 | nessuno |
+| biology-24 | 25 | 210.916 | 22 | 22 | nessuno |
+| biology-25 | 25 | 8280 | 25 | 25 | nessuno |
+| biology-26 | 24 | 29.058 | 19 | 19 | nessuno |
+| biology-27 | 27 | 38.125 | 25 | 25 | nessuno |
+| biology-28 | 26 | 724.871 | 23 | 23 | nessuno |
+| biology-29 | 28 | 27.833 | 25 | 25 | nessuno |
+| biology-30 | 26 | 71.542 | 25 | 25 | nessuno |
+| biology-31 | 25 | 5.341.775 | 24 | 24 | nessuno |
+| biology-32 | 30 | 22.555.808 | 22 | 22 | nessuno |
+| biology-33 | 29 | 2.148.025 | 23 | 23 | nessuno |
+| biology-34 | 27 | 50.402.385 | 23 | 23 | nessuno |
+| biology-35 | 30 | 28.573.828 | 23 | 23 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -98,6 +133,1114 @@ Finora i modelli sono 1564 su 90 unità delle 125 con moduli, per una riserva di
 | physics-38 | 12 | 1012 | 12 | 12 | nessuno |
 | physics-39 | 12 | 1467 | 12 | 12 | nessuno |
 | physics-40 | 12 | 957 | 12 | 12 | nessuno |
+
+## biology-01
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb01-fiamma` | proprietà dei viventi | base | 70 | 30 | proprietà dei viventi; casi limite |
+| `pb01-mulo` | riproduzione e casi limite | base | 70 | 29 | riproduzione; casi limite |
+| `pb01-nasa` | definizione operativa | base | 70 | 46 | definizione operativa della NASA; evoluzione per selezione naturale |
+| `pb01-virus` | virus | base | 70 | 30 | virus; metabolismo |
+| `pb01-genoma` | virus giganti e cellula minima | media | 90 | 39 | virus |
+| `pb01-omeostasi` | omeostasi | base | 70 | 25 | omeostasi |
+| `pb01-ordine` | metabolismo e termodinamica | media | 80 | 41 | metabolismo; fonti di energia per la vita |
+| `pb01-arricchimento` | arricchimento degli elementi | media | 90 | 72 | elementi della vita; carbonio |
+| `pb01-legami` | carbonio e silicio | media | 90 | 5262 | carbonio; silicio |
+| `pb01-silicio` | il silicio come alternativa | base | 70 | 21 | silicio |
+| `pb01-solvente` | acqua come solvente | base | 70 | 40 | acqua come solvente; legame a idrogeno |
+| `pb01-vaporizzazione` | calore di vaporizzazione | media | 100 | 40 | legame a idrogeno |
+| `pb01-iceberg` | densità del ghiaccio | media | 90 | 350 | densità del ghiaccio |
+| `pb01-titano` | solventi alternativi | base | 70 | 20 | solventi alternativi |
+| `pb01-intervallo` | intervallo di liquido | base | 70 | 426 | solventi alternativi |
+| `pb01-rallentamento` | reazioni al freddo | alta | 110 | 57 | solventi alternativi |
+| `pb01-triplo` | punto triplo | base | 80 | 59 | punto triplo; diagramma di fase |
+| `pb01-sublimazione` | sublimazione | base | 70 | 256 | sublimazione; diagramma di fase |
+| `pb01-ebollizione` | relazione di Clausius-Clapeyron | alta | 120 | 57 | relazione di Clausius-Clapeyron; pressione di vapore |
+| `pb01-bolle` | pressione di vapore | base | 70 | 35 | pressione di vapore |
+| `pb01-profondita` | acqua liquida in profondità | media | 90 | 40 | acqua liquida in profondità |
+| `pb01-attivita` | attività dell’acqua | media | 100 | 166 | attività dell'acqua |
+| `pb01-soglia` | soglia di attività dell’acqua | base | 70 | 70 | attività dell'acqua; ambiente abitabile |
+| `pb01-abitato` | abitabile e abitato | base | 70 | 38 | ambiente abitabile; ambiente abitato |
+| `pb01-energia` | fonti di energia per la vita | base | 70 | 29 | fonti di energia per la vita |
+| `pb01-selezione` | evoluzione per selezione naturale | base | 70 | 39 | evoluzione per selezione naturale |
+
+Difficoltà: 16 base, 8 media, 2 alta.
+
+## biology-02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb02-teoria` | teoria cellulare | base | 70 | 20 | teoria cellulare |
+| `pb02-componenti` | componenti di ogni cellula | base | 70 | 30 | membrana plasmatica; citoplasma; materiale genetico |
+| `pb02-ribosomi` | ribosomi | base | 70 | 29 | ribosomi |
+| `pb02-acqua` | molecole d’acqua in una cellula | media | 110 | 120 | citoplasma; ordini di grandezza |
+| `pb02-procarioti` | procarioti ed eucarioti | base | 70 | 23 | procarioti; eucarioti |
+| `pb02-compartimenti` | compartimentazione | base | 70 | 23 | compartimentazione; eucarioti |
+| `pb02-ecoli` | quanti batteri in una cellula umana | media | 90 | 47 | ordini di grandezza |
+| `pb02-sv` | rapporto superficie e volume | base | 80 | 74 | rapporto fra superficie e volume |
+| `pb02-cubi` | tagliare un cubo | base | 80 | 21 | rapporto fra superficie e volume |
+| `pb02-globulo` | forme che aumentano la superficie | media | 110 | 116 | forme che aumentano la superficie |
+| `pb02-diffusione` | tempo di diffusione | media | 90 | 381 | diffusione |
+| `pb02-fick` | legge di Fick | media | 100 | 1124 | legge di Fick |
+| `pb02-krogh` | raggio critico di Krogh | alta | 110 | 51 | raggio critico di Krogh; limite di dimensione |
+| `pb02-centro` | limite di dimensione | base | 70 | 23 | limite di dimensione; diffusione |
+| `pb02-thiomargarita` | cellule giganti | base | 70 | 27 | cellule giganti |
+| `pb02-genoma` | dimensione minima di una cellula | alta | 120 | 400 | dimensione minima di una cellula |
+| `pb02-risoluzione` | potere risolutivo | media | 90 | 92 | microscopia ottica; potere risolutivo |
+| `pb02-elettronico` | microscopia elettronica | base | 70 | 27 | microscopia elettronica; potere risolutivo |
+| `pb02-alh` | troppo piccole per essere cellule | media | 80 | 21 | dimensione minima di una cellula; limite di dimensione |
+
+Difficoltà: 10 base, 7 media, 2 alta.
+
+## biology-03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb03-anfifilo` | molecola anfifilica | base | 70 | 25 | molecola anfifilica; testa idrofilica; coda idrofobica |
+| `pb03-idrofobico` | effetto idrofobico | media | 80 | 40 | effetto idrofobico |
+| `pb03-impaccamento` | parametro di impaccamento | alta | 110 | 208 | micella; doppio strato |
+| `pb03-aggregati` | micelle e vescicole | base | 70 | 37 | vescicola; liposoma; micella |
+| `pb03-cmc` | concentrazione critica | media | 90 | 99 | concentrazione micellare critica |
+| `pb03-diluizione` | diluire una pozza | media | 80 | 112 | concentrazione micellare critica; ambienti per l'origine delle membrane |
+| `pb03-fosfolipidi` | fosfolipidi e acidi grassi | base | 70 | 91 | fosfolipidi; acidi grassi |
+| `pb03-conteggio` | quante molecole in una vescicola | media | 100 | 108 | fosfolipidi; vescicola |
+| `pb03-tau` | permeabilità della membrana | alta | 110 | 1145 | permeabilità della membrana |
+| `pb03-flusso` | gradiente di concentrazione | alta | 110 | 2847 | gradiente di concentrazione; permeabilità della membrana |
+| `pb03-osmotica` | pressione osmotica | media | 90 | 400 | pressione osmotica |
+| `pb03-osmosi` | osmosi | base | 70 | 40 | osmosi |
+| `pb03-nernst` | equazione di Nernst | media | 100 | 21 | equazione di Nernst |
+| `pb03-protocellula` | protocellula | base | 70 | 30 | protocellula |
+| `pb03-divisione` | crescita e divisione | alta | 110 | 64 | crescita e divisione delle vescicole |
+| `pb03-taglio` | divisione senza proteine | base | 70 | 29 | crescita e divisione delle vescicole |
+| `pb03-murchison` | il meteorite di Murchison | base | 70 | 30 | meteorite di Murchison |
+| `pb03-ambienti` | ambienti per le prime membrane | media | 80 | 26 | ambienti per l'origine delle membrane |
+| `pb03-ph` | acidi grassi e pH | media | 80 | 21 | acidi grassi |
+
+Difficoltà: 7 base, 8 media, 4 alta.
+
+## biology-04
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb04-classi` | le molecole della vita | base | 70 | 39 | elementi della vita |
+| `pb04-condensazione` | condensazione e idrolisi | media | 90 | 30 | elementi della vita; molecole prebiotiche |
+| `pb04-primordiale` | nucleosintesi primordiale | base | 70 | 50 | nucleosintesi primordiale |
+| `pb04-potenza` | la fornace di idrogeno | media | 100 | 91 | nucleosintesi stellare |
+| `pb04-trealfa` | il processo tre alfa | alta | 110 | 55 | nucleosintesi stellare |
+| `pb04-esplosiva` | supernove e fosforo | base | 70 | 46 | nucleosintesi esplosiva |
+| `pb04-logeps` | scala delle abbondanze | media | 90 | 438 | abbondanze cosmiche |
+| `pb04-rapporto` | confrontare due elementi | media | 90 | 14.979 | abbondanze cosmiche |
+| `pb04-redfield` | il problema del fosforo | media | 90 | 56 | elementi della vita; abbondanze cosmiche |
+| `pb04-metalli` | una tonnellata di Sole | base | 70 | 35.389 | abbondanze cosmiche; elementi della vita |
+| `pb04-velocita` | il mezzo interstellare | media | 100 | 368 | mezzo interstellare |
+| `pb04-urti` | quanto spesso si urtano due molecole | alta | 110 | 105 | nube molecolare |
+| `pb04-polvere` | i grani di polvere | base | 70 | 45 | grani di polvere |
+| `pb04-lambda` | righe rotazionali | media | 100 | 5002 | spettroscopia rotazionale; righe spettrali |
+| `pb04-livello` | transizioni molecolari | alta | 110 | 12.505 | transizioni molecolari |
+| `pb04-dipolo` | molecole visibili e invisibili | media | 80 | 33 | spettroscopia rotazionale |
+| `pb04-arrhenius` | chimica a dieci kelvin | alta | 110 | 152 | energia di attivazione; chimica a bassa temperatura |
+| `pb04-freddo` | reazioni senza barriera | media | 80 | 29 | chimica a bassa temperatura |
+| `pb04-ione` | reazioni ione-molecola | media | 100 | 217 | reazioni ione-molecola |
+| `pb04-h3` | la catena dello ione H3+ | media | 80 | 40 | reazioni ione-molecola |
+| `pb04-ghiacci` | ghiacci interstellari | base | 70 | 33 | ghiacci interstellari |
+| `pb04-grani` | chimica sui grani | media | 80 | 25 | ghiacci interstellari; grani di polvere |
+| `pb04-ipa` | idrocarburi aromatici | media | 80 | 35 | idrocarburi policiclici aromatici |
+| `pb04-prebiotiche` | mattoni prebiotici | base | 70 | 41 | molecole prebiotiche |
+| `pb04-omologhi` | amminoacidi nei meteoriti | media | 90 | 315 | amminoacidi nei meteoriti |
+| `pb04-contaminazione` | meteoriti e contaminazione | media | 80 | 40 | amminoacidi nei meteoriti; condriti carbonacee |
+| `pb04-condriti` | quanta glicina in un frammento | media | 100 | 2600 | condriti carbonacee |
+| `pb04-censimento` | il censimento delle molecole | base | 70 | 217 | censimento delle molecole interstellari |
+
+Difficoltà: 8 base, 16 media, 4 alta.
+
+## biology-05
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb05-neve` | la linea della neve | media | 90 | 46 | disco protoplanetario |
+| `pb05-pianeti` | il disco protoplanetario | base | 70 | 31 | disco protoplanetario |
+| `pb05-condrule` | le condrule | base | 70 | 37 | condrule |
+| `pb05-accrezione` | l’accrezione | media | 80 | 99 | accrezione |
+| `pb05-alluminio` | la fonte di calore degli asteroidi | media | 90 | 54 | differenziazione; datazione radiometrica |
+| `pb05-differenziazione` | corpi fusi e corpi primitivi | base | 70 | 41 | differenziazione; meteoriti ferrose; acondriti |
+| `pb05-cadute` | classificare i meteoriti | media | 90 | 441 | classificazione dei meteoriti; condriti carbonacee |
+| `pb05-ordinarie` | condriti ordinarie e carbonacee | media | 80 | 56 | condriti ordinarie; condriti carbonacee |
+| `pb05-acondriti` | rocce fuse da altri mondi | base | 70 | 90 | acondriti |
+| `pb05-carbonio` | il carbonio di Murchison | media | 90 | 269 | meteorite di Murchison |
+| `pb05-insolubile` | la materia organica di Murchison | base | 70 | 40 | meteorite di Murchison |
+| `pb05-amminoacidi` | amminoacidi nei meteoriti | base | 70 | 30 | amminoacidi nei meteoriti |
+| `pb05-delta` | la firma isotopica | alta | 110 | 335 | contaminazione dei campioni |
+| `pb05-contaminazione` | come si esclude la contaminazione | media | 80 | 51 | contaminazione dei campioni |
+| `pb05-densita` | il nucleo cometario | media | 90 | 223 | nucleo cometario |
+| `pb05-code` | le comete | base | 70 | 28 | comete |
+| `pb05-serbatoi` | da dove vengono le comete | media | 80 | 89 | comete |
+| `pb05-ritorno` | riportare i campioni a Terra | base | 70 | 121 | missioni di ritorno di campioni |
+| `pb05-bennu` | i campioni di Bennu | media | 80 | 21 | missioni di ritorno di campioni |
+| `pb05-dh` | il rapporto D/H | media | 90 | 217 | rapporto fra deuterio e idrogeno |
+| `pb05-miscela` | l’origine dell’acqua | alta | 110 | 309 | origine dell'acqua |
+| `pb05-oceani` | quanto materiale per gli oceani | media | 90 | 85 | origine dell'acqua |
+| `pb05-uranio` | la datazione radiometrica | alta | 120 | 65 | datazione radiometrica |
+| `pb05-micrometeoriti` | le micrometeoriti | media | 90 | 188 | micrometeoriti |
+| `pb05-apporto` | l’apporto di materia organica | media | 100 | 828 | apporto di materia organica |
+
+Difficoltà: 8 base, 14 media, 3 alta.
+
+## biology-06
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb06-chirale` | molecole chirali | base | 70 | 60 | chiralità; centro stereogenico |
+| `pb06-stereoisomeri` | quanti stereoisomeri | media | 80 | 200 | centro stereogenico; enantiomeri |
+| `pb06-dl` | notazione D e L | base | 70 | 35 | notazione D e L |
+| `pb06-rs` | notazione R e S | media | 80 | 30 | notazione R e S |
+| `pb06-proprieta` | proprietà degli enantiomeri | base | 70 | 37 | proprietà degli enantiomeri |
+| `pb06-luce` | luce polarizzata e attività ottica | base | 70 | 49 | luce polarizzata; attività ottica |
+| `pb06-rotazione` | rotazione specifica | media | 90 | 88.271 | rotazione specifica; polarimetro |
+| `pb06-specifica` | misurare con il polarimetro | media | 90 | 174.654 | polarimetro; rotazione specifica |
+| `pb06-ee` | eccesso enantiomerico | base | 80 | 8418 | eccesso enantiomerico |
+| `pb06-isovalina` | l’isovalina dei meteoriti | base | 80 | 279 | isovalina; eccesso enantiomerico |
+| `pb06-purezza` | purezza ottica | media | 90 | 577 | eccesso enantiomerico; rotazione specifica |
+| `pb06-invertito` | lo zucchero invertito | alta | 100 | 80 | rotazione specifica; attività ottica |
+| `pb06-omochiralita` | l’omochiralità della vita | base | 70 | 30 | omochiralità |
+| `pb06-inibizione` | inibizione incrociata | media | 80 | 56 | inibizione incrociata degli enantiomeri |
+| `pb06-catena` | una proteina da una miscela | alta | 110 | 989 | omochiralità; inibizione incrociata degli enantiomeri |
+| `pb06-specchio` | la vita speculare | media | 80 | 171 | vita speculare |
+| `pb06-caso` | la miscela racemica e il caso | alta | 100 | 47 | miscela racemica |
+| `pb06-circolare` | luce polarizzata circolarmente | media | 80 | 31 | luce polarizzata circolarmente |
+| `pb06-minerali` | superfici chirali dei minerali | media | 80 | 40 | superfici chirali dei minerali |
+| `pb06-debole` | la forza nucleare debole | alta | 110 | 200 | forza nucleare debole |
+| `pb06-metil` | gli alfa-metil amminoacidi | media | 80 | 166 | alfa-metil amminoacidi; isovalina |
+| `pb06-racemizzazione` | la racemizzazione come termometro | alta | 110 | 16.947 | racemizzazione |
+| `pb06-frank` | il modello di Frank | alta | 110 | 166 | modello di Frank; autocatalisi |
+| `pb06-cicli` | quanti cicli servono | alta | 120 | 27 | autocatalisi; modello di Frank |
+| `pb06-soai` | la reazione di Soai | media | 80 | 38 | reazione di Soai |
+
+Difficoltà: 7 base, 11 media, 7 alta.
+
+## biology-07
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb07-oparin` | l’ipotesi di Oparin e Haldane | base | 70 | 37 | ipotesi di Oparin e Haldane |
+| `pb07-glicina` | le rese di Miller | alta | 110 | 1049 | esperimento di Miller |
+| `pb07-miller` | l’esperimento del 1953 | base | 70 | 21 | esperimento di Miller |
+| `pb07-riducente` | atmosfera riducente | base | 70 | 36 | atmosfera riducente |
+| `pb07-neutra` | atmosfera neutra | media | 80 | 56 | atmosfera neutra |
+| `pb07-strecker` | la sintesi di Strecker | media | 100 | 195 | sintesi di Strecker; aldeidi |
+| `pb07-amminonitrile` | l’amminonitrile | media | 80 | 30 | amminonitrile |
+| `pb07-adenina` | adenina da acido cianidrico | media | 90 | 1755 | adenina da acido cianidrico; acido cianidrico |
+| `pb07-ghiaccio` | acido cianidrico nel freddo | media | 80 | 76 | acido cianidrico |
+| `pb07-formammide` | la formammide | media | 90 | 199 | formammide |
+| `pb07-formosio` | la reazione del formosio | media | 90 | 179 | reazione del formosio; glicolaldeide |
+| `pb07-zuccheri` | il ribosio nel formosio | base | 70 | 50 | reazione del formosio; ribosio |
+| `pb07-borato` | il borato | media | 80 | 30 | borato |
+| `pb07-ribosio` | il ribosio, una molecola fragile | media | 90 | 43 | ribosio; tempo di dimezzamento |
+| `pb07-temperatura` | la legge di Arrhenius e il ribosio | alta | 120 | 73 | legge di Arrhenius; ribosio |
+| `pb07-nucleotidi` | il problema dei nucleotidi | media | 80 | 22 | nucleotidi |
+| `pb07-cianosolfidica` | la chimica cianosolfidica | media | 80 | 51 | chimica cianosolfidica |
+| `pb07-evaporazione` | cicli di bagnato e asciutto | base | 80 | 29.051 | cicli di bagnato e asciutto; ambienti che concentrano |
+| `pb07-stazionario` | il valore stazionario | media | 90 | 9943 | valore stazionario |
+| `pb07-accumulo` | decomposizione del primo ordine | alta | 110 | 537 | decomposizione del primo ordine; valore stazionario |
+| `pb07-dimezzamento` | il tempo di dimezzamento | alta | 110 | 400 | tempo di dimezzamento; decomposizione del primo ordine |
+| `pb07-ricambio` | ambienti che concentrano | alta | 100 | 2605 | ambienti che concentrano; valore stazionario |
+| `pb07-termoforesi` | la termoforesi | media | 80 | 56 | termoforesi |
+| `pb07-montmorillonite` | la montmorillonite | media | 80 | 21 | montmorillonite |
+| `pb07-freddo` | il vantaggio del freddo | alta | 110 | 1656 | legge di Arrhenius |
+
+Difficoltà: 5 base, 14 media, 6 alta.
+
+## biology-08
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb08-anabolismo` | anabolismo | base | 70 | 39 | metabolismo; anabolismo |
+| `pb08-catabolismo` | catabolismo | base | 70 | 36 | catabolismo |
+| `pb08-fototrofi` | fototrofi e chemiotrofi | media | 80 | 40 | fototrofi e chemiotrofi; autotrofi ed eterotrofi |
+| `pb08-eterotrofi` | autotrofi ed eterotrofi | base | 70 | 31 | autotrofi ed eterotrofi |
+| `pb08-potenza` | primo principio della termodinamica | base | 80 | 100 | primo principio della termodinamica |
+| `pb08-entropia` | secondo principio ed entropia | media | 80 | 99 | secondo principio della termodinamica; entropia |
+| `pb08-gibbs` | energia di Gibbs | media | 100 | 44.423 | energia di Gibbs |
+| `pb08-esoergonica` | reazione esoergonica | base | 70 | 175 | reazione esoergonica |
+| `pb08-endoergonica` | reazione endoergonica | media | 80 | 115 | reazione endoergonica |
+| `pb08-atp` | il quoziente di reazione | alta | 120 | 6859 | quoziente di reazione; idrolisi dell'ATP |
+| `pb08-equilibrio` | costante di equilibrio | alta | 110 | 120 | energia di Gibbs; quoziente di reazione |
+| `pb08-accoppiamento` | accoppiamento energetico | media | 90 | 98 | accoppiamento energetico |
+| `pb08-transizione` | lo stato di transizione | base | 70 | 59 | stato di transizione; energia di attivazione |
+| `pb08-arrhenius` | legge di Arrhenius | alta | 110 | 21.670 | legge di Arrhenius |
+| `pb08-accelerazione` | abbassare la barriera | alta | 110 | 233 | energia di attivazione; catalizzatore |
+| `pb08-enzima` | quanto abbassa la barriera un enzima | alta | 110 | 108 | enzima |
+| `pb08-catalizzatore` | che cosa fa un catalizzatore | media | 80 | 450 | catalizzatore |
+| `pb08-eterogenea` | catalisi omogenea ed eterogenea | base | 70 | 21 | catalisi omogenea ed eterogenea |
+| `pb08-sito` | il sito attivo | media | 80 | 41 | sito attivo |
+| `pb08-cofattore` | i cofattori | media | 80 | 55 | cofattore |
+| `pb08-michaelis` | equazione di Michaelis-Menten | media | 90 | 9561 | equazione di Michaelis-Menten |
+| `pb08-saturazione` | quanto substrato serve | media | 90 | 233 | equazione di Michaelis-Menten |
+| `pb08-turnover` | il numero di turnover | media | 90 | 16.650 | numero di turnover |
+| `pb08-efficienza` | efficienza catalitica | alta | 100 | 471.906 | efficienza catalitica |
+| `pb08-competitivo` | inibitore competitivo | alta | 100 | 36.869 | inibitore competitivo |
+| `pb08-noncompetitivo` | inibitore non competitivo | media | 80 | 36 | inibitore non competitivo |
+| `pb08-denaturazione` | temperatura, pH e denaturazione | base | 70 | 41 | denaturazione |
+| `pb08-minerali` | catalizzatori minerali | media | 80 | 41 | catalizzatori minerali |
+| `pb08-ribozimi` | i ribozimi | base | 70 | 26 | ribozimi |
+
+Difficoltà: 9 base, 13 media, 7 alta.
+
+## biology-09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb09-pressione` | acqua liquida a 350 gradi | base | 80 | 71 | fumarole nere |
+| `pb09-fumarole` | il fumo delle fumarole | base | 70 | 36 | fumarole nere |
+| `pb09-lostcity` | camini alcalini | media | 80 | 29 | camini alcalini |
+| `pb09-magnetite` | olivina e magnetite | media | 100 | 100 | olivina; magnetite |
+| `pb09-idrogeno` | la serpentinizzazione produce idrogeno | media | 90 | 100 | serpentinizzazione |
+| `pb09-brucite` | la brucite rende basico il fluido | media | 90 | 100 | brucite |
+| `pb09-peridotite` | peridotite e olivina | base | 70 | 39 | peridotite |
+| `pb09-riftia` | chemiosintesi e chemioautotrofi | base | 70 | 31 | chemiosintesi; chemioautotrofi |
+| `pb09-redox` | donatori e accettori di elettroni | media | 100 | 19.918 | donatore di elettroni; accettore di elettroni |
+| `pb09-ruoli` | chi cede e chi accetta | base | 70 | 99 | donatore di elettroni; metanogenesi |
+| `pb09-metanogenesi` | la metanogenesi fuori dallo standard | alta | 120 | 40 | energia di Gibbs in condizioni non standard; metanogenesi |
+| `pb09-calore` | la temperatura cambia il favore | media | 90 | 64 | metanogenesi |
+| `pb09-acetogenesi` | l’acetogenesi | base | 70 | 40 | acetogenesi |
+| `pb09-henry` | la legge di Henry | media | 90 | 409 | legge di Henry |
+| `pb09-soglia` | la soglia energetica minima | alta | 120 | 92 | soglia energetica minima |
+| `pb09-sintrofia` | la sintrofia | media | 80 | 30 | sintrofia |
+| `pb09-pirite` | il mondo a ferro e zolfo | media | 90 | 100 | mondo a ferro e zolfo |
+| `pb09-cluster` | cluster ferro-zolfo | media | 80 | 36 | cluster ferro-zolfo |
+| `pb09-mitchell` | la teoria chemiosmotica | media | 80 | 50 | teoria chemiosmotica |
+| `pb09-gradiente` | gradienti di protoni | media | 100 | 196 | gradiente di protoni |
+| `pb09-protonmotrice` | la forza protonmotrice | media | 90 | 398 | forza protonmotrice |
+| `pb09-potenziale` | il pH cambia il potere riducente | alta | 100 | 59 | gradiente di protoni; donatore di elettroni |
+| `pb09-acetilcoa` | la via dell’acetil-CoA | media | 80 | 46 | via dell'acetil-CoA |
+| `pb09-luca` | LUCA | media | 80 | 21 | LUCA |
+| `pb09-termoforesi` | pori che concentrano | media | 80 | 56 | termoforesi |
+| `pb09-encelado` | abitabilità | media | 90 | 333 | abitabilità |
+
+Difficoltà: 6 base, 17 media, 3 alta.
+
+## biology-10
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb10-nucleotide` | il nucleotide | base | 70 | 39 | nucleotide; RNA |
+| `pb10-dna` | RNA e DNA | media | 80 | 59 | RNA |
+| `pb10-legami` | il legame fosfodiesterico | base | 70 | 36 | legame fosfodiesterico |
+| `pb10-forcina` | forcine e appaiamento delle basi | base | 80 | 132 | appaiamento delle basi; forcina |
+| `pb10-ribozima` | la scoperta dei ribozimi | media | 80 | 49 | ribozima |
+| `pb10-ribosoma` | il ribosoma | media | 90 | 26 | ribosoma |
+| `pb10-peptidil` | il centro della peptidil transferasi | media | 80 | 21 | centro della peptidil transferasi |
+| `pb10-fossili` | fossili molecolari | media | 80 | 26 | fossili molecolari |
+| `pb10-viroidi` | i viroidi | base | 70 | 81 | viroidi |
+| `pb10-stampo` | copiatura su stampo | media | 80 | 71 | copiatura su stampo |
+| `pb10-attivati` | nucleotidi attivati | media | 80 | 36 | nucleotidi attivati |
+| `pb10-geometrica` | crescita geometrica | media | 90 | 8252 | crescita geometrica |
+| `pb10-raddoppio` | il tempo di raddoppio | alta | 100 | 88 | crescita geometrica |
+| `pb10-mille` | quanti cicli per mille copie | alta | 100 | 66 | crescita geometrica |
+| `pb10-parabolica` | crescita parabolica | media | 100 | 4752 | crescita parabolica |
+| `pb10-coesistenza` | parabola e selezione | media | 80 | 39 | crescita parabolica |
+| `pb10-spiegelman` | evoluzione in provetta | alta | 100 | 65 | evoluzione in provetta |
+| `pb10-aptamero` | gli aptameri | base | 70 | 22 | aptamero |
+| `pb10-spazio` | lo spazio delle sequenze | media | 90 | 50 | spazio delle sequenze |
+| `pb10-miscela` | una miscela di sequenze | media | 100 | 130 | spazio delle sequenze; evoluzione in provetta |
+| `pb10-ligasi` | la ligasi di classe I | media | 80 | 21 | ligasi di classe I |
+| `pb10-precisione` | la precisione di copiatura | media | 100 | 1824 | precisione di copiatura |
+| `pb10-esatte` | copie esatte in una popolazione | alta | 100 | 6652 | precisione di copiatura; soglia d'errore |
+| `pb10-soglia` | la soglia d’errore | alta | 110 | 200 | soglia d'errore |
+| `pb10-polimerasi` | il ribozima polimerasi | media | 80 | 24 | ribozima polimerasi |
+| `pb10-tna` | il TNA | media | 80 | 27 | TNA |
+| `pb10-pna` | il PNA | media | 80 | 35 | PNA |
+| `pb10-mondo` | il mondo a RNA | base | 70 | 45 | mondo a RNA |
+| `pb10-compartimento` | la compartimentazione | media | 80 | 49 | compartimentazione |
+
+Difficoltà: 6 base, 18 media, 5 alta.
+
+## biology-11
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb11-chargaff` | le regole di Chargaff | base | 80 | 46 | regole di Chargaff; appaiamento delle basi |
+| `pb11-antiparallele` | catene antiparallele | media | 80 | 30 | catene antiparallele |
+| `pb11-solco` | il solco maggiore | media | 80 | 25 | solco maggiore |
+| `pb11-lunghezza` | la lunghezza del DNA | media | 90 | 896 | DNA; doppia elica |
+| `pb11-desossiribosio` | il desossiribosio | base | 70 | 90 | desossiribosio |
+| `pb11-meselson` | replicazione semiconservativa | media | 90 | 350 | replicazione semiconservativa |
+| `pb11-forcella` | la forcella di replicazione | media | 90 | 1616 | forcella di replicazione |
+| `pb11-polimerasi` | la DNA polimerasi | base | 70 | 26 | DNA polimerasi |
+| `pb11-mutazioni` | correzione delle bozze | media | 90 | 9388 | correzione delle bozze |
+| `pb11-trascrizione` | la trascrizione | media | 80 | 90 | trascrizione |
+| `pb11-stazionario` | quanto RNA messaggero | media | 90 | 379 | RNA messaggero |
+| `pb11-risposta` | il tempo di risposta | alta | 110 | 5708 | tempo di risposta |
+| `pb11-spegnimento` | spegnere un gene | alta | 110 | 731 | tempo di risposta; regolazione genica |
+| `pb11-maturazione` | la maturazione dell’RNA | media | 80 | 39 | maturazione dell'RNA |
+| `pb11-traduzione` | la traduzione | media | 90 | 892 | traduzione; codone |
+| `pb11-codice` | il codice genetico | base | 80 | 40 | codice genetico; codone |
+| `pb11-degenerazione` | la degenerazione del codice | media | 80 | 81 | degenerazione del codice |
+| `pb11-trna` | l’RNA di trasporto | base | 70 | 26 | RNA di trasporto |
+| `pb11-lattosio` | l’operone del lattosio | media | 80 | 20 | operone del lattosio; regolazione genica |
+| `pb11-proteine` | regolazione genica e proteine | media | 100 | 460 | regolazione genica |
+| `pb11-errori` | errori di traduzione | media | 90 | 295 | traduzione |
+| `pb11-varianti` | varianti del codice | media | 80 | 39 | varianti del codice |
+| `pb11-firma` | il codice come firma | media | 80 | 30 | firma biologica |
+| `pb11-contaminazione` | contaminazione o parentela | media | 80 | 59 | contaminazione |
+
+Difficoltà: 5 base, 17 media, 2 alta.
+
+## biology-12
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb12-sinonima` | mutazione sinonima | base | 70 | 399 | mutazione sinonima; sostituzione |
+| `pb12-senso` | mutazione di senso alterato | base | 70 | 399 | mutazione di senso alterato; mutazione |
+| `pb12-nonsenso` | mutazione nonsenso | base | 70 | 381 | mutazione nonsenso |
+| `pb12-transizioni` | transizioni e trasversioni | media | 90 | 1255 | transizione; trasversione |
+| `pb12-tipo` | classificare una sostituzione | base | 70 | 90 | trasversione; transizione |
+| `pb12-inserzione` | inserzione e cornice di lettura | base | 70 | 480 | inserzione; cornice di lettura |
+| `pb12-delezione` | delezione | media | 80 | 300 | delezione |
+| `pb12-duplicazione` | duplicazione genica e trasposoni | media | 80 | 29 | duplicazione genica; trasposone |
+| `pb12-depurinazione` | danni spontanei: la depurinazione | media | 90 | 29.484 | depurinazione |
+| `pb12-deamminazione` | la deamminazione | media | 80 | 41 | deamminazione; riparazione per escissione di base |
+| `pb12-dimero` | dimeri di timina e fotoliasi | base | 70 | 31 | dimero di timina; fotoliasi |
+| `pb12-marte` | rotture del doppio filamento su Marte | media | 90 | 640 | rottura del doppio filamento |
+| `pb12-filtri` | tre controlli in serie | media | 100 | 44 | riparazione degli appaiamenti scorretti |
+| `pb12-figlio` | il tasso di mutazione | base | 80 | 189 | tasso di mutazione |
+| `pb12-drake` | la regolarità di Drake | media | 90 | 287 | regolarità di Drake |
+| `pb12-almeno` | almeno un errore | media | 90 | 2737 | tasso di mutazione; mutazione |
+| `pb12-poisson` | la distribuzione di Poisson | alta | 110 | 27 | distribuzione di Poisson |
+| `pb12-soglia` | la soglia d’errore | alta | 110 | 270 | soglia d'errore |
+| `pb12-maestra` | la catastrofe d’errore | alta | 120 | 77 | catastrofe d'errore |
+| `pb12-mutagenesi` | la mutagenesi letale | media | 80 | 37 | catastrofe d'errore |
+| `pb12-viroide` | il vantaggio minimo | alta | 110 | 36.108 | soglia d'errore |
+| `pb12-luria` | mutazioni casuali | alta | 100 | 219 | mutazione vantaggiosa; distribuzione di Poisson |
+| `pb12-lenski` | mutazioni vantaggiose | base | 70 | 51 | mutazione vantaggiosa |
+
+Difficoltà: 8 base, 10 media, 5 alta.
+
+## biology-13
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb13-monoibrido` | il quadrato di Punnett | base | 80 | 41 | quadrato di Punnett; legge della segregazione; recessività |
+| `pb13-reincrocio` | omozigote ed eterozigote | base | 80 | 491 | omozigote; eterozigote |
+| `pb13-rapporto` | la legge della segregazione | base | 80 | 1.199.899 | carattere; legge della segregazione |
+| `pb13-diibrido` | l’assortimento indipendente | media | 90 | 254 | legge dell'assortimento indipendente |
+| `pb13-chi` | il test del chi quadro | alta | 120 | 8900 | test del chi quadro |
+| `pb13-frequenze` | frequenza allelica | media | 90 | 98.918 | frequenza allelica; genotipo |
+| `pb13-portatori` | portatori sani | media | 90 | 133 | equilibrio di Hardy-Weinberg; eterozigote |
+| `pb13-hw` | l’equilibrio di Hardy-Weinberg | media | 90 | 3595 | equilibrio di Hardy-Weinberg |
+| `pb13-fenotipo` | genotipo e fenotipo | base | 70 | 59 | fenotipo; allele; dominanza |
+| `pb13-selezione` | fitness e coefficiente di selezione | media | 90 | 2034 | fitness; coefficiente di selezione |
+| `pb13-stima` | stimare il coefficiente di selezione | media | 100 | 2351 | coefficiente di selezione |
+| `pb13-tempo` | selezione direzionale | alta | 110 | 333 | selezione direzionale |
+| `pb13-dopo` | dieci generazioni di selezione | alta | 100 | 8588 | selezione direzionale; fitness |
+| `pb13-stabilizzante` | selezione stabilizzante | base | 70 | 31 | selezione stabilizzante |
+| `pb13-becchi` | la selezione osservata | base | 70 | 54 | selezione direzionale |
+| `pb13-falciforme` | vantaggio dell’eterozigote | alta | 110 | 378 | vantaggio dell'eterozigote; polimorfismo equilibrato |
+| `pb13-carico` | il prezzo del polimorfismo | alta | 110 | 351 | polimorfismo equilibrato |
+| `pb13-recessivo` | la lentezza dei recessivi | media | 90 | 165 | recessività |
+| `pb13-deriva` | deriva genetica | base | 70 | 36 | deriva genetica |
+| `pb13-efficace` | la popolazione efficace | media | 100 | 40.049 | popolazione efficace |
+| `pb13-risposta` | la risposta alla selezione | media | 90 | 4946 | risposta alla selezione; ereditabilità |
+| `pb13-ereditabilita` | l’ereditabilità | media | 90 | 2308 | ereditabilità |
+| `pb13-artificiale` | selezione artificiale | alta | 100 | 27 | selezione artificiale |
+
+Difficoltà: 7 base, 10 media, 6 alta.
+
+## biology-14
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb14-sigma` | l’ampiezza della deriva | media | 90 | 44.370 | varianza della frequenza; deriva genetica |
+| `pb14-urna` | l’urna di Wright e Fisher | base | 70 | 196 | urna di Wright e Fisher |
+| `pb14-eterozigosi` | la perdita di eterozigosi | media | 90 | 7308 | eterozigosi; perdita di eterozigosi |
+| `pb14-collo` | il collo di bottiglia | media | 90 | 356 | collo di bottiglia |
+| `pb14-fondatore` | l’effetto del fondatore | base | 70 | 39 | effetto del fondatore |
+| `pb14-armonica` | la media armonica | media | 100 | 74.200 | media armonica; popolazione efficace |
+| `pb14-fissazione` | fissazione e perdita di una mutazione neutra | base | 80 | 98 | fissazione; perdita di un allele |
+| `pb14-tempo` | il tempo di fissazione | alta | 110 | 3200 | tempo di fissazione |
+| `pb14-kimura` | il prodotto fra popolazione e coefficiente | alta | 120 | 782 | probabilità di fissazione; prodotto fra popolazione e coefficiente |
+| `pb14-haldane` | anche i vantaggi si perdono | media | 80 | 86 | probabilità di fissazione |
+| `pb14-quasineutro` | alleli quasi neutri | media | 80 | 100 | allele quasi neutro |
+| `pb14-coalescenza` | la coalescenza | media | 90 | 3300 | coalescenza; antenato comune più recente |
+| `pb14-eva` | l’antenato comune più recente | media | 80 | 51 | antenato comune più recente |
+| `pb14-sostituzione` | il tasso di sostituzione | media | 90 | 16.000 | tasso di sostituzione; teoria neutrale |
+| `pb14-orologio` | l’orologio molecolare | media | 90 | 13.346 | orologio molecolare; divergenza |
+| `pb14-distanza` | la distanza genetica | base | 80 | 13.659 | distanza genetica |
+| `pb14-polimorfismo` | polimorfismo e mutazioni neutre | alta | 100 | 25.083 | polimorfismo; mutazione neutra |
+| `pb14-linee` | linee parallele | media | 90 | 309 | linee parallele |
+| `pb14-varianza` | linee che divergono | alta | 100 | 1989 | linee parallele; varianza della frequenza |
+| `pb14-neutrale` | la teoria neutrale | base | 70 | 63 | teoria neutrale |
+| `pb14-vescicola` | la deriva all’origine della vita | alta | 100 | 4600 | deriva genetica |
+
+Difficoltà: 5 base, 11 media, 5 alta.
+
+## biology-15
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb15-albero` | leggere un albero | base | 70 | 37 | albero filogenetico; punta; nodo; radice |
+| `pb15-fratelli` | gruppi fratelli | base | 70 | 40 | gruppo fratello |
+| `pb15-ramo` | la lunghezza dei rami | media | 80 | 37 | lunghezza del ramo |
+| `pb15-allineamento` | sequenze omologhe e allineamento | media | 80 | 28 | sequenza omologa; allineamento |
+| `pb15-jukes` | il modello di Jukes e Cantor | alta | 100 | 2400 | modello di Jukes e Cantor |
+| `pb15-distanza` | la distanza evolutiva | alta | 110 | 64 | distanza evolutiva |
+| `pb15-saturazione` | la saturazione | alta | 110 | 251 | saturazione |
+| `pb15-upgma` | un metodo di distanza | media | 100 | 16.140 | metodo di distanza |
+| `pb15-parsimonia` | massima parsimonia | media | 80 | 27 | massima parsimonia |
+| `pb15-verosimiglianza` | massima verosimiglianza | media | 80 | 27 | massima verosimiglianza |
+| `pb15-sostegno` | il sostegno dei rami | media | 80 | 61 | sostegno dei rami |
+| `pb15-orologio` | l’orologio dell’RNA ribosomiale | media | 90 | 78 | orologio molecolare |
+| `pb15-separazione` | datare una separazione | alta | 110 | 2348 | orologio molecolare; distanza evolutiva |
+| `pb15-rrna` | perché l’RNA ribosomiale | media | 80 | 21 | RNA ribosomiale |
+| `pb15-archei` | i tre domini | base | 70 | 46 | dominio; archei |
+| `pb15-batteri` | batteri ed eucarioti | base | 70 | 50 | batteri; eucarioti |
+| `pb15-radice` | radicare l’albero universale | alta | 100 | 42 | radicamento con geni duplicati |
+| `pb15-orizzontale` | il trasferimento genico orizzontale | base | 70 | 29 | trasferimento genico orizzontale |
+| `pb15-asgard` | due domini o tre | media | 80 | 21 | ipotesi dei due domini |
+| `pb15-luca` | che cosa sappiamo di LUCA | media | 80 | 51 | LUCA |
+| `pb15-quando` | quando visse LUCA | base | 80 | 192 | LUCA |
+
+Difficoltà: 6 base, 10 media, 5 alta.
+
+## biology-16
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb16-dimezzamenti` | nuclidi padri e figli | base | 80 | 36 | decadimento radioattivo; nuclide padre; nuclide figlio |
+| `pb16-costante` | la costante di decadimento | media | 90 | 595 | costante di decadimento |
+| `pb16-eta` | la datazione radiometrica | alta | 110 | 1189 | datazione radiometrica |
+| `pb16-carbonio14` | il tempo di dimezzamento | media | 90 | 55 | tempo di dimezzamento |
+| `pb16-sistema` | quale orologio usare | base | 70 | 44 | datazione radiometrica |
+| `pb16-isocrona` | il metodo dell’isocrona | alta | 110 | 12.714 | isocrona |
+| `pb16-chiuso` | il sistema chiuso | media | 80 | 36 | sistema chiuso |
+| `pb16-zircone` | lo zircone | base | 70 | 21 | zircone |
+| `pb16-calendario` | la scala dei tempi geologici | base | 80 | 440 | scala dei tempi geologici |
+| `pb16-eoni` | gli eoni | base | 70 | 71 | scala dei tempi geologici |
+| `pb16-delta` | il valore delta carbonio tredici | media | 90 | 476 | delta carbonio tredici; rapporto isotopico |
+| `pb16-bilancio` | il bilancio degli isotopi | media | 100 | 269 | frazionamento isotopico; delta carbonio tredici |
+| `pb16-frazionamento` | il frazionamento isotopico | base | 70 | 21 | frazionamento isotopico |
+| `pb16-abiotico` | processi abiotici | media | 80 | 26 | processo abiotico |
+| `pb16-stromatoliti` | le stromatoliti | media | 80 | 133 | stromatolite |
+| `pb16-microfossili` | i microfossili e i loro imitatori | media | 80 | 156 | microfossile |
+| `pb16-biomarcatori` | biomarcatori e contaminazione | media | 80 | 21 | biomarcatore; contaminazione |
+| `pb16-miscela` | quanto pesa una contaminazione | media | 90 | 4614 | contaminazione |
+| `pb16-criteri` | il criterio di biogenicità | media | 80 | 22 | criterio di biogenicità; contesto geologico |
+| `pb16-potassio` | la datazione potassio-argon | alta | 110 | 40 | datazione radiometrica; nuclide figlio |
+| `pb16-dadi` | decadimento con i dadi | alta | 100 | 2208 | decadimento radioattivo; tempo di dimezzamento |
+
+Difficoltà: 6 base, 11 media, 4 alta.
+
+## biology-17
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb17-fotosistemi` | la fotosintesi ossigenica | base | 70 | 31 | fotosintesi ossigenica; cianobatteri |
+| `pb17-cianobatteri` | cianobatteri | base | 70 | 20 | cianobatteri |
+| `pb17-goe` | la grande ossidazione | media | 80 | 36 | grande ossidazione |
+| `pb17-zolfo` | lo zolfo indipendente dalla massa | media | 80 | 36 | zolfo indipendente dalla massa |
+| `pb17-bande` | ferro a bande e paleosuoli | media | 80 | 23 | ferro a bande; paleosuolo |
+| `pb17-serbatoio` | il serbatoio di ossigeno | base | 80 | 134 | serbatoio di ossigeno; stato stazionario |
+| `pb17-crescita` | avvicinarsi allo stato stazionario | alta | 100 | 3610 | stato stazionario; serbatoio di ossigeno |
+| `pb17-riducenti` | sorgente e pozzo | media | 90 | 2866 | sorgente e pozzo |
+| `pb17-residenza` | il tempo di residenza | media | 90 | 323 | tempo di residenza |
+| `pb17-passi` | il metodo passo per passo | media | 100 | 298 | stato stazionario |
+| `pb17-pal` | il livello atmosferico attuale | base | 80 | 54 | grande ossidazione |
+| `pb17-endosimbiosi` | l’endosimbiosi | media | 80 | 1999 | endosimbiosi; mitocondrio |
+| `pb17-cloroplasto` | la riduzione del genoma | alta | 110 | 79.376 | cloroplasto |
+| `pb17-respirazione` | la respirazione aerobica | base | 70 | 50 | respirazione aerobica |
+| `pb17-eucariote` | l’origine della cellula eucariotica | media | 80 | 61 | cellula eucariotica |
+| `pb17-sesso` | il costo del sesso | base | 80 | 63 | riproduzione sessuata |
+| `pb17-diffusione` | il limite di diffusione | alta | 100 | 71 | limite di diffusione |
+| `pb17-lamina` | organismi piatti | alta | 110 | 672 | limite di diffusione; pluricellularità |
+| `pb17-pluricellulari` | diventare pluricellulari | media | 80 | 39 | pluricellularità |
+| `pb17-lomagundi` | sorgenti di ossigeno nel ciclo del carbonio | alta | 100 | 49 | sorgente e pozzo |
+| `pb17-falsi` | falsi positivi e processi abiotici | media | 80 | 50 | falso positivo; processo abiotico; biosegnatura |
+
+Difficoltà: 6 base, 10 media, 5 alta.
+
+## biology-18
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb18-ipertermofilo` | ipertermofili | base | 70 | 26 | ipertermofilo; estremofilo |
+| `pb18-psicrofilo` | psicrofili | base | 70 | 20 | psicrofilo |
+| `pb18-tollerante` | estremofili ed estremotolleranti | media | 80 | 21 | estremotollerante |
+| `pb18-sopravvivenza` | crescita e sopravvivenza | media | 80 | 23 | crescita e sopravvivenza |
+| `pb18-acidofilo` | acidofili | media | 90 | 961 | acidofilo |
+| `pb18-protoni` | l’acido come risorsa | alta | 100 | 739 | acidofilo |
+| `pb18-alcalofilo` | alcalofili | base | 70 | 31 | alcalofilo |
+| `pb18-piezofilo` | piezofili | media | 90 | 101 | piezofilo |
+| `pb18-lune` | pressioni sotto il ghiaccio | media | 90 | 107 | piezofilo |
+| `pb18-raoult` | l’attività dell’acqua | media | 90 | 220 | attività dell'acqua |
+| `pb18-alofilo` | alofili e soluti compatibili | media | 80 | 21 | alofilo; soluto compatibile |
+| `pb18-xerofilo` | il limite dell’acqua disponibile | base | 70 | 45 | xerofilo; limite di attività dell'acqua |
+| `pb18-eutettico` | salamoie e punto eutettico | alta | 110 | 45 | punto eutettico; salamoia |
+| `pb18-d10` | radiotolleranti | media | 90 | 136 | radiotollerante |
+| `pb18-sterilita` | quale dose serve | media | 90 | 1843 | radiotollerante |
+| `pb18-spalla` | la spalla di resistenza | media | 100 | 142 | radiotollerante |
+| `pb18-dimezzante` | la dose dimezzante | media | 80 | 149 | dose dimezzante |
+| `pb18-marte` | radiazione e tempo su Marte | media | 90 | 800 | radiotollerante; quiescenza |
+| `pb18-spore` | la quiescenza | base | 70 | 20 | quiescenza |
+| `pb18-membrane` | adattamenti di membrana | media | 80 | 31 | adattamento di membrana |
+| `pb18-limite` | il limite di temperatura | media | 90 | 35 | limite di temperatura |
+
+Difficoltà: 5 base, 14 media, 2 alta.
+
+## biology-19
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb19-redox` | energia da una ossidoriduzione | media | 100 | 60 | energia libera; potenziale di riduzione |
+| `pb19-rapporto` | accettori più e meno energetici | media | 100 | 178 | accettore finale di elettroni; potenziale di riduzione |
+| `pb19-verso` | il verso degli elettroni | media | 80 | 648 | coppia redox |
+| `pb19-ossida` | chi si ossida e chi si riduce | base | 70 | 25 | ossidoriduzione |
+| `pb19-conta` | contare gli ATP | media | 100 | 36 | resa in ATP; respirazione aerobica |
+| `pb19-fermentare` | quanto glucosio per lo stesso ATP | base | 80 | 189 | fermentazione; resa in ATP |
+| `pb19-rendimento` | quanta energia finisce nell’ATP | media | 90 | 291 | respirazione aerobica; ATP |
+| `pb19-protoni` | quanti protoni per un ATP | alta | 100 | 225 | gradiente protonico |
+| `pb19-metano` | la metanogenesi fuori dallo stato standard | alta | 120 | 117 | quoziente di reazione; energia libera |
+| `pb19-soglia` | la soglia dell’idrogeno | alta | 120 | 21 | soglia energetica minima |
+| `pb19-sedimento` | la zonazione degli accettori | media | 80 | 39 | accettore finale di elettroni; respirazione anaerobica |
+| `pb19-denitrifica` | respirare il nitrato | base | 70 | 30 | respirazione anaerobica; ciclo dell'azoto |
+| `pb19-lievito` | perché si fermenta | media | 80 | 56 | fermentazione; glicolisi |
+| `pb19-glicolisi` | il bilancio della glicolisi | base | 70 | 38 | glicolisi |
+| `pb19-litotrofo` | energia dalle rocce | base | 70 | 56 | chemiolitotrofia |
+| `pb19-riftia` | una simbiosi senza luce | base | 70 | 21 | chemiosintesi |
+| `pb19-azoto` | il prezzo dell’azoto | media | 100 | 36 | fissazione dell'azoto |
+| `pb19-nitrifica` | il ciclo dell’azoto | base | 70 | 31 | ciclo dell'azoto |
+| `pb19-zolfo` | il ciclo dello zolfo | base | 70 | 30 | ciclo dello zolfo |
+| `pb19-metanotrofi` | il ciclo del carbonio | base | 70 | 50 | ciclo del carbonio |
+| `pb19-giorno` | quanto ATP in un giorno | media | 100 | 21 | ATP |
+| `pb19-sintasi` | chi produce l’ATP | media | 80 | 25 | gradiente protonico |
+| `pb19-valuta` | l’ATP come valuta | base | 70 | 21 | ATP |
+| `pb19-encelado` | energia chimica e abitabilità | media | 80 | 20 | chemiosintesi |
+
+Difficoltà: 10 base, 11 media, 3 alta.
+
+## biology-20
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb20-fotone` | l’energia dei fotoni | media | 90 | 71 | energia del fotone; fotone |
+| `pb20-elettronvolt` | quanti fotoni per un elettrone | media | 100 | 71 | fotone; fase luminosa |
+| `pb20-rendimento` | il rendimento teorico | media | 100 | 55 | rendimento quantico |
+| `pb20-otto` | otto fotoni per un ossigeno | base | 70 | 59 | fase luminosa; rendimento quantico |
+| `pb20-calvin` | il costo del ciclo di Calvin | base | 80 | 39 | fase oscura |
+| `pb20-notte` | la cosiddetta fase oscura | media | 80 | 23 | fase oscura; fase luminosa |
+| `pb20-curva` | la curva di risposta alla luce | media | 100 | 103.582 | curva di risposta alla luce |
+| `pb20-compensazione` | il punto di compensazione | media | 90 | 2320 | punto di compensazione |
+| `pb20-saturazione` | quanta luce per saturare | alta | 110 | 3004 | saturazione luminosa |
+| `pb20-fotoinibizione` | troppa luce | media | 80 | 25 | fotoinibizione |
+| `pb20-colore` | perché le foglie sono verdi | base | 70 | 21 | clorofilla; spettro di assorbimento |
+| `pb20-autunno` | i colori d’autunno | base | 70 | 36 | carotenoide; pigmento |
+| `pb20-wien` | il colore di una stella | base | 80 | 78 | legge di Wien |
+| `pb20-temperatura` | la temperatura dallo spettro | media | 80 | 71 | spettro stellare; legge di Wien |
+| `pb20-trappist` | fotoni utili attorno a una nana rossa | alta | 120 | 8554 | spettro stellare; radiazione fotosinteticamente attiva |
+| `pb20-pigmenti` | pigmenti per luce più rossa | media | 80 | 23 | pigmento; spettro stellare |
+| `pb20-blu` | conta il numero dei fotoni | media | 80 | 20 | rendimento quantico; energia del fotone |
+| `pb20-par` | il limite dei fotoni | media | 90 | 516 | radiazione fotosinteticamente attiva |
+| `pb20-zonafotica` | la zona fotica | alta | 100 | 113 | fotosintesi |
+| `pb20-ndvi` | un indice di vegetazione | media | 90 | 1053 | indice di vegetazione |
+| `pb20-bordo` | il bordo rosso | media | 80 | 30 | bordo rosso; biosegnatura spettrale |
+| `pb20-galileo` | una biofirma di superficie | media | 80 | 21 | biosegnatura spettrale |
+| `pb20-fotosintesi` | il bilancio della fotosintesi | base | 70 | 59 | fotosintesi |
+
+Difficoltà: 6 base, 14 media, 3 alta.
+
+## biology-21
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb21-generazioni` | la scissione binaria | media | 90 | 258 | scissione binaria; crescita esponenziale |
+| `pb21-raddoppio` | dal grafico al tempo di raddoppio | media | 90 | 264 | tempo di raddoppio |
+| `pb21-tasso` | il tasso specifico di crescita | base | 80 | 22 | tasso specifico di crescita |
+| `pb21-pendenza` | la scala semilogaritmica | media | 90 | 37 | scala semilogaritmica |
+| `pb21-latenza` | la fase di latenza | base | 70 | 20 | fase di latenza |
+| `pb21-esponenziale` | quando misurare | base | 70 | 23 | fase esponenziale |
+| `pb21-stazionaria` | la fase stazionaria | base | 70 | 25 | fase stazionaria |
+| `pb21-morte` | la fase di morte | media | 90 | 348 | fase di morte |
+| `pb21-piastra` | il conteggio su piastra | media | 90 | 2762 | conteggio su piastra; unità formanti colonia |
+| `pb21-ufc` | unità formanti colonia | base | 70 | 28 | unità formanti colonia |
+| `pb21-anomalia` | la grande anomalia del conteggio su piastra | media | 90 | 134 | grande anomalia del conteggio su piastra |
+| `pb21-torbidita` | la torbidità | media | 80 | 23 | torbidità |
+| `pb21-logistica` | la crescita logistica | media | 110 | 9712 | crescita logistica; capacità portante |
+| `pb21-flesso` | il punto di flesso | media | 100 | 3940 | punto di flesso |
+| `pb21-vmax` | la velocità massima | base | 80 | 586 | capacità portante; punto di flesso |
+| `pb21-monod` | l’equazione di Monod | media | 90 | 49.464 | equazione di Monod; tasso massimo di crescita |
+| `pb21-ks` | la costante di semisaturazione | media | 100 | 13.052 | costante di semisaturazione; tasso massimo di crescita |
+| `pb21-resa` | il rendimento di crescita | base | 80 | 101 | rendimento di crescita |
+| `pb21-chemostato` | il chemostato | alta | 120 | 19.774 | rendimento di crescita; equazione di Monod |
+| `pb21-oligotrofo` | oligotrofi e affinità | alta | 110 | 450 | oligotrofo; costante di semisaturazione |
+| `pb21-arrhenius` | crescere al freddo | alta | 120 | 1603 | tempo di raddoppio |
+| `pb21-rallentatore` | la vita al rallentatore | media | 90 | 37 | vita al rallentatore |
+| `pb21-speciale` | regioni speciali su Marte | media | 80 | 989 | protezione planetaria |
+| `pb21-salamoie` | sopravvivere e crescere | media | 80 | 520 | protezione planetaria |
+
+Difficoltà: 7 base, 14 media, 3 alta.
+
+## biology-22
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb22-flusso` | il flusso in unità terrestri | base | 80 | 2633 | flusso stellare; legge dell'inverso del quadrato |
+| `pb22-watt` | luminosità e flusso | media | 100 | 456 | luminosità; legge dell'inverso del quadrato |
+| `pb22-distanza` | dove cade un bordo | media | 90 | 248 | flusso efficace; zona abitabile |
+| `pb22-larghezza` | la larghezza della zona | media | 100 | 50 | limite interno; limite esterno |
+| `pb22-teq` | la temperatura di equilibrio | media | 100 | 798 | temperatura di equilibrio; albedo |
+| `pb22-stefan` | la legge di Stefan e Boltzmann | base | 80 | 58 | legge di Stefan e Boltzmann |
+| `pb22-strato` | il modello a uno strato | media | 100 | 325 | modello a uno strato; effetto serra |
+| `pb22-emissivita` | quanto infrarosso trattiene l’atmosfera | alta | 110 | 638 | emissività; modello a uno strato |
+| `pb22-venere` | albedo e bilancio radiativo | media | 80 | 21 | albedo; bilancio radiativo |
+| `pb22-interno` | il bordo interno | media | 80 | 25 | limite interno; serra umida |
+| `pb22-esterno` | il bordo esterno | media | 80 | 21 | limite esterno; serra massima |
+| `pb22-dentro` | dentro o fuori | media | 100 | 82.500 | zona abitabile; flusso efficace |
+| `pb22-sequenza` | quanto vive una stella | media | 90 | 24 | tempo di permanenza in sequenza principale |
+| `pb22-tipo` | il tipo spettrale | media | 80 | 25 | tipo spettrale |
+| `pb22-gough` | il Sole si accende lentamente | media | 100 | 29 | luminosità |
+| `pb22-giovane` | il Sole giovane e debole | media | 90 | 21 | temperatura di equilibrio; acqua liquida |
+| `pb22-scala` | distanza e temperatura | media | 80 | 31 | legge dell'inverso del quadrato; temperatura di equilibrio |
+| `pb22-galattica` | la zona abitabile galattica | media | 80 | 31 | zona abitabile galattica |
+| `pb22-maree` | acqua oltre il bordo esterno | base | 70 | 21 | acqua liquida |
+| `pb22-criterio` | un criterio sbagliato | media | 80 | 41 | bilancio radiativo; effetto serra |
+
+Difficoltà: 3 base, 16 media, 1 alta.
+
+## biology-23
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb23-pressione` | il peso dell’atmosfera | media | 100 | 18.411 | pressione atmosferica |
+| `pb23-scala` | l’altezza di scala | media | 100 | 4180 | pressione atmosferica; composizione atmosferica |
+| `pb23-quota` | la pressione in quota | media | 90 | 5527 | pressione atmosferica |
+| `pb23-dipolo` | quali gas trattengono il calore | base | 70 | 46 | composizione atmosferica; effetto serra |
+| `pb23-beer` | la legge di Beer e Lambert | base | 80 | 53 | legge di Beer e Lambert; profondità ottica |
+| `pb23-fogli` | misurare una profondità ottica | media | 90 | 668 | profondità ottica |
+| `pb23-emissivita` | profondità ottica ed emissività | media | 80 | 70 | emissività; profondità ottica |
+| `pb23-grigia` | l’atmosfera grigia | media | 100 | 950 | atmosfera grigia |
+| `pb23-tau` | quanto è opaca un’atmosfera | media | 100 | 503 | atmosfera grigia; effetto serra |
+| `pb23-emissione` | il livello di emissione | media | 90 | 6562 | livello di emissione; gradiente termico verticale |
+| `pb23-adiabatico` | il gradiente adiabatico | media | 90 | 172 | gradiente adiabatico |
+| `pb23-convezione` | convezione e profilo termico | base | 70 | 21 | convezione; gradiente termico verticale |
+| `pb23-forzante` | la forzante dell’anidride carbonica | media | 90 | 87 | sensibilità climatica; bilancio radiativo |
+| `pb23-sensibilita` | retroazioni e sensibilità climatica | alta | 110 | 176 | sensibilità climatica; retroazione del vapore acqueo |
+| `pb23-planck` | la retroazione di Planck | alta | 100 | 61 | legge di Stefan e Boltzmann |
+| `pb23-vapore` | la retroazione del vapore acqueo | media | 90 | 28 | retroazione del vapore acqueo |
+| `pb23-ghiaccio` | ghiaccio e albedo | base | 70 | 31 | retroazione del ghiaccio e dell'albedo |
+| `pb23-equilibri` | due climi per lo stesso Sole | media | 80 | 21 | equilibri multipli |
+| `pb23-pallaneve` | uscire dalla palla di neve | media | 80 | 25 | ciclo dei carbonati e dei silicati |
+| `pb23-termostato` | il termostato geologico | media | 80 | 24 | ciclo dei carbonati e dei silicati |
+| `pb23-tempi` | un termostato lento | media | 90 | 184 | ciclo dei carbonati e dei silicati |
+| `pb23-giovane` | quanto effetto serra serviva | media | 100 | 33 | temperatura di equilibrio; atmosfera grigia |
+| `pb23-albedo` | albedo e temperatura | media | 90 | 3627 | albedo; temperatura di equilibrio |
+| `pb23-zona` | il clima e la zona abitabile | media | 80 | 23 | zona abitabile |
+
+Difficoltà: 4 base, 18 media, 2 alta.
+
+## biology-24
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb24-keplero` | anni di pochi giorni | media | 90 | 2067 | terza legge di Keplero; periodo orbitale |
+| `pb24-semiasse` | periodo e distanza | base | 80 | 31 | periodo orbitale; flusso stellare |
+| `pb24-flusso` | il flusso di una nana rossa | base | 80 | 3568 | flusso stellare; zona abitabile |
+| `pb24-bordo` | quanto dura l’anno al bordo interno | alta | 120 | 3403 | zona abitabile; terza legge di Keplero |
+| `pb24-sincronizzazione` | il tempo di sincronizzazione | media | 100 | 1802 | tempo di sincronizzazione; forze di marea |
+| `pb24-sincrona` | una faccia sempre alla stella | base | 70 | 37 | rotazione sincrona |
+| `pb24-marea` | perché i pianeti si sincronizzano | media | 80 | 31 | forze di marea |
+| `pb24-giorno` | il giorno solare | alta | 110 | 3184 | rotazione sincrona; periodo orbitale |
+| `pb24-transito` | la probabilità di un transito | media | 90 | 1988 | nana rossa |
+| `pb24-profondita` | quanta luce oscura un pianeta | media | 90 | 1581 | nana rossa; massa stellare |
+| `pb24-superbrillamento` | l’energia di un superbrillamento | media | 100 | 7195 | superbrillamento; luminosità |
+| `pb24-xuv` | la frazione di alta energia | media | 90 | 2208 | raggi X; radiazione ultravioletta |
+| `pb24-fuga` | la fuga limitata dall’energia | alta | 120 | 25.536 | fuga idrodinamica; perdita atmosferica |
+| `pb24-oceani` | quanti oceani in un miliardo di anni | media | 100 | 863 | perdita atmosferica |
+| `pb24-vita` | una stella che non muore | media | 90 | 2379 | tempo di permanenza in sequenza principale |
+| `pb24-convettiva` | convezione completa | media | 80 | 27 | convezione completa |
+| `pb24-nanabruna` | il limite inferiore delle stelle | base | 70 | 22 | massa stellare; nana rossa |
+| `pb24-tipo` | il colore delle nane rosse | base | 70 | 33 | tipo spettrale |
+| `pb24-luminosita` | luminosità da raggio e temperatura | media | 100 | 1678 | luminosità |
+| `pb24-presequenza` | una giovinezza troppo luminosa | media | 80 | 21 | fase di presequenza principale; perdita atmosferica |
+| `pb24-ossigeno` | ossigeno senza vita | media | 80 | 29 | perdita atmosferica; radiazione ultravioletta |
+| `pb24-campo` | difendere l’atmosfera | media | 80 | 28 | campo magnetico planetario; attività stellare |
+| `pb24-brillamento` | i brillamenti | base | 70 | 29 | brillamento; attività stellare |
+| `pb24-roccia` | roccia nuda o atmosfera | alta | 120 | 153.153 | flusso stellare; perdita atmosferica |
+| `pb24-ultravioletto` | proteggersi dall’ultravioletto | base | 70 | 23 | radiazione ultravioletta |
+
+Difficoltà: 7 base, 14 media, 4 alta.
+
+## biology-25
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb25-grigio` | la temperatura di un pianeta ideale | media | 100 | 549 | bilancio radiativo; temperatura di equilibrio |
+| `pb25-misto` | l’albedo di un pianeta misto | base | 80 | 658 | albedo; copertura vegetale |
+| `pb25-beta` | la curva di crescita delle margherite | base | 80 | 54 | modello Daisyworld |
+| `pb25-portante` | quanto spazio occupano le margherite | media | 90 | 351 | capacità portante; punto di equilibrio |
+| `pb25-somma` | temperature simmetriche | media | 80 | 104 | punto di equilibrio; modello Daisyworld |
+| `pb25-albedo-necessaria` | quale albedo serve | media | 100 | 1678 | modello Daisyworld; parametro di controllo |
+| `pb25-locali` | le temperature locali | alta | 110 | 1092 | modello Daisyworld |
+| `pb25-neve` | neve e foresta | base | 80 | 2278 | copertura vegetale; albedo |
+| `pb25-sensibilita` | un punto di albedo | media | 100 | 1023 | retroazione fra ghiaccio e albedo; albedo |
+| `pb25-metano` | il metano da rinnovare | media | 100 | 105 | cicli biogeochimici; ciclo del carbonio |
+| `pb25-gaia` | l’idea di Lovelock | base | 70 | 21 | ipotesi Gaia |
+| `pb25-omeostatica` | le versioni dell’ipotesi Gaia | media | 80 | 31 | regolazione omeostatica; coevoluzione fra vita e ambiente |
+| `pb25-teleologico` | l’argomento teleologico | media | 80 | 22 | argomento teleologico |
+| `pb25-unita` | chi viene selezionato | media | 80 | 20 | unità di selezione; selezione naturale |
+| `pb25-margherita` | nessuna margherita ha uno scopo | base | 70 | 27 | selezione naturale; modello Daisyworld |
+| `pb25-negativa` | una retroazione stabilizzante | media | 80 | 24 | retroazione negativa; stabilità |
+| `pb25-positiva` | una retroazione che amplifica | media | 80 | 36 | retroazione positiva; retroazione fra ghiaccio e albedo |
+| `pb25-isteresi` | dipendere dalla storia | media | 90 | 26 | traiettoria del sistema; parametro di controllo |
+| `pb25-parametro` | il parametro di controllo | base | 70 | 23 | parametro di controllo |
+| `pb25-grigie` | margherite grigie | media | 80 | 21 | modello Daisyworld; regolazione omeostatica |
+| `pb25-serra` | un pianeta senza serra | media | 80 | 21 | effetto serra |
+| `pb25-silicati` | piante e rocce | media | 80 | 21 | alterazione delle rocce silicatiche; termostato geologico |
+| `pb25-carbonio` | il ciclo del carbonio e la vita | base | 70 | 51 | ciclo del carbonio; coevoluzione fra vita e ambiente |
+| `pb25-produttivita` | la produttività primaria | base | 70 | 23 | produttività primaria |
+| `pb25-medea` | Gaia e Medea | media | 80 | 21 | cicli biogeochimici; stabilità |
+
+Difficoltà: 8 base, 16 media, 1 alta.
+
+## biology-26
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb26-quota` | pressione e punto triplo | media | 90 | 58 | punto triplo; diagramma di fase dell'acqua |
+| `pb26-strato` | lo strato globale equivalente | media | 90 | 25.055 | ghiaccio nelle trappole fredde |
+| `pb26-oceano` | l’acqua del giovane Marte | media | 90 | 149 | rapporto fra deuterio e idrogeno |
+| `pb26-lago` | un lago in un cratere | media | 100 | 2204 | acqua liquida e abitabilità |
+| `pb26-sedimenti` | sedimenti e tempo | base | 80 | 150 | rocce sedimentarie e minerali dell'acqua |
+| `pb26-ebollizione` | bollire sul fondo di Hellas | alta | 120 | 37 | pressione di vapore ed ebollizione |
+| `pb26-deuterio` | quanta acqua si è persa | alta | 110 | 60 | rapporto fra deuterio e idrogeno |
+| `pb26-flusso` | il Sole giovane e Marte | media | 90 | 21 | zona abitabile |
+| `pb26-crosta` | acqua nelle rocce | base | 80 | 511 | argille, solfati e carbonati |
+| `pb26-atmosfera` | quanta atmosfera serve | media | 90 | 99 | perdita dell'atmosfera |
+| `pb26-sublima` | il ghiaccio che sparisce | base | 70 | 360 | sublimazione; diagramma di fase dell'acqua |
+| `pb26-hellas` | dove il ghiaccio può fondere | media | 80 | 21 | punto triplo |
+| `pb26-abitabile` | un lago abitabile | media | 80 | 31 | acqua liquida e abitabilità; elementi essenziali per la vita |
+| `pb26-energia` | energia dalle rocce di un lago | media | 80 | 36 | fonti di energia per la vita |
+| `pb26-abitato` | abitabile e abitato | base | 70 | 29 | ambiente abitabile e ambiente abitato |
+| `pb26-minerali` | minerali che raccontano l’acqua | media | 80 | 25 | rocce sedimentarie e minerali dell'acqua; argille, solfati e carbonati |
+| `pb26-ere` | argille, solfati e ossidi | media | 80 | 23 | argille, solfati e carbonati |
+| `pb26-sovrapposizione` | chi sta sotto è più antico | base | 70 | 23 | principio di sovrapposizione |
+| `pb26-crateri` | contare i crateri | media | 80 | 25 | datazione con il conteggio dei crateri |
+| `pb26-trappole` | dove resta il ghiaccio | base | 70 | 31 | ghiaccio nelle trappole fredde |
+| `pb26-perdita` | un pianeta che perde l’aria | media | 80 | 31 | perdita dell'atmosfera |
+| `pb26-salamoie` | salamoie e attività dell’acqua | media | 80 | 26 | attività dell'acqua |
+| `pb26-protezione` | proteggere Marte | media | 80 | 26 | protezione planetaria |
+| `pb26-fossili` | perché si cercano i laghi | base | 70 | 27 | fossilizzazione |
+
+Difficoltà: 7 base, 15 media, 2 alta.
+
+## biology-27
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb27-decadimento` | un gas senza sorgenti | media | 90 | 15.554 | tempo di vita di un gas; metano |
+| `pb27-dimezzamento` | tempo di vita e dimezzamento | base | 70 | 96 | tempo di vita di un gas |
+| `pb27-uno-per-cento` | quanto resta e quando | media | 90 | 84 | tempo di vita di un gas; metano |
+| `pb27-stagioni` | un tempo di vita dalle stagioni | alta | 110 | 9229 | tempo di vita di un gas; metano |
+| `pb27-produzione` | quanto produrre per mantenere un gas | media | 90 | 761 | tempo di vita di un gas |
+| `pb27-metano-totale` | tutto il metano di Marte | media | 110 | 5500 | metano |
+| `pb27-isotopi` | carbonio leggero | media | 90 | 25 | frazionamento isotopico del carbonio |
+| `pb27-perclorato` | ossigeno dal perclorato | media | 100 | 850 | perclorati; ossidanti del suolo |
+| `pb27-dose` | quanto dura una dose decimale | media | 100 | 64 | dose assorbita; dose decimale |
+| `pb27-esposizione` | l’età di esposizione | media | 100 | 4789 | età di esposizione; dose decimale |
+| `pb27-riassorbito` | il gas della seconda iniezione | base | 80 | 796 | rilascio marcato |
+| `pb27-scambio` | ossigeno appena bagnato | media | 80 | 30 | scambio gassoso; ossidanti del suolo |
+| `pb27-seconda` | una seconda iniezione | media | 80 | 24 | rilascio marcato; esperimento di controllo |
+| `pb27-controllo` | il controllo col calore | media | 80 | 21 | esperimento di controllo |
+| `pb27-pirolitico` | cercare chi fissa il carbonio | media | 80 | 23 | rilascio pirolitico |
+| `pb27-gcms` | molecole organiche bruciate | media | 80 | 36 | gascromatografia e spettrometria di massa; perclorati |
+| `pb27-meteorite` | rocce venute da Marte | base | 70 | 21 | meteorite marziano |
+| `pb27-alh` | la lezione di ALH84001 | media | 80 | 22 | biofirma potenziale; falso positivo |
+| `pb27-cherogene` | una materia organica antica | media | 80 | 21 | cherogene |
+| `pb27-alcani` | pari e dispari | media | 80 | 21 | molecole organiche; biofirma |
+| `pb27-serpentino` | metano senza vita | media | 80 | 21 | serpentinizzazione; metano |
+| `pb27-cheyava` | le macchie di leopardo | alta | 100 | 23 | ossidoriduzione nei sedimenti |
+| `pb27-scala` | la scala di confidenza | media | 80 | 25 | scala di confidenza |
+| `pb27-negativo` | assenza di prove | media | 80 | 21 | falso negativo |
+| `pb27-testimoni` | i tubi testimoni | base | 70 | 21 | contaminazione |
+| `pb27-protezione` | non portare la Terra su Marte | base | 70 | 23 | protezione planetaria; contaminazione |
+| `pb27-biofirme` | che cos’è una biofirma | base | 70 | 24 | biofirma |
+
+Difficoltà: 6 base, 19 media, 2 alta.
+
+## biology-28
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb28-pressione` | la pressione nell’oceano | base | 80 | 800 | pressione idrostatica |
+| `pb28-profondita` | quanto in basso | media | 90 | 141 | ghiaccio ad alta pressione; pressione idrostatica |
+| `pb28-crosta` | il peso della crosta | media | 90 | 108 | crosta di ghiaccio; densità del ghiaccio |
+| `pb28-galleggia` | quanto ghiaccio sta sotto | base | 80 | 63 | densità del ghiaccio; salamoia |
+| `pb28-conduzione` | il calore attraverso il ghiaccio | media | 100 | 716.380 | conduzione del calore; flusso di calore |
+| `pb28-potenza` | quanto calore esce dalla luna | media | 90 | 30 | flusso di calore; riscaldamento mareale |
+| `pb28-sinodico` | il campo che cambia direzione | media | 100 | 1349 | campo magnetico indotto |
+| `pb28-penetrazione` | quanto penetra il campo | alta | 120 | 1794 | conducibilità elettrica dell'acqua salata |
+| `pb28-risonanza` | la risonanza 1:2:4 | base | 70 | 68 | risonanza orbitale; satelliti galileiani |
+| `pb28-marea` | eccentricità, distanza e calore | media | 100 | 248 | eccentricità orbitale; riscaldamento mareale |
+| `pb28-volume` | quanta acqua sotto il ghiaccio | media | 100 | 279 | mondo oceanico |
+| `pb28-gravita` | la gravità di una luna | base | 80 | 1131 | satelliti galileiani |
+| `pb28-pennacchio` | un pennacchio | base | 80 | 2162 | pennacchio |
+| `pb28-indotto` | una prova magnetica | media | 80 | 31 | campo magnetico indotto; conducibilità elettrica dell'acqua salata |
+| `pb28-momento` | il momento d’inerzia | media | 80 | 23 | momento d'inerzia normalizzato |
+| `pb28-ellittica` | perché l’orbita resta ellittica | media | 80 | 21 | risonanza orbitale; eccentricità orbitale |
+| `pb28-circolare` | nessuna marea variabile | media | 80 | 33 | eccentricità orbitale; riscaldamento mareale |
+| `pb28-superficie` | una superficie giovane | base | 70 | 21 | crosta di ghiaccio |
+| `pb28-convezione` | ghiaccio che si muove | media | 80 | 21 | convezione nel ghiaccio |
+| `pb28-radiolisi` | una superficie bombardata | base | 70 | 25 | radiolisi; ossidanti |
+| `pb28-torre` | energia sotto il ghiaccio | media | 80 | 23 | donatore e accettore di elettroni; serpentinizzazione |
+| `pb28-salamoia` | acqua salata che gela | base | 70 | 24 | salamoia |
+| `pb28-galileo` | una sonda gettata in Giove | base | 70 | 23 | protezione planetaria |
+| `pb28-abitabile` | abitabile non vuol dire abitato | base | 70 | 24 | ambiente abitabile; mondo oceanico |
+| `pb28-altapressione` | ghiacci più densi dell’acqua | media | 80 | 21 | ghiaccio ad alta pressione |
+| `pb28-mondi` | che cos’è un mondo oceanico | base | 70 | 28 | mondo oceanico |
+
+Difficoltà: 11 base, 14 media, 1 alta.
+
+## biology-29
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb29-fuga` | la velocità di fuga | media | 100 | 2703 | velocità di fuga |
+| `pb29-massa` | fuga da massa e raggio | media | 90 | 874 | velocità di fuga |
+| `pb29-orbitale` | fuga e orbita | base | 70 | 146 | velocità orbitale; velocità di fuga |
+| `pb29-scala` | stimare senza rifare il conto | media | 90 | 1655 | velocità di fuga |
+| `pb29-vapore` | il vapore di un anno | base | 80 | 279 | pennacchio; criovulcanismo |
+| `pb29-polo` | il calore del polo sud | alta | 110 | 936 | strisce di tigre; riscaldamento mareale |
+| `pb29-sublimare` | quanto calore porta il vapore | media | 90 | 711 | criovulcanismo |
+| `pb29-evaporare` | sfuggire costa poco | media | 90 | 49 | velocità di fuga |
+| `pb29-molecole` | molecole veloci | media | 90 | 125 | pennacchio |
+| `pb29-idrogeno` | quanto idrogeno nel vapore | media | 90 | 21 | spettrometria di massa |
+| `pb29-potenza` | energia per i metanogeni | media | 100 | 255 | metanogenesi; energia libera di reazione |
+| `pb29-deltag` | energia libera fuori dallo stato standard | alta | 120 | 2816 | quoziente di reazione; energia libera di reazione |
+| `pb29-svuotare` | svuotare l’oceano | media | 100 | 16.926 | oceano globale |
+| `pb29-nucleo` | un nucleo poroso | alta | 110 | 34 | momento d'inerzia |
+| `pb29-criovulcanismo` | vulcani di ghiaccio | base | 70 | 24 | criovulcanismo |
+| `pb29-strisce` | dove escono i getti | base | 70 | 21 | strisce di tigre; crosta di ghiaccio |
+| `pb29-valvole` | getti regolati dalla marea | media | 80 | 21 | riscaldamento mareale; pennacchio |
+| `pb29-librazione` | una crosta che oscilla | media | 80 | 21 | librazione; oceano globale |
+| `pb29-silice` | silice dal fondale | media | 80 | 21 | silice colloidale; attività idrotermale |
+| `pb29-sali` | granelli salati | base | 70 | 21 | salinità |
+| `pb29-ph` | un oceano alcalino | media | 80 | 21 | pH alcalino |
+| `pb29-fosfati` | il fosforo che non mancava | media | 80 | 23 | fosfati; elementi essenziali |
+| `pb29-chnops` | gli elementi della vita | base | 70 | 23 | elementi essenziali |
+| `pb29-serpentino` | da dove viene l’idrogeno | media | 80 | 20 | serpentinizzazione |
+| `pb29-organiche` | ingredienti e vita | media | 80 | 21 | molecole organiche |
+| `pb29-cda` | uno strumento per la polvere | media | 80 | 24 | analizzatore di polvere; spettrometria di massa |
+| `pb29-cassini` | la fine di Cassini | base | 70 | 21 | protezione planetaria |
+| `pb29-risonanza` | una luna che non si ferma | media | 80 | 21 | risonanza orbitale |
+
+Difficoltà: 7 base, 18 media, 3 alta.
+
+## biology-30
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb30-scala` | un’atmosfera alta | media | 90 | 2511 | altezza di scala |
+| `pb30-colonna` | l’aria sopra un metro quadrato | base | 80 | 4248 | atmosfera di azoto |
+| `pb30-densita` | aria densa e fredda | media | 90 | 4722 | densità dell'atmosfera |
+| `pb30-teq` | la luce lontana dal Sole | media | 100 | 2040 | effetto serra |
+| `pb30-bilancio` | serra e anti-serra | base | 80 | 3248 | effetto anti-serra; effetto serra |
+| `pb30-arrhenius` | la chimica al freddo | alta | 120 | 201 | legge di Arrhenius; energia di attivazione |
+| `pb30-vanthoff` | equilibri al freddo | alta | 120 | 10.022 | legge di van 't Hoff; costante di equilibrio |
+| `pb30-jeans` | chi sfugge dall’atmosfera | alta | 110 | 462 | velocità di fuga |
+| `pb30-volo` | volare su Titano | media | 100 | 3021 | volo rotorico; densità dell'atmosfera |
+| `pb30-goccia` | pioggia lenta | media | 100 | 39.711 | ciclo del metano |
+| `pb30-ligeia` | il fondo di un mare di metano | media | 90 | 995 | laghi di idrocarburi |
+| `pb30-radicale` | frammenti reattivi | base | 70 | 21 | radicale; fotochimica |
+| `pb30-tholin` | i tholin | base | 70 | 24 | tholin |
+| `pb30-nebbia` | il colore di Titano | base | 70 | 21 | nebbia organica |
+| `pb30-antiserra` | una nebbia che raffredda | media | 80 | 25 | effetto anti-serra; nebbia organica |
+| `pb30-ciclo` | un ciclo di metano | base | 70 | 21 | ciclo del metano; laghi di idrocarburi |
+| `pb30-dune` | dune organiche | base | 70 | 21 | dune organiche |
+| `pb30-apolare` | un solvente diverso | media | 80 | 21 | solvente apolare |
+| `pb30-freddo` | reazioni che resistono al freddo | media | 80 | 26 | energia di attivazione; radicale |
+| `pb30-love` | quanto si deforma Titano | media | 80 | 20 | numero di Love |
+| `pb30-melma` | oceano o melma | media | 80 | 21 | ghiaccio ad alta pressione |
+| `pb30-chiralita` | una mano sola | media | 80 | 50 | chiralità |
+| `pb30-dragonfly` | gli strumenti di Dragonfly | base | 70 | 20 | spettrometria di massa |
+| `pb30-selk` | un cratere che fu un lago | media | 80 | 21 | cratere da impatto |
+| `pb30-azoto` | da dove viene l’azoto | alta | 90 | 26 | atmosfera di azoto |
+| `pb30-protezione` | non portare la Terra su Titano | base | 70 | 23 | protezione planetaria |
+
+Difficoltà: 9 base, 13 media, 4 alta.
+
+## biology-31
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb31-doppler` | uno spostamento minuscolo | media | 90 | 5539 | effetto Doppler; velocità radiale |
+| `pb31-semiampiezza` | quanto oscilla la stella | media | 100 | 759.440 | semiampiezza; velocità radiale |
+| `pb31-minima` | la massa minima | media | 100 | 559.300 | massa minima |
+| `pb31-inclinazione` | massa minima e massa vera | base | 80 | 2042 | massa minima |
+| `pb31-profondita` | la profondità del transito | base | 80 | 1785 | profondità del transito |
+| `pb31-raggio` | il raggio dal transito | media | 90 | 14.287 | profondità del transito; transito |
+| `pb31-durata` | quanto dura un transito | media | 100 | 2.982.240 | durata del transito |
+| `pb31-quante` | quante stelle guardare | media | 90 | 3293 | probabilità di transito |
+| `pb31-densita` | di che cosa è fatto | media | 90 | 1276 | densità media; super-Terra |
+| `pb31-angolo` | angoli piccolissimi | base | 80 | 9642 | immagine diretta |
+| `pb31-astrometria` | il cerchietto della stella | media | 100 | 928.510 | astrometria |
+| `pb31-orbita` | l’orbita di un gioviano caldo | media | 90 | 5601 | gioviano caldo |
+| `pb31-contrasto` | una lucciola accanto a un faro | media | 100 | 65.192 | contrasto |
+| `pb31-conteggio` | quanti pianeti in transito | media | 90 | 3336 | preferenze di un metodo; probabilità di transito |
+| `pb31-gioviani` | i primi pianeti trovati | media | 80 | 21 | gioviano caldo; preferenze di un metodo |
+| `pb31-falso` | un segnale che inganna | media | 80 | 22 | falso positivo |
+| `pb31-validazione` | confermare senza velocità radiali | media | 80 | 23 | validazione statistica; falso positivo |
+| `pb31-bordo` | un fondo curvo | media | 80 | 25 | oscuramento al bordo; curva di luce |
+| `pb31-microlente` | una lente fatta di gravità | media | 80 | 26 | microlente gravitazionale |
+| `pb31-coronografo` | oscurare la stella | base | 70 | 45 | coronografo; immagine diretta |
+| `pb31-valle` | la valle dei raggi | media | 80 | 21 | valle dei raggi |
+| `pb31-superterre` | i pianeti più comuni | base | 70 | 25 | super-Terra |
+| `pb31-sismologia` | stelle che vibrano | media | 80 | 28 | astrosismologia |
+| `pb31-zona` | nella zona abitabile non basta | base | 70 | 31 | zona abitabile |
+| `pb31-hubble` | risoluzione e contrasto | media | 80 | 25 | contrasto; immagine diretta |
+
+Difficoltà: 6 base, 19 media, 0 alta.
+
+## biology-32
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb32-altezza` | quanto si estende un’atmosfera | base | 80 | 87.725 | altezza di scala; massa molare media |
+| `pb32-segnale` | un anello di gas attorno al disco | media | 100 | 2.002.200 | spettro di trasmissione; anello atmosferico |
+| `pb32-rapporto` | idrogeno contro gas pesanti | base | 80 | 22.745 | massa molare media; altezza di scala |
+| `pb32-stella` | perché le nane rosse | base | 70 | 62 | spettro di trasmissione; rapporto segnale-rumore |
+| `pb32-rayleigh` | il blu diffuso | base | 70 | 756 | diffusione di Rayleigh |
+| `pb32-pendenza` | la pendenza verso il blu | alta | 120 | 63.674 | diffusione di Rayleigh; altezza di scala |
+| `pb32-numero` | dai numeri d’onda alle lunghezze d’onda | base | 70 | 497 | banda di assorbimento |
+| `pb32-eclissi` | la luce propria del pianeta | alta | 130 | 7.578.917 | eclissi secondaria; legge di Planck |
+| `pb32-bolometrica` | tutta la luce del pianeta | media | 90 | 170.644 | occultazione; eclissi secondaria |
+| `pb32-brillanza` | la temperatura di brillanza | alta | 140 | 3.252.150 | temperatura di brillanza; legge di Planck |
+| `pb32-transiti` | quanti transiti servono | media | 100 | 3921 | rapporto segnale-rumore |
+| `pb32-rumore` | sommare i transiti | base | 70 | 5406 | rapporto segnale-rumore |
+| `pb32-macchie` | una macchia che inganna | alta | 130 | 783.067 | contaminazione stellare; macchie e facole |
+| `pb32-gravita` | dalla massa all’altezza di scala | media | 110 | 8.520.785 | altezza di scala; spettro di trasmissione |
+| `pb32-banda` | quante altezze di scala vale una banda | alta | 120 | 7999 | banda di assorbimento; altezza di scala |
+| `pb32-anello` | quanto vale l’approssimazione | media | 90 | 25.575 | anello atmosferico |
+| `pb32-sigma` | quante deviazioni standard | media | 90 | 29.379 | significatività; rapporto segnale-rumore |
+| `pb32-terminatore` | una fascia sottile | base | 70 | 21 | terminatore; spettro di trasmissione |
+| `pb32-piatto` | uno spettro senza bande | media | 80 | 21 | nubi e foschie; atmosfera secondaria |
+| `pb32-inversione` | bande in emissione | media | 80 | 31 | inversione termica; eclissi secondaria |
+| `pb32-fase` | il punto caldo spostato | media | 80 | 21 | curva di fase |
+| `pb32-fotochimica` | una molecola fuori equilibrio | media | 80 | 21 | fotochimica |
+| `pb32-bayes` | dai dati ai parametri | media | 80 | 23 | inversione bayesiana |
+| `pb32-costiera` | rocce nude | media | 80 | 21 | linea costiera cosmica |
+| `pb32-occultazione` | che cosa scompare | base | 70 | 37 | occultazione; eclissi secondaria |
+| `pb32-molecola` | una banda a 4,3 micrometri | media | 80 | 25 | banda di assorbimento |
+| `pb32-sodio` | la prima atmosfera | base | 70 | 22 | spettro di trasmissione; banda di assorbimento |
+| `pb32-idrogeno` | più leggero, più alto | base | 70 | 22 | massa molare media; altezza di scala |
+| `pb32-secondaria` | atmosfere pesanti | media | 80 | 21 | atmosfera secondaria; massa molare media |
+| `pb32-tramonto` | il tramonto in un bicchiere | base | 70 | 20 | diffusione di Rayleigh |
+
+Difficoltà: 11 base, 14 media, 5 alta.
+
+## biology-33
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb33-flusso` | quanto deve produrre la sorgente | base | 80 | 1.491.761 | bilancio stazionario; tempo di vita |
+| `pb33-tonnellate` | dalle ppm alle tonnellate | media | 90 | 7944 | bilancio stazionario |
+| `pb33-due-atmosfere` | stessa abbondanza, sorgenti diverse | base | 80 | 1207 | tempo di vita; bilancio stazionario |
+| `pb33-accensione` | quanto tempo per arrivare allo stato stazionario | media | 90 | 5993 | bilancio stazionario; tempo di vita |
+| `pb33-costante` | quanto è spinta una reazione | alta | 110 | 4293 | disequilibrio chimico |
+| `pb33-ordini` | quanti ordini di grandezza | media | 90 | 140.366 | disequilibrio chimico; biofirma gassosa |
+| `pb33-bayes` | quanto pesa un indizio | media | 110 | 480.250 | teorema di Bayes; probabilità a priori |
+| `pb33-indizi` | più indizi indipendenti | alta | 120 | 2882 | rapporto di verosimiglianza; teorema di Bayes |
+| `pb33-altrove` | cercare in molti posti | media | 100 | 178 | teorema di Bayes |
+| `pb33-dimeri` | coppie di molecole in collisione | base | 80 | 193 | dimero; falso positivo |
+| `pb33-perdita` | ossigeno senza vita | base | 80 | 854 | falso positivo; fotochimica |
+| `pb33-rinnovo` | quanto dura l’ossigeno dell’aria | media | 100 | 835 | fotosintesi ossigenica |
+| `pb33-stagioni` | il respiro del pianeta | base | 70 | 6984 | biofirma temporale |
+| `pb33-ossidrile` | chi distrugge il metano | alta | 110 | 3781 | tempo di vita |
+| `pb33-coppia` | due gas che non dovrebbero convivere | media | 80 | 20 | biofirma gassosa; disequilibrio chimico |
+| `pb33-temporale` | un ritmo stagionale | base | 70 | 21 | biofirma temporale |
+| `pb33-sopravvivenza` | un gas che non dura | media | 80 | 30 | sopravvivenza |
+| `pb33-affidabilita` | anche i vulcani | media | 80 | 25 | affidabilità |
+| `pb33-rilevabilita` | bande nascoste | media | 80 | 31 | rilevabilità |
+| `pb33-negativo` | una biosfera invisibile | base | 70 | 29 | falso negativo |
+| `pb33-anti` | cibo intatto | media | 80 | 20 | anti-biofirma |
+| `pb33-metanogeni` | chi produce metano | base | 70 | 100 | metanogenesi |
+| `pb33-ozono` | poco ossigeno, molto ozono | media | 80 | 50 | ozono |
+| `pb33-gibbs` | il disequilibrio della Terra | media | 90 | 21 | energia di Gibbs disponibile; disequilibrio chimico |
+| `pb33-bordo` | un bordo spostato | media | 80 | 26 | bordo rosso; biofirma di superficie |
+| `pb33-verosimiglianza` | un indizio che non distingue | media | 80 | 21 | rapporto di verosimiglianza |
+| `pb33-secco` | un pianeta secco e freddo | media | 80 | 39 | fotochimica; falso positivo |
+| `pb33-runaway` | centinaia di bar di ossigeno | media | 80 | 50 | falso positivo; dimero |
+| `pb33-palloncini` | lievito o bicarbonato | base | 70 | 21 | biofirma |
+
+Difficoltà: 9 base, 17 media, 3 alta.
+
+## biology-34
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb34-riduzioni` | quante riduzioni decimali in un viaggio | media | 100 | 572.000 | dose decimale; dose annua |
+| `pb34-frazione` | quante spore restano | base | 80 | 153.755 | dose decimale |
+| `pb34-decimale` | ogni quanto si perde un fattore dieci | media | 90 | 54.432 | dose decimale; schermatura |
+| `pb34-viaggio-max` | quanto può durare il viaggio | media | 100 | 209.990 | traversata; dose decimale |
+| `pb34-rad` | la dose del viaggio verso Marte | base | 70 | 491 | dose annua; raggi cosmici galattici |
+| `pb34-calore` | il calore dell’ingresso | media | 90 | 980 | ingresso in atmosfera |
+| `pb34-fuga` | la velocità per andarsene | media | 90 | 7163 | velocità di fuga |
+| `pb34-energia` | l’energia per chilogrammo | base | 70 | 1097 | energia specifica di fuga; velocità di fuga |
+| `pb34-asimmetria` | uno scambio asimmetrico | media | 80 | 179 | energia specifica di fuga |
+| `pb34-trasferimento` | il viaggio più breve | media | 100 | 411 | traversata |
+| `pb34-carico` | da IVa a IVb | base | 80 | 295.556 | carico biologico; categorie COSPAR |
+| `pb34-forno` | temperatura e tempo di sterilizzazione | alta | 120 | 147.950 | sterilizzazione |
+| `pb34-europa` | la probabilità di contaminare un oceano | media | 110 | 48.955.500 | protezione planetaria; contaminazione diretta |
+| `pb34-arrhenius` | spore spinte dalla luce | alta | 120 | 2534 | panspermia |
+| `pb34-lito` | rocce con passeggeri | base | 70 | 25 | litopanspermia |
+| `pb34-espulsione` | partire senza fondere | media | 80 | 26 | espulsione; pressione d'urto |
+| `pb34-ingresso` | un interno freddo | base | 70 | 29 | ingresso in atmosfera |
+| `pb34-vento` | quale radiazione arriva dentro | media | 80 | 30 | vento solare; raggi cosmici galattici |
+| `pb34-schermo` | al buio si sopravvive | base | 70 | 22 | schermatura |
+| `pb34-categoria` | un lander che cerca la vita | media | 80 | 35 | categorie COSPAR; carico biologico |
+| `pb34-regione` | salamoie sotto la superficie | media | 80 | 30 | regioni speciali |
+| `pb34-pulita` | un batterio delle camere pulite | media | 80 | 23 | camera pulita |
+| `pb34-quarantena` | ventuno giorni isolati | base | 70 | 21 | quarantena |
+| `pb34-ritorno` | campioni da Marte | media | 80 | 37 | ritorno con restrizioni; contaminazione inversa |
+| `pb34-cassini` | un tuffo deliberato | media | 80 | 21 | contaminazione diretta; protezione planetaria |
+| `pb34-origine` | un problema spostato | base | 70 | 23 | panspermia |
+| `pb34-dibattito` | regole eccessive? | media | 80 | 25 | protezione planetaria; contaminazione diretta |
+
+Difficoltà: 9 base, 16 media, 2 alta.
+
+## biology-35
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb35-drake` | quante civiltà comunicanti | media | 100 | 7450 | equazione di Drake; durata di una civiltà |
+| `pb35-ritmo` | nascere e durare | base | 70 | 9.810.000 | durata di una civiltà; equazione di Drake |
+| `pb35-soli` | la probabilità di essere soli | alta | 100 | 46 | equazione di Drake; paradosso di Fermi |
+| `pb35-doppler` | lo spostamento dovuto al moto | media | 90 | 107.219 | segnale a banda stretta; SETI |
+| `pb35-deriva` | un segnale in deriva | media | 90 | 17.300 | segnale a banda stretta |
+| `pb35-blc1` | quale accelerazione | media | 90 | 110.100 | interferenza di origine umana; falso positivo |
+| `pb35-radiometro` | il segnale più debole che si sente | alta | 120 | 8.999.991 | equazione del radiometro; temperatura di sistema |
+| `pb35-portata` | fin dove si sente | media | 110 | 4.050.000 | potenza isotropa equivalente; rapporto segnale rumore |
+| `pb35-radice` | mille volte la potenza | base | 70 | 9902 | potenza isotropa equivalente |
+| `pb35-media` | mediare per vedere | base | 70 | 25.688 | rapporto segnale rumore |
+| `pb35-guadagno` | il guadagno di una parabola | alta | 120 | 5.424.510 | potenza isotropa equivalente |
+| `pb35-calore` | il calore di una civiltà | media | 90 | 857 | calore di scarto; eccesso infrarosso |
+| `pb35-bolla` | le stelle raggiunte dalla radio | media | 90 | 423 | tecnofirma |
+| `pb35-colonie` | attraversare la Galassia | base | 80 | 8754 | paradosso di Fermi |
+| `pb35-messaggi` | domanda e risposta | media | 100 | 1000 | durata di una civiltà |
+| `pb35-industria` | gas che la natura non produce | media | 80 | 100 | inquinante atmosferico artificiale; tecnofirma |
+| `pb35-biofirma` | tecnofirme e biofirme | base | 70 | 100 | biofirma; tecnofirma |
+| `pb35-stretta` | un segnale troppo stretto | base | 70 | 29 | segnale a banda stretta |
+| `pb35-pozza` | la pozza d’acqua | media | 80 | 39 | banda dell'acqua |
+| `pb35-onoff` | presente anche fuori dalla stella | media | 80 | 25 | interferenza di origine umana; falso positivo |
+| `pb35-verifica` | prima di annunciare | base | 70 | 24 | verifica indipendente |
+| `pb35-dyson` | una stella che scalda troppo | media | 80 | 23 | megastruttura; eccesso infrarosso |
+| `pb35-kic` | cali che dipendono dal colore | media | 80 | 20 | anomalia di transito; megastruttura |
+| `pb35-luci` | luci sul lato notturno | media | 80 | 20 | illuminazione artificiale |
+| `pb35-fermi` | dove sono tutti? | base | 70 | 21 | paradosso di Fermi |
+| `pb35-filtro` | un passaggio improbabile | media | 80 | 23 | grande filtro |
+| `pb35-soluzione` | un silenzio apparente | media | 80 | 20 | soluzione del paradosso |
+| `pb35-durata` | quanto dura una civiltà | base | 70 | 100 | durata di una civiltà |
+| `pb35-uso` | organizzare l’ignoranza | media | 80 | 21 | equazione di Drake |
+| `pb35-seti` | che cosa fa SETI | base | 70 | 23 | SETI |
+
+Difficoltà: 10 base, 17 media, 3 alta.
 
 ## chemistry-01
 

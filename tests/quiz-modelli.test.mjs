@@ -20,6 +20,14 @@ test('modelli: i segnaposti scrivono numeri, frazioni ridotte e segni espliciti'
     assert.equal(number(7), '7');
     assert.throws(() => frac(1, 0), /denominatore/);
     assert.throws(() => fill('{{1/0}}', {}), /non finito/);
+    // The article before a drawn number agrees with how the number is read.
+    const p = x => fill('Il \\({{x|1}}\\%\\) e del \\({{x|1}}\\%\\)', { x });
+    assert.equal(p(8), 'L’\\(8,0\\%\\) e dell’\\(8,0\\%\\)');
+    assert.equal(p(11), 'L’\\(11,0\\%\\) e dell’\\(11,0\\%\\)');
+    assert.equal(p(0.5), 'Lo \\(0,5\\%\\) e dello \\(0,5\\%\\)');
+    assert.equal(p(18), 'Il \\(18,0\\%\\) e del \\(18,0\\%\\)');
+    assert.equal(fill('nel \\({{y}}\\) e al \\({{z}}\\%\\)', { y: 1999, z: 1 }), 'nel \\(1999\\) e all’\\(1\\%\\)');
+    assert.equal(fill('il \\(1\\,500\\) e il \\(11\\,000\\)', {}), 'il \\(1\\,500\\) e il \\(11\\,000\\)');
     // The same seed gives the same sequence, so a simulation can be reopened identical.
     const a = random(seedOf('t', 5)), b = random(seedOf('t', 5));
     assert.equal(a(), b());

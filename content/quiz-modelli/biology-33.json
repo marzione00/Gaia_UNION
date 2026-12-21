@@ -1,0 +1,1419 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-33",
+ "planet": 107,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Biofirme e falsi positivi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb33-flusso",
+   "topic": "quanto deve produrre la sorgente",
+   "concepts": [
+    "bilancio stazionario",
+    "tempo di vita"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.1,
+     "to": 50.0,
+     "step": 0.1
+    },
+    {
+     "name": "tau",
+     "from": 1,
+     "to": 3000
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "c/tau",
+   "check": "risposta/(c/tau)-1",
+   "prompt": "Un gas ha abbondanza di \\({{c|1}}\\) ppm e tempo di vita di \\({{tau}}\\) anni. Quale flusso, in ppm all’anno, deve fornire una sorgente per mantenerlo in stato stazionario?",
+   "explanation": "Nello stato stazionario la produzione bilancia la distruzione: \\(F=c/\\tau={{c|1}}/{{tau}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) ppm all’anno. Per il metano terrestre, 1,95 ppm e 9,1 anni, circa 0,21 ppm all’anno.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) ppm/anno",
+   "distractors": [
+    {
+     "value": "c*tau",
+     "why": "Il flusso è l’abbondanza divisa per il tempo di vita."
+    },
+    {
+     "value": "tau/c",
+     "why": "Il flusso è l’abbondanza divisa per il tempo di vita."
+    },
+    {
+     "value": "c/tau*1000",
+     "why": "Quel valore è in parti per miliardo all’anno."
+    },
+    {
+     "value": "c*ln(2)/tau",
+     "why": "Il tempo di vita è definito dal fattore \\(\\mathrm e\\), e il bilancio è \\(F=c/\\tau\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb33-tonnellate",
+   "topic": "dalle ppm alle tonnellate",
+   "concepts": [
+    "bilancio stazionario"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "F",
+     "from": 0.001,
+     "to": 1.0,
+     "step": 0.001
+    },
+    {
+     "name": "Mm",
+     "values": [
+      16,
+      17,
+      28,
+      30,
+      32,
+      34,
+      44,
+      62
+     ]
+    }
+   ],
+   "guards": [
+    "abs(F)"
+   ],
+   "answer": "F*178*Mm",
+   "check": "risposta/(F*178*Mm)-1",
+   "prompt": "L’atmosfera terrestre contiene circa \\(1{,}78\\cdot10^{20}\\) moli di gas. A quanti milioni di tonnellate all’anno corrisponde un flusso di \\({{F|3}}\\) ppm all’anno di un gas con massa molare \\({{Mm}}\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Si producono \\({{F|3}}\\cdot10^{-6}\\cdot1{,}78\\cdot10^{20}\\simeq{{F*1.78e14/pow(10,floor(log10(F*1.78e14)))|2}}\\cdot10^{{{floor(log10(F*1.78e14))}}}\\) moli all’anno, cioè \\({{F*1.78e14*Mm/pow(10,floor(log10(F*1.78e14*Mm)))|2}}\\cdot10^{{{floor(log10(F*1.78e14*Mm))}}}\\ \\mathrm g\\), circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) milioni di tonnellate. Per il metano, 0,214 ppm all’anno danno circa 610 milioni di tonnellate.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{Mt}\\)",
+   "distractors": [
+    {
+     "value": "F*178",
+     "why": "Le moli vanno moltiplicate per la massa molare."
+    },
+    {
+     "value": "F*178*Mm*1e6",
+     "why": "Quel valore è in tonnellate."
+    },
+    {
+     "value": "F*1.78e20*Mm",
+     "why": "Una parte per milione vale \\(10^{-6}\\), e il risultato va espresso in milioni di tonnellate."
+    },
+    {
+     "value": "F*178/Mm",
+     "why": "La massa è il numero di moli per la massa molare."
+    }
+   ]
+  },
+  {
+   "id": "pb33-due-atmosfere",
+   "topic": "stessa abbondanza, sorgenti diverse",
+   "concepts": [
+    "tempo di vita",
+    "bilancio stazionario"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t1",
+     "from": 5.0,
+     "to": 20.0,
+     "step": 0.5
+    },
+    {
+     "name": "t2",
+     "from": 100,
+     "to": 5000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(t1)"
+   ],
+   "answer": "t2/t1",
+   "check": "risposta-t2/t1",
+   "prompt": "Su un pianeta ricco di ossigeno il metano ha un tempo di vita di \\({{t1|1}}\\) anni; su un altro, senza ossigeno, di \\({{t2}}\\) anni. Per mantenere la stessa abbondanza, quante volte più piccola può essere la sorgente sul secondo pianeta?",
+   "explanation": "Con \\(F=c/\\tau\\) e la stessa abbondanza il rapporto fra i flussi è \\({{t2}}/{{t1|1}}\\simeq{{risposta|0}}\\). Senza un modello del tempo di vita, la stessa abbondanza può indicare una biosfera intensa o una piccola sorgente geologica.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "t2-t1",
+     "why": "Il flusso è inversamente proporzionale al tempo di vita."
+    },
+    {
+     "value": "sqrt(t2/t1)",
+     "why": "Il flusso è inversamente proporzionale al tempo di vita."
+    },
+    {
+     "value": "pow(t2/t1,2)",
+     "why": "Il flusso è inversamente proporzionale al tempo di vita."
+    },
+    {
+     "value": "t2/t1/2",
+     "why": "Il rapporto fra i flussi è il rapporto fra i tempi di vita."
+    }
+   ]
+  },
+  {
+   "id": "pb33-accensione",
+   "topic": "quanto tempo per arrivare allo stato stazionario",
+   "concepts": [
+    "bilancio stazionario",
+    "tempo di vita"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "tau",
+     "from": 1.0,
+     "to": 500.0,
+     "step": 0.5
+    },
+    {
+     "name": "p",
+     "values": [
+      0.63,
+      0.75,
+      0.8,
+      0.9,
+      0.95,
+      0.99
+     ]
+    }
+   ],
+   "guards": [
+    "abs(tau)"
+   ],
+   "answer": "tau*ln(1/(1-p))",
+   "check": "risposta-tau*ln(1/(1-p))",
+   "prompt": "Una sorgente costante si accende al tempo zero, e il gas ha tempo di vita di \\({{tau|1}}\\) anni; l’abbondanza cresce come \\(c(t)=F\\tau(1-\\mathrm e^{-t/\\tau})\\). Dopo quanto tempo l’abbondanza arriva a una frazione \\({{p|2}}\\) del valore stazionario?",
+   "explanation": "Si richiede \\(\\mathrm e^{-t/\\tau}={{1-p|2}}\\), cioè \\(t=\\tau\\ln(1/{{1-p|2}})\\simeq{{risposta|1}}\\) anni. Per il metano, con 9,1 anni, il 90% si raggiunge in circa 21 anni.",
+   "format": "\\({{valore|1}}\\) anni",
+   "distractors": [
+    {
+     "value": "tau*p",
+     "why": "La crescita è esponenziale."
+    },
+    {
+     "value": "tau*log10(1/(1-p))",
+     "why": "Serve il logaritmo naturale."
+    },
+    {
+     "value": "tau/(1-p)",
+     "why": "Va risolta \\(\\mathrm e^{-t/\\tau}=1-p\\)."
+    },
+    {
+     "value": "tau*ln(1/p)",
+     "why": "Va risolta \\(\\mathrm e^{-t/\\tau}=1-p\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb33-costante",
+   "topic": "quanto è spinta una reazione",
+   "concepts": [
+    "disequilibrio chimico"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "G",
+     "from": 100,
+     "to": 900,
+     "step": 10
+    },
+    {
+     "name": "T",
+     "from": 250,
+     "to": 800,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "max(0,abs(T-298)-15)"
+   ],
+   "answer": "G*1000/(8.314*T*ln(10))",
+   "check": "risposta-G*1000/(8.314*T*ln(10))",
+   "prompt": "Una reazione fra gas atmosferici ha \\(\\Delta_rG^\\circ=-{{G}}\\ \\mathrm{kJ/mol}\\). Con \\(\\ln K=-\\Delta_rG^\\circ/(RT)\\) e \\(R=8{,}314\\ \\mathrm{J/(mol\\,K)}\\), quanto vale \\(\\log_{10}K\\) a \\({{T}}\\ \\mathrm K\\)?",
+   "explanation": "Si ha \\(\\ln K={{G}}\\,000/(8{,}314\\cdot{{T}})\\simeq{{G*1000/(8.314*T)|1}}\\), e dividendo per \\(\\ln10\\) \\(\\log_{10}K\\simeq{{risposta|1}}\\). Per la combustione del metano a 288 K l’equilibrio lascerebbe meno di una molecola di metano in tutta l’atmosfera.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "G*1000/(8.314*T)",
+     "why": "Quello è il logaritmo naturale."
+    },
+    {
+     "value": "G*1000/(0.08206*T*ln(10))",
+     "why": "Con l’energia in joule va usata \\(R=8{,}314\\ \\mathrm{J/(mol\\,K)}\\)."
+    },
+    {
+     "value": "G*1000/(8.314*298*ln(10))",
+     "why": "Va usata la temperatura data."
+    },
+    {
+     "value": "G*1000/(8.314*T*ln(10))/2",
+     "why": "Il logaritmo decimale è \\(\\ln K/\\ln10\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb33-ordini",
+   "topic": "quanti ordini di grandezza",
+   "concepts": [
+    "disequilibrio chimico",
+    "biofirma gassosa"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.1,
+     "to": 100.0,
+     "step": 0.1
+    },
+    {
+     "name": "L",
+     "from": -160,
+     "to": -20
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "log10(c*1e-6)-L",
+   "check": "risposta-(log10(c*1e-6)-L)",
+   "prompt": "Un modello all’equilibrio chimico prevede per un gas una pressione parziale di \\(10^{ {{L}} }\\) bar; in un’atmosfera di circa 1 bar se ne misurano \\({{c|1}}\\) ppm. Di quanti ordini di grandezza l’abbondanza osservata supera quella di equilibrio?",
+   "explanation": "L’abbondanza osservata è \\({{c|1}}\\cdot10^{-6}\\) bar, cioè \\(10^{ {{log10(c*1e-6)|2}} }\\) bar: supera quella di equilibrio di circa \\({{risposta|1}}\\) ordini di grandezza. Per il metano terrestre la differenza supera centoquaranta ordini.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "log10(c)-L",
+     "why": "Le ppm vanno convertite in bar, con un fattore \\(10^{-6}\\)."
+    },
+    {
+     "value": "-L-log10(c*1e-6)",
+     "why": "Va fatta la differenza fra il logaritmo osservato e quello di equilibrio."
+    },
+    {
+     "value": "ln(c*1e-6)-L",
+     "why": "Gli ordini di grandezza si contano con il logaritmo decimale."
+    },
+    {
+     "value": "(log10(c*1e-6)-L)*ln(10)",
+     "why": "Gli ordini di grandezza si contano in base dieci."
+    }
+   ]
+  },
+  {
+   "id": "pb33-bayes",
+   "topic": "quanto pesa un indizio",
+   "concepts": [
+    "teorema di Bayes",
+    "probabilità a priori"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.001,
+     "to": 0.2,
+     "step": 0.001
+    },
+    {
+     "name": "a",
+     "from": 0.5,
+     "to": 0.99,
+     "step": 0.01
+    },
+    {
+     "name": "b",
+     "from": 0.01,
+     "to": 0.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,a-b-0.05)"
+   ],
+   "answer": "100*a*p/(a*p+b*(1-p))",
+   "check": "risposta-100*a*p/(a*p+b*(1-p))",
+   "prompt": "La probabilità a priori che un pianeta sia abitato vale \\({{p|3}}\\). Un indizio si osserva con probabilità \\({{a|2}}\\) se il pianeta è abitato e \\({{b|2}}\\) se non lo è. Con il teorema di Bayes, quale probabilità a posteriori ha l’ipotesi della vita?",
+   "explanation": "Si ha \\(P(V\\mid D)={{a|2}}\\cdot{{p|3}}/({{a|2}}\\cdot{{p|3}}+{{b|2}}\\cdot{{1-p|3}})\\simeq{{risposta|2}}\\%\\). Con una probabilità a priori bassa, un solo indizio lascia la fiducia ancora bassa.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*a",
+     "why": "Quella è la probabilità dell’indizio se il pianeta è abitato."
+    },
+    {
+     "value": "100*a*p",
+     "why": "Va divisa per la probabilità totale di osservare l’indizio."
+    },
+    {
+     "value": "100*p",
+     "why": "L’indizio cambia la probabilità a priori."
+    },
+    {
+     "value": "100*(1-b)",
+     "why": "Quella è la probabilità di non osservare l’indizio senza vita."
+    }
+   ]
+  },
+  {
+   "id": "pb33-indizi",
+   "topic": "più indizi indipendenti",
+   "concepts": [
+    "rapporto di verosimiglianza",
+    "teorema di Bayes"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "p0",
+     "from": 0.001,
+     "to": 0.1,
+     "step": 0.001
+    },
+    {
+     "name": "L",
+     "from": 2,
+     "to": 100
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,0.95-p0/(1-p0)*pow(L,n)/(1+p0/(1-p0)*pow(L,n)))",
+    "max(0,p0/(1-p0)*pow(L,n)/(1+p0/(1-p0)*pow(L,n))-0.01)"
+   ],
+   "answer": "100*p0/(1-p0)*pow(L,n)/(1+p0/(1-p0)*pow(L,n))",
+   "check": "risposta-100*p0/(1-p0)*pow(L,n)/(1+p0/(1-p0)*pow(L,n))",
+   "prompt": "La probabilità a priori che un pianeta sia abitato vale \\({{p0|3}}\\). Si osservano \\({{n}}\\) indizi indipendenti, ciascuno con rapporto di verosimiglianza \\({{L}}\\). Quale probabilità a posteriori ha l’ipotesi della vita?",
+   "explanation": "Il rapporto a priori \\({{p0|3}}/{{1-p0|3}}\\) va moltiplicato per \\({{L}}^{ {{n}} }\\): diventa \\({{p0/(1-p0)*pow(L,n)/pow(10,floor(log10(p0/(1-p0)*pow(L,n))))|2}}\\cdot10^{{{floor(log10(p0/(1-p0)*pow(L,n)))}}}\\), e la probabilità \\(O/(1+O)\\simeq{{risposta|1}}\\%\\). Due bande dello stesso gas contano come un solo indizio.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*p0/(1-p0)*L*n/(1+p0/(1-p0)*L*n)",
+     "why": "Gli indizi indipendenti moltiplicano i rapporti di verosimiglianza."
+    },
+    {
+     "value": "100*p0/(1-p0)*L/(1+p0/(1-p0)*L)",
+     "why": "Indizi indipendenti contano tutti."
+    },
+    {
+     "value": "100*p0*pow(L,n)",
+     "why": "Il rapporto di verosimiglianza moltiplica il rapporto fra le probabilità, diverso dalla probabilità."
+    },
+    {
+     "value": "100*p0",
+     "why": "Gli indizi cambiano la probabilità a priori."
+    }
+   ]
+  },
+  {
+   "id": "pb33-altrove",
+   "topic": "cercare in molti posti",
+   "concepts": [
+    "teorema di Bayes"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 60
+    },
+    {
+     "name": "q",
+     "values": [
+      0.0027,
+      0.01,
+      0.0455,
+      0.05
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,n*q-0.12)"
+   ],
+   "answer": "100*(1-pow(1-q,n))",
+   "check": "risposta-100*(1-pow(1-q,n))",
+   "prompt": "In uno spettro si cercano \\({{n}}\\) molecole diverse; ciascuna ha, per puro caso, una probabilità \\({{q}}\\) di dare un segnale apparente. Qual è la probabilità che almeno una lo dia?",
+   "explanation": "La probabilità che nessuna lo dia è \\((1-{{q}})^{ {{n}} }\\), quindi almeno una con probabilità \\(1-{{pow(1-q,n)|3}}\\simeq{{risposta|1}}\\%\\). È l’effetto della ricerca altrove: per questo i fisici chiedono cinque deviazioni standard.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*n*q",
+     "why": "Le probabilità di eventi non esclusivi si combinano con il complemento."
+    },
+    {
+     "value": "100*q",
+     "why": "Si cercano molte molecole."
+    },
+    {
+     "value": "100*pow(1-q,n)",
+     "why": "Quella è la probabilità che nessuna dia il segnale."
+    },
+    {
+     "value": "100/n",
+     "why": "La probabilità dipende da quella di ciascuna molecola."
+    }
+   ]
+  },
+  {
+   "id": "pb33-dimeri",
+   "topic": "coppie di molecole in collisione",
+   "concepts": [
+    "dimero",
+    "falso positivo"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.5,
+     "to": 100.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "pow(p/0.21,2)",
+   "check": "risposta/pow(p/0.21,2)-1",
+   "prompt": "L’assorbimento dei dimeri O₂-O₂ è proporzionale al quadrato della pressione dell’ossigeno. Di quante volte è più intenso su un pianeta con \\({{p|1}}\\) bar di ossigeno rispetto alla Terra, con 0,21 bar?",
+   "explanation": "Il rapporto è \\(({{p|1}}/0{,}21)^2\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Bande dei dimeri così intense indicano molto più ossigeno di quanto la fotosintesi ne mantenga, e fanno pensare a un’origine senza vita.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "p/0.21",
+     "why": "L’assorbimento va con il quadrato della pressione."
+    },
+    {
+     "value": "pow(p/0.21,4)",
+     "why": "L’assorbimento va con il quadrato della pressione."
+    },
+    {
+     "value": "pow(p,2)",
+     "why": "Va fatto il rapporto con la pressione terrestre."
+    },
+    {
+     "value": "sqrt(p/0.21)",
+     "why": "L’assorbimento va con il quadrato della pressione."
+    }
+   ]
+  },
+  {
+   "id": "pb33-perdita",
+   "topic": "ossigeno senza vita",
+   "concepts": [
+    "falso positivo",
+    "fotochimica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "t",
+     "from": 10,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "r*t/0.21",
+   "check": "risposta/(r*t/0.21)-1",
+   "prompt": "Durante un effetto serra incontrollato, la luce ultravioletta scinde il vapore acqueo e l’idrogeno sfugge: l’ossigeno si accumula al ritmo di \\({{r|1}}\\) bar per milione di anni, per \\({{t}}\\) milioni di anni. Quante volte la pressione di ossigeno terrestre, 0,21 bar, si accumula?",
+   "explanation": "Si accumulano \\({{r|1}}\\cdot{{t}}={{r*t|0}}\\) bar, circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) volte la pressione terrestre. Un pianeta di una nana rossa può così avere un’atmosfera di ossigeno senza alcuna vita.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "r*t",
+     "why": "Quella è la pressione accumulata, in bar."
+    },
+    {
+     "value": "r*t*0.21",
+     "why": "Va fatto il rapporto con la pressione terrestre."
+    },
+    {
+     "value": "r*t/0.21/1000",
+     "why": "Il ritmo è per milione di anni e la durata in milioni di anni."
+    },
+    {
+     "value": "r/0.21",
+     "why": "L’ossigeno si accumula per tutta la durata."
+    }
+   ]
+  },
+  {
+   "id": "pb33-rinnovo",
+   "topic": "quanto dura l’ossigeno dell’aria",
+   "concepts": [
+    "fotosintesi ossigenica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "N",
+     "from": 20,
+     "to": 200,
+     "step": 5
+    },
+    {
+     "name": "x",
+     "from": 0.05,
+     "to": 0.3,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "x*1.78e20/(N*1e15/12)",
+   "check": "risposta/(x*1.78e20/(N*1e15/12))-1",
+   "prompt": "Un pianeta ha un’atmosfera di \\(1{,}78\\cdot10^{20}\\) moli, con una frazione \\({{x|2}}\\) di ossigeno. La fotosintesi ossigenica fissa \\({{N}}\\) miliardi di tonnellate di carbonio all’anno, liberando una mole di ossigeno per mole di carbonio. In quanti anni rinnova l’ossigeno dell’atmosfera?",
+   "explanation": "Si producono \\({{N}}\\cdot10^{15}/12\\simeq{{N*1e15/12/pow(10,floor(log10(N*1e15/12)))|2}}\\cdot10^{{{floor(log10(N*1e15/12))}}}\\) moli di ossigeno all’anno, e l’atmosfera ne contiene \\({{x*1.78e20/pow(10,floor(log10(x*1.78e20)))|2}}\\cdot10^{{{floor(log10(x*1.78e20))}}}\\): il rapporto è circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. Per la Terra, con 105 miliardi di tonnellate, circa 4300 anni.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "x*1.78e20/(N*1e15/32)",
+     "why": "Le moli si contano sul carbonio fissato, con massa molare 12 g/mol."
+    },
+    {
+     "value": "x*1.78e20/(N*1e12/12)",
+     "why": "Un miliardo di tonnellate vale \\(10^{15}\\ \\mathrm g\\)."
+    },
+    {
+     "value": "1.78e20/(N*1e15/12)",
+     "why": "Conta soltanto la frazione di ossigeno."
+    },
+    {
+     "value": "x*1.78e20/(N*1e15)",
+     "why": "La massa di carbonio va divisa per la massa molare."
+    }
+   ]
+  },
+  {
+   "id": "pb33-stagioni",
+   "topic": "il respiro del pianeta",
+   "concepts": [
+    "biofirma temporale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1.0,
+     "to": 20.0,
+     "step": 0.5
+    },
+    {
+     "name": "c",
+     "from": 200,
+     "to": 2000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "100*d/c",
+   "check": "risposta-100*d/c",
+   "prompt": "Su un pianeta la concentrazione di anidride carbonica oscilla ogni anno di \\({{d|1}}\\) ppm fra il massimo e il minimo, attorno a un valore medio di \\({{c}}\\) ppm. Quale frazione della concentrazione rappresenta l’oscillazione?",
+   "explanation": "L’oscillazione vale \\({{d|1}}/{{c}}\\simeq{{risposta|2}}\\%\\). A Mauna Loa circa 6 ppm su 426, l’1,4%: per vederla su un pianeta lontano servirebbe una precisione migliore dell’uno per cento in momenti diversi dell’anno.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*c/d",
+     "why": "La frazione è l’oscillazione divisa per la concentrazione."
+    },
+    {
+     "value": "100*d/(2*c)",
+     "why": "L’oscillazione data è già la differenza fra massimo e minimo."
+    },
+    {
+     "value": "1000*d/c",
+     "why": "Quel valore è in parti per mille."
+    },
+    {
+     "value": "100*(c-d)/c",
+     "why": "Conta l’oscillazione rispetto alla media."
+    }
+   ]
+  },
+  {
+   "id": "pb33-ossidrile",
+   "topic": "chi distrugge il metano",
+   "concepts": [
+    "tempo di vita"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "km",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.1
+    },
+    {
+     "name": "oh",
+     "from": 0.2,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(km)"
+   ],
+   "answer": "1e9/(km*oh)/3.156e7",
+   "check": "risposta/(1e9/(km*oh)/3.156e7)-1",
+   "prompt": "Il metano reagisce con il radicale ossidrile con costante \\(k={{km|1}}\\cdot10^{-15}\\ \\mathrm{cm^3/s}\\); la concentrazione media del radicale è \\({{oh|1}}\\cdot10^6\\ \\mathrm{cm^{-3}}\\). Con \\(\\tau=1/(k[\\mathrm{OH}])\\), quanti anni dura il metano, con \\(3{,}156\\cdot10^7\\ \\mathrm s\\) in un anno?",
+   "explanation": "Si ha \\(\\tau=1/({{km|1}}\\cdot10^{-15}\\cdot{{oh|1}}\\cdot10^6)\\simeq{{1e9/(km*oh)/pow(10,floor(log10(1e9/(km*oh))))|2}}\\cdot10^{{{floor(log10(1e9/(km*oh)))}}}\\ \\mathrm s\\), circa \\({{risposta|1}}\\) anni. Con i valori terrestri, circa nove anni, come stimato dalle misure.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\) anni",
+   "distractors": [
+    {
+     "value": "1e9/(km*oh)/86400",
+     "why": "Quel valore è in giorni."
+    },
+    {
+     "value": "km*oh*31.69",
+     "why": "Il tempo di vita è l’inverso della velocità di reazione."
+    },
+    {
+     "value": "1e9/km/3.156e7",
+     "why": "Conta anche la concentrazione del radicale."
+    },
+    {
+     "value": "1e9/(km*oh)/3.156e7*ln(2)",
+     "why": "Il tempo di vita è definito dal fattore \\(\\mathrm e\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb33-coppia",
+   "topic": "due gas che non dovrebbero convivere",
+   "concepts": [
+    "biofirma gassosa",
+    "disequilibrio chimico"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.5,
+     "to": 10.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un’atmosfera si misurano il 21% di ossigeno e \\({{c|1}}\\) ppm di metano. Perché la coppia è un indizio di vita più forte di ciascun gas da solo?",
+   "explanation": "Ossigeno e metano reagiscono fra loro: all’equilibrio il metano sarebbe praticamente assente. Se convivono, qualcosa li rinnova di continuo più in fretta di quanto reagiscano. È l’idea di Lovelock, confermata da Sagan con la sonda Galileo.",
+   "choices": [
+    {
+     "text": "perché reagiscono fra loro e vanno riforniti di continuo",
+     "correct": true
+    },
+    {
+     "text": "perché il metano è prodotto soltanto dalla vita",
+     "why": "Il metano ha anche sorgenti geologiche, come la serpentinizzazione."
+    },
+    {
+     "text": "perché l’ossigeno è un gas inerte",
+     "why": "L’ossigeno reagisce con il metano e con le rocce."
+    },
+    {
+     "text": "perché i due gas hanno bande sovrapposte",
+     "why": "Conta la loro reattività reciproca."
+    },
+    {
+     "text": "perché insieme formano ozono",
+     "why": "L’ozono si forma dall’ossigeno per azione della luce ultravioletta."
+    }
+   ]
+  },
+  {
+   "id": "pb33-temporale",
+   "topic": "un ritmo stagionale",
+   "concepts": [
+    "biofirma temporale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 2.0,
+     "to": 12.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un pianeta lontano la concentrazione di anidride carbonica oscilla ogni anno di \\({{d|1}}\\) ppm, in sincronia con le stagioni. Di che tipo di biofirma si tratta?",
+   "explanation": "È una biofirma temporale: la vegetazione assorbe anidride carbonica nella stagione di crescita e la restituisce quando prevale la respirazione. I processi geologici difficilmente seguono le stagioni con quella regolarità.",
+   "choices": [
+    {
+     "text": "una biofirma temporale",
+     "correct": true
+    },
+    {
+     "text": "una biofirma di superficie",
+     "why": "Le biofirme di superficie riguardano la luce riflessa dal suolo o dalla vegetazione."
+    },
+    {
+     "text": "un’anti-biofirma",
+     "why": "Un’anti-biofirma rende la vita meno probabile."
+    },
+    {
+     "text": "un dimero",
+     "why": "I dimeri sono coppie di molecole in collisione."
+    },
+    {
+     "text": "una tecnofirma",
+     "why": "Le tecnofirme riguardano la tecnologia."
+    }
+   ]
+  },
+  {
+   "id": "pb33-sopravvivenza",
+   "topic": "un gas che non dura",
+   "concepts": [
+    "sopravvivenza"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un gas prodotto in abbondanza dagli organismi viene distrutto dalla luce ultravioletta della stella in circa \\({{g}}\\) giorni, e la sua abbondanza resta sempre sotto la soglia di misura. Quale requisito di una biofirma manca?",
+   "explanation": "Manca la sopravvivenza: il gas deve accumularsi fino a un’abbondanza misurabile, malgrado le reazioni e la luce che lo distruggono. Gli altri requisiti sono l’affidabilità e la rilevabilità.",
+   "choices": [
+    {
+     "text": "la sopravvivenza",
+     "correct": true
+    },
+    {
+     "text": "affidabilità",
+     "why": "Il problema riguarda l’accumulo del gas."
+    },
+    {
+     "text": "rilevabilità",
+     "why": "Il gas manca prima ancora di misurarne le bande."
+    },
+    {
+     "text": "probabilità a priori",
+     "why": "La probabilità a priori riguarda l’ipotesi della vita, prima della misura."
+    },
+    {
+     "text": "disequilibrio chimico",
+     "why": "Il disequilibrio riguarda le combinazioni di gas."
+    }
+   ]
+  },
+  {
+   "id": "pb33-affidabilita",
+   "topic": "anche i vulcani",
+   "concepts": [
+    "affidabilità"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2,
+     "to": 50,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un gas è prodotto dagli organismi, ma su quel pianeta i vulcani ne emettono circa \\({{r}}\\) volte di più. Quale requisito di una biofirma manca?",
+   "explanation": "Manca l’affidabilità: la vita deve produrre il gas in quantità che i processi geologici e fotochimici non raggiungono. Se i vulcani bastano a spiegarlo, il gas dice poco sulla vita.",
+   "choices": [
+    {
+     "text": "l’affidabilità",
+     "correct": true
+    },
+    {
+     "text": "la sopravvivenza",
+     "why": "Il gas si accumula: il problema è chi lo produce."
+    },
+    {
+     "text": "la rilevabilità",
+     "why": "Il gas abbonda: il problema è chi lo produce."
+    },
+    {
+     "text": "il bordo rosso",
+     "why": "Il bordo rosso è una biofirma di superficie."
+    },
+    {
+     "text": "la probabilità a priori",
+     "why": "La probabilità a priori riguarda l’ipotesi della vita, prima della misura."
+    }
+   ]
+  },
+  {
+   "id": "pb33-rilevabilita",
+   "topic": "bande nascoste",
+   "concepts": [
+    "rilevabilità"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "L",
+     "from": 5.0,
+     "to": 8.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un gas è prodotto soltanto dalla vita e sopravvive a lungo; le sue bande, però, sono deboli e cadono intorno a \\({{L|1}}\\) micrometri, coperte da quelle del vapore acqueo. Quale requisito di una biofirma manca?",
+   "explanation": "Manca la rilevabilità: il gas deve avere bande intense, in un intervallo osservabile, libere dalla sovrapposizione con altre molecole. Il protossido di azoto ne è un esempio alle abbondanze terrestri.",
+   "choices": [
+    {
+     "text": "la rilevabilità",
+     "correct": true
+    },
+    {
+     "text": "l’affidabilità",
+     "why": "Il gas è prodotto soltanto dalla vita."
+    },
+    {
+     "text": "la sopravvivenza",
+     "why": "Il gas sopravvive a lungo."
+    },
+    {
+     "text": "il disequilibrio chimico",
+     "why": "Il disequilibrio riguarda le combinazioni di gas."
+    },
+    {
+     "text": "la probabilità a priori",
+     "why": "La probabilità a priori riguarda l’ipotesi della vita, prima della misura."
+    }
+   ]
+  },
+  {
+   "id": "pb33-negativo",
+   "topic": "una biosfera invisibile",
+   "concepts": [
+    "falso negativo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "z",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(z)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta ospita microrganismi soltanto in un oceano sotto \\({{z}}\\) km di ghiaccio, e la sua atmosfera non mostra gas di origine biologica. Come si chiama il caso?",
+   "explanation": "È un falso negativo: un pianeta abitato che non mostra biofirme riconoscibili. Anche la Terra, per più di un miliardo di anni, fu abitata senza ossigeno apprezzabile.",
+   "choices": [
+    {
+     "text": "un falso negativo",
+     "correct": true
+    },
+    {
+     "text": "un falso positivo",
+     "why": "Un falso positivo è un segnale che sembra biologico e viene prodotto senza vita."
+    },
+    {
+     "text": "un’anti-biofirma",
+     "why": "Qui la vita c’è, nascosta."
+    },
+    {
+     "text": "una biofirma temporale",
+     "why": "Manca qualunque segnale da osservare."
+    },
+    {
+     "text": "un disequilibrio chimico",
+     "why": "Il disequilibrio sarebbe un segnale osservabile."
+    }
+   ]
+  },
+  {
+   "id": "pb33-anti",
+   "topic": "cibo intatto",
+   "concepts": [
+    "anti-biofirma"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un’atmosfera contiene una frazione \\({{x/100|2}}\\) di monossido di carbonio e molto idrogeno, gas da cui i microrganismi ricavano facilmente energia. Che cosa suggerisce?",
+   "explanation": "Suggerisce che nessuno stia consumando quei gas: è un’anti-biofirma, secondo Wogan e Catling. Marte, con il suo monossido di carbonio e il suo idrogeno intatti, ne è un esempio.",
+   "choices": [
+    {
+     "text": "che probabilmente nessuno li consuma: è un’anti-biofirma",
+     "correct": true
+    },
+    {
+     "text": "che il pianeta è abitato",
+     "why": "Gli organismi consumerebbero quei gas."
+    },
+    {
+     "text": "un falso negativo",
+     "why": "Il segnale rende la vita meno probabile."
+    },
+    {
+     "text": "la fotosintesi ossigenica",
+     "why": "La fotosintesi produce ossigeno."
+    },
+    {
+     "text": "un bordo rosso",
+     "why": "Il bordo rosso riguarda la luce riflessa dalle foglie."
+    }
+   ]
+  },
+  {
+   "id": "pb33-metanogeni",
+   "topic": "chi produce metano",
+   "concepts": [
+    "metanogenesi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un modello della Terra dell’Archeano, senza ossigeno, attribuisce a una biosfera di microrganismi \\({{c}}\\) ppm di metano. Quali organismi generano metano con il loro metabolismo energetico?",
+   "explanation": "Gli archei metanogeni, che riducono l’anidride carbonica con l’idrogeno o fermentano l’acetato. Vivono nei suoli saturi d’acqua, nei sedimenti e nel rumine dei bovini; Shaw li chiama archeobatteri.",
+   "choices": [
+    {
+     "text": "gli archei metanogeni",
+     "correct": true
+    },
+    {
+     "text": "i cianobatteri",
+     "why": "I cianobatteri producono ossigeno."
+    },
+    {
+     "text": "i batteri metanotrofi",
+     "why": "I metanotrofi consumano metano."
+    },
+    {
+     "text": "i lieviti",
+     "why": "I lieviti fermentano lo zucchero in etanolo e anidride carbonica."
+    },
+    {
+     "text": "le alghe verdi",
+     "why": "Le alghe producono ossigeno con la fotosintesi."
+    }
+   ]
+  },
+  {
+   "id": "pb33-ozono",
+   "topic": "poco ossigeno, molto ozono",
+   "concepts": [
+    "ozono"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "from": 0.1,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta simile alla Terra del Proterozoico ha una quantità di ossigeno pari a \\({{f|1}}\\) centesimi di quella attuale. Quale segnale sarebbe il più facile da vedere?",
+   "explanation": "Le bande ultraviolette dell’ozono, fra 0,2 e 0,3 micrometri: anche con poco ossigeno lo strato di ozono assorbe in modo visibile. La banda A dell’ossigeno, a 0,76 micrometri, sarebbe invece debole.",
+   "choices": [
+    {
+     "text": "le bande ultraviolette dell’ozono",
+     "correct": true
+    },
+    {
+     "text": "la banda A dell’ossigeno",
+     "why": "Con poco ossigeno la banda è debole."
+    },
+    {
+     "text": "i dimeri dell’ossigeno",
+     "why": "I dimeri richiedono moltissimo ossigeno."
+    },
+    {
+     "text": "il bordo rosso",
+     "why": "Il bordo rosso riguarda la vegetazione terrestre, comparsa più tardi."
+    },
+    {
+     "text": "il riflesso speculare degli oceani",
+     "why": "Il riflesso indica acqua liquida, una condizione per l’abitabilità."
+    }
+   ]
+  },
+  {
+   "id": "pb33-gibbs",
+   "topic": "il disequilibrio della Terra",
+   "concepts": [
+    "energia di Gibbs disponibile",
+    "disequilibrio chimico"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 50,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un modello con \\({{n}}\\) specie chimiche ritrova il risultato del 2016: includendo l’oceano, l’energia di Gibbs disponibile della Terra sale a circa 2300 J/mol, molto più di quella di Marte. Quali sostanze danno il contributo principale?",
+   "explanation": "Azoto, ossigeno e acqua liquida, che all’equilibrio dovrebbero combinarsi in nitrati disciolti. Il contributo della coppia metano-ossigeno è piccolo, perché il metano è poco abbondante.",
+   "choices": [
+    {
+     "text": "azoto, ossigeno e acqua liquida",
+     "correct": true
+    },
+    {
+     "text": "metano e ossigeno",
+     "why": "Il metano è poco abbondante e contribuisce poco."
+    },
+    {
+     "text": "monossido di carbonio e ossigeno",
+     "why": "Quella coppia domina il disequilibrio di Marte."
+    },
+    {
+     "text": "idrogeno ed elio",
+     "why": "Sono i gas dei pianeti giganti."
+    },
+    {
+     "text": "argon e neon",
+     "why": "I gas nobili non reagiscono."
+    }
+   ]
+  },
+  {
+   "id": "pb33-bordo",
+   "topic": "un bordo spostato",
+   "concepts": [
+    "bordo rosso",
+    "biofirma di superficie"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 2500,
+     "to": 5000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Attorno a una stella a \\({{T}}\\ \\mathrm K\\), più fredda del Sole, i pigmenti fotosintetici potrebbero adattarsi a una luce più rossa. Che cosa ci si aspetta per il bordo rosso della vegetazione?",
+   "explanation": "Il bordo rosso è una biofirma di superficie che dipende dai pigmenti: se questi si adattano a una luce diversa, il salto di riflettanza potrebbe cadere lontano da 0,7 micrometri. Su un pianeta lontano il segnale sarebbe comunque debole, mediato su oceani, deserti e nubi.",
+   "choices": [
+    {
+     "text": "che potrebbe cadere a lunghezze d’onda diverse da 0,7 micrometri",
+     "correct": true
+    },
+    {
+     "text": "che resterebbe esattamente a 0,7 micrometri",
+     "why": "Il bordo dipende dai pigmenti, che si adattano alla luce."
+    },
+    {
+     "text": "che diventerebbe una biofirma gassosa",
+     "why": "Il bordo rosso riguarda la luce riflessa."
+    },
+    {
+     "text": "che si vedrebbe soltanto durante i transiti",
+     "why": "Il bordo si cerca nella luce riflessa dal pianeta."
+    },
+    {
+     "text": "che sarebbe più intenso che sulla Terra",
+     "why": "Il segnale è mediato su tutto il disco e resta debole."
+    }
+   ]
+  },
+  {
+   "id": "pb33-verosimiglianza",
+   "topic": "un indizio che non distingue",
+   "concepts": [
+    "rapporto di verosimiglianza"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 10,
+     "to": 90,
+     "step": 4
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un gas si osserva con probabilità \\({{x/100|2}}\\) su un pianeta abitato e con la stessa probabilità su un pianeta disabitato. Come cambia la fiducia nell’ipotesi della vita, dopo averlo osservato?",
+   "explanation": "Il rapporto di verosimiglianza vale uno, e la probabilità a posteriori resta uguale a quella a priori. Conta quanto l’indizio è più probabile con la vita che senza.",
+   "choices": [
+    {
+     "text": "resta invariata",
+     "correct": true
+    },
+    {
+     "text": "aumenta di \\({{x}}\\) punti percentuali",
+     "why": "Il gas è altrettanto probabile senza vita."
+    },
+    {
+     "text": "diventa certezza",
+     "why": "Il gas è altrettanto probabile senza vita."
+    },
+    {
+     "text": "si dimezza",
+     "why": "L’indizio è altrettanto probabile con e senza vita."
+    },
+    {
+     "text": "aumenta di un fattore dieci",
+     "why": "Il rapporto di verosimiglianza vale uno."
+    }
+   ]
+  },
+  {
+   "id": "pb33-secco",
+   "topic": "un pianeta secco e freddo",
+   "concepts": [
+    "fotochimica",
+    "falso positivo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 100,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta secco e freddo ha un’atmosfera di anidride carbonica con \\({{c}}\\) ppm di monossido di carbonio e un po’ di ossigeno, in disequilibrio chimico. Quale processo spiega i due gas?",
+   "explanation": "La fotochimica: la luce ultravioletta scinde l’anidride carbonica in monossido di carbonio e ossigeno, e senza acqua mancano i radicali che li ricombinano. È un falso positivo dell’ossigeno, e un disequilibrio senza vita come quello di Marte.",
+   "choices": [
+    {
+     "text": "la fotochimica, che scinde l’anidride carbonica",
+     "correct": true
+    },
+    {
+     "text": "la fotosintesi ossigenica",
+     "why": "Senza acqua la fotosintesi ossigenica manca di materia prima."
+    },
+    {
+     "text": "la metanogenesi",
+     "why": "La metanogenesi produce metano."
+    },
+    {
+     "text": "la respirazione",
+     "why": "La respirazione consuma ossigeno."
+    },
+    {
+     "text": "il vulcanismo",
+     "why": "I vulcani emettono gas riducenti, e poco ossigeno."
+    }
+   ]
+  },
+  {
+   "id": "pb33-runaway",
+   "topic": "centinaia di bar di ossigeno",
+   "concepts": [
+    "falso positivo",
+    "dimero"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "P",
+     "from": 10,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta di una nana rossa mostra circa \\({{P}}\\) bar di ossigeno, bande dei dimeri O₂-O₂ intensissime e pochissima acqua. Quale origine è più probabile?",
+   "explanation": "La fotolisi del vapore acqueo durante l’effetto serra incontrollato della stella giovane: l’idrogeno sfugge nello spazio e l’ossigeno resta. Le bande dei dimeri rivelano quantità di ossigeno che nessuna fotosintesi mantiene.",
+   "choices": [
+    {
+     "text": "la fotolisi dell’acqua con la fuga dell’idrogeno",
+     "correct": true
+    },
+    {
+     "text": "una biosfera molto produttiva",
+     "why": "Nessuna fotosintesi mantiene centinaia di bar di ossigeno."
+    },
+    {
+     "text": "la metanogenesi",
+     "why": "La metanogenesi produce metano."
+    },
+    {
+     "text": "la contaminazione da macchie stellari",
+     "why": "I dimeri indicano ossigeno nell’atmosfera del pianeta."
+    },
+    {
+     "text": "l’ozono stratosferico",
+     "why": "L’ozono si forma dall’ossigeno, e in quantità piccole."
+    }
+   ]
+  },
+  {
+   "id": "pb33-palloncini",
+   "topic": "lievito o bicarbonato",
+   "concepts": [
+    "biofirma"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 10,
+     "to": 90,
+     "step": 4
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due bottiglie gonfiano un palloncino di anidride carbonica: una contiene lievito e zucchero, l’altra aceto e bicarbonato. Misurando la circonferenza ogni \\({{t}}\\) minuti, quale osservazione indica l’origine biologica?",
+   "explanation": "Una crescita lenta e regolare, rallentata dal freddo e assente con il lievito ucciso dal calore. Il gas è lo stesso in entrambe le bottiglie: a distinguere le origini sono l’andamento nel tempo, la risposta alla temperatura e i controlli.",
+   "choices": [
+    {
+     "text": "una crescita lenta, rallentata dal freddo e assente con il lievito bollito",
+     "correct": true
+    },
+    {
+     "text": "la presenza di anidride carbonica",
+     "why": "Entrambe le bottiglie producono anidride carbonica."
+    },
+    {
+     "text": "un gonfiamento immediato e rapidissimo",
+     "why": "È il comportamento della reazione fra aceto e bicarbonato."
+    },
+    {
+     "text": "il colore del palloncino",
+     "why": "Il colore dipende dal palloncino."
+    },
+    {
+     "text": "il volume finale più grande",
+     "why": "Il volume dipende dalla quantità di reagenti."
+    }
+   ]
+  }
+ ]
+}

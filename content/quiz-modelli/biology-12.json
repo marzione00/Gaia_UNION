@@ -1,0 +1,1183 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-12",
+ "planet": 86,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Mutazioni e soglia d'errore · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb12-sinonima",
+   "topic": "mutazione sinonima",
+   "concepts": [
+    "mutazione sinonima",
+    "sostituzione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 400
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel codone \\({{p}}\\) di un mRNA la sequenza GAG, che indica acido glutammico, diventa GAA per una sostituzione. Che cosa accade alla proteina?",
+   "explanation": "GAA indica ancora acido glutammico: la sostituzione è una mutazione sinonima, possibile perché il codice è degenerato, e la proteina resta la stessa.",
+   "choices": [
+    {
+     "text": "resta la stessa: la mutazione è sinonima",
+     "correct": true
+    },
+    {
+     "text": "riceve valina: senso alterato",
+     "why": "GAA indica acido glutammico, come GAG."
+    },
+    {
+     "text": "si interrompe: mutazione nonsenso",
+     "why": "GAA è un codone di senso."
+    },
+    {
+     "text": "cambia tutta la sequenza successiva",
+     "why": "Una sostituzione lascia invariata la cornice di lettura."
+    },
+    {
+     "text": "si allunga di un amminoacido",
+     "why": "La sostituzione cambia una base senza aggiungerne."
+    }
+   ]
+  },
+  {
+   "id": "pb12-senso",
+   "topic": "mutazione di senso alterato",
+   "concepts": [
+    "mutazione di senso alterato",
+    "mutazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2,
+     "to": 400
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel codone \\({{p}}\\) di un gene la sequenza GAG dell’mRNA diventa GUG. Come si classifica la mutazione?",
+   "explanation": "GUG indica valina al posto dell’acido glutammico: è una mutazione di senso alterato, la stessa che nell’emoglobina causa l’anemia falciforme.",
+   "choices": [
+    {
+     "text": "di senso alterato: valina al posto dell’acido glutammico",
+     "correct": true
+    },
+    {
+     "text": "sinonima",
+     "why": "GUG indica un amminoacido diverso."
+    },
+    {
+     "text": "nonsenso",
+     "why": "GUG è un codone di senso."
+    },
+    {
+     "text": "inserzione",
+     "why": "Il numero di basi resta lo stesso."
+    },
+    {
+     "text": "spostamento della cornice",
+     "why": "Una sostituzione mantiene la cornice di lettura."
+    }
+   ]
+  },
+  {
+   "id": "pb12-nonsenso",
+   "topic": "mutazione nonsenso",
+   "concepts": [
+    "mutazione nonsenso"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 20,
+     "to": 400
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una proteina di 450 amminoacidi, il codone \\({{p}}\\), GAG, diventa UAG per una sostituzione. Che cosa accade?",
+   "explanation": "UAG è un codone di arresto: la mutazione è nonsenso, e la traduzione si ferma, producendo una proteina troncata di \\({{p-1}}\\) amminoacidi, di solito inutile.",
+   "choices": [
+    {
+     "text": "la proteina si interrompe, troncata: mutazione nonsenso",
+     "correct": true
+    },
+    {
+     "text": "la proteina resta la stessa",
+     "why": "UAG è un codone di arresto."
+    },
+    {
+     "text": "un amminoacido viene sostituito",
+     "why": "UAG indica l’arresto nel codice standard."
+    },
+    {
+     "text": "la proteina si allunga",
+     "why": "L’arresto accorcia la proteina."
+    },
+    {
+     "text": "la cornice di lettura si sposta",
+     "why": "Una sostituzione mantiene la cornice."
+    }
+   ]
+  },
+  {
+   "id": "pb12-transizioni",
+   "topic": "transizioni e trasversioni",
+   "concepts": [
+    "transizione",
+    "trasversione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "N",
+     "from": 40,
+     "to": 400,
+     "step": 10
+    },
+    {
+     "name": "t",
+     "from": 10,
+     "to": 350,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,N-t-5)",
+    "abs(t*2-N)"
+   ],
+   "answer": "t/(N-t)",
+   "check": "risposta-t/(N-t)",
+   "prompt": "Su \\({{N}}\\) sostituzioni osservate in un gene, \\({{t}}\\) scambiano una purina con un’altra purina o una pirimidina con un’altra pirimidina. Quanto vale il rapporto fra transizioni e trasversioni?",
+   "explanation": "Le transizioni sono \\({{t}}\\), le trasversioni, che scambiano una purina con una pirimidina, \\({{N-t}}\\): il rapporto è \\({{risposta|2}}\\). A caso sarebbe 0,5, perché le trasversioni possibili sono il doppio; in natura le transizioni prevalgono.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "t/N",
+     "why": "Quella è la frazione delle transizioni sul totale."
+    },
+    {
+     "value": "(N-t)/t",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "(N-t)/N",
+     "why": "Quella è la frazione delle trasversioni."
+    },
+    {
+     "value": "t/(N-t)/2",
+     "why": "Il rapporto si calcola sui conteggi osservati."
+    }
+   ]
+  },
+  {
+   "id": "pb12-tipo",
+   "topic": "classificare una sostituzione",
+   "concepts": [
+    "trasversione",
+    "transizione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 10,
+     "to": 900,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella posizione \\({{p}}\\) di un gene una citosina diventa adenina. Come si classifica la sostituzione?",
+   "explanation": "La citosina è una pirimidina e l’adenina una purina: la sostituzione scambia le due classi ed è una trasversione. A→G o C→T sarebbero transizioni.",
+   "choices": [
+    {
+     "text": "trasversione",
+     "correct": true
+    },
+    {
+     "text": "transizione",
+     "why": "Una transizione resta nella stessa classe, purina con purina o pirimidina con pirimidina."
+    },
+    {
+     "text": "delezione",
+     "why": "Il numero di basi resta lo stesso."
+    },
+    {
+     "text": "inserzione",
+     "why": "Il numero di basi resta lo stesso."
+    },
+    {
+     "text": "duplicazione",
+     "why": "Cambia una sola base."
+    }
+   ]
+  },
+  {
+   "id": "pb12-inserzione",
+   "topic": "inserzione e cornice di lettura",
+   "concepts": [
+    "inserzione",
+    "cornice di lettura"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "kk",
+     "values": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      10,
+      11
+     ]
+    },
+    {
+     "name": "p",
+     "from": 5,
+     "to": 300,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel codone \\({{p}}\\) di un gene si inseriscono \\({{kk}}\\) basi. Che cosa accade ai codoni successivi?",
+   "explanation": "Il numero di basi inserite è diverso da un multiplo di tre, e la cornice di lettura si sposta: tutti i codoni successivi cambiano, e presto compare per caso un codone di arresto.",
+   "choices": [
+    {
+     "text": "cambiano tutti, perché la cornice di lettura si sposta",
+     "correct": true
+    },
+    {
+     "text": "restano tutti uguali",
+     "why": "Un inserto di lunghezza diversa da un multiplo di tre sposta la lettura."
+    },
+    {
+     "text": "cambia soltanto il codone \\({{p}}\\)",
+     "why": "La lettura procede a triplette dopo l’inserto."
+    },
+    {
+     "text": "si aggiunge un amminoacido e il resto resta uguale",
+     "why": "Questo accade soltanto per inserti di tre basi."
+    },
+    {
+     "text": "la proteina si allunga di \\({{kk}}\\) amminoacidi",
+     "why": "Le basi inserite spostano la lettura."
+    }
+   ]
+  },
+  {
+   "id": "pb12-delezione",
+   "topic": "delezione",
+   "concepts": [
+    "delezione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "kk",
+     "values": [
+      3,
+      6,
+      9,
+      12,
+      15
+     ]
+    },
+    {
+     "name": "p",
+     "from": 5,
+     "to": 300,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A partire dal codone \\({{p}}\\) di un gene si perdono \\({{kk}}\\) basi consecutive. Che cosa accade alla proteina?",
+   "explanation": "Le basi perse sono un multiplo di tre: la cornice di lettura resta la stessa, e la proteina perde \\({{kk/3}}\\) amminoacidi, con un effetto che dipende dalla loro importanza.",
+   "choices": [
+    {
+     "text": "perde \\({{kk/3}}\\) amminoacidi e il resto resta uguale",
+     "correct": true
+    },
+    {
+     "text": "cambia tutta dopo il punto della delezione",
+     "why": "Con un multiplo di tre la cornice resta la stessa."
+    },
+    {
+     "text": "perde \\({{kk}}\\) amminoacidi",
+     "why": "Ogni amminoacido corrisponde a tre basi."
+    },
+    {
+     "text": "si interrompe sempre",
+     "why": "Un arresto comparirebbe soltanto per caso."
+    },
+    {
+     "text": "resta identica",
+     "why": "Alcuni amminoacidi vanno perduti."
+    }
+   ]
+  },
+  {
+   "id": "pb12-duplicazione",
+   "topic": "duplicazione genica e trasposoni",
+   "concepts": [
+    "duplicazione genica",
+    "trasposone"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un genoma contiene \\({{n}}\\) copie quasi identiche di un gene, nate da duplicazioni successive. Perché le duplicazioni sono importanti per l’evoluzione?",
+   "explanation": "Una copia continua a svolgere la funzione originale, e l’altra è libera di accumulare mutazioni e di acquistarne una nuova. Anche i trasposoni, tratti che si spostano o si copiano nel genoma, producono mutazioni su grande scala.",
+   "choices": [
+    {
+     "text": "una copia mantiene la funzione e l’altra può acquistarne una nuova",
+     "correct": true
+    },
+    {
+     "text": "raddoppiano la precisione della replicazione",
+     "why": "Le duplicazioni cambiano il genoma senza migliorare la copiatura."
+    },
+    {
+     "text": "eliminano le mutazioni dannose",
+     "why": "Le copie accumulano mutazioni."
+    },
+    {
+     "text": "sono sempre letali",
+     "why": "Molte duplicazioni sono tollerate."
+    },
+    {
+     "text": "impediscono l’azione dei trasposoni",
+     "why": "I trasposoni sono un’altra sorgente di mutazioni."
+    }
+   ]
+  },
+  {
+   "id": "pb12-depurinazione",
+   "topic": "danni spontanei: la depurinazione",
+   "concepts": [
+    "depurinazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2000,
+     "to": 10000,
+     "step": 100
+    },
+    {
+     "name": "d",
+     "from": 2,
+     "to": 365
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "r*d",
+   "check": "risposta-r*d",
+   "prompt": "In una cellula umana, a temperatura corporea, si perdono circa \\({{r}}\\) purine al giorno per depurinazione. Quante se ne perdono in \\({{d}}\\) giorni, se nessuna venisse riparata?",
+   "explanation": "Il legame fra la base e lo zucchero si spezza di tanto in tanto: in \\({{d}}\\) giorni si perdono \\({{risposta}}\\) purine. I sistemi di riparazione le sostituiscono continuamente.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "r*d*2",
+     "why": "Il ritmo è già riferito all’intera cellula."
+    },
+    {
+     "value": "r+d",
+     "why": "Il numero cresce in proporzione al tempo."
+    },
+    {
+     "value": "r*d*24",
+     "why": "Il ritmo è al giorno."
+    },
+    {
+     "value": "r*d*365",
+     "why": "Il conto è già fatto in giorni."
+    }
+   ]
+  },
+  {
+   "id": "pb12-deamminazione",
+   "topic": "la deamminazione",
+   "concepts": [
+    "deamminazione",
+    "riparazione per escissione di base"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 100,
+     "to": 900,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Ogni giorno, in una cellula, circa \\({{n}}\\) citosine perdono il gruppo amminico. Quale base ne risulta, e quale sistema la ripara?",
+   "explanation": "La citosina deamminata diventa uracile, che nel DNA è fuori posto. La riparazione per escissione di base riconosce l’uracile, lo stacca dallo zucchero e fa sostituire il nucleotide.",
+   "choices": [
+    {
+     "text": "uracile, riparato per escissione di base",
+     "correct": true
+    },
+    {
+     "text": "timina, riparata dalla fotoliasi",
+     "why": "La fotoliasi rompe i dimeri di timina."
+    },
+    {
+     "text": "guanina, che non viene riparata",
+     "why": "La deamminazione della citosina dà uracile."
+    },
+    {
+     "text": "adenina, riparata dalla primasi",
+     "why": "La primasi fa gli inneschi."
+    },
+    {
+     "text": "8-ossoguanina, riparata dalla luce",
+     "why": "L’8-ossoguanina viene dall’ossidazione della guanina."
+    }
+   ]
+  },
+  {
+   "id": "pb12-dimero",
+   "topic": "dimeri di timina e fotoliasi",
+   "concepts": [
+    "dimero di timina",
+    "fotoliasi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "l",
+     "from": 260,
+     "to": 320,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(l)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Luce ultravioletta di \\({{l}}\\ \\mathrm{nm}\\) colpisce il DNA di un batterio. Quale danno produce, e come lo ripara la fotoliasi?",
+   "explanation": "L’ultravioletto unisce due timine adiacenti della stessa catena in un dimero, che deforma l’elica e blocca le polimerasi. La fotoliasi usa l’energia della luce blu per rompere il legame fra le due timine.",
+   "choices": [
+    {
+     "text": "un dimero di timina, spezzato dalla fotoliasi con la luce blu",
+     "correct": true
+    },
+    {
+     "text": "una rottura del doppio filamento, riparata dalla fotoliasi",
+     "why": "La fotoliasi agisce sui dimeri di timina."
+    },
+    {
+     "text": "una deamminazione, riparata con la luce rossa",
+     "why": "L’ultravioletto unisce timine adiacenti."
+    },
+    {
+     "text": "una mutazione sinonima",
+     "why": "Il danno deforma l’elica e blocca le polimerasi."
+    },
+    {
+     "text": "un’inserzione di timine",
+     "why": "Le due timine sono già nella catena e vengono unite."
+    }
+   ]
+  },
+  {
+   "id": "pb12-marte",
+   "topic": "rotture del doppio filamento su Marte",
+   "concepts": [
+    "rottura del doppio filamento"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "D",
+     "from": 500,
+     "to": 20000,
+     "step": 500
+    },
+    {
+     "name": "r",
+     "from": 0.15,
+     "to": 0.3,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(D)"
+   ],
+   "answer": "D/(r*1e-3*365.25)",
+   "check": "risposta/(D/(r*1e-3*365.25))-1",
+   "prompt": "Sulla superficie di Marte la dose assorbita è di circa \\({{r|2}}\\ \\mathrm{mGy}\\) al giorno. In quanti anni un organismo dormiente, che non ripara il DNA, accumula \\({{D}}\\ \\mathrm{Gy}\\)?",
+   "explanation": "In un anno la dose è \\({{r|2}}\\cdot10^{-3}\\cdot365{,}25\\simeq{{r*1e-3*365.25|3}}\\ \\mathrm{Gy}\\); servono \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. Le radiazioni ionizzanti producono rotture del doppio filamento, il danno più difficile da riparare.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "D/(r*365.25)",
+     "why": "La dose giornaliera è in milligray."
+    },
+    {
+     "value": "D/(r*1e-3)",
+     "why": "Quello è il numero di giorni."
+    },
+    {
+     "value": "D*r*1e-3*365.25",
+     "why": "Il tempo è la dose totale divisa per la dose annua."
+    },
+    {
+     "value": "D/(r*1e-3*365.25)/24",
+     "why": "La dose è già al giorno."
+    }
+   ]
+  },
+  {
+   "id": "pb12-filtri",
+   "topic": "tre controlli in serie",
+   "concepts": [
+    "riparazione degli appaiamenti scorretti"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "e",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.5
+    },
+    {
+     "name": "b",
+     "values": [
+      4,
+      5
+     ]
+    },
+    {
+     "name": "R",
+     "values": [
+      100,
+      300,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e)"
+   ],
+   "answer": "R/(e*pow(10,-b)*0.01)",
+   "check": "risposta/(R/(e*pow(10,-b)*0.01))-1",
+   "prompt": "Una polimerasi sbaglia con frequenza \\({{e|1}}\\cdot10^{-{{b}}}\\); la correzione delle bozze rimuove il 99% degli errori, e la riparazione degli appaiamenti scorretti riduce i restanti di altre \\({{R}}\\) volte. In media, dopo quanti nucleotidi copiati compare un errore?",
+   "explanation": "I tre controlli agiscono in serie e i fattori si moltiplicano: la frequenza finale è \\({{e|1}}\\cdot10^{-{{b}}}\\cdot0{,}01/{{R}}\\), cioè un errore ogni \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) nucleotidi.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "R/(e*pow(10,-b)*0.1)",
+     "why": "La correzione lascia passare l’1% degli errori, un fattore 0,01."
+    },
+    {
+     "value": "R/(e*pow(10,-b))",
+     "why": "Va considerata anche la correzione delle bozze."
+    },
+    {
+     "value": "1/(e*pow(10,-b)*0.01)",
+     "why": "Va considerata anche la riparazione degli appaiamenti."
+    },
+    {
+     "value": "R*e*pow(10,-b)*0.01",
+     "why": "Il numero di nucleotidi per errore è l’inverso della frequenza."
+    }
+   ]
+  },
+  {
+   "id": "pb12-figlio",
+   "topic": "il tasso di mutazione",
+   "concepts": [
+    "tasso di mutazione"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "u",
+     "from": 0.5,
+     "to": 2.5,
+     "step": 0.1
+    },
+    {
+     "name": "G",
+     "from": 2.5,
+     "to": 3.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(u)"
+   ],
+   "answer": "u*1e-8*2*G*1e9",
+   "check": "risposta-u*1e-8*2*G*1e9",
+   "prompt": "Con un tasso di \\({{u|1}}\\cdot10^{-8}\\) mutazioni per nucleotide per generazione e due corredi di \\({{G|1}}\\cdot10^9\\) coppie di basi, quante mutazioni nuove porta in media un figlio?",
+   "explanation": "In media \\({{u|1}}\\cdot10^{-8}\\cdot2\\cdot{{G|1}}\\cdot10^9\\simeq{{risposta|0}}\\) mutazioni, quasi tutte in regioni dove non hanno effetti visibili.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "u*1e-8*G*1e9",
+     "why": "Ogni cellula porta due corredi di cromosomi."
+    },
+    {
+     "value": "u*1e-8*2*G*1e10",
+     "why": "Il genoma conta miliardi di coppie, cioè \\(10^9\\)."
+    },
+    {
+     "value": "u*2*G",
+     "why": "Il tasso è per \\(10^{-8}\\) e il genoma per \\(10^9\\): il prodotto delle potenze vale dieci."
+    },
+    {
+     "value": "u*1e-8*4*G*1e9",
+     "why": "Ogni corredo conta una volta."
+    }
+   ]
+  },
+  {
+   "id": "pb12-drake",
+   "topic": "la regolarità di Drake",
+   "concepts": [
+    "regolarità di Drake"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.0,
+     "to": 9.9,
+     "step": 0.1
+    },
+    {
+     "name": "b",
+     "from": 4,
+     "to": 9
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "0.003/(a*pow(10,b))",
+   "check": "risposta/(0.003/(a*pow(10,b)))-1",
+   "prompt": "Secondo la regolarità di Drake i microrganismi a DNA accumulano circa \\(0{,}003\\) mutazioni per genoma per replicazione. Quale tasso per nucleotide ci si aspetta per un genoma di \\({{a|1}}\\cdot10^{ {{b}} }\\) coppie di basi?",
+   "explanation": "Il tasso per nucleotide è \\(0{,}003/({{a|1}}\\cdot10^{ {{b}} })\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\): genomi più lunghi sono copiati con più precisione, e il prodotto resta quasi costante.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "0.003*a*pow(10,b)",
+     "why": "Il tasso per nucleotide è il numero per genoma diviso per la lunghezza."
+    },
+    {
+     "value": "0.003/(a*pow(10,b-3))",
+     "why": "La lunghezza è \\(a\\cdot10^b\\)."
+    },
+    {
+     "value": "0.03/(a*pow(10,b))",
+     "why": "La costante di Drake è 0,003."
+    },
+    {
+     "value": "1/(a*pow(10,b))",
+     "why": "Il numero per genoma è 0,003."
+    }
+   ]
+  },
+  {
+   "id": "pb12-almeno",
+   "topic": "almeno un errore",
+   "concepts": [
+    "tasso di mutazione",
+    "mutazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "e",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "values": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "name": "n",
+     "from": 100,
+     "to": 20000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "max(0,(1-pow(1-e*pow(10,-b),n))*100-6)",
+    "max(0,99-(1-pow(1-e*pow(10,-b),n))*100)"
+   ],
+   "answer": "(1-pow(1-e*pow(10,-b),n))*100",
+   "check": "risposta-(1-pow(1-e*pow(10,-b),n))*100",
+   "prompt": "Con probabilità di errore \\({{e}}\\cdot10^{-{{b}}}\\) per sito, qual è la probabilità che una copia di \\({{n}}\\) siti contenga almeno un errore?",
+   "explanation": "La probabilità di nessun errore è \\((1-\\mu)^n\\simeq{{pow(1-e*pow(10,-b),n)|3}}\\), e quella di almeno un errore il complemento: \\({{risposta|1}}\\%\\).",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "pow(1-e*pow(10,-b),n)*100",
+     "why": "Quella è la probabilità di nessun errore."
+    },
+    {
+     "value": "n*e*pow(10,-b)*100",
+     "why": "Le probabilità dei siti si combinano con il prodotto, e il risultato resta sotto il cento per cento."
+    },
+    {
+     "value": "(1-pow(1-e*pow(10,-b),n))",
+     "why": "La probabilità va espressa in percento."
+    },
+    {
+     "value": "(1-pow(1-e*pow(10,-b),n/2))*100",
+     "why": "Ogni sito conta una volta."
+    }
+   ]
+  },
+  {
+   "id": "pb12-poisson",
+   "topic": "la distribuzione di Poisson",
+   "concepts": [
+    "distribuzione di Poisson"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "lam",
+     "from": 0.1,
+     "to": 3.0,
+     "step": 0.1
+    },
+    {
+     "name": "kk",
+     "values": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "guards": [
+    "abs(lam-1)"
+   ],
+   "answer": "pow(lam,kk)*exp(-lam)/(1+kk*(kk-1)/2)*100",
+   "check": "risposta-pow(lam,kk)*exp(-lam)/(1+kk*(kk-1)/2)*100",
+   "prompt": "In media una copia contiene \\(n\\mu={{lam|1}}\\) errori. Con la distribuzione di Poisson, qual è la probabilità che una copia ne contenga esattamente \\({{kk}}\\)?",
+   "explanation": "Con \\(P(k)=\\lambda^k e^{-\\lambda}/k!\\) e \\(\\lambda={{lam|1}}\\): \\({{risposta|1}}\\%\\). La frazione di copie perfette è \\(e^{-\\lambda}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "exp(-lam)*100",
+     "why": "Quella è la probabilità di zero errori."
+    },
+    {
+     "value": "pow(lam,kk)*exp(-lam)*100",
+     "why": "Al denominatore compare \\(k!\\)."
+    },
+    {
+     "value": "(1-exp(-lam))*100",
+     "why": "Quella è la probabilità di almeno un errore."
+    },
+    {
+     "value": "pow(lam,kk)/(1+kk*(kk-1)/2)*100",
+     "why": "Manca il fattore \\(e^{-\\lambda}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb12-soglia",
+   "topic": "la soglia d’errore",
+   "concepts": [
+    "soglia d'errore"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "s",
+     "values": [
+      2,
+      3,
+      5,
+      10,
+      20,
+      100,
+      1000
+     ]
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "values": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "ln(s)/(a*pow(10,-b))",
+   "check": "risposta/(ln(s)/(a*pow(10,-b)))-1",
+   "prompt": "Con un vantaggio selettivo \\(\\sigma={{s}}\\) della sequenza maestra e un tasso \\(\\mu={{a}}\\cdot10^{-{{b}}}\\) per nucleotide, qual è la lunghezza massima del genoma, \\(L<\\ln\\sigma/\\mu\\)?",
+   "explanation": "Si ha \\(\\ln{{s}}\\simeq{{ln(s)|3}}\\), e \\(L<{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) nucleotidi. La lunghezza massima è inversamente proporzionale al tasso di errore e cresce soltanto con il logaritmo del vantaggio.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "s/(a*pow(10,-b))",
+     "why": "Il vantaggio entra con il suo logaritmo."
+    },
+    {
+     "value": "log10(s)/(a*pow(10,-b))",
+     "why": "La soglia usa il logaritmo naturale."
+    },
+    {
+     "value": "ln(s)*a*pow(10,-b)",
+     "why": "La lunghezza è inversamente proporzionale al tasso."
+    },
+    {
+     "value": "1/(a*pow(10,-b))",
+     "why": "Va considerato anche il vantaggio selettivo."
+    }
+   ]
+  },
+  {
+   "id": "pb12-maestra",
+   "topic": "la catastrofe d’errore",
+   "concepts": [
+    "catastrofe d'errore"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "s",
+     "values": [
+      5,
+      10,
+      20,
+      50
+     ]
+    },
+    {
+     "name": "x",
+     "from": 0.2,
+     "to": 2.2,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "max(0,s*exp(-x)-1.05)"
+   ],
+   "answer": "(s*exp(-x)-1)/(s-1)*100",
+   "check": "risposta-(s*exp(-x)-1)/(s-1)*100",
+   "prompt": "In una quasispecie con \\(\\sigma={{s}}\\) il numero medio di errori per copia è \\(\\mu L={{x|1}}\\). Quale frazione della popolazione è formata dalla sequenza maestra, \\(x=(\\sigma Q-1)/(\\sigma-1)\\) con \\(Q=e^{-\\mu L}\\)?",
+   "explanation": "Si ha \\(Q=e^{-{{x|1}}}\\simeq{{exp(-x)|3}}\\) e \\(x\\simeq{{risposta|1}}\\%\\). Quando \\(\\mu L\\) supera \\(\\ln\\sigma\\) la sequenza maestra scompare: è la catastrofe d’errore.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "exp(-x)*100",
+     "why": "Quella è la frazione di copie perfette, prima della selezione."
+    },
+    {
+     "value": "(s*exp(-x)-1)/s*100",
+     "why": "Al denominatore va \\(\\sigma-1\\)."
+    },
+    {
+     "value": "s*exp(-x)/(s-1)*100",
+     "why": "Al numeratore va \\(\\sigma Q-1\\)."
+    },
+    {
+     "value": "(s*exp(-x/2)-1)/(s-1)*100",
+     "why": "L’esponente è \\(-\\mu L\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb12-mutagenesi",
+   "topic": "la mutagenesi letale",
+   "concepts": [
+    "catastrofe d'errore"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "from": 2,
+     "to": 20,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un farmaco aumenta di \\({{f|1}}\\) volte il tasso di errore della polimerasi di un virus a RNA, che vive già vicino alla soglia. Che cosa accade alla popolazione virale?",
+   "explanation": "Spinta oltre la soglia, la popolazione perde la sequenza maestra e diventa una nube di varianti difettose: è la mutagenesi letale, come mostrò nel 2001 lo studio sulla ribavirina e il poliovirus.",
+   "choices": [
+    {
+     "text": "precipita nella catastrofe d’errore e perde la funzione",
+     "correct": true
+    },
+    {
+     "text": "evolve più in fretta e diventa più pericolosa",
+     "why": "Oltre la soglia l’informazione si perde."
+    },
+    {
+     "text": "resta identica",
+     "why": "Il tasso di errore conta per la conservazione della sequenza."
+    },
+    {
+     "text": "diventa resistente a tutti i farmaci",
+     "why": "Le copie accumulano errori e perdono la funzione."
+    },
+    {
+     "text": "si trasforma in un virus a DNA",
+     "why": "Il farmaco aumenta gli errori, senza cambiare la natura del genoma."
+    }
+   ]
+  },
+  {
+   "id": "pb12-viroide",
+   "topic": "il vantaggio minimo",
+   "concepts": [
+    "soglia d'errore"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "L",
+     "from": 100,
+     "to": 500,
+     "step": 1
+    },
+    {
+     "name": "c",
+     "from": 100,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "exp(L/c)",
+   "check": "risposta-exp(L/c)",
+   "prompt": "Un RNA di \\({{L}}\\) nucleotidi viene copiato con un errore ogni \\({{c}}\\) nucleotidi. Quale vantaggio selettivo minimo serve perché la sequenza maestra si conservi, cioè \\(\\sigma Q>1\\) con \\(Q\\simeq e^{-L/{{c}}}\\)?",
+   "explanation": "La frazione di copie perfette è \\(Q\\simeq e^{-{{L/c|3}}}\\simeq{{exp(-L/c)|3}}\\), e serve \\(\\sigma>1/Q\\simeq{{risposta|2}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "exp(-L/c)",
+     "why": "Quella è la frazione di copie perfette."
+    },
+    {
+     "value": "L/c",
+     "why": "Il vantaggio minimo è \\(1/Q=e^{L/c}\\)."
+    },
+    {
+     "value": "1+L/c",
+     "why": "La frazione di copie perfette segue una legge esponenziale."
+    },
+    {
+     "value": "exp(L/c)*2",
+     "why": "La condizione è \\(\\sigma Q>1\\), senza altri fattori."
+    }
+   ]
+  },
+  {
+   "id": "pb12-luria",
+   "topic": "mutazioni casuali",
+   "concepts": [
+    "mutazione vantaggiosa",
+    "distribuzione di Poisson"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g",
+     "from": 15,
+     "to": 30
+    },
+    {
+     "name": "u",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "values": [
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,pow(2,g)*u*pow(10,-b)-0.06)",
+    "max(0,5-pow(2,g)*u*pow(10,-b))"
+   ],
+   "answer": "(1-exp(-pow(2,g)*u*pow(10,-b)))*100",
+   "check": "risposta-(1-exp(-pow(2,g)*u*pow(10,-b)))*100",
+   "prompt": "Una coltura cresce da una cellula a \\(2^{ {{g}} }\\) cellule, con circa altrettante divisioni, e la probabilità di mutazione verso la resistenza è \\({{u}}\\cdot10^{-{{b}}}\\) per divisione. Quale percentuale delle colture contiene almeno un mutante?",
+   "explanation": "Gli eventi attesi sono \\(m=2^{ {{g}} }\\cdot{{u}}\\cdot10^{-{{b}}}\\simeq{{pow(2,g)*u*pow(10,-b)|3}}\\); con la distribuzione di Poisson la probabilità di almeno un evento è \\(1-e^{-m}\\simeq{{risposta|1}}\\%\\). Le mutazioni compaiono indipendentemente dalla loro utilità.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "exp(-pow(2,g)*u*pow(10,-b))*100",
+     "why": "Quella è la frazione di colture senza mutanti."
+    },
+    {
+     "value": "pow(2,g)*u*pow(10,-b)*100",
+     "why": "Gli eventi si distribuiscono secondo Poisson: serve \\(1-e^{-m}\\)."
+    },
+    {
+     "value": "pow(2,g)*u*pow(10,-b)",
+     "why": "Quello è il numero medio di eventi, da trasformare in probabilità."
+    },
+    {
+     "value": "(1-exp(-pow(2,g)*u*pow(10,-b)/2))*100",
+     "why": "Il numero di divisioni è circa uguale a quello delle cellule finali."
+    }
+   ]
+  },
+  {
+   "id": "pb12-lenski",
+   "topic": "mutazioni vantaggiose",
+   "concepts": [
+    "mutazione vantaggiosa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 30000,
+     "to": 80000,
+     "step": 1000
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Dopo \\({{n}}\\) generazioni nell’esperimento di Lenski, le dodici popolazioni di \\(\\textit{E. coli}\\) crescono più in fretta delle ancestrali, e una ha imparato a usare il citrato. Che cosa mostra l’esperimento?",
+   "explanation": "Mutazioni casuali, per lo più neutre o dannose, comprendono una piccola parte di mutazioni vantaggiose, che la selezione fa prevalere; una novità come l’uso del citrato ha richiesto una serie di mutazioni successive.",
+   "choices": [
+    {
+     "text": "che la selezione fa prevalere le rare mutazioni vantaggiose",
+     "correct": true
+    },
+    {
+     "text": "che le mutazioni compaiono quando servono",
+     "why": "Luria e Delbrück mostrarono che le mutazioni sono casuali rispetto al bisogno."
+    },
+    {
+     "text": "che tutte le mutazioni sono vantaggiose",
+     "why": "La maggior parte è neutra o dannosa."
+    },
+    {
+     "text": "che i batteri non evolvono in laboratorio",
+     "why": "Le popolazioni sono cambiate in modo misurabile."
+    },
+    {
+     "text": "che il citrato causa le mutazioni",
+     "why": "La capacità è comparsa per mutazioni casuali."
+    }
+   ]
+  }
+ ]
+}

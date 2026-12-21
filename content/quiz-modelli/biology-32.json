@@ -1,0 +1,1568 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-32",
+ "planet": 106,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Atmosfere degli esopianeti e JWST · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb32-altezza",
+   "topic": "quanto si estende un’atmosfera",
+   "concepts": [
+    "altezza di scala",
+    "massa molare media"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 150,
+     "to": 2500,
+     "step": 10
+    },
+    {
+     "name": "Mm",
+     "values": [
+      2.3,
+      2.5,
+      16,
+      18,
+      28,
+      29,
+      44
+     ]
+    },
+    {
+     "name": "g",
+     "from": 3.0,
+     "to": 30.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "max(0,abs(g-9.81)-0.5)"
+   ],
+   "answer": "8.314*T/(Mm*g)",
+   "check": "risposta/(8.314*T/(Mm*g))-1",
+   "prompt": "Un’atmosfera con massa molare media \\({{Mm|1}}\\ \\mathrm{g/mol}\\), a \\({{T}}\\ \\mathrm K\\), avvolge un pianeta con gravità \\({{g|1}}\\ \\mathrm{m/s^2}\\). Quanto vale l’altezza di scala \\(H=RT/(\\mathcal Mg)\\), con \\(R=8{,}314\\ \\mathrm{J/(mol\\,K)}\\)?",
+   "explanation": "Con la massa molare in kg/mol si ha \\(H=8{,}314\\cdot{{T}}/({{Mm/1000|4}}\\cdot{{g|1}})\\ \\mathrm m\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{km}\\). Circa 550 km per un gioviano caldo di idrogeno, circa 8,5 km per l’aria terrestre.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{km}\\)",
+   "distractors": [
+    {
+     "value": "8.314*T/(Mm*g)/1000",
+     "why": "La massa molare va espressa in kg/mol."
+    },
+    {
+     "value": "8.314*T/(Mm*9.81)",
+     "why": "Va usata la gravità del pianeta."
+    },
+    {
+     "value": "8.314*T*g/Mm",
+     "why": "La gravità sta al denominatore."
+    },
+    {
+     "value": "8.314*T/g",
+     "why": "Conta anche la massa molare media."
+    }
+   ]
+  },
+  {
+   "id": "pb32-segnale",
+   "topic": "un anello di gas attorno al disco",
+   "concepts": [
+    "spettro di trasmissione",
+    "anello atmosferico"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "H",
+     "from": 5,
+     "to": 1000,
+     "step": 5
+    },
+    {
+     "name": "Rp",
+     "from": 0.8,
+     "to": 15.0,
+     "step": 0.2
+    },
+    {
+     "name": "Rs",
+     "from": 0.1,
+     "to": 1.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(H)"
+   ],
+   "answer": "2*H*Rp*6371/pow(Rs*695700,2)*1e6",
+   "check": "risposta/(2*H*Rp*6371/pow(Rs*695700,2)*1e6)-1",
+   "prompt": "Un pianeta di \\({{Rp|1}}\\) raggi terrestri, 6371 km ciascuno, con altezza di scala di \\({{H}}\\ \\mathrm{km}\\), transita davanti a una stella di \\({{Rs|2}}\\) raggi solari, 695 700 km ciascuno. Di quante parti per milione cambia la profondità del transito per un’altezza di scala, con \\(\\Delta\\delta\\approx2HR_p/R_s^2\\)?",
+   "explanation": "L’anello ha area \\(2\\pi R_pH\\); divisa per \\(\\pi R_s^2\\) dà \\(\\Delta\\delta\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) parti per milione. Per la Terra davanti al Sole circa 0,22 ppm; una banda intensa vale qualche altezza di scala.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) ppm",
+   "distractors": [
+    {
+     "value": "H*Rp*6371/pow(Rs*695700,2)*1e6",
+     "why": "L’anello ha area \\(2\\pi R_pH\\)."
+    },
+    {
+     "value": "2*H*Rp*6371/(Rs*695700)*1e6",
+     "why": "Il disco della stella ha area \\(\\pi R_s^2\\)."
+    },
+    {
+     "value": "pow(H/(Rs*695700),2)*1e6",
+     "why": "L’area dell’anello è proporzionale al raggio del pianeta."
+    },
+    {
+     "value": "2*H*Rp/pow(Rs,2)*1e6",
+     "why": "Raggi e altezza di scala vanno espressi nella stessa unità."
+    }
+   ]
+  },
+  {
+   "id": "pb32-rapporto",
+   "topic": "idrogeno contro gas pesanti",
+   "concepts": [
+    "massa molare media",
+    "altezza di scala"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "TA",
+     "from": 200,
+     "to": 2000,
+     "step": 50
+    },
+    {
+     "name": "MA",
+     "values": [
+      2.3,
+      2.5,
+      4.0
+     ]
+    },
+    {
+     "name": "TB",
+     "from": 200,
+     "to": 2000,
+     "step": 50
+    },
+    {
+     "name": "MB",
+     "values": [
+      16,
+      18,
+      28,
+      29,
+      32,
+      44
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,abs(TA-TB)-40)"
+   ],
+   "answer": "TA*MB/(TB*MA)",
+   "check": "risposta-TA*MB/(TB*MA)",
+   "prompt": "Due pianeti hanno la stessa gravità. L’atmosfera di A ha massa molare media \\({{MA|1}}\\ \\mathrm{g/mol}\\) e temperatura \\({{TA}}\\ \\mathrm K\\); quella di B \\({{MB}}\\ \\mathrm{g/mol}\\) e \\({{TB}}\\ \\mathrm K\\). Quanto vale il rapporto \\(H_A/H_B\\) fra le altezze di scala?",
+   "explanation": "Con \\(H=RT/(\\mathcal Mg)\\) e la stessa gravità, \\(H_A/H_B=(T_A/T_B)(\\mathcal M_B/\\mathcal M_A)\\simeq{{risposta|2}}\\). A parità di temperatura un’atmosfera di idrogeno ed elio si estende circa dodici volte più di una di azoto.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "TA*MA/(TB*MB)",
+     "why": "L’altezza di scala è inversamente proporzionale alla massa molare."
+    },
+    {
+     "value": "TB*MB/(TA*MA)",
+     "why": "L’altezza di scala è proporzionale alla temperatura."
+    },
+    {
+     "value": "MB/MA",
+     "why": "Conta anche il rapporto fra le temperature."
+    },
+    {
+     "value": "sqrt(TA*MB/(TB*MA))",
+     "why": "L’altezza di scala è proporzionale a \\(T/\\mathcal M\\), senza radici."
+    }
+   ]
+  },
+  {
+   "id": "pb32-stella",
+   "topic": "perché le nane rosse",
+   "concepts": [
+    "spettro di trasmissione",
+    "rapporto segnale-rumore"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "Rs",
+     "from": 0.08,
+     "to": 0.7,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(Rs)"
+   ],
+   "answer": "1/pow(Rs,2)",
+   "check": "risposta-1/pow(Rs,2)",
+   "prompt": "Lo stesso pianeta, con la stessa atmosfera, orbita attorno a una stella di \\({{Rs|2}}\\) raggi solari invece che attorno al Sole. Di quante volte cresce il segnale di un’altezza di scala nello spettro di trasmissione?",
+   "explanation": "Il segnale \\(2HR_p/R_s^2\\) è inversamente proporzionale al quadrato del raggio della stella: cresce di \\(1/{{Rs|2}}^2\\simeq{{risposta|1}}\\) volte. Per questo le prime atmosfere di pianeti rocciosi si cercano attorno alle nane rosse.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "1/Rs",
+     "why": "Conta l’area del disco della stella."
+    },
+    {
+     "value": "1/pow(Rs,3)",
+     "why": "Conta l’area del disco della stella, proporzionale a \\(R_s^2\\)."
+    },
+    {
+     "value": "1/sqrt(Rs)",
+     "why": "Conta l’area del disco della stella."
+    },
+    {
+     "value": "2/pow(Rs,2)",
+     "why": "Il fattore 2 dell’anello compare per entrambe le stelle e si semplifica."
+    }
+   ]
+  },
+  {
+   "id": "pb32-rayleigh",
+   "topic": "il blu diffuso",
+   "concepts": [
+    "diffusione di Rayleigh"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "L1",
+     "from": 0.3,
+     "to": 0.55,
+     "step": 0.01
+    },
+    {
+     "name": "L2",
+     "from": 0.6,
+     "to": 1.2,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(L1)"
+   ],
+   "answer": "pow(L2/L1,4)",
+   "check": "risposta-pow(L2/L1,4)",
+   "prompt": "La sezione d’urto della diffusione di Rayleigh è proporzionale a \\(\\lambda^{-4}\\). Di quante volte la luce a \\({{L1|2}}\\ \\mu\\mathrm m\\) è diffusa più di quella a \\({{L2|2}}\\ \\mu\\mathrm m\\)?",
+   "explanation": "Il rapporto è \\(({{L2|2}}/{{L1|2}})^4\\simeq{{risposta|1}}\\). Per questo il cielo è azzurro, il Sole al tramonto è rosso e il raggio apparente di un pianeta cresce verso il blu.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "pow(L2/L1,2)",
+     "why": "La sezione d’urto va con la quarta potenza."
+    },
+    {
+     "value": "L2/L1",
+     "why": "La sezione d’urto va con la quarta potenza."
+    },
+    {
+     "value": "pow(L2/L1,3)",
+     "why": "La sezione d’urto va con la quarta potenza."
+    },
+    {
+     "value": "pow(L2/L1,4)/2",
+     "why": "Il rapporto fra le sezioni d’urto è \\((\\lambda_2/\\lambda_1)^4\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb32-pendenza",
+   "topic": "la pendenza verso il blu",
+   "concepts": [
+    "diffusione di Rayleigh",
+    "altezza di scala"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "s",
+     "from": 10,
+     "to": 400,
+     "step": 5
+    },
+    {
+     "name": "L1",
+     "from": 0.3,
+     "to": 0.55,
+     "step": 0.01
+    },
+    {
+     "name": "L2",
+     "from": 0.6,
+     "to": 1.2,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "4*ln(L2/L1)*s",
+   "check": "risposta-4*ln(L2/L1)*s",
+   "prompt": "Per la diffusione di Rayleigh il raggio apparente varia come \\(dR_p/d\\ln\\lambda=-4H\\). Un pianeta dà \\({{s}}\\) parti per milione per altezza di scala. Di quanto diminuisce la profondità del transito da \\({{L1|2}}\\) a \\({{L2|2}}\\ \\mu\\mathrm m\\)?",
+   "explanation": "Il raggio scende di \\(4H\\ln({{L2|2}}/{{L1|2}})\\simeq{{4*ln(L2/L1)|2}}\\,H\\), e la profondità di circa \\({{risposta|0}}\\) parti per milione. La pendenza misura l’altezza di scala, cioè il rapporto fra temperatura e massa molare.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\) ppm",
+   "distractors": [
+    {
+     "value": "4*log10(L2/L1)*s",
+     "why": "Nella legge compare il logaritmo naturale."
+    },
+    {
+     "value": "ln(L2/L1)*s",
+     "why": "La pendenza vale quattro altezze di scala per ogni fattore \\(\\mathrm e\\)."
+    },
+    {
+     "value": "pow(L2/L1,4)*s",
+     "why": "La variazione del raggio è logaritmica nella lunghezza d’onda."
+    },
+    {
+     "value": "4*(L2/L1)*s",
+     "why": "Nella legge compare il logaritmo del rapporto."
+    }
+   ]
+  },
+  {
+   "id": "pb32-numero",
+   "topic": "dai numeri d’onda alle lunghezze d’onda",
+   "concepts": [
+    "banda di assorbimento"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "nu",
+     "from": 500,
+     "to": 4000,
+     "step": 7
+    }
+   ],
+   "guards": [
+    "abs(nu)"
+   ],
+   "answer": "1e4/nu",
+   "check": "risposta-1e4/nu",
+   "prompt": "I chimici indicano una banda di assorbimento con il numero d’onda, qui \\({{nu}}\\ \\mathrm{cm^{-1}}\\). Quale lunghezza d’onda ha, in micrometri?",
+   "explanation": "Si ha \\(\\lambda=10^4/\\tilde\\nu\\simeq{{risposta|2}}\\ \\mu\\mathrm m\\), perché un centimetro vale \\(10^4\\) micrometri. Le bande dell’anidride carbonica a 2349 e 667 cm⁻¹ cadono a 4,26 e 15 micrometri.",
+   "format": "\\({{valore|2}}\\ \\mu\\mathrm m\\)",
+   "distractors": [
+    {
+     "value": "1e3/nu",
+     "why": "Un centimetro vale \\(10^4\\) micrometri."
+    },
+    {
+     "value": "1e7/nu",
+     "why": "Quel valore è in nanometri."
+    },
+    {
+     "value": "nu/1e3",
+     "why": "La lunghezza d’onda è l’inverso del numero d’onda."
+    },
+    {
+     "value": "1e2/nu",
+     "why": "Un centimetro vale \\(10^4\\) micrometri."
+    }
+   ]
+  },
+  {
+   "id": "pb32-eclissi",
+   "topic": "la luce propria del pianeta",
+   "concepts": [
+    "eclissi secondaria",
+    "legge di Planck"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "kr",
+     "from": 0.04,
+     "to": 0.15,
+     "step": 0.005
+    },
+    {
+     "name": "Tp",
+     "from": 600,
+     "to": 2500,
+     "step": 20
+    },
+    {
+     "name": "Ts",
+     "from": 3000,
+     "to": 7000,
+     "step": 50
+    },
+    {
+     "name": "L",
+     "from": 3.0,
+     "to": 25.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "max(0,abs((exp(14388/(L*Ts))-1)/(exp(14388/(L*Tp))-1)/(Tp/Ts)-1)-0.05)"
+   ],
+   "answer": "kr*kr*(exp(14388/(L*Ts))-1)/(exp(14388/(L*Tp))-1)*1e6",
+   "check": "risposta/(kr*kr*(exp(14388/(L*Ts))-1)/(exp(14388/(L*Tp))-1)*1e6)-1",
+   "prompt": "Un pianeta a \\({{Tp}}\\ \\mathrm K\\), con \\(R_p/R_s={{kr|3}}\\), orbita una stella a \\({{Ts}}\\ \\mathrm K\\). Approssimando entrambi come corpi neri, con \\(x=14\\,388/(\\lambda T)\\) e \\(B_\\lambda(T_p)/B_\\lambda(T_s)=(\\mathrm e^{x_s}-1)/(\\mathrm e^{x_p}-1)\\), quanto è profonda l’eclissi secondaria a \\({{L|1}}\\ \\mu\\mathrm m\\)?",
+   "explanation": "Si ha \\(x_p\\simeq{{14388/(L*Tp)|2}}\\) e \\(x_s\\simeq{{14388/(L*Ts)|3}}\\); il rapporto delle radianze vale circa \\({{(exp(14388/(L*Ts))-1)/(exp(14388/(L*Tp))-1)/pow(10,floor(log10((exp(14388/(L*Ts))-1)/(exp(14388/(L*Tp))-1))))|2}}\\cdot10^{{{floor(log10((exp(14388/(L*Ts))-1)/(exp(14388/(L*Tp))-1)))}}}\\) e la profondità \\({{kr|3}}^2\\) volte tanto, circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) ppm. Nell’infrarosso il contrasto è molto più favorevole che nel visibile.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) ppm",
+   "distractors": [
+    {
+     "value": "kr*kr*Tp/Ts*1e6",
+     "why": "Il rapporto \\(T_p/T_s\\) vale soltanto a lunghezze d’onda molto lunghe: va usata la legge di Planck."
+    },
+    {
+     "value": "kr*kr*pow(Tp/Ts,4)*1e6",
+     "why": "La quarta potenza riguarda la luce totale; a una sola lunghezza d’onda serve la legge di Planck."
+    },
+    {
+     "value": "kr*(exp(14388/(L*Ts))-1)/(exp(14388/(L*Tp))-1)*1e6",
+     "why": "Il rapporto fra le aree dei dischi è \\((R_p/R_s)^2\\)."
+    },
+    {
+     "value": "kr*kr*(exp(14388/(L*Tp))-1)/(exp(14388/(L*Ts))-1)*1e6",
+     "why": "La stella calda ha la radianza maggiore: il rapporto è minore di uno."
+    }
+   ]
+  },
+  {
+   "id": "pb32-bolometrica",
+   "topic": "tutta la luce del pianeta",
+   "concepts": [
+    "occultazione",
+    "eclissi secondaria"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "kr",
+     "from": 0.04,
+     "to": 0.15,
+     "step": 0.005
+    },
+    {
+     "name": "Tp",
+     "from": 600,
+     "to": 2500,
+     "step": 20
+    },
+    {
+     "name": "Ts",
+     "from": 3000,
+     "to": 7000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(kr)"
+   ],
+   "answer": "kr*kr*pow(Tp/Ts,4)*1e6",
+   "check": "risposta/(kr*kr*pow(Tp/Ts,4)*1e6)-1",
+   "prompt": "Un pianeta a \\({{Tp}}\\ \\mathrm K\\), con \\(R_p/R_s={{kr|3}}\\), orbita una stella a \\({{Ts}}\\ \\mathrm K\\). Con la legge di Stefan–Boltzmann, quale frazione della luce totale scompare durante l’occultazione del pianeta, in parti per milione?",
+   "explanation": "La luce emessa è proporzionale all’area per \\(T^4\\): \\({{kr|3}}^2\\cdot({{Tp}}/{{Ts}})^4\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) ppm. Su tutto lo spettro il contrasto è piccolo; nell’infrarosso, dove il pianeta emette di più, cresce.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) ppm",
+   "distractors": [
+    {
+     "value": "kr*kr*Tp/Ts*1e6",
+     "why": "La luce totale va con la quarta potenza della temperatura."
+    },
+    {
+     "value": "kr*pow(Tp/Ts,4)*1e6",
+     "why": "Il rapporto fra le aree è \\((R_p/R_s)^2\\)."
+    },
+    {
+     "value": "kr*kr*pow(Tp/Ts,2)*1e6",
+     "why": "La luce totale va con la quarta potenza della temperatura."
+    },
+    {
+     "value": "pow(Tp/Ts,4)*1e6",
+     "why": "Conta anche il rapporto fra le aree dei dischi."
+    }
+   ]
+  },
+  {
+   "id": "pb32-brillanza",
+   "topic": "la temperatura di brillanza",
+   "concepts": [
+    "temperatura di brillanza",
+    "legge di Planck"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "kr",
+     "from": 0.05,
+     "to": 0.15,
+     "step": 0.005
+    },
+    {
+     "name": "Ts",
+     "from": 2500,
+     "to": 6500,
+     "step": 50
+    },
+    {
+     "name": "L",
+     "from": 4,
+     "to": 25
+    },
+    {
+     "name": "D",
+     "from": 50,
+     "to": 5000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "max(0,14388/(L*ln(1+(exp(14388/(L*Ts))-1)*kr*kr/(D*1e-6)))-150)",
+    "max(0,4000-14388/(L*ln(1+(exp(14388/(L*Ts))-1)*kr*kr/(D*1e-6))))",
+    "max(0,abs(Ts*D*1e-6/(kr*kr)/14388/(L*ln(1+(exp(14388/(L*Ts))-1)*kr*kr/(D*1e-6)))-1)-0.05)"
+   ],
+   "answer": "14388/(L*ln(1+(exp(14388/(L*Ts))-1)*kr*kr/(D*1e-6)))",
+   "check": "risposta-14388/(L*ln(1+(exp(14388/(L*Ts))-1)*kr*kr/(D*1e-6)))",
+   "prompt": "L’eclissi secondaria di un pianeta con \\(R_p/R_s={{kr|3}}\\), davanti a una stella a \\({{Ts}}\\ \\mathrm K\\), è profonda \\({{D}}\\) ppm a \\({{L}}\\ \\mu\\mathrm m\\). Invertendo la legge di Planck, con \\(x=14\\,388/(\\lambda T)\\), quale temperatura di brillanza ha il pianeta?",
+   "explanation": "Il rapporto delle radianze è \\(\\delta/(R_p/R_s)^2\\simeq{{D*1e-6/(kr*kr)|4}}\\); da \\(\\mathrm e^{x_p}-1=(\\mathrm e^{x_s}-1)(R_p/R_s)^2/\\delta\\) si ricava \\(T_b\\simeq{{risposta|0}}\\ \\mathrm K\\). È la temperatura di un corpo nero che darebbe la stessa luce a quella lunghezza d’onda.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\ \\mathrm K\\)",
+   "distractors": [
+    {
+     "value": "Ts*D*1e-6/(kr*kr)",
+     "why": "La proporzionalità a \\(T\\) vale soltanto a lunghezze d’onda molto lunghe."
+    },
+    {
+     "value": "Ts*pow(D*1e-6/(kr*kr),1/4)",
+     "why": "La quarta potenza riguarda la luce totale."
+    },
+    {
+     "value": "14388/(L*ln(1+(exp(14388/(L*Ts))-1)*D*1e-6/(kr*kr)))",
+     "why": "Il rapporto delle radianze è \\(\\delta/(R_p/R_s)^2\\)."
+    },
+    {
+     "value": "2898/L",
+     "why": "La legge di Wien dà la temperatura il cui massimo cade a quella lunghezza d’onda."
+    }
+   ]
+  },
+  {
+   "id": "pb32-transiti",
+   "topic": "quanti transiti servono",
+   "concepts": [
+    "rapporto segnale-rumore"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "s1",
+     "from": 10,
+     "to": 100,
+     "step": 5
+    },
+    {
+     "name": "S",
+     "from": 2,
+     "to": 60
+    },
+    {
+     "name": "Q",
+     "values": [
+      3,
+      4,
+      5,
+      7,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,pow(s1*Q/S,2)-20)"
+   ],
+   "answer": "pow(s1*Q/S,2)",
+   "check": "risposta-pow(s1*Q/S,2)",
+   "prompt": "In una banda dello spettro il rumore di un solo transito è di \\({{s1}}\\) ppm e il segnale atteso di \\({{S}}\\) ppm. Quanti transiti servono per misurarlo con un rapporto segnale-rumore pari a \\({{Q}}\\)?",
+   "explanation": "Il rumore deve scendere a \\({{S}}/{{Q}}\\) ppm e diminuisce come \\(1/\\sqrt N\\): \\(N=({{s1}}\\cdot{{Q}}/{{S}})^2\\simeq{{risposta|0}}\\). Per dimezzare il rumore servono quattro volte più transiti.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "s1*Q/S",
+     "why": "Il rumore diminuisce come \\(1/\\sqrt N\\)."
+    },
+    {
+     "value": "pow(s1*Q/S,2)/Q",
+     "why": "Il rapporto richiesto va elevato al quadrato con il resto."
+    },
+    {
+     "value": "pow(s1*Q/S,3)",
+     "why": "Il numero di transiti cresce con il quadrato."
+    },
+    {
+     "value": "pow(s1*Q/S,2)*Q",
+     "why": "Il rapporto richiesto compare una sola volta nel quadrato."
+    }
+   ]
+  },
+  {
+   "id": "pb32-rumore",
+   "topic": "sommare i transiti",
+   "concepts": [
+    "rapporto segnale-rumore"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "s1",
+     "from": 20,
+     "to": 300,
+     "step": 5
+    },
+    {
+     "name": "N",
+     "from": 2,
+     "to": 100
+    }
+   ],
+   "guards": [
+    "abs(s1)"
+   ],
+   "answer": "s1/sqrt(N)",
+   "check": "risposta-s1/sqrt(N)",
+   "prompt": "Il rumore di un solo transito, in una banda dello spettro, è di \\({{s1}}\\) ppm. Quanto vale combinando \\({{N}}\\) transiti?",
+   "explanation": "Il rumore relativo diminuisce come la radice quadrata del numero di fotoni, e quindi dei transiti: \\({{s1}}/\\sqrt{ {{N}} }\\simeq{{risposta|1}}\\) ppm.",
+   "format": "\\({{valore|1}}\\) ppm",
+   "distractors": [
+    {
+     "value": "s1/N",
+     "why": "Il rumore diminuisce come \\(1/\\sqrt N\\)."
+    },
+    {
+     "value": "s1*sqrt(N)",
+     "why": "Combinando più transiti il rumore diminuisce."
+    },
+    {
+     "value": "s1/sqrt(2*N)",
+     "why": "Il rumore diminuisce come \\(1/\\sqrt N\\)."
+    },
+    {
+     "value": "s1/pow(N,1/3)",
+     "why": "Il rumore diminuisce come \\(1/\\sqrt N\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb32-macchie",
+   "topic": "una macchia che inganna",
+   "concepts": [
+    "contaminazione stellare",
+    "macchie e facole"
+   ],
+   "difficulty": "alta",
+   "seconds": 130,
+   "vars": [
+    {
+     "name": "Rp",
+     "from": 0.7,
+     "to": 3.0,
+     "step": 0.05
+    },
+    {
+     "name": "Rs",
+     "from": 0.1,
+     "to": 0.6,
+     "step": 0.01
+    },
+    {
+     "name": "f",
+     "from": 0.02,
+     "to": 0.3,
+     "step": 0.01
+    },
+    {
+     "name": "c",
+     "from": 0.3,
+     "to": 0.9,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "max(0,abs(c-0.5)-0.03)"
+   ],
+   "answer": "pow(Rp*6371/(Rs*695700),2)*1e6*(1/(1-f*(1-c))-1)",
+   "check": "risposta/(pow(Rp*6371/(Rs*695700),2)*1e6*(1/(1-f*(1-c))-1))-1",
+   "prompt": "Una frazione \\(f={{f|2}}\\) della stella è coperta da macchie che il pianeta non attraversa, con luminosità superficiale pari a \\({{c|2}}\\) volte quella della fotosfera; la profondità osservata è \\(\\delta/[1-f(1-c)]\\). Di quante parti per milione sbaglia la profondità di un pianeta di \\({{Rp|2}}\\,R_\\oplus\\) davanti a una stella di \\({{Rs|2}}\\,R_\\odot\\)?",
+   "explanation": "La profondità vera è \\({{pow(Rp*6371/(Rs*695700),2)*1e6/pow(10,floor(log10(pow(Rp*6371/(Rs*695700),2)*1e6)))|2}}\\cdot10^{{{floor(log10(pow(Rp*6371/(Rs*695700),2)*1e6))}}}\\) ppm; divisa per \\({{1-f*(1-c)|4}}\\) cresce di circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) ppm. Poiché il contrasto delle macchie cambia con la lunghezza d’onda, l’errore può imitare una banda.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) ppm",
+   "distractors": [
+    {
+     "value": "pow(Rp*6371/(Rs*695700),2)*1e6/(1-f*(1-c))",
+     "why": "Quella è la profondità osservata; l’errore è la differenza con la vera."
+    },
+    {
+     "value": "pow(Rp*6371/(Rs*695700),2)*1e6*f",
+     "why": "Conta anche la luminosità delle macchie."
+    },
+    {
+     "value": "pow(Rp*6371/(Rs*695700),2)*1e6*(1/(1-f*c)-1)",
+     "why": "Le macchie tolgono la frazione \\(1-c\\) della luce della superficie che coprono."
+    },
+    {
+     "value": "pow(Rp*6371/(Rs*695700),2)*1e4*(1/(1-f*(1-c))-1)",
+     "why": "Quel valore è in percentuale."
+    }
+   ]
+  },
+  {
+   "id": "pb32-gravita",
+   "topic": "dalla massa all’altezza di scala",
+   "concepts": [
+    "altezza di scala",
+    "spettro di trasmissione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Mp",
+     "from": 1,
+     "to": 320
+    },
+    {
+     "name": "Rp",
+     "from": 1.0,
+     "to": 14.0,
+     "step": 0.1
+    },
+    {
+     "name": "T",
+     "from": 200,
+     "to": 2000,
+     "step": 10
+    },
+    {
+     "name": "Mm",
+     "values": [
+      2.3,
+      2.5
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,9.81*Mp/pow(Rp,2)-1)",
+    "max(0,50-9.81*Mp/pow(Rp,2))",
+    "max(0,5.51*Mp/pow(Rp,3)-0.15)",
+    "max(0,8-5.51*Mp/pow(Rp,3))",
+    "max(0,abs(9.81*Mp/pow(Rp,2)-9.81)-0.8)"
+   ],
+   "answer": "8.314*T/(Mm*9.81*Mp/pow(Rp,2))",
+   "check": "risposta-8.314*T/(Mm*9.81*Mp/pow(Rp,2))",
+   "prompt": "Un pianeta ha massa \\({{Mp}}\\) masse terrestri e raggio \\({{Rp|1}}\\) raggi terrestri; la sua atmosfera di idrogeno ed elio, con \\(\\mathcal M={{Mm|1}}\\ \\mathrm{g/mol}\\), è a \\({{T}}\\ \\mathrm K\\). Con \\(g=9{,}81\\,M/R^2\\) in unità terrestri e \\(H=RT/(\\mathcal Mg)\\), quanto vale l’altezza di scala?",
+   "explanation": "La gravità è \\(g\\simeq{{9.81*Mp/pow(Rp,2)|1}}\\ \\mathrm{m/s^2}\\); quindi \\(H=8{,}314\\cdot{{T}}/({{Mm/1000|4}}\\cdot{{9.81*Mp/pow(Rp,2)|1}})\\ \\mathrm m\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{km}\\). Pianeti caldi, leggeri e poco compatti hanno le atmosfere più estese.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{km}\\)",
+   "distractors": [
+    {
+     "value": "8.314*T/(Mm*9.81)",
+     "why": "Va usata la gravità del pianeta."
+    },
+    {
+     "value": "8.314*T*Rp/(Mm*9.81*Mp)",
+     "why": "La gravità va con il quadrato del raggio."
+    },
+    {
+     "value": "8.314*T*pow(Rp,3)/(Mm*9.81*Mp)",
+     "why": "Conta la gravità, proporzionale a \\(M/R^2\\)."
+    },
+    {
+     "value": "8.314*T/(Mm*9.81*Mp/pow(Rp,2))/1000",
+     "why": "La massa molare va espressa in kg/mol."
+    }
+   ]
+  },
+  {
+   "id": "pb32-banda",
+   "topic": "quante altezze di scala vale una banda",
+   "concepts": [
+    "banda di assorbimento",
+    "altezza di scala"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "r",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    },
+    {
+     "name": "s",
+     "from": 5,
+     "to": 400,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "ln(r)*s",
+   "check": "risposta-ln(r)*s",
+   "prompt": "In un’atmosfera isoterma la densità decresce come \\(\\mathrm e^{-z/H}\\). In una banda la sezione d’urto è \\({{r}}\\) volte quella del continuo, e il pianeta dà \\({{s}}\\) ppm per altezza di scala. Quanto è alta la banda nello spettro di trasmissione?",
+   "explanation": "Il raggio apparente sale finché la densità scende di un fattore \\({{r}}\\): \\(\\Delta z=H\\ln{{r}}\\simeq{{ln(r)|2}}\\,H\\), cioè circa \\({{risposta|0}}\\) ppm. Una banda intensa vale qualche altezza di scala.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\) ppm",
+   "distractors": [
+    {
+     "value": "log10(r)*s",
+     "why": "La densità decresce come \\(\\mathrm e^{-z/H}\\): serve il logaritmo naturale."
+    },
+    {
+     "value": "r*s",
+     "why": "La quota cresce con il logaritmo della sezione d’urto."
+    },
+    {
+     "value": "sqrt(r)*s",
+     "why": "La quota cresce con il logaritmo della sezione d’urto."
+    },
+    {
+     "value": "ln(r)*s/2",
+     "why": "Il segnale per altezza di scala comprende già tutto l’anello."
+    }
+   ]
+  },
+  {
+   "id": "pb32-anello",
+   "topic": "quanto vale l’approssimazione",
+   "concepts": [
+    "anello atmosferico"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "H",
+     "from": 5,
+     "to": 1500,
+     "step": 5
+    },
+    {
+     "name": "Rp",
+     "from": 1000,
+     "to": 100000,
+     "step": 1000
+    }
+   ],
+   "guards": [
+    "max(0,Rp-20*H)"
+   ],
+   "answer": "100*H/(2*Rp)",
+   "check": "risposta/(100*H/(2*Rp))-1",
+   "prompt": "L’area esatta di un anello di spessore \\(H\\) attorno a un disco di raggio \\(R_p\\) è \\(2\\pi R_pH(1+H/2R_p)\\). Di quanti punti percentuali sbaglia l’approssimazione \\(2\\pi R_pH\\) con \\(H={{H}}\\ \\mathrm{km}\\) e \\(R_p={{Rp}}\\ \\mathrm{km}\\)?",
+   "explanation": "L’errore relativo è \\(H/2R_p\\simeq{{risposta/100/pow(10,floor(log10(risposta/100)))|2}}\\cdot10^{{{floor(log10(risposta/100))}}}\\), cioè circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\%\\). Per la Terra resta sotto un millesimo: l’atmosfera è un velo sottile rispetto al pianeta.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*H/Rp",
+     "why": "Il termine correttivo è \\(H/2R_p\\)."
+    },
+    {
+     "value": "100*pow(H/Rp,2)",
+     "why": "Il termine correttivo è lineare in \\(H/R_p\\)."
+    },
+    {
+     "value": "H/(2*Rp)",
+     "why": "Il valore va espresso in percentuale."
+    },
+    {
+     "value": "100*2*H/Rp",
+     "why": "Il termine correttivo è \\(H/2R_p\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb32-sigma",
+   "topic": "quante deviazioni standard",
+   "concepts": [
+    "significatività",
+    "rapporto segnale-rumore"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "A",
+     "from": 10,
+     "to": 200,
+     "step": 5
+    },
+    {
+     "name": "s1",
+     "from": 20,
+     "to": 150,
+     "step": 10
+    },
+    {
+     "name": "N",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "max(0,abs(A*sqrt(N)/s1-1)-0.15)"
+   ],
+   "answer": "A*sqrt(N)/s1",
+   "check": "risposta-A*sqrt(N)/s1",
+   "prompt": "Una banda alta \\({{A}}\\) ppm viene osservata in \\({{N}}\\) transiti; il rumore di un singolo transito, in quella banda, è di \\({{s1}}\\) ppm. Con quante deviazioni standard è rivelata?",
+   "explanation": "Il rumore scende a \\({{s1}}/\\sqrt{ {{N}} }\\simeq{{s1/sqrt(N)|1}}\\) ppm e la significatività è \\({{A}}/{{s1/sqrt(N)|1}}\\simeq{{risposta|1}}\\) deviazioni standard. Molti autori chiedono almeno cinque deviazioni standard prima di parlare di rivelazione.",
+   "format": "\\({{valore|1}}\\,\\sigma\\)",
+   "distractors": [
+    {
+     "value": "A/s1",
+     "why": "Combinando i transiti il rumore diminuisce come \\(1/\\sqrt N\\)."
+    },
+    {
+     "value": "A*N/s1",
+     "why": "Il rumore diminuisce come \\(1/\\sqrt N\\)."
+    },
+    {
+     "value": "pow(A*sqrt(N)/s1,2)",
+     "why": "La significatività è il segnale diviso per il rumore, senza quadrati."
+    },
+    {
+     "value": "sqrt(A*N/s1)",
+     "why": "La significatività è il segnale diviso per il rumore."
+    }
+   ]
+  },
+  {
+   "id": "pb32-terminatore",
+   "topic": "una fascia sottile",
+   "concepts": [
+    "terminatore",
+    "spettro di trasmissione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "h",
+     "from": 1.0,
+     "to": 6.0,
+     "step": 0.25
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Durante un transito di \\({{h|2}}\\) ore la luce della stella attraversa l’atmosfera del pianeta. Quale parte dell’atmosfera descrive lo spettro di trasmissione?",
+   "explanation": "La luce passa lungo una corda tangente all’anello del terminatore, la linea fra il giorno e la notte, e incontra soprattutto gli strati alti, a pressioni di qualche millibar o meno. La superficie e le nubi basse restano invisibili.",
+   "choices": [
+    {
+     "text": "una fascia sottile lungo il terminatore, negli strati alti",
+     "correct": true
+    },
+    {
+     "text": "l’emisfero diurno fino alla superficie",
+     "why": "L’emisfero diurno si studia con l’emissione termica."
+    },
+    {
+     "text": "l’emisfero notturno",
+     "why": "La luce attraversa la linea fra giorno e notte."
+    },
+    {
+     "text": "tutta l’atmosfera del pianeta",
+     "why": "La luce attraversa soltanto l’anello del terminatore."
+    },
+    {
+     "text": "gli strati più bassi, vicino alla superficie",
+     "why": "Gli strati bassi sono troppo densi e fermano tutta la luce."
+    }
+   ]
+  },
+  {
+   "id": "pb32-piatto",
+   "topic": "uno spettro senza bande",
+   "concepts": [
+    "nubi e foschie",
+    "atmosfera secondaria"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "e",
+     "from": 10,
+     "to": 50,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(e)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Lo spettro di trasmissione di un pianeta, misurato con un’incertezza di \\({{e}}\\) ppm, è piatto su tutto l’intervallo osservato. Che cosa se ne può concludere?",
+   "explanation": "Uno spettro piatto è compatibile con tre situazioni: nessuna atmosfera, un’atmosfera pesante e compatta, come una di azoto o di anidride carbonica, oppure nubi e foschie alte che nascondono le bande. Per distinguerle servono altre lunghezze d’onda o l’emissione termica.",
+   "choices": [
+    {
+     "text": "che può mancare l’atmosfera, essere pesante o nascosta da nubi alte",
+     "correct": true
+    },
+    {
+     "text": "che il pianeta è senza atmosfera",
+     "why": "Anche un’atmosfera pesante o nubi alte danno spettri piatti."
+    },
+    {
+     "text": "che l’atmosfera è di idrogeno",
+     "why": "Un’atmosfera di idrogeno darebbe bande alte."
+    },
+    {
+     "text": "che il pianeta è abitato",
+     "why": "Uno spettro piatto dice poco sulla composizione."
+    },
+    {
+     "text": "che la stella è priva di macchie",
+     "why": "Lo spettro riguarda soprattutto l’atmosfera del pianeta."
+    }
+   ]
+  },
+  {
+   "id": "pb32-inversione",
+   "topic": "bande in emissione",
+   "concepts": [
+    "inversione termica",
+    "eclissi secondaria"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 1000,
+     "to": 2500,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nello spettro di emissione di un gioviano caldo a circa \\({{T}}\\ \\mathrm K\\), misurato con le eclissi secondarie, le bande dell’acqua appaiono più brillanti del continuo. Che cosa indicano?",
+   "explanation": "Indicano un’inversione termica: gli strati alti, dove il gas assorbente irraggia, sono più caldi di quelli profondi, come nella stratosfera terrestre. Se la temperatura diminuisse salendo, le bande apparirebbero in assorbimento.",
+   "choices": [
+    {
+     "text": "un’inversione termica: gli strati alti sono più caldi",
+     "correct": true
+    },
+    {
+     "text": "una temperatura che diminuisce con la quota",
+     "why": "In quel caso le bande apparirebbero in assorbimento."
+    },
+    {
+     "text": "l’assenza di acqua",
+     "why": "Le bande in emissione richiedono acqua."
+    },
+    {
+     "text": "nubi alte che coprono il pianeta",
+     "why": "Le nubi appiattiscono lo spettro."
+    },
+    {
+     "text": "macchie sulla stella",
+     "why": "Durante l’eclissi secondaria si misura la luce del pianeta."
+    }
+   ]
+  },
+  {
+   "id": "pb32-fase",
+   "topic": "il punto caldo spostato",
+   "concepts": [
+    "curva di fase"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "o",
+     "from": 10,
+     "to": 40,
+     "step": 1.5
+    }
+   ],
+   "guards": [
+    "abs(o)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La curva di fase a 8 micrometri di un gioviano caldo raggiunge il massimo circa \\({{o|1}}\\) gradi di fase prima dell’eclissi secondaria, e l’emisfero notturno è poco più freddo di quello diurno. Che cosa indica?",
+   "explanation": "Il punto più caldo è spostato verso est rispetto al punto sotto la stella: venti intensi trasportano il calore e lo ridistribuiscono fra il giorno e la notte. Così Knutson e collaboratori ricavarono nel 2007 la prima mappa di HD 189733 b.",
+   "choices": [
+    {
+     "text": "venti intensi che spostano il punto caldo e ridistribuiscono il calore",
+     "correct": true
+    },
+    {
+     "text": "un pianeta senza atmosfera",
+     "why": "Una roccia nuda avrebbe il punto caldo sotto la stella e una notte freddissima."
+    },
+    {
+     "text": "una luna del pianeta",
+     "why": "La curva di fase riguarda gli emisferi del pianeta."
+    },
+    {
+     "text": "un’inversione termica",
+     "why": "L’inversione riguarda l’andamento della temperatura con la quota."
+    },
+    {
+     "text": "macchie sulla stella",
+     "why": "Le macchie cambiano la profondità del transito."
+    }
+   ]
+  },
+  {
+   "id": "pb32-fotochimica",
+   "topic": "una molecola fuori equilibrio",
+   "concepts": [
+    "fotochimica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 5.0,
+     "to": 15.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nello spettro di WASP-39 b compare, con circa \\({{s|1}}\\) deviazioni standard, la banda dell’anidride solforosa, una molecola quasi assente nei modelli all’equilibrio chimico. Quale processo la produce?",
+   "explanation": "La fotochimica: la luce ultravioletta della stella spezza l’acido solfidrico e l’acqua, e i frammenti si ricombinano. Lo stesso tipo di processo produce l’ozono terrestre e la nebbia organica di Titano.",
+   "choices": [
+    {
+     "text": "la fotochimica, guidata dalla luce ultravioletta della stella",
+     "correct": true
+    },
+    {
+     "text": "l’attività biologica",
+     "why": "WASP-39 b è un pianeta gigante a circa 1100 K."
+    },
+    {
+     "text": "le macchie della stella",
+     "why": "La banda appartiene all’atmosfera del pianeta."
+    },
+    {
+     "text": "l’equilibrio chimico ad alta temperatura",
+     "why": "All’equilibrio la molecola è quasi assente."
+    },
+    {
+     "text": "il vulcanismo sulla superficie",
+     "why": "Un pianeta gigante non ha una superficie solida."
+    }
+   ]
+  },
+  {
+   "id": "pb32-bayes",
+   "topic": "dai dati ai parametri",
+   "concepts": [
+    "inversione bayesiana"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 50,
+     "to": 500,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Per ricavare abbondanze, temperatura e quota delle nubi da uno spettro di \\({{n}}\\) punti, si confrontano i dati con moltissimi spettri modello e si calcola la probabilità di ogni combinazione di parametri. Come si chiama la procedura?",
+   "explanation": "È l’inversione bayesiana. Il risultato dipende dal modello scelto, dalle molecole incluse e dalle ipotesi sulle nubi: analisi diverse dello stesso spettro possono dare conclusioni diverse, come per K2-18 b.",
+   "choices": [
+    {
+     "text": "inversione bayesiana",
+     "correct": true
+    },
+    {
+     "text": "validazione statistica",
+     "why": "La validazione stabilisce se un candidato è un pianeta."
+    },
+    {
+     "text": "riduzione dei dati",
+     "why": "È il passaggio dalle immagini del rivelatore alla curva di luce."
+    },
+    {
+     "text": "curva di fase",
+     "why": "La curva di fase è una misura lungo l’orbita."
+    },
+    {
+     "text": "astrosismologia",
+     "why": "L’astrosismologia studia le oscillazioni delle stelle."
+    }
+   ]
+  },
+  {
+   "id": "pb32-costiera",
+   "topic": "rocce nude",
+   "concepts": [
+    "linea costiera cosmica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 400,
+     "to": 1400,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Le eclissi secondarie a 15 micrometri di alcuni pianeti rocciosi attorno a nane rosse, con emisfero diurno a circa \\({{T}}\\ \\mathrm K\\), sono compatibili con rocce nude e scure. Quale idea spiega il risultato?",
+   "explanation": "La linea costiera cosmica: i pianeti piccoli che ricevono molta radiazione di alta energia perdono l’atmosfera. Dove passi questa linea per le nane rosse è la domanda principale a cui JWST cerca di rispondere.",
+   "choices": [
+    {
+     "text": "la linea costiera cosmica",
+     "correct": true
+    },
+    {
+     "text": "la zona abitabile",
+     "why": "La zona abitabile riguarda l’acqua liquida in superficie."
+    },
+    {
+     "text": "la valle dei raggi",
+     "why": "La valle riguarda l’involucro di gas dei sub-Nettuni."
+    },
+    {
+     "text": "la contaminazione stellare",
+     "why": "Riguarda gli spettri di trasmissione durante i transiti."
+    },
+    {
+     "text": "l’inversione termica",
+     "why": "L’inversione richiede un’atmosfera."
+    }
+   ]
+  },
+  {
+   "id": "pb32-occultazione",
+   "topic": "che cosa scompare",
+   "concepts": [
+    "occultazione",
+    "eclissi secondaria"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "P",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.25
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta con periodo di \\({{P|2}}\\) giorni passa dietro la sua stella, nell’eclissi secondaria, o occultazione. Che cosa scompare dalla luce totale?",
+   "explanation": "Scompare la luce del pianeta, quella emessa e quella riflessa: la diminuzione è il rapporto fra la luce del pianeta e quella della stella. Nel transito, al contrario, si misura la luce della stella bloccata o filtrata dal pianeta.",
+   "choices": [
+    {
+     "text": "la luce del pianeta, emessa e riflessa",
+     "correct": true
+    },
+    {
+     "text": "la luce della stella bloccata dal disco del pianeta",
+     "why": "Quello accade nel transito."
+    },
+    {
+     "text": "la luce della stella filtrata dall’atmosfera",
+     "why": "Quello è lo spettro di trasmissione."
+    },
+    {
+     "text": "la luce delle macchie stellari",
+     "why": "Le macchie restano sulla stella."
+    },
+    {
+     "text": "nulla, la luce resta la stessa",
+     "why": "Il pianeta nascosto smette di contribuire alla luce."
+    }
+   ]
+  },
+  {
+   "id": "pb32-molecola",
+   "topic": "una banda a 4,3 micrometri",
+   "concepts": [
+    "banda di assorbimento"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 6,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nello spettro di trasmissione di un gioviano caldo compare, con \\({{s}}\\) deviazioni standard, una banda intensa a circa 4,3 micrometri. Quale molecola la produce?",
+   "explanation": "L’anidride carbonica, che assorbe intorno a 2,7, 4,3 e 15 micrometri. Nel 2022 JWST la identificò così in WASP-39 b, con ventisei deviazioni standard.",
+   "choices": [
+    {
+     "text": "anidride carbonica",
+     "correct": true
+    },
+    {
+     "text": "ozono",
+     "why": "L’ozono assorbe intorno a 9,6 micrometri."
+    },
+    {
+     "text": "sodio",
+     "why": "Il sodio assorbe nel visibile, a 589 nm."
+    },
+    {
+     "text": "ammoniaca",
+     "why": "L’ammoniaca assorbe intorno a 3,0 e 10,5 micrometri."
+    },
+    {
+     "text": "ossigeno molecolare",
+     "why": "L’ossigeno assorbe nel visibile e nel vicino infrarosso, attorno a 0,76 micrometri."
+    }
+   ]
+  },
+  {
+   "id": "pb32-sodio",
+   "topic": "la prima atmosfera",
+   "concepts": [
+    "spettro di trasmissione",
+    "banda di assorbimento"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "e",
+     "from": 150,
+     "to": 300,
+     "step": 7
+    }
+   ],
+   "guards": [
+    "abs(e)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel 2001 Hubble osservò che durante i transiti di HD 209458 b la stella era oscurata di circa \\({{e}}\\) ppm in più nella riga gialla a 589 nm che nelle bande vicine. Quale elemento era stato trovato nell’atmosfera del pianeta?",
+   "explanation": "Il sodio, con il suo doppietto a 589 nm. Fu la prima atmosfera esoplanetaria rivelata: nella riga il gas è opaco fino a quote più alte, e il pianeta appare più grande.",
+   "choices": [
+    {
+     "text": "sodio",
+     "correct": true
+    },
+    {
+     "text": "potassio",
+     "why": "Il potassio assorbe fra 766 e 770 nm."
+    },
+    {
+     "text": "ossigeno",
+     "why": "L’ossigeno non assorbe a 589 nm."
+    },
+    {
+     "text": "metano",
+     "why": "Il metano assorbe nell’infrarosso."
+    },
+    {
+     "text": "elio",
+     "why": "L’elio di quel pianeta fu cercato nell’infrarosso, a 1083 nm."
+    }
+   ]
+  },
+  {
+   "id": "pb32-idrogeno",
+   "topic": "più leggero, più alto",
+   "concepts": [
+    "massa molare media",
+    "altezza di scala"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 4.0,
+     "to": 25.0,
+     "step": 1.0
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un pianeta con gravità \\({{g|1}}\\ \\mathrm{m/s^2}\\), alla stessa temperatura, un’atmosfera di idrogeno ed elio dà bande più alte di una di azoto. Perché?",
+   "explanation": "Perché ha una massa molare media minore, circa 2,3 g/mol contro 28, e quindi un’altezza di scala circa dodici volte maggiore: si estende più in alto, e l’anello che assorbe è più largo.",
+   "choices": [
+    {
+     "text": "perché la massa molare è minore e l’altezza di scala maggiore",
+     "correct": true
+    },
+    {
+     "text": "perché è più densa",
+     "why": "Il segnale dipende dall’altezza di scala, più che dalla densità."
+    },
+    {
+     "text": "perché l’idrogeno assorbe più luce dell’azoto",
+     "why": "Le bande sono di molecole come acqua e metano; conta quanto si estende l’atmosfera."
+    },
+    {
+     "text": "perché è più calda",
+     "why": "La temperatura è la stessa."
+    },
+    {
+     "text": "perché la gravità è maggiore",
+     "why": "La gravità è la stessa e riduce l’altezza di scala."
+    }
+   ]
+  },
+  {
+   "id": "pb32-secondaria",
+   "topic": "atmosfere pesanti",
+   "concepts": [
+    "atmosfera secondaria",
+    "massa molare media"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "R",
+     "from": 0.8,
+     "to": 1.6,
+     "step": 0.04
+    }
+   ],
+   "guards": [
+    "abs(R)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta roccioso temperato di \\({{R|2}}\\) raggi terrestri ha perso l’idrogeno primordiale; i gas usciti dall’interno formano un’atmosfera secondaria. Perché è difficile vederla in trasmissione?",
+   "explanation": "Un’atmosfera secondaria è fatta di gas pesanti come anidride carbonica, azoto e vapore acqueo: la massa molare è grande, l’altezza di scala piccola e le bande basse. Le misure escludono facilmente le atmosfere di idrogeno e faticano con quelle pesanti.",
+   "choices": [
+    {
+     "text": "perché è pesante, con un’altezza di scala piccola",
+     "correct": true
+    },
+    {
+     "text": "perché è troppo calda",
+     "why": "Il pianeta è temperato; conta la massa molare."
+    },
+    {
+     "text": "perché i gas secondari non assorbono la luce",
+     "why": "Anidride carbonica e acqua hanno bande intense."
+    },
+    {
+     "text": "perché si estende troppo in alto",
+     "why": "Un’atmosfera pesante è compatta."
+    },
+    {
+     "text": "perché il pianeta non transita mai",
+     "why": "Il problema riguarda l’ampiezza del segnale."
+    }
+   ]
+  },
+  {
+   "id": "pb32-tramonto",
+   "topic": "il tramonto in un bicchiere",
+   "concepts": [
+    "diffusione di Rayleigh"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si illumina di lato un bicchiere d’acqua con \\({{n}}\\) gocce di latte. La macchia di luce sul foglio dietro il bicchiere diventa arancione. Che cosa accade alla luce blu?",
+   "explanation": "Il blu viene diffuso fuori dal fascio più del rosso: visto di lato il bicchiere appare azzurrino, e la luce che lo attraversa arrossa, come il Sole al tramonto. Nello spettro di trasmissione il pianeta appare più grande nel blu.",
+   "choices": [
+    {
+     "text": "viene diffusa fuori dal fascio più del rosso",
+     "correct": true
+    },
+    {
+     "text": "viene assorbita dall’acqua e trasformata in calore",
+     "why": "L’acqua è trasparente; la luce blu esce dal fascio per diffusione."
+    },
+    {
+     "text": "diventa rossa attraversando il latte",
+     "why": "La diffusione cambia la direzione della luce, e la sua lunghezza d’onda resta quella."
+    },
+    {
+     "text": "passa senza disturbo",
+     "why": "La macchia diventa arancione perché il blu manca."
+    },
+    {
+     "text": "viene riflessa tutta verso la torcia",
+     "why": "La luce diffusa esce in tutte le direzioni."
+    }
+   ]
+  }
+ ]
+}

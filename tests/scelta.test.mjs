@@ -17,7 +17,7 @@ test('scelta: ogni disciplina parte con tutte le sue unità di base prese', () =
     for (const d of DISCIPLINE) assert.deepEqual([...s.scelte[d]].sort(), base(d).sort(), d);
     assert.equal(ambitoDi(s, register), 'matematica', 'tutte prese vale la disciplina intera');
     assert.equal(quesitiDi(s, register), PER_DISCIPLINE);
-    assert.equal(unitaDi(register, 'Biologia').length, 0, 'la biologia non ha ancora banche');
+    assert.equal(unitaDi(register, 'Biologia').length, 35, 'la biologia ha una banca per ciascuna delle sue unità');
 });
 
 test('scelta: una unità sola, alcune unità, nessuna', () => {

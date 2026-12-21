@@ -45,9 +45,21 @@ export function number(v, digits = null) {
     const s = digits === null ? String(Math.round(v * 1e6) / 1e6) : v.toFixed(digits);
     return s.replace('.', ',');
 }
+// Articles before a drawn number agree with how the number is read: «l’8%», «dell’11%», «lo 0,5%».
+const ELISI = { il: 'l’', al: 'all’', del: 'dell’', dal: 'dall’', nel: 'nell’', sul: 'sull’' };
+const ZERO = { il: 'lo', al: 'allo', del: 'dello', dal: 'dallo', nel: 'nello', sul: 'sullo' };
+export function articles(s) {
+    return s.replace(/(^|[^\p{L}])(il|al|del|dal|nel|sul) (\\\(\s*)(\d+(?:,\d+)?)(?!\d|,\d|\\,\d|\\ \d|\s\d)/giu, (all, pre, art, open, n) => {
+        const low = art.toLowerCase(), cap = art[0] !== low[0];
+        const up = w => cap ? w[0].toUpperCase() + w.slice(1) : w;
+        if (/^0(,|$)/.test(n)) return `${pre}${up(ZERO[low])} ${open}${n}`;
+        if (/^8/.test(n) || /^1{1,2}(,|$)/.test(n)) return `${pre}${up(ELISI[low])}${open}${n}`;
+        return all;
+    });
+}
 /** Fills the placeholders of a text with the values of a draw. */
 export function fill(text, vars) {
-    return String(text).replace(/\{\{([^}|{]+)(?:\|(-?\d+))?\}\}/g, (_, expr, digits) => {
+    return articles(String(text).replace(/\{\{([^}|{]+)(?:\|(-?\d+))?\}\}/g, (_, expr, digits) => {
         const e = expr.trim(), m = e.match(/^frac\(([^,]+),(.+)\)$/), sg = e.match(/^sign\((.+)\)$/);
         if (m) return frac(Math.round(evaluate(m[1], vars)), Math.round(evaluate(m[2], vars)));
         // «sign(expr)» writes the value with its sign always in front, so a coefficient joins a formula cleanly.
@@ -55,7 +67,7 @@ export function fill(text, vars) {
         const v = evaluate(e, vars);
         if (!Number.isFinite(v)) throw Error(`Segnaposto non finito «${e}»`);
         return number(v, digits === undefined || digits === null ? null : Number(digits));
-    });
+    }));
 }
 
 /** Checks the shape of a template, or throws with the first problem. */

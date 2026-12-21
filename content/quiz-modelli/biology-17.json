@@ -1,0 +1,1044 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-17",
+ "planet": 91,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Ossigeno, endosimbiosi e cellule complesse · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb17-fotosistemi",
+   "topic": "la fotosintesi ossigenica",
+   "concepts": [
+    "fotosintesi ossigenica",
+    "cianobatteri"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "l",
+     "from": 400,
+     "to": 700,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(l)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un cianobatterio, illuminato da luce di \\({{l}}\\ \\mathrm{nm}\\), libera ossigeno. Da dove vengono gli elettroni che usa per ridurre l’anidride carbonica?",
+   "explanation": "I cianobatteri combinano due fotosistemi in serie: il fotosistema II ossida l’acqua liberando ossigeno, il fotosistema I porta gli elettroni a un’energia sufficiente a ridurre l’anidride carbonica. L’acqua è un donatore disponibile ovunque.",
+   "choices": [
+    {
+     "text": "dall’acqua, ossidata dal fotosistema II",
+     "correct": true
+    },
+    {
+     "text": "dall’idrogeno solforato",
+     "why": "Quello è il donatore di alcuni batteri con un solo fotosistema."
+    },
+    {
+     "text": "dall’ossigeno dell’aria",
+     "why": "L’ossigeno è il prodotto."
+    },
+    {
+     "text": "dal glucosio",
+     "why": "Il glucosio è il prodotto della fissazione."
+    },
+    {
+     "text": "dal ferro ferroso",
+     "why": "Il ferro ferroso è il donatore di altri fototrofi anossigenici."
+    }
+   ]
+  },
+  {
+   "id": "pb17-cianobatteri",
+   "topic": "cianobatteri",
+   "concepts": [
+    "cianobatteri"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un organismo verde-azzurro di \\({{d}}\\ \\mathrm{\\mu m}\\), chiamato un tempo alga azzurra, è privo di nucleo e produce ossigeno. Che cosa è?",
+   "explanation": "È un cianobatterio: un batterio, senza nucleo né organelli, capace di fotosintesi ossigenica. Tutto l’ossigeno dell’atmosfera viene da cianobatteri o da organismi che ne hanno ereditato i fotosistemi, come le piante con i loro cloroplasti.",
+   "choices": [
+    {
+     "text": "un cianobatterio",
+     "correct": true
+    },
+    {
+     "text": "un’alga eucariotica",
+     "why": "Le alghe eucariotiche hanno un nucleo."
+    },
+    {
+     "text": "un archeo metanogeno",
+     "why": "I metanogeni producono metano, in assenza di ossigeno."
+    },
+    {
+     "text": "un fungo",
+     "why": "I funghi sono eucarioti eterotrofi."
+    },
+    {
+     "text": "un mitocondrio libero",
+     "why": "I mitocondri consumano ossigeno."
+    }
+   ]
+  },
+  {
+   "id": "pb17-goe",
+   "topic": "la grande ossidazione",
+   "concepts": [
+    "grande ossidazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2.5,
+     "to": 3.2,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Sedimenti fluviali di \\({{a|2}}\\) miliardi di anni contengono granelli arrotondati di pirite e di uraninite. Che cosa indicano?",
+   "explanation": "Pirite e uraninite si ossidano durante l’erosione in un’atmosfera con ossigeno. Trasportati dai fiumi senza ossidarsi, indicano un’atmosfera quasi priva di ossigeno, prima della grande ossidazione di circa 2,4 miliardi di anni fa.",
+   "choices": [
+    {
+     "text": "un’atmosfera quasi priva di ossigeno",
+     "correct": true
+    },
+    {
+     "text": "un’atmosfera ricca di ossigeno",
+     "why": "In presenza di ossigeno questi minerali si sarebbero ossidati."
+    },
+    {
+     "text": "la presenza di animali",
+     "why": "Gli animali comparvero molto dopo."
+    },
+    {
+     "text": "un oceano ghiacciato",
+     "why": "I granelli indicano la chimica dell’atmosfera."
+    },
+    {
+     "text": "un impatto meteoritico",
+     "why": "Sono minerali erosi e trasportati dai fiumi."
+    }
+   ]
+  },
+  {
+   "id": "pb17-zolfo",
+   "topic": "lo zolfo indipendente dalla massa",
+   "concepts": [
+    "zolfo indipendente dalla massa"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2.0,
+     "to": 3.8,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Le rocce più antiche di circa 2,4 miliardi di anni mostrano una frazionazione degli isotopi dello zolfo indipendente dalla massa, quelle più giovani no. Una roccia di \\({{a|2}}\\) miliardi di anni la mostra: che cosa se ne deduce?",
+   "explanation": "La frazionazione indipendente dalla massa nasce dalla fotochimica dell’anidride solforosa sotto l’ultravioletto, possibile soltanto senza ossigeno né ozono. La sua presenza indica un’atmosfera anossica quando la roccia si formò.",
+   "choices": [
+    {
+     "text": "un’atmosfera senza ossigeno né ozono",
+     "correct": true
+    },
+    {
+     "text": "un’atmosfera con molto ossigeno",
+     "why": "L’ozono avrebbe schermato l’ultravioletto."
+    },
+    {
+     "text": "l’attività di batteri che riducono il solfato",
+     "why": "Quei batteri producono frazionazioni dipendenti dalla massa."
+    },
+    {
+     "text": "un errore di misura",
+     "why": "È la prova più netta della chimica dell’atmosfera antica."
+    },
+    {
+     "text": "un vulcano attivo",
+     "why": "Lo zolfo vulcanico da solo non spiega la firma."
+    }
+   ]
+  },
+  {
+   "id": "pb17-bande",
+   "topic": "ferro a bande e paleosuoli",
+   "concepts": [
+    "ferro a bande",
+    "paleosuolo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2.4,
+     "to": 3.5,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un suolo fossile di \\({{a|2}}\\) miliardi di anni ha perso il ferro, e rocce coeve alternano strati di ossidi di ferro e di selce. Che cosa indicano insieme?",
+   "explanation": "Senza ossigeno il ferro resta solubile come ferro ferroso e viene portato via dalle acque: il paleosuolo si impoverisce, e l’oceano si arricchisce di ferro disciolto, che precipita nelle formazioni di ferro a bande. Entrambi indicano un mondo povero di ossigeno.",
+   "choices": [
+    {
+     "text": "un mondo povero di ossigeno, con ferro solubile",
+     "correct": true
+    },
+    {
+     "text": "un’atmosfera ricca di ossigeno",
+     "why": "Con l’ossigeno il ferro diventa ferrico e insolubile, e resta nel suolo."
+    },
+    {
+     "text": "un clima glaciale permanente",
+     "why": "Le prove riguardano la chimica del ferro."
+    },
+    {
+     "text": "l’assenza di acqua",
+     "why": "Il ferro è stato portato via dalle acque."
+    },
+    {
+     "text": "la presenza di piante terrestri",
+     "why": "Le piante terrestri comparvero molto dopo."
+    }
+   ]
+  },
+  {
+   "id": "pb17-serbatoio",
+   "topic": "il serbatoio di ossigeno",
+   "concepts": [
+    "serbatoio di ossigeno",
+    "stato stazionario"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "S",
+     "from": 0.5,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "tau",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,abs(S*tau-S-tau)-2)",
+    "max(0,abs(2*S*tau-S-tau)-2)",
+    "max(0,abs(tau/S-S-tau)-2)"
+   ],
+   "answer": "S*tau",
+   "check": "risposta-S*tau",
+   "prompt": "Un serbatoio di ossigeno riceve \\({{S|1}}\\) unità per milione di anni e lo perde con tempo di permanenza \\(\\tau={{tau}}\\) milioni di anni. Quanto vale il suo valore stazionario?",
+   "explanation": "Allo stato stazionario l’ingresso eguaglia l’uscita, \\(S=O/\\tau\\): \\(O=S\\tau={{risposta|1}}\\) unità. Il 63% di questo valore si raggiunge dopo un tempo \\(\\tau\\).",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "S*tau*2",
+     "why": "Allo stato stazionario l’ingresso eguaglia l’uscita, \\(S=O/\\tau\\)."
+    },
+    {
+     "value": "tau/S",
+     "why": "Il valore stazionario è il prodotto \\(S\\tau\\)."
+    },
+    {
+     "value": "S*tau/2",
+     "why": "Metà del valore si raggiunge dopo \\(\\tau\\ln2\\)."
+    },
+    {
+     "value": "S+tau",
+     "why": "L’ingresso va moltiplicato per il tempo di permanenza."
+    }
+   ]
+  },
+  {
+   "id": "pb17-crescita",
+   "topic": "avvicinarsi allo stato stazionario",
+   "concepts": [
+    "stato stazionario",
+    "serbatoio di ossigeno"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "S",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.5
+    },
+    {
+     "name": "tau",
+     "from": 10,
+     "to": 100,
+     "step": 10
+    },
+    {
+     "name": "t",
+     "from": 5,
+     "to": 300,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,1-exp(-t/tau)-0.05)*max(0,0.97-(1-exp(-t/tau)))"
+   ],
+   "answer": "S*tau*(1-exp(-t/tau))",
+   "check": "risposta-S*tau*(1-exp(-t/tau))",
+   "prompt": "Un serbatoio vuoto riceve \\({{S|1}}\\) unità di ossigeno per milione di anni, con tempo di permanenza \\({{tau}}\\) milioni di anni. Quanto ossigeno contiene dopo \\({{t}}\\) milioni di anni, con \\(O=S\\tau(1-e^{-t/\\tau})\\)?",
+   "explanation": "Il valore stazionario è \\({{S*tau|1}}\\), e dopo \\({{t}}\\) milioni di anni si è alla frazione \\(1-e^{-{{t/tau|2}}}\\simeq{{1-exp(-t/tau)|3}}\\): \\({{risposta|1}}\\) unità.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "S*tau",
+     "why": "Quello è il valore stazionario, raggiunto soltanto dopo molti tempi di permanenza."
+    },
+    {
+     "value": "S*t",
+     "why": "Va considerata anche la perdita."
+    },
+    {
+     "value": "S*tau*exp(-t/tau)",
+     "why": "Quella è la parte che manca allo stato stazionario."
+    },
+    {
+     "value": "S*tau*(1-exp(-t/(2*tau)))",
+     "why": "L’esponente è \\(-t/\\tau\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb17-riducenti",
+   "topic": "sorgente e pozzo",
+   "concepts": [
+    "sorgente e pozzo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "S",
+     "from": 0.5,
+     "to": 3.0,
+     "step": 0.1
+    },
+    {
+     "name": "R",
+     "from": 0.1,
+     "to": 2.9,
+     "step": 0.1
+    },
+    {
+     "name": "tau",
+     "from": 10,
+     "to": 100,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "max(0,S-R-0.1)"
+   ],
+   "answer": "(S-R)*tau",
+   "check": "risposta-(S-R)*tau",
+   "prompt": "L’ossigeno di un pianeta segue \\(\\mathrm dO/\\mathrm dt=S-R-O/\\tau\\), con sorgente \\(S={{S|1}}\\), pozzo dei riducenti \\(R={{R|1}}\\) unità per milione di anni e \\(\\tau={{tau}}\\) milioni di anni. Quanto vale l’ossigeno stazionario?",
+   "explanation": "Il pozzo dei riducenti consuma ossigeno indipendentemente da quanto ce n’è: resta la differenza \\(S-R={{S-R|1}}\\), e lo stato stazionario è \\((S-R)\\tau={{risposta|1}}\\). Se \\(R\\) superasse \\(S\\), l’ossigeno resterebbe a zero, come nell’Archeano.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "S*tau",
+     "why": "Va sottratto il consumo dei riducenti."
+    },
+    {
+     "value": "(S+R)*tau",
+     "why": "I riducenti consumano ossigeno."
+    },
+    {
+     "value": "(S-R)*tau/2",
+     "why": "Il valore stazionario è \\((S-R)\\tau\\)."
+    },
+    {
+     "value": "R*tau",
+     "why": "Quello è l’ossigeno che i riducenti consumerebbero in un tempo \\(\\tau\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb17-residenza",
+   "topic": "il tempo di residenza",
+   "concepts": [
+    "tempo di residenza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.0,
+     "to": 9.9,
+     "step": 0.1
+    },
+    {
+     "name": "b",
+     "from": 13,
+     "to": 16
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "3.7e19/(a*pow(10,b))",
+   "check": "risposta/(3.7e19/(a*pow(10,b)))-1",
+   "prompt": "L’atmosfera contiene circa \\(3{,}7\\cdot10^{19}\\) moli di ossigeno. Se un processo ne scambia \\({{a|1}}\\cdot10^{ {{b}} }\\) moli all’anno, quanto vale il tempo di residenza rispetto a quel processo?",
+   "explanation": "Il tempo di residenza è il contenuto diviso per il flusso: \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. La fotosintesi ricicla l’ossigeno in qualche migliaio di anni; la sepoltura di carbonio organico agisce su milioni di anni.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "a*pow(10,b)/3.7e19",
+     "why": "Il tempo è il contenuto diviso per il flusso."
+    },
+    {
+     "value": "3.7e19*a*pow(10,b)",
+     "why": "Il tempo è il contenuto diviso per il flusso."
+    },
+    {
+     "value": "3.7e19/(a*pow(10,b))/365",
+     "why": "Il flusso è già annuo."
+    },
+    {
+     "value": "3.7e19/(a*pow(10,b))*ln(2)",
+     "why": "Il tempo di residenza è il semplice rapporto."
+    }
+   ]
+  },
+  {
+   "id": "pb17-passi",
+   "topic": "il metodo passo per passo",
+   "concepts": [
+    "stato stazionario"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "S",
+     "from": 0.5,
+     "to": 3.0,
+     "step": 0.5
+    },
+    {
+     "name": "tau",
+     "from": 20,
+     "to": 100,
+     "step": 10
+    },
+    {
+     "name": "dt",
+     "values": [
+      5,
+      10
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(S)"
+   ],
+   "answer": "S*tau*(1-pow(1-dt/tau,n))",
+   "check": "risposta-S*tau*(1-pow(1-dt/tau,n))",
+   "prompt": "Con \\(S={{S|1}}\\) unità per milione di anni, \\(\\tau={{tau}}\\) e passi di \\(\\Delta t={{dt}}\\) milioni di anni, la regola \\(O_{k+1}=(1-\\Delta t/\\tau)\\,O_k+S\\,\\Delta t\\) parte da \\(O_0=0\\). Quanto vale \\(O_{ {{n}} }\\)?",
+   "explanation": "Ogni passo moltiplica per \\({{1-dt/tau|3}}\\) e aggiunge \\({{S*dt|1}}\\): dopo \\({{n}}\\) passi \\(O={{risposta|2}}\\). La soluzione esatta, \\(S\\tau(1-e^{-t/\\tau})\\), è un po’ più bassa: il metodo a passi la sovrastima.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "S*dt*n",
+     "why": "A ogni passo una parte dell’ossigeno si perde."
+    },
+    {
+     "value": "S*tau*(1-exp(-n*dt/tau))",
+     "why": "Quella è la soluzione esatta, diversa dal metodo a passi."
+    },
+    {
+     "value": "S*tau",
+     "why": "Quello è il valore stazionario."
+    },
+    {
+     "value": "S*tau*(1-pow(1-dt/tau,n+1))",
+     "why": "La regola si applica in ciascuno degli \\(n\\) passi."
+    }
+   ]
+  },
+  {
+   "id": "pb17-pal",
+   "topic": "il livello atmosferico attuale",
+   "concepts": [
+    "grande ossidazione"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 9
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "0.21*a*pow(10,-b)",
+   "check": "risposta/(0.21*a*pow(10,-b))-1",
+   "prompt": "Oggi la pressione parziale dell’ossigeno al livello del mare è circa 0,21 bar. Quale pressione corrisponde a \\({{a}}\\cdot10^{-{{b}}}\\) PAL?",
+   "explanation": "PAL è il livello atmosferico attuale: \\(0{,}21\\cdot{{a}}\\cdot10^{-{{b}}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{bar}\\). Prima della grande ossidazione l’ossigeno era sotto \\(10^{-5}\\) PAL.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{bar}\\)",
+   "distractors": [
+    {
+     "value": "a*pow(10,-b)",
+     "why": "Un PAL vale 0,21 bar."
+    },
+    {
+     "value": "0.21/(a*pow(10,-b))",
+     "why": "La pressione è proporzionale alla frazione di PAL."
+    },
+    {
+     "value": "0.21*a*pow(10,-b-1)",
+     "why": "L’esponente è \\(-b\\)."
+    },
+    {
+     "value": "0.79*a*pow(10,-b)",
+     "why": "L’ossigeno è il 21% dell’atmosfera; il 79% è soprattutto azoto."
+    }
+   ]
+  },
+  {
+   "id": "pb17-endosimbiosi",
+   "topic": "l’endosimbiosi",
+   "concepts": [
+    "endosimbiosi",
+    "mitocondrio"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 2000
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cellula muscolare contiene circa \\({{n}}\\) mitocondri. Quale osservazione sostiene l’origine batterica dei mitocondri?",
+   "explanation": "Le due membrane, il DNA circolare, i ribosomi di tipo batterico e la posizione dei geni mitocondriali fra gli alfaproteobatteri negli alberi molecolari indicano un batterio inglobato. L’abbondanza in un tessuto riflette soltanto il suo fabbisogno di energia.",
+   "choices": [
+    {
+     "text": "le due membrane e il DNA circolare",
+     "correct": true
+    },
+    {
+     "text": "il loro grande numero nelle cellule muscolari",
+     "why": "Riflette il fabbisogno di energia."
+    },
+    {
+     "text": "la loro forma allungata",
+     "why": "La forma da sola non indica l’origine."
+    },
+    {
+     "text": "il fatto che consumano ossigeno",
+     "why": "Molte cellule consumano ossigeno, anche senza parentela batterica dei loro organelli."
+    },
+    {
+     "text": "la loro assenza nei batteri",
+     "why": "Il punto è la loro somiglianza con i batteri."
+    }
+   ]
+  },
+  {
+   "id": "pb17-cloroplasto",
+   "topic": "la riduzione del genoma",
+   "concepts": [
+    "cloroplasto"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "g0",
+     "from": 2000,
+     "to": 4000,
+     "step": 50
+    },
+    {
+     "name": "g1",
+     "from": 300,
+     "to": 1500,
+     "step": 10
+    },
+    {
+     "name": "t",
+     "from": 50,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "max(0,g0-g1)"
+   ],
+   "answer": "(1-pow(g1/g0,1/t))*100",
+   "check": "risposta-(1-pow(g1/g0,1/t))*100",
+   "prompt": "Un cianobatterio inglobato da un’ameba conserva \\({{g1}}\\) dei \\({{g0}}\\) geni del suo parente libero, in \\({{t}}\\) milioni di anni. Se ogni milione di anni andasse persa una frazione costante dei geni restanti, quale sarebbe?",
+   "explanation": "Si ha \\({{g1}}/{{g0}}\\simeq{{g1/g0|3}}=(1-p)^{ {{t}} }\\), da cui \\(p=1-({{g1/g0|3}})^{1/{{t}}}\\simeq{{risposta|2}}\\%\\) per milione di anni. Il cromatoforo di \\(\\textit{Paulinella}\\) mostra una riduzione simile, avviata fra 90 e 140 milioni di anni fa.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "(1-g1/g0)/t*100",
+     "why": "Una perdita a frazione costante si compone in modo moltiplicativo."
+    },
+    {
+     "value": "(1-g1/g0)*100",
+     "why": "Quella è la perdita totale."
+    },
+    {
+     "value": "pow(g1/g0,1/t)*100",
+     "why": "Quella è la frazione conservata ogni milione di anni."
+    },
+    {
+     "value": "(g0-g1)/t",
+     "why": "Quello è il numero medio di geni persi per milione di anni."
+    }
+   ]
+  },
+  {
+   "id": "pb17-respirazione",
+   "topic": "la respirazione aerobica",
+   "concepts": [
+    "respirazione aerobica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un mitocondrio ossida molecole organiche cedendo gli elettroni all’ossigeno e produce circa \\({{n}}\\) ATP al secondo. Che ruolo ha l’ossigeno nella respirazione aerobica?",
+   "explanation": "L’ossigeno è l’accettore finale di elettroni: si riduce ad acqua. È un accettore molto forte, e la respirazione aerobica ricava dalle stesse molecole molta più energia dei metabolismi senza ossigeno.",
+   "choices": [
+    {
+     "text": "è l’accettore finale di elettroni e diventa acqua",
+     "correct": true
+    },
+    {
+     "text": "è il donatore di elettroni",
+     "why": "Gli elettroni vengono dalle molecole organiche."
+    },
+    {
+     "text": "è il prodotto della respirazione",
+     "why": "L’ossigeno è prodotto dalla fotosintesi e consumato dalla respirazione."
+    },
+    {
+     "text": "serve soltanto a scaldare la cellula",
+     "why": "L’ossigeno partecipa alle ossidoriduzioni."
+    },
+    {
+     "text": "diventa anidride carbonica",
+     "why": "L’anidride carbonica viene dal carbonio delle molecole organiche."
+    }
+   ]
+  },
+  {
+   "id": "pb17-eucariote",
+   "topic": "l’origine della cellula eucariotica",
+   "concepts": [
+    "cellula eucariotica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.6,
+     "to": 2.2,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Microfossili di circa \\({{a|2}}\\) miliardi di anni sono fra i candidati eucarioti più antichi. Quale quadro è oggi il più accettato per l’origine della cellula eucariotica?",
+   "explanation": "Una fusione fra due domini: un archeo di Asgard come ospite e un alfaproteobatterio come futuro mitocondrio, forse dopo una fase di scambio di sostanze come l’idrogeno fra cellule vicine.",
+   "choices": [
+    {
+     "text": "un archeo di Asgard come ospite e un alfaproteobatterio come mitocondrio",
+     "correct": true
+    },
+    {
+     "text": "un cianobatterio che si è ingrandito",
+     "why": "I cianobatteri diedero origine ai cloroplasti, più tardi."
+    },
+    {
+     "text": "un virus che ha inglobato un batterio",
+     "why": "I virus sono privi di metabolismo."
+    },
+    {
+     "text": "un batterio che ha prodotto un nucleo da solo",
+     "why": "Le prove indicano una fusione fra un archeo e un batterio."
+    },
+    {
+     "text": "due eucarioti più semplici",
+     "why": "Si cerca proprio l’origine del primo eucariote."
+    }
+   ]
+  },
+  {
+   "id": "pb17-sesso",
+   "topic": "il costo del sesso",
+   "concepts": [
+    "riproduzione sessuata"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "pow(2,g)",
+   "check": "risposta-pow(2,g)",
+   "prompt": "In una popolazione sessuata, in cui ogni femmina ha \\({{c}}\\) figli, compare una femmina asessuata che ne produce altrettanti, tutti femmine. Dopo \\({{g}}\\) generazioni, di quante volte è cresciuto il rapporto fra le femmine della sua linea e quelle della popolazione sessuata?",
+   "explanation": "A ogni generazione la linea asessuata raddoppia le femmine, mentre la sessuata le mantiene: il rapporto cresce di \\(2^{ {{g}} }={{risposta}}\\) volte. È il costo doppio del sesso, che deve essere compensato da vantaggi grandi.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "2*g",
+     "why": "Il vantaggio si moltiplica a ogni generazione."
+    },
+    {
+     "value": "g*g",
+     "why": "Il rapporto raddoppia a ogni generazione."
+    },
+    {
+     "value": "pow(2,g-1)",
+     "why": "Il raddoppio avviene in ciascuna delle \\(g\\) generazioni."
+    },
+    {
+     "value": "pow(3,g)",
+     "why": "La linea asessuata ha due figlie per femmina, la sessuata una."
+    }
+   ]
+  },
+  {
+   "id": "pb17-diffusione",
+   "topic": "il limite di diffusione",
+   "concepts": [
+    "limite di diffusione"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.1,
+     "to": 0.8,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "sqrt(6*2.0e-9*0.28/1.24e-3)*1000*sqrt(x)",
+   "check": "risposta-sqrt(6*2.0e-9*0.28/1.24e-3)*1000*sqrt(x)",
+   "prompt": "Una sfera di tessuto senza circolazione ha raggio massimo \\(R_\\mathrm{max}=\\sqrt{6DC_0/q}\\), circa \\({{sqrt(6*2.0e-9*0.28/1.24e-3)*1000|2}}\\ \\mathrm{mm}\\) con l’ossigeno attuale. Quanto vale con \\({{x|2}}\\) volte l’ossigeno attuale?",
+   "explanation": "Il raggio massimo cresce come la radice quadrata della concentrazione esterna: \\({{sqrt(6*2.0e-9*0.28/1.24e-3)*1000|2}}\\cdot\\sqrt{ {{x|2}} }\\simeq{{risposta|2}}\\ \\mathrm{mm}\\). Per raddoppiare il raggio serve quattro volte l’ossigeno.",
+   "format": "\\({{valore|2}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(6*2.0e-9*0.28/1.24e-3)*1000*x",
+     "why": "Il raggio cresce come la radice quadrata della concentrazione."
+    },
+    {
+     "value": "sqrt(6*2.0e-9*0.28/1.24e-3)*1000/sqrt(x)",
+     "why": "Con meno ossigeno il raggio massimo diminuisce."
+    },
+    {
+     "value": "sqrt(6*2.0e-9*0.28/1.24e-3)*1000*x*x",
+     "why": "Il raggio cresce come la radice quadrata della concentrazione."
+    },
+    {
+     "value": "sqrt(6*2.0e-9*0.28/1.24e-3)*1000",
+     "why": "Il raggio dipende dalla concentrazione di ossigeno."
+    }
+   ]
+  },
+  {
+   "id": "pb17-lamina",
+   "topic": "organismi piatti",
+   "concepts": [
+    "limite di diffusione",
+    "pluricellularità"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "C0",
+     "from": 0.05,
+     "to": 0.3,
+     "step": 0.01
+    },
+    {
+     "name": "q",
+     "from": 0.5,
+     "to": 3.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(C0)"
+   ],
+   "answer": "sqrt(2*2.0e-9*C0/(q*1e-3))*1000",
+   "check": "risposta-sqrt(2*2.0e-9*C0/(q*1e-3))*1000",
+   "prompt": "Una lamina di tessuto respira da entrambe le facce, con \\(D=2{,}0\\cdot10^{-9}\\ \\mathrm{m^2/s}\\), \\(C_0={{C0|2}}\\ \\mathrm{mol/m^3}\\) e consumo \\(q={{q|1}}\\cdot10^{-3}\\ \\mathrm{mol/(m^3\\,s)}\\). Quale semispessore massimo può avere, \\(h_\\mathrm{max}=\\sqrt{2DC_0/q}\\)?",
+   "explanation": "Si ottiene \\(h_\\mathrm{max}\\simeq{{risposta|2}}\\ \\mathrm{mm}\\). Il limite riguarda soltanto lo spessore: la lamina può estendersi quanto vuole, e per questo molti animali di Ediacara erano larghi decine di centimetri e spessi pochi millimetri.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(6*2.0e-9*C0/(q*1e-3))*1000",
+     "why": "Per una lamina il fattore è 2; per una sfera sarebbe 6."
+    },
+    {
+     "value": "sqrt(2*2.0e-9*C0/q)*1000",
+     "why": "Il consumo vale \\(q\\cdot10^{-3}\\ \\mathrm{mol/(m^3\\,s)}\\)."
+    },
+    {
+     "value": "sqrt(2*2.0e-9*C0/(q*1e-3))*100",
+     "why": "Il risultato in metri va moltiplicato per mille."
+    },
+    {
+     "value": "sqrt(2*2.0e-9*C0/(q*1e-3))*1000*2",
+     "why": "Si chiede il semispessore, metà dello spessore totale."
+    }
+   ]
+  },
+  {
+   "id": "pb17-pluricellulari",
+   "topic": "diventare pluricellulari",
+   "concepts": [
+    "pluricellularità"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un organismo pluricellulare complesso ha \\({{n}}\\) tipi di cellule specializzate. Quale soluzione limita il conflitto fra le cellule di un organismo complesso?",
+   "explanation": "Far nascere ogni organismo da una sola cellula rende geneticamente identiche tutte le sue cellule, e separare presto la linea germinale riduce il vantaggio di una cellula che si moltiplichi a spese delle altre, come nel cancro.",
+   "choices": [
+    {
+     "text": "nascere da una sola cellula e separare presto la linea germinale",
+     "correct": true
+    },
+    {
+     "text": "aggregare cellule di molte specie diverse",
+     "why": "Cellule diverse avrebbero interessi diversi."
+    },
+    {
+     "text": "impedire ogni divisione cellulare",
+     "why": "L’organismo deve crescere."
+    },
+    {
+     "text": "produrre più ossigeno",
+     "why": "Il problema è di cooperazione."
+    },
+    {
+     "text": "restare piccoli",
+     "why": "La dimensione è proprio uno dei vantaggi."
+    }
+   ]
+  },
+  {
+   "id": "pb17-lomagundi",
+   "topic": "sorgenti di ossigeno nel ciclo del carbonio",
+   "concepts": [
+    "sorgente e pozzo"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "c",
+     "from": 2.0,
+     "to": 12.0,
+     "step": 0.5
+    },
+    {
+     "name": "e",
+     "values": [
+      20,
+      25,
+      30
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,abs(c-5)-0.5)"
+   ],
+   "answer": "(c+5)/e",
+   "check": "risposta-(c+5)/e",
+   "prompt": "I carbonati di un’epoca raggiungono \\(\\delta^{13}\\mathrm C=+{{c|1}}\\,‰\\). Il carbonio entra con \\(\\delta=-5\\,‰\\) e la materia organica è più leggera dei carbonati di \\({{e}}\\,‰\\). Quale frazione del carbonio è sepolta come materia organica?",
+   "explanation": "La materia organica ha \\(\\delta={{c-e|1}}\\,‰\\). Dal bilancio \\(-5=f({{c-e|1}})+(1-f)({{c|1}})\\) si ricava \\(f=({{c|1}}+5)/{{e}}\\simeq{{risposta|2}}\\). Ogni mole di carbonio organico sepolto lascia una mole di ossigeno nell’atmosfera.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "c/e",
+     "why": "Va considerato il valore di ingresso, \\(-5\\,‰\\)."
+    },
+    {
+     "value": "(c-5)/e",
+     "why": "Il carbonio entra con \\(-5\\,‰\\)."
+    },
+    {
+     "value": "(c+5)/(e+5)",
+     "why": "La differenza fra carbonati e organico è \\(e\\)."
+    },
+    {
+     "value": "1-(c+5)/e",
+     "why": "Quella è la frazione sepolta come carbonato."
+    }
+   ]
+  },
+  {
+   "id": "pb17-falsi",
+   "topic": "falsi positivi e processi abiotici",
+   "concepts": [
+    "falso positivo",
+    "processo abiotico",
+    "biosegnatura"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta attorno a una nana rossa molto attiva mostra il \\({{p}}\\%\\) di ossigeno nell’atmosfera, ma è povero d’acqua. Perché l’ossigeno, da solo, basta poco come biofirma?",
+   "explanation": "La luce ultravioletta può scindere l’acqua senza vita, e se l’idrogeno sfugge nello spazio lascia ossigeno: è un falso positivo prodotto da un processo abiotico. L’ossigeno va interpretato con il contesto dell’intero pianeta, cercando per esempio il metano insieme a esso.",
+   "choices": [
+    {
+     "text": "l’ultravioletto può produrlo scindendo l’acqua, se l’idrogeno sfugge",
+     "correct": true
+    },
+    {
+     "text": "l’ossigeno è sempre prodotto dalla vita",
+     "why": "Esistono processi abiotici che lo producono."
+    },
+    {
+     "text": "le nane rosse emettono ossigeno",
+     "why": "L’ossigeno nasce nell’atmosfera del pianeta."
+    },
+    {
+     "text": "l’ossigeno non si vede a distanza",
+     "why": "Le righe di ossigeno e ozono sono osservabili."
+    },
+    {
+     "text": "l’ossigeno indica sempre un pianeta morto",
+     "why": "Sulla Terra quasi tutto l’ossigeno è biologico."
+    }
+   ]
+  }
+ ]
+}

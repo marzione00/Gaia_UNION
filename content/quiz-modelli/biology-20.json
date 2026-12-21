@@ -1,0 +1,1130 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-20",
+ "planet": 94,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Fotosintesi e luce di altre stelle · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb20-fotone",
+   "topic": "l’energia dei fotoni",
+   "concepts": [
+    "energia del fotone",
+    "fotone"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "L",
+     "from": 400,
+     "to": 750,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "119740/L",
+   "check": "risposta-119740/L",
+   "prompt": "Quanta energia porta una mole di fotoni di \\({{L}}\\ \\mathrm{nm}\\), con \\(h=6{,}63\\cdot10^{-34}\\ \\mathrm{J\\,s}\\), \\(c=3{,}00\\cdot10^8\\ \\mathrm{m/s}\\) e \\(N_A=6{,}02\\cdot10^{23}\\)?",
+   "explanation": "Si ha \\(E=hcN_A/\\lambda\\simeq0{,}1197\\ \\mathrm{J\\,m/mol}/({{L}}\\cdot10^{-9}\\ \\mathrm m)\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\). I fotoni rossi di 680 nm portano circa 176 kJ/mol; i blu di più, e l’eccesso si perde come calore.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "119740/L*1000",
+     "why": "Quel valore è in joule per mole."
+    },
+    {
+     "value": "1240/L",
+     "why": "Quella è l’energia di un singolo fotone in elettronvolt."
+    },
+    {
+     "value": "11974/L",
+     "why": "Il prodotto \\(hcN_A\\) vale circa \\(0{,}1197\\ \\mathrm{J\\,m/mol}\\)."
+    },
+    {
+     "value": "119740/(L+273)",
+     "why": "La lunghezza d’onda va soltanto convertita in metri."
+    }
+   ]
+  },
+  {
+   "id": "pb20-elettronvolt",
+   "topic": "quanti fotoni per un elettrone",
+   "concepts": [
+    "fotone",
+    "fase luminosa"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "L",
+     "from": 700,
+     "to": 1100,
+     "step": 10
+    },
+    {
+     "name": "n",
+     "values": [
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,abs((n-1)*1240/L-1.14)-0.1)"
+   ],
+   "answer": "n*1240/L",
+   "check": "risposta-n*1240/L",
+   "prompt": "Un fotone di lunghezza d’onda \\(\\lambda\\) porta circa \\(1240/\\lambda\\) elettronvolt, con \\(\\lambda\\) in nanometri. Quanta energia forniscono a un elettrone \\({{n}}\\) fotoni di \\({{L}}\\ \\mathrm{nm}\\)?",
+   "explanation": "Ogni fotone porta \\(1240/{{L}}\\simeq{{1240/L|2}}\\ \\mathrm{eV}\\), e \\({{n}}\\) fotoni \\({{risposta|2}}\\ \\mathrm{eV}\\). Il salto minimo dall’acqua al NADP\\(^+\\) è 1,14 eV, e i fotosistemi reali ne usano più del triplo: per i fotoni del vicino infrarosso sono state proposte catene a tre fotoni.",
+   "format": "\\({{valore|2}}\\ \\mathrm{eV}\\)",
+   "distractors": [
+    {
+     "value": "1240/L",
+     "why": "Le energie dei fotoni si sommano."
+    },
+    {
+     "value": "n*L/1240",
+     "why": "L’energia è inversamente proporzionale alla lunghezza d’onda."
+    },
+    {
+     "value": "n*1240/L-1.14",
+     "why": "La domanda chiede l’energia fornita, prima di ogni perdita."
+    },
+    {
+     "value": "n*1240/680",
+     "why": "I fotoni hanno la lunghezza d’onda data."
+    }
+   ]
+  },
+  {
+   "id": "pb20-rendimento",
+   "topic": "il rendimento teorico",
+   "concepts": [
+    "rendimento quantico"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "nf",
+     "from": 8,
+     "to": 12
+    },
+    {
+     "name": "L",
+     "from": 600,
+     "to": 700,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(nf)"
+   ],
+   "answer": "47800/(nf*119740/L)",
+   "check": "risposta-47800/(nf*119740/L)",
+   "prompt": "Una mole di anidride carbonica fissata immagazzina 478 kJ, un sesto dei 2870 kJ di un glucosio. Se servono \\({{nf}}\\) moli di fotoni di \\({{L}}\\ \\mathrm{nm}\\), con \\(hcN_A\\simeq0{,}1197\\ \\mathrm{J\\,m/mol}\\), quale percentuale dell’energia luminosa viene conservata?",
+   "explanation": "Una mole di fotoni porta \\({{119740/L|1}}\\ \\mathrm{kJ}\\); \\({{nf}}\\) moli \\({{nf*119740/L|0}}\\ \\mathrm{kJ}\\). Il rendimento è \\(478/{{nf*119740/L|0}}\\simeq{{risposta|1}}\\%\\), sui fotoni assorbiti; sulla luce solare totale si scende a pochi punti percentuali.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "287000/(nf*119740/L)",
+     "why": "Ogni anidride carbonica immagazzina un sesto dell’energia del glucosio."
+    },
+    {
+     "value": "47800/(119740/L)",
+     "why": "Servono \\({{nf}}\\) moli di fotoni, e le loro energie si sommano."
+    },
+    {
+     "value": "47800/(2*nf*119740/L)",
+     "why": "Il numero di fotoni dato è già per molecola fissata."
+    },
+    {
+     "value": "nf*119740/L/478*100",
+     "why": "Il rendimento è l’energia conservata divisa per quella assorbita."
+    }
+   ]
+  },
+  {
+   "id": "pb20-otto",
+   "topic": "otto fotoni per un ossigeno",
+   "concepts": [
+    "fase luminosa",
+    "rendimento quantico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "8*n",
+   "check": "risposta-8*n",
+   "prompt": "Quanti fotoni servono, come minimo, per liberare \\({{n}}\\) molecole di ossigeno con la fotosintesi ossigenica?",
+   "explanation": "Ogni ossigeno richiede quattro elettroni strappati a due molecole d’acqua, e ogni elettrone percorre lo schema Z con due fotoni: almeno 8 fotoni per molecola, cioè \\({{risposta}}\\). Le misure danno nove o dieci.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "4*n",
+     "why": "Ogni elettrone richiede due fotoni, uno per fotosistema."
+    },
+    {
+     "value": "2*n",
+     "why": "Per un ossigeno servono quattro elettroni."
+    },
+    {
+     "value": "16*n",
+     "why": "Ogni ossigeno richiede quattro elettroni: i fotoni sono otto."
+    },
+    {
+     "value": "6*n",
+     "why": "Il minimo è di due fotoni per ciascuno dei quattro elettroni."
+    }
+   ]
+  },
+  {
+   "id": "pb20-calvin",
+   "topic": "il costo del ciclo di Calvin",
+   "concepts": [
+    "fase oscura"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "18*g",
+   "check": "risposta-18*g",
+   "prompt": "Il ciclo di Calvin consuma 9 ATP e 6 NADPH ogni 3 molecole di anidride carbonica fissate. Quanti ATP servono per produrre \\({{g}}\\) molecole di glucosio?",
+   "explanation": "Ogni glucosio richiede 6 anidridi carboniche, quindi 18 ATP e 12 NADPH: per \\({{g}}\\) glucosi servono \\({{risposta}}\\) ATP. ATP e NADPH vengono dalla fase luminosa: il ciclo, chiamato talvolta fase oscura, si ferma di notte.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "9*g",
+     "why": "I 9 ATP fissano 3 anidridi carboniche; un glucosio ne contiene 6."
+    },
+    {
+     "value": "12*g",
+     "why": "Quello è il numero di NADPH."
+    },
+    {
+     "value": "6*g",
+     "why": "Ogni anidride carbonica costa 3 ATP."
+    },
+    {
+     "value": "36*g",
+     "why": "Ogni glucosio richiede 6 anidridi carboniche, a 3 ATP ciascuna."
+    }
+   ]
+  },
+  {
+   "id": "pb20-notte",
+   "topic": "la cosiddetta fase oscura",
+   "concepts": [
+    "fase oscura",
+    "fase luminosa"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "h",
+     "from": 2,
+     "to": 24
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una pianta resta al buio per \\({{h}}\\) ore. Che cosa accade al ciclo di Calvin, chiamato talvolta fase oscura?",
+   "explanation": "Il ciclo usa l’ATP e il NADPH prodotti dalla fase luminosa, e molti dei suoi enzimi, RuBisCO compresa, sono attivati dalla luce: al buio si ferma presto. Il nome «fase oscura» indica soltanto che il ciclo usa la luce in modo indiretto.",
+   "choices": [
+    {
+     "text": "si ferma presto, perché dipende da ATP e NADPH prodotti dalla luce",
+     "correct": true
+    },
+    {
+     "text": "accelera, perché è la fase che avviene al buio",
+     "why": "Il ciclo dipende dai prodotti della fase luminosa."
+    },
+    {
+     "text": "continua a lungo con l’energia della respirazione",
+     "why": "Il ciclo richiede NADPH, e i suoi enzimi sono attivati dalla luce."
+    },
+    {
+     "text": "produce ossigeno al posto della fase luminosa",
+     "why": "L’ossigeno viene dall’acqua scissa nella fase luminosa."
+    },
+    {
+     "text": "consuma la clorofilla come fonte di energia",
+     "why": "La clorofilla è un pigmento, e il ciclo lavora con ATP e NADPH."
+    }
+   ]
+  },
+  {
+   "id": "pb20-curva",
+   "topic": "la curva di risposta alla luce",
+   "concepts": [
+    "curva di risposta alla luce"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Am",
+     "from": 10,
+     "to": 30
+    },
+    {
+     "name": "K",
+     "from": 100,
+     "to": 500,
+     "step": 20
+    },
+    {
+     "name": "Rd",
+     "from": 0.5,
+     "to": 4.0,
+     "step": 0.5
+    },
+    {
+     "name": "I",
+     "from": 50,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "max(0,abs(Am*I/(K+I)-Rd)-0.2)",
+    "max(0,abs(Am*I/(K+I)-Am+Rd)-1)"
+   ],
+   "answer": "Am*I/(K+I)-Rd",
+   "check": "risposta-Am*I/(K+I)+Rd",
+   "prompt": "Una foglia segue \\(A=A_\\mathrm{max}I/(K+I)-R_d\\), con \\(A_\\mathrm{max}={{Am}}\\), \\(K={{K}}\\) e \\(R_d={{Rd|1}}\\), tutti in \\(\\mu\\mathrm{mol/(m^2\\,s)}\\). Quanto vale l’assimilazione netta a \\(I={{I}}\\)?",
+   "explanation": "Si ha \\(A={{Am}}\\cdot{{I}}/({{K}}+{{I}})-{{Rd|1}}\\simeq{{risposta|1}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\). Un valore negativo indica che la foglia, sotto il punto di compensazione, perde carbonio con la respirazione.",
+   "format": "\\({{valore|1}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\)",
+   "distractors": [
+    {
+     "value": "Am*I/(K+I)",
+     "why": "Va sottratta la respirazione al buio."
+    },
+    {
+     "value": "Am*I/K-Rd",
+     "why": "La curva si satura: al denominatore compare \\(K+I\\)."
+    },
+    {
+     "value": "Am*I/(K+I)+Rd",
+     "why": "La respirazione consuma carbonio e si sottrae."
+    },
+    {
+     "value": "Am-Rd",
+     "why": "Quello è il valore di saturazione, raggiunto soltanto a intensità molto alte."
+    }
+   ]
+  },
+  {
+   "id": "pb20-compensazione",
+   "topic": "il punto di compensazione",
+   "concepts": [
+    "punto di compensazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Am",
+     "from": 10,
+     "to": 30
+    },
+    {
+     "name": "K",
+     "from": 100,
+     "to": 500,
+     "step": 20
+    },
+    {
+     "name": "Rd",
+     "from": 0.5,
+     "to": 4.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "max(0,Rd/Am-0.05)"
+   ],
+   "answer": "K*Rd/(Am-Rd)",
+   "check": "risposta-K*Rd/(Am-Rd)",
+   "prompt": "Con \\(A_\\mathrm{max}={{Am}}\\), \\(K={{K}}\\) e \\(R_d={{Rd|1}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\), a quale intensità fotosintesi e respirazione si equilibrano?",
+   "explanation": "Imponendo \\(A=0\\) si ottiene \\(I_c=KR_d/(A_\\mathrm{max}-R_d)={{K}}\\cdot{{Rd|1}}/{{Am-Rd|1}}\\simeq{{risposta|1}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\). Una foglia che respira meno compensa con meno luce, come le piante del sottobosco.",
+   "format": "\\({{valore|1}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\)",
+   "distractors": [
+    {
+     "value": "K*Rd/Am",
+     "why": "Al denominatore compare \\(A_\\mathrm{max}-R_d\\)."
+    },
+    {
+     "value": "K*(Am-Rd)/Rd",
+     "why": "La formula è \\(KR_d/(A_\\mathrm{max}-R_d)\\)."
+    },
+    {
+     "value": "K*Rd/(Am+Rd)",
+     "why": "Al denominatore la respirazione si sottrae."
+    },
+    {
+     "value": "K/2",
+     "why": "Metà del massimo lordo e compensazione sono condizioni diverse."
+    }
+   ]
+  },
+  {
+   "id": "pb20-saturazione",
+   "topic": "quanta luce per saturare",
+   "concepts": [
+    "saturazione luminosa"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Am",
+     "from": 10,
+     "to": 30
+    },
+    {
+     "name": "K",
+     "from": 100,
+     "to": 400,
+     "step": 20
+    },
+    {
+     "name": "Rd",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "f",
+     "values": [
+      0.5,
+      0.75,
+      0.8,
+      0.9
+     ]
+    }
+   ],
+   "guards": [
+    "abs(Am-Rd)"
+   ],
+   "answer": "K*(f*(Am-Rd)+Rd)/(Am-f*(Am-Rd)-Rd)",
+   "check": "risposta-K*(f*(Am-Rd)+Rd)/(Am-f*(Am-Rd)-Rd)",
+   "prompt": "Con \\(A_\\mathrm{max}={{Am}}\\), \\(K={{K}}\\) e \\(R_d={{Rd}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\), a quale intensità l’assimilazione netta vale \\({{f}}\\) volte il suo massimo, \\(A_\\mathrm{max}-R_d\\)?",
+   "explanation": "Si impone \\(A_\\mathrm{max}I/(K+I)-R_d={{f}}\\cdot{{Am-Rd}}\\), cioè \\(I=K\\,({{f*(Am-Rd)+Rd|2}})/({{Am-f*(Am-Rd)-Rd|2}})\\simeq{{risposta|0}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\). La saturazione completa richiede molta luce: oltre un certo punto la RuBisCO più dei fotoni limita la fotosintesi.",
+   "format": "\\({{valore|0}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\)",
+   "distractors": [
+    {
+     "value": "K*f/(1-f)",
+     "why": "La respirazione sposta la curva verso il basso."
+    },
+    {
+     "value": "K*f*(Am-Rd)/(Am-f*(Am-Rd))",
+     "why": "Alla frazione richiesta va aggiunta la respirazione."
+    },
+    {
+     "value": "K*(f*(Am-Rd)+Rd)/Am",
+     "why": "Al denominatore compare \\(A_\\mathrm{max}\\) meno l’assimilazione lorda."
+    },
+    {
+     "value": "f*2000",
+     "why": "L’intensità segue dalla curva della foglia."
+    }
+   ]
+  },
+  {
+   "id": "pb20-fotoinibizione",
+   "topic": "troppa luce",
+   "concepts": [
+    "fotoinibizione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.5,
+     "to": 0.74,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il rendimento del fotosistema II di una foglia, 0,83 al mattino, scende a \\({{x|2}}\\) a mezzogiorno sotto luce intensa e torna a 0,79 di notte. Che cosa indica?",
+   "explanation": "È una fotoinibizione in gran parte reversibile: l’eccesso di luce assorbita genera specie reattive che danneggiano il fotosistema II più in fretta della riparazione, e di notte la riparazione recupera il danno. Valori sotto 0,75 indicano stress.",
+   "choices": [
+    {
+     "text": "una fotoinibizione in gran parte reversibile",
+     "correct": true
+    },
+    {
+     "text": "una perdita permanente della clorofilla",
+     "why": "Il recupero notturno indica un danno in gran parte riparato."
+    },
+    {
+     "text": "un aumento del rendimento a mezzogiorno",
+     "why": "A mezzogiorno il rendimento scende, e di molto."
+    },
+    {
+     "text": "il punto di compensazione",
+     "why": "Il punto di compensazione riguarda il bilancio con la respirazione."
+    },
+    {
+     "text": "una carenza di luce",
+     "why": "Il calo avviene sotto luce intensa."
+    }
+   ]
+  },
+  {
+   "id": "pb20-colore",
+   "topic": "perché le foglie sono verdi",
+   "concepts": [
+    "clorofilla",
+    "spettro di assorbimento"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "r",
+     "from": 10,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una foglia riflette circa il \\({{r}}\\%\\) della luce verde e pochi punti percentuali della luce blu e rossa. Che cosa ne determina il colore?",
+   "explanation": "La clorofilla a assorbe fortemente il blu, intorno a 430 nm, e il rosso, intorno a 660-680 nm, e poco il verde, che viene riflesso o trasmesso. Il colore che vediamo è quello che la foglia scarta.",
+   "choices": [
+    {
+     "text": "la clorofilla assorbe blu e rosso e poco il verde",
+     "correct": true
+    },
+    {
+     "text": "la clorofilla assorbe soprattutto il verde",
+     "why": "Una foglia che assorbisse il verde apparirebbe porpora."
+    },
+    {
+     "text": "il verde è la luce più utile alla fotosintesi",
+     "why": "La luce verde è proprio quella usata meno."
+    },
+    {
+     "text": "i carotenoidi assorbono il verde e il rosso",
+     "why": "I carotenoidi assorbono blu e blu-verde."
+    },
+    {
+     "text": "la foglia emette luce verde",
+     "why": "La foglia riflette e trasmette la luce che riceve."
+    }
+   ]
+  },
+  {
+   "id": "pb20-autunno",
+   "topic": "i colori d’autunno",
+   "concepts": [
+    "carotenoide",
+    "pigmento"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In autunno, nell’arco di \\({{d}}\\) giorni, le foglie di un acero passano dal verde al giallo e all’arancione. Che cosa accade ai pigmenti?",
+   "explanation": "La clorofilla si degrada prima dei carotenoidi. Questi assorbono il blu e il blu-verde e riflettono giallo e arancione, e diventano visibili; nelle foglie attive passano energia alla clorofilla a e la proteggono dall’eccesso di luce.",
+   "choices": [
+    {
+     "text": "la clorofilla si degrada e restano visibili i carotenoidi",
+     "correct": true
+    },
+    {
+     "text": "la clorofilla diventa gialla",
+     "why": "Il colore giallo viene da altri pigmenti."
+    },
+    {
+     "text": "le foglie producono carotenoidi soltanto in autunno",
+     "why": "I carotenoidi erano già presenti, nascosti dalla clorofilla."
+    },
+    {
+     "text": "i carotenoidi assorbono il giallo",
+     "why": "I carotenoidi riflettono il giallo e assorbono il blu."
+    },
+    {
+     "text": "la fotosintesi accelera",
+     "why": "Con la clorofilla in degradazione la fotosintesi rallenta."
+    }
+   ]
+  },
+  {
+   "id": "pb20-wien",
+   "topic": "il colore di una stella",
+   "concepts": [
+    "legge di Wien"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 2400,
+     "to": 7000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "2.898e6/T",
+   "check": "risposta-2.898e6/T",
+   "prompt": "Dove cade, in nanometri, il massimo di emissione di energia di una stella di \\({{T}}\\ \\mathrm K\\), con \\(b\\simeq2{,}898\\cdot10^{-3}\\ \\mathrm{m\\,K}\\)?",
+   "explanation": "Per la legge di Wien \\(\\lambda_\\mathrm{max}=b/T\\simeq{{risposta|0}}\\ \\mathrm{nm}\\). Il Sole, a 5772 K, ha il massimo intorno a 500 nm; le nane rosse nel vicino infrarosso.",
+   "format": "\\({{valore|0}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "3.67e6/T",
+     "why": "Quello è il massimo della distribuzione dei fotoni, con un’altra costante."
+    },
+    {
+     "value": "2.898e6/(T+273)",
+     "why": "La temperatura è già in kelvin."
+    },
+    {
+     "value": "2.898e6/T/2",
+     "why": "La legge di Wien dà direttamente il massimo."
+    },
+    {
+     "value": "2.898e6/T+400",
+     "why": "La legge di Wien è una semplice proporzionalità inversa."
+    }
+   ]
+  },
+  {
+   "id": "pb20-temperatura",
+   "topic": "la temperatura dallo spettro",
+   "concepts": [
+    "spettro stellare",
+    "legge di Wien"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "L",
+     "from": 400,
+     "to": 1300,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "2.898e6/L",
+   "check": "risposta-2.898e6/L",
+   "prompt": "Lo spettro di una stella ha il massimo di emissione di energia a \\({{L}}\\ \\mathrm{nm}\\). Quale temperatura superficiale indica la legge di Wien, con \\(b\\simeq2{,}898\\cdot10^{-3}\\ \\mathrm{m\\,K}\\)?",
+   "explanation": "Si ha \\(T=b/\\lambda_\\mathrm{max}=2{,}898\\cdot10^{-3}/({{L}}\\cdot10^{-9})\\simeq{{risposta|0}}\\ \\mathrm K\\). Gli spettri reali delle nane rosse hanno bande molecolari profonde, e la stima vale in prima approssimazione.",
+   "format": "\\({{valore|0}}\\ \\mathrm K\\)",
+   "distractors": [
+    {
+     "value": "2.898e6/L-273",
+     "why": "La legge di Wien dà la temperatura in kelvin."
+    },
+    {
+     "value": "2.898e3/L",
+     "why": "Un nanometro vale \\(10^{-9}\\ \\mathrm m\\)."
+    },
+    {
+     "value": "3.67e6/L",
+     "why": "Quella costante vale per il massimo dei fotoni."
+    },
+    {
+     "value": "L*5772/500",
+     "why": "La temperatura è inversamente proporzionale alla lunghezza d’onda."
+    }
+   ]
+  },
+  {
+   "id": "pb20-trappist",
+   "topic": "fotoni utili attorno a una nana rossa",
+   "concepts": [
+    "spettro stellare",
+    "radiazione fotosinteticamente attiva"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "S",
+     "from": 0.5,
+     "to": 1.5,
+     "step": 0.05
+    },
+    {
+     "name": "T",
+     "from": 2400,
+     "to": 3600,
+     "step": 100
+    },
+    {
+     "name": "f",
+     "from": 0.8,
+     "to": 4.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(S)"
+   ],
+   "answer": "S*(f/21.7)*(5772/T)",
+   "check": "risposta-S*(f/21.7)*(5772/T)",
+   "prompt": "Un pianeta riceve dalla sua stella, di \\({{T}}\\ \\mathrm K\\), \\({{S|2}}\\) volte l’energia che la Terra riceve dal Sole, di 5772 K. Il \\({{f|1}}\\%\\) dei fotoni stellari cade fra 400 e 700 nm, contro il 21,7% del Sole. Con energia media dei fotoni proporzionale alla temperatura, quale frazione dei fotoni utili della Terra riceve?",
+   "explanation": "Il numero totale di fotoni sta nel rapporto \\({{S|2}}\\cdot5772/{{T}}\\), perché i fotoni di una stella fredda portano meno energia; i fotoni utili nel rapporto \\({{S|2}}\\cdot5772/{{T}}\\cdot{{f|1}}/21{,}7\\simeq{{risposta|3}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "S*f/21.7",
+     "why": "A parità di energia una stella fredda emette più fotoni."
+    },
+    {
+     "value": "f/21.7",
+     "why": "Conta anche l’energia ricevuta dal pianeta."
+    },
+    {
+     "value": "S*(f/21.7)*(T/5772)",
+     "why": "Il numero di fotoni è inversamente proporzionale all’energia media di un fotone."
+    },
+    {
+     "value": "S*5772/T",
+     "why": "Conta la frazione dei fotoni che cade nella banda utile."
+    }
+   ]
+  },
+  {
+   "id": "pb20-pigmenti",
+   "topic": "pigmenti per luce più rossa",
+   "concepts": [
+    "pigmento",
+    "spettro stellare"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 2500,
+     "to": 3600,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un pianeta di una nana rossa di \\({{T}}\\ \\mathrm K\\) la luce in superficie è ricca di rosso lontano, fra 700 e 750 nm. Quale pigmento di organismi terrestri estende in quella banda la fotosintesi ossigenica?",
+   "explanation": "Le clorofille d e f, scoperte in alcuni cianobatteri, assorbono fra circa 700 e 750 nm; la clorofilla f ha il massimo a 706 nm in soluzione. Nel 2021 cianobatteri coltivati sotto luce simulata di nana rossa sono cresciuti e hanno fatto fotosintesi.",
+   "choices": [
+    {
+     "text": "le clorofille d e f di alcuni cianobatteri",
+     "correct": true
+    },
+    {
+     "text": "la clorofilla b delle piante",
+     "why": "La clorofilla b assorbe nel blu."
+    },
+    {
+     "text": "i carotenoidi",
+     "why": "I carotenoidi assorbono blu e blu-verde."
+    },
+    {
+     "text": "le batterioclorofille dei cianobatteri",
+     "why": "Le batterioclorofille appartengono ai fotosintetici anossigenici."
+    },
+    {
+     "text": "l’emoglobina",
+     "why": "L’emoglobina trasporta ossigeno."
+    }
+   ]
+  },
+  {
+   "id": "pb20-blu",
+   "topic": "conta il numero dei fotoni",
+   "concepts": [
+    "rendimento quantico",
+    "energia del fotone"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 10,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una foglia assorbe \\({{n}}\\) micromoli di fotoni blu di 450 nm; un’altra la stessa quantità di fotoni rossi di 680 nm. Quale produce più ossigeno?",
+   "explanation": "Circa la stessa quantità: ogni fotone assorbito sposta un elettrone, e l’energia in più dei fotoni blu si perde come calore prima di raggiungere i centri di reazione. Per questo la luce utile si misura in moli di fotoni.",
+   "choices": [
+    {
+     "text": "circa la stessa quantità",
+     "correct": true
+    },
+    {
+     "text": "quella illuminata in blu, perché i fotoni sono più energetici",
+     "why": "L’energia in eccesso si perde come calore."
+    },
+    {
+     "text": "quella illuminata in rosso, perché assorbe soltanto il rosso",
+     "why": "La clorofilla assorbe anche il blu."
+    },
+    {
+     "text": "nessuna delle due",
+     "why": "Entrambe le luci sono assorbite dalla clorofilla."
+    },
+    {
+     "text": "quella in blu, con il doppio dell’ossigeno",
+     "why": "Il rapporto fra le energie dei fotoni è circa 1,5, e conta comunque il numero dei fotoni."
+    }
+   ]
+  },
+  {
+   "id": "pb20-par",
+   "topic": "il limite dei fotoni",
+   "concepts": [
+    "radiazione fotosinteticamente attiva"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "I",
+     "from": 200,
+     "to": 2200,
+     "step": 100
+    },
+    {
+     "name": "a",
+     "from": 70,
+     "to": 95
+    }
+   ],
+   "guards": [
+    "abs(I)"
+   ],
+   "answer": "I*a/100/8",
+   "check": "risposta-I*a/100/8",
+   "prompt": "Una foglia riceve \\({{I}}\\ \\mu\\mathrm{mol}\\) di fotoni fotosinteticamente attivi per metro quadrato al secondo e ne assorbe il \\({{a}}\\%\\). Con otto fotoni per molecola di ossigeno, quale sarebbe la produzione massima di ossigeno?",
+   "explanation": "Si ha \\({{I}}\\cdot{{a/100|2}}/8\\simeq{{risposta|1}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\). Le foglie reali raramente superano 30: in piena luce il limite è il ciclo di Calvin, e la luce in eccesso viene dissipata.",
+   "format": "\\({{valore|1}}\\ \\mu\\mathrm{mol/(m^2\\,s)}\\)",
+   "distractors": [
+    {
+     "value": "I/8",
+     "why": "Conta soltanto la luce assorbita."
+    },
+    {
+     "value": "I*a/100*8",
+     "why": "Ogni ossigeno richiede otto fotoni: si divide."
+    },
+    {
+     "value": "I*a/100/4",
+     "why": "Ogni ossigeno richiede otto fotoni, due per ciascuno dei quattro elettroni."
+    },
+    {
+     "value": "I*a/8",
+     "why": "La percentuale va divisa per cento."
+    }
+   ]
+  },
+  {
+   "id": "pb20-zonafotica",
+   "topic": "la zona fotica",
+   "concepts": [
+    "fotosintesi"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 0.03,
+     "to": 0.6,
+     "step": 0.01
+    },
+    {
+     "name": "p",
+     "values": [
+      1,
+      0.1,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "abs(kk)"
+   ],
+   "answer": "ln(100/p)/kk",
+   "check": "risposta-ln(100/p)/kk",
+   "prompt": "In un mare la luce decresce come \\(I=I_0e^{-kz}\\), con \\(k={{kk|2}}\\ \\mathrm m^{-1}\\). A quale profondità l’intensità vale \\({{p/100}}\\,I_0\\)?",
+   "explanation": "Si impone \\(e^{-kz}={{p/100}}\\), cioè \\(z=\\ln({{100/p}})/k\\simeq{{risposta|1}}\\ \\mathrm m\\). La zona fotica si ferma convenzionalmente all’1%: più in basso la fotosintesi non compensa la respirazione.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm m\\)",
+   "distractors": [
+    {
+     "value": "log10(100/p)/kk",
+     "why": "L’esponenziale naturale richiede il logaritmo naturale."
+    },
+    {
+     "value": "ln(100/p)*kk",
+     "why": "La profondità è inversamente proporzionale al coefficiente."
+    },
+    {
+     "value": "(100/p)/kk",
+     "why": "Serve il logaritmo del rapporto."
+    },
+    {
+     "value": "1/kk",
+     "why": "A \\(1/k\\) resta circa il 37% della luce."
+    }
+   ]
+  },
+  {
+   "id": "pb20-ndvi",
+   "topic": "un indice di vegetazione",
+   "concepts": [
+    "indice di vegetazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "N",
+     "from": 0.2,
+     "to": 0.6,
+     "step": 0.01
+    },
+    {
+     "name": "R",
+     "from": 0.02,
+     "to": 0.3,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,N-R-0.02)"
+   ],
+   "answer": "(N-R)/(N+R)",
+   "check": "risposta-(N-R)/(N+R)",
+   "prompt": "Un satellite misura una riflettanza di \\({{N|2}}\\) nel vicino infrarosso e di \\({{R|2}}\\) nel rosso. Quanto vale l’indice \\(\\mathrm{NDVI}=(R_\\mathrm{NIR}-R_\\mathrm{rosso})/(R_\\mathrm{NIR}+R_\\mathrm{rosso})\\)?",
+   "explanation": "Si ha \\(({{N|2}}-{{R|2}})/({{N|2}}+{{R|2}})\\simeq{{risposta|2}}\\). La vegetazione dà valori alti, oltre 0,6, grazie al bordo rosso; il suolo nudo valori vicini a 0,1.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "(N-R)/N",
+     "why": "Al denominatore va la somma delle due riflettanze."
+    },
+    {
+     "value": "(R-N)/(N+R)",
+     "why": "Al numeratore il rosso si sottrae al vicino infrarosso."
+    },
+    {
+     "value": "N-R",
+     "why": "La differenza va normalizzata con la somma."
+    },
+    {
+     "value": "(N+R)/(N-R)",
+     "why": "Al numeratore va la differenza, al denominatore la somma."
+    }
+   ]
+  },
+  {
+   "id": "pb20-bordo",
+   "topic": "il bordo rosso",
+   "concepts": [
+    "bordo rosso",
+    "biosegnatura spettrale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r1",
+     "from": 3,
+     "to": 8
+    },
+    {
+     "name": "r2",
+     "from": 35,
+     "to": 55,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(r2-r1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una regione riflette il \\({{r1}}\\%\\) della luce a 670 nm e il \\({{r2}}\\%\\) a 800 nm. Che cosa ricopre più probabilmente la superficie?",
+   "explanation": "Il salto di riflettanza fra il rosso e il vicino infrarosso è il bordo rosso della vegetazione: la clorofilla assorbe il rosso, e la struttura delle foglie diffonde il vicino infrarosso. Nessun minerale comune lo imita, e la sonda Galileo lo vide sopra i continenti nel 1990.",
+   "choices": [
+    {
+     "text": "vegetazione",
+     "correct": true
+    },
+    {
+     "text": "acqua",
+     "why": "L’acqua riflette poco, e ancora meno nel vicino infrarosso."
+    },
+    {
+     "text": "suolo nudo",
+     "why": "Il suolo ha riflettanze simili nelle due bande."
+    },
+    {
+     "text": "neve fresca",
+     "why": "La neve riflette molto anche nel rosso."
+    },
+    {
+     "text": "roccia basaltica",
+     "why": "Le rocce scure riflettono poco in entrambe le bande."
+    }
+   ]
+  },
+  {
+   "id": "pb20-galileo",
+   "topic": "una biofirma di superficie",
+   "concepts": [
+    "biosegnatura spettrale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1.0,
+     "to": 5.0,
+     "step": 0.2
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un pianeta lontano il bordo rosso, mediato su nubi, oceani e deserti, cambierebbe lo spettro di pochi punti, circa il \\({{p|1}}\\%\\). Perché resta una biofirma interessante?",
+   "explanation": "È una delle poche biofirme di superficie conosciute: nessun minerale comune la imita, e completa le biofirme atmosferiche come ossigeno e metano insieme. Attorno a un’altra stella, però, il bordo potrebbe trovarsi a lunghezze d’onda diverse.",
+   "choices": [
+    {
+     "text": "è una biofirma di superficie, complementare a quelle atmosferiche",
+     "correct": true
+    },
+    {
+     "text": "dimostra da sola la presenza di vita",
+     "why": "Il segnale è debole e va confrontato con altre prove."
+    },
+    {
+     "text": "si trova sempre esattamente a 700 nm",
+     "why": "Pigmenti diversi spostano il bordo."
+    },
+    {
+     "text": "è facile da misurare su qualunque pianeta",
+     "why": "Il segnale integrato è di pochi punti percentuali."
+    },
+    {
+     "text": "misura la temperatura della stella",
+     "why": "Il bordo dipende dalla vegetazione, e la temperatura stellare dalla legge di Wien."
+    }
+   ]
+  },
+  {
+   "id": "pb20-fotosintesi",
+   "topic": "il bilancio della fotosintesi",
+   "concepts": [
+    "fotosintesi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una pianta fissa \\({{n}}\\) moli di anidride carbonica in carboidrati. Da dove viene l’ossigeno che libera?",
+   "explanation": "L’ossigeno viene dall’acqua: il fotosistema II sottrae quattro elettroni a due molecole d’acqua e libera una molecola di ossigeno. Il carbonio e l’ossigeno dell’anidride carbonica finiscono nei carboidrati.",
+   "choices": [
+    {
+     "text": "dall’acqua, scissa nel fotosistema II",
+     "correct": true
+    },
+    {
+     "text": "dall’anidride carbonica",
+     "why": "Gli atomi di ossigeno dell’anidride carbonica finiscono nei carboidrati."
+    },
+    {
+     "text": "dal glucosio",
+     "why": "Il glucosio è un prodotto."
+    },
+    {
+     "text": "dalla clorofilla",
+     "why": "La clorofilla cede un elettrone e lo recupera dall’acqua."
+    },
+    {
+     "text": "dall’aria assorbita dalle foglie",
+     "why": "L’ossigeno liberato è prodotto nei tilacoidi."
+    }
+   ]
+  }
+ ]
+}

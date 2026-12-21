@@ -1,0 +1,1337 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-29",
+ "planet": 103,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Encelado e i suoi pennacchi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb29-fuga",
+   "topic": "la velocità di fuga",
+   "concepts": [
+    "velocità di fuga"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "R",
+     "from": 100,
+     "to": 2700,
+     "step": 50
+    },
+    {
+     "name": "rho",
+     "from": 1000,
+     "to": 3500,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(R)"
+   ],
+   "answer": "R*1000*sqrt(8*pi*6.674e-11*rho/3)",
+   "check": "risposta-R*1000*sqrt(8*pi*6.674e-11*rho/3)",
+   "prompt": "Un satellite ha raggio \\({{R}}\\ \\mathrm{km}\\) e densità media \\({{rho}}\\ \\mathrm{kg/m^3}\\). Quale velocità di fuga ha, con \\(v_f=R\\sqrt{8\\pi G\\rho/3}\\) e \\(G=6{,}674\\cdot10^{-11}\\ \\mathrm{N\\,m^2/kg^2}\\)?",
+   "explanation": "Si ha \\(v_f\\simeq{{risposta|0}}\\ \\mathrm{m/s}\\). A densità fissata la velocità di fuga è proporzionale al raggio: per Encelado è circa 239 m/s, per Europa circa 2 km/s.",
+   "format": "\\({{valore|0}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "R*1000*sqrt(8*pi*6.674e-11*rho/3)/sqrt(2)",
+     "why": "Quella è la velocità orbitale vicino alla superficie."
+    },
+    {
+     "value": "R*1000*sqrt(8*pi*6.674e-11*rho)",
+     "why": "Nella formula compare il fattore 1/3."
+    },
+    {
+     "value": "R*1000*sqrt(2*pi*6.674e-11*rho/3)",
+     "why": "Nella formula compare \\(8\\pi\\)."
+    },
+    {
+     "value": "R*1000*sqrt(8*pi*6.674e-11*rho/3)*sqrt(2)",
+     "why": "La formula dà direttamente la velocità di fuga."
+    }
+   ]
+  },
+  {
+   "id": "pb29-massa",
+   "topic": "fuga da massa e raggio",
+   "concepts": [
+    "velocità di fuga"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "M",
+     "from": 0.5,
+     "to": 9.5,
+     "step": 0.5
+    },
+    {
+     "name": "R",
+     "from": 150,
+     "to": 600,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "sqrt(2*6.674e-11*M*1e20/(R*1000))",
+   "check": "risposta-sqrt(2*6.674e-11*M*1e20/(R*1000))",
+   "prompt": "Una luna ghiacciata ha massa \\({{M|1}}\\cdot10^{20}\\ \\mathrm{kg}\\) e raggio \\({{R}}\\ \\mathrm{km}\\). Quale velocità di fuga ha, con \\(v_f=\\sqrt{2GM/R}\\)?",
+   "explanation": "Si ha \\(v_f=\\sqrt{2\\cdot6{,}674\\cdot10^{-11}\\cdot{{M|1}}\\cdot10^{20}/({{R}}\\cdot10^3)}\\simeq{{risposta|0}}\\ \\mathrm{m/s}\\). Un corpo così piccolo trattiene a fatica ciò che espelle.",
+   "format": "\\({{valore|0}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(6.674e-11*M*1e20/(R*1000))",
+     "why": "Quella è la velocità orbitale; per sfuggire serve il fattore 2."
+    },
+    {
+     "value": "sqrt(2*6.674e-11*M*1e20/R)",
+     "why": "Il raggio va in metri."
+    },
+    {
+     "value": "2*6.674e-11*M*1e20/(R*1000)",
+     "why": "Serve la radice quadrata."
+    },
+    {
+     "value": "sqrt(2*6.674e-11*M*1e20/(R*1000))/2",
+     "why": "La velocità di fuga è \\(\\sqrt{2GM/R}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb29-orbitale",
+   "topic": "fuga e orbita",
+   "concepts": [
+    "velocità orbitale",
+    "velocità di fuga"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "vf",
+     "from": 100,
+     "to": 3000,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(vf)"
+   ],
+   "answer": "vf/sqrt(2)",
+   "check": "risposta-vf/sqrt(2)",
+   "prompt": "Un satellite ha velocità di fuga \\({{vf}}\\ \\mathrm{m/s}\\). Quale velocità serve per un’orbita circolare radente la superficie?",
+   "explanation": "La velocità orbitale vicino alla superficie è \\(\\sqrt{GM/R}\\), minore di quella di fuga di un fattore \\(\\sqrt2\\): \\({{vf}}/\\sqrt2\\simeq{{risposta|0}}\\ \\mathrm{m/s}\\). Per Encelado è circa 169 m/s.",
+   "format": "\\({{valore|0}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "vf*sqrt(2)",
+     "why": "Per restare in orbita basta meno della velocità di fuga."
+    },
+    {
+     "value": "vf/2",
+     "why": "Il fattore è \\(\\sqrt2\\)."
+    },
+    {
+     "value": "vf",
+     "why": "Le due velocità differiscono di un fattore \\(\\sqrt2\\)."
+    },
+    {
+     "value": "vf/4",
+     "why": "Il fattore è \\(\\sqrt2\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb29-scala",
+   "topic": "stimare senza rifare il conto",
+   "concepts": [
+    "velocità di fuga"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "R",
+     "from": 100,
+     "to": 800,
+     "step": 10
+    },
+    {
+     "name": "rho",
+     "from": 900,
+     "to": 2500,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "max(0,abs(R/252.1-1)-0.15)",
+    "max(0,abs(rho/1610-1)-0.1)"
+   ],
+   "answer": "239*(R/252.1)*sqrt(rho/1610)",
+   "check": "risposta-239*(R/252.1)*sqrt(rho/1610)",
+   "prompt": "Encelado, con raggio 252,1 km e densità 1610 kg/m³, ha velocità di fuga di 239 m/s. Quale velocità di fuga ha un satellite di raggio \\({{R}}\\ \\mathrm{km}\\) e densità \\({{rho}}\\ \\mathrm{kg/m^3}\\)?",
+   "explanation": "La velocità di fuga è proporzionale a \\(R\\sqrt\\rho\\): \\(239\\cdot({{R}}/252{,}1)\\cdot\\sqrt{ {{rho}}/1610}\\simeq{{risposta|0}}\\ \\mathrm{m/s}\\).",
+   "format": "\\({{valore|0}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "239*(R/252.1)*(rho/1610)",
+     "why": "La densità entra sotto radice."
+    },
+    {
+     "value": "239*sqrt(R/252.1*rho/1610)",
+     "why": "Il raggio entra in modo lineare."
+    },
+    {
+     "value": "239*(R/252.1)",
+     "why": "Conta anche la densità."
+    },
+    {
+     "value": "239*sqrt(rho/1610)*(252.1/R)",
+     "why": "Un satellite più grande ha velocità di fuga maggiore."
+    }
+   ]
+  },
+  {
+   "id": "pb29-vapore",
+   "topic": "il vapore di un anno",
+   "concepts": [
+    "pennacchio",
+    "criovulcanismo"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Q",
+     "from": 100,
+     "to": 400,
+     "step": 10
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(Q)"
+   ],
+   "answer": "Q*3.156e7*a/1000",
+   "check": "risposta-Q*3.156e7*a/1000",
+   "prompt": "I pennacchi di una luna espellono \\({{Q}}\\) kg di vapore al secondo. Quante tonnellate d’acqua espellono in \\({{a}}\\) anni, con \\(3{,}156\\cdot10^7\\ \\mathrm s\\) per anno?",
+   "explanation": "Si ha \\({{Q}}\\cdot3{,}156\\cdot10^7\\cdot{{a}}\\ \\mathrm{kg}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm t\\). Per Encelado, circa sei milioni di tonnellate all’anno: poco rispetto all’oceano.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm t\\)",
+   "distractors": [
+    {
+     "value": "Q*3.156e7*a",
+     "why": "Quel valore è in chilogrammi."
+    },
+    {
+     "value": "Q*86400*a/1000",
+     "why": "Un anno contiene \\(3{,}156\\cdot10^7\\ \\mathrm s\\)."
+    },
+    {
+     "value": "Q*3.156e7/1000",
+     "why": "Va moltiplicato per il numero di anni."
+    },
+    {
+     "value": "Q*3600*a/1000",
+     "why": "Un anno contiene \\(3{,}156\\cdot10^7\\ \\mathrm s\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb29-polo",
+   "topic": "il calore del polo sud",
+   "concepts": [
+    "strisce di tigre",
+    "riscaldamento mareale"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "phi",
+     "from": 40,
+     "to": 75
+    },
+    {
+     "name": "P",
+     "from": 5,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "P*1e9/((1-sin(phi*pi/180))/2*4*pi*pow(252.1e3,2))",
+   "check": "risposta-P*1e9/((1-sin(phi*pi/180))/2*4*pi*pow(252.1e3,2))",
+   "prompt": "La regione di Encelado a sud di \\({{phi}}^\\circ\\) di latitudine copre la frazione \\((1-\\sin\\varphi)/2\\) di una sfera di 252,1 km di raggio, ed emette \\({{P}}\\) GW. Quale flusso medio di calore esce, in W/m²?",
+   "explanation": "L’area è \\({{(1-sin(phi*pi/180))/2|3}}\\cdot4\\pi(252{,}1\\cdot10^3)^2\\simeq{{(1-sin(phi*pi/180))/2*4*pi*pow(252.1e3,2)/pow(10,floor(log10((1-sin(phi*pi/180))/2*4*pi*pow(252.1e3,2))))|2}}\\cdot10^{{{floor(log10((1-sin(phi*pi/180))/2*4*pi*pow(252.1e3,2)))}}}\\ \\mathrm{m^2}\\), e il flusso \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{W/m^2}\\): con 16 GW e 55°, circa 0,22 W/m², più del doppio della media terrestre.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{W/m^2}\\)",
+   "distractors": [
+    {
+     "value": "P*1e9/(4*pi*pow(252.1e3,2))",
+     "why": "Il calore esce dalla sola regione polare."
+    },
+    {
+     "value": "P*1e9/((1+sin(phi*pi/180))/2*4*pi*pow(252.1e3,2))",
+     "why": "La calotta a sud di \\(\\varphi\\) ha frazione \\((1-\\sin\\varphi)/2\\)."
+    },
+    {
+     "value": "P*1e9/((1-sin(phi*pi/180))/2*pi*pow(252.1e3,2))",
+     "why": "La superficie della sfera è \\(4\\pi R^2\\)."
+    },
+    {
+     "value": "P*1e6/((1-sin(phi*pi/180))/2*4*pi*pow(252.1e3,2))",
+     "why": "Un gigawatt vale \\(10^9\\ \\mathrm W\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb29-sublimare",
+   "topic": "quanto calore porta il vapore",
+   "concepts": [
+    "criovulcanismo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Q",
+     "from": 100,
+     "to": 400,
+     "step": 10
+    },
+    {
+     "name": "P",
+     "from": 8,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(Q)"
+   ],
+   "answer": "Q*2.83e6/(P*1e9)*100",
+   "check": "risposta-Q*2.83e6/(P*1e9)*100",
+   "prompt": "Sublimare un kilogrammo di ghiaccio richiede 2,83 MJ. Quale percentuale dei \\({{P}}\\) GW emessi dalla regione polare serve a produrre \\({{Q}}\\) kg di vapore al secondo?",
+   "explanation": "Servono \\({{Q}}\\cdot2{,}83\\cdot10^6\\ \\mathrm W\\simeq{{Q*2.83e6/1e9|2}}\\ \\mathrm{GW}\\), cioè il \\({{risposta|1}}\\%\\) circa. Il resto del calore esce come radiazione infrarossa.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "Q*2.83e6/(P*1e6)*100",
+     "why": "Un gigawatt vale \\(10^9\\ \\mathrm W\\)."
+    },
+    {
+     "value": "Q*2.26e6/(P*1e9)*100",
+     "why": "Il ghiaccio sublima: servono 2,83 MJ/kg."
+    },
+    {
+     "value": "P*1e9/(Q*2.83e6)",
+     "why": "La percentuale è la potenza del vapore divisa per quella totale."
+    },
+    {
+     "value": "Q*2.83e6/(P*1e9)*1000",
+     "why": "Va espressa in percentuale, cioè in centesimi."
+    }
+   ]
+  },
+  {
+   "id": "pb29-evaporare",
+   "topic": "sfuggire costa poco",
+   "concepts": [
+    "velocità di fuga"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "vf",
+     "from": 100,
+     "to": 2500,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(vf)"
+   ],
+   "answer": "vf*vf/2/2.83e6*100",
+   "check": "risposta-vf*vf/2/2.83e6*100",
+   "prompt": "Un corpo ha velocità di fuga \\({{vf}}\\ \\mathrm{m/s}\\). Quale percentuale del calore di sublimazione del ghiaccio, 2,83 MJ/kg, è l’energia cinetica per kilogrammo, \\(v_f^2/2\\), necessaria a sfuggire?",
+   "explanation": "Si ha \\(v_f^2/2={{vf*vf/2|0}}\\ \\mathrm{J/kg}\\), cioè il \\({{risposta|2}}\\%\\) del calore di sublimazione. Su Encelado è molto più costoso far evaporare l’acqua che lanciarla nello spazio.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "vf*vf/2.83e6*100",
+     "why": "L’energia cinetica è \\(v^2/2\\)."
+    },
+    {
+     "value": "vf*vf/2/2.26e6*100",
+     "why": "Il ghiaccio sublima: servono 2,83 MJ/kg."
+    },
+    {
+     "value": "vf*vf/2/2.83e3*100",
+     "why": "Un megajoule vale \\(10^6\\ \\mathrm J\\)."
+    },
+    {
+     "value": "vf*vf/2/2.83e6*1000",
+     "why": "Va espressa in percentuale, cioè in centesimi."
+    }
+   ]
+  },
+  {
+   "id": "pb29-molecole",
+   "topic": "molecole veloci",
+   "concepts": [
+    "pennacchio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "T",
+     "from": 180,
+     "to": 300,
+     "step": 5
+    },
+    {
+     "name": "Mm",
+     "values": [
+      0.002,
+      0.016,
+      0.018,
+      0.028,
+      0.044
+     ]
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "sqrt(3*8.314*T/Mm)",
+   "check": "risposta-sqrt(3*8.314*T/Mm)",
+   "prompt": "Quale velocità quadratica media, \\(\\sqrt{3RT/M}\\), hanno le molecole di un gas di massa molare \\({{Mm}}\\ \\mathrm{kg/mol}\\) a \\({{T}}\\ \\mathrm K\\)?",
+   "explanation": "Si ha \\(\\sqrt{3\\cdot8{,}314\\cdot{{T}}/{{Mm}}}\\simeq{{risposta|0}}\\ \\mathrm{m/s}\\). Per il vapore a 273 K, circa 615 m/s: più del doppio della velocità di fuga di Encelado.",
+   "format": "\\({{valore|0}}\\ \\mathrm{m/s}\\)",
+   "distractors": [
+    {
+     "value": "sqrt(8.314*T/Mm)",
+     "why": "Sotto radice compare il fattore 3."
+    },
+    {
+     "value": "sqrt(3*8.314*T/(Mm*1000))",
+     "why": "La massa molare è già in kilogrammi per mole."
+    },
+    {
+     "value": "sqrt(3*8.314*T*Mm)",
+     "why": "La massa molare sta al denominatore."
+    },
+    {
+     "value": "sqrt(3*8.314*T/Mm)/2",
+     "why": "La velocità quadratica media è \\(\\sqrt{3RT/M}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb29-idrogeno",
+   "topic": "quanto idrogeno nel vapore",
+   "concepts": [
+    "spettrometria di massa"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.004,
+     "to": 0.014,
+     "step": 0.0005
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1000*x*2/((1-x)*18+x*2)",
+   "check": "risposta-1000*x*2/((1-x)*18+x*2)",
+   "prompt": "Lo spettrometro di massa misura nel vapore di un pennacchio una frazione molare di idrogeno molecolare \\({{1000*x|1}}\\) per mille. Quale frazione in massa ha, in parti per mille, considerando il resto acqua?",
+   "explanation": "Si ha \\(2x/[18(1-x)+2x]\\simeq{{risposta|3}}\\) per mille: l’idrogeno è leggerissimo, e la sua frazione in massa è circa nove volte minore di quella in moli.",
+   "format": "\\({{valore|3}}\\) ‰",
+   "distractors": [
+    {
+     "value": "1000*x",
+     "why": "Quella è la frazione molare."
+    },
+    {
+     "value": "1000*x*9",
+     "why": "L’idrogeno è più leggero dell’acqua."
+    },
+    {
+     "value": "1000*x*2",
+     "why": "Va divisa per la massa media della miscela."
+    },
+    {
+     "value": "1000*x/2",
+     "why": "Conta il rapporto fra le masse molari, 2 e 18."
+    }
+   ]
+  },
+  {
+   "id": "pb29-potenza",
+   "topic": "energia per i metanogeni",
+   "concepts": [
+    "metanogenesi",
+    "energia libera di reazione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.5
+    },
+    {
+     "name": "dG",
+     "from": 50,
+     "to": 120,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "n*1e9/4*dG*1000/3.156e7/1e6",
+   "check": "risposta-n*1e9/4*dG*1000/3.156e7/1e6",
+   "prompt": "Ogni anno \\({{n|1}}\\cdot10^9\\) moli di idrogeno potrebbero essere consumate nell’oceano dai metanogeni, con \\(\\mathrm{CO_2}+4\\,\\mathrm{H_2}\\rightarrow\\mathrm{CH_4}+2\\,\\mathrm{H_2O}\\) e \\({{dG}}\\) kJ per mole di metano. Quale potenza media, in megawatt, sarebbe disponibile?",
+   "explanation": "Le moli di metano sono un quarto di quelle di idrogeno, \\({{n/4|3}}\\cdot10^9\\); l’energia annua \\({{n*1e9/4*dG*1000/pow(10,floor(log10(n*1e9/4*dG*1000)))|2}}\\cdot10^{{{floor(log10(n*1e9/4*dG*1000))}}}\\ \\mathrm J\\), divisa per \\(3{,}156\\cdot10^7\\ \\mathrm s\\), dà circa \\({{risposta|2}}\\ \\mathrm{MW}\\): poco rispetto al calore della luna, abbastanza per una piccola biomassa.",
+   "format": "\\({{valore|2}}\\ \\mathrm{MW}\\)",
+   "distractors": [
+    {
+     "value": "n*1e9*dG*1000/3.156e7/1e6",
+     "why": "Ogni mole di metano richiede quattro moli di idrogeno."
+    },
+    {
+     "value": "n*1e9/4*dG/3.156e7/1e6*1000*1000",
+     "why": "L’energia è in kilojoule, e il risultato in megawatt."
+    },
+    {
+     "value": "n*1e9*4*dG*1000/3.156e7/1e6",
+     "why": "Le moli di metano sono un quarto di quelle di idrogeno."
+    },
+    {
+     "value": "n*1e9/4*dG*1000/86400/1e6",
+     "why": "La quantità è annuale."
+    }
+   ]
+  },
+  {
+   "id": "pb29-deltag",
+   "topic": "energia libera fuori dallo stato standard",
+   "concepts": [
+    "quoziente di reazione",
+    "energia libera di reazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "g0",
+     "from": -150,
+     "to": -120,
+     "step": 2
+    },
+    {
+     "name": "T",
+     "from": 273,
+     "to": 373,
+     "step": 10
+    },
+    {
+     "name": "q",
+     "from": 5,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(q)"
+   ],
+   "answer": "g0+8.314e-3*T*q*ln(10)",
+   "check": "risposta-g0-8.314e-3*T*q*ln(10)",
+   "prompt": "Per la metanogenesi in un oceano a \\({{T}}\\ \\mathrm K\\) si ha \\(\\Delta G^\\circ={{g0}}\\ \\mathrm{kJ/mol}\\) e un quoziente di reazione \\(Q=10^{ {{q}} }\\). Quanto vale \\(\\Delta G=\\Delta G^\\circ+RT\\ln Q\\)?",
+   "explanation": "Si ha \\(RT\\ln Q=8{,}314\\cdot10^{-3}\\cdot{{T}}\\cdot{{q}}\\cdot2{,}303\\simeq{{8.314e-3*T*q*ln(10)|1}}\\ \\mathrm{kJ/mol}\\), e \\(\\Delta G\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\). Un valore negativo indica energia disponibile per i metanogeni.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "g0-8.314e-3*T*q*ln(10)",
+     "why": "Un quoziente grande riduce l’energia disponibile."
+    },
+    {
+     "value": "g0+8.314e-3*T*q",
+     "why": "Va usato \\(\\ln Q=q\\ln10\\)."
+    },
+    {
+     "value": "g0",
+     "why": "Le concentrazioni reali spostano il valore standard."
+    },
+    {
+     "value": "g0+8.314*T*q*ln(10)",
+     "why": "\\(R\\) va espressa in kilojoule, come \\(\\Delta G^\\circ\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb29-svuotare",
+   "topic": "svuotare l’oceano",
+   "concepts": [
+    "oceano globale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "r1",
+     "from": 220,
+     "to": 245
+    },
+    {
+     "name": "r2",
+     "from": 180,
+     "to": 200
+    },
+    {
+     "name": "Q",
+     "from": 100,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(Q)"
+   ],
+   "answer": "4/3*pi*(pow(r1,3)-pow(r2,3))*1e9*1000/Q/3.156e7",
+   "check": "risposta/(4/3*pi*(pow(r1,3)-pow(r2,3))*1e9*1000/Q/3.156e7)-1",
+   "prompt": "Un oceano globale sta fra i raggi \\({{r2}}\\) e \\({{r1}}\\ \\mathrm{km}\\), con densità 1000 kg/m³. In quanti anni i pennacchi, con \\({{Q}}\\) kg/s, lo svuoterebbero senza ricambio?",
+   "explanation": "Il volume è \\(\\frac43\\pi(r_1^3-r_2^3)\\simeq{{4/3*pi*(pow(r1,3)-pow(r2,3))/pow(10,floor(log10(4/3*pi*(pow(r1,3)-pow(r2,3)))))|2}}\\cdot10^{{{floor(log10(4/3*pi*(pow(r1,3)-pow(r2,3))))}}}\\ \\mathrm{km^3}\\), la massa \\({{4/3*pi*(pow(r1,3)-pow(r2,3))*1e12/pow(10,floor(log10(4/3*pi*(pow(r1,3)-pow(r2,3))*1e12)))|2}}\\cdot10^{{{floor(log10(4/3*pi*(pow(r1,3)-pow(r2,3))*1e12))}}}\\ \\mathrm{kg}\\); il tempo è circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. I pennacchi sono una perdita piccola anche su tempi geologici.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "4/3*pi*(pow(r1,3)-pow(r2,3))*1e9*1000/Q",
+     "why": "Quel valore è in secondi."
+    },
+    {
+     "value": "4/3*pi*(pow(r1,3)-pow(r2,3))*1e9/Q/3.156e7",
+     "why": "Il volume va moltiplicato per la densità."
+    },
+    {
+     "value": "4/3*pi*pow(r1,3)*1e9*1000/Q/3.156e7",
+     "why": "Va sottratto il nucleo roccioso."
+    },
+    {
+     "value": "4/3*pi*(pow(r1,3)-pow(r2,3))*1000/Q/3.156e7",
+     "why": "Un km³ contiene \\(10^9\\ \\mathrm{m^3}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb29-nucleo",
+   "topic": "un nucleo poroso",
+   "concepts": [
+    "momento d'inerzia"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "rc",
+     "from": 170,
+     "to": 210
+    }
+   ],
+   "guards": [
+    "max(0,abs((1.080e20-1000*4/3*pi*pow(252.1e3,3))/(4/3*pi*pow(rc*1e3,3))-1610)-50)",
+    "max(0,abs(1.080e20/(4/3*pi*pow(rc*1e3,3))-3000)-60)"
+   ],
+   "answer": "(1.080e20-1000*4/3*pi*(pow(252.1e3,3)-pow(rc*1e3,3)))/(4/3*pi*pow(rc*1e3,3))",
+   "check": "risposta-(1.080e20-1000*4/3*pi*(pow(252.1e3,3)-pow(rc*1e3,3)))/(4/3*pi*pow(rc*1e3,3))",
+   "prompt": "Encelado, di massa \\(1{,}080\\cdot10^{20}\\ \\mathrm{kg}\\) e raggio 252,1 km, si modella come un nucleo di raggio \\({{rc}}\\ \\mathrm{km}\\) sotto uno strato d’acqua e ghiaccio di densità 1000 kg/m³. Quale densità ha il nucleo?",
+   "explanation": "Lo strato d’acqua ha massa \\({{1000*4/3*pi*(pow(252.1e3,3)-pow(rc*1e3,3))/pow(10,floor(log10(1000*4/3*pi*(pow(252.1e3,3)-pow(rc*1e3,3)))))|2}}\\cdot10^{{{floor(log10(1000*4/3*pi*(pow(252.1e3,3)-pow(rc*1e3,3))))}}}\\ \\mathrm{kg}\\); al nucleo resta il resto, e la densità è circa \\({{risposta|0}}\\ \\mathrm{kg/m^3}\\). Valori sotto i 3000 kg/m³ delle rocce compatte indicano un nucleo poroso, impregnato d’acqua, come suggeriscono gravità e momento d’inerzia.",
+   "avanzato": true,
+   "format": "\\({{valore|0}}\\ \\mathrm{kg/m^3}\\)",
+   "distractors": [
+    {
+     "value": "1.080e20/(4/3*pi*pow(252.1e3,3))",
+     "why": "Quella è la densità media della luna."
+    },
+    {
+     "value": "1.080e20/(4/3*pi*pow(rc*1e3,3))",
+     "why": "Va sottratta la massa dello strato d’acqua."
+    },
+    {
+     "value": "(1.080e20-1000*4/3*pi*pow(252.1e3,3))/(4/3*pi*pow(rc*1e3,3))",
+     "why": "Lo strato d’acqua è il guscio esterno al nucleo."
+    },
+    {
+     "value": "3000",
+     "why": "La densità segue dai dati, e quella delle rocce compatte è un confronto."
+    }
+   ]
+  },
+  {
+   "id": "pb29-criovulcanismo",
+   "topic": "vulcani di ghiaccio",
+   "concepts": [
+    "criovulcanismo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 150,
+     "to": 220,
+     "step": 3
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Da fratture a circa \\({{T}}\\ \\mathrm K\\) escono getti di vapore e granelli di ghiaccio salato. Come si chiama questa attività?",
+   "explanation": "È criovulcanismo: l’espulsione di acqua, vapore o ghiaccio da un corpo ghiacciato. Il materiale è acqua dell’oceano, a poche centinaia di kelvin al massimo, ben diverso dalla roccia fusa dei vulcani terrestri.",
+   "choices": [
+    {
+     "text": "criovulcanismo",
+     "correct": true
+    },
+    {
+     "text": "vulcanismo di roccia fusa",
+     "why": "Il materiale è acqua, molto più fredda della lava."
+    },
+    {
+     "text": "sublimazione di anidride carbonica",
+     "why": "I getti sono di vapore acqueo e ghiaccio."
+    },
+    {
+     "text": "impatto meteoritico",
+     "why": "I getti sono continui e legati alle fratture."
+    },
+    {
+     "text": "tempesta di polvere",
+     "why": "Manca un’atmosfera capace di sollevare polvere."
+    }
+   ]
+  },
+  {
+   "id": "pb29-strisce",
+   "topic": "dove escono i getti",
+   "concepts": [
+    "strisce di tigre",
+    "crosta di ghiaccio"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 50,
+     "to": 110,
+     "step": 3
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Cassini individua \\({{n}}\\) getti al polo sud di Encelado. Da dove escono, e perché proprio lì?",
+   "explanation": "Dalle strisce di tigre, quattro fratture parallele lunghe circa 130 km, calde fino a 190 K. Al polo sud la crosta di ghiaccio è sottilissima, meno di cinque chilometri, e l’oceano è più vicino alla superficie.",
+   "choices": [
+    {
+     "text": "dalle strisce di tigre, dove la crosta è più sottile",
+     "correct": true
+    },
+    {
+     "text": "dai crateri del polo nord",
+     "why": "Il nord ha crateri antichi e inattivi."
+    },
+    {
+     "text": "dall’equatore, dove fa più caldo",
+     "why": "All’equatore la crosta è più spessa."
+    },
+    {
+     "text": "da tutta la superficie in modo uniforme",
+     "why": "I getti escono da punti caldi delle fratture."
+    },
+    {
+     "text": "dagli anelli di Saturno",
+     "why": "I getti escono dalla luna e alimentano l’anello E."
+    }
+   ]
+  },
+  {
+   "id": "pb29-valvole",
+   "topic": "getti regolati dalla marea",
+   "concepts": [
+    "riscaldamento mareale",
+    "pennacchio"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "h",
+     "from": 0,
+     "to": 32,
+     "step": 1.6
+    }
+   ],
+   "guards": [
+    "abs(h)+1"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il pennacchio di Encelado è più luminoso quando la luna è più lontana da Saturno, e l’orbita dura circa 33 ore; un’osservazione cade \\({{h|1}}\\) ore dopo il punto più vicino. Che cosa spiega la variazione?",
+   "explanation": "La marea apre le fratture quando la luna è lontana e le comprime quando è vicina: i getti sono valvole regolate dalla marea, che si aprono e si chiudono a ogni orbita.",
+   "choices": [
+    {
+     "text": "la marea, che apre e chiude le fratture",
+     "correct": true
+    },
+    {
+     "text": "la luce del Sole, che scalda il ghiaccio",
+     "why": "La variazione segue la distanza da Saturno."
+    },
+    {
+     "text": "le stagioni di Saturno",
+     "why": "La variazione si ripete a ogni orbita."
+    },
+    {
+     "text": "la rotazione di Saturno",
+     "why": "Conta la posizione della luna sull’orbita."
+    },
+    {
+     "text": "il passaggio di Dione",
+     "why": "La modulazione segue la distanza da Saturno."
+    }
+   ]
+  },
+  {
+   "id": "pb29-librazione",
+   "topic": "una crosta che oscilla",
+   "concepts": [
+    "librazione",
+    "oceano globale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 0.05,
+     "to": 0.25,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Le immagini di Cassini mostrano che la rotazione di Encelado oscilla di circa \\({{a|2}}\\) gradi durante l’orbita, troppo per una luna solida fino al centro. Che cosa indica?",
+   "explanation": "Una librazione ampia indica una crosta separata dall’interno da uno strato liquido: un oceano globale, sotto una crosta media di una ventina di chilometri.",
+   "choices": [
+    {
+     "text": "un oceano globale che separa la crosta dall’interno",
+     "correct": true
+    },
+    {
+     "text": "una luna completamente solida",
+     "why": "Una luna solida oscillerebbe molto meno."
+    },
+    {
+     "text": "un nucleo di ferro fuso",
+     "why": "L’ampiezza dipende dalla crosta libera di muoversi."
+    },
+    {
+     "text": "un’atmosfera densa",
+     "why": "Encelado è privo di un’atmosfera stabile."
+    },
+    {
+     "text": "un errore delle immagini",
+     "why": "L’oscillazione è stata misurata per sette anni."
+    }
+   ]
+  },
+  {
+   "id": "pb29-silice",
+   "topic": "silice dal fondale",
+   "concepts": [
+    "silice colloidale",
+    "attività idrotermale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "nm",
+     "from": 2,
+     "to": 9,
+     "step": 0.35
+    }
+   ],
+   "guards": [
+    "abs(nm)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Fra le particelle espulse da Saturno compaiono nanoparticelle di silice di circa \\({{nm|1}}\\) nanometri, partite da Encelado. Che cosa indicano?",
+   "explanation": "Particelle così piccole si formano quando acqua alcalina, che ha sciolto silice ad almeno 90 °C, si raffredda rapidamente: sul fondale acqua calda circola nella roccia. Fu la prima prova di attività idrotermale fuori dalla Terra.",
+   "choices": [
+    {
+     "text": "attività idrotermale, con acqua calda nella roccia",
+     "correct": true
+    },
+    {
+     "text": "polvere interplanetaria",
+     "why": "La silice viene da Encelado."
+    },
+    {
+     "text": "vulcani di lava",
+     "why": "La silice colloidale si forma in acqua calda che si raffredda."
+    },
+    {
+     "text": "vita fotosintetica",
+     "why": "Il fenomeno è geochimico."
+    },
+    {
+     "text": "erosione del vento",
+     "why": "Su Encelado manca il vento."
+    }
+   ]
+  },
+  {
+   "id": "pb29-sali",
+   "topic": "granelli salati",
+   "concepts": [
+    "salinità"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "s",
+     "from": 0.5,
+     "to": 2.0,
+     "step": 0.075
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nei granelli dell’anello E i sali di sodio arrivano allo \\({{s|2}}\\%\\) in massa, e sono più abbondanti fra i granelli lenti, vicini alle sorgenti. Che cosa se ne deduce?",
+   "explanation": "I granelli salati vengono da gocce d’acqua dell’oceano congelate: l’acqua è stata liquida a lungo a contatto con le rocce e ne ha sciolto i sali. Il vapore che condensa direttamente forma invece granelli quasi puri.",
+   "choices": [
+    {
+     "text": "che l’oceano è salato e a contatto con le rocce",
+     "correct": true
+    },
+    {
+     "text": "che il ghiaccio superficiale è salato",
+     "why": "I granelli salati vengono dalle gocce dell’oceano."
+    },
+    {
+     "text": "che i sali vengono da Saturno",
+     "why": "I sali sono più abbondanti vicino alle sorgenti."
+    },
+    {
+     "text": "che l’oceano è acqua distillata",
+     "why": "Un oceano privo di sali darebbe granelli puri."
+    },
+    {
+     "text": "che i granelli sono meteoriti",
+     "why": "I granelli vengono dai pennacchi."
+    }
+   ]
+  },
+  {
+   "id": "pb29-ph",
+   "topic": "un oceano alcalino",
+   "concepts": [
+    "pH alcalino"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ph",
+     "from": 8.5,
+     "to": 11.5,
+     "step": 0.15
+    }
+   ],
+   "guards": [
+    "abs(ph)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "I modelli basati su sali, carbonati e bicarbonati dei granelli danno all’oceano di Encelado un pH di circa \\({{ph|2}}\\). Che cosa significa?",
+   "explanation": "L’oceano è alcalino, ricco di carbonati, simile all’acqua di alcune sorgenti idrotermali terrestri. In un’acqua così i minerali di fosfato si sciolgono più facilmente.",
+   "choices": [
+    {
+     "text": "che l’oceano è alcalino, ricco di carbonati",
+     "correct": true
+    },
+    {
+     "text": "che l’oceano è acido",
+     "why": "Un pH sopra 7 indica un ambiente basico."
+    },
+    {
+     "text": "che l’oceano è neutro come l’acqua pura",
+     "why": "Il valore è sopra 7."
+    },
+    {
+     "text": "che l’oceano è privo di sali",
+     "why": "I carbonati sono sali."
+    },
+    {
+     "text": "che la vita è impossibile",
+     "why": "Molti organismi vivono in acque alcaline."
+    }
+   ]
+  },
+  {
+   "id": "pb29-fosfati",
+   "topic": "il fosforo che non mancava",
+   "concepts": [
+    "fosfati",
+    "elementi essenziali"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "from": 100,
+     "to": 1000,
+     "step": 40
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nei granelli salati di Encelado si trovano fosfati di sodio, con concentrazioni nell’oceano circa \\({{f}}\\) volte quelle degli oceani terrestri. Perché è un risultato notevole?",
+   "explanation": "Il fosforo è l’elemento essenziale più raro negli ambienti naturali, e i modelli lo prevedevano scarso. In un’acqua ricca di carbonati, però, i minerali di fosfato come l’apatite si sciolgono più facilmente.",
+   "choices": [
+    {
+     "text": "il fosforo, essenziale e di solito scarso, è abbondante",
+     "correct": true
+    },
+    {
+     "text": "i fosfati sono una prova di vita",
+     "why": "I fosfati si sciolgono dalle rocce senza vita."
+    },
+    {
+     "text": "il fosforo è tossico per la vita",
+     "why": "Il fosforo è essenziale, nel DNA e nell’ATP."
+    },
+    {
+     "text": "i fosfati vengono dai meteoriti di oggi",
+     "why": "Vengono dall’oceano, attraverso i granelli."
+    },
+    {
+     "text": "i fosfati rendono l’oceano acido",
+     "why": "L’oceano resta alcalino."
+    }
+   ]
+  },
+  {
+   "id": "pb29-chnops",
+   "topic": "gli elementi della vita",
+   "concepts": [
+    "elementi essenziali"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Fra i \\({{n}}\\) composti identificati nei pennacchi di Encelado, quali degli elementi CHNOPS sono stati trovati con sicurezza?",
+   "explanation": "Carbonio, idrogeno, azoto, ossigeno e fosforo, in molecole e ioni disciolti; lo zolfo resta da identificare con certezza, pur atteso nelle rocce del nucleo.",
+   "choices": [
+    {
+     "text": "carbonio, idrogeno, azoto, ossigeno e fosforo",
+     "correct": true
+    },
+    {
+     "text": "tutti e sei, zolfo compreso",
+     "why": "Lo zolfo resta da identificare con certezza."
+    },
+    {
+     "text": "soltanto idrogeno e ossigeno",
+     "why": "Sono stati trovati anche carbonio, azoto e fosforo."
+    },
+    {
+     "text": "soltanto carbonio",
+     "why": "Gli elementi trovati sono cinque."
+    },
+    {
+     "text": "nessuno",
+     "why": "I pennacchi contengono molti di questi elementi."
+    }
+   ]
+  },
+  {
+   "id": "pb29-serpentino",
+   "topic": "da dove viene l’idrogeno",
+   "concepts": [
+    "serpentinizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.4,
+     "to": 1.4,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel gas del pennacchio c’è idrogeno molecolare fino all’\\({{x|2}}\\%\\) in volume. Qual è la sua origine più probabile?",
+   "explanation": "Reazioni fra acqua e rocce ricche di ferro nel nucleo, come la serpentinizzazione, che libera idrogeno. Insieme all’anidride carbonica forma una miscela lontana dall’equilibrio chimico.",
+   "choices": [
+    {
+     "text": "reazioni fra acqua e rocce ricche di ferro",
+     "correct": true
+    },
+    {
+     "text": "l’atmosfera di Saturno",
+     "why": "L’idrogeno esce con il vapore dell’oceano."
+    },
+    {
+     "text": "la fotosintesi",
+     "why": "Sotto il ghiaccio manca la luce."
+    },
+    {
+     "text": "la decomposizione dell’ammoniaca",
+     "why": "La spiegazione più semplice è la serpentinizzazione."
+    },
+    {
+     "text": "il vento solare",
+     "why": "L’idrogeno viene dall’interno."
+    }
+   ]
+  },
+  {
+   "id": "pb29-organiche",
+   "topic": "ingredienti e vita",
+   "concepts": [
+    "molecole organiche"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "u",
+     "from": 200,
+     "to": 500,
+     "step": 15
+    }
+   ],
+   "guards": [
+    "abs(u)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Alcuni granelli contengono frammenti di molecole organiche con masse oltre \\({{u}}\\) unità di massa atomica. Che cosa si può concludere?",
+   "explanation": "L’oceano contiene una materia organica complessa: uno degli ingredienti della vita. Ingredienti e vita sono però cose diverse, e la presenza di organismi richiede biofirme che i dati di Cassini non possono fornire.",
+   "choices": [
+    {
+     "text": "che l’oceano ha molecole organiche complesse, senza prova di vita",
+     "correct": true
+    },
+    {
+     "text": "che l’oceano è abitato",
+     "why": "Le molecole organiche si formano anche senza vita."
+    },
+    {
+     "text": "che i granelli sono contaminati dalla sonda",
+     "why": "Le molecole sono legate ai granelli del pennacchio."
+    },
+    {
+     "text": "che si tratta di proteine",
+     "why": "Sono frammenti di molecole ancora da identificare."
+    },
+    {
+     "text": "che le molecole vengono dal Sole",
+     "why": "Vengono dall’oceano."
+    }
+   ]
+  },
+  {
+   "id": "pb29-cda",
+   "topic": "uno strumento per la polvere",
+   "concepts": [
+    "analizzatore di polvere",
+    "spettrometria di massa"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "vk",
+     "from": 2,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(vk)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su Cassini l’analizzatore di polvere CDA registrava gli spettri degli ioni prodotti dai granelli che lo colpivano a circa \\({{vk}}\\) km/s. Che cosa misurava, a differenza dello spettrometro di massa INMS?",
+   "explanation": "Il CDA analizzava i granelli di ghiaccio, con i loro sali, la silice, i fosfati e le molecole organiche; l’INMS analizzava il gas del pennacchio, come idrogeno, anidride carbonica e metano.",
+   "choices": [
+    {
+     "text": "la composizione dei granelli, mentre l’INMS analizzava il gas",
+     "correct": true
+    },
+    {
+     "text": "la temperatura delle strisce di tigre",
+     "why": "Quella la misurava lo spettrometro a infrarossi."
+    },
+    {
+     "text": "il campo magnetico",
+     "why": "Quello lo misurava il magnetometro."
+    },
+    {
+     "text": "la gravità della luna",
+     "why": "Quella si ricavava dal moto della sonda."
+    },
+    {
+     "text": "soltanto il vapore acqueo",
+     "why": "Il vapore era analizzato dall’INMS."
+    }
+   ]
+  },
+  {
+   "id": "pb29-cassini",
+   "topic": "la fine di Cassini",
+   "concepts": [
+    "protezione planetaria"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 5,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sonda in orbita attorno a Saturno da \\({{a}}\\) anni ha quasi esaurito il propellente. Perché la si fa precipitare nell’atmosfera del pianeta, come accadde a Cassini nel 2017?",
+   "explanation": "Per evitare che, ormai incontrollabile, cada un giorno su Encelado o su Titano e li contamini con spore terrestri sopravvissute al viaggio: è la protezione planetaria.",
+   "choices": [
+    {
+     "text": "per non contaminare Encelado e Titano",
+     "correct": true
+    },
+    {
+     "text": "per misurare la gravità di Saturno",
+     "why": "Il motivo principale era la protezione delle lune."
+    },
+    {
+     "text": "per recuperare la sonda",
+     "why": "Una sonda che cade in Saturno si disintegra."
+    },
+    {
+     "text": "per un guasto improvviso",
+     "why": "La manovra era pianificata."
+    },
+    {
+     "text": "per alimentare gli anelli",
+     "why": "La sonda si disintegra nell’atmosfera."
+    }
+   ]
+  },
+  {
+   "id": "pb29-risonanza",
+   "topic": "una luna che non si ferma",
+   "concepts": [
+    "risonanza orbitale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "e",
+     "from": 0.003,
+     "to": 0.006,
+     "step": 0.00015
+    }
+   ],
+   "guards": [
+    "abs(e)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L’orbita di Encelado ha eccentricità di circa \\({{e|4}}\\), e compie due giri mentre Dione ne compie uno. Perché la risonanza conta per l’oceano?",
+   "explanation": "La risonanza 2:1 con Dione mantiene ellittica l’orbita: le maree di Saturno continuano a flettere la luna a ogni giro, e il calore tiene liquido l’oceano. Senza risonanza l’orbita diventerebbe circolare e la luna si raffredderebbe.",
+   "choices": [
+    {
+     "text": "mantiene l’eccentricità e quindi il riscaldamento mareale",
+     "correct": true
+    },
+    {
+     "text": "rende l’orbita perfettamente circolare",
+     "why": "La risonanza mantiene l’eccentricità."
+    },
+    {
+     "text": "porta luce dal Sole",
+     "why": "La risonanza è gravitazionale."
+    },
+    {
+     "text": "rallenta la rotazione di Saturno",
+     "why": "L’effetto sulla luna è mantenere l’eccentricità."
+    },
+    {
+     "text": "fa ruotare Encelado più in fretta",
+     "why": "Encelado resta in rotazione sincrona."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1007 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-18",
+ "planet": 92,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Estremofili · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb18-ipertermofilo",
+   "topic": "ipertermofili",
+   "concepts": [
+    "ipertermofilo",
+    "estremofilo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 85,
+     "to": 110
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un archeo isolato da una sorgente idrotermale cresce al meglio a \\({{T}}\\ ^\\circ\\mathrm C\\) e smette di crescere sotto 60 °C. Come si classifica?",
+   "explanation": "Richiede alte temperature per crescere al meglio, con un ottimo sopra 80 °C: è un ipertermofilo, un vero estremofilo. Il record di crescita appartiene a un ceppo di \\(\\textit{Methanopyrus kandleri}\\), a 122 °C sotto pressione.",
+   "choices": [
+    {
+     "text": "ipertermofilo",
+     "correct": true
+    },
+    {
+     "text": "psicrofilo",
+     "why": "Gli psicrofili crescono al meglio al freddo."
+    },
+    {
+     "text": "estremotollerante",
+     "why": "L’organismo richiede il caldo, e lo preferisce."
+    },
+    {
+     "text": "alofilo",
+     "why": "La classificazione riguarda la temperatura."
+    },
+    {
+     "text": "mesofilo",
+     "why": "I mesofili crescono a temperature moderate, come 37 °C."
+    }
+   ]
+  },
+  {
+   "id": "pb18-psicrofilo",
+   "topic": "psicrofili",
+   "concepts": [
+    "psicrofilo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": -5,
+     "to": 14
+    }
+   ],
+   "guards": [
+    "abs(T)+1"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un batterio del ghiaccio marino cresce al meglio a \\({{T}}\\ ^\\circ\\mathrm C\\) e non cresce sopra 20 °C. Come si classifica?",
+   "explanation": "Uno psicrofilo ha la temperatura ottimale di crescita sotto 15 °C, con membrane ricche di acidi grassi insaturi o ramificati ed enzimi flessibili. Nelle vene di salamoia del permafrost la crescita batterica arriva fino a −15 °C.",
+   "choices": [
+    {
+     "text": "psicrofilo",
+     "correct": true
+    },
+    {
+     "text": "ipertermofilo",
+     "why": "Gli ipertermofili richiedono temperature sopra 80 °C."
+    },
+    {
+     "text": "acidofilo",
+     "why": "La classificazione riguarda la temperatura."
+    },
+    {
+     "text": "piezofilo",
+     "why": "I piezofili preferiscono le alte pressioni."
+    },
+    {
+     "text": "xerofilo",
+     "why": "Gli xerofili tollerano la scarsità d’acqua."
+    }
+   ]
+  },
+  {
+   "id": "pb18-tollerante",
+   "topic": "estremofili ed estremotolleranti",
+   "concepts": [
+    "estremotollerante"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 5,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un lievito cresce al meglio in acqua dolce, ma continua a crescere, più lentamente, con il \\({{s}}\\%\\) di sale. Come si classifica rispetto al sale?",
+   "explanation": "Un estremotollerante sopporta la condizione estrema senza preferirla, e cresce meglio in condizioni ordinarie. Un estremofilo, invece, richiede la condizione estrema per crescere al meglio.",
+   "choices": [
+    {
+     "text": "estremotollerante",
+     "correct": true
+    },
+    {
+     "text": "estremofilo alofilo",
+     "why": "Un alofilo cresce al meglio nel sale."
+    },
+    {
+     "text": "psicrofilo",
+     "why": "La classificazione riguarda il sale."
+    },
+    {
+     "text": "quiescente",
+     "why": "Il lievito continua a crescere."
+    },
+    {
+     "text": "radiotollerante",
+     "why": "La condizione è la salinità."
+    }
+   ]
+  },
+  {
+   "id": "pb18-sopravvivenza",
+   "topic": "crescita e sopravvivenza",
+   "concepts": [
+    "crescita e sopravvivenza"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 90,
+     "to": 112
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Cellule di un archeo restano vive dopo un’ora a 121 °C in autoclave, senza moltiplicarsi, e tornano a crescere a \\({{T}}\\ ^\\circ\\mathrm C\\). Che cosa mostra il dato a 121 °C?",
+   "explanation": "Mostra la sopravvivenza, cellule vive che non si dividono; la crescita richiede divisioni. Confondere le due cose sposta i limiti della vita: il record di crescita, 122 °C, è diverso dai record di sopravvivenza.",
+   "choices": [
+    {
+     "text": "la sopravvivenza, senza crescita",
+     "correct": true
+    },
+    {
+     "text": "la crescita a 121 °C",
+     "why": "Le cellule non si moltiplicano a quella temperatura."
+    },
+    {
+     "text": "la morte di tutte le cellule",
+     "why": "Le cellule restano vive."
+    },
+    {
+     "text": "un nuovo record di crescita",
+     "why": "Un record di crescita richiede divisioni cellulari."
+    },
+    {
+     "text": "una contaminazione",
+     "why": "Il dato è coerente con la tolleranza dell’archeo."
+    }
+   ]
+  },
+  {
+   "id": "pb18-acidofilo",
+   "topic": "acidofili",
+   "concepts": [
+    "acidofilo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "pe",
+     "from": 0.0,
+     "to": 3.0,
+     "step": 0.1
+    },
+    {
+     "name": "pi",
+     "from": 4.0,
+     "to": 7.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(pi-pe)"
+   ],
+   "answer": "pow(10,pi-pe)",
+   "check": "risposta/pow(10,pi-pe)-1",
+   "prompt": "Un acidofilo vive a pH \\({{pe|1}}\\) e mantiene il citoplasma a pH \\({{pi|1}}\\). Di quante volte la concentrazione di ioni idrogeno all’esterno supera quella interna?",
+   "explanation": "La differenza è di \\({{pi-pe|1}}\\) unità di pH, cioè un fattore \\(10^{ {{pi-pe|1}} }\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Le membrane degli acidofili sono pochissimo permeabili ai protoni.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "pi-pe",
+     "why": "Il pH è un logaritmo: ogni unità vale un fattore dieci."
+    },
+    {
+     "value": "pow(10,pi-pe)/10",
+     "why": "Il fattore è \\(10^{\\Delta\\mathrm{pH}}\\)."
+    },
+    {
+     "value": "(pi-pe)*10",
+     "why": "Le differenze di pH diventano potenze di dieci."
+    },
+    {
+     "value": "pow(2,pi-pe)",
+     "why": "Ogni unità di pH vale un fattore dieci."
+    }
+   ]
+  },
+  {
+   "id": "pb18-protoni",
+   "topic": "l’acido come risorsa",
+   "concepts": [
+    "acidofilo"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1.0,
+     "to": 5.0,
+     "step": 0.1
+    },
+    {
+     "name": "T",
+     "from": 280,
+     "to": 370,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "2.303*8.314*T*d/1000",
+   "check": "risposta-2.303*8.314*T*d/1000",
+   "prompt": "Un acidofilo a \\({{T}}\\ \\mathrm K\\) mantiene un gradiente di \\({{d|1}}\\) unità di pH attraverso la membrana. Quanta energia libera un protone che entra, \\(|\\Delta G|=2{,}303\\,RT\\,\\Delta\\mathrm{pH}\\)?",
+   "explanation": "Si ottiene \\(2{,}303\\cdot8{,}314\\cdot{{T}}\\cdot{{d|1}}\\ \\mathrm{J/mol}\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\). Due o tre protoni bastano a sintetizzare un ATP: l’ambiente acido è anche una risorsa.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "8.314*T*d/1000",
+     "why": "Il pH usa il logaritmo decimale: serve il fattore 2,303."
+    },
+    {
+     "value": "2.303*8.314*T*d",
+     "why": "Il risultato in joule va diviso per mille."
+    },
+    {
+     "value": "2.303*8.314*(T-273)*d/1000",
+     "why": "La temperatura è già in kelvin."
+    },
+    {
+     "value": "2.303*8.314*T/1000",
+     "why": "L’energia è proporzionale alla differenza di pH."
+    }
+   ]
+  },
+  {
+   "id": "pb18-alcalofilo",
+   "topic": "alcalofili",
+   "concepts": [
+    "alcalofilo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 9.5,
+     "to": 12.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un batterio isolato dalle acque di una miniera profonda cresce al meglio a pH \\({{p|1}}\\). Come si classifica?",
+   "explanation": "Un alcalofilo cresce al meglio in ambienti basici; \\(\\textit{Alkaliphilus transvaalensis}\\), da una miniera d’oro sudafricana, cresce fino a pH 12,5.",
+   "choices": [
+    {
+     "text": "alcalofilo",
+     "correct": true
+    },
+    {
+     "text": "acidofilo",
+     "why": "Gli acidofili preferiscono pH molto bassi."
+    },
+    {
+     "text": "alofilo",
+     "why": "La classificazione riguarda il pH."
+    },
+    {
+     "text": "piezofilo",
+     "why": "La classificazione riguarda il pH."
+    },
+    {
+     "text": "neutrofilo",
+     "why": "Un neutrofilo preferisce pH vicini a 7."
+    }
+   ]
+  },
+  {
+   "id": "pb18-piezofilo",
+   "topic": "piezofili",
+   "concepts": [
+    "piezofilo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "h",
+     "from": 1000,
+     "to": 11000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "0.1+1025*9.81*h*1e-6",
+   "check": "risposta-0.1-1025*9.81*h*1e-6",
+   "prompt": "Un archeo è isolato a \\({{h}}\\ \\mathrm m\\) di profondità nell’oceano. Quale pressione sopporta, in megapascal, con \\(\\rho=1025\\ \\mathrm{kg/m^3}\\) e la pressione atmosferica di 0,1 MPa?",
+   "explanation": "Si ha \\(p\\simeq0{,}1+1025\\cdot9{,}81\\cdot{{h}}\\cdot10^{-6}\\simeq{{risposta|1}}\\ \\mathrm{MPa}\\). I piezofili crescono meglio ad alta pressione, con membrane ricche di acidi grassi insaturi.",
+   "format": "\\({{valore|1}}\\ \\mathrm{MPa}\\)",
+   "distractors": [
+    {
+     "value": "1025*9.81*h*1e-3",
+     "why": "Un megapascal vale \\(10^6\\ \\mathrm{Pa}\\)."
+    },
+    {
+     "value": "0.1+1025*h*1e-6",
+     "why": "La pressione idrostatica contiene \\(g\\)."
+    },
+    {
+     "value": "0.1+1025*9.81*h*1e-5",
+     "why": "Un megapascal vale \\(10^6\\ \\mathrm{Pa}\\)."
+    },
+    {
+     "value": "1025*9.81*h*1e-6/2",
+     "why": "Conta tutta la colonna d’acqua."
+    }
+   ]
+  },
+  {
+   "id": "pb18-lune",
+   "topic": "pressioni sotto il ghiaccio",
+   "concepts": [
+    "piezofilo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "values": [
+      0.113,
+      1.31,
+      1.35,
+      1.43
+     ]
+    },
+    {
+     "name": "h",
+     "from": 10,
+     "to": 150,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1000*g*h*1000*1e-6",
+   "check": "risposta-1000*g*h*1000*1e-6",
+   "prompt": "Sotto il ghiaccio di un satellite con gravità \\({{g}}\\ \\mathrm{m/s^2}\\) l’oceano raggiunge il fondo a \\({{h}}\\ \\mathrm{km}\\) di profondità. Quale pressione c’è sul fondo, con densità media 1000 kg/m³?",
+   "explanation": "Si ha \\(p\\simeq1000\\cdot{{g}}\\cdot{{h}}\\cdot10^3\\ \\mathrm{Pa}\\simeq{{risposta|1}}\\ \\mathrm{MPa}\\). Su Encelado, con gravità debole, la pressione resta moderata anche a decine di chilometri.",
+   "format": "\\({{valore|1}}\\ \\mathrm{MPa}\\)",
+   "distractors": [
+    {
+     "value": "1000*9.81*h*1000*1e-6",
+     "why": "Va usata la gravità del satellite."
+    },
+    {
+     "value": "1000*g*h*1000*1e-5",
+     "why": "Quel valore è in bar: un megapascal vale dieci bar."
+    },
+    {
+     "value": "1000*g*h*1000*1e-3",
+     "why": "Un megapascal vale \\(10^6\\ \\mathrm{Pa}\\)."
+    },
+    {
+     "value": "1000*g*h*1000*1e-6/2",
+     "why": "Conta tutta la colonna d’acqua."
+    }
+   ]
+  },
+  {
+   "id": "pb18-raoult",
+   "topic": "l’attività dell’acqua",
+   "concepts": [
+    "attività dell'acqua"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "n",
+     "from": 0.2,
+     "to": 6.0,
+     "step": 0.05
+    },
+    {
+     "name": "i",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "55.5/(55.5+i*n)",
+   "check": "risposta-55.5/(55.5+i*n)",
+   "prompt": "Un chilogrammo d’acqua, 55,5 moli, contiene \\({{n|2}}\\) moli di un soluto che si scioglie in \\({{i}}\\) particelle. Quanto vale l’attività dell’acqua secondo la legge di Raoult?",
+   "explanation": "L’attività è la frazione molare dell’acqua: \\(55{,}5/(55{,}5+{{i}}\\cdot{{n|2}})\\simeq{{risposta|3}}\\). Conta il numero di particelle disciolte; in soluzioni concentrate il valore reale è più basso.",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "55.5/(55.5+n)",
+     "why": "Il soluto si scioglie in più particelle."
+    },
+    {
+     "value": "i*n/(55.5+i*n)",
+     "why": "Quella è la frazione molare del soluto."
+    },
+    {
+     "value": "i*n/55.5",
+     "why": "Quello è il rapporto fra particelle di soluto e molecole d’acqua."
+    },
+    {
+     "value": "55.5/(55.5-i*n)",
+     "why": "Le particelle si aggiungono al totale."
+    }
+   ]
+  },
+  {
+   "id": "pb18-alofilo",
+   "topic": "alofili e soluti compatibili",
+   "concepts": [
+    "alofilo",
+    "soluto compatibile"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 10,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un’alga vive in una salina al \\({{s}}\\%\\) di sale e accumula glicina betaina nel citoplasma. A che cosa serve?",
+   "explanation": "La glicina betaina è un soluto compatibile: bilancia la pressione osmotica, impedendo alla cellula di perdere acqua, senza disturbare le proteine. Altri alofili accumulano invece sali di potassio, con proteine adattate.",
+   "choices": [
+    {
+     "text": "bilancia la pressione osmotica senza disturbare le proteine",
+     "correct": true
+    },
+    {
+     "text": "fornisce energia con la sua ossidazione",
+     "why": "Il soluto serve all’equilibrio osmotico."
+    },
+    {
+     "text": "rende il citoplasma più salato del mare",
+     "why": "Il soluto è organico, e compatibile con le proteine."
+    },
+    {
+     "text": "protegge dalla radiazione",
+     "why": "La funzione è osmotica."
+    },
+    {
+     "text": "è un enzima",
+     "why": "È una piccola molecola organica."
+    }
+   ]
+  },
+  {
+   "id": "pb18-xerofilo",
+   "topic": "il limite dell’acqua disponibile",
+   "concepts": [
+    "xerofilo",
+    "limite di attività dell'acqua"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 0.5,
+     "to": 0.59,
+     "step": 0.002
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una muffa xerofila viene posta su un substrato con attività dell’acqua \\({{a|3}}\\). Che cosa ci si aspetta?",
+   "explanation": "Nessun organismo conosciuto si moltiplica sotto circa 0,6 di attività dell’acqua, un limite che sembra comune ai tre domini; molti però sopravvivono in quiescenza.",
+   "choices": [
+    {
+     "text": "che non cresca, anche se può sopravvivere quiescente",
+     "correct": true
+    },
+    {
+     "text": "che cresca più in fretta che in acqua",
+     "why": "Sotto 0,6 nessun organismo noto si moltiplica."
+    },
+    {
+     "text": "che muoia sempre all’istante",
+     "why": "Molti organismi sopravvivono quiescenti."
+    },
+    {
+     "text": "che diventi alofila",
+     "why": "L’attività dell’acqua impone un limite fisico."
+    },
+    {
+     "text": "che produca acqua dal nulla",
+     "why": "L’organismo dipende dall’acqua disponibile."
+    }
+   ]
+  },
+  {
+   "id": "pb18-eutettico",
+   "topic": "salamoie e punto eutettico",
+   "concepts": [
+    "punto eutettico",
+    "salamoia"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "t",
+     "from": -50,
+     "to": -5
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "exp(-6010/8.314*(1/(t+273.15)-1/273.15))",
+   "check": "risposta-exp(-6010/8.314*(1/(t+273.15)-1/273.15))",
+   "prompt": "Una salamoia è in equilibrio con il ghiaccio a \\({{t}}\\ ^\\circ\\mathrm C\\). Con \\(\\ln a_w=-\\frac{\\Delta H_\\mathrm{fus}}{R}(\\frac1T-\\frac1{T_0})\\) e \\(\\Delta H_\\mathrm{fus}=6010\\ \\mathrm{J/mol}\\), quale attività ha la sua acqua?",
+   "explanation": "Con \\(T={{t+273.15|2}}\\ \\mathrm K\\) si ottiene \\(a_w\\simeq{{risposta|3}}\\). L’equilibrio con il ghiaccio fissa l’attività: al punto eutettico del cloruro di sodio, circa −21 °C, la soluzione satura ha \\(a_w\\simeq0{,}80\\); sotto −40 °C si scende verso il limite della vita.",
+   "avanzato": true,
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "exp(-6010/(8.314*(t+273.15)))",
+     "why": "Conta la differenza fra gli inversi delle due temperature."
+    },
+    {
+     "value": "exp(6010/8.314*(1/(t+273.15)-1/273.15))",
+     "why": "Sotto zero l’attività è minore di uno."
+    },
+    {
+     "value": "(t+273.15)/273.15",
+     "why": "La dipendenza dalla temperatura è esponenziale."
+    },
+    {
+     "value": "exp(-6010*(1/(t+273.15)-1/273.15))",
+     "why": "Al denominatore compare \\(R\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb18-d10",
+   "topic": "radiotolleranti",
+   "concepts": [
+    "radiotollerante"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "D",
+     "from": 1,
+     "to": 60
+    },
+    {
+     "name": "d10",
+     "values": [
+      0.3,
+      2,
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,D/d10-1)*max(0,15-D/d10)"
+   ],
+   "answer": "pow(10,-D/d10)",
+   "check": "risposta/pow(10,-D/d10)-1",
+   "prompt": "Una popolazione ha dose decimale \\(D_{10}={{d10}}\\ \\mathrm{kGy}\\). Quale frazione sopravvive a \\({{D}}\\ \\mathrm{kGy}\\)?",
+   "explanation": "Ogni dose decimale riduce i sopravvissuti di dieci volte: \\(S=10^{-{{D}}/{{d10}}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). \\(\\textit{Deinococcus radiodurans}\\), con \\(D_{10}\\simeq10\\ \\mathrm{kGy}\\), a 10 kGy perde un solo ordine di grandezza; \\(\\textit{E. coli}\\), con 0,3 kGy, ne perderebbe più di trenta.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "pow(10,-d10/D)",
+     "why": "L’esponente è la dose divisa per la dose decimale."
+    },
+    {
+     "value": "exp(-D/d10)",
+     "why": "La dose decimale si riferisce a un fattore dieci."
+    },
+    {
+     "value": "pow(2,-D/d10)",
+     "why": "La dose decimale riduce di dieci volte."
+    },
+    {
+     "value": "pow(10,-D/d10/2)",
+     "why": "L’esponente è \\(D/D_{10}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb18-sterilita",
+   "topic": "quale dose serve",
+   "concepts": [
+    "radiotollerante"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "e",
+     "from": 3,
+     "to": 9
+    },
+    {
+     "name": "d10",
+     "from": 0.3,
+     "to": 12.0,
+     "step": 0.1
+    },
+    {
+     "name": "obj",
+     "values": [
+      1,
+      0.1,
+      0.01,
+      0.001
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d10)"
+   ],
+   "answer": "d10*(e-log10(obj))",
+   "check": "risposta-d10*(e-log10(obj))",
+   "prompt": "Un oggetto porta \\(10^{ {{e}} }\\) cellule con \\(D_{10}={{d10|1}}\\ \\mathrm{kGy}\\). Quale dose rende il numero atteso di sopravvissuti pari a \\({{obj}}\\)?",
+   "explanation": "Serve \\(N\\cdot10^{-D/D_{10}}={{obj}}\\), cioè \\(D=D_{10}\\log_{10}(N/{{obj}})\\simeq{{risposta|1}}\\ \\mathrm{kGy}\\). Un numero atteso minore di uno significa che soltanto una parte degli oggetti conserverebbe una cellula viva: la sterilità è una probabilità.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kGy}\\)",
+   "distractors": [
+    {
+     "value": "d10*e",
+     "why": "Il traguardo è un numero atteso di sopravvissuti dato nel testo."
+    },
+    {
+     "value": "d10*(e*ln(10)-ln(obj))",
+     "why": "La dose decimale usa il logaritmo decimale."
+    },
+    {
+     "value": "(e-log10(obj))/d10",
+     "why": "Ogni ordine di grandezza richiede una dose decimale."
+    },
+    {
+     "value": "d10*(e-log10(obj))/2",
+     "why": "Ogni fattore dieci richiede un’intera dose decimale."
+    }
+   ]
+  },
+  {
+   "id": "pb18-spalla",
+   "topic": "la spalla di resistenza",
+   "concepts": [
+    "radiotollerante"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "s",
+     "from": 1,
+     "to": 8
+    },
+    {
+     "name": "D",
+     "from": 10,
+     "to": 60,
+     "step": 5
+    },
+    {
+     "name": "d10",
+     "values": [
+      5,
+      10
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,D-s-1)"
+   ],
+   "answer": "pow(10,-(D-s)/d10)",
+   "check": "risposta/pow(10,-(D-s)/d10)-1",
+   "prompt": "Un ceppo resiste senza perdite fino a \\({{s}}\\ \\mathrm{kGy}\\); oltre questa dose la sopravvivenza cala con \\(D_{10}={{d10}}\\ \\mathrm{kGy}\\). Quale frazione sopravvive a \\({{D}}\\ \\mathrm{kGy}\\)?",
+   "explanation": "Conta soltanto la dose oltre la spalla, \\({{D-s}}\\ \\mathrm{kGy}\\): \\(S=10^{-{{D-s}}/{{d10}}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Il modello senza spalla sottostimerebbe i sopravvissuti.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "pow(10,-D/d10)",
+     "why": "Fino alla spalla la popolazione non perde cellule."
+    },
+    {
+     "value": "pow(10,-(D+s)/d10)",
+     "why": "La spalla si sottrae alla dose."
+    },
+    {
+     "value": "pow(10,-s/d10)",
+     "why": "Conta la dose oltre la spalla."
+    },
+    {
+     "value": "exp(-(D-s)/d10)",
+     "why": "La dose decimale si riferisce a un fattore dieci."
+    }
+   ]
+  },
+  {
+   "id": "pb18-dimezzante",
+   "topic": "la dose dimezzante",
+   "concepts": [
+    "dose dimezzante"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d10",
+     "from": 0.2,
+     "to": 15.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(d10)"
+   ],
+   "answer": "d10*log10(2)",
+   "check": "risposta-d10*log10(2)",
+   "prompt": "Una popolazione ha dose decimale \\({{d10|1}}\\ \\mathrm{kGy}\\). Quanto vale la dose dimezzante, che riduce i sopravvissuti alla metà?",
+   "explanation": "Serve \\(10^{-D/D_{10}}=1/2\\), cioè \\(D=D_{10}\\log_{10}2\\simeq0{,}301\\,D_{10}\\simeq{{risposta|2}}\\ \\mathrm{kGy}\\). Il rapporto fra le due dosi è \\(\\log_2 10\\simeq3{,}32\\): trascurarlo produce errori di un fattore tre.",
+   "format": "\\({{valore|2}}\\ \\mathrm{kGy}\\)",
+   "distractors": [
+    {
+     "value": "d10/2",
+     "why": "La dose dimezzante è \\(D_{10}\\log_{10}2\\)."
+    },
+    {
+     "value": "d10*ln(2)",
+     "why": "La dose decimale è riferita al logaritmo decimale."
+    },
+    {
+     "value": "d10*3.32",
+     "why": "Il fattore 3,32 va diviso: la dose dimezzante è minore."
+    },
+    {
+     "value": "d10/10",
+     "why": "Mezzo e un decimo sono traguardi diversi."
+    }
+   ]
+  },
+  {
+   "id": "pb18-marte",
+   "topic": "radiazione e tempo su Marte",
+   "concepts": [
+    "radiotollerante",
+    "quiescenza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "D",
+     "from": 1,
+     "to": 50
+    },
+    {
+     "name": "r",
+     "from": 0.15,
+     "to": 0.3,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(D)"
+   ],
+   "answer": "D*1000/(r*1e-3)/365.25",
+   "check": "risposta-D*1000/(r*1e-3)/365.25",
+   "prompt": "Sulla superficie di Marte la dose cosmica è circa \\({{r|2}}\\ \\mathrm{mGy}\\) al giorno. In quanti anni un organismo quiescente, incapace di riparare il DNA, accumula \\({{D}}\\ \\mathrm{kGy}\\)?",
+   "explanation": "Si ha \\({{D}}\\cdot10^3/({{r|2}}\\cdot10^{-3})\\) giorni, cioè circa \\({{risposta|0}}\\) anni: tempi brevi rispetto ai milioni di anni da cui Marte è arido.",
+   "format": "\\({{valore|0}}\\) anni",
+   "distractors": [
+    {
+     "value": "D*1e6/(r*1e-3)/365.25",
+     "why": "Un kilogray vale mille gray."
+    },
+    {
+     "value": "D*1000/(r*1e-3)",
+     "why": "Quel tempo è in giorni."
+    },
+    {
+     "value": "D*1000/r/365.25",
+     "why": "La dose giornaliera è in milligray."
+    },
+    {
+     "value": "D*1000/(r*1e-3)/687",
+     "why": "La domanda chiede anni terrestri: 687 giorni sono un anno marziano."
+    }
+   ]
+  },
+  {
+   "id": "pb18-spore",
+   "topic": "la quiescenza",
+   "concepts": [
+    "quiescenza"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Spore di \\(\\textit{Bacillus subtilis}\\) restano vive dopo \\({{a}}\\) anni in orbita, esposte al vuoto. Che cosa le rende così resistenti?",
+   "explanation": "Le endospore sono cellule a riposo con un nucleo disidratato, ricco di acido dipicolinico legato al calcio, e DNA rivestito da piccole proteine protettive. In quiescenza il metabolismo è quasi fermo, e la cellula aspetta condizioni migliori.",
+   "choices": [
+    {
+     "text": "un nucleo disidratato con acido dipicolinico e DNA protetto",
+     "correct": true
+    },
+    {
+     "text": "un metabolismo molto veloce",
+     "why": "In quiescenza il metabolismo è quasi fermo."
+    },
+    {
+     "text": "la fotosintesi",
+     "why": "Le spore sono cellule a riposo, prive di attività fotosintetica."
+    },
+    {
+     "text": "una spessa parete di ghiaccio",
+     "why": "La protezione è chimica e strutturale."
+    },
+    {
+     "text": "la moltiplicazione continua",
+     "why": "Le spore restano a riposo."
+    }
+   ]
+  },
+  {
+   "id": "pb18-membrane",
+   "topic": "adattamenti di membrana",
+   "concepts": [
+    "adattamento di membrana"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 85,
+     "to": 115
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un archeo vive a \\({{T}}\\ ^\\circ\\mathrm C\\). Quale caratteristica della sua membrana lo aiuta?",
+   "explanation": "Le membrane degli archei hanno lipidi con legami etere, più resistenti all’idrolisi dei legami estere; in molti ipertermofili le catene attraversano l’intera membrana, che diventa un singolo strato. Al freddo, all’opposto, servono acidi grassi insaturi che restino fluidi.",
+   "choices": [
+    {
+     "text": "lipidi con legami etere che formano un singolo strato",
+     "correct": true
+    },
+    {
+     "text": "acidi grassi molto insaturi, che restano fluidi",
+     "why": "Quella è la strategia degli psicrofili."
+    },
+    {
+     "text": "l’assenza di membrana",
+     "why": "Ogni cellula ha una membrana."
+    },
+    {
+     "text": "una membrana di proteine soltanto",
+     "why": "La membrana resta fatta di lipidi."
+    },
+    {
+     "text": "una parete di ghiaccio",
+     "why": "A quelle temperature l’acqua è liquida sotto pressione."
+    }
+   ]
+  },
+  {
+   "id": "pb18-limite",
+   "topic": "il limite di temperatura",
+   "concepts": [
+    "limite di temperatura"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "pv",
+     "from": 5.0,
+     "to": 22.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(pv)"
+   ],
+   "answer": "(pv-0.1)*1e3/(1025*9.81)",
+   "check": "risposta-(pv-0.1)*1e3/(1025*9.81)",
+   "prompt": "Per restare liquida l’acqua di una sorgente richiede una pressione di almeno \\({{pv|1}}\\ \\mathrm{MPa}\\). A quale profondità minima, in kilometri, deve trovarsi, con \\(\\rho=1025\\ \\mathrm{kg/m^3}\\) e 0,1 MPa di pressione atmosferica?",
+   "explanation": "Si ha \\(h\\simeq({{pv|1}}-0{,}1)\\cdot10^6/(1025\\cdot9{,}81)\\ \\mathrm m\\simeq{{risposta|2}}\\ \\mathrm{km}\\). Il fluido può superare di molto il limite della vita, 122 °C: gli organismi vivono nelle pareti e nelle zone di mescolamento.",
+   "format": "\\({{valore|2}}\\ \\mathrm{km}\\)",
+   "distractors": [
+    {
+     "value": "pv*1e3/1025",
+     "why": "La pressione idrostatica contiene \\(g\\)."
+    },
+    {
+     "value": "(pv-0.1)*1e6/(1025*9.81)",
+     "why": "Quella profondità è in metri."
+    },
+    {
+     "value": "(pv-0.1)*1e3/(1025*9.81)/2",
+     "why": "Conta tutta la colonna d’acqua."
+    },
+    {
+     "value": "(pv-0.1)*1e3/9.81",
+     "why": "La densità dell’acqua va al denominatore."
+    }
+   ]
+  }
+ ]
+}

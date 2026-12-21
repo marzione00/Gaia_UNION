@@ -1,0 +1,1265 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-28",
+ "planet": 102,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Europa e gli oceani sotto il ghiaccio · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb28-pressione",
+   "topic": "la pressione nell’oceano",
+   "concepts": [
+    "pressione idrostatica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "rho",
+     "from": 1010,
+     "to": 1050,
+     "step": 10
+    },
+    {
+     "name": "g",
+     "values": [
+      0.113,
+      1.315,
+      1.428,
+      1.235
+     ]
+    },
+    {
+     "name": "h",
+     "from": 5,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "rho*g*h*1000/1e6",
+   "check": "risposta-rho*g*h*1000/1e6",
+   "prompt": "Un oceano d’acqua salata di densità \\({{rho}}\\ \\mathrm{kg/m^3}\\) si trova su una luna con gravità \\({{g}}\\ \\mathrm{m/s^2}\\). Quale pressione c’è a \\({{h}}\\ \\mathrm{km}\\) di profondità, in megapascal?",
+   "explanation": "Con \\(p=\\rho gh={{rho}}\\cdot{{g}}\\cdot{{h}}\\cdot10^3\\ \\mathrm{Pa}\\simeq{{risposta|1}}\\ \\mathrm{MPa}\\). A parità di profondità la pressione è proporzionale alla gravità: su Europa circa sette volte e mezzo minore che sulla Terra.",
+   "format": "\\({{valore|1}}\\ \\mathrm{MPa}\\)",
+   "distractors": [
+    {
+     "value": "rho*9.81*h*1000/1e6",
+     "why": "Va usata la gravità della luna."
+    },
+    {
+     "value": "rho*g*h*1000/1e5",
+     "why": "Quel valore è in bar."
+    },
+    {
+     "value": "rho*g*h*1000/1e3",
+     "why": "Quel valore è in kilopascal."
+    },
+    {
+     "value": "917*g*h*1000/1e6",
+     "why": "Conta la densità dell’acqua dell’oceano."
+    }
+   ]
+  },
+  {
+   "id": "pb28-profondita",
+   "topic": "quanto in basso",
+   "concepts": [
+    "ghiaccio ad alta pressione",
+    "pressione idrostatica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "p",
+     "from": 20,
+     "to": 250,
+     "step": 5
+    },
+    {
+     "name": "g",
+     "values": [
+      0.113,
+      1.315,
+      1.428
+     ]
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "p*1e6/(1000*g)/1000",
+   "check": "risposta-p*1e6/(1000*g)/1000",
+   "prompt": "A quale profondità, in kilometri, si raggiungono \\({{p}}\\ \\mathrm{MPa}\\) in un oceano di densità 1000 kg/m³ su una luna con gravità \\({{g}}\\ \\mathrm{m/s^2}\\)?",
+   "explanation": "Da \\(p=\\rho gh\\) si ricava \\(h=p/(\\rho g)\\simeq{{risposta|1}}\\ \\mathrm{km}\\). Vicino a 250 K, oltre circa 210 MPa l’acqua che gela forma ghiaccio III, più denso del liquido, che si deposita sul fondo.",
+   "format": "\\({{valore|1}}\\ \\mathrm{km}\\)",
+   "distractors": [
+    {
+     "value": "p*1e6/(1000*9.81)/1000",
+     "why": "Va usata la gravità della luna."
+    },
+    {
+     "value": "p*1e6/(1000*g)",
+     "why": "Quel valore è in metri."
+    },
+    {
+     "value": "p*g",
+     "why": "La profondità è la pressione divisa per \\(\\rho g\\)."
+    },
+    {
+     "value": "p*1e6/(917*g)/1000",
+     "why": "La densità è quella dell’acqua dell’oceano."
+    }
+   ]
+  },
+  {
+   "id": "pb28-crosta",
+   "topic": "il peso della crosta",
+   "concepts": [
+    "crosta di ghiaccio",
+    "densità del ghiaccio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "d",
+     "from": 5,
+     "to": 40
+    },
+    {
+     "name": "g",
+     "values": [
+      1.315,
+      1.428,
+      1.235
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "917*g*d*1000/1e6",
+   "check": "risposta-917*g*d*1000/1e6",
+   "prompt": "Quale pressione c’è alla base di una crosta di ghiaccio spessa \\({{d}}\\ \\mathrm{km}\\), di densità 917 kg/m³, su una luna con gravità \\({{g}}\\ \\mathrm{m/s^2}\\)?",
+   "explanation": "Si ha \\(p=\\rho gh=917\\cdot{{g}}\\cdot{{d}}\\cdot10^3\\ \\mathrm{Pa}\\simeq{{risposta|1}}\\ \\mathrm{MPa}\\). Il ghiaccio, meno denso dell’acqua, galleggia sull’oceano e lo isola dal freddo dello spazio.",
+   "format": "\\({{valore|1}}\\ \\mathrm{MPa}\\)",
+   "distractors": [
+    {
+     "value": "1000*g*d*1000/1e6",
+     "why": "La crosta è di ghiaccio, di densità 917 kg/m³."
+    },
+    {
+     "value": "917*9.81*d*1000/1e6",
+     "why": "Va usata la gravità della luna."
+    },
+    {
+     "value": "917*g*d*1000/1e5",
+     "why": "Quel valore è in bar."
+    },
+    {
+     "value": "917*g*d*1000/1e3",
+     "why": "Quel valore è in kilopascal."
+    }
+   ]
+  },
+  {
+   "id": "pb28-galleggia",
+   "topic": "quanto ghiaccio sta sotto",
+   "concepts": [
+    "densità del ghiaccio",
+    "salamoia"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "ri",
+     "values": [
+      910,
+      917,
+      920
+     ]
+    },
+    {
+     "name": "rw",
+     "from": 1020,
+     "to": 1120,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(rw)"
+   ],
+   "answer": "100*ri/rw",
+   "check": "risposta-100*ri/rw",
+   "prompt": "Un blocco di ghiaccio di densità \\({{ri}}\\ \\mathrm{kg/m^3}\\) galleggia in acqua salata di densità \\({{rw}}\\ \\mathrm{kg/m^3}\\). Quale percentuale del suo volume resta sommersa?",
+   "explanation": "Per il principio di Archimede la frazione sommersa è il rapporto fra le densità: \\({{ri}}/{{rw}}\\simeq{{risposta|1}}\\%\\). Nell’acqua salata, più densa, il ghiaccio galleggia un po’ di più.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*(1-ri/rw)",
+     "why": "Quella è la parte emersa."
+    },
+    {
+     "value": "100*rw/ri",
+     "why": "La frazione sommersa è minore di uno."
+    },
+    {
+     "value": "100*ri/1000",
+     "why": "Conta la densità dell’acqua salata."
+    },
+    {
+     "value": "100*(rw-ri)/ri",
+     "why": "La frazione sommersa è \\(\\rho_\\mathrm{ghiaccio}/\\rho_\\mathrm{acqua}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb28-conduzione",
+   "topic": "il calore attraverso il ghiaccio",
+   "concepts": [
+    "conduzione del calore",
+    "flusso di calore"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "kk",
+     "from": 2.0,
+     "to": 4.0,
+     "step": 0.1
+    },
+    {
+     "name": "Ts",
+     "from": 80,
+     "to": 120
+    },
+    {
+     "name": "Tb",
+     "from": 250,
+     "to": 273
+    },
+    {
+     "name": "d",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "kk*(Tb-Ts)/d",
+   "check": "risposta-kk*(Tb-Ts)/d",
+   "prompt": "Una crosta di ghiaccio conduttiva spessa \\({{d}}\\ \\mathrm{km}\\), con conducibilità \\(k={{kk|1}}\\ \\mathrm{W/(m\\,K)}\\), è a \\({{Ts}}\\ \\mathrm K\\) in superficie e a \\({{Tb}}\\ \\mathrm K\\) alla base. Quale flusso di calore la attraversa, in milliwatt per metro quadrato?",
+   "explanation": "Si ha \\(q=k\\,\\Delta T/d={{kk|1}}\\cdot{{Tb-Ts}}/({{d}}\\cdot10^3)\\ \\mathrm{W/m^2}\\simeq{{risposta|1}}\\ \\mathrm{mW/m^2}\\). Più calore arriva dal basso, più sottile è il ghiaccio in equilibrio.",
+   "format": "\\({{valore|1}}\\ \\mathrm{mW/m^2}\\)",
+   "distractors": [
+    {
+     "value": "kk*Tb/d",
+     "why": "Conta la differenza di temperatura fra base e superficie."
+    },
+    {
+     "value": "kk*(Tb+Ts)/d",
+     "why": "Conta la differenza di temperatura fra base e superficie."
+    },
+    {
+     "value": "(Tb-Ts)/(kk*d)",
+     "why": "La conducibilità moltiplica il gradiente di temperatura."
+    },
+    {
+     "value": "kk*(Tb-Ts)/d*1000",
+     "why": "Lo spessore va convertito in metri."
+    }
+   ]
+  },
+  {
+   "id": "pb28-potenza",
+   "topic": "quanto calore esce dalla luna",
+   "concepts": [
+    "flusso di calore",
+    "riscaldamento mareale"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "q",
+     "from": 5,
+     "to": 150,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(q)"
+   ],
+   "answer": "q*1e-3*3.06e13",
+   "check": "risposta/(q*1e-3*3.06e13)-1",
+   "prompt": "Dalla superficie di Europa, di \\(3{,}06\\cdot10^{13}\\ \\mathrm{m^2}\\), esce in media un flusso di calore di \\({{q}}\\ \\mathrm{mW/m^2}\\). Quale potenza totale irradia la luna dal suo interno?",
+   "explanation": "Si ha \\(P={{q}}\\cdot10^{-3}\\cdot3{,}06\\cdot10^{13}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm W\\), l’ordine di grandezza della potenza dissipata dalle maree di Giove, fra circa \\(5\\cdot10^{11}\\) e \\(5\\cdot10^{12}\\) W.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm W\\)",
+   "distractors": [
+    {
+     "value": "q*3.06e13",
+     "why": "Il flusso è in milliwatt per metro quadrato."
+    },
+    {
+     "value": "q*1e-3*3.06e13/4",
+     "why": "La superficie data è già quella di tutta la sfera."
+    },
+    {
+     "value": "q*1e-3*3.06e7",
+     "why": "La superficie è in metri quadrati."
+    },
+    {
+     "value": "q*1e-3*3.06e13*4",
+     "why": "La superficie data è già quella di tutta la sfera."
+    }
+   ]
+  },
+  {
+   "id": "pb28-sinodico",
+   "topic": "il campo che cambia direzione",
+   "concepts": [
+    "campo magnetico indotto"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "P1",
+     "from": 9.0,
+     "to": 11.0,
+     "step": 0.05
+    },
+    {
+     "name": "P2",
+     "from": 40,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(P1)"
+   ],
+   "answer": "1/(1/P1-1/P2)",
+   "check": "risposta-1/(1/P1-1/P2)",
+   "prompt": "Un pianeta ruota in \\({{P1|2}}\\) ore, e una sua luna compie un’orbita nello stesso verso in \\({{P2}}\\) ore. Con quale periodo la luna vede ripetersi l’orientazione del campo magnetico del pianeta?",
+   "explanation": "Il periodo sinodico segue da \\(1/T=1/P_1-1/P_2\\): \\(T\\simeq{{risposta|2}}\\) ore. Per Europa vale circa 11,2 ore: il campo di Giove cambia direzione, e induce correnti in un oceano salato.",
+   "format": "\\({{valore|2}}\\) ore",
+   "distractors": [
+    {
+     "value": "P1",
+     "why": "Anche il moto della luna conta."
+    },
+    {
+     "value": "1/(1/P1+1/P2)",
+     "why": "La luna si muove nello stesso verso della rotazione, e le frequenze si sottraggono."
+    },
+    {
+     "value": "P2-P1",
+     "why": "Si sottraggono le frequenze, cioè gli inversi dei periodi."
+    },
+    {
+     "value": "(P1+P2)/2",
+     "why": "Si sottraggono le frequenze, cioè gli inversi dei periodi."
+    }
+   ]
+  },
+  {
+   "id": "pb28-penetrazione",
+   "topic": "quanto penetra il campo",
+   "concepts": [
+    "conducibilità elettrica dell'acqua salata"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "s",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.1
+    },
+    {
+     "name": "Th",
+     "from": 5.0,
+     "to": 24.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "sqrt(2/(4*pi*1e-7*s*2*pi/(Th*3600)))/1000",
+   "check": "risposta-sqrt(2/(4*pi*1e-7*s*2*pi/(Th*3600)))/1000",
+   "prompt": "Un campo magnetico che oscilla con periodo \\({{Th|1}}\\) ore penetra in acqua salata di conducibilità \\(\\sigma={{s|1}}\\ \\mathrm{S/m}\\) fino a circa \\(\\delta=\\sqrt{2/(\\mu_0\\sigma\\omega)}\\), con \\(\\mu_0=4\\pi\\cdot10^{-7}\\ \\mathrm{T\\,m/A}\\). Quanto vale \\(\\delta\\), in kilometri?",
+   "explanation": "Con \\(\\omega=2\\pi/({{Th|1}}\\cdot3600\\ \\mathrm s)\\simeq{{2*pi/(Th*3600)/pow(10,floor(log10(2*pi/(Th*3600))))|2}}\\cdot10^{{{floor(log10(2*pi/(Th*3600)))}}}\\ \\mathrm{s^{-1}}\\) si ottiene \\(\\delta\\simeq{{risposta|1}}\\ \\mathrm{km}\\). Un oceano salato più profondo di \\(\\delta\\) risponde quasi come un conduttore perfetto, e produce un campo indotto forte.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{km}\\)",
+   "distractors": [
+    {
+     "value": "2/(4*pi*1e-7*s*2*pi/(Th*3600))/1e9",
+     "why": "Serve la radice quadrata."
+    },
+    {
+     "value": "sqrt(2/(4*pi*1e-7*s/(Th*3600)))/1000",
+     "why": "La pulsazione è \\(2\\pi/T\\)."
+    },
+    {
+     "value": "sqrt(1/(4*pi*1e-7*s*2*pi/(Th*3600)))/1000",
+     "why": "Nella formula compare il fattore 2."
+    },
+    {
+     "value": "sqrt(2/(4*pi*1e-7*s*2*pi/Th))/1000",
+     "why": "Il periodo va convertito in secondi."
+    }
+   ]
+  },
+  {
+   "id": "pb28-risonanza",
+   "topic": "la risonanza 1:2:4",
+   "concepts": [
+    "risonanza orbitale",
+    "satelliti galileiani"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "P",
+     "from": 1.5,
+     "to": 2.2,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "4*P",
+   "check": "risposta-4*P",
+   "prompt": "Tre lune in risonanza come Io, Europa e Ganimede hanno periodi nel rapporto 1:2:4. Se la più interna compie un’orbita in \\({{P|2}}\\) giorni, quanto dura l’orbita della più esterna?",
+   "explanation": "La più esterna ha periodo quattro volte quello della più interna: \\(4\\cdot{{P|2}}\\simeq{{risposta|2}}\\) giorni. Le lune si incontrano sempre negli stessi punti, e le spinte ripetute mantengono ellittiche le orbite.",
+   "format": "\\({{valore|2}}\\) giorni",
+   "distractors": [
+    {
+     "value": "2*P",
+     "why": "Quello è il periodo della luna intermedia."
+    },
+    {
+     "value": "P/4",
+     "why": "Le lune più esterne sono più lente."
+    },
+    {
+     "value": "3*P",
+     "why": "Il rapporto è 1:2:4."
+    },
+    {
+     "value": "8*P",
+     "why": "Il rapporto fra la più esterna e la più interna è 4."
+    }
+   ]
+  },
+  {
+   "id": "pb28-marea",
+   "topic": "eccentricità, distanza e calore",
+   "concepts": [
+    "eccentricità orbitale",
+    "riscaldamento mareale"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.5,
+     "to": 3.0,
+     "step": 0.1
+    },
+    {
+     "name": "y",
+     "from": 0.8,
+     "to": 1.3,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "max(0,abs(x-1)-0.05)",
+    "max(0,abs(y-1)-0.02)"
+   ],
+   "answer": "x*x/pow(y,6)",
+   "check": "risposta/(x*x/pow(y,6))-1",
+   "prompt": "La potenza dissipata dalle maree in una luna sincrona è proporzionale a \\(e^2/a^6\\), a parità del resto. Se l’eccentricità diventasse \\({{x|1}}\\) volte quella attuale e il raggio dell’orbita \\({{y|2}}\\) volte, per quale fattore cambierebbe la potenza?",
+   "explanation": "Si ha \\({{x|1}}^2/{{y|2}}^6\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). La sesta potenza della distanza rende le maree decisive soltanto vicino ai pianeti giganti; senza eccentricità una luna sincrona non si scalda.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "x/pow(y,6)",
+     "why": "La potenza va con il quadrato dell’eccentricità."
+    },
+    {
+     "value": "x*x/pow(y,3)",
+     "why": "La distanza compare alla sesta potenza."
+    },
+    {
+     "value": "x*x*pow(y,6)",
+     "why": "Allontanandosi la potenza diminuisce."
+    },
+    {
+     "value": "x/y",
+     "why": "La potenza va come \\(e^2/a^6\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb28-volume",
+   "topic": "quanta acqua sotto il ghiaccio",
+   "concepts": [
+    "mondo oceanico"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "c",
+     "from": 10,
+     "to": 40
+    },
+    {
+     "name": "D",
+     "from": 60,
+     "to": 140,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(D)"
+   ],
+   "answer": "4/3*pi*(pow(1560.8-c,3)-pow(1560.8-c-D,3))",
+   "check": "risposta/(4/3*pi*(pow(1560.8-c,3)-pow(1560.8-c-D,3)))-1",
+   "prompt": "Europa ha raggio 1560,8 km. Sotto una crosta di \\({{c}}\\ \\mathrm{km}\\) c’è un oceano profondo \\({{D}}\\ \\mathrm{km}\\). Quale volume ha l’oceano, calcolato come differenza fra due sfere?",
+   "explanation": "I raggi sono \\({{1560.8-c|1}}\\) e \\({{1560.8-c-D|1}}\\ \\mathrm{km}\\), e il volume è \\(\\frac43\\pi(r_1^3-r_2^3)\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{km^3}\\): con 100 km di profondità, circa il doppio degli oceani terrestri, \\(1{,}34\\cdot10^9\\ \\mathrm{km^3}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{km^3}\\)",
+   "distractors": [
+    {
+     "value": "4/3*pi*pow(1560.8-c,3)",
+     "why": "Va sottratta la sfera interna, di roccia."
+    },
+    {
+     "value": "4/3*pi*(pow(1560.8,3)-pow(1560.8-c-D,3))",
+     "why": "Va esclusa la crosta di ghiaccio."
+    },
+    {
+     "value": "4/3*pi*pow(D,3)",
+     "why": "L’oceano è un guscio sferico."
+    },
+    {
+     "value": "4*pi*pow(1560.8-c,2)*D/3",
+     "why": "Il volume del guscio è \\(\\frac43\\pi(r_1^3-r_2^3)\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb28-gravita",
+   "topic": "la gravità di una luna",
+   "concepts": [
+    "satelliti galileiani"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "M",
+     "from": 1.0,
+     "to": 15.0,
+     "step": 0.5
+    },
+    {
+     "name": "R",
+     "from": 1000,
+     "to": 3000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "6.674e-11*M*1e22/pow(R*1000,2)",
+   "check": "risposta-6.674e-11*M*1e22/pow(R*1000,2)",
+   "prompt": "Una luna ha massa \\({{M|1}}\\cdot10^{22}\\ \\mathrm{kg}\\) e raggio \\({{R}}\\ \\mathrm{km}\\). Quale gravità ha alla superficie, con \\(G=6{,}674\\cdot10^{-11}\\ \\mathrm{N\\,m^2/kg^2}\\)?",
+   "explanation": "Si ha \\(g=GM/R^2\\simeq{{risposta|3}}\\ \\mathrm{m/s^2}\\). Europa, con \\(4{,}80\\cdot10^{22}\\ \\mathrm{kg}\\) e 1560,8 km, ha 1,315 m/s²: la gravità debole rende moderate le pressioni dei suoi oceani.",
+   "format": "\\({{valore|3}}\\ \\mathrm{m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "6.674e-11*M*1e22/(R*1000)/1e6",
+     "why": "Il raggio compare al quadrato."
+    },
+    {
+     "value": "6.674e-11*M*1e22/pow(R*1000,2)*4",
+     "why": "La gravità è \\(GM/R^2\\), senza fattori."
+    },
+    {
+     "value": "6.674e-11*M*1e22/pow(R*1000,3)*1e6",
+     "why": "Il raggio compare al quadrato."
+    },
+    {
+     "value": "6.674e-11*M*1e22/pow(R*1000,2)/2",
+     "why": "La gravità è \\(GM/R^2\\), senza fattori."
+    }
+   ]
+  },
+  {
+   "id": "pb28-pennacchio",
+   "topic": "un pennacchio",
+   "concepts": [
+    "pennacchio"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Q",
+     "from": 500,
+     "to": 5000,
+     "step": 100
+    },
+    {
+     "name": "h",
+     "from": 1,
+     "to": 48
+    }
+   ],
+   "guards": [
+    "abs(Q)"
+   ],
+   "answer": "Q*h*3600/1000",
+   "check": "risposta-Q*h*3600/1000",
+   "prompt": "Un pennacchio espelle \\({{Q}}\\) kg di vapore al secondo per \\({{h}}\\) ore. Quanti metri cubi d’acqua corrispondono, con densità 1000 kg/m³?",
+   "explanation": "La massa è \\({{Q}}\\cdot{{h}}\\cdot3600\\ \\mathrm{kg}\\), cioè \\({{risposta|0}}\\ \\mathrm{m^3}\\) d’acqua. Se esistono, i pennacchi di Europa sono deboli o sporadici; quelli di Encelado sono costanti.",
+   "format": "\\({{valore|0}}\\ \\mathrm{m^3}\\)",
+   "distractors": [
+    {
+     "value": "Q*h*3600",
+     "why": "Quel valore è in chilogrammi."
+    },
+    {
+     "value": "Q*h*60/1000",
+     "why": "Un’ora contiene 3600 secondi."
+    },
+    {
+     "value": "Q*h*86400/1000",
+     "why": "Un’ora contiene 3600 secondi."
+    },
+    {
+     "value": "Q*3600/1000",
+     "why": "Va moltiplicato per la durata in ore."
+    }
+   ]
+  },
+  {
+   "id": "pb28-indotto",
+   "topic": "una prova magnetica",
+   "concepts": [
+    "campo magnetico indotto",
+    "conducibilità elettrica dell'acqua salata"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Th",
+     "from": 10.5,
+     "to": 12.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(Th)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Attorno a una luna di Giove un magnetometro misura un campo che si inverte con un periodo di circa \\({{Th|2}}\\) ore, seguendo la rotazione del campo del pianeta. Che cosa indica?",
+   "explanation": "Il campo variabile di Giove induce correnti in un conduttore, che producono un campo opposto alla variazione. Sotto il ghiaccio, il conduttore più plausibile è uno strato d’acqua salata: un oceano.",
+   "choices": [
+    {
+     "text": "uno strato conduttore, come un oceano salato",
+     "correct": true
+    },
+    {
+     "text": "un nucleo di ferro fuso che genera un campo proprio",
+     "why": "Un campo proprio non seguirebbe la rotazione di Giove."
+    },
+    {
+     "text": "ghiaccio puro, ottimo conduttore",
+     "why": "Il ghiaccio puro conduce pochissimo."
+    },
+    {
+     "text": "un errore dello strumento",
+     "why": "Il segnale si ripete con il periodo atteso."
+    },
+    {
+     "text": "un’atmosfera densa",
+     "why": "Europa ha un’atmosfera tenuissima."
+    }
+   ]
+  },
+  {
+   "id": "pb28-momento",
+   "topic": "il momento d’inerzia",
+   "concepts": [
+    "momento d'inerzia normalizzato"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.3,
+     "to": 0.39,
+     "step": 0.004
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una luna ha momento d’inerzia normalizzato \\(C/MR^2={{c|3}}\\). Che cosa se ne deduce?",
+   "explanation": "Per una sfera omogenea il valore è 0,4: un valore minore indica massa concentrata verso il centro, come un nucleo denso sotto strati più leggeri. Per Europa, circa 0,346, i modelli danno nucleo metallico, mantello roccioso e uno strato d’acqua di 80-170 km.",
+   "choices": [
+    {
+     "text": "che la massa è concentrata verso il centro",
+     "correct": true
+    },
+    {
+     "text": "che la luna è omogenea",
+     "why": "Una sfera omogenea ha 0,4."
+    },
+    {
+     "text": "che la massa è concentrata in superficie",
+     "why": "La massa in superficie alzerebbe il valore sopra 0,4."
+    },
+    {
+     "text": "che la luna è cava",
+     "why": "Un guscio cavo avrebbe un valore maggiore di 0,4."
+    },
+    {
+     "text": "che la luna ruota velocemente",
+     "why": "Il valore descrive la distribuzione della massa."
+    }
+   ]
+  },
+  {
+   "id": "pb28-ellittica",
+   "topic": "perché l’orbita resta ellittica",
+   "concepts": [
+    "risonanza orbitale",
+    "eccentricità orbitale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "e",
+     "from": 0.004,
+     "to": 0.012,
+     "step": 0.0004
+    }
+   ],
+   "guards": [
+    "abs(e)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una luna sincrona ha eccentricità \\({{e|4}}\\), che la marea tenderebbe ad annullare in tempi geologici brevi. Che cosa la mantiene?",
+   "explanation": "La risonanza orbitale con altre lune: incontrandosi sempre negli stessi punti, le lune si scambiano piccole spinte che mantengono le eccentricità, come le spinte date al momento giusto mantengono l’oscillazione di un’altalena.",
+   "choices": [
+    {
+     "text": "la risonanza orbitale con altre lune",
+     "correct": true
+    },
+    {
+     "text": "la pressione della luce del Sole",
+     "why": "La pressione della luce è trascurabile."
+    },
+    {
+     "text": "l’oceano interno",
+     "why": "L’oceano rende la crosta più deformabile, e l’orbita dipende dalle altre lune."
+    },
+    {
+     "text": "la rotazione sincrona",
+     "why": "La rotazione sincrona, da sola, lascerebbe l’orbita diventare circolare."
+    },
+    {
+     "text": "il vento solare",
+     "why": "Il vento solare è troppo debole."
+    }
+   ]
+  },
+  {
+   "id": "pb28-circolare",
+   "topic": "nessuna marea variabile",
+   "concepts": [
+    "eccentricità orbitale",
+    "riscaldamento mareale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 400,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una luna sincrona percorre un’orbita perfettamente circolare a \\({{a}}\\) mila km da un pianeta gigante. Quanto calore produce la marea?",
+   "explanation": "Quasi nessuno: la luna mostra sempre la stessa faccia, il rigonfiamento resta fisso e non dissipa energia. Il riscaldamento richiede un’orbita ellittica, che fa variare intensità e direzione della marea.",
+   "choices": [
+    {
+     "text": "quasi nessuno, perché la deformazione resta fissa",
+     "correct": true
+    },
+    {
+     "text": "molto, perché la luna è vicina",
+     "why": "Una deformazione fissa dissipa poca energia."
+    },
+    {
+     "text": "dipende soltanto dalla massa della luna",
+     "why": "Serve una marea variabile."
+    },
+    {
+     "text": "il massimo possibile",
+     "why": "Senza eccentricità la marea resta costante."
+    },
+    {
+     "text": "fonde la luna",
+     "why": "Senza variazione la marea dissipa pochissimo."
+    }
+   ]
+  },
+  {
+   "id": "pb28-superficie",
+   "topic": "una superficie giovane",
+   "concepts": [
+    "crosta di ghiaccio"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "My",
+     "from": 20,
+     "to": 100,
+     "step": 4
+    }
+   ],
+   "guards": [
+    "abs(My)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una luna ghiacciata ha così pochi crateri che la sua superficie risulta in media di circa \\({{My}}\\) milioni di anni. Che cosa indica?",
+   "explanation": "La crosta viene rinnovata di continuo: creste, bande e terreni caotici mostrano ghiaccio nuovo e blocchi spostati. Sotto la superficie c’è materiale mobile, una delle tre prove dell’oceano.",
+   "choices": [
+    {
+     "text": "che la crosta si rinnova, con materiale mobile sotto",
+     "correct": true
+    },
+    {
+     "text": "che la luna si è formata da poco",
+     "why": "Le lune di Giove hanno circa 4,5 miliardi di anni."
+    },
+    {
+     "text": "che gli impatti non avvengono più",
+     "why": "Gli impatti avvengono ancora."
+    },
+    {
+     "text": "che il ghiaccio è troppo duro per i crateri",
+     "why": "Anche il ghiaccio conserva i crateri."
+    },
+    {
+     "text": "che l’atmosfera brucia i meteoriti",
+     "why": "L’atmosfera è tenuissima."
+    }
+   ]
+  },
+  {
+   "id": "pb28-convezione",
+   "topic": "ghiaccio che si muove",
+   "concepts": [
+    "convezione nel ghiaccio"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 10,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Sotto uno strato di ghiaccio freddo e rigido spesso \\({{d}}\\ \\mathrm{km}\\), il ghiaccio più caldo vicino all’oceano può risalire lentamente per convezione. Perché interessa l’abitabilità?",
+   "explanation": "La convezione trasporta calore e materiali: può portare verso la superficie sali e sostanze dell’oceano, e trascinare verso il basso gli ossidanti prodotti dalla radiazione, collegando superficie e oceano.",
+   "choices": [
+    {
+     "text": "collega superficie e oceano, scambiando materiali",
+     "correct": true
+    },
+    {
+     "text": "raffredda l’oceano fino a congelarlo",
+     "why": "La convezione trasporta il calore che arriva dal basso."
+    },
+    {
+     "text": "produce ossigeno",
+     "why": "L’ossigeno viene dalla radiolisi in superficie."
+    },
+    {
+     "text": "rende la crosta impermeabile",
+     "why": "Il movimento facilita gli scambi."
+    },
+    {
+     "text": "genera il campo magnetico",
+     "why": "Il campo indotto viene dall’oceano salato."
+    }
+   ]
+  },
+  {
+   "id": "pb28-radiolisi",
+   "topic": "una superficie bombardata",
+   "concepts": [
+    "radiolisi",
+    "ossidanti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "MeV",
+     "from": 1,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(MeV)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Elettroni e ioni della magnetosfera di Giove, con energie di alcuni MeV, fino a \\({{MeV}}\\), colpiscono il ghiaccio di Europa. Che cosa producono?",
+   "explanation": "Rompono le molecole d’acqua, la radiolisi, e producono ossigeno molecolare, acqua ossigenata e altri ossidanti: possibili accettori di elettroni, se raggiungono l’oceano.",
+   "choices": [
+    {
+     "text": "ossidanti come ossigeno e acqua ossigenata",
+     "correct": true
+    },
+    {
+     "text": "molecole organiche complesse",
+     "why": "La radiazione rompe le molecole."
+    },
+    {
+     "text": "idrogeno e metano soltanto",
+     "why": "Si producono soprattutto ossidanti."
+    },
+    {
+     "text": "acqua liquida in superficie",
+     "why": "A 100 K l’acqua resta ghiaccio."
+    },
+    {
+     "text": "nuovi crateri",
+     "why": "Le particelle agiscono a livello molecolare."
+    }
+   ]
+  },
+  {
+   "id": "pb28-torre",
+   "topic": "energia sotto il ghiaccio",
+   "concepts": [
+    "donatore e accettore di elettroni",
+    "serpentinizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.4
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "L’oceano di Europa, a circa \\({{T|1}}\\ ^\\circ\\mathrm C\\) sotto lo zero, è al buio. Da dove potrebbero venire donatori e accettori di elettroni per una vita chemiotrofa?",
+   "explanation": "Dal basso, la serpentinizzazione delle rocce del fondale libera idrogeno, un donatore; dall’alto, gli ossidanti prodotti dalla radiolisi in superficie possono scendere attraverso una crosta che si rinnova, come accettori.",
+   "choices": [
+    {
+     "text": "donatori dal fondale per serpentinizzazione, accettori dalla superficie",
+     "correct": true
+    },
+    {
+     "text": "entrambi dalla luce del Sole",
+     "why": "Sotto il ghiaccio la luce non arriva."
+    },
+    {
+     "text": "entrambi dal campo magnetico",
+     "why": "Il campo magnetico trasporta soltanto cariche e correnti."
+    },
+    {
+     "text": "donatori dalla superficie, accettori dal fondale",
+     "why": "Il fondale fornisce sostanze ridotte, la superficie ossidanti."
+    },
+    {
+     "text": "nessuna fonte possibile",
+     "why": "Esistono vie plausibili per entrambi."
+    }
+   ]
+  },
+  {
+   "id": "pb28-salamoia",
+   "topic": "acqua salata che gela",
+   "concepts": [
+    "salamoia"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 35,
+     "to": 150,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una soluzione con \\({{g}}\\) g di sale per litro viene raffreddata finché in parte gela. Che cosa accade al liquido rimasto?",
+   "explanation": "Il ghiaccio che si forma è quasi puro, e il sale si concentra nel liquido: diventa una salamoia, che gela a temperature più basse. Alla base della crosta di Europa lo stesso processo può arricchire l’oceano di sali e lasciare sacche di salamoia nel ghiaccio.",
+   "choices": [
+    {
+     "text": "diventa più salato, una salamoia",
+     "correct": true
+    },
+    {
+     "text": "diventa acqua dolce",
+     "why": "Il sale resta nel liquido."
+    },
+    {
+     "text": "gela tutto insieme",
+     "why": "L’acqua salata gela a temperature più basse."
+    },
+    {
+     "text": "il sale si trasforma in ghiaccio",
+     "why": "Il sale resta disciolto."
+    },
+    {
+     "text": "evapora completamente",
+     "why": "Il raffreddamento fa gelare, e l’evaporazione è minima."
+    }
+   ]
+  },
+  {
+   "id": "pb28-galileo",
+   "topic": "una sonda gettata in Giove",
+   "concepts": [
+    "protezione planetaria"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "anni",
+     "from": 3,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(anni)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sonda in orbita attorno a Giove da \\({{anni}}\\) anni ha quasi esaurito il propellente. Perché la si fa precipitare nell’atmosfera del pianeta, come accadde a Galileo nel 2003?",
+   "explanation": "Con il propellente quasi esaurito, un impatto accidentale su Europa avrebbe potuto contaminare l’oceano con spore terrestri sopravvissute al viaggio. Fu un’applicazione concreta della protezione planetaria.",
+   "choices": [
+    {
+     "text": "per evitare di contaminare Europa",
+     "correct": true
+    },
+    {
+     "text": "per studiare l’interno di Giove",
+     "why": "Il motivo principale era la protezione di Europa."
+    },
+    {
+     "text": "per recuperarla",
+     "why": "Nessuna sonda è stata recuperata da Giove."
+    },
+    {
+     "text": "per un guasto improvviso",
+     "why": "La manovra fu pianificata."
+    },
+    {
+     "text": "per liberare l’orbita a Juno",
+     "why": "Juno arrivò anni dopo."
+    }
+   ]
+  },
+  {
+   "id": "pb28-abitabile",
+   "topic": "abitabile non vuol dire abitato",
+   "concepts": [
+    "ambiente abitabile",
+    "mondo oceanico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Fra \\({{n}}\\) possibili mondi oceanici del sistema solare, Europa ha probabilmente acqua salata, sali, energia chimica e contatto con il fondale roccioso. Che cosa si può affermare?",
+   "explanation": "Che l’oceano potrebbe essere abitabile: ha gli ingredienti che la vita terrestre richiede. Che ospiti la vita è un’altra domanda, a cui nessuna missione attuale è progettata per rispondere.",
+   "choices": [
+    {
+     "text": "che potrebbe essere abitabile, e la vita resta da cercare",
+     "correct": true
+    },
+    {
+     "text": "che è abitato",
+     "why": "Gli ingredienti rendono la vita possibile."
+    },
+    {
+     "text": "che la vita vi è impossibile",
+     "why": "Le condizioni sono favorevoli."
+    },
+    {
+     "text": "che è più abitabile della Terra",
+     "why": "Il confronto manca di basi."
+    },
+    {
+     "text": "che contiene pesci",
+     "why": "Nessuna osservazione lo indica."
+    }
+   ]
+  },
+  {
+   "id": "pb28-altapressione",
+   "topic": "ghiacci più densi dell’acqua",
+   "concepts": [
+    "ghiaccio ad alta pressione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "km",
+     "from": 600,
+     "to": 1000,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(km)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Ganimede ha uno strato d’acqua spesso circa \\({{km}}\\) km, e alla sua base la pressione supera molto i 210 MPa. Che cosa si forma sotto l’oceano?",
+   "explanation": "Oltre circa 210 MPa, vicino a 250 K, l’acqua che gela forma ghiaccio III, V o VI, più densi del liquido: si depositano sul fondo e possono separare l’oceano dalla roccia. Su Europa la pressione resta più bassa.",
+   "choices": [
+    {
+     "text": "strati di ghiaccio di alta pressione, più densi dell’acqua",
+     "correct": true
+    },
+    {
+     "text": "ghiaccio comune che galleggia",
+     "why": "Il ghiaccio comune è stabile soltanto fino a circa 210 MPa."
+    },
+    {
+     "text": "vapore",
+     "why": "L’alta pressione favorisce le fasi dense."
+    },
+    {
+     "text": "un nucleo di ferro liquido",
+     "why": "Il nucleo è molto più in basso."
+    },
+    {
+     "text": "nulla, perché l’acqua non gela sotto pressione",
+     "why": "Sotto pressione l’acqua forma ghiacci densi."
+    }
+   ]
+  },
+  {
+   "id": "pb28-mondi",
+   "topic": "che cos’è un mondo oceanico",
+   "concepts": [
+    "mondo oceanico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un catalogo elenca \\({{n}}\\) corpi del sistema solare con possibili strati d’acqua liquida. Quale caratteristica definisce un mondo oceanico?",
+   "explanation": "Uno strato di acqua liquida stabile per tempi lunghi, anche se nascosto sotto il ghiaccio. Europa, Encelado e, con prove magnetiche, Ganimede e Callisto sono i candidati principali.",
+   "choices": [
+    {
+     "text": "uno strato di acqua liquida stabile per tempi lunghi",
+     "correct": true
+    },
+    {
+     "text": "una superficie coperta d’acqua liquida",
+     "why": "L’oceano può essere sotto il ghiaccio."
+    },
+    {
+     "text": "un’atmosfera di vapore",
+     "why": "Conta l’acqua liquida."
+    },
+    {
+     "text": "la presenza di vita",
+     "why": "La definizione riguarda l’acqua."
+    },
+    {
+     "text": "la vicinanza al Sole",
+     "why": "I mondi oceanici più studiati sono lontani dal Sole."
+    }
+   ]
+  }
+ ]
+}

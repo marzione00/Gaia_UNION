@@ -1,0 +1,1449 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-35",
+ "planet": 109,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Tecnofirme, SETI ed equazione di Drake · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb35-drake",
+   "topic": "quante civiltà comunicanti",
+   "concepts": [
+    "equazione di Drake",
+    "durata di una civiltà"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Rs",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "ne",
+     "from": 0.1,
+     "to": 0.9,
+     "step": 0.05
+    },
+    {
+     "name": "e",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "l",
+     "from": 2,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(Rs)"
+   ],
+   "answer": "Rs*ne*pow(10,l-e)",
+   "check": "risposta/(Rs*ne*pow(10,l-e))-1",
+   "prompt": "Nella Galassia si formano \\({{Rs|1}}\\) stelle all’anno, quasi tutte con pianeti (\\(f_p=1\\)), con \\(n_e={{ne|2}}\\) pianeti adatti per sistema. Se \\(f_lf_if_c=10^{-{{e}}}\\) e la fase comunicante dura \\(L=10^{ {{l}} }\\) anni, quante civiltà comunicanti esistono in un dato momento?",
+   "explanation": "Si ha \\(N={{Rs|1}}\\cdot1\\cdot{{ne|2}}\\cdot10^{-{{e}}}\\cdot10^{ {{l}} }\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). È un bilancio stazionario: ritmo di comparsa per durata. I fattori biologici e la durata, ignoti di molti ordini di grandezza, dominano l’incertezza.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "Rs*ne*pow(10,-e)",
+     "why": "Quello è il ritmo di comparsa: va moltiplicato per la durata."
+    },
+    {
+     "value": "Rs*ne*pow(10,l+e)",
+     "why": "Le frazioni \\(f_lf_if_c\\) riducono il numero."
+    },
+    {
+     "value": "ne*pow(10,l-e)",
+     "why": "Conta anche il ritmo di formazione delle stelle."
+    },
+    {
+     "value": "Rs*pow(10,l-e)",
+     "why": "Conta anche il numero di pianeti adatti per sistema."
+    }
+   ]
+  },
+  {
+   "id": "pb35-ritmo",
+   "topic": "nascere e durare",
+   "concepts": [
+    "durata di una civiltà",
+    "equazione di Drake"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 1,
+     "to": 10000
+    },
+    {
+     "name": "L",
+     "from": 100,
+     "to": 100000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "max(0,abs(L/T-1)-0.2)"
+   ],
+   "answer": "L/T",
+   "check": "risposta/(L/T)-1",
+   "prompt": "Nella Galassia nasce in media una civiltà comunicante ogni \\({{T}}\\) anni, e ciascuna resta comunicante per \\({{L}}\\) anni. Quante ce ne sono in un dato momento?",
+   "explanation": "Il numero presente è il ritmo di comparsa per la durata: \\({{L}}/{{T}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Con una ogni cento anni e diecimila anni di durata, circa cento.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "T/L",
+     "why": "Il numero è la durata divisa per l’intervallo fra due comparse."
+    },
+    {
+     "value": "L*T",
+     "why": "Il ritmo di comparsa è uno ogni \\(T\\) anni, cioè \\(1/T\\) all’anno."
+    },
+    {
+     "value": "2*L/T",
+     "why": "Il numero presente è ritmo per durata, senza fattori."
+    },
+    {
+     "value": "sqrt(L/T)",
+     "why": "Il numero è proporzionale alla durata."
+    }
+   ]
+  },
+  {
+   "id": "pb35-soli",
+   "topic": "la probabilità di essere soli",
+   "concepts": [
+    "equazione di Drake",
+    "paradosso di Fermi"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "N",
+     "from": 0.3,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "max(0,abs(N-0.69)-0.05)"
+   ],
+   "answer": "100*exp(-N)",
+   "check": "risposta-100*exp(-N)",
+   "prompt": "Se le civiltà compaiono indipendentemente, il numero presente segue una distribuzione di Poisson con valore atteso \\(N={{N|1}}\\). Qual è la probabilità che non ce ne sia nessuna oltre alla nostra?",
+   "explanation": "La probabilità di zero eventi è \\(\\mathrm e^{-N}=\\mathrm e^{-{{N|1}}}\\simeq{{risposta|1}}\\%\\). Anche con un valore atteso di qualche unità il silenzio resta possibile, se pure poco probabile.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*(1-exp(-N))",
+     "why": "Quella è la probabilità che ce ne sia almeno una."
+    },
+    {
+     "value": "100*N*exp(-N)",
+     "why": "Quella è la probabilità che ce ne sia esattamente una."
+    },
+    {
+     "value": "100*exp(-1/N)",
+     "why": "L’esponente è il valore atteso."
+    },
+    {
+     "value": "100*exp(-N/2)",
+     "why": "L’esponente è il valore atteso."
+    }
+   ]
+  },
+  {
+   "id": "pb35-doppler",
+   "topic": "lo spostamento dovuto al moto",
+   "concepts": [
+    "segnale a banda stretta",
+    "SETI"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "nu",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.01
+    },
+    {
+     "name": "vr",
+     "from": 1.0,
+     "to": 60.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(nu)"
+   ],
+   "answer": "nu*vr*3.3356",
+   "check": "risposta/(nu*vr*3.3356)-1",
+   "prompt": "Un segnale a \\({{nu|2}}\\ \\mathrm{GHz}\\) arriva da una sorgente con velocità radiale di \\({{vr|1}}\\ \\mathrm{km/s}\\). Di quanti kilohertz si sposta la sua frequenza, con \\(\\Delta\\nu=\\nu v_r/c\\) e \\(c=2{,}998\\cdot10^8\\ \\mathrm{m/s}\\)?",
+   "explanation": "Si ha \\(\\Delta\\nu={{nu|2}}\\cdot10^9\\cdot{{vr|1}}\\cdot10^3/(2{,}998\\cdot10^8)\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{kHz}\\). L’orbita terrestre, a 30 km/s, sposta la riga dell’idrogeno di circa 142 kHz: per questo i canali stretti vanno corretti per il moto.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{kHz}\\)",
+   "distractors": [
+    {
+     "value": "nu*vr*3335.6",
+     "why": "Quel valore è in hertz."
+    },
+    {
+     "value": "nu*vr*0.0033356",
+     "why": "Quel valore è in megahertz."
+    },
+    {
+     "value": "nu*vr*3.3356*2",
+     "why": "Lo spostamento è \\(\\nu v_r/c\\), senza fattori."
+    },
+    {
+     "value": "nu*vr/3.3356",
+     "why": "La velocità della luce sta al denominatore di \\(\\nu v_r/c\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb35-deriva",
+   "topic": "un segnale in deriva",
+   "concepts": [
+    "segnale a banda stretta"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "nu",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.05
+    },
+    {
+     "name": "a",
+     "from": 0.001,
+     "to": 0.1,
+     "step": 0.001
+    }
+   ],
+   "guards": [
+    "max(0,abs(nu-9.48)-0.2)"
+   ],
+   "answer": "nu*a*3.3356",
+   "check": "risposta/(nu*a*3.3356)-1",
+   "prompt": "Un trasmettitore a \\({{nu|2}}\\ \\mathrm{GHz}\\) ha un’accelerazione lungo la linea di vista di \\({{a|3}}\\ \\mathrm{m/s^2}\\). Di quanti hertz al secondo deriva la frequenza ricevuta, con \\(\\mathrm d\\nu/\\mathrm dt=\\nu a/c\\)?",
+   "explanation": "Si ha \\({{nu|2}}\\cdot10^9\\cdot{{a|3}}/(2{,}998\\cdot10^8)\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{Hz/s}\\). La rotazione terrestre, con 0,034 m/s², dà circa 0,16 Hz/s a 1420 MHz: la deriva sposta il segnale da un canale all’altro e aiuta a riconoscerlo.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{Hz/s}\\)",
+   "distractors": [
+    {
+     "value": "nu*a*3335.6",
+     "why": "La frequenza è in gigahertz e la velocità della luce in metri al secondo."
+    },
+    {
+     "value": "nu*a*0.0033356",
+     "why": "Un gigahertz vale \\(10^9\\) hertz."
+    },
+    {
+     "value": "a*0.29980/nu",
+     "why": "La deriva è \\(\\nu a/c\\)."
+    },
+    {
+     "value": "nu*a*1e9",
+     "why": "Va diviso per la velocità della luce."
+    }
+   ]
+  },
+  {
+   "id": "pb35-blc1",
+   "topic": "quale accelerazione",
+   "concepts": [
+    "interferenza di origine umana",
+    "falso positivo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "nu",
+     "from": 900,
+     "to": 2000
+    },
+    {
+     "name": "dr",
+     "from": 0.005,
+     "to": 0.5,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "abs(nu)"
+   ],
+   "answer": "2.998e8*dr/(nu*1e6)",
+   "check": "risposta/(2.998e8*dr/(nu*1e6))-1",
+   "prompt": "Un candidato a \\({{nu}}\\ \\mathrm{MHz}\\) deriva di \\({{dr|3}}\\ \\mathrm{Hz/s}\\). A quale accelerazione lungo la linea di vista corrisponde, con \\(a=(c/\\nu)\\,\\mathrm d\\nu/\\mathrm dt\\)?",
+   "explanation": "Si ha \\(a=2{,}998\\cdot10^8\\cdot{{dr|3}}/({{nu}}\\cdot10^6)\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{m/s^2}\\). Valori così sono compatibili con molti moti terrestri o planetari: per BLC1 la deriva da sola non bastò, e il segnale si rivelò un’interferenza.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{m/s^2}\\)",
+   "distractors": [
+    {
+     "value": "dr*nu*1e6/2.998e8",
+     "why": "L’accelerazione è \\((c/\\nu)\\,\\mathrm d\\nu/\\mathrm dt\\)."
+    },
+    {
+     "value": "2.998e8*dr/nu",
+     "why": "La frequenza va espressa in hertz."
+    },
+    {
+     "value": "2.998e8*dr/(nu*1e9)",
+     "why": "Un megahertz vale \\(10^6\\) hertz."
+    },
+    {
+     "value": "dr/(nu*1e6)",
+     "why": "Va moltiplicato per la velocità della luce."
+    }
+   ]
+  },
+  {
+   "id": "pb35-radiometro",
+   "topic": "il segnale più debole che si sente",
+   "concepts": [
+    "equazione del radiometro",
+    "temperatura di sistema"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "T",
+     "from": 10,
+     "to": 100
+    },
+    {
+     "name": "A",
+     "from": 100,
+     "to": 5000,
+     "step": 50
+    },
+    {
+     "name": "dn",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "name": "tau",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "2762*T/(A*sqrt(dn*tau))",
+   "check": "risposta/(2762*T/(A*sqrt(dn*tau)))-1",
+   "prompt": "Un radiotelescopio ha temperatura di sistema \\({{T}}\\ \\mathrm K\\) e area efficace \\({{A}}\\ \\mathrm{m^2}\\); integra per \\({{tau}}\\) s su canali di \\({{dn}}\\ \\mathrm{Hz}\\). Con \\(\\sigma=2kT_{\\text{sys}}/(A_{\\text{eff}}\\sqrt{\\Delta\\nu\\,\\tau})\\), \\(k=1{,}381\\cdot10^{-23}\\ \\mathrm{J/K}\\) e \\(1\\ \\mathrm{Jy}=10^{-26}\\ \\mathrm{W\\,m^{-2}\\,Hz^{-1}}\\), quanti jansky vale \\(\\sigma\\)?",
+   "explanation": "Si ha \\(\\sigma=2\\cdot1{,}381\\cdot10^{-23}\\cdot{{T}}/({{A}}\\sqrt{ {{dn*tau}} })\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{Jy}\\). Ridurre la temperatura di sistema o integrare più a lungo abbassa la soglia; la radice rende lento il guadagno sul tempo.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{Jy}\\)",
+   "distractors": [
+    {
+     "value": "1381*T/(A*sqrt(dn*tau))",
+     "why": "Nella formula compare il fattore 2."
+    },
+    {
+     "value": "2762*T/(A*dn*tau)",
+     "why": "Il rumore cala con la radice di \\(\\Delta\\nu\\,\\tau\\)."
+    },
+    {
+     "value": "2762*T*sqrt(dn*tau)/A",
+     "why": "Integrando più a lungo la soglia si abbassa."
+    },
+    {
+     "value": "2762*A/(T*sqrt(dn*tau))",
+     "why": "Un’antenna più grande abbassa la soglia."
+    }
+   ]
+  },
+  {
+   "id": "pb35-portata",
+   "topic": "fin dove si sente",
+   "concepts": [
+    "potenza isotropa equivalente",
+    "rapporto segnale rumore"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "P",
+     "from": 0.02,
+     "to": 1000.0,
+     "step": 0.02
+    },
+    {
+     "name": "Sm",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "sqrt(P*1e12/(4*pi*Sm*1e-25))/9.461e15",
+   "check": "risposta/(sqrt(P*1e12/(4*pi*Sm*1e-25))/9.461e15)-1",
+   "prompt": "Un trasmettitore ha potenza isotropa equivalente di \\({{P|2}}\\ \\mathrm{TW}\\); un ricevitore rivela, con il rapporto segnale rumore richiesto, flussi di almeno \\({{Sm|1}}\\cdot10^{-25}\\ \\mathrm{W/m^2}\\). Fino a quanti anni luce, di \\(9{,}461\\cdot10^{15}\\ \\mathrm m\\), resta rilevabile, con \\(d=\\sqrt{P/(4\\pi S_{\\min})}\\)?",
+   "explanation": "Si ha \\(d=\\sqrt{ {{P|2}}\\cdot10^{12}/(4\\pi\\cdot{{Sm|1}}\\cdot10^{-25})}\\simeq{{risposta*9.461e15/pow(10,floor(log10(risposta*9.461e15)))|2}}\\cdot10^{{{floor(log10(risposta*9.461e15))}}}\\ \\mathrm m\\), circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni luce. Il messaggio di Arecibo, 20 TW, arriva a circa 200 anni luce con una soglia di \\(4{,}1\\cdot10^{-25}\\ \\mathrm{W/m^2}\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni luce",
+   "distractors": [
+    {
+     "value": "P*1e12/(4*pi*Sm*1e-25)/9.461e15",
+     "why": "Il flusso cala con il quadrato della distanza: serve la radice."
+    },
+    {
+     "value": "sqrt(P*1e12/(4*pi*Sm*1e-25))",
+     "why": "Quel valore è in metri."
+    },
+    {
+     "value": "sqrt(P/(4*pi*Sm*1e-25))/9.461e15",
+     "why": "Un terawatt vale \\(10^{12}\\) watt."
+    },
+    {
+     "value": "sqrt(P*1e12/(Sm*1e-25))/9.461e15",
+     "why": "La potenza si distribuisce sulla sfera di area \\(4\\pi d^2\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb35-radice",
+   "topic": "mille volte la potenza",
+   "concepts": [
+    "potenza isotropa equivalente"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "F",
+     "from": 2,
+     "to": 10000
+    }
+   ],
+   "guards": [
+    "abs(F)"
+   ],
+   "answer": "sqrt(F)",
+   "check": "risposta-sqrt(F)",
+   "prompt": "Un faro radio aumenta di \\({{F}}\\) volte la sua potenza isotropa equivalente. Di quante volte cresce la distanza a cui un ricevitore lo rivela?",
+   "explanation": "Il flusso cala con il quadrato della distanza, quindi la portata cresce con la radice della potenza: \\(\\sqrt{ {{F}} }\\simeq{{risposta|1}}\\) volte. Mille volte più potenza porta circa trentadue volte più lontano.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "F",
+     "why": "Il flusso cala con il quadrato della distanza."
+    },
+    {
+     "value": "F*F",
+     "why": "La portata cresce con la radice della potenza."
+    },
+    {
+     "value": "cbrt(F)",
+     "why": "La portata cresce con la radice quadrata della potenza."
+    },
+    {
+     "value": "F/2",
+     "why": "La portata cresce con la radice della potenza."
+    }
+   ]
+  },
+  {
+   "id": "pb35-media",
+   "topic": "mediare per vedere",
+   "concepts": [
+    "rapporto segnale rumore"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "s",
+     "from": 0.5,
+     "to": 3.0,
+     "step": 0.1
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 1000
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "s*sqrt(n)",
+   "check": "risposta-s*sqrt(n)",
+   "prompt": "In un singolo spettro un picco stretto ha rapporto segnale rumore \\({{s|1}}\\). Mediando \\({{n}}\\) spettri, le fluttuazioni del rumore si riducono e il picco resta. Quale rapporto segnale rumore si ottiene?",
+   "explanation": "Il rumore cala come \\(1/\\sqrt n\\): il rapporto diventa \\({{s|1}}\\sqrt{ {{n}} }\\simeq{{risposta|2}}\\). Un picco invisibile in uno spettro diventa evidente dopo cento medie, purché non derivi in frequenza.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "s*n",
+     "why": "Il rumore cala con la radice del numero di spettri."
+    },
+    {
+     "value": "s/sqrt(n)",
+     "why": "Mediando il rumore cala, e il rapporto cresce."
+    },
+    {
+     "value": "s+sqrt(n)",
+     "why": "Il rapporto si moltiplica per \\(\\sqrt n\\)."
+    },
+    {
+     "value": "s*cbrt(n)",
+     "why": "Il rumore cala con la radice quadrata del numero di spettri."
+    }
+   ]
+  },
+  {
+   "id": "pb35-guadagno",
+   "topic": "il guadagno di una parabola",
+   "concepts": [
+    "potenza isotropa equivalente"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "P",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    },
+    {
+     "name": "A",
+     "from": 100,
+     "to": 60000,
+     "step": 100
+    },
+    {
+     "name": "f",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(P)"
+   ],
+   "answer": "P*1e3*4*pi*A*pow(f*1e9/2.998e8,2)/1e12",
+   "check": "risposta/(P*1e3*4*pi*A*pow(f*1e9/2.998e8,2)/1e12)-1",
+   "prompt": "Un trasmettitore da \\({{P}}\\ \\mathrm{kW}\\) alimenta una parabola con area efficace \\({{A}}\\ \\mathrm{m^2}\\) a \\({{f|1}}\\ \\mathrm{GHz}\\). Con il guadagno \\(G=4\\pi A_{\\text{eff}}/\\lambda^2\\), quanti terawatt vale la potenza isotropa equivalente?",
+   "explanation": "Si ha \\(\\lambda\\simeq{{2.998e8/(f*1e9)|4}}\\ \\mathrm m\\) e \\(G\\simeq{{4*pi*A*pow(f*1e9/2.998e8,2)/pow(10,floor(log10(4*pi*A*pow(f*1e9/2.998e8,2))))|2}}\\cdot10^{{{floor(log10(4*pi*A*pow(f*1e9/2.998e8,2)))}}}\\); la potenza isotropa equivalente è circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{TW}\\). Arecibo, con 450 kW a 2,38 GHz, arrivava a circa 20 TW.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{TW}\\)",
+   "distractors": [
+    {
+     "value": "P*1e3*4*pi*A*(f*1e9/2.998e8)/1e12",
+     "why": "Il guadagno va con l’inverso del quadrato della lunghezza d’onda."
+    },
+    {
+     "value": "P*1e3*pi*A*pow(f*1e9/2.998e8,2)/1e12",
+     "why": "Il guadagno è \\(4\\pi A_{\\text{eff}}/\\lambda^2\\)."
+    },
+    {
+     "value": "P*4*pi*A*pow(f*1e9/2.998e8,2)/1e12",
+     "why": "Un kilowatt vale mille watt."
+    },
+    {
+     "value": "P*1e3*4*pi*A/pow(f*1e9/2.998e8,2)/1e12",
+     "why": "Il guadagno cresce alle frequenze alte, dove la lunghezza d’onda è corta."
+    }
+   ]
+  },
+  {
+   "id": "pb35-calore",
+   "topic": "il calore di una civiltà",
+   "concepts": [
+    "calore di scarto",
+    "eccesso infrarosso"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "from": 0.1,
+     "to": 10.0,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,abs(f-8)-0.3)",
+    "max(0,abs((sqrt(1+f)-1)/pow(f,0.25)-1)-0.03)"
+   ],
+   "answer": "100*(pow(1+f,0.25)-1)",
+   "check": "risposta-100*(pow(1+f,0.25)-1)",
+   "prompt": "Una civiltà usa una potenza pari a \\({{f|2}}\\) volte quella che il suo pianeta riceve dalla stella, e tutta finisce in calore irradiato. Di quanto per cento cresce la temperatura effettiva del pianeta, che va con la radice quarta della potenza irradiata?",
+   "explanation": "Il pianeta irradia \\(1+{{f|2}}\\) volte la potenza di prima, e la temperatura cresce di un fattore \\({{pow(1+f,0.25)|4}}\\), con un aumento di circa \\({{risposta|1}}\\%\\). La Terra, con due parti su diecimila, cambia di 0,005%: le civiltà di scala planetaria restano fuori portata.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*f/4",
+     "why": "La radice quarta va calcolata per intero."
+    },
+    {
+     "value": "100*f",
+     "why": "La temperatura va con la radice quarta della potenza."
+    },
+    {
+     "value": "100*(sqrt(1+f)-1)",
+     "why": "La temperatura va con la radice quarta della potenza."
+    },
+    {
+     "value": "100*pow(f,0.25)",
+     "why": "La potenza irradiata è \\(1+f\\) volte quella di prima."
+    }
+   ]
+  },
+  {
+   "id": "pb35-bolla",
+   "topic": "le stelle raggiunte dalla radio",
+   "concepts": [
+    "tecnofirma"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "from": 10,
+     "to": 150
+    },
+    {
+     "name": "dens",
+     "values": [
+      0.08,
+      0.1,
+      0.12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "dens*4/3*pi*pow(r/3.26,3)",
+   "check": "risposta-dens*4/3*pi*pow(r/3.26,3)",
+   "prompt": "Le prime trasmissioni radio terrestri hanno raggiunto una sfera di \\({{r}}\\) anni luce di raggio, con 3,26 anni luce per parsec. Vicino al Sole ci sono circa \\({{dens|2}}\\) stelle per parsec cubo. Quante stelle contiene la sfera?",
+   "explanation": "Il raggio è \\({{r/3.26|1}}\\) parsec e il volume \\(\\tfrac43\\pi\\cdot{{r/3.26|1}}^3\\simeq{{4/3*pi*pow(r/3.26,3)/pow(10,floor(log10(4/3*pi*pow(r/3.26,3))))|2}}\\cdot10^{{{floor(log10(4/3*pi*pow(r/3.26,3)))}}}\\ \\mathrm{pc^3}\\): le stelle sono circa \\({{risposta|0}}\\). La maggior parte delle nostre emissioni, però, è troppo debole per essere rivelata a quelle distanze.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "dens*4/3*pi*pow(r,3)",
+     "why": "Il raggio va convertito in parsec."
+    },
+    {
+     "value": "dens*4*pi*pow(r/3.26,3)",
+     "why": "Il volume della sfera è \\(\\tfrac43\\pi r^3\\)."
+    },
+    {
+     "value": "dens*4/3*pi*pow(r/3.26,2)",
+     "why": "Il volume va con il cubo del raggio."
+    },
+    {
+     "value": "dens*4/3*pi*pow(r*3.26,3)",
+     "why": "Un parsec vale 3,26 anni luce: il raggio in parsec è minore."
+    }
+   ]
+  },
+  {
+   "id": "pb35-colonie",
+   "topic": "attraversare la Galassia",
+   "concepts": [
+    "paradosso di Fermi"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "D",
+     "from": 10000,
+     "to": 100000,
+     "step": 1000
+    },
+    {
+     "name": "b",
+     "from": 0.1,
+     "to": 10.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(D)"
+   ],
+   "answer": "D/(b/100)",
+   "check": "risposta/(D/(b/100))-1",
+   "prompt": "Una civiltà si espande fra le stelle a \\({{b|1}}\\) centesimi della velocità della luce. Quanti anni impiega ad attraversare \\({{D}}\\) anni luce?",
+   "explanation": "Il tempo è \\({{D}}/{{b/100|3}}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni, una piccola frazione dei più di dieci miliardi di anni della Galassia. Da qui la domanda di Fermi: dove sono tutti?",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "D*b/100",
+     "why": "Il tempo è la distanza divisa per la velocità."
+    },
+    {
+     "value": "D/b",
+     "why": "La velocità va espressa come frazione della velocità della luce."
+    },
+    {
+     "value": "D",
+     "why": "Quello è il tempo alla velocità della luce."
+    },
+    {
+     "value": "2*D/(b/100)",
+     "why": "Si chiede il tempo di una sola traversata."
+    }
+   ]
+  },
+  {
+   "id": "pb35-messaggi",
+   "topic": "domanda e risposta",
+   "concepts": [
+    "durata di una civiltà"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "N",
+     "from": 10,
+     "to": 10000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "2*cbrt(7.854e12/N)",
+   "check": "risposta/(2*cbrt(7.854e12/N))-1",
+   "prompt": "Supponiamo che \\({{N}}\\) civiltà siano distribuite in un disco di raggio 50 000 anni luce e spessore 1000 anni luce, con volume \\(7{,}85\\cdot10^{12}\\) anni luce cubi. Con la distanza tipica pari alla radice cubica del volume per civiltà, quanti anni richiedono andata e ritorno di un messaggio?",
+   "explanation": "Il volume per civiltà è \\({{7.854e12/N/pow(10,floor(log10(7.854e12/N)))|2}}\\cdot10^{{{floor(log10(7.854e12/N))}}}\\), la cui radice cubica vale circa \\({{cbrt(7.854e12/N)/pow(10,floor(log10(cbrt(7.854e12/N))))|2}}\\cdot10^{{{floor(log10(cbrt(7.854e12/N)))}}}\\) anni luce; andata e ritorno richiedono circa \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. Va confrontato con la durata di una civiltà: con \\(L\\) di diecimila anni è possibile al più qualche scambio.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "cbrt(7.854e12/N)",
+     "why": "Quello è il tempo di sola andata."
+    },
+    {
+     "value": "2*sqrt(7.854e12/N)",
+     "why": "La distanza tipica è la radice cubica del volume per civiltà."
+    },
+    {
+     "value": "2*cbrt(7.854e12)/N",
+     "why": "Va estratta la radice cubica del volume per civiltà."
+    },
+    {
+     "value": "2*7.854e12/N",
+     "why": "La distanza tipica è la radice cubica del volume per civiltà."
+    }
+   ]
+  },
+  {
+   "id": "pb35-industria",
+   "topic": "gas che la natura non produce",
+   "concepts": [
+    "inquinante atmosferico artificiale",
+    "tecnofirma"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 5,
+     "to": 500,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Lo spettro di un pianeta mostra clorofluorocarburi, con circa \\({{x}}\\) parti per mille miliardi. Perché sarebbero una tecnofirma?",
+   "explanation": "Nessun processo naturale noto li produce: sulla Terra esistono soltanto per opera dell’industria. Il metodo, però, è poco sensibile, e troverebbe soltanto civiltà con un’industria molto più intensa della nostra.",
+   "choices": [
+    {
+     "text": "perché nessun processo naturale noto li produce",
+     "correct": true
+    },
+    {
+     "text": "perché li producono i microrganismi",
+     "why": "Sulla Terra li produce soltanto l’industria."
+    },
+    {
+     "text": "perché assorbono la luce ultravioletta",
+     "why": "Conta la loro origine, impossibile senza tecnologia."
+    },
+    {
+     "text": "perché sono gas nobili",
+     "why": "Sono composti di carbonio, cloro e fluoro."
+    },
+    {
+     "text": "perché indicano acqua liquida",
+     "why": "La loro presenza riguarda la chimica industriale."
+    }
+   ]
+  },
+  {
+   "id": "pb35-biofirma",
+   "topic": "tecnofirme e biofirme",
+   "concepts": [
+    "biofirma",
+    "tecnofirma"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pianeta a \\({{d}}\\) anni luce potrebbe mostrare una biofirma o una tecnofirma. Che cosa le distingue?",
+   "explanation": "Una biofirma indica la presenza di vita di qualunque genere, una tecnofirma quella di una tecnologia. Le tecnofirme deliberate sono rilevabili a distanze molto maggiori; la loro durata nel tempo resta ignota.",
+   "choices": [
+    {
+     "text": "l’una indica vita di qualunque genere, l’altra una tecnologia",
+     "correct": true
+    },
+    {
+     "text": "l’una si vede nel visibile, l’altra soltanto nel radio",
+     "why": "Le tecnofirme comprendono anche luce, calore e gas."
+    },
+    {
+     "text": "le biofirme sono sempre più facili da rivelare",
+     "why": "Le tecnofirme deliberate si vedono da molto più lontano."
+    },
+    {
+     "text": "le tecnofirme durano miliardi di anni",
+     "why": "La durata di una tecnologia è ignota."
+    },
+    {
+     "text": "sono la stessa cosa con nomi diversi",
+     "why": "Indicano due cose diverse: vita e tecnologia."
+    }
+   ]
+  },
+  {
+   "id": "pb35-stretta",
+   "topic": "un segnale troppo stretto",
+   "concepts": [
+    "segnale a banda stretta"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "w",
+     "from": 0.1,
+     "to": 3.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(w)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un radiotelescopio registra un segnale largo \\({{w|1}}\\ \\mathrm{Hz}\\), presente soltanto in direzione di una stella. Perché la larghezza è un indizio di origine artificiale?",
+   "explanation": "Le sorgenti naturali più strette, i maser cosmici, occupano almeno centinaia di hertz per l’agitazione termica e i moti del gas; un trasmettitore concentra la potenza in un hertz o meno, la scelta più efficiente per farsi sentire lontano.",
+   "choices": [
+    {
+     "text": "perché le righe naturali più strette occupano centinaia di hertz",
+     "correct": true
+    },
+    {
+     "text": "perché i segnali naturali sono sempre più deboli",
+     "why": "Conta la larghezza, più che l’intensità."
+    },
+    {
+     "text": "perché le stelle non emettono onde radio",
+     "why": "Molte stelle emettono onde radio, su bande larghe."
+    },
+    {
+     "text": "perché il segnale è largo esattamente un hertz",
+     "why": "Conta che sia più stretto di qualunque sorgente naturale."
+    },
+    {
+     "text": "perché viene dalla banda dell’acqua",
+     "why": "La frequenza da sola non basta."
+    }
+   ]
+  },
+  {
+   "id": "pb35-pozza",
+   "topic": "la pozza d’acqua",
+   "concepts": [
+    "banda dell'acqua"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 50,
+     "to": 1000,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un ricevitore con \\({{n}}\\) milioni di canali ascolta fra 1420 e 1720 MHz. Perché molti programmi SETI preferiscono questa fascia?",
+   "explanation": "È la banda dell’acqua, o pozza d’acqua: fra la riga dell’idrogeno e quelle dell’ossidrile, i prodotti della scissione dell’acqua, dentro la finestra delle microonde dove il rumore del cielo è minimo. Un luogo d’incontro naturale per civiltà diverse.",
+   "choices": [
+    {
+     "text": "perché sta fra le righe di H e OH, nella finestra di rumore minimo",
+     "correct": true
+    },
+    {
+     "text": "perché lì il vapore acqueo assorbe di più",
+     "why": "La riga del vapore acqueo è a 22 GHz, dove il rumore è alto."
+    },
+    {
+     "text": "perché lì il sincrotrone della Galassia è massimo",
+     "why": "Il sincrotrone domina sotto circa 1 GHz."
+    },
+    {
+     "text": "perché lì trasmettono le televisioni terrestri",
+     "why": "Le interferenze sono un ostacolo da evitare."
+    },
+    {
+     "text": "perché è l’unica banda che attraversa lo spazio",
+     "why": "Anche altre frequenze attraversano lo spazio."
+    }
+   ]
+  },
+  {
+   "id": "pb35-onoff",
+   "topic": "presente anche fuori dalla stella",
+   "concepts": [
+    "interferenza di origine umana",
+    "falso positivo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.01,
+     "to": 0.5,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un segnale stretto, con deriva di \\({{x|2}}\\ \\mathrm{Hz/s}\\), compare sia quando il telescopio punta la stella sia nelle posizioni di confronto vicine. Che cosa si conclude?",
+   "explanation": "È un’interferenza di origine umana entrata dai lobi laterali dell’antenna: un segnale extraterrestre dovrebbe comparire soltanto puntando la stella. Satelliti, radar, telefoni e perfino forni a microonde hanno prodotto falsi positivi.",
+   "choices": [
+    {
+     "text": "che è un’interferenza di origine umana",
+     "correct": true
+    },
+    {
+     "text": "che è un segnale extraterrestre confermato",
+     "why": "Un segnale celeste scompare nelle posizioni di confronto."
+    },
+    {
+     "text": "che la stella ha una megastruttura",
+     "why": "Il segnale è presente anche lontano dalla stella."
+    },
+    {
+     "text": "che proviene dalla banda dell’acqua",
+     "why": "La frequenza conta meno del comportamento nelle posizioni di confronto."
+    },
+    {
+     "text": "che la deriva prova un’origine lontana",
+     "why": "La deriva da sola non basta."
+    }
+   ]
+  },
+  {
+   "id": "pb35-verifica",
+   "topic": "prima di annunciare",
+   "concepts": [
+    "verifica indipendente"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "h",
+     "from": 2,
+     "to": 48,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un osservatorio ha seguito per \\({{h}}\\) ore un segnale che supera tutti i controlli interni. Che cosa prevede la dichiarazione di principi dell’Accademia internazionale di astronautica?",
+   "explanation": "La verifica indipendente: conferme con altri osservatori e strumenti prima di qualsiasi annuncio, dati resi disponibili e nessuna risposta prima di consultazioni internazionali. BLC1, che superò i primi controlli, era un’interferenza.",
+   "choices": [
+    {
+     "text": "conferme con altri osservatori e strumenti prima di annunciare",
+     "correct": true
+    },
+    {
+     "text": "un annuncio immediato alla stampa",
+     "why": "Il segnale va prima confermato in modo indipendente."
+    },
+    {
+     "text": "una risposta immediata alla sorgente",
+     "why": "Ogni risposta attende consultazioni internazionali."
+    },
+    {
+     "text": "tenere segreti i dati",
+     "why": "I dati vanno resi disponibili."
+    },
+    {
+     "text": "cancellare il segnale dai registri",
+     "why": "Il segnale va verificato e documentato."
+    }
+   ]
+  },
+  {
+   "id": "pb35-dyson",
+   "topic": "una stella che scalda troppo",
+   "concepts": [
+    "megastruttura",
+    "eccesso infrarosso"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 5,
+     "to": 60,
+     "step": 2.5
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una stella è più debole del previsto nel visibile di circa il \\({{x|1}}\\) per cento e mostra un eccesso di infrarosso. Quale tecnofirma è compatibile, e quale alternativa va esclusa?",
+   "explanation": "Una megastruttura che cattura l’energia della stella e la riemette come calore, come immaginò Dyson nel 1960; va esclusa la polvere calda, che produce lo stesso eccesso infrarosso. Le ricerche nei cataloghi infrarossi non hanno trovato finora candidati convincenti.",
+   "choices": [
+    {
+     "text": "una megastruttura, da distinguere dalla polvere calda",
+     "correct": true
+    },
+    {
+     "text": "un segnale a banda stretta, da distinguere dai radar",
+     "why": "L’eccesso infrarosso è un segno termico."
+    },
+    {
+     "text": "un inquinante industriale, da distinguere dal metano",
+     "why": "Gli inquinanti si cercano negli spettri delle atmosfere."
+    },
+    {
+     "text": "un’illuminazione artificiale, da distinguere dalle aurore",
+     "why": "Le luci riguardano l’emisfero notturno di un pianeta."
+    },
+    {
+     "text": "nessuna: l’eccesso infrarosso prova una civiltà",
+     "why": "La polvere produce eccessi simili."
+    }
+   ]
+  },
+  {
+   "id": "pb35-kic",
+   "topic": "cali che dipendono dal colore",
+   "concepts": [
+    "anomalia di transito",
+    "megastruttura"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 3,
+     "to": 22
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una stella mostra cali di luce irregolari, i più profondi pari a \\({{x}}\\) centesimi della sua luce, senza periodicità, più profondi nel blu che nel rosso. Che cosa li produce più probabilmente?",
+   "explanation": "La polvere: oscura in modo diverso i diversi colori, mentre una struttura opaca oscurerebbe tutti i colori allo stesso modo. Così si risolse nel 2016-2018 l’anomalia di transito della stella KIC 8462852.",
+   "choices": [
+    {
+     "text": "nubi di polvere",
+     "correct": true
+    },
+    {
+     "text": "una megastruttura opaca",
+     "why": "Una struttura opaca oscurerebbe tutti i colori allo stesso modo."
+    },
+    {
+     "text": "un pianeta gigante",
+     "why": "Un pianeta darebbe cali periodici e uguali."
+    },
+    {
+     "text": "un’interferenza radio",
+     "why": "I cali riguardano la luce visibile."
+    },
+    {
+     "text": "l’oscuramento al bordo",
+     "why": "L’oscuramento al bordo modella i transiti ordinari."
+    }
+   ]
+  },
+  {
+   "id": "pb35-luci",
+   "topic": "luci sul lato notturno",
+   "concepts": [
+    "illuminazione artificiale"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Sull’emisfero notturno di un pianeta un futuro telescopio rivela una luce debole, circa \\({{p}}\\) volte meno intensa di quella riflessa dal lato illuminato, con lo spettro a righe delle lampade a vapori di sodio. Che cosa sarebbe?",
+   "explanation": "Illuminazione artificiale: una tecnofirma luminosa, con uno spettro diverso da quello di aurore, fulmini o vulcani. Misurarla richiede di separare il lato notturno dal disco luminoso del pianeta e dalla stella.",
+   "choices": [
+    {
+     "text": "un’illuminazione artificiale",
+     "correct": true
+    },
+    {
+     "text": "un’aurora polare",
+     "why": "Le aurore hanno le righe dell’ossigeno e dell’azoto."
+    },
+    {
+     "text": "luce stellare riflessa",
+     "why": "Il lato notturno è in ombra."
+    },
+    {
+     "text": "un eccesso infrarosso",
+     "why": "Si tratta di luce visibile con righe precise."
+    },
+    {
+     "text": "una biofirma di superficie",
+     "why": "Le lampade sono un prodotto della tecnologia."
+    }
+   ]
+  },
+  {
+   "id": "pb35-fermi",
+   "topic": "dove sono tutti?",
+   "concepts": [
+    "paradosso di Fermi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "b",
+     "from": 0.5,
+     "to": 5.5,
+     "step": 0.25
+    }
+   ],
+   "guards": [
+    "abs(b)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una civiltà che viaggiasse a \\({{b|2}}\\) centesimi della velocità della luce colonizzerebbe la Galassia in qualche decina di milioni di anni, molto meno della sua età. Eppure non vediamo traccia di visitatori. Come si chiama questa tensione?",
+   "explanation": "È il paradosso di Fermi, nato da una domanda a pranzo a Los Alamos nel 1950 e sviluppato da Hart nel 1975. Contiene ipotesi non verificabili sul comportamento di civiltà sconosciute, e indica dove cercare più che dimostrare qualcosa.",
+   "choices": [
+    {
+     "text": "il paradosso di Fermi",
+     "correct": true
+    },
+    {
+     "text": "l’equazione di Drake",
+     "why": "L’equazione organizza i fattori che stimano il numero di civiltà."
+    },
+    {
+     "text": "il grande filtro",
+     "why": "Il grande filtro è una possibile risposta al paradosso."
+    },
+    {
+     "text": "la Terra rara",
+     "why": "La Terra rara è una possibile risposta al paradosso."
+    },
+    {
+     "text": "la panspermia",
+     "why": "La panspermia riguarda il trasferimento di organismi fra pianeti."
+    }
+   ]
+  },
+  {
+   "id": "pb35-filtro",
+   "topic": "un passaggio improbabile",
+   "concepts": [
+    "grande filtro"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Fra chimica prebiotica e civiltà capace di espandersi si contano \\({{n}}\\) passaggi. Secondo un’ipotesi, uno di essi sarebbe superato quasi da nessuno. Come si chiama l’ipotesi, e qual è la questione aperta?",
+   "explanation": "È il grande filtro di Robin Hanson, del 1998. La questione aperta è se il passaggio difficile sia dietro di noi, già superato, o davanti, nel nostro futuro.",
+   "choices": [
+    {
+     "text": "il grande filtro: resta da capire se è dietro o davanti a noi",
+     "correct": true
+    },
+    {
+     "text": "l’equazione di Drake: resta da misurare il ritmo di formazione stellare",
+     "why": "Il ritmo di formazione stellare è già noto."
+    },
+    {
+     "text": "la panspermia: resta da capire da dove viene la vita",
+     "why": "La panspermia riguarda il trasferimento di organismi."
+    },
+    {
+     "text": "la pozza d’acqua: resta da capire su quale frequenza ascoltare",
+     "why": "La pozza d’acqua è una fascia di frequenze."
+    },
+    {
+     "text": "il paradosso di Fermi: resta da contare le stelle",
+     "why": "Il numero di stelle è noto entro un fattore di qualche unità."
+    }
+   ]
+  },
+  {
+   "id": "pb35-soluzione",
+   "topic": "un silenzio apparente",
+   "concepts": [
+    "soluzione del paradosso"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 2,
+     "to": 40,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una stima indica che la ricerca radio ha esplorato una frazione dello spazio dei parametri paragonabile a una vasca rispetto agli oceani; un ricercatore ne ricava \\({{x}}\\) diagrammi. A quale famiglia di soluzioni del paradosso appartiene l’argomento?",
+   "explanation": "Alla famiglia del silenzio apparente: abbiamo cercato troppo poco. Le altre due famiglie sostengono che le civiltà siano rare o assenti, oppure che esistano senza viaggiare, espandersi o comunicare come ci aspettiamo.",
+   "choices": [
+    {
+     "text": "al silenzio apparente: abbiamo cercato troppo poco",
+     "correct": true
+    },
+    {
+     "text": "alla rarità delle civiltà",
+     "why": "L’argomento riguarda la ricerca, più che il numero di civiltà."
+    },
+    {
+     "text": "alla Terra rara",
+     "why": "La Terra rara sostiene che la vita complessa sia rarissima."
+    },
+    {
+     "text": "al grande filtro",
+     "why": "Il grande filtro riguarda un passaggio evolutivo improbabile."
+    },
+    {
+     "text": "alle civiltà che durano poco",
+     "why": "L’argomento riguarda la nostra ricerca."
+    }
+   ]
+  },
+  {
+   "id": "pb35-durata",
+   "topic": "quanto dura una civiltà",
+   "concepts": [
+    "durata di una civiltà"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "L",
+     "from": 100,
+     "to": 10000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un modello dell’equazione di Drake assume che la fase comunicante duri \\({{L}}\\) anni. Che cosa sappiamo davvero di questa durata?",
+   "explanation": "Soltanto che la nostra civiltà trasmette onde radio da circa un secolo: la durata è uno dei fattori ignoti di molti ordini di grandezza, e il numero di civiltà presenti le è proporzionale.",
+   "choices": [
+    {
+     "text": "soltanto che la nostra trasmette da circa un secolo",
+     "correct": true
+    },
+    {
+     "text": "che è di circa diecimila anni",
+     "why": "Il valore è una scelta del modello."
+    },
+    {
+     "text": "che è nota entro un fattore due",
+     "why": "È ignota di molti ordini di grandezza."
+    },
+    {
+     "text": "che conta poco nel risultato",
+     "why": "Il numero di civiltà le è proporzionale."
+    },
+    {
+     "text": "che è uguale all’età della Galassia",
+     "why": "La durata è ignota di molti ordini di grandezza."
+    }
+   ]
+  },
+  {
+   "id": "pb35-uso",
+   "topic": "organizzare l’ignoranza",
+   "concepts": [
+    "equazione di Drake"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "e",
+     "from": 2,
+     "to": 22
+    }
+   ],
+   "guards": [
+    "abs(e)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Due stime dell’equazione di Drake, una ottimista e una pessimista, differiscono di \\({{e}}\\) ordini di grandezza. Come va usata l’equazione?",
+   "explanation": "Come un modo per organizzare le domande: i fattori astronomici sono oggi noti, quelli biologici e la durata restano ignoti di molti ordini di grandezza. L’equazione mostra quali misure servirebbero, più che dare un numero.",
+   "choices": [
+    {
+     "text": "per organizzare le incognite e indicare le misure che servono",
+     "correct": true
+    },
+    {
+     "text": "come una previsione precisa del numero di civiltà",
+     "why": "Il risultato varia di molti ordini di grandezza."
+    },
+    {
+     "text": "per calcolare la distanza della civiltà più vicina",
+     "why": "Serve anche un modello della loro distribuzione."
+    },
+    {
+     "text": "per dimostrare che siamo soli",
+     "why": "Il silenzio è compatibile con molte ipotesi."
+    },
+    {
+     "text": "per stimare l’età della Galassia",
+     "why": "L’età della Galassia si misura in altri modi."
+    }
+   ]
+  },
+  {
+   "id": "pb35-seti",
+   "topic": "che cosa fa SETI",
+   "concepts": [
+    "SETI"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "y",
+     "from": 1960,
+     "to": 2026,
+     "step": 3
+    }
+   ],
+   "guards": [
+    "abs(y)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{y}}\\) un programma SETI analizza i dati di un radiotelescopio. Che cosa lo distingue dallo studio degli oggetti volanti non identificati?",
+   "explanation": "SETI cerca segnali a distanze interstellari con strumenti calibrati, protocolli di verifica e dati pubblici. Le segnalazioni di oggetti nel cielo terrestre sono un problema diverso, da affrontare con gli strumenti dell’osservazione atmosferica.",
+   "choices": [
+    {
+     "text": "cerca segnali interstellari con strumenti calibrati e dati pubblici",
+     "correct": true
+    },
+    {
+     "text": "cerca astronavi nell’atmosfera terrestre",
+     "why": "SETI cerca segnali a distanze interstellari."
+    },
+    {
+     "text": "si basa sulle testimonianze oculari",
+     "why": "SETI usa misure strumentali."
+    },
+    {
+     "text": "trasmette messaggi a tutte le stelle",
+     "why": "SETI ascolta; le trasmissioni sono rarissime."
+    },
+    {
+     "text": "ha già confermato un segnale artificiale",
+     "why": "Nessun segnale è stato confermato."
+    }
+   ]
+  }
+ ]
+}

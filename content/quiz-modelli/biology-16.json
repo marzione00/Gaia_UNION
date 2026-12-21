@@ -1,0 +1,1014 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-16",
+ "planet": 90,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Le prime tracce della vita e il tempo geologico · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb16-dimezzamenti",
+   "topic": "nuclidi padri e figli",
+   "concepts": [
+    "decadimento radioattivo",
+    "nuclide padre",
+    "nuclide figlio"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1.0,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(n-round(n))"
+   ],
+   "answer": "pow(2,n)-1",
+   "check": "risposta-pow(2,n)+1",
+   "prompt": "Un minerale nasce senza nuclidi figli. Dopo \\({{n|1}}\\) tempi di dimezzamento, quanto vale il rapporto \\(D/P\\) fra nuclidi figli e nuclidi padri?",
+   "explanation": "Restano \\((1/2)^{ {{n|1}} }\\simeq1/{{pow(2,n)|2}}\\) dei padri, e per ogni padre rimasto i figli sono \\(2^{ {{n|1}} }-1\\): il rapporto vale \\({{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "pow(2,n)",
+     "why": "I figli sono i padri decaduti: \\(2^n-1\\) per ogni padre rimasto."
+    },
+    {
+     "value": "n",
+     "why": "Il rapporto cresce in modo esponenziale."
+    },
+    {
+     "value": "2*n",
+     "why": "Ogni tempo di dimezzamento dimezza i padri."
+    },
+    {
+     "value": "pow(2,n-1)",
+     "why": "Per ogni padre rimasto i figli sono \\(2^n-1\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb16-costante",
+   "topic": "la costante di decadimento",
+   "concepts": [
+    "costante di decadimento"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "T",
+     "from": 0.5,
+     "to": 60.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "ln(2)/T",
+   "check": "risposta-ln(2)/T",
+   "prompt": "Un sistema radiometrico ha tempo di dimezzamento di \\({{T|1}}\\) miliardi di anni. Quanto vale la sua costante di decadimento, per miliardo di anni?",
+   "explanation": "Con \\(\\lambda=\\ln2/t_{1/2}\\): \\(0{,}693/{{T|1}}\\simeq{{risposta|3}}\\) per miliardo di anni. Il numero di nuclei padri decresce come \\(e^{-\\lambda t}\\).",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "1/T",
+     "why": "La costante è \\(\\ln2/t_{1/2}\\)."
+    },
+    {
+     "value": "ln(2)*T",
+     "why": "La costante è l’inverso di un tempo."
+    },
+    {
+     "value": "log10(2)/T",
+     "why": "Si usa il logaritmo naturale."
+    },
+    {
+     "value": "0.5/T",
+     "why": "Il fattore è \\(\\ln2\\simeq0{,}693\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb16-eta",
+   "topic": "la datazione radiometrica",
+   "concepts": [
+    "datazione radiometrica"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "T",
+     "values": [
+      0.704,
+      1.248,
+      4.468,
+      49.6
+     ]
+    },
+    {
+     "name": "x",
+     "from": 0.01,
+     "to": 3.0,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "T/ln(2)*ln(1+x)",
+   "check": "risposta-T/ln(2)*ln(1+x)",
+   "prompt": "Un sistema radiometrico ha tempo di dimezzamento di \\({{T}}\\) miliardi di anni, e in un minerale chiuso il rapporto fra figli radiogenici e padri vale \\({{x|2}}\\). Quanti miliardi di anni ha il minerale?",
+   "explanation": "Con \\(t=\\frac{t_{1/2}}{\\ln2}\\ln(1+D/P)\\): \\({{T/ln(2)|3}}\\cdot\\ln{{1+x|2}}\\simeq{{risposta|3}}\\) miliardi di anni.",
+   "avanzato": true,
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "T*x",
+     "why": "Il rapporto cresce in modo esponenziale: serve il logaritmo."
+    },
+    {
+     "value": "T/ln(2)*ln(x)",
+     "why": "Il rapporto fra padri iniziali e attuali è \\(1+D/P\\)."
+    },
+    {
+     "value": "T*ln(1+x)",
+     "why": "Il tempo di dimezzamento va diviso per \\(\\ln2\\)."
+    },
+    {
+     "value": "T/ln(2)*log10(1+x)",
+     "why": "Si usa il logaritmo naturale."
+    }
+   ]
+  },
+  {
+   "id": "pb16-carbonio14",
+   "topic": "il tempo di dimezzamento",
+   "concepts": [
+    "tempo di dimezzamento"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "t",
+     "from": 1000,
+     "to": 45000,
+     "step": 500
+    }
+   ],
+   "guards": [
+    "max(0,abs(pow(0.5,t/5730)*100-max(100-t/5730*50,0.5))-2)",
+    "max(0,abs(t-5730)-800)"
+   ],
+   "answer": "pow(0.5,t/5730)*100",
+   "check": "risposta-pow(0.5,t/5730)*100",
+   "prompt": "Quale percentuale del carbonio-14 iniziale resta in un campione di \\({{t}}\\) anni, con un tempo di dimezzamento di 5730 anni?",
+   "explanation": "Sono passati \\({{t/5730|2}}\\) tempi di dimezzamento: resta \\((1/2)^{ {{t/5730|2}} }\\), cioè il \\({{risposta|2}}\\%\\). Oltre cinquantamila anni le quantità sono così piccole che basta una minima contaminazione a falsarle.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "max(100-t/5730*50,0.5)",
+     "why": "Il decadimento è esponenziale."
+    },
+    {
+     "value": "pow(0.5,5730/t)*100",
+     "why": "L’esponente è il tempo diviso per il tempo di dimezzamento."
+    },
+    {
+     "value": "100-pow(0.5,t/5730)*100",
+     "why": "Quella è la parte già decaduta."
+    },
+    {
+     "value": "exp(-t/5730)*100",
+     "why": "Il tempo di dimezzamento usa la base 1/2."
+    }
+   ]
+  },
+  {
+   "id": "pb16-sistema",
+   "topic": "quale orologio usare",
+   "concepts": [
+    "datazione radiometrica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 2,
+     "to": 45
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si vuole datare un osso di circa \\({{t}}\\) mila anni. Quale sistema radiometrico conviene usare?",
+   "explanation": "Il carbonio-14, con tempo di dimezzamento di 5730 anni, è adatto fino a circa cinquantamila anni e al materiale organico. Uranio-piombo e potassio-argon servono per rocce di milioni e miliardi di anni.",
+   "choices": [
+    {
+     "text": "carbonio-14",
+     "correct": true
+    },
+    {
+     "text": "uranio-238 e piombo-206",
+     "why": "Con 4,47 miliardi di anni di dimezzamento, in poche migliaia di anni si forma troppo poco piombo."
+    },
+    {
+     "text": "rubidio-stronzio",
+     "why": "Il rubidio-87 ha un dimezzamento di 49,6 miliardi di anni."
+    },
+    {
+     "text": "potassio-argon",
+     "why": "È adatto a rocce vulcaniche di milioni di anni."
+    },
+    {
+     "text": "nessuno, perché l’osso è troppo recente",
+     "why": "Il carbonio-14 copre proprio queste età."
+    }
+   ]
+  },
+  {
+   "id": "pb16-isocrona",
+   "topic": "il metodo dell’isocrona",
+   "concepts": [
+    "isocrona"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "x1",
+     "from": 0.2,
+     "to": 1.0,
+     "step": 0.1
+    },
+    {
+     "name": "x2",
+     "from": 1.5,
+     "to": 4.0,
+     "step": 0.1
+    },
+    {
+     "name": "mm",
+     "from": 0.005,
+     "to": 0.06,
+     "step": 0.001
+    }
+   ],
+   "guards": [
+    "abs(mm)"
+   ],
+   "answer": "49.6/ln(2)*ln(1+mm)",
+   "check": "risposta-49.6/ln(2)*ln(1+mm)",
+   "prompt": "Due minerali di una roccia hanno \\(^{87}\\mathrm{Rb}/^{86}\\mathrm{Sr}\\) uguale a \\({{x1|2}}\\) e \\({{x2|2}}\\), e \\(^{87}\\mathrm{Sr}/^{86}\\mathrm{Sr}\\) che differisce di \\({{mm*(x2-x1)*1000|2}}\\cdot10^{-3}\\). Con il tempo di dimezzamento del rubidio-87, 49,6 miliardi di anni, quanti miliardi di anni ha la roccia?",
+   "explanation": "La pendenza dell’isocrona è \\(m\\simeq{{mm*1000|1}}\\cdot10^{-3}\\); poiché \\(m=e^{\\lambda t}-1\\), l’età è \\(t=\\frac{49{,}6}{\\ln2}\\ln(1+m)\\simeq{{risposta|2}}\\) miliardi di anni. Con due soli punti passa sempre una retta: servono più minerali allineati.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "49.6*mm",
+     "why": "La pendenza vale \\(e^{\\lambda t}-1\\): serve il logaritmo."
+    },
+    {
+     "value": "49.6/ln(2)*ln(1+mm)*(x2-x1)",
+     "why": "La pendenza è già divisa per la differenza delle ascisse."
+    },
+    {
+     "value": "49.6/ln(2)*mm*10",
+     "why": "La pendenza vale \\(e^{\\lambda t}-1\\)."
+    },
+    {
+     "value": "4.468/ln(2)*ln(1+mm)",
+     "why": "Il rubidio-87 ha un tempo di dimezzamento di 49,6 miliardi di anni."
+    }
+   ]
+  },
+  {
+   "id": "pb16-chiuso",
+   "topic": "il sistema chiuso",
+   "concepts": [
+    "sistema chiuso"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Uno zircone perde di recente il \\({{p}}\\%\\) del suo piombo radiogenico. Che cosa accade alle età fornite dai due orologi uranio-piombo?",
+   "explanation": "Il metodo presuppone un sistema chiuso. Perdendo piombo, entrambi i rapporti calano e le età apparenti diventano più giovani e diverse fra loro: la discordanza dei due orologi rivela la perdita.",
+   "choices": [
+    {
+     "text": "diventano più giovani e discordanti fra loro",
+     "correct": true
+    },
+    {
+     "text": "restano esatte",
+     "why": "La datazione presuppone un sistema chiuso."
+    },
+    {
+     "text": "diventano più antiche",
+     "why": "Meno figli significa un’età apparente minore."
+    },
+    {
+     "text": "restano concordanti ma più antiche",
+     "why": "I due orologi reagiscono in modo diverso alla perdita."
+    },
+    {
+     "text": "diventano negative",
+     "why": "L’età apparente resta positiva."
+    }
+   ]
+  },
+  {
+   "id": "pb16-zircone",
+   "topic": "lo zircone",
+   "concepts": [
+    "zircone"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 4370,
+     "to": 4410,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un granello di zircone delle Jack Hills ha \\({{a}}\\) milioni di anni e un rapporto \\(^{18}\\mathrm O/^{16}\\mathrm O\\) un poco più alto di quello degli zirconi del mantello. Che cosa suggerisce?",
+   "explanation": "Lo zircone è resistente e conserva l’età della sua cristallizzazione. L’ossigeno pesante indica un magma con materiale alterato in precedenza da acqua liquida a bassa temperatura: acqua e forse crosta esistevano già fra 4,4 e 4,3 miliardi di anni fa.",
+   "choices": [
+    {
+     "text": "che esisteva già acqua liquida sulla Terra",
+     "correct": true
+    },
+    {
+     "text": "che lo zircone viene da Marte",
+     "why": "Gli zirconi delle Jack Hills sono terrestri."
+    },
+    {
+     "text": "che esisteva già la vita",
+     "why": "L’ossigeno pesante indica acqua, senza dire nulla della vita."
+    },
+    {
+     "text": "che la Terra non si era ancora formata",
+     "why": "La Terra si formò circa 4,5 miliardi di anni fa."
+    },
+    {
+     "text": "che lo zircone è stato contaminato",
+     "why": "Il rapporto è una proprietà del magma originario."
+    }
+   ]
+  },
+  {
+   "id": "pb16-calendario",
+   "topic": "la scala dei tempi geologici",
+   "concepts": [
+    "scala dei tempi geologici"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "t",
+     "from": 100,
+     "to": 4500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "365*(4567-t)/4567",
+   "check": "risposta-365*(4567-t)/4567",
+   "prompt": "In un calendario in cui la storia del Sistema solare, 4567 milioni di anni, dura 365 giorni, in quale giorno cade un evento di \\({{t}}\\) milioni di anni fa?",
+   "explanation": "Il giorno è \\(g=365\\cdot(4567-{{t}})/4567\\simeq{{risposta|1}}\\). Ogni giorno corrisponde a circa 12,5 milioni di anni.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "365*t/4567",
+     "why": "Si conta il tempo passato dalla formazione, \\(4567-t\\)."
+    },
+    {
+     "value": "(4567-t)/12.5/2",
+     "why": "Ogni giorno vale circa 12,5 milioni di anni."
+    },
+    {
+     "value": "365*(4567-t)/4567/7",
+     "why": "Si chiede il giorno dell’anno."
+    },
+    {
+     "value": "(4567-t)/365",
+     "why": "Il rapporto va moltiplicato per 365."
+    }
+   ]
+  },
+  {
+   "id": "pb16-eoni",
+   "topic": "gli eoni",
+   "concepts": [
+    "scala dei tempi geologici"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 2600,
+     "to": 4000,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una roccia sedimentaria ha \\({{t}}\\) milioni di anni. A quale eone appartiene?",
+   "explanation": "L’Archeano va da 4031 a 2500 milioni di anni fa: è l’eone delle prime rocce sedimentarie e delle prime tracce di vita, con un’atmosfera priva di ossigeno.",
+   "choices": [
+    {
+     "text": "Archeano",
+     "correct": true
+    },
+    {
+     "text": "Adeano",
+     "why": "L’Adeano finisce 4031 milioni di anni fa."
+    },
+    {
+     "text": "Proterozoico",
+     "why": "Il Proterozoico comincia 2500 milioni di anni fa."
+    },
+    {
+     "text": "Fanerozoico",
+     "why": "Il Fanerozoico comincia 538,8 milioni di anni fa."
+    },
+    {
+     "text": "Cambriano",
+     "why": "Il Cambriano apre il Fanerozoico, 538,8 milioni di anni fa."
+    }
+   ]
+  },
+  {
+   "id": "pb16-delta",
+   "topic": "il valore delta carbonio tredici",
+   "concepts": [
+    "delta carbonio tredici",
+    "rapporto isotopico"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "r",
+     "from": 10700,
+     "to": 11200,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "max(0,abs((r*1e-6/0.011113-1)*1000)-1)"
+   ],
+   "answer": "(r*1e-6/0.011113-1)*1000",
+   "check": "risposta-(r*1e-6/0.011113-1)*1000",
+   "prompt": "Un frammento di kerogene ha rapporto \\(^{13}\\mathrm C/^{12}\\mathrm C={{r*1e-6|6}}\\). Con \\(R_\\mathrm{VPDB}=0{,}011113\\), quanto vale \\(\\delta^{13}\\mathrm C\\)?",
+   "explanation": "Si ha \\(\\delta^{13}\\mathrm C=(R/R_\\mathrm{VPDB}-1)\\cdot1000\\simeq{{risposta|1}}\\,‰\\). La materia organica biologica sta intorno a \\(-25\\,‰\\), i carbonati vicino a zero, il carbonio del mantello a \\(-5\\,‰\\).",
+   "format": "\\({{valore|1}}\\,‰\\)",
+   "distractors": [
+    {
+     "value": "(0.011113/(r*1e-6)-1)*1000",
+     "why": "Il campione sta al numeratore."
+    },
+    {
+     "value": "(r*1e-6/0.011113-1)*100",
+     "why": "La notazione delta è in parti per mille."
+    },
+    {
+     "value": "(r*1e-6-0.011113)*1e6",
+     "why": "La differenza va divisa per il riferimento."
+    },
+    {
+     "value": "(r*1e-6/0.011180-1)*1000",
+     "why": "Il riferimento raccomandato è 0,011113."
+    }
+   ]
+  },
+  {
+   "id": "pb16-bilancio",
+   "topic": "il bilancio degli isotopi",
+   "concepts": [
+    "frazionamento isotopico",
+    "delta carbonio tredici"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "f",
+     "from": 0.1,
+     "to": 0.35,
+     "step": 0.01
+    },
+    {
+     "name": "o",
+     "from": -30,
+     "to": -20
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "(-5-f*o)/(1-f)",
+   "check": "risposta-(-5-f*o)/(1-f)",
+   "prompt": "Il carbonio entra nel sistema superficiale dal mantello con \\(\\delta=-5\\,‰\\), e una frazione \\(f={{f|2}}\\) è sepolta come materia organica con \\(\\delta={{o}}\\,‰\\). Quale \\(\\delta^{13}\\mathrm C\\) hanno i carbonati sepolti?",
+   "explanation": "Dalla conservazione \\(-5=f\\,\\delta_\\mathrm{org}+(1-f)\\,\\delta_\\mathrm{carb}\\) si ricava \\(\\delta_\\mathrm{carb}=(-5-{{f|2}}\\cdot({{o}}))/{{1-f|2}}\\simeq{{risposta|2}}\\,‰\\). Più sepoltura organica sposta i carbonati verso valori positivi.",
+   "format": "\\({{valore|2}}\\,‰\\)",
+   "distractors": [
+    {
+     "value": "-5-f*o",
+     "why": "Va divisa per la frazione dei carbonati, \\(1-f\\)."
+    },
+    {
+     "value": "(-5+f*o)/(1-f)",
+     "why": "Il contributo organico si sottrae."
+    },
+    {
+     "value": "(-5-f*o)/f",
+     "why": "I carbonati sono la frazione \\(1-f\\)."
+    },
+    {
+     "value": "-5",
+     "why": "Quello è il valore del carbonio che entra dal mantello."
+    }
+   ]
+  },
+  {
+   "id": "pb16-frazionamento",
+   "topic": "il frazionamento isotopico",
+   "concepts": [
+    "frazionamento isotopico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 15,
+     "to": 35
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La materia organica prodotta da organismi fotosintetici è più povera di carbonio-13 dei carbonati di circa \\({{d}}\\,‰\\). Perché?",
+   "explanation": "Il frazionamento è cinetico: l’anidride carbonica con il carbonio-12, un poco più leggera, reagisce un poco più in fretta nel sito attivo della RuBisCO, e la materia organica si arricchisce dell’isotopo leggero.",
+   "choices": [
+    {
+     "text": "perché gli enzimi che fissano il carbonio preferiscono il carbonio-12",
+     "correct": true
+    },
+    {
+     "text": "perché il carbonio-13 è radioattivo",
+     "why": "Entrambi gli isotopi sono stabili."
+    },
+    {
+     "text": "perché il carbonio-13 si trasforma in carbonio-12",
+     "why": "Gli isotopi stabili non si trasformano."
+    },
+    {
+     "text": "perché le rocce assorbono il carbonio-12",
+     "why": "L’effetto nasce nella fissazione biologica."
+    },
+    {
+     "text": "perché la vita produce carbonio-12",
+     "why": "La vita seleziona gli isotopi, senza produrli."
+    }
+   ]
+  },
+  {
+   "id": "pb16-abiotico",
+   "topic": "processi abiotici",
+   "concepts": [
+    "processo abiotico"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 150,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un sistema idrotermale a \\({{T}}\\ ^\\circ\\mathrm C\\) anidride carbonica e idrogeno formano composti organici su minerali catalizzatori, con \\(\\delta^{13}\\mathrm C\\) negativi. Che cosa insegna l’esperimento?",
+   "explanation": "Reazioni di tipo Fischer-Tropsch producono senza vita materia organica impoverita in carbonio-13: un valore negativo di \\(\\delta^{13}\\mathrm C\\) è compatibile con la vita, e da solo resta lontano da una dimostrazione.",
+   "choices": [
+    {
+     "text": "che un \\(\\delta^{13}\\mathrm C\\) negativo può nascere senza vita",
+     "correct": true
+    },
+    {
+     "text": "che ogni \\(\\delta^{13}\\mathrm C\\) negativo prova la vita",
+     "why": "Il processo è abiotico."
+    },
+    {
+     "text": "che la vita è nata in quel sistema",
+     "why": "L’esperimento è di laboratorio e senza organismi."
+    },
+    {
+     "text": "che gli isotopi sono inutili per cercare la vita",
+     "why": "Restano utili, insieme ad altre prove."
+    },
+    {
+     "text": "che i carbonati sono organici",
+     "why": "I carbonati sono carbonio inorganico."
+    }
+   ]
+  },
+  {
+   "id": "pb16-stromatoliti",
+   "topic": "le stromatoliti",
+   "concepts": [
+    "stromatolite"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 9
+    },
+    {
+     "name": "L",
+     "from": 2,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un affioramento lungo \\({{L}}\\ \\mathrm{km}\\), di 3,43 miliardi di anni, si riconoscono \\({{n}}\\) tipi di stromatoliti. Quale osservazione sostiene meglio la loro origine biologica?",
+   "explanation": "Forme simili alle stromatoliti possono nascere per precipitazione chimica. L’argomento più forte è l’associazione fra forma e ambiente: tipi diversi distribuiti in modo ordinato secondo la profondità, come nelle scogliere microbiche recenti.",
+   "choices": [
+    {
+     "text": "la distribuzione ordinata dei tipi secondo l’ambiente",
+     "correct": true
+    },
+    {
+     "text": "la forma a cupola",
+     "why": "Una cupola può formarsi anche senza vita."
+    },
+    {
+     "text": "le lamine perfettamente regolari",
+     "why": "La regolarità da sola è compatibile con la precipitazione chimica."
+    },
+    {
+     "text": "l’età molto antica",
+     "why": "L’età non dice nulla sull’origine."
+    },
+    {
+     "text": "il colore scuro",
+     "why": "Il colore dipende dalla composizione e dalla storia della roccia."
+    }
+   ]
+  },
+  {
+   "id": "pb16-microfossili",
+   "topic": "i microfossili e i loro imitatori",
+   "concepts": [
+    "microfossile"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 15
+    },
+    {
+     "name": "l",
+     "from": 5,
+     "to": 60,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella selce di Apex furono descritte \\({{n}}\\) specie di microfossili filamentosi lunghi fino a \\({{l}}\\ \\mathrm{\\mu m}\\), poi contestate. Perché riconoscere i microfossili più antichi è così difficile?",
+   "explanation": "Forme semplici, filamenti e sfere di pochi micrometri, si producono anche per processi minerali e idrotermali. Servono la composizione, il contesto, le strutture interne e la distribuzione: Brasier reinterpretò le strutture di Apex come prodotti abiotici.",
+   "choices": [
+    {
+     "text": "perché forme semplici di pochi micrometri si formano anche senza vita",
+     "correct": true
+    },
+    {
+     "text": "perché le cellule non lasciano mai tracce",
+     "why": "Nelle selci le cellule possono conservarsi."
+    },
+    {
+     "text": "perché i microscopi non vedono i micrometri",
+     "why": "Il problema è interpretare ciò che si vede."
+    },
+    {
+     "text": "perché le selci distruggono il carbonio",
+     "why": "Le selci conservano materia carboniosa."
+    },
+    {
+     "text": "perché i fossili antichi sono troppo grandi",
+     "why": "Si tratta di strutture microscopiche."
+    }
+   ]
+  },
+  {
+   "id": "pb16-biomarcatori",
+   "topic": "biomarcatori e contaminazione",
+   "concepts": [
+    "biomarcatore",
+    "contaminazione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2.5,
+     "to": 3.5,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una roccia di \\({{a|2}}\\) miliardi di anni si trovano steroidi tipici degli eucarioti. Perché la scoperta va presa con cautela?",
+   "explanation": "I biomarcatori sono molecole tipiche di gruppi di organismi. Le rocce sono attraversate per miliardi di anni da fluidi che trasportano materia organica recente, e una piccola contaminazione basta a introdurre molecole più giovani della roccia.",
+   "choices": [
+    {
+     "text": "le molecole possono essere arrivate dopo, per contaminazione",
+     "correct": true
+    },
+    {
+     "text": "gli steroidi non si conservano mai",
+     "why": "Molecole simili si conservano a lungo come derivati."
+    },
+    {
+     "text": "gli eucarioti producono soltanto DNA",
+     "why": "Gli eucarioti producono steroli nelle membrane."
+    },
+    {
+     "text": "le rocce antiche non contengono carbonio",
+     "why": "Molte rocce antiche contengono materia organica."
+    },
+    {
+     "text": "gli steroidi sono minerali",
+     "why": "Gli steroidi sono molecole organiche."
+    }
+   ]
+  },
+  {
+   "id": "pb16-miscela",
+   "topic": "quanto pesa una contaminazione",
+   "concepts": [
+    "contaminazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": -35,
+     "to": -15
+    },
+    {
+     "name": "b",
+     "from": -30,
+     "to": -20
+    },
+    {
+     "name": "c",
+     "from": 10,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "max(0,abs(a-b)-3)"
+   ],
+   "answer": "(100-c)/100*a+c/100*b",
+   "check": "risposta-((100-c)/100*a+c/100*b)",
+   "prompt": "Un kerogene antico con \\(\\delta^{13}\\mathrm C={{a}}\\,‰\\) viene contaminato da carbonio moderno con \\(\\delta^{13}\\mathrm C={{b}}\\,‰\\), pari al \\({{c}}\\%\\) del carbonio totale. Quale valore si misura?",
+   "explanation": "Il valore misurato è la media pesata: \\({{1-c/100|2}}\\cdot({{a}})+{{c/100|2}}\\cdot({{b}})\\simeq{{risposta|1}}\\,‰\\). Per gli isotopi una piccola contaminazione sposta poco il valore; per i biomarcatori, invece, conta la presenza di molecole estranee.",
+   "format": "\\({{valore|1}}\\,‰\\)",
+   "distractors": [
+    {
+     "value": "(a+b)/2",
+     "why": "I due contributi vanno pesati con le loro frazioni."
+    },
+    {
+     "value": "c/100*a+(100-c)/100*b",
+     "why": "Le frazioni sono scambiate."
+    },
+    {
+     "value": "a+c/100*b",
+     "why": "Il carbonio originale è la frazione \\(1-c\\)."
+    },
+    {
+     "value": "a",
+     "why": "La contaminazione sposta il valore."
+    }
+   ]
+  },
+  {
+   "id": "pb16-criteri",
+   "topic": "il criterio di biogenicità",
+   "concepts": [
+    "criterio di biogenicità",
+    "contesto geologico"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 3.0,
+     "to": 4.1,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Per una presunta traccia di vita di \\({{a|2}}\\) miliardi di anni si discute se sia biologica. Quale approccio è il più solido?",
+   "explanation": "Un criterio di biogenicità richiede un contesto geologico compatibile e ben datato, più linee di prova indipendenti, come forme, isotopi e molecole, e l’esclusione delle spiegazioni abiotiche plausibili.",
+   "choices": [
+    {
+     "text": "contesto geologico compatibile, più prove indipendenti e spiegazioni abiotiche escluse",
+     "correct": true
+    },
+    {
+     "text": "una sola misura isotopica molto negativa",
+     "why": "Un singolo indizio ha spiegazioni abiotiche."
+    },
+    {
+     "text": "la somiglianza della forma con un batterio attuale",
+     "why": "Le forme semplici hanno molti imitatori."
+    },
+    {
+     "text": "l’età più antica possibile",
+     "why": "L’età è indipendente dall’origine."
+    },
+    {
+     "text": "il parere dello scopritore",
+     "why": "Le prove vanno valutate in modo indipendente."
+    }
+   ]
+  },
+  {
+   "id": "pb16-potassio",
+   "topic": "la datazione potassio-argon",
+   "concepts": [
+    "datazione radiometrica",
+    "nuclide figlio"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.005,
+     "to": 0.2,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1.248/ln(2)*ln(1+x/0.107)",
+   "check": "risposta-1.248/ln(2)*ln(1+x/0.107)",
+   "prompt": "In un minerale il rapporto fra argon-40 radiogenico e potassio-40 vale \\({{x|3}}\\). Il 10,7% dei decadimenti del potassio-40 produce argon, e il tempo di dimezzamento è 1,248 miliardi di anni. Quanti miliardi di anni ha il minerale?",
+   "explanation": "Il rapporto fra tutti i figli e il padre è \\({{x|3}}/0{,}107\\simeq{{x/0.107|3}}\\), e l’età \\(t=\\frac{1{,}248}{\\ln2}\\ln(1+{{x/0.107|3}})\\simeq{{risposta|3}}\\) miliardi di anni.",
+   "avanzato": true,
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "1.248/ln(2)*ln(1+x)",
+     "why": "Solo il 10,7% dei decadimenti produce argon: va corretto il rapporto."
+    },
+    {
+     "value": "1.248/ln(2)*ln(1+x*0.107)",
+     "why": "Il rapporto va diviso per 0,107."
+    },
+    {
+     "value": "1.248*ln(1+x/0.107)",
+     "why": "Il tempo di dimezzamento va diviso per \\(\\ln2\\)."
+    },
+    {
+     "value": "1.248*x/0.107",
+     "why": "Serve il logaritmo di \\(1+D/P\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb16-dadi",
+   "topic": "decadimento con i dadi",
+   "concepts": [
+    "decadimento radioattivo",
+    "tempo di dimezzamento"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "f",
+     "values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      20
+     ]
+    },
+    {
+     "name": "N",
+     "from": 50,
+     "to": 500,
+     "step": 10
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "N*pow((f-1)/f,n)",
+   "check": "risposta-N*pow((f-1)/f,n)",
+   "prompt": "Si lanciano \\({{N}}\\) dadi a \\({{f}}\\) facce e a ogni lancio si tolgono quelli che mostrano una faccia scelta. Quanti dadi restano in media dopo \\({{n}}\\) lanci?",
+   "explanation": "Ogni dado sopravvive a un lancio con probabilità \\({{f-1}}/{{f}}\\): dopo \\({{n}}\\) lanci ne restano \\({{N}}\\cdot({{(f-1)/f|3}})^{ {{n}} }\\simeq{{risposta|1}}\\), come in un decadimento radioattivo con tempo di dimezzamento \\(\\ln2/\\ln({{f}}/{{f-1}})\\simeq{{ln(2)/ln(f/(f-1))|2}}\\) lanci.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "N*(1-1/f)",
+     "why": "Il fattore di sopravvivenza si applica a ogni lancio."
+    },
+    {
+     "value": "N*(1-pow((f-1)/f,n))",
+     "why": "Quelli sono i dadi già tolti."
+    },
+    {
+     "value": "N*pow(0.5,n)",
+     "why": "Il dado sparisce con probabilità \\(1/f\\) a ogni lancio."
+    },
+    {
+     "value": "N*pow((f-1)/f,n-1)",
+     "why": "Il fattore di sopravvivenza si applica a ciascuno degli \\(n\\) lanci."
+    }
+   ]
+  }
+ ]
+}

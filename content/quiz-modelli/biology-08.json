@@ -1,0 +1,1426 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-08",
+ "planet": 82,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Energia, enzimi e catalisi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb08-anabolismo",
+   "topic": "anabolismo",
+   "concepts": [
+    "metabolismo",
+    "anabolismo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 50,
+     "to": 1000,
+     "step": 25
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cellula unisce \\({{n}}\\) amminoacidi in una proteina consumando ATP. A quale parte del metabolismo appartiene il processo?",
+   "explanation": "Il metabolismo comprende il catabolismo, che demolisce molecole complesse ricavandone energia, e l’anabolismo, che costruisce molecole complesse consumando energia. Costruire una proteina con l’ATP è anabolismo.",
+   "choices": [
+    {
+     "text": "all’anabolismo",
+     "correct": true
+    },
+    {
+     "text": "al catabolismo",
+     "why": "Il catabolismo demolisce molecole e ricava energia."
+    },
+    {
+     "text": "alla fotosintesi",
+     "why": "La fotosintesi cattura la luce; qui si consuma ATP."
+    },
+    {
+     "text": "alla denaturazione",
+     "why": "La denaturazione è la perdita della forma di una proteina."
+    },
+    {
+     "text": "alla fermentazione",
+     "why": "La fermentazione è una via del catabolismo."
+    }
+   ]
+  },
+  {
+   "id": "pb08-catabolismo",
+   "topic": "catabolismo",
+   "concepts": [
+    "catabolismo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 5,
+     "to": 180,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cellula di lievito demolisce \\({{g}}\\ \\mathrm{mg}\\) di glucosio in molecole più piccole e intanto rigenera ATP. Come si chiama questa parte del metabolismo?",
+   "explanation": "Demolire molecole complesse ricavandone energia è il catabolismo; l’energia passa all’anabolismo attraverso poche molecole trasportatrici, come l’ATP e il NADH.",
+   "choices": [
+    {
+     "text": "catabolismo",
+     "correct": true
+    },
+    {
+     "text": "anabolismo",
+     "why": "L’anabolismo costruisce molecole consumando energia."
+    },
+    {
+     "text": "omeostasi",
+     "why": "L’omeostasi è il mantenimento di condizioni interne stabili."
+    },
+    {
+     "text": "fotosintesi",
+     "why": "La fotosintesi costruisce zuccheri usando la luce."
+    },
+    {
+     "text": "replicazione",
+     "why": "La replicazione copia il DNA."
+    }
+   ]
+  },
+  {
+   "id": "pb08-fototrofi",
+   "topic": "fototrofi e chemiotrofi",
+   "concepts": [
+    "fototrofi e chemiotrofi",
+    "autotrofi ed eterotrofi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 100,
+     "to": 4000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una sorgente sul fondo dell’oceano, a \\({{d}}\\ \\mathrm m\\) di profondità e senza luce, un microrganismo ricava energia dalla reazione fra idrogeno e diossido di carbonio e costruisce le proprie molecole dal diossido di carbonio. Come si classifica?",
+   "explanation": "Ricava energia da reazioni chimiche, ed è quindi chemiotrofo; costruisce le sue molecole dal diossido di carbonio, ed è quindi autotrofo. I chemioautotrofi sono i candidati più citati come primi organismi.",
+   "choices": [
+    {
+     "text": "chemioautotrofo",
+     "correct": true
+    },
+    {
+     "text": "fotoautotrofo",
+     "why": "Senza luce la sorgente di energia è chimica."
+    },
+    {
+     "text": "chemioeterotrofo",
+     "why": "Il carbonio viene dal diossido di carbonio."
+    },
+    {
+     "text": "fotoeterotrofo",
+     "why": "Né la luce né le molecole organiche servono a questo organismo."
+    },
+    {
+     "text": "un virus",
+     "why": "Un virus è privo di metabolismo proprio."
+    }
+   ]
+  },
+  {
+   "id": "pb08-eterotrofi",
+   "topic": "autotrofi ed eterotrofi",
+   "concepts": [
+    "autotrofi ed eterotrofi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "l",
+     "from": 400,
+     "to": 700,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(l)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un’alga cresce in acqua con sali minerali e diossido di carbonio, illuminata da luce di \\({{l}}\\ \\mathrm{nm}\\). Un pesce la mangia. Come si classificano i due organismi?",
+   "explanation": "L’alga ricava energia dalla luce e il carbonio dal diossido di carbonio: è fotoautotrofa. Il pesce ricava energia e carbonio dalle molecole organiche del cibo: è chemioeterotrofo.",
+   "choices": [
+    {
+     "text": "l’alga fotoautotrofa, il pesce chemioeterotrofo",
+     "correct": true
+    },
+    {
+     "text": "entrambi fotoautotrofi",
+     "why": "Il pesce usa molecole organiche già fatte."
+    },
+    {
+     "text": "l’alga chemioautotrofa, il pesce fotoeterotrofo",
+     "why": "L’alga usa la luce, il pesce il cibo."
+    },
+    {
+     "text": "entrambi chemioeterotrofi",
+     "why": "L’alga costruisce le sue molecole dal diossido di carbonio."
+    },
+    {
+     "text": "l’alga eterotrofa, il pesce autotrofo",
+     "why": "Le due etichette sono scambiate."
+    }
+   ]
+  },
+  {
+   "id": "pb08-potenza",
+   "topic": "primo principio della termodinamica",
+   "concepts": [
+    "primo principio della termodinamica"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "E",
+     "from": 5000,
+     "to": 15000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(E)"
+   ],
+   "answer": "E*1000/86400",
+   "check": "risposta-E*1000/86400",
+   "prompt": "Una persona consuma \\({{E}}\\ \\mathrm{kJ}\\) di energia chimica dal cibo in una giornata. A quale potenza media corrisponde?",
+   "explanation": "L’energia si conserva e si trasforma, quasi tutta in calore: \\({{E}}\\cdot1000\\ \\mathrm J/86\\,400\\ \\mathrm s\\simeq{{risposta|1}}\\ \\mathrm W\\), come una lampadina a incandescenza.",
+   "format": "\\({{valore|1}}\\ \\mathrm W\\)",
+   "distractors": [
+    {
+     "value": "E/86400",
+     "why": "L’energia va convertita in joule."
+    },
+    {
+     "value": "E*1000/3600",
+     "why": "Una giornata dura 86 400 secondi."
+    },
+    {
+     "value": "E*1000/1440",
+     "why": "La potenza si misura in joule al secondo."
+    },
+    {
+     "value": "E*1000/86400*4.186",
+     "why": "L’energia è già in kilojoule."
+    }
+   ]
+  },
+  {
+   "id": "pb08-entropia",
+   "topic": "secondo principio ed entropia",
+   "concepts": [
+    "secondo principio della termodinamica",
+    "entropia"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "m",
+     "from": 1,
+     "to": 99
+    }
+   ],
+   "guards": [
+    "abs(m)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un seme di \\({{m}}\\ \\mathrm{mg}\\) diventa una pianta ordinatissima. Perché la crescita rispetta il secondo principio della termodinamica?",
+   "explanation": "L’entropia totale dell’universo aumenta in ogni trasformazione spontanea. La pianta è un sistema aperto: diminuisce la propria entropia cedendo all’ambiente calore e molecole semplici, e l’entropia dell’ambiente aumenta di più.",
+   "choices": [
+    {
+     "text": "l’entropia dell’ambiente aumenta più di quanto diminuisca quella della pianta",
+     "correct": true
+    },
+    {
+     "text": "nei viventi il secondo principio è sospeso",
+     "why": "Il secondo principio vale per ogni sistema."
+    },
+    {
+     "text": "la pianta crea energia dal nulla",
+     "why": "Il primo principio esclude la creazione di energia."
+    },
+    {
+     "text": "l’entropia della pianta aumenta mentre cresce",
+     "why": "L’ordine della pianta corrisponde a un’entropia propria minore."
+    },
+    {
+     "text": "l’entropia si conserva",
+     "why": "Nelle trasformazioni spontanee l’entropia totale aumenta."
+    }
+   ]
+  },
+  {
+   "id": "pb08-gibbs",
+   "topic": "energia di Gibbs",
+   "concepts": [
+    "energia di Gibbs"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dH",
+     "from": -200,
+     "to": 200,
+     "step": 5
+    },
+    {
+     "name": "dS",
+     "from": -300,
+     "to": 300,
+     "step": 5
+    },
+    {
+     "name": "T",
+     "values": [
+      273,
+      298,
+      310,
+      350,
+      373
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,abs(dH-T*dS/1000)-2)",
+    "abs(dS)"
+   ],
+   "answer": "dH-T*dS/1000",
+   "check": "risposta-dH+T*dS/1000",
+   "prompt": "Una reazione ha \\(\\Delta H={{dH}}\\ \\mathrm{kJ/mol}\\) e \\(\\Delta S={{dS}}\\ \\mathrm{J/(mol\\,K)}\\). Quanto vale \\(\\Delta G\\) a \\({{T}}\\ \\mathrm K\\)?",
+   "explanation": "Con \\(\\Delta G=\\Delta H-T\\Delta S\\) e l’entropia in kilojoule: \\({{dH}}-{{T}}\\cdot({{dS/1000|3}})\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\). Se il valore è negativo la reazione è spontanea a quella temperatura.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "dH-T*dS",
+     "why": "L’entropia è in joule: va divisa per mille."
+    },
+    {
+     "value": "dH-(T-273)*dS/1000",
+     "why": "La temperatura va in kelvin."
+    },
+    {
+     "value": "dH+T*dS/1000",
+     "why": "Il termine entropico si sottrae."
+    },
+    {
+     "value": "T*dS/1000-dH",
+     "why": "La formula è \\(\\Delta H-T\\Delta S\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb08-esoergonica",
+   "topic": "reazione esoergonica",
+   "concepts": [
+    "reazione esoergonica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": -90.0,
+     "to": -3.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione ha, nelle condizioni della cellula, \\(\\Delta G={{g|1}}\\ \\mathrm{kJ/mol}\\). Che cosa si può dire?",
+   "explanation": "Con \\(\\Delta G<0\\) la reazione è esoergonica: è spontanea e può fornire lavoro. Il segno non dice nulla sulla velocità, che dipende dall’energia di attivazione.",
+   "choices": [
+    {
+     "text": "è esoergonica e può fornire lavoro, a una velocità ancora da stabilire",
+     "correct": true
+    },
+    {
+     "text": "è endoergonica e richiede energia",
+     "why": "Un \\(\\Delta G\\) negativo indica una reazione esoergonica."
+    },
+    {
+     "text": "è all’equilibrio",
+     "why": "All’equilibrio \\(\\Delta G=0\\)."
+    },
+    {
+     "text": "avviene di sicuro in pochi secondi",
+     "why": "La spontaneità è indipendente dalla velocità."
+    },
+    {
+     "text": "richiede un catalizzatore per essere spontanea",
+     "why": "Un catalizzatore cambia la velocità, lasciando invariato \\(\\Delta G\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb08-endoergonica",
+   "topic": "reazione endoergonica",
+   "concepts": [
+    "reazione endoergonica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "from": 3.0,
+     "to": 60.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sintesi ha \\(\\Delta G^{\\circ\\prime}=+{{g|1}}\\ \\mathrm{kJ/mol}\\). In che modo una cellula riesce a far procedere la reazione?",
+   "explanation": "Una reazione endoergonica richiede lavoro. La cellula la accoppia a una reazione esoergonica, di solito l’idrolisi dell’ATP, attraverso un intermedio comune, così che la somma diventi esoergonica.",
+   "choices": [
+    {
+     "text": "accoppiandola all’idrolisi dell’ATP con un intermedio comune",
+     "correct": true
+    },
+    {
+     "text": "aggiungendo un catalizzatore, che la rende spontanea",
+     "why": "Un catalizzatore lascia invariato l’equilibrio."
+    },
+    {
+     "text": "aspettando abbastanza a lungo",
+     "why": "Senza energia la reazione resta sfavorita all’equilibrio."
+    },
+    {
+     "text": "abbassando la temperatura a zero",
+     "why": "Così rallenterebbero tutte le reazioni."
+    },
+    {
+     "text": "idrolizzando ATP in un altro punto della cellula",
+     "why": "Senza un intermedio comune l’energia diventa calore."
+    }
+   ]
+  },
+  {
+   "id": "pb08-atp",
+   "topic": "il quoziente di reazione",
+   "concepts": [
+    "quoziente di reazione",
+    "idrolisi dell'ATP"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "b",
+     "from": 0.1,
+     "to": 2.0,
+     "step": 0.1
+    },
+    {
+     "name": "c",
+     "from": 1.0,
+     "to": 10.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "-30.5+8.314*310.15/1000*ln(b*c/a*1e-3)",
+   "check": "risposta+30.5-8.314*310.15/1000*ln(b*c/a*1e-3)",
+   "prompt": "In una cellula a \\(37\\ ^\\circ\\mathrm C\\) ci sono \\({{a|1}}\\ \\mathrm{mmol/L}\\) di ATP, \\({{b|1}}\\ \\mathrm{mmol/L}\\) di ADP e \\({{c|1}}\\ \\mathrm{mmol/L}\\) di fosfato. Con \\(\\Delta G^{\\circ\\prime}=-30{,}5\\ \\mathrm{kJ/mol}\\), quanto vale \\(\\Delta G\\) per l’idrolisi dell’ATP?",
+   "explanation": "Il quoziente è \\(Q=[\\mathrm{ADP}][\\mathrm P_i]/[\\mathrm{ATP}]\\simeq{{b*c/a*1e-3/pow(10,floor(log10(b*c/a*1e-3)))|2}}\\cdot10^{{{floor(log10(b*c/a*1e-3))}}}\\), con le concentrazioni in moli per litro; \\(RT\\ln Q\\simeq{{8.314*310.15/1000*ln(b*c/a*1e-3)|1}}\\ \\mathrm{kJ/mol}\\), e \\(\\Delta G\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\).",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "-30.5+8.314*310.15/1000*ln(b*c/a)",
+     "why": "Le concentrazioni vanno in moli per litro."
+    },
+    {
+     "value": "8.314*310.15/1000*ln(b*c/a*1e-3)",
+     "why": "Al termine \\(RT\\ln Q\\) va sommato \\(\\Delta G^{\\circ\\prime}\\)."
+    },
+    {
+     "value": "-30.5-8.314*310.15/1000*ln(b*c/a*1e-3)",
+     "why": "Il termine è \\(+RT\\ln Q\\)."
+    },
+    {
+     "value": "-30.5+8.314*310.15*ln(b*c/a*1e-3)",
+     "why": "Il prodotto \\(RT\\) va espresso in kilojoule per mole."
+    }
+   ]
+  },
+  {
+   "id": "pb08-equilibrio",
+   "topic": "costante di equilibrio",
+   "concepts": [
+    "energia di Gibbs",
+    "quoziente di reazione"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "g",
+     "from": -40.0,
+     "to": 40.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "max(0,abs(g)-1)"
+   ],
+   "answer": "exp(-g*1000/(8.314*298.15))",
+   "check": "risposta/exp(-g*1000/(8.314*298.15))-1",
+   "prompt": "Una reazione ha \\(\\Delta G^\\circ={{g|1}}\\ \\mathrm{kJ/mol}\\). Quanto vale la sua costante di equilibrio a \\(25\\ ^\\circ\\mathrm C\\)?",
+   "explanation": "All’equilibrio \\(\\Delta G=0\\) e \\(Q=K\\), quindi \\(K=e^{-\\Delta G^\\circ/(RT)}\\): con \\(RT\\simeq2{,}479\\ \\mathrm{kJ/mol}\\) si ottiene \\(K\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "exp(g*1000/(8.314*298.15))",
+     "why": "L’esponente ha il segno meno."
+    },
+    {
+     "value": "exp(-g/(8.314*298.15))",
+     "why": "L’energia va in joule per mole."
+    },
+    {
+     "value": "pow(10,-g*1000/(8.314*298.15))",
+     "why": "La formula usa l’esponenziale naturale."
+    },
+    {
+     "value": "exp(-g*1000/(8.314*25))",
+     "why": "La temperatura va in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pb08-accoppiamento",
+   "topic": "accoppiamento energetico",
+   "concepts": [
+    "accoppiamento energetico"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "x",
+     "from": 5.0,
+     "to": 150.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(x/30.5-round(x/30.5))"
+   ],
+   "answer": "ceil(x/30.5)",
+   "check": "risposta-ceil(x/30.5)",
+   "prompt": "Una sintesi ha \\(\\Delta G^{\\circ\\prime}=+{{x|1}}\\ \\mathrm{kJ/mol}\\). Quante molecole di ATP, ciascuna con \\(\\Delta G^{\\circ\\prime}=-30{,}5\\ \\mathrm{kJ/mol}\\), deve idrolizzare come minimo una reazione accoppiata perché la somma diventi esoergonica in condizioni standard?",
+   "explanation": "Serve \\({{x|1}}-30{,}5\\,n<0\\), cioè \\(n>{{x/30.5|2}}\\): almeno \\({{risposta}}\\) molecole di ATP. La glutammina, con \\(+14{,}2\\ \\mathrm{kJ/mol}\\), ne richiede una, e la somma vale \\(-16{,}3\\ \\mathrm{kJ/mol}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "floor(x/30.5)",
+     "why": "Con un ATP in meno la somma resta positiva."
+    },
+    {
+     "value": "ceil(x/30.5)+1",
+     "why": "Basta il numero minimo che rende la somma negativa."
+    },
+    {
+     "value": "ceil(x/14.2)",
+     "why": "Ogni ATP idrolizzato fornisce 30,5 kJ/mol."
+    },
+    {
+     "value": "ceil(x/30.5)*2",
+     "why": "Ogni molecola di ATP si conta una volta."
+    }
+   ]
+  },
+  {
+   "id": "pb08-transizione",
+   "topic": "lo stato di transizione",
+   "concepts": [
+    "stato di transizione",
+    "energia di attivazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Lo zucchero in una zuccheriera resta intatto per \\({{a}}\\) anni anche se la sua reazione con l’ossigeno libera circa 2870 kJ per mole. Perché?",
+   "explanation": "Fra reagenti e prodotti c’è una barriera, l’energia di attivazione: per reagire le molecole devono passare per lo stato di transizione, una configurazione ad alta energia in cui i legami vecchi si rompono e quelli nuovi si formano.",
+   "choices": [
+    {
+     "text": "l’energia di attivazione rende lentissimo il passaggio per lo stato di transizione",
+     "correct": true
+    },
+    {
+     "text": "la reazione è endoergonica",
+     "why": "La combustione del glucosio libera energia."
+    },
+    {
+     "text": "la reazione è all’equilibrio",
+     "why": "Lo zucchero e l’ossigeno sono lontanissimi dall’equilibrio."
+    },
+    {
+     "text": "lo zucchero è privo di legami da rompere",
+     "why": "Il glucosio ha molti legami."
+    },
+    {
+     "text": "l’ossigeno dell’aria è troppo poco",
+     "why": "L’ossigeno è abbondante; manca l’energia per superare la barriera."
+    }
+   ]
+  },
+  {
+   "id": "pb08-arrhenius",
+   "topic": "legge di Arrhenius",
+   "concepts": [
+    "legge di Arrhenius"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "Ea",
+     "from": 20,
+     "to": 120,
+     "step": 5
+    },
+    {
+     "name": "t1",
+     "from": 0,
+     "to": 40
+    },
+    {
+     "name": "dt",
+     "from": 5,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "max(0,abs(exp(Ea*1000/8.314*(1/(t1+273.15)-1/(t1+dt+273.15)))/pow(2,dt/10)-1)-0.03)"
+   ],
+   "answer": "exp(Ea*1000/8.314*(1/(t1+273.15)-1/(t1+dt+273.15)))",
+   "check": "risposta-exp(Ea*1000/8.314*(1/(t1+273.15)-1/(t1+dt+273.15)))",
+   "prompt": "Una reazione ha energia di attivazione di \\({{Ea}}\\ \\mathrm{kJ/mol}\\). Di quante volte accelera passando da \\({{t1}}\\) a \\({{t1+dt}}\\ ^\\circ\\mathrm C\\)?",
+   "explanation": "Con \\(k=A\\,e^{-E_a/(RT)}\\) il rapporto vale \\(\\exp[\\frac{E_a}{R}(\\frac1{T_1}-\\frac1{T_2})]\\), con le temperature in kelvin: \\(\\simeq{{risposta|2}}\\). Con 50 kJ/mol, da 25 a 35 °C, la velocità quasi raddoppia.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "exp(Ea/8.314*(1/(t1+273.15)-1/(t1+dt+273.15)))",
+     "why": "L’energia va in joule per mole."
+    },
+    {
+     "value": "exp(-Ea*1000/8.314*(1/(t1+273.15)-1/(t1+dt+273.15)))",
+     "why": "Scaldando la reazione accelera, e il rapporto supera uno."
+    },
+    {
+     "value": "(t1+dt+273.15)/(t1+273.15)",
+     "why": "La dipendenza dalla temperatura è esponenziale."
+    },
+    {
+     "value": "pow(2,dt/10)",
+     "why": "Il raddoppio ogni dieci gradi è soltanto una regola approssimata."
+    }
+   ]
+  },
+  {
+   "id": "pb08-accelerazione",
+   "topic": "abbassare la barriera",
+   "concepts": [
+    "energia di attivazione",
+    "catalizzatore"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "dE",
+     "from": 2,
+     "to": 60
+    },
+    {
+     "name": "T",
+     "values": [
+      273,
+      298,
+      310,
+      373
+     ]
+    }
+   ],
+   "guards": [
+    "abs(dE)"
+   ],
+   "answer": "exp(dE*1000/(8.314*T))",
+   "check": "risposta/exp(dE*1000/(8.314*T))-1",
+   "prompt": "Un catalizzatore abbassa l’energia di attivazione di \\({{dE}}\\ \\mathrm{kJ/mol}\\). Di quante volte accelera la reazione a \\({{T}}\\ \\mathrm K\\)?",
+   "explanation": "Il fattore è \\(e^{\\Delta E_a/(RT)}\\), con \\(RT={{8.314*T/1000|3}}\\ \\mathrm{kJ/mol}\\): \\(\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). A 25 °C ogni 5,7 kJ/mol in meno moltiplicano la velocità per dieci.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "exp(dE/(8.314*T))*10",
+     "why": "L’energia va in joule per mole."
+    },
+    {
+     "value": "pow(10,dE*1000/(8.314*T))",
+     "why": "Il fattore è un esponenziale naturale."
+    },
+    {
+     "value": "dE*1000/(8.314*T)",
+     "why": "Quello è l’esponente, e il fattore vale \\(e\\) elevato a questo numero."
+    },
+    {
+     "value": "exp(dE*1000/(8.314*T))/2",
+     "why": "Il fattore è il rapporto fra le due costanti, senza altri divisori."
+    }
+   ]
+  },
+  {
+   "id": "pb08-enzima",
+   "topic": "quanto abbassa la barriera un enzima",
+   "concepts": [
+    "enzima"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 20
+    },
+    {
+     "name": "T",
+     "values": [
+      273,
+      283,
+      293,
+      298,
+      303,
+      310
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "8.314*T*n*ln(10)/1000",
+   "check": "risposta-8.314*T*n*ln(10)/1000",
+   "prompt": "Un enzima accelera una reazione di \\(10^{ {{n}} }\\) volte a \\({{T}}\\ \\mathrm K\\). Di quanto abbassa l’energia di attivazione?",
+   "explanation": "Da \\(e^{\\Delta E_a/(RT)}=10^{ {{n}} }\\) si ricava \\(\\Delta E_a=RT\\cdot{{n}}\\ln10\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\): circa 5,7 kJ/mol per ogni fattore dieci.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "8.314*T*n/1000",
+     "why": "Va usato il logaritmo naturale di \\(10^n\\), cioè \\(n\\ln10\\)."
+    },
+    {
+     "value": "8.314*T*n*ln(10)",
+     "why": "Il risultato in joule per mole va diviso per mille."
+    },
+    {
+     "value": "8.314*T*ln(n)/1000",
+     "why": "Il logaritmo si calcola sul fattore \\(10^n\\)."
+    },
+    {
+     "value": "8.314*T*n*ln(10)/1000*2",
+     "why": "Il fattore è \\(e^{\\Delta E_a/(RT)}\\), senza altri fattori."
+    }
+   ]
+  },
+  {
+   "id": "pb08-catalizzatore",
+   "topic": "che cosa fa un catalizzatore",
+   "concepts": [
+    "catalizzatore"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "K",
+     "from": 2,
+     "to": 900,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(K)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una reazione ha costante di equilibrio \\(K={{K}}\\). Che cosa cambia aggiungendo un buon catalizzatore?",
+   "explanation": "Il catalizzatore abbassa la barriera allo stesso modo nei due versi: accelera la reazione diretta e quella inversa e fa raggiungere prima l’equilibrio, lasciando invariati \\(K\\) e \\(\\Delta G\\).",
+   "choices": [
+    {
+     "text": "si raggiunge prima l’equilibrio, con la stessa \\(K\\)",
+     "correct": true
+    },
+    {
+     "text": "la costante di equilibrio aumenta",
+     "why": "Il catalizzatore accelera entrambi i versi allo stesso modo."
+    },
+    {
+     "text": "la reazione diventa più esoergonica",
+     "why": "L’energia di Gibbs di reagenti e prodotti resta la stessa."
+    },
+    {
+     "text": "il catalizzatore si consuma con i reagenti",
+     "why": "Il catalizzatore torna come era a ogni ciclo."
+    },
+    {
+     "text": "soltanto la reazione diretta accelera",
+     "why": "La barriera si abbassa nei due versi."
+    }
+   ]
+  },
+  {
+   "id": "pb08-eterogenea",
+   "topic": "catalisi omogenea ed eterogenea",
+   "concepts": [
+    "catalisi omogenea ed eterogenea"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 100,
+     "to": 300,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nella sintesi industriale dell’ammoniaca, a \\({{p}}\\) atmosfere, l’azoto e l’idrogeno gassosi reagiscono sulla superficie di granuli di ferro. Che tipo di catalisi è?",
+   "explanation": "Il catalizzatore è in una fase diversa da quella dei reagenti, e le molecole reagiscono adsorbite sulla sua superficie: è catalisi eterogenea, come quella delle superfici minerali. Gli ioni disciolti e gli enzimi sono catalizzatori omogenei.",
+   "choices": [
+    {
+     "text": "eterogenea",
+     "correct": true
+    },
+    {
+     "text": "omogenea",
+     "why": "Ferro solido e gas sono in fasi diverse."
+    },
+    {
+     "text": "enzimatica",
+     "why": "Il ferro metallico è un catalizzatore inorganico."
+    },
+    {
+     "text": "autocatalisi",
+     "why": "Il prodotto, l’ammoniaca, è diverso dal catalizzatore."
+    },
+    {
+     "text": "nessuna, perché il ferro si consuma",
+     "why": "Il ferro resta e accelera la reazione."
+    }
+   ]
+  },
+  {
+   "id": "pb08-sito",
+   "topic": "il sito attivo",
+   "concepts": [
+    "sito attivo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1.0,
+     "to": 3.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il sito attivo di un enzima è una tasca di circa \\({{d|2}}\\ \\mathrm{nm}\\). Che cosa, secondo Pauling, gli permette di abbassare la barriera?",
+   "explanation": "Il sito attivo lega più fortemente lo stato di transizione che il substrato: stabilizzandolo, abbassa l’energia di attivazione. Molti enzimi cambiano forma legando il substrato, con un adattamento indotto.",
+   "choices": [
+    {
+     "text": "lega lo stato di transizione più fortemente del substrato",
+     "correct": true
+    },
+    {
+     "text": "lega il substrato in modo rigido, come una chiave nella serratura",
+     "why": "Molti enzimi cambiano forma legando il substrato."
+    },
+    {
+     "text": "fornisce calore al substrato",
+     "why": "L’enzima abbassa la barriera senza scaldare."
+    },
+    {
+     "text": "cambia il \\(\\Delta G\\) della reazione",
+     "why": "Il \\(\\Delta G\\) resta lo stesso."
+    },
+    {
+     "text": "consuma il substrato senza trasformarlo",
+     "why": "Il substrato diventa prodotto."
+    }
+   ]
+  },
+  {
+   "id": "pb08-cofattore",
+   "topic": "i cofattori",
+   "concepts": [
+    "cofattore"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1976,
+     "to": 2030
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel \\({{a}}\\) una ricercatrice osserva che il NAD, il FAD e il coenzima A contengono un nucleotide che non partecipa alla reazione. Come interpretò Harold White questa osservazione nel 1976?",
+   "explanation": "I cofattori sono piccole molecole che aiutano gli enzimi portando elettroni o gruppi chimici. White propose che fossero fossili molecolari di un’epoca in cui i catalizzatori erano di RNA, e che il nucleotide servisse ad attaccarli all’RNA.",
+   "choices": [
+    {
+     "text": "come fossili molecolari di un’epoca di catalizzatori a RNA",
+     "correct": true
+    },
+    {
+     "text": "come errori di sintesi senza significato",
+     "why": "Il nucleotide è presente in molti cofattori diversi."
+    },
+    {
+     "text": "come prova che i cofattori sono proteine",
+     "why": "I cofattori sono piccole molecole, prive di catene di amminoacidi."
+    },
+    {
+     "text": "come sorgente di energia per la reazione",
+     "why": "Il nucleotide resta estraneo alla chimica della reazione."
+    },
+    {
+     "text": "come resti di virus",
+     "why": "I cofattori sono molecole del metabolismo di ogni cellula."
+    }
+   ]
+  },
+  {
+   "id": "pb08-michaelis",
+   "topic": "equazione di Michaelis-Menten",
+   "concepts": [
+    "equazione di Michaelis-Menten"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Vm",
+     "from": 5,
+     "to": 30
+    },
+    {
+     "name": "Km",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.5
+    },
+    {
+     "name": "S",
+     "from": 0.5,
+     "to": 20.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(S-Km)"
+   ],
+   "answer": "Vm*S/(Km+S)",
+   "check": "risposta-Vm*S/(Km+S)",
+   "prompt": "Un enzima ha \\(V_\\mathrm{max}={{Vm}}\\ \\mathrm{\\mu mol/min}\\) e \\(K_m={{Km|1}}\\ \\mathrm{mmol/L}\\). Quale velocità iniziale raggiunge con \\([\\mathrm S]={{S|1}}\\ \\mathrm{mmol/L}\\)?",
+   "explanation": "Con \\(v=V_\\mathrm{max}[\\mathrm S]/(K_m+[\\mathrm S])\\): \\({{Vm}}\\cdot{{S|1}}/({{Km|1}}+{{S|1}})\\simeq{{risposta|2}}\\ \\mathrm{\\mu mol/min}\\). Per \\([\\mathrm S]=K_m\\) la velocità sarebbe metà del massimo.",
+   "format": "\\({{valore|2}}\\ \\mathrm{\\mu mol/min}\\)",
+   "distractors": [
+    {
+     "value": "Vm*S/Km",
+     "why": "Quella approssimazione vale soltanto per \\([\\mathrm S]\\ll K_m\\)."
+    },
+    {
+     "value": "Vm*Km/(Km+S)",
+     "why": "Al numeratore va la concentrazione del substrato."
+    },
+    {
+     "value": "Vm",
+     "why": "La velocità massima si raggiunge soltanto a saturazione."
+    },
+    {
+     "value": "Vm/2",
+     "why": "Metà del massimo si ha per \\([\\mathrm S]=K_m\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb08-saturazione",
+   "topic": "quanto substrato serve",
+   "concepts": [
+    "equazione di Michaelis-Menten"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Km",
+     "from": 0.2,
+     "to": 8.0,
+     "step": 0.2
+    },
+    {
+     "name": "f",
+     "values": [
+      0.6,
+      0.75,
+      0.8,
+      0.9,
+      0.95,
+      0.99
+     ]
+    }
+   ],
+   "guards": [
+    "abs(Km)"
+   ],
+   "answer": "Km*f/(1-f)",
+   "check": "risposta-Km*f/(1-f)",
+   "prompt": "Un enzima ha \\(K_m={{Km|1}}\\ \\mathrm{mmol/L}\\). Quale concentrazione di substrato serve per lavorare al \\({{f*100}}\\%\\) della velocità massima?",
+   "explanation": "Da \\(f=[\\mathrm S]/(K_m+[\\mathrm S])\\) si ricava \\([\\mathrm S]=K_m\\,f/(1-f)\\simeq{{risposta|2}}\\ \\mathrm{mmol/L}\\). Per il 90% serve \\(9K_m\\): l’avvicinamento alla saturazione è lento.",
+   "format": "\\({{valore|2}}\\ \\mathrm{mmol/L}\\)",
+   "distractors": [
+    {
+     "value": "Km*f",
+     "why": "La velocità cresce meno che in proporzione al substrato."
+    },
+    {
+     "value": "Km*(1+f)",
+     "why": "La concentrazione cresce come \\(f/(1-f)\\)."
+    },
+    {
+     "value": "Km/f",
+     "why": "Da \\(f=[\\mathrm S]/(K_m+[\\mathrm S])\\) si ricava \\([\\mathrm S]=K_m f/(1-f)\\)."
+    },
+    {
+     "value": "Km*f/(1-f)/2",
+     "why": "La formula è \\(K_m f/(1-f)\\), senza altri fattori."
+    }
+   ]
+  },
+  {
+   "id": "pb08-turnover",
+   "topic": "il numero di turnover",
+   "concepts": [
+    "numero di turnover"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "Vm",
+     "from": 1,
+     "to": 200
+    },
+    {
+     "name": "E",
+     "from": 1,
+     "to": 100
+    }
+   ],
+   "guards": [
+    "abs(Vm)"
+   ],
+   "answer": "Vm*1000/E",
+   "check": "risposta-Vm*1000/E",
+   "prompt": "Una soluzione contiene \\({{E}}\\ \\mathrm{nmol/L}\\) di un enzima, che a saturazione trasforma \\({{Vm}}\\ \\mathrm{\\mu mol/(L\\,s)}\\) di substrato. Quanto vale il numero di turnover \\(k_\\mathrm{cat}\\)?",
+   "explanation": "Da \\(V_\\mathrm{max}=k_\\mathrm{cat}[\\mathrm E]\\): \\(k_\\mathrm{cat}={{Vm}}\\cdot10^{-6}/({{E}}\\cdot10^{-9})\\simeq{{risposta|1}}\\ \\mathrm{s^{-1}}\\). La catalasi arriva a milioni di reazioni al secondo.",
+   "format": "\\({{valore|1}}\\ \\mathrm{s^{-1}}\\)",
+   "distractors": [
+    {
+     "value": "Vm*10/E",
+     "why": "Una micromole vale mille nanomoli."
+    },
+    {
+     "value": "E/Vm*1000",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "Vm*1e6/E",
+     "why": "Una micromole vale mille nanomoli."
+    },
+    {
+     "value": "Vm*1000/E*60",
+     "why": "La velocità è già al secondo."
+    }
+   ]
+  },
+  {
+   "id": "pb08-efficienza",
+   "topic": "efficienza catalitica",
+   "concepts": [
+    "efficienza catalitica"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.0,
+     "to": 9.9,
+     "step": 0.1
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "Km",
+     "from": 1,
+     "to": 900
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "a*pow(10,b)/(Km*1e-6)",
+   "check": "risposta/(a*pow(10,b)/(Km*1e-6))-1",
+   "prompt": "Un enzima ha \\(k_\\mathrm{cat}={{a|1}}\\cdot10^{ {{b}} }\\ \\mathrm{s^{-1}}\\) e \\(K_m={{Km}}\\ \\mathrm{\\mu mol/L}\\). Quanto vale la sua efficienza catalitica \\(k_\\mathrm{cat}/K_m\\)?",
+   "explanation": "Con \\(K_m\\) in moli per litro, \\({{Km}}\\cdot10^{-6}\\): \\(k_\\mathrm{cat}/K_m\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{L/(mol\\,s)}\\). Fra \\(10^8\\) e \\(10^9\\) l’enzima è limitato soltanto dalla diffusione.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{L/(mol\\,s)}\\)",
+   "distractors": [
+    {
+     "value": "a*pow(10,b)/Km",
+     "why": "La costante di Michaelis va in moli per litro."
+    },
+    {
+     "value": "a*pow(10,b)*Km*1e-6",
+     "why": "L’efficienza è un rapporto."
+    },
+    {
+     "value": "a*pow(10,b)/(Km*1e-3)",
+     "why": "Una micromole vale \\(10^{-6}\\) moli."
+    },
+    {
+     "value": "Km*1e-6/(a*pow(10,b))",
+     "why": "Il rapporto è rovesciato."
+    }
+   ]
+  },
+  {
+   "id": "pb08-competitivo",
+   "topic": "inibitore competitivo",
+   "concepts": [
+    "inibitore competitivo"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Vm",
+     "from": 5,
+     "to": 30
+    },
+    {
+     "name": "Km",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.5
+    },
+    {
+     "name": "S",
+     "from": 1.0,
+     "to": 20.0,
+     "step": 0.5
+    },
+    {
+     "name": "al",
+     "values": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(S)"
+   ],
+   "answer": "Vm*S/(al*Km+S)",
+   "check": "risposta-Vm*S/(al*Km+S)",
+   "prompt": "Un enzima ha \\(V_\\mathrm{max}={{Vm}}\\ \\mathrm{\\mu mol/min}\\) e \\(K_m={{Km|1}}\\ \\mathrm{mmol/L}\\). Un inibitore competitivo moltiplica per \\({{al}}\\) la costante di Michaelis apparente. Quale velocità si misura con \\([\\mathrm S]={{S|1}}\\ \\mathrm{mmol/L}\\)?",
+   "explanation": "L’inibitore competitivo occupa il sito attivo: la velocità massima resta la stessa e \\(K_m\\) apparente diventa \\({{al*Km|1}}\\ \\mathrm{mmol/L}\\). Si ottiene \\(v\\simeq{{risposta|2}}\\ \\mathrm{\\mu mol/min}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{\\mu mol/min}\\)",
+   "distractors": [
+    {
+     "value": "Vm*S/(Km+S)",
+     "why": "Quella è la velocità senza inibitore."
+    },
+    {
+     "value": "Vm/al*S/(Km+S)",
+     "why": "Così agisce un inibitore non competitivo."
+    },
+    {
+     "value": "Vm*S/(Km+al*S)",
+     "why": "L’inibitore moltiplica la costante di Michaelis."
+    },
+    {
+     "value": "Vm*S/(al*Km+S)/al",
+     "why": "La velocità massima resta invariata."
+    }
+   ]
+  },
+  {
+   "id": "pb08-noncompetitivo",
+   "topic": "inibitore non competitivo",
+   "concepts": [
+    "inibitore non competitivo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "Vm",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(Vm)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Con un inibitore la velocità massima di un enzima scende da \\({{Vm}}\\) a \\({{Vm/2|1}}\\ \\mathrm{\\mu mol/min}\\), mentre la costante di Michaelis resta la stessa. Di che inibitore si tratta?",
+   "explanation": "Un inibitore non competitivo si lega fuori dal sito attivo e riduce la frazione di enzimi attivi: abbassa la velocità massima e lascia invariata \\(K_m\\). Un inibitore competitivo farebbe il contrario.",
+   "choices": [
+    {
+     "text": "non competitivo",
+     "correct": true
+    },
+    {
+     "text": "competitivo",
+     "why": "Un competitivo aumenta \\(K_m\\) apparente e lascia invariata la velocità massima."
+    },
+    {
+     "text": "un cofattore",
+     "why": "Un cofattore aiuta l’enzima a lavorare."
+    },
+    {
+     "text": "un substrato più abbondante",
+     "why": "Il substrato aumenta la velocità."
+    },
+    {
+     "text": "un catalizzatore minerale",
+     "why": "Il fenomeno descritto è un’inibizione."
+    }
+   ]
+  },
+  {
+   "id": "pb08-denaturazione",
+   "topic": "temperatura, pH e denaturazione",
+   "concepts": [
+    "denaturazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 50,
+     "to": 90
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un enzima umano viene scaldato a \\({{T}}\\ ^\\circ\\mathrm C\\), ben sopra la sua temperatura ottimale, e la sua attività crolla. Perché?",
+   "explanation": "Il calore accelera le reazioni, ma oltre l’ottimo rompe i legami deboli che tengono ripiegata la proteina: l’enzima si denatura e perde la forma del sito attivo. Gli enzimi delle sorgenti calde resistono oltre gli 80 °C.",
+   "choices": [
+    {
+     "text": "l’enzima si denatura e perde la forma del sito attivo",
+     "correct": true
+    },
+    {
+     "text": "la legge di Arrhenius prevede un rallentamento al crescere della temperatura",
+     "why": "Secondo Arrhenius la velocità cresce con la temperatura."
+    },
+    {
+     "text": "il substrato evapora",
+     "why": "L’attività cala per un cambiamento della proteina."
+    },
+    {
+     "text": "l’enzima diventa un inibitore competitivo",
+     "why": "La proteina perde la sua forma."
+    },
+    {
+     "text": "il \\(\\Delta G\\) della reazione cambia segno",
+     "why": "Il problema riguarda il catalizzatore."
+    }
+   ]
+  },
+  {
+   "id": "pb08-minerali",
+   "topic": "catalizzatori minerali",
+   "concepts": [
+    "catalizzatori minerali"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 60,
+     "to": 140,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Leghe naturali di nichel e ferro, con idrogeno e diossido di carbonio a \\({{T}}\\ ^\\circ\\mathrm C\\), producono molecole organiche senza enzimi. Quali, negli esperimenti del 2020 di un gruppo di Düsseldorf?",
+   "explanation": "Si formano formiato, acetato e piruvato, le stesse molecole della via con cui alcuni microrganismi fissano il carbonio. I solfuri di ferro e nichel ricordano anche i gruppi ferro-zolfo di molti enzimi antichi.",
+   "choices": [
+    {
+     "text": "formiato, acetato e piruvato",
+     "correct": true
+    },
+    {
+     "text": "proteine complete",
+     "why": "Si formano piccole molecole organiche."
+    },
+    {
+     "text": "RNA a doppio filamento",
+     "why": "I prodotti contengono pochi atomi di carbonio."
+    },
+    {
+     "text": "glucosio e saccarosio",
+     "why": "I prodotti sono acidi carbossilici semplici."
+    },
+    {
+     "text": "soltanto metano",
+     "why": "Si formano anche acetato e piruvato."
+    }
+   ]
+  },
+  {
+   "id": "pb08-ribozimi",
+   "topic": "i ribozimi",
+   "concepts": [
+    "ribozimi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 50,
+     "to": 300,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel ribosoma il legame peptidico fra due di \\({{n}}\\) amminoacidi viene formato da una parte fatta di RNA. Che cosa mostra questo fatto?",
+   "explanation": "Il cuore catalitico del ribosoma è un ribozima: l’RNA può catalizzare reazioni. Da qui l’ipotesi che nelle prime forme di vita l’RNA abbia svolto insieme il ruolo dei geni e quello degli enzimi.",
+   "choices": [
+    {
+     "text": "che l’RNA può fare da catalizzatore, come un enzima",
+     "correct": true
+    },
+    {
+     "text": "che tutti gli enzimi sono fatti di RNA",
+     "why": "Quasi tutti gli enzimi sono proteine."
+    },
+    {
+     "text": "che il ribosoma è privo di proteine",
+     "why": "Il ribosoma contiene anche molte proteine."
+    },
+    {
+     "text": "che le proteine sono più antiche dell’RNA",
+     "why": "Il fatto suggerisce piuttosto il contrario."
+    },
+    {
+     "text": "che l’RNA è un cofattore metallico",
+     "why": "L’RNA è un polimero di nucleotidi."
+    }
+   ]
+  }
+ ]
+}

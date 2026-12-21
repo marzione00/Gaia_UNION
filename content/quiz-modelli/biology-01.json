@@ -1,0 +1,1251 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-01",
+ "planet": 75,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Che cos'è la vita · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb01-fiamma",
+   "topic": "proprietà dei viventi",
+   "concepts": [
+    "proprietà dei viventi",
+    "casi limite"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una fiamma consuma combustibile, cresce e, con una scintilla, accende un nuovo fuoco a \\({{d}}\\ \\mathrm m\\) di distanza. Perché non la si considera viva?",
+   "explanation": "La fiamma ha qualcosa che somiglia a un metabolismo e sembra riprodursi, ma ogni nuovo fuoco riparte da zero: manca un’informazione ereditaria che si copia, varia e viene selezionata.",
+   "choices": [
+    {
+     "text": "manca un’informazione ereditaria che si copia, varia e viene selezionata",
+     "correct": true
+    },
+    {
+     "text": "perché non trasforma energia",
+     "why": "La fiamma trasforma energia chimica in calore e luce, come un metabolismo."
+    },
+    {
+     "text": "perché non cresce",
+     "why": "La fiamma cresce finché trova combustibile e ossigeno."
+    },
+    {
+     "text": "perché è troppo calda per la chimica della vita",
+     "why": "La temperatura da sola decide poco: alcuni archei crescono oltre 100 °C."
+    },
+    {
+     "text": "perché non contiene carbonio",
+     "why": "Il combustibile e i prodotti della fiamma contengono carbonio."
+    }
+   ]
+  },
+  {
+   "id": "pb01-mulo",
+   "topic": "riproduzione e casi limite",
+   "concepts": [
+    "riproduzione",
+    "casi limite"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un mulo di \\({{a}}\\) anni respira, mangia e mantiene costante la temperatura del corpo, ma è sterile. Che cosa insegna il suo caso?",
+   "explanation": "Il mulo è certamente vivo eppure è sterile. Ciascuna proprietà dei viventi, presa da sola, lascia fuori qualche organismo o fa entrare qualcosa privo di vita.",
+   "choices": [
+    {
+     "text": "una proprietà presa da sola lascia fuori organismi certamente vivi",
+     "correct": true
+    },
+    {
+     "text": "che il mulo va considerato un oggetto inanimato",
+     "why": "Il mulo ha metabolismo e omeostasi, e nessuno lo considera privo di vita."
+    },
+    {
+     "text": "che la riproduzione basta a definire la vita",
+     "why": "Il caso mostra proprio che la riproduzione da sola lascia fuori un vivente."
+    },
+    {
+     "text": "che il mulo si riproduce per frammentazione",
+     "why": "Il mulo non si moltiplica in alcun modo."
+    },
+    {
+     "text": "che la sterilità è un caso di criptobiosi",
+     "why": "La criptobiosi è una sospensione del metabolismo, che nel mulo resta attivo."
+    }
+   ]
+  },
+  {
+   "id": "pb01-nasa",
+   "topic": "definizione operativa",
+   "concepts": [
+    "definizione operativa della NASA",
+    "evoluzione per selezione naturale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 0,
+     "to": 90,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(T)+1"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una sonda trova in un lago a \\({{T}}\\ ^\\circ\\mathrm C\\) un sistema chimico che consuma sostanze e ne produce altre. Secondo la definizione operativa della NASA, che cosa resterebbe da mostrare per chiamarlo vita?",
+   "explanation": "La definizione operativa della NASA parla di un sistema chimico autosostenuto capace di evoluzione darwiniana: oltre a mantenersi da sé, il sistema deve trasmettere variazioni ereditarie su cui agisce la selezione.",
+   "choices": [
+    {
+     "text": "che si mantiene da sé ed è capace di evoluzione darwiniana",
+     "correct": true
+    },
+    {
+     "text": "che contiene molecole di carbonio",
+     "why": "Il carbonio compare in moltissimi processi non viventi."
+    },
+    {
+     "text": "che si muove nel lago",
+     "why": "Il movimento è assente in molti viventi e presente in molti sistemi non viventi."
+    },
+    {
+     "text": "che è fatto di cellule con DNA",
+     "why": "La definizione è chimica e generale: lascia aperta una vita diversa da quella terrestre."
+    },
+    {
+     "text": "che produce ossigeno",
+     "why": "Molti organismi non producono ossigeno, e la fotosintesi non è richiesta."
+    }
+   ]
+  },
+  {
+   "id": "pb01-virus",
+   "topic": "virus",
+   "concepts": [
+    "virus",
+    "metabolismo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un virus resta per \\({{g}}\\) giorni in una goccia d’acqua lontano da qualunque cellula. Che cosa fa nel frattempo?",
+   "explanation": "Fuori da una cellula un virus è privo di metabolismo: non produce energia e non costruisce molecole. Si moltiplica soltanto dentro una cellula ospite, usandone ribosomi ed enzimi.",
+   "choices": [
+    {
+     "text": "nessuna attività: senza una cellula ospite non ha metabolismo",
+     "correct": true
+    },
+    {
+     "text": "si moltiplica lentamente",
+     "why": "Un virus si moltiplica soltanto dentro una cellula ospite."
+    },
+    {
+     "text": "costruisce proteine con i propri ribosomi",
+     "why": "Un virus è privo di ribosomi e usa quelli della cellula che infetta."
+    },
+    {
+     "text": "produce energia con la fotosintesi",
+     "why": "Un virus non trasforma energia in alcun modo."
+    },
+    {
+     "text": "accumula mutazioni copiando il genoma",
+     "why": "Il genoma si copia, e muta, soltanto dentro una cellula."
+    }
+   ]
+  },
+  {
+   "id": "pb01-genoma",
+   "topic": "virus giganti e cellula minima",
+   "concepts": [
+    "virus"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 600,
+     "to": 2500,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "a*1000/531560",
+   "check": "risposta-a*1000/531560",
+   "prompt": "Un virus gigante ha un genoma di \\({{a}}\\) migliaia di coppie di basi; la cellula sintetica minima JCVI-syn3.0 ne ha \\(531\\,560\\). Quante volte è più lungo il genoma del virus?",
+   "explanation": "Il rapporto è \\({{a*1000}}/531\\,560\\simeq{{risposta|2}}\\). La lunghezza del genoma lascia aperta l’autosufficienza: al virus mancano ribosomi e metabolismo, che la cellula minima possiede.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "531560/(a*1000)",
+     "why": "Il rapporto è rovesciato: il genoma del virus va al numeratore."
+    },
+    {
+     "value": "a*1e6/531560",
+     "why": "Le migliaia di coppie di basi si moltiplicano per mille, una volta sola."
+    },
+    {
+     "value": "(a*1000-531560)/1000",
+     "why": "Quella è la differenza in migliaia di coppie, e si chiede un rapporto."
+    },
+    {
+     "value": "2*a*1000/531560",
+     "why": "Ogni coppia di basi si conta una volta sola."
+    }
+   ]
+  },
+  {
+   "id": "pb01-omeostasi",
+   "topic": "omeostasi",
+   "concepts": [
+    "omeostasi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 4.0,
+     "to": 6.0,
+     "step": 0.5
+    },
+    {
+     "name": "b",
+     "from": 8.0,
+     "to": 10.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un batterio vive in acque il cui pH oscilla fra \\({{a}}\\) e \\({{b}}\\), ma il suo citoplasma resta vicino a pH 7,5. Quale proprietà dei viventi mostra?",
+   "explanation": "Mantenere stabile l’ambiente interno mentre quello esterno cambia è l’omeostasi; la cellula la ottiene pompando ioni attraverso la membrana, con un costo in energia.",
+   "choices": [
+    {
+     "text": "l’omeostasi",
+     "correct": true
+    },
+    {
+     "text": "la riproduzione",
+     "why": "La riproduzione riguarda la nascita di nuovi individui."
+    },
+    {
+     "text": "l’evoluzione per selezione naturale",
+     "why": "L’evoluzione cambia le popolazioni attraverso le generazioni."
+    },
+    {
+     "text": "la criptobiosi",
+     "why": "Nella criptobiosi il metabolismo si sospende, mentre qui la cellula lavora."
+    },
+    {
+     "text": "la crescita",
+     "why": "Le dimensioni della cellula restano le stesse: varia l’ambiente esterno."
+    }
+   ]
+  },
+  {
+   "id": "pb01-ordine",
+   "topic": "metabolismo e termodinamica",
+   "concepts": [
+    "metabolismo",
+    "fonti di energia per la vita"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": 5,
+     "to": 45
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cellula a \\({{T}}\\ ^\\circ\\mathrm C\\) mantiene un alto grado di ordine interno, mentre l’entropia dell’universo tende ad aumentare. Come ci riesce?",
+   "explanation": "Come osservò Schrödinger, la cellula è un sistema aperto: importa energia di alta qualità, luce o molecole ricche di energia, e cede all’ambiente calore e scarti, così l’entropia complessiva cresce.",
+   "choices": [
+    {
+     "text": "è un sistema aperto: importa energia e cede calore e scarti all’ambiente",
+     "correct": true
+    },
+    {
+     "text": "diminuisce l’entropia dell’universo",
+     "why": "L’entropia complessiva cresce sempre: diminuisce soltanto quella interna."
+    },
+    {
+     "text": "è un sistema isolato che conserva l’ordine iniziale",
+     "why": "Un sistema isolato perde ordine col tempo."
+    },
+    {
+     "text": "lavora senza consumare energia",
+     "why": "Mantenere l’ordine richiede un flusso continuo di energia."
+    },
+    {
+     "text": "sfugge al secondo principio della termodinamica",
+     "why": "I viventi rispettano il secondo principio come ogni altro sistema."
+    }
+   ]
+  },
+  {
+   "id": "pb01-arricchimento",
+   "topic": "arricchimento degli elementi",
+   "concepts": [
+    "elementi della vita",
+    "carbonio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "b",
+     "from": 1.0,
+     "to": 20.0,
+     "step": 0.5
+    },
+    {
+     "name": "c",
+     "values": [
+      0.0019,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.14
+     ]
+    }
+   ],
+   "guards": [
+    "abs(b)"
+   ],
+   "answer": "b/c",
+   "check": "risposta-b/c",
+   "prompt": "Un elemento è il \\({{b}}\\%\\) della massa del corpo umano e lo \\({{c}}\\%\\) della crosta terrestre. Di quante volte è arricchito nel corpo rispetto alla crosta?",
+   "explanation": "Il fattore di arricchimento è il rapporto delle due frazioni in massa: \\({{b}}/{{c}}\\simeq{{risposta|0}}\\). Il carbonio, con \\(18{,}5\\%\\) contro \\(0{,}02\\%\\), è arricchito di circa 925 volte.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "b/c/10",
+     "why": "Le due percentuali sono già nella stessa scala: il rapporto si fa senza altri fattori."
+    },
+    {
+     "value": "b/c*100",
+     "why": "Le due percentuali sono già nella stessa scala: il rapporto si fa senza moltiplicare per cento."
+    },
+    {
+     "value": "100/c",
+     "why": "Al numeratore va la percentuale nel corpo."
+    },
+    {
+     "value": "b-c",
+     "why": "Il fattore di arricchimento è un rapporto, la differenza misura un’altra cosa."
+    }
+   ]
+  },
+  {
+   "id": "pb01-legami",
+   "topic": "carbonio e silicio",
+   "concepts": [
+    "carbonio",
+    "silicio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "xx",
+     "from": 200,
+     "to": 360,
+     "step": 2
+    },
+    {
+     "name": "xo",
+     "from": 340,
+     "to": 470,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "max(0,xo-xx)"
+   ],
+   "answer": "xo-xx",
+   "check": "risposta-xo+xx",
+   "prompt": "Un elemento forma legami con se stesso da \\({{xx}}\\ \\mathrm{kJ/mol}\\) e legami con l’ossigeno da \\({{xo}}\\ \\mathrm{kJ/mol}\\). Quanta energia si libera, per legame, sostituendo un legame con se stesso con uno con l’ossigeno?",
+   "explanation": "Si guadagna la differenza delle energie di legame, \\({{xo}}-{{xx}}={{risposta}}\\ \\mathrm{kJ/mol}\\). Per il carbonio la differenza è piccola, circa 10, e le catene resistono; per il silicio è circa 226, e le catene si ossidano.",
+   "format": "\\({{valore}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "xo+xx",
+     "why": "Le due energie si sottraggono: una si spende, l’altra si guadagna."
+    },
+    {
+     "value": "xx-xo",
+     "why": "Il legame con l’ossigeno è il più forte: la sostituzione libera energia."
+    },
+    {
+     "value": "2*(xo-xx)",
+     "why": "La domanda riguarda un solo legame."
+    },
+    {
+     "value": "xo",
+     "why": "Va sottratta l’energia del legame che si rompe."
+    }
+   ]
+  },
+  {
+   "id": "pb01-silicio",
+   "topic": "il silicio come alternativa",
+   "concepts": [
+    "silicio"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": -50,
+     "to": 50,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(T)+1"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Su un pianeta a \\({{T}}\\ ^\\circ\\mathrm C\\), con acqua e ossigeno, si cerca una vita basata sul silicio invece che sul carbonio. Che cosa la rende poco plausibile?",
+   "explanation": "Il legame Si–Si, circa 226 kJ/mol, è molto più debole del legame Si–O, e il silicio ossidato forma la silice, un solido insolubile: il silicio legato all’ossigeno finisce nei minerali invece di circolare come il diossido di carbonio.",
+   "choices": [
+    {
+     "text": "il legame Si–O è molto più forte di Si–Si e la silice è un solido insolubile",
+     "correct": true
+    },
+    {
+     "text": "il silicio ha meno elettroni di valenza del carbonio",
+     "why": "Silicio e carbonio hanno entrambi quattro elettroni di valenza."
+    },
+    {
+     "text": "il silicio è raro nella crosta terrestre",
+     "why": "Il silicio è il secondo elemento della crosta, il 28% in massa."
+    },
+    {
+     "text": "il silicio forma soltanto legami ionici",
+     "why": "Il silicio forma legami covalenti, come il carbonio."
+    },
+    {
+     "text": "il silicio è un gas a temperatura ambiente",
+     "why": "Il silicio è un solido."
+    }
+   ]
+  },
+  {
+   "id": "pb01-solvente",
+   "topic": "acqua come solvente",
+   "concepts": [
+    "acqua come solvente",
+    "legame a idrogeno"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si mettono \\({{g}}\\ \\mathrm g\\) di sale in acqua e altrettanti in metano liquido. Il sale si scioglie soltanto nell’acqua. Perché?",
+   "explanation": "L’acqua è polare, con una costante dielettrica di circa 78 che riduce di quasi ottanta volte l’attrazione fra ioni opposti, e le sue molecole circondano gli ioni; il metano è apolare e non può farlo.",
+   "choices": [
+    {
+     "text": "l’acqua è polare e la sua alta costante dielettrica separa gli ioni",
+     "correct": true
+    },
+    {
+     "text": "il metano liquido è troppo caldo",
+     "why": "Il metano è liquido sotto i 112 K, cioè molto freddo."
+    },
+    {
+     "text": "il sale reagisce con l’acqua formando nuovi composti",
+     "why": "Il sale si separa in ioni, che restano gli stessi."
+    },
+    {
+     "text": "il metano è più denso dell’acqua",
+     "why": "La solubilità dipende dalla polarità del solvente più che dalla densità."
+    },
+    {
+     "text": "l’acqua è apolare come il sale",
+     "why": "L’acqua è polare, e il sale è un composto ionico."
+    }
+   ]
+  },
+  {
+   "id": "pb01-vaporizzazione",
+   "topic": "calore di vaporizzazione",
+   "concepts": [
+    "legame a idrogeno"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g",
+     "from": 50,
+     "to": 2000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g/18.015*40.7",
+   "check": "risposta-g/18.015*40.7",
+   "prompt": "Quanta energia serve per vaporizzare \\({{g}}\\ \\mathrm g\\) d’acqua a \\(100\\ ^\\circ\\mathrm C\\), con \\(\\Delta H_\\mathrm{vap}=40{,}7\\ \\mathrm{kJ/mol}\\) e \\(M=18{,}015\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Le moli sono \\({{g}}/18{,}015\\), e ciascuna richiede \\(40{,}7\\ \\mathrm{kJ}\\): \\({{risposta|0}}\\ \\mathrm{kJ}\\). Il valore è alto perché ogni molecola deve rompere i suoi legami a idrogeno.",
+   "format": "\\({{valore|0}}\\ \\mathrm{kJ}\\)",
+   "distractors": [
+    {
+     "value": "g*4.18*80/1000",
+     "why": "Quella è l’energia per scaldare l’acqua da 20 a 100 °C."
+    },
+    {
+     "value": "g*40.7",
+     "why": "Il calore molare si moltiplica per le moli d’acqua."
+    },
+    {
+     "value": "g*2.44",
+     "why": "Il valore di 2,44 kJ per grammo vale a 25 °C, quando il calore è più alto."
+    },
+    {
+     "value": "g/18.015*40.7/2",
+     "why": "Ogni mole richiede il calore molare intero."
+    }
+   ]
+  },
+  {
+   "id": "pb01-iceberg",
+   "topic": "densità del ghiaccio",
+   "concepts": [
+    "densità del ghiaccio"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "V",
+     "from": 100,
+     "to": 5000,
+     "step": 100
+    },
+    {
+     "name": "r",
+     "values": [
+      0.99984,
+      1.005,
+      1.01,
+      1.015,
+      1.02,
+      1.025,
+      1.028
+     ]
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "V*(1-0.9167/r)",
+   "check": "risposta-V*(1-0.9167/r)",
+   "prompt": "Un blocco di ghiaccio di \\({{V}}\\ \\mathrm{m^3}\\) (densità \\(0{,}9167\\ \\mathrm{g/cm^3}\\)) galleggia in un’acqua di densità \\({{r}}\\ \\mathrm{g/cm^3}\\). Quanti metri cubi restano fuori dall’acqua?",
+   "explanation": "La frazione immersa è il rapporto delle densità, \\(0{,}9167/{{r}}\\); fuori resta il resto: \\({{V}}\\cdot(1-0{,}9167/{{r}})\\simeq{{risposta|1}}\\ \\mathrm{m^3}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{m^3}\\)",
+   "distractors": [
+    {
+     "value": "V*0.9167/r",
+     "why": "Quello è il volume immerso."
+    },
+    {
+     "value": "V/2",
+     "why": "La frazione emersa dipende dal rapporto delle densità."
+    },
+    {
+     "value": "V*(1-r/0.9167)",
+     "why": "Il rapporto delle densità va preso con il ghiaccio al numeratore."
+    },
+    {
+     "value": "V*r/0.9167",
+     "why": "Il rapporto delle densità è rovesciato."
+    }
+   ]
+  },
+  {
+   "id": "pb01-titano",
+   "topic": "solventi alternativi",
+   "concepts": [
+    "solventi alternativi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 91,
+     "to": 110
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Sulla superficie di Titano la temperatura è di circa \\({{T}}\\ \\mathrm K\\). Quale sostanza può farvi da solvente liquido?",
+   "explanation": "Alla pressione di un’atmosfera il metano è liquido fra 90,7 e 111,7 K e l’etano fra 90,4 e 184,6 K: a quella temperatura entrambi possono essere liquidi, e infatti formano i laghi di Titano.",
+   "choices": [
+    {
+     "text": "metano ed etano",
+     "correct": true
+    },
+    {
+     "text": "acqua",
+     "why": "L’acqua a quella temperatura è un ghiaccio duro come la roccia."
+    },
+    {
+     "text": "ammoniaca",
+     "why": "L’ammoniaca è liquida soltanto fra circa 195 e 240 K."
+    },
+    {
+     "text": "acido solforico concentrato",
+     "why": "L’acido solforico gela molto sopra quella temperatura."
+    },
+    {
+     "text": "azoto liquido",
+     "why": "Alla pressione di Titano l’azoto bolle intorno agli 80 K."
+    }
+   ]
+  },
+  {
+   "id": "pb01-intervallo",
+   "topic": "intervallo di liquido",
+   "concepts": [
+    "solventi alternativi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "tf",
+     "from": -120,
+     "to": 0,
+     "step": 5
+    },
+    {
+     "name": "te",
+     "from": 20,
+     "to": 200,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(te-tf)"
+   ],
+   "answer": "te-tf",
+   "check": "risposta-te+tf",
+   "prompt": "A pressione atmosferica un solvente fonde a \\({{tf}}\\ ^\\circ\\mathrm C\\) e bolle a \\({{te}}\\ ^\\circ\\mathrm C\\). Quanti kelvin è largo l’intervallo in cui è liquido?",
+   "explanation": "L’intervallo va dalla fusione all’ebollizione, \\({{te}}-({{tf}})={{risposta}}\\) gradi; una differenza di temperatura vale lo stesso in kelvin e in gradi Celsius.",
+   "format": "\\({{valore}}\\ \\mathrm K\\)",
+   "distractors": [
+    {
+     "value": "te+tf",
+     "why": "Si sottrae la temperatura di fusione, con il suo segno."
+    },
+    {
+     "value": "te-tf+273",
+     "why": "Una differenza di temperature vale lo stesso in kelvin e in gradi Celsius."
+    },
+    {
+     "value": "te",
+     "why": "L’intervallo parte dalla temperatura di fusione."
+    },
+    {
+     "value": "abs(tf)",
+     "why": "L’intervallo arriva alla temperatura di ebollizione."
+    }
+   ]
+  },
+  {
+   "id": "pb01-rallentamento",
+   "topic": "reazioni al freddo",
+   "concepts": [
+    "solventi alternativi"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "ea",
+     "from": 20,
+     "to": 80,
+     "step": 5
+    },
+    {
+     "name": "T",
+     "values": [
+      90,
+      94,
+      100,
+      110,
+      120
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,abs(ea*1000/8.314*(1/T-1/300)/2.302585-round(ea*1000/8.314*(1/T-1/300)/2.302585))-0.05)"
+   ],
+   "answer": "floor(ea*1000/8.314*(1/T-1/300)/2.302585)",
+   "check": "risposta-floor(ea*1000/8.314*(1/T-1/300)/2.302585)",
+   "prompt": "Una reazione ha energia di attivazione \\({{ea}}\\ \\mathrm{kJ/mol}\\). Con la legge di Arrhenius, di quale ordine di grandezza rallenta passando da \\(300\\ \\mathrm K\\) a \\({{T}}\\ \\mathrm K\\), come in un lago di Titano?",
+   "explanation": "Il rapporto delle velocità è \\(\\mathrm e^{E_a/R\\,(1/T-1/300)}\\), e in base dieci l’esponente vale \\({{ea*1000/8.314*(1/T-1/300)/2.302585|1}}\\): il rallentamento è dell’ordine di \\(10^{{{risposta}}}\\).",
+   "avanzato": true,
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(ea*1000/8.314*(1/T-1/300))",
+     "why": "L’esponenziale è in base e: in base dieci l’esponente si divide per ln 10."
+    },
+    {
+     "value": "floor(ea*1000/8.314/T/2.302585)",
+     "why": "Conta la differenza dei reciproci delle due temperature."
+    },
+    {
+     "value": "floor(log10(300/T))",
+     "why": "La temperatura entra nell’esponente, attraverso il fattore di Boltzmann."
+    },
+    {
+     "value": "floor(ea*1000/8.314*(1/T-1/300)/2.302585/2)",
+     "why": "L’energia di attivazione entra per intero nell’esponente."
+    }
+   ]
+  },
+  {
+   "id": "pb01-triplo",
+   "topic": "punto triplo",
+   "concepts": [
+    "punto triplo",
+    "diagramma di fase"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.2,
+     "to": 12.0,
+     "step": 0.2
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "p/0.611657",
+   "check": "risposta-p/0.611657",
+   "prompt": "Su un pianeta la pressione della superficie è \\({{p}}\\ \\mathrm{kPa}\\). Quante volte è quella del punto triplo dell’acqua, \\(0{,}611657\\ \\mathrm{kPa}\\)?",
+   "explanation": "Il rapporto è \\({{p}}/0{,}611657\\simeq{{risposta|2}}\\). Sotto la pressione del punto triplo l’acqua liquida è instabile a ogni temperatura, e il ghiaccio scaldato sublima.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "0.611657/p",
+     "why": "Il rapporto è rovesciato: la pressione del pianeta va al numeratore."
+    },
+    {
+     "value": "p/6.11657",
+     "why": "La pressione del punto triplo vale \\(0{,}611657\\ \\mathrm{kPa}\\)."
+    },
+    {
+     "value": "p-0.611657",
+     "why": "Si chiede un rapporto, e la differenza misura un’altra cosa."
+    },
+    {
+     "value": "p*0.611657",
+     "why": "Le due pressioni si dividono."
+    }
+   ]
+  },
+  {
+   "id": "pb01-sublimazione",
+   "topic": "sublimazione",
+   "concepts": [
+    "sublimazione",
+    "diagramma di fase"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 0.3,
+     "to": 0.6,
+     "step": 0.02
+    },
+    {
+     "name": "T",
+     "from": 5,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un blocco di ghiaccio su una pianura dove la pressione è \\({{p}}\\ \\mathrm{kPa}\\) viene scaldato da \\(-30\\) a \\({{T}}\\ ^\\circ\\mathrm C\\). Che cosa accade?",
+   "explanation": "La pressione è sotto quella del punto triplo, \\(0{,}611657\\ \\mathrm{kPa}\\): l’acqua liquida è instabile a ogni temperatura, e il ghiaccio passa direttamente a vapore.",
+   "choices": [
+    {
+     "text": "sublima, passando direttamente a vapore",
+     "correct": true
+    },
+    {
+     "text": "fonde e resta liquido",
+     "why": "Sotto la pressione del punto triplo l’acqua liquida non è stabile."
+    },
+    {
+     "text": "fonde e poi bolle a 100 °C",
+     "why": "La temperatura di ebollizione dipende dalla pressione, qui bassissima."
+    },
+    {
+     "text": "resta ghiaccio a qualunque temperatura",
+     "why": "Scaldato abbastanza, il ghiaccio passa a vapore."
+    },
+    {
+     "text": "diventa un fluido supercritico",
+     "why": "Il punto critico sta a 647 K e 22 MPa."
+    }
+   ]
+  },
+  {
+   "id": "pb01-ebollizione",
+   "topic": "relazione di Clausius-Clapeyron",
+   "concepts": [
+    "relazione di Clausius-Clapeyron",
+    "pressione di vapore"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "p",
+     "from": 20,
+     "to": 300,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(p-101)"
+   ],
+   "answer": "1/(1/373.15-8.314/40700*ln(p/101.325))-273.15",
+   "check": "risposta-1/(1/373.15-8.314/40700*ln(p/101.325))+273.15",
+   "prompt": "Con la relazione di Clausius-Clapeyron, \\(\\Delta H_\\mathrm{vap}=40{,}7\\ \\mathrm{kJ/mol}\\) e riferimento \\(100\\ ^\\circ\\mathrm C\\) a \\(101{,}325\\ \\mathrm{kPa}\\), a che temperatura bolle l’acqua sotto \\({{p}}\\ \\mathrm{kPa}\\)?",
+   "explanation": "Da \\(1/T=1/T_0-(R/\\Delta H_\\mathrm{vap})\\ln(p/p_0)\\) si ottiene \\(T\\simeq{{risposta+273.15|1}}\\ \\mathrm K\\), cioè \\({{risposta|1}}\\ ^\\circ\\mathrm C\\).",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ ^\\circ\\mathrm C\\)",
+   "distractors": [
+    {
+     "value": "1/(1/373.15+8.314/40700*ln(p/101.325))-273.15",
+     "why": "Una pressione più bassa abbassa la temperatura di ebollizione."
+    },
+    {
+     "value": "100*p/101.325",
+     "why": "La temperatura di ebollizione cresce con il logaritmo della pressione."
+    },
+    {
+     "value": "1/(1/373.15-8.314/40700*ln(p/101.325))",
+     "why": "Il risultato va riportato in gradi Celsius."
+    },
+    {
+     "value": "1/(1/373.15-8.314/40700*log10(p/101.325))-273.15",
+     "why": "La relazione usa il logaritmo naturale."
+    }
+   ]
+  },
+  {
+   "id": "pb01-bolle",
+   "topic": "pressione di vapore",
+   "concepts": [
+    "pressione di vapore"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 30,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una pentola d’acqua si scalda in una camera dove la pressione è \\({{p}}\\ \\mathrm{kPa}\\). Quando comincia a bollire?",
+   "explanation": "L’acqua bolle quando la sua pressione di vapore, che cresce con la temperatura, eguaglia la pressione esterna: con una pressione più bassa basta una temperatura più bassa.",
+   "choices": [
+    {
+     "text": "quando la sua pressione di vapore eguaglia la pressione esterna",
+     "correct": true
+    },
+    {
+     "text": "sempre a 100 °C",
+     "why": "I 100 °C valgono soltanto a 101,3 kPa."
+    },
+    {
+     "text": "quando la pressione di vapore si annulla",
+     "why": "La pressione di vapore cresce scaldando."
+    },
+    {
+     "text": "quando tutta l’acqua ha raggiunto 0 °C",
+     "why": "Lo zero è la temperatura di fusione a pressione atmosferica."
+    },
+    {
+     "text": "soltanto se la pressione supera quella atmosferica",
+     "why": "L’acqua bolle a ogni pressione sopra quella del punto triplo."
+    }
+   ]
+  },
+  {
+   "id": "pb01-profondita",
+   "topic": "acqua liquida in profondità",
+   "concepts": [
+    "acqua liquida in profondità"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "h",
+     "from": 100,
+     "to": 4000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "(101325+1025*9.81*h)/1e6",
+   "check": "risposta-(101325+1025*9.81*h)/1e6",
+   "prompt": "Quale pressione si trova a \\({{h}}\\ \\mathrm m\\) di profondità nell’oceano, con densità \\(1025\\ \\mathrm{kg/m^3}\\) e \\(g=9{,}81\\ \\mathrm{m/s^2}\\)?",
+   "explanation": "La pressione è \\(p=p_\\mathrm{atm}+\\rho gh\\simeq{{risposta|2}}\\ \\mathrm{MPa}\\): circa un megapascal ogni cento metri, e l’acqua bolle a temperature molto più alte che in superficie.",
+   "format": "\\({{valore|2}}\\ \\mathrm{MPa}\\)",
+   "distractors": [
+    {
+     "value": "1025*9.81*h/1e6+1",
+     "why": "La pressione dell’aria in superficie vale circa 0,1 MPa."
+    },
+    {
+     "value": "(101325+1025*9.81*h/2)/1e6",
+     "why": "Conta tutta la colonna d’acqua sopra il punto."
+    },
+    {
+     "value": "(101325+1025*9.81*h)/1e5",
+     "why": "Un megapascal vale un milione di pascal."
+    },
+    {
+     "value": "1025*h/1e6",
+     "why": "La pressione idrostatica contiene l’accelerazione di gravità."
+    }
+   ]
+  },
+  {
+   "id": "pb01-attivita",
+   "topic": "attività dell’acqua",
+   "concepts": [
+    "attività dell'acqua"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 0.5,
+     "to": 3.0,
+     "step": 0.25
+    },
+    {
+     "name": "w",
+     "from": 5,
+     "to": 20
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "w/(w+2*n)",
+   "check": "risposta-w/(w+2*n)",
+   "prompt": "Una salamoia contiene \\({{n}}\\) moli di cloruro di sodio, del tutto dissociato, in \\({{w}}\\) moli d’acqua. Con la legge di Raoult, quanto vale l’attività dell’acqua?",
+   "explanation": "L’attività eguaglia la frazione molare dell’acqua, e ogni unità di cloruro di sodio dà due ioni: \\({{w}}/({{w}}+2\\cdot{{n}})\\simeq{{risposta|3}}\\). Sotto circa 0,61 nessuna crescita è documentata.",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "w/(w+n)",
+     "why": "Il cloruro di sodio si dissocia in due ioni."
+    },
+    {
+     "value": "2*n/(w+2*n)",
+     "why": "Quella è la frazione delle particelle di soluto."
+    },
+    {
+     "value": "w/(w+3*n)",
+     "why": "Il cloruro di sodio dà due ioni, sodio e cloruro."
+    },
+    {
+     "value": "(w-2*n)/(w+2*n)",
+     "why": "La frazione molare è il numero di moli d’acqua diviso per il totale delle particelle."
+    }
+   ]
+  },
+  {
+   "id": "pb01-soglia",
+   "topic": "soglia di attività dell’acqua",
+   "concepts": [
+    "attività dell'acqua",
+    "ambiente abitabile"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 0.3,
+     "to": 0.58,
+     "step": 0.02
+    },
+    {
+     "name": "T",
+     "values": [
+      5,
+      10,
+      15,
+      20,
+      25
+     ]
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una salamoia trovata in una frattura ha attività dell’acqua \\({{a}}\\) a \\({{T}}\\ ^\\circ\\mathrm C\\). Può ospitare la crescita di organismi conosciuti?",
+   "explanation": "L’acqua c’è, ma legata ai soluti: sotto un’attività di circa 0,61, il limite del fungo Xeromyces bisporus, nessuna crescita è documentata.",
+   "choices": [
+    {
+     "text": "no: l’attività è sotto la soglia di circa 0,61",
+     "correct": true
+    },
+    {
+     "text": "sì, perché contiene acqua liquida",
+     "why": "Conta l’acqua disponibile, misurata dall’attività, più dell’acqua presente."
+    },
+    {
+     "text": "sì, ma soltanto per i batteri",
+     "why": "I batteri richiedono di solito un’attività sopra 0,9."
+    },
+    {
+     "text": "dipende soltanto dalla temperatura",
+     "why": "Temperatura e attività dell’acqua devono andare bene insieme."
+    },
+    {
+     "text": "sì, se la salamoia è molto salata",
+     "why": "Più sale abbassa ancora l’attività dell’acqua."
+    }
+   ]
+  },
+  {
+   "id": "pb01-abitato",
+   "topic": "abitabile e abitato",
+   "concepts": [
+    "ambiente abitabile",
+    "ambiente abitato"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 3,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un lago sotto il ghiaccio ha acqua liquida, una sorgente di energia chimica e gli elementi della vita, ma \\({{n}}\\) campioni analizzati non mostrano alcuna cellula. Come lo si classifica?",
+   "explanation": "Le condizioni lo rendono abitabile; dire che è abitato richiederebbe la prova di organismi presenti. Un ambiente può restare abitabile senza essere abitato.",
+   "choices": [
+    {
+     "text": "abitabile, senza prove che sia abitato",
+     "correct": true
+    },
+    {
+     "text": "abitato, perché ha tutto ciò che serve",
+     "why": "Abitato significa che la vita c’è davvero, e i campioni non la mostrano."
+    },
+    {
+     "text": "inabitabile, perché non contiene vita",
+     "why": "L’assenza di vita non toglie le condizioni per ospitarla."
+    },
+    {
+     "text": "morto, per definizione",
+     "why": "La classificazione guarda alle condizioni e alle prove, separatamente."
+    },
+    {
+     "text": "abitabile soltanto per i virus",
+     "why": "I virus hanno bisogno di cellule ospiti per moltiplicarsi."
+    }
+   ]
+  },
+  {
+   "id": "pb01-energia",
+   "topic": "fonti di energia per la vita",
+   "concepts": [
+    "fonti di energia per la vita"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un oceano coperto da \\({{d}}\\ \\mathrm{km}\\) di ghiaccio non arriva la luce del Sole. Quale fonte di energia potrebbe sostenervi la vita?",
+   "explanation": "Senza luce resta il disequilibrio chimico: sostanze riducenti come l’idrogeno che esce dalle rocce reagiscono con ossidanti come il diossido di carbonio, e gli organismi ne ricavano energia, come presso le sorgenti idrotermali terrestri.",
+   "choices": [
+    {
+     "text": "un disequilibrio chimico fra sostanze riducenti e ossidanti",
+     "correct": true
+    },
+    {
+     "text": "la fotosintesi",
+     "why": "Sotto il ghiaccio la luce del Sole non arriva."
+    },
+    {
+     "text": "il peso del ghiaccio sovrastante",
+     "why": "La pressione da sola non fornisce energia utilizzabile dalle cellule."
+    },
+    {
+     "text": "nessuna: senza luce la vita è impossibile",
+     "why": "Sulla Terra intere comunità vivono al buio presso le sorgenti idrotermali."
+    },
+    {
+     "text": "il freddo dell’acqua",
+     "why": "Un ambiente freddo rallenta le reazioni senza fornire energia."
+    }
+   ]
+  },
+  {
+   "id": "pb01-selezione",
+   "topic": "evoluzione per selezione naturale",
+   "concepts": [
+    "evoluzione per selezione naturale"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una coltura di \\({{n}}\\) milioni di batteri trattata con un antibiotico sopravvivono le poche cellule con una mutazione di resistenza, e la coltura successiva è quasi tutta resistente. Che cosa ha reso possibile il cambiamento?",
+   "explanation": "La popolazione conteneva variazioni ereditarie che influivano sulla sopravvivenza e sulla riproduzione: l’antibiotico ha selezionato le varianti resistenti, che hanno trasmesso la mutazione ai discendenti.",
+   "choices": [
+    {
+     "text": "variazioni ereditarie che cambiano il successo riproduttivo",
+     "correct": true
+    },
+    {
+     "text": "l’antibiotico ha prodotto la mutazione nelle cellule che ne avevano bisogno",
+     "why": "Le mutazioni nascono a caso; l’antibiotico seleziona quelle già presenti."
+    },
+    {
+     "text": "ogni cellula si è abituata all’antibiotico",
+     "why": "L’adattamento di un individuo non passa ai discendenti."
+    },
+    {
+     "text": "la crescita più lenta della coltura",
+     "why": "La velocità di crescita da sola non cambia la composizione della coltura."
+    },
+    {
+     "text": "l’omeostasi delle singole cellule",
+     "why": "L’omeostasi mantiene costante l’ambiente interno, senza cambiare la popolazione."
+    }
+   ]
+  }
+ ]
+}
