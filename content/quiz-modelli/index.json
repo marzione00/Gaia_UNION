@@ -167,6 +167,17 @@
    "riserva": 69555
   },
   {
+   "unit": "chemistry-16",
+   "planet": 65,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Termochimica e calorimetria · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-16.json",
+   "modelli": 16,
+   "concetti": 15,
+   "riserva": 1038368
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

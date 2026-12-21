@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1353 su 80 unità delle 125 con moduli, per una riserva di 9.706.565 quesiti concreti. I concetti coperti sono 1333 dei 1333 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1369 su 81 unità delle 125 con moduli, per una riserva di 10.744.933 quesiti concreti. I concetti coperti sono 1348 dei 1348 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -23,6 +23,7 @@ Finora i modelli sono 1353 su 80 unità delle 125 con moduli, per una riserva di
 | chemistry-13 | 17 | 2781 | 14 | 14 | nessuno |
 | chemistry-14 | 15 | 152.980 | 13 | 13 | nessuno |
 | chemistry-15 | 17 | 69.555 | 13 | 13 | nessuno |
+| chemistry-16 | 16 | 1.038.368 | 15 | 15 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -479,6 +480,29 @@ Difficoltà: 6 base, 8 media, 1 alta.
 | `pc15-ordini` | ordini di grandezza | media | 100 | 124 | ordini di grandezza; resa complessiva delle sintesi a più passaggi |
 
 Difficoltà: 4 base, 12 media, 1 alta.
+
+## chemistry-16
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc16-sistema` | sistema e ambiente | base | 60 | 228 | sistema e ambiente |
+| `pc16-calore` | capacità termica e calore specifico | base | 80 | 1412 | capacità termica e calore specifico |
+| `pc16-mescolamento` | equilibrio termico | media | 110 | 41.199 | capacità termica e calore specifico; calore e lavoro |
+| `pc16-lavoro` | lavoro di espansione | media | 90 | 70 | lavoro di espansione |
+| `pc16-primo` | primo principio | base | 80 | 4992 | primo principio della termodinamica; calore e lavoro |
+| `pc16-primo-compressione` | primo principio | base | 80 | 4975 | primo principio della termodinamica; calore e lavoro |
+| `pc16-entalpia` | entalpia e variazione di entalpia | media | 100 | 6318 | entalpia e variazione di entalpia |
+| `pc16-esotermica` | reazioni esotermiche ed endotermiche | base | 70 | 89 | reazioni esotermiche ed endotermiche |
+| `pc16-tazza` | calorimetro a pressione costante | media | 120 | 5804 | calorimetro a pressione costante |
+| `pc16-bomba` | bomba calorimetrica | media | 110 | 880.886 | bomba calorimetrica |
+| `pc16-hess` | legge di Hess | media | 110 | 24.866 | legge di Hess |
+| `pc16-formazione` | entalpie standard di formazione | media | 120 | 46.756 | entalpie standard di formazione |
+| `pc16-legami` | entalpie di legame | media | 110 | 18.984 | entalpie di legame |
+| `pc16-combustibile` | potere calorifico | base | 90 | 328 | potere calorifico dei combustibili |
+| `pc16-acqua-vapore` | entalpia dei cambiamenti di stato | media | 100 | 1405 | entalpia dei cambiamenti di stato |
+| `pc16-ordini` | ordini di grandezza | media | 90 | 56 | ordini di grandezza; potere calorifico dei combustibili |
+
+Difficoltà: 6 base, 10 media, 0 alta.
 
 ## math-a
 
