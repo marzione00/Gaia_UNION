@@ -1,0 +1,931 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-02",
+ "planet": 76,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Cellule, scala e superficie · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb02-teoria",
+   "topic": "teoria cellulare",
+   "concepts": [
+    "teoria cellulare"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "V",
+     "from": 5,
+     "to": 100,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In \\({{V}}\\ \\mathrm{mL}\\) di brodo sterilizzato e chiuso compaiono cellule soltanto dopo l’aggiunta di una goccia di coltura. Quale affermazione della teoria cellulare spiega il risultato?",
+   "explanation": "Il terzo punto della teoria cellulare, fissato da Remak e Virchow, dice che ogni cellula viene da un’altra cellula: le cellule nuove nascono per divisione di cellule già presenti.",
+   "choices": [
+    {
+     "text": "ogni cellula deriva da una cellula preesistente",
+     "correct": true
+    },
+    {
+     "text": "le cellule nascono spontaneamente dalla materia del brodo",
+     "why": "L’esperimento mostra l’opposto: senza cellule iniziali il brodo resta sterile."
+    },
+    {
+     "text": "soltanto le piante sono fatte di cellule",
+     "why": "Schwann estese la teoria agli animali già nel 1839."
+    },
+    {
+     "text": "le cellule nascono dal calore della sterilizzazione",
+     "why": "La sterilizzazione uccide le cellule presenti."
+    },
+    {
+     "text": "i virus sono le unità di base dei viventi",
+     "why": "L’unità di base è la cellula; i virus si moltiplicano dentro le cellule."
+    }
+   ]
+  },
+  {
+   "id": "pb02-componenti",
+   "topic": "componenti di ogni cellula",
+   "concepts": [
+    "membrana plasmatica",
+    "citoplasma",
+    "materiale genetico"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si confrontano un batterio di \\(2\\ \\mathrm{\\mu m}\\) e una cellula animale di \\({{d}}0\\ \\mathrm{\\mu m}\\). Quale elenco contiene soltanto parti presenti in entrambe?",
+   "explanation": "Ogni cellula ha una membrana plasmatica che la delimita, un citoplasma acquoso, un materiale genetico di DNA e ribosomi che costruiscono le proteine; nucleo, mitocondri e cloroplasti sono propri degli eucarioti.",
+   "choices": [
+    {
+     "text": "membrana plasmatica, citoplasma, DNA e ribosomi",
+     "correct": true
+    },
+    {
+     "text": "nucleo, mitocondri e ribosomi",
+     "why": "Il nucleo e i mitocondri mancano nei batteri."
+    },
+    {
+     "text": "parete cellulare, cloroplasti e DNA",
+     "why": "La cellula animale è priva di parete e di cloroplasti."
+    },
+    {
+     "text": "membrana plasmatica, nucleo e vacuolo",
+     "why": "Il nucleo e il grande vacuolo mancano nei batteri."
+    },
+    {
+     "text": "citoplasma, flagello e cloroplasti",
+     "why": "Flagello e cloroplasti mancano in molte cellule."
+    }
+   ]
+  },
+  {
+   "id": "pb02-ribosomi",
+   "topic": "ribosomi",
+   "concepts": [
+    "ribosomi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 12,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Al microscopio elettronico un batterio mostra migliaia di granuli di circa \\({{d}}\\ \\mathrm{nm}\\), fatti per due terzi di RNA. Che funzione hanno?",
+   "explanation": "Sono ribosomi: leggono le istruzioni copiate nell’RNA messaggero e costruiscono le proteine, in ogni cellula conosciuta.",
+   "choices": [
+    {
+     "text": "leggono l’RNA messaggero e costruiscono le proteine",
+     "correct": true
+    },
+    {
+     "text": "producono ATP respirando",
+     "why": "L’ATP si produce sulle membrane, o nei mitocondri degli eucarioti."
+    },
+    {
+     "text": "conservano il DNA della cellula",
+     "why": "Il DNA sta nel nucleoide, separato dai ribosomi."
+    },
+    {
+     "text": "catturano la luce per la fotosintesi",
+     "why": "La luce si cattura con pigmenti nelle membrane, o nei cloroplasti."
+    },
+    {
+     "text": "sono virus che hanno infettato la cellula",
+     "why": "Virus di quella misura esistono, ma i granuli descritti sono strutture della cellula."
+    }
+   ]
+  },
+  {
+   "id": "pb02-acqua",
+   "topic": "molecole d’acqua in una cellula",
+   "concepts": [
+    "citoplasma",
+    "ordini di grandezza"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "V",
+     "from": 0.2,
+     "to": 5.0,
+     "step": 0.2
+    },
+    {
+     "name": "f",
+     "values": [
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "V*f*1e-12/18.015*6.022e23",
+   "check": "risposta/(V*f*1e-12/18.015*6.022e23)-1",
+   "prompt": "Un batterio ha un volume di \\({{V}}\\ \\mathrm{\\mu m^3}\\), e l’acqua ne occupa la frazione \\({{f}}\\). Quante molecole d’acqua contiene, con densità \\(1\\ \\mathrm{g/cm^3}\\) e \\(M=18{,}015\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Il volume d’acqua è \\({{V*f}}\\ \\mathrm{\\mu m^3}={{V*f}}\\cdot10^{-12}\\ \\mathrm{cm^3}\\), cioè altrettanti grammi; diviso per la massa molare e moltiplicato per il numero di Avogadro dà \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) molecole.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "V*1e-12/18.015*6.022e23",
+     "why": "Soltanto una parte del volume è acqua."
+    },
+    {
+     "value": "V*f*1e-9/18.015*6.022e23",
+     "why": "Un micrometro cubo vale \\(10^{-12}\\ \\mathrm{cm^3}\\)."
+    },
+    {
+     "value": "V*f*1e-12*6.022e23",
+     "why": "I grammi vanno divisi per la massa molare."
+    },
+    {
+     "value": "V*f*1e-12/18.015",
+     "why": "Quelle sono moli: servono le molecole."
+    }
+   ]
+  },
+  {
+   "id": "pb02-procarioti",
+   "topic": "procarioti ed eucarioti",
+   "concepts": [
+    "procarioti",
+    "eucarioti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.2
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Al microscopio elettronico una cellula di \\({{d}}\\ \\mathrm{\\mu m}\\) mostra il DNA raccolto direttamente nel citoplasma e nessun compartimento interno circondato da membrane. Che cellula è?",
+   "explanation": "Il DNA libero in un nucleoide e l’assenza di grandi compartimenti interni sono i caratteri dei procarioti, batteri e archei; negli eucarioti il DNA sta dentro il nucleo.",
+   "choices": [
+    {
+     "text": "una cellula procariote, di un batterio o di un archeo",
+     "correct": true
+    },
+    {
+     "text": "una cellula eucariote animale",
+     "why": "Negli eucarioti il DNA è racchiuso nel nucleo."
+    },
+    {
+     "text": "una cellula eucariote vegetale",
+     "why": "Le cellule vegetali hanno nucleo, cloroplasti e vacuolo."
+    },
+    {
+     "text": "un virus",
+     "why": "Un virus è privo di citoplasma e di ribosomi."
+    },
+    {
+     "text": "un mitocondrio isolato",
+     "why": "Un mitocondrio è un compartimento di una cellula eucariote."
+    }
+   ]
+  },
+  {
+   "id": "pb02-compartimenti",
+   "topic": "compartimentazione",
+   "concepts": [
+    "compartimentazione",
+    "eucarioti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 10,
+     "to": 100,
+     "step": 4
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una cellula eucariote di \\({{d}}\\ \\mathrm{\\mu m}\\) è piena di compartimenti delimitati da membrane: nucleo, mitocondri, reticolo endoplasmatico. Che vantaggio le danno?",
+   "explanation": "I compartimenti separano reazioni incompatibili e concentrano molecole e enzimi in piccoli volumi, dove la diffusione è rapida; con il trasporto attivo permettono a una cellula grande di funzionare.",
+   "choices": [
+    {
+     "text": "separano le reazioni e concentrano le molecole in volumi piccoli",
+     "correct": true
+    },
+    {
+     "text": "riducono la superficie totale delle membrane",
+     "why": "Le membrane interne aumentano molto la superficie totale."
+    },
+    {
+     "text": "rendono inutile la membrana plasmatica",
+     "why": "La membrana plasmatica resta il confine con l’esterno."
+    },
+    {
+     "text": "rendono la cellula più piccola di un batterio",
+     "why": "Le cellule eucariote sono di solito molto più grandi."
+    },
+    {
+     "text": "sostituiscono il materiale genetico",
+     "why": "Il DNA resta nel nucleo e nei mitocondri."
+    }
+   ]
+  },
+  {
+   "id": "pb02-ecoli",
+   "topic": "quanti batteri in una cellula umana",
+   "concepts": [
+    "ordini di grandezza"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "d",
+     "from": 10,
+     "to": 40,
+     "step": 2
+    },
+    {
+     "name": "ve",
+     "values": [
+      1.0,
+      1.31,
+      0.6,
+      2.0
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "pi*d*d*d/6/ve",
+   "check": "risposta-pi*d*d*d/6/ve",
+   "prompt": "Quanti batteri di volume \\({{ve}}\\ \\mathrm{\\mu m^3}\\) entrerebbero, in volume, in una cellula umana sferica di \\({{d}}\\ \\mathrm{\\mu m}\\) di diametro?",
+   "explanation": "Il volume della sfera è \\(\\tfrac{\\pi}{6}d^3\\simeq{{pi*d*d*d/6|0}}\\ \\mathrm{\\mu m^3}\\); diviso per quello del batterio dà circa \\({{risposta|0}}\\). Un fattore dieci nel diametro diventa un fattore mille nel volume.",
+   "format": "\\({{valore|0}}\\)",
+   "distractors": [
+    {
+     "value": "d/ve",
+     "why": "Il volume cresce con il cubo del diametro."
+    },
+    {
+     "value": "pi*d*d*d/6",
+     "why": "Va diviso per il volume del batterio."
+    },
+    {
+     "value": "4/3*pi*d*d*d/ve",
+     "why": "Con il diametro la formula del volume è \\(\\pi d^3/6\\)."
+    },
+    {
+     "value": "pi*d*d/ve",
+     "why": "Si confrontano volumi, che crescono con il cubo."
+    }
+   ]
+  },
+  {
+   "id": "pb02-sv",
+   "topic": "rapporto superficie e volume",
+   "concepts": [
+    "rapporto fra superficie e volume"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.5,
+     "to": 40.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "6/d",
+   "check": "risposta*d-6",
+   "prompt": "Quanto vale il rapporto fra superficie e volume di una cellula sferica di \\({{d}}\\ \\mathrm{\\mu m}\\) di diametro?",
+   "explanation": "Per una sfera \\(S/V=4\\pi r^2/(\\tfrac43\\pi r^3)=3/r=6/d\\), quindi \\(6/{{d}}\\simeq{{risposta|2}}\\ \\mathrm{\\mu m^{-1}}\\): raddoppiando il diametro il rapporto si dimezza.",
+   "format": "\\({{valore|2}}\\ \\mathrm{\\mu m^{-1}}\\)",
+   "distractors": [
+    {
+     "value": "3/d",
+     "why": "Con il diametro il rapporto vale \\(6/d\\); \\(3/r\\) usa il raggio."
+    },
+    {
+     "value": "d/6",
+     "why": "Il rapporto è inversamente proporzionale al diametro."
+    },
+    {
+     "value": "6/(d*d)",
+     "why": "Il rapporto ha le dimensioni dell’inverso di una lunghezza."
+    },
+    {
+     "value": "12/d",
+     "why": "Con il diametro il rapporto vale \\(6/d\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb02-cubi",
+   "topic": "tagliare un cubo",
+   "concepts": [
+    "rapporto fra superficie e volume"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "L",
+     "from": 2,
+     "to": 15
+    },
+    {
+     "name": "l",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,L-l)",
+    "1-min(1,abs(L-l*round(L/l)))"
+   ],
+   "answer": "L/l",
+   "check": "risposta-L/l",
+   "prompt": "Un cubo di gelatina di lato \\({{L}}\\ \\mathrm{cm}\\) viene tagliato in cubetti di lato \\({{l}}\\ \\mathrm{cm}\\). Di quante volte cresce la superficie totale?",
+   "explanation": "Il volume resta lo stesso; i cubetti sono \\(({{L}}/{{l}})^3={{risposta*risposta*risposta}}\\) e la superficie totale cresce di \\({{L}}/{{l}}={{risposta}}\\) volte, come il rapporto \\(S/V=6/\\ell\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "pow(L/l,3)",
+     "why": "Quello è il numero dei cubetti."
+    },
+    {
+     "value": "pow(L/l,2)",
+     "why": "Ogni cubetto ha superficie \\(6\\ell^2\\): il conto totale cresce come il rapporto dei lati."
+    },
+    {
+     "value": "6*L/l",
+     "why": "Il fattore sei compare in entrambe le superfici e si semplifica."
+    },
+    {
+     "value": "L-l",
+     "why": "Si chiede un rapporto fra superfici."
+    }
+   ]
+  },
+  {
+   "id": "pb02-globulo",
+   "topic": "forme che aumentano la superficie",
+   "concepts": [
+    "forme che aumentano la superficie"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "V",
+     "from": 60,
+     "to": 120,
+     "step": 5
+    },
+    {
+     "name": "S",
+     "from": 110,
+     "to": 170,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,S-4*pi*pow(3*V/(4*pi),2/3)-5)"
+   ],
+   "answer": "S/(4*pi*pow(3*V/(4*pi),2/3))",
+   "check": "risposta-S/(4*pi*pow(3*V/(4*pi),2/3))",
+   "prompt": "Un globulo rosso ha volume \\({{V}}\\ \\mathrm{\\mu m^3}\\) e superficie \\({{S}}\\ \\mathrm{\\mu m^2}\\). Quante volte la superficie di una sfera con lo stesso volume?",
+   "explanation": "La sfera ha raggio \\((3V/4\\pi)^{1/3}\\) e superficie \\({{4*pi*pow(3*V/(4*pi),2/3)|1}}\\ \\mathrm{\\mu m^2}\\): il disco ne ha \\({{risposta|2}}\\) volte tanta. La forma appiattita moltiplica la superficie a parità di volume.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "S/V",
+     "why": "Quello è il rapporto fra superficie e volume del globulo."
+    },
+    {
+     "value": "4*pi*pow(3*V/(4*pi),2/3)/S",
+     "why": "Il rapporto è rovesciato: il globulo va al numeratore."
+    },
+    {
+     "value": "S/(4*pi*3*V/(4*pi))",
+     "why": "Il raggio della sfera si ottiene con la radice cubica."
+    },
+    {
+     "value": "S/(pi*pow(3*V/(4*pi),2/3))",
+     "why": "La superficie della sfera è \\(4\\pi r^2\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb02-diffusione",
+   "topic": "tempo di diffusione",
+   "concepts": [
+    "diffusione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1,
+     "to": 100
+    },
+    {
+     "name": "D",
+     "values": [
+      2000,
+      500,
+      100,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "x*x/(6*D)",
+   "check": "risposta/(x*x/(6*D))-1",
+   "prompt": "Con \\(t\\simeq x^2/(6D)\\), quanto tempo impiega per diffusione una molecola con \\(D={{D}}\\ \\mathrm{\\mu m^2/s}\\) a percorrere \\({{x}}\\ \\mathrm{\\mu m}\\)?",
+   "explanation": "Si ha \\(t\\simeq{{x}}^2/(6\\cdot{{D}})\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm s\\). Il tempo cresce con il quadrato della distanza: dieci volte più lontano, cento volte più tempo.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm s\\)",
+   "distractors": [
+    {
+     "value": "x/(6*D)",
+     "why": "Il tempo cresce con il quadrato della distanza."
+    },
+    {
+     "value": "x*x/D",
+     "why": "In tre dimensioni \\(\\langle r^2\\rangle=6Dt\\)."
+    },
+    {
+     "value": "6*D/(x*x)",
+     "why": "La formula è rovesciata."
+    },
+    {
+     "value": "x*x*x/(6*D)",
+     "why": "Il tempo cresce con il quadrato della distanza."
+    }
+   ]
+  },
+  {
+   "id": "pb02-fick",
+   "topic": "legge di Fick",
+   "concepts": [
+    "legge di Fick"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dc",
+     "from": 0.05,
+     "to": 0.3,
+     "step": 0.01
+    },
+    {
+     "name": "dx",
+     "from": 1,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "abs(dc)"
+   ],
+   "answer": "2.1e3*dc/dx",
+   "check": "risposta-2.1e3*dc/dx",
+   "prompt": "L’ossigeno, con \\(D=2{,}1\\cdot10^{-9}\\ \\mathrm{m^2/s}\\), attraversa uno strato d’acqua spesso \\({{dx}}\\ \\mathrm{\\mu m}\\) fra due concentrazioni che differiscono di \\({{dc}}\\ \\mathrm{mol/m^3}\\). Quanto vale il flusso secondo la legge di Fick, in micromoli per metro quadrato al secondo?",
+   "explanation": "Il flusso è \\(J=D\\,\\Delta c/\\Delta x=2{,}1\\cdot10^{-9}\\cdot{{dc}}/({{dx}}\\cdot10^{-6})\\ \\mathrm{mol/(m^2\\,s)}\\), cioè \\({{risposta|1}}\\ \\mathrm{\\mu mol/(m^2\\,s)}\\): metà dello spessore, doppio flusso.",
+   "format": "\\({{valore|1}}\\ \\mathrm{\\mu mol/(m^2\\,s)}\\)",
+   "distractors": [
+    {
+     "value": "2.1e3*dc/dx*10",
+     "why": "Lo spessore va in metri: un micrometro vale \\(10^{-6}\\ \\mathrm m\\)."
+    },
+    {
+     "value": "2.1e3*dc*dx",
+     "why": "Il gradiente è la differenza di concentrazione divisa per lo spessore."
+    },
+    {
+     "value": "2.1e3*dc/(dx*dx)",
+     "why": "Il flusso dipende dal gradiente, che contiene lo spessore una volta."
+    },
+    {
+     "value": "1e6*dc/dx",
+     "why": "Il gradiente va moltiplicato per il coefficiente di diffusione."
+    }
+   ]
+  },
+  {
+   "id": "pb02-krogh",
+   "topic": "raggio critico di Krogh",
+   "concepts": [
+    "raggio critico di Krogh",
+    "limite di dimensione"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "c",
+     "values": [
+      0.13,
+      0.2,
+      0.26
+     ]
+    },
+    {
+     "name": "q",
+     "from": 1.0,
+     "to": 9.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(q)"
+   ],
+   "answer": "sqrt(6*2e-9*c/(q*1e-3))*1000",
+   "check": "risposta-sqrt(6*2e-9*c/(q*1e-3))*1000",
+   "prompt": "Un organismo sferico consuma ossigeno al ritmo \\(q={{q}}\\cdot10^{-3}\\ \\mathrm{mol/(m^3\\,s)}\\) e lo riceve soltanto per diffusione, con \\(D=2\\cdot10^{-9}\\ \\mathrm{m^2/s}\\) e concentrazione esterna \\({{c}}\\ \\mathrm{mol/m^3}\\). Qual è il raggio massimo?",
+   "explanation": "Con \\(R_\\mathrm{max}=\\sqrt{6Dc_0/q}\\) si ottiene \\({{risposta|2}}\\ \\mathrm{mm}\\). Un organismo più grande ha bisogno di una circolazione o di una forma sottile.",
+   "format": "\\({{valore|2}}\\ \\mathrm{mm}\\)",
+   "distractors": [
+    {
+     "value": "2*sqrt(6*2e-9*c/(q*1e-3))*1000",
+     "why": "Quello è il diametro massimo; si chiede il raggio."
+    },
+    {
+     "value": "sqrt(2e-9*c/(q*1e-3))*1000",
+     "why": "In tre dimensioni compare il fattore sei."
+    },
+    {
+     "value": "sqrt(6*2e-9*c/(q*1e-3))*100",
+     "why": "Un metro vale mille millimetri."
+    },
+    {
+     "value": "sqrt(6*2e-9*q*1e-3/c)*1000",
+     "why": "Il consumo va al denominatore: chi consuma di più deve essere più piccolo."
+    }
+   ]
+  },
+  {
+   "id": "pb02-centro",
+   "topic": "limite di dimensione",
+   "concepts": [
+    "limite di dimensione",
+    "diffusione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "f",
+     "from": 2,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "f*f",
+   "check": "risposta-f*f",
+   "prompt": "Una cellula diventa \\({{f}}\\) volte più larga. Quante volte più tempo serve a una molecola, per sola diffusione, per arrivare dalla membrana al centro?",
+   "explanation": "Il tempo di diffusione cresce con il quadrato della distanza: \\({{f}}^2={{risposta}}\\) volte. Per questo le cellule grandi hanno bisogno di trasporto attivo e di compartimenti.",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "f",
+     "why": "Il tempo di diffusione cresce con il quadrato della distanza."
+    },
+    {
+     "value": "f*f*f",
+     "why": "Il cubo riguarda il volume; il tempo segue il quadrato della distanza."
+    },
+    {
+     "value": "2*f",
+     "why": "Il tempo cresce con il quadrato: raddoppia per una distanza 1,41 volte maggiore."
+    },
+    {
+     "value": "f*f+1",
+     "why": "Il tempo cresce esattamente come il quadrato della distanza."
+    }
+   ]
+  },
+  {
+   "id": "pb02-thiomargarita",
+   "topic": "cellule giganti",
+   "concepts": [
+    "cellule giganti"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.1,
+     "to": 0.75,
+     "step": 0.025
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il batterio Thiomargarita namibiensis forma cellule sferiche fino a \\({{d}}\\ \\mathrm{mm}\\) di diametro. Come aggira il limite imposto dalla diffusione?",
+   "explanation": "Quasi tutto il volume è occupato da un grande vacuolo pieno di nitrato: il citoplasma resta uno strato sottile vicino alla membrana, dove la diffusione è rapida.",
+   "choices": [
+    {
+     "text": "un grande vacuolo riempie il volume e il citoplasma resta uno strato sottile",
+     "correct": true
+    },
+    {
+     "text": "ha un sistema circolatorio interno",
+     "why": "Un batterio è privo di vasi e di cuore."
+    },
+    {
+     "text": "la diffusione è più veloce nelle cellule grandi",
+     "why": "Il tempo di diffusione cresce con il quadrato della distanza."
+    },
+    {
+     "text": "il suo citoplasma riempie la sfera ed è molto diluito",
+     "why": "Il citoplasma occupa soltanto uno strato sottile."
+    },
+    {
+     "text": "vive soltanto pochi secondi",
+     "why": "Le cellule giganti vivono a lungo nei sedimenti."
+    }
+   ]
+  },
+  {
+   "id": "pb02-genoma",
+   "topic": "dimensione minima di una cellula",
+   "concepts": [
+    "dimensione minima di una cellula"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "n",
+     "from": 300,
+     "to": 1500,
+     "step": 50
+    },
+    {
+     "name": "d",
+     "from": 100,
+     "to": 400,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "n*1000*650/6.022e23/1.7*1e12/(pi*pow(d/1000,3)/6)*100",
+   "check": "risposta-n*1000*650/6.022e23/1.7*1e12/(pi*pow(d/1000,3)/6)*100",
+   "prompt": "Un genoma di \\({{n}}\\) migliaia di coppie di basi (650 g/mol per coppia, densità \\(1{,}7\\ \\mathrm{g/cm^3}\\)) sta in una cellula sferica di \\({{d}}\\ \\mathrm{nm}\\). Quale percentuale del volume occupa?",
+   "explanation": "Il genoma ha massa \\({{n}}\\cdot10^3\\cdot650/6{,}022\\cdot10^{23}\\ \\mathrm g\\) e volume \\({{n*1000*650/6.022e23/1.7*1e12*1e4|2}}\\cdot10^{-4}\\ \\mathrm{\\mu m^3}\\); la cellula ne ha \\({{pi*pow(d/1000,3)/6|4}}\\ \\mathrm{\\mu m^3}\\). Il genoma ne occupa il \\({{risposta|1}}\\%\\): in una cellula troppo piccola non resterebbe spazio per ribosomi e proteine.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "n*1000*650/6.022e23/1.7*1e12/(pi*pow(d/1000,3)/6)",
+     "why": "Quella è la frazione: in percentuale va moltiplicata per cento."
+    },
+    {
+     "value": "n*1000*650/6.022e23*1e12/(pi*pow(d/1000,3)/6)*100",
+     "why": "La massa va divisa per la densità per avere il volume."
+    },
+    {
+     "value": "n*1000*650/6.022e23/1.7*1e12/(4/3*pi*pow(d/1000,3))*100",
+     "why": "Con il diametro il volume della sfera è \\(\\pi d^3/6\\)."
+    },
+    {
+     "value": "n*650/6.022e23/1.7*1e12/(pi*pow(d/1000,3)/6)*100",
+     "why": "Le migliaia di coppie vanno moltiplicate per mille."
+    }
+   ]
+  },
+  {
+   "id": "pb02-risoluzione",
+   "topic": "potere risolutivo",
+   "concepts": [
+    "microscopia ottica",
+    "potere risolutivo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "l",
+     "from": 400,
+     "to": 700,
+     "step": 10
+    },
+    {
+     "name": "NA",
+     "values": [
+      0.25,
+      0.5,
+      0.75,
+      0.95,
+      1.25,
+      1.4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(l)"
+   ],
+   "answer": "l/(2*NA)",
+   "check": "risposta-l/(2*NA)",
+   "prompt": "Qual è il potere risolutivo di un microscopio ottico con luce di \\({{l}}\\ \\mathrm{nm}\\) e obiettivo di apertura numerica \\({{NA}}\\)?",
+   "explanation": "Con \\(d=\\lambda/(2\\,\\mathrm{NA})\\) si ottiene \\({{risposta|0}}\\ \\mathrm{nm}\\): due punti più vicini si confondono in uno solo. Un batterio si vede; un ribosoma, di 20 nm, no.",
+   "format": "\\({{valore|0}}\\ \\mathrm{nm}\\)",
+   "distractors": [
+    {
+     "value": "l/NA",
+     "why": "La formula contiene il fattore due."
+    },
+    {
+     "value": "2*NA*l",
+     "why": "La lunghezza d’onda va divisa per l’apertura numerica."
+    },
+    {
+     "value": "l*NA/2",
+     "why": "Una apertura numerica maggiore migliora la risoluzione, cioè la riduce."
+    },
+    {
+     "value": "l/2",
+     "why": "L’apertura numerica dell’obiettivo entra nella formula."
+    }
+   ]
+  },
+  {
+   "id": "pb02-elettronico",
+   "topic": "microscopia elettronica",
+   "concepts": [
+    "microscopia elettronica",
+    "potere risolutivo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "s",
+     "from": 20,
+     "to": 150,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel meteorite marziano ALH84001 si osservano strutture allungate di circa \\({{s}}\\ \\mathrm{nm}\\). Con quale strumento si possono vedere?",
+   "explanation": "Il microscopio ottico risolve al meglio circa \\(0{,}2\\ \\mathrm{\\mu m}\\), cioè 200 nm: strutture più piccole si vedono soltanto al microscopio elettronico, che mostra forma e superficie ma poco della chimica.",
+   "choices": [
+    {
+     "text": "con il microscopio elettronico",
+     "correct": true
+    },
+    {
+     "text": "con un microscopio ottico con luce verde",
+     "why": "La luce visibile non risolve dettagli sotto circa 200 nm."
+    },
+    {
+     "text": "a occhio nudo, con una buona illuminazione",
+     "why": "L’occhio risolve circa un decimo di millimetro."
+    },
+    {
+     "text": "con una lente d’ingrandimento",
+     "why": "Una lente ingrandisce poche volte."
+    },
+    {
+     "text": "con un microscopio ottico a luce rossa",
+     "why": "La luce rossa, più lunga, risolve ancora meno."
+    }
+   ]
+  },
+  {
+   "id": "pb02-alh",
+   "topic": "troppo piccole per essere cellule",
+   "concepts": [
+    "dimensione minima di una cellula",
+    "limite di dimensione"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 20,
+     "to": 120,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel 1996 si propose che le strutture di \\({{s}}\\ \\mathrm{nm}\\) del meteorite ALH84001 fossero batteri fossili. Quale argomento pesa di più contro questa ipotesi?",
+   "explanation": "Le stime del diametro minimo di una cellula libera stanno fra circa 0,25 e 0,30 µm: in una struttura di poche decine di nanometri mancherebbe lo spazio per il genoma, i ribosomi e le proteine necessarie.",
+   "choices": [
+    {
+     "text": "sono più piccole del diametro minimo stimato per una cellula, fra 0,25 e 0,30 µm",
+     "correct": true
+    },
+    {
+     "text": "sono troppo grandi per essere batteri",
+     "why": "I batteri misurano di solito più di qualche decimo di micrometro."
+    },
+    {
+     "text": "i batteri fossili non contengono carbonio",
+     "why": "I resti di batteri contengono carbonio."
+    },
+    {
+     "text": "il meteorite viene dalla Luna",
+     "why": "ALH84001 viene da Marte."
+    },
+    {
+     "text": "le strutture si vedono al microscopio ottico",
+     "why": "Strutture così piccole richiedono il microscopio elettronico."
+    }
+   ]
+  }
+ ]
+}

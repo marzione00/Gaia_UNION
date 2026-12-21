@@ -13,6 +13,17 @@
    "riserva": 7323
   },
   {
+   "unit": "biology-02",
+   "planet": 76,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Cellule, scala e superficie · modelli parametrici",
+   "path": "content/quiz-modelli/biology-02.json",
+   "modelli": 19,
+   "concetti": 20,
+   "riserva": 2691
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

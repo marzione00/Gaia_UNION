@@ -4,11 +4,12 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1590 su 91 unità delle 125 con moduli, per una riserva di 10.821.958 quesiti concreti. I concetti coperti sono 1566 dei 1566 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1609 su 92 unità delle 125 con moduli, per una riserva di 10.824.649 quesiti concreti. I concetti coperti sono 1586 dei 1586 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | biology-01 | 26 | 7323 | 25 | 25 | nessuno |
+| biology-02 | 19 | 2691 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -132,6 +133,32 @@ Finora i modelli sono 1590 su 91 unità delle 125 con moduli, per una riserva di
 | `pb01-selezione` | evoluzione per selezione naturale | base | 70 | 39 | evoluzione per selezione naturale |
 
 Difficoltà: 16 base, 8 media, 2 alta.
+
+## biology-02
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb02-teoria` | teoria cellulare | base | 70 | 20 | teoria cellulare |
+| `pb02-componenti` | componenti di ogni cellula | base | 70 | 30 | membrana plasmatica; citoplasma; materiale genetico |
+| `pb02-ribosomi` | ribosomi | base | 70 | 29 | ribosomi |
+| `pb02-acqua` | molecole d’acqua in una cellula | media | 110 | 120 | citoplasma; ordini di grandezza |
+| `pb02-procarioti` | procarioti ed eucarioti | base | 70 | 23 | procarioti; eucarioti |
+| `pb02-compartimenti` | compartimentazione | base | 70 | 23 | compartimentazione; eucarioti |
+| `pb02-ecoli` | quanti batteri in una cellula umana | media | 90 | 47 | ordini di grandezza |
+| `pb02-sv` | rapporto superficie e volume | base | 80 | 74 | rapporto fra superficie e volume |
+| `pb02-cubi` | tagliare un cubo | base | 80 | 21 | rapporto fra superficie e volume |
+| `pb02-globulo` | forme che aumentano la superficie | media | 110 | 158 | forme che aumentano la superficie |
+| `pb02-diffusione` | tempo di diffusione | media | 90 | 381 | diffusione |
+| `pb02-fick` | legge di Fick | media | 100 | 1124 | legge di Fick |
+| `pb02-krogh` | raggio critico di Krogh | alta | 110 | 51 | raggio critico di Krogh; limite di dimensione |
+| `pb02-centro` | limite di dimensione | base | 70 | 23 | limite di dimensione; diffusione |
+| `pb02-thiomargarita` | cellule giganti | base | 70 | 27 | cellule giganti |
+| `pb02-genoma` | dimensione minima di una cellula | alta | 120 | 400 | dimensione minima di una cellula |
+| `pb02-risoluzione` | potere risolutivo | media | 90 | 92 | microscopia ottica; potere risolutivo |
+| `pb02-elettronico` | microscopia elettronica | base | 70 | 27 | microscopia elettronica; potere risolutivo |
+| `pb02-alh` | troppo piccole per essere cellule | media | 80 | 21 | dimensione minima di una cellula; limite di dimensione |
+
+Difficoltà: 10 base, 7 media, 2 alta.
 
 ## chemistry-01
 
