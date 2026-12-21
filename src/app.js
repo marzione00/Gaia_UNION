@@ -23,7 +23,7 @@ import { adaptStep, startGraphics, NAMES as GRAPHICS_NAMES } from './ui/adaptive
 import { DOCUMENTS, docOf, docKey, printedLabel } from './documents.js';
 import { newTerminal, execute as runCommand, tick as tickTerminal, snapshot as termSnapshot, resume as termResume, say as scriviTerm, trascorso as termTrascorso } from './quiz/terminale.js';
 import { paint as paintConsole, paintMappa, keys as consoleKeys } from './quiz/vista.js';
-import { contenuto as contenutoReferto, impagina as impaginaReferto, disegna as disegnaReferto, collegamenti as collegamentiReferto, pdf as pdfReferto, nomeFile as nomeReferto, css as cssReferto, PAGINA as PAGINA_REFERTO } from './quiz/referto.js';
+import { contenuto as contenutoReferto, impagina as impaginaReferto, pdf as pdfReferto, nomeFile as nomeReferto, misura as misuraReferto } from './quiz/referto.js';
 import { DISCIPLINE as SCELTA_DISCIPLINE, unitaDi, nuovaScelta, riallinea, alterna, tutteNessuna, ambitoDi, quesitiDi } from './quiz/scelta.js';
 import { scopeLabel } from './quiz/simulazione.js';
 import { store as bankStore, scopesFromRegister, knownScope, reserveFor } from './quiz/banche.js';
@@ -73,7 +73,7 @@ import { planetChart, chartPixels, regionsSeen, markRegion, regionPlaces, region
 import { AUTHOR, LICENCE, CREDIT, LICENCE_ROW } from './licenza.js';
 import { simulate, sweep, DEFAULTS } from './models/daisyworld.js';
 import { rectangleModel, transformFunction, radicalValue, intersectLines, exponentialReserve, halfLife, rationalValue, rationalSignAnalysis } from './models/math.js';
-const VERSION = '2.4.0-chimica';
+const VERSION = '2.5.0-terminale';
 const canvas = document.querySelector('#gaia'), error = document.querySelector('#error'), editor = document.querySelector('#editor'), semantic = document.querySelector('#semantic');
 const files = globalThis.__GAIA_FILES__ || {};
 const initialHash = location.hash;
@@ -3364,25 +3364,16 @@ function sceltaUI(rect, by, bh, rows, mobile) {
     R.text(fit(avviso, rect.w, 'mini'), rect.x, by + rows * (bh + 8) + 3, 'mini', C.dim);
 }
 /**
- * Il referto della prova consegnata in PDF (2.5.0): le pagine si impaginano in punti, si disegnano su una tela 2D a
- * circa 170 punti per pollice e ciascuna entra nel file come immagine JPEG; il file si scarica con un nome che porta
- * l'ambito e il seme.
+ * Il referto della prova consegnata in PDF (2.5.0): un documento vettoriale nei caratteri standard del formato,
+ * composto sul posto senza scaricare nulla; il file si scarica con un nome che porta l'ambito e il seme.
  */
 async function stampaReferto() {
     const t = S.terminal, c = contenutoReferto(t, { quando: new Date(), indirizzo: location.href });
     if (!c || S.termStampa) return;
     S.termStampa = true;
     try {
-        const k = 2.4, tela = document.createElement('canvas'), ctx = tela.getContext('2d');
-        tela.width = Math.round(PAGINA_REFERTO.w * k); tela.height = Math.round(PAGINA_REFERTO.h * k);
-        const misura = (testo, ruolo) => { ctx.font = cssReferto(ruolo, 1); return ctx.measureText(testo).width; };
-        const pagine = impaginaReferto(c, misura), file = [];
-        for (const p of pagine) {
-            disegnaReferto(ctx, p, k);
-            const blob = await new Promise((ok, no) => tela.toBlob(b => (b ? ok(b) : no(new Error('immagine vuota'))), 'image/jpeg', .9));
-            file.push({ jpeg: new Uint8Array(await blob.arrayBuffer()), larghezza: tela.width, altezza: tela.height, link: collegamentiReferto(p) });
-        }
-        const bytes = pdfReferto(file, { titolo: `Referto GAIA · ${c.ambito} · seme ${c.seme}` }), nome = nomeReferto(c);
+        const pagine = impaginaReferto(c, misuraReferto);
+        const bytes = await pdfReferto(pagine, { titolo: `Referto GAIA · ${c.ambito} · seme ${c.seme}` }), nome = nomeReferto(c);
         const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
         const a = document.createElement('a');
         a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove();
@@ -3390,7 +3381,7 @@ async function stampaReferto() {
         S.termReferto = { nome, pagine: pagine.length, byte: bytes.length };
         scriviTerm(t, `Referto scaricato: ${nome} · ${pagine.length} ${pagine.length === 1 ? 'pagina' : 'pagine'} · ${Math.max(1, Math.round(bytes.length / 1024))} kB.`, 'good');
     } catch (e) {
-        scriviTerm(t, 'Composizione del referto fallita (' + (e?.message || 'errore della tela') + ').', 'bad');
+        scriviTerm(t, 'Composizione del referto fallita (' + (e?.message || 'errore sconosciuto') + ').', 'bad');
     }
     S.termStampa = false;
 }

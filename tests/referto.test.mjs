@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { contenuto, avvolgi, impagina, pdf, nomeFile, stringaPdf, durata, collegamenti, PAGINA, FONT } from '../src/quiz/referto.js';
+import zlib from 'node:zlib';
+import { contenuto, avvolgi, impagina, pdf, nomeFile, stringaPdf, durata, collegamenti, misura, pezzi, PAGINA } from '../src/quiz/referto.js';
+import { plain } from '../src/quiz/testo.js';
+import { drawQuestion } from '../src/quiz/modelli.js';
 import { newTerminal, execute } from '../src/quiz/terminale.js';
 
 const banks = ['math-c04.json', 'chemistry-23.json'].map(f => JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8')));
-// Una misura finta: ogni carattere largo poco più di metà del corpo, come un carattere proporzionale medio.
-const misura = (s, ruolo) => String(s).length * FONT[ruolo].size * .55;
 
 function consegnata(n = 12, scope = 'math-c04') {
     const t = newTerminal();
@@ -60,20 +61,55 @@ test('referto: le righe stanno nella larghezza e le pagine nei margini', () => {
     assert.equal(collegamenti(pagine[0]).length, 1, 'l’indirizzo della prova è un collegamento');
 });
 
-test('referto: il file PDF ha intestazione, pagine e tabella dei riferimenti coerenti', () => {
-    const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0xff, 0xd9]);
-    const link = [{ x: 46, y: 300, w: 500, h: 12, uri: 'https://example.org/#/terminale?ambito=math-c04,math-c05&seme=12' }];
-    const bytes = pdf([{ jpeg, larghezza: 1429, altezza: 2021, link }, { jpeg, larghezza: 1429, altezza: 2021 }], { titolo: 'Referto · è', quando: new Date(2026, 11, 21) });
+test('referto: i caratteri standard scrivono ogni simbolo delle banche', () => {
+    // Helvetica per il testo, Symbol per greco e matematica, esponenti e pedici ricomposti in corpo minore.
+    const [d, g] = pezzi('ΔG');
+    assert.equal(d.font, 'F3');
+    assert.equal(g.font, 'F1');
+    const esponente = pezzi('10⁻³').at(-1);
+    assert.equal(esponente.scala < 1 && esponente.alza > 0, true);
+    assert.deepEqual(pezzi('10⁻³').slice(1).map(p => p.alza), [.36, .36], 'il meno e il tre stanno alla stessa altezza');
+    assert.equal(pezzi('H₂O')[1].alza < 0, true);
+    assert.deepEqual(pezzi('è’«', 'grassetto')[0].byte, [0xe8, 0x92, 0xab]);
+    assert.equal(pezzi('è', 'grassetto')[0].font, 'F2');
+    assert.ok(misura('Quesito 12', 'forte') > misura('Quesito 12', 'testo'), 'il grassetto è più largo');
+    // Nessun carattere delle banche cade sul punto interrogativo di riserva.
+    const tutte = fs.readdirSync('content/quiz-modelli').filter(f => f !== 'index.json').map(f => JSON.parse(fs.readFileSync('content/quiz-modelli/' + f, 'utf8')));
+    const visti = new Set();
+    for (const b of tutte) for (const t of b.templates) for (const seed of [1, 7]) {
+        const q = drawQuestion(t, seed);
+        for (const x of [q.prompt, q.explanation, q.topic, ...q.options.map(o => o.text), ...Object.values(q.distractors)]) for (const ch of plain(x)) visti.add(ch);
+    }
+    assert.ok(visti.size > 120, `caratteri visti: ${visti.size}`);
+    for (const ch of visti) if (ch !== '?') assert.ok(!pezzi(ch).some(p => p.byte.includes(63)), `«${ch}» (U+${ch.codePointAt(0).toString(16)}) senza glifo nei caratteri standard`);
+});
+
+test('referto: il file PDF è vettoriale e il suo testo si legge nei flussi delle pagine', async () => {
+    const t = consegnata(8);
+    const c = contenuto(t, { indirizzo: 'https://example.org/#/terminale?ambito=math-c04&seme=12&quesiti=8' });
+    const pagine = impagina(c, misura);
+    const bytes = await pdf(pagine, { titolo: 'Referto · è', quando: new Date(2026, 11, 21) });
     const testo = Buffer.from(bytes).toString('latin1');
     assert.ok(testo.startsWith('%PDF-1.4\n%'));
     assert.ok(testo.trimEnd().endsWith('%%EOF'));
-    assert.equal((testo.match(/\/Type \/Page /g) || []).length, 2);
-    assert.match(testo, /\/Count 2/);
-    assert.match(testo, /\/Subtype \/Link .*\/URI \(https:\/\/example\.org\/#\/terminale\?ambito=math-c04,math-c05&seme=12\)/);
+    assert.equal((testo.match(/\/Type \/Page /g) || []).length, pagine.length);
+    assert.match(testo, new RegExp(`/Count ${pagine.length}`));
+    for (const f of ['Helvetica', 'Helvetica-Bold', 'Symbol']) assert.match(testo, new RegExp(`/BaseFont /${f}[ >]`));
+    assert.ok(!/FontFile|\/Image/.test(testo), 'nessun carattere incorporato e nessuna immagine');
+    assert.match(testo, /\/Subtype \/Link .*\/URI \(https:\/\/example\.org\/#\/terminale\?ambito=math-c04&seme=12&quesiti=8\)/);
+    assert.ok(bytes.length < 60000, `referto di ${bytes.length} byte`);
     // Ogni voce della tabella punta all'inizio del suo oggetto.
     const xref = Number(testo.match(/startxref\n(\d+)/)[1]);
     assert.ok(testo.slice(xref).startsWith('xref\n'));
     const voci = testo.slice(xref).split('\n').slice(3).filter(r => / 00000 n $/.test(r));
     voci.forEach((v, i) => assert.ok(testo.slice(Number(v.slice(0, 10))).startsWith(`${i + 1} 0 obj`), `oggetto ${i + 1}`));
+    // I flussi delle pagine scrivono il testo in chiaro, una volta decompressi: intestazioni, alternative, spiegazioni.
+    const flussi = [...testo.matchAll(/\/Filter \/FlateDecode >>\nstream\n/g)].map(m => {
+        const da = m.index + m[0].length, a = testo.indexOf('\nendstream', da);
+        return zlib.inflateSync(Buffer.from(testo.slice(da, a), 'latin1')).toString('latin1');
+    }).join('\n');
+    for (let n = 1; n <= 8; n++) assert.ok(flussi.includes(`(Quesito ${n}) Tj`), `manca il quesito ${n}`);
+    assert.ok(flussi.includes('(Spiegazione: '));
+    assert.ok(flussi.includes('(RISPOSTA ESATTA) Tj'));
     assert.equal(stringaPdf('è'), '<FEFF00E8>');
 });

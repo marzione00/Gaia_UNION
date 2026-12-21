@@ -1,30 +1,63 @@
 // Il referto della prova in PDF (2.5.0): la valutazione, ogni quesito con la risposta data, quella esatta, il motivo
-// dell'errore e la spiegazione. Qui il contenuto, l'impaginazione e il file; il disegno delle pagine avviene su una
-// tela 2D, che ha i caratteri del sistema per tutti i simboli della matematica, e ogni pagina entra nel PDF come
-// immagine JPEG. Niente libreria esterna: il formato serve soltanto a impaginare immagini e collegamenti.
+// dell'errore e la spiegazione. Qui il contenuto, l'impaginazione e il file. Il PDF è vettoriale e usa soltanto i
+// caratteri standard che ogni lettore possiede: Helvetica per il testo e Symbol per le lettere greche e i segni della
+// matematica, con pedici ed esponenti composti in corpo minore. Così il sito non porta file di caratteri, il disegno
+// non passa da una tela e il testo del referto si cerca e si copia.
 import { plain } from './testo.js';
 import { scopeLabel, SCORING } from './simulazione.js';
 import { esito } from './terminale.js';
+import { HELVETICA, HELVETICA_GRASSETTO, WINANSI, SYMBOL } from './metriche.js';
 
 /** A4 in punti tipografici, con i margini del referto. */
 export const PAGINA = { w: 595.28, h: 841.89, margine: 46, piede: 34 };
 
-const SANS = 'Inter, "Segoe UI", "Helvetica Neue", Helvetica, Arial, "DejaVu Sans", sans-serif';
-const MONO = '"DejaVu Sans Mono", Menlo, Consolas, "Courier New", monospace';
-/** I caratteri del referto, per ruolo: misura in punti, peso e famiglia. */
+/** I caratteri del referto, per ruolo: corpo in punti e peso. */
 export const FONT = {
-    marchio: { size: 7.5, weight: 700, family: SANS },
-    titolo: { size: 19, weight: 600, family: SANS },
-    sezione: { size: 12.5, weight: 700, family: SANS },
-    testo: { size: 10, weight: 400, family: SANS },
-    forte: { size: 10, weight: 600, family: SANS },
-    piccolo: { size: 8.4, weight: 400, family: SANS },
-    etichetta: { size: 7.6, weight: 700, family: SANS },
-    mono: { size: 8.8, weight: 400, family: MONO },
-    voto: { size: 34, weight: 300, family: SANS }
+    marchio: { size: 7.5, peso: 'grassetto' },
+    titolo: { size: 18.5, peso: 'grassetto' },
+    sezione: { size: 12, peso: 'grassetto' },
+    testo: { size: 9.6, peso: 'regolare' },
+    forte: { size: 9.6, peso: 'grassetto' },
+    piccolo: { size: 8, peso: 'regolare' },
+    etichetta: { size: 7.2, peso: 'grassetto' },
+    voto: { size: 32, peso: 'regolare' }
 };
-/** Lo stile CSS di un ruolo, alla scala `k` (pixel per punto). */
-export const css = (ruolo, k = 1) => { const f = FONT[ruolo] || FONT.testo; return `${f.weight} ${(f.size * k).toFixed(2)}px ${f.family}`; };
+// Esponenti e pedici della scrittura semplice: si ricompongono con il carattere normale, più piccolo e spostato.
+const ALTO = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '−', 'ⁿ': 'n' };
+const BASSO = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '−', '₌': '=', 'ₖ': 'k', 'ₘ': 'm', 'ₙ': 'n', 'ᵢ': 'i' };
+/** I pochi segni che nessuno dei caratteri standard ha, con la scrittura più vicina. */
+const SOSTITUTI = { 'ℝ': 'R', 'ℕ': 'N', 'ℤ': 'Z', 'ℚ': 'Q', 'ℂ': 'C', 'ħ': '(h/2π)', '⇌': '↔', '∓': '±', '∥': '||', '≪': '<<', '≫': '>>', 'ℓ': 'l', '✓': 'v', '◂': '<', '▸': '>' };
+const SCALA = .68;
+
+/**
+ * Un testo diviso in pezzi da scrivere con un solo carattere e un solo corpo: Helvetica (F1, o F2 in grassetto) per
+ * la codifica WinAnsi, Symbol (F3) per greco e matematica, e i pezzi in esponente o in pedice con la loro scala e il
+ * loro spostamento in em. Ogni pezzo porta i byte da scrivere e la larghezza in millesimi del corpo.
+ */
+export function pezzi(testo, peso = 'regolare') {
+    const out = [], larg = peso === 'grassetto' ? HELVETICA_GRASSETTO : HELVETICA;
+    const aggiungi = (font, byte, w, scala, alza) => {
+        const u = out.at(-1);
+        if (u && u.font === font && u.scala === scala && u.alza === alza) { u.byte.push(byte); u.w += w * scala; return; }
+        out.push({ font, byte: [byte], w: w * scala, scala, alza });
+    };
+    const uno = (ch, scala, alza) => {
+        const c = ch.codePointAt(0);
+        if (c >= 32 && c < 127) return aggiungi(peso === 'grassetto' ? 'F2' : 'F1', c, larg[c - 32], scala, alza);
+        // Gli esponenti vengono prima della codifica WinAnsi, che ha ¹ ² ³ disegnati a parte: così un esponente come
+        // ⁻³ resta tutto nello stesso corpo e alla stessa altezza.
+        if (ch in ALTO) return uno(ALTO[ch], SCALA, .36);
+        if (ch in BASSO) return uno(BASSO[ch], SCALA, -.14);
+        if (ch in WINANSI) return aggiungi(peso === 'grassetto' ? 'F2' : 'F1', WINANSI[ch], larg[WINANSI[ch] - 32], scala, alza);
+        if (ch in SYMBOL) return aggiungi('F3', SYMBOL[ch][0], SYMBOL[ch][1], scala, alza);
+        if (ch in SOSTITUTI) { for (const x of SOSTITUTI[ch]) uno(x, scala, alza); return; }
+        aggiungi(peso === 'grassetto' ? 'F2' : 'F1', 63, larg[63 - 32], scala, alza);
+    };
+    for (const ch of String(testo ?? '')) uno(ch, 1, 0);
+    return out;
+}
+/** La larghezza di un testo in punti, nel corpo e nel peso del suo ruolo. */
+export const misura = (testo, ruolo) => { const r = FONT[ruolo] || FONT.testo; return pezzi(testo, r.peso).reduce((s, p) => s + p.w, 0) * r.size / 1000; };
 
 /** I colori della stampa: inchiostro scuro su carta bianca, verde, rosso e ambra per gli esiti. */
 export const COLORE = {
@@ -155,7 +188,7 @@ export function blocchi(c, misura, P = PAGINA) {
     } else coda.push(paragrafo('Nessun concetto lasciato indietro.', 'forte', x0, W, misura, COLORE.verde, 4, 2));
     coda.push(paragrafo('Per ripetere la stessa prova, nel terminale: ' + c.ripeti, 'testo', x0, W, misura, COLORE.inchiostro, 8, 2));
     if (c.indirizzo) {
-        const p = paragrafo(c.indirizzo, 'mono', x0, W, misura, COLORE.accento, 0, 2);
+        const p = paragrafo(c.indirizzo, 'piccolo', x0, W, misura, COLORE.accento, 0, 2);
         p.ops.push({ t: 'link', x: x0, y: 0, w: W, h: p.h, uri: c.indirizzo });
         coda.push(p);
     }
@@ -232,33 +265,48 @@ export function impagina(c, misura, P = PAGINA) {
     return pagine;
 }
 
-/** Disegna una pagina su un contesto 2D a `k` pixel per punto, su fondo bianco. */
-export function disegna(ctx, pagina, k, P = PAGINA) {
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, Math.round(P.w * k), Math.round(P.h * k));
-    ctx.setTransform(k, 0, 0, k, 0, 0);
-    ctx.textBaseline = 'alphabetic';
-    for (const o of pagina.ops) {
-        if (o.t === 'rett') {
-            ctx.beginPath();
-            if (o.r && ctx.roundRect) ctx.roundRect(o.x, o.y, o.w, o.h, o.r); else ctx.rect(o.x, o.y, o.w, o.h);
-            if (o.fill) { ctx.fillStyle = o.fill; ctx.fill(); }
-            if (o.stroke) { ctx.strokeStyle = o.stroke; ctx.lineWidth = .8; ctx.stroke(); }
-        } else if (o.t === 'testo') {
-            ctx.font = css(o.f, 1);
-            ctx.fillStyle = o.c || COLORE.inchiostro;
-            ctx.textAlign = o.align || 'left';
-            ctx.fillText(o.s, o.x, o.y);
-        }
-    }
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-}
-
 /** I collegamenti di una pagina, per le annotazioni del PDF. */
 export const collegamenti = pagina => pagina.ops.filter(o => o.t === 'link');
 
 const ascii = s => new TextEncoder().encode(s);
+const fisso = v => (Math.round(v * 100) / 100).toFixed(2).replace(/\.?0+$/, '') || '0';
+/** Un colore esadecimale nei tre numeri da zero a uno del PDF. */
+const rgb = h => { const n = parseInt(String(h).slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(x => fisso(x / 255)).join(' '); };
+
+/** Il percorso di un rettangolo, con gli angoli arrotondati quando `r` è maggiore di zero; `y` conta dall'alto. */
+function rettangolo(x, y, w, h, r, H) {
+    const b = H - y - h;
+    if (!r) return `${fisso(x)} ${fisso(b)} ${fisso(w)} ${fisso(h)} re`;
+    const q = Math.min(r, w / 2, h / 2), k = q * .5523, t = b + h, d = x + w;
+    return [`${fisso(x + q)} ${fisso(b)} m`, `${fisso(d - q)} ${fisso(b)} l`, `${fisso(d - q + k)} ${fisso(b)} ${fisso(d)} ${fisso(b + q - k)} ${fisso(d)} ${fisso(b + q)} c`,
+        `${fisso(d)} ${fisso(t - q)} l`, `${fisso(d)} ${fisso(t - q + k)} ${fisso(d - q + k)} ${fisso(t)} ${fisso(d - q)} ${fisso(t)} c`, `${fisso(x + q)} ${fisso(t)} l`,
+        `${fisso(x + q - k)} ${fisso(t)} ${fisso(x)} ${fisso(t - q + k)} ${fisso(x)} ${fisso(t - q)} c`, `${fisso(x)} ${fisso(b + q)} l`,
+        `${fisso(x)} ${fisso(b + q - k)} ${fisso(x + q - k)} ${fisso(b)} ${fisso(x + q)} ${fisso(b)} c`, 'h'].join(' ');
+}
+
+/** I byte di una stringa letterale del PDF, con le parentesi, la barra rovescia e i byte fuori dall'ASCII in ottale. */
+const letterale = byte => '(' + byte.map(b => (b < 32 || b > 126 || b === 40 || b === 41 || b === 92 ? '\\' + b.toString(8).padStart(3, '0') : String.fromCharCode(b))).join('') + ')';
+
+/** Il flusso di disegno di una pagina: rettangoli pieni o filettati e righe di testo nei caratteri standard. */
+export function flusso(pagina, P = PAGINA) {
+    const out = [];
+    for (const o of pagina.ops) {
+        if (o.t === 'rett') {
+            const via = rettangolo(o.x, o.y, o.w, o.h, o.r || 0, P.h);
+            if (o.fill && o.stroke) out.push(`${rgb(o.fill)} rg ${rgb(o.stroke)} RG 0.8 w ${via} B`);
+            else if (o.fill) out.push(`${rgb(o.fill)} rg ${via} f`);
+            else if (o.stroke) out.push(`${rgb(o.stroke)} RG 0.8 w ${via} S`);
+        } else if (o.t === 'testo') {
+            const r = FONT[o.f] || FONT.testo, lista = pezzi(o.s, r.peso);
+            const largo = lista.reduce((s, p) => s + p.w, 0) * r.size / 1000;
+            const x = o.align === 'right' ? o.x - largo : o.align === 'center' ? o.x - largo / 2 : o.x;
+            const corpo = lista.map(p => `/${p.font} ${fisso(r.size * p.scala)} Tf ${fisso(p.alza * r.size)} Ts ${letterale(p.byte)} Tj`).join(' ');
+            out.push(`BT ${rgb(o.c || COLORE.inchiostro)} rg 1 0 0 1 ${fisso(x)} ${fisso(P.h - o.y)} Tm ${corpo} 0 Ts ET`);
+        }
+    }
+    return out.join('\n');
+}
+
 /** Una stringa di testo del PDF in UTF-16 con il segno d'ordine, così le lettere accentate restano intatte. */
 export function stringaPdf(s) {
     let h = 'FEFF';
@@ -274,40 +322,50 @@ const uri = s => {
     try { u = encodeURI(decodeURI(u)); } catch { u = encodeURI(u); }
     return '(' + u.replace(/[\\()]/g, m => '\\' + m) + ')';
 };
-const fisso = v => (Math.round(v * 100) / 100).toFixed(2);
+/** Un flusso compresso con deflate, quando il sistema lo sa fare; altrimenti null e il flusso resta in chiaro. */
+async function comprimi(bytes) {
+    if (typeof CompressionStream === 'undefined') return null;
+    try {
+        const s = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
+        return new Uint8Array(await new Response(s).arrayBuffer());
+    } catch { return null; }
+}
 
 /**
- * Il file PDF: una pagina A4 per immagine JPEG, con i collegamenti come annotazioni. `pagine` è un elenco di
- * `{ jpeg, larghezza, altezza, link }`, con la larghezza e l'altezza in pixel e i collegamenti in punti dall'alto.
+ * Il file PDF delle pagine impaginate: i caratteri standard per riferimento, i flussi di disegno compressi quando il
+ * sistema lo sa fare, i collegamenti come annotazioni e le informazioni del documento.
  */
-export function pdf(pagine, { titolo = 'Referto della simulazione', quando = new Date() } = {}, P = PAGINA) {
+export async function pdf(pagine, { titolo = 'Referto della simulazione', quando = new Date() } = {}, P = PAGINA) {
     const parti = [], offset = [];
     let lunghezza = 0;
     const metti = x => { const b = typeof x === 'string' ? ascii(x) : x; parti.push(b); lunghezza += b.length; };
-    const oggetto = (n, corpo, flusso = null) => {
+    const oggetto = (n, corpo, dati = null) => {
         offset[n] = lunghezza;
         metti(`${n} 0 obj\n${corpo}\n`);
-        if (flusso) { metti('stream\n'); metti(flusso); metti('\nendstream\n'); }
+        if (dati) { metti('stream\n'); metti(dati); metti('\nendstream\n'); }
         metti('endobj\n');
     };
     // La seconda riga porta quattro byte oltre 127, come chiede il formato per dire che il file è binario.
     metti('%PDF-1.4\n');
     metti(new Uint8Array([0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
-    const kids = pagine.map((_, i) => `${4 + i * 3} 0 R`).join(' ');
+    // Numeri degli oggetti: 1 catalogo, 2 pagine, 3 informazioni, 4-6 i caratteri, poi due oggetti per pagina.
+    const primaPagina = 7, kids = pagine.map((_, i) => `${primaPagina + i * 2} 0 R`).join(' ');
     oggetto(1, '<< /Type /Catalog /Pages 2 0 R >>');
     oggetto(2, `<< /Type /Pages /Kids [${kids}] /Count ${pagine.length} >>`);
     const d = quando, due = v => String(v).padStart(2, '0');
     const stamp = `D:${d.getFullYear()}${due(d.getMonth() + 1)}${due(d.getDate())}${due(d.getHours())}${due(d.getMinutes())}${due(d.getSeconds())}`;
     oggetto(3, `<< /Title ${stringaPdf(titolo)} /Producer ${stringaPdf('GAIA · Atlante scientifico')} /CreationDate (${stamp}) >>`);
-    pagine.forEach((p, i) => {
-        const n = 4 + i * 3;
-        const annot = (p.link || []).map(l => `<< /Type /Annot /Subtype /Link /Rect [${fisso(l.x)} ${fisso(P.h - l.y - l.h)} ${fisso(l.x + l.w)} ${fisso(P.h - l.y)}] /Border [0 0 0] /A << /S /URI /URI ${uri(l.uri)} >> >>`).join(' ');
-        oggetto(n, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${fisso(P.w)} ${fisso(P.h)}] /Resources << /XObject << /Im${i} ${n + 2} 0 R >> >> /Contents ${n + 1} 0 R${annot ? ` /Annots [${annot}]` : ''} >>`);
-        const disegno = ascii(`q ${fisso(P.w)} 0 0 ${fisso(P.h)} 0 0 cm /Im${i} Do Q`);
-        oggetto(n + 1, `<< /Length ${disegno.length} >>`, disegno);
-        oggetto(n + 2, `<< /Type /XObject /Subtype /Image /Width ${p.larghezza} /Height ${p.altezza} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpeg.length} >>`, p.jpeg);
-    });
-    const quanti = 4 + pagine.length * 3, xref = lunghezza;
+    oggetto(4, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+    oggetto(5, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    oggetto(6, '<< /Type /Font /Subtype /Type1 /BaseFont /Symbol >>');
+    for (let i = 0; i < pagine.length; i++) {
+        const n = primaPagina + i * 2;
+        const annot = collegamenti(pagine[i]).map(l => `<< /Type /Annot /Subtype /Link /Rect [${fisso(l.x)} ${fisso(P.h - l.y - l.h)} ${fisso(l.x + l.w)} ${fisso(P.h - l.y)}] /Border [0 0 0] /A << /S /URI /URI ${uri(l.uri)} >> >>`).join(' ');
+        oggetto(n, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${fisso(P.w)} ${fisso(P.h)}] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents ${n + 1} 0 R${annot ? ` /Annots [${annot}]` : ''} >>`);
+        const dati = ascii(flusso(pagine[i], P)), z = await comprimi(dati);
+        oggetto(n + 1, `<< /Length ${(z || dati).length}${z ? ' /Filter /FlateDecode' : ''} >>`, z || dati);
+    }
+    const quanti = primaPagina + pagine.length * 2, xref = lunghezza;
     metti(`xref\n0 ${quanti}\n0000000000 65535 f \n`);
     for (let n = 1; n < quanti; n++) metti(`${String(offset[n]).padStart(10, '0')} 00000 n \n`);
     metti(`trailer\n<< /Size ${quanti} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xref}\n%%EOF\n`);

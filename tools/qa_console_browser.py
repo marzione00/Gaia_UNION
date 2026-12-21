@@ -199,7 +199,7 @@ async def main():
             percorso.unlink()
             referto = await page.evaluate('GAIA.state.termReferto')
             check(f'{label}: PDF scarica il referto della prova', dati[:5] == b'%PDF-' and file.suggested_filename.startswith('GAIA-referto-') and file.suggested_filename.endswith('.pdf'), file.suggested_filename)
-            check(f'{label}: il referto ha le sue pagine e un peso ragionevole', referto and referto['pagine'] >= 2 and dati.count(b'/Type /Page ') == referto['pagine'] and len(dati) < 6_000_000, str(referto))
+            check(f'{label}: il referto è vettoriale, con le sue pagine e un peso piccolo', referto and referto['pagine'] >= 2 and dati.count(b'/Type /Page ') == referto['pagine'] and len(dati) < 200_000 and b'/Image' not in dati and b'/BaseFont /Helvetica' in dati, str(referto))
             check(f'{label}: la console annuncia il referto scaricato', 'Referto scaricato' in await page.evaluate('GAIA.state.terminal.lines.at(-1).text'))
             await type_line('AVANZATI NO')
             check(f'{label}: nessun errore in console', not errors, '; '.join(errors[:3]))

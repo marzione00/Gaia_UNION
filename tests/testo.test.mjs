@@ -55,7 +55,7 @@ test('testo: nessun comando sopravvive nei testi delle banche', () => {
     assert.ok(letti > 5000, `testi letti: ${letti}`);
 });
 
-test('testo: ogni comando delle banche diventa un simbolo, non il suo nome', () => {
+test('testo: ogni comando delle banche diventa un simbolo invece del suo nome', () => {
     // 2.5.0: \simeq, \propto, \hbar e pochi altri restavano scritti per nome, come «Jsimeq» nelle spiegazioni.
     const funzioni = new Set(['log', 'ln', 'exp', 'sin', 'cos', 'tan', 'arcsin', 'arccos', 'arctan', 'lim', 'max', 'min']);
     const comandi = new Set();
@@ -65,6 +65,13 @@ test('testo: ogni comando delle banche diventa un simbolo, non il suo nome', () 
             for (const m of String(s).matchAll(/\\([A-Za-z]+)/g)) comandi.add(m[1]);
     }
     assert.ok(comandi.size > 40, `comandi trovati: ${comandi.size}`);
+    // Un pedice o un esponente scritto con \mathrm senza graffe porta con sé il suo argomento e dà «pK_a».
+    assert.equal(plain('\\(\\mathrm pK_\\mathrm a=7{,}2\\)'), 'pK_a=7,2');
+    for (const b of banks) for (const t of b.templates) {
+        const q = drawQuestion(t, 7);
+        for (const s of [q.prompt, q.explanation, ...q.options.map(o => o.text), ...Object.values(q.distractors)])
+            assert.ok(!/[_^](\s|$)/.test(plain(s)), `${t.id}: pedice vuoto in «${plain(s).slice(0, 80)}»`);
+    }
     for (const c of comandi) {
         if (funzioni.has(c)) continue;
         for (const prova of [`\\(a\\${c} b\\)`, `\\(\\${c}{x}\\)`]) assert.ok(!plain(prova).includes(c), `\\${c} resta scritto per nome: «${plain(prova)}»`);
