@@ -1,0 +1,1126 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-26",
+ "planet": 100,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Marte: acqua e abitabilità passata · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb26-quota",
+   "topic": "pressione e punto triplo",
+   "concepts": [
+    "punto triplo",
+    "diagramma di fase dell'acqua"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "z",
+     "from": -8.0,
+     "to": 22.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "max(0,abs(z)-0.9)"
+   ],
+   "answer": "6.1*exp(-z/11)",
+   "check": "risposta-6.1*exp(-z/11)",
+   "prompt": "Su Marte la pressione vale 6,1 millibar alla quota di riferimento, con un’altezza di scala di 11 km. Quale pressione c’è a \\({{z|1}}\\ \\mathrm{km}\\) rispetto a quella quota?",
+   "explanation": "Si ha \\(p=6{,}1\\,e^{-z/11}\\simeq{{risposta|2}}\\ \\mathrm{mbar}\\). Il punto triplo dell’acqua è a 6,1 mbar: sopra quella pressione il ghiaccio può fondere, sotto passa direttamente a vapore.",
+   "format": "\\({{valore|2}}\\ \\mathrm{mbar}\\)",
+   "distractors": [
+    {
+     "value": "6.1*exp(z/11)",
+     "why": "La pressione diminuisce salendo."
+    },
+    {
+     "value": "6.1*exp(-z/8.4)",
+     "why": "L’altezza di scala di Marte è 11 km."
+    },
+    {
+     "value": "6.1*pow(10,-z/11)",
+     "why": "Ogni altezza di scala riduce la pressione di un fattore \\(e\\)."
+    },
+    {
+     "value": "610*exp(-z/11)",
+     "why": "Quel valore è in pascal."
+    }
+   ]
+  },
+  {
+   "id": "pb26-strato",
+   "topic": "lo strato globale equivalente",
+   "concepts": [
+    "ghiaccio nelle trappole fredde"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "V",
+     "from": 0.1,
+     "to": 50.0,
+     "step": 0.1
+    },
+    {
+     "name": "R",
+     "from": 2000,
+     "to": 7000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(V)"
+   ],
+   "answer": "V*1e6/(4*pi*R*R)*1000",
+   "check": "risposta/(V*1e6/(4*pi*R*R)*1000)-1",
+   "prompt": "Un pianeta di raggio \\({{R}}\\ \\mathrm{km}\\) conserva nei ghiacci polari \\({{V|1}}\\) milioni di km³ d’acqua. Quale strato globale equivalente formerebbe, in metri?",
+   "explanation": "Si divide il volume per la superficie: \\(h=V/(4\\pi R^2)\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm m\\). Per Marte un milione di km³ vale circa 6,9 m, e la calotta sud circa 11 m.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm m\\)",
+   "distractors": [
+    {
+     "value": "V*1e6/(pi*R*R)*1000",
+     "why": "L’acqua si distribuisce su tutta la sfera, \\(4\\pi R^2\\)."
+    },
+    {
+     "value": "V*1e6/(4*pi*R*R)",
+     "why": "Quel valore è in kilometri."
+    },
+    {
+     "value": "V/(4*pi*R*R)*1000",
+     "why": "Il volume è in milioni di km³."
+    },
+    {
+     "value": "V*1e6/(4/3*pi*pow(R,3))*1000",
+     "why": "Lo strato è il volume diviso per una superficie."
+    }
+   ]
+  },
+  {
+   "id": "pb26-oceano",
+   "topic": "l’acqua del giovane Marte",
+   "concepts": [
+    "rapporto fra deuterio e idrogeno"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "h",
+     "from": 20,
+     "to": 1500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "h/1000*1.4437e8/1e6",
+   "check": "risposta-h/1000*1.4437e8/1e6",
+   "prompt": "Gli isotopi indicano che il giovane Marte, con superficie \\(1{,}44\\cdot10^8\\ \\mathrm{km^2}\\), aveva uno strato globale d’acqua di almeno \\({{h}}\\ \\mathrm m\\). Quanti milioni di km³ sono?",
+   "explanation": "Il volume è spessore per superficie: \\({{h/1000|2}}\\ \\mathrm{km}\\cdot1{,}44\\cdot10^8\\ \\mathrm{km^2}\\simeq{{risposta|1}}\\) milioni di km³. Lo strato minimo di 137 m stimato da Villanueva e collaboratori corrisponde a circa 20 milioni di km³.",
+   "format": "\\({{valore|1}}\\) milioni di km³",
+   "distractors": [
+    {
+     "value": "h*1.4437e8/1e6",
+     "why": "Lo spessore va convertito in kilometri."
+    },
+    {
+     "value": "h/1000*5.1e8/1e6",
+     "why": "Va usata la superficie di Marte."
+    },
+    {
+     "value": "h/1000*1.4437e8/1e6/4",
+     "why": "La superficie data è già quella di tutta la sfera."
+    },
+    {
+     "value": "h/1000*1.4437e8/1e6*4*pi",
+     "why": "La superficie data è già \\(4\\pi R^2\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb26-lago",
+   "topic": "un lago in un cratere",
+   "concepts": [
+    "acqua liquida e abitabilità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "D",
+     "from": 20,
+     "to": 160,
+     "step": 5
+    },
+    {
+     "name": "p",
+     "from": 50,
+     "to": 800,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(D)"
+   ],
+   "answer": "pi*pow(D/2,2)*p/1000",
+   "check": "risposta-pi*pow(D/2,2)*p/1000",
+   "prompt": "Un cratere marziano di \\({{D}}\\ \\mathrm{km}\\) di diametro ospitò un lago di \\({{p}}\\ \\mathrm m\\) di profondità media. Quale volume d’acqua conteneva, in km³?",
+   "explanation": "Il volume è area per profondità: \\(\\pi\\cdot{{D/2|1}}^2\\cdot{{p/1000|2}}\\simeq{{risposta|0}}\\ \\mathrm{km^3}\\). È una frazione minima dell’acqua di un oceano, ma per un ambiente abitabile basta.",
+   "format": "\\({{valore|0}}\\ \\mathrm{km^3}\\)",
+   "distractors": [
+    {
+     "value": "pi*D*D*p/1000",
+     "why": "Nella formula dell’area va il raggio."
+    },
+    {
+     "value": "pi*pow(D/2,2)*p",
+     "why": "La profondità va convertita in kilometri."
+    },
+    {
+     "value": "pi*D*p/1000",
+     "why": "L’area del cerchio è \\(\\pi r^2\\)."
+    },
+    {
+     "value": "4/3*pi*pow(D/2,3)*p/1000",
+     "why": "Il lago è un disco d’acqua profondo \\({{p}}\\ \\mathrm m\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb26-sedimenti",
+   "topic": "sedimenti e tempo",
+   "concepts": [
+    "rocce sedimentarie e minerali dell'acqua"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 10,
+     "to": 500,
+     "step": 10
+    },
+    {
+     "name": "r",
+     "values": [
+      0.1,
+      0.2,
+      0.5,
+      1
+     ]
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "s*1000/r",
+   "check": "risposta-s*1000/r",
+   "prompt": "I sedimenti di un lago marziano si depositano a \\({{r}}\\ \\mathrm{mm}\\) all’anno. Quanti anni servono per accumularne \\({{s}}\\ \\mathrm m\\)?",
+   "explanation": "Si ha \\({{s}}\\cdot1000\\ \\mathrm{mm}/{{r}}\\ \\mathrm{mm/anno}={{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) anni. Centinaia di metri di sedimenti lacustri, come al Monte Sharp, indicano laghi presenti a lungo.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\) anni",
+   "distractors": [
+    {
+     "value": "s/r",
+     "why": "I metri vanno convertiti in millimetri."
+    },
+    {
+     "value": "s*1000*r",
+     "why": "Il tempo è lo spessore diviso per la velocità."
+    },
+    {
+     "value": "s*100/r",
+     "why": "Un metro contiene mille millimetri."
+    },
+    {
+     "value": "s*1e6/r",
+     "why": "Un metro contiene mille millimetri."
+    }
+   ]
+  },
+  {
+   "id": "pb26-ebollizione",
+   "topic": "bollire sul fondo di Hellas",
+   "concepts": [
+    "pressione di vapore ed ebollizione"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "p",
+     "from": 700,
+     "to": 2500,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1/(1/273.16-8.314/45000*ln(p/611.657))-273.15",
+   "check": "risposta-1/(1/273.16-8.314/45000*ln(p/611.657))+273.15",
+   "prompt": "Con Clausius e Clapeyron, \\(\\ln(p_2/p_1)=-\\frac{L}{R}(\\frac1{T_2}-\\frac1{T_1})\\), \\(L=45\\ \\mathrm{kJ/mol}\\) e il punto triplo, 611,657 Pa e 273,16 K, come riferimento, a quale temperatura bolle l’acqua sotto \\({{p}}\\ \\mathrm{Pa}\\)?",
+   "explanation": "Si ha \\(1/T_2=1/273{,}16-(8{,}314/45\\,000)\\ln({{p}}/611{,}657)\\), cioè \\(T_2\\simeq{{risposta+273.15|1}}\\ \\mathrm K\\), circa \\({{risposta|1}}\\ ^\\circ\\mathrm C\\). Fra zero e questa temperatura l’acqua pura sarebbe liquida, e anche lì evaporerebbe in fretta nell’aria secca.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ ^\\circ\\mathrm C\\)",
+   "distractors": [
+    {
+     "value": "1/(1/273.16-8.314/45*ln(p/611.657))-273.15",
+     "why": "Il calore di vaporizzazione va in joule per mole."
+    },
+    {
+     "value": "1/(1/273.16+8.314/45000*ln(p/611.657))-273.15",
+     "why": "Con una pressione maggiore la temperatura di ebollizione sale."
+    },
+    {
+     "value": "1/(1/273.16-8.314/45000*log10(p/611.657))-273.15",
+     "why": "L’equazione usa il logaritmo naturale."
+    },
+    {
+     "value": "1/(1/273.16-8.314/45000*ln(p/611.657))",
+     "why": "Quel valore è in kelvin."
+    }
+   ]
+  },
+  {
+   "id": "pb26-deuterio",
+   "topic": "quanta acqua si è persa",
+   "concepts": [
+    "rapporto fra deuterio e idrogeno"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "E",
+     "from": 3.0,
+     "to": 10.0,
+     "step": 0.5
+    },
+    {
+     "name": "x",
+     "values": [
+      0.1,
+      0.2,
+      0.3,
+      0.4
+     ]
+    }
+   ],
+   "guards": [
+    "abs(E)"
+   ],
+   "answer": "100*(1-pow(E,-1/(1-x)))",
+   "check": "risposta-100*(1-pow(E,-1/(1-x)))",
+   "prompt": "L’acqua di Marte è arricchita in deuterio di \\({{E|1}}\\) volte. Se il deuterio sfugge con efficienza relativa \\(x={{x}}\\), l’arricchimento vale \\(f^{-(1-x)}\\), con \\(f\\) la frazione d’acqua rimasta. Quale percentuale dell’acqua si è persa?",
+   "explanation": "Si ricava \\(f={{E|1}}^{-1/{{1-x}}}\\simeq{{pow(E,-1/(1-x))|3}}\\), e la perdita è \\({{risposta|1}}\\%\\). Più il deuterio riesce a sfuggire, più acqua deve essersi persa per lo stesso arricchimento.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100*(1-1/E)",
+     "why": "Quella vale se il deuterio non sfugge affatto."
+    },
+    {
+     "value": "100/E",
+     "why": "Quella è circa la frazione rimasta, nel caso senza fuga del deuterio."
+    },
+    {
+     "value": "100*(1-pow(E,-(1-x)))",
+     "why": "L’esponente di \\(E\\) è \\(-1/(1-x)\\)."
+    },
+    {
+     "value": "100*pow(E,-1/(1-x))",
+     "why": "Quella è la frazione rimasta."
+    }
+   ]
+  },
+  {
+   "id": "pb26-flusso",
+   "topic": "il Sole giovane e Marte",
+   "concepts": [
+    "zona abitabile"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "f",
+     "from": 0.7,
+     "to": 0.8,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "f/(1.524*1.524)",
+   "check": "risposta-f/(1.524*1.524)",
+   "prompt": "Più di tre miliardi e mezzo di anni fa il Sole aveva il \\({{100*f|1}}\\%\\) della luminosità attuale. Quanto flusso riceveva Marte, a 1,524 UA, in unità del flusso che oggi riceve la Terra?",
+   "explanation": "Si ha \\(S/S_\\oplus=L/d^2={{f|3}}/1{,}524^2\\simeq{{risposta|3}}\\), meno di un terzo. Per avere laghi serviva un effetto serra fortissimo, più di quanto la sola anidride carbonica sembri poter dare.",
+   "format": "\\({{valore|3}}\\)",
+   "distractors": [
+    {
+     "value": "f/1.524",
+     "why": "Il flusso decresce con il quadrato della distanza."
+    },
+    {
+     "value": "1/(1.524*1.524)",
+     "why": "Va considerata la luminosità ridotta del Sole giovane."
+    },
+    {
+     "value": "f*1.524*1.524",
+     "why": "Il flusso diminuisce con la distanza."
+    },
+    {
+     "value": "f/sqrt(1.524)",
+     "why": "Il flusso decresce con il quadrato della distanza."
+    }
+   ]
+  },
+  {
+   "id": "pb26-crosta",
+   "topic": "acqua nelle rocce",
+   "concepts": [
+    "argille, solfati e carbonati"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "h0",
+     "from": 100,
+     "to": 1500,
+     "step": 50
+    },
+    {
+     "name": "q",
+     "from": 30,
+     "to": 99
+    }
+   ],
+   "guards": [
+    "abs(h0)"
+   ],
+   "answer": "h0*q/100",
+   "check": "risposta-h0*q/100",
+   "prompt": "In un modello l’acqua iniziale di Marte formava uno strato di \\({{h0}}\\ \\mathrm m\\), e il \\({{q}}\\%\\) finì nei minerali idratati della crosta, come le argille. Quale spessore equivalente è intrappolato nelle rocce?",
+   "explanation": "Si ha \\({{h0}}\\cdot{{q/100|2}}\\simeq{{risposta|0}}\\ \\mathrm m\\). Una parte grande dell’acqua di Marte si è persa verso il basso, nei minerali, oltre che verso l’alto, nello spazio.",
+   "format": "\\({{valore|0}}\\ \\mathrm m\\)",
+   "distractors": [
+    {
+     "value": "h0*(1-q/100)",
+     "why": "Quella è la parte rimasta fuori dalla crosta."
+    },
+    {
+     "value": "h0/q",
+     "why": "La percentuale va moltiplicata."
+    },
+    {
+     "value": "h0*q",
+     "why": "La percentuale va divisa per cento."
+    },
+    {
+     "value": "h0",
+     "why": "Soltanto una parte finì nella crosta."
+    }
+   ]
+  },
+  {
+   "id": "pb26-atmosfera",
+   "topic": "quanta atmosfera serve",
+   "concepts": [
+    "perdita dell'atmosfera"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "M",
+     "from": 1.0,
+     "to": 50.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(M)"
+   ],
+   "answer": "M*1e16*3.71/1.44e14/100",
+   "check": "risposta-M*1e16*3.71/1.44e14/100",
+   "prompt": "Un’atmosfera marziana di \\({{M|1}}\\cdot10^{16}\\ \\mathrm{kg}\\), con \\(g=3{,}71\\ \\mathrm{m/s^2}\\) e superficie \\(1{,}44\\cdot10^{14}\\ \\mathrm{m^2}\\), quale pressione darebbe al suolo, in millibar?",
+   "explanation": "Si ha \\(p=Mg/(4\\pi R^2)\\simeq{{risposta*100|0}}\\ \\mathrm{Pa}\\), cioè \\({{risposta|1}}\\ \\mathrm{mbar}\\). L’atmosfera attuale, circa \\(2{,}5\\cdot10^{16}\\ \\mathrm{kg}\\), dà circa 6 mbar: Marte ne ha persa gran parte nello spazio.",
+   "format": "\\({{valore|1}}\\ \\mathrm{mbar}\\)",
+   "distractors": [
+    {
+     "value": "M*1e16*3.71/1.44e14",
+     "why": "Quel valore è in pascal: un millibar vale 100 Pa."
+    },
+    {
+     "value": "M*1e16/1.44e14/100",
+     "why": "Conta il peso, massa per gravità."
+    },
+    {
+     "value": "M*1e16*9.81/1.44e14/100",
+     "why": "Va usata la gravità di Marte."
+    },
+    {
+     "value": "M*1e16*3.71/1.44e14/1000",
+     "why": "Un millibar vale 100 Pa."
+    }
+   ]
+  },
+  {
+   "id": "pb26-sublima",
+   "topic": "il ghiaccio che sparisce",
+   "concepts": [
+    "sublimazione",
+    "diagramma di fase dell'acqua"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1.0,
+     "to": 5.8,
+     "step": 0.2
+    },
+    {
+     "name": "T",
+     "from": 200,
+     "to": 270,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pezzo di ghiaccio d’acqua viene scaldato da \\({{T}}\\ \\mathrm K\\) fino a 280 K sotto una pressione di \\({{p|1}}\\ \\mathrm{mbar}\\). Che cosa accade?",
+   "explanation": "La pressione è sotto quella del punto triplo, 6,1 mbar: l’acqua liquida non può esistere, e il ghiaccio sublima, passando direttamente a vapore. Il lander Phoenix vide sublimare così il ghiaccio scoperto scavando.",
+   "choices": [
+    {
+     "text": "sublima senza fondere",
+     "correct": true
+    },
+    {
+     "text": "fonde a 273 K e poi bolle",
+     "why": "Sotto il punto triplo manca la fase liquida."
+    },
+    {
+     "text": "resta ghiaccio a qualunque temperatura",
+     "why": "Scaldandolo, passa a vapore."
+    },
+    {
+     "text": "fonde subito a 200 K",
+     "why": "Il ghiaccio resta solido fino a passare a vapore."
+    },
+    {
+     "text": "diventa anidride carbonica",
+     "why": "L’acqua resta acqua."
+    }
+   ]
+  },
+  {
+   "id": "pb26-hellas",
+   "topic": "dove il ghiaccio può fondere",
+   "concepts": [
+    "punto triplo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "p",
+     "from": 7.0,
+     "to": 12.0,
+     "step": 0.25
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Sul fondo del bacino di Hellas la pressione arriva a \\({{p|2}}\\ \\mathrm{mbar}\\). Che cosa permette questo valore?",
+   "explanation": "La pressione supera quella del punto triplo, 6,1 mbar: il ghiaccio può fondere poco sopra lo zero, e l’acqua restare liquida fino a pochi gradi. Anche lì, però, l’aria secchissima la fa evaporare in fretta.",
+   "choices": [
+    {
+     "text": "acqua liquida per brevi periodi, poco sopra lo zero",
+     "correct": true
+    },
+    {
+     "text": "oceani liquidi stabili",
+     "why": "L’aria secca fa evaporare in fretta l’acqua."
+    },
+    {
+     "text": "soltanto sublimazione",
+     "why": "Sopra il punto triplo il ghiaccio può fondere."
+    },
+    {
+     "text": "ebollizione a 100 °C",
+     "why": "A pochi millibar l’acqua bolle poco sopra lo zero."
+    },
+    {
+     "text": "ghiaccio di anidride carbonica",
+     "why": "La domanda riguarda l’acqua."
+    }
+   ]
+  },
+  {
+   "id": "pb26-abitabile",
+   "topic": "un lago abitabile",
+   "concepts": [
+    "acqua liquida e abitabilità",
+    "elementi essenziali per la vita"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "pH",
+     "from": 6.5,
+     "to": 8.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(pH)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel cratere Gale un antico lago aveva pH circa \\({{pH|2}}\\), poca salinità, carbonio, idrogeno, ossigeno, azoto, fosforo e zolfo, e minerali di ferro e zolfo in stati di ossidazione diversi. Come si valuta?",
+   "explanation": "Acqua liquida quasi neutra, elementi essenziali e una fonte di energia chimica per i chemiolitotrofi: un ambiente abitabile, il primo documentato su un altro pianeta. Che sia stato abitato resta da dimostrare.",
+   "choices": [
+    {
+     "text": "abitabile, con acqua, elementi essenziali ed energia",
+     "correct": true
+    },
+    {
+     "text": "abitato, perché ha tutti gli ingredienti",
+     "why": "Abitabile e abitato sono domande diverse."
+    },
+    {
+     "text": "inospitale, perché troppo acido",
+     "why": "Il pH era quasi neutro."
+    },
+    {
+     "text": "inospitale, perché manca l’energia",
+     "why": "I minerali in stati di ossidazione diversi sono una fonte di energia."
+    },
+    {
+     "text": "impossibile da valutare senza ossigeno libero",
+     "why": "Molti microrganismi vivono senza ossigeno."
+    }
+   ]
+  },
+  {
+   "id": "pb26-energia",
+   "topic": "energia dalle rocce di un lago",
+   "concepts": [
+    "fonti di energia per la vita"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 5,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nelle argilliti di un lago marziano il \\({{x}}\\%\\) del ferro è ferroso e il resto ferrico, e lo zolfo compare sia come solfuro sia come solfato. Perché il dato interessa l’abitabilità?",
+   "explanation": "Sostanze dello stesso elemento in stati di ossidazione diversi formano coppie redox: un donatore e un accettore di elettroni che un chemiolitotrofo potrebbe sfruttare, senza luce. È una fonte di energia per la vita.",
+   "choices": [
+    {
+     "text": "offre coppie redox sfruttabili dai chemiolitotrofi",
+     "correct": true
+    },
+    {
+     "text": "prova che vi vivevano batteri",
+     "why": "Una fonte di energia rende l’ambiente abitabile, e la vita va provata."
+    },
+    {
+     "text": "indica acqua bollente",
+     "why": "Gli stati di ossidazione riguardano la chimica."
+    },
+    {
+     "text": "serve alla fotosintesi",
+     "why": "L’energia è chimica, utile anche al buio."
+    },
+    {
+     "text": "rende l’acqua tossica",
+     "why": "Le coppie redox sono una risorsa per molti microrganismi."
+    }
+   ]
+  },
+  {
+   "id": "pb26-abitato",
+   "topic": "abitabile e abitato",
+   "concepts": [
+    "ambiente abitabile e ambiente abitato"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un rover trova \\({{n}}\\) prove che un lago marziano aveva acqua neutra, elementi essenziali ed energia. Che cosa si può concludere?",
+   "explanation": "Che il lago era abitabile: avrebbe potuto ospitare organismi come quelli terrestri. Che li abbia ospitati davvero è un’altra domanda, a cui rispondono soltanto le biofirme.",
+   "choices": [
+    {
+     "text": "che era abitabile, e la presenza di vita resta da dimostrare",
+     "correct": true
+    },
+    {
+     "text": "che era abitato",
+     "why": "Le condizioni favorevoli dicono che la vita era possibile."
+    },
+    {
+     "text": "che la vita vi è impossibile",
+     "why": "Le condizioni descritte sono favorevoli."
+    },
+    {
+     "text": "che contiene fossili",
+     "why": "I fossili vanno trovati e riconosciuti."
+    },
+    {
+     "text": "che oggi vi scorre acqua",
+     "why": "Le prove riguardano il passato."
+    }
+   ]
+  },
+  {
+   "id": "pb26-minerali",
+   "topic": "minerali che raccontano l’acqua",
+   "concepts": [
+    "rocce sedimentarie e minerali dell'acqua",
+    "argille, solfati e carbonati"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "y",
+     "from": 3.3,
+     "to": 3.9,
+     "step": 0.025
+    }
+   ],
+   "guards": [
+    "abs(y)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In rocce di circa \\({{y|2}}\\) miliardi di anni il rover Opportunity trova jarosite. Che cosa indica questo minerale?",
+   "explanation": "La jarosite, un solfato di ferro, si forma soltanto in acqua acida e salata. I solfati dell’Esperiano registrano un’acqua più acida di quella, poco acida e abbondante, che aveva prodotto le argille del Noachiano.",
+   "choices": [
+    {
+     "text": "acqua acida e salata",
+     "correct": true
+    },
+    {
+     "text": "acqua neutra e dolce",
+     "why": "Quella aveva prodotto le argille."
+    },
+    {
+     "text": "assenza totale di acqua",
+     "why": "La jarosite si forma in acqua."
+    },
+    {
+     "text": "attività biologica certa",
+     "why": "Il minerale si forma anche senza vita."
+    },
+    {
+     "text": "impatti meteoritici recenti",
+     "why": "La jarosite si forma in soluzione acquosa."
+    }
+   ]
+  },
+  {
+   "id": "pb26-ere",
+   "topic": "argille, solfati e ossidi",
+   "concepts": [
+    "argille, solfati e carbonati"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "L",
+     "from": 50,
+     "to": 500,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Uno spettrometro in orbita mappa \\({{L}}\\) affioramenti di argille, solfati e ossidi di ferro anidri. In quale ordine si formarono, secondo la sequenza di Bibring e collaboratori?",
+   "explanation": "Prima le argille, con acqua abbondante e poco acida; poi i solfati, con acqua acida legata al vulcanismo; infine gli ossidi di ferro anidri, che da allora danno a Marte il colore rosso.",
+   "choices": [
+    {
+     "text": "argille, poi solfati, poi ossidi anidri",
+     "correct": true
+    },
+    {
+     "text": "solfati, poi argille, poi ossidi anidri",
+     "why": "Le argille sono le più antiche."
+    },
+    {
+     "text": "ossidi anidri, poi argille, poi solfati",
+     "why": "Gli ossidi anidri dominano l’era più recente."
+    },
+    {
+     "text": "tutti insieme",
+     "why": "La sequenza registra un cambiamento del clima."
+    },
+    {
+     "text": "argille, poi ossidi anidri, poi solfati",
+     "why": "I solfati precedono l’era secca degli ossidi."
+    }
+   ]
+  },
+  {
+   "id": "pb26-sovrapposizione",
+   "topic": "chi sta sotto è più antico",
+   "concepts": [
+    "principio di sovrapposizione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "h",
+     "from": 100,
+     "to": 1000,
+     "step": 40
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Al Monte Sharp, salendo per \\({{h}}\\ \\mathrm m\\), Curiosity passa da strati ricchi di argille a strati ricchi di solfati. Che cosa se ne deduce?",
+   "explanation": "Per il principio di sovrapposizione gli strati in basso sono più antichi: prima si deposero le argille, in un lago d’acqua poco acida, poi i solfati, in un ambiente sempre più secco.",
+   "choices": [
+    {
+     "text": "le argille sono più antiche, e il clima divenne più secco",
+     "correct": true
+    },
+    {
+     "text": "i solfati sono più antichi",
+     "why": "Gli strati in alto si depositano dopo."
+    },
+    {
+     "text": "gli strati hanno tutti la stessa età",
+     "why": "La successione registra un cambiamento nel tempo."
+    },
+    {
+     "text": "il lago divenne più profondo",
+     "why": "Il passaggio ai solfati indica un ambiente più secco."
+    },
+    {
+     "text": "le argille si formarono senza acqua",
+     "why": "Le argille si formano in presenza di acqua."
+    }
+   ]
+  },
+  {
+   "id": "pb26-crateri",
+   "topic": "contare i crateri",
+   "concepts": [
+    "datazione con il conteggio dei crateri"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "r",
+     "from": 2.0,
+     "to": 8.0,
+     "step": 0.25
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La superficie A ha \\({{r|2}}\\) volte più crateri per chilometro quadrato della superficie B. Che cosa si può dire delle loro età?",
+   "explanation": "Una superficie accumula crateri finché resta esposta: più crateri significano una superficie più antica. Le date assolute vengono dal confronto con la Luna, le cui rocce sono datate con metodi radiometrici.",
+   "choices": [
+    {
+     "text": "A è più antica di B",
+     "correct": true
+    },
+    {
+     "text": "B è più antica di A",
+     "why": "Le superfici più antiche hanno accumulato più crateri."
+    },
+    {
+     "text": "hanno la stessa età",
+     "why": "Densità diverse indicano età diverse."
+    },
+    {
+     "text": "A è esattamente \\({{r|2}}\\) volte più antica",
+     "why": "Il tasso di impatti è cambiato nel tempo."
+    },
+    {
+     "text": "i crateri dicono soltanto la composizione",
+     "why": "La densità dei crateri misura l’età."
+    }
+   ]
+  },
+  {
+   "id": "pb26-trappole",
+   "topic": "dove resta il ghiaccio",
+   "concepts": [
+    "ghiaccio nelle trappole fredde"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "lat",
+     "from": 55,
+     "to": 85
+    }
+   ],
+   "guards": [
+    "abs(lat)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Lo spettrometro di neutroni di Mars Odyssey trova ghiaccio nel primo metro di suolo a \\({{lat}}^\\circ\\) di latitudine. Perché il ghiaccio si conserva soprattutto lì?",
+   "explanation": "Le alte latitudini e i poli sono trappole fredde: il ghiaccio vi sublima lentissimamente, e il vapore che si forma altrove vi si deposita. Phoenix trovò ghiaccio a pochi centimetri di profondità a 68° nord.",
+   "choices": [
+    {
+     "text": "sono trappole fredde, dove il ghiaccio sublima pochissimo",
+     "correct": true
+    },
+    {
+     "text": "lì la pressione supera il punto triplo",
+     "why": "Le alte latitudini hanno pressioni simili al resto del pianeta."
+    },
+    {
+     "text": "lì piove ancora",
+     "why": "Su Marte oggi mancano le piogge."
+    },
+    {
+     "text": "lì il suolo è più caldo",
+     "why": "Le alte latitudini sono le più fredde."
+    },
+    {
+     "text": "lì c’è un oceano liquido",
+     "why": "Il ghiaccio è vicino alla superficie e solido."
+    }
+   ]
+  },
+  {
+   "id": "pb26-perdita",
+   "topic": "un pianeta che perde l’aria",
+   "concepts": [
+    "perdita dell'atmosfera"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "from": 50,
+     "to": 80
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Gli isotopi dell’argon misurati da MAVEN indicano che circa il \\({{f}}\\%\\) dell’argon atmosferico di Marte è sfuggito nello spazio. Quale circostanza ha favorito questa perdita?",
+   "explanation": "Marte perse il campo magnetico globale circa quattro miliardi di anni fa; da allora il vento solare ha eroso l’alta atmosfera. Con un’atmosfera più sottile l’acqua liquida è diventata instabile in superficie.",
+   "choices": [
+    {
+     "text": "la perdita del campo magnetico globale, esposto al vento solare",
+     "correct": true
+    },
+    {
+     "text": "l’eccessiva gravità del pianeta",
+     "why": "Una gravità più forte trattiene meglio l’atmosfera."
+    },
+    {
+     "text": "le piogge acide",
+     "why": "Le piogge non spingono gas nello spazio."
+    },
+    {
+     "text": "la fotosintesi",
+     "why": "Su Marte mancano prove di fotosintesi."
+    },
+    {
+     "text": "le calotte polari",
+     "why": "Le calotte trattengono una parte dei gas, e la perdita avviene verso lo spazio."
+    }
+   ]
+  },
+  {
+   "id": "pb26-salamoie",
+   "topic": "salamoie e attività dell’acqua",
+   "concepts": [
+    "attività dell'acqua"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "T",
+     "from": -75,
+     "to": -50
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una salamoia di perclorati resta liquida su Marte a \\({{T}}\\ ^\\circ\\mathrm C\\). Perché risulta inadatta alla vita conosciuta?",
+   "explanation": "I sali abbassano il punto di congelamento, ma anche l’attività dell’acqua: la salamoia è troppo fredda e troppo concentrata per la crescita degli organismi noti, che si fermano intorno a −15 °C e a un’attività di circa 0,6.",
+   "choices": [
+    {
+     "text": "è troppo fredda e ha attività dell’acqua troppo bassa",
+     "correct": true
+    },
+    {
+     "text": "è acqua pura",
+     "why": "I sali disciolti la rendono una salamoia."
+    },
+    {
+     "text": "è troppo calda",
+     "why": "È molto sotto lo zero."
+    },
+    {
+     "text": "i perclorati la fanno bollire",
+     "why": "I perclorati abbassano il punto di congelamento."
+    },
+    {
+     "text": "contiene troppo ossigeno",
+     "why": "Il limite viene da temperatura e attività dell’acqua."
+    }
+   ]
+  },
+  {
+   "id": "pb26-protezione",
+   "topic": "proteggere Marte",
+   "concepts": [
+    "protezione planetaria"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "d",
+     "from": 5,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una missione vuole perforare il ghiaccio a \\({{d}}\\ \\mathrm m\\) di profondità, dove il calore del lander potrebbe fondere localmente l’acqua. Perché la protezione planetaria impone regole severe?",
+   "explanation": "Una zona in cui l’acqua può diventare liquida potrebbe permettere la replicazione di organismi terrestri portati dalla sonda: contaminerebbe l’ambiente e confonderebbe la ricerca della vita marziana.",
+   "choices": [
+    {
+     "text": "per evitare che organismi terrestri vi si moltiplichino",
+     "correct": true
+    },
+    {
+     "text": "perché il ghiaccio è radioattivo",
+     "why": "Il rischio è biologico."
+    },
+    {
+     "text": "per conservare il ghiaccio come carburante",
+     "why": "Le regole riguardano la contaminazione."
+    },
+    {
+     "text": "perché il ghiaccio è sacro",
+     "why": "Le regole hanno ragioni scientifiche."
+    },
+    {
+     "text": "perché il lander potrebbe affondare",
+     "why": "Le regole riguardano la contaminazione biologica."
+    }
+   ]
+  },
+  {
+   "id": "pb26-fossili",
+   "topic": "perché si cercano i laghi",
+   "concepts": [
+    "fossilizzazione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "km",
+     "from": 30,
+     "to": 160,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(km)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Per cercare tracce di vita antica un rover viene mandato in un cratere di \\({{km}}\\ \\mathrm{km}\\) che ospitò un lago. Perché proprio lì?",
+   "explanation": "Un lago stabile accumula sedimenti fini che possono conservare molecole organiche e strutture microscopiche: sulla Terra i sedimenti lacustri e marini sono gli archivi principali della vita antica.",
+   "choices": [
+    {
+     "text": "i sedimenti fini dei laghi conservano bene le tracce della vita",
+     "correct": true
+    },
+    {
+     "text": "i laghi sono ancora pieni d’acqua",
+     "why": "I laghi marziani sono prosciugati da miliardi di anni."
+    },
+    {
+     "text": "i crateri proteggono dai venti",
+     "why": "La scelta dipende dai sedimenti."
+    },
+    {
+     "text": "l’atterraggio è più facile nei laghi",
+     "why": "La scelta è scientifica."
+    },
+    {
+     "text": "nei crateri non arriva radiazione",
+     "why": "Anche i crateri ricevono radiazione."
+    }
+   ]
+  }
+ ]
+}

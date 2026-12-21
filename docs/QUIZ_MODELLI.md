@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 2155 su 115 unità delle 125 con moduli, per una riserva di 14.295.573 quesiti concreti. I concetti coperti sono 2112 dei 2112 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2179 su 116 unità delle 125 con moduli, per una riserva di 14.324.631 quesiti concreti. I concetti coperti sono 2131 dei 2131 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -33,6 +33,7 @@ Finora i modelli sono 2155 su 115 unità delle 125 con moduli, per una riserva d
 | biology-23 | 24 | 41.483 | 21 | 21 | nessuno |
 | biology-24 | 25 | 210.916 | 22 | 22 | nessuno |
 | biology-25 | 25 | 8280 | 25 | 25 | nessuno |
+| biology-26 | 24 | 29.058 | 19 | 19 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -889,6 +890,37 @@ Difficoltà: 7 base, 14 media, 4 alta.
 | `pb25-medea` | Gaia e Medea | media | 80 | 21 | cicli biogeochimici; stabilità |
 
 Difficoltà: 8 base, 16 media, 1 alta.
+
+## biology-26
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb26-quota` | pressione e punto triplo | media | 90 | 58 | punto triplo; diagramma di fase dell'acqua |
+| `pb26-strato` | lo strato globale equivalente | media | 90 | 25.055 | ghiaccio nelle trappole fredde |
+| `pb26-oceano` | l’acqua del giovane Marte | media | 90 | 149 | rapporto fra deuterio e idrogeno |
+| `pb26-lago` | un lago in un cratere | media | 100 | 2204 | acqua liquida e abitabilità |
+| `pb26-sedimenti` | sedimenti e tempo | base | 80 | 150 | rocce sedimentarie e minerali dell'acqua |
+| `pb26-ebollizione` | bollire sul fondo di Hellas | alta | 120 | 37 | pressione di vapore ed ebollizione |
+| `pb26-deuterio` | quanta acqua si è persa | alta | 110 | 60 | rapporto fra deuterio e idrogeno |
+| `pb26-flusso` | il Sole giovane e Marte | media | 90 | 21 | zona abitabile |
+| `pb26-crosta` | acqua nelle rocce | base | 80 | 511 | argille, solfati e carbonati |
+| `pb26-atmosfera` | quanta atmosfera serve | media | 90 | 99 | perdita dell'atmosfera |
+| `pb26-sublima` | il ghiaccio che sparisce | base | 70 | 360 | sublimazione; diagramma di fase dell'acqua |
+| `pb26-hellas` | dove il ghiaccio può fondere | media | 80 | 21 | punto triplo |
+| `pb26-abitabile` | un lago abitabile | media | 80 | 31 | acqua liquida e abitabilità; elementi essenziali per la vita |
+| `pb26-energia` | energia dalle rocce di un lago | media | 80 | 36 | fonti di energia per la vita |
+| `pb26-abitato` | abitabile e abitato | base | 70 | 29 | ambiente abitabile e ambiente abitato |
+| `pb26-minerali` | minerali che raccontano l’acqua | media | 80 | 25 | rocce sedimentarie e minerali dell'acqua; argille, solfati e carbonati |
+| `pb26-ere` | argille, solfati e ossidi | media | 80 | 23 | argille, solfati e carbonati |
+| `pb26-sovrapposizione` | chi sta sotto è più antico | base | 70 | 23 | principio di sovrapposizione |
+| `pb26-crateri` | contare i crateri | media | 80 | 25 | datazione con il conteggio dei crateri |
+| `pb26-trappole` | dove resta il ghiaccio | base | 70 | 31 | ghiaccio nelle trappole fredde |
+| `pb26-perdita` | un pianeta che perde l’aria | media | 80 | 31 | perdita dell'atmosfera |
+| `pb26-salamoie` | salamoie e attività dell’acqua | media | 80 | 26 | attività dell'acqua |
+| `pb26-protezione` | proteggere Marte | media | 80 | 26 | protezione planetaria |
+| `pb26-fossili` | perché si cercano i laghi | base | 70 | 27 | fossilizzazione |
+
+Difficoltà: 7 base, 15 media, 2 alta.
 
 ## chemistry-01
 

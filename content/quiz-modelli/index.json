@@ -277,6 +277,17 @@
    "riserva": 8280
   },
   {
+   "unit": "biology-26",
+   "planet": 100,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Marte: acqua e abitabilità passata · modelli parametrici",
+   "path": "content/quiz-modelli/biology-26.json",
+   "modelli": 24,
+   "concetti": 19,
+   "riserva": 29058
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
