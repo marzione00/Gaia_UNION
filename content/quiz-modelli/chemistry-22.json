@@ -347,7 +347,7 @@
    ],
    "answer": "na*pow(10,d)*M",
    "check": "risposta-na*pow(10,d)*M",
-   "prompt": "Un litro di soluzione contiene \\({{na}}\\ \\mathrm{mol}\\) di un acido debole. Per ottenere un pH superiore di \\({{d}}\\) unità al suo \\(\\mathrm pK_\\mathrm a\\), quanti grammi del sale della base coniugata, di massa molare \\({{M}}\\ \\mathrm{g/mol}\\), vanno sciolti?",
+   "prompt": "Un litro di soluzione contiene \\({{na}}\\ \\mathrm{mol}\\) di un acido debole. Per ottenere \\(\\mathrm{pH}-\\mathrm pK_\\mathrm a={{d}}\\), quanti grammi del sale della base coniugata, di massa molare \\({{M}}\\ \\mathrm{g/mol}\\), vanno sciolti?",
    "explanation": "Il rapporto base su acido deve valere \\(10^{{{d}}}\\), cioè \\({{na}}\\cdot10^{{{d}}}\\simeq{{na*pow(10,d)|3}}\\ \\mathrm{mol}\\) di sale: \\({{risposta|1}}\\ \\mathrm g\\).",
    "format": "\\({{valore|1}}\\ \\mathrm g\\)",
    "distractors": [

@@ -87,7 +87,7 @@ m('pc22-preparazione', 'preparazione di un tampone', [k('preparazione di un tamp
   [vs('d', [-0.5, -0.3, -0.2, 0.2, 0.3, 0.5, 0.7]), v('na', 0.05, 0.5, 0.05), vs('M', [82.03, 136.08, 68.01, 141.96])],
   ['abs(na)'],
   'na*pow(10,d)*M', 'risposta-na*pow(10,d)*M',
-  'Un litro di soluzione contiene \\({{na}}\\ \\mathrm{mol}\\) di un acido debole. Per ottenere un pH superiore di \\({{d}}\\) unità al suo \\(\\mathrm pK_\\mathrm a\\), quanti grammi del sale della base coniugata, di massa molare \\({{M}}\\ \\mathrm{g/mol}\\), vanno sciolti?',
+  'Un litro di soluzione contiene \\({{na}}\\ \\mathrm{mol}\\) di un acido debole. Per ottenere \\(\\mathrm{pH}-\\mathrm pK_\\mathrm a={{d}}\\), quanti grammi del sale della base coniugata, di massa molare \\({{M}}\\ \\mathrm{g/mol}\\), vanno sciolti?',
   'Il rapporto base su acido deve valere \\(10^{{{d}}}\\), cioè \\({{na}}\\cdot10^{{{d}}}\\simeq{{na*pow(10,d)|3}}\\ \\mathrm{mol}\\) di sale: \\({{risposta|1}}\\ \\mathrm g\\).',
   format='\\({{valore|1}}\\ \\mathrm g\\)',
   distractors=[('na*pow(10,-d)*M', 'Il rapporto è base coniugata diviso acido.'),

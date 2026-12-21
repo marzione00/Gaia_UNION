@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1488 su 87 unità delle 125 con moduli, per una riserva di 10.805.857 quesiti concreti. I concetti coperti sono 1468 dei 1468 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1510 su 88 unità delle 125 con moduli, per una riserva di 10.810.776 quesiti concreti. I concetti coperti sono 1493 dei 1493 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -30,6 +30,7 @@ Finora i modelli sono 1488 su 87 unità delle 125 con moduli, per una riserva di
 | chemistry-20 | 19 | 4243 | 23 | 23 | nessuno |
 | chemistry-21 | 22 | 1662 | 20 | 20 | nessuno |
 | chemistry-22 | 20 | 3256 | 22 | 22 | nessuno |
+| chemistry-23 | 22 | 4919 | 25 | 25 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -670,6 +671,35 @@ Difficoltà: 11 base, 10 media, 1 alta.
 | `pc22-forza-ionica` | forza ionica e pH apparente | alta | 80 | 20 | forza ionica; pH apparente |
 
 Difficoltà: 6 base, 10 media, 4 alta.
+
+## chemistry-23
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc23-redox` | ossidoriduzione | base | 70 | 29 | ossidoriduzione |
+| `pc23-numero-ossidazione` | numero di ossidazione | base | 90 | 52 | numero di ossidazione |
+| `pc23-semireazione` | semireazione | base | 80 | 33 | semireazione |
+| `pc23-bilanciamento` | bilanciamento redox | media | 100 | 24 | bilanciamento redox |
+| `pc23-ossidante` | ossidante e riducente | base | 70 | 50 | ossidante; riducente |
+| `pc23-cella` | cella galvanica | base | 70 | 100 | cella galvanica; anodo; catodo; ponte salino |
+| `pc23-fem` | forza elettromotrice | base | 90 | 44 | forza elettromotrice; potenziale standard di riduzione |
+| `pc23-idrogeno` | elettrodo standard a idrogeno | media | 80 | 28 | elettrodo standard a idrogeno |
+| `pc23-serie` | serie dei potenziali | base | 70 | 30 | serie dei potenziali |
+| `pc23-gibbs` | energia di Gibbs ed elettrochimica | media | 100 | 284 | energia di Gibbs ed elettrochimica; costante di Faraday |
+| `pc23-costante` | tensione e costante di equilibrio | alta | 110 | 59 | energia di Gibbs ed elettrochimica |
+| `pc23-nernst` | equazione di Nernst | media | 110 | 56 | equazione di Nernst |
+| `pc23-concentrazione` | pila a concentrazione | media | 100 | 24 | equazione di Nernst |
+| `pc23-faraday` | leggi di Faraday | media | 120 | 548 | leggi di Faraday; elettrolisi; costante di Faraday |
+| `pc23-faraday-tempo` | leggi di Faraday | media | 110 | 1900 | leggi di Faraday |
+| `pc23-elettrolisi` | elettrolisi | base | 70 | 30 | elettrolisi |
+| `pc23-sovratensione` | sovratensione | media | 80 | 21 | sovratensione |
+| `pc23-corrosione` | corrosione | base | 70 | 60 | corrosione |
+| `pc23-protezione` | protezione catodica | base | 70 | 38 | protezione catodica |
+| `pc23-accumulatore` | accumulatore | base | 80 | 29 | accumulatore |
+| `pc23-combustibile` | cella a combustibile | media | 100 | 31 | cella a combustibile |
+| `pc23-titolazione` | titolazione redox | media | 110 | 1449 | titolazione redox |
+
+Difficoltà: 11 base, 10 media, 1 alta.
 
 ## math-a
 

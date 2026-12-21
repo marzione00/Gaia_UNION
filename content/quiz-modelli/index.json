@@ -244,6 +244,17 @@
    "riserva": 3256
   },
   {
+   "unit": "chemistry-23",
+   "planet": 72,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Ossidazione, riduzione ed elettrochimica · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-23.json",
+   "modelli": 22,
+   "concetti": 25,
+   "riserva": 4919
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",
