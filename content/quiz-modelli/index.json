@@ -200,6 +200,17 @@
    "riserva": 5516
   },
   {
+   "unit": "biology-19",
+   "planet": 93,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Respirazione, fermentazione e chemiosintesi · modelli parametrici",
+   "path": "content/quiz-modelli/biology-19.json",
+   "modelli": 24,
+   "concetti": 20,
+   "riserva": 2264
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

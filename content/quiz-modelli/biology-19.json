@@ -1,0 +1,1163 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-19",
+ "planet": 93,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Respirazione, fermentazione e chemiosintesi · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb19-redox",
+   "topic": "energia da una ossidoriduzione",
+   "concepts": [
+    "energia libera",
+    "potenziale di riduzione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Ed",
+     "values": [
+      -0.41,
+      -0.32,
+      -0.24,
+      -0.22,
+      -0.19
+     ]
+    },
+    {
+     "name": "Ea",
+     "values": [
+      0.82,
+      0.74,
+      0.42,
+      0.03
+     ]
+    },
+    {
+     "name": "n",
+     "values": [
+      1,
+      2,
+      4,
+      8
+     ]
+    }
+   ],
+   "guards": [
+    "abs(Ea-Ed)"
+   ],
+   "answer": "-n*96.485*(Ea-Ed)",
+   "check": "risposta+n*96.485*(Ea-Ed)",
+   "prompt": "Un microrganismo trasferisce \\({{n}}\\) moli di elettroni da un donatore con \\(E^{\\circ\\prime}={{Ed}}\\ \\mathrm V\\) a un accettore con \\(E^{\\circ\\prime}={{Ea}}\\ \\mathrm V\\). Quanto vale \\(\\Delta G^{\\circ\\prime}\\), con \\(F=96\\,485\\ \\mathrm{C/mol}\\)?",
+   "explanation": "Il dislivello è \\(\\Delta E^{\\circ\\prime}={{Ea}}-({{Ed}})={{Ea-Ed|2}}\\ \\mathrm V\\), e \\(\\Delta G^{\\circ\\prime}=-nF\\Delta E^{\\circ\\prime}\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\). Gli elettroni scendono spontaneamente verso il potenziale più positivo.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "n*96.485*(Ea-Ed)",
+     "why": "Una differenza di potenziale positiva dà un’energia libera negativa."
+    },
+    {
+     "value": "-96.485*(Ea-Ed)",
+     "why": "L’energia è proporzionale al numero di moli di elettroni."
+    },
+    {
+     "value": "-n*96.485*abs(Ea+Ed)",
+     "why": "Il dislivello è accettore meno donatore: il potenziale negativo del donatore si sottrae."
+    },
+    {
+     "value": "-n*96.485*Ea",
+     "why": "Conta la differenza fra i due potenziali."
+    }
+   ]
+  },
+  {
+   "id": "pb19-rapporto",
+   "topic": "accettori più e meno energetici",
+   "concepts": [
+    "accettore finale di elettroni",
+    "potenziale di riduzione"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "Ed",
+     "values": [
+      -0.41,
+      -0.32
+     ]
+    },
+    {
+     "name": "Eb",
+     "from": -0.25,
+     "to": 0.7,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,Eb-Ed-0.05)"
+   ],
+   "answer": "(0.82-Ed)/(Eb-Ed)",
+   "check": "risposta-(0.82-Ed)/(Eb-Ed)",
+   "prompt": "Un donatore con \\(E^{\\circ\\prime}={{Ed}}\\ \\mathrm V\\) può cedere gli stessi elettroni all’ossigeno, \\(+0{,}82\\ \\mathrm V\\), o a un accettore con \\(E^{\\circ\\prime}={{Eb|2}}\\ \\mathrm V\\). Quante volte più energia libera si ottiene con l’ossigeno?",
+   "explanation": "Con lo stesso numero di elettroni le energie stanno come i dislivelli: \\((0{,}82-({{Ed}}))/({{Eb|2}}-({{Ed}}))\\simeq{{risposta|2}}\\). Per questo, dove c’è ossigeno, prevalgono gli organismi che respirano ossigeno.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "(Eb-Ed)/(0.82-Ed)",
+     "why": "Il rapporto richiesto mette l’ossigeno al numeratore."
+    },
+    {
+     "value": "(0.82-Ed)-(Eb-Ed)",
+     "why": "Quella è la differenza dei dislivelli, in volt; serve il loro rapporto."
+    },
+    {
+     "value": "0.82/(Eb-Ed)",
+     "why": "Anche il dislivello dell’ossigeno va misurato dal donatore."
+    },
+    {
+     "value": "(0.82-Ed)/(Eb-Ed)-1",
+     "why": "Il rapporto si calcola direttamente, senza sottrarre uno."
+    }
+   ]
+  },
+  {
+   "id": "pb19-verso",
+   "topic": "il verso degli elettroni",
+   "concepts": [
+    "coppia redox"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "E1",
+     "from": -0.45,
+     "to": -0.1,
+     "step": 0.01
+    },
+    {
+     "name": "E2",
+     "from": 0.0,
+     "to": 0.85,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(E2-E1)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La coppia A ha \\(E^{\\circ\\prime}={{E1|2}}\\ \\mathrm V\\), la coppia B \\(E^{\\circ\\prime}={{E2|2}}\\ \\mathrm V\\). In quale verso passano spontaneamente gli elettroni?",
+   "explanation": "Gli elettroni scendono verso il potenziale più positivo: la forma ridotta di A, che li cede volentieri, li trasferisce alla forma ossidata di B, che li attrae. Il dislivello di \\({{E2-E1|2}}\\ \\mathrm V\\) misura l’energia liberata.",
+   "choices": [
+    {
+     "text": "dalla forma ridotta di A alla forma ossidata di B",
+     "correct": true
+    },
+    {
+     "text": "dalla forma ridotta di B alla forma ossidata di A",
+     "why": "Gli elettroni scendono verso il potenziale più positivo, quello di B."
+    },
+    {
+     "text": "dalla forma ossidata di A alla forma ridotta di B",
+     "why": "Gli elettroni partono dalla forma ridotta, che li possiede."
+    },
+    {
+     "text": "in nessun verso, perché i potenziali sono diversi",
+     "why": "Proprio la differenza dei potenziali rende spontaneo il trasferimento."
+    },
+    {
+     "text": "in entrambi i versi con la stessa energia",
+     "why": "Un verso libera energia, l’altro ne richiede."
+    }
+   ]
+  },
+  {
+   "id": "pb19-ossida",
+   "topic": "chi si ossida e chi si riduce",
+   "concepts": [
+    "ossidoriduzione"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un batterio trasforma \\({{x}}\\ \\mathrm{mmol}\\) di ferro ferroso, \\(\\mathrm{Fe^{2+}}\\), in ferro ferrico, \\(\\mathrm{Fe^{3+}}\\), cedendo gli elettroni all’ossigeno. Quale sostanza si ossida?",
+   "explanation": "Il ferro ferroso perde un elettrone e diventa ferrico: si ossida, ed è il donatore. L’ossigeno, che riceve gli elettroni e diventa acqua, si riduce ed è l’accettore.",
+   "choices": [
+    {
+     "text": "il ferro ferroso, che cede elettroni",
+     "correct": true
+    },
+    {
+     "text": "l’ossigeno, che riceve elettroni",
+     "why": "Chi riceve elettroni si riduce."
+    },
+    {
+     "text": "il ferro ferrico, che si forma",
+     "why": "Il ferro ferrico è il prodotto dell’ossidazione."
+    },
+    {
+     "text": "l’acqua prodotta",
+     "why": "L’acqua è la forma ridotta dell’ossigeno."
+    },
+    {
+     "text": "nessuna, perché manca il carbonio",
+     "why": "Le ossidoriduzioni riguardano anche sostanze inorganiche."
+    }
+   ]
+  },
+  {
+   "id": "pb19-conta",
+   "topic": "contare gli ATP",
+   "concepts": [
+    "resa in ATP",
+    "respirazione aerobica"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "p",
+     "from": 2.0,
+     "to": 3.0,
+     "step": 0.1
+    },
+    {
+     "name": "q",
+     "from": 1.3,
+     "to": 1.6,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "4+10*p+2*q",
+   "check": "risposta-4-10*p-2*q",
+   "prompt": "Per ogni glucosio la respirazione produce direttamente 4 ATP, 2 nella glicolisi e 2 nel ciclo di Krebs, e inoltre 10 NADH e 2 \\(\\mathrm{FADH_2}\\). Con \\({{p|1}}\\) ATP per NADH e \\({{q|1}}\\) per \\(\\mathrm{FADH_2}\\), quanti ATP si ottengono per glucosio?",
+   "explanation": "Si ha \\(4+10\\cdot{{p|1}}+2\\cdot{{q|1}}={{risposta|1}}\\). Con le stime attuali, 2,5 e 1,5, il totale è 32; i testi meno recenti davano 36 o 38, con ipotesi oggi superate.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "10*p+2*q",
+     "why": "Vanno aggiunti i 4 ATP prodotti direttamente."
+    },
+    {
+     "value": "2+10*p+2*q",
+     "why": "Gli ATP diretti sono 4: 2 nella glicolisi e 2 nel ciclo di Krebs."
+    },
+    {
+     "value": "4+12*p",
+     "why": "I \\(\\mathrm{FADH_2}\\) rendono meno ATP dei NADH."
+    },
+    {
+     "value": "4+10*p",
+     "why": "Vanno contati anche i 2 \\(\\mathrm{FADH_2}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb19-fermentare",
+   "topic": "quanto glucosio per lo stesso ATP",
+   "concepts": [
+    "fermentazione",
+    "resa in ATP"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.1
+    },
+    {
+     "name": "Y",
+     "from": 28,
+     "to": 32
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "x*Y/2",
+   "check": "risposta-x*Y/2",
+   "prompt": "Un organismo aerobico consuma \\({{x|1}}\\ \\mathrm{mmol}\\) di glucosio con una resa di \\({{Y}}\\) ATP per glucosio. Quanto glucosio deve consumare un organismo che fermenta, con resa 2, per ottenere lo stesso ATP?",
+   "explanation": "L’ATP prodotto è \\({{x|1}}\\cdot{{Y}}\\ \\mathrm{mmol}\\); con 2 ATP per glucosio servono \\({{risposta|2}}\\ \\mathrm{mmol}\\) di glucosio. Per questo chi fermenta consuma lo zucchero tanto più in fretta.",
+   "format": "\\({{valore|2}}\\ \\mathrm{mmol}\\)",
+   "distractors": [
+    {
+     "value": "x*2/Y",
+     "why": "Chi fermenta ricava meno ATP e deve consumare più glucosio."
+    },
+    {
+     "value": "x*Y",
+     "why": "Ogni glucosio fermentato rende 2 ATP."
+    },
+    {
+     "value": "x*(Y-2)/2",
+     "why": "Conta tutto l’ATP dell’organismo aerobico."
+    },
+    {
+     "value": "x/2",
+     "why": "La resa dell’organismo aerobico entra nel conto."
+    }
+   ]
+  },
+  {
+   "id": "pb19-rendimento",
+   "topic": "quanta energia finisce nell’ATP",
+   "concepts": [
+    "respirazione aerobica",
+    "ATP"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "N",
+     "from": 28,
+     "to": 32
+    },
+    {
+     "name": "e",
+     "from": 30.5,
+     "to": 60.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(N)"
+   ],
+   "answer": "N*e/2870*100",
+   "check": "risposta-N*e/2870*100",
+   "prompt": "La respirazione ricava \\({{N}}\\) ATP da un glucosio, che ossidato libera 2870 kJ/mol. Se ogni ATP vale \\({{e|1}}\\ \\mathrm{kJ/mol}\\), quale percentuale dell’energia del glucosio viene conservata?",
+   "explanation": "Si ha \\({{N}}\\cdot{{e|1}}/2870\\simeq{{risposta|1}}\\%\\). Il resto si disperde come calore; il valore dipende dall’energia attribuita all’ATP, 30,5 kJ/mol in condizioni standard e 50-60 nella cellula.",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "(2870-N*e)/2870*100",
+     "why": "Quella è la frazione dispersa come calore."
+    },
+    {
+     "value": "2*e/2870*100",
+     "why": "Quella è la resa della fermentazione, 2 ATP per glucosio."
+    },
+    {
+     "value": "38*e/2870*100",
+     "why": "Il valore di 38 ATP viene da ipotesi superate; il testo dà \\({{N}}\\)."
+    },
+    {
+     "value": "N*30.5/2870*100",
+     "why": "L’energia per ATP è quella data nel testo."
+    }
+   ]
+  },
+  {
+   "id": "pb19-protoni",
+   "topic": "quanti protoni per un ATP",
+   "concepts": [
+    "gradiente protonico"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "dp",
+     "from": 0.12,
+     "to": 0.22,
+     "step": 0.01
+    },
+    {
+     "name": "G",
+     "from": 40,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(dp)"
+   ],
+   "answer": "G*1000/(96485*dp)",
+   "check": "risposta-G*1000/(96485*dp)",
+   "prompt": "Una membrana ha forza motrice protonica \\(\\Delta p={{dp|2}}\\ \\mathrm V\\). Una mole di protoni che la attraversa cede \\(F\\Delta p\\). Quanti protoni servono, come minimo, per un ATP che costa \\({{G}}\\ \\mathrm{kJ/mol}\\)?",
+   "explanation": "Ogni mole di protoni cede \\(96\\,485\\cdot{{dp|2}}\\ \\mathrm{J}\\simeq{{96.485*dp|1}}\\ \\mathrm{kJ}\\); servono almeno \\({{G}}/{{96.485*dp|1}}\\simeq{{risposta|2}}\\) protoni. I valori misurati, circa 3,7 compreso il trasporto di ADP e fosfato, sono di poco superiori.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "96485*dp/(G*1000)",
+     "why": "Il numero di protoni è il costo dell’ATP diviso per l’energia di un protone."
+    },
+    {
+     "value": "G*1000/96485",
+     "why": "Ogni mole di protoni cede \\(F\\Delta p\\): serve la forza motrice protonica."
+    },
+    {
+     "value": "G*1000/(2*96485*dp)",
+     "why": "Ogni protone porta una sola carica."
+    },
+    {
+     "value": "G*1000/(8.314*298*dp)",
+     "why": "L’energia elettrica di una mole di cariche contiene \\(F\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb19-metano",
+   "topic": "la metanogenesi fuori dallo stato standard",
+   "concepts": [
+    "quoziente di reazione",
+    "energia libera"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "e",
+     "from": -5.0,
+     "to": -2.0,
+     "step": 0.25
+    },
+    {
+     "name": "pc",
+     "values": [
+      0.01,
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "name": "pm",
+     "values": [
+      0.01,
+      0.1,
+      0.3
+     ]
+    }
+   ],
+   "guards": [
+    "abs(e)"
+   ],
+   "answer": "-131+2.48*(ln(pm)-ln(pc)-4*e*ln(10))",
+   "check": "risposta+131-2.48*(ln(pm)-ln(pc)-4*e*ln(10))",
+   "prompt": "La metanogenesi \\(4\\,\\mathrm{H_2}+\\mathrm{CO_2}\\rightarrow\\mathrm{CH_4}+2\\,\\mathrm{H_2O}\\) ha \\(\\Delta G^{\\circ\\prime}\\simeq-131\\ \\mathrm{kJ/mol}\\). In un sedimento a 25 °C, con \\(RT\\simeq2{,}48\\ \\mathrm{kJ/mol}\\), si hanno \\(p_\\mathrm{H_2}={{pow(10,e)/pow(10,floor(log10(pow(10,e))))|2}}\\cdot10^{{{floor(log10(pow(10,e)))}}}\\), \\(p_\\mathrm{CO_2}={{pc}}\\) e \\(p_\\mathrm{CH_4}={{pm}}\\) bar. Quanto vale \\(\\Delta G\\)?",
+   "explanation": "Il quoziente è \\(Q=p_\\mathrm{CH_4}/(p_\\mathrm{H_2}^4p_\\mathrm{CO_2})\\), con \\(\\ln Q\\simeq{{ln(pm)-ln(pc)-4*e*ln(10)|1}}\\); quindi \\(\\Delta G=-131+2{,}48\\ln Q\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\). L’idrogeno compare alla quarta potenza, e la sua scarsità erode gran parte dell’energia.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "-131+2.48*(ln(pm)-ln(pc)-e*ln(10))",
+     "why": "Nel quoziente l’idrogeno compare alla quarta potenza."
+    },
+    {
+     "value": "-131-2.48*(ln(pm)-ln(pc)-4*e*ln(10))",
+     "why": "Con un quoziente grande l’energia disponibile diminuisce."
+    },
+    {
+     "value": "-131+2.48*(log10(pm)-log10(pc)-4*e)",
+     "why": "La relazione usa il logaritmo naturale."
+    },
+    {
+     "value": "-131",
+     "why": "Le concentrazioni reali spostano il valore standard."
+    }
+   ]
+  },
+  {
+   "id": "pb19-soglia",
+   "topic": "la soglia dell’idrogeno",
+   "concepts": [
+    "soglia energetica minima"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "G",
+     "from": 10,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(G)"
+   ],
+   "answer": "exp((G-131)/9.92)*1e5",
+   "check": "risposta/exp((G-131)/9.92)/1e5-1",
+   "prompt": "Con anidride carbonica e metano alla stessa pressione e \\(RT\\simeq2{,}48\\ \\mathrm{kJ/mol}\\), la metanogenesi ha \\(\\Delta G=-131-4RT\\ln p_\\mathrm{H_2}\\). A quale pressione dell’idrogeno, in pascal, l’energia disponibile scende a \\(-{{G}}\\ \\mathrm{kJ/mol}\\)?",
+   "explanation": "Si impone \\(-{{G}}=-131-9{,}92\\ln p_\\mathrm{H_2}\\), cioè \\(\\ln p_\\mathrm{H_2}=({{G}}-131)/9{,}92\\), e \\(p_\\mathrm{H_2}\\simeq{{risposta/1e5/pow(10,floor(log10(risposta/1e5)))|2}}\\cdot10^{{{floor(log10(risposta/1e5))}}}\\ \\mathrm{bar}\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm{Pa}\\). La soglia minima per la vita, 10-20 kJ/mol, corrisponde a pressioni di idrogeno dell’ordine di \\(10^{-5}\\) bar, quelle misurate nei sedimenti.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm{Pa}\\)",
+   "distractors": [
+    {
+     "value": "exp((G-131)/9.92)",
+     "why": "Quel valore è in bar: un bar vale \\(10^5\\ \\mathrm{Pa}\\)."
+    },
+    {
+     "value": "pow(10,(G-131)/9.92)*1e5",
+     "why": "La relazione usa il logaritmo naturale."
+    },
+    {
+     "value": "exp((-G-131)/9.92)*1e5",
+     "why": "Il segno dell’energia è già nell’equazione."
+    },
+    {
+     "value": "exp((G-131)/(4*8.314*298))*1e5",
+     "why": "\\(RT\\) va in kilojoule per mole, come le energie."
+    }
+   ]
+  },
+  {
+   "id": "pb19-sedimento",
+   "topic": "la zonazione degli accettori",
+   "concepts": [
+    "accettore finale di elettroni",
+    "respirazione anaerobica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "z",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(z)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un sedimento marino, a \\({{z}}\\ \\mathrm{cm}\\) di profondità, ossigeno e nitrato sono esauriti; restano ossidi di ferro e solfato. Quale metabolismo prevale?",
+   "explanation": "Gli accettori vengono consumati nell’ordine della torre dei potenziali: ossigeno, nitrato, ossidi di manganese e di ferro, solfato, infine anidride carbonica. Chi riduce il ferro ricava più energia dagli stessi donatori e prevale finché il ferro resta disponibile.",
+   "choices": [
+    {
+     "text": "la riduzione degli ossidi di ferro",
+     "correct": true
+    },
+    {
+     "text": "la riduzione del solfato",
+     "why": "Il solfato rende meno energia e viene usato più in basso."
+    },
+    {
+     "text": "la metanogenesi",
+     "why": "Prevale soltanto quando anche il solfato è esaurito."
+    },
+    {
+     "text": "la respirazione aerobica",
+     "why": "L’ossigeno è esaurito."
+    },
+    {
+     "text": "la fotosintesi",
+     "why": "Nel sedimento la luce non arriva."
+    }
+   ]
+  },
+  {
+   "id": "pb19-denitrifica",
+   "topic": "respirare il nitrato",
+   "concepts": [
+    "respirazione anaerobica",
+    "ciclo dell'azoto"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un batterio del suolo, senza ossigeno, cede gli elettroni di sostanze organiche a \\({{x}}\\ \\mathrm{mmol}\\) di nitrato, che diventa azoto molecolare, con una catena di trasporto. Come si chiama il processo?",
+   "explanation": "È una respirazione anaerobica, la denitrificazione: gli elettroni vanno a un accettore esterno diverso dall’ossigeno, e l’ATP si forma con un gradiente di protoni. L’azoto molecolare torna all’atmosfera.",
+   "choices": [
+    {
+     "text": "respirazione anaerobica",
+     "correct": true
+    },
+    {
+     "text": "fermentazione",
+     "why": "Nella fermentazione manca un accettore esterno."
+    },
+    {
+     "text": "respirazione aerobica",
+     "why": "L’accettore è il nitrato."
+    },
+    {
+     "text": "fissazione dell’azoto",
+     "why": "La fissazione trasforma l’azoto molecolare in ammoniaca, il verso opposto."
+    },
+    {
+     "text": "fotosintesi",
+     "why": "Il processo ossida sostanze organiche al buio."
+    }
+   ]
+  },
+  {
+   "id": "pb19-lievito",
+   "topic": "perché si fermenta",
+   "concepts": [
+    "fermentazione",
+    "glicolisi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "g",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un lievito senza ossigeno trasforma \\({{g}}\\ \\mathrm g\\) di glucosio in etanolo e anidride carbonica. Perché riduce l’acetaldeide a etanolo invece di liberarsi del piruvato?",
+   "explanation": "La glicolisi trasforma il NAD\\(^+\\) in NADH. Senza ossigeno il NADH va riossidato cedendo gli elettroni all’acetaldeide: così il NAD\\(^+\\) si rigenera e la glicolisi continua a produrre i suoi 2 ATP per glucosio.",
+   "choices": [
+    {
+     "text": "per rigenerare il NAD\\(^+\\) che serve alla glicolisi",
+     "correct": true
+    },
+    {
+     "text": "per produrre altro ATP",
+     "why": "La riduzione ad etanolo avviene senza produzione di ATP."
+    },
+    {
+     "text": "per consumare l’ossigeno",
+     "why": "Il lievito fermenta senza ossigeno."
+    },
+    {
+     "text": "per fissare l’anidride carbonica",
+     "why": "L’anidride carbonica viene liberata."
+    },
+    {
+     "text": "perché l’etanolo contiene più energia del glucosio",
+     "why": "L’etanolo contiene meno energia del glucosio di partenza."
+    }
+   ]
+  },
+  {
+   "id": "pb19-glicolisi",
+   "topic": "il bilancio della glicolisi",
+   "concepts": [
+    "glicolisi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "2*x",
+   "check": "risposta-2*x",
+   "prompt": "Una coltura demolisce \\({{x}}\\ \\mathrm{mmol}\\) di glucosio con la sola glicolisi. Quante millimoli di ATP guadagna al netto?",
+   "explanation": "La glicolisi investe 2 ATP per glucosio e ne recupera 4, per un guadagno netto di 2: in tutto \\(2\\cdot{{x}}={{risposta}}\\ \\mathrm{mmol}\\), con altrettante millimoli di NADH.",
+   "format": "\\({{valore}}\\ \\mathrm{mmol}\\)",
+   "distractors": [
+    {
+     "value": "4*x",
+     "why": "Vanno sottratti i 2 ATP investiti per ogni glucosio."
+    },
+    {
+     "value": "x",
+     "why": "Ogni glucosio rende 2 ATP netti."
+    },
+    {
+     "value": "30*x",
+     "why": "Quella è la resa della respirazione aerobica completa."
+    },
+    {
+     "value": "2*x-2",
+     "why": "L’investimento si ripete per ogni glucosio."
+    }
+   ]
+  },
+  {
+   "id": "pb19-litotrofo",
+   "topic": "energia dalle rocce",
+   "concepts": [
+    "chemiolitotrofia"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un batterio di una sorgente idrotermale, a \\({{T}}\\ ^\\circ\\mathrm C\\), ossida l’idrogeno solforato con l’ossigeno e costruisce le proprie molecole a partire dall’anidride carbonica. Come si classifica?",
+   "explanation": "Ricava energia da una sostanza inorganica ridotta, quindi è un chemiolitotrofo; prende il carbonio dall’anidride carbonica, quindi è un autotrofo. Vinogradskij scoprì questo metabolismo nel 1887 studiando \\(\\textit{Beggiatoa}\\).",
+   "choices": [
+    {
+     "text": "chemiolitotrofo autotrofo",
+     "correct": true
+    },
+    {
+     "text": "fotoautotrofo",
+     "why": "Il batterio usa energia chimica, senza luce."
+    },
+    {
+     "text": "eterotrofo che respira sostanze organiche",
+     "why": "Il donatore è inorganico e il carbonio viene dall’anidride carbonica."
+    },
+    {
+     "text": "fermentatore",
+     "why": "Il batterio usa un accettore esterno, l’ossigeno."
+    },
+    {
+     "text": "metanogeno",
+     "why": "I metanogeni riducono l’anidride carbonica a metano con l’idrogeno."
+    }
+   ]
+  },
+  {
+   "id": "pb19-riftia",
+   "topic": "una simbiosi senza luce",
+   "concepts": [
+    "chemiosintesi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "z",
+     "from": 2000,
+     "to": 3000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(z)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un verme tubicolo, senza bocca né intestino, vive a \\({{z}}\\ \\mathrm m\\) di profondità attorno a una sorgente idrotermale. Come ottiene le sostanze organiche?",
+   "explanation": "Come \\(\\textit{Riftia pachyptila}\\), ospita in un organo specializzato batteri solfo-ossidanti; con il sangue porta loro idrogeno solforato, ossigeno e anidride carbonica, e riceve le sostanze organiche che i batteri sintetizzano con la chemiosintesi.",
+   "choices": [
+    {
+     "text": "ospita batteri solfo-ossidanti che fissano l’anidride carbonica",
+     "correct": true
+    },
+    {
+     "text": "filtra il plancton prodotto dalla fotosintesi in superficie",
+     "why": "Il verme è privo di bocca e di intestino."
+    },
+    {
+     "text": "fa fotosintesi con pigmenti propri",
+     "why": "A quella profondità la luce del Sole non arriva."
+    },
+    {
+     "text": "assorbe glucosio dal fluido idrotermale",
+     "why": "Il fluido porta sostanze inorganiche ridotte, come l’idrogeno solforato."
+    },
+    {
+     "text": "fermenta il metano",
+     "why": "Il metano si ossida con un accettore, e qui l’energia viene dallo zolfo."
+    }
+   ]
+  },
+  {
+   "id": "pb19-azoto",
+   "topic": "il prezzo dell’azoto",
+   "concepts": [
+    "fissazione dell'azoto"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.5
+    },
+    {
+     "name": "Y",
+     "from": 28,
+     "to": 32
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "n*8/Y*180",
+   "check": "risposta-n*8/Y*180",
+   "prompt": "La nitrogenasi consuma 16 ATP per ogni molecola di azoto ridotta a due ammoniache. Un batterio ricava \\({{Y}}\\) ATP da ogni glucosio ossidato. Quanti grammi di glucosio, 180 g/mol, deve ossidare per fissare \\({{n|1}}\\ \\mathrm{mol}\\) di ammoniaca?",
+   "explanation": "Ogni ammoniaca costa 8 ATP, cioè \\(8/{{Y}}\\) moli di glucosio: per \\({{n|1}}\\ \\mathrm{mol}\\) servono \\({{n|1}}\\cdot8/{{Y}}\\cdot180\\simeq{{risposta|1}}\\ \\mathrm g\\). Rompere il triplo legame dell’azoto è tra le operazioni più costose della cellula.",
+   "format": "\\({{valore|1}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "n*16/Y*180",
+     "why": "I 16 ATP producono due ammoniache: ciascuna ne costa 8."
+    },
+    {
+     "value": "n*8/2*180",
+     "why": "Il glucosio è ossidato per via aerobica, con la resa data."
+    },
+    {
+     "value": "n*8/Y",
+     "why": "Quel valore è in moli: va moltiplicato per la massa molare."
+    },
+    {
+     "value": "n*4/Y*180",
+     "why": "Ogni ammoniaca costa 8 ATP, metà dei 16."
+    }
+   ]
+  },
+  {
+   "id": "pb19-nitrifica",
+   "topic": "il ciclo dell’azoto",
+   "concepts": [
+    "ciclo dell'azoto"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x",
+     "from": 50,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un campo viene concimato con \\({{x}}\\ \\mathrm{kg}\\) di ammoniaca per ettaro. Quali microrganismi la ossidano a nitrito e nitrato?",
+   "explanation": "I nitrificanti ossidano l’ammoniaca a nitrito e nitrato, ricavandone energia; i denitrificanti riducono poi il nitrato ad azoto molecolare, e gli azotofissatori riportano l’azoto atmosferico ad ammoniaca, chiudendo il ciclo.",
+   "choices": [
+    {
+     "text": "i nitrificanti",
+     "correct": true
+    },
+    {
+     "text": "i denitrificanti",
+     "why": "I denitrificanti riducono il nitrato ad azoto molecolare."
+    },
+    {
+     "text": "gli azotofissatori",
+     "why": "Gli azotofissatori producono ammoniaca dall’azoto molecolare."
+    },
+    {
+     "text": "i metanogeni",
+     "why": "I metanogeni producono metano."
+    },
+    {
+     "text": "i solfato-riduttori",
+     "why": "I solfato-riduttori producono solfuro."
+    }
+   ]
+  },
+  {
+   "id": "pb19-zolfo",
+   "topic": "il ciclo dello zolfo",
+   "concepts": [
+    "ciclo dello zolfo"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "z",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(z)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una palude, a \\({{z}}\\ \\mathrm{cm}\\) di profondità, i solfato-riduttori producono idrogeno solforato. Quali organismi lo riossidano, chiudendo il ciclo dello zolfo?",
+   "explanation": "I solfo-ossidanti, come \\(\\textit{Beggiatoa}\\), usano l’idrogeno solforato e lo zolfo come donatori di elettroni, con l’ossigeno o il nitrato come accettori, e restituiscono solfato.",
+   "choices": [
+    {
+     "text": "i solfo-ossidanti, come Beggiatoa",
+     "correct": true
+    },
+    {
+     "text": "i metanogeni",
+     "why": "I metanogeni lavorano sul carbonio."
+    },
+    {
+     "text": "i nitrificanti",
+     "why": "I nitrificanti ossidano l’ammoniaca."
+    },
+    {
+     "text": "i fermentatori",
+     "why": "I fermentatori demoliscono sostanze organiche senza accettore esterno."
+    },
+    {
+     "text": "gli azotofissatori",
+     "why": "Gli azotofissatori lavorano sull’azoto."
+    }
+   ]
+  },
+  {
+   "id": "pb19-metanotrofi",
+   "topic": "il ciclo del carbonio",
+   "concepts": [
+    "ciclo del carbonio"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "x",
+     "from": 10,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "I sedimenti di un lago producono \\({{x}}\\) tonnellate di metano all’anno, ma in atmosfera ne arriva molto meno. Quali microrganismi lo consumano lungo la strada?",
+   "explanation": "I metanotrofi ossidano il metano, con l’ossigeno o con il solfato, restituendo anidride carbonica: nel ciclo del carbonio bilanciano il lavoro dei metanogeni.",
+   "choices": [
+    {
+     "text": "i metanotrofi",
+     "correct": true
+    },
+    {
+     "text": "i metanogeni",
+     "why": "I metanogeni producono il metano."
+    },
+    {
+     "text": "i nitrificanti",
+     "why": "I nitrificanti ossidano l’ammoniaca."
+    },
+    {
+     "text": "i fermentatori lattici",
+     "why": "La fermentazione lattica produce lattato."
+    },
+    {
+     "text": "gli azotofissatori",
+     "why": "Gli azotofissatori riducono l’azoto molecolare."
+    }
+   ]
+  },
+  {
+   "id": "pb19-giorno",
+   "topic": "quanto ATP in un giorno",
+   "concepts": [
+    "ATP"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "L",
+     "from": 0.2,
+     "to": 0.4,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(L)"
+   ],
+   "answer": "L*1440/22.4*2*2.5*0.507",
+   "check": "risposta-L*1440/22.4*2*2.5*0.507",
+   "prompt": "Una persona a riposo consuma \\({{L|2}}\\) litri di ossigeno al minuto, a 0 °C e 1 atm. Con 2,5 ATP per ogni atomo di ossigeno ridotto e 507 g/mol per l’ATP, quanti chilogrammi di ATP rigenera in un giorno?",
+   "explanation": "In un giorno passano \\({{L|2}}\\cdot1440/22{,}4\\simeq{{L*1440/22.4|1}}\\) moli di ossigeno, il doppio di atomi; gli ATP sono \\(2{,}5\\) per atomo, circa \\({{risposta|1}}\\ \\mathrm{kg}\\). La scorta è di un centinaio di grammi: l’ATP è una valuta rigenerata di continuo.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kg}\\)",
+   "distractors": [
+    {
+     "value": "L*1440/22.4*2.5*0.507",
+     "why": "Ogni molecola di ossigeno contiene due atomi."
+    },
+    {
+     "value": "L*60/22.4*2*2.5*0.507",
+     "why": "Un giorno dura 1440 minuti."
+    },
+    {
+     "value": "L*1440/22.4*2*2.5*0.507*1000",
+     "why": "La massa va espressa in chilogrammi."
+    },
+    {
+     "value": "L*1440*2*2.5*0.507",
+     "why": "I litri vanno convertiti in moli con 22,4 L/mol."
+    }
+   ]
+  },
+  {
+   "id": "pb19-sintasi",
+   "topic": "chi produce l’ATP",
+   "concepts": [
+    "gradiente protonico"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "dp",
+     "from": 0.1,
+     "to": 0.22,
+     "step": 0.005
+    }
+   ],
+   "guards": [
+    "abs(dp)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un mitocondrio la forza motrice protonica vale \\({{dp|3}}\\ \\mathrm V\\). Quale struttura produce l’ATP sfruttandola?",
+   "explanation": "La catena di trasporto usa l’energia degli elettroni per pompare protoni; l’ATP sintasi li lascia rientrare e la loro corrente fa ruotare una parte dell’enzima, che unisce ADP e fosfato. È la chemiosmosi proposta da Mitchell nel 1961.",
+   "choices": [
+    {
+     "text": "l’ATP sintasi, attraverso cui rientrano i protoni",
+     "correct": true
+    },
+    {
+     "text": "la catena di trasporto, direttamente",
+     "why": "La catena pompa protoni: la sintesi dell’ATP spetta all’ATP sintasi."
+    },
+    {
+     "text": "il ciclo di Krebs",
+     "why": "Il ciclo produce soprattutto NADH, e un solo ATP per acetile."
+    },
+    {
+     "text": "la glicolisi",
+     "why": "La glicolisi lavora nel citoplasma, senza gradienti."
+    },
+    {
+     "text": "la nitrogenasi",
+     "why": "La nitrogenasi consuma ATP."
+    }
+   ]
+  },
+  {
+   "id": "pb19-valuta",
+   "topic": "l’ATP come valuta",
+   "concepts": [
+    "ATP"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "mg",
+     "from": 60,
+     "to": 160,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il corpo umano contiene circa \\({{mg}}\\ \\mathrm g\\) di ATP, ma ne rigenera decine di chilogrammi al giorno. Come si spiega?",
+   "explanation": "Ogni molecola di ATP viene idrolizzata e rigenerata centinaia di volte al giorno. L’ATP è una valuta di scambio, consumata appena prodotta; le riserve di energia sono grassi, amido e glicogeno.",
+   "choices": [
+    {
+     "text": "ogni molecola è rigenerata centinaia di volte al giorno",
+     "correct": true
+    },
+    {
+     "text": "l’ATP è una riserva che si accumula per mesi",
+     "why": "Le riserve di energia sono grassi, amido e glicogeno."
+    },
+    {
+     "text": "l’ATP arriva già pronto con il cibo",
+     "why": "L’ATP si produce nelle cellule."
+    },
+    {
+     "text": "l’ATP si forma senza consumo di energia",
+     "why": "La sintesi dell’ATP richiede energia."
+    },
+    {
+     "text": "la stima di decine di chilogrammi è errata",
+     "why": "La stima segue dal consumo di ossigeno."
+    }
+   ]
+  },
+  {
+   "id": "pb19-encelado",
+   "topic": "energia chimica e abitabilità",
+   "concepts": [
+    "chemiosintesi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "x",
+     "from": 0.4,
+     "to": 1.4,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Nel pennacchio di Encelado la sonda Cassini ha misurato idrogeno molecolare fino all’\\({{x|2}}\\%\\) in volume, insieme ad anidride carbonica. Perché il dato conta per l’abitabilità?",
+   "explanation": "Idrogeno e anidride carbonica insieme sono lontani dall’equilibrio: la metanogenesi può ricavarne energia senza luce. Con acqua liquida, sali e molecole organiche, Encelado offre anche una fonte di energia chimica.",
+   "choices": [
+    {
+     "text": "idrogeno e anidride carbonica possono alimentare la metanogenesi",
+     "correct": true
+    },
+    {
+     "text": "l’idrogeno dimostra che su Encelado c’è vita",
+     "why": "L’idrogeno può venire dalle reazioni fra acqua e rocce."
+    },
+    {
+     "text": "l’idrogeno rende l’oceano più caldo",
+     "why": "Il dato riguarda l’energia chimica disponibile."
+    },
+    {
+     "text": "l’idrogeno è un accettore di elettroni come l’ossigeno",
+     "why": "L’idrogeno è un donatore di elettroni."
+    },
+    {
+     "text": "l’idrogeno serve alla fotosintesi dei ghiacci",
+     "why": "Sotto il ghiaccio la luce non arriva."
+    }
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1990 su 108 unità delle 125 con moduli, per una riserva di 13.720.618 quesiti concreti. I concetti coperti sono 1961 dei 1961 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 2014 su 109 unità delle 125 con moduli, per una riserva di 13.722.882 quesiti concreti. I concetti coperti sono 1981 dei 1981 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -26,6 +26,7 @@ Finora i modelli sono 1990 su 108 unità delle 125 con moduli, per una riserva d
 | biology-16 | 21 | 23.187 | 20 | 20 | nessuno |
 | biology-17 | 21 | 89.861 | 21 | 21 | nessuno |
 | biology-18 | 21 | 5516 | 20 | 20 | nessuno |
+| biology-19 | 24 | 2264 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -668,6 +669,37 @@ Difficoltà: 6 base, 10 media, 5 alta.
 | `pb18-limite` | il limite di temperatura | media | 90 | 35 | limite di temperatura |
 
 Difficoltà: 5 base, 14 media, 2 alta.
+
+## biology-19
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb19-redox` | energia da una ossidoriduzione | media | 100 | 60 | energia libera; potenziale di riduzione |
+| `pb19-rapporto` | accettori più e meno energetici | media | 100 | 178 | accettore finale di elettroni; potenziale di riduzione |
+| `pb19-verso` | il verso degli elettroni | media | 80 | 648 | coppia redox |
+| `pb19-ossida` | chi si ossida e chi si riduce | base | 70 | 25 | ossidoriduzione |
+| `pb19-conta` | contare gli ATP | media | 100 | 36 | resa in ATP; respirazione aerobica |
+| `pb19-fermentare` | quanto glucosio per lo stesso ATP | base | 80 | 189 | fermentazione; resa in ATP |
+| `pb19-rendimento` | quanta energia finisce nell’ATP | media | 90 | 291 | respirazione aerobica; ATP |
+| `pb19-protoni` | quanti protoni per un ATP | alta | 100 | 225 | gradiente protonico |
+| `pb19-metano` | la metanogenesi fuori dallo stato standard | alta | 120 | 117 | quoziente di reazione; energia libera |
+| `pb19-soglia` | la soglia dell’idrogeno | alta | 120 | 21 | soglia energetica minima |
+| `pb19-sedimento` | la zonazione degli accettori | media | 80 | 39 | accettore finale di elettroni; respirazione anaerobica |
+| `pb19-denitrifica` | respirare il nitrato | base | 70 | 30 | respirazione anaerobica; ciclo dell'azoto |
+| `pb19-lievito` | perché si fermenta | media | 80 | 56 | fermentazione; glicolisi |
+| `pb19-glicolisi` | il bilancio della glicolisi | base | 70 | 38 | glicolisi |
+| `pb19-litotrofo` | energia dalle rocce | base | 70 | 56 | chemiolitotrofia |
+| `pb19-riftia` | una simbiosi senza luce | base | 70 | 21 | chemiosintesi |
+| `pb19-azoto` | il prezzo dell’azoto | media | 100 | 36 | fissazione dell'azoto |
+| `pb19-nitrifica` | il ciclo dell’azoto | base | 70 | 31 | ciclo dell'azoto |
+| `pb19-zolfo` | il ciclo dello zolfo | base | 70 | 30 | ciclo dello zolfo |
+| `pb19-metanotrofi` | il ciclo del carbonio | base | 70 | 50 | ciclo del carbonio |
+| `pb19-giorno` | quanto ATP in un giorno | media | 100 | 21 | ATP |
+| `pb19-sintasi` | chi produce l’ATP | media | 80 | 25 | gradiente protonico |
+| `pb19-valuta` | l’ATP come valuta | base | 70 | 21 | ATP |
+| `pb19-encelado` | energia chimica e abitabilità | media | 80 | 20 | chemiosintesi |
+
+Difficoltà: 10 base, 11 media, 3 alta.
 
 ## chemistry-01
 
