@@ -90,6 +90,17 @@
    "riserva": 610135
   },
   {
+   "unit": "biology-09",
+   "planet": 83,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Sorgenti idrotermali e metabolismo primordiale · modelli parametrici",
+   "path": "content/quiz-modelli/biology-09.json",
+   "modelli": 26,
+   "concetti": 26,
+   "riserva": 22493
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",

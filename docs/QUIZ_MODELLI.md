@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1760 su 98 unità delle 125 con moduli, per una riserva di 11.856.647 quesiti concreti. I concetti coperti sono 1724 dei 1724 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1786 su 99 unità delle 125 con moduli, per una riserva di 11.879.140 quesiti concreti. I concetti coperti sono 1750 dei 1750 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -16,6 +16,7 @@ Finora i modelli sono 1760 su 98 unità delle 125 con moduli, per una riserva di
 | biology-06 | 25 | 291.598 | 24 | 24 | nessuno |
 | biology-07 | 25 | 48.171 | 24 | 24 | nessuno |
 | biology-08 | 29 | 610.135 | 30 | 30 | nessuno |
+| biology-09 | 26 | 22.493 | 26 | 26 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -358,6 +359,39 @@ Difficoltà: 5 base, 14 media, 6 alta.
 | `pb08-ribozimi` | i ribozimi | base | 70 | 26 | ribozimi |
 
 Difficoltà: 9 base, 13 media, 7 alta.
+
+## biology-09
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb09-pressione` | acqua liquida a 350 gradi | base | 80 | 71 | fumarole nere |
+| `pb09-fumarole` | il fumo delle fumarole | base | 70 | 36 | fumarole nere |
+| `pb09-lostcity` | camini alcalini | media | 80 | 29 | camini alcalini |
+| `pb09-magnetite` | olivina e magnetite | media | 100 | 100 | olivina; magnetite |
+| `pb09-idrogeno` | la serpentinizzazione produce idrogeno | media | 90 | 100 | serpentinizzazione |
+| `pb09-brucite` | la brucite rende basico il fluido | media | 90 | 100 | brucite |
+| `pb09-peridotite` | peridotite e olivina | base | 70 | 39 | peridotite |
+| `pb09-riftia` | chemiosintesi e chemioautotrofi | base | 70 | 31 | chemiosintesi; chemioautotrofi |
+| `pb09-redox` | donatori e accettori di elettroni | media | 100 | 19.918 | donatore di elettroni; accettore di elettroni |
+| `pb09-ruoli` | chi cede e chi accetta | base | 70 | 99 | donatore di elettroni; metanogenesi |
+| `pb09-metanogenesi` | la metanogenesi fuori dallo standard | alta | 120 | 40 | energia di Gibbs in condizioni non standard; metanogenesi |
+| `pb09-calore` | la temperatura cambia il favore | media | 90 | 64 | metanogenesi |
+| `pb09-acetogenesi` | l’acetogenesi | base | 70 | 40 | acetogenesi |
+| `pb09-henry` | la legge di Henry | media | 90 | 409 | legge di Henry |
+| `pb09-soglia` | la soglia energetica minima | alta | 120 | 92 | soglia energetica minima |
+| `pb09-sintrofia` | la sintrofia | media | 80 | 30 | sintrofia |
+| `pb09-pirite` | il mondo a ferro e zolfo | media | 90 | 100 | mondo a ferro e zolfo |
+| `pb09-cluster` | cluster ferro-zolfo | media | 80 | 36 | cluster ferro-zolfo |
+| `pb09-mitchell` | la teoria chemiosmotica | media | 80 | 50 | teoria chemiosmotica |
+| `pb09-gradiente` | gradienti di protoni | media | 100 | 196 | gradiente di protoni |
+| `pb09-protonmotrice` | la forza protonmotrice | media | 90 | 398 | forza protonmotrice |
+| `pb09-potenziale` | il pH cambia il potere riducente | alta | 100 | 59 | gradiente di protoni; donatore di elettroni |
+| `pb09-acetilcoa` | la via dell’acetil-CoA | media | 80 | 46 | via dell'acetil-CoA |
+| `pb09-luca` | LUCA | media | 80 | 21 | LUCA |
+| `pb09-termoforesi` | pori che concentrano | media | 80 | 56 | termoforesi |
+| `pb09-encelado` | abitabilità | media | 90 | 333 | abitabilità |
+
+Difficoltà: 6 base, 17 media, 3 alta.
 
 ## chemistry-01
 

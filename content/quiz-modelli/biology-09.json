@@ -1,0 +1,1227 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-09",
+ "planet": 83,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Sorgenti idrotermali e metabolismo primordiale · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb09-pressione",
+   "topic": "acqua liquida a 350 gradi",
+   "concepts": [
+    "fumarole nere"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "h",
+     "from": 500,
+     "to": 4000,
+     "step": 50
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1025*9.81*h/1e5",
+   "check": "risposta-1025*9.81*h/1e5",
+   "prompt": "Una fumarola nera si trova a \\({{h}}\\ \\mathrm m\\) di profondità, in acqua di mare di densità \\(1025\\ \\mathrm{kg/m^3}\\). Quale pressione idrostatica, in bar, tiene liquido il suo fluido a centinaia di gradi?",
+   "explanation": "Con \\(p=\\rho g h\\): \\(1025\\cdot9{,}81\\cdot{{h}}\\ \\mathrm{Pa}\\simeq{{risposta|0}}\\ \\mathrm{bar}\\). A 200 bar l’acqua pura bolle a circa 366 °C.",
+   "format": "\\({{valore|0}}\\ \\mathrm{bar}\\)",
+   "distractors": [
+    {
+     "value": "1025*9.81*h/1e3",
+     "why": "Un bar vale \\(10^5\\ \\mathrm{Pa}\\)."
+    },
+    {
+     "value": "1025*h/1e5",
+     "why": "La pressione idrostatica contiene l’accelerazione di gravità."
+    },
+    {
+     "value": "1025*9.81*h/1e5/2",
+     "why": "Conta tutta la colonna d’acqua sopra la sorgente."
+    },
+    {
+     "value": "1025*9.81*h/1e4",
+     "why": "Il risultato in pascal va diviso per \\(10^5\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb09-fumarole",
+   "topic": "il fumo delle fumarole",
+   "concepts": [
+    "fumarole nere"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "T",
+     "from": 340,
+     "to": 410,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il fluido di una fumarola nera esce a \\({{T}}\\ ^\\circ\\mathrm C\\) e in pochi centimetri si raffredda a contatto con l’acqua del fondale a circa 2 °C. Di che cosa è fatta la nube nera?",
+   "explanation": "Il fluido acido, arricchito dal basalto di ferro, rame, zinco e acido solfidrico, si raffredda di colpo e i metalli precipitano come solfuri finissimi: pirite, pirrotite, calcopirite, sfalerite. Le stesse particelle costruiscono i camini.",
+   "choices": [
+    {
+     "text": "di particelle finissime di solfuri metallici",
+     "correct": true
+    },
+    {
+     "text": "di fuliggine di materia organica bruciata",
+     "why": "Il nero viene dai solfuri di ferro, rame e zinco."
+    },
+    {
+     "text": "di carbonato di calcio",
+     "why": "Il carbonato forma i camini bianchi di Lost City."
+    },
+    {
+     "text": "di vapore acqueo",
+     "why": "Il fluido resta liquido per la pressione dell’acqua sovrastante."
+    },
+    {
+     "text": "di microrganismi",
+     "why": "La nube è minerale; la vita sta nelle pareti più fresche."
+    }
+   ]
+  },
+  {
+   "id": "pb09-lostcity",
+   "topic": "camini alcalini",
+   "concepts": [
+    "camini alcalini"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "h",
+     "from": 1,
+     "to": 15,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(h)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un campo idrotermale lontano dall’asse della dorsale emette fluidi con \\({{h|1}}\\ \\mathrm{mmol/kg}\\) di idrogeno. Quali altre caratteristiche lo identificano come camino alcalino, simile a Lost City?",
+   "explanation": "I camini alcalini sono alimentati dalla serpentinizzazione: fluidi fra 40 e 90 °C, con pH fra 9 e 11, ricchi di idrogeno e metano, poveri di metalli, e camini bianchi di carbonato e idrossidi.",
+   "choices": [
+    {
+     "text": "fluidi a 40–90 °C con pH 9–11 e camini di carbonato",
+     "correct": true
+    },
+    {
+     "text": "fluidi a 380 °C con pH 3 e camini di solfuri",
+     "why": "Quelle sono le fumarole nere."
+    },
+    {
+     "text": "fluidi ricchissimi di ferro e rame",
+     "why": "I fluidi alcalini sono poveri di metalli."
+    },
+    {
+     "text": "acqua dolce e fredda",
+     "why": "Il fluido è caldo, basico e ricco di gas disciolti."
+    },
+    {
+     "text": "magma che sgorga sul fondale",
+     "why": "L’energia viene da reazioni chimiche fra acqua e rocce."
+    }
+   ]
+  },
+  {
+   "id": "pb09-magnetite",
+   "topic": "olivina e magnetite",
+   "concepts": [
+    "olivina",
+    "magnetite"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g/203.77*2/3*231.53",
+   "check": "risposta-g/203.77*2/3*231.53",
+   "prompt": "Nella serpentinizzazione la fayalite, l’olivina di ferro, reagisce secondo \\(3\\,\\mathrm{Fe_2SiO_4}+2\\,\\mathrm{H_2O}\\to2\\,\\mathrm{Fe_3O_4}+3\\,\\mathrm{SiO_2}+2\\,\\mathrm H_2\\). Quanti grammi di magnetite, \\(231{,}53\\ \\mathrm{g/mol}\\), si formano da \\({{g}}\\ \\mathrm g\\) di fayalite, \\(203{,}77\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Le moli di fayalite sono \\({{g/203.77|3}}\\); ogni tre ne danno due di magnetite, \\({{g/203.77*2/3|3}}\\ \\mathrm{mol}\\), cioè \\({{risposta|1}}\\ \\mathrm g\\). Il ferro passa in parte da +2 a +3, e gli elettroni ceduti producono idrogeno.",
+   "format": "\\({{valore|1}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "g/203.77*231.53",
+     "why": "Il rapporto fra le moli è due a tre."
+    },
+    {
+     "value": "g/203.77*3/2*231.53",
+     "why": "Da tre moli di fayalite se ne formano due di magnetite."
+    },
+    {
+     "value": "g*2/3",
+     "why": "Le masse si convertono con le masse molari."
+    },
+    {
+     "value": "g/231.53*2/3*203.77",
+     "why": "Le masse molari sono scambiate."
+    }
+   ]
+  },
+  {
+   "id": "pb09-idrogeno",
+   "topic": "la serpentinizzazione produce idrogeno",
+   "concepts": [
+    "serpentinizzazione"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "kg",
+     "from": 0.5,
+     "to": 50.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(kg)"
+   ],
+   "answer": "kg*1000/203.77*2/3",
+   "check": "risposta-kg*1000/203.77*2/3",
+   "prompt": "Con \\(3\\,\\mathrm{Fe_2SiO_4}+2\\,\\mathrm{H_2O}\\to2\\,\\mathrm{Fe_3O_4}+3\\,\\mathrm{SiO_2}+2\\,\\mathrm H_2\\), quante moli di idrogeno libera la serpentinizzazione di \\({{kg|1}}\\ \\mathrm{kg}\\) di fayalite, \\(203{,}77\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Le moli di fayalite sono \\({{kg*1000/203.77|1}}\\), e ogni tre ne liberano due di idrogeno: \\({{risposta|1}}\\ \\mathrm{mol}\\). Ovunque l’acqua incontri rocce del mantello si forma idrogeno, il cibo dei metanogeni.",
+   "format": "\\({{valore|1}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "kg*1000/203.77",
+     "why": "Il rapporto fra le moli è due a tre."
+    },
+    {
+     "value": "kg*1000/203.77*3/2",
+     "why": "Da tre moli di fayalite se ne formano due di idrogeno."
+    },
+    {
+     "value": "kg*1000/203.77*2/3/2",
+     "why": "Ogni tre moli di fayalite danno due moli di idrogeno."
+    },
+    {
+     "value": "kg*1000/203.77*2/3*2.016",
+     "why": "Si chiedono moli, e quella è la massa in grammi."
+    }
+   ]
+  },
+  {
+   "id": "pb09-brucite",
+   "topic": "la brucite rende basico il fluido",
+   "concepts": [
+    "brucite"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "from": 10,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g/140.69/2*58.32",
+   "check": "risposta-g/140.69/2*58.32",
+   "prompt": "La forsterite reagisce secondo \\(2\\,\\mathrm{Mg_2SiO_4}+3\\,\\mathrm{H_2O}\\to\\mathrm{Mg_3Si_2O_5(OH)_4}+\\mathrm{Mg(OH)_2}\\). Quanti grammi di brucite, \\(58{,}32\\ \\mathrm{g/mol}\\), si formano da \\({{g}}\\ \\mathrm g\\) di forsterite, \\(140{,}69\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Due moli di forsterite danno una mole di brucite: \\({{g/140.69|3}}/2\\ \\mathrm{mol}\\), cioè \\({{risposta|1}}\\ \\mathrm g\\). L’idrossido di magnesio rende basico il fluido dei camini alcalini.",
+   "format": "\\({{valore|1}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "g/140.69*58.32",
+     "why": "Due moli di forsterite danno una sola mole di brucite."
+    },
+    {
+     "value": "g/140.69*2*58.32",
+     "why": "Il rapporto è due moli di forsterite per una di brucite."
+    },
+    {
+     "value": "g/2",
+     "why": "Le masse si convertono con le masse molari."
+    },
+    {
+     "value": "g/58.32/2*140.69",
+     "why": "Le masse molari sono scambiate."
+    }
+   ]
+  },
+  {
+   "id": "pb09-peridotite",
+   "topic": "peridotite e olivina",
+   "concepts": [
+    "peridotite"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "km",
+     "from": 2,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(km)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Sotto un massiccio oceanico, a \\({{km}}\\ \\mathrm{km}\\) dall’asse di una dorsale, affiorano rocce verdi del mantello che reagiscono con l’acqua. Di quale roccia si tratta, e qual è il suo minerale principale?",
+   "explanation": "Le rocce del mantello sono peridotiti, fatte soprattutto di olivina, \\((\\mathrm{Mg,Fe})_2\\mathrm{SiO_4}\\). Con l’acqua l’olivina diventa serpentino, brucite e magnetite, e libera idrogeno.",
+   "choices": [
+    {
+     "text": "peridotite, ricca di olivina",
+     "correct": true
+    },
+    {
+     "text": "basalto, ricco di quarzo",
+     "why": "Il basalto è la roccia della crosta; il mantello è peridotite."
+    },
+    {
+     "text": "granito, ricco di feldspati",
+     "why": "Il granito è una roccia dei continenti."
+    },
+    {
+     "text": "calcare, ricco di calcite",
+     "why": "Il calcare è una roccia sedimentaria."
+    },
+    {
+     "text": "pirite, ricca di zolfo",
+     "why": "La pirite è un minerale delle fumarole nere."
+    }
+   ]
+  },
+  {
+   "id": "pb09-riftia",
+   "topic": "chemiosintesi e chemioautotrofi",
+   "concepts": [
+    "chemiosintesi",
+    "chemioautotrofi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "l",
+     "from": 0.5,
+     "to": 2.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(l)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il verme tubicolo \\(\\textit{Riftia}\\), lungo fino a \\({{l|2}}\\ \\mathrm m\\), è privo di bocca e di intestino. Come si nutre?",
+   "explanation": "Nel suo trofosoma vivono batteri chemioautotrofi, che ossidano l’acido solfidrico con l’ossigeno e usano l’energia per fissare il diossido di carbonio: è la chemiosintesi. Il verme porta loro le materie prime e riceve molecole organiche.",
+   "choices": [
+    {
+     "text": "grazie a batteri chemioautotrofi che ossidano l’acido solfidrico",
+     "correct": true
+    },
+    {
+     "text": "con la fotosintesi delle sue branchie",
+     "why": "Sul fondale manca la luce."
+    },
+    {
+     "text": "filtrando plancton dalla superficie",
+     "why": "Senza bocca né intestino il verme non può filtrare."
+    },
+    {
+     "text": "assorbendo calore dalla fumarola",
+     "why": "Il calore non fornisce carbonio."
+    },
+    {
+     "text": "digerendo i minerali del camino",
+     "why": "I minerali non sono cibo; servono reazioni chimiche."
+    }
+   ]
+  },
+  {
+   "id": "pb09-redox",
+   "topic": "donatori e accettori di elettroni",
+   "concepts": [
+    "donatore di elettroni",
+    "accettore di elettroni"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "n",
+     "values": [
+      2,
+      4,
+      8
+     ]
+    },
+    {
+     "name": "Ed",
+     "from": -0.6,
+     "to": 0.0,
+     "step": 0.01
+    },
+    {
+     "name": "Ea",
+     "from": -0.3,
+     "to": 0.9,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "max(0,Ea-Ed-0.05)"
+   ],
+   "answer": "-n*96.485*(Ea-Ed)",
+   "check": "risposta+n*96.485*(Ea-Ed)",
+   "prompt": "Un metabolismo trasferisce \\({{n}}\\) moli di elettroni da un donatore con potenziale \\({{Ed|2}}\\ \\mathrm V\\) a un accettore con potenziale \\({{Ea|2}}\\ \\mathrm V\\). Quanto vale \\(\\Delta G\\)?",
+   "explanation": "Con \\(\\Delta G=-nF(E_\\mathrm{acc}-E_\\mathrm{don})\\) e \\(F=96{,}485\\ \\mathrm{kJ/(V\\,mol)}\\): \\({{risposta|1}}\\ \\mathrm{kJ/mol}\\). Più l’accettore è in alto nella scala e il donatore in basso, più energia si libera.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "n*96.485*(Ea-Ed)",
+     "why": "Una reazione che libera energia ha \\(\\Delta G\\) negativo."
+    },
+    {
+     "value": "-96.485*(Ea-Ed)",
+     "why": "L’energia è proporzionale al numero di elettroni trasferiti."
+    },
+    {
+     "value": "-n*96.485*Ea",
+     "why": "Conta la differenza fra i due potenziali."
+    },
+    {
+     "value": "-n*96485*(Ea-Ed)",
+     "why": "La costante di Faraday in kilojoule vale 96,485."
+    }
+   ]
+  },
+  {
+   "id": "pb09-ruoli",
+   "topic": "chi cede e chi accetta",
+   "concepts": [
+    "donatore di elettroni",
+    "metanogenesi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 99
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un metanogeno vive in un sedimento con \\({{p}}\\) nanomoli per litro di idrogeno e molto diossido di carbonio, e produce metano. Qual è il donatore di elettroni e quale l’accettore?",
+   "explanation": "Nella metanogenesi, \\(\\mathrm{CO_2+4\\,H_2\\to CH_4+2\\,H_2O}\\), l’idrogeno si ossida cedendo elettroni ed è il donatore; il diossido di carbonio li accetta e si riduce a metano.",
+   "choices": [
+    {
+     "text": "donatore l’idrogeno, accettore il diossido di carbonio",
+     "correct": true
+    },
+    {
+     "text": "donatore il diossido di carbonio, accettore l’idrogeno",
+     "why": "L’idrogeno si ossida e il carbonio si riduce."
+    },
+    {
+     "text": "donatore l’idrogeno, accettore l’ossigeno",
+     "why": "Nei sedimenti dei metanogeni l’ossigeno manca."
+    },
+    {
+     "text": "donatore il metano, accettore l’acqua",
+     "why": "Il metano è un prodotto della reazione."
+    },
+    {
+     "text": "nessuno, perché la reazione è priva di ossidoriduzioni",
+     "why": "Ogni reazione di un chemioautotrofo è un’ossidoriduzione."
+    }
+   ]
+  },
+  {
+   "id": "pb09-metanogenesi",
+   "topic": "la metanogenesi fuori dallo standard",
+   "concepts": [
+    "energia di Gibbs in condizioni non standard",
+    "metanogenesi"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "e",
+     "from": 1.0,
+     "to": 6.0,
+     "step": 0.5
+    },
+    {
+     "name": "r",
+     "values": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "guards": [
+    "max(0,abs(-130.6+5.708*r+4*5.708*e)-2)"
+   ],
+   "answer": "-130.6+5.708*r+4*5.708*e",
+   "check": "risposta-(-130.6+5.708*r+4*5.708*e)",
+   "prompt": "Per la metanogenesi \\(\\Delta G^\\circ=-130{,}6\\ \\mathrm{kJ/mol}\\) a 25 °C, e \\(RT\\ln10=5{,}71\\ \\mathrm{kJ/mol}\\). Quanto vale \\(\\Delta G\\) con \\(p_\\mathrm{H_2}=10^{-{{e|1}}}\\ \\mathrm{bar}\\) e \\(p_\\mathrm{CH_4}/p_\\mathrm{CO_2}=10^{ {{r}} }\\)?",
+   "explanation": "Con \\(Q=p_\\mathrm{CH_4}/(p_\\mathrm{CO_2}p_\\mathrm{H_2}^4)\\): \\(\\Delta G=-130{,}6+5{,}71\\cdot({{r}})+4\\cdot5{,}71\\cdot{{e|1}}\\simeq{{risposta|1}}\\ \\mathrm{kJ/mol}\\). L’idrogeno compare alla quarta potenza: ogni fattore dieci in meno costa 22,8 kJ/mol.",
+   "avanzato": true,
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "-130.6+5.708*r+5.708*e",
+     "why": "L’idrogeno compare alla quarta potenza nel quoziente."
+    },
+    {
+     "value": "-130.6+5.708*r-4*5.708*e",
+     "why": "Con poco idrogeno la reazione diventa meno favorevole."
+    },
+    {
+     "value": "-130.6-5.708*r+4*5.708*e",
+     "why": "Il metano sta al numeratore del quoziente."
+    },
+    {
+     "value": "-130.6+5.708*r+2*5.708*e",
+     "why": "Il quoziente contiene \\(p_\\mathrm{H_2}^4\\)."
+    }
+   ]
+  },
+  {
+   "id": "pb09-calore",
+   "topic": "la temperatura cambia il favore",
+   "concepts": [
+    "metanogenesi"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "t",
+     "from": 0,
+     "to": 320,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,abs(-253.0+(t+273.15)*0.4104)-2)"
+   ],
+   "answer": "-253.0+(t+273.15)*0.4104",
+   "check": "risposta-(-253.0+(t+273.15)*0.4104)",
+   "prompt": "Per la metanogenesi \\(\\Delta H^\\circ\\simeq-253{,}0\\ \\mathrm{kJ/mol}\\) e \\(\\Delta S^\\circ\\simeq-410{,}4\\ \\mathrm{J/(mol\\,K)}\\). Supponendoli costanti, quanto vale \\(\\Delta G^\\circ\\) a \\({{t}}\\ ^\\circ\\mathrm C\\)?",
+   "explanation": "Con \\(\\Delta G^\\circ=\\Delta H^\\circ-T\\Delta S^\\circ\\) e \\(T={{t+273.15|2}}\\ \\mathrm K\\): \\({{risposta|1}}\\ \\mathrm{kJ/mol}\\). Cinque molecole di gas diventano una: il termine \\(-T\\Delta S^\\circ\\) cresce con la temperatura, e verso 343 °C la reazione smette di essere favorevole.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "-253.0-(t+273.15)*0.4104",
+     "why": "Con \\(\\Delta S^\\circ\\) negativo il termine \\(-T\\Delta S^\\circ\\) è positivo."
+    },
+    {
+     "value": "-253.0+t*0.4104",
+     "why": "La temperatura va in kelvin."
+    },
+    {
+     "value": "-253.0+(t+273.15)*410.4",
+     "why": "L’entropia va in kilojoule."
+    },
+    {
+     "value": "-130.6",
+     "why": "Quello è il valore standard a 25 °C."
+    }
+   ]
+  },
+  {
+   "id": "pb09-acetogenesi",
+   "topic": "l’acetogenesi",
+   "concepts": [
+    "acetogenesi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In un sedimento senza ossigeno, con \\({{c}}\\ \\mathrm{mmol/L}\\) di diossido di carbonio, un batterio usa idrogeno e diossido di carbonio senza produrre metano. Che cosa produce?",
+   "explanation": "Gli acetogeni usano gli stessi gas dei metanogeni, idrogeno e diossido di carbonio, e producono acido acetico, \\(\\mathrm{2\\,CO_2+4\\,H_2\\to CH_3COOH+2\\,H_2O}\\), ricavandone energia con la via dell’acetil-CoA.",
+   "choices": [
+    {
+     "text": "acido acetico",
+     "correct": true
+    },
+    {
+     "text": "glucosio",
+     "why": "Il glucosio è prodotto dalla fotosintesi."
+    },
+    {
+     "text": "ossigeno",
+     "why": "L’ossigeno viene dalla fotosintesi ossigenica."
+    },
+    {
+     "text": "acido solfidrico",
+     "why": "Quello è il prodotto della riduzione del solfato."
+    },
+    {
+     "text": "ammoniaca",
+     "why": "L’ammoniaca richiede una fonte di azoto."
+    }
+   ]
+  },
+  {
+   "id": "pb09-henry",
+   "topic": "la legge di Henry",
+   "concepts": [
+    "legge di Henry"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1.0,
+     "to": 9.9,
+     "step": 0.1
+    },
+    {
+     "name": "b",
+     "from": 3,
+     "to": 7
+    }
+   ],
+   "guards": [
+    "abs(a)"
+   ],
+   "answer": "0.78*a*pow(10,-b)*1e6",
+   "check": "risposta-0.78*a*pow(10,-b)*1e6",
+   "prompt": "A 25 °C un litro d’acqua in equilibrio con idrogeno a \\(1\\ \\mathrm{bar}\\) ne contiene \\(0{,}78\\ \\mathrm{mmol}\\). Quale concentrazione di idrogeno disciolto corrisponde a una pressione parziale di \\({{a|1}}\\cdot10^{-{{b}}}\\ \\mathrm{bar}\\)?",
+   "explanation": "Per la legge di Henry la concentrazione è proporzionale alla pressione: \\(0{,}78\\ \\mathrm{mmol/L}\\cdot{{a|1}}\\cdot10^{-{{b}}}\\simeq{{risposta|1}}\\ \\mathrm{nmol/L}\\). Nei sedimenti dei metanogeni l’idrogeno resta attorno a dieci nanomoli per litro.",
+   "format": "\\({{valore|1}}\\ \\mathrm{nmol/L}\\)",
+   "distractors": [
+    {
+     "value": "0.78*a*pow(10,-b+1)*1e6",
+     "why": "La pressione vale \\(a\\cdot10^{-b}\\) bar."
+    },
+    {
+     "value": "a*pow(10,-b)/0.78*1e6",
+     "why": "La concentrazione è la costante per la pressione."
+    },
+    {
+     "value": "0.78*a*pow(10,-b)*1e9",
+     "why": "La costante è in millimoli per litro."
+    },
+    {
+     "value": "0.78*a*pow(10,-b)*4*1e6",
+     "why": "La legge di Henry vale molecola per molecola, senza il coefficiente della reazione."
+    }
+   ]
+  },
+  {
+   "id": "pb09-soglia",
+   "topic": "la soglia energetica minima",
+   "concepts": [
+    "soglia energetica minima"
+   ],
+   "difficulty": "alta",
+   "seconds": 120,
+   "vars": [
+    {
+     "name": "g",
+     "from": 8,
+     "to": 30
+    },
+    {
+     "name": "r",
+     "values": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "(-130.6+g+5.708*r)/22.832",
+   "check": "risposta-(-130.6+g+5.708*r)/22.832",
+   "prompt": "Un metanogeno sfrutta reazioni con \\(\\Delta G\\) fino a \\(-{{g}}\\ \\mathrm{kJ/mol}\\). Con \\(\\Delta G^\\circ=-130{,}6\\ \\mathrm{kJ/mol}\\), \\(RT\\ln10=5{,}708\\ \\mathrm{kJ/mol}\\) e \\(p_\\mathrm{CH_4}/p_\\mathrm{CO_2}=10^{ {{r}} }\\), quanto vale \\(\\log_{10}p_\\mathrm{H_2}\\) alla soglia?",
+   "explanation": "Serve \\(-130{,}6+5{,}708\\cdot({{r}})-22{,}832\\log_{10}p_\\mathrm{H_2}=-{{g}}\\), da cui \\(\\log_{10}p_\\mathrm{H_2}\\simeq{{risposta|2}}\\). Sotto questa pressione l’idrogeno non basta a fabbricare ATP.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "(-130.6-g+5.708*r)/22.832",
+     "why": "Alla soglia \\(\\Delta G\\) vale \\(-g\\), e il termine va spostato con il segno giusto."
+    },
+    {
+     "value": "(-130.6+g+5.708*r)/5.708",
+     "why": "L’idrogeno compare alla quarta potenza: il fattore è \\(4\\cdot5{,}708\\)."
+    },
+    {
+     "value": "(-130.6+g-5.708*r)/22.832",
+     "why": "Il metano sta al numeratore del quoziente."
+    },
+    {
+     "value": "(130.6-g-5.708*r)/22.832",
+     "why": "Una pressione minore di un bar ha logaritmo negativo."
+    }
+   ]
+  },
+  {
+   "id": "pb09-sintrofia",
+   "topic": "la sintrofia",
+   "concepts": [
+    "sintrofia"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un batterio fermenta acidi grassi liberando idrogeno, ma ricava energia soltanto se l’idrogeno resta sotto \\({{n}}\\) nanomoli per litro. Accanto a lui vive un metanogeno. Come si chiama la collaborazione?",
+   "explanation": "Il metanogeno consuma l’idrogeno e mantiene piccolo il quoziente di reazione del fermentatore, rendendo esoergonica la sua reazione; in cambio ricava il proprio nutrimento. È una sintrofia.",
+   "choices": [
+    {
+     "text": "sintrofia",
+     "correct": true
+    },
+    {
+     "text": "parassitismo",
+     "why": "Entrambi gli organismi ne traggono vantaggio."
+    },
+    {
+     "text": "competizione",
+     "why": "I due organismi usano risorse diverse e si aiutano."
+    },
+    {
+     "text": "endosimbiosi",
+     "why": "Nessuno dei due vive dentro l’altro."
+    },
+    {
+     "text": "predazione",
+     "why": "Nessuno dei due mangia l’altro."
+    }
+   ]
+  },
+  {
+   "id": "pb09-pirite",
+   "topic": "il mondo a ferro e zolfo",
+   "concepts": [
+    "mondo a ferro e zolfo"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "g",
+     "from": 5,
+     "to": 500,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "g/87.91*2.016",
+   "check": "risposta-g/87.91*2.016",
+   "prompt": "Nell’ipotesi di Wächtershäuser l’energia viene dalla reazione \\(\\mathrm{FeS+H_2S\\to FeS_2+H_2}\\), con \\(\\Delta G^\\circ\\simeq-38{,}7\\ \\mathrm{kJ/mol}\\). Quanti grammi di idrogeno libera la trasformazione in pirite di \\({{g}}\\ \\mathrm g\\) di solfuro di ferro, \\(87{,}91\\ \\mathrm{g/mol}\\)?",
+   "explanation": "Una mole di FeS libera una mole di idrogeno, \\(2{,}016\\ \\mathrm g\\): \\({{g/87.91|3}}\\ \\mathrm{mol}\\), cioè \\({{risposta|2}}\\ \\mathrm g\\). L’idrogeno è il riducente che potrebbe trasformare il diossido di carbonio.",
+   "format": "\\({{valore|2}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "g/87.91",
+     "why": "Quelle sono le moli: per la massa si moltiplica per 2,016."
+    },
+    {
+     "value": "g/87.91*32.06",
+     "why": "Si libera idrogeno, e lo zolfo resta nella pirite."
+    },
+    {
+     "value": "g/119.98*2.016",
+     "why": "Il reagente è il solfuro FeS, e la pirite è il prodotto."
+    },
+    {
+     "value": "g*2.016",
+     "why": "La massa va divisa per la massa molare di FeS."
+    }
+   ]
+  },
+  {
+   "id": "pb09-cluster",
+   "topic": "cluster ferro-zolfo",
+   "concepts": [
+    "cluster ferro-zolfo"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 50,
+     "to": 120,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una ferredossina, una piccola proteina di circa \\({{n}}\\) amminoacidi, trasporta elettroni con un gruppo di atomi di ferro e zolfo. Perché questo gruppo interessa chi studia l’origine del metabolismo?",
+   "explanation": "I cluster ferro-zolfo dei centri attivi di molti enzimi antichi hanno una struttura simile a quella di alcuni solfuri minerali: suggeriscono che la catalisi biologica abbia ereditato i catalizzatori minerali delle sorgenti idrotermali.",
+   "choices": [
+    {
+     "text": "somiglia ai solfuri minerali che avrebbero catalizzato le prime reazioni",
+     "correct": true
+    },
+    {
+     "text": "contiene il codice genetico della proteina",
+     "why": "Il codice genetico sta negli acidi nucleici."
+    },
+    {
+     "text": "produce ossigeno",
+     "why": "La ferredossina trasporta elettroni."
+    },
+    {
+     "text": "è fatto di RNA",
+     "why": "Il cluster è inorganico, di ferro e zolfo."
+    },
+    {
+     "text": "compare soltanto negli animali",
+     "why": "Le ferredossine si trovano in quasi tutti gli organismi."
+    }
+   ]
+  },
+  {
+   "id": "pb09-mitchell",
+   "topic": "la teoria chemiosmotica",
+   "concepts": [
+    "teoria chemiosmotica"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 100,
+     "to": 5000,
+     "step": 100
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "La membrana di un batterio contiene circa \\({{n}}\\) ATP sintasi, e ciascuna produce un ATP ogni tre o quattro protoni che la attraversano. Secondo la teoria chemiosmotica di Mitchell, da dove viene il flusso di protoni?",
+   "explanation": "Le ossidoriduzioni della catena di trasporto degli elettroni pompano protoni attraverso una membrana; il loro ritorno attraverso l’ATP sintasi produce ATP. L’energia passa per un gradiente di concentrazione e di carica.",
+   "choices": [
+    {
+     "text": "da un gradiente creato pompando protoni con l’energia delle ossidoriduzioni",
+     "correct": true
+    },
+    {
+     "text": "dall’idrolisi diretta del glucosio nell’ATP sintasi",
+     "why": "L’energia passa per un gradiente attraverso la membrana."
+    },
+    {
+     "text": "dalla luce che colpisce l’ATP sintasi",
+     "why": "Anche nella fotosintesi la luce serve a creare il gradiente."
+    },
+    {
+     "text": "da protoni prodotti dall’ATP stesso",
+     "why": "L’ATP è il prodotto finale."
+    },
+    {
+     "text": "dalla gravità",
+     "why": "Il gradiente è chimico ed elettrico."
+    }
+   ]
+  },
+  {
+   "id": "pb09-gradiente",
+   "topic": "gradienti di protoni",
+   "concepts": [
+    "gradiente di protoni"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "d",
+     "from": 0.5,
+     "to": 4.5,
+     "step": 0.1
+    },
+    {
+     "name": "T",
+     "values": [
+      278,
+      298,
+      310,
+      343,
+      363
+     ]
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "8.314*T*ln(10)/1000*d",
+   "check": "risposta-8.314*T*ln(10)/1000*d",
+   "prompt": "Una mole di protoni passa da un fluido acido a uno con pH più alto di \\({{d|1}}\\) unità, senza differenza di potenziale elettrico, a \\({{T}}\\ \\mathrm K\\). Quanta energia libera?",
+   "explanation": "Con \\(\\Delta G=-RT\\ln10\\,\\Delta\\mathrm{pH}\\) si liberano \\({{8.314*T*ln(10)/1000|2}}\\ \\mathrm{kJ/mol}\\) per unità di pH: in tutto \\({{risposta|1}}\\ \\mathrm{kJ/mol}\\). Fra pH 6,5 e 10, a 25 °C, si ottengono circa 20 kJ/mol.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kJ/mol}\\)",
+   "distractors": [
+    {
+     "value": "8.314*T/1000*d",
+     "why": "Il pH è un logaritmo decimale: serve il fattore \\(\\ln10\\)."
+    },
+    {
+     "value": "8.314*T*ln(10)*d",
+     "why": "Il risultato in joule va diviso per mille."
+    },
+    {
+     "value": "8.314*T*ln(10)/1000*pow(10,d)/10",
+     "why": "L’energia è proporzionale alla differenza di pH."
+    },
+    {
+     "value": "8.314*298*ln(10)/1000",
+     "why": "Quella è l’energia per una sola unità di pH a 25 °C."
+    }
+   ]
+  },
+  {
+   "id": "pb09-protonmotrice",
+   "topic": "la forza protonmotrice",
+   "concepts": [
+    "forza protonmotrice"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "psi",
+     "from": 60,
+     "to": 180,
+     "step": 5
+    },
+    {
+     "name": "d",
+     "from": 0.2,
+     "to": 2.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "max(0,abs(d-1)-0.15)"
+   ],
+   "answer": "psi+59.16*d",
+   "check": "risposta-psi-59.16*d",
+   "prompt": "Una membrana mantiene, nello stesso verso, una differenza di potenziale elettrico di \\({{psi}}\\ \\mathrm{mV}\\) e una differenza di pH di \\({{d|1}}\\) unità. Quanto vale la forza protonmotrice a 25 °C?",
+   "explanation": "Ogni unità di pH equivale a circa \\(59\\ \\mathrm{mV}\\) a 25 °C: \\({{psi}}+59{,}16\\cdot{{d|1}}\\simeq{{risposta|0}}\\ \\mathrm{mV}\\). Le cellule moderne lavorano attorno a 150–200 mV.",
+   "format": "\\({{valore|0}}\\ \\mathrm{mV}\\)",
+   "distractors": [
+    {
+     "value": "psi+59.16",
+     "why": "Il gradiente vale \\(59\\ \\mathrm{mV}\\) per ogni unità di pH."
+    },
+    {
+     "value": "59.16*d",
+     "why": "Va sommata la differenza di potenziale elettrico."
+    },
+    {
+     "value": "psi+590*d",
+     "why": "In millivolt ogni unità di pH vale circa 59 mV."
+    },
+    {
+     "value": "psi-59.16*d",
+     "why": "I due contributi hanno lo stesso verso e si sommano."
+    }
+   ]
+  },
+  {
+   "id": "pb09-potenziale",
+   "topic": "il pH cambia il potere riducente",
+   "concepts": [
+    "gradiente di protoni",
+    "donatore di elettroni"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "pH",
+     "from": 5.0,
+     "to": 11.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "max(0,abs(pH-7)-0.4)"
+   ],
+   "answer": "-0.41-0.059*(pH-7)",
+   "check": "risposta+0.41+0.059*(pH-7)",
+   "prompt": "A pH 7 la coppia \\(\\mathrm{H^+/H_2}\\) ha potenziale \\(-0{,}41\\ \\mathrm V\\), e il potenziale scende di \\(0{,}059\\ \\mathrm V\\) per ogni unità di pH. Quanto vale a pH \\({{pH|1}}\\)?",
+   "explanation": "Si ha \\(E=-0{,}41-0{,}059\\cdot({{pH|1}}-7)\\simeq{{risposta|3}}\\ \\mathrm V\\). A pH alto l’idrogeno è un riducente più forte: a pH 10 riduce il diossido di carbonio a formiato, che a pH 7 ha un potenziale quasi uguale, \\(-0{,}43\\ \\mathrm V\\).",
+   "format": "\\({{valore|3}}\\ \\mathrm V\\)",
+   "distractors": [
+    {
+     "value": "-0.41+0.059*(pH-7)",
+     "why": "Il potenziale scende al crescere del pH."
+    },
+    {
+     "value": "-0.41-0.0059*(pH-7)",
+     "why": "Ogni unità di pH vale 0,059 V."
+    },
+    {
+     "value": "-0.41-0.59*(pH-7)",
+     "why": "Ogni unità di pH vale 0,059 V."
+    },
+    {
+     "value": "-0.41-0.059*pH",
+     "why": "Il riferimento \\(-0{,}41\\ \\mathrm V\\) vale a pH 7."
+    }
+   ]
+  },
+  {
+   "id": "pb09-acetilcoa",
+   "topic": "la via dell’acetil-CoA",
+   "concepts": [
+    "via dell'acetil-CoA"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "l",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(l)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un acetogeno lungo \\({{l|1}}\\ \\mathrm{\\mu m}\\) fissa il diossido di carbonio con la via dell’acetil-CoA. Fra le almeno sei vie biologiche note, perché questa è considerata la più antica?",
+   "explanation": "Con l’idrogeno come riducente è nel complesso esoergonica: fissa il carbonio e insieme fornisce energia. È breve e lineare, usa enzimi con ferro, nichel e cobalto, e la condividono batteri acetogeni e archei metanogeni.",
+   "choices": [
+    {
+     "text": "fissa il carbonio fornendo energia, ed è condivisa da batteri e archei",
+     "correct": true
+    },
+    {
+     "text": "consuma più ATP delle altre",
+     "why": "Il ciclo di Calvin consuma molto ATP; questa via ne produce."
+    },
+    {
+     "text": "richiede ossigeno",
+     "why": "La via funziona senza ossigeno."
+    },
+    {
+     "text": "si trova soltanto nelle piante",
+     "why": "La usano acetogeni e metanogeni."
+    },
+    {
+     "text": "produce glucosio direttamente dalla luce",
+     "why": "La via usa idrogeno e diossido di carbonio, al buio."
+    }
+   ]
+  },
+  {
+   "id": "pb09-luca",
+   "topic": "LUCA",
+   "concepts": [
+    "LUCA"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "f",
+     "from": 300,
+     "to": 400,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(f)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Uno studio del 2016 attribuisce all’ultimo antenato comune circa \\({{f}}\\) famiglie di proteine. Che organismo descrivono le loro funzioni?",
+   "explanation": "Le funzioni descrivono un organismo anaerobico, che fissava il diossido di carbonio con la via dell’acetil-CoA, dipendeva dall’idrogeno, usava molti enzimi con ferro, zolfo e nichel e viveva probabilmente ad alta temperatura: un abitante plausibile di un camino idrotermale.",
+   "choices": [
+    {
+     "text": "anaerobico, dipendente dall’idrogeno, ricco di enzimi ferro-zolfo",
+     "correct": true
+    },
+    {
+     "text": "aerobico, che respirava ossigeno",
+     "why": "L’ossigeno libero comparve molto più tardi."
+    },
+    {
+     "text": "fotosintetico, con clorofilla",
+     "why": "Le famiglie indicano un chemioautotrofo."
+    },
+    {
+     "text": "un eucariote con nucleo e mitocondri",
+     "why": "Gli eucarioti comparvero molto più tardi."
+    },
+    {
+     "text": "un virus privo di metabolismo",
+     "why": "Le famiglie descrivono un metabolismo completo."
+    }
+   ]
+  },
+  {
+   "id": "pb09-termoforesi",
+   "topic": "pori che concentrano",
+   "concepts": [
+    "termoforesi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "dT",
+     "from": 5,
+     "to": 60
+    }
+   ],
+   "guards": [
+    "abs(dT)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Il poro di un camino è attraversato da un gradiente di \\({{dT}}\\ ^\\circ\\mathrm C\\). Quale risposta danno i sostenitori dei camini all’obiezione che in acqua le molecole si diluiscono?",
+   "explanation": "Un gradiente di temperatura in una fessura sottile spinge le molecole verso la parte fredda, per termoforesi e convezione; nel 2007 un gruppo di Monaco mostrò che pori di questo tipo accumulano nucleotidi e piccoli acidi nucleici di molti ordini di grandezza.",
+   "choices": [
+    {
+     "text": "la termoforesi accumula le molecole nella parte fredda dei pori",
+     "correct": true
+    },
+    {
+     "text": "il calore distrugge le molecole in eccesso",
+     "why": "Il gradiente concentra le molecole."
+    },
+    {
+     "text": "le molecole evaporano e si condensano altrove",
+     "why": "Il fenomeno avviene in acqua liquida."
+    },
+    {
+     "text": "i camini sono privi di acqua",
+     "why": "I pori sono pieni di fluido."
+    },
+    {
+     "text": "la pressione schiaccia le molecole insieme",
+     "why": "Conta il gradiente di temperatura."
+    }
+   ]
+  },
+  {
+   "id": "pb09-encelado",
+   "topic": "abitabilità",
+   "concepts": [
+    "abitabilità"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "G",
+     "from": 30,
+     "to": 150,
+     "step": 5
+    },
+    {
+     "name": "g",
+     "from": 10,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(G)"
+   ],
+   "answer": "G/g",
+   "check": "risposta-G/g",
+   "prompt": "Dai gas dei pennacchi di Encelado si stima che la metanogenesi nell’oceano liberi circa \\({{G}}\\ \\mathrm{kJ}\\) per mole di metano. Quante volte supera l’energia minima di \\({{g}}\\ \\mathrm{kJ/mol}\\) che un metanogeno riesce a usare?",
+   "explanation": "Il rapporto è \\({{G}}/{{g}}\\simeq{{risposta|1}}\\). L’energia disponibile rende l’oceano abitabile, cioè capace di sostenere un metanogeno; dice nulla sulla presenza di vita, che va cercata con indicatori diversi.",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "g/G",
+     "why": "Il rapporto è rovesciato."
+    },
+    {
+     "value": "G-g",
+     "why": "Si chiede quante volte, cioè un rapporto."
+    },
+    {
+     "value": "G/g/2",
+     "why": "Il confronto è fra i due valori, senza altri fattori."
+    },
+    {
+     "value": "G/(4*g)",
+     "why": "L’energia minima si riferisce già a una mole di metano."
+    }
+   ]
+  }
+ ]
+}
