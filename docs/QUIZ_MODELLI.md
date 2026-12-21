@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1948 su 106 unità delle 125 con moduli, per una riserva di 13.625.241 quesiti concreti. I concetti coperti sono 1920 dei 1920 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1969 su 107 unità delle 125 con moduli, per una riserva di 13.715.112 quesiti concreti. I concetti coperti sono 1941 dei 1941 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -24,6 +24,7 @@ Finora i modelli sono 1948 su 106 unità delle 125 con moduli, per una riserva d
 | biology-14 | 21 | 209.135 | 25 | 25 | nessuno |
 | biology-15 | 21 | 21.990 | 25 | 25 | nessuno |
 | biology-16 | 21 | 23.187 | 20 | 20 | nessuno |
+| biology-17 | 21 | 89.871 | 21 | 21 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -610,6 +611,34 @@ Difficoltà: 6 base, 10 media, 5 alta.
 | `pb16-dadi` | decadimento con i dadi | alta | 100 | 2208 | decadimento radioattivo; tempo di dimezzamento |
 
 Difficoltà: 6 base, 11 media, 4 alta.
+
+## biology-17
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb17-fotosistemi` | la fotosintesi ossigenica | base | 70 | 31 | fotosintesi ossigenica; cianobatteri |
+| `pb17-cianobatteri` | cianobatteri | base | 70 | 20 | cianobatteri |
+| `pb17-goe` | la grande ossidazione | media | 80 | 36 | grande ossidazione |
+| `pb17-zolfo` | lo zolfo indipendente dalla massa | media | 80 | 36 | zolfo indipendente dalla massa |
+| `pb17-bande` | ferro a bande e paleosuoli | media | 80 | 23 | ferro a bande; paleosuolo |
+| `pb17-serbatoio` | il serbatoio di ossigeno | base | 80 | 144 | serbatoio di ossigeno; stato stazionario |
+| `pb17-crescita` | avvicinarsi allo stato stazionario | alta | 100 | 3610 | stato stazionario; serbatoio di ossigeno |
+| `pb17-riducenti` | sorgente e pozzo | media | 90 | 2866 | sorgente e pozzo |
+| `pb17-residenza` | il tempo di residenza | media | 90 | 323 | tempo di residenza |
+| `pb17-passi` | il metodo passo per passo | media | 100 | 298 | stato stazionario |
+| `pb17-pal` | il livello atmosferico attuale | base | 80 | 54 | grande ossidazione |
+| `pb17-endosimbiosi` | l’endosimbiosi | media | 80 | 1999 | endosimbiosi; mitocondrio |
+| `pb17-cloroplasto` | la riduzione del genoma | alta | 110 | 79.376 | cloroplasto |
+| `pb17-respirazione` | la respirazione aerobica | base | 70 | 50 | respirazione aerobica |
+| `pb17-eucariote` | l’origine della cellula eucariotica | media | 80 | 61 | cellula eucariotica |
+| `pb17-sesso` | il costo del sesso | base | 80 | 63 | riproduzione sessuata |
+| `pb17-diffusione` | il limite di diffusione | alta | 100 | 71 | limite di diffusione |
+| `pb17-lamina` | organismi piatti | alta | 110 | 672 | limite di diffusione; pluricellularità |
+| `pb17-pluricellulari` | diventare pluricellulari | media | 80 | 39 | pluricellularità |
+| `pb17-lomagundi` | sorgenti di ossigeno nel ciclo del carbonio | alta | 100 | 49 | sorgente e pozzo |
+| `pb17-falsi` | falsi positivi e processi abiotici | media | 80 | 50 | falso positivo; processo abiotico; biosegnatura |
+
+Difficoltà: 6 base, 10 media, 5 alta.
 
 ## chemistry-01
 

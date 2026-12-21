@@ -178,6 +178,17 @@
    "riserva": 23187
   },
   {
+   "unit": "biology-17",
+   "planet": 91,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Ossigeno, endosimbiosi e cellule complesse · modelli parametrici",
+   "path": "content/quiz-modelli/biology-17.json",
+   "modelli": 21,
+   "concetti": 21,
+   "riserva": 89871
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
