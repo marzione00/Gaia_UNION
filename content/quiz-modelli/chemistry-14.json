@@ -1,0 +1,789 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-14",
+ "planet": 63,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Stechiometria e reagente limitante · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc14-massa",
+   "topic": "conservazione della massa",
+   "concepts": [
+    "conservazione della massa"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "a",
+     "from": 2,
+     "to": 60
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 60
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 50
+    }
+   ],
+   "guards": [
+    "max(0,a+b-c)"
+   ],
+   "answer": "a+b-c",
+   "check": "risposta-a-b+c",
+   "prompt": "In un recipiente chiuso \\({{a}}\\ \\mathrm g\\) di una sostanza reagiscono completamente con \\({{b}}\\ \\mathrm g\\) di un’altra. Si formano due prodotti: del primo si raccolgono \\({{c}}\\ \\mathrm g\\). Quanti grammi pesa il secondo?",
+   "explanation": "In un sistema chiuso la massa si conserva: i prodotti pesano quanto i reagenti, \\({{a}}+{{b}}-{{c}}={{risposta}}\\ \\mathrm g\\).",
+   "format": "\\({{valore}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "a+b",
+     "why": "Quella è la massa di tutti i prodotti insieme."
+    },
+    {
+     "value": "a+b+c",
+     "why": "Il primo prodotto fa già parte della massa totale."
+    },
+    {
+     "value": "abs(a-b)",
+     "why": "Le masse dei reagenti si sommano."
+    },
+    {
+     "value": "c",
+     "why": "Quella è la massa del primo prodotto."
+    }
+   ]
+  },
+  {
+   "id": "pc14-bilanciamento",
+   "topic": "bilanciamento",
+   "concepts": [
+    "equazioni chimiche e bilanciamento"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 12
+    },
+    {
+     "name": "tipo",
+     "values": [
+      0,
+      2
+     ]
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "(1+(((3*n+1-tipo))-2*floor(((3*n+1-tipo))/2)))*(3*n+1-tipo)/2",
+   "check": "risposta-(1+(((3*n+1-tipo))-2*floor(((3*n+1-tipo))/2)))*(3*n+1-tipo)/2",
+   "prompt": "Si bilancia con i coefficienti interi più piccoli la combustione completa \\(\\mathrm{C_{{{n}}}H_{{{(2*n+2-2*tipo)}}}}+\\mathrm{O_2}\\to\\mathrm{CO_2}+\\mathrm{H_2O}\\). Quale coefficiente ha l’ossigeno?",
+   "explanation": "Per ogni molecola di idrocarburo servono \\({{n}}\\) molecole di anidride carbonica e \\({{(2*n+2-2*tipo)/2}}\\) di acqua, cioè \\({{(3*n+1-tipo)}}\\) atomi di ossigeno. Con i coefficienti interi più piccoli l’ossigeno ha coefficiente \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "(1+(((3*n+1-tipo))-2*floor(((3*n+1-tipo))/2)))*n",
+     "why": "Quello è il coefficiente dell’anidride carbonica."
+    },
+    {
+     "value": "(1+(((3*n+1-tipo))-2*floor(((3*n+1-tipo))/2)))*(2*n+2-2*tipo)/2",
+     "why": "Quello è il coefficiente dell’acqua."
+    },
+    {
+     "value": "2*(1+(((3*n+1-tipo))-2*floor(((3*n+1-tipo))/2)))*(3*n+1-tipo)/2",
+     "why": "Quelli sono gli atomi di ossigeno; la molecola ne contiene due."
+    },
+    {
+     "value": "(1+(((3*n+1-tipo))-2*floor(((3*n+1-tipo))/2)))*n+(1+(((3*n+1-tipo))-2*floor(((3*n+1-tipo))/2)))*(2*n+2-2*tipo)/2",
+     "why": "Quella è la somma dei coefficienti dei prodotti."
+    }
+   ]
+  },
+  {
+   "id": "pc14-decomposizione",
+   "topic": "tipi di reazione",
+   "concepts": [
+    "tipi di reazione"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "T",
+     "from": 800,
+     "to": 1000,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(T)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una fornace a \\({{T}}\\ ^\\circ\\mathrm{C}\\) il carbonato di calcio si trasforma secondo \\(\\mathrm{CaCO_3}\\to\\mathrm{CaO}+\\mathrm{CO_2}\\). Di che tipo di reazione si tratta?",
+   "explanation": "Una sola sostanza si scinde in sostanze più semplici, per riscaldamento: è una decomposizione.",
+   "choices": [
+    {
+     "text": "decomposizione",
+     "correct": true
+    },
+    {
+     "text": "sintesi",
+     "why": "Nella sintesi più sostanze formano un unico prodotto."
+    },
+    {
+     "text": "scambio semplice",
+     "why": "Nello scambio semplice un elemento prende il posto di un altro."
+    },
+    {
+     "text": "doppio scambio",
+     "why": "Nel doppio scambio due composti si scambiano gli ioni."
+    },
+    {
+     "text": "combustione",
+     "why": "Nella combustione una sostanza reagisce con l’ossigeno."
+    }
+   ]
+  },
+  {
+   "id": "pc14-scambio",
+   "topic": "tipi di reazione",
+   "concepts": [
+    "tipi di reazione",
+    "equazioni ioniche nette"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.1,
+     "to": 2.5,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una lamina di zinco immersa in solfato di rame \\({{c}}\\ \\mathrm M\\) si ricopre di rame: \\(\\mathrm{Zn}+\\mathrm{CuSO_4}\\to\\mathrm{ZnSO_4}+\\mathrm{Cu}\\). Di che tipo di reazione si tratta?",
+   "explanation": "Un elemento, lo zinco, prende il posto di un altro, il rame, nel composto: è uno scambio semplice, e anche una reazione di ossidazione e riduzione.",
+   "choices": [
+    {
+     "text": "scambio semplice",
+     "correct": true
+    },
+    {
+     "text": "doppio scambio",
+     "why": "Reagisce un elemento, lo zinco metallico, con un solo composto."
+    },
+    {
+     "text": "decomposizione",
+     "why": "Nessuna sostanza si scinde da sola."
+    },
+    {
+     "text": "sintesi",
+     "why": "Si formano due prodotti."
+    },
+    {
+     "text": "neutralizzazione",
+     "why": "Non reagiscono un acido e una base."
+    }
+   ]
+  },
+  {
+   "id": "pc14-moli",
+   "topic": "rapporti fra moli",
+   "concepts": [
+    "rapporti stechiometrici fra moli"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "a",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 4
+    },
+    {
+     "name": "q",
+     "from": 1,
+     "to": 10
+    }
+   ],
+   "guards": [
+    "abs(a-b)"
+   ],
+   "answer": "b*q",
+   "check": "risposta-b*q",
+   "prompt": "In un’equazione bilanciata il reagente A ha coefficiente \\({{a}}\\) e il prodotto B coefficiente \\({{b}}\\). Quante moli di B si formano da \\({{a*q}}\\ \\mathrm{mol}\\) di A che reagiscono completamente?",
+   "explanation": "Le moli stanno come i coefficienti: \\({{a*q}}\\cdot{{b}}/{{a}}={{risposta}}\\ \\mathrm{mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "b",
+     "why": "Quello è il coefficiente di B; va moltiplicato per il numero di volte che la reazione avviene."
+    },
+    {
+     "value": "a*q",
+     "why": "I coefficienti sono diversi: le moli cambiano."
+    },
+    {
+     "value": "a*q*b",
+     "why": "Le moli di A vanno divise per il loro coefficiente."
+    },
+    {
+     "value": "q",
+     "why": "Quello è il numero di volte che la reazione avviene come scritta."
+    }
+   ]
+  },
+  {
+   "id": "pc14-masse",
+   "topic": "calcoli fra masse",
+   "concepts": [
+    "calcoli fra masse"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 2,
+     "to": 8
+    },
+    {
+     "name": "mg",
+     "from": 10,
+     "to": 500,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "mg/(12.011*n+1.008*(2*n+2))*n*44.01",
+   "check": "risposta-mg/(12.011*n+1.008*(2*n+2))*n*44.01",
+   "prompt": "Quanti grammi di anidride carbonica produce la combustione completa di \\({{mg}}\\ \\mathrm g\\) dell’alcano \\(\\mathrm{C_{{{n}}}H_{{{2*n+2}}}}\\)? Masse molari: \\(\\mathrm C\\) \\(12{,}011\\), \\(\\mathrm H\\) \\(1{,}008\\), \\(\\mathrm{CO_2}\\) \\(44{,}01\\ \\mathrm{g/mol}\\).",
+   "explanation": "La massa molare dell’alcano è \\({{(12.011*n+1.008*(2*n+2))|2}}\\ \\mathrm{g/mol}\\); ogni mole dà \\({{n}}\\) moli di anidride carbonica: \\({{risposta|1}}\\ \\mathrm g\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm g\\)",
+   "distractors": [
+    {
+     "value": "mg/(12.011*n+1.008*(2*n+2))*44.01",
+     "why": "Ogni molecola di alcano dà tante molecole di anidride carbonica quanti sono i suoi atomi di carbonio."
+    },
+    {
+     "value": "mg",
+     "why": "La massa si conserva nell’insieme della reazione, compreso l’ossigeno consumato."
+    },
+    {
+     "value": "mg/(12.011*n+1.008*(2*n+2))*n",
+     "why": "Quelle sono le moli di anidride carbonica."
+    },
+    {
+     "value": "mg/(12.011*n+1.008*(2*n+2))*n*12.011",
+     "why": "La massa molare dell’anidride carbonica è 44,01."
+    }
+   ]
+  },
+  {
+   "id": "pc14-neutralizzazione",
+   "topic": "stechiometria con soluzioni",
+   "concepts": [
+    "stechiometria con gas e soluzioni"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "c1",
+     "from": 0.05,
+     "to": 1.0,
+     "step": 0.05
+    },
+    {
+     "name": "V1",
+     "from": 10,
+     "to": 50,
+     "step": 5
+    },
+    {
+     "name": "c2",
+     "from": 0.1,
+     "to": 1.0,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(c1-c2)"
+   ],
+   "answer": "2*c1*V1/c2",
+   "check": "risposta*c2-2*c1*V1",
+   "prompt": "Quanti millilitri di idrossido di sodio \\({{c2}}\\ \\mathrm M\\) neutralizzano \\({{V1}}\\ \\mathrm{mL}\\) di acido solforico \\({{c1}}\\ \\mathrm M\\), secondo \\(\\mathrm{H_2SO_4}+2\\,\\mathrm{NaOH}\\to\\mathrm{Na_2SO_4}+2\\,\\mathrm{H_2O}\\)?",
+   "explanation": "Le moli di idrossido sono il doppio di quelle di acido: \\(2\\cdot{{c1}}\\cdot{{V1}}/{{c2}}\\simeq{{risposta|1}}\\ \\mathrm{mL}\\).",
+   "format": "\\({{valore|1}}\\ \\mathrm{mL}\\)",
+   "distractors": [
+    {
+     "value": "c1*V1/c2",
+     "why": "Ogni molecola di acido solforico richiede due di idrossido."
+    },
+    {
+     "value": "c1*V1/(2*c2)",
+     "why": "Il rapporto dei coefficienti è rovesciato."
+    },
+    {
+     "value": "2*c2*V1/c1",
+     "why": "Il volume si ricava dividendo le moli per la concentrazione della base."
+    },
+    {
+     "value": "V1",
+     "why": "Le due soluzioni hanno concentrazioni diverse."
+    }
+   ]
+  },
+  {
+   "id": "pc14-ionica",
+   "topic": "equazioni ioniche nette",
+   "concepts": [
+    "equazioni ioniche nette"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.05,
+     "to": 1.5,
+     "step": 0.05
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Si mescolano soluzioni \\({{c}}\\ \\mathrm M\\) di acido cloridrico e di idrossido di sodio. Qual è l’equazione ionica netta della reazione?",
+   "explanation": "Cloruro e sodio restano in soluzione prima e dopo, come ioni spettatori: la reazione netta è l’unione degli ioni idrogeno e idrossido in acqua.",
+   "choices": [
+    {
+     "text": "\\(\\mathrm{H^+}+\\mathrm{OH^-}\\to\\mathrm{H_2O}\\)",
+     "correct": true
+    },
+    {
+     "text": "\\(\\mathrm{Na^+}+\\mathrm{Cl^-}\\to\\mathrm{NaCl}\\)",
+     "why": "Il cloruro di sodio resta disciolto: i suoi ioni sono spettatori."
+    },
+    {
+     "text": "\\(\\mathrm{HCl}+\\mathrm{NaOH}\\to\\mathrm{NaCl}+\\mathrm{H_2O}\\)",
+     "why": "Quella è l’equazione molecolare, con gli ioni spettatori."
+    },
+    {
+     "text": "\\(\\mathrm{H^+}+\\mathrm{Cl^-}\\to\\mathrm{HCl}\\)",
+     "why": "L’acido cloridrico in acqua è dissociato."
+    },
+    {
+     "text": "\\(\\mathrm{Na}+\\mathrm{H_2O}\\to\\mathrm{NaOH}\\)",
+     "why": "In soluzione il sodio è presente come ione."
+    }
+   ]
+  },
+  {
+   "id": "pc14-limitante",
+   "topic": "reagente limitante",
+   "concepts": [
+    "reagente limitante e reagente in eccesso"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "nA",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "nB",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "a",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "b",
+     "from": 1,
+     "to": 3
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(nA/a-nB/b)",
+    "abs(a-b)+abs(nA-nB)"
+   ],
+   "answer": "c*min(nA/a,nB/b)",
+   "check": "risposta-c*min(nA/a,nB/b)",
+   "prompt": "Nella reazione \\(a\\,\\mathrm A+b\\,\\mathrm B\\to c\\,\\mathrm C\\), con \\(a={{a}}\\), \\(b={{b}}\\), \\(c={{c}}\\), si fanno reagire \\({{nA}}\\ \\mathrm{mol}\\) di A e \\({{nB}}\\ \\mathrm{mol}\\) di B. Quante moli di C si formano al massimo?",
+   "explanation": "Si divide la quantità di ciascun reagente per il suo coefficiente: il quoziente più piccolo, \\({{min(nA/a,nB/b)|2}}\\), indica il limitante. Le moli di C sono \\({{c}}\\) volte quel valore: \\({{risposta|2}}\\ \\mathrm{mol}\\).",
+   "format": "\\({{valore|2}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "c*max(nA/a,nB/b)",
+     "why": "Il prodotto è fissato dal reagente che si esaurisce per primo."
+    },
+    {
+     "value": "c*min(nA,nB)",
+     "why": "Le quantità vanno divise per i coefficienti prima di confrontarle."
+    },
+    {
+     "value": "min(nA/a,nB/b)",
+     "why": "Il quoziente va moltiplicato per il coefficiente del prodotto."
+    },
+    {
+     "value": "c*(nA/a+nB/b)",
+     "why": "I reagenti si consumano insieme: conta il limitante."
+    }
+   ]
+  },
+  {
+   "id": "pc14-eccesso",
+   "topic": "reagente in eccesso",
+   "concepts": [
+    "reagente limitante e reagente in eccesso"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "nB",
+     "from": 1.0,
+     "to": 6.0,
+     "step": 0.5
+    },
+    {
+     "name": "x",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "abs(x)"
+   ],
+   "answer": "nB+2*x",
+   "check": "risposta-nB-2*x",
+   "prompt": "Nella reazione \\(2\\,\\mathrm{H_2}+\\mathrm{O_2}\\to2\\,\\mathrm{H_2O}\\) si fanno reagire \\({{2*nB}}\\ \\mathrm{mol}\\) di idrogeno e \\({{2*nB+2*x}}\\ \\mathrm{mol}\\) di ossigeno. Quante moli di ossigeno restano alla fine?",
+   "explanation": "L’idrogeno è il limitante: le sue \\({{2*nB}}\\ \\mathrm{mol}\\) consumano \\({{nB}}\\ \\mathrm{mol}\\) di ossigeno, e delle \\({{2*nB+2*x}}\\ \\mathrm{mol}\\) iniziali ne restano \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "2*x",
+     "why": "Ogni mole di ossigeno reagisce con due moli di idrogeno: ne resta più di questa parte."
+    },
+    {
+     "value": "2*x+nB/2",
+     "why": "Le moli di ossigeno consumate sono la metà di quelle di idrogeno."
+    },
+    {
+     "value": "0",
+     "why": "L’idrogeno si esaurisce prima dell’ossigeno."
+    },
+    {
+     "value": "2*nB+2*x",
+     "why": "Una parte dell’ossigeno reagisce con l’idrogeno."
+    }
+   ]
+  },
+  {
+   "id": "pc14-resa",
+   "topic": "resa percentuale",
+   "concepts": [
+    "resa teorica e resa percentuale"
+   ],
+   "difficulty": "base",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "mt",
+     "from": 10,
+     "to": 200,
+     "step": 5
+    },
+    {
+     "name": "p",
+     "from": 40,
+     "to": 98,
+     "step": 1
+    }
+   ],
+   "guards": [
+    "abs(mt)"
+   ],
+   "answer": "p",
+   "check": "risposta-p",
+   "prompt": "Il calcolo stechiometrico prevede \\({{mt}}\\ \\mathrm g\\) di prodotto; in laboratorio se ne raccolgono \\({{mt*p/100}}\\ \\mathrm g\\). Quanto vale la resa percentuale?",
+   "explanation": "La resa percentuale è il rapporto fra massa raccolta e resa teorica: \\({{mt*p/100}}/{{mt}}\\cdot100={{risposta}}\\%\\).",
+   "format": "\\({{valore}}\\%\\)",
+   "distractors": [
+    {
+     "value": "100-p",
+     "why": "Quella è la parte perduta."
+    },
+    {
+     "value": "round(mt*p/100)",
+     "why": "Quella è, arrotondata, la massa raccolta in grammi."
+    },
+    {
+     "value": "100",
+     "why": "La massa raccolta è minore di quella teorica."
+    },
+    {
+     "value": "round(10000/p)",
+     "why": "Il rapporto è rovesciato: si divide la massa raccolta per quella teorica."
+    }
+   ]
+  },
+  {
+   "id": "pc14-avanzamento",
+   "topic": "avanzamento di reazione",
+   "concepts": [
+    "avanzamento di reazione"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "nN",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "nH",
+     "from": 3,
+     "to": 18
+    },
+    {
+     "name": "xi",
+     "from": 0.5,
+     "to": 5.0,
+     "step": 0.5
+    }
+   ],
+   "guards": [
+    "max(0,nN-xi)",
+    "max(0,nH-3*xi)"
+   ],
+   "answer": "nH-3*xi",
+   "check": "risposta-nH+3*xi",
+   "prompt": "Nella sintesi \\(\\mathrm{N_2}+3\\,\\mathrm{H_2}\\to2\\,\\mathrm{NH_3}\\) si parte da \\({{nN}}\\ \\mathrm{mol}\\) di azoto e \\({{nH}}\\ \\mathrm{mol}\\) di idrogeno. Quante moli di idrogeno restano quando l’avanzamento vale \\(\\xi={{xi}}\\ \\mathrm{mol}\\)?",
+   "explanation": "Ogni sostanza cambia del suo coefficiente per l’avanzamento: \\(n(\\mathrm{H_2})={{nH}}-3\\cdot{{xi}}={{risposta}}\\ \\mathrm{mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "nH-xi",
+     "why": "Il coefficiente dell’idrogeno è tre."
+    },
+    {
+     "value": "nN-xi",
+     "why": "Quelle sono le moli di azoto."
+    },
+    {
+     "value": "2*xi",
+     "why": "Quelle sono le moli di ammoniaca formate."
+    },
+    {
+     "value": "nH-2*xi",
+     "why": "Il coefficiente dell’idrogeno è tre."
+    }
+   ]
+  },
+  {
+   "id": "pc14-passaggi",
+   "topic": "reazioni in più passaggi",
+   "concepts": [
+    "reazioni in più passaggi"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "nA",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "b",
+     "from": 2,
+     "to": 4
+    },
+    {
+     "name": "c",
+     "from": 2,
+     "to": 4
+    },
+    {
+     "name": "d",
+     "from": 2,
+     "to": 4
+    }
+   ],
+   "guards": [
+    "abs(d-c)",
+    "abs(b*d-c)",
+    "1-abs(nA*b*d-c*round(nA*b*d/c))"
+   ],
+   "answer": "nA*b*d/c",
+   "check": "risposta*c-nA*b*d",
+   "prompt": "In un primo passaggio \\(\\mathrm A\\to{{b}}\\,\\mathrm B\\); nel secondo \\({{c}}\\,\\mathrm B\\to{{d}}\\,\\mathrm C\\). Quante moli di C si ottengono da \\({{nA}}\\ \\mathrm{mol}\\) di A, se entrambi i passaggi sono completi?",
+   "explanation": "Si moltiplicano i rapporti dei passaggi: \\({{nA}}\\cdot{{b}}\\cdot{{d}}/{{c}}={{risposta}}\\ \\mathrm{mol}\\).",
+   "format": "\\({{valore}}\\ \\mathrm{mol}\\)",
+   "distractors": [
+    {
+     "value": "nA*b",
+     "why": "Quelle sono le moli di B, intermedio."
+    },
+    {
+     "value": "nA*d/c",
+     "why": "Ogni mole di A dà più moli di B nel primo passaggio."
+    },
+    {
+     "value": "nA*b*c*d",
+     "why": "Nel secondo passaggio le moli di B si dividono per il loro coefficiente."
+    },
+    {
+     "value": "nA",
+     "why": "I coefficienti dei passaggi cambiano le moli."
+    }
+   ]
+  },
+  {
+   "id": "pc14-empirica",
+   "topic": "formula empirica",
+   "concepts": [
+    "formula empirica dall'analisi elementare"
+   ],
+   "difficulty": "alta",
+   "seconds": 140,
+   "vars": [
+    {
+     "name": "x",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "name": "y",
+     "from": 1,
+     "to": 12
+    },
+    {
+     "name": "z",
+     "from": 0,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "max(abs(x-2*round(x/2)),abs(y-2*round(y/2)),abs(z-2*round(z/2)))",
+    "max(abs(x-3*round(x/3)),abs(y-3*round(y/3)),abs(z-3*round(z/3)))",
+    "max(abs(x-5*round(x/5)),abs(y-5*round(y/5)),abs(z-5*round(z/5)))",
+    "min(1,max(0,2*x+3-y))"
+   ],
+   "answer": "y",
+   "check": "risposta-y",
+   "prompt": "L’analisi elementare di un composto di carbonio, idrogeno e ossigeno dà, in massa, \\(\\mathrm C\\) \\({{1201.1*x/(12.011*x+1.008*y+15.999*z)|1}}\\%\\), \\(\\mathrm H\\) \\({{100.8*y/(12.011*x+1.008*y+15.999*z)|1}}\\%\\) e il resto ossigeno. Nella formula empirica gli atomi di carbonio sono \\({{x}}\\). Quanti sono quelli di idrogeno?",
+   "explanation": "Su cento grammi le moli sono \\({{100*x/(12.011*x+1.008*y+15.999*z)|3}}\\) di carbonio e \\({{100*y/(12.011*x+1.008*y+15.999*z)|3}}\\) di idrogeno: il rapporto vale \\({{y/x|2}}\\), e con \\({{x}}\\) atomi di carbonio gli atomi di idrogeno sono \\({{risposta}}\\).",
+   "format": "\\({{valore}}\\)",
+   "distractors": [
+    {
+     "value": "y+1",
+     "why": "Il rapporto fra le moli dà gli atomi di idrogeno per atomo di carbonio, da moltiplicare per \\({{x}}\\)."
+    },
+    {
+     "value": "2*y",
+     "why": "Le percentuali vanno divise per le masse molari, prima di confrontarle."
+    },
+    {
+     "value": "x",
+     "why": "Quelli sono gli atomi di carbonio."
+    },
+    {
+     "value": "y+2",
+     "why": "Il rapporto fra le moli dà gli atomi di idrogeno per atomo di carbonio, da moltiplicare per \\({{x}}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc14-ordini",
+   "topic": "ordini di grandezza",
+   "concepts": [
+    "ordini di grandezza"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "mg",
+     "values": [
+      0.01,
+      0.1,
+      1,
+      10,
+      100,
+      1000,
+      10000
+     ]
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 8
+    }
+   ],
+   "guards": [
+    "abs(mg)"
+   ],
+   "answer": "floor(log10(mg/(12.011*n+1.008*(2*n+2))*n*6.02e23))",
+   "check": "risposta-floor(log10(mg/(12.011*n+1.008*(2*n+2))*n*6.02e23))",
+   "prompt": "Qual è l’ordine di grandezza del numero di molecole di anidride carbonica prodotte dalla combustione completa di \\({{mg}}\\ \\mathrm g\\) dell’alcano \\(\\mathrm{C_{{{n}}}H_{{{2*n+2}}}}\\)?",
+   "explanation": "Le moli di alcano sono \\({{mg}}/{{(12.011*n+1.008*(2*n+2))|1}}\\); ognuna dà \\({{n}}\\) moli di anidride carbonica, e per la costante di Avogadro si arriva a circa \\(10^{{{risposta}}}\\) molecole.",
+   "format": "\\(10^{{{valore}}}\\)",
+   "distractors": [
+    {
+     "value": "floor(log10(mg/(12.011*n+1.008*(2*n+2))*n*6.02e23))+1",
+     "why": "Il conto va rifatto con la massa data."
+    },
+    {
+     "value": "floor(log10(mg/(12.011*n+1.008*(2*n+2))*n*6.02e23))-1",
+     "why": "Il conto va rifatto con la massa data."
+    },
+    {
+     "value": "floor(log10(mg/(12.011*n+1.008*(2*n+2))*n))",
+     "why": "Quelle sono le moli; servono le molecole."
+    },
+    {
+     "value": "floor(log10(mg/(12.011*n+1.008*(2*n+2))*n*6.02e23))+2",
+     "why": "Il conto va rifatto con la massa data."
+    }
+   ]
+  }
+ ]
+}

@@ -145,6 +145,17 @@
    "riserva": 2781
   },
   {
+   "unit": "chemistry-14",
+   "planet": 63,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Stechiometria e reagente limitante · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-14.json",
+   "modelli": 15,
+   "concetti": 13,
+   "riserva": 152980
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

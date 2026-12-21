@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1321 su 78 unità delle 125 con moduli, per una riserva di 9.484.030 quesiti concreti. I concetti coperti sono 1307 dei 1307 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1336 su 79 unità delle 125 con moduli, per una riserva di 9.637.010 quesiti concreti. I concetti coperti sono 1320 dei 1320 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -21,6 +21,7 @@ Finora i modelli sono 1321 su 78 unità delle 125 con moduli, per una riserva di
 | chemistry-11 | 22 | 7677 | 16 | 16 | nessuno |
 | chemistry-12 | 20 | 70.669 | 15 | 15 | nessuno |
 | chemistry-13 | 17 | 2781 | 14 | 14 | nessuno |
+| chemistry-14 | 15 | 152.980 | 13 | 13 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -431,6 +432,28 @@ Difficoltà: 10 base, 9 media, 1 alta.
 | `pc13-ordini` | ordini di grandezza | media | 100 | 182 | ordini di grandezza; solubilità molare |
 
 Difficoltà: 7 base, 6 media, 4 alta.
+
+## chemistry-14
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc14-massa` | conservazione della massa | base | 70 | 146.376 | conservazione della massa |
+| `pc14-bilanciamento` | bilanciamento | media | 110 | 22 | equazioni chimiche e bilanciamento |
+| `pc14-decomposizione` | tipi di reazione | base | 60 | 21 | tipi di reazione |
+| `pc14-scambio` | tipi di reazione | base | 60 | 24 | tipi di reazione; equazioni ioniche nette |
+| `pc14-moli` | rapporti fra moli | base | 80 | 47 | rapporti stechiometrici fra moli |
+| `pc14-masse` | calcoli fra masse | media | 110 | 348 | calcoli fra masse |
+| `pc14-neutralizzazione` | stechiometria con soluzioni | media | 100 | 2416 | stechiometria con gas e soluzioni |
+| `pc14-ionica` | equazioni ioniche nette | base | 70 | 29 | equazioni ioniche nette |
+| `pc14-limitante` | reagente limitante | media | 110 | 882 | reagente limitante e reagente in eccesso |
+| `pc14-eccesso` | reagente in eccesso | media | 110 | 80 | reagente limitante e reagente in eccesso |
+| `pc14-resa` | resa percentuale | base | 90 | 2176 | resa teorica e resa percentuale |
+| `pc14-avanzamento` | avanzamento di reazione | media | 110 | 310 | avanzamento di reazione |
+| `pc14-passaggi` | reazioni in più passaggi | media | 100 | 102 | reazioni in più passaggi |
+| `pc14-empirica` | formula empirica | alta | 140 | 98 | formula empirica dall'analisi elementare |
+| `pc14-ordini` | ordini di grandezza | media | 100 | 49 | ordini di grandezza |
+
+Difficoltà: 6 base, 8 media, 1 alta.
 
 ## math-a
 
