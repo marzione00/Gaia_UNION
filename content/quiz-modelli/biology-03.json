@@ -1,0 +1,968 @@
+{
+ "schemaVersion": 1,
+ "unit": "biology-03",
+ "planet": 77,
+ "discipline": "Biologia",
+ "livello": "base",
+ "title": "Membrane e protocellule · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pb03-anfifilo",
+   "topic": "molecola anfifilica",
+   "concepts": [
+    "molecola anfifilica",
+    "testa idrofilica",
+    "coda idrofobica"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 6,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un acido grasso ha una catena di \\({{n}}\\) atomi di carbonio terminata da un gruppo carbossilico. Messo in acqua, come si dispone in una membrana?",
+   "explanation": "È una molecola anfifilica: il gruppo carbossilico, polare o carico, è la testa idrofilica e resta a contatto con l’acqua; la catena di carbonio è la coda idrofobica e si nasconde fra le code delle molecole vicine.",
+   "choices": [
+    {
+     "text": "con il gruppo carbossilico verso l’acqua e la catena verso le altre catene",
+     "correct": true
+    },
+    {
+     "text": "con la catena di carbonio verso l’acqua",
+     "why": "La catena è apolare e l’acqua la esclude."
+    },
+    {
+     "text": "del tutto sciolto fra le molecole d’acqua, senza orientarsi",
+     "why": "La coda idrofobica rende sfavorevole il contatto con l’acqua."
+    },
+    {
+     "text": "con il gruppo carbossilico al centro della membrana",
+     "why": "Il gruppo carbossilico è polare e cerca l’acqua."
+    },
+    {
+     "text": "legato all’acqua con legami covalenti",
+     "why": "L’aggregazione avviene senza nuovi legami covalenti."
+    }
+   ]
+  },
+  {
+   "id": "pb03-idrofobico",
+   "topic": "effetto idrofobico",
+   "concepts": [
+    "effetto idrofobico"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 1,
+     "to": 40
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una soluzione con \\({{c}}\\ \\mathrm{mM}\\) di molecole anfifile, sopra la soglia di aggregazione, le code si raccolgono insieme senza formare legami fra loro. Che cosa spinge l’aggregazione?",
+   "explanation": "È l’effetto idrofobico: le molecole d’acqua intorno a una coda apolare sono costrette in disposizioni ordinate; raccogliendo le code insieme l’acqua torna libera, e l’entropia del sistema aumenta.",
+   "choices": [
+    {
+     "text": "l’effetto idrofobico, che libera l’acqua ordinata intorno alle code",
+     "correct": true
+    },
+    {
+     "text": "forti legami covalenti fra le code",
+     "why": "Le code restano molecole separate, senza legami covalenti fra loro."
+    },
+    {
+     "text": "l’attrazione elettrica fra le code cariche",
+     "why": "Le code sono apolari e prive di carica."
+    },
+    {
+     "text": "la gravità, che spinge le code verso il basso",
+     "why": "Le forze in gioco sono molecolari, la gravità è trascurabile."
+    },
+    {
+     "text": "un enzima che assembla la membrana",
+     "why": "L’aggregazione è spontanea e avviene anche senza enzimi."
+    }
+   ]
+  },
+  {
+   "id": "pb03-impaccamento",
+   "topic": "parametro di impaccamento",
+   "concepts": [
+    "micella",
+    "doppio strato"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "n",
+     "from": 8,
+     "to": 20
+    },
+    {
+     "name": "k",
+     "values": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "a",
+     "from": 50,
+     "to": 80,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "(k*(27.4+26.9*n))/(a*(1.5+1.265*n))",
+   "check": "risposta-(k*(27.4+26.9*n))/(a*(1.5+1.265*n))",
+   "prompt": "Una molecola anfifila ha \\(k={{k}}\\) catene idrofobe, ciascuna di \\(n={{n}}\\) atomi di carbonio, e una testa che occupa \\({{a}}\\ \\mathrm{Å^2}\\). Con \\(v=(27{,}4+26{,}9\\,n)\\ \\mathrm{Å^3}\\) per coda e \\(l_c=(1{,}5+1{,}265\\,n)\\ \\mathrm{Å}\\), quanto vale il parametro di impaccamento \\(p=v/(a_0l_c)\\)?",
+   "explanation": "Il volume idrofobo è \\({{(k*(27.4+26.9*n))|0}}\\ \\mathrm{Å^3}\\) e la lunghezza \\({{1.5+1.265*n|1}}\\ \\mathrm{Å}\\): \\(p\\simeq{{risposta|2}}\\). Sotto 1/3 si formano micelle sferiche, fra 1/2 e 1 doppi strati.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "(27.4+26.9*n)/(a*(1.5+1.265*n))*(3-k)",
+     "why": "Il volume idrofobo va moltiplicato per il numero effettivo di catene."
+    },
+    {
+     "value": "a*(1.5+1.265*n)/(k*(27.4+26.9*n))",
+     "why": "Il rapporto è rovesciato: il volume va al numeratore."
+    },
+    {
+     "value": "(k*(27.4+26.9*n))/(a*n)",
+     "why": "La lunghezza della coda è \\(1{,}5+1{,}265\\,n\\) ångström."
+    },
+    {
+     "value": "(k*(27.4+26.9*n))/(a*(1.5+1.265*n))/2",
+     "why": "Il parametro si calcola senza fattori aggiuntivi."
+    }
+   ]
+  },
+  {
+   "id": "pb03-aggregati",
+   "topic": "micelle e vescicole",
+   "concepts": [
+    "vescicola",
+    "liposoma",
+    "micella"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 40,
+     "to": 400,
+     "step": 10
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Al microscopio elettronico compaiono sfere cave di \\({{d}}\\ \\mathrm{nm}\\), con una parete formata da due strati di fosfolipidi e acqua all’interno. Come si chiamano?",
+   "explanation": "Una sfera cava di doppio strato che racchiude acqua è una vescicola; quando è fatta di fosfolipidi si chiama liposoma. Una micella invece è piena: le code ne occupano l’interno, senza acqua.",
+   "choices": [
+    {
+     "text": "vescicole, o liposomi perché di fosfolipidi",
+     "correct": true
+    },
+    {
+     "text": "micelle",
+     "why": "Una micella è piena di code, di pochi nanometri, senza acqua all’interno."
+    },
+    {
+     "text": "coacervati",
+     "why": "I coacervati sono gocce senza membrana."
+    },
+    {
+     "text": "ribosomi",
+     "why": "I ribosomi sono fatti di RNA e proteine, senza membrana."
+    },
+    {
+     "text": "doppi strati piani",
+     "why": "Il doppio strato qui si chiude su se stesso a formare una sfera."
+    }
+   ]
+  },
+  {
+   "id": "pb03-cmc",
+   "topic": "concentrazione critica",
+   "concepts": [
+    "concentrazione micellare critica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "c",
+     "from": 25,
+     "to": 100,
+     "step": 5
+    },
+    {
+     "name": "s",
+     "from": 10,
+     "to": 24,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "max(0,c-s)"
+   ],
+   "answer": "(c-s)/c*100",
+   "check": "risposta-(c-s)/c*100",
+   "prompt": "Una pozza contiene un acido grasso alla concentrazione totale di \\({{c}}\\ \\mathrm{mM}\\), e la sua concentrazione critica di aggregazione è \\({{s}}\\ \\mathrm{mM}\\). Quale percentuale delle molecole sta nelle vescicole?",
+   "explanation": "Sopra la soglia i monomeri restano a \\({{s}}\\ \\mathrm{mM}\\) e l’eccesso aggrega: \\(({{c}}-{{s}})/{{c}}\\) delle molecole, cioè il \\({{risposta|1}}\\%\\).",
+   "format": "\\({{valore|1}}\\%\\)",
+   "distractors": [
+    {
+     "value": "s/c*100",
+     "why": "Quella è la percentuale delle molecole libere."
+    },
+    {
+     "value": "(c-s)/s*100",
+     "why": "La frazione si calcola sul totale delle molecole."
+    },
+    {
+     "value": "c-s",
+     "why": "Quella è la concentrazione aggregata in millimoli per litro."
+    },
+    {
+     "value": "100",
+     "why": "Una parte delle molecole resta libera alla concentrazione critica."
+    }
+   ]
+  },
+  {
+   "id": "pb03-diluizione",
+   "topic": "diluire una pozza",
+   "concepts": [
+    "concentrazione micellare critica",
+    "ambienti per l'origine delle membrane"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "from": 25,
+     "to": 100,
+     "step": 5
+    },
+    {
+     "name": "s",
+     "from": 10,
+     "to": 24,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "max(0,c-s)"
+   ],
+   "answer": "c/s",
+   "check": "risposta-c/s",
+   "prompt": "Una pozza contiene un acido grasso a \\({{c}}\\ \\mathrm{mM}\\), con soglia di aggregazione \\({{s}}\\ \\mathrm{mM}\\). Di quante volte la pioggia può diluirla prima che le vescicole si sciolgano?",
+   "explanation": "Le vescicole resistono finché la concentrazione totale resta sopra la soglia: la diluizione massima è \\({{c}}/{{s}}\\simeq{{risposta|2}}\\) volte. Per questo le pozze soggette a evaporazione, che concentrano le molecole, sono ambienti favorevoli.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "s/c",
+     "why": "Il rapporto è rovesciato: si divide la concentrazione per la soglia."
+    },
+    {
+     "value": "(c-s)/c",
+     "why": "Quella è la frazione delle molecole nelle vescicole."
+    },
+    {
+     "value": "c-s",
+     "why": "La diluizione è un rapporto fra concentrazioni."
+    },
+    {
+     "value": "2*c/s",
+     "why": "Le vescicole si sciolgono appena la concentrazione scende sotto la soglia."
+    }
+   ]
+  },
+  {
+   "id": "pb03-fosfolipidi",
+   "topic": "fosfolipidi e acidi grassi",
+   "concepts": [
+    "fosfolipidi",
+    "acidi grassi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "n",
+     "from": 12,
+     "to": 24
+    },
+    {
+     "name": "T",
+     "from": 10,
+     "to": 40,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A \\({{T}}\\ ^\\circ\\mathrm C\\) si confrontano fosfolipidi con due code di \\({{n}}\\) atomi di carbonio e acidi grassi con una coda sola e più corta, come quelli delle prime protocellule. Quale differenza conta di più per la stabilità delle membrane?",
+   "explanation": "Due code lunghe abbassano la concentrazione critica fino al nanomolare: i doppi strati di fosfolipidi restano stabili anche molto diluiti, mentre quelli di acidi grassi richiedono decine di millimoli per litro e si sciolgono facilmente.",
+   "choices": [
+    {
+     "text": "due code lunghe abbassano la soglia di aggregazione fino al nanomolare",
+     "correct": true
+    },
+    {
+     "text": "i fosfolipidi sono più solubili in acqua",
+     "why": "Due code rendono la molecola meno solubile, e per questo aggrega meglio."
+    },
+    {
+     "text": "gli acidi grassi formano soltanto micelle",
+     "why": "Gli acidi grassi formano anche vescicole, vicino al loro pK."
+    },
+    {
+     "text": "i fosfolipidi formano legami covalenti fra loro",
+     "why": "Le molecole di una membrana restano separate."
+    },
+    {
+     "text": "gli acidi grassi sono assenti nei meteoriti",
+     "why": "Acidi carbossilici si trovano nei meteoriti carbonacei."
+    }
+   ]
+  },
+  {
+   "id": "pb03-conteggio",
+   "topic": "quante molecole in una vescicola",
+   "concepts": [
+    "fosfolipidi",
+    "vescicola"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "D",
+     "from": 50,
+     "to": 400,
+     "step": 10
+    },
+    {
+     "name": "a",
+     "values": [
+      0.6,
+      0.64,
+      0.7
+     ]
+    }
+   ],
+   "guards": [
+    "abs(D)"
+   ],
+   "answer": "(4*pi*pow(D/2,2)+4*pi*pow(D/2-4,2))/a",
+   "check": "risposta/((4*pi*pow(D/2,2)+4*pi*pow(D/2-4,2))/a)-1",
+   "prompt": "Quanti fosfolipidi servono per una vescicola di \\({{D}}\\ \\mathrm{nm}\\) di diametro, con un doppio strato spesso \\(4\\ \\mathrm{nm}\\) e \\({{a}}\\ \\mathrm{nm^2}\\) per molecola?",
+   "explanation": "Lo strato esterno ha raggio \\({{D/2}}\\ \\mathrm{nm}\\), quello interno \\({{D/2-4}}\\ \\mathrm{nm}\\); la somma delle due aree divisa per l’area di una molecola dà \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) molecole.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "4*pi*pow(D/2,2)/a",
+     "why": "Il doppio strato ha due strati di molecole."
+    },
+    {
+     "value": "(4*pi*pow(D,2)+4*pi*pow(D-4,2))/a",
+     "why": "Il raggio è metà del diametro."
+    },
+    {
+     "value": "(4*pi*pow(D/2,2)+4*pi*pow(D/2-4,2))*a",
+     "why": "L’area totale va divisa per l’area di una molecola."
+    },
+    {
+     "value": "4/3*pi*pow(D/2,3)/a",
+     "why": "Le molecole stanno sulle superfici dei due strati."
+    }
+   ]
+  },
+  {
+   "id": "pb03-tau",
+   "topic": "permeabilità della membrana",
+   "concepts": [
+    "permeabilità della membrana"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "r",
+     "from": 20,
+     "to": 5000,
+     "step": 20
+    },
+    {
+     "name": "e",
+     "values": [
+      3,
+      4,
+      8,
+      10,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "r*1e-7/(3*pow(10,-e))",
+   "check": "risposta/(r*1e-7/(3*pow(10,-e)))-1",
+   "prompt": "Una vescicola di raggio \\({{r}}\\ \\mathrm{nm}\\) è immersa in una soluzione di una sostanza con coefficiente di permeabilità \\(P=10^{-{{e}}}\\ \\mathrm{cm/s}\\). Quanto vale il tempo caratteristico di riempimento \\(\\tau=r/(3P)\\)?",
+   "explanation": "Con il raggio in centimetri, \\({{r}}\\cdot10^{-7}\\ \\mathrm{cm}\\), si ha \\(\\tau\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm s\\). Il tempo cresce con il raggio e cala con la permeabilità: l’acqua passa in millisecondi, gli ioni in giorni.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm s\\)",
+   "distractors": [
+    {
+     "value": "r*1e-9/(3*pow(10,-e))",
+     "why": "Il coefficiente è in centimetri al secondo: il raggio va in centimetri."
+    },
+    {
+     "value": "r*1e-7/pow(10,-e)",
+     "why": "Per una sfera \\(V/A=r/3\\)."
+    },
+    {
+     "value": "3*pow(10,-e)/(r*1e-7)",
+     "why": "La formula è rovesciata."
+    },
+    {
+     "value": "r*r*1e-14/(3*pow(10,-e))",
+     "why": "Il tempo è proporzionale al raggio, come il rapporto fra volume e superficie."
+    }
+   ]
+  },
+  {
+   "id": "pb03-flusso",
+   "topic": "gradiente di concentrazione",
+   "concepts": [
+    "gradiente di concentrazione",
+    "permeabilità della membrana"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "r",
+     "from": 50,
+     "to": 500,
+     "step": 25
+    },
+    {
+     "name": "c",
+     "from": 1,
+     "to": 50
+    },
+    {
+     "name": "e",
+     "values": [
+      10,
+      11,
+      12
+     ]
+    }
+   ],
+   "guards": [
+    "abs(r)"
+   ],
+   "answer": "pow(10,-e)*c*4*pi*pow(r*1e-9,2)*6.022e23",
+   "check": "risposta/(pow(10,-e)*c*4*pi*pow(r*1e-9,2)*6.022e23)-1",
+   "prompt": "Una vescicola vuota di raggio \\({{r}}\\ \\mathrm{nm}\\) è immersa in una soluzione \\({{c}}\\ \\mathrm{mM}\\) di uno zucchero, con \\(P=10^{-{{e}}}\\ \\mathrm{m/s}\\). Quante molecole entrano al secondo, con \\(J=P\\,\\Delta c\\)?",
+   "explanation": "Con \\(\\Delta c={{c}}\\ \\mathrm{mol/m^3}\\) il flusso è \\(J=10^{-{{e}}}\\cdot{{c}}\\ \\mathrm{mol/(m^2\\,s)}\\); per la superficie \\(4\\pi r^2\\) e il numero di Avogadro si ottengono \\({{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\) molecole al secondo.",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "pow(10,-e)*c*4*pi*pow(r*1e-9,2)",
+     "why": "Quelle sono moli al secondo: per le molecole serve il numero di Avogadro."
+    },
+    {
+     "value": "pow(10,-e)*c/1000*4*pi*pow(r*1e-9,2)*6.022e23",
+     "why": "Una millimole per litro vale una mole per metro cubo."
+    },
+    {
+     "value": "pow(10,-e)*c*4/3*pi*pow(r*1e-9,3)*6.022e23",
+     "why": "Il flusso attraversa la superficie, che vale \\(4\\pi r^2\\)."
+    },
+    {
+     "value": "pow(10,-e)*c*4*pi*pow(r*1e-7,2)*6.022e23",
+     "why": "Il raggio va in metri."
+    }
+   ]
+  },
+  {
+   "id": "pb03-osmotica",
+   "topic": "pressione osmotica",
+   "concepts": [
+    "pressione osmotica"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "c",
+     "from": 2,
+     "to": 100,
+     "step": 2
+    },
+    {
+     "name": "i",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "name": "T",
+     "values": [
+      278,
+      288,
+      298,
+      310
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "i*c*8.314*T/1000",
+   "check": "risposta-i*c*8.314*T/1000",
+   "prompt": "Una protocellula trattiene un soluto alla concentrazione di \\({{c}}\\ \\mathrm{mM}\\), che in soluzione si separa in \\({{i}}\\) particelle, ed è immersa in acqua pura a \\({{T}}\\ \\mathrm K\\). Quale pressione osmotica si sviluppa?",
+   "explanation": "Con \\(\\Pi=icRT\\) e \\(c\\) in \\(\\mathrm{mol/m^3}\\): \\({{i}}\\cdot{{c}}\\cdot8{,}314\\cdot{{T}}\\ \\mathrm{Pa}\\simeq{{risposta|1}}\\ \\mathrm{kPa}\\). Una membrana senza parete fatica a reggere pressioni del genere.",
+   "format": "\\({{valore|1}}\\ \\mathrm{kPa}\\)",
+   "distractors": [
+    {
+     "value": "c*8.314*T/1000",
+     "why": "Il soluto si separa in più particelle, e conta ciascuna."
+    },
+    {
+     "value": "i*c*8.314*(T-273)/1000",
+     "why": "La temperatura va in kelvin."
+    },
+    {
+     "value": "i*c*8.314*T",
+     "why": "Quel valore è in pascal."
+    },
+    {
+     "value": "i*c*0.08206*T",
+     "why": "Con \\(R=8{,}314\\) e la concentrazione in moli per metro cubo la pressione esce in pascal."
+    }
+   ]
+  },
+  {
+   "id": "pb03-osmosi",
+   "topic": "osmosi",
+   "concepts": [
+    "osmosi"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 5,
+     "to": 200,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una vescicola senza parete contiene \\({{c}}\\ \\mathrm{mM}\\) di nucleotidi, che la membrana trattiene, e finisce in acqua dolce. Che cosa accade?",
+   "explanation": "L’acqua attraversa la membrana verso la soluzione più concentrata: la vescicola si gonfia, la membrana si tende e può rompersi o perdere parte del contenuto.",
+   "choices": [
+    {
+     "text": "l’acqua entra, la vescicola si gonfia e può rompersi",
+     "correct": true
+    },
+    {
+     "text": "i nucleotidi escono finché le concentrazioni si eguagliano",
+     "why": "La membrana trattiene i nucleotidi: si muove l’acqua."
+    },
+    {
+     "text": "l’acqua esce e la vescicola si raggrinzisce",
+     "why": "L’acqua va verso la soluzione più concentrata, cioè dentro."
+    },
+    {
+     "text": "nulla, perché la membrana è impermeabile all’acqua",
+     "why": "L’acqua attraversa i doppi strati abbastanza in fretta."
+    },
+    {
+     "text": "la vescicola si divide subito in due",
+     "why": "Senza crescita della membrana la divisione richiede di perdere volume."
+    }
+   ]
+  },
+  {
+   "id": "pb03-nernst",
+   "topic": "equazione di Nernst",
+   "concepts": [
+    "equazione di Nernst"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "z",
+     "values": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "fu",
+     "values": [
+      5,
+      12,
+      145,
+      2,
+      120
+     ]
+    },
+    {
+     "name": "de",
+     "values": [
+      150,
+      12,
+      5,
+      0.1,
+      140
+     ]
+    }
+   ],
+   "guards": [
+    "abs(fu-de)"
+   ],
+   "answer": "61.5/z*log10(fu/de)",
+   "check": "risposta-61.5/z*log10(fu/de)",
+   "prompt": "A \\(37\\ ^\\circ\\mathrm C\\) uno ione di carica \\(+{{z}}\\) ha concentrazione \\({{fu}}\\ \\mathrm{mM}\\) fuori dalla cellula e \\({{de}}\\ \\mathrm{mM}\\) dentro. Quanto vale il suo potenziale di equilibrio, con \\(61{,}5/z\\ \\mathrm{mV}\\) per ogni fattore dieci?",
+   "explanation": "Con l’equazione di Nernst, \\(E=(61{,}5/z)\\log_{10}(c_\\text{est}/c_\\text{int})\\simeq{{risposta|1}}\\ \\mathrm{mV}\\): a quel potenziale il lavoro elettrico compensa la spinta della concentrazione.",
+   "format": "\\({{valore|1}}\\ \\mathrm{mV}\\)",
+   "distractors": [
+    {
+     "value": "61.5/z*log10(de/fu)",
+     "why": "Nella formula la concentrazione esterna sta al numeratore."
+    },
+    {
+     "value": "61.5*log10(fu/de)",
+     "why": "Il fattore va diviso per la carica dello ione."
+    },
+    {
+     "value": "61.5/z*ln(fu/de)",
+     "why": "Con 61,5 mV per decade si usa il logaritmo decimale."
+    },
+    {
+     "value": "61.5/z*(fu-de)/de",
+     "why": "Il potenziale dipende dal logaritmo del rapporto."
+    }
+   ]
+  },
+  {
+   "id": "pb03-protocellula",
+   "topic": "protocellula",
+   "concepts": [
+    "protocellula"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "d",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(d)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In laboratorio vescicole di acidi grassi di \\({{d}}\\ \\mathrm{\\mu m}\\) racchiudono filamenti di RNA che si allungano per copiatura chimica. Come si chiama un sistema del genere?",
+   "explanation": "Una protocellula è un compartimento di membrana che racchiude molecole capaci di copiarsi, senza il macchinario di proteine di una cellula moderna; è un modello delle prime fasi della vita.",
+   "choices": [
+    {
+     "text": "una protocellula",
+     "correct": true
+    },
+    {
+     "text": "una cellula procariote",
+     "why": "Un procariote ha ribosomi, proteine e un genoma di DNA."
+    },
+    {
+     "text": "un virus",
+     "why": "Un virus è privo di membrana lipidica propria in molti casi, e si moltiplica soltanto nelle cellule."
+    },
+    {
+     "text": "una micella",
+     "why": "Una micella è piena di code e non racchiude acqua."
+    },
+    {
+     "text": "un coacervato",
+     "why": "Un coacervato è una goccia senza membrana."
+    }
+   ]
+  },
+  {
+   "id": "pb03-divisione",
+   "topic": "crescita e divisione",
+   "concepts": [
+    "crescita e divisione delle vescicole"
+   ],
+   "difficulty": "alta",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "g",
+     "from": 1.0,
+     "to": 2.4,
+     "step": 0.1
+    },
+    {
+     "name": "n",
+     "from": 2,
+     "to": 6
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "pow(g,1.5)/sqrt(n)",
+   "check": "risposta-pow(g,1.5)/sqrt(n)",
+   "prompt": "Una vescicola sferica moltiplica l’area della membrana per \\({{g}}\\) senza cambiare volume, poi si divide in \\({{n}}\\) sfere uguali che si spartiscono la membrana. Quale frazione del volume della madre racchiudono in tutto le figlie?",
+   "explanation": "Ogni figlia ha area \\({{g}}A/{{n}}\\) e raggio \\(R\\sqrt{ {{g}}/{{n}} }\\); il volume totale è \\({{n}}({{g}}/{{n}})^{3/2}V\\simeq{{risposta|2}}\\,V\\). Una sfera che si divide senza crescere perde volume: per questo le vescicole crescono prima di dividersi.",
+   "avanzato": true,
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "g/n",
+     "why": "Il volume di una sfera cresce con la potenza 3/2 della sua area."
+    },
+    {
+     "value": "pow(g,1.5)/n",
+     "why": "Ci sono \\(n\\) figlie, ciascuna con volume \\((g/n)^{3/2}V\\)."
+    },
+    {
+     "value": "g*g/sqrt(n)",
+     "why": "Il volume cresce con la potenza 3/2 dell’area."
+    },
+    {
+     "value": "pow(g,1.5)",
+     "why": "Dividendosi in più sfere la membrana racchiude meno volume."
+    }
+   ]
+  },
+  {
+   "id": "pb03-taglio",
+   "topic": "divisione senza proteine",
+   "concepts": [
+    "crescita e divisione delle vescicole"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": 4,
+     "to": 60,
+     "step": 2
+    }
+   ],
+   "guards": [
+    "abs(t)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Vescicole di acido oleico, nutrite con micelle per \\({{t}}\\) minuti, diventano lunghi filamenti. Che cosa basta, negli esperimenti di Zhu e Szostak, perché si dividano in molte vescicole figlie?",
+   "explanation": "La membrana cresce più in fretta del volume e la vescicola si allunga; poi una debole agitazione del liquido, come quella di un ruscello, spezza i filamenti in vescicole figlie quasi senza perdere il contenuto.",
+   "choices": [
+    {
+     "text": "una debole agitazione del liquido che spezza i filamenti",
+     "correct": true
+    },
+    {
+     "text": "un apparato di proteine che le strozza nel mezzo",
+     "why": "Le protocellule non disponevano di proteine di divisione."
+    },
+    {
+     "text": "una forte scarica elettrica",
+     "why": "Bastano forze meccaniche deboli."
+    },
+    {
+     "text": "un congelamento rapido",
+     "why": "Il congelamento romperebbe le vescicole in modo disordinato."
+    },
+    {
+     "text": "l’aggiunta di DNA",
+     "why": "La divisione riguarda la membrana, e avviene anche senza acidi nucleici."
+    }
+   ]
+  },
+  {
+   "id": "pb03-murchison",
+   "topic": "il meteorite di Murchison",
+   "concepts": [
+    "meteorite di Murchison"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "g",
+     "from": 1,
+     "to": 30
+    }
+   ],
+   "guards": [
+    "abs(g)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Dal meteorite di Murchison, caduto nel 1969 e ricco di carbonio organico, Deamer estrasse con un solvente la frazione apolare e ne mise \\({{g}}\\ \\mathrm{mg}\\) in acqua. Che cosa osservò?",
+   "explanation": "Dalla frazione apolare si formarono vescicole chiuse capaci di trattenere un colorante, dovute a molecole anfifile come acidi carbossilici a catena lunga: gli ingredienti per le membrane sono un prodotto comune della chimica cosmica.",
+   "choices": [
+    {
+     "text": "formava vescicole chiuse capaci di trattenere un colorante",
+     "correct": true
+    },
+    {
+     "text": "conteneva cellule fossili ancora vive",
+     "why": "Nessuna cellula è stata trovata nel meteorite."
+    },
+    {
+     "text": "formava cristalli di sale",
+     "why": "L’estratto apolare conteneva molecole organiche anfifile."
+    },
+    {
+     "text": "era privo di molecole organiche",
+     "why": "Il meteorite contiene migliaia di molecole organiche."
+    },
+    {
+     "text": "produceva ossigeno a contatto con l’acqua",
+     "why": "L’esperimento cercava membrane, e trovò vescicole."
+    }
+   ]
+  },
+  {
+   "id": "pb03-ambienti",
+   "topic": "ambienti per le prime membrane",
+   "concepts": [
+    "ambienti per l'origine delle membrane"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "s",
+     "from": 0.3,
+     "to": 0.8,
+     "step": 0.02
+    }
+   ],
+   "guards": [
+    "abs(s)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Vescicole di acidi grassi messe in un’acqua con \\({{s}}\\ \\mathrm{mol/L}\\) di cloruro di sodio, magnesio e calcio si disfano. Quale ambiente favorisce invece le prime membrane, secondo Damer e Deamer?",
+   "explanation": "Il sale e gli ioni bivalenti destabilizzano le membrane di acidi grassi: le pozze delle sorgenti calde su terraferma, povere di sali e soggette a cicli di evaporazione e riempimento, concentrano le molecole e producono vescicole.",
+   "choices": [
+    {
+     "text": "pozze di sorgenti calde su terraferma, povere di sali",
+     "correct": true
+    },
+    {
+     "text": "l’oceano aperto",
+     "why": "In acqua di mare nessuna delle miscele provate formò vescicole stabili."
+    },
+    {
+     "text": "una salina ricca di magnesio",
+     "why": "Magnesio e calcio fanno precipitare gli acidi grassi come saponi."
+    },
+    {
+     "text": "il ghiaccio polare secco",
+     "why": "Le membrane si formano in acqua liquida."
+    },
+    {
+     "text": "l’atmosfera, sopra le nubi",
+     "why": "La concentrazione delle molecole lì è troppo bassa."
+    }
+   ]
+  },
+  {
+   "id": "pb03-ph",
+   "topic": "acidi grassi e pH",
+   "concepts": [
+    "acidi grassi"
+   ],
+   "difficulty": "media",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "n",
+     "from": 6,
+     "to": 26
+    }
+   ],
+   "guards": [
+    "abs(n)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un acido grasso di \\({{n}}\\) atomi di carbonio forma vescicole a pH vicino al suo pK; a pH molto alcalino forma soltanto micelle. Perché?",
+   "explanation": "A pH alcalino quasi tutte le teste sono carbossilati carichi, che si respingono e occupano più spazio: le molecole diventano coni e formano micelle. Vicino al pK, metà teste neutre e metà cariche si legano con legami a idrogeno e si impaccano in doppi strati.",
+   "choices": [
+    {
+     "text": "le teste tutte cariche si respingono e favoriscono le micelle",
+     "correct": true
+    },
+    {
+     "text": "a pH alcalino le code si spezzano",
+     "why": "Le code restano intatte: cambia la carica delle teste."
+    },
+    {
+     "text": "a pH alcalino le teste diventano apolari",
+     "why": "A pH alcalino le teste perdono il protone e diventano cariche."
+    },
+    {
+     "text": "le micelle si formano soltanto a pH acido",
+     "why": "A pH acido le teste neutre formano gocce d’olio."
+    },
+    {
+     "text": "il pH cambia la lunghezza delle catene",
+     "why": "La lunghezza resta la stessa a ogni pH."
+    }
+   ]
+  }
+ ]
+}

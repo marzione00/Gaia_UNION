@@ -4,12 +4,13 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1609 su 92 unità delle 125 con moduli, per una riserva di 10.824.649 quesiti concreti. I concetti coperti sono 1586 dei 1586 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1628 su 93 unità delle 125 con moduli, per una riserva di 10.830.022 quesiti concreti. I concetti coperti sono 1606 dei 1606 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
 | biology-01 | 26 | 7323 | 25 | 25 | nessuno |
 | biology-02 | 19 | 2691 | 20 | 20 | nessuno |
+| biology-03 | 19 | 5373 | 20 | 20 | nessuno |
 | chemistry-01 | 17 | 3893 | 20 | 20 | nessuno |
 | chemistry-02 | 22 | 39.776 | 20 | 20 | nessuno |
 | chemistry-03 | 18 | 1776 | 18 | 18 | nessuno |
@@ -159,6 +160,32 @@ Difficoltà: 16 base, 8 media, 2 alta.
 | `pb02-alh` | troppo piccole per essere cellule | media | 80 | 21 | dimensione minima di una cellula; limite di dimensione |
 
 Difficoltà: 10 base, 7 media, 2 alta.
+
+## biology-03
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pb03-anfifilo` | molecola anfifilica | base | 70 | 25 | molecola anfifilica; testa idrofilica; coda idrofobica |
+| `pb03-idrofobico` | effetto idrofobico | media | 80 | 40 | effetto idrofobico |
+| `pb03-impaccamento` | parametro di impaccamento | alta | 110 | 208 | micella; doppio strato |
+| `pb03-aggregati` | micelle e vescicole | base | 70 | 37 | vescicola; liposoma; micella |
+| `pb03-cmc` | concentrazione critica | media | 90 | 99 | concentrazione micellare critica |
+| `pb03-diluizione` | diluire una pozza | media | 80 | 112 | concentrazione micellare critica; ambienti per l'origine delle membrane |
+| `pb03-fosfolipidi` | fosfolipidi e acidi grassi | base | 70 | 91 | fosfolipidi; acidi grassi |
+| `pb03-conteggio` | quante molecole in una vescicola | media | 100 | 108 | fosfolipidi; vescicola |
+| `pb03-tau` | permeabilità della membrana | alta | 110 | 1145 | permeabilità della membrana |
+| `pb03-flusso` | gradiente di concentrazione | alta | 110 | 2847 | gradiente di concentrazione; permeabilità della membrana |
+| `pb03-osmotica` | pressione osmotica | media | 90 | 400 | pressione osmotica |
+| `pb03-osmosi` | osmosi | base | 70 | 40 | osmosi |
+| `pb03-nernst` | equazione di Nernst | media | 100 | 21 | equazione di Nernst |
+| `pb03-protocellula` | protocellula | base | 70 | 30 | protocellula |
+| `pb03-divisione` | crescita e divisione | alta | 110 | 64 | crescita e divisione delle vescicole |
+| `pb03-taglio` | divisione senza proteine | base | 70 | 29 | crescita e divisione delle vescicole |
+| `pb03-murchison` | il meteorite di Murchison | base | 70 | 30 | meteorite di Murchison |
+| `pb03-ambienti` | ambienti per le prime membrane | media | 80 | 26 | ambienti per l'origine delle membrane |
+| `pb03-ph` | acidi grassi e pH | media | 80 | 21 | acidi grassi |
+
+Difficoltà: 7 base, 8 media, 4 alta.
 
 ## chemistry-01
 

@@ -24,6 +24,17 @@
    "riserva": 2691
   },
   {
+   "unit": "biology-03",
+   "planet": 77,
+   "discipline": "Biologia",
+   "livello": "base",
+   "title": "Membrane e protocellule · modelli parametrici",
+   "path": "content/quiz-modelli/biology-03.json",
+   "modelli": 19,
+   "concetti": 20,
+   "riserva": 5373
+  },
+  {
    "unit": "chemistry-01",
    "planet": 50,
    "discipline": "Chimica",
