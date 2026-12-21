@@ -4,7 +4,7 @@ Questo file è generato da `node scripts/quiz-modelli.mjs`; `tests/quiz-modelli.
 
 Un modello dichiara i parametri con i loro intervalli, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente che deve annullarsi su di essa e la formula di ciascun distrattore con l'errore da cui nasce. Un seme estrae i parametri e l'ordine delle cinque alternative, quindi due simulazioni non ripetono gli stessi numeri e la risposta corretta cade su ogni lettera con la stessa frequenza. I concetti di un modello vengono dalla carta editoriale della sua unità, la stessa a cui sono legati i moduli.
 
-Finora i modelli sono 1446 su 85 unità delle 125 con moduli, per una riserva di 10.800.939 quesiti concreti. I concetti coperti sono 1426 dei 1426 dichiarati dalle carte di quelle unità.
+Finora i modelli sono 1468 su 86 unità delle 125 con moduli, per una riserva di 10.802.601 quesiti concreti. I concetti coperti sono 1446 dei 1446 dichiarati dalle carte di quelle unità.
 
 | Unità | Modelli | Riserva | Concetti della carta | Coperti | Scoperti |
 |---|---:|---:|---:|---:|---|
@@ -28,6 +28,7 @@ Finora i modelli sono 1446 su 85 unità delle 125 con moduli, per una riserva di
 | chemistry-18 | 18 | 10.108 | 16 | 16 | nessuno |
 | chemistry-19 | 21 | 26.134 | 23 | 23 | nessuno |
 | chemistry-20 | 19 | 4243 | 23 | 23 | nessuno |
+| chemistry-21 | 22 | 1662 | 20 | 20 | nessuno |
 | math-a | 18 | 65.328 | 19 | 19 | nessuno |
 | math-b | 17 | 58.385 | 19 | 19 | nessuno |
 | math-c01 | 18 | 52.215 | 21 | 21 | nessuno |
@@ -612,6 +613,35 @@ Difficoltà: 6 base, 9 media, 6 alta.
 | `pc20-selettivita` | selettività | media | 80 | 66 | selettività |
 
 Difficoltà: 6 base, 11 media, 2 alta.
+
+## chemistry-21
+
+| Modello | Argomento | Difficoltà | Secondi | Riserva | Concetti |
+|---|---|---|---:|---:|---|
+| `pc21-arrhenius` | acidi e basi secondo Arrhenius | base | 60 | 100 | acidi e basi secondo Arrhenius |
+| `pc21-bronsted` | acidi e basi secondo Brønsted e Lowry | base | 70 | 100 | acidi e basi secondo Brønsted e Lowry; coppie coniugate |
+| `pc21-coniugata` | coppie coniugate | base | 70 | 25 | coppie coniugate |
+| `pc21-lewis` | acidi e basi di Lewis | media | 70 | 26 | acidi e basi di Lewis |
+| `pc21-kw` | prodotto ionico dell’acqua | base | 80 | 38 | autoionizzazione e prodotto ionico dell'acqua |
+| `pc21-kw-temperatura` | prodotto ionico e temperatura | media | 90 | 20 | dipendenza del prodotto ionico dalla temperatura; neutralità |
+| `pc21-ph` | pH e pOH | base | 80 | 117 | pH e pOH |
+| `pc21-forte-acido` | acidi forti | base | 80 | 53 | acidi e basi forti |
+| `pc21-forte-base` | basi forti | base | 80 | 54 | acidi e basi forti; pH e pOH |
+| `pc21-debole` | acidi deboli e costante di acidità | media | 100 | 98 | acidi deboli e costante di acidità |
+| `pc21-ionizzazione` | frazione ionizzata | media | 90 | 90 | acidi deboli e costante di acidità; diluizione e pH |
+| `pc21-base-debole` | basi deboli e costante di basicità | media | 100 | 81 | basi deboli e costante di basicità |
+| `pc21-ka-kb` | relazione fra Ka e Kb | media | 90 | 20 | relazione fra Ka e Kb |
+| `pc21-poliprotico` | acidi poliprotici | alta | 100 | 56 | acidi poliprotici e acido carbonico |
+| `pc21-pioggia` | legge di Henry e pH della pioggia | media | 110 | 37 | legge di Henry; acidi poliprotici e acido carbonico |
+| `pc21-calcare` | equilibri dei carbonati | media | 70 | 30 | equilibri dei carbonati e precipitazione del calcare |
+| `pc21-sale-acido` | sali che cambiano il pH | media | 100 | 142 | sali che cambiano il pH |
+| `pc21-sale-tipo` | sali che cambiano il pH | base | 70 | 50 | sali che cambiano il pH |
+| `pc21-indicatore` | indicatori e intervallo di viraggio | base | 80 | 67 | indicatori e intervallo di viraggio |
+| `pc21-elettrodo` | misura del pH | base | 70 | 42 | misura del pH con l'elettrodo a vetro |
+| `pc21-neutralizzazione` | neutralizzazione e stechiometria | media | 110 | 382 | neutralizzazione e stechiometria |
+| `pc21-diluizione` | diluizione e pH | base | 80 | 34 | diluizione e pH |
+
+Difficoltà: 11 base, 10 media, 1 alta.
 
 ## math-a
 

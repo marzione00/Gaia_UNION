@@ -222,6 +222,17 @@
    "riserva": 4243
   },
   {
+   "unit": "chemistry-21",
+   "planet": 70,
+   "discipline": "Chimica",
+   "livello": "base",
+   "title": "Acidi, basi e pH · modelli parametrici",
+   "path": "content/quiz-modelli/chemistry-21.json",
+   "modelli": 22,
+   "concetti": 20,
+   "riserva": 1662
+  },
+  {
    "unit": "math-a",
    "planet": 11,
    "discipline": "Matematica",

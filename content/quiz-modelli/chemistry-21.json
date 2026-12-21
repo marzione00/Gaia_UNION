@@ -1,0 +1,1211 @@
+{
+ "schemaVersion": 1,
+ "unit": "chemistry-21",
+ "planet": 70,
+ "discipline": "Chimica",
+ "livello": "base",
+ "title": "Acidi, basi e pH · modelli parametrici",
+ "nota": "Ogni modello dichiara i parametri, i vincoli che tengono i numeri puliti, la formula della risposta, una verifica indipendente e la formula di ciascun distrattore. Un seme estrae un quesito concreto.",
+ "templates": [
+  {
+   "id": "pc21-arrhenius",
+   "topic": "acidi e basi secondo Arrhenius",
+   "concepts": [
+    "acidi e basi secondo Arrhenius"
+   ],
+   "difficulty": "base",
+   "seconds": 60,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.01,
+     "to": 1.0,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Secondo Arrhenius, che cosa rende acida una soluzione \\({{c}}\\ \\mathrm M\\) di acido cloridrico?",
+   "explanation": "Per Arrhenius un acido è una sostanza che in acqua libera ioni idrogeno, e una base una sostanza che libera ioni idrossido.",
+   "choices": [
+    {
+     "text": "l’acido libera in acqua ioni idrogeno",
+     "correct": true
+    },
+    {
+     "text": "l’acido libera in acqua ioni idrossido",
+     "why": "Gli ioni idrossido caratterizzano le basi."
+    },
+    {
+     "text": "l’acido accetta una coppia di elettroni",
+     "why": "Quella è la definizione di Lewis."
+    },
+    {
+     "text": "l’acido contiene ossigeno",
+     "why": "L’acido cloridrico non contiene ossigeno ed è acido."
+    },
+    {
+     "text": "l’acido aumenta la conducibilità dell’acqua con elettroni liberi",
+     "why": "In soluzione la corrente è portata dagli ioni."
+    }
+   ]
+  },
+  {
+   "id": "pc21-bronsted",
+   "topic": "acidi e basi secondo Brønsted e Lowry",
+   "concepts": [
+    "acidi e basi secondo Brønsted e Lowry",
+    "coppie coniugate"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.01,
+     "to": 1.0,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "In una soluzione \\({{c}}\\ \\mathrm M\\) di ammoniaca avviene \\(\\mathrm{NH_3}+\\mathrm{H_2O}\\rightleftharpoons\\mathrm{NH_4^+}+\\mathrm{OH^-}\\). Quale ruolo ha l’acqua secondo Brønsted e Lowry?",
+   "explanation": "L’acqua cede un protone all’ammoniaca: è l’acido, e diventa la sua base coniugata, lo ione idrossido. L’ammoniaca è la base, e diventa lo ione ammonio.",
+   "choices": [
+    {
+     "text": "acido, perché cede un protone all’ammoniaca",
+     "correct": true
+    },
+    {
+     "text": "base, perché accetta un protone",
+     "why": "In questa reazione l’acqua perde un protone."
+    },
+    {
+     "text": "solvente inerte, senza ruolo acido-base",
+     "why": "L’acqua partecipa alla reazione cedendo un protone."
+    },
+    {
+     "text": "base coniugata dello ione ammonio",
+     "why": "La base coniugata dello ione ammonio è l’ammoniaca."
+    },
+    {
+     "text": "acido di Lewis, perché accetta elettroni",
+     "why": "L’acqua qui cede un protone."
+    }
+   ]
+  },
+  {
+   "id": "pc21-coniugata",
+   "topic": "coppie coniugate",
+   "concepts": [
+    "coppie coniugate"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 25
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una forma dell’acido fosforico cede un protone all’acqua (esempio \\({{ctx}}\\)). Qual è la sua base coniugata?",
+   "explanation": "La base coniugata è la specie che resta dopo la cessione di un protone: un idrogeno in meno e una carica negativa in più.",
+   "choices": [
+    {
+     "text": "la specie con un idrogeno in meno e una carica negativa in più",
+     "correct": true
+    },
+    {
+     "text": "la specie con un idrogeno in più e una carica negativa in meno",
+     "why": "Quello è l’acido coniugato."
+    },
+    {
+     "text": "lo ione idrossido",
+     "why": "Lo ione idrossido è la base coniugata dell’acqua."
+    },
+    {
+     "text": "l’acqua",
+     "why": "L’acqua che riceve il protone diventa ione ossonio."
+    },
+    {
+     "text": "la stessa specie, perché il fosfato non cambia",
+     "why": "Cedendo un protone la specie cambia."
+    }
+   ]
+  },
+  {
+   "id": "pc21-lewis",
+   "topic": "acidi e basi di Lewis",
+   "concepts": [
+    "acidi e basi di Lewis"
+   ],
+   "difficulty": "media",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "t",
+     "from": -20,
+     "to": 40,
+     "step": 5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "A \\({{t}}\\ ^\\circ\\mathrm{C}\\) il trifluoruro di boro reagisce con l’ammoniaca formando \\(\\mathrm{F_3B{-}NH_3}\\) (esempio \\({{ctx}}\\)). Come si classifica il trifluoruro di boro?",
+   "explanation": "Il boro, con sei elettroni attorno, accetta la coppia solitaria dell’azoto: il trifluoruro di boro è un acido di Lewis, l’ammoniaca una base di Lewis.",
+   "choices": [
+    {
+     "text": "acido di Lewis, perché accetta una coppia di elettroni",
+     "correct": true
+    },
+    {
+     "text": "base di Lewis, perché cede una coppia di elettroni",
+     "why": "La coppia viene dall’azoto dell’ammoniaca."
+    },
+    {
+     "text": "acido di Brønsted, perché cede un protone",
+     "why": "Il trifluoruro di boro non ha idrogeni da cedere."
+    },
+    {
+     "text": "base di Brønsted, perché accetta un protone",
+     "why": "Nella reazione non si scambiano protoni."
+    },
+    {
+     "text": "sale neutro",
+     "why": "Il trifluoruro di boro è una molecola che accetta elettroni."
+    }
+   ]
+  },
+  {
+   "id": "pc21-kw",
+   "topic": "prodotto ionico dell’acqua",
+   "concepts": [
+    "autoionizzazione e prodotto ionico dell'acqua"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "cm",
+     "values": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0
+     ]
+    },
+    {
+     "name": "ce",
+     "from": -13,
+     "to": -1
+    }
+   ],
+   "guards": [
+    "abs(cm)"
+   ],
+   "answer": "1e-14/(cm*pow(10,ce))",
+   "check": "risposta*cm*pow(10,ce)-1e-14",
+   "prompt": "In una soluzione acquosa a \\(25\\ ^\\circ\\mathrm{C}\\) la concentrazione dello ione ossonio vale \\({{cm}}\\cdot10^{{{ce}}}\\ \\mathrm M\\). Quanto vale quella dello ione idrossido?",
+   "explanation": "Il prodotto ionico dell’acqua vale \\(K_\\mathrm w=1{,}0\\cdot10^{-14}\\): \\([\\mathrm{OH^-}]=K_\\mathrm w/[\\mathrm{H_3O^+}]\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm M\\).",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm M\\)",
+   "distractors": [
+    {
+     "value": "cm*pow(10,ce)",
+     "why": "Le due concentrazioni sono uguali soltanto nelle soluzioni neutre."
+    },
+    {
+     "value": "1e-7/(cm*pow(10,ce))",
+     "why": "Il prodotto delle due concentrazioni vale \\(10^{-14}\\)."
+    },
+    {
+     "value": "1e-14*cm*pow(10,ce)",
+     "why": "Il prodotto ionico si divide per la concentrazione nota."
+    },
+    {
+     "value": "1e-14/(cm*pow(10,ce))*10",
+     "why": "Il conto va rifatto con \\(K_\\mathrm w=1{,}0\\cdot10^{-14}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc21-kw-temperatura",
+   "topic": "prodotto ionico e temperatura",
+   "concepts": [
+    "dipendenza del prodotto ionico dalla temperatura",
+    "neutralità"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "i",
+     "from": 0,
+     "to": 4
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 5
+    }
+   ],
+   "guards": [
+    "abs(ctx)"
+   ],
+   "answer": "-log10(sqrt((1.1e-15*(1-min(1,abs(i)))+1.0e-14*(1-min(1,abs(i-1)))+2.4e-14*(1-min(1,abs(i-2)))+5.5e-14*(1-min(1,abs(i-3)))+5.6e-13*(1-min(1,abs(i-4))))))",
+   "check": "risposta+log10(sqrt((1.1e-15*(1-min(1,abs(i)))+1.0e-14*(1-min(1,abs(i-1)))+2.4e-14*(1-min(1,abs(i-2)))+5.5e-14*(1-min(1,abs(i-3)))+5.6e-13*(1-min(1,abs(i-4))))))",
+   "prompt": "A \\({{(0*(1-min(1,abs(i)))+25*(1-min(1,abs(i-1)))+37*(1-min(1,abs(i-2)))+50*(1-min(1,abs(i-3)))+100*(1-min(1,abs(i-4))))}}\\ ^\\circ\\mathrm{C}\\) il prodotto ionico dell’acqua vale \\({{(1.1e-15*(1-min(1,abs(i)))+1.0e-14*(1-min(1,abs(i-1)))+2.4e-14*(1-min(1,abs(i-2)))+5.5e-14*(1-min(1,abs(i-3)))+5.6e-13*(1-min(1,abs(i-4))))/pow(10,floor(log10((1.1e-15*(1-min(1,abs(i)))+1.0e-14*(1-min(1,abs(i-1)))+2.4e-14*(1-min(1,abs(i-2)))+5.5e-14*(1-min(1,abs(i-3)))+5.6e-13*(1-min(1,abs(i-4)))))))|1}}\\cdot10^{{{floor(log10((1.1e-15*(1-min(1,abs(i)))+1.0e-14*(1-min(1,abs(i-1)))+2.4e-14*(1-min(1,abs(i-2)))+5.5e-14*(1-min(1,abs(i-3)))+5.6e-13*(1-min(1,abs(i-4))))))}}}\\) (esempio \\({{ctx}}\\)). Quale pH ha l’acqua pura a quella temperatura?",
+   "explanation": "Nell’acqua pura \\([\\mathrm{H_3O^+}]=[\\mathrm{OH^-}]=\\sqrt{K_\\mathrm w}\\), e il pH vale \\({{risposta|2}}\\). L’acqua resta neutra, perché le due concentrazioni sono uguali, anche se il pH è diverso da 7.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "7",
+     "why": "Il valore 7 vale soltanto a 25 °C."
+    },
+    {
+     "value": "-log10((1.1e-15*(1-min(1,abs(i)))+1.0e-14*(1-min(1,abs(i-1)))+2.4e-14*(1-min(1,abs(i-2)))+5.5e-14*(1-min(1,abs(i-3)))+5.6e-13*(1-min(1,abs(i-4)))))",
+     "why": "Quello è il p\\(K_\\mathrm w\\); nell’acqua pura il pH è la sua metà."
+    },
+    {
+     "value": "-log10((1.1e-15*(1-min(1,abs(i)))+1.0e-14*(1-min(1,abs(i-1)))+2.4e-14*(1-min(1,abs(i-2)))+5.5e-14*(1-min(1,abs(i-3)))+5.6e-13*(1-min(1,abs(i-4)))))/4",
+     "why": "Nell’acqua pura il pH è la metà di p\\(K_\\mathrm w\\)."
+    },
+    {
+     "value": "14+log10(sqrt((1.1e-15*(1-min(1,abs(i)))+1.0e-14*(1-min(1,abs(i-1)))+2.4e-14*(1-min(1,abs(i-2)))+5.5e-14*(1-min(1,abs(i-3)))+5.6e-13*(1-min(1,abs(i-4))))))",
+     "why": "Si usa il prodotto ionico alla temperatura data."
+    }
+   ]
+  },
+  {
+   "id": "pc21-ph",
+   "topic": "pH e pOH",
+   "concepts": [
+    "pH e pOH"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "cm",
+     "values": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0
+     ]
+    },
+    {
+     "name": "ce",
+     "from": -13,
+     "to": -1
+    }
+   ],
+   "guards": [
+    "abs(cm)"
+   ],
+   "answer": "-log10(cm*pow(10,ce))",
+   "check": "risposta+log10(cm*pow(10,ce))",
+   "prompt": "Una soluzione a \\(25\\ ^\\circ\\mathrm{C}\\) ha \\([\\mathrm{H_3O^+}]={{cm}}\\cdot10^{{{ce}}}\\ \\mathrm M\\). Quanto vale il suo pH?",
+   "explanation": "Si ha \\(\\mathrm{pH}=-\\log_{10}[\\mathrm{H_3O^+}]\\simeq{{risposta|2}}\\); il pOH vale \\(14-\\mathrm{pH}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "log10(cm*pow(10,ce))",
+     "why": "Il logaritmo va cambiato di segno."
+    },
+    {
+     "value": "14+log10(cm*pow(10,ce))",
+     "why": "Quello è il pOH della soluzione."
+    },
+    {
+     "value": "-ln(cm*pow(10,ce))",
+     "why": "Il pH usa il logaritmo decimale."
+    },
+    {
+     "value": "-ce",
+     "why": "Anche la mantissa conta nel logaritmo."
+    }
+   ]
+  },
+  {
+   "id": "pc21-forte-acido",
+   "topic": "acidi forti",
+   "concepts": [
+    "acidi e basi forti"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "cm",
+     "values": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0
+     ]
+    },
+    {
+     "name": "ce",
+     "from": -6,
+     "to": 0
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(1.0001-cm*pow(10,ce))*1000))"
+   ],
+   "answer": "-log10(cm*pow(10,ce))",
+   "check": "risposta+log10(cm*pow(10,ce))",
+   "prompt": "Quale pH ha una soluzione \\({{cm}}\\cdot10^{{{ce}}}\\ \\mathrm M\\) di acido nitrico, un acido forte?",
+   "explanation": "Un acido forte è completamente ionizzato: \\([\\mathrm{H_3O^+}]={{cm}}\\cdot10^{{{ce}}}\\ \\mathrm M\\), e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "14+log10(cm*pow(10,ce))",
+     "why": "Quello sarebbe il pH di una base forte della stessa concentrazione."
+    },
+    {
+     "value": "-log10(sqrt(1e-5*cm*pow(10,ce)))",
+     "why": "Quello vale per un acido debole; l’acido nitrico è forte."
+    },
+    {
+     "value": "-log10(cm*pow(10,ce))+1",
+     "why": "Il pH è il logaritmo decimale cambiato di segno della concentrazione dello ione ossonio."
+    },
+    {
+     "value": "-log10(2*cm*pow(10,ce))",
+     "why": "L’acido nitrico cede un solo protone."
+    }
+   ]
+  },
+  {
+   "id": "pc21-forte-base",
+   "topic": "basi forti",
+   "concepts": [
+    "acidi e basi forti",
+    "pH e pOH"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "cm",
+     "values": [
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.5,
+      8.0
+     ]
+    },
+    {
+     "name": "ce",
+     "from": -6,
+     "to": 0
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(1.0001-cm*pow(10,ce))*1000))"
+   ],
+   "answer": "14+log10(cm*pow(10,ce))",
+   "check": "risposta-14-log10(cm*pow(10,ce))",
+   "prompt": "Quale pH ha a \\(25\\ ^\\circ\\mathrm{C}\\) una soluzione \\({{cm}}\\cdot10^{{{ce}}}\\ \\mathrm M\\) di idrossido di sodio, una base forte?",
+   "explanation": "La base forte è completamente dissociata: \\([\\mathrm{OH^-}]={{cm}}\\cdot10^{{{ce}}}\\ \\mathrm M\\), \\(\\mathrm{pOH}\\simeq{{-log10(cm*pow(10,ce))|2}}\\) e \\(\\mathrm{pH}=14-\\mathrm{pOH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "-log10(cm*pow(10,ce))",
+     "why": "Quello è il pOH della soluzione."
+    },
+    {
+     "value": "14-log10(cm*pow(10,ce))",
+     "why": "Il pOH è il logaritmo cambiato di segno."
+    },
+    {
+     "value": "7+log10(cm*pow(10,ce))",
+     "why": "pH e pOH sommano 14."
+    },
+    {
+     "value": "14+log10(2*cm*pow(10,ce))",
+     "why": "L’idrossido di sodio libera un solo ione idrossido."
+    }
+   ]
+  },
+  {
+   "id": "pc21-debole",
+   "topic": "acidi deboli e costante di acidità",
+   "concepts": [
+    "acidi deboli e costante di acidità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "ka",
+     "values": [
+      1.0,
+      1.8,
+      3.5,
+      4.5,
+      6.3,
+      7.2
+     ]
+    },
+    {
+     "name": "kae",
+     "from": -7,
+     "to": -4
+    },
+    {
+     "name": "c",
+     "values": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+     ]
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(0.05-sqrt(ka*pow(10,kae)/c))*1000))"
+   ],
+   "answer": "-log10(sqrt(ka*pow(10,kae)*c))",
+   "check": "risposta+log10(sqrt(ka*pow(10,kae)*c))",
+   "prompt": "Un acido debole ha \\(K_\\mathrm a={{ka}}\\cdot10^{{{kae}}}\\). Quale pH ha una sua soluzione \\({{c}}\\ \\mathrm M\\), trascurando la frazione ionizzata rispetto a \\({{c}}\\)?",
+   "explanation": "Con la frazione ionizzata piccola \\([\\mathrm{H_3O^+}]\\simeq\\sqrt{K_\\mathrm ac}\\simeq{{sqrt(ka*pow(10,kae)*c)/pow(10,floor(log10(sqrt(ka*pow(10,kae)*c))))|2}}\\cdot10^{{{floor(log10(sqrt(ka*pow(10,kae)*c)))}}}\\ \\mathrm M\\), e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "-log10(c)",
+     "why": "Quello sarebbe il pH di un acido forte: un acido debole si ionizza poco."
+    },
+    {
+     "value": "-log10(ka*pow(10,kae)*c)",
+     "why": "Va estratta la radice: \\([\\mathrm{H_3O^+}]^2=K_\\mathrm ac\\)."
+    },
+    {
+     "value": "-log10(sqrt(ka*pow(10,kae)/c))",
+     "why": "Sotto la radice va il prodotto \\(K_\\mathrm ac\\)."
+    },
+    {
+     "value": "-log10(ka*pow(10,kae))",
+     "why": "Quello è il p\\(K_\\mathrm a\\); manca la concentrazione."
+    }
+   ]
+  },
+  {
+   "id": "pc21-ionizzazione",
+   "topic": "frazione ionizzata",
+   "concepts": [
+    "acidi deboli e costante di acidità",
+    "diluizione e pH"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "ka",
+     "values": [
+      1.0,
+      1.8,
+      3.5,
+      4.5,
+      6.3,
+      7.2
+     ]
+    },
+    {
+     "name": "kae",
+     "from": -7,
+     "to": -4
+    },
+    {
+     "name": "c",
+     "values": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+     ]
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(0.05-sqrt(ka*pow(10,kae)/c))*1000))"
+   ],
+   "answer": "sqrt(ka*pow(10,kae)/c)*100",
+   "check": "risposta-sqrt(ka*pow(10,kae)/c)*100",
+   "prompt": "Un acido debole ha \\(K_\\mathrm a={{ka}}\\cdot10^{{{kae}}}\\). Quale percentuale delle sue molecole è ionizzata in una soluzione \\({{c}}\\ \\mathrm M\\)?",
+   "explanation": "La frazione ionizzata è \\(\\sqrt{K_\\mathrm ac}/c=\\sqrt{K_\\mathrm a/c}\\), il \\({{risposta|2}}\\%\\). Diluendo la frazione cresce.",
+   "format": "\\({{valore|2}}\\%\\)",
+   "distractors": [
+    {
+     "value": "sqrt(ka*pow(10,kae)*c)*100",
+     "why": "La concentrazione degli ioni va divisa per la concentrazione dell’acido."
+    },
+    {
+     "value": "ka*pow(10,kae)/c*100",
+     "why": "Va estratta la radice."
+    },
+    {
+     "value": "100",
+     "why": "Un acido debole si ionizza soltanto in parte."
+    },
+    {
+     "value": "sqrt(ka*pow(10,kae)/c)*1000",
+     "why": "Il conto va rifatto: la percentuale è la frazione per cento."
+    }
+   ]
+  },
+  {
+   "id": "pc21-base-debole",
+   "topic": "basi deboli e costante di basicità",
+   "concepts": [
+    "basi deboli e costante di basicità"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "kb",
+     "values": [
+      1.0,
+      1.8,
+      4.4,
+      5.6,
+      6.4
+     ]
+    },
+    {
+     "name": "kbe",
+     "from": -7,
+     "to": -4
+    },
+    {
+     "name": "c",
+     "values": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+     ]
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(0.05-sqrt(kb*pow(10,kbe)/c))*1000))"
+   ],
+   "answer": "14+log10(sqrt(kb*pow(10,kbe)*c))",
+   "check": "risposta-14-log10(sqrt(kb*pow(10,kbe)*c))",
+   "prompt": "Una base debole ha \\(K_\\mathrm b={{kb}}\\cdot10^{{{kbe}}}\\). Quale pH ha a \\(25\\ ^\\circ\\mathrm{C}\\) una sua soluzione \\({{c}}\\ \\mathrm M\\)?",
+   "explanation": "Con la frazione protonata piccola \\([\\mathrm{OH^-}]\\simeq\\sqrt{K_\\mathrm bc}\\), \\(\\mathrm{pOH}\\simeq{{-log10(sqrt(kb*pow(10,kbe)*c))|2}}\\) e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "-log10(sqrt(kb*pow(10,kbe)*c))",
+     "why": "Quello è il pOH della soluzione."
+    },
+    {
+     "value": "14+log10(c)",
+     "why": "Quello sarebbe il pH di una base forte."
+    },
+    {
+     "value": "14+log10(kb*pow(10,kbe)*c)",
+     "why": "Va estratta la radice."
+    },
+    {
+     "value": "7+log10(sqrt(kb*pow(10,kbe)*c))",
+     "why": "pH e pOH sommano 14."
+    }
+   ]
+  },
+  {
+   "id": "pc21-ka-kb",
+   "topic": "relazione fra Ka e Kb",
+   "concepts": [
+    "relazione fra Ka e Kb"
+   ],
+   "difficulty": "media",
+   "seconds": 90,
+   "vars": [
+    {
+     "name": "ka",
+     "values": [
+      1.0,
+      1.8,
+      3.5,
+      4.5,
+      5.6,
+      6.3,
+      7.2
+     ]
+    },
+    {
+     "name": "kae",
+     "from": -11,
+     "to": -3
+    }
+   ],
+   "guards": [
+    "abs(kae+7)"
+   ],
+   "answer": "1e-14/(ka*pow(10,kae))",
+   "check": "risposta*ka*pow(10,kae)-1e-14",
+   "prompt": "Un acido debole ha \\(K_\\mathrm a={{ka}}\\cdot10^{{{kae}}}\\). Quanto vale a \\(25\\ ^\\circ\\mathrm{C}\\) la costante di basicità della sua base coniugata?",
+   "explanation": "Per una coppia coniugata \\(K_\\mathrm aK_\\mathrm b=K_\\mathrm w\\): \\(K_\\mathrm b=10^{-14}/K_\\mathrm a\\simeq{{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\). Più forte l’acido, più debole la sua base coniugata.",
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\)",
+   "distractors": [
+    {
+     "value": "ka*pow(10,kae)",
+     "why": "La base coniugata ha una costante diversa da quella dell’acido."
+    },
+    {
+     "value": "1/(ka*pow(10,kae))",
+     "why": "Il prodotto delle due costanti vale \\(K_\\mathrm w\\)."
+    },
+    {
+     "value": "1e-14*ka*pow(10,kae)",
+     "why": "Si divide \\(K_\\mathrm w\\) per \\(K_\\mathrm a\\)."
+    },
+    {
+     "value": "1e-7/(ka*pow(10,kae))",
+     "why": "Il prodotto delle due costanti vale \\(10^{-14}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc21-poliprotico",
+   "topic": "acidi poliprotici",
+   "concepts": [
+    "acidi poliprotici e acido carbonico"
+   ],
+   "difficulty": "alta",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "k2",
+     "values": [
+      6.3,
+      4.7,
+      1.0,
+      5.6,
+      2.5
+     ]
+    },
+    {
+     "name": "e2",
+     "from": -11,
+     "to": -7
+    },
+    {
+     "name": "c",
+     "values": [
+      0.01,
+      0.05,
+      0.1,
+      0.5
+     ]
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "k2*pow(10,e2)",
+   "check": "risposta/(k2*pow(10,e2))-1",
+   "prompt": "In una soluzione \\({{c}}\\ \\mathrm M\\) di un acido diprotico \\(\\mathrm{H_2A}\\) la seconda costante vale \\(K_{\\mathrm a2}={{k2}}\\cdot10^{{{e2}}}\\), molto minore della prima. Quanto vale circa \\([\\mathrm{A^{2-}}]\\)?",
+   "explanation": "Lo ione ossonio viene quasi tutto dalla prima ionizzazione, e \\([\\mathrm{H_3O^+}]\\simeq[\\mathrm{HA^-}]\\): nella seconda costante le due concentrazioni si semplificano, e \\([\\mathrm{A^{2-}}]\\simeq K_{\\mathrm a2}={{risposta/pow(10,floor(log10(risposta)))|2}}\\cdot10^{{{floor(log10(risposta))}}}\\ \\mathrm M\\), indipendente da \\({{c}}\\).",
+   "avanzato": true,
+   "format": "\\({{valore/pow(10,floor(log10(valore)))|2}}\\cdot10^{{{floor(log10(valore))}}}\\ \\mathrm M\\)",
+   "distractors": [
+    {
+     "value": "k2*pow(10,e2)*c",
+     "why": "Nella seconda costante \\([\\mathrm{H_3O^+}]\\) e \\([\\mathrm{HA^-}]\\) si semplificano."
+    },
+    {
+     "value": "sqrt(k2*pow(10,e2)*c)",
+     "why": "La radice vale per la prima ionizzazione."
+    },
+    {
+     "value": "c",
+     "why": "Quasi tutto l’acido resta nelle forme più protonate."
+    },
+    {
+     "value": "c/2",
+     "why": "Il secondo protone si stacca pochissimo."
+    }
+   ]
+  },
+  {
+   "id": "pc21-pioggia",
+   "topic": "legge di Henry e pH della pioggia",
+   "concepts": [
+    "legge di Henry",
+    "acidi poliprotici e acido carbonico"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "ppm",
+     "from": 280,
+     "to": 1000,
+     "step": 20
+    }
+   ],
+   "guards": [
+    "abs(ppm)"
+   ],
+   "answer": "-log10(sqrt(4.4e-7*0.034*ppm*1e-6))",
+   "check": "risposta+log10(sqrt(4.4e-7*0.034*ppm*1e-6))",
+   "prompt": "L’aria contiene \\({{ppm}}\\) parti per milione di anidride carbonica, cioè una pressione parziale di \\({{ppm}}\\cdot10^{-6}\\ \\mathrm{bar}\\). Con la costante di Henry di \\(0{,}034\\ \\mathrm{mol/(L\\,bar)}\\) e \\(K_{\\mathrm a1}=4{,}4\\cdot10^{-7}\\), quale pH ha la pioggia pulita?",
+   "explanation": "L’acqua scioglie \\(c=0{,}034\\cdot{{ppm}}\\cdot10^{-6}\\ \\mathrm{mol/L}\\) di anidride carbonica; trattata come acido debole dà \\([\\mathrm{H_3O^+}]\\simeq\\sqrt{K_{\\mathrm a1}c}\\), e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "7",
+     "why": "L’anidride carbonica disciolta rende la pioggia acida."
+    },
+    {
+     "value": "-log10(0.034*ppm*1e-6)",
+     "why": "L’acido carbonico è debole: si usa \\(\\sqrt{K_{\\mathrm a1}c}\\)."
+    },
+    {
+     "value": "-log10(4.4e-7*0.034*ppm*1e-6)",
+     "why": "Va estratta la radice."
+    },
+    {
+     "value": "-log10(sqrt(4.4e-7*0.034*ppm))",
+     "why": "La pressione parziale va in bar: parti per milione per \\(10^{-6}\\)."
+    }
+   ]
+  },
+  {
+   "id": "pc21-calcare",
+   "topic": "equilibri dei carbonati",
+   "concepts": [
+    "equilibri dei carbonati e precipitazione del calcare"
+   ],
+   "difficulty": "media",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "p",
+     "from": 1,
+     "to": 10
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 3
+    }
+   ],
+   "guards": [
+    "abs(p)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Acqua ricca di anidride carbonica attraversa per \\({{p}}\\) anni una roccia calcarea (esempio \\({{ctx}}\\)). Che cosa accade al carbonato di calcio?",
+   "explanation": "L’anidride carbonica disciolta trasforma il carbonato in idrogenocarbonato solubile: \\(\\mathrm{CaCO_3}+\\mathrm{CO_2}+\\mathrm{H_2O}\\rightleftharpoons\\mathrm{Ca^{2+}}+2\\,\\mathrm{HCO_3^-}\\). La roccia si scioglie; quando l’acqua perde anidride carbonica, il calcare si riforma, come nelle stalattiti.",
+   "choices": [
+    {
+     "text": "si scioglie come idrogenocarbonato di calcio",
+     "correct": true
+    },
+    {
+     "text": "precipita di più, per l’effetto dello ione comune",
+     "why": "L’anidride carbonica sottrae ioni carbonato."
+    },
+    {
+     "text": "resta inalterato, perché il carbonato è insolubile",
+     "why": "Il carbonato reagisce con l’acido carbonico."
+    },
+    {
+     "text": "si trasforma in ossido di calcio",
+     "why": "Quella trasformazione richiede la cottura in fornace."
+    },
+    {
+     "text": "si trasforma in solfato di calcio",
+     "why": "Nell’acqua c’è anidride carbonica, senza composti dello zolfo."
+    }
+   ]
+  },
+  {
+   "id": "pc21-sale-acido",
+   "topic": "sali che cambiano il pH",
+   "concepts": [
+    "sali che cambiano il pH"
+   ],
+   "difficulty": "media",
+   "seconds": 100,
+   "vars": [
+    {
+     "name": "ka",
+     "values": [
+      5.6,
+      2.3,
+      1.4,
+      1.0,
+      4.5,
+      7.4
+     ]
+    },
+    {
+     "name": "kae",
+     "values": [
+      -10,
+      -9,
+      -7,
+      -6
+     ]
+    },
+    {
+     "name": "c",
+     "values": [
+      0.01,
+      0.05,
+      0.1,
+      0.2,
+      0.5,
+      1.0
+     ]
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(0.05-sqrt(ka*pow(10,kae)/c))*1000))"
+   ],
+   "answer": "-log10(sqrt(ka*pow(10,kae)*c))",
+   "check": "risposta+log10(sqrt(ka*pow(10,kae)*c))",
+   "prompt": "Un sale ha l’anione spettatore e il catione acido debole, con \\(K_\\mathrm a={{ka}}\\cdot10^{{{kae}}}\\), come il cloruro di ammonio. Quale pH ha una sua soluzione \\({{c}}\\ \\mathrm M\\)?",
+   "explanation": "L’anione resta spettatore, il catione cede protoni all’acqua: \\([\\mathrm{H_3O^+}]\\simeq\\sqrt{K_\\mathrm ac}\\), e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\). La soluzione è acida.",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "7",
+     "why": "Il catione è un acido debole e rende acida la soluzione."
+    },
+    {
+     "value": "14+log10(sqrt(ka*pow(10,kae)*c))",
+     "why": "Il catione è un acido: la soluzione è acida."
+    },
+    {
+     "value": "-log10(c)",
+     "why": "Il catione è un acido debole, poco ionizzato."
+    },
+    {
+     "value": "-log10(ka*pow(10,kae)*c)",
+     "why": "Va estratta la radice."
+    }
+   ]
+  },
+  {
+   "id": "pc21-sale-tipo",
+   "topic": "sali che cambiano il pH",
+   "concepts": [
+    "sali che cambiano il pH"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "c",
+     "from": 0.01,
+     "to": 0.5,
+     "step": 0.01
+    }
+   ],
+   "guards": [
+    "abs(c)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Una soluzione \\({{c}}\\ \\mathrm M\\) di acetato di sodio è acida, basica o neutra?",
+   "explanation": "Il sodio è uno ione spettatore; l’acetato, base coniugata di un acido debole, accetta protoni dall’acqua e libera ioni idrossido. La soluzione è basica.",
+   "choices": [
+    {
+     "text": "basica, perché l’acetato è una base debole",
+     "correct": true
+    },
+    {
+     "text": "neutra, perché è un sale",
+     "why": "Un sale può cambiare il pH se uno dei suoi ioni reagisce con l’acqua."
+    },
+    {
+     "text": "acida, perché viene dall’acido acetico",
+     "why": "L’acetato è la base coniugata dell’acido acetico."
+    },
+    {
+     "text": "acida, perché il sodio cede protoni",
+     "why": "Lo ione sodio è uno spettatore."
+    },
+    {
+     "text": "basica, perché il sodio libera ioni idrossido",
+     "why": "Lo ione sodio è uno spettatore: conta l’acetato."
+    }
+   ]
+  },
+  {
+   "id": "pc21-indicatore",
+   "topic": "indicatori e intervallo di viraggio",
+   "concepts": [
+    "indicatori e intervallo di viraggio"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "pk",
+     "from": 3.0,
+     "to": 10.0,
+     "step": 0.1
+    }
+   ],
+   "guards": [
+    "abs(pk)"
+   ],
+   "answer": "pk-1",
+   "check": "risposta-pk+1",
+   "prompt": "Un indicatore acido-base ha \\(\\mathrm pK_\\mathrm a={{pk}}\\). A quale pH comincia, in prima approssimazione, il suo intervallo di viraggio?",
+   "explanation": "L’occhio vede un solo colore quando una forma è almeno dieci volte più abbondante dell’altra: il viraggio occupa circa due unità di pH centrate sul \\(\\mathrm pK_\\mathrm a\\), da \\({{pk-1}}\\) a \\({{pk+1}}\\).",
+   "format": "\\({{valore|1}}\\)",
+   "distractors": [
+    {
+     "value": "pk",
+     "why": "Quello è il centro dell’intervallo."
+    },
+    {
+     "value": "pk+1",
+     "why": "Quello è l’estremo superiore dell’intervallo."
+    },
+    {
+     "value": "pk-2",
+     "why": "L’intervallo copre circa un’unità per parte."
+    },
+    {
+     "value": "14-pk",
+     "why": "Il viraggio si legge sul \\(\\mathrm pK_\\mathrm a\\) dell’indicatore."
+    }
+   ]
+  },
+  {
+   "id": "pc21-elettrodo",
+   "topic": "misura del pH",
+   "concepts": [
+    "misura del pH con l'elettrodo a vetro"
+   ],
+   "difficulty": "base",
+   "seconds": 70,
+   "vars": [
+    {
+     "name": "pH",
+     "from": 2.0,
+     "to": 12.0,
+     "step": 0.5
+    },
+    {
+     "name": "ctx",
+     "from": 1,
+     "to": 2
+    }
+   ],
+   "guards": [
+    "abs(pH)"
+   ],
+   "answer": "1",
+   "check": "0",
+   "prompt": "Un pH-metro indica \\({{pH}}\\) con due decimali (esempio \\({{ctx}}\\)). Che cosa misura in realtà lo strumento?",
+   "explanation": "Il pH-metro misura la differenza di potenziale fra un elettrodo di vetro, sensibile allo ione ossonio, e un elettrodo di riferimento, e la converte in pH.",
+   "choices": [
+    {
+     "text": "una differenza di potenziale fra un elettrodo di vetro e uno di riferimento",
+     "correct": true
+    },
+    {
+     "text": "il colore della soluzione",
+     "why": "Il colore si usa con gli indicatori."
+    },
+    {
+     "text": "la temperatura della soluzione",
+     "why": "La temperatura serve soltanto a correggere la misura."
+    },
+    {
+     "text": "la massa degli ioni ossonio",
+     "why": "Lo strumento misura una grandezza elettrica."
+    },
+    {
+     "text": "la conducibilità totale della soluzione",
+     "why": "La conducibilità dipende da tutti gli ioni presenti."
+    }
+   ]
+  },
+  {
+   "id": "pc21-neutralizzazione",
+   "topic": "neutralizzazione e stechiometria",
+   "concepts": [
+    "neutralizzazione e stechiometria"
+   ],
+   "difficulty": "media",
+   "seconds": 110,
+   "vars": [
+    {
+     "name": "ca",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "name": "Va",
+     "from": 10,
+     "to": 50,
+     "step": 5
+    },
+    {
+     "name": "cb",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    {
+     "name": "Vb",
+     "from": 5,
+     "to": 45,
+     "step": 5
+    }
+   ],
+   "guards": [
+    "max(0,ca*Va-cb*Vb-0.01)"
+   ],
+   "answer": "-log10((ca*Va-cb*Vb)/(Va+Vb))",
+   "check": "risposta+log10((ca*Va-cb*Vb)/(Va+Vb))",
+   "prompt": "Si mescolano \\({{Va}}\\ \\mathrm{mL}\\) di acido cloridrico \\({{ca}}\\ \\mathrm M\\) e \\({{Vb}}\\ \\mathrm{mL}\\) di idrossido di sodio \\({{cb}}\\ \\mathrm M\\). Quale pH ha la miscela?",
+   "explanation": "L’acido è in eccesso: restano \\({{ca*Va-cb*Vb}}\\ \\mathrm{mmol}\\) di ione ossonio in \\({{Va+Vb}}\\ \\mathrm{mL}\\), e \\(\\mathrm{pH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "-log10(ca)",
+     "why": "Una parte dell’acido è stata neutralizzata."
+    },
+    {
+     "value": "-log10((ca*Va-cb*Vb)/Va)",
+     "why": "Il volume della miscela comprende anche la base."
+    },
+    {
+     "value": "7",
+     "why": "L’acido è in eccesso."
+    },
+    {
+     "value": "-log10(ca*Va-cb*Vb)",
+     "why": "Le millimoli vanno divise per il volume in millilitri."
+    }
+   ]
+  },
+  {
+   "id": "pc21-diluizione",
+   "topic": "diluizione e pH",
+   "concepts": [
+    "diluizione e pH"
+   ],
+   "difficulty": "base",
+   "seconds": 80,
+   "vars": [
+    {
+     "name": "c",
+     "values": [
+      0.5,
+      0.2,
+      0.1,
+      0.05,
+      0.02,
+      0.01,
+      0.005,
+      0.001
+     ]
+    },
+    {
+     "name": "f",
+     "values": [
+      10,
+      20,
+      50,
+      100,
+      1000
+     ]
+    }
+   ],
+   "guards": [
+    "min(1,max(0,(c/f-1e-6)*1e9))"
+   ],
+   "answer": "-log10(c/f)",
+   "check": "risposta+log10(c/f)",
+   "prompt": "Una soluzione \\({{c}}\\ \\mathrm M\\) di acido cloridrico viene diluita \\({{f}}\\) volte. Quale pH ha la soluzione diluita?",
+   "explanation": "La concentrazione dello ione ossonio diventa \\({{c}}/{{f}}\\), e il pH cresce di \\(\\log_{10}{{f}}\\): \\(\\mathrm{pH}\\simeq{{risposta|2}}\\).",
+   "format": "\\({{valore|2}}\\)",
+   "distractors": [
+    {
+     "value": "-log10(c)",
+     "why": "Diluendo, la concentrazione dello ione ossonio diminuisce."
+    },
+    {
+     "value": "-log10(c)*f",
+     "why": "Il pH cresce di \\(\\log_{10}f\\), invece di moltiplicarsi."
+    },
+    {
+     "value": "-log10(c*f)",
+     "why": "Diluendo la concentrazione si divide."
+    },
+    {
+     "value": "-log10(c)+f",
+     "why": "Il pH cresce del logaritmo del fattore di diluizione."
+    }
+   ]
+  }
+ ]
+}
